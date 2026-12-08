@@ -1,0 +1,202 @@
+/* Proposal editor: structured, dense, readable. Uses the workspace field styles. */
+
+.editor {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.help {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.group {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--p-line-strong);
+}
+.groupTitle {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.groupTitle + * {
+  clear: both;
+}
+.groupLead {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.grid2,
+.grid3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+@media (min-width: 760px) {
+  .grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.count {
+  margin-left: 0.35rem;
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.warn {
+  color: #f0c47a !important;
+}
+
+/* ---- Repeating rows (phases, price lines) --------------------------------- */
+.rows {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.16);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+}
+.rows > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--text-primary);
+}
+.rows > legend + * {
+  clear: both;
+}
+.rowsHelp,
+.empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.rowList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phaseRow,
+.lineRow {
+  display: grid;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: var(--p-panel);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+}
+.phaseRow {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+.phaseRow > :nth-child(n + 3) {
+  grid-column: 2;
+}
+@media (min-width: 900px) {
+  .phaseRow {
+    grid-template-columns: 1.5rem minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+  }
+  .phaseRow > :nth-child(n + 3) {
+    grid-column: auto;
+  }
+}
+.rowNum {
+  padding-top: 1.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lineRow {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .lineRow {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr) auto;
+  }
+}
+
+.tools {
+  display: flex;
+  gap: 0.15rem;
+  padding-top: 1.35rem;
+}
+@media (max-width: 759px) {
+  .tools {
+    padding-top: 0;
+  }
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.25rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--p-line);
+}
+.totals div {
+  display: grid;
+  gap: 0.1rem;
+}
+.totals dt {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.totals dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.totals div[data-warn] dd,
+.totals div[data-warn] dt {
+  color: #f0c47a;
+}
+
+.save {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 -1.25rem -1.25rem;
+  padding: 0.9rem 1.25rem 1.1rem;
+  border-top: 1px solid var(--p-line-strong);
+  border-radius: 0 0 var(--p-r-xl, 22px) var(--p-r-xl, 22px);
+  background: rgb(10 11 14 / 0.92);
+  backdrop-filter: blur(12px);
+}
+.wide {
+  min-width: 0;
+}

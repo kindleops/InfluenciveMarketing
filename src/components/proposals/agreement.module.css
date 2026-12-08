@@ -1,0 +1,172 @@
+/* Agreement document view (workspace). Set as a document on screen and on paper. */
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--p-content, 1360px);
+}
+.notices {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+.side {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.doc {
+  min-width: 0;
+  max-width: 52rem;
+  padding: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  border-radius: var(--p-r-xl, 22px);
+  background: rgb(244 245 247 / 0.025);
+  box-shadow: inset 0 0 0 1px var(--p-line-strong);
+}
+.docHead {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--p-line-strong);
+}
+.docKicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.docTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.docMeta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.printNotice {
+  display: none;
+}
+
+.body {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.docFoot {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--p-line);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+.docFoot p {
+  margin: 0;
+}
+.docFoot b {
+  font-weight: 560;
+  color: var(--text-primary);
+}
+
+.link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.3);
+  text-underline-offset: 3px;
+}
+.muted {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.list li {
+  display: grid;
+  gap: 0.1rem;
+}
+.list span {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+@media print {
+  .page,
+  .grid {
+    display: block;
+    max-width: none;
+  }
+  .doc {
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #111;
+  }
+  .docHead {
+    border-bottom-color: #b8bcc4;
+  }
+  .docKicker,
+  .docMeta {
+    color: #4a4e56;
+  }
+  .docTitle {
+    color: #111;
+    font-size: 18pt;
+  }
+  .printNotice {
+    display: block;
+    margin: 0.4rem 0 0;
+    padding: 4pt 6pt;
+    border: 1px solid #c9a24a;
+    font-size: 9pt;
+    color: #6b4a00;
+  }
+  .body {
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: #111;
+  }
+  .docFoot {
+    border-top-color: #d9dbe0;
+    color: #2b2d31;
+    break-inside: avoid;
+  }
+  .docFoot b {
+    color: #111;
+  }
+}

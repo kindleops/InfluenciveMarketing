@@ -499,4 +499,9 @@ CREATE TABLE IF NOT EXISTS counters (
 );
 `,
   },
+  {
+    id: "0002_proposal_shared_version",
+    // A share link serves the version that was shared, not whatever was approved later.
+    sql: `ALTER TABLE proposals ADD COLUMN shared_version INTEGER;`,
+  },
 ];

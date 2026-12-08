@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Print — global on purpose, inert on screen. Only applies while printing a
+   page that contains a [data-print-root] document (a proposal or an
+   agreement). Hides application chrome so "Save as PDF" yields a clean
+   document on white paper.
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 18mm 16mm 20mm;
+  }
+
+  html:has([data-print-root]),
+  body:has([data-print-root]) {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body:has([data-print-root]) [data-noprint],
+  body:has([data-print-root]) aside[aria-label="Workspace"],
+  body:has([data-print-root]) a[href="#main"] {
+    display: none !important;
+  }
+
+  /* Workspace shell: collapse the sidebar grid and padding around the document. */
+  body:has([data-print-root]) div:has(> #main) {
+    display: block !important;
+    background: none !important;
+    min-height: 0 !important;
+  }
+  body:has([data-print-root]) #main {
+    padding: 0 !important;
+  }
+
+  body:has([data-print-root]) * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -83,9 +83,9 @@ export async function revenue(db: Db): Promise<Revenue> {
     return out;
   };
   const sum = (cs: ProposalContent[]) => cs.reduce((s, c) => s + proposalTotal(c).oneTime, 0);
-  const proposedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, p.approved_version FROM proposals p JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND p.status IN ('shared','viewed','changes_requested')");
-  const acceptedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, p.approved_version FROM proposals p JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND p.status = 'accepted' AND NOT EXISTS (SELECT 1 FROM agreements a WHERE a.proposal_id = p.id AND a.status = 'executed')");
-  const contractedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, p.approved_version FROM proposals p JOIN agreements a ON a.proposal_id = p.id JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND a.status = 'executed'");
+  const proposedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, COALESCE(p.shared_version, p.approved_version) AS approved_version FROM proposals p JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND p.status IN ('shared','viewed','changes_requested')");
+  const acceptedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, COALESCE(p.shared_version, p.approved_version) AS approved_version FROM proposals p JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND p.status = 'accepted' AND NOT EXISTS (SELECT 1 FROM agreements a WHERE a.proposal_id = p.id AND a.status = 'executed')");
+  const contractedRows = await db.all<{ id: string; approved_version: number | null }>("SELECT p.id, COALESCE(p.shared_version, p.approved_version) AS approved_version FROM proposals p JOIN agreements a ON a.proposal_id = p.id JOIN companies c ON c.id = p.company_id WHERE c.is_test = 0 AND a.status = 'executed'");
   const contracted = await versionContent(contractedRows);
   const inv = await db.all<{ status: string; amount: number | string }>("SELECT i.status, SUM(i.amount_cents) AS amount FROM invoices i JOIN companies c ON c.id = i.company_id WHERE c.is_test = 0 GROUP BY i.status");
   const by = (s: string) => Number(inv.find((r) => r.status === s)?.amount ?? 0);

@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { brand } from "@/config/brand";
+import { Ascent } from "@/components/brand/Ascent";
+import "@/components/proposals/print.css";
+import s from "@/components/proposals/client.module.css";
+
+/**
+ * Shared proposals: a standalone surface, outside the marketing site and the
+ * workspace. The global tokens come from the root layout. Never indexed, and
+ * the secret link is never sent onward as a referrer.
+ */
+export const metadata: Metadata = {
+  title: { absolute: `Proposal — ${brand.name}` },
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  referrer: "no-referrer",
+};
+
+export default function ProposalRoot({ children }: { children: React.ReactNode }) {
+  return (
+    <div className={s.shell}>
+      <a href="#proposal-main" className="skip-link">
+        Skip to proposal
+      </a>
+      <header className={s.topbar}>
+        <span className={s.brand}>
+          <Ascent variant="mark" className={s.brandMark} />
+          {brand.name}
+        </span>
+        <span className={s.private}>Private proposal</span>
+      </header>
+      {children}
+    </div>
+  );
+}

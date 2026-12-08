@@ -4,6 +4,7 @@ import type { Actor } from "./auth/users";
 import { record } from "./activity";
 import { emit } from "./events";
 import type { InquiryInput, OpportunityRow } from "./crm";
+import { assertStaff } from "./crm";
 import { companySizes, labelOf, needs as NEEDS, scopes, stackOptions, timelines } from "../content/intake";
 import { PILLARS } from "../content/pillars";
 import { ENGAGEMENT_LABEL } from "./lifecycle";
@@ -176,6 +177,7 @@ export function qualify(opp: OpportunityRow, inquiry: InquiryInput | null, audit
 
 /** Run and store a new qualification version. Safe to call repeatedly. */
 export async function runQualification(db: Db, actor: Actor, oppId: string) {
+  if (actor.kind !== "system") assertStaff(actor, "crm.write");
   const opp = await db.get<OpportunityRow>("SELECT * FROM opportunities WHERE id = ?", [oppId]);
   if (!opp) throw new Error("Opportunity not found.");
   const company = (await db.get<{ name: string; website: string | null }>("SELECT name, website FROM companies WHERE id = ?", [opp.company_id]))!;

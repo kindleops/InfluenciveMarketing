@@ -99,7 +99,7 @@ export async function prepareAgreement(db: Db, actor: Actor, oppId: string, kind
   const company = (await db.get<{ name: string }>("SELECT name FROM companies WHERE id = ?", [opp.company_id]))!;
   let proposal: { id: string; ref: string; approved_version: number } | undefined;
   if (kind === "sow" || kind === "recurring") {
-    proposal = await db.get("SELECT id, ref, approved_version FROM proposals WHERE opportunity_id = ? AND status = 'accepted' ORDER BY accepted_at DESC", [oppId]);
+    proposal = await db.get("SELECT id, ref, COALESCE(shared_version, approved_version) AS approved_version FROM proposals WHERE opportunity_id = ? AND status = 'accepted' ORDER BY accepted_at DESC", [oppId]);
     if (!proposal) throw new Error("A statement of work needs an accepted proposal first.");
   }
   const content = proposal ? json<ProposalContent | null>((await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposal.id, proposal.approved_version]))?.content, null) : null;

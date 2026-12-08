@@ -65,7 +65,7 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 | Companies, contacts, opportunities, inquiries, tasks, notes | Verified (domain) | `crm.ts` |
 | Lifecycle with per-engagement paths, entry checks, recorded exceptions | Verified (domain) | `lifecycle.ts`, `moveStage` |
 | Qualification with provenance (provided / verified / inferred / unknown) | Verified (domain) | `qualification.ts` (method `rules-v1`) |
-| Workspace UI: pipeline, opportunities, opportunity workspace, companies, contacts, tasks | see §5 | `src/app/workspace/(app)/*` |
+| Workspace UI: pipeline, opportunities, opportunity workspace, audit report, companies, contacts, tasks | Verified (e2e lifecycle) | `src/app/workspace/(app)/*` |
 
 ### Priority 2 — intelligent sales
 | Item | Status | Where |
@@ -83,7 +83,7 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 | Agreements: templates (SOW, MSA, NDA, change order, recurring), signature providers manual / test, execution only with evidence by authorized roles | Verified (domain) | `agreements.ts` |
 | SignPro integration | **Blocked** — no verified SignPro API or credentials; boundary returns a clear refusal | `providerStatus("signpro")` |
 | Onboarding from executed agreement (client status, project from template, milestones, pre-filled checklist, invitation, kickoff assignment), idempotent | Verified (domain) | `delivery.ts startEngagement` |
-| Client portal on real data, tenant-scoped | see §5 | `src/portal/source/db.ts` |
+| Client portal on real data, tenant-scoped; sign-in; invitations; onboarding answers; approvals | Verified (e2e lifecycle step 8–9) | `src/portal/source/db.ts` |
 | Deliverables → client approval → milestone progression → delivered | Verified (domain) | `decideDeliverable` |
 | Messages (studio ↔ client threads) | Done (domain) | `postMessage`, `startThread` |
 
@@ -108,7 +108,7 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 | Item | Status |
 |---|---|
 | Cinematic refinement of the public site | Planned (Phase II motif and lighting are in place) |
-| Security test suite (cross-tenant, privilege escalation) | see §5 |
+| Security test suite (cross-tenant, privilege escalation) | Verified (security + lifecycle specs, domain test) |
 
 ## 4. Security model
 - Sessions: 32-byte random tokens, stored as SHA-256; httpOnly, SameSite=Lax, Secure in production; 14-day expiry; revocable.
@@ -125,7 +125,10 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 ## 5. Verification log
 | Date | What | Result |
 |---|---|---|
-| 2026-12-08 | Domain lifecycle test (SQLite + Postgres 16): inquiry → duplicate → opportunity → qualification → audit → stage checks → proposal (pricing, approval authority, share, view, accept) → agreement (test adapter, evidence, authority) → project → invitation → onboarding → deliverable approval → milestone → command center; cross-tenant and role refusals | Pass |
+| 2026-12-08 | Domain lifecycle test (SQLite + Postgres 16): inquiry → duplicate → opportunity → qualification → audit → stage checks → proposal (pricing, approval authority, share, view, version pinning, question vs change request, accept) → agreement (test adapter, evidence, authority) → project → invitation → onboarding → deliverable approval → milestone → command center; cross-tenant and role refusals | Pass |
+| 2026-12-08 | `e2e/lifecycle.spec.ts` — the acceptance scenario through the real UI (10 serial steps, production build, SQLite): Architect → inquiry → CRM (context, qualification, audit report) → stages with checks → proposal draft/price/approve/share → client page accept → TEST agreement (sales refused, founder executes) → automatic onboarding/project/invitation → client joins, onboards, approves → second client isolation → project + command center | Pass |
+| 2026-12-08 | `e2e/security.spec.ts` — auth redirects, wrong password, open redirect, role routing, cookie flags, setup closed, internal endpoints, unknown tokens, inquiry persistence, duplicate, too-fast, rate limit | Pass |
+| 2026-12-08 | Full Playwright suite (82 tests: public site, axe, portal fixtures, automations, agents, intake, security, lifecycle) on the production build | Pass |
 
 ## 6. Next priorities
 1. Configure production: Postgres `DATABASE_URL`, `SETUP_TOKEN`, real domain, contact email, Resend sender, `CRON_SECRET`; create the Vercel project.

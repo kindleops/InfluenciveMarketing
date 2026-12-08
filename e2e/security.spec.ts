@@ -18,6 +18,7 @@ async function signIn(page: import("@playwright/test").Page, email: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
+  await page.waitForURL((u) => u.pathname.startsWith("/workspace") && !u.pathname.startsWith("/workspace/login"));
 }
 
 test.describe("access control", () => {
@@ -33,7 +34,7 @@ test.describe("access control", () => {
     await page.getByLabel("Email").fill("founder@ascndix-dev.invalid");
     await page.getByLabel("Password").fill("not the password at all");
     await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.getByRole("alert")).toContainText("don't match an active account");
+    await expect(page.getByRole("alert").filter({ hasText: "don't match an active account" })).toBeVisible();
     await expect(page).toHaveURL(/\/workspace\/login/);
   });
 
@@ -47,14 +48,12 @@ test.describe("access control", () => {
 
   test("an engineer does not see company finances", async ({ page }) => {
     await signIn(page, "engineer@ascndix-dev.invalid");
-    await page.waitForURL(/\/workspace/);
     await page.goto("/workspace");
     await expect(page).toHaveURL(/\/workspace\/projects/);
   });
 
   test("the session cookie is httpOnly and SameSite=Lax", async ({ page, context }) => {
     await signIn(page, "founder@ascndix-dev.invalid");
-    await page.waitForURL(/\/workspace$/);
     const c = (await context.cookies()).find((x) => x.name === "asx_session");
     expect(c?.httpOnly).toBe(true);
     expect(c?.sameSite).toBe("Lax");

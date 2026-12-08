@@ -80,7 +80,11 @@ test.describe("project intake", () => {
 
     await expect(page.getByRole("heading", { name: "Your brief wasn’t sent." })).toBeVisible();
     await expect(page.getByText("Nothing reached us.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Email your brief" })).toHaveAttribute("href", /^mailto:/);
+    // No verified contact address is configured in tests, so no email link is offered
+    // (never a placeholder inbox); the visitor can copy the brief instead.
+    await expect(page.getByRole("link", { name: "Email your brief" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Copy brief" })).toBeVisible();
+    await expect(page.locator('a[href*="example.com"]')).toHaveCount(0);
     await expect(page.getByText(/Thank you/)).toHaveCount(0);
 
     const body = seen[0] as {

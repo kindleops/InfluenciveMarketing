@@ -122,6 +122,7 @@ export type ProposalRow = {
   approved_at: string | null;
   share_hash: string | null;
   shared_at: string | null;
+  shared_version: number | null;
   expires_at: string | null;
   first_viewed_at: string | null;
   accepted_at: string | null;
@@ -222,7 +223,7 @@ export async function shareProposal(db: Db, actor: Actor, proposalId: string, ex
   const days = Math.max(1, Math.min(90, Math.round(expiresInDays)));
   const raw = token(24);
   await db.tx(async (tx) => {
-    await tx.run("UPDATE proposals SET share_hash = ?, shared_at = ?, expires_at = ?, status = 'shared', updated_at = ? WHERE id = ?", [sha256(raw), now(), new Date(Date.now() + days * 864e5).toISOString(), now(), proposalId]);
+    await tx.run("UPDATE proposals SET share_hash = ?, shared_at = ?, shared_version = ?, expires_at = ?, status = 'shared', updated_at = ? WHERE id = ?", [sha256(raw), now(), p.approved_version, new Date(Date.now() + days * 864e5).toISOString(), now(), proposalId]);
     // Sharing an approved proposal opens negotiation, if the opportunity was at the proposal stage.
     await tx.run("UPDATE opportunities SET stage = 'negotiation', stage_changed_at = ?, updated_at = ? WHERE id = ? AND stage = 'proposal'", [now(), now(), p.opportunity_id]);
     await record(tx, actor, { kind: "proposal.shared", summary: `${p.ref} v${p.current_version} shared by secure link (expires in ${days} days). The link was generated, not emailed.`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
@@ -253,8 +254,10 @@ export async function proposalByToken(db: Db, raw: string): Promise<PublicPropos
     state = "expired";
     if (p.status !== "expired") await db.run("UPDATE proposals SET status = 'expired', updated_at = ? WHERE id = ?", [now(), p.id]);
   }
-  const v = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [p.id, p.approved_version]);
-  return { proposal: p, content: json<ProposalContent>(v!.content, null as never), version: p.approved_version, state };
+  // The link shows exactly the version that was shared with it.
+  const version = p.shared_version ?? p.approved_version;
+  const v = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [p.id, version]);
+  return { proposal: p, content: json<ProposalContent>(v!.content, null as never), version, state };
 }
 
 const CLIENT = (name: string) => ({ kind: "client" as const, id: null, name });
@@ -274,7 +277,8 @@ export async function recordView(db: Db, raw: string) {
   });
 }
 
-export async function clientFeedback(db: Db, raw: string, input: { name: string; message: string }) {
+/** A question leaves the status alone; a change request moves it to changes_requested. */
+export async function clientFeedback(db: Db, raw: string, input: { name: string; message: string; kind?: "question" | "changes" }) {
   const pp = await proposalByToken(db, raw);
   if (!pp || pp.state !== "open") throw new Error("This proposal is no longer open.");
   const message = input.message.trim().slice(0, 4000);
@@ -282,8 +286,8 @@ export async function clientFeedback(db: Db, raw: string, input: { name: string;
   if (!message || !name) throw new Error("Add your name and a message.");
   const p = pp.proposal;
   await db.tx(async (tx) => {
-    await tx.run("UPDATE proposals SET status = 'changes_requested', updated_at = ? WHERE id = ?", [now(), p.id]);
-    await record(tx, CLIENT(name), { kind: "proposal.feedback", summary: `Feedback on ${p.ref}: ${message.slice(0, 300)}`, detail: { name, message, version: pp.version }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: p.id } });
+    if (input.kind === "changes") await tx.run("UPDATE proposals SET status = 'changes_requested', updated_at = ? WHERE id = ?", [now(), p.id]);
+    await record(tx, CLIENT(name), { kind: input.kind === "changes" ? "proposal.changes_requested" : "proposal.question", summary: `${input.kind === "changes" ? "Change request" : "Question"} on ${p.ref}: ${message.slice(0, 300)}`, detail: { name, message, version: pp.version }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: p.id } });
   });
 }
 
