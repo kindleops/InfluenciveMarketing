@@ -979,3 +979,14 @@
     font-size: 0.72rem;
   }
 }
+
+/* The narrowest phones (320–359px): the headline and pill fit the column. */
+@media (max-width: 359px) {
+  .h1 {
+    font-size: 2.45rem;
+  }
+  .pill {
+    max-width: 100%;
+    font-size: 0.75rem;
+  }
+}
