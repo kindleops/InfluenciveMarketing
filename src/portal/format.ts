@@ -132,7 +132,8 @@ export function ago(iso: string, now: number, tz: string) {
 }
 
 /** "Due today", "Due tomorrow", "Due in 3 days", "2 days overdue". */
-export function due(iso: string, now: number, tz: string) {
+export function due(iso: string | undefined, now: number, tz: string) {
+  if (!iso) return { label: "No due date", urgency: "later" as const, days: Infinity };
   const d = daysUntil(iso, now, tz);
   if (d < 0) return { label: `${-d} day${d === -1 ? "" : "s"} overdue`, urgency: "overdue" as const, days: d };
   if (d === 0) return { label: "Due today", urgency: "today" as const, days: d };

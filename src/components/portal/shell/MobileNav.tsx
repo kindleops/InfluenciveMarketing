@@ -4,7 +4,7 @@ import { IntentLink as Link } from "@/components/portal/ui/IntentLink";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "motion/react";
 import { useState } from "react";
-import { NAV_GROUPS, SECONDARY, sectionFor } from "@/portal/nav";
+import { SECONDARY, navGroupsFor, sectionFor } from "@/portal/nav";
 import { Icon, type IconName } from "../ui/Icon";
 import { Dialog } from "../ui/Dialog";
 import type { ShellData } from "./types";
@@ -23,16 +23,18 @@ export function MobileNav({ data }: { data: ShellData }) {
   const pathname = usePathname();
   const current = sectionFor(pathname).href;
   const [more, setMore] = useState(false);
-  const inTabs = TABS.some((t) => t.href === current);
-  const moreItems = [...NAV_GROUPS.flatMap((g) => g.items), ...SECONDARY].filter(
-    (i) => !TABS.some((t) => t.href === i.href) && (i.href !== "/portal/billing" || data.canBilling),
+  // Real accounts have no campaigns yet: their third tab is deliverables.
+  const tabs = data.demo ? TABS : TABS.map((t) => (t.href === "/portal/campaigns" ? { href: "/portal/deliverables", label: "Deliverables", icon: "deliverables" as IconName } : t));
+  const inTabs = tabs.some((t) => t.href === current);
+  const moreItems = [...navGroupsFor(data.demo).flatMap((g) => g.items), ...SECONDARY].filter(
+    (i) => !tabs.some((t) => t.href === i.href) && (i.href !== "/portal/billing" || data.canBilling),
   );
 
   return (
     <>
       <LayoutGroup id="portal-tabs">
         <nav className={s.bottomNav} aria-label="Primary">
-          {TABS.map((t) => {
+          {tabs.map((t) => {
             const active = current === t.href;
             const n = t.badge ? data.counts[t.badge] : 0;
             return (

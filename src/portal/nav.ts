@@ -40,6 +40,13 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   },
 ];
 
+/**
+ * Real accounts see only sections the operating backend serves today;
+ * campaigns, content, creative, analytics and growth exist in the demo
+ * world only until their data sources are connected.
+ */
+export const navGroupsFor = (demo: boolean) => (demo ? NAV_GROUPS : NAV_GROUPS.filter((g) => g.label !== "Operate" && g.label !== "Understand"));
+
 export const SECONDARY: NavItem[] = [
   { href: "/portal/integrations", label: "Integrations", icon: "integrations" },
   { href: "/portal/team", label: "Team", icon: "team" },

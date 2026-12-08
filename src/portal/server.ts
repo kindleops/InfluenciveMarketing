@@ -12,10 +12,19 @@ export async function requirePortal(): Promise<Portal> {
   return portal;
 }
 
-export function engagementMeta(startIso: string, now: number) {
+export function engagementMeta(startIso: string, now: number, demo = true) {
   const days = Math.max(0, Math.floor((now - new Date(startIso).getTime()) / 86_400_000));
+  if (!demo) return `Client since ${new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(new Date(startIso))}`;
   if (days < 28) return `Onboarding · week ${Math.floor(days / 7) + 1}`;
   return `Growth System · month ${Math.floor(days / 30.44) + 1}`;
+}
+
+/** The shell's one-line status for a real account: what is in flight, from the projects themselves. */
+function projectMeta(workstreams: { name: string; state: string }[]) {
+  const live = workstreams.filter((w) => w.state !== "delivered" && w.state !== "paused");
+  if (live.length === 1) return live[0].name;
+  if (live.length > 1) return `${live.length} active projects`;
+  return workstreams.length ? "All projects delivered" : "Getting started";
 }
 
 export async function loadShell(portal: Portal): Promise<ShellData> {
@@ -29,14 +38,14 @@ export async function loadShell(portal: Portal): Promise<ShellData> {
     source.team(),
     source.workstreams(),
   ]);
-  const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered").length;
+  const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered" && w.state !== "paused").length;
   return {
     client: {
       id: session.client.id,
       name: session.client.name,
       monogram: session.client.monogram,
       accent: session.client.accent ?? "blue",
-      meta: engagementMeta(session.client.engagementStart, now),
+      meta: session.demo ? engagementMeta(session.client.engagementStart, now) : projectMeta(workstreams),
     },
     clients: session.clients,
     user: {

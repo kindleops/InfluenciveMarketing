@@ -54,7 +54,7 @@ export default async function AccountPage() {
             <dt>Started</dt>
             <dd>{fmtDate(client.engagementStart, client.timezone, "day")}</dd>
             <dt>Stage</dt>
-            <dd>{engagementMeta(client.engagementStart, now)}</dd>
+            <dd>{engagementMeta(client.engagementStart, now, session.demo)}</dd>
             {lead && (
               <>
                 <dt>Lead</dt>

@@ -46,7 +46,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
   const show = sp.show === "decided" ? "decided" : "waiting";
   const cat = sp.cat && sp.cat in APPROVAL_CATEGORY ? (sp.cat as ApprovalCategory) : undefined;
   const byDue = (a: Approval, b: Approval) =>
-    Number(b.priority === "high") - Number(a.priority === "high") || a.dueAt.localeCompare(b.dueAt);
+    Number(b.priority === "high") - Number(a.priority === "high") || (a.dueAt ?? "~").localeCompare(b.dueAt ?? "~");
   const waiting = approvals.filter((a) => a.state === "pending").sort(byDue);
   const decided = approvals.filter((a) => a.state !== "pending").sort((a, b) => (b.audit.at(-1)?.at ?? "").localeCompare(a.audit.at(-1)?.at ?? ""));
   const pool = (show === "waiting" ? waiting : decided).filter((a) => !cat || a.category === cat);
@@ -189,7 +189,7 @@ function Detail({
           </h2>
           <div className={s.byline}>
             <Person person={preparer} size={34} sub={preparer ? `${preparer.title} · sent ${ago(a.requestedAt, now, tz).toLowerCase()}` : undefined} />
-            {a.state === "pending" && (
+            {a.state === "pending" && a.dueAt && (
               <p className={s.due} data-urgency={d.urgency}>
                 <strong>{d.label}</strong>
                 {fmtDate(a.dueAt, tz, "full")}

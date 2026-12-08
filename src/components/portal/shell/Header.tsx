@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { sectionFor } from "@/portal/nav";
 import { markNotificationsRead, setDemoRole } from "@/app/portal/actions";
+import { signOutClient } from "@/app/workspace/auth-actions";
 import type { ClientRole } from "@/portal/model";
 import { Avatar, Kbd } from "../ui";
 import { Icon, type IconName } from "../ui/Icon";
@@ -223,9 +224,17 @@ export function Header({ data }: { data: ShellData }) {
               )}
               <div className={m.sep} />
               <Link href="/" className={m.item}>
-                <Icon name="logout" size={16} />
+                <Icon name={data.demo ? "logout" : "arrowUpRight"} size={16} />
                 Back to website
               </Link>
+              {!data.demo && (
+                <form action={signOutClient}>
+                  <button type="submit" className={m.item}>
+                    <Icon name="logout" size={16} />
+                    Sign out
+                  </button>
+                </form>
+              )}
             </>
           )}
         </Menu>

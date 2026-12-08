@@ -59,9 +59,9 @@ export default async function CommandPage() {
       href: t.ref ? hrefFor(t.ref) : "/portal/integrations",
       action: t.action,
     })),
-  ].sort((a, b) => Number(b.high) - Number(a.high) || a.dueAt.localeCompare(b.dueAt));
+  ].sort((a, b) => Number(b.high) - Number(a.high) || (a.dueAt ?? "~").localeCompare(b.dueAt ?? "~"));
 
-  const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered");
+  const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered" && w.state !== "paused");
   const live = campaigns.filter((c) => c.status === "live" || c.status === "optimizing");
   const running = experiments.filter((e) => e.status === "running");
   const setupOpen = onboarding.filter((o) => o.status !== "done");
@@ -72,7 +72,7 @@ export default async function CommandPage() {
   // What happens next, from real dates only.
   const horizon: HorizonItem[] = [];
   const within = (iso?: string) => !!iso && daysUntil(iso, now, tz) >= 0 && daysUntil(iso, now, tz) < 14;
-  for (const a of pending) if (within(a.dueAt)) horizon.push({ at: a.dueAt, title: a.title, kind: "you", href: hrefFor({ kind: "approval", id: a.id }) });
+  for (const a of pending) if (a.dueAt && within(a.dueAt)) horizon.push({ at: a.dueAt, title: a.title, kind: "you", href: hrefFor({ kind: "approval", id: a.id }) });
   for (const t of tasks) if (within(t.dueAt)) horizon.push({ at: t.dueAt, title: t.title, kind: "you", href: t.ref ? hrefFor(t.ref) : "/portal/integrations" });
   for (const c of campaigns) {
     if (within(c.start)) horizon.push({ at: c.start, title: `${c.name} starts`, kind: "launch", href: hrefFor({ kind: "campaign", id: c.id }) });
@@ -82,7 +82,7 @@ export default async function CommandPage() {
     if (w.next?.at && within(w.next.at) && !horizon.some((h) => daysUntil(h.at, now, tz) === daysUntil(w.next!.at!, now, tz) && h.kind === "you"))
       horizon.push({ at: w.next.at, title: `${w.name}: ${w.next.label}`, kind: "studio", href: w.ref ? hrefFor(w.ref) : "/portal" });
   for (const inv of invoices?.invoices ?? [])
-    if (inv.status === "due" && within(inv.dueAt) && can(user.role, "billing")) horizon.push({ at: inv.dueAt, title: `Invoice ${inv.number} due`, kind: "you", href: "/portal/billing" });
+    if (inv.status === "due" && inv.dueAt && within(inv.dueAt) && can(user.role, "billing")) horizon.push({ at: inv.dueAt, title: `Invoice ${inv.number} due`, kind: "you", href: "/portal/billing" });
 
   const statement =
     setupOpen.length > 0 && !report ? (

@@ -105,6 +105,7 @@ export type WorkState =
   | "improving"
   | "blocked"
   | "delivered"
+  | "paused"
   | "next";
 
 /** Progress is only expressed in units the work actually has. */
@@ -288,7 +289,8 @@ export interface Approval {
   changes: string[];
   preparedById: string;
   requestedAt: ISODate;
-  dueAt: ISODate;
+  /** Absent when no due date was set for the decision. */
+  dueAt?: ISODate;
   /** What happens after approval? */
   after: string;
   revision: string;
@@ -523,14 +525,23 @@ export interface Invoice {
   id: string;
   number: string;
   issuedAt: ISODate;
-  dueAt: ISODate;
+  /** Absent when the invoice was issued without a due date. */
+  dueAt?: ISODate;
   amount: number;
+  /** When the invoice is in a currency other than the account's. */
+  currency?: string;
   status: "paid" | "due" | "overdue" | "processing";
   lines: { label: string; amount: number }[];
 }
 
 export interface Billing {
-  engagement: Engagement;
+  /** Absent when the backend records invoices but no retainer terms. */
+  engagement?: Engagement;
+  /**
+   * True when invoices are records the studio keeps (sent and settled
+   * outside the portal): there is no online payment or downloadable PDF.
+   */
+  manual?: boolean;
   paymentMethod?: { brand: string; last4: string };
   billingContact?: string;
   invoices: Invoice[];
@@ -554,6 +565,12 @@ export interface OnboardingStep {
   detail: string;
   status: "done" | "in_progress" | "todo";
   owner: "client" | "studio";
+  /** What's on record for this step (the client's answer, or a pre-fill). */
+  value?: string;
+  /** The value was pre-filled from what the client told us earlier. */
+  prefilled?: boolean;
+  /** The current user can answer this step in the portal. */
+  answerable?: boolean;
 }
 
 export interface NotificationPrefs {

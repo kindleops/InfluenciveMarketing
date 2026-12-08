@@ -268,6 +268,9 @@ export async function postMessage(db: Db, actor: Actor, threadId: string, body: 
 
 export async function startThread(db: Db, actor: Actor, companyId: string, subject: string, body: string, projectId?: string | null, ref?: { kind: string; id: string; label: string }) {
   if (actor.kind === "client" && companyId !== actor.companyId) throw new Forbidden();
+  // Check the right to post before anything is written.
+  if (actor.kind === "client" && !clientCan(actor.role, "comment")) throw new Forbidden();
+  if (!body.trim()) throw new Error("Write a message first.");
   if (actor.kind === "staff") assertStaff(actor, "project.write");
   if (projectId) {
     const p = await db.get<{ company_id: string }>("SELECT company_id FROM projects WHERE id = ?", [projectId]);

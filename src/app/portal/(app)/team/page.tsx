@@ -45,7 +45,7 @@ export default async function TeamPage() {
             id="client-title"
             action={
               can(session.user.role, "invite") ? (
-                <Tip tip="Invitations open once sign-in is connected. Until then, your team can add people for you.">
+                <Tip tip={session.demo ? "Invitations open once sign-in is connected. Until then, your team can add people for you." : "Your studio team sends invitations. Message them the person’s name and email and they’ll send a link."}>
                   <PButton size="sm" variant="secondary" icon="plus" aria-disabled="true">
                     Invite
                   </PButton>

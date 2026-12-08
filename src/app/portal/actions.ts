@@ -2,7 +2,12 @@
 
 import { cookies } from "next/headers";
 import { refresh } from "next/cache";
+import { after } from "next/server";
 import { getPortal, CLIENT_COOKIE, ROLE_COOKIE } from "@/portal/source";
+import { getDb } from "@/server/db";
+import { Forbidden } from "@/server/auth/roles";
+import { completeOnboardingItem } from "@/server/delivery";
+import { COMPANY_COOKIE, requireClient } from "@/server/next/auth";
 import { can } from "@/portal/access";
 import type { Capability, ClientRole, Insight, NotificationPrefs } from "@/portal/model";
 
@@ -156,8 +161,18 @@ export async function savePrefs(prefs: NotificationPrefs): Promise<ActionResult>
 export async function switchClient(clientId: string): Promise<ActionResult> {
   try {
     const { portal } = await session();
+    // session.clients is the signed-in user's own memberships (or the fixture list).
     if (!portal.session.clients.some((c) => c.id === clientId)) return FAILED;
-    (await cookies()).set(CLIENT_COOKIE, clientId, { path: "/portal", sameSite: "lax", httpOnly: true, maxAge: 60 * 60 * 24 * 180 });
+    const jar = await cookies();
+    if (portal.source.kind === "api")
+      jar.set(COMPANY_COOKIE, clientId, {
+        path: "/",
+        sameSite: "lax",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1",
+        maxAge: 60 * 60 * 24 * 180,
+      });
+    else jar.set(CLIENT_COOKIE, clientId, { path: "/portal", sameSite: "lax", httpOnly: true, maxAge: 60 * 60 * 24 * 180 });
     return { ok: true };
   } catch {
     return FAILED;
@@ -174,6 +189,36 @@ export async function setDemoRole(role: ClientRole): Promise<ActionResult> {
     refresh();
     return { ok: true };
   } catch {
+    return FAILED;
+  }
+}
+
+/**
+ * Answer a client-owned onboarding item (signed-in clients only). The domain
+ * service re-checks the company, the item's owner and the role.
+ */
+export async function answerOnboarding(itemId: string, text: string): Promise<ActionResult> {
+  const actor = await requireClient();
+  const body = clean(text, 4000);
+  if (!body) return { ok: false, error: "Add a short answer first." };
+  if (/\b(password|passcode|passwd)\b\s*[:=]/i.test(body))
+    return { ok: false, error: "Please don’t send passwords here. Invite our accounts through your provider instead, and tell us when that’s done." };
+  try {
+    const db = await getDb();
+    if (!db) return FAILED;
+    await completeOnboardingItem(db, actor, clean(itemId, 80), body);
+    after(async () => {
+      try {
+        const { drainAll } = await import("@/server/handlers");
+        await drainAll(db);
+      } catch (e) {
+        console.error("[portal] follow-up automation failed; the runner will retry", e);
+      }
+    });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof Forbidden) return { ok: false, error: e.message };
     return FAILED;
   }
 }

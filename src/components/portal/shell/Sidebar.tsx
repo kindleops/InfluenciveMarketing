@@ -6,7 +6,7 @@ import { LayoutGroup, motion } from "motion/react";
 import { useTransition } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { brand } from "@/config/brand";
-import { COMMAND, NAV_GROUPS, SECONDARY, sectionFor, type NavItem } from "@/portal/nav";
+import { COMMAND, SECONDARY, navGroupsFor, sectionFor, type NavItem } from "@/portal/nav";
 import { switchClient } from "@/app/portal/actions";
 import { Icon } from "../ui/Icon";
 import { Menu, menuStyles as m } from "../ui/Menu";
@@ -128,7 +128,7 @@ export function Sidebar({ data }: { data: ShellData }) {
               </Link>
             </li>
           </ul>
-          {NAV_GROUPS.filter((g) => g.label !== "Account" || data.canBilling).map((g) => (
+          {navGroupsFor(data.demo).filter((g) => g.label !== "Account" || data.canBilling).map((g) => (
             <div key={g.label} className={s.group}>
               <span className={s.groupLabel}>{g.label}</span>
               <ul className={s.list} role="list">

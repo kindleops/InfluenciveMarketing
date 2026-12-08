@@ -32,6 +32,7 @@ export const WORK_STATE: Record<WorkState, { label: string; tone: Tone }> = {
   improving: { label: "Improving", tone: "positive" },
   blocked: { label: "Blocked", tone: "blocked" },
   delivered: { label: "Delivered", tone: "done" },
+  paused: { label: "Paused", tone: "quiet" },
   next: { label: "Next", tone: "quiet" },
 };
 

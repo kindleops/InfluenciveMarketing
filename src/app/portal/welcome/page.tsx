@@ -3,6 +3,7 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { brand } from "@/config/brand";
 import { requirePortal } from "@/portal/server";
 import { Avatar, Icon, Panel, PLink, Segments } from "@/components/portal/ui";
+import { OnboardingAnswer } from "@/components/portal/onboarding/OnboardingAnswer";
 import s from "./welcome.module.css";
 
 export const metadata = { title: "Welcome" };
@@ -44,7 +45,9 @@ export default async function WelcomePage() {
             <em>{ready ? "Your command center is ready." : "Your command center is being prepared."}</em>
           </h1>
           <p className={s.lead}>
-            This is where your growth system runs: what we’re working on, what needs your decision, what it’s producing — and the people doing it.
+            {session.demo
+              ? "This is where your growth system runs: what we’re working on, what needs your decision, what it’s producing — and the people doing it."
+              : "This is where your project runs: what we’re working on, what needs your decision, what we’ve delivered — and the people doing it."}
           </p>
           {lead && (
             <p className={s.lead2}>
@@ -92,6 +95,7 @@ export default async function WelcomePage() {
                 ) : (
                   <span />
                 )}
+                {x.answerable && <OnboardingAnswer id={x.id} label={x.label} value={x.value} prefilled={x.prefilled} done={x.status === "done"} />}
               </li>
             ))}
           </ol>
