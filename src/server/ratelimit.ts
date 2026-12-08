@@ -20,3 +20,10 @@ export async function hit(db: Db, key: string, max: number, windowSeconds: numbe
     return true;
   });
 }
+
+/** Read-only: is this key already over its limit? (Pair with `hit` on failure.) */
+export async function limited(db: Db, key: string, max: number, windowSeconds: number): Promise<boolean> {
+  const row = await db.get<{ window_start: string; count: number | string }>("SELECT window_start, count FROM rate_limits WHERE key = ?", [key]);
+  if (!row || Date.now() - Date.parse(row.window_start) > windowSeconds * 1000) return false;
+  return Number(row.count) >= max;
+}

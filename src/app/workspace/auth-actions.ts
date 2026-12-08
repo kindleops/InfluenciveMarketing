@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/server/db";
 import { authenticate, createUser, staffCount } from "@/server/auth/users";
 import { passwordProblem } from "@/server/auth/password";
-import { hit } from "@/server/ratelimit";
+import { hit, limited } from "@/server/ratelimit";
 import { record } from "@/server/activity";
 import { clientIp, endSession, startSession } from "@/server/next/auth";
 import { sha256 } from "@/server/auth/password";
@@ -19,9 +19,16 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
   const password = String(form.get("password") ?? "").slice(0, 200);
   const ip = (await clientIp()) ?? "unknown";
-  if (!(await hit(db, `login:ip:${sha256(ip)}`, 20, 900)) || !(await hit(db, `login:email:${sha256(email)}`, 8, 900))) return { error: "Too many attempts. Wait a few minutes and try again." };
+  // Failed attempts are counted per address and per account; successes don't lock anyone out.
+  const ipKey = `login-fail:ip:${sha256(ip)}`;
+  const emailKey = `login-fail:email:${sha256(email)}`;
+  if ((await limited(db, ipKey, 20, 900)) || (await limited(db, emailKey, 8, 900))) return { error: "Too many attempts. Wait a few minutes and try again." };
   const user = await authenticate(db, email, password);
-  if (!user) return { error: "That email and password don't match an active account." };
+  if (!user) {
+    await hit(db, ipKey, 20, 900);
+    await hit(db, emailKey, 8, 900);
+    return { error: "That email and password don't match an active account." };
+  }
   await startSession(user.id);
   const who = user.kind === "staff" ? ({ kind: "staff", id: user.id, name: user.name, email: user.email, role: user.staff_role ?? "operator" } as const) : ({ kind: "client", id: user.id, name: user.name } as const);
   await record(db, who, { kind: "auth.signed_in", summary: `${user.name} signed in.`, entity: { kind: "user", id: user.id } });

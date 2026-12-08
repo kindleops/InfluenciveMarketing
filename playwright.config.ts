@@ -24,12 +24,23 @@ export default defineConfig({
       args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
     },
   },
-  webServer: {
-    // The portal suite runs on the developer fixtures (never enabled in a
-    // production deployment; see src/portal/source/index.ts).
-    command: `PORTAL_DATA=fixtures npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      // The portal suite runs on the developer fixtures (never enabled in a
+      // production deployment; see src/portal/source/index.ts). Phase III
+      // suites use a dedicated SQLite file, the labelled test adapters and a
+      // fictional company site for the public audit. None of these flags is
+      // ever set on a real deployment.
+      command: `PORTAL_DATA=fixtures DATABASE_URL=file:.data/e2e.sqlite ALLOW_DEV_SEED=1 AUDIT_TEST_MODE=1 AUDIT_ALLOW_PRIVATE_HOSTS=127.0.0.1:3199 AGREEMENT_TEST_ADAPTER=1 WORKFORCE_ADAPTER=test INSECURE_COOKIES=1 npx next start -p ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: true,
+      timeout: 120_000,
+    },
+    {
+      command: "node e2e/fixtures/test-site.mjs",
+      url: "http://127.0.0.1:3199/robots.txt",
+      reuseExistingServer: true,
+      timeout: 30_000,
+    },
+  ],
 });
