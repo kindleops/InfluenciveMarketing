@@ -126,8 +126,20 @@ export type IngestResult = { inquiryId: string; opportunityId: string; opportuni
  *      new opportunity in stage `new`
  *   5. emit inquiry.submitted (handlers: qualification, notifications)
  */
+/**
+ * Addresses on reserved domains (RFC 2606/6761: .invalid, .test, .example,
+ * .localhost, example.com/net/org) can never belong to a real customer, so
+ * anything arriving from them is a test record: labelled, and excluded from
+ * revenue and live reporting.
+ */
+export const isReservedEmail = (email: string) => {
+  const d = email.split("@")[1]?.toLowerCase() ?? "";
+  return /\.(invalid|test|example|localhost)$/.test(d) || /^(.+\.)?example\.(com|net|org)$/.test(d);
+};
+
 export async function ingestInquiry(db: Db, input: InquiryInput, meta: { ipHash?: string | null; isTest?: boolean } = {}): Promise<IngestResult> {
   const email = input.email.trim().toLowerCase();
+  meta = { ...meta, isTest: meta.isTest || isReservedEmail(email) };
   const fingerprint = sha256([email, input.company.trim().toLowerCase(), input.building.trim().toLowerCase().slice(0, 300)].join("|"));
   const t = now();
   return db.tx(async (tx) => {

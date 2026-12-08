@@ -55,6 +55,7 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 | Placeholder contact removed | Done | `src/config/brand.ts` |
 | Inquiry persistence (before notification) | Verified | `src/app/api/inquiry/route.ts`, domain lifecycle test, e2e |
 | Duplicate detection (same request within 24 h; existing contact with open opportunity) | Verified | `crm.ts ingestInquiry` |
+| Test-record isolation (reserved domains .invalid/.test/example.* auto-flagged; excluded from revenue and live reporting) | Verified | `isReservedEmail`, `reports.ts`, `billing.ts` |
 | Rate limiting (inquiry 6/10 min/IP; sign-in 20/15 min/IP + 8/15 min/email) | Done | `ratelimit.ts` |
 | Notifications: honest saved-vs-delivered response | Done | route + `IntakeFlow.tsx` |
 | Authentication + authorization | Verified | `src/server/auth`, `src/server/next/auth.ts` |
@@ -128,7 +129,11 @@ Public site ── /api/inquiry ──► ingestInquiry ──► events (outbox
 | 2026-12-08 | Domain lifecycle test (SQLite + Postgres 16): inquiry → duplicate → opportunity → qualification → audit → stage checks → proposal (pricing, approval authority, share, view, version pinning, question vs change request, accept) → agreement (test adapter, evidence, authority) → project → invitation → onboarding → deliverable approval → milestone → command center; cross-tenant and role refusals | Pass |
 | 2026-12-08 | `e2e/lifecycle.spec.ts` — the acceptance scenario through the real UI (10 serial steps, production build, SQLite): Architect → inquiry → CRM (context, qualification, audit report) → stages with checks → proposal draft/price/approve/share → client page accept → TEST agreement (sales refused, founder executes) → automatic onboarding/project/invitation → client joins, onboards, approves → second client isolation → project + command center | Pass |
 | 2026-12-08 | `e2e/security.spec.ts` — auth redirects, wrong password, open redirect, role routing, cookie flags, setup closed, internal endpoints, unknown tokens, inquiry persistence, duplicate, too-fast, rate limit | Pass |
-| 2026-12-08 | Full Playwright suite (82 tests: public site, axe, portal fixtures, automations, agents, intake, security, lifecycle) on the production build | Pass |
+| 2026-12-08 | Full Playwright suite (82 tests + 1 capture-only) on the production build, after review fixes: reserved-domain inquiries auto-flagged as test records; stricter proposal placeholders; "accepted, awaiting signature" excludes executed; client onboarding answered through the portal in the acceptance run | Pass |
+
+### Evidence capture
+`SHOT_DIR=/path npx playwright test e2e/lifecycle.spec.ts --config playwright.record.config.ts`
+records the acceptance run (video per participant) and saves a full-page screenshot at each step plus phone-width views.
 
 ## 6. Next priorities
 1. Configure production: Postgres `DATABASE_URL`, `SETUP_TOKEN`, real domain, contact email, Resend sender, `CRON_SECRET`; create the Vercel project.

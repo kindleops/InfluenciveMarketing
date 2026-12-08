@@ -30,7 +30,7 @@ export async function commandCenter(db: Db, actor: Actor, opts: { includeTest?: 
     newInquiries7d: await n(`SELECT COUNT(*) AS n FROM inquiries i LEFT JOIN opportunities o ON o.id = i.opportunity_id LEFT JOIN companies c ON c.id = o.company_id WHERE i.received_at > ? AND i.status <> 'duplicate'${test}`, [weekAgo]),
     qualifiedOpen: pipeline.filter((p) => !["new", "won", "lost"].includes(p.stage)).reduce((s, p) => s + p.count, 0),
     activeProposals: await n(`SELECT COUNT(*) AS n FROM proposals p JOIN companies c ON c.id = p.company_id WHERE p.status IN ('shared','viewed','changes_requested')${test}`),
-    acceptedProposals: await n(`SELECT COUNT(*) AS n FROM proposals p JOIN companies c ON c.id = p.company_id WHERE p.status = 'accepted'${test}`),
+    acceptedProposals: await n(`SELECT COUNT(*) AS n FROM proposals p JOIN companies c ON c.id = p.company_id WHERE p.status = 'accepted' AND NOT EXISTS (SELECT 1 FROM agreements a WHERE a.proposal_id = p.id AND a.status = 'executed')${test}`),
     signedAgreements: await n(`SELECT COUNT(*) AS n FROM agreements a JOIN companies c ON c.id = a.company_id WHERE a.status = 'executed'${test}`),
     estimatedPipeline: pipeline.filter((p) => !["won", "lost"].includes(p.stage)).reduce((s, p) => ({ low: s.low + p.valueLow, high: s.high + p.valueHigh }), { low: 0, high: 0 }),
   };

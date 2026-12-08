@@ -135,7 +135,9 @@ export function validateForApproval(c: ProposalContent): string[] {
   const p: string[] = [];
   if (!c.investment.lines.length) p.push("Add at least one investment line.");
   if (c.investment.lines.some((l) => l.amountCents == null || !Number.isFinite(l.amountCents) || l.amountCents < 0)) p.push("Every investment line needs an amount.");
-  if (c.challenges.some((x) => /To be completed/.test(x)) || /To be completed/.test(c.understanding)) p.push("Replace the “to be completed” placeholders.");
+  const placeholder = /To be (completed|agreed)/;
+  const texts = [c.understanding, c.executiveSummary, c.solution, c.approach, ...c.challenges, ...c.objectives, ...c.scope, ...c.deliverables];
+  if (texts.some((x) => placeholder.test(x))) p.push("Replace the “to be completed / to be agreed” placeholders.");
   if (!c.acceptance.length) p.push("State acceptance criteria.");
   return p;
 }
