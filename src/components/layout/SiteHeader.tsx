@@ -284,9 +284,11 @@ export function SiteHeader() {
             <Button href={primaryCta.href} size="lg" arrow className={styles.menuCta}>
               {primaryCta.label}
             </Button>
-            <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
-              {brand.email}
-            </a>
+            {brand.email && (
+              <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
+                {brand.email}
+              </a>
+            )}
           </div>
         </nav>
       </div>

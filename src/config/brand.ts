@@ -18,7 +18,12 @@ export const brand = {
   description:
     "ascndix designs and engineers AI agents, workflow automation and web apps, front end to back end, with the evaluation and guardrails production needs.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
-  email: "studio@example.com",
+  /**
+   * The public contact address. Empty until a verified mailbox is configured
+   * (NEXT_PUBLIC_CONTACT_EMAIL): every surface hides email links rather than
+   * show a placeholder or route a real person to an unverified inbox.
+   */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
   /**
    * Social profiles. Leave a URL empty to hide it — the footer only renders
    * entries that have a real destination.

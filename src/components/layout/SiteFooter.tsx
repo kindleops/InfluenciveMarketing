@@ -33,9 +33,11 @@ export function SiteFooter() {
               <Button href="/start" size="lg" arrow magnetic>
                 Start a Project
               </Button>
-              <a href={`mailto:${brand.email}`} className={styles.email}>
-                {brand.email}
-              </a>
+              {brand.email && (
+                <a href={`mailto:${brand.email}`} className={styles.email}>
+                  {brand.email}
+                </a>
+              )}
             </div>
           </div>
         </div>

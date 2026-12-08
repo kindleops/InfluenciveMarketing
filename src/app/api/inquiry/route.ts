@@ -1,4 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { getDb } from "@/server/db";
+import { ingestInquiry } from "@/server/crm";
+import { hit } from "@/server/ratelimit";
+import { sha256 } from "@/server/auth/password";
+import { drainAll } from "@/server/handlers";
 import { brand } from "@/config/brand";
 import { FLOWS } from "@/content/flows";
 import { PILLARS, type PillarId } from "@/content/pillars";
@@ -30,7 +35,15 @@ import {
  *   INQUIRY_TO_EMAIL      sends a formatted email through Resend
  *   INQUIRY_FROM_EMAIL    optional sender (defaults to onboarding@resend.dev)
  *
- * With nothing configured, development logs the inquiry and returns
+ * Persistence (Phase III): when a database is configured, every valid
+ * inquiry is saved into the CRM first (duplicate detection, company,
+ * contact, opportunity, attribution, blueprint) and the follow-up
+ * automation (qualification, audit, notifications) runs after the response.
+ * A saved inquiry is never lost even if the inbox notification fails, and
+ * the response says which of the two happened: { persisted, delivered }.
+ * Repeated submissions from one address are rate limited (429).
+ *
+ * With no database and nothing configured, development logs the inquiry and returns
  * { ok: true, delivered: false }; production returns 503 not_configured so
  * the visitor is told to email instead — a lead is never silently dropped,
  * and the page never says "sent" when nothing was.
@@ -108,6 +121,25 @@ export async function POST(req: Request) {
   if (!EMAIL.test(inquiry.email)) errors.push("email");
   if (!inquiry.company) errors.push("company");
   if (errors.length) return NextResponse.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
+
+  // Persist first. The CRM is the source of truth; the inbox is a notification.
+  const db = await getDb().catch((e) => {
+    console.error("[inquiry] database unavailable", e);
+    return null;
+  });
+  let persisted = false;
+  if (db) {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+    const ipHash = sha256(`inquiry:${ip}`);
+    if (!(await hit(db, `inquiry:${ipHash}`, 6, 600))) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+    try {
+      await ingestInquiry(db, inquiry, { ipHash });
+      persisted = true;
+      after(() => drainAll(db).catch((e) => console.error("[inquiry] follow-up automation failed; the runner will retry", e)));
+    } catch (e) {
+      console.error("[inquiry] could not persist", e);
+    }
+  }
 
   const { context, attribution } = inquiry;
   const bp = context.blueprint;
@@ -203,6 +235,7 @@ export async function POST(req: Request) {
   }
 
   if (!deliveries.length) {
+    if (persisted) return NextResponse.json({ ok: true, persisted: true, delivered: false });
     if (process.env.NODE_ENV !== "production") {
       console.info("[inquiry] (no delivery configured — development only)", JSON.stringify(webhookPayload, null, 2));
       return NextResponse.json({ ok: true, delivered: false });
@@ -215,7 +248,8 @@ export async function POST(req: Request) {
   const delivered = results.some((r) => r.status === "fulfilled" && r.value.ok);
   if (!delivered) {
     console.error("[inquiry] Delivery failed", results);
+    if (persisted) return NextResponse.json({ ok: true, persisted: true, delivered: false });
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
   }
-  return NextResponse.json({ ok: true, delivered: true });
+  return NextResponse.json({ ok: true, persisted, delivered: true });
 }

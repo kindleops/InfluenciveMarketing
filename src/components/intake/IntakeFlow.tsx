@@ -129,7 +129,8 @@ type Errors = { step?: string; fields?: Partial<Record<ContactKey, string>> };
 type Outcome =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "delivered" }
+  /** Received: saved in the studio's CRM, delivered to its inbox, or both. */
+  | { kind: "delivered"; delivered: boolean; persisted: boolean }
   /** Not sent: dev build without delivery, inbox not connected, or not confirmed. */
   | { kind: "unsent"; reason: "dev" | "not_configured" | "unconfirmed" }
   /** Sending failed; the visitor can retry from the review step. */
@@ -492,14 +493,14 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
       return;
     }
 
-    let data: { ok?: boolean; delivered?: boolean; error?: string; fields?: string[] } = {};
+    let data: { ok?: boolean; delivered?: boolean; persisted?: boolean; error?: string; fields?: string[] } = {};
     try {
       data = await res.json();
     } catch {}
 
     if (res.ok && data.ok) {
-      if (data.delivered === true) {
-        setOutcome({ kind: "delivered" });
+      if (data.delivered === true || data.persisted === true) {
+        setOutcome({ kind: "delivered", delivered: data.delivered === true, persisted: data.persisted === true });
         try {
           localStorage.removeItem(DRAFT_KEY);
           localStorage.removeItem(LEGACY_DRAFT_KEY);
@@ -511,6 +512,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
       return;
     }
     if (data.error === "not_configured") return setOutcome({ kind: "unsent", reason: "not_configured" });
+    if (data.error === "rate_limited") return setOutcome({ kind: "failed", reason: "error" });
     if (data.error === "validation" && data.fields?.length) {
       setOutcome({ kind: "idle" });
       const target = STEPS.findIndex((s) => s.id === FIELD_STEP[data.fields![0]]);
@@ -569,7 +571,9 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
         <h2 ref={resultRef} tabIndex={-1} className={styles.doneTitle}>
           Thank you, {a.name.split(" ")[0]}.
         </h2>
-        <p className={styles.doneLead}>Your brief was delivered. Here is what happens next.</p>
+        <p className={styles.doneLead}>
+          {outcome.delivered ? "Your brief was delivered." : "Your brief is saved in our system and waiting for review."} Here is what happens next.
+        </p>
         <ol className={styles.nextSteps} role="list">
           <li>
             <span>01</span>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.
@@ -604,17 +608,23 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           Your brief wasn’t sent.
         </h2>
         <p className={styles.doneLead}>{why}</p>
-        <p className={styles.doneLead}>
-          Please email us at{" "}
-          <a href={`mailto:${brand.email}`} className={styles.mailLink}>
-            {brand.email}
-          </a>
-          . Your answers are saved in this browser, and the button below opens an email with them filled in.
-        </p>
+        {brand.email ? (
+          <p className={styles.doneLead}>
+            Please email us at{" "}
+            <a href={`mailto:${brand.email}`} className={styles.mailLink}>
+              {brand.email}
+            </a>
+            . Your answers are saved in this browser, and the button below opens an email with them filled in.
+          </p>
+        ) : (
+          <p className={styles.doneLead}>Your answers are saved in this browser. Copy your brief and try again later.</p>
+        )}
         <div className={styles.doneActions}>
-          <Button href={mailto} arrow>
-            Email your brief
-          </Button>
+          {brand.email && (
+            <Button href={mailto} arrow>
+              Email your brief
+            </Button>
+          )}
           <Button variant="secondary" onClick={copyBrief}>
             {copied ? "Copied" : "Copy brief"}
           </Button>
@@ -987,11 +997,17 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
             {outcome.kind === "failed" && (
               <p className={styles.error} role="alert">
                 {outcome.reason === "network"
-                  ? "We couldn't reach the server, so nothing was sent. Check your connection and try again, or email us at "
+                  ? "We couldn't reach the server, so nothing was sent. Check your connection and try again"
                   : outcome.reason === "delivery_failed"
-                    ? "We couldn't deliver your brief, so nothing reached us. Please try again, or email us at "
-                    : "Something went wrong and your brief wasn't sent. Please try again, or email us at "}
-                <a href={mailto}>{brand.email}</a>.
+                    ? "We couldn't deliver your brief, so nothing reached us. Please try again"
+                    : "Something went wrong and your brief wasn't sent. Please try again"}
+                {brand.email ? (
+                  <>
+                    , or email us at <a href={mailto}>{brand.email}</a>.
+                  </>
+                ) : (
+                  "."
+                )}
               </p>
             )}
           </fieldset>

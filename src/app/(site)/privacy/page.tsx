@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <p>
         You can ask us to access, correct or delete your information at any time by contacting{" "}
-        <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        {brand.email ? <a href={`mailto:${brand.email}`}>{brand.email}</a> : <a href="/start">us through the project form</a>}.
       </p>
     </LegalPage>
   );

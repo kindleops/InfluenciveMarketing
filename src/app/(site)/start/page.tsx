@@ -38,11 +38,17 @@ export default function StartPage() {
             Let’s build what <em className="t-accent">does the work.</em>
           </h1>
           <p className={styles.lead}>
-            Six short questions, plus optional detail. Prefer email? Write to{" "}
-            <a href={`mailto:${brand.email}`} className={styles.mail}>
-              {brand.email}
-            </a>
-            . Not sure what to ask for? Try the{" "}
+            Six short questions, plus optional detail.{" "}
+            {brand.email && (
+              <>
+                Prefer email? Write to{" "}
+                <a href={`mailto:${brand.email}`} className={styles.mail}>
+                  {brand.email}
+                </a>
+                .{" "}
+              </>
+            )}
+            Not sure what to ask for? Try the{" "}
             <Link href="/architect" className={styles.mail}>
               Project Architect
             </Link>

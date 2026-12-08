@@ -25,7 +25,7 @@ export default function TermsPage() {
       <p>Client engagements are governed by a separate written agreement.</p>
       <h2>Contact</h2>
       <p>
-        Questions about these terms: <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        Questions about these terms: {brand.email ? <a href={`mailto:${brand.email}`}>{brand.email}</a> : <a href="/start">contact us through the project form</a>}.
       </p>
     </LegalPage>
   );
