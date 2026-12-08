@@ -5,11 +5,13 @@ import relaunch from "@/assets/plates/relaunch.jpg";
 import growth from "@/assets/plates/growth.jpg";
 import operations from "@/assets/plates/operations.jpg";
 import product from "@/assets/plates/product.jpg";
+import horizon from "@/assets/plates/horizon.jpg";
+import { MIN_WORDS } from "@/seo/quality";
 import styles from "./WorkVisual.module.css";
 
 /* Photographic stages — abstract, art-directed environments (no products,
    people or brands) that set the mood each system is presented in. */
-export const workPlates: Record<Kind, StaticImageData> = { identity: relaunch, growth, operations, product };
+export const workPlates: Record<Kind, StaticImageData> = { identity: relaunch, growth, operations, product, codebase: horizon };
 const plates = workPlates;
 
 /**
@@ -39,6 +41,7 @@ export function WorkVisual({
       {kind === "growth" && <Growth />}
       {kind === "operations" && <Operations />}
       {kind === "product" && <Product />}
+      {kind === "codebase" && <Codebase />}
     </div>
   );
 }
@@ -253,6 +256,62 @@ function Product() {
           <span className={styles.cToggle} />
           <span className={styles.cChip}>Status</span>
           <span className={styles.cInput}>Search…</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Codebase: the repository behind an internal build ------------------- */
+/* Unlike the compositions above, nothing here is illustrative: the paths
+   are real files and the thresholds are read from the publish gate itself. */
+function Codebase() {
+  const tree = [
+    ["src/app", "App Router routes"],
+    ["src/seo/registry.ts", "what publishes"],
+    ["src/seo/quality.ts", "the gate"],
+    ["src/components/flows", "automation theater"],
+    ["src/app/api/inquiry", "intake delivery"],
+    ["src/app/portal", "client portal"],
+    ["e2e", "Playwright + axe"],
+  ];
+  const gate: [string, string][] = [
+    ["service", `${MIN_WORDS.service} words`],
+    ["guide", `${MIN_WORDS.guide} words`],
+    ["answer", `${MIN_WORDS.answer} words`],
+    ["meta title", "≤ 60 chars"],
+    ["description", "110–165 chars"],
+    ["FAQs", "≥ 3"],
+  ];
+  return (
+    <div className={styles.code} aria-hidden="true">
+      <div className={`${styles.sheet} ${styles.tree}`}>
+        <span className={styles.micro}>Repository</span>
+        {tree.map(([path, note], i) => (
+          <div key={path} className={styles.treeRow} style={{ "--i": i } as CSSProperties}>
+            <span>{path}</span>
+            <i>{note}</i>
+          </div>
+        ))}
+      </div>
+      <div className={styles.codeSide}>
+        <div className={`${styles.sheet} ${styles.gate}`}>
+          <span className={styles.micro}>Publish gate · src/seo/quality.ts</span>
+          {gate.map(([k, v]) => (
+            <div key={k} className={styles.gateRow}>
+              <span>{k}</span>
+              <b>{v}</b>
+            </div>
+          ))}
+        </div>
+        <div className={`${styles.sheet} ${styles.suite}`}>
+          <span className={styles.micro}>e2e</span>
+          {["site.spec.ts", "seo.spec.ts", "portal.spec.ts"].map((f) => (
+            <div key={f} className={styles.suiteRow}>
+              <i />
+              <span>{f}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

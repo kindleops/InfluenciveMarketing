@@ -9,7 +9,12 @@ import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
 
 const description =
-  "Example automations across real tools: Shopify to QuickBooks, Typeform to HubSpot, Zendesk with AI drafts, invoices to bills, incidents to Linear. Played end to end.";
+  "Example automations across real tools, filterable by department, industry and stack: orders to QuickBooks, leads to HubSpot, AI-drafted replies, proposals, collections and leadership briefs.";
+
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+/** The library's size in words, so the copy stays true as flows are added. */
+const count = WORDS[FLOWS.length] ?? String(FLOWS.length);
+const Count = count[0].toUpperCase() + count.slice(1);
 
 export const metadata: Metadata = pageMetadata({ title: "Automation Examples Across Your Tools", description, path: "/automations" });
 
@@ -27,16 +32,23 @@ export default function AutomationsPage() {
         eyebrow="Automation examples"
         tone="violet"
         title={["The work, moving", "between your tools."]}
-        lead="Seven flows of the kind we build, across systems you probably already pay for. Each shows what triggers it, where a model decides, where a person signs off, and what lands in every tool. Every value on screen is an example."
+        lead={`${Count} flows of the kind we build, across sales, marketing, finance, operations and support, in systems you probably already pay for. Each shows what triggers it, where a model decides, where a person signs off, and what lands in every tool. Every value on screen is an example.`}
         primary={{ label: "Automate something", href: "/start?need=automation" }}
-        secondary={{ label: "See all seven", href: "#library" }}
+        secondary={{ label: `See all ${count}`, href: "#library" }}
       />
 
       <Chapter id="theater" eyebrow="Played end to end" title={["Pick a flow.", "Watch it run."]}>
         <FlowTheater flows={FLOWS} label="Example automations" />
       </Chapter>
 
-      <Chapter id="library" eyebrow="The library" title={["Seven flows,", "step by step."]} light tone="violet">
+      <Chapter
+        id="library"
+        eyebrow="The library"
+        title={[`${Count} flows,`, "step by step."]}
+        lead="Filter by department, industry, objective, tool or the problem you're trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
+        light
+        tone="violet"
+      >
         <FlowLibrary flows={FLOWS} />
       </Chapter>
 

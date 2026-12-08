@@ -3,7 +3,9 @@ import { SITE } from "@/seo/site";
 import { allEntries, published } from "@/seo/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const core = ["", "/automations", "/work", "/capabilities", "/services", "/approach", "/insights", "/about", "/start", "/privacy", "/terms"];
+  // The three pillars. Work entries come from allEntries(), which lists only
+  // published work (see `work` in src/content/work.ts), never drafts.
+  const core = ["", "/build", "/automate", "/grow", "/automations", "/architect", "/work", "/capabilities", "/services", "/approach", "/insights", "/about", "/start", "/privacy", "/terms"];
   const hubs = [
     "/industries",
     "/solutions",

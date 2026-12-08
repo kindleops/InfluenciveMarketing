@@ -87,7 +87,7 @@ export function PageHero({
           </>
         )}
 
-        <div className={styles.copy}>
+        <div className={styles.copy} data-above="">
           <SplitText as="h1" id="page-title" className={`t-display-1 t-lit ${styles.title}`} lines={title} delay={80} />
 
           {(lead || meta) && (

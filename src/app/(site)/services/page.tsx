@@ -13,14 +13,14 @@ import { allEntries } from "@/seo/registry";
 import { servicesMenu } from "@/config/navigation";
 
 const GROUP_TITLES: Record<string, [string, React.ReactNode]> = {
-  "AI & Automation": ["Agents and automation", <em key="a" className="t-accent">that hold up in production.</em>],
-  Engineering: ["Software,", <em key="a" className="t-accent">front end to back end.</em>],
-  Growth: ["The growth layer,", <em key="a" className="t-accent">wired into the system.</em>],
+  Build: ["Software that holds", <em key="a" className="t-accent">the work together.</em>],
+  Automate: ["Agents and automation", <em key="a" className="t-accent">that hold up in production.</em>],
+  Grow: ["Demand that finds", <em key="a" className="t-accent">the system, and stays.</em>],
 };
 const GROUP_LEADS: Record<string, string> = {
-  "AI & Automation": "Agents that use your tools, workflows that never drop a step, and AI features built on your own data, each shipped with evaluation, guardrails and a person where it matters.",
-  Engineering: "Web apps, portals and internal tools in TypeScript, React and Next.js, on APIs and data models your team can own and extend.",
-  Growth: "Search, paid media, conversion and analytics, run against the same data your agents and apps produce.",
+  Automate: "Agents that use your tools, workflows that never drop a step, and AI features built on your own data, each shipped with evaluation, guardrails and a person where it matters.",
+  Build: "Web apps, portals and internal tools in TypeScript, React and Next.js, on APIs and data models your team can own and extend.",
+  Grow: "Search, paid media, conversion and analytics, run against the same data your agents and apps produce.",
 };
 import styles from "./page.module.css";
 

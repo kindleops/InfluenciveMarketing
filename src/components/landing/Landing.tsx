@@ -76,7 +76,7 @@ export function LandingHero({
           </ol>
         </nav>
 
-        <div className={s.heroLayout} data-visual={visual ? "" : undefined}>
+        <div className={s.heroLayout} data-visual={visual ? "" : undefined} data-above="">
           <div className={s.heroCopy}>
             <p className={`glass ${s.chip}`} data-level="1" data-liquid="" data-reveal="fade">
               <i aria-hidden="true" />

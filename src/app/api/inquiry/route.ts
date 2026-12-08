@@ -1,6 +1,24 @@
 import { NextResponse } from "next/server";
 import { brand } from "@/config/brand";
-import { companySizes, needs, scopes, timelines, validIds } from "@/content/intake";
+import { FLOWS } from "@/content/flows";
+import { PILLARS, type PillarId } from "@/content/pillars";
+import {
+  MIN_SUBMIT_MS,
+  blueprintLines,
+  clean,
+  cleanText,
+  companySizes,
+  labelOf,
+  needs,
+  sanitizeAttribution,
+  sanitizeBlueprint,
+  sanitizeCarryIn,
+  sanitizeDetails,
+  scopes,
+  stackOptions,
+  timelines,
+  validIds,
+} from "@/content/intake";
 
 /**
  * Project inquiry endpoint.
@@ -12,38 +30,72 @@ import { companySizes, needs, scopes, timelines, validIds } from "@/content/inta
  *   INQUIRY_TO_EMAIL      sends a formatted email through Resend
  *   INQUIRY_FROM_EMAIL    optional sender (defaults to onboarding@resend.dev)
  *
- * With nothing configured, development logs the inquiry and succeeds;
- * production returns 503 so the visitor is told to email instead — a lead is
- * never silently dropped.
+ * With nothing configured, development logs the inquiry and returns
+ * { ok: true, delivered: false }; production returns 503 not_configured so
+ * the visitor is told to email instead — a lead is never silently dropped,
+ * and the page never says "sent" when nothing was.
+ *
+ * Request body (unknown keys are dropped, every field is capped):
+ *   building, needs[], size, scope, timeline,          required answers
+ *   name, email, company, role?, website?,             contact
+ *   details: { stack[], stackOther, challenges, outcomes, notes }
+ *   context: { need, pillar, service, flow, from, blueprint }
+ *   attribution: { utm_*, referrer, landingPath }
+ *   elapsedMs                                          time on the form
+ *   _hp                                                honeypot
+ * A legacy string `context` is accepted as details.notes.
  */
 
+const MAX_BODY = 64 * 1024;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const label = (list: readonly { id: string; label: string }[], id: string) => list.find((x) => x.id === id)?.label ?? id;
+const FLOW_IDS = FLOWS.map((f) => f.id);
+const flowTitle = (id: string) => FLOWS.find((f) => f.id === id)?.title ?? id;
+const pillarName = (id: PillarId) => PILLARS.find((p) => p.id === id)?.name ?? id;
 
 export async function POST(req: Request) {
+  const declared = Number(req.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY) return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
+
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
   // Honeypot: pretend success, deliver nothing.
-  if (str(body._hp, 200)) return NextResponse.json({ ok: true });
+  if (clean(body._hp, 200)) return NextResponse.json({ ok: true });
+
+  // Time on the form. The intake never sends before MIN_SUBMIT_MS, so a
+  // faster submission is a script. Older clients that don't send it pass.
+  const elapsed = typeof body.elapsedMs === "number" && Number.isFinite(body.elapsedMs) ? Math.max(0, Math.round(body.elapsedMs)) : null;
+  if (elapsed !== null && elapsed < MIN_SUBMIT_MS) return NextResponse.json({ ok: false, error: "too_fast" }, { status: 422 });
+
+  const rawContext = body.context && typeof body.context === "object" ? (body.context as Record<string, unknown>) : {};
+  const details = sanitizeDetails(body.details);
+  if (!details.notes && typeof body.context === "string") details.notes = cleanText(body.context, 4000);
 
   const inquiry = {
-    building: str(body.building, 600),
-    needs: Array.isArray(body.needs) ? body.needs.filter((n): n is string => typeof n === "string" && validIds.needs.includes(n)) : [],
-    size: str(body.size, 40),
-    scope: str(body.scope, 40),
-    timeline: str(body.timeline, 40),
-    context: str(body.context, 4000),
-    name: str(body.name, 200),
-    email: str(body.email, 200),
-    company: str(body.company, 200),
-    role: str(body.role, 200),
-    website: str(body.website, 200),
+    building: cleanText(body.building, 600),
+    needs: Array.isArray(body.needs) ? [...new Set(body.needs.filter((n): n is string => typeof n === "string" && validIds.needs.includes(n)))] : [],
+    size: clean(body.size, 40),
+    scope: clean(body.scope, 40),
+    timeline: clean(body.timeline, 40),
+    name: clean(body.name, 200),
+    email: clean(body.email, 200),
+    company: clean(body.company, 200),
+    role: clean(body.role, 200),
+    website: clean(body.website, 200),
+    details,
+    context: {
+      ...sanitizeCarryIn(rawContext, { flows: FLOW_IDS }),
+      blueprint: sanitizeBlueprint(rawContext.blueprint, { flows: FLOW_IDS }),
+    },
+    attribution: sanitizeAttribution(body.attribution),
   };
 
   const errors: string[] = [];
@@ -57,14 +109,41 @@ export async function POST(req: Request) {
   if (!inquiry.company) errors.push("company");
   if (errors.length) return NextResponse.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
 
+  const { context, attribution } = inquiry;
+  const bp = context.blueprint;
+  const pillars = [...new Set(inquiry.needs.map((n) => needs.find((x) => x.id === n)?.pillar).filter((p): p is PillarId => Boolean(p)))];
+
+  // What the webhook receives: labels a person can read, plus the raw ids.
   const readable = {
-    ...inquiry,
-    needs: inquiry.needs.map((n) => label(needs, n)),
-    size: label(companySizes, inquiry.size),
-    scope: label(scopes, inquiry.scope),
-    timeline: label(timelines, inquiry.timeline),
+    building: inquiry.building,
+    needs: inquiry.needs.map((n) => labelOf(needs, n)),
+    pillars: pillars.map(pillarName),
+    size: labelOf(companySizes, inquiry.size),
+    scope: labelOf(scopes, inquiry.scope),
+    timeline: labelOf(timelines, inquiry.timeline),
+    name: inquiry.name,
+    email: inquiry.email,
+    company: inquiry.company,
+    role: inquiry.role,
+    website: inquiry.website,
+    details: {
+      stack: [...details.stack.map((s) => labelOf(stackOptions, s)), ...(details.stackOther ? [details.stackOther] : [])],
+      challenges: details.challenges,
+      outcomes: details.outcomes,
+      notes: details.notes,
+    },
+    context: {
+      ...context,
+      flowTitle: context.flow ? flowTitle(context.flow) : undefined,
+      blueprint: bp ? { ...bp, pillars: bp.pillars.map(pillarName), flows: bp.flows.map(flowTitle) } : null,
+    },
+    attribution,
+    ids: { needs: inquiry.needs, size: inquiry.size, scope: inquiry.scope, timeline: inquiry.timeline, stack: details.stack },
+    elapsedSeconds: elapsed === null ? null : Math.round(elapsed / 1000),
     receivedAt: new Date().toISOString(),
   };
+  // Back-compat for existing webhook consumers that read a flat `context` string.
+  const webhookPayload = { ...readable, notes: details.notes };
 
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   const resendKey = process.env.RESEND_API_KEY;
@@ -73,21 +152,40 @@ export async function POST(req: Request) {
 
   if (webhook) {
     deliveries.push(
-      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readable) }),
+      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(webhookPayload) }),
     );
   }
   if (resendKey && to) {
+    const dash = (s: string | undefined | null) => s || "—";
+    const startedFrom = [
+      context.from && `From: ${context.from}`,
+      context.need && `Need link: ${labelOf(needs, context.need)}`,
+      context.pillar && `Pillar link: ${pillarName(context.pillar)}`,
+      context.service && `Service page: /services/${context.service}`,
+      context.flow && `Automation example: ${flowTitle(context.flow)}`,
+    ].filter(Boolean) as string[];
+    const attr = Object.entries(attribution).map(([k, v]) => `${k}: ${v}`);
     const lines = [
       `Building: ${readable.building}`,
-      `Needs: ${readable.needs.join(", ")}`,
+      `Needs: ${readable.needs.join(", ")}${readable.pillars.length ? ` (${readable.pillars.join(", ")})` : ""}`,
       `Company size: ${readable.size}`,
       `Scope: ${readable.scope}`,
       `Timeline: ${readable.timeline}`,
       "",
-      `Context:\n${readable.context || "—"}`,
+      `Current stack: ${dash(readable.details.stack.join(", "))}`,
       "",
-      `${readable.name} · ${readable.role || "—"} · ${readable.company}`,
-      `${readable.email} · ${readable.website || "—"}`,
+      `Current challenges:\n${dash(details.challenges)}`,
+      "",
+      `Desired outcomes:\n${dash(details.outcomes)}`,
+      "",
+      `Anything else:\n${dash(details.notes)}`,
+      "",
+      `${readable.name} · ${dash(readable.role)} · ${readable.company}`,
+      `${readable.email} · ${dash(readable.website)}`,
+      ...(startedFrom.length ? ["", "— Started from —", ...startedFrom] : []),
+      ...(bp ? ["", "— Project Architect blueprint (rules-based, from the visitor's answers) —", ...blueprintLines({ ...bp, flows: bp.flows.map(flowTitle) }, pillarName)] : []),
+      ...(attr.length ? ["", "— Attribution —", ...attr] : []),
+      ...(elapsed !== null ? ["", `Time on form: ${readable.elapsedSeconds}s`] : []),
     ];
     deliveries.push(
       fetch("https://api.resend.com/emails", {
@@ -97,7 +195,7 @@ export async function POST(req: Request) {
           from: process.env.INQUIRY_FROM_EMAIL ?? `${brand.name} <onboarding@resend.dev>`,
           to: [to],
           reply_to: readable.email,
-          subject: `New project inquiry — ${readable.company} (${readable.scope})`,
+          subject: `New project inquiry — ${readable.company} (${readable.scope})${bp ? " · blueprint attached" : ""}`,
           text: lines.join("\n"),
         }),
       }),
@@ -106,7 +204,7 @@ export async function POST(req: Request) {
 
   if (!deliveries.length) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[inquiry] (no delivery configured — development only)", readable);
+      console.info("[inquiry] (no delivery configured — development only)", JSON.stringify(webhookPayload, null, 2));
       return NextResponse.json({ ok: true, delivered: false });
     }
     console.error("[inquiry] No delivery configured. Set INQUIRY_WEBHOOK_URL or RESEND_API_KEY + INQUIRY_TO_EMAIL.");

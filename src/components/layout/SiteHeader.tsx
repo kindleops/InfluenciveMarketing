@@ -189,7 +189,10 @@ export function SiteHeader() {
                       <div className={styles.megaInner}>
                         {servicesMenu.map((g) => (
                           <div key={g.title} className={styles.megaCol} data-group={g.title}>
-                            <p className={styles.megaTitle}>{g.title}</p>
+                            <Link href={g.href} className={styles.megaTitle}>
+                              {g.title}
+                              <span aria-hidden="true"> →</span>
+                            </Link>
                             <ul role="list">
                               {g.items.map((x) => (
                                 <li key={x.href}>

@@ -1,65 +1,68 @@
 import type { Metadata } from "next";
-import { work } from "@/content/work";
+import { WORK_KIND, WORK_KIND_ORDER, work, workCounts, workOfKind } from "@/content/work";
 import { PageHero } from "@/components/layout/PageHero";
-import { WorkDeck } from "@/components/layout/HeroVisuals";
 import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
+import { WorkLedger } from "@/components/work/WorkLedger";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
+import { JsonLd } from "@/components/seo/blocks";
 import { Section } from "@/components/ui/Surface";
+import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
+import { pageMetadata } from "@/seo/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "The connected systems we design and build — brand, web, product, growth, automation and intelligence.",
+const description =
+  "Software, automation and growth systems we build: internal builds you can verify from source and engagement concepts, each labelled by kind and evidence.";
+
+export const metadata: Metadata = pageMetadata({ title: "Work: Internal Builds and Concepts", description, path: "/work" });
+
+/* Section headings per kind, in display order. */
+const HEADING: Record<string, string> = {
+  client: "Client work",
+  product: "Products",
+  internal: "Internal builds",
+  concept: "Engagement concepts",
 };
 
 export default function WorkPage() {
-  const caseStudies = work.filter((w) => w.kind === "case-study");
-  const blueprints = work.filter((w) => w.kind === "blueprint");
+  const groups = WORK_KIND_ORDER.map((kind) => ({ kind, items: workOfKind(kind) })).filter((g) => g.items.length);
+  const counts = workCounts();
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
+      <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
       <PageHero
         eyebrow="Work"
-        visual={<WorkDeck />}
-        title={["Systems we design", <em key="a" className="t-accent">and ship.</em>]}
-        lead="Every engagement is a connected system — measured against the numbers that matter to the business, not the deliverables that were promised."
+        visual={<WorkLedger />}
+        title={["What we build,", <em key="a" className="t-accent">labelled honestly.</em>]}
+        lead="Our own builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is and what supports it. Client work is published here only with the client’s approval and results they have verified."
         meta={[
-          { label: "Engagement models", value: blueprints.length },
-          { label: "Disciplines", value: "Brand → Intelligence" },
-          { label: "Measured by", value: "Business outcomes" },
+          ...counts.map((c) => ({ label: WORK_KIND[c.kind].plural, value: c.count })),
+          { label: "Every claim", value: "Names its evidence" },
         ]}
       />
 
-      {caseStudies.length > 0 && (
-        <Section tone="dark" labelledBy="cases-title" spacing="tight">
-          <h2 id="cases-title" className={styles.groupTitle}>
-            Case studies
-          </h2>
-          <div className={styles.list}>
-            {caseStudies.map((item, i) => (
-              <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" />
-            ))}
-          </div>
-        </Section>
-      )}
-
-      <Section tone="dark" labelledBy="blueprints-title" spacing="tight">
-        <div className={styles.groupHead}>
-          <h2 id="blueprints-title" className={styles.groupTitle}>
-            Engagement blueprints
-          </h2>
-          <p className={styles.note} data-reveal="fade">
-            Blueprints describe the systems we build for recurring types of company and exactly how each is measured.
-            Client case studies are published only with permission and verified results.
-          </p>
-        </div>
-        <div className={styles.list}>
-          {blueprints.map((item, i) => (
-            <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" />
-          ))}
-        </div>
-      </Section>
+      {groups.map((g) => {
+        const id = `work-${g.kind}`;
+        return (
+          <Section key={g.kind} tone="dark" labelledBy={id} spacing="tight">
+            <div className={styles.groupHead}>
+              <h2 id={id} className={styles.groupTitle}>
+                {HEADING[g.kind]} <span className={styles.count}>{String(g.items.length).padStart(2, "0")}</span>
+              </h2>
+              <p className={styles.note} data-reveal="fade">
+                {WORK_KIND[g.kind].note}
+              </p>
+            </div>
+            <div className={styles.list}>
+              {g.items.map((item, i) => (
+                <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" />
+              ))}
+            </div>
+          </Section>
+        );
+      })}
 
       <ProofSection />
       <ProjectCTA />

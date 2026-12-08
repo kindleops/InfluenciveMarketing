@@ -1421,3 +1421,304 @@
     animation: none !important;
   }
 }
+
+/* Dashboards: CRM reports, accounting, support metrics */
+.metrics {
+  height: 100%;
+  padding: 14px 16px;
+  background: var(--bg2);
+}
+.mTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tile {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: inset 0 3px 0 var(--acc), 0 0 0 1px var(--line);
+}
+.tile small,
+.tile em {
+  overflow: hidden;
+  font-size: 10.5px;
+  font-style: normal;
+  color: var(--dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tile b {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mRows {
+  display: grid;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.mRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+}
+.mRow:first-child {
+  border-top: 0;
+}
+.mRow .grow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--warnc);
+  background: var(--warnbg);
+}
+.flag i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Mailchimp: a campaign checklist, then schedule */
+.mc {
+  height: 100%;
+  padding: 16px 18px;
+}
+.mcTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.mcTop > span:first-child {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.mcTop small {
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.mcTop b {
+  overflow: hidden;
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mcChecks {
+  display: grid;
+  gap: 6px;
+}
+.mcCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.mcCheck i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+  background: var(--okc);
+}
+.mcCheck > span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.mcCheck b {
+  flex: none;
+  width: 56px;
+  font-weight: 600;
+}
+.mcCheck small {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mcFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+.mcGhost,
+.mcBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mcGhost {
+  color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+.mcBtn {
+  color: #fff;
+  background: var(--acc);
+}
+.mcDone {
+  font-weight: 600;
+  color: var(--okc);
+}
+
+/* Text messaging: a conversation view */
+.sms {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+.smsTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.smsTop > span:last-child {
+  display: grid;
+}
+.smsTop small {
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.smsThread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 14px;
+  background: var(--bg2);
+}
+.smsEvent {
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--badc);
+  background: var(--badbg);
+}
+.bubble {
+  flex: none;
+  max-width: 80%;
+  padding: 7px 11px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.bubble[data-who="them"] {
+  align-self: flex-start;
+  color: var(--ink);
+  background: #e6e7ea;
+  border-bottom-left-radius: 5px;
+}
+.bubble[data-who="us"] {
+  align-self: flex-end;
+  color: #fff;
+  background: #0a7cff;
+  border-bottom-right-radius: 5px;
+}
+.bubble small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  text-align: right;
+  opacity: 0.75;
+}
+.smsDots {
+  flex: none;
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #e6e7ea;
+}
+.smsDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8e8e93;
+  animation: dots 1s ease-in-out infinite;
+}
+.smsDots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.smsDots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.smsCompose {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 8px 12px 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.smsCompose .grow {
+  align-self: center;
+  line-height: 1.4;
+}
+.smsSend {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--acc);
+}
+@media (prefers-reduced-motion: reduce) {
+  .smsDots i {
+    animation: none !important;
+  }
+}

@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { needs } from "@/content/intake";
 import { Button } from "@/components/ui/Button";
 import { SplitText } from "@/components/ui/Typography";
-import { GlassObject } from "@/components/hero/GlassObject";
+import { Ascent } from "@/components/brand/Ascent";
 import { CtaAtmosphere } from "./CtaAtmosphere";
 import styles from "./ProjectCTA.module.css";
 
@@ -11,7 +11,7 @@ import styles from "./ProjectCTA.module.css";
  * The final call to action — "What should I do next?"
  *
  * The resolution of the film: the headline returns at the hero's scale,
- * the page's geometry converges on the glass mark, the colour field settles
+ * the page's geometry converges on the Ascent, the colour field settles
  * behind it — and only then is the question asked. The first intake question
  * is asked right here; each answer deep-links into the consultation flow.
  */
@@ -30,11 +30,11 @@ export function ProjectCTA() {
             className={`t-display-1 t-lit ${styles.title}`}
             lines={["The next version", <>of your company <em className="t-accent">starts here.</em></>]}
           />
-          {/* The closing shot returns to the opening one: the glass mark on
-              its horizon — the site begins and ends on the same object. */}
+          {/* The closing shot: the Ascent, the studio's motif. Three planes,
+              one beam of light gaining spectrum as it climbs. */}
           <div className={styles.stageGap} aria-hidden="true">
             <CtaAtmosphere />
-            <GlassObject framing="finale" className={styles.canvas} />
+            <Ascent variant="hero" className={styles.ascent} />
           </div>
 
           <div

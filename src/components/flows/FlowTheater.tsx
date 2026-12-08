@@ -7,6 +7,7 @@ import type { Flow, FlowStep, FlowSystem } from "@/content/flows";
 import { SCREENS } from "@/content/flow-screens";
 import { ScreenWindow } from "./Screens";
 import { Director, scriptMs } from "./Director";
+import { PLAY_FLOW_EVENT } from "./play";
 import s from "./theater.module.css";
 
 /*
@@ -51,6 +52,7 @@ function stamp(base: number, offset: number) {
 
 export function FlowTheater({ flows, label = "Automation examples" }: { flows: Flow[]; label?: string }) {
   const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const [f, setF] = useState(0);
   // SSR and reduced motion: the whole flow, complete.
   const [step, setStep] = useState(flows[0].steps.length);
@@ -96,6 +98,29 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
     [still, flows],
   );
 
+  // Another part of the page can ask for a flow by id (the library's "Watch it run").
+  useEffect(() => {
+    const onPlay = (e: Event) => {
+      const i = flows.findIndex((x) => x.id === (e as CustomEvent<string>).detail);
+      if (i < 0) return;
+      choose(i);
+      setPlaying(true);
+    };
+    window.addEventListener(PLAY_FLOW_EVENT, onPlay);
+    return () => window.removeEventListener(PLAY_FLOW_EVENT, onPlay);
+  }, [flows, choose]);
+
+  // Keep the active scene in view when the scene bar scrolls sideways.
+  useEffect(() => {
+    const el = bar.current;
+    const btn = el?.children[f] as HTMLElement | undefined;
+    if (!el || !btn) return;
+    const b = el.getBoundingClientRect();
+    const r = btn.getBoundingClientRect();
+    if (r.left >= b.left - 1 && r.right <= b.right + 1) return;
+    el.scrollTo({ left: el.scrollLeft + r.left - b.left - (b.width - r.width) / 2, behavior: reduced() ? "auto" : "smooth" });
+  }, [f]);
+
   const active = Math.min(Math.max(step - 1, 0), n - 1);
   // The window shows the tool the work is in; the one before recedes.
   const screens = SCREENS[flow.id] ?? [];
@@ -121,7 +146,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
     <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined}>
       {/* Scenes */}
       <div className={s.top}>
-        <div className={s.scenes} role="group" aria-label={label}>
+        <div ref={bar} className={s.scenes} role="group" aria-label={label}>
           {flows.map((x, i) => (
             <button key={x.id} type="button" className={s.scene} aria-pressed={i === f} onClick={() => choose(i)}>
               <span className={s.sceneTeam}>{x.team}</span>
@@ -223,7 +248,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
           <span className={s.resultDot} />
           <b>{flow.outcome}</b>
           <span>
-            {n} steps · {people ? `${people} approval · ` : ""}
+            {n} steps · {people ? `${people} approval${people > 1 ? "s" : ""} · ` : ""}
             {(total / 1000).toFixed(1)} s machine time
           </span>
         </div>

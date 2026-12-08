@@ -48,6 +48,9 @@ const SCRIPTS: Record<Screen["t"], Act[]> = {
   files: [["wait", 400], ["click", "new"], ["fire", "folder"], ["wait", 800]],
   esign: [["wait", 400], ["fire", "sign"], ["wait", 1100], ["fire", "done"], ["hover", "doneBar"]],
   terminal: [["wait", 300], ["type", "query"], ["fire", "run"], ["wait", 900]],
+  metrics: [["wait", 400], ["hover", "k0"], ["hover", "k1"], ["hover", "k2"], ["hover", "r0"], ["fire", "flag"], ["hover", "flag"], ["wait", 400]],
+  campaign: [["wait", 400], ["hover", "ck0"], ["hover", "ck2"], ["hover", "ck3"], ["click", "schedule"], ["wait", 700]],
+  sms: [["wait", 400], ["hover", "m0"], ["type", "reply"], ["click", "send"], ["wait", 900], ["fire", "in"], ["wait", 700]],
 };
 
 const MOVE = 650;

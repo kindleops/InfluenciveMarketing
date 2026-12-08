@@ -1,0 +1,669 @@
+/* The agent architecture: one product window, drawn the way the console
+   is — hairline borders, a quiet surface, one bright thing at a time. The
+   diagram is a canvas of 100 × 64 units; nodes sit on it by percentage and
+   the SVG wiring shares the same box, so lines meet nodes at every width. */
+
+.frame {
+  --c-line: rgb(255 255 255 / 0.07);
+  --c-line-2: rgb(255 255 255 / 0.11);
+  --c-ink: #f4f5f7;
+  --c-ink-2: rgb(244 245 247 / 0.7);
+  --c-ink-3: rgb(244 245 247 / 0.52);
+  --c-accent: #8f9bff;
+  --c-ok: #6fdcaa;
+  --c-warn: #f1c37a;
+  --c-deny: #ff8a7a;
+  --c-surface: #0d0e11;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0) 120px),
+    var(--c-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--c-line-2),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 50px 120px -40px rgb(0 0 0 / 0.95),
+    0 0 0 1px rgb(0 0 0 / 0.6);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--c-ink-2);
+  text-align: left;
+}
+
+/* Tones, shared by nodes, wires and log lines. */
+.frame [data-tone="ok"] {
+  --tone: var(--c-ok);
+  --tone-rgb: 111 220 170;
+}
+.frame [data-tone="info"],
+.frame [data-tone="run"] {
+  --tone: var(--c-accent);
+  --tone-rgb: 143 155 255;
+}
+.frame [data-tone="warn"] {
+  --tone: var(--c-warn);
+  --tone-rgb: 241 195 122;
+}
+.frame [data-tone="deny"],
+.frame [data-tone="err"] {
+  --tone: var(--c-deny);
+  --tone-rgb: 255 138 122;
+}
+
+/* ---- Chrome ------------------------------------------------------------ */
+.chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 1rem;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--c-line);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--c-ink-3);
+}
+.crumbs b {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.crumbs i {
+  font-style: normal;
+  opacity: 0.5;
+}
+.crumbs span {
+  color: var(--c-ink-2);
+}
+.note {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-ink-3);
+  box-shadow: inset 0 0 0 1px var(--c-line-2);
+}
+
+/* ---- Scenario selector -------------------------------------------------- */
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-ink-3);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--c-ink-2);
+  box-shadow: inset 0 0 0 1px var(--c-line-2);
+  cursor: pointer;
+  transition:
+    background var(--m-micro-dur) var(--m-micro-ease),
+    color var(--m-micro-dur) var(--m-micro-ease),
+    box-shadow var(--m-micro-dur) var(--m-micro-ease);
+}
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.option:hover {
+  color: var(--c-ink);
+  background: rgb(255 255 255 / 0.04);
+}
+.option[data-on] {
+  color: var(--c-ink);
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+.option:has(input:focus-visible) {
+  outline: 1.5px solid var(--light);
+  outline-offset: 2px;
+}
+.optionDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  opacity: 0.55;
+}
+.option[data-on] .optionDot {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--tone);
+}
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 12px 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--c-ink);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--c-line-2), inset 0 -1px 0 rgb(255 255 255 / 0.04);
+  cursor: pointer;
+  transition: background var(--m-micro-dur) var(--m-micro-ease);
+}
+.replay:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.replay svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+@media (max-width: 1080px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Diagram ------------------------------------------------------------ */
+.diagram {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100 / 64;
+  margin: 20px 22px;
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wire {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.wire[data-dashed] {
+  stroke-dasharray: 2 4;
+}
+.lit {
+  fill: none;
+  stroke: var(--tone);
+  stroke-opacity: 0.55;
+  stroke-width: 0.22;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.wires [data-active] .lit {
+  stroke-opacity: 1;
+  stroke-width: 0.3;
+  filter: drop-shadow(0 0 0.6px var(--tone));
+  animation: draw 560ms var(--ease-out) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.nodes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cell {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(11rem, 30cqw);
+  transform: translate(-50%, -50%);
+}
+.cell[data-part="audit"] {
+  width: 88%;
+}
+.node {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 8px 11px 9px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--c-ink-2);
+  background: #111215;
+  box-shadow: inset 0 0 0 1px var(--c-line-2), 0 10px 24px -14px rgb(0 0 0 / 0.9);
+  cursor: pointer;
+  transition:
+    background var(--m-micro-dur) var(--m-micro-ease),
+    box-shadow var(--m-interaction-dur) var(--m-interaction-ease),
+    transform var(--m-interaction-dur) var(--m-interaction-ease);
+}
+.node:hover {
+  background: #17181c;
+}
+.node:focus-visible {
+  outline: 1.5px solid var(--light);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.nodeName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+}
+.nodeName::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+  transition: background var(--m-micro-dur) var(--m-micro-ease), box-shadow var(--m-micro-dur) var(--m-micro-ease);
+}
+.node[data-human] .nodeName::before {
+  border-radius: 2px;
+  background: rgb(241 195 122 / 0.45);
+}
+.nodeTag {
+  padding-left: 13px;
+  font-size: 11px;
+  color: var(--c-ink-3);
+}
+.cell[data-part="orchestration"] .node {
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgb(143 155 255 / 0.12), transparent 70%),
+    #121319;
+  box-shadow: inset 0 0 0 1px rgb(143 155 255 / 0.28), 0 14px 30px -16px rgb(0 0 0 / 0.9);
+}
+.cell[data-part="audit"] .node {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 8px;
+}
+.cell[data-part="audit"] .nodeTag {
+  padding-left: 0;
+  font-family: var(--font-mono);
+}
+
+/* Touched by the run. */
+.node[data-tone] {
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb) / 0.4), 0 10px 24px -14px rgb(0 0 0 / 0.9);
+}
+.node[data-tone] .nodeName::before {
+  background: var(--tone);
+}
+/* The step happening now. */
+.node[data-active] {
+  background: linear-gradient(rgb(var(--tone-rgb) / 0.08), rgb(var(--tone-rgb) / 0.08)), #111215;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--tone-rgb) / 0.75),
+    0 0 0 4px rgb(var(--tone-rgb) / 0.12),
+    0 0 24px -4px rgb(var(--tone-rgb) / 0.45);
+}
+.node[data-active] .nodeName::before {
+  box-shadow: 0 0 8px var(--tone);
+}
+/* Chosen for the detail panel. */
+.node[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-ink);
+}
+
+/* ---- Run log ------------------------------------------------------------ */
+.log {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border-left: 1px solid var(--c-line);
+}
+@media (max-width: 1080px) {
+  .log {
+    border-left: 0;
+    border-top: 1px solid var(--c-line);
+  }
+}
+.logHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 1rem;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-ink-3);
+}
+.runId {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+.status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 12px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--c-ink-2);
+  box-shadow: inset 0 0 0 1px var(--c-line-2);
+}
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone, rgb(255 255 255 / 0.3));
+  box-shadow: 0 0 10px var(--tone, transparent);
+}
+.status[data-tone="run"] i {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.lines {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  min-height: 19rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 7ch 9.5ch minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  animation: line-in 380ms var(--ease-out) both;
+}
+.lines li[data-active] {
+  background: rgb(255 255 255 / 0.04);
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.time {
+  color: var(--c-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.kind {
+  color: var(--tone, var(--c-ink-3));
+}
+.msg {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--c-ink-3);
+}
+.msg code {
+  font: inherit;
+  color: var(--c-ink);
+}
+.result {
+  color: var(--tone);
+}
+.lines .outcome {
+  grid-template-columns: 9.5ch minmax(0, 1fr);
+  margin-top: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  background: rgb(var(--tone-rgb) / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb) / 0.24);
+}
+.outcome .kind {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding-top: 1px;
+}
+.outcome .msg {
+  color: var(--c-ink);
+}
+
+/* ---- Detail ------------------------------------------------------------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px 40px;
+  padding: 22px 24px 24px;
+  border-top: 1px solid var(--c-line);
+  background: rgb(255 255 255 / 0.015);
+}
+.detailIndex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-ink-3);
+}
+.humanChip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  color: var(--c-warn);
+  box-shadow: inset 0 0 0 1px rgb(241 195 122 / 0.3);
+}
+.detailTitle {
+  margin: 6px 0 8px;
+  font-size: 18px;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  color: var(--c-ink);
+}
+.detailText {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--c-ink-2);
+}
+.detailLabel {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-ink-3);
+}
+.detailPut ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.detailPut li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--c-ink);
+}
+.detailPut li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m4 7.2 2 2 4-4.4' fill='none' stroke='%230d0e11' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* ---- Small screens: the diagram becomes a vertical pipeline -------------- */
+@media (max-width: 720px) {
+  .chrome,
+  .scenarios {
+    padding-inline: 14px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .option {
+    border-radius: 10px;
+    padding-block: 8px;
+  }
+  .replay {
+    margin-left: 0;
+  }
+
+  .diagram {
+    aspect-ratio: auto;
+    container-type: normal;
+    margin: 16px 14px;
+  }
+  .wires {
+    display: none;
+  }
+  .nodes {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: 8px;
+  }
+  .nodes::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    background: var(--c-line-2);
+  }
+  .cell,
+  .cell[data-part="audit"] {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding-left: 22px;
+    transform: none;
+  }
+  .cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+  }
+  .cell:has(.node[data-tone])::before {
+    box-shadow: inset 0 0 0 1.5px var(--c-accent);
+  }
+  .cell:has(.node[data-active])::before {
+    background: var(--c-accent);
+    box-shadow: 0 0 0 3px rgb(143 155 255 / 0.18);
+  }
+  .cell[data-part="audit"] .node {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cell[data-part="audit"] .nodeTag {
+    padding-left: 13px;
+    font-family: inherit;
+  }
+
+  .log {
+    padding-inline: 14px;
+  }
+  .lines {
+    min-height: 0;
+  }
+  .lines li {
+    grid-template-columns: 7ch minmax(0, 1fr);
+    padding-inline: 4px;
+  }
+  .lines li .msg {
+    grid-column: 1 / -1;
+  }
+  .lines .outcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wires [data-active] .lit,
+  .lines li,
+  .status[data-tone="run"] i {
+    animation: none;
+  }
+  .node,
+  .option {
+    transition: none;
+  }
+}

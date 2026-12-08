@@ -1,0 +1,252 @@
+/* The Ascent. Glass planes are hairline-edged and nearly clear; light is
+   the only saturated thing in the drawing, and it gains colour as it rises. */
+
+.ascent {
+  --a-cobalt: #5b7cff;
+  --a-violet: #9b8cff;
+  --a-cyan: #7fe0ff;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---- Planes -------------------------------------------------------------- */
+.plane {
+  transform-box: fill-box;
+  transition:
+    opacity 700ms var(--ease-out),
+    translate 900ms var(--ease-out);
+}
+.face {
+  stroke: rgb(244 245 247 / 0.16);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.tint {
+  fill: transparent;
+  stroke: none;
+  transition: fill 700ms var(--ease-out);
+}
+.slab {
+  fill: rgb(244 245 247 / 0.05);
+  stroke: rgb(244 245 247 / 0.08);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.side {
+  stroke: rgb(244 245 247 / 0.3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.edge {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 100;
+  stroke-dashoffset: 14;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.9));
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  fill: rgb(244 245 247 / 0.62);
+}
+
+/* Each plane carries its pillar's light when lit. */
+.plane[data-i="0"] {
+  --tone: var(--a-cobalt);
+}
+.plane[data-i="1"] {
+  --tone: var(--a-violet);
+}
+.plane[data-i="2"] {
+  --tone: var(--a-cyan);
+}
+.plane[data-on] .tint {
+  fill: color-mix(in srgb, var(--tone) 16%, transparent);
+}
+.plane[data-on] .face {
+  stroke: color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.plane[data-on] .side {
+  stroke: var(--tone);
+}
+.plane[data-on] .label {
+  fill: #f4f5f7;
+}
+.plane[data-off] {
+  opacity: 0.42;
+}
+
+/* ---- Beam ---------------------------------------------------------------- */
+.beamBase {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.beamRun {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 9 100;
+  stroke-dashoffset: 109;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgb(157 176 255 / 0.95));
+}
+.ray {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.75;
+}
+.ray[data-tone="cyan"] {
+  stroke: var(--a-cyan);
+}
+.ray[data-tone="violet"] {
+  stroke: var(--a-violet);
+}
+.ray[data-tone="cobalt"] {
+  stroke: var(--a-cobalt);
+}
+.halo {
+  opacity: 0.8;
+}
+
+/* ---- Motion: hero only ----------------------------------------------------
+   The beam climbs, and as it passes each plane that plane's top edge
+   catches the light. Planes breathe a few pixels, out of phase. */
+@media (prefers-reduced-motion: no-preference) {
+  .ascent[data-variant="hero"] .beamRun {
+    animation: climb 5.6s var(--ease-in-out) infinite;
+  }
+  .ascent[data-variant="hero"] .glint {
+    animation: glint 5.6s linear infinite;
+    animation-delay: calc(1.3s + var(--i) * 0.9s);
+  }
+  .ascent[data-variant="hero"] .plane {
+    animation: breathe 9s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -3s);
+  }
+  .ascent[data-variant="hero"] .ray {
+    animation: disperse 5.6s ease-out infinite;
+  }
+  .ascent[data-variant="hero"] .halo {
+    animation: halo 11s ease-in-out infinite;
+  }
+  .ascent[data-variant="pillar"] .plane[data-on] .glint {
+    animation: glint 4.2s linear infinite;
+  }
+}
+
+@keyframes climb {
+  0% {
+    stroke-dashoffset: 109;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes glint {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  16% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes disperse {
+  0%,
+  62% {
+    opacity: 0.45;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+@keyframes halo {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ---- Divider -------------------------------------------------------------- */
+.divider {
+  position: relative;
+  height: 40px;
+  margin-inline: auto;
+  max-width: var(--container);
+}
+.dividerLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.steps {
+  position: absolute;
+  right: 18%;
+  top: 50%;
+  display: flex;
+  gap: 5px;
+  translate: 0 -50%;
+}
+.steps i {
+  width: 22px;
+  height: 14px;
+  border: 1px solid rgb(244 245 247 / 0.22);
+  background: rgb(244 245 247 / 0.04);
+  transform: skewY(-15deg);
+}
+.steps i:nth-child(1) {
+  translate: 0 6px;
+  border-color: rgb(91 124 255 / 0.6);
+}
+.steps i:nth-child(2) {
+  border-color: rgb(155 140 255 / 0.6);
+}
+.steps i:nth-child(3) {
+  translate: 0 -6px;
+  border-color: rgb(127 224 255 / 0.6);
+}

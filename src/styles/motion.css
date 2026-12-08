@@ -125,6 +125,58 @@ html.js [data-stagger]:not([data-inview]) > * {
   filter: blur(calc(var(--m-enter-blur) * 0.6));
 }
 
+/* Above the fold ([data-above]): entrances run as CSS animations from the
+   first paint and never wait for hydration, so the largest text on the page
+   paints as soon as the HTML does. Same feel as the JS reveal, no LCP cost. */
+html.js [data-above] [data-reveal]:not([data-inview]),
+html.js [data-above] [data-stagger]:not([data-inview]) > * {
+  opacity: 1;
+  filter: none;
+  clip-path: none;
+  transform: none;
+}
+html.js [data-above] [data-reveal],
+html.js [data-above] [data-stagger] > * {
+  animation: above-enter 1000ms var(--m-enter-ease) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger));
+}
+html.js [data-above] [data-split="lines"]:not([data-inview]) .split-line > span {
+  transform: none;
+}
+html.js [data-above] [data-split="lines"] .split-line > span {
+  animation: above-line 1150ms var(--ease-emphasized) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + var(--line-index, 0) * 90ms);
+}
+html.js [data-above] [data-split="chars"]:not([data-inview]) .char {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+html.js [data-above] [data-split="chars"] .char {
+  animation: above-line 1050ms var(--ease-emphasized) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + var(--line-index, 0) * 90ms + var(--ci, 0) * 15ms);
+}
+@keyframes above-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 16px, 0);
+    filter: blur(6px);
+  }
+}
+@keyframes above-line {
+  from {
+    transform: translate3d(0, 104%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-above] [data-reveal],
+  html.js [data-above] [data-stagger] > *,
+  html.js [data-above] [data-split] .split-line > span,
+  html.js [data-above] [data-split="chars"] .char {
+    animation: none;
+  }
+}
+
 /* While the title sequence plays, every entrance underneath holds. */
 html[data-intro="running"] main *,
 html[data-intro="running"] main *::before,

@@ -58,6 +58,14 @@
 }
 /* The canvas bleeds past the gap and the page width; its edges are
    feathered so the horizon runs off into the void. */
+.stageGap .ascent {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 88vw);
+  translate: -50% -46%;
+  filter: drop-shadow(0 40px 80px rgb(91 124 255 / 0.18));
+}
 .stageGap .canvas {
   position: absolute;
   inset: auto;

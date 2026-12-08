@@ -35,7 +35,26 @@ const LOOK: Record<string, Look> = {
   "E-signature": { url: "sign.northwind.app/envelopes", accent: "#2b59c3" },
   PostgreSQL: { url: "psql · recon@db-primary", dark: true, accent: "#336791" },
   Snowflake: { url: "app.snowflake.com/worksheets", accent: "#1a8fd6" },
+  Mailchimp: { url: "us1.admin.mailchimp.com/campaigns", accent: "#007c89" },
+  Calendly: { url: "calendly.com/app/scheduled_events", accent: "#006bff" },
+  Twilio: { url: "console.twilio.com/messaging/conversations", accent: "#f22f46" },
 };
+
+/** Report pages, for dashboards drawn in an app whose usual URL is a record. */
+const REPORT_URL: Record<string, string> = {
+  HubSpot: "app.hubspot.com/reports-dashboard",
+  QuickBooks: "qbo.intuit.com/app/reportlist",
+  Zendesk: "northwind.zendesk.com/explore",
+  Mailchimp: "us1.admin.mailchimp.com/reports",
+};
+
+/** The address bar follows the record on screen, so ticket #5604 never shows ticket 5521's URL. */
+function urlFor(name: string, look: Look, x: Screen) {
+  if (x.t === "ticket" || x.t === "order") return look.url.replace(/\d+$/, x.id.replace(/\D/g, ""));
+  if (x.t === "doc" && name === "Notion") return `notion.so/northwind/${x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+  if (x.t === "metrics") return REPORT_URL[name] ?? look.url;
+  return look.url;
+}
 
 const d = (i: number) => ({ "--d": `${i * 90 + 180}ms` }) as CSSProperties;
 
@@ -57,7 +76,7 @@ export function ScreenWindow({ sys: actor, screen }: { sys: FlowSystem; screen: 
         </span>
         <span className={s.url}>
           {sys.logo ? <BrandLogo slug={sys.logo} size={11} /> : <b>{sys.mono}</b>}
-          {look.url}
+          {urlFor(sys.name, look, screen)}
         </span>
       </div>
       <div className={s.body}>
@@ -80,9 +99,11 @@ function Body({ screen: x }: { screen: Screen }) {
     case "order":
       return (
         <div className={s.shop}>
-          <div className={s.toast} data-after="arrive">
-            <i /> New order {x.id} · {x.total}
-          </div>
+          {x.toast !== false && (
+            <div className={s.toast} data-after="arrive">
+              <i /> {x.toast ?? `New order ${x.id} · ${x.total}`}
+            </div>
+          )}
           <div className={s.shopTop}>
             <b>Orders</b>
             <span>›</span>
@@ -96,7 +117,7 @@ function Body({ screen: x }: { screen: Screen }) {
           <div data-scroll="pane" className={s.pane}>
             <div className={s.shopGrid}>
               <div className={s.cardL}>
-                <p className={s.h}>Unfulfilled ({x.items.length})</p>
+                <p className={s.h}>{x.itemsLabel ?? `Unfulfilled (${x.items.length})`}</p>
                 {x.items.map(([name, q, price], i) => (
                   <div key={name} className={s.line} data-cue={`item${i}`} style={d(i)}>
                     <span className={s.thumb} />
@@ -113,9 +134,9 @@ function Body({ screen: x }: { screen: Screen }) {
               <div className={s.cardR} style={d(1)}>
                 <p className={s.h}>Customer</p>
                 <p>{x.customer}</p>
-                <p className={s.h}>Fraud analysis</p>
+                <p className={s.h}>{x.side?.[0] ?? "Fraud analysis"}</p>
                 <p className={s.okText} data-cue="risk">
-                  Low · recommendation: fulfill
+                  {x.side?.[1] ?? "Low · recommendation: fulfill"}
                 </p>
               </div>
             </div>
@@ -125,7 +146,7 @@ function Body({ screen: x }: { screen: Screen }) {
     case "payment":
       return (
         <div className={s.stripe}>
-          <p className={s.dim}>Payment</p>
+          <p className={s.dim}>{x.label ?? "Payment"}</p>
           <div className={s.amount} data-cue="amount" style={d(0)}>
             {x.amount} <span>USD</span>{" "}
             <span data-before="capture">
@@ -140,7 +161,7 @@ function Body({ screen: x }: { screen: Screen }) {
             <b>{x.customer}</b>
             <span>Payment method</span>
             <b data-cue="method">{x.method}</b>
-            <span>Risk evaluation</span>
+            <span>{x.riskLabel ?? "Risk evaluation"}</span>
             <b className={s.okText} data-cue="risk">
               {x.risk}
             </b>
@@ -256,7 +277,7 @@ function Body({ screen: x }: { screen: Screen }) {
               <span className={s.attach} data-cue="attach" style={d(4)}>
                 <i>PDF</i>
                 {x.attach}
-                <small data-after="attach">· read by agent</small>
+                <small data-after="attach">· {x.attachNote ?? "read by agent"}</small>
               </span>
             )}
             {x.folder !== "Inbox" && (
@@ -359,7 +380,7 @@ function Body({ screen: x }: { screen: Screen }) {
       return (
         <div className={s.hub}>
           <div className={s.toast} data-after="saved">
-            <i /> {x.kind === "Contact" ? "Contact created" : "Deal updated"}
+            <i /> {x.toast ?? (x.kind === "Contact" ? "Contact created" : x.kind === "Deal" ? "Deal updated" : "Company updated")}
           </div>
           <div className={s.hubTop}>
             <span className={s.hubAv}>{x.name[0]}</span>
@@ -386,7 +407,7 @@ function Body({ screen: x }: { screen: Screen }) {
                   <>
                     <span data-before="owner">Unassigned</span>
                     <span data-after="owner" className={s.pop}>
-                      AE · West
+                      {x.assign ?? "AE · West"}
                     </span>
                   </>
                 ) : (
@@ -491,7 +512,7 @@ function Body({ screen: x }: { screen: Screen }) {
               </p>
             ))}
             <p className={s.nCite} data-after="hl">
-              Retrieved by agent · passage cited in the reply
+              {x.note ?? "Retrieved by agent · passage cited in the reply"}
             </p>
           </div>
         </div>
@@ -725,6 +746,126 @@ function Body({ screen: x }: { screen: Screen }) {
             </span>
           ))}
         </pre>
+      );
+    case "metrics":
+      return (
+        <div className={s.metrics}>
+          <div className={s.mTop}>
+            <b>{x.title}</b>
+            <Pill>{x.period}</Pill>
+          </div>
+          <div className={s.tiles}>
+            {x.tiles.map(([label, value, note], i) => (
+              <span key={label} className={s.tile} data-cue={`k${i}`} style={d(i)}>
+                <small>{label}</small>
+                <b>{value}</b>
+                <em>{note}</em>
+              </span>
+            ))}
+          </div>
+          <div className={s.mRows}>
+            {x.rows.map(([label, value, tone], i) => (
+              <span key={label} className={s.mRow} data-cue={`r${i}`} style={d(i + 3)}>
+                <span className={s.grow}>{label}</span>
+                <Pill t={tone}>{value}</Pill>
+              </span>
+            ))}
+          </div>
+          <p className={s.flag} data-after="flag" data-cue="flag">
+            <i aria-hidden="true" />
+            {x.flag}
+          </p>
+        </div>
+      );
+    case "campaign":
+      return (
+        <div className={s.mc}>
+          <div className={s.mcTop}>
+            <span>
+              <small>Regular email</small>
+              <b>{x.name}</b>
+            </span>
+            <span data-before="schedule">
+              <Pill>Draft</Pill>
+            </span>
+            <span data-after="schedule" className={s.pop}>
+              <Pill t="ok">Scheduled</Pill>
+            </span>
+          </div>
+          <div className={s.mcChecks}>
+            {x.checks.map(([label, value], i) => (
+              <span key={label} className={s.mcCheck} data-cue={`ck${i}`} style={d(i)}>
+                <i aria-hidden="true">✓</i>
+                <span>
+                  <b>{label}</b>
+                  <small>{value}</small>
+                </span>
+              </span>
+            ))}
+          </div>
+          <div className={s.mcFoot} style={d(x.checks.length)}>
+            <span className={s.mcGhost}>Send a test</span>
+            <span className={s.mcBtn} data-cue="schedule" data-before="schedule">
+              Schedule
+            </span>
+            <span className={s.mcDone} data-after="schedule">
+              ✓ Scheduled for {x.when}
+            </span>
+          </div>
+        </div>
+      );
+    case "sms":
+      return (
+        <div className={s.sms}>
+          <div className={s.smsTop}>
+            <span className={s.av}>{x.contact === "New caller" ? "?" : x.contact[0]}</span>
+            <span>
+              <b>{x.contact}</b>
+              <small>{x.number} · SMS</small>
+            </span>
+          </div>
+          <div className={s.smsThread}>
+            {x.event && (
+              <p className={s.smsEvent} data-cue="m0" style={d(0)}>
+                {x.event}
+              </p>
+            )}
+            {x.thread.map(([who, text], i) => (
+              <p key={i} className={s.bubble} data-who={who} style={d(i + 1)} {...(i === 0 && !x.event ? { "data-cue": "m0" } : {})}>
+                {text}
+              </p>
+            ))}
+            <p className={s.bubble} data-who="us" data-after="send">
+              {x.reply}
+              <small>Delivered</small>
+            </p>
+            {x.answer && (
+              <>
+                <p className={s.smsDots} data-after="send" data-before="in">
+                  <i />
+                  <i />
+                  <i />
+                </p>
+                <p className={s.bubble} data-who="them" data-after="in">
+                  {x.answer}
+                </p>
+              </>
+            )}
+          </div>
+          <div className={s.smsCompose}>
+            <span className={s.grow}>
+              <span data-before="send">
+                <span data-type="reply">{x.reply}</span>
+              </span>
+              <span data-after="send" className={s.dim}>
+                Message
+              </span>
+            </span>
+            <span className={s.smsSend} data-cue="send">
+              Send
+            </span>
+          </div>
+        </div>
       );
   }
 }

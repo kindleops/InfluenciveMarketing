@@ -1,27 +1,41 @@
+import type { PillarId } from "./pillars";
+
 /**
  * Work.
  *
- * Two kinds of entry share one model:
+ * Every entry is exactly one kind, and the page says which:
  *
- *   kind: "blueprint"   — an engagement model: the system we build for a
- *                         recurring type of company. No client is named and no
- *                         result is claimed. `signals` lists what we measure.
- *   kind: "case-study"  — published client work. `client` and `results` are
- *                         required and must be real, verified and approved.
+ *   product   software the studio builds and owns.
+ *   internal  tools and systems built for the studio's own use.
+ *   concept   an engagement model: the system we would build for a
+ *             recurring type of company. No client is named and no result
+ *             is claimed. `signals` lists what would be measured. (These
+ *             were called "blueprints"; their URLs are unchanged.)
+ *   client    published client work. Needs the client's name, results the
+ *             client has verified and an approval record.
  *
- * Components render results only when they exist. Never fabricate a client,
- * a logo or a number to fill a slot — the layout is designed to hold its
- * shape without them.
+ * `published: false` keeps an entry out of every list, route, sitemap and
+ * search index: only `work` (published and complete) is exported for
+ * rendering. `evidence` says what supports each claim an entry makes; an
+ * entry that claims something has to say how a reader could check it.
+ *
+ * Never fabricate a client, a logo, a metric or a quote to fill a slot.
+ * The layouts are designed to hold their shape without them.
  */
-export type WorkVisual = "identity" | "growth" | "operations" | "product";
+export type WorkVisual = "identity" | "growth" | "operations" | "product" | "codebase";
 
-export type WorkResult = { value: string; label: string; context?: string };
+export type WorkKind = "product" | "internal" | "concept" | "client";
 
-export type WorkItem = {
+/** What supports a claim: e.g. a file in this repository, a signed approval. */
+export type WorkEvidence = { claim: string; support: string; ref?: string };
+
+/** A client-verified result. `source` names who verified it and where. */
+export type WorkResult = { value: string; label: string; context?: string; source: string };
+
+type WorkBase = {
   slug: string;
-  kind: "blueprint" | "case-study";
+  published: boolean;
   title: string;
-  client?: string;
   archetype: string;
   engagement: string;
   disciplines: string[];
@@ -30,17 +44,183 @@ export type WorkItem = {
   challenge: string;
   approach: { step: string; detail: string }[];
   system: { name: string; detail: string }[];
+  /** Concepts: what would be measured. Internal and products: what is checked. */
   signals: string[];
-  results?: WorkResult[];
-  testimonial?: { quote: string; name: string; role: string };
+  evidence: WorkEvidence[];
+  /** The pillars this entry demonstrates, for linking from /build, /automate, /grow. */
+  pillars?: PillarId[];
+  /** Detail-page meta description (110–165 characters); falls back to summary. */
+  metaDescription?: string;
   visual: WorkVisual;
   accent: "brand" | "violet" | "cyan" | "gold";
 };
 
-export const work: WorkItem[] = [
+export type ClientWork = WorkBase & {
+  kind: "client";
+  client: string;
+  results: WorkResult[];
+  approval: { approved: boolean; by: string; date: string };
+  testimonial?: { quote: string; name: string; role: string };
+};
+
+export type WorkItem = (WorkBase & { kind: "product" | "internal" | "concept" }) | ClientWork;
+
+/** How each kind is labelled wherever an entry appears. Honest first. */
+export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: string; note: string; measure: string }> = {
+  product: {
+    label: "Product",
+    tag: "Product · built and owned by the studio",
+    plural: "Products",
+    note: "Software we build and own. Each claim names what supports it.",
+    measure: "What we check",
+  },
+  internal: {
+    label: "Internal build",
+    tag: "Internal build · made for our own use",
+    plural: "Internal builds",
+    note: "Systems we built for ourselves. Every claim points to something in the source you can verify.",
+    measure: "What is checked, and where",
+  },
+  concept: {
+    label: "Concept",
+    tag: "Concept · no client named",
+    plural: "Concepts",
+    note: "How we would build for a recurring type of company. No client is named and no result is claimed.",
+    measure: "How it would be measured",
+  },
+  client: {
+    label: "Client work",
+    tag: "Client work · published with approval",
+    plural: "Client work",
+    note: "Published only with the client's approval and results they have verified.",
+    measure: "Results",
+  },
+};
+
+export const WORK_KIND_ORDER: WorkKind[] = ["client", "product", "internal", "concept"];
+
+const CONCEPT_EVIDENCE: WorkEvidence = {
+  claim: "The approach, the system and the measures on this page",
+  support: "An engagement model written by the studio. It describes a plan, not delivered work: no client is named and no result is claimed.",
+};
+
+const TODO = "TODO — needs description and evidence from the owner";
+
+/** A product named by the owner but not yet described. Never published until filled in. */
+const draftProduct = (slug: string, title: string): WorkItem => ({
+  slug,
+  kind: "product",
+  published: false,
+  title,
+  archetype: TODO,
+  engagement: TODO,
+  disciplines: [],
+  duration: TODO,
+  summary: TODO,
+  challenge: TODO,
+  approach: [],
+  system: [],
+  signals: [],
+  evidence: [],
+  visual: "product",
+  accent: "brand",
+});
+
+/** Every entry, drafts included. Render from `work`, never from this. */
+export const allWork: WorkItem[] = [
+  {
+    slug: "this-website",
+    kind: "internal",
+    published: true,
+    title: "This website",
+    archetype: "The studio's own marketing site, built and run in-house",
+    engagement: "Next.js app · content registry · automation theater · intake · client portal",
+    disciplines: ["Engineering", "SEO", "Automation", "Accessibility"],
+    duration: "Ongoing · maintained in its own repository",
+    summary:
+      "The site you are reading. A Next.js 16 app with a typed content registry that refuses to publish thin pages, a theater that replays example automations, an intake with honest failure states, and a client portal running on fixture data.",
+    metaDescription:
+      "How this site is built: Next.js 16, a typed content registry with a publish gate, an automation theater, a project intake and a client portal on fixture data.",
+    challenge:
+      "A studio that sells software, automation and growth work should be able to show its own. We wanted a site where the structure enforces the rules we write for clients: no thin pages, no unlabelled example data, no form that quietly loses a lead, and accessibility checked by tests rather than by eye. This page describes what is in the source, and every claim on it points to a file you could read. It makes no claim about traffic, rankings or revenue.",
+    approach: [
+      {
+        step: "Model the content",
+        detail:
+          "Every search-facing page is typed data, not hand-written markup. One registry decides what is published and where it lives, and the routes, hubs, sitemap and tests all read from it, so a page is either fully live or not there at all.",
+      },
+      {
+        step: "Gate what publishes",
+        detail:
+          "A quality gate runs over each page before it can render: a word minimum per page type, a meta title of at most 60 characters, a description between 110 and 165, at least three FAQs on commercial pages, and stricter rules for answers and research.",
+      },
+      {
+        step: "Show the work, labelled",
+        detail:
+          "The automation theater replays example flows across recreated screens of third-party tools. Every value on screen is marked as an example, playback stops when it scrolls out of view, and with reduced motion each flow is shown complete and still.",
+      },
+      {
+        step: "Fail honestly",
+        detail:
+          "The project intake validates each field, delivers to a webhook, an email provider or both, and tells the visitor to email directly when no delivery is configured or every delivery fails, instead of showing a success it didn't earn.",
+      },
+      {
+        step: "Test it in a browser",
+        detail:
+          "Playwright suites load every sitemap route, run axe accessibility audits on the home page, interior routes and the portal, and enforce the content rules: no broken related links, no near-duplicate pages, no invented statistics.",
+      },
+    ],
+    system: [
+      {
+        name: "Content registry",
+        detail: "One typed list of every service, industry, comparison, guide and answer page, with related links resolved against what is actually live.",
+      },
+      {
+        name: "Publish gate",
+        detail: "Word minimums by page type, meta length limits, FAQ counts and methodology checks for research. A page that fails is not rendered, linked or listed.",
+      },
+      {
+        name: "Automation theater",
+        detail: "Example flows replayed step by step across recreated app screens, with the moments a model decides and a person approves shown in place.",
+      },
+      {
+        name: "Project intake",
+        detail: "A guided brief posted to an API route with server-side validation, a honeypot, webhook and email delivery, and distinct errors for misconfiguration and failed delivery.",
+      },
+      {
+        name: "Client portal",
+        detail: "Approvals, campaigns, content, creative, messages, analytics and billing views with role-based permissions. It runs on developer fixture data, marks every screen as demo data and is never indexed.",
+      },
+      {
+        name: "Regression suite",
+        detail: "Playwright end-to-end tests with axe audits, a reduced-motion check on the portal and a phone-width check for sideways overflow.",
+      },
+    ],
+    signals: [
+      "Every authored page clears the publish gate",
+      "Every related link resolves to a live page",
+      "No two pages are near-duplicates",
+      "No serious or critical axe violations",
+      "Every sitemap route renders without errors",
+      "Portal screens are marked as demo data and not indexed",
+    ],
+    evidence: [
+      { claim: "Built on Next.js 16 with the App Router", support: "Source in this repository", ref: "package.json · src/app" },
+      { claim: "A typed registry decides what is published", support: "Source in this repository", ref: "src/seo/registry.ts" },
+      { claim: "A quality gate with word, meta and FAQ checks", support: "Source in this repository", ref: "src/seo/quality.ts" },
+      { claim: "Example flows replayed across recreated app screens", support: "Source in this repository", ref: "src/components/flows · src/content/flows.ts" },
+      { claim: "Intake delivery by webhook or email, with honest failure states", support: "Source in this repository", ref: "src/app/api/inquiry/route.ts" },
+      { claim: "A client portal on fixture data, marked as demo and not indexed", support: "Source in this repository", ref: "src/app/portal · src/components/portal · src/portal/source" },
+      { claim: "Accessibility audits with axe and end-to-end tests with Playwright", support: "Test suites in this repository", ref: "e2e/site.spec.ts · e2e/seo.spec.ts · e2e/portal.spec.ts" },
+    ],
+    pillars: ["build", "automate", "grow"],
+    visual: "codebase",
+    accent: "brand",
+  },
   {
     slug: "the-relaunch",
-    kind: "blueprint",
+    kind: "concept",
+    published: true,
     title: "The Relaunch",
     archetype: "Venture-backed B2B software, post-Series A",
     engagement: "Brand + Web system",
@@ -63,12 +243,16 @@ export const work: WorkItem[] = [
       { name: "Conversion paths", detail: "Intent-specific journeys for each buyer profile." },
     ],
     signals: ["Demo request rate", "Pipeline sourced by web", "Non-brand organic traffic", "Time to publish a page"],
+    metaDescription:
+      "A concept for B2B software whose product has outgrown its brand: positioning, identity and the marketing site rebuilt as one system. No client named.",
+    evidence: [CONCEPT_EVIDENCE],
     visual: "identity",
     accent: "brand",
   },
   {
     slug: "the-growth-engine",
-    kind: "blueprint",
+    kind: "concept",
+    published: true,
     title: "The Growth Engine",
     archetype: "Subscription or DTC business scaling paid spend",
     engagement: "Acquisition + Conversion + Analytics",
@@ -91,12 +275,16 @@ export const work: WorkItem[] = [
       { name: "Lifecycle flows", detail: "Onboarding, activation and win-back sequences tied to behaviour." },
     ],
     signals: ["Blended CAC", "Conversion rate by entry path", "Payback period", "Experiment velocity"],
+    metaDescription:
+      "A concept for subscription and DTC businesses: measurement rebuilt first, then acquisition, landing pages and lifecycle joined into one system. No client named.",
+    evidence: [CONCEPT_EVIDENCE],
     visual: "growth",
     accent: "cyan",
   },
   {
     slug: "the-operating-layer",
-    kind: "blueprint",
+    kind: "concept",
+    published: true,
     title: "The Operating Layer",
     archetype: "Services firm or marketplace running on manual operations",
     engagement: "Automation + AI + Intelligence",
@@ -119,12 +307,14 @@ export const work: WorkItem[] = [
       { name: "Live operations view", detail: "Pipeline, capacity and throughput in one dashboard." },
     ],
     signals: ["Speed to lead", "Hours returned per week", "Qualification accuracy", "Forecast confidence"],
+    evidence: [CONCEPT_EVIDENCE],
     visual: "operations",
     accent: "violet",
   },
   {
     slug: "the-product-surface",
-    kind: "blueprint",
+    kind: "concept",
+    published: true,
     title: "The Product Surface",
     archetype: "B2B platform with complex workflows",
     engagement: "Product + Design system",
@@ -147,10 +337,35 @@ export const work: WorkItem[] = [
       { name: "Component library", detail: "Accessible, tested front-end primitives ready for production." },
     ],
     signals: ["Activation rate", "Time to first value", "Support tickets per account", "Design-to-dev cycle time"],
+    metaDescription:
+      "A concept for B2B platforms grown feature by feature: experience architecture, a design system and production front-end work. No client is named.",
+    evidence: [CONCEPT_EVIDENCE],
     visual: "product",
     accent: "gold",
   },
+
+  draftProduct("agntei", "AGNTEI"),
+  draftProduct("leadcommand", "LeadCommand"),
+  draftProduct("signpro", "SignPro"),
+  draftProduct("reivesti", "Reivesti"),
 ];
+
+/** Published and complete: the only entries any page, route or index may show. */
+export function isPublishable(w: WorkItem): boolean {
+  if (!w.published) return false;
+  if (!w.evidence.length) return false;
+  if (w.kind === "client") return !!w.client && w.results.length > 0 && w.results.every((r) => !!r.source) && w.approval.approved;
+  return true;
+}
+
+export const work: WorkItem[] = allWork.filter(isPublishable);
+/** Entries held back, for owners to finish. Never rendered. */
+export const draftWork: WorkItem[] = allWork.filter((w) => !isPublishable(w));
 
 export const featuredWork = work.slice(0, 3);
 export const getWork = (slug: string) => work.find((w) => w.slug === slug);
+export const workOfKind = (kind: WorkKind) => work.filter((w) => w.kind === kind);
+/** Published entries per kind, in display order, empty kinds omitted. */
+export const workCounts = () => WORK_KIND_ORDER.map((kind) => ({ kind, count: workOfKind(kind).length })).filter((k) => k.count > 0);
+/** The name a published entry is shown under: the client's, or its title. */
+export const workName = (w: WorkItem) => (w.kind === "client" ? w.client : w.title);

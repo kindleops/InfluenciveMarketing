@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Lighting — section temperatures
+
+   The palette is mostly matte: obsidian and graphite surfaces, optical
+   silver and cool ivory type. Light is reserved, and each kind means
+   something, so no two neighbouring scenes glow the same way.
+
+     cobalt    build, structure, computation      (electric cobalt)
+     violet    intelligence, models deciding      (spectral violet)
+     cyan      growth, systems in motion          (atmospheric cyan)
+     ivory     people, product, the human scale   (cool ivory)
+     silver    neutral, technical, integrations   (optical silver)
+     spectrum  the closing statement only         (iridescent)
+     matte     no light at all — restraint between lit scenes
+
+   Usage: <section data-light="cobalt" data-light-at="left|right|top">.
+   The glow is a single soft source behind content, never a wash over it.
+   ========================================================================== */
+
+[data-light] {
+  --lc: 199 206 219;
+  --la: 0.08;
+  --lx: 50%;
+  --ly: 0%;
+  position: relative;
+  isolation: isolate;
+}
+[data-light]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(min(900px, 90vw) 520px at var(--lx) var(--ly), rgb(var(--lc) / var(--la)), transparent 70%);
+}
+[data-light="cobalt"] {
+  --lc: 91 124 255;
+  --la: 0.12;
+}
+[data-light="violet"] {
+  --lc: 155 140 255;
+  --la: 0.11;
+}
+[data-light="cyan"] {
+  --lc: 127 224 255;
+  --la: 0.08;
+}
+[data-light="ivory"] {
+  --lc: 244 238 226;
+  --la: 0.06;
+}
+[data-light="silver"] {
+  --lc: 199 206 219;
+  --la: 0.06;
+}
+[data-light="spectrum"]::after {
+  background:
+    radial-gradient(500px 320px at 38% 30%, rgb(91 124 255 / 0.1), transparent 70%),
+    radial-gradient(460px 300px at 62% 34%, rgb(155 140 255 / 0.09), transparent 70%),
+    radial-gradient(420px 280px at 50% 52%, rgb(127 224 255 / 0.07), transparent 70%);
+}
+[data-light="matte"]::after {
+  display: none;
+}
+[data-light-at="left"] {
+  --lx: 12%;
+  --ly: 20%;
+}
+[data-light-at="right"] {
+  --lx: 88%;
+  --ly: 20%;
+}
+[data-light-at="center"] {
+  --lx: 50%;
+  --ly: 50%;
+}

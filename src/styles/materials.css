@@ -436,3 +436,49 @@ html.js [data-inview] > a.glass[data-liquid] {
     transform: scaleX(1);
   }
 }
+
+/* ==========================================================================
+   Material classes — the five glasses, named by job.
+   Glass is rare on purpose: most surfaces are matte graphite, so the few
+   glass ones read as precious. Map of existing primitives:
+     architectural  .glass[data-level="1"]  — header, structural rails
+     interface      .glass[data-level="2"]  — controls, pills, chips
+     optical        .mat-optical            — frames around product UI
+     liquid         .glass[data-liquid]     — interactive, pointer-lit cards
+     atmospheric    .mat-atmospheric        — distant, blurred light planes
+   ========================================================================== */
+
+/* Optical: a clear frame that bends light at its edge — no frost, no fill.
+   A hairline gradient border (bright at the top-left source, falling off),
+   an inner refraction line and a deep shadow. Product UI sits inside it. */
+.mat-optical {
+  position: relative;
+  border-radius: 22px;
+  padding: 6px;
+  background:
+    linear-gradient(#0a0b0d, #0a0b0d) padding-box,
+    linear-gradient(150deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.06) 30%, rgb(157 176 255 / 0.12) 70%, rgb(127 224 255 / 0.22)) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 60px 140px -60px rgb(0 0 0 / 0.95),
+    0 30px 80px -50px rgb(91 124 255 / 0.25);
+}
+.mat-optical::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 18%);
+}
+
+/* Atmospheric: a far-off plane of light, out of focus. Never behind text
+   at more than a whisper. */
+.mat-atmospheric {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+}

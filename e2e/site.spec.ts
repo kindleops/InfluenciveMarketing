@@ -77,14 +77,33 @@ test.describe("home page", () => {
     });
   }
 
-  test("the agent console plays a run and the workflow switches routes", async ({ page }) => {
+  test("the pillars switch between Build, Automate and Grow", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    const tabs = page.getByRole("tablist", { name: "Pillars" });
+    await tabs.scrollIntoViewIfNeeded();
+    await expect(tabs.getByRole("tab", { name: /Automate/ })).toHaveAttribute("aria-selected", "true");
+    await tabs.getByRole("tab", { name: /Build/ }).click();
+    await expect(tabs.getByRole("tab", { name: /Build/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#pillar-panel")).toContainText("Web applications");
+    await page.keyboard.press("ArrowDown");
+    await expect(tabs.getByRole("tab", { name: /Automate/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#pillar-panel").getByRole("link", { name: /Explore Automate/ })).toHaveAttribute("href", "/automate");
+  });
+
+  test("the intelligence engine runs its stages and the workflow switches routes", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Hero: the agent works the request step by step, then waits for a person.
-    const trace = page.locator("section[aria-labelledby='hero-title'] ol").first();
-    await expect(trace.locator("li[data-kind='Review']")).toHaveCount(1, { timeout: 20_000 });
-    await expect(trace.locator("li[data-kind='Action']")).toHaveCount(1, { timeout: 10_000 });
+    // Hero: the run moves through its stages on its own…
+    const stages = page.getByRole("list", { name: "Stages of the run" });
+    await expect(stages.getByRole("button", { name: "Interpret" })).toHaveAttribute("aria-current", "step", { timeout: 15_000 });
+    // …and a visitor can jump to any stage, which pauses it there.
+    await stages.getByRole("button", { name: "Permissions" }).click();
+    const engine = page.getByRole("group", { name: /Example run/ });
+    await expect(engine.getByText("email.send")).toBeVisible();
+    await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
 
     // Automation: choosing the request changes which route is lit.
     const flow = page.getByRole("radiogroup", { name: "Run the workflow with" });
@@ -119,10 +138,10 @@ test.describe("home page", () => {
     await expect(tabs).toHaveCount(6);
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toContainText("Triage and routing");
+    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Triage and routing");
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(2)).toBeFocused();
-    await expect(page.getByRole("tabpanel")).toContainText("Document intake");
+    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Document intake");
     await page.keyboard.press("End");
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
   });
@@ -160,7 +179,11 @@ test.describe("home page", () => {
     // Keyboard reaches the same links.
     await nav.getByRole("link", { name: "Services", exact: true }).focus();
     await page.keyboard.press("Tab");
-    await expect(nav.getByRole("link", { name: /AI automation/ }).first()).toBeFocused();
+    // The first stop is the Build pillar, then its services.
+    await expect(nav.getByRole("link", { name: /^Build/ })).toBeFocused();
+    await expect(nav.getByRole("link", { name: /^Build/ })).toHaveAttribute("href", "/build");
+    await page.keyboard.press("Tab");
+    await expect(nav.getByRole("link", { name: /Web app development/ }).first()).toBeFocused();
   });
 
   test("pointer light releases when the pointer leaves", async ({ page }) => {
@@ -237,8 +260,9 @@ test.describe("reduced motion", () => {
     expect(heroOpacity).toBeGreaterThan(0.95);
     await traverse(page);
 
-    // The agent console shows the finished run, not an empty frame.
-    await expect(page.locator("section[aria-labelledby='hero-title'] ol").first().locator("li")).toHaveCount(7);
+    // The intelligence engine shows the finished run, not an empty frame.
+    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
+    await expect(page.getByRole("group", { name: /Example run/ }).getByText("Call booked", { exact: true })).toBeVisible();
 
     // The automation theater shows a whole flow, still.
     await expect(page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first()).toHaveAttribute("data-still");

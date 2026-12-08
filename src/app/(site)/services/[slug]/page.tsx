@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AgentArchitecture } from "@/components/agents/AgentArchitecture";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { FitCheck } from "@/components/landing/Interactive";
 import { JsonLd } from "@/components/seo/blocks";
@@ -15,6 +16,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 /* Services where the buyer is weighing what a click or a lead is worth. */
 const MODEL_SERVICES = new Set(["paid-media"]);
+/* Services that show how a production agent is built. */
+const ARCHITECTURE_SERVICES = new Set(["ai-agent-development", "custom-ai-development"]);
 
 export function generateStaticParams() {
   return published.services.map((p) => ({ slug: p.slug }));
@@ -70,6 +73,18 @@ export default async function ServiceLanding({ params }: Props) {
       <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>
         <Bento items={p.included} />
       </Chapter>
+
+      {ARCHITECTURE_SERVICES.has(p.slug) && (
+        <Chapter
+          id="architecture"
+          eyebrow="How an agent is built"
+          title={["The parts of an agent", "you don’t see."]}
+          lead="Pick a scenario to follow one example request through each part, or select any part to see what it does and what we put in place."
+          raised
+        >
+          <AgentArchitecture />
+        </Chapter>
+      )}
 
       <Chapter id="process" eyebrow="How we run it" title={["A sequence,", "not a checklist."]}>
         <Process items={p.approach} />

@@ -967,3 +967,15 @@
 .marquee:hover ul {
   animation-play-state: paused;
 }
+
+/* Small screens: the hero pill stays on one line. */
+@media (max-width: 480px) {
+  .pill {
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .pillTag {
+    font-size: 0.72rem;
+  }
+}

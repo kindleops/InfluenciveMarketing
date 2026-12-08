@@ -246,3 +246,63 @@
     color: var(--text-primary);
   }
 }
+
+/* ---- Kind, long challenges and evidence --------------------------------- */
+.kindNote {
+  margin-top: var(--space-5);
+  max-width: 62ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.kindNote b {
+  color: var(--text-primary);
+  font-weight: 520;
+}
+.statementRest {
+  margin-top: var(--space-6);
+  max-width: var(--measure);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.evidence {
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+.evidence li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.evidence li:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+@media (min-width: 900px) {
+  .evidence li {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .evRef {
+    grid-column: 2;
+  }
+}
+.evClaim {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
+}
+.evSupport {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+.evRef {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  color: var(--brand-bright);
+  overflow-wrap: anywhere;
+}

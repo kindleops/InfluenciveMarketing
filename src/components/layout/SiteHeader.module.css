@@ -456,14 +456,23 @@
   padding: 12px 8px 8px;
   border-radius: 14px;
 }
-.megaCol[data-group="AI & Automation"] {
+.megaCol[data-group="Automate"] {
   background: radial-gradient(120% 80% at 0% 0%, rgb(143 155 255 / 0.1), transparent 70%);
 }
 .megaTitle {
+  display: block;
+  width: fit-content;
   padding: 0 10px 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 160ms;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-faint);
+}
+.megaTitle:hover,
+.megaTitle:focus-visible {
+  color: var(--text-primary);
 }
 .megaCol ul {
   display: grid;

@@ -8,17 +8,41 @@
 type Tone = "ok" | "warn" | "bad" | "info" | "muted";
 
 export type Screen =
-  | { t: "order"; id: string; customer: string; items: [string, number, string][]; total: string; badges: [string, Tone][] }
-  | { t: "payment"; amount: string; customer: string; method: string; risk: string; events: string[] }
+  | {
+      t: "order";
+      id: string;
+      customer: string;
+      items: [string, number, string][];
+      total: string;
+      badges: [string, Tone][];
+      /** Heading over the line items (default: "Unfulfilled (n)"). */
+      itemsLabel?: string;
+      /** The arrival toast; false for an order that is looked up, not placed. */
+      toast?: string | false;
+      /** The second panel's last row (default: fraud analysis). */
+      side?: [string, string];
+    }
+  | { t: "payment"; amount: string; customer: string; method: string; risk: string; events: string[]; label?: string; riskLabel?: string }
   | { t: "agent"; task: string; input: string; out: [string, string][]; verdict: string; tone: Tone }
   | { t: "receipt"; doc: string; party: string; lines: [string, string][]; total: string; badge: string }
-  | { t: "email"; folder: string; from: string; to: string; subject: string; body: string[]; attach?: string; sent?: boolean }
+  | { t: "email"; folder: string; from: string; to: string; subject: string; body: string[]; attach?: string; attachNote?: string; sent?: boolean }
   | { t: "chat"; channel: string; text: string; fields?: [string, string][]; actions?: string[]; approved?: string }
   | { t: "form"; title: string; answers: [string, string][] }
-  | { t: "crm"; kind: "Contact" | "Deal"; name: string; sub: string; props: [string, string][]; stage?: string[]; at?: number }
+  | {
+      t: "crm";
+      kind: "Contact" | "Deal" | "Company";
+      name: string;
+      sub: string;
+      props: [string, string][];
+      stage?: string[];
+      at?: number;
+      /** Who an "Unassigned" owner becomes (default: "AE · West"). */
+      assign?: string;
+      toast?: string;
+    }
   | { t: "calendar"; day: string; title: string; time: string; who: string[] }
   | { t: "ticket"; id: string; subject: string; requester: string; message: string; draft?: string; tags: string[]; solved?: boolean }
-  | { t: "doc"; icon: string; title: string; blocks: string[]; hl: number[] }
+  | { t: "doc"; icon: string; title: string; blocks: string[]; hl: number[]; note?: string }
   | { t: "table"; app: "airtable" | "sheets" | "snowflake"; title: string; cols: string[]; rows: string[][]; hl: number; sql?: string }
   | { t: "chart"; issue: string; where: string; events: string; series: number[] }
   | { t: "commits"; repo: string; items: [string, string, string, boolean?][] }
@@ -27,7 +51,13 @@ export type Screen =
   | { t: "tasks"; project: string; sections: [string, [string, string, string][]][] }
   | { t: "files"; path: string[]; files: [string, string][] }
   | { t: "esign"; doc: string; signers: [string, string][] }
-  | { t: "terminal"; prompt: string; lines: string[] };
+  | { t: "terminal"; prompt: string; lines: string[] }
+  /** A dashboard: headline tiles, a short list, and what the agent flags from it. */
+  | { t: "metrics"; title: string; period: string; tiles: [string, string, string][]; rows: [string, string, Tone][]; flag: string }
+  /** An email campaign being checked and scheduled. */
+  | { t: "campaign"; name: string; checks: [string, string][]; when: string }
+  /** A text conversation: earlier messages, the reply being written, and the answer that comes back. */
+  | { t: "sms"; contact: string; number: string; event?: string; thread: ["them" | "us", string][]; reply: string; answer?: string };
 
 export const SCREENS: Record<string, Screen[]> = {
   "order-to-books": [
@@ -157,5 +187,291 @@ export const SCREENS: Record<string, Screen[]> = {
     },
     { t: "agent", task: "Explain exceptions", input: "2 unmatched rows · orders vs payouts", out: [["cause", "partial refunds"], ["timing", "refunds after cutoff"], ["action", "none · will clear tomorrow"]], verdict: "Explained · no money missing", tone: "ok" },
     { t: "chat", channel: "finance", text: "Nightly reconciliation: 1,871 of 1,873 matched. 2 partial refunds after cutoff; will clear tomorrow.", fields: [["Exceptions", "2"], ["Action", "None"]] },
+  ],
+  "brief-to-publish": [
+    {
+      t: "doc",
+      icon: "📝",
+      title: "Brief · Spring buyer guide",
+      blocks: [
+        "Audience: operations leads at companies of 20 to 200 people.",
+        "Goal: help them choose a first workflow to automate.",
+        "Key message: start with one process you can measure.",
+        "Channel: newsletter first, then the blog. Due Tuesday.",
+      ],
+      hl: [2],
+      note: "Read by agent · the brief is the source for the draft",
+    },
+    { t: "agent", task: "Draft from brief", input: "Spring buyer guide · newsletter · house voice", out: [["headline", "How to pick your first workflow"], ["sections", "4"], ["words", "820"], ["claims to source", "2"]], verdict: "Draft ready · 2 claims need a source", tone: "warn" },
+    {
+      t: "doc",
+      icon: "✍️",
+      title: "Draft · How to pick your first workflow",
+      blocks: [
+        "Start with the process you can measure, not the one that annoys you most.",
+        "[Source needed] Status reporting takes up most of a manager's Monday.",
+        "[Source needed] Most teams automate approvals first.",
+        "Write down who approves what before anything is automated.",
+      ],
+      hl: [1, 2],
+      note: "Flagged by agent · each needs a source before it can publish",
+    },
+    { t: "chat", channel: "content-review", text: "Draft ready for review: “How to pick your first workflow”. 2 claims flagged for a source.", fields: [["Words", "820"], ["Send", "Tue 9:00"]], actions: ["Approve", "Request changes"], approved: "Approved by marketing lead · 1 claim cut, 1 sourced" },
+    {
+      t: "campaign",
+      name: "Spring buyer guide",
+      checks: [
+        ["To", "Newsletter · all subscribers"],
+        ["From", "Northwind team"],
+        ["Subject", "How to pick your first workflow"],
+        ["Content", "Approved draft · 820 words"],
+      ],
+      when: "Tue 9:00 AM",
+    },
+    {
+      t: "table",
+      app: "sheets",
+      title: "Content calendar",
+      cols: ["Date", "Piece", "Channel", "Status"],
+      rows: [
+        ["Mar 4", "Pricing explainer", "Blog", "Published"],
+        ["Mar 11", "Customer FAQ", "Newsletter", "Published"],
+        ["Mar 18", "Spring buyer guide", "Newsletter", "Scheduled"],
+      ],
+      hl: 2,
+    },
+  ],
+  "campaign-report": [
+    {
+      t: "metrics",
+      title: "Email performance",
+      period: "Last 7 days",
+      tiles: [
+        ["Sent", "3 campaigns", "18,400 recipients"],
+        ["Opens", "7,210", "unique"],
+        ["Clicks", "912", "unique"],
+      ],
+      rows: [
+        ["Spring buyer guide", "Most clicks", "ok"],
+        ["Product update", "Low opens", "warn"],
+        ["Webinar invite", "Typical", "muted"],
+      ],
+      flag: "For the report: question subject lines opened better",
+    },
+    {
+      t: "table",
+      app: "sheets",
+      title: "Channel spend · week 14",
+      cols: ["Channel", "Spend", "Leads", "Cost / lead"],
+      rows: [
+        ["Search", "$2,400", "48", "$50"],
+        ["Social", "$1,800", "22", "$82"],
+        ["Email", "$300", "31", "$10"],
+      ],
+      hl: 1,
+    },
+    { t: "agent", task: "Summarize campaign week", input: "3 email campaigns + spend by channel", out: [["best", "Spring buyer guide · most clicks"], ["watch", "social cost per lead rising"], ["suggest", "test question subject lines"]], verdict: "Summary ready · 2 suggestions for review", tone: "info" },
+    { t: "chat", channel: "marketing", text: "Weekly campaign summary is ready. Suggested test for next week: question-style subject lines. Go ahead?", fields: [["Leads", "101"], ["Spend", "$4,500"]], actions: ["Approve test", "Skip"], approved: "Approved by marketing lead" },
+    {
+      t: "doc",
+      icon: "📊",
+      title: "Campaign reports · Week 14",
+      blocks: ["Email: 3 campaigns, 912 clicks. Spring buyer guide led.", "Spend: $4,500 for 101 leads. Social cost per lead rose to $82.", "Next test: question-style subject lines, approved by the marketing lead.", "Owner: lifecycle marketer."],
+      hl: [2],
+      note: "Archived · shared in #marketing",
+    },
+  ],
+  "inquiry-to-showing": [
+    { t: "email", folder: "Inbox", from: "Listing portal", to: "listings@northwind…", subject: "New inquiry: 14 Alder Lane", body: ["Jamie Reyes is interested in 14 Alder Lane.", "“Is this still available? We're pre-approved and could view it this week.”"] },
+    { t: "agent", task: "Qualify buyer inquiry", input: "14 Alder Lane · “pre-approved … view it this week”", out: [["intent", "book a showing"], ["financing", "pre-approved (stated)"], ["timeline", "this week"]], verdict: "Qualified · offer showing times", tone: "ok" },
+    { t: "crm", kind: "Contact", name: "Jamie Reyes", sub: "Buyer · 14 Alder Lane", props: [["Lifecycle stage", "Lead"], ["Source", "Listing portal"], ["Financing", "Pre-approved (stated)"], ["Owner", "Unassigned"]], assign: "Listing agent", toast: "Contact created" },
+    { t: "email", folder: "Sent", from: "Northwind Realty", to: "jamie@…", subject: "Re: 14 Alder Lane", body: ["Hi Jamie, yes, it's still available.", "Pick a time that suits you and the listing agent will meet you there."], sent: true },
+    { t: "calendar", day: "Fri 12", title: "Showing · 14 Alder Lane", time: "10:00 – 10:30", who: ["Jamie Reyes", "Listing agent"] },
+    { t: "chat", channel: "showings", text: "Showing booked: 14 Alder Lane, Fri 10:00 with Jamie Reyes (pre-approved, stated). Confirm?", fields: [["Buyer", "Jamie Reyes"], ["Listing", "14 Alder Lane"]], actions: ["Confirm", "Reschedule"], approved: "Confirmed by listing agent" },
+  ],
+  "weekly-leadership-brief": [
+    {
+      t: "metrics",
+      title: "Deals pipeline",
+      period: "Last 7 days",
+      tiles: [
+        ["Open pipeline", "$412k", "38 deals"],
+        ["New this week", "9", "$64k"],
+        ["Closing this month", "6", "$118k"],
+      ],
+      rows: [
+        ["Northwind · Automation", "Proposal", "info"],
+        ["Lumen Co. · Renewal", "No activity 3 wks", "warn"],
+      ],
+      flag: "For the brief: Lumen renewal has no owner activity",
+    },
+    {
+      t: "metrics",
+      title: "Cash and receivables",
+      period: "As of today",
+      tiles: [
+        ["Cash on hand", "$286k", "4 accounts"],
+        ["Receivables", "$92k", "14 invoices"],
+        ["Overdue", "$18k", "3 invoices"],
+      ],
+      rows: [
+        ["Brightline · INV-3302", "41 days", "bad"],
+        ["Fieldworks · INV-3307", "12 days", "warn"],
+      ],
+      flag: "For the brief: one invoice past 40 days",
+    },
+    {
+      t: "metrics",
+      title: "Support this week",
+      period: "Mon – Sun",
+      tiles: [
+        ["Tickets", "214", "18 fewer than last week"],
+        ["First reply", "1h 40m", "median"],
+        ["Satisfaction", "4.6 / 5", "62 ratings"],
+      ],
+      rows: [
+        ["Shipping delays", "Top topic", "info"],
+        ["Refund requests", "Rising", "warn"],
+      ],
+      flag: "For the brief: refund requests rising, mostly shipping",
+    },
+    { t: "agent", task: "Compile leadership brief", input: "Pipeline + cash + support · week 14", out: [["headline", "Steady week, one renewal at risk"], ["flags", "3"], ["length", "1 page"]], verdict: "Draft ready · waiting for chief of staff", tone: "info" },
+    {
+      t: "email",
+      folder: "Drafts",
+      from: "Chief of staff",
+      to: "leadership@northwind…",
+      subject: "Monday brief · week 14",
+      body: ["Steady week. Pipeline is $412k across 38 deals; the Lumen renewal needs an owner.", "Cash is healthy, with one invoice past 40 days. Refund requests are rising, mostly shipping delays."],
+    },
+    {
+      t: "doc",
+      icon: "🗂️",
+      title: "Leadership briefs · Week 14",
+      blocks: ["Pipeline: $412k open across 38 deals. Lumen renewal at risk.", "Cash: $286k on hand. One invoice past 40 days.", "Support: 214 tickets. Refund requests rising, mostly shipping.", "Owners: renewal to AE West, invoice to the finance lead."],
+      hl: [3],
+      note: "Archived · linked from the sent brief",
+    },
+  ],
+  "return-to-refund": [
+    { t: "ticket", id: "#5604", subject: "Return: wrong size", requester: "Riley Chen", message: "The boots I ordered run small. Can I return them for a refund?", tags: ["email", "new"] },
+    {
+      t: "order",
+      id: "#1187",
+      customer: "Riley Chen · 3 orders",
+      items: [["Leather ankle boots · size 8", 1, "$128.00"]],
+      total: "$128.00",
+      badges: [
+        ["Paid", "muted"],
+        ["Fulfilled", "ok"],
+      ],
+      itemsLabel: "Fulfilled (1)",
+      toast: false,
+      side: ["Delivery", "Delivered 6 days ago"],
+    },
+    { t: "agent", task: "Check return against policy", input: "Order #1187 · delivered 6 days ago · unworn, wrong size", out: [["eligible", "yes"], ["window", "30 days · 24 left"], ["refund", "$128.00 to original card"]], verdict: "Eligible · over $100, needs approval", tone: "info" },
+    { t: "chat", channel: "support-approvals", text: "Refund for order #1187 · $128.00 (wrong size, inside policy). Approve?", fields: [["Customer", "Riley Chen"], ["Amount", "$128.00"]], actions: ["Approve", "Decline"], approved: "Approved by support lead" },
+    { t: "payment", label: "Refund", amount: "$128.00", customer: "Riley Chen", method: "Visa •••• 1881", riskLabel: "Reason", risk: "Wrong size · inside policy", events: ["Refund requested", "Refund succeeded", "Receipt emailed"] },
+    {
+      t: "ticket",
+      id: "#5604",
+      subject: "Return: wrong size",
+      requester: "Riley Chen",
+      message: "The boots I ordered run small. Can I return them for a refund?",
+      draft: "Sorry they didn't fit, Riley. We've refunded $128.00 to your Visa ending 1881, and a prepaid return label is attached.",
+      tags: ["returns", "solved"],
+      solved: true,
+    },
+  ],
+  "proposal-with-approval": [
+    { t: "crm", kind: "Deal", name: "Fieldworks · Ops automation", sub: "Pipeline: New business", props: [["Owner", "AE · East"], ["Amount", "$22,000"], ["Next step", "Send proposal"], ["Close date", "This quarter"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 2 },
+    { t: "agent", task: "Draft proposal", input: "Discovery notes · 3 calls · Fieldworks", out: [["scope", "intake, scheduling, invoicing"], ["phases", "3"], ["timeline", "8 weeks"], ["discount", "requested · above rep limit"]], verdict: "Draft ready · discount needs approval", tone: "warn" },
+    {
+      t: "table",
+      app: "sheets",
+      title: "Price book · Fieldworks",
+      cols: ["Item", "Unit", "Price", "Line"],
+      rows: [
+        ["Discovery and mapping", "fixed", "$4,000", "$4,000"],
+        ["Workflow build", "per flow", "$5,000", "$15,000"],
+        ["Support, 3 months", "monthly", "$1,000", "$3,000"],
+        ["Discount (requested)", "—", "—", "−$2,000"],
+      ],
+      hl: 3,
+    },
+    { t: "chat", channel: "deal-desk", text: "Fieldworks proposal: $22,000 with a $2,000 discount, above the rep's limit. Approve?", fields: [["Deal", "Fieldworks"], ["Net", "$20,000"]], actions: ["Approve", "Counter"], approved: "Approved by sales lead" },
+    { t: "files", path: ["Shared drives", "Deals", "Fieldworks"], files: [["Fieldworks proposal.pdf", "pdf"], ["Discovery notes", "doc"], ["Pricing", "sheet"], ["Call notes", "folder"]] },
+    {
+      t: "email",
+      folder: "Drafts",
+      from: "AE · East",
+      to: "morgan@fieldworks…",
+      subject: "Your proposal: operations automation",
+      body: ["Hi Morgan, thanks for the time this week.", "Attached is the proposal we discussed: three phases over eight weeks, $20,000 in total."],
+      attach: "Fieldworks proposal.pdf",
+      attachNote: "attached",
+    },
+  ],
+  "overdue-invoice-follow-up": [
+    {
+      t: "metrics",
+      title: "Overdue invoices",
+      period: "Today",
+      tiles: [
+        ["Overdue", "$18,400", "3 invoices"],
+        ["Oldest", "41 days", "Brightline"],
+        ["Due this week", "$9,200", "4 invoices"],
+      ],
+      rows: [
+        ["Brightline · INV-3302 · $11,200", "41 days", "bad"],
+        ["Fieldworks · INV-3307 · $4,800", "12 days", "warn"],
+        ["Lumen Co. · INV-3311 · $2,400", "5 days", "warn"],
+      ],
+      flag: "3 invoices queued for follow-up",
+    },
+    { t: "crm", kind: "Company", name: "Brightline", sub: "Customer · annual contract", props: [["Account owner", "AE · West"], ["Paid on time", "9 of last 10"], ["Open tickets", "1 · billing question"], ["Last contact", "12 days ago"]], toast: "Account history loaded" },
+    { t: "agent", task: "Draft collection reminders", input: "3 overdue · 5, 12 and 41 days · account history", out: [["Lumen Co.", "friendly reminder"], ["Fieldworks", "firmer reminder"], ["Brightline", "escalate · open billing question"]], verdict: "2 reminders ready · 1 escalation needs approval", tone: "warn" },
+    {
+      t: "email",
+      folder: "Sent",
+      from: "Northwind Accounts",
+      to: "ap@fieldworks…",
+      subject: "INV-3307 is 12 days past due",
+      body: ["Hi, a quick reminder that INV-3307 for $4,800 was due on the 1st.", "If it's already on its way, thank you. If something is holding it up, just reply and we'll sort it out."],
+      attach: "INV-3307.pdf",
+      attachNote: "attached",
+      sent: true,
+    },
+    { t: "chat", channel: "finance", text: "Brightline INV-3302 · $11,200 · 41 days, with an open billing question. Escalate to a call with the account owner?", fields: [["Invoice", "INV-3302"], ["Age", "41 days"]], actions: ["Approve call", "Hold"], approved: "Approved by finance lead · call with account owner" },
+    {
+      t: "table",
+      app: "sheets",
+      title: "Collections log",
+      cols: ["Date", "Customer", "Invoice", "Action"],
+      rows: [
+        ["Apr 8", "Lumen Co.", "INV-3311", "Reminder sent"],
+        ["Apr 8", "Fieldworks", "INV-3307", "Reminder sent"],
+        ["Apr 8", "Brightline", "INV-3302", "Call · approved"],
+      ],
+      hl: 2,
+    },
+  ],
+  "missed-call-to-booking": [
+    { t: "sms", contact: "New caller", number: "(555) 014-2290", event: "Missed call · 8:12 AM", thread: [], reply: "Sorry we missed your call! This is Northwind Plumbing. What can we help with?", answer: "Kitchen sink is leaking underneath. Not flooding, just a slow drip." },
+    { t: "agent", task: "Triage service request", input: "“leaking underneath … not flooding, just a slow drip”", out: [["job", "leak under kitchen sink"], ["urgency", "this week"], ["skill", "general plumbing"]], verdict: "Not an emergency · offer the next open visit", tone: "info" },
+    { t: "calendar", day: "Wed 13", title: "Visit · leak under sink", time: "9:00 – 10:00", who: ["Casey Morgan", "Tech · Route 2"] },
+    { t: "crm", kind: "Contact", name: "Casey Morgan", sub: "Homeowner · 22 Birch St", props: [["Lifecycle stage", "Customer"], ["Source", "Missed call · text"], ["Job", "Leak under kitchen sink"], ["Owner", "Unassigned"]], assign: "Tech · Route 2" },
+    {
+      t: "sms",
+      contact: "Casey Morgan",
+      number: "(555) 014-2290",
+      thread: [
+        ["them", "Kitchen sink is leaking underneath. Not flooding, just a slow drip."],
+        ["us", "Thanks! What's your name and address?"],
+        ["them", "Casey Morgan, 22 Birch St."],
+      ],
+      reply: "You're booked for Wed 9:00 – 10:00 at 22 Birch St. Reply C to confirm or R to reschedule.",
+      answer: "C",
+    },
   ],
 };

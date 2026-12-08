@@ -3,16 +3,27 @@ export type NavItem = { label: string; href: string; description?: string };
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services", description: "AI, automation, engineering and growth" },
   { label: "Industries", href: "/industries", description: "How the work changes by market" },
-  { label: "Work", href: "/work", description: "Systems we design and ship" },
+  { label: "Work", href: "/work", description: "Internal builds and concepts, labelled honestly" },
   { label: "Research", href: "/research", description: "Reports, models and field guides" },
   { label: "Answers", href: "/answers", description: "Straight answers to common questions" },
   { label: "About", href: "/about", description: "Who we are" },
 ];
 
-/** The Services flyout: what we build, grouped the way buyers look for it. */
-export const servicesMenu: { title: string; items: NavItem[] }[] = [
+/** The Services flyout: the three pillars, in the order they stack. */
+export const servicesMenu: { title: string; href: string; items: NavItem[] }[] = [
   {
-    title: "AI & Automation",
+    title: "Build",
+    href: "/build",
+    items: [
+      { label: "Web app development", href: "/services/web-app-development", description: "SaaS products, portals, internal tools" },
+      { label: "Front-end development", href: "/services/frontend-development", description: "React and Next.js interfaces" },
+      { label: "Back-end & APIs", href: "/services/backend-development", description: "APIs, data, jobs and integrations" },
+      { label: "Web design", href: "/services/web-design", description: "Marketing sites that convert" },
+    ],
+  },
+  {
+    title: "Automate",
+    href: "/automate",
     items: [
       { label: "AI automation", href: "/services/ai-automation", description: "Agents and workflows across the business" },
       { label: "AI agent development", href: "/services/ai-agent-development", description: "Agents that use your tools, with guardrails" },
@@ -22,16 +33,8 @@ export const servicesMenu: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: "Engineering",
-    items: [
-      { label: "Web app development", href: "/services/web-app-development", description: "SaaS products, portals, internal tools" },
-      { label: "Front-end development", href: "/services/frontend-development", description: "React and Next.js interfaces" },
-      { label: "Back-end & APIs", href: "/services/backend-development", description: "APIs, data, jobs and integrations" },
-      { label: "Web design", href: "/services/web-design", description: "Marketing sites that convert" },
-    ],
-  },
-  {
-    title: "Growth",
+    title: "Grow",
+    href: "/grow",
     items: [
       { label: "SEO", href: "/services/seo" },
       { label: "Local SEO", href: "/services/local-seo" },
@@ -80,6 +83,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Resources",
     items: [
       { label: "Automation examples", href: "/automations" },
+      { label: "Project Architect", href: "/architect" },
       { label: "Research", href: "/research" },
       { label: "Answers", href: "/answers" },
       { label: "Markets", href: "/locations" },
@@ -95,6 +99,9 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Company",
     items: [
+      { label: "Build", href: "/build" },
+      { label: "Automate", href: "/automate" },
+      { label: "Grow", href: "/grow" },
       { label: "Work", href: "/work" },
       { label: "Capabilities", href: "/capabilities" },
       { label: "Approach", href: "/approach" },

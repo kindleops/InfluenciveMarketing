@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistMono } from "geist/font/mono";
 import { brand } from "@/config/brand";
 import "./globals.css";
 
@@ -24,6 +23,8 @@ const text = localFont({
   ],
   variable: "--font-newsreader",
   display: "swap",
+  // Research pages only — never on the critical path of the rest of the site.
+  preload: false,
   fallback: ["Iowan Old Style", "Georgia", "serif"],
 });
 
@@ -34,6 +35,19 @@ const editorial = localFont({
   ],
   variable: "--font-editorial",
   display: "swap",
+  preload: false,
+});
+
+/* Geist Mono (OFL, from the geist package): labels and code. Not preloaded,
+   so it never competes with Inter and the CSS for the first paint. */
+const mono = localFont({
+  src: "../fonts/geist-mono-var.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Liberation Mono", "monospace"],
 });
 
 export const metadata: Metadata = {
@@ -64,14 +78,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${GeistMono.variable} ${editorial.variable} ${text.variable}`}
+      className={`${sans.variable} ${mono.variable} ${editorial.variable} ${text.variable}`}
       suppressHydrationWarning
     >
       <head>
         {/* Reveal states are only applied when scripts run — no-JS visitors see everything. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!sessionStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='running'}}catch(e){}})()`,
+            __html: `(function(){var d=document.documentElement;d.classList.add('js');})()`,
           }}
         />
       </head>

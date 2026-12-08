@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { AgentConsole } from "@/components/home/AgentConsole";
+import { IntelligenceEngine } from "@/components/home/IntelligenceEngine";
+import { PillarsMoment } from "@/components/home/PillarsMoment";
+import { ProductMoment } from "@/components/home/ProductMoment";
 import { WorkflowCanvas } from "@/components/home/WorkflowCanvas";
 import { BackEndPanel, FrontEndPanel, Pipeline } from "@/components/home/Engineering";
 import { Production } from "@/components/home/Production";
@@ -20,16 +22,16 @@ import s from "@/components/home/home.module.css";
 
 /**
  * The home page, in the order a buyer's questions arrive:
- *   Hero         What do you do?            an agent at work, end to end
- *   Build        What exactly do you build? agents · automation · software
+ *   Hero         What do you do?            the intelligence engine, objective → outcome
+ *   Pillars      What exactly do you do?    Build · Automate · Grow
  *   Teams        Where would it help us?    agents by department
  *   Automation   What does that look like?  a workflow with a human fork
  *   Integrations Will it work with our stack? the systems it connects
  *   Flows        Show me it working.        real tools, played end to end
  *   Engineering  Can you build the software? front end, back end, pipeline
+ *   Product      What does it become?       scattered work → one system (real portal)
  *   Production   Will it hold up?           evals, guardrails, people, cost
  *   Cadence      How do you work?           five steps, one owner
- *   Growth       What else?                 the marketing layer
  *   Questions    What should I know?        straight answers
  *   FAQ          The last objections        answered, streamed, in schema
  */
@@ -52,55 +54,12 @@ const STACK: [string, LogoSlug | null][] = [
   ["Vercel", "vercel"],
 ];
 
-const PILLARS = [
-  {
-    key: "agents",
-    label: "AI agents",
-    title: "Agents that use your tools.",
-    text: "Intake, support, research, document review. Agents that read your systems, take real actions and hand off to a person when the stakes rise.",
-    links: [
-      ["AI agent development", "/services/ai-agent-development"],
-      ["Custom AI & LLM apps", "/services/custom-ai-development"],
-    ],
-  },
-  {
-    key: "automation",
-    label: "Automation",
-    title: "Workflows that never drop a step.",
-    text: "The busywork between your apps, mapped, automated and monitored, from n8n and Make to custom code when volume or logic outgrows them.",
-    links: [
-      ["AI automation", "/services/ai-automation"],
-      ["Workflow & process automation", "/services/workflow-automation"],
-    ],
-  },
-  {
-    key: "software",
-    label: "Engineering",
-    title: "Software, front end to back end.",
-    text: "Web apps, customer portals and internal tools in TypeScript, React and Next.js, on APIs and data models your own team can run.",
-    links: [
-      ["Web app development", "/services/web-app-development"],
-      ["Front-end development", "/services/frontend-development"],
-      ["Back-end & API development", "/services/backend-development"],
-    ],
-  },
-] as const;
-
 const STEPS = [
   ["Map", "We sit with the people doing the work and write down the process as it really runs, with its exceptions and costs."],
   ["Prototype", "A working version on your real data, in front of the people who'll use it, before anything is hardened."],
   ["Evaluate", "A test set from your own cases, scored. We tune until it clears the bar you set, or tell you it won't."],
   ["Launch", "Shipped behind approvals and limits, with logs, alerts and a rollback, to a small group first."],
   ["Operate", "Monitored, measured against the baseline and improved monthly, or handed over with the docs to run it."],
-];
-
-const GROWTH = [
-  ["SEO", "/services/seo"],
-  ["Paid media", "/services/paid-media"],
-  ["Conversion", "/services/cro"],
-  ["Web design", "/services/web-design"],
-  ["Brand", "/services/branding"],
-  ["Analytics", "/services/marketing-analytics"],
 ];
 
 const FAQS = [
@@ -159,14 +118,12 @@ function Head({ id, label, title, lead }: { id: string; label: string; title: [s
 }
 
 export default function Home() {
-  const live = new Set(published.services.map((p) => p.slug));
-  const has = (href: string) => !href.startsWith("/services/") || live.has(href.split("/")[2]);
   const questions = QUESTIONS.map((slug) => published.answers.find((a) => a.slug === slug)).filter((a) => a !== undefined);
 
   return (
     <>
       {/* ---- Hero ---------------------------------------------------- */}
-      <section className={s.hero} aria-labelledby="hero-title">
+      <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="violet">
         <div className={s.heroGrid} aria-hidden="true" />
         <div className={s.heroBeam} aria-hidden="true" />
         <div className={`container ${s.heroInner}`}>
@@ -194,13 +151,13 @@ export default function Home() {
 
         <figure className={`container ${s.stage}`}>
           <div className={s.frame}>
-            <AgentConsole />
+            <IntelligenceEngine />
           </div>
           <figcaption className={s.caption}>
             <span className="sr-only">
-              An illustration of an AI agent handling a website inquiry: it checks the CRM, searches company documents, classifies the request, drafts a reply with citations, waits for a salesperson to approve, then logs the result.
+              An example run in nine stages: a person writes an objective; the system interprets it, looks up the contact, playbook and calendar, plans a workflow, selects four tools, checks permissions, executes and holds the customer email until a sales lead approves it, records every step, and lands the reply, the booked call and the new deal in the team&apos;s tools.
             </span>
-            <span aria-hidden="true">Illustrative interface · every value shown is an example</span>
+            <span aria-hidden="true">Illustrative run · not a live system · every value shown is an example</span>
           </figcaption>
         </figure>
 
@@ -221,37 +178,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- What we build ------------------------------------------ */}
+      {/* ---- Pillars ------------------------------------------------ */}
       <section id="build" className={s.section} aria-labelledby="build-title">
         <div className="container">
-          <Head id="build-title" label="What we build" title={["Three things,", "built to work as one."]} lead="Agents decide, automation carries the work between systems, and software gives people a place to see it, approve it and run the business on it." />
-          <ul className={s.pillars} role="list" data-stagger="">
-            {PILLARS.map((p) => (
-              <li key={p.key} className={s.pillar} data-key={p.key} data-pointer-light="">
-                <div className={s.pillarArt} aria-hidden="true">
-                  <PillarArt k={p.key} />
-                </div>
-                <p className={s.pillarLabel}>{p.label}</p>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                <ul role="list" className={s.pillarLinks}>
-                  {p.links.filter(([, href]) => has(href)).map(([label, href]) => (
-                    <li key={href}>
-                      <Link href={href}>
-                        {label}
-                        <Arrow />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          <Head id="build-title" label="What we do" title={["Build. Automate. Grow.", "Three pillars, one system."]} lead="Software gives the work somewhere solid to live, automation and agents do the work, and growth brings in the demand the system was built to handle. Engage one pillar or all three." />
+          <PillarsMoment />
         </div>
       </section>
 
       {/* ---- Teams -------------------------------------------------- */}
-      <section className={s.section} aria-labelledby="teams-title">
+      <section className={s.section} aria-labelledby="teams-title" data-light="matte">
         <div className="container">
           <Head id="teams-title" label="Where it helps" title={["Every team has work", "a system should do."]} lead="The best first agent is rarely the flashiest. It's the repetitive, rules-heavy work that eats hours every week, with a clear place for a person to stay in charge." />
           <TeamAgents />
@@ -259,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* ---- Automation --------------------------------------------- */}
-      <section className={s.section} aria-labelledby="flow-title">
+      <section className={s.section} aria-labelledby="flow-title" data-light="violet">
         <div className="container">
           <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, retry what can be retried and send the rest to a named owner, with the model's reasoning attached." />
           <figure className={s.wide} data-reveal="up">
@@ -270,7 +206,7 @@ export default function Home() {
       </section>
 
       {/* ---- Integrations ------------------------------------------- */}
-      <section className={s.section} aria-labelledby="int-title">
+      <section className={s.section} aria-labelledby="int-title" data-light="silver">
         <div className="container">
           <Head id="int-title" label="Integrations" title={["It works inside your stack,", "not next to it."]} lead="Agents are only useful if they can read and act where the work already lives. We connect to the systems you run, through typed, monitored integrations your team can see." />
           <div data-reveal="up">
@@ -281,7 +217,7 @@ export default function Home() {
       </section>
 
       {/* ---- Flows ------------------------------------------------- */}
-      <section className={s.section} aria-labelledby="flows-title">
+      <section className={s.section} aria-labelledby="flows-title" data-light="cobalt">
         <div className="container">
           <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
@@ -296,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* ---- Engineering -------------------------------------------- */}
-      <section className={s.section} aria-labelledby="eng-title">
+      <section className={s.section} aria-labelledby="eng-title" data-light="cobalt" data-light-at="left">
         <div className="container">
           <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build the interfaces people use and the services behind them, typed end to end and tested on every change." />
           <div className={s.engGrid}>
@@ -324,8 +260,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---- Product ------------------------------------------------ */}
+      <section className={s.section} aria-labelledby="product-title" data-light="ivory" data-light-at="right">
+        <div className="container">
+          <Head id="product-title" label="Product transformation" title={["From scattered threads", "to one system people log into."]} lead="Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home, with the decisions, approvals and progress in plain view." />
+          <ProductMoment />
+        </div>
+      </section>
+
       {/* ---- Production --------------------------------------------- */}
-      <section className={s.section} aria-labelledby="prod-title">
+      <section className={s.section} aria-labelledby="prod-title" data-light="matte">
         <div className="container">
           <Head id="prod-title" label="Production, not demos" title={["Impressive in a meeting is easy.", "Reliable on a Tuesday is the work."]} lead="Six things every agent we ship has from day one, because a confident wrong answer at scale costs more than the work it saved." />
           <Production />
@@ -333,7 +277,7 @@ export default function Home() {
       </section>
 
       {/* ---- Cadence ------------------------------------------------- */}
-      <section className={s.section} aria-labelledby="ship-title">
+      <section className={s.section} aria-labelledby="ship-title" data-light="matte">
         <div className="container">
           <Head id="ship-title" label="How we work" title={["Small team, senior people,", "working software early."]} lead="One accountable lead, the engineers and designers doing the work, and a working version in your hands long before a big launch." />
           <ol className={s.steps} role="list" data-stagger="">
@@ -350,34 +294,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- Growth -------------------------------------------------- */}
-      <section className={s.sectionTight} aria-labelledby="growth-title">
-        <div className={`container ${s.growth}`}>
-          <div>
-            <p className={s.label}>
-              <i aria-hidden="true" />
-              And the growth layer
-            </p>
-            <h2 id="growth-title" className={s.h3}>
-              When the system is built, we help fill it.
-            </h2>
-          </div>
-          <ul role="list" className={s.growthList}>
-            {GROWTH.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href}>
-                  {label}
-                  <Arrow />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ---- Questions ---------------------------------------------- */}
       {questions.length > 0 && (
-        <section className={s.section} aria-labelledby="q-title">
+        <section className={s.section} aria-labelledby="q-title" data-light="silver" data-light-at="left">
           <div className="container">
             <Head id="q-title" label="Answers" title={["Straight answers", "to what buyers ask first."]} lead="What agents are, what they cost, which tools fit and how the software around them gets built, answered in the first paragraph." />
             <ul className={s.questions} role="list" data-stagger="">
@@ -401,7 +320,7 @@ export default function Home() {
       )}
 
       {/* ---- FAQ ----------------------------------------------------- */}
-      <section className={s.section} aria-labelledby="faq-title">
+      <section className={s.section} aria-labelledby="faq-title" data-light="matte">
         <JsonLd data={faqLd(FAQS)} />
         <div className="container">
           <Head id="faq-title" label="Questions" title={["Before you ask,", "here's the answer."]} lead="Open one and it answers itself." />
@@ -414,40 +333,3 @@ export default function Home() {
   );
 }
 
-function PillarArt({ k }: { k: string }) {
-  if (k === "agents")
-    return (
-      <div className={s.artAgents}>
-        {["crm.lookup", "docs.search", "classify", "reply.draft"].map((x, i) => (
-          <span key={x} style={{ "--i": i } as CSSProperties}>
-            <i />
-            <code>{x}</code>
-          </span>
-        ))}
-        <span className={s.artAsk}>Ask a person</span>
-      </div>
-    );
-  if (k === "automation")
-    return (
-      <div className={s.artFlow}>
-        {["Trigger", "Enrich", "Decide", "Act"].map((x, i) => (
-          <span key={x} style={{ "--i": i } as CSSProperties}>
-            {x}
-          </span>
-        ))}
-      </div>
-    );
-  return (
-    <div className={s.artCode}>
-      <span>
-        <b>&lt;Approvals</b> queue=<em>&quot;sales&quot;</em> <b>/&gt;</b>
-      </span>
-      <span>
-        <b>GET</b> /api/approvals <em>200</em>
-      </span>
-      <span>
-        <b>SELECT</b> * <b>FROM</b> requests
-      </span>
-    </div>
-  );
-}

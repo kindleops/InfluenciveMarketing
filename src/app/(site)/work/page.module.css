@@ -28,3 +28,7 @@
   gap: clamp(5rem, 3rem + 7vw, 11rem);
   margin-top: var(--space-9);
 }
+.count {
+  margin-left: 0.6em;
+  color: var(--text-faint);
+}

@@ -20,12 +20,12 @@
   --color-ivory: #f4f5f7;
   --text-primary: #f4f5f7;
   /* Legibility floor: every text tone clears 4.5:1 on the darkest scene
-     (#060606). Faint (~4.8:1) is the quietest voice — indices, metadata —
+     (#060606). Faint (~5.5:1) is the quietest voice — indices, metadata —
      and hierarchy below it is carried by size, family and weight, never by
      dropping under the floor. */
   --text-secondary: rgb(244 245 247 / 0.72);
-  --text-muted: rgb(244 245 247 / 0.58);
-  --text-faint: rgb(244 245 247 / 0.5);
+  --text-muted: rgb(244 245 247 / 0.62);
+  --text-faint: rgb(244 245 247 / 0.55);
   /* The second tone of two-tone display type. */
   --text-tone: rgb(244 245 247 / 0.4);
   /* Opaque equivalent, for type set inside background-clipped lines. */
