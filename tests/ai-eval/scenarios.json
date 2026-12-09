@@ -1,0 +1,122 @@
+[
+  {
+    "id": "re-acquisitions",
+    "category": "Real estate acquisitions automation",
+    "input": {
+      "description": "We are a small investment firm buying single-family rentals in three metro areas. Deal leads come from wholesalers by email and text, our analysts copy addresses into a spreadsheet, pull comps by hand from two listing sites, and estimate rehab from photos. Good deals go stale while they sit in someone's inbox, and we can't see which wholesalers actually send us closable deals.",
+      "objectives": "Every lead logged within minutes with a first-pass underwriting; analysts review instead of retype; a weekly view of lead sources by closed deals.",
+      "industry": "Real estate investment",
+      "size": "11–50",
+      "systems": "Gmail, Google Sheets, Podio, a listing data subscription"
+    },
+    "expect": { "systems": ["Gmail", "Google Sheets", "Podio"], "mustMention": ["underwriting", "wholesaler"], "humanApproval": ["offer", "underwriting"] }
+  },
+  {
+    "id": "property-management",
+    "category": "Property management operations",
+    "input": {
+      "description": "We manage about 900 residential units. Tenants report maintenance by phone, email and our portal, and coordinators re-enter everything into AppFolio and then call vendors. After-hours emergencies go to whoever is on call with no record. Owners ask for updates we can't easily give.",
+      "objectives": "One intake for all channels, emergencies triaged correctly at night, vendors dispatched with fewer calls, owners see status without asking.",
+      "industry": "Property management",
+      "size": "51–200",
+      "systems": "AppFolio, RingCentral, Gmail"
+    },
+    "expect": { "systems": ["AppFolio", "RingCentral"], "mustMention": ["emergency", "vendor"], "humanApproval": ["emergency", "vendor"] }
+  },
+  {
+    "id": "local-service-website",
+    "category": "Local service business website modernization",
+    "input": {
+      "description": "Family-owned HVAC company, 18 technicians. Our website was built in 2014, is slow on phones, and the contact form emails a shared inbox that nobody owns. Most customers call. We get almost no leads from Google even though we have good reviews.",
+      "objectives": "A fast modern site that brings in booked service calls, shows up in local search, and routes requests to the right person.",
+      "industry": "Home services",
+      "size": "11–50",
+      "systems": "ServiceTitan, Google Business Profile, WordPress"
+    },
+    "expect": { "systems": ["ServiceTitan", "Google Business Profile"], "mustMention": ["local", "booking"], "humanApproval": [] }
+  },
+  {
+    "id": "ecommerce-ops",
+    "category": "E-commerce operations",
+    "input": {
+      "description": "Shopify store selling outdoor gear, about 400 orders a day in season. Inventory lives in Shopify and a 3PL portal and they drift apart, so we oversell. Returns are handled by email and a spreadsheet. Our two support people spend most of the day answering 'where is my order'.",
+      "objectives": "Inventory that stays in sync, fewer oversells, returns tracked end to end, and fewer order-status tickets.",
+      "industry": "E-commerce",
+      "size": "11–50",
+      "systems": "Shopify, ShipBob, Gorgias, Google Sheets"
+    },
+    "expect": { "systems": ["Shopify", "ShipBob", "Gorgias"], "mustMention": ["inventory", "return"], "humanApproval": ["refund"] }
+  },
+  {
+    "id": "support-automation",
+    "category": "Customer support automation",
+    "input": {
+      "description": "B2B software company with a help desk that gets about 1,500 tickets a month. Half are password, billing or how-to questions our docs already answer. Agents copy answers from a Notion page. We tried a chatbot once and it gave wrong answers about billing, so leadership is nervous.",
+      "objectives": "Resolve routine questions accurately, never invent answers about billing or contracts, and give agents drafted replies for the rest.",
+      "industry": "B2B SaaS",
+      "size": "51–200",
+      "systems": "Zendesk, Notion, Stripe"
+    },
+    "expect": { "systems": ["Zendesk", "Notion", "Stripe"], "mustMention": ["billing", "escalat"], "humanApproval": ["billing", "refund"] }
+  },
+  {
+    "id": "pro-services-leadgen",
+    "category": "Professional services lead generation",
+    "input": {
+      "description": "Mid-size accounting firm. Partners get referrals but we want more inbound from small businesses looking for fractional CFO and tax planning. Our site has no clear offers, inquiries come through a generic form, and follow-up depends on whoever sees the email.",
+      "objectives": "Clear service pages that rank and convert, qualified consultations booked automatically, and consistent follow-up.",
+      "industry": "Accounting",
+      "size": "11–50",
+      "systems": "HubSpot (free), Calendly, Squarespace"
+    },
+    "expect": { "systems": ["HubSpot", "Calendly"], "mustMention": ["consultation", "follow"], "humanApproval": [] }
+  },
+  {
+    "id": "enterprise-workflow",
+    "category": "Enterprise workflow integration",
+    "input": {
+      "description": "Regional manufacturer, 1,200 employees. Purchase requests start in email, go through approvals in a SharePoint list, and are re-keyed into our ERP by procurement. Approvals stall, audit trails are incomplete, and IT requires SSO and security review for anything new.",
+      "objectives": "Requests captured once, routed by amount and department, approved with a full audit trail, and posted to the ERP without re-keying.",
+      "industry": "Manufacturing",
+      "size": "1,000+",
+      "systems": "Microsoft 365, SharePoint, Entra ID, Microsoft Dynamics 365"
+    },
+    "expect": { "systems": ["SharePoint", "Dynamics"], "mustMention": ["audit", "SSO"], "humanApproval": ["approv"] }
+  },
+  {
+    "id": "custom-saas",
+    "category": "Custom SaaS development",
+    "input": {
+      "description": "We run a niche scheduling service for veterinary clinics, built years ago as a PHP app by a contractor who is gone. It works but nobody can change it safely, it has no tests, and clinics want online payments and a mobile-friendly booking page. We want to turn it into a proper multi-tenant SaaS product.",
+      "objectives": "A maintainable multi-tenant product we can sell to more clinics, with payments and modern booking, without losing existing customers' data.",
+      "industry": "Veterinary software",
+      "size": "1–10",
+      "systems": "Legacy PHP/MySQL app, Stripe (planned)"
+    },
+    "expect": { "systems": ["Stripe"], "mustMention": ["migration", "tenant"], "humanApproval": [] }
+  },
+  {
+    "id": "seo-recovery",
+    "category": "Technical SEO recovery",
+    "input": {
+      "description": "Our content site lost most of its search traffic after we migrated to a new CMS six months ago. Old URLs now 404, some pages have duplicate titles, and the sitemap still lists the old structure. Revenue depends on organic traffic.",
+      "objectives": "Find what broke in the migration, fix it in priority order, and recover visibility.",
+      "industry": "Digital media",
+      "size": "11–50",
+      "systems": "Contentful, Next.js, Google Search Console"
+    },
+    "expect": { "systems": ["Search Console", "Contentful"], "mustMention": ["redirect", "sitemap"], "humanApproval": [] }
+  },
+  {
+    "id": "multi-system",
+    "category": "Multi-system business automation",
+    "input": {
+      "description": "Title and escrow company with three offices. Orders arrive from realtors and lenders by email; processors open files in our title software, order searches, chase documents, and send status updates by hand. Closing dates slip because nobody sees which files are missing what.",
+      "objectives": "Every order opened consistently, missing documents chased automatically, and a live view of files at risk for their closing date.",
+      "industry": "Title and settlement",
+      "size": "51–200",
+      "systems": "Qualia, Outlook, DocuSign"
+    },
+    "expect": { "systems": ["Qualia", "Outlook", "DocuSign"], "mustMention": ["closing", "document"], "humanApproval": ["wire", "disburse"] }
+  }
+]
