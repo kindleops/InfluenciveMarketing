@@ -41,8 +41,29 @@ No deployment, no production database (founder decision pending).
 | AI evaluation dataset (10 scenarios), harness, rubric | Measure real quality | `npm run ai:eval` (live run pending a key) |
 | Architect diagram legible on phones | Mobile commercial polish | screenshot review |
 
-## 4. Verification on the final commit
-Recorded in §5 after the run (exact commit, environment, driver, counts, skips).
+## 4. Final regression (single complete runs, no aggregation)
+Code commit under test: **`aaca1e9`** (this results entry is a docs-only commit after it).
+Each browser run started a fresh server; global setup confirmed the run nonce, the
+commit (`aaca1e9fc9c8` from `/api/health`) and the database driver before any test.
 
-## 5. Final regression results
-_Filled in by the final run._
+| Run | Environment | Driver / database | Result |
+|---|---|---|---|
+| Typecheck | local | — | `tsc --noEmit` clean |
+| Domain suite (12 files) | local | SQLite (fresh file per test) | 12/12 pass |
+| Domain suite (12 files) | local | PostgreSQL 16 (private database per test) | 12/12 pass |
+| Full Playwright suite | local production build, e2e env | SQLite, fresh `e2e.sqlite` | **94 passed, 1 skipped** (capture-only evidence step), 0 failed — 7.5 min |
+| Full Playwright suite | local production build, e2e env | PostgreSQL 16, fresh `asx_e2e_final` | **94 passed, 1 skipped** (same step), 0 failed — 7.7 min |
+| Deployed preview | — | — | **Not run: no deployment exists** (founder authorization pending) |
+
+## 5. Lab performance (local production build — not field data, not a deployment)
+| Page | Desktop LCP | Mobile LCP (4× CPU) | CLS | JS transfer |
+|---|---|---|---|---|
+| / | 320 ms | 468 ms | 0.001 | 374 KB |
+| /services | 312 ms | 492 ms | 0 | 365 KB |
+| /architect | 184 ms | 320 ms | 0 | 398 KB |
+| /automations | 232 ms | 376 ms | 0 | 365 KB |
+| /build | 268 ms | 428 ms | 0 | 365 KB |
+| /start | 148 ms | 224 ms | 0.001 | 398 KB |
+No network latency is included. Finding: ~310–400 KB of JavaScript per public page —
+a post-launch optimization (not a blocker). Workspace pages against 5,000 companies on
+PostgreSQL: see Phase IV §5.
