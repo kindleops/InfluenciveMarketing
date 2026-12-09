@@ -39,7 +39,8 @@ type Placed = BlueprintNode & { x: number; y: number; layer: number; row: number
 function layout(nodes: BlueprintNode[], vertical: boolean) {
   const layers = LAYERS.map((l) => nodes.filter((n) => l.kinds.includes(n.kind)));
   const used = layers.map((l, i) => ({ l, i })).filter((x) => x.l.length);
-  const NW = vertical ? 300 : 210;
+  // Vertical (phone) layout leaves a right-hand gutter for the connector curves.
+  const NW = vertical ? 262 : 210;
   const NH = 58;
   const gapMain = vertical ? 64 : 76;
   const gapCross = vertical ? 14 : 22;
@@ -55,7 +56,7 @@ function layout(nodes: BlueprintNode[], vertical: boolean) {
     return { placed, width, height, NW, NH, heads: used.map(({ i }, col) => ({ label: LAYERS[i].label, x: 24 + col * (NW + gapMain), y: 22 })) };
   }
   // Vertical: each layer a band of stacked nodes.
-  const width = NW + 40;
+  const width = 24 + NW + 100;
   let y = 20;
   const heads: { label: string; x: number; y: number }[] = [];
   used.forEach(({ l, i }) => {
@@ -226,7 +227,7 @@ export function ArchitectureCanvas({ nodes, edges, caption }: { nodes: Blueprint
                     <path d={GLYPH[n.kind]} />
                   </g>
                   <text x="44" y="25" className={s.name}>
-                    {n.name.length > (vertical ? 34 : 22) ? `${n.name.slice(0, vertical ? 33 : 21)}…` : n.name}
+                    {n.name.length > (vertical ? 28 : 22) ? `${n.name.slice(0, vertical ? 27 : 21)}…` : n.name}
                   </text>
                   <text x="44" y="43" className={s.kind}>
                     {NODE_KIND_TEXT[n.kind]}
