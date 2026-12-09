@@ -2,8 +2,12 @@ import type { CSSProperties } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { brand } from "@/config/brand";
 import { requirePortal } from "@/portal/server";
+import { can } from "@/portal/access";
+import type { OnboardingStep } from "@/portal/model";
+import { maxUploadBytes } from "@/server/storage";
 import { Avatar, Icon, Panel, PLink, Segments } from "@/components/portal/ui";
 import { OnboardingAnswer } from "@/components/portal/onboarding/OnboardingAnswer";
+import { Uploader } from "@/components/portal/files/Uploader";
 import s from "./welcome.module.css";
 
 export const metadata = { title: "Welcome" };
@@ -18,16 +22,79 @@ const ACTION: Record<string, { label: string; href: string }> = {
   billing: { label: "Add", href: "/portal/billing" },
 };
 
+const FILE_STATE = { available: "received", quarantined: "awaiting safety review", rejected: "not accepted" } as const;
+
 /**
- * First login. Not a product tour — a clear statement of where setup stands,
- * who is doing each part, and one action for each step that needs the client.
+ * Onboarding. Not a product tour — where setup stands, split by who owns
+ * each item. The client is only ever asked for their own items; studio items
+ * say "We're handling this". Blocked items say why, from recorded data.
  */
 export default async function WelcomePage() {
   const { session, source } = await requirePortal();
-  const [steps, team] = await Promise.all([source.onboarding(), source.team()]);
+  const [steps, team, projects] = await Promise.all([source.onboarding(), source.team(), source.projects ? source.projects() : Promise.resolve([])]);
   const done = steps.filter((x) => x.status === "done").length;
   const ready = done === steps.length;
   const lead = team.find((t) => t.lead) ?? team[0];
+  const yours = steps.filter((x) => x.owner === "client");
+  const ours = steps.filter((x) => x.owner === "studio");
+  const yoursOpen = yours.filter((x) => x.status !== "done").length;
+  const oursOpen = ours.filter((x) => x.status !== "done").length;
+  const project = projects.find((p) => p.stage === "onboarding") ?? projects[0];
+  const canUpload = !session.demo && (can(session.user.role, "comment") || can(session.user.role, "approve"));
+  const maxBytes = maxUploadBytes();
+
+  const headline = !steps.length
+    ? "Your onboarding checklist appears here when your project opens."
+    : ready
+      ? "Onboarding is complete."
+      : yoursOpen === 0
+        ? "Your part is done. We’re finishing ours."
+        : `${yoursOpen === 1 ? "One item needs" : `${yoursOpen} items need`} you${oursOpen ? `; we’re handling ${oursOpen}` : ""}.`;
+
+  const state = (x: OnboardingStep) => (x.status === "done" ? "done" : x.blocked ? "blocked" : x.status === "in_progress" ? "in_progress" : "todo");
+
+  const row = (x: OnboardingStep, i: number) => {
+    const st = state(x);
+    return (
+      <li key={x.id} className={s.step} data-status={st}>
+        <span className={s.mark} aria-hidden="true">
+          {st === "done" ? <Icon name="check" size={15} strokeWidth={2.2} /> : st === "blocked" ? "!" : i + 1}
+        </span>
+        <span className={s.stepText}>
+          <strong>
+            {x.label}
+            <span className="sr-only"> — {st === "done" ? "done" : st === "blocked" ? "blocked" : x.owner === "studio" ? "the studio is handling this" : "outstanding"}</span>
+          </strong>
+          <span>{[x.detail, x.project].filter(Boolean).join(" · ")}</span>
+          {x.blocked && <span className={s.blocked}>{x.blocked}</span>}
+        </span>
+        {x.owner === "studio" ? (
+          <span className={s.handling}>{x.status === "done" ? "Done" : "We’re handling this"}</span>
+        ) : x.status !== "done" && ACTION[x.id] ? (
+          <PLink href={ACTION[x.id].href} size="sm" variant={x.status === "in_progress" ? "primary" : "secondary"}>
+            {ACTION[x.id].label}
+          </PLink>
+        ) : (
+          <span className={s.state}>{x.status === "done" ? "Done" : st === "blocked" ? "Blocked" : "Outstanding"}</span>
+        )}
+        {x.answerable && <OnboardingAnswer id={x.id} label={x.label} value={x.value} prefilled={x.prefilled} done={x.status === "done"} />}
+        {x.owner === "client" && x.assetCategory && (x.files?.length || canUpload) ? (
+          <div className={s.extra}>
+            {x.files && x.files.length > 0 && (
+              <ul className={s.fileChips} role="list" aria-label={`Files for ${x.label}`}>
+                {x.files.map((f) => (
+                  <li key={f.id}>
+                    {f.name} · {FILE_STATE[f.status]}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {canUpload && x.status !== "done" && <Uploader maxBytes={maxBytes} onboardingItemId={x.id} category={x.assetCategory} label={`Upload a file for ${x.label}`} compact />}
+          </div>
+        ) : null}
+      </li>
+    );
+  };
 
   return (
     <main className={s.page} style={{ "--p-accent": `var(--light-${session.client.accent ?? "blue"})` } as CSSProperties} aria-labelledby="welcome-title">
@@ -41,13 +108,14 @@ export default async function WelcomePage() {
             {session.client.name}
           </p>
           <h1 className={s.title} id="welcome-title">
-            Welcome to {brand.name}.{" "}
-            <em>{ready ? "Your command center is ready." : "Your command center is being prepared."}</em>
+            Welcome to {brand.name}. <em>{headline}</em>
           </h1>
           <p className={s.lead}>
             {session.demo
               ? "This is where your growth system runs: what we’re working on, what needs your decision, what it’s producing — and the people doing it."
-              : "This is where your project runs: what we’re working on, what needs your decision, what we’ve delivered — and the people doing it."}
+              : project
+                ? `${project.name}${project.current ? ` begins with ${project.current.name.toLowerCase()}` : ""}. Here you answer what only you can, we take care of the rest, and every decision and delivery is recorded.`
+                : "Here you answer what only you can, we take care of the rest, and every decision and delivery is recorded."}
           </p>
           {lead && (
             <p className={s.lead2}>
@@ -57,7 +125,7 @@ export default async function WelcomePage() {
           )}
           <div className={s.actions}>
             <PLink href="/portal" variant="primary" icon="arrowRight">
-              {ready ? "Enter the portal" : "Go to Command"}
+              {ready ? "Enter the portal" : "Go to the overview"}
             </PLink>
             <PLink href="/portal/messages?compose=1" variant="ghost">
               Message the team
@@ -72,33 +140,29 @@ export default async function WelcomePage() {
               {done} of {steps.length} complete
             </span>
           </div>
-          <Segments done={done} total={steps.length} tone={ready ? "positive" : "attention"} label="Setup progress" />
-          <ol className={s.steps} role="list">
-            {steps.map((x, i) => (
-              <li key={x.id} className={s.step} data-status={x.status}>
-                <span className={s.mark} aria-hidden="true">
-                  {x.status === "done" ? <Icon name="check" size={15} strokeWidth={2.2} /> : i + 1}
-                </span>
-                <span className={s.stepText}>
-                  <strong>
-                    {x.label}
-                    <span className="sr-only"> — {x.status === "done" ? "done" : x.status === "in_progress" ? "in progress" : "to do"}</span>
-                  </strong>
-                  <span>
-                    {x.detail} · {x.owner === "client" ? "you" : "your team"}
-                  </span>
-                </span>
-                {x.status !== "done" && x.owner === "client" && ACTION[x.id] ? (
-                  <PLink href={ACTION[x.id].href} size="sm" variant={x.status === "in_progress" ? "primary" : "secondary"}>
-                    {ACTION[x.id].label}
-                  </PLink>
-                ) : (
-                  <span />
-                )}
-                {x.answerable && <OnboardingAnswer id={x.id} label={x.label} value={x.value} prefilled={x.prefilled} done={x.status === "done"} />}
-              </li>
-            ))}
-          </ol>
+          {steps.length > 0 && <Segments done={done} total={steps.length} tone={ready ? "positive" : "attention"} label="Setup progress" />}
+          {yours.length > 0 && (
+            <section className={s.group} aria-labelledby="yours-title">
+              <div className={s.groupHead}>
+                <h2 id="yours-title">Your part</h2>
+                <span>{yoursOpen ? `${yoursOpen} outstanding` : "All done"}</span>
+              </div>
+              <ol className={s.steps} role="list">
+                {yours.map(row)}
+              </ol>
+            </section>
+          )}
+          {ours.length > 0 && (
+            <section className={s.group} aria-labelledby="ours-title">
+              <div className={s.groupHead}>
+                <h2 id="ours-title">We’re handling</h2>
+                <span>{oursOpen ? `${oursOpen} in progress` : "All done"}</span>
+              </div>
+              <ol className={s.steps} role="list">
+                {ours.map(row)}
+              </ol>
+            </section>
+          )}
         </Panel>
       </div>
     </main>

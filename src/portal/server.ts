@@ -31,12 +31,13 @@ export async function loadShell(portal: Portal): Promise<ShellData> {
   const { session, source } = portal;
   const now = Date.now();
   const tz = session.client.timezone;
-  const [approvals, threads, notifications, team, workstreams] = await Promise.all([
+  const [approvals, threads, notifications, team, workstreams, changes] = await Promise.all([
     source.approvals(),
     source.threads(),
     source.notifications(),
     source.team(),
     source.workstreams(),
+    source.changes ? source.changes() : Promise.resolve([]),
   ]);
   const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered" && w.state !== "paused").length;
   return {
@@ -57,7 +58,7 @@ export async function loadShell(portal: Portal): Promise<ShellData> {
     },
     demo: session.demo,
     counts: {
-      approvals: approvals.filter((a) => a.state === "pending").length,
+      approvals: approvals.filter((a) => a.state === "pending").length + changes.filter((c) => c.awaitingYou).length,
       messages: threads.reduce((n, t) => n + t.unread, 0),
     },
     notifications: [...notifications]

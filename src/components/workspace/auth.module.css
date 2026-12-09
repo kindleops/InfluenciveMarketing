@@ -21,7 +21,9 @@
     inset 0 1px 0 rgb(255 255 255 / 0.06),
     0 40px 100px -50px rgb(0 0 0 / 0.9);
 }
-.mark {
+.card .mark,
+.mark.mark {
+  /* Raised specificity: the mark's own module sets width: 100%. */
   width: 64px;
 }
 .title {

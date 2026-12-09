@@ -181,3 +181,35 @@ export async function voidAgreement(db: Db, actor: Actor, agreementId: string, r
   await db.run("UPDATE agreements SET status = 'void', updated_at = ? WHERE id = ?", [now(), agreementId]);
   await record(db, actor, { kind: "agreement.void", summary: `${a.ref} voided: ${reason.slice(0, 200)}`, opportunityId: a.opportunity_id, companyId: a.company_id });
 }
+
+/* ---- Lists ------------------------------------------------------------------------ */
+
+export const AGREEMENT_STATUSES = ["draft", "ready", "out_for_signature", "executed", "void"] as const;
+
+export async function listAgreements(db: Db, actor: Actor, q: { status?: string; kind?: string; test?: string; q?: string; page?: number }, pageSize = 50) {
+  assertStaff(actor, "crm.read");
+  const where: string[] = [];
+  const params: (string | number)[] = [];
+  if (q.status === "open") where.push("a.status IN ('draft','ready','out_for_signature')");
+  else if (q.status && (AGREEMENT_STATUSES as readonly string[]).includes(q.status)) (where.push("a.status = ?"), params.push(q.status));
+  if (q.kind && q.kind in AGREEMENT_LABEL) (where.push("a.kind = ?"), params.push(q.kind));
+  if (q.test === "hide") where.push("a.is_test = 0 AND c.is_test = 0");
+  else if (q.test === "only") where.push("(a.is_test = 1 OR c.is_test = 1)");
+  if (q.q) {
+    const like = `%${q.q.toLowerCase().slice(0, 100).replace(/[\\%_]/g, (x) => `\\${x}`)}%`;
+    where.push("(lower(a.ref) LIKE ? ESCAPE '\\' OR lower(a.title) LIKE ? ESCAPE '\\' OR lower(c.name) LIKE ? ESCAPE '\\')");
+    params.push(like, like, like);
+  }
+  const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const page = Math.max(1, Math.floor(q.page ?? 1));
+  const [rows, total] = await Promise.all([
+    db.all<{ id: string; ref: string; title: string; kind: AgreementKind; status: string; provider: string; executed_at: string | null; created_at: string; updated_at: string; is_test: number | string; company_id: string; company: string; co_test: number | string; opportunity_id: string; opp_ref: string; proposal_ref: string | null }>(
+      `SELECT a.id, a.ref, a.title, a.kind, a.status, a.provider, a.executed_at, a.created_at, a.updated_at, a.is_test, c.id AS company_id, c.name AS company, c.is_test AS co_test, o.id AS opportunity_id, o.ref AS opp_ref, p.ref AS proposal_ref
+       FROM agreements a JOIN companies c ON c.id = a.company_id JOIN opportunities o ON o.id = a.opportunity_id LEFT JOIN proposals p ON p.id = a.proposal_id
+       ${w} ORDER BY a.updated_at DESC, a.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
+      params,
+    ),
+    db.get<{ n: number | string }>(`SELECT COUNT(*) AS n FROM agreements a JOIN companies c ON c.id = a.company_id ${w}`, params),
+  ]);
+  return { rows, total: Number(total?.n ?? 0), page, pages: Math.max(1, Math.ceil(Number(total?.n ?? 0) / pageSize)) };
+}

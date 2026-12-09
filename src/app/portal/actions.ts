@@ -222,3 +222,66 @@ export async function answerOnboarding(itemId: string, text: string): Promise<Ac
     return FAILED;
   }
 }
+
+/* ---- Engagement: scope changes and files (signed-in clients only) ---------- */
+
+/** Domain errors are written for the person acting; database errors are not. */
+function friendly(e: unknown): ActionResult {
+  if (e instanceof Forbidden) return { ok: false, error: e.message };
+  if (e instanceof Error && e.message && !/SQLITE|constraint|violates|syntax error|relation .* does not exist/i.test(e.message)) return { ok: false, error: e.message };
+  return FAILED;
+}
+
+export async function decideChange(changeId: string, decision: "approved" | "rejected", note?: string): Promise<ActionResult> {
+  try {
+    const { portal, denied } = await session("approve");
+    if (denied) return DENIED;
+    if (!portal.source.decideChange) return FAILED;
+    if (decision !== "approved" && decision !== "rejected") return FAILED;
+    await portal.source.decideChange(clean(changeId, 80), decision, clean(note, 2000) || undefined);
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return friendly(e);
+  }
+}
+
+export async function requestChange(projectId: string, title: string, detail: string): Promise<ActionResult> {
+  try {
+    const { portal, denied } = await session("comment");
+    if (denied) return DENIED;
+    if (!portal.source.requestChange) return FAILED;
+    const t = clean(title, 200);
+    if (!t) return { ok: false, error: "Give the change a short title." };
+    await portal.source.requestChange(clean(projectId, 80), t, clean(detail, 4000));
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return friendly(e);
+  }
+}
+
+export async function withdrawChange(changeId: string): Promise<ActionResult> {
+  try {
+    const { portal, denied } = await session("comment");
+    if (denied) return DENIED;
+    if (!portal.source.withdrawChange) return FAILED;
+    await portal.source.withdrawChange(clean(changeId, 80));
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return friendly(e);
+  }
+}
+
+export async function deleteFile(fileId: string): Promise<ActionResult> {
+  try {
+    const { portal } = await session();
+    if (!portal.source.deleteFile) return FAILED;
+    await portal.source.deleteFile(clean(fileId, 80));
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return friendly(e);
+  }
+}

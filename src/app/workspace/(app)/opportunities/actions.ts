@@ -5,11 +5,11 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { requireDb } from "@/server/db";
 import type { Db } from "@/server/db";
-import { addNote, addTask, moveStage, updateOpportunity } from "@/server/crm";
+import { addNote, addTask, createContact, moveStage, updateOpportunity } from "@/server/crm";
 import type { OpportunityRow } from "@/server/crm";
 import { PATHS, STAGES } from "@/server/lifecycle";
 import type { EngagementType, Stage } from "@/server/lifecycle";
-import { runQualification } from "@/server/qualification";
+import { editQualificationFact, runQualification } from "@/server/qualification";
 import { requestAudit } from "@/server/audit";
 import { createProposal, MODULES } from "@/server/proposals";
 import type { ModuleId } from "@/server/proposals";
@@ -341,4 +341,65 @@ export async function addNoteAction(_: ActionResult, form: FormData): Promise<Ac
   }
   refresh(oppId);
   return { ok: true, message: kind === "discovery.notes" ? "Discovery notes recorded." : "Note added." };
+}
+
+/* ---- Qualification facts ------------------------------------------------------------ */
+
+export async function editFactAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const { staff, error } = await staffFor("crm.write");
+  if (!staff) return { error };
+  let oppId: string;
+  let version: number;
+  try {
+    oppId = idField(form, "opportunityId", "opp");
+    const picked = textField(form, "fact", { label: "Fact", max: 80, required: true })!;
+    const label = picked === "__new" ? textField(form, "newLabel", { label: "New fact name", max: 80, required: true, min: 2 })! : picked;
+    const value = textField(form, "value", { label: "Value", max: 400, required: true })!;
+    const provenance = choiceField(form, "provenance", ["provided", "verified", "unknown"] as const, "Source");
+    const evidence = textField(form, "evidence", { label: "Evidence", max: 300 }) ?? "";
+    ({ version } = await editQualificationFact(await requireDb(), staff, oppId, { label, value, provenance, evidence }));
+  } catch (e) {
+    return { error: errorMessage(e) };
+  }
+  refresh(oppId);
+  return { ok: true, message: `Recorded as qualification v${version}. The rules' output is kept in earlier versions.` };
+}
+
+/* ---- Contact ------------------------------------------------------------------------- */
+
+export async function setContactAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const { staff, error } = await staffFor("crm.write");
+  if (!staff) return { error };
+  let oppId: string;
+  try {
+    oppId = idField(form, "opportunityId", "opp");
+    const contactId = idField(form, "contactId", "ct");
+    await updateOpportunity(await requireDb(), staff, oppId, { contact_id: contactId });
+  } catch (e) {
+    return { error: errorMessage(e) };
+  }
+  refresh(oppId);
+  return { ok: true, message: "Contact set." };
+}
+
+export async function addContactAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const { staff, error } = await staffFor("crm.write");
+  if (!staff) return { error };
+  let oppId: string | null = null;
+  let companyId: string;
+  try {
+    companyId = idField(form, "companyId", "co");
+    oppId = form.get("opportunityId") ? idField(form, "opportunityId", "opp") : null;
+    const name = textField(form, "name", { label: "Name", max: 160, required: true })!;
+    const email = textField(form, "email", { label: "Email", max: 254, required: true })!;
+    const roleTitle = textField(form, "roleTitle", { label: "Role", max: 120 });
+    const phone = textField(form, "phone", { label: "Phone", max: 40 });
+    await createContact(await requireDb(), staff, { companyId, name, email, roleTitle, phone, opportunityId: oppId });
+  } catch (e) {
+    return { error: errorMessage(e) };
+  }
+  if (oppId) refresh(oppId);
+  revalidatePath(`/workspace/companies/${companyId}`);
+  revalidatePath("/workspace/contacts");
+  return { ok: true, message: oppId ? "Contact added and set on this opportunity." : "Contact added." };
 }

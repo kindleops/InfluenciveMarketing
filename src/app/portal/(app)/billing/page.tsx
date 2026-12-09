@@ -115,7 +115,10 @@ export default async function BillingPage() {
               <tbody>
                 {billing.invoices.map((i) => (
                   <tr key={i.id}>
-                    <td title={i.lines.map((l) => `${l.label}: ${money(l.amount, cur)}`).join("\n")}>{i.number}</td>
+                    <td title={i.lines.map((l) => `${l.label}: ${money(l.amount, cur)}`).join("\n")}>
+                      {i.number}
+                      {i.isTest && <Chip>Test record</Chip>}
+                    </td>
                     <td className={s.hideSm}>{fmtDate(i.issuedAt, tz, "day")}</td>
                     <td>{i.dueAt ? fmtDate(i.dueAt, tz, "dayShort") : "—"}</td>
                     <td className={s.right}>{money(i.amount, i.currency ?? cur)}</td>
@@ -135,9 +138,9 @@ export default async function BillingPage() {
         </div>
 
         <div className={s.col}>
-          {!billing.manual && (
+          {(!billing.manual || billing.additionalWork.length > 0) && (
             <Panel as="section" aria-labelledby="extra-title">
-              <PanelHead title="Additional approved work" id="extra-title" />
+              <PanelHead title="Additional approved work" id="extra-title" meta={billing.manual ? "Accepted scope changes, invoiced separately" : undefined} />
               {billing.additionalWork.length ? (
                 <ul className={s.rows} role="list">
                   {billing.additionalWork.map((w) => (

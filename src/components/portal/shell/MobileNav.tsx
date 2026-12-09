@@ -4,14 +4,14 @@ import { IntentLink as Link } from "@/components/portal/ui/IntentLink";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "motion/react";
 import { useState } from "react";
-import { SECONDARY, navGroupsFor, sectionFor } from "@/portal/nav";
+import { navGroupsFor, secondaryFor, sectionFor } from "@/portal/nav";
 import { Icon, type IconName } from "../ui/Icon";
 import { Dialog } from "../ui/Dialog";
 import type { ShellData } from "./types";
 import s from "./shell.module.css";
 
 const TABS: { href: string; label: string; icon: IconName; badge?: "approvals" | "messages" }[] = [
-  { href: "/portal", label: "Command", icon: "command" },
+  { href: "/portal", label: "Overview", icon: "command" },
   { href: "/portal/approvals", label: "Approvals", icon: "approvals", badge: "approvals" },
   { href: "/portal/campaigns", label: "Campaigns", icon: "campaigns" },
   { href: "/portal/messages", label: "Messages", icon: "messages", badge: "messages" },
@@ -23,10 +23,10 @@ export function MobileNav({ data }: { data: ShellData }) {
   const pathname = usePathname();
   const current = sectionFor(pathname).href;
   const [more, setMore] = useState(false);
-  // Real accounts have no campaigns yet: their third tab is deliverables.
-  const tabs = data.demo ? TABS : TABS.map((t) => (t.href === "/portal/campaigns" ? { href: "/portal/deliverables", label: "Deliverables", icon: "deliverables" as IconName } : t));
+  // Real accounts have no campaigns: their third tab is their projects.
+  const tabs = data.demo ? TABS : TABS.map((t) => (t.href === "/portal/campaigns" ? { href: "/portal/projects", label: "Projects", icon: "layers" as IconName } : t));
   const inTabs = tabs.some((t) => t.href === current);
-  const moreItems = [...navGroupsFor(data.demo).flatMap((g) => g.items), ...SECONDARY].filter(
+  const moreItems = [...navGroupsFor(data.demo).flatMap((g) => g.items), ...secondaryFor(data.demo)].filter(
     (i) => !tabs.some((t) => t.href === i.href) && (i.href !== "/portal/billing" || data.canBilling),
   );
 

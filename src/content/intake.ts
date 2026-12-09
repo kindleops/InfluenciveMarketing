@@ -5,6 +5,7 @@
  */
 
 import type { PillarId } from "./pillars";
+import { sanitizeAiBlueprint, type AiBlueprint } from "../components/architect/blueprintModel";
 
 export const needs = [
   { id: "website", label: "Website", pillar: "build" },
@@ -211,6 +212,12 @@ export type BlueprintHandoff = {
   guardrails: string[];
   questions: string[];
   flows: string[];
+  /** Project Architect 2.0: which planner produced it. Absent on older hand-offs (rules). */
+  source?: "ai" | "rules";
+  /** The ai_runs id of the AI generation (checked against the ledger by the CRM; never trusted alone). */
+  runId?: string;
+  /** The structured AI blueprint as the visitor last edited it. */
+  detail?: AiBlueprint;
 };
 
 export function sanitizeBlueprint(v: unknown, opts: { flows: readonly string[] }): BlueprintHandoff | null {
@@ -231,6 +238,14 @@ export function sanitizeBlueprint(v: unknown, opts: { flows: readonly string[] }
     questions: list(o.questions, 8, 200),
     flows: list(o.flows, 4, 80, opts.flows),
   };
+  if (o.source === "ai" || o.source === "rules") bp.source = o.source;
+  if (bp.source === "ai") {
+    const run = clean(o.runId, 40);
+    if (/^air_[A-Za-z0-9_-]{8,32}$/.test(run)) bp.runId = run;
+    const detail = sanitizeAiBlueprint(o.detail);
+    if (detail) bp.detail = detail;
+    else bp.source = undefined;
+  }
   // A hand-off with no recommendation in it isn't a blueprint.
   if (!bp.pillars.length && !bp.components.length) return null;
   return bp;

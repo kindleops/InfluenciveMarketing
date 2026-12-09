@@ -1,5 +1,9 @@
 import type {
   ActivityEvent,
+  ChangeRequestItem,
+  PortalFile,
+  PortalProject,
+  ProjectUpdate,
   AnalyticsReport,
   Approval,
   Billing,
@@ -75,6 +79,20 @@ export interface PortalSource {
   markNotificationsRead(): Promise<void>;
   setInsightStatus(id: string, status: Insight["status"]): Promise<void>;
   setPrefs(prefs: NotificationPrefs): Promise<void>;
+
+  /*
+   * Engagement data. Only the operating database implements these; the
+   * developer fixtures leave them undefined and screens say they aren't
+   * part of the demo.
+   */
+  projects?(): Promise<PortalProject[]>;
+  changes?(): Promise<ChangeRequestItem[]>;
+  files?(): Promise<PortalFile[]>;
+  updates?(): Promise<ProjectUpdate[]>;
+  decideChange?(changeId: string, decision: "approved" | "rejected", note?: string): Promise<void>;
+  requestChange?(projectId: string, title: string, detail: string): Promise<void>;
+  withdrawChange?(changeId: string): Promise<void>;
+  deleteFile?(fileId: string): Promise<void>;
 }
 
 export interface Portal {

@@ -10,7 +10,10 @@ import { ApprovalList, type ListItem } from "@/components/portal/approvals/Appro
 import { Decision } from "@/components/portal/approvals/Decision";
 import { CommentBox } from "@/components/portal/CommentBox";
 import { Preview } from "@/components/portal/Preview";
-import { Chip, Empty, Icon, type IconName, PageHead, Panel, Person } from "@/components/portal/ui";
+import { Chip, Empty, Icon, type IconName, PageHead, Panel, PanelHead, Person, Status } from "@/components/portal/ui";
+import { ChangeDecision, WithdrawChange } from "@/components/portal/files/ChangeControls";
+import { money } from "@/portal/format";
+import fs from "@/components/portal/files/files.module.css";
 import { Segmented } from "@/components/portal/ui/Segmented";
 import s from "@/components/portal/approvals/approvals.module.css";
 
@@ -41,7 +44,9 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
   const sp = await searchParams;
   const now = Date.now();
   const tz = session.client.timezone;
-  const [approvals, people] = await Promise.all([source.approvals(), source.people()]);
+  const [approvals, people, changes] = await Promise.all([source.approvals(), source.people(), source.changes ? source.changes() : Promise.resolve([])]);
+  const changesForYou = changes.filter((c) => c.awaitingYou);
+  const openChanges = changes.filter((c) => c.status === "proposed");
 
   const show = sp.show === "decided" ? "decided" : "waiting";
   const cat = sp.cat && sp.cat in APPROVAL_CATEGORY ? (sp.cat as ApprovalCategory) : undefined;
@@ -84,8 +89,8 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
       <PageHead
         title="Approvals"
         lead={
-          waiting.length
-            ? `${waiting.length} decision${waiting.length === 1 ? "" : "s"} waiting on you. Each one shows what it is, why it matters and what happens next.`
+          waiting.length + changesForYou.length
+            ? `${waiting.length + changesForYou.length} decision${waiting.length + changesForYou.length === 1 ? "" : "s"} waiting on you. Each one shows what it is, why it matters and what happens next.`
             : "Nothing is waiting on you. Decisions appear here the moment the team needs one."
         }
       />
@@ -138,6 +143,55 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
           )}
         </div>
       </div>
+      {source.changes && (
+        <Panel aria-labelledby="changes-title" style={{ marginTop: "1.25rem" }}>
+          <PanelHead title="Scope changes" id="changes-title" count={openChanges.length} countTone={changesForYou.length ? "attention" : undefined} meta={changes.length > openChanges.length ? `${changes.length - openChanges.length} decided` : undefined} />
+          {changes.length === 0 ? (
+            <Empty icon="layers" title="No scope changes." body="If the work needs to change from what was agreed, the proposal appears here with its cost and timing for you to accept or decline. You can request a change from Projects." />
+          ) : (
+            <ul className={fs.list} role="list">
+              {changes.map((c) => (
+                <li key={c.id} id={`change-${c.id}`} className={fs.change}>
+                  <div className={fs.changeHead}>
+                    <span className={fs.changeTitle}>{c.title}</span>
+                    <Status
+                      tone={c.status === "proposed" ? "attention" : c.status === "approved" ? "done" : "quiet"}
+                      label={c.awaitingYou ? "Waiting on you" : c.status === "proposed" ? "With the team" : c.status === "approved" ? "Accepted" : c.status === "rejected" ? "Declined" : "Withdrawn"}
+                    />
+                  </div>
+                  <div className={fs.facts}>
+                    <span>
+                      {c.ref} · {c.project}
+                    </span>
+                    <span>{c.side === "client" ? `Requested by ${c.requestedBy ?? "your team"}` : "Proposed by the studio"}</span>
+                    {c.amount ? (
+                      <span>
+                        Cost <b>{money(c.amount, c.currency ?? session.client.currency)}</b>
+                      </span>
+                    ) : (
+                      c.side === "studio" && <span>No added cost</span>
+                    )}
+                    {c.impact && (
+                      <span>
+                        Impact <b>{c.impact}</b>
+                      </span>
+                    )}
+                    {c.decidedAt && (
+                      <span>
+                        Decided {fmtDate(c.decidedAt, tz, "day")}
+                        {c.decidedBy ? ` by ${c.decidedBy}` : ""}
+                      </span>
+                    )}
+                  </div>
+                  {c.detail && <p className={fs.body}>{c.detail}</p>}
+                  {c.awaitingYou && <ChangeDecision id={c.id} title={c.title} canApprove={can(session.user.role, "approve")} />}
+                  {c.status === "proposed" && c.side === "client" && can(session.user.role, "comment") && <WithdrawChange id={c.id} />}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      )}
     </>
   );
 }

@@ -12,6 +12,8 @@ import {
   addDeliverableAction,
   completeOnboardingAction,
   createAssignmentAction,
+  decideReviewAction,
+  requestReviewAction,
   issueInvitationAction,
   postMessageAction,
   setMilestoneAction,
@@ -105,6 +107,9 @@ export function Deliverables({ d, can }: { d: D; can: Can }) {
                   <span className={s.rowMain}>
                     <span className={s.title}>{x.title}</span>
                     <Status tone={st.tone} label={st.label} />
+                    {x.review_state === "pending" && submittable && <Pill tone="progress">Internal review</Pill>}
+                    {x.review_state === "changes_requested" && submittable && <Pill tone="attention">Review: changes needed</Pill>}
+                    {x.review_state === "approved" && <Pill tone="quiet">Reviewed internally</Pill>}
                   </span>
                   {x.milestone_id && <Pill tone="quiet">{msName.get(x.milestone_id) ?? "Milestone"}</Pill>}
                 </div>
@@ -128,8 +133,32 @@ export function Deliverables({ d, can }: { d: D; can: Can }) {
                     {x.decision_note || <span className={s.muted}>No note.</span>}
                   </blockquote>
                 )}
-                {can.write && submittable && (
+                {x.review_state === "pending" && submittable && <span className={s.small}>Awaiting internal review before it goes to the client.</span>}
+                {x.review_state === "changes_requested" && submittable && <span className={s.small}>Internal review asked for changes. Request another review once they&apos;re made.</span>}
+                {can.write && submittable && x.review_state !== "pending" && x.review_state !== "changes_requested" && (
                   <ActionForm action={submitDeliverableAction} submit={x.status === "changes_requested" ? "Resubmit for client review" : "Submit for client review"} inline hidden={{ projectId: d.project.id, deliverableId: x.id }} confirm="Submit this deliverable to the client for review?" />
+                )}
+                {can.write && submittable && x.review_state !== "pending" && (
+                  <ActionForm action={requestReviewAction} submit={x.review_state === "changes_requested" ? "Request another internal review" : "Request internal review"} variant="ghost" inline hidden={{ projectId: d.project.id, deliverableId: x.id }} />
+                )}
+                {can.write && x.review_state === "pending" && submittable && (
+                  <details className={s.disclose}>
+                    <summary>Record the internal review</summary>
+                    <div>
+                      <ActionForm action={decideReviewAction} submit="Record review" hidden={{ projectId: d.project.id, deliverableId: x.id }}>
+                        <Select
+                          label="Outcome"
+                          name="decision"
+                          defaultValue="approved"
+                          options={[
+                            { value: "approved", label: "Ready for the client" },
+                            { value: "changes_requested", label: "Changes needed first" },
+                          ]}
+                        />
+                        <Area label="Note" name="note" rows={2} hint="Required when changes are needed. Internal only." />
+                      </ActionForm>
+                    </div>
+                  </details>
                 )}
               </li>
             );

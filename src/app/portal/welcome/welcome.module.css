@@ -181,3 +181,60 @@
     animation: none;
   }
 }
+
+/* Grouped steps: the client's part, the studio's part. */
+.group {
+  display: grid;
+  gap: 0.35rem;
+}
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.25rem;
+  font-size: var(--p-fs-meta);
+  color: var(--text-muted);
+}
+.groupHead h2 {
+  font-size: var(--p-fs-ui);
+  font-weight: 540;
+  color: var(--text-primary);
+}
+.step[data-status="blocked"] .mark {
+  color: rgb(var(--tone-blocked));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--tone-blocked) / 0.8);
+}
+.state {
+  font-size: var(--p-fs-label);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.blocked {
+  color: rgb(var(--tone-blocked));
+}
+.handling {
+  font-size: var(--p-fs-label);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.extra {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 0.5rem;
+}
+.fileChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fileChips li {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: var(--p-fs-label);
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+}

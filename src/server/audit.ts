@@ -1,11 +1,14 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
+import { allowedPrivateHosts, checkUrl, isBlockedAddress, safeFetch } from "./net/safeFetch";
 import type { Db } from "./db";
 import { id, json, now } from "./db";
 import type { Actor } from "./auth/users";
 import { record } from "./activity";
 import { emit } from "./events";
 import { assertStaff } from "./crm";
+import { deriveFindings } from "./audit-findings";
+import type { AuditFinding, PassedCheck } from "./audit-findings";
 
 /**
  * Business audit — public digital presence only.
@@ -37,65 +40,32 @@ export type AuditResult = {
   findings: Finding[];
   unknowns: string[];
   summary: string;
+  /** Business Audit 2.0 (absent on audits stored before it): evidence-backed findings and passed checks. */
+  analysis?: "audit-findings@2";
+  detailed?: AuditFinding[];
+  passed?: PassedCheck[];
 };
 
 const UA = "Mozilla/5.0 (compatible; PublicSiteAudit/1.0; read-only)";
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT = 10_000;
 
-function privateAddress(ip: string) {
-  if (isIP(ip) === 4) {
-    const [a, b] = ip.split(".").map(Number);
-    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
-  }
-  const v = ip.toLowerCase();
-  return v === "::1" || v === "::" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80") || v.startsWith("ff") || v.startsWith("::ffff:127.") || v.startsWith("::ffff:10.") || v.startsWith("::ffff:192.168.");
-}
-
-/** Hosts allowed despite resolving privately: tests and local development only. */
-const allowedPrivate = () => (process.env.NODE_ENV === "production" && !process.env.AUDIT_TEST_MODE ? [] : (process.env.AUDIT_ALLOW_PRIVATE_HOSTS ?? "").split(",").map((s) => s.trim()).filter(Boolean));
-
+/** Syntactic + DNS check used before queueing an audit. Connection-time checks happen in safeFetch. */
 export async function assertPublicUrl(raw: string): Promise<URL> {
-  let url: URL;
-  try {
-    url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
-  } catch {
-    throw new Error("That is not a valid web address.");
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("Only http and https addresses can be audited.");
-  if (url.username || url.password) throw new Error("Addresses with credentials are not audited.");
-  if (url.port && !["80", "443", ""].includes(url.port) && !allowedPrivate().includes(url.host)) throw new Error("Only standard web ports are audited.");
-  if (allowedPrivate().includes(url.host)) return url;
-  const addrs = isIP(url.hostname) ? [{ address: url.hostname }] : await lookup(url.hostname, { all: true }).catch(() => []);
+  const url = checkUrl(raw);
+  if (allowedPrivateHosts().includes(url.host)) return url;
+  const host = url.hostname.replace(/^\[|\]$/g, "");
+  if (isIP(host)) return url;
+  const addrs = await lookup(host, { all: true }).catch(() => []);
   if (!addrs.length) throw new Error("That domain does not resolve.");
-  if (addrs.some((a) => privateAddress(a.address))) throw new Error("That address is not public.");
+  if (addrs.some((a) => isBlockedAddress(a.address))) throw new Error("That address is not public.");
   return url;
 }
 
-async function get(url: URL, hops = 0): Promise<{ res: Response; body: string; url: URL; ms: number }> {
-  await assertPublicUrl(url.toString());
-  const started = Date.now();
-  const res = await fetch(url, { redirect: "manual", headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,text/plain,application/xml;q=0.9" }, signal: AbortSignal.timeout(TIMEOUT) });
-  if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
-    if (hops >= 3) throw new Error("Too many redirects.");
-    return get(new URL(res.headers.get("location")!, url), hops + 1);
-  }
-  const reader = res.body?.getReader();
-  let bytes = 0;
-  const chunks: Uint8Array[] = [];
-  if (reader) {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      bytes += value.byteLength;
-      if (bytes > MAX_BYTES) {
-        await reader.cancel();
-        break;
-      }
-      chunks.push(value);
-    }
-  }
-  return { res, body: Buffer.concat(chunks).toString("utf8"), url, ms: Date.now() - started };
+/** One bounded, SSRF-guarded GET (see src/server/net/safeFetch.ts). */
+async function get(url: URL): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
+  const r = await safeFetch(url, { timeoutMs: TIMEOUT, maxBytes: MAX_BYTES, userAgent: UA });
+  return { res: { status: r.status, ok: r.status >= 200 && r.status < 300, headers: new Headers(r.headers) }, body: r.body, url: r.url, ms: r.ms };
 }
 
 const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1] ?? null;
@@ -207,7 +177,9 @@ export function analyze(requestedUrl: string, finalUrl: string, html: string, ht
   const serious = F.filter((f) => f.severity === "high").length;
   const medium = F.filter((f) => f.severity === "medium").length;
   const summary = `Public read of ${finalUrl}: ${F.length} findings (${serious} high, ${medium} medium). ${technology.length ? `Publicly declared technology: ${technology.map((t) => t.name).join(", ")}.` : "No technology publicly declared."} One page, one sample; see unknowns.`;
-  return { method: "public-v1", requestedUrl, finalUrl, fetchedAt: now(), http, page, robots, sitemap, technology, findings: F, unknowns, summary };
+  const fetchedAt = now();
+  const v2 = deriveFindings({ html, finalUrl, fetchedAt, http, robots, sitemap });
+  return { method: "public-v1", requestedUrl, finalUrl, fetchedAt, http, page, robots, sitemap, technology, findings: F, unknowns, summary, analysis: "audit-findings@2", detailed: v2.findings, passed: v2.passed };
 }
 
 export async function auditWebsite(rawUrl: string): Promise<AuditResult> {
@@ -230,7 +202,7 @@ export async function auditWebsite(rawUrl: string): Promise<AuditResult> {
   }
   const home = await get(start);
   const headers: Record<string, string> = {};
-  for (const k of ["server", "x-powered-by", "content-type", "cache-control", "strict-transport-security", "content-security-policy", "content-encoding"]) {
+  for (const k of ["server", "x-powered-by", "content-type", "cache-control", "strict-transport-security", "content-security-policy", "content-encoding", "x-robots-tag"]) {
     const v = home.res.headers.get(k);
     if (v) headers[k] = v.slice(0, 200);
   }

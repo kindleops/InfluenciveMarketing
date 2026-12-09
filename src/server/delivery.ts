@@ -195,8 +195,11 @@ export async function addDeliverable(db: Db, actor: Actor, projectId: string, d:
 
 export async function submitDeliverable(db: Db, actor: Actor, deliverableId: string) {
   assertStaff(actor, "project.write");
-  const d = await db.get<{ id: string; project_id: string; title: string; status: string }>("SELECT * FROM deliverables WHERE id = ?", [deliverableId]);
+  const d = await db.get<{ id: string; project_id: string; title: string; status: string; review_state: string | null }>("SELECT * FROM deliverables WHERE id = ?", [deliverableId]);
   if (!d || !["in_progress", "changes_requested", "planned"].includes(d.status)) throw new Error("This deliverable can't be submitted now.");
+  // Internal review is optional; once asked for, it must finish before the client sees the work.
+  if (d.review_state === "pending") throw new Error("This deliverable is awaiting internal review. Record the review before submitting it to the client.");
+  if (d.review_state === "changes_requested") throw new Error("Internal review asked for changes. Request another review once they're made.");
   const p = (await db.get<ProjectRow>("SELECT * FROM projects WHERE id = ?", [d.project_id]))!;
   await db.tx(async (tx) => {
     await tx.run("UPDATE deliverables SET status = 'submitted', submitted_at = ?, submitted_by = ?, updated_at = ? WHERE id = ?", [now(), actor.id, now(), deliverableId]);

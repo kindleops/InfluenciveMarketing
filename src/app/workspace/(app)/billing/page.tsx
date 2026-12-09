@@ -1,33 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { Tone } from "@/portal/status";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan, STAFF_LABEL } from "@/server/auth/roles";
-import { paymentProvider, revenue } from "@/server/billing";
+import { PAYMENT_STATE_LABEL, paymentProvider, revenue, type PaymentState } from "@/server/billing";
+import { webhookStatus } from "@/server/webhooks";
 import { policies } from "@/server/policy";
 import { Empty, PageHead, Status } from "@/components/portal/ui";
 import { Card, Notice, Pill, Table } from "@/components/workspace/ui";
 import { ActionForm, Field, Select } from "@/components/workspace/forms";
-import { day, money } from "@/components/workspace/format";
-import { invoiceOptions, listInvoices } from "@/components/workspace/delivery/queries";
-import { invoiceStatus } from "@/components/workspace/delivery/tones";
+import { ago, day, money } from "@/components/workspace/format";
 import { denied } from "@/components/workspace/delivery/parse";
 import { NoAccess } from "@/components/workspace/delivery/NoAccess";
-import s from "@/components/workspace/delivery/delivery.module.css";
-import { createInvoiceAction, issueInvoiceAction, recordPaymentAction } from "./actions";
+import { billingOptions, invoiceLedger, type LedgerRow } from "@/components/workspace/billing/queries";
+import s from "@/components/workspace/automation/ops.module.css";
+import {
+  createInvoiceAction,
+  createMilestoneInvoiceAction,
+  createRetainerInvoiceAction,
+  issueInvoiceAction,
+  recordPaymentAction,
+  sendHostedInvoiceAction,
+  syncInvoiceAction,
+  voidInvoiceAction,
+} from "./actions";
 
 export const metadata: Metadata = { title: "Billing" };
 
+const STATUS: Record<string, { label: string; tone: Tone }> = {
+  draft: { label: "Draft", tone: "quiet" },
+  issued: { label: "Issued, unpaid", tone: "attention" },
+  paid: { label: "Paid", tone: "positive" },
+  void: { label: "Void", tone: "quiet" },
+};
+const STATE_TONE: Record<PaymentState, Tone> = { open: "attention", recorded: "positive", paid: "positive", failed: "blocked", partially_refunded: "attention", refunded: "quiet", void: "quiet" };
+const PROVIDER_LABEL: Record<string, string> = { manual: "Manual", stripe: "Stripe", stripe_test: "Stripe (test mode)" };
+
 /**
- * Revenue, classified strictly, and the invoice record. No payment provider
- * is connected, so nothing here charges, refunds or sends.
+ * Revenue, classified strictly, and the invoice record. With Stripe
+ * configured, drafts can be issued as hosted invoices the client pays on
+ * Stripe's page; payment state arrives only through verified webhooks.
+ * Nothing here charges a card or refunds.
  */
-export default async function Billing() {
+export default async function Billing({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const staff = await requireStaff("invoice.read").catch(denied);
   if ("error" in staff) return <NoAccess title="Billing" needs="invoice.read" />;
+  const page = Math.max(1, Math.min(500, Number.parseInt((await searchParams).page ?? "1", 10) || 1));
   const db = await requireDb();
   const canWrite = staffCan(staff.role, "invoice.write");
-  const [r, invoices, options, pol] = await Promise.all([revenue(db), listInvoices(db, staff), invoiceOptions(db, staff), policies(db)]);
+  const [r, ledger, options, pol, sync] = await Promise.all([revenue(db), invoiceLedger(db, staff, page), billingOptions(db, staff), policies(db), webhookStatus(db, "stripe")]);
   const provider = paymentProvider();
   const p = (a: string) => pol.find((x) => x.action === a)!;
   const who = (a: string) => {
@@ -37,36 +59,86 @@ export default async function Billing() {
     return x.approvers.map((role) => STAFF_LABEL[role]).join(", ") || "Nobody configured";
   };
   const nowMs = Date.now();
+  const thisMonth = new Date().toISOString().slice(0, 7);
 
   const revenueFigures: [string, number, string][] = [
     ["Contracted", r.contracted, "Executed agreements, one-time lines"],
     ["Invoiced", r.invoiced, "Issued and paid invoices"],
-    ["Collected", r.collected, "Invoices recorded as paid"],
+    ["Collected", r.collected, "Provider-confirmed or recorded payments"],
     ["Outstanding", r.outstanding, "Issued, not yet paid"],
-    ["Recurring / month", r.recurringMonthly, "Monthly lines in executed agreements"],
+    ["Refunded", r.refunded, "Refunds made in the provider, reported separately"],
+    ["Recurring / month", r.recurring, "Monthly lines in executed agreements"],
   ];
+
+  const actionsFor = (i: LedgerRow) => {
+    if (!canWrite) return <span className={s.faint}>—</span>;
+    const stripeHosted = i.provider.startsWith("stripe") && i.provider_ref;
+    const unpaid = (i.status === "draft" || i.status === "issued") && i.amount_paid_cents === 0;
+    const items = [
+      i.status === "draft" && provider.connected && (
+        <ActionForm
+          key="send"
+          action={sendHostedInvoiceAction}
+          submit={provider.mode === "test" ? "Issue payment page (test)" : "Issue payment page"}
+          inline
+          hidden={{ invoiceId: i.id }}
+          confirm={`Issue ${i.number} as a Stripe hosted invoice${provider.mode === "test" ? " in test mode" : ""}? The client pays on Stripe's page; nothing is charged by this system.`}
+        />
+      ),
+      i.status === "draft" && <ActionForm key="issue" action={issueInvoiceAction} submit="Mark issued" inline hidden={{ invoiceId: i.id }} confirm={`Mark ${i.number} as issued? Send it through your accounting system; this system does not send it.`} />,
+      i.status === "issued" && (
+        <ActionForm key="pay" action={recordPaymentAction} submit="Record payment" inline hidden={{ invoiceId: i.id }}>
+          <Field label="Payment reference" name="reference" required placeholder="Bank or accounting ref" />
+        </ActionForm>
+      ),
+      stripeHosted && provider.connected && i.status !== "void" && <ActionForm key="sync" action={syncInvoiceAction} submit="Sync from Stripe" variant="ghost" inline hidden={{ invoiceId: i.id }} />,
+      unpaid && (
+        <details key="void" className={s.disclose}>
+          <summary>Void</summary>
+          <div>
+            <ActionForm action={voidInvoiceAction} submit="Void invoice" variant="danger" hidden={{ invoiceId: i.id }} confirm={`Void ${i.number}?${stripeHosted ? " Its Stripe payment page is voided too." : ""}`}>
+              <Field label="Reason" name="reason" required />
+            </ActionForm>
+          </div>
+        </details>
+      ),
+    ].filter(Boolean);
+    return items.length ? <div className={s.actions}>{items}</div> : <span className={s.faint}>—</span>;
+  };
 
   return (
     <div className={s.page}>
-      <PageHead title="Billing" lead="Revenue computed from records, and the invoices the studio has recorded. Test companies are excluded from every figure." />
+      <PageHead title="Billing" lead="Revenue computed from records, and every invoice with its provider state. Test companies, test records and Stripe test-mode invoices are excluded from every figure." />
 
-      <Notice tone="warn" title="No payment provider">
-        {provider.note} This system has no charge or refund function{p("payment.charge").mode === "deny" && p("payment.refund").mode === "deny" ? ", and both are denied by policy" : ""}. Payments are recorded by someone with authority, with a reference.
-      </Notice>
+      {!provider.connected ? (
+        <Notice tone="warn" title="No payment provider">
+          {provider.note} This system has no charge or refund function{p("payment.charge").mode === "deny" && p("payment.refund").mode === "deny" ? ", and both are denied by policy" : ""}. Payments are recorded by someone with authority, with a reference.
+        </Notice>
+      ) : provider.mode === "test" ? (
+        <div className={s.banner} role="note">
+          <b>Stripe test mode</b>
+          <span>{provider.note} Payment pages show Stripe&apos;s test banner; no real card can be charged.</span>
+        </div>
+      ) : (
+        <Notice tone="info" title="Stripe live mode">
+          {provider.note}
+        </Notice>
+      )}
 
       <section aria-labelledby="rev-title">
         <h2 id="rev-title" className={s.h2}>
           Revenue
         </h2>
-        <dl className={s.figures}>
+        <dl className={s.metrics}>
           {revenueFigures.map(([label, v, hint]) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>{money(v, r.currency)}</dd>
-              <small>{hint}</small>
+              <dd className={s.hint}>{hint}</dd>
             </div>
           ))}
         </dl>
+        {r.excludedInvoices > 0 && <p className={s.note}>{r.excludedInvoices} test or test-mode {r.excludedInvoices === 1 ? "invoice is" : "invoices are"} listed below but excluded from these figures.</p>}
       </section>
 
       <section aria-labelledby="pipe-title">
@@ -90,38 +162,51 @@ export default async function Billing() {
         <p className={s.note}>A proposal becomes contracted revenue only when its agreement is recorded as executed with signature evidence.</p>
       </section>
 
-      <Card title="Invoices" count={invoices.length} flush>
+      <Card title="Invoices" count={ledger.total} flush>
         <Table
-          head={["Invoice", "Client", "Project", "Description", "Amount", "Status", "Issued", "Due", "Paid", canWrite ? "Action" : ""]}
-          rows={invoices.map((i) => {
-            const st = invoiceStatus(i.status);
+          head={["Invoice", "Client", "Description", "Amount", "Status", "Provider", "Payment page", "Issued", "Due", "Paid", canWrite ? "Actions" : ""]}
+          rows={ledger.rows.map((i) => {
+            const st = STATUS[i.status] ?? { label: i.status, tone: "quiet" as Tone };
             const overdue = i.status === "issued" && i.due_at != null && Date.parse(i.due_at) < nowMs;
+            const test = i.is_test === 1 || i.company_test === 1;
             return [
               <span key="n" className={s.rowMain}>
                 <b className={s.nowrap}>{i.number}</b>
-                {i.is_test === 1 && <Pill tone="test">Test</Pill>}
+                {test && <Pill tone="test">Test</Pill>}
+                {i.kind !== "one_time" && <Pill tone="quiet">{i.kind === "milestone" ? "Milestone" : "Retainer"}</Pill>}
               </span>,
-              <Link key="c" href={`/workspace/companies/${i.company_id}`}>
-                {i.company_name}
-              </Link>,
-              i.project_id ? (
-                <Link key="p" href={`/workspace/projects/${i.project_id}`} className={s.nowrap}>
-                  {i.project_ref}
-                </Link>
-              ) : (
-                <span key="p" className={s.faint}>
-                  —
-                </span>
-              ),
+              <span key="c" className={s.rowMain}>
+                <Link href={`/workspace/companies/${i.company_id}`}>{i.company_name}</Link>
+                {i.project_id && (
+                  <Link href={`/workspace/projects/${i.project_id}`} className={`${s.nowrap} ${s.small} ${s.muted}`}>
+                    {i.project_ref}
+                  </Link>
+                )}
+              </span>,
               <span key="d" className={s.small}>
                 {i.description}
               </span>,
-              <b key="a" className={s.nowrap}>
-                {money(i.amount_cents, i.currency)}
-              </b>,
+              <span key="a" className={`${s.nowrap} ${s.tnum}`}>
+                <b>{money(i.amount_cents, i.currency)}</b>
+                {i.amount_refunded_cents > 0 && <span className={`${s.small} ${s.muted}`}> · {money(i.amount_refunded_cents, i.currency)} refunded</span>}
+              </span>,
               <span key="s" className={s.rowMain}>
                 <Status tone={overdue ? "blocked" : st.tone} label={overdue ? "Overdue" : st.label} />
+                {i.payment_state && i.payment_state !== "open" && i.payment_state !== "void" && <Status tone={STATE_TONE[i.payment_state] ?? "quiet"} label={PAYMENT_STATE_LABEL[i.payment_state] ?? i.payment_state} />}
               </span>,
+              <span key="pv" className={`${s.small} ${s.nowrap}`}>
+                {PROVIDER_LABEL[i.provider] ?? i.provider}
+              </span>,
+              i.payment_url && i.status !== "void" ? (
+                <a key="u" className={s.ext} href={i.payment_url} target="_blank" rel="noopener noreferrer">
+                  {i.status === "paid" ? "Receipt" : "Payment page"}
+                  <span className={s.srOnly}> for {i.number} (opens Stripe in a new tab)</span>
+                </a>
+              ) : (
+                <span key="u" className={s.faint}>
+                  —
+                </span>
+              ),
               <span key="i" className={s.nowrap}>
                 {day(i.issued_at)}
               </span>,
@@ -131,17 +216,7 @@ export default async function Billing() {
               <span key="pd" className={s.nowrap}>
                 {day(i.paid_at)}
               </span>,
-              canWrite && i.status === "draft" ? (
-                <ActionForm key="x" action={issueInvoiceAction} submit="Mark issued" inline hidden={{ invoiceId: i.id }} confirm={`Mark ${i.number} as issued? Send it through your accounting system; this system does not send it.`} />
-              ) : canWrite && i.status === "issued" ? (
-                <ActionForm key="x" action={recordPaymentAction} submit="Record payment" inline hidden={{ invoiceId: i.id }}>
-                  <Field label="Payment reference" name="reference" required placeholder="Bank or accounting ref" />
-                </ActionForm>
-              ) : (
-                <span key="x" className={s.faint}>
-                  —
-                </span>
-              ),
+              <span key="x">{actionsFor(i)}</span>,
             ];
           })}
           empty={
@@ -150,6 +225,22 @@ export default async function Billing() {
             </div>
           }
         />
+        {(page > 1 || ledger.hasMore) && (
+          <nav aria-label="Invoice pages" className={`${s.row} ${s.pad}`}>
+            {page > 1 ? (
+              <Link className={s.ext} href={page === 2 ? "/workspace/billing" : `/workspace/billing?page=${page - 1}`}>
+                Newer invoices
+              </Link>
+            ) : (
+              <span />
+            )}
+            {ledger.hasMore && (
+              <Link className={s.ext} href={`/workspace/billing?page=${page + 1}`}>
+                Older invoices
+              </Link>
+            )}
+          </nav>
+        )}
       </Card>
 
       <div className={s.grid2}>
@@ -159,7 +250,7 @@ export default async function Billing() {
           ) : options.companies.length ? (
             <ActionForm action={createInvoiceAction} submit="Record draft invoice" variant="primary">
               <Select label="Client" name="companyId" required options={options.companies.map((c) => ({ value: c.id, label: `${c.name}${c.is_test ? " (test)" : ""}` }))} />
-              <Select label="Project (optional)" name="projectId" options={[{ value: "", label: "No project" }, ...options.projects.map((p) => ({ value: p.id, label: `${p.ref} · ${p.company_name}` }))]} />
+              <Select label="Project (optional)" name="projectId" options={[{ value: "", label: "No project" }, ...options.projects.map((pr) => ({ value: pr.id, label: `${pr.ref} · ${pr.company_name}` }))]} />
               <Field label="Description" name="description" required placeholder="e.g. Phase 1 — discovery and architecture" />
               <Field label="Amount (USD)" name="amount" type="text" required placeholder="2500.00" hint="In dollars; stored exactly in cents." />
               <Field label="Due date (optional)" name="dueAt" type="date" />
@@ -168,14 +259,65 @@ export default async function Billing() {
             <Empty title="No client organizations yet" body="Invoices are for clients. A company becomes a client when its agreement is executed." />
           )}
         </Card>
+
+        <Card title="Payment sync">
+          <ul className={s.list} role="list">
+            <li>
+              <div className={s.row}>
+                <span className={s.title}>Webhook signature secret</span>
+                <Status tone={provider.webhook ? "positive" : "attention"} label={provider.webhook ? "Configured" : "Not configured"} />
+              </div>
+              <span className={`${s.small} ${s.muted}`}>{provider.webhook ? "Stripe events are verified before anything changes." : "Without STRIPE_WEBHOOK_SECRET every webhook is refused, so payments on hosted invoices are not synchronized. Use “Sync from Stripe” on an invoice instead."}</span>
+            </li>
+            <li>
+              <div className={s.row}>
+                <span className={s.title}>Last Stripe event</span>
+                <span className={`${s.small} ${s.muted}`}>{sync.last ? `${sync.last.type} · ${ago(sync.last.received_at)}` : "None received"}</span>
+              </div>
+              <span className={`${s.small} ${s.faint} ${s.tnum}`}>
+                {sync.processed} processed · {sync.ignored} ignored · {sync.failed} failed
+              </span>
+              {sync.failed > 0 && <span className={`${s.small} ${s.muted}`}>Failed deliveries are retried by Stripe and processed once; see Automation for details.</span>}
+            </li>
+          </ul>
+          <p className={s.note}>Endpoint: /api/webhooks/stripe (API version 2024-06-20). Events handled: invoice paid, payment failed, invoice voided, charge refunded.</p>
+        </Card>
+
+        {canWrite && (
+          <Card title="Invoice a milestone">
+            {options.milestones.length ? (
+              <ActionForm action={createMilestoneInvoiceAction} submit="Record milestone invoice">
+                <Select label="Milestone" name="milestoneId" required options={options.milestones.map((m) => ({ value: m.id, label: `${m.ref} · ${m.name} (${m.company_name})` }))} />
+                <Field label="Amount (USD)" name="amount" required placeholder="5000.00" />
+                <Field label="Due date (optional)" name="dueAt" type="date" />
+              </ActionForm>
+            ) : (
+              <Empty title="No milestones to invoice" body="Client projects' milestones appear here until each has an invoice." />
+            )}
+          </Card>
+        )}
+
+        {canWrite && options.companies.length > 0 && (
+          <Card title="Monthly retainer">
+            <ActionForm action={createRetainerInvoiceAction} submit="Record retainer invoice">
+              <Select label="Client" name="companyId" required options={options.companies.map((c) => ({ value: c.id, label: `${c.name}${c.is_test ? " (test)" : ""}` }))} />
+              <Select label="Project (optional)" name="projectId" options={[{ value: "", label: "No project" }, ...options.projects.map((pr) => ({ value: pr.id, label: `${pr.ref} · ${pr.company_name}` }))]} />
+              <Field label="Month" name="period" type="month" required defaultValue={thisMonth} />
+              <Field label="Amount (USD)" name="amount" required placeholder="1500.00" />
+              <Field label="Label (optional)" name="label" placeholder="e.g. Monitoring and tuning" />
+            </ActionForm>
+            <p className={s.note}>One invoice per client, project and month; recording the same month again changes nothing. No subscription is created and no card is stored.</p>
+          </Card>
+        )}
+
         <Card title="Who can do what">
           <ul className={s.list} role="list">
             <li>
               <div className={s.row}>
-                <span className={s.title}>Issue an invoice</span>
+                <span className={s.title}>Issue or void an invoice</span>
                 <Pill>{who("invoice.issue")}</Pill>
               </div>
-              <span className={`${s.small} ${s.muted}`}>{p("invoice.issue").why} Recorded here; sent through your accounting system.</span>
+              <span className={`${s.small} ${s.muted}`}>{p("invoice.issue").why} Includes issuing a hosted payment page.</span>
             </li>
             <li>
               <div className={s.row}>
@@ -189,14 +331,14 @@ export default async function Billing() {
                 <span className={s.title}>Charge a card or account</span>
                 <Status tone="quiet" label={who("payment.charge")} />
               </div>
-              <span className={`${s.small} ${s.muted}`}>Policy: {p("payment.charge").mode === "deny" ? "denied" : p("payment.charge").mode}. {p("payment.charge").why}</span>
+              <span className={`${s.small} ${s.muted}`}>Policy: {p("payment.charge").mode === "deny" ? "denied" : p("payment.charge").mode}. This system has no charge function; clients pay hosted invoices themselves.</span>
             </li>
             <li>
               <div className={s.row}>
                 <span className={s.title}>Issue a refund</span>
                 <Status tone="quiet" label={who("payment.refund")} />
               </div>
-              <span className={`${s.small} ${s.muted}`}>Policy: {p("payment.refund").mode === "deny" ? "denied" : p("payment.refund").mode}. {p("payment.refund").why}</span>
+              <span className={`${s.small} ${s.muted}`}>Policy: {p("payment.refund").mode === "deny" ? "denied" : p("payment.refund").mode}. Refunds are made by a person in Stripe and recorded here from its webhook; never initiated automatically.</span>
             </li>
           </ul>
           <p className={s.note}>Policies are set by the founder in Settings.</p>

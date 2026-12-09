@@ -11,12 +11,21 @@ import { Sparkline } from "@/components/portal/charts/Sparkline";
 import { Horizon, type HorizonItem } from "@/components/portal/command/Horizon";
 import { InsightCard } from "@/components/portal/command/Insights";
 import { Avatar, Delta, Empty, Icon, Panel, PanelHead, PLink, Segments, Status, TextLink } from "@/components/portal/ui";
+import { AccountOverview } from "@/components/portal/overview/AccountOverview";
 import s from "@/components/portal/command/command.module.css";
 
-export const metadata = { title: "Command" };
+export const metadata = { title: "Overview" };
 
-export default async function CommandPage() {
-  const { session, source } = await requirePortal();
+export default async function OverviewPage() {
+  const portal = await requirePortal();
+  // A real client account: everything from their engagement records.
+  if (!portal.session.demo) return <AccountOverview portal={portal} />;
+  return <DemoCommand portal={portal} />;
+}
+
+/** The illustrative growth-system home, shown only with developer fixtures (labelled "Demo data"). */
+async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requirePortal>> }) {
+  const { session, source } = portal;
   const now = Date.now();
   const tz = session.client.timezone;
   const { client, user } = session;
@@ -87,7 +96,7 @@ export default async function CommandPage() {
   const statement =
     setupOpen.length > 0 && !report ? (
       <>
-        Your command center <em>is being prepared.</em>
+        Your engagement <em>is being prepared</em>: {setupOpen.length} setup step{setupOpen.length === 1 ? "" : "s"} left.
       </>
     ) : moving.length ? (
       <>

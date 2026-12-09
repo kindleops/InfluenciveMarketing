@@ -5,21 +5,26 @@ import { revalidatePath } from "next/cache";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { drainAll } from "@/server/handlers";
-import { createInvoice, issueInvoice, recordPayment } from "@/server/billing";
+import { createInvoice, createMilestoneInvoice, createRetainerInvoice, issueInvoice, recordPayment, sendHostedInvoice, syncInvoice, voidInvoice } from "@/server/billing";
 import type { ActionResult } from "@/components/workspace/forms";
 import { denied, dollarsToCents, Invalid, optionalDate, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 
 /**
- * Billing actions. Nothing here moves money: invoices are records the
- * studio issues through its own accounting, and payments are recorded with
- * a reference. Issuing and recording payments are policy-gated in the
- * domain; a refusal comes back with the policy's reason.
+ * Billing actions. Nothing here charges a card or refunds: invoices are
+ * either recorded (manual) or issued as a hosted page the client pays on
+ * the provider's site. Issuing, voiding and recording payments are
+ * policy-gated in the domain; a refusal comes back with the policy's reason.
  */
 
 const refresh = (projectId?: string | null) => {
   revalidatePath("/workspace/billing");
   if (projectId) revalidatePath(`/workspace/projects/${projectId}`);
 };
+
+async function projectOf(invoiceId: string) {
+  const db = await requireDb();
+  return (await db.get<{ project_id: string | null }>("SELECT project_id FROM invoices WHERE id = ?", [invoiceId]))?.project_id ?? null;
+}
 
 export async function createInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
   const staff = await requireStaff("invoice.write").catch(denied);
@@ -37,7 +42,41 @@ export async function createInvoiceAction(_: ActionResult, form: FormData): Prom
     }
     await createInvoice(db, staff, { companyId, projectId, description, amountCents, dueAt });
     refresh(projectId);
-    return { ok: true, message: "Draft invoice recorded. Issue it when it has been sent through your accounting system." };
+    return { ok: true, message: "Draft invoice recorded. Issue it manually, or send it as a secure payment page when a provider is connected." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function createMilestoneInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const milestoneId = recordId(form, "milestoneId", "mls");
+    const amountCents = dollarsToCents(form, "amount");
+    const dueAt = optionalDate(form, "dueAt");
+    const db = await requireDb();
+    const id = await createMilestoneInvoice(db, staff, { milestoneId, amountCents, dueAt });
+    refresh(await projectOf(id));
+    return { ok: true, message: "Draft milestone invoice recorded." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function createRetainerInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const companyId = recordId(form, "companyId", "co");
+    const projectId = optionalRecordId(form, "projectId", "prj");
+    const period = text(form, "period", { max: 7, required: "Choose the month." });
+    const amountCents = dollarsToCents(form, "amount");
+    const label = text(form, "label", { max: 200 });
+    const db = await requireDb();
+    const r = await createRetainerInvoice(db, staff, { companyId, projectId, period, amountCents, label: label || undefined });
+    refresh(projectId);
+    return { ok: true, message: r.created ? `Draft retainer invoice for ${period} recorded.` : `A retainer invoice for ${period} already exists (${r.number}); nothing new was created.` };
   } catch (e) {
     return problem(e);
   }
@@ -51,9 +90,38 @@ export async function issueInvoiceAction(_: ActionResult, form: FormData): Promi
     const db = await requireDb();
     await issueInvoice(db, staff, invoiceId);
     after(() => drainAll(db));
-    const inv = await db.get<{ project_id: string | null }>("SELECT project_id FROM invoices WHERE id = ?", [invoiceId]);
-    refresh(inv?.project_id);
+    refresh(await projectOf(invoiceId));
     return { ok: true, message: "Marked issued. Nothing was sent or charged by this system." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function sendHostedInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const invoiceId = recordId(form, "invoiceId", "inv");
+    const db = await requireDb();
+    const r = await sendHostedInvoice(db, staff, invoiceId);
+    after(() => drainAll(db));
+    refresh(await projectOf(invoiceId));
+    return { ok: true, message: `Issued with a secure payment page${r.mode === "test" ? " (Stripe test mode: no real payment possible)" : ""}. The client is emailed the link only if outbound email is on.` };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function syncInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const invoiceId = recordId(form, "invoiceId", "inv");
+    const db = await requireDb();
+    const r = await syncInvoice(db, staff, invoiceId);
+    after(() => drainAll(db));
+    refresh(await projectOf(invoiceId));
+    return { ok: true, message: r.changed ? `Updated from Stripe: ${r.status}.` : `No change; Stripe reports ${r.status}.` };
   } catch (e) {
     return problem(e);
   }
@@ -68,9 +136,23 @@ export async function recordPaymentAction(_: ActionResult, form: FormData): Prom
     const db = await requireDb();
     await recordPayment(db, staff, invoiceId, reference);
     after(() => drainAll(db));
-    const inv = await db.get<{ project_id: string | null }>("SELECT project_id FROM invoices WHERE id = ?", [invoiceId]);
-    refresh(inv?.project_id);
+    refresh(await projectOf(invoiceId));
     return { ok: true, message: "Payment recorded. Collected revenue now includes it." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function voidInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const invoiceId = recordId(form, "invoiceId", "inv");
+    const reason = text(form, "reason", { max: 200, required: "Say why the invoice is void." });
+    const db = await requireDb();
+    await voidInvoice(db, staff, invoiceId, reason);
+    refresh(await projectOf(invoiceId));
+    return { ok: true, message: "Invoice voided." };
   } catch (e) {
     return problem(e);
   }

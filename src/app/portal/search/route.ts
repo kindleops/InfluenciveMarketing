@@ -1,5 +1,5 @@
 import { getPortal } from "@/portal/source";
-import { ALL_PAGES, hrefFor } from "@/portal/nav";
+import { ALL_PAGES, ACCOUNT_GROUPS, COMMAND, hrefFor, secondaryFor } from "@/portal/nav";
 import { METRICS, metricLabel } from "@/portal/format";
 import { CHANNEL, CONTENT_TYPE, CREATIVE_KIND, DELIVERABLE_CATEGORY, APPROVAL_CATEGORY } from "@/portal/status";
 import type { IconName } from "@/components/portal/ui/Icon";
@@ -36,7 +36,7 @@ export async function GET() {
     ...(report ? [{ group: "Quick actions", label: "Open latest report", hint: report.title, href: `/portal/deliverables?id=${report.id}`, icon: "analytics" as const }] : []),
     { group: "Quick actions", label: "Message the team", href: "/portal/messages?compose=1", icon: "messages" },
     { group: "Quick actions", label: "Download a deliverable", href: "/portal/deliverables", icon: "download" },
-    ...ALL_PAGES.map((p) => ({ group: "Pages", label: p.label, href: p.href, icon: p.icon })),
+    ...(session.demo ? ALL_PAGES : [COMMAND, ...ACCOUNT_GROUPS.flatMap((g) => g.items), ...secondaryFor(false), { href: "/portal/welcome", label: "Onboarding", icon: "check" as const }]).map((p) => ({ group: "Pages", label: p.label, href: p.href, icon: p.icon })),
     ...pending.map((a) => ({ group: "Approvals", label: a.title, hint: APPROVAL_CATEGORY[a.category], href: hrefFor({ kind: "approval", id: a.id }), icon: "approvals" as const })),
     ...campaigns.map((c) => ({ group: "Campaigns", label: c.name, hint: CHANNEL[c.channel], href: hrefFor({ kind: "campaign", id: c.id }), icon: "campaigns" as const, keywords: c.objective })),
     ...deliverables.map((d) => ({ group: "Deliverables", label: d.title, hint: DELIVERABLE_CATEGORY[d.category], href: hrefFor({ kind: "deliverable", id: d.id }), icon: "deliverables" as const, keywords: d.project })),
@@ -51,7 +51,7 @@ export async function GET() {
       icon: "analytics" as const,
     })),
     { group: "Settings", label: "Notification preferences", href: "/portal/settings", icon: "settings" },
-    { group: "Settings", label: "Connected accounts", href: "/portal/integrations", icon: "integrations" },
+    ...(session.demo ? [{ group: "Settings", label: "Connected accounts", href: "/portal/integrations", icon: "integrations" as const }] : []),
   ];
   return Response.json({ items }, { headers: { "Cache-Control": "private, no-store" } });
 }

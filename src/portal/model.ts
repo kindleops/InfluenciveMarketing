@@ -532,6 +532,8 @@ export interface Invoice {
   currency?: string;
   status: "paid" | "due" | "overdue" | "processing";
   lines: { label: string; amount: number }[];
+  /** A test record (test company or preview deployment): never real money. */
+  isTest?: boolean;
 }
 
 export interface Billing {
@@ -571,6 +573,13 @@ export interface OnboardingStep {
   prefilled?: boolean;
   /** The current user can answer this step in the portal. */
   answerable?: boolean;
+  /** Why this step can't move right now, from recorded data. */
+  blocked?: string;
+  /** The step asks for files: uploads are offered in place, filed under this category. */
+  assetCategory?: string;
+  /** Files already uploaded against this step. */
+  files?: { id: string; name: string; status: "available" | "quarantined" | "rejected" }[];
+  project?: string;
 }
 
 export interface NotificationPrefs {
@@ -580,4 +589,91 @@ export interface NotificationPrefs {
   replies: boolean;
   reports: boolean;
   digest: "off" | "daily" | "weekly";
+}
+
+/* ---- Engagement (real accounts) ------------------------------------------
+ * Served by the operating database only. The developer fixtures don't
+ * implement these, and screens that need them say so instead of inventing.
+ */
+
+export type ProjectStatusKey = "completed" | "blocked" | "at_risk" | "awaiting_client" | "awaiting_review" | "on_track";
+
+export interface PortalMilestone {
+  id: string;
+  name: string;
+  status: "pending" | "active" | "done";
+  dueAt?: ISODate;
+  completedAt?: ISODate;
+  workstream?: string;
+  description?: string;
+}
+
+export interface PortalProject {
+  id: string;
+  ref: string;
+  name: string;
+  /** The engagement template, e.g. "Automation build". */
+  kind: string;
+  /** onboarding | active | paused | delivered | closed */
+  stage: string;
+  isTest: boolean;
+  leadId?: string;
+  startedAt?: ISODate;
+  status: { key: ProjectStatusKey; label: string; definition: string; reasons: string[] };
+  milestones: PortalMilestone[];
+  /** Milestones done / total: the only progress measure shown. */
+  done: number;
+  total: number;
+  current?: PortalMilestone;
+  upcoming: PortalMilestone[];
+  waiting: { approvals: number; onboarding: number; changes: number };
+}
+
+export interface ChangeRequestItem {
+  id: string;
+  ref: string;
+  projectId: string;
+  project: string;
+  title: string;
+  detail?: string;
+  impact?: string;
+  amount?: number;
+  currency?: string;
+  status: "proposed" | "approved" | "rejected" | "withdrawn";
+  /** Who raised it. The other side decides. */
+  side: "studio" | "client";
+  requestedBy?: string;
+  decidedBy?: string;
+  decidedAt?: ISODate;
+  createdAt: ISODate;
+  awaitingYou: boolean;
+}
+
+export interface PortalFile {
+  id: string;
+  name: string;
+  categoryLabel: string;
+  size: number;
+  status: "available" | "quarantined" | "rejected";
+  /** Review note (why it was rejected, or that it is not scanned). */
+  note?: string;
+  createdAt: ISODate;
+  uploadedBy?: string;
+  side: "studio" | "client";
+  /** Uploaded by the signed-in user (they may delete it). */
+  mine: boolean;
+  project?: string;
+  linkedTo?: string;
+  onboardingItemId?: string;
+  /** Always downloaded as a file, never opened in the browser (e.g. SVG). */
+  unsafe: boolean;
+  isTest: boolean;
+}
+
+export interface ProjectUpdate {
+  id: string;
+  at: ISODate;
+  authorId: string;
+  body: string;
+  project?: string;
 }

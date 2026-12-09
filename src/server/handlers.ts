@@ -1,6 +1,6 @@
 import type { Db } from "./db";
 import type { Handler } from "./events";
-import { processDue } from "./events";
+import { PermanentError, processDue } from "./events";
 import { SYSTEM } from "./auth/users";
 import { runQualification } from "./qualification";
 import { requestAudit, runQueuedAudit } from "./audit";
@@ -8,6 +8,9 @@ import { notifyStaff } from "./comms";
 import { startEngagement } from "./delivery";
 import { createAssignment } from "./workforce";
 import { addTask } from "./crm";
+import { invoiceNotice } from "./billing";
+import { sendTemplate } from "./email";
+import { linkArchitectBlueprint, prepareDraftBrief } from "./intelligence";
 
 /**
  * What happens after each business event. Every handler is idempotent: it
@@ -32,6 +35,8 @@ export const REGISTRY: Record<string, Handler[]> = {
         return `qualification v${r.version}`;
       },
     },
+    // Intelligence: verify an "AI blueprint" claim against the ledger and link the run's cost to the opportunity.
+    { name: "link-architect-blueprint", run: async (db, p) => linkArchitectBlueprint(db, String(p.inquiryId)) },
   ],
   "qualification.completed": [
     {
@@ -51,15 +56,18 @@ export const REGISTRY: Record<string, Handler[]> = {
     },
     {
       name: "discovery-prep-assignment",
-      run: async (db, p) => {
+      run: async (db, p, ev) => {
         const o = await db.get<{ company_id: string; title: string }>("SELECT company_id, title FROM opportunities WHERE id = ?", [String(p.opportunityId)]);
         if (!o) return "missing";
-        const r = await createAssignment(db, SYSTEM, { key: `discovery-prep:${p.opportunityId}`, capability: "sales", title: `Prepare discovery: ${o.title}`, brief: "Review the inquiry, qualification and any audit; draft the discovery agenda from the recommended questions.", companyId: o.company_id, opportunityId: String(p.opportunityId) });
+        const r = await createAssignment(db, SYSTEM, { key: `discovery-prep:${p.opportunityId}`, capability: "sales", title: `Prepare discovery: ${o.title}`, brief: "Review the inquiry, qualification and any audit; draft the discovery agenda from the recommended questions.", companyId: o.company_id, opportunityId: String(p.opportunityId), originEventId: ev.id });
         return r ? "assignment created" : "assignment already existed";
       },
     },
+    // Intelligence: a draft opportunity brief, only when an AI provider is configured and none exists. Changes nothing else.
+    { name: "prepare-brief-draft", timeoutMs: 100_000, run: async (db, p) => prepareDraftBrief(db, String(p.opportunityId)) },
   ],
-  "audit.requested": [{ name: "run-audit", run: async (db, p) => runQueuedAudit(db, String(p.auditId)) }],
+  // Up to 3 fetches of 10 s each; the limit stays below the event claim length.
+  "audit.requested": [{ name: "run-audit", timeoutMs: 60_000, run: async (db, p) => runQueuedAudit(db, String(p.auditId)) }],
   "audit.completed": [
     {
       name: "requalify",
@@ -95,7 +103,22 @@ export const REGISTRY: Record<string, Handler[]> = {
       },
     },
   ],
-  "agreement.executed": [{ name: "start-engagement", run: async (db, p) => startEngagement(db, String(p.agreementId)) }],
+  "agreement.executed": [
+    {
+      name: "start-engagement",
+      timeoutMs: 60_000,
+      run: async (db, p) => {
+        try {
+          return await startEngagement(db, String(p.agreementId));
+        } catch (e) {
+          // Refusals by rule cannot succeed on retry: dead-letter them at once for a person.
+          const msg = e instanceof Error ? e.message : String(e);
+          if (/not found|not executed|not accepted|refused/i.test(msg)) throw new PermanentError(msg);
+          throw e;
+        }
+      },
+    },
+  ],
   "deliverable.submitted": [],
   "approval.received": [
     {
@@ -104,6 +127,29 @@ export const REGISTRY: Record<string, Handler[]> = {
         const d = await db.get<{ title: string }>("SELECT title FROM deliverables WHERE id = ?", [String(p.deliverableId)]);
         await notifyStaff(db, ["founder", "executive", "operator"], { kind: "approval", title: `Client approved: ${d?.title ?? "a deliverable"}`, href: `/workspace/projects/${p.projectId}` });
         return "notified";
+      },
+    },
+  ],
+  "invoice.issued": [
+    {
+      name: "email-invoice-link",
+      run: async (db, p) => {
+        const n = await invoiceNotice(db, String(p.invoiceId));
+        if (!n) throw new PermanentError("invoice missing");
+        if (!n.invoice.payment_url) return "manual invoice: sent through accounting, no email";
+        if (!n.contact) return "no client contact on record";
+        const sent = await db.get("SELECT id FROM communications WHERE correlation_id = ? AND template = 'invoice_available'", [n.invoice.id]);
+        if (sent) return "already recorded";
+        const r = await sendTemplate(db, SYSTEM, {
+          template: "invoice_available",
+          to: n.contact.email,
+          data: { name: n.contact.name, number: n.invoice.number, description: n.invoice.description, amountCents: n.invoice.amount_cents, currency: n.invoice.currency, dueAt: n.invoice.due_at, url: n.invoice.payment_url, testMode: n.invoice.provider === "stripe_test" },
+          companyId: n.invoice.company_id,
+          projectId: n.invoice.project_id,
+          correlationId: n.invoice.id,
+          isTest: n.invoice.is_test === 1,
+        });
+        return `invoice email ${r.status}`;
       },
     },
   ],

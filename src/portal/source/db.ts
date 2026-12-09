@@ -6,9 +6,15 @@ import { json, now as nowIso } from "@/server/db";
 import type { Actor } from "@/server/auth/users";
 import { clientCan, Forbidden, STAFF_LABEL, type StaffRole } from "@/server/auth/roles";
 import { decideDeliverable, postMessage, startThread as startDomainThread } from "@/server/delivery";
+import { clientChanges, clientProjects, clientUpdates, decideChange, proposeChange, withdrawChange } from "@/server/projects";
+import { clientFiles, deleteFile as deleteDomainFile } from "@/server/files";
 import type {
   ActivityEvent,
   ActivityKind,
+  ChangeRequestItem,
+  PortalFile,
+  PortalProject,
+  ProjectUpdate,
   Approval,
   AuditEntry,
   Billing,
@@ -66,6 +72,26 @@ const ACTIVITY_KIND: Record<string, ActivityKind> = {
   "invitation.accepted": "connected",
   "invoice.issued": "budget",
   "payment.recorded": "budget",
+  "project.update": "message",
+  "milestone.added": "scheduled",
+  "milestone.updated": "scheduled",
+  "change.proposed": "changes",
+  "change.approved": "approved",
+  "change.rejected": "changes",
+  "change.withdrawn": "changes",
+  "file.uploaded": "delivered",
+  "file.released": "approved",
+  "file.rejected": "changes",
+  "file.deleted": "changes",
+};
+
+/** Onboarding steps that ask for files, and the category uploads are filed under. */
+const ASSET_STEPS: Record<string, string> = {
+  brand_assets: "brand_assets",
+  requirements: "requirements",
+  processes: "reference",
+  security: "documents",
+  governance: "documents",
 };
 
 const PROJECT_STAGE: Record<string, string> = {
@@ -453,7 +479,7 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
      * thread_reads) and submissions for review (read once decided).
      */
     async notifications(): Promise<Notification[]> {
-      const [msgs, subs] = await Promise.all([
+      const [msgs, subs, crs] = await Promise.all([
         db.all<{ id: string; body: string; created_at: string; thread_id: string; subject: string; read_at: string | null }>(
           `SELECT m.id, m.body, m.created_at, t.id AS thread_id, t.subject, r.read_at
           FROM messages m JOIN threads t ON t.id = m.thread_id
@@ -464,6 +490,10 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
         ),
         db.all<{ id: string; title: string; submitted_at: string; status: string }>(
           "SELECT d.id, d.title, d.submitted_at, d.status FROM deliverables d JOIN projects p ON p.id = d.project_id WHERE p.company_id = ? AND d.submitted_at IS NOT NULL ORDER BY d.submitted_at DESC LIMIT 8",
+          [companyId],
+        ),
+        db.all<{ id: string; ref: string; title: string; created_at: string; status: string }>(
+          "SELECT c.id, c.ref, c.title, c.created_at, c.status FROM change_requests c JOIN projects p ON p.id = c.project_id WHERE p.company_id = ? AND c.requested_side = 'studio' ORDER BY c.created_at DESC LIMIT 6",
           [companyId],
         ),
       ]);
@@ -485,16 +515,30 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
           href: `/portal/approvals?id=${d.id}`,
           read: d.status !== "submitted",
         })),
+        ...crs.map((c) => ({
+          id: `n-${c.id}`,
+          at: c.created_at,
+          kind: "approval" as const,
+          title: `Scope change for your decision: ${c.title} (${c.ref})`,
+          href: `/portal/approvals#change-${c.id}`,
+          read: c.status !== "proposed",
+        })),
       ];
     },
 
     async billing(): Promise<Billing | null> {
       if (!clientCan(actor.role, "billing")) return null;
-      const rows = await db.all<{ id: string; number: string; description: string; amount_cents: number | string; currency: string; status: "issued" | "paid"; issued_at: string | null; due_at: string | null; created_at: string }>(
-        "SELECT id, number, description, amount_cents, currency, status, issued_at, due_at, created_at FROM invoices WHERE company_id = ? AND status IN ('issued', 'paid') ORDER BY COALESCE(issued_at, created_at) DESC",
-        [companyId],
-      );
-      if (!rows.length) return null;
+      const [rows, changes] = await Promise.all([
+        db.all<{ id: string; number: string; description: string; amount_cents: number | string; currency: string; status: "issued" | "paid"; issued_at: string | null; due_at: string | null; created_at: string; is_test: number | string }>(
+          "SELECT id, number, description, amount_cents, currency, status, issued_at, due_at, created_at, is_test FROM invoices WHERE company_id = ? AND status IN ('issued', 'paid') ORDER BY COALESCE(issued_at, created_at) DESC",
+          [companyId],
+        ),
+        clientChanges(db, actor),
+      ]);
+      const additionalWork = changes
+        .filter((c) => c.status === "approved" && c.amountCents)
+        .map((c) => ({ id: c.id, title: `${c.ref} · ${c.title}`, approvedAt: c.decidedAt ?? c.createdAt, amount: Number(c.amountCents) / 100, status: "approved" as const }));
+      if (!rows.length && !additionalWork.length) return null;
       const today = Date.now();
       const invoices: Invoice[] = rows.map((r) => {
         const amount = Number(r.amount_cents) / 100;
@@ -508,37 +552,58 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
           currency: r.currency && r.currency !== session.client.currency ? r.currency : undefined,
           status: r.status === "paid" ? "paid" : overdue ? "overdue" : "due",
           lines: [{ label: r.description, amount }],
+          isTest: Number(r.is_test) > 0 || undefined,
         };
       });
-      return { manual: true, invoices, additionalWork: [] };
+      return { manual: true, invoices, additionalWork };
     },
 
     // Nothing is connected to this backend yet; the page says so.
     integrations: async () => [],
 
     async onboarding(): Promise<OnboardingStep[]> {
-      const rows = await db.all<{ id: string; project_id: string; project_name: string; label: string; detail: string | null; owner: "client" | "studio"; status: string; value: string | null; prefilled: number | string | boolean }>(
-        `SELECT oi.id, oi.project_id, p.name AS project_name, oi.label, oi.detail, oi.owner, oi.status, oi.value, oi.prefilled
-        FROM onboarding_items oi JOIN projects p ON p.id = oi.project_id
-        WHERE oi.company_id = ? AND p.company_id = ? AND oi.status <> 'not_needed'
-        ORDER BY p.created_at, oi.position`,
-        [companyId, companyId],
-      );
+      const [rows, uploads] = await Promise.all([
+        db.all<{ id: string; key: string; project_id: string; project_name: string; project_health: string; label: string; detail: string | null; owner: "client" | "studio"; status: string; value: string | null; prefilled: number | string | boolean }>(
+          `SELECT oi.id, oi.key, oi.project_id, p.name AS project_name, p.health AS project_health, oi.label, oi.detail, oi.owner, oi.status, oi.value, oi.prefilled
+          FROM onboarding_items oi JOIN projects p ON p.id = oi.project_id
+          WHERE oi.company_id = ? AND p.company_id = ? AND oi.status <> 'not_needed'
+          ORDER BY p.created_at, oi.position`,
+          [companyId, companyId],
+        ),
+        db.all<{ id: string; name: string; status: "available" | "quarantined" | "rejected"; scan: string | null; onboarding_item_id: string }>(
+          "SELECT id, name, status, scan, onboarding_item_id FROM files WHERE company_id = ? AND onboarding_item_id IS NOT NULL AND visibility = 'shared' AND status <> 'deleted' ORDER BY created_at",
+          [companyId],
+        ),
+      ]);
       const several = new Set(rows.map((r) => r.project_id)).size > 1;
       const canAnswer = clientCan(actor.role, "onboarding");
       return rows.map((r) => {
         const text = json<{ text?: string } | null>(r.value, null)?.text?.trim();
-        const detail = [r.detail ?? "", several ? r.project_name : ""].filter(Boolean).join(" · ");
+        const files = uploads.filter((f) => f.onboarding_item_id === r.id);
+        const assetCategory = r.owner === "client" ? ASSET_STEPS[r.key] : undefined;
+        const lastRejected = files.length > 0 && files.every((f) => f.status === "rejected") ? files.at(-1) : undefined;
+        const blocked =
+          r.status === "done"
+            ? undefined
+            : lastRejected
+              ? `The last file wasn’t accepted${lastRejected.scan ? ` (${lastRejected.scan.replace(/^Rejected by [^:]+:\s*/, "")})` : ""}. Upload a replacement.`
+              : r.owner === "studio" && r.project_health === "blocked"
+                ? "On hold while the project is blocked. Your team will update you."
+                : undefined;
         return {
           id: r.id,
           label: r.label,
-          detail,
+          detail: r.detail ?? "",
           status: r.status === "done" ? "done" : "todo",
           owner: r.owner,
           // Studio-owned items may carry internal working notes: only the client's own answers are shown.
           value: r.owner === "client" ? text || undefined : undefined,
           prefilled: r.owner === "client" && bool(r.prefilled) && r.status !== "done" ? true : undefined,
           answerable: r.owner === "client" && canAnswer,
+          blocked,
+          assetCategory,
+          files: assetCategory ? files.map((f) => ({ id: f.id, name: f.name, status: f.status })) : undefined,
+          project: several ? r.project_name : undefined,
         };
       });
     },
@@ -622,6 +687,104 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
 
     async setPrefs() {
       throw new Error("Notification preferences aren't stored yet.");
+    },
+
+    /* ---- Engagement ---------------------------------------------------- */
+
+    async projects(): Promise<PortalProject[]> {
+      const rows = await clientProjects(db, actor);
+      const ms = (m: (typeof rows)[number]["milestones"][number]) => ({
+        id: m.id,
+        name: m.name,
+        status: m.status,
+        dueAt: m.dueAt ?? undefined,
+        completedAt: m.completedAt ?? undefined,
+        workstream: m.workstream ?? undefined,
+        description: m.description ?? undefined,
+      });
+      return rows.map((p) => ({
+        id: p.id,
+        ref: p.ref,
+        name: p.name,
+        kind: p.templateLabel,
+        stage: p.stage,
+        isTest: p.isTest,
+        leadId: p.leadId ?? undefined,
+        startedAt: p.startedAt ?? undefined,
+        status: { key: p.status.key, label: p.status.label, definition: p.status.definition, reasons: p.status.reasons },
+        milestones: p.milestones.map(ms),
+        done: p.progress.done,
+        total: p.progress.total,
+        current: p.progress.current ? ms(p.progress.current) : undefined,
+        upcoming: p.progress.upcoming.map(ms),
+        waiting: p.waiting,
+      }));
+    },
+
+    async changes(): Promise<ChangeRequestItem[]> {
+      const rows = await clientChanges(db, actor);
+      return rows.map((c) => ({
+        id: c.id,
+        ref: c.ref,
+        projectId: c.projectId,
+        project: c.projectName,
+        title: c.title,
+        detail: c.detail ?? undefined,
+        impact: c.impact ?? undefined,
+        amount: c.amountCents ? c.amountCents / 100 : undefined,
+        currency: c.currency !== session.client.currency ? c.currency : undefined,
+        status: c.status,
+        side: c.side,
+        requestedBy: c.requestedByName ?? undefined,
+        decidedBy: c.decidedByName ?? undefined,
+        decidedAt: c.decidedAt ?? undefined,
+        createdAt: c.createdAt,
+        awaitingYou: c.awaitingViewer,
+      }));
+    },
+
+    async files(): Promise<PortalFile[]> {
+      const rows = await clientFiles(db, actor, { limit: 200 });
+      return rows
+        .filter((f): f is typeof f & { status: PortalFile["status"] } => f.status !== "deleted")
+        .map((f) => ({
+          id: f.id,
+          name: f.name,
+          categoryLabel: f.categoryLabel,
+          size: f.size,
+          status: f.status,
+          note: f.status === "rejected" ? (f.scan ?? undefined)?.replace(/^Rejected by [^:]+:\s*/, "") : f.status === "quarantined" ? "Waiting for a safety review by the studio. No malware scanner is configured, so a person checks each upload." : undefined,
+          createdAt: f.createdAt,
+          uploadedBy: f.uploadedByName ?? undefined,
+          side: f.uploadedSide,
+          mine: f.uploadedById === actor.id,
+          project: f.projectName ?? undefined,
+          linkedTo: f.deliverableTitle ?? f.onboardingLabel ?? undefined,
+          onboardingItemId: f.onboardingItemId ?? undefined,
+          unsafe: f.unsafe,
+          isTest: f.isTest,
+        }));
+    },
+
+    async updates(): Promise<ProjectUpdate[]> {
+      const rows = await clientUpdates(db, actor, 20);
+      return rows.map((u) => ({ id: u.id, at: u.at, authorId: u.authorId ?? SYSTEM_ID, body: u.body, project: u.projectName ?? undefined }));
+    },
+
+    async decideChange(changeId, decision, note) {
+      await decideChange(db, actor, changeId, decision === "approved" ? "approved" : "rejected", note);
+    },
+
+    async requestChange(projectId, title, detail) {
+      await proposeChange(db, actor, projectId, { title, detail });
+    },
+
+    async withdrawChange(changeId) {
+      await withdrawChange(db, actor, changeId);
+    },
+
+    async deleteFile(fileId) {
+      await deleteDomainFile(db, actor, fileId);
     },
   };
 

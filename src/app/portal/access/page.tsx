@@ -50,8 +50,13 @@ export default async function AccessPage() {
         ) : (
           <p className={s.body}>Sign-in isn’t available on this deployment yet.</p>
         )}
+        {db && (
+          <p className={s.fine}>
+            <Link href="/account/forgot">Forgot your password?</Link>
+          </p>
+        )}
         <p className={s.fine}>
-          Expecting an invitation and haven’t received one, or lost access? Ask your contact at {brand.name} for a new invitation link.
+          Expecting an invitation and haven’t received one? Ask your contact at {brand.name} for a new invitation link.
           {actor?.kind === "staff" && (
             <>
               {" "}

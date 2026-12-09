@@ -110,9 +110,10 @@ export async function projectDetail(db: Db, actor: Actor, projectId: string) {
       decided_at: string | null;
       decided_by_name: string | null;
       decision_note: string | null;
+      review_state: string | null;
       created_at: string;
     }>(
-      `SELECT d.id, d.milestone_id, d.title, d.description, d.link, d.status, d.submitted_at, su.name AS submitted_by_name, d.decided_at, du.name AS decided_by_name, d.decision_note, d.created_at
+      `SELECT d.id, d.milestone_id, d.title, d.description, d.link, d.status, d.submitted_at, su.name AS submitted_by_name, d.decided_at, du.name AS decided_by_name, d.decision_note, d.review_state, d.created_at
        FROM deliverables d LEFT JOIN users su ON su.id = d.submitted_by LEFT JOIN users du ON du.id = d.decided_by
        WHERE d.project_id = ? ORDER BY d.created_at DESC`,
       [projectId],

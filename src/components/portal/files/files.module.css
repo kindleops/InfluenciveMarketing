@@ -1,0 +1,297 @@
+/* Files, uploads and scope changes in the client portal. */
+
+.uploader {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: var(--p-r-md);
+  background: var(--p-well);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+}
+.uploader[data-compact] {
+  padding: 0.55rem 0.6rem;
+}
+.uploader:focus-within {
+  box-shadow: inset 0 0 0 1px var(--p-line-strong), 0 0 0 4px rgb(var(--light-blue) / 0.08);
+}
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.fileInput {
+  max-width: 100%;
+  font: inherit;
+  font-size: var(--p-fs-meta);
+  color: var(--text-secondary);
+}
+.fileInput::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: var(--p-r-sm);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--p-line-strong);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.fileInput:focus-visible {
+  outline: 2px solid rgb(var(--light-blue) / 0.7);
+  outline-offset: 3px;
+  border-radius: var(--p-r-sm);
+}
+.select {
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: var(--p-r-sm);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--p-fs-meta);
+}
+.select:focus-visible {
+  outline: 2px solid rgb(var(--light-blue) / 0.7);
+  outline-offset: 2px;
+}
+.label {
+  font-size: var(--p-fs-label);
+  color: var(--text-muted);
+}
+.progress {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.progress::-webkit-progress-bar {
+  background: rgb(255 255 255 / 0.06);
+}
+.progress::-webkit-progress-value {
+  background: rgb(var(--tone-progress));
+  transition: width 120ms linear;
+}
+.progress::-moz-progress-bar {
+  background: rgb(var(--tone-progress));
+}
+.hint {
+  font-size: var(--p-fs-label);
+  color: var(--text-muted);
+}
+.hint[data-error] {
+  color: #ffb0a5;
+}
+.hint[data-ok] {
+  color: rgb(var(--tone-positive));
+}
+
+/* ---- File list ---------------------------------------------------------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.85rem;
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--p-line);
+}
+.item:first-child {
+  border-top: 0;
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--p-r-sm);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+  color: var(--text-secondary);
+}
+.main {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.name {
+  font-size: var(--p-fs-ui);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--p-fs-label);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  font-size: var(--p-fs-label);
+  color: var(--text-secondary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+.test {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: var(--p-fs-label);
+  color: #f6d38a;
+  box-shadow: inset 0 0 0 1px rgb(246 211 138 / 0.4);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: var(--p-fs-label);
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+}
+
+/* ---- Scope changes -------------------------------------------------------- */
+.change {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--p-line);
+}
+.change:first-child {
+  border-top: 0;
+}
+.changeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.changeTitle {
+  font-size: var(--p-fs-ui);
+  font-weight: 520;
+  color: var(--text-primary);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--p-fs-meta);
+  color: var(--text-secondary);
+}
+.facts b {
+  font-weight: 520;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.body {
+  font-size: var(--p-fs-ui);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+.decide {
+  display: grid;
+  gap: 0.5rem;
+}
+.textarea {
+  width: 100%;
+  min-height: 4rem;
+  resize: vertical;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: var(--p-r-sm);
+  background: var(--p-well);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--p-fs-ui);
+  line-height: 1.5;
+}
+.textarea:focus-visible,
+.input:focus-visible {
+  outline: 2px solid rgb(var(--light-blue) / 0.7);
+  outline-offset: 2px;
+}
+.input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: var(--p-r-sm);
+  background: var(--p-well);
+  box-shadow: inset 0 0 0 1px var(--p-line);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--p-fs-ui);
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--p-fs-meta);
+  color: var(--text-secondary);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.disclose > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--p-fs-meta);
+  color: var(--text-secondary);
+  border-radius: var(--p-r-sm);
+}
+.disclose > summary::-webkit-details-marker {
+  display: none;
+}
+.disclose > summary:hover {
+  color: var(--text-primary);
+}
+.disclose > summary:focus-visible {
+  outline: 2px solid rgb(var(--light-blue) / 0.7);
+  outline-offset: 3px;
+}
+.disclose[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress::-webkit-progress-value {
+    transition: none;
+  }
+}

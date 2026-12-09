@@ -4,10 +4,12 @@ import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { TEMPLATES } from "@/server/lifecycle";
 import { Empty, PageHead, Segments, Status } from "@/components/portal/ui";
-import { Card, Pill, Table } from "@/components/workspace/ui";
+import { Badge, Card, Pill, Table } from "@/components/workspace/ui";
+import { deriveProjectStatus, projectFactsMany, STATUS_DEFS, STATUS_ORDER } from "@/server/projects";
+import { STATUS_TONE } from "./[id]/os";
 import { ago } from "@/components/workspace/format";
 import { listProjects } from "@/components/workspace/delivery/queries";
-import { health, projectStatus } from "@/components/workspace/delivery/tones";
+import { projectStatus } from "@/components/workspace/delivery/tones";
 import { denied } from "@/components/workspace/delivery/parse";
 import { NoAccess } from "@/components/workspace/delivery/NoAccess";
 import s from "@/components/workspace/delivery/delivery.module.css";
@@ -20,6 +22,8 @@ export default async function Projects() {
   if ("error" in staff) return <NoAccess title="Projects" needs="project.read" />;
   const db = await requireDb();
   const projects = await listProjects(db, staff);
+  const facts = await projectFactsMany(db, projects.map((p) => p.id));
+  const derived = new Map(projects.map((p) => [p.id, facts.get(p.id) ? deriveProjectStatus(facts.get(p.id)!) : null]));
   const open = projects.filter((p) => !["delivered", "closed"].includes(p.status));
   const blocked = open.filter((p) => p.health === "blocked").length;
   const atRisk = open.filter((p) => p.health === "at_risk").length;
@@ -38,10 +42,10 @@ export default async function Projects() {
       />
       <Card title="All projects" count={projects.length} flush>
         <Table
-          head={["Project", "Client", "Template", "Status", "Health", "Milestones", "Onboarding open", "Awaiting client", "Updated"]}
+          head={["Project", "Client", "Template", "Stage", "Status", "Milestones", "Onboarding open", "Awaiting client", "Updated"]}
           rows={projects.map((p) => {
             const st = projectStatus(p.status);
-            const h = health(p.health);
+            const ds = derived.get(p.id);
             return [
               <span key="ref" className={s.rowMain}>
                 <Link href={`/workspace/projects/${p.id}`} className={s.nowrap}>
@@ -56,7 +60,15 @@ export default async function Projects() {
                 {TEMPLATES[p.template]?.label ?? p.template}
               </span>,
               <Status key="s" tone={st.tone} label={st.label} />,
-              <Status key="h" tone={h.tone} label={h.label} />,
+              ds ? (
+                <span key="h" title={`${ds.definition} ${ds.reasons.join(" ")}`}>
+                  <Badge tone={STATUS_TONE[ds.key]}>{ds.label}</Badge>
+                </span>
+              ) : (
+                <span key="h" className={s.faint}>
+                  —
+                </span>
+              ),
               p.milestonesTotal ? (
                 <span key="m" className={s.cellMeter}>
                   <Segments done={p.milestonesDone} total={p.milestonesTotal} tone={p.milestonesDone === p.milestonesTotal ? "done" : "progress"} label={`${p.milestonesDone} of ${p.milestonesTotal} milestones done`} />
@@ -91,6 +103,19 @@ export default async function Projects() {
             </div>
           }
         />
+      </Card>
+      <Card title="Status definitions" id="status-legend">
+        <dl className={s.registry}>
+          {STATUS_ORDER.map((k) => (
+            <div key={k}>
+              <dt>
+                <Badge tone={STATUS_TONE[k]}>{STATUS_DEFS[k].label}</Badge>
+              </dt>
+              <dd className={s.muted}>{STATUS_DEFS[k].definition}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={s.note}>Derived from records plus the manual health; the first that applies is shown. Progress is milestones completed out of the total.</p>
       </Card>
     </div>
   );

@@ -12,6 +12,8 @@ import { emailProvider } from "@/server/comms";
 import type { ActionResult } from "@/components/workspace/forms";
 import { denied, httpsLink, email as parseEmail, Invalid, oneOf, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 import { ASSIGNMENT_STATUSES } from "@/components/workspace/delivery/tones";
+import { addMilestone, addProjectTask, addRisk, decideChange, decideInternalReview, postProjectUpdate, proposeChange, requestInternalReview, RISK_SEVERITIES, RISK_STATUSES, setProjectTaskStatus, updateMilestone, updateRisk, withdrawChange } from "@/server/projects";
+import { deleteFile, FileRefused, rejectFile, releaseFile } from "@/server/files";
 
 /**
  * Project operating actions. Each one: authority first, strict parsing, the
@@ -222,5 +224,298 @@ export async function testAssignmentAction(_: ActionResult, form: FormData): Pro
     return { ok: true, message: "Test status recorded." };
   } catch (e) {
     return problem(e);
+  }
+}
+
+/* ---- Project OS: status updates, milestones, tasks, review, risks, scope, files ---- */
+
+
+const refreshView = (projectId: string) => {
+  refresh(projectId);
+};
+
+/** Money as typed ("1,250" or "1250.50") → cents; empty → null. */
+function optionalCents(form: FormData, name: string): number | null {
+  const raw = text(form, name, { max: 20 }).replace(/[$,\s]/g, "");
+  if (!raw) return null;
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) throw new Invalid("Enter the amount in dollars, e.g. 2500 or 2500.50.");
+  const cents = Math.round(Number(raw) * 100);
+  if (!Number.isSafeInteger(cents)) throw new Invalid("That amount is too large.");
+  return cents || null;
+}
+
+function optionalDay(form: FormData, name: string): string | null {
+  const s = text(form, name, { max: 10 });
+  if (!s) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(`${s}T12:00:00.000Z`))) throw new Invalid("Use a valid date.");
+  return `${s}T12:00:00.000Z`;
+}
+
+async function onProject(table: "milestones" | "tasks" | "deliverables" | "project_risks" | "change_requests", idValue: string, projectId: string) {
+  const db = await requireDb();
+  // Table names come from the fixed union above, never from input.
+  const row = await db.get(`SELECT id FROM ${table} WHERE id = ? AND project_id = ?`, [idValue, projectId]);
+  if (!row) throw new Invalid("That record isn't on this project.");
+  return db;
+}
+
+const fileProblem = (e: unknown) => (e instanceof FileRefused ? { error: e.message } : problem(e));
+
+export async function postUpdateAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const body = text(form, "body", { max: 4000, required: "Write the update first." });
+    const { db } = await projectRow(projectId);
+    await postProjectUpdate(db, staff, projectId, body);
+    refreshView(projectId);
+    return { ok: true, message: "Posted. The client sees it on their overview." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function addMilestoneAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const name = text(form, "name", { max: 200, required: "Name the milestone." });
+    const dependsOn = optionalRecordId(form, "dependsOn", "mls");
+    const { db } = await projectRow(projectId);
+    await addMilestone(db, staff, projectId, { name, dueAt: optionalDay(form, "dueAt"), workstream: text(form, "workstream", { max: 80 }) || null, description: text(form, "description", { max: 2000 }) || null, dependsOn });
+    refreshView(projectId);
+    return { ok: true, message: "Milestone added." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function updateMilestoneAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const milestoneId = recordId(form, "milestoneId", "mls");
+    const db = await onProject("milestones", milestoneId, projectId);
+    await updateMilestone(db, staff, milestoneId, {
+      dueAt: optionalDay(form, "dueAt"),
+      workstream: text(form, "workstream", { max: 80 }) || null,
+      description: text(form, "description", { max: 2000 }) || null,
+      dependsOn: optionalRecordId(form, "dependsOn", "mls"),
+    });
+    refreshView(projectId);
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function addTaskAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const title = text(form, "title", { max: 300, required: "A task needs a title." });
+    const { db } = await projectRow(projectId);
+    await addProjectTask(db, staff, projectId, {
+      title,
+      detail: text(form, "detail", { max: 2000 }) || null,
+      milestoneId: optionalRecordId(form, "milestoneId", "mls"),
+      workstream: text(form, "workstream", { max: 80 }) || null,
+      assigneeId: optionalRecordId(form, "assigneeId", "usr"),
+      dueAt: optionalDay(form, "dueAt"),
+    });
+    refreshView(projectId);
+    return { ok: true, message: "Task added." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function setTaskStatusAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const taskId = recordId(form, "taskId", "tsk");
+    const status = oneOf(form, "status", ["open", "done", "cancelled"] as const);
+    const db = await onProject("tasks", taskId, projectId);
+    await setProjectTaskStatus(db, staff, taskId, status);
+    refreshView(projectId);
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function requestReviewAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const deliverableId = recordId(form, "deliverableId", "dlv");
+    const db = await onProject("deliverables", deliverableId, projectId);
+    await requestInternalReview(db, staff, deliverableId);
+    refreshView(projectId);
+    return { ok: true, message: "Sent for internal review. It can go to the client once the review is recorded." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function decideReviewAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const deliverableId = recordId(form, "deliverableId", "dlv");
+    const decision = oneOf(form, "decision", ["approved", "changes_requested"] as const, "Choose a review outcome.");
+    const db = await onProject("deliverables", deliverableId, projectId);
+    await decideInternalReview(db, staff, deliverableId, decision, text(form, "note", { max: 1000 }));
+    refreshView(projectId);
+    return { ok: true, message: decision === "approved" ? "Review recorded: ready for the client." : "Review recorded: changes needed." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function addRiskAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const { db } = await projectRow(projectId);
+    await addRisk(db, staff, projectId, {
+      title: text(form, "title", { max: 200, required: "Name the risk." }),
+      detail: text(form, "detail", { max: 2000 }) || null,
+      severity: oneOf(form, "severity", RISK_SEVERITIES, "Choose a severity."),
+      mitigation: text(form, "mitigation", { max: 2000 }) || null,
+      ownerId: optionalRecordId(form, "ownerId", "usr"),
+    });
+    refreshView(projectId);
+    return { ok: true, message: "Risk recorded." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function updateRiskAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const riskId = recordId(form, "riskId", "rsk");
+    const db = await onProject("project_risks", riskId, projectId);
+    const mitigation = text(form, "mitigation", { max: 2000 });
+    await updateRisk(db, staff, riskId, {
+      severity: oneOf(form, "severity", RISK_SEVERITIES, "Choose a severity."),
+      status: oneOf(form, "status", RISK_STATUSES, "Choose a status."),
+      mitigation: mitigation || undefined,
+      ownerId: optionalRecordId(form, "ownerId", "usr"),
+    });
+    refreshView(projectId);
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function proposeChangeAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const { db } = await projectRow(projectId);
+    await proposeChange(db, staff, projectId, {
+      title: text(form, "title", { max: 200, required: "Give the change a title." }),
+      detail: text(form, "detail", { max: 4000 }) || null,
+      impact: text(form, "impact", { max: 1000 }) || null,
+      amountCents: optionalCents(form, "amount"),
+    });
+    refreshView(projectId);
+    return { ok: true, message: "Proposed. The client decides in their portal (Approvals)." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function decideChangeAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const changeId = recordId(form, "changeId", "chg");
+    const decision = oneOf(form, "decision", ["approved", "rejected"] as const, "Choose approve or decline.");
+    const db = await onProject("change_requests", changeId, projectId);
+    await decideChange(db, staff, changeId, decision, text(form, "note", { max: 2000 }));
+    refreshView(projectId);
+    return { ok: true, message: decision === "approved" ? "Approved. The client sees the decision." : "Declined. The client sees the decision." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function withdrawChangeAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("project.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const projectId = recordId(form, "projectId", "prj");
+    const changeId = recordId(form, "changeId", "chg");
+    const db = await onProject("change_requests", changeId, projectId);
+    await withdrawChange(db, staff, changeId);
+    refreshView(projectId);
+    return { ok: true, message: "Withdrawn." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+async function fileOnProject(form: FormData) {
+  const projectId = recordId(form, "projectId", "prj");
+  const fileId = recordId(form, "fileId", "fil");
+  const { db, p } = await projectRow(projectId);
+  const f = await db.get("SELECT id FROM files WHERE id = ? AND company_id = ? AND (project_id = ? OR project_id IS NULL)", [fileId, p.company_id, projectId]);
+  if (!f) throw new Invalid("That file isn't on this project.");
+  return { db, projectId, fileId };
+}
+
+export async function releaseFileAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("files.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const { db, projectId, fileId } = await fileOnProject(form);
+    await releaseFile(db, staff, fileId, text(form, "note", { max: 200 }));
+    refreshView(projectId);
+    return { ok: true, message: "Released. The file is available to the client and the team." };
+  } catch (e) {
+    return fileProblem(e);
+  }
+}
+
+export async function rejectFileAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("files.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const { db, projectId, fileId } = await fileOnProject(form);
+    await rejectFile(db, staff, fileId, text(form, "reason", { max: 300, required: "Say why; the client sees the reason." }));
+    refreshView(projectId);
+    return { ok: true, message: "Rejected. The stored bytes were removed and the client sees why." };
+  } catch (e) {
+    return fileProblem(e);
+  }
+}
+
+export async function deleteFileAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("files.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const { db, projectId, fileId } = await fileOnProject(form);
+    await deleteFile(db, staff, fileId);
+    refreshView(projectId);
+    return { ok: true, message: "Deleted. The record stays in the audit trail." };
+  } catch (e) {
+    return fileProblem(e);
   }
 }

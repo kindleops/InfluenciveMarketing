@@ -154,7 +154,7 @@ export function ProjectArchitect() {
   const send = () => {
     if (!blueprint) return;
     try {
-      sessionStorage.setItem(BLUEPRINT_KEY, JSON.stringify(toHandoff(a, blueprint)));
+      sessionStorage.setItem(BLUEPRINT_KEY, JSON.stringify({ ...toHandoff(a, blueprint), source: "rules" }));
     } catch {
       setSendError(true);
       return;

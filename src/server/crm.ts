@@ -8,7 +8,9 @@ import { record } from "./activity";
 import { emit } from "./events";
 import { sha256 } from "./auth/password";
 import type { EngagementType, OppFacts, Stage } from "./lifecycle";
-import { checkStage, engagementFor, PATHS, STAGES } from "./lifecycle";
+import { checkStage, engagementFor, nextStage, PATHS, STAGES, stageGate } from "./lifecycle";
+import type { StageGate } from "./lifecycle";
+import type { Param } from "./db/driver";
 import { classify } from "./classification";
 import { forcesTestData } from "./config";
 
@@ -285,9 +287,11 @@ export async function moveStage(db: Db, actor: Actor, oppId: string, target: Sta
   if (o.stage === target) return;
   if (target !== "lost" && !PATHS[o.engagement_type].includes(target)) throw new Error(`${STAGES[target].name} is not on the ${o.engagement_type.replace("_", " ")} path.`);
   if (target === "lost" && !opts.lostReason?.trim()) throw new Error("Give a reason for closing.");
-  const { unmet } = checkStage(target, await oppFacts(db, oppId));
+  const facts = await oppFacts(db, oppId);
+  const { unmet } = checkStage(target, facts);
   if (unmet.length && (target === "won" || !opts.reason?.trim())) {
-    throw new Error(`Not ready for ${STAGES[target].name}: ${unmet.join("; ")}.${target === "won" ? "" : " Add a reason to move anyway."}`);
+    const remedies = stageGate(o.engagement_type, target, facts).blockers.map((b) => b.remedy);
+    throw new Error(`Not ready for ${STAGES[target].name}: ${unmet.join("; ")}. To unblock: ${remedies.join("; ")}.${target === "won" ? "" : " Or add a reason to move anyway (recorded as an exception)."}`);
   }
   await db.tx(async (tx) => {
     await tx.run("UPDATE opportunities SET stage = ?, stage_changed_at = ?, updated_at = ?, lost_reason = ? WHERE id = ?", [target, now(), now(), target === "lost" ? opts.lostReason!.trim() : null, oppId]);
@@ -305,12 +309,16 @@ export async function updateOpportunity(
   db: Db,
   actor: Actor,
   oppId: string,
-  patch: Partial<Pick<OpportunityRow, "title" | "engagement_type" | "owner_id" | "next_action" | "next_action_due" | "value_low" | "value_high" | "value_basis">>,
+  patch: Partial<Pick<OpportunityRow, "title" | "engagement_type" | "owner_id" | "contact_id" | "next_action" | "next_action_due" | "value_low" | "value_high" | "value_basis">>,
 ) {
   assertStaff(actor, "crm.write");
   const o = await db.get<OpportunityRow>("SELECT * FROM opportunities WHERE id = ?", [oppId]);
   if (!o) throw new Error("Opportunity not found.");
-  const OPP_FIELDS = ["title", "engagement_type", "owner_id", "next_action", "next_action_due", "value_low", "value_high", "value_basis"] as const;
+  const OPP_FIELDS = ["title", "engagement_type", "owner_id", "contact_id", "next_action", "next_action_due", "value_low", "value_high", "value_basis"] as const;
+  if (patch.contact_id) {
+    const ct = await db.get<{ company_id: string | null }>("SELECT company_id FROM contacts WHERE id = ?", [patch.contact_id]);
+    if (!ct || ct.company_id !== o.company_id) throw new Error("Choose a contact at this opportunity's company.");
+  }
   // Column names come from this allow-list only, never from the caller.
   const keys = OPP_FIELDS.filter((k) => (patch as Record<string, unknown>)[k] !== undefined);
   if (!keys.length) return;
@@ -398,7 +406,16 @@ export async function opportunityWorkspace(db: Db, actor: Actor, oppId: string) 
     db.all<{ id: string; title: string; status: string; adapter: string; capability: string }>("SELECT id, title, status, adapter, capability FROM assignments WHERE opportunity_id = ? ORDER BY created_at DESC", [oppId]),
     oppFacts(db, oppId),
   ]);
+  const [communications, companyContacts] = await Promise.all([
+    db.all<CommunicationRow>(
+      "SELECT id, channel, purpose, to_address, subject, status, provider, error, decision, created_at, sent_at, delivery_state, delivery_at, is_test FROM communications WHERE opportunity_id = ? ORDER BY created_at DESC LIMIT 50",
+      [oppId],
+    ),
+    db.all<ContactRow>("SELECT * FROM contacts WHERE company_id = ? ORDER BY name LIMIT 100", [opp.company_id]),
+  ]);
   return {
+    communications,
+    companyContacts,
     opp,
     company: company!,
     contact,
@@ -415,4 +432,414 @@ export async function opportunityWorkspace(db: Db, actor: Actor, oppId: string) 
     assignments,
     facts,
   };
+}
+
+export type CommunicationRow = {
+  id: string;
+  channel: string;
+  purpose: string;
+  to_address: string | null;
+  subject: string | null;
+  status: "drafted" | "sent" | "failed" | "blocked" | "skipped";
+  provider: string | null;
+  error: string | null;
+  decision: string | null;
+  created_at: string;
+  sent_at: string | null;
+  delivery_state: string | null;
+  delivery_at: string | null;
+  is_test: number | string;
+};
+
+/* ---- Contacts ------------------------------------------------------------------ */
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Add a person to a company. Optionally make them the contact on an opportunity at that company. */
+export async function createContact(db: Db, actor: Actor, c: { companyId: string; name: string; email: string; roleTitle?: string | null; phone?: string | null; opportunityId?: string | null }) {
+  assertStaff(actor, "crm.write");
+  const name = c.name.trim().slice(0, 160);
+  const email = c.email.trim().toLowerCase().slice(0, 254);
+  if (!name || !EMAIL.test(email)) throw new Error("A contact needs a name and a valid email.");
+  const company = await db.get<{ id: string }>("SELECT id FROM companies WHERE id = ?", [c.companyId]);
+  if (!company) throw new Error("Company not found.");
+  const existing = await db.get<{ id: string; company_id: string | null }>("SELECT id, company_id FROM contacts WHERE email = ?", [email]);
+  if (existing && existing.company_id && existing.company_id !== c.companyId) throw new Error("That email belongs to a contact at another company.");
+  const contactId = existing?.id ?? id("ct");
+  const t = now();
+  await db.tx(async (tx) => {
+    if (!existing) {
+      await tx.run("INSERT INTO contacts (id, company_id, name, email, role_title, phone, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)", [contactId, c.companyId, name, email, c.roleTitle?.trim() || null, c.phone?.trim() || null, t, t]);
+    } else if (!existing.company_id) {
+      await tx.run("UPDATE contacts SET company_id = ?, updated_at = ? WHERE id = ?", [c.companyId, t, contactId]);
+    }
+    if (c.opportunityId) {
+      const r = await tx.run("UPDATE opportunities SET contact_id = ?, updated_at = ? WHERE id = ? AND company_id = ?", [contactId, t, c.opportunityId, c.companyId]);
+      if (!r.changes) throw new Error("That opportunity is not at this company.");
+    }
+    await record(tx, actor, { kind: "contact.added", summary: `Contact ${name} <${email}>${existing ? " linked" : " added"}${c.opportunityId ? " and set as the opportunity's contact" : ""}.`, companyId: c.companyId, opportunityId: c.opportunityId ?? null, entity: { kind: "contact", id: contactId } });
+  });
+  return contactId;
+}
+
+export async function updateContact(db: Db, actor: Actor, contactId: string, patch: Partial<Pick<ContactRow, "name" | "role_title" | "phone">>) {
+  assertStaff(actor, "crm.write");
+  const c = await db.get<ContactRow>("SELECT * FROM contacts WHERE id = ?", [contactId]);
+  if (!c) throw new Error("Contact not found.");
+  const FIELDS = ["name", "role_title", "phone"] as const;
+  const keys = FIELDS.filter((k) => patch[k] !== undefined);
+  if (!keys.length) return;
+  if (patch.name !== undefined && !patch.name?.trim()) throw new Error("A contact needs a name.");
+  await db.run(`UPDATE contacts SET ${keys.map((k) => `${k} = ?`).join(", ")}, updated_at = ? WHERE id = ?`, [...keys.map((k) => (patch[k]?.trim() || null) as never), now(), contactId]);
+  await record(db, actor, { kind: "contact.updated", summary: `Updated ${c.name}: ${keys.join(", ").replace(/_/g, " ")}.`, companyId: c.company_id, entity: { kind: "contact", id: contactId } });
+}
+
+/* ---- Opportunity lists, the board and risk ---------------------------------------- */
+
+export const STAGE_ORDER: Stage[] = ["new", "qualified", "discovery", "audit", "architecture", "proposal", "negotiation", "agreement", "won", "lost"];
+const STAGE_CASE = `CASE o.stage ${STAGE_ORDER.map((st, i) => `WHEN '${st}' THEN ${i}`).join(" ")} ELSE 99 END`;
+
+export type OppSort = "updated" | "created" | "ref" | "company" | "stage" | "value" | "due" | "idle";
+/** Sort keys → SQL. Only these strings ever reach ORDER BY. */
+export const OPP_SORTS: Record<OppSort, { label: string; sql: string; dir: "asc" | "desc" }> = {
+  updated: { label: "Updated", sql: "o.updated_at", dir: "desc" },
+  created: { label: "Created", sql: "o.created_at", dir: "desc" },
+  ref: { label: "Ref", sql: "o.ref", dir: "desc" },
+  company: { label: "Company", sql: "lower(c.name)", dir: "asc" },
+  stage: { label: "Stage", sql: STAGE_CASE, dir: "asc" },
+  value: { label: "Potential", sql: "COALESCE(o.value_high, o.value_low, -1)", dir: "desc" },
+  due: { label: "Next action", sql: "COALESCE(o.next_action_due, '9999')", dir: "asc" },
+  idle: { label: "Days in stage", sql: "o.stage_changed_at", dir: "asc" },
+};
+
+export type OppRisk = "stale" | "overdue" | "no_contact" | "no_next";
+export type OppQuery = {
+  stage: "" | "open" | Stage;
+  type: "" | EngagementType;
+  source: string;
+  owner: string;
+  q: string;
+  /** "" shows test records (labelled); "hide" excludes them; "only" shows nothing else. */
+  test: "" | "hide" | "only";
+  risk: "" | OppRisk;
+  sort: OppSort;
+  dir: "asc" | "desc";
+  page: number;
+};
+
+export const PAGE_SIZE = 50;
+export const STALE_DAYS = 14;
+/** Bookkeeping that does not count as movement on a deal. */
+const NOISE = ["opportunity.updated", "company.updated", "audit.requested", "assignment.created", "inquiry.duplicate", "proposal.comment", "contact.updated"];
+const NOISE_SQL = NOISE.map((k) => `'${k}'`).join(",");
+const LAST_ACTIVITY_SQL = `COALESCE((SELECT MAX(a.at) FROM activities a WHERE a.opportunity_id = o.id AND a.kind NOT IN (${NOISE_SQL})), o.created_at)`;
+
+export const OPP_QUERY_KEYS = ["stage", "type", "source", "owner", "q", "test", "risk", "sort", "dir", "page"] as const;
+
+/** Parse a query from search params (or a saved view). Unknown values fall back to defaults; nothing reaches SQL unchecked. */
+export function parseOppQuery(raw: Record<string, string | string[] | undefined>, known: { staffIds: string[] }): OppQuery {
+  const one = (k: string) => {
+    const v = raw[k];
+    return ((Array.isArray(v) ? v[0] : v) ?? "").trim();
+  };
+  const stageP = one("stage");
+  const typeP = one("type");
+  const ownerP = one("owner");
+  const sortP = one("sort") as OppSort;
+  const sort: OppSort = sortP in OPP_SORTS ? sortP : "updated";
+  const dirP = one("dir");
+  const testP = one("test");
+  const riskP = one("risk");
+  const page = Math.max(1, Math.min(10_000, Math.floor(Number(one("page")) || 1)));
+  return {
+    stage: stageP === "open" || stageP in STAGES ? (stageP as OppQuery["stage"]) : "",
+    type: typeP in PATHS ? (typeP as EngagementType) : "",
+    source: one("source").slice(0, 120),
+    owner: ownerP === "me" || ownerP === "none" || known.staffIds.includes(ownerP) ? ownerP : "",
+    q: one("q").slice(0, 100),
+    test: testP === "hide" || testP === "only" ? testP : "",
+    risk: (["stale", "overdue", "no_contact", "no_next"] as const).includes(riskP as OppRisk) ? (riskP as OppRisk) : "",
+    sort,
+    dir: dirP === "asc" || dirP === "desc" ? dirP : OPP_SORTS[sort].dir,
+    page,
+  };
+}
+
+/** The query as search params, omitting defaults, for links and saved views. */
+export function oppQueryString(q: Partial<OppQuery>, opts: { page?: boolean } = {}) {
+  const u = new URLSearchParams();
+  const sort = (q.sort ?? "updated") as OppSort;
+  for (const k of OPP_QUERY_KEYS) {
+    const v = q[k];
+    if (v === undefined || v === "" || v === null) continue;
+    if (k === "sort" && v === "updated") continue;
+    if (k === "dir" && v === OPP_SORTS[sort].dir) continue;
+    if (k === "page" && (v === 1 || opts.page === false)) continue;
+    u.set(k, String(v));
+  }
+  return u.toString();
+}
+
+const likeOf = (q: string) => `%${q.toLowerCase().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+
+function oppWhere(q: OppQuery, actorId: string, extra: string[] = []) {
+  const where: string[] = [...extra];
+  const params: Param[] = [];
+  if (q.stage === "open") where.push("o.stage NOT IN ('won','lost')");
+  else if (q.stage) (where.push("o.stage = ?"), params.push(q.stage));
+  if (q.type) (where.push("o.engagement_type = ?"), params.push(q.type));
+  if (q.source) (where.push("o.source = ?"), params.push(q.source));
+  if (q.owner === "me") (where.push("o.owner_id = ?"), params.push(actorId));
+  else if (q.owner === "none") where.push("o.owner_id IS NULL");
+  else if (q.owner) (where.push("o.owner_id = ?"), params.push(q.owner));
+  if (q.test === "hide") where.push("o.is_test = 0 AND c.is_test = 0");
+  else if (q.test === "only") where.push("(o.is_test = 1 OR c.is_test = 1)");
+  if (q.risk === "overdue") (where.push("o.next_action_due IS NOT NULL AND o.next_action_due < ? AND o.stage NOT IN ('won','lost')"), params.push(now()));
+  else if (q.risk === "no_contact") where.push("o.contact_id IS NULL AND o.stage NOT IN ('won','lost')");
+  else if (q.risk === "no_next") where.push("(o.next_action IS NULL OR o.next_action = '') AND o.stage NOT IN ('won','lost')");
+  else if (q.risk === "stale") (where.push(`o.stage NOT IN ('won','lost') AND ${LAST_ACTIVITY_SQL} < ?`), params.push(new Date(Date.now() - STALE_DAYS * 864e5).toISOString()));
+  if (q.q) {
+    const like = likeOf(q.q);
+    const cols = ["c.name", "ct.name", "ct.email", "o.title", "o.ref"];
+    where.push(`(${cols.map((c) => `lower(${c}) LIKE ? ESCAPE '\\'`).join(" OR ")})`);
+    params.push(...cols.map(() => like));
+  }
+  return { sql: where.length ? `WHERE ${where.join(" AND ")}` : "", params };
+}
+
+export type OppListRow = {
+  id: string;
+  ref: string;
+  title: string;
+  stage: Stage;
+  engagement_type: EngagementType;
+  source: string;
+  owner_id: string | null;
+  contact_id: string | null;
+  next_action: string | null;
+  next_action_due: string | null;
+  value_low: number | string | null;
+  value_high: number | string | null;
+  value_basis: string | null;
+  updated_at: string;
+  created_at: string;
+  stage_changed_at: string;
+  is_test: number | string;
+  company_id: string;
+  company: string;
+  co_test: number | string;
+  website: string | null;
+  contact: string | null;
+  contact_email: string | null;
+  owner: string | null;
+};
+
+const FROM = `FROM opportunities o
+       JOIN companies c ON c.id = o.company_id
+       LEFT JOIN contacts ct ON ct.id = o.contact_id
+       LEFT JOIN users u ON u.id = o.owner_id`;
+
+/**
+ * One page of opportunities. Two cheap queries (count, page of ids with
+ * the columns the list shows); per-row derived data comes from
+ * `enrichOpportunities` for that page only, so cost stays flat as the table grows.
+ */
+export async function listOpportunities(db: Db, actor: Actor, q: OppQuery, opts: { pageSize?: number; excludeLost?: boolean; limit?: number } = {}) {
+  assertStaff(actor, "crm.read");
+  const { sql, params } = oppWhere(q, actor.id, opts.excludeLost ? ["o.stage <> 'lost'"] : []);
+  const size = Math.max(1, Math.min(opts.limit ?? opts.pageSize ?? PAGE_SIZE, 1000));
+  const offset = opts.limit ? 0 : (q.page - 1) * size;
+  const sort = OPP_SORTS[q.sort];
+  const [rows, total] = await Promise.all([
+    db.all<OppListRow>(
+      `SELECT o.id, o.ref, o.title, o.stage, o.engagement_type, o.source, o.owner_id, o.contact_id, o.next_action, o.next_action_due, o.value_low, o.value_high, o.value_basis,
+              o.updated_at, o.created_at, o.stage_changed_at, o.is_test, c.id AS company_id, c.name AS company, c.is_test AS co_test, c.website,
+              ct.name AS contact, ct.email AS contact_email, u.name AS owner
+       ${FROM}
+       ${sql}
+       ORDER BY ${sort.sql} ${q.dir === "asc" ? "ASC" : "DESC"}, o.created_at DESC, o.id
+       LIMIT ${size} OFFSET ${offset}`,
+      params,
+    ),
+    db.get<{ n: number | string }>(`SELECT COUNT(*) AS n ${FROM} ${sql}`, params),
+  ]);
+  return { rows, total: Number(total?.n ?? 0), pageSize: size, page: q.page, pages: Math.max(1, Math.ceil(Number(total?.n ?? 0) / size)) };
+}
+
+/** Distinct sources, for the filter. */
+export async function opportunitySources(db: Db) {
+  return (await db.all<{ source: string }>("SELECT DISTINCT source FROM opportunities ORDER BY source LIMIT 200")).map((r) => r.source);
+}
+
+export type Risk = { code: OppRisk | "test"; label: string };
+export type QualificationSummary = { version: number; fit: string | null; readiness: string | null; edited: boolean; counts: Record<"provided" | "verified" | "inferred" | "unknown", number> };
+export type Enriched = {
+  facts: OppFacts;
+  lastActivity: { at: string; kind: string; summary: string; actor: string } | null;
+  idleDays: number;
+  qualification: QualificationSummary | null;
+  next: Stage | null;
+  gate: StageGate | null;
+  risks: Risk[];
+};
+
+const days = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
+
+/** Facts, last meaningful activity, latest qualification, next-stage gate and risks for a set of rows. */
+export async function enrichOpportunities(db: Db, rows: OppListRow[]): Promise<Map<string, Enriched>> {
+  const out = new Map<string, Enriched>();
+  for (let i = 0; i < rows.length; i += 200) {
+    const chunk = rows.slice(i, i + 200);
+    const ids = chunk.map((r) => r.id);
+    const ph = ids.map(() => "?").join(",");
+    const [facts, acts, quals] = await Promise.all([
+      db.all<Record<string, number | string> & { id: string }>(
+        `SELECT o.id,
+          (SELECT COUNT(*) FROM qualifications q WHERE q.opportunity_id = o.id) AS qualified,
+          (SELECT COUNT(*) FROM activities a WHERE a.opportunity_id = o.id AND a.kind = 'discovery.notes') AS notes,
+          (SELECT COUNT(*) FROM audits x WHERE x.opportunity_id = o.id AND x.status = 'completed') AS audit,
+          (SELECT COUNT(*) FROM blueprints b WHERE b.opportunity_id = o.id) AS blueprint,
+          (SELECT COUNT(*) FROM proposals p WHERE p.opportunity_id = o.id AND p.approved_version IS NOT NULL) AS p_approved,
+          (SELECT COUNT(*) FROM proposals p WHERE p.opportunity_id = o.id AND p.shared_at IS NOT NULL) AS p_shared,
+          (SELECT COUNT(*) FROM proposals p WHERE p.opportunity_id = o.id AND p.status = 'accepted') AS p_accepted,
+          (SELECT COUNT(*) FROM agreements g WHERE g.opportunity_id = o.id AND g.status <> 'void') AS a_prepared,
+          (SELECT COUNT(*) FROM agreements g WHERE g.opportunity_id = o.id AND g.status = 'executed') AS a_executed
+         FROM opportunities o WHERE o.id IN (${ph})`,
+        ids,
+      ),
+      db.all<{ opportunity_id: string; at: string; kind: string; summary: string; actor_label: string }>(
+        `SELECT a.opportunity_id, a.at, a.kind, a.summary, a.actor_label FROM activities a
+         WHERE a.opportunity_id IN (${ph}) AND a.kind NOT IN (${NOISE_SQL})
+           AND a.at = (SELECT MAX(a2.at) FROM activities a2 WHERE a2.opportunity_id = a.opportunity_id AND a2.kind NOT IN (${NOISE_SQL}))`,
+        ids,
+      ),
+      db.all<{ opportunity_id: string; version: number | string; method: string; result: string }>(
+        `SELECT q.opportunity_id, q.version, q.method, q.result FROM qualifications q
+         WHERE q.opportunity_id IN (${ph}) AND q.version = (SELECT MAX(q2.version) FROM qualifications q2 WHERE q2.opportunity_id = q.opportunity_id)`,
+        ids,
+      ),
+    ]);
+    const factBy = new Map(facts.map((f) => [f.id, f]));
+    const actBy = new Map<string, (typeof acts)[number]>();
+    for (const a of acts) if (!actBy.has(a.opportunity_id)) actBy.set(a.opportunity_id, a);
+    const qualBy = new Map(quals.map((q) => [q.opportunity_id, q]));
+    for (const r of chunk) {
+      const f = factBy.get(r.id);
+      const n = (k: string) => Number(f?.[k] ?? 0) > 0;
+      const of: OppFacts = {
+        hasContact: Boolean(r.contact_id),
+        hasWebsite: Boolean(r.website),
+        hasOwner: Boolean(r.owner_id),
+        qualified: n("qualified"),
+        hasDiscoveryNotes: n("notes"),
+        auditCompleted: n("audit"),
+        hasBlueprint: n("blueprint"),
+        proposalApproved: n("p_approved"),
+        proposalShared: n("p_shared"),
+        proposalAccepted: n("p_accepted"),
+        agreementPrepared: n("a_prepared"),
+        agreementExecuted: n("a_executed"),
+      };
+      const a = actBy.get(r.id);
+      const qr = qualBy.get(r.id);
+      let qualification: QualificationSummary | null = null;
+      if (qr) {
+        const res = json<{ fit?: { level?: string }; readiness?: { level?: string }; facts?: { provenance?: string }[] } | null>(qr.result, null);
+        const counts = { provided: 0, verified: 0, inferred: 0, unknown: 0 };
+        for (const fact of res?.facts ?? []) if (fact.provenance && fact.provenance in counts) counts[fact.provenance as keyof typeof counts]++;
+        qualification = { version: Number(qr.version), fit: res?.fit?.level ?? null, readiness: res?.readiness?.level ?? null, edited: qr.method !== "rules-v1", counts };
+      }
+      const open = r.stage !== "won" && r.stage !== "lost";
+      const next = open ? nextStage(r.engagement_type, r.stage) : null;
+      const lastAt = a?.at ?? r.created_at;
+      const idle = days(lastAt);
+      const risks: Risk[] = [];
+      if (open && idle > STALE_DAYS) risks.push({ code: "stale", label: `No meaningful activity for ${idle} days` });
+      if (open && r.next_action_due && Date.parse(r.next_action_due) < Date.now()) risks.push({ code: "overdue", label: "Next action overdue" });
+      if (open && !r.next_action) risks.push({ code: "no_next", label: "No next action set" });
+      if (open && !r.contact_id) risks.push({ code: "no_contact", label: "No contact on record" });
+      if (Number(r.is_test) === 1 || Number(r.co_test) === 1) risks.push({ code: "test", label: "Test record" });
+      out.set(r.id, {
+        facts: of,
+        lastActivity: a ? { at: a.at, kind: a.kind, summary: a.summary, actor: a.actor_label } : null,
+        idleDays: idle,
+        qualification,
+        next,
+        gate: next ? stageGate(r.engagement_type, next, of) : null,
+        risks,
+      });
+    }
+  }
+  return out;
+}
+
+/** The value an operator recorded, with its basis. Never computed or inferred. */
+export function potentialOf(r: Pick<OppListRow, "value_low" | "value_high" | "value_basis">) {
+  const lo = r.value_low == null ? null : Number(r.value_low);
+  const hi = r.value_high == null ? null : Number(r.value_high);
+  if (lo == null && hi == null) return null;
+  return { low: lo, high: hi, basis: r.value_basis };
+}
+
+/* ---- Company and contact detail ---------------------------------------------------- */
+
+/** A company's commercial history: opportunities, proposals, agreements, projects, invoices, contacts, activity. */
+export async function companyDetail(db: Db, actor: Actor, companyId: string) {
+  assertStaff(actor, "crm.read");
+  const company = await db.get<CompanyRow>("SELECT * FROM companies WHERE id = ?", [companyId]);
+  if (!company) return null;
+  const [contacts, opportunities, proposals, agreements, projects, invoices, activity, comms] = await Promise.all([
+    db.all<ContactRow & { opps: number | string }>("SELECT ct.*, (SELECT COUNT(*) FROM opportunities o WHERE o.contact_id = ct.id) AS opps FROM contacts ct WHERE ct.company_id = ? ORDER BY ct.name", [companyId]),
+    db.all<{ id: string; ref: string; title: string; stage: Stage; engagement_type: EngagementType; updated_at: string; created_at: string; owner: string | null; contact: string | null; value_low: number | string | null; value_high: number | string | null; value_basis: string | null; is_test: number | string; lost_reason: string | null }>(
+      "SELECT o.id, o.ref, o.title, o.stage, o.engagement_type, o.updated_at, o.created_at, o.value_low, o.value_high, o.value_basis, o.is_test, o.lost_reason, u.name AS owner, ct.name AS contact FROM opportunities o LEFT JOIN users u ON u.id = o.owner_id LEFT JOIN contacts ct ON ct.id = o.contact_id WHERE o.company_id = ? ORDER BY o.created_at DESC",
+      [companyId],
+    ),
+    db.all<{ id: string; ref: string; title: string; status: string; current_version: number; approved_version: number | null; accepted_at: string | null; updated_at: string; is_test: number | string; content: string | null }>(
+      "SELECT p.id, p.ref, p.title, p.status, p.current_version, p.approved_version, p.accepted_at, p.updated_at, p.is_test, v.content FROM proposals p LEFT JOIN proposal_versions v ON v.proposal_id = p.id AND v.version = COALESCE(p.shared_version, p.approved_version) WHERE p.company_id = ? ORDER BY p.created_at DESC",
+      [companyId],
+    ),
+    db.all<{ id: string; ref: string; title: string; kind: string; status: string; executed_at: string | null; is_test: number | string }>("SELECT id, ref, title, kind, status, executed_at, is_test FROM agreements WHERE company_id = ? ORDER BY created_at DESC", [companyId]),
+    db.all<{ id: string; ref: string; name: string; status: string; health: string; started_at: string | null }>("SELECT id, ref, name, status, health, started_at FROM projects WHERE company_id = ? ORDER BY created_at DESC", [companyId]),
+    db.all<{ status: string; currency: string; n: number | string; total: number | string | null }>("SELECT status, currency, COUNT(*) AS n, SUM(amount_cents) AS total FROM invoices WHERE company_id = ? GROUP BY status, currency", [companyId]),
+    db.all<{ id: string; at: string; actor_kind: string; actor_label: string; kind: string; summary: string }>("SELECT id, at, actor_kind, actor_label, kind, summary FROM activities WHERE company_id = ? ORDER BY at DESC LIMIT 60", [companyId]),
+    db.get<{ n: number | string }>("SELECT COUNT(*) AS n FROM communications WHERE company_id = ?", [companyId]),
+  ]);
+  return {
+    company,
+    contacts,
+    opportunities,
+    proposals: proposals.map(({ content, ...p }) => ({ ...p, priced: content ? json<{ investment?: { currency?: string; lines?: { amountCents: number | null; cadence: string }[] } } | null>(content, null) : null })),
+    agreements,
+    projects,
+    invoices,
+    activity,
+    communications: Number(comms?.n ?? 0),
+  };
+}
+
+/** A person and every commercial record they are connected to. */
+export async function contactDetail(db: Db, actor: Actor, contactId: string) {
+  assertStaff(actor, "crm.read");
+  const contact = await db.get<ContactRow>("SELECT * FROM contacts WHERE id = ?", [contactId]);
+  if (!contact) return null;
+  const [company, opportunities, inquiries, comms, portal] = await Promise.all([
+    contact.company_id ? db.get<CompanyRow>("SELECT * FROM companies WHERE id = ?", [contact.company_id]) : Promise.resolve(undefined),
+    db.all<{ id: string; ref: string; title: string; stage: Stage; engagement_type: EngagementType; updated_at: string; owner: string | null; value_low: number | string | null; value_high: number | string | null; value_basis: string | null; is_test: number | string }>(
+      "SELECT o.id, o.ref, o.title, o.stage, o.engagement_type, o.updated_at, o.value_low, o.value_high, o.value_basis, o.is_test, u.name AS owner FROM opportunities o LEFT JOIN users u ON u.id = o.owner_id WHERE o.contact_id = ? ORDER BY o.created_at DESC",
+      [contactId],
+    ),
+    db.all<{ id: string; received_at: string; status: string; opportunity_id: string | null; is_test: number | string }>("SELECT id, received_at, status, opportunity_id, is_test FROM inquiries WHERE email = ? ORDER BY received_at DESC LIMIT 50", [contact.email]),
+    db.all<CommunicationRow>("SELECT id, channel, purpose, to_address, subject, status, provider, error, decision, created_at, sent_at, delivery_state, delivery_at, is_test FROM communications WHERE lower(to_address) = ? ORDER BY created_at DESC LIMIT 50", [contact.email.toLowerCase()]),
+    db.get<{ id: string; status: string; last_login_at: string | null }>("SELECT id, status, last_login_at FROM users WHERE email = ? AND kind = 'client'", [contact.email]),
+  ]);
+  const oppIds = opportunities.map((o) => o.id);
+  const ph = oppIds.map(() => "?").join(",");
+  const [proposals, agreements, activity] = oppIds.length
+    ? await Promise.all([
+        db.all<{ id: string; ref: string; title: string; status: string; current_version: number; approved_version: number | null; updated_at: string; opportunity_id: string }>(`SELECT id, ref, title, status, current_version, approved_version, updated_at, opportunity_id FROM proposals WHERE opportunity_id IN (${ph}) ORDER BY created_at DESC`, oppIds),
+        db.all<{ id: string; ref: string; title: string; kind: string; status: string; executed_at: string | null }>(`SELECT id, ref, title, kind, status, executed_at FROM agreements WHERE opportunity_id IN (${ph}) ORDER BY created_at DESC`, oppIds),
+        db.all<{ id: string; at: string; actor_kind: string; actor_label: string; kind: string; summary: string }>(`SELECT id, at, actor_kind, actor_label, kind, summary FROM activities WHERE opportunity_id IN (${ph}) OR (entity_kind = 'contact' AND entity_id = ?) ORDER BY at DESC LIMIT 60`, [...oppIds, contactId]),
+      ])
+    : [[], [], await db.all<{ id: string; at: string; actor_kind: string; actor_label: string; kind: string; summary: string }>("SELECT id, at, actor_kind, actor_label, kind, summary FROM activities WHERE entity_kind = 'contact' AND entity_id = ? ORDER BY at DESC LIMIT 60", [contactId])];
+  return { contact, company, opportunities, inquiries, communications: comms, portal, proposals, agreements, activity };
 }

@@ -35,7 +35,12 @@ export type OppFacts = {
   hasOwner: boolean;
 };
 
-export type Check = { label: string; ok: (f: OppFacts) => boolean };
+/**
+ * An entry check. `remedy` is the action that satisfies it and `section` the
+ * part of the opportunity workspace where that action lives, so a blocked
+ * move can say both why and what to do next.
+ */
+export type Check = { label: string; ok: (f: OppFacts) => boolean; remedy?: string; section?: string };
 
 export type StageDef = {
   id: Stage;
@@ -66,8 +71,8 @@ export const STAGES: Record<Stage, StageDef> = {
     purpose: "Worth a conversation: the need fits what we do and enough is known to prepare for discovery.",
     owner: ["sales", "founder"],
     entry: [
-      { label: "Qualification analysis exists", ok: (f) => f.qualified },
-      { label: "An owner is assigned", ok: (f) => f.hasOwner },
+      { label: "Qualification analysis exists", ok: (f) => f.qualified, remedy: "Run qualification", section: "qualification" },
+      { label: "An owner is assigned", ok: (f) => f.hasOwner, remedy: "Assign an owner in Edit", section: "edit" },
     ],
     required: ["Owner", "Recommended discovery questions"],
     actions: ["Schedule discovery", "Request a public website audit", "Add tasks"],
@@ -78,7 +83,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Discovery",
     purpose: "Understand how the business works, where it hurts and what a good outcome looks like.",
     owner: ["sales", "operator", "founder"],
-    entry: [{ label: "A contact is on record", ok: (f) => f.hasContact }],
+    entry: [{ label: "A contact is on record", ok: (f) => f.hasContact, remedy: "Add a contact to the opportunity's company", section: "overview" }],
     required: ["Discovery notes", "Confirmed objectives", "Systems in use", "Decision process and timing"],
     actions: ["Record discovery notes", "Attach a blueprint", "Run an audit"],
     completion: "Discovery notes are recorded.",
@@ -88,7 +93,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Business audit",
     purpose: "Evidence about the current digital presence and operations, gathered from public sources and the prospect's own account.",
     owner: ["operator", "engineer"],
-    entry: [{ label: "A company website is on record", ok: (f) => f.hasWebsite }],
+    entry: [{ label: "A company website is on record", ok: (f) => f.hasWebsite, remedy: "Add the website on the company profile", section: "company" }],
     required: ["Completed audit with findings and unknowns"],
     actions: ["Run the public website audit", "Add operational findings from discovery"],
     completion: "An audit has completed.",
@@ -98,7 +103,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Architecture",
     purpose: "A proposed system: components, integrations, approvals, data and phases.",
     owner: ["operator", "engineer", "founder"],
-    entry: [{ label: "Discovery notes are recorded", ok: (f) => f.hasDiscoveryNotes }],
+    entry: [{ label: "Discovery notes are recorded", ok: (f) => f.hasDiscoveryNotes, remedy: "Record discovery notes", section: "discovery" }],
     required: ["Blueprint attached to the opportunity"],
     actions: ["Attach or refine a blueprint"],
     completion: "A blueprint is attached.",
@@ -108,7 +113,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Proposal",
     purpose: "A written offer: scope, approach, phases, responsibilities and investment, approved internally before a client sees it.",
     owner: ["sales", "founder", "executive"],
-    entry: [{ label: "Qualification analysis exists", ok: (f) => f.qualified }],
+    entry: [{ label: "Qualification analysis exists", ok: (f) => f.qualified, remedy: "Run qualification", section: "qualification" }],
     required: ["Proposal draft", "Internal approval before sharing"],
     actions: ["Draft from opportunity context", "Submit for approval", "Share securely"],
     completion: "An approved proposal has been shared with the client.",
@@ -118,7 +123,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Negotiation",
     purpose: "The client is responding: questions, changes, revisions.",
     owner: ["sales", "founder", "executive"],
-    entry: [{ label: "A proposal has been shared", ok: (f) => f.proposalShared }],
+    entry: [{ label: "A proposal has been shared", ok: (f) => f.proposalShared, remedy: "Approve a proposal and generate its secure link", section: "proposals" }],
     required: ["Client feedback recorded", "Revised version approved if terms changed"],
     actions: ["Revise the proposal", "Record feedback"],
     completion: "The client has accepted a proposal.",
@@ -128,7 +133,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Agreement",
     purpose: "Turn commercial acceptance into a signed contract. Acceptance is not a signature.",
     owner: ["founder", "executive", "sales"],
-    entry: [{ label: "The client accepted a proposal", ok: (f) => f.proposalAccepted }],
+    entry: [{ label: "The client accepted a proposal", ok: (f) => f.proposalAccepted, remedy: "Wait for the client to accept the shared proposal, or revise it", section: "proposals" }],
     required: ["Agreement prepared from an approved template", "Signature evidence"],
     actions: ["Prepare agreement", "Send for signature", "Record execution (authorized roles only)"],
     completion: "An agreement is executed with signature evidence.",
@@ -138,7 +143,7 @@ export const STAGES: Record<Stage, StageDef> = {
     name: "Won",
     purpose: "Contracted. Onboarding and delivery continue on the project.",
     owner: ["founder", "executive"],
-    entry: [{ label: "An agreement is executed", ok: (f) => f.agreementExecuted }],
+    entry: [{ label: "An agreement is executed", ok: (f) => f.agreementExecuted, remedy: "Record execution of a signed agreement (founder or executive)", section: "agreements" }],
     required: [],
     actions: ["Open the project", "Track onboarding"],
     completion: "Terminal for the opportunity.",
@@ -191,6 +196,24 @@ export type StageCheck = { stage: Stage; unmet: string[] };
 /** What stands between this opportunity and a stage. Empty `unmet` means it may move. */
 export function checkStage(target: Stage, facts: OppFacts): StageCheck {
   return { stage: target, unmet: STAGES[target].entry.filter((c) => !c.ok(facts)).map((c) => c.label) };
+}
+
+export type Blocker = { label: string; remedy: string; section: string | null };
+
+/**
+ * Whether a move is possible and, when it is not, why and what unblocks it.
+ * Mirrors the rules in `moveStage` (which remains the only way to move):
+ * off-path stages are refused, `won` can never be forced, other unmet checks
+ * can be overridden only with a written exception reason.
+ */
+export type StageGate = { target: Stage; onPath: boolean; blockers: Blocker[]; forceable: boolean };
+
+export function stageGate(type: EngagementType, target: Stage, facts: OppFacts): StageGate {
+  const onPath = target === "lost" || PATHS[type].includes(target);
+  const blockers = STAGES[target].entry
+    .filter((c) => !c.ok(facts))
+    .map((c) => ({ label: c.label, remedy: c.remedy ?? "Complete this check", section: c.section ?? null }));
+  return { target, onPath, blockers, forceable: onPath && target !== "won" && target !== "lost" };
 }
 
 /** The next stage on this engagement's path, or null at the end. */

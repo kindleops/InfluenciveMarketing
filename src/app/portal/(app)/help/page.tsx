@@ -8,7 +8,7 @@ export const metadata = { title: "Help" };
 const FAQ = [
   {
     q: "How do approvals work?",
-    a: "Anything that needs your decision appears in Approvals and on Command. Each one explains what you’re approving, why it matters, what changed and what happens next. Approve, or request changes with a note — both are recorded with your name and the time.",
+    a: "Anything that needs your decision appears in Approvals and on the Overview. Each one explains what you’re approving, why it matters, what changed and what happens next. Approve, or request changes with a note — both are recorded with your name and the time.",
   },
   {
     q: "Where do the numbers come from?",

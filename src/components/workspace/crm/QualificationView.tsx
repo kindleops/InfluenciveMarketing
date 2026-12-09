@@ -58,6 +58,24 @@ export function QualificationView({ q, version, createdAt }: { q: Qualification;
         <Table head={["Fact", "Value", "Source", "Evidence"]} rows={q.facts.map((f) => [f.label, f.value, <Prov key="p" p={f.provenance} />, <span key="e" className={s.muted}>{f.evidence}</span>])} />
       </div>
 
+      {q.edits && q.edits.length > 0 && (
+        <div>
+          <h3 className={s.h3}>Corrected by people</h3>
+          <ul className={s.ul}>
+            {q.edits.map((e, i) => (
+              <li key={i}>
+                {e.label}
+                {e.previous ? ` (was “${e.previous.value}”, ${e.previous.provenance})` : " (added)"}
+                <small>
+                  {e.by} · {stamp(e.at)}
+                  {e.note ? ` · ${e.note}` : ""}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div>
         <h3 className={s.h3}>Requirements</h3>
         <ul className={s.ul}>

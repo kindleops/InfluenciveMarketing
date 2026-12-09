@@ -689,7 +689,11 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
                 ))}
                 {blueprint.components.length > 4 && <li className={styles.bpMore}>+{blueprint.components.length - 4} more</li>}
               </ul>
-              <p className={styles.bpFoot}>Sent with your inquiry. Rules-based, from your answers: a starting point for the first call.</p>
+              <p className={styles.bpFoot}>
+                {blueprint.source === "ai"
+                  ? "Sent with your inquiry. Drafted by the AI-assisted planner from your description and edited by you: preliminary, unverified, a starting point for the first call."
+                  : "Sent with your inquiry. Rules-based, from your answers: a starting point for the first call."}
+              </p>
             </section>
           )}
         </div>

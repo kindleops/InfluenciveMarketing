@@ -83,7 +83,7 @@ export default async function Contacts({ searchParams }: { searchParams: Promise
           rows={rows.map((r) => {
             const opps = num(r.opps) ?? 0;
             return [
-              <b key="n" style={{ fontWeight: 540 }}>{r.name}</b>,
+              <Link key="n" href={`/workspace/contacts/${r.id}`} style={{ fontWeight: 540 }}>{r.name}</Link>,
               <a key="e" href={`mailto:${r.email}`}>{r.email}</a>,
               r.role_title ?? <span className={s.muted}>—</span>,
               r.phone ?? <span className={s.muted}>—</span>,

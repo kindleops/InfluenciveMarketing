@@ -6,7 +6,7 @@ import { LayoutGroup, motion } from "motion/react";
 import { useTransition } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { brand } from "@/config/brand";
-import { COMMAND, SECONDARY, navGroupsFor, sectionFor, type NavItem } from "@/portal/nav";
+import { COMMAND, navGroupsFor, secondaryFor, sectionFor, type NavItem } from "@/portal/nav";
 import { switchClient } from "@/app/portal/actions";
 import { Icon } from "../ui/Icon";
 import { Menu, menuStyles as m } from "../ui/Menu";
@@ -110,7 +110,7 @@ export function Sidebar({ data }: { data: ShellData }) {
   return (
     <aside className={s.sidebar} aria-label="Portal">
       <div className={s.brand}>
-        <Link href="/portal" className={s.brandLink} aria-label={`${brand.name} — Command`}>
+        <Link href="/portal" className={s.brandLink} aria-label={`${brand.name} — ${COMMAND.label}`}>
           <BrandMark size={22} />
         </Link>
         <span className={s.brandTag}>Client portal</span>
@@ -120,10 +120,10 @@ export function Sidebar({ data }: { data: ShellData }) {
         <nav className={s.nav} aria-label="Primary">
           <ul className={s.list} role="list">
             <li>
-              <Link href={COMMAND.href} className={`${s.item} ${s.command}`} aria-current={current.href === "/portal" ? "page" : undefined} title="Command">
+              <Link href={COMMAND.href} className={`${s.item} ${s.command}`} aria-current={current.href === "/portal" ? "page" : undefined} title={COMMAND.label}>
                 {current.href === "/portal" && <Lens />}
                 <Icon name="command" size={18} />
-                <span className={s.itemLabel}>Command</span>
+                <span className={s.itemLabel}>{COMMAND.label}</span>
                 <span className={s.commandSignal}>{data.signal}</span>
               </Link>
             </li>
@@ -143,7 +143,7 @@ export function Sidebar({ data }: { data: ShellData }) {
         </nav>
         <div className={s.foot}>
           <ul className={s.secondary} role="list" aria-label="More">
-            {SECONDARY.map((it) => (
+            {secondaryFor(data.demo).map((it) => (
               <li key={it.href}>
                 <Item item={it} active={current.href === it.href} />
               </li>

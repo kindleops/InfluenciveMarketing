@@ -8,7 +8,7 @@ export interface NavItem {
   badge?: "approvals" | "messages";
 }
 
-export const COMMAND: NavItem = { href: "/portal", label: "Command", icon: "command" };
+export const COMMAND: NavItem = { href: "/portal", label: "Overview", icon: "command" };
 
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
@@ -41,11 +41,27 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
 ];
 
 /**
- * Real accounts see only sections the operating backend serves today;
- * campaigns, content, creative, analytics and growth exist in the demo
- * world only until their data sources are connected.
+ * Real accounts: the sections the operating backend serves. Campaigns,
+ * content, creative, analytics and growth exist in the demo world only;
+ * Analytics joins this list once a client has a connected data source.
  */
-export const navGroupsFor = (demo: boolean) => (demo ? NAV_GROUPS : NAV_GROUPS.filter((g) => g.label !== "Operate" && g.label !== "Understand"));
+export const ACCOUNT_GROUPS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Engagement",
+    items: [
+      { href: "/portal/projects", label: "Projects", icon: "layers" },
+      { href: "/portal/approvals", label: "Approvals", icon: "approvals", badge: "approvals" },
+      { href: "/portal/messages", label: "Messages", icon: "messages", badge: "messages" },
+      { href: "/portal/documents", label: "Documents", icon: "file" },
+    ],
+  },
+  {
+    label: "Account",
+    items: [{ href: "/portal/billing", label: "Billing", icon: "billing" }],
+  },
+];
+
+export const navGroupsFor = (demo: boolean) => (demo ? NAV_GROUPS : ACCOUNT_GROUPS);
 
 export const SECONDARY: NavItem[] = [
   { href: "/portal/integrations", label: "Integrations", icon: "integrations" },
@@ -54,9 +70,14 @@ export const SECONDARY: NavItem[] = [
   { href: "/portal/settings", label: "Settings", icon: "settings" },
 ];
 
+/** Integrations has nothing to show a real account until a connection exists. */
+export const secondaryFor = (demo: boolean) => (demo ? SECONDARY : SECONDARY.filter((i) => i.href !== "/portal/integrations"));
+
 export const ALL_PAGES: NavItem[] = [
   COMMAND,
   ...NAV_GROUPS.flatMap((g) => g.items),
+  { href: "/portal/projects", label: "Projects", icon: "layers" },
+  { href: "/portal/documents", label: "Documents", icon: "file" },
   ...SECONDARY,
   { href: "/portal/account", label: "Account", icon: "account" },
 ];

@@ -12,6 +12,8 @@ import type { AuditResult } from "./audit";
 import { TEMPLATES } from "./lifecycle";
 import type { EngagementType } from "./lifecycle";
 import { classify } from "./classification";
+import { commercialReview, getService, isPriceApprover, POLICIES } from "./catalog";
+import type { CommercialIssue } from "./catalog";
 
 /**
  * Proposals.
@@ -27,7 +29,8 @@ import { classify } from "./classification";
  * promised that a person did not write or approve.
  */
 export type ModuleId = "website" | "custom_software" | "saas" | "ai_agent" | "automation" | "seo" | "growth" | "partnership" | "enterprise";
-export type PriceLine = { label: string; amountCents: number | null; cadence: "one_time" | "monthly" | "milestone" };
+/** `serviceKey` links a line to the service catalog; linked lines are checked against approved pricing. */
+export type PriceLine = { label: string; amountCents: number | null; cadence: "one_time" | "monthly" | "milestone"; serviceKey?: string | null };
 export type ProposalContent = {
   module: ModuleId;
   clientName: string;
@@ -50,6 +53,8 @@ export type ProposalContent = {
   nextSteps: string[];
   validDays: number;
   drafting: "rules";
+  /** Optional reading order of sections within the parts that allow reordering (see components/proposals/model.ts). */
+  sectionOrder?: string[];
 };
 
 type ModuleDef = { label: string; template: EngagementType; solution: string; scope: string[]; deliverables: string[]; exclusions: string[]; client: string[]; acceptance: string[]; schedule: string[]; cadence: PriceLine["cadence"] };
@@ -195,24 +200,57 @@ export async function submitForReview(db: Db, actor: Actor, proposalId: string) 
   const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
   if (!p) throw new Error("Proposal not found.");
   const latest = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposalId, p.current_version]);
-  const problems = validateForApproval(json<ProposalContent>(latest!.content, null as never));
+  const content = json<ProposalContent>(latest!.content, null as never);
+  const problems = validateForApproval(content);
   if (problems.length) throw new Error(problems.join(" "));
+  const review = await commercialReview(db, content, actor.role);
+  if (review.issues.length) {
+    // Pricing outside approved policy: the proposal stays a draft, pending commercial review.
+    await db.run("UPDATE proposals SET status = 'draft', updated_at = ? WHERE id = ? AND status IN ('draft','changes_requested','in_review')", [now(), proposalId]);
+    await record(db, actor, { kind: "proposal.commercial_review", summary: `${p.ref} v${p.current_version} is pending commercial review: ${review.issues.map((i) => i.message).join(" ")}`.slice(0, 500), detail: { version: p.current_version, issues: review.issues }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+    return { pendingCommercialReview: true as const, issues: review.issues, escalations: review.escalations };
+  }
   await db.run("UPDATE proposals SET status = 'in_review', updated_at = ? WHERE id = ? AND status IN ('draft','changes_requested','shared','viewed')", [now(), proposalId]);
-  await record(db, actor, { kind: "proposal.submitted", summary: `${p.ref} v${p.current_version} submitted for approval.`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+  await record(db, actor, {
+    kind: "proposal.submitted",
+    summary: `${p.ref} v${p.current_version} submitted for approval.${review.escalations.length ? " Outside the submitter's delegated pricing authority: needs founder or executive approval." : ""}`,
+    detail: review.escalations.length ? { escalations: review.escalations } : undefined,
+    opportunityId: p.opportunity_id,
+    companyId: p.company_id,
+    entity: { kind: "proposal", id: proposalId },
+  });
+  return { pendingCommercialReview: false as const, issues: [] as CommercialIssue[], escalations: review.escalations };
 }
 
-/** Approval is a material decision under the `proposal.share` policy. */
-export async function approveProposal(db: Db, actor: Actor, proposalId: string) {
+/**
+ * Approval is a material decision under the `proposal.share` policy, and
+ * pricing must sit inside approved commercial policy. When it does not, only
+ * a founder or executive can approve, and only with a written exception that
+ * is recorded with the issues it overrides.
+ */
+export async function approveProposal(db: Db, actor: Actor, proposalId: string, opts: { exception?: string } = {}) {
   assertStaff(actor, "proposal.approve");
   const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
   if (!p) throw new Error("Proposal not found.");
   const d = await decide(db, "proposal.share", actor.role);
   if (!d.allowed) throw new Error(d.reason);
   const latest = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposalId, p.current_version]);
-  const problems = validateForApproval(json<ProposalContent>(latest!.content, null as never));
+  const content = json<ProposalContent>(latest!.content, null as never);
+  const problems = validateForApproval(content);
   if (problems.length) throw new Error(problems.join(" "));
+  const review = await commercialReview(db, content, actor.role);
+  const exec = isPriceApprover(actor.role);
+  const blocking = exec ? review.issues : [...review.issues, ...review.escalations];
+  const exception = opts.exception?.trim().slice(0, 1000) ?? "";
+  if (blocking.length) {
+    const list = blocking.map((i) => i.message).join(" ");
+    if (!exec) throw new Error(`Pending commercial review: ${list} A founder or executive must approve this version.`);
+    if (exception.length < 10) throw new Error(`Pending commercial review: ${list} Fix the pricing, or approve with a recorded exception (a reason of at least 10 characters).`);
+  }
   await db.tx(async (tx) => {
     await tx.run("UPDATE proposals SET status = 'approved', approved_version = current_version, approved_by = ?, approved_at = ?, updated_at = ? WHERE id = ?", [actor.id, now(), now(), proposalId]);
+    if (blocking.length)
+      await record(tx, actor, { kind: "proposal.commercial_exception", summary: `${p.ref} v${p.current_version} approved outside commercial policy. Exception: ${exception}`, detail: { version: p.current_version, reason: exception, issues: blocking }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
     await record(tx, actor, { kind: "proposal.approved", summary: `${p.ref} v${p.current_version} approved for sharing. ${d.reason}`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
     await emit(tx, { type: "proposal.approved", key: `${proposalId}:v${p.current_version}`, payload: { proposalId, version: p.current_version }, correlationId: p.opportunity_id, actorId: actor.id });
   });
@@ -241,7 +279,7 @@ export async function withdrawProposal(db: Db, actor: Actor, proposalId: string)
   const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
   if (!p || p.status === "accepted") throw new Error("An accepted proposal cannot be withdrawn.");
   await db.run("UPDATE proposals SET status = 'withdrawn', share_hash = NULL, updated_at = ? WHERE id = ?", [now(), proposalId]);
-  await record(db, actor, { kind: "proposal.withdrawn", summary: `${p.ref} withdrawn; its link no longer works.`, opportunityId: p.opportunity_id, companyId: p.company_id });
+  await record(db, actor, { kind: "proposal.withdrawn", summary: `${p.ref} withdrawn; its link no longer works.`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
 }
 
 /* ---- The client side, by token. No session: the token is the credential. ---- */
@@ -329,7 +367,7 @@ export async function declineProposal(db: Db, raw: string, input: { name: string
   const p = pp.proposal;
   await db.tx(async (tx) => {
     await tx.run("UPDATE proposals SET status = 'declined', updated_at = ? WHERE id = ?", [now(), p.id]);
-    await record(tx, CLIENT(input.name.trim().slice(0, 120) || "Client"), { kind: "proposal.declined", summary: `${p.ref} declined: ${input.reason.trim().slice(0, 300) || "no reason given"}`, opportunityId: p.opportunity_id, companyId: p.company_id });
+    await record(tx, CLIENT(input.name.trim().slice(0, 120) || "Client"), { kind: "proposal.declined", summary: `${p.ref} declined: ${input.reason.trim().slice(0, 300) || "no reason given"}`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: p.id } });
   });
 }
 
@@ -337,3 +375,230 @@ export const proposalTotal = (c: ProposalContent) => ({
   oneTime: c.investment.lines.filter((l) => l.cadence !== "monthly").reduce((s, l) => s + (l.amountCents ?? 0), 0),
   monthly: c.investment.lines.filter((l) => l.cadence === "monthly").reduce((s, l) => s + (l.amountCents ?? 0), 0),
 });
+
+/* ---- Internal review comments ------------------------------------------------------ */
+
+/** Sections a comment can attach to (null = the whole version). Mirrors the editor's groups. */
+export const COMMENT_SECTIONS = [
+  "cover", "summary", "understanding", "challenges", "solution", "objectives", "scope", "deliverables", "approach", "phases",
+  "responsibilities", "dependencies", "exclusions", "investment", "payment", "acceptance", "next",
+] as const;
+export type CommentSection = (typeof COMMENT_SECTIONS)[number];
+
+export type ProposalComment = { id: string; version: number; section: string | null; author_id: string | null; author: string | null; body: string; created_at: string; resolved_at: string | null; resolved_by: string | null; resolver: string | null };
+
+/** Any staff member who can read the CRM can review; comments are internal and never reach the client page. */
+export async function addProposalComment(db: Db, actor: Actor, proposalId: string, c: { version: number; section?: string | null; body: string }) {
+  assertStaff(actor, "crm.read");
+  const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
+  if (!p) throw new Error("Proposal not found.");
+  const body = c.body.trim().slice(0, 4000);
+  if (!body) throw new Error("Write a comment first.");
+  const section = c.section ? c.section : null;
+  if (section && !(COMMENT_SECTIONS as readonly string[]).includes(section)) throw new Error("Unknown section.");
+  const v = await db.get("SELECT id FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposalId, c.version]);
+  if (!v) throw new Error("That version does not exist.");
+  const commentId = id("pcm");
+  await db.tx(async (tx) => {
+    await tx.run("INSERT INTO proposal_comments (id, proposal_id, version, section, author_id, body, created_at) VALUES (?,?,?,?,?,?,?)", [commentId, proposalId, c.version, section, actor.id, body, now()]);
+    await record(tx, actor, { kind: "proposal.comment", summary: `Review comment on ${p.ref} v${c.version}${section ? ` (${section})` : ""}: ${body.slice(0, 200)}`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+  });
+  return commentId;
+}
+
+export async function resolveProposalComment(db: Db, actor: Actor, commentId: string, reopen = false) {
+  assertStaff(actor, "proposal.write");
+  const c = await db.get<{ proposal_id: string; resolved_at: string | null }>("SELECT proposal_id, resolved_at FROM proposal_comments WHERE id = ?", [commentId]);
+  if (!c) throw new Error("Comment not found.");
+  if (reopen) await db.run("UPDATE proposal_comments SET resolved_at = NULL, resolved_by = NULL WHERE id = ?", [commentId]);
+  else if (!c.resolved_at) await db.run("UPDATE proposal_comments SET resolved_at = ?, resolved_by = ? WHERE id = ?", [now(), actor.id, commentId]);
+  return c.proposal_id;
+}
+
+export async function proposalComments(db: Db, proposalId: string): Promise<ProposalComment[]> {
+  const rows = await db.all<ProposalComment & { version: number | string }>(
+    `SELECT pc.id, pc.version, pc.section, pc.author_id, ua.name AS author, pc.body, pc.created_at, pc.resolved_at, pc.resolved_by, ur.name AS resolver
+     FROM proposal_comments pc LEFT JOIN users ua ON ua.id = pc.author_id LEFT JOIN users ur ON ur.id = pc.resolved_by
+     WHERE pc.proposal_id = ? ORDER BY pc.created_at`,
+    [proposalId],
+  );
+  return rows.map((r) => ({ ...r, version: Number(r.version) }));
+}
+
+/* ---- Approval history -------------------------------------------------------------- */
+
+/** The proposal's own trail: drafted, revised, submitted, reviews, approvals, exceptions, shares, client responses. */
+export async function proposalHistory(db: Db, proposalId: string) {
+  return db.all<{ id: string; at: string; actor_kind: string; actor_label: string; kind: string; summary: string; detail: string | null }>(
+    "SELECT id, at, actor_kind, actor_label, kind, summary, detail FROM activities WHERE entity_kind = 'proposal' AND entity_id = ? AND kind <> 'proposal.comment' ORDER BY at DESC LIMIT 200",
+    [proposalId],
+  );
+}
+
+/* ---- Version comparison -------------------------------------------------------------- */
+
+export type DiffOp = { op: "same" | "add" | "del"; text: string };
+export type SectionDiff = { key: string; label: string; kind: "text" | "list"; changed: boolean; ops: DiffOp[] };
+
+/** Longest-common-subsequence diff over tokens. Falls back to replace-all when inputs are very large. */
+export function diffTokens(a: string[], b: string[]): DiffOp[] {
+  const n = a.length;
+  const m = b.length;
+  if (n * m > 4_000_000) return [...a.map((text) => ({ op: "del" as const, text })), ...b.map((text) => ({ op: "add" as const, text }))];
+  const w = m + 1;
+  const dp = new Uint32Array((n + 1) * w);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+  const out: DiffOp[] = [];
+  const push = (op: DiffOp["op"], text: string) => {
+    const last = out[out.length - 1];
+    if (last && last.op === op && !/^\n/.test(text)) last.text += text;
+    else out.push({ op, text });
+  };
+  let i = 0;
+  let j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) (push("same", a[i]), i++, j++);
+    else if (dp[(i + 1) * w + j] >= dp[i * w + j + 1]) (push("del", a[i]), i++);
+    else (push("add", b[j]), j++);
+  }
+  while (i < n) push("del", a[i++]);
+  while (j < m) push("add", b[j++]);
+  return out;
+}
+
+const words = (t: string) => t.split(/(\s+)/).filter((x) => x !== "");
+
+function listDiff(a: string[], b: string[]): DiffOp[] {
+  const n = a.length;
+  const m = b.length;
+  const w = m + 1;
+  const dp = new Uint32Array((n + 1) * w);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+  const out: DiffOp[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) (out.push({ op: "same", text: a[i] }), i++, j++);
+    else if (dp[(i + 1) * w + j] >= dp[i * w + j + 1]) (out.push({ op: "del", text: a[i] }), i++);
+    else (out.push({ op: "add", text: b[j] }), j++);
+  }
+  while (i < n) out.push({ op: "del", text: a[i++] });
+  while (j < m) out.push({ op: "add", text: b[j++] });
+  return out;
+}
+
+const money = (cents: number | null, cur: string) => (cents == null ? "not priced" : `${cur} ${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`);
+
+/**
+ * Section-by-section comparison of two versions, computed on the server.
+ * Prose is compared word by word; lists item by item; price lines as
+ * "label · amount · cadence · service".
+ */
+export function diffContent(a: ProposalContent, b: ProposalContent): SectionDiff[] {
+  const text = (key: string, label: string, x: string, y: string): SectionDiff => {
+    const ops = x === y ? [{ op: "same" as const, text: y }] : diffTokens(words(x), words(y));
+    return { key, label, kind: "text", changed: x !== y, ops };
+  };
+  const items = (key: string, label: string, x: string[], y: string[]): SectionDiff => {
+    const same = x.length === y.length && x.every((v, i) => v === y[i]);
+    return { key, label, kind: "list", changed: !same, ops: listDiff(x, y) };
+  };
+  const line = (l: PriceLine, cur: string) => `${l.label} · ${money(l.amountCents, cur)} · ${l.cadence.replace("_", " ")}${l.serviceKey ? ` · catalog: ${l.serviceKey}` : ""}`;
+  return [
+    text("cover", "Client name", a.clientName, b.clientName),
+    text("contact", "Prepared for", a.contactName, b.contactName),
+    text("summary", "Executive summary", a.executiveSummary, b.executiveSummary),
+    text("understanding", "Our understanding", a.understanding, b.understanding),
+    items("challenges", "Challenges", a.challenges, b.challenges),
+    text("solution", "Solution", a.solution, b.solution),
+    items("objectives", "Objectives", a.objectives, b.objectives),
+    items("scope", "Scope", a.scope, b.scope),
+    items("deliverables", "Deliverables", a.deliverables, b.deliverables),
+    text("approach", "Approach", a.approach, b.approach),
+    items("phases", "Phases", a.phases.map((p) => `${p.name}${p.detail ? ` — ${p.detail}` : ""}`), b.phases.map((p) => `${p.name}${p.detail ? ` — ${p.detail}` : ""}`)),
+    items("studio", "Studio responsibilities", a.responsibilities.studio, b.responsibilities.studio),
+    items("client", "Client responsibilities", a.responsibilities.client, b.responsibilities.client),
+    items("dependencies", "Dependencies", a.dependencies, b.dependencies),
+    items("exclusions", "Exclusions", a.exclusions, b.exclusions),
+    items("investment", "Price lines", a.investment.lines.map((l) => line(l, a.investment.currency)), b.investment.lines.map((l) => line(l, b.investment.currency))),
+    text("investmentNote", "Investment note", a.investment.note, b.investment.note),
+    items("payment", "Payment schedule", a.paymentSchedule, b.paymentSchedule),
+    items("acceptance", "Acceptance criteria", a.acceptance, b.acceptance),
+    items("next", "Next steps", a.nextSteps, b.nextSteps),
+    text("validity", "Valid for (days)", String(a.validDays), String(b.validDays)),
+    items("order", "Section order", a.sectionOrder ?? [], b.sectionOrder ?? []),
+  ];
+}
+
+/** Compare two stored versions of one proposal. Staff only. */
+export async function compareVersions(db: Db, actor: Actor, proposalId: string, from: number, to: number) {
+  assertStaff(actor, "crm.read");
+  const rows = await db.all<{ version: number | string; content: string; note: string | null; created_at: string }>("SELECT version, content, note, created_at FROM proposal_versions WHERE proposal_id = ? AND version IN (?, ?)", [proposalId, from, to]);
+  const a = rows.find((r) => Number(r.version) === from);
+  const b = rows.find((r) => Number(r.version) === to);
+  if (!a || !b) return null;
+  const sections = diffContent(json<ProposalContent>(a.content, null as never), json<ProposalContent>(b.content, null as never));
+  return { from: { version: from, note: a.note, created_at: a.created_at }, to: { version: to, note: b.note, created_at: b.created_at }, sections, changed: sections.filter((x) => x.changed).length };
+}
+
+/* ---- Reusable scope modules from the service catalog ---------------------------------- */
+
+/**
+ * Add a catalog service to the proposal as a new version: its scope areas,
+ * boundaries (as exclusions) and dependencies are appended where not already
+ * present, and an unpriced line linked to the service is added. Prices are
+ * never copied in; the operator enters them and approval checks them.
+ */
+export async function addServiceModule(db: Db, actor: Actor, proposalId: string, serviceKey: string) {
+  assertStaff(actor, "proposal.write");
+  const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
+  if (!p) throw new Error("Proposal not found.");
+  if (["accepted", "declined", "withdrawn"].includes(p.status)) throw new Error("This proposal is closed; create a new one.");
+  const svc = await getService(db, serviceKey);
+  if (!svc || !svc.active) throw new Error("That service is not in the active catalog.");
+  const cur = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposalId, p.current_version]);
+  const c = json<ProposalContent>(cur!.content, null as never);
+  if (c.investment.lines.some((l) => l.serviceKey === svc.key)) throw new Error(`${svc.name} is already in this proposal.`);
+  const add = (list: string[], extra: string[]) => [...list, ...extra.filter((x) => !list.includes(x))];
+  const next: ProposalContent = {
+    ...c,
+    scope: add(c.scope, svc.deliverables.map((d) => `${svc.name}: ${d}`)),
+    exclusions: add(c.exclusions, svc.boundaries.map((b) => `${svc.name}: ${b}`)),
+    dependencies: add(c.dependencies, svc.dependencies),
+    investment: { ...c.investment, lines: [...c.investment.lines, { label: svc.name, amountCents: null, cadence: POLICIES[svc.pricing_method].cadence, serviceKey: svc.key }] },
+  };
+  return saveVersion(db, actor, proposalId, next, `Added scope module from the catalog: ${svc.name}`);
+}
+
+/* ---- Lists ------------------------------------------------------------------------- */
+
+export type ProposalListRow = ProposalRow & { company: string; co_test: number | string; is_test: number | string; opp_ref: string; content: string | null };
+export const PROPOSAL_STATUSES = ["draft", "in_review", "approved", "shared", "viewed", "changes_requested", "accepted", "declined", "expired", "withdrawn"] as const;
+
+export async function listProposals(db: Db, actor: Actor, q: { status?: string; test?: string; q?: string; page?: number }, pageSize = 50) {
+  assertStaff(actor, "crm.read");
+  const where: string[] = [];
+  const params: (string | number)[] = [];
+  if (q.status === "open") where.push("p.status NOT IN ('accepted','declined','withdrawn','expired')");
+  else if (q.status && (PROPOSAL_STATUSES as readonly string[]).includes(q.status)) (where.push("p.status = ?"), params.push(q.status));
+  if (q.test === "hide") where.push("p.is_test = 0 AND c.is_test = 0");
+  else if (q.test === "only") where.push("(p.is_test = 1 OR c.is_test = 1)");
+  if (q.q) {
+    const like = `%${q.q.toLowerCase().slice(0, 100).replace(/[\\%_]/g, (x) => `\\${x}`)}%`;
+    where.push("(lower(p.ref) LIKE ? ESCAPE '\\' OR lower(p.title) LIKE ? ESCAPE '\\' OR lower(c.name) LIKE ? ESCAPE '\\')");
+    params.push(like, like, like);
+  }
+  const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const page = Math.max(1, Math.floor(q.page ?? 1));
+  const [rows, total] = await Promise.all([
+    db.all<ProposalListRow>(
+      `SELECT p.*, c.name AS company, c.is_test AS co_test, o.ref AS opp_ref, v.content
+       FROM proposals p JOIN companies c ON c.id = p.company_id JOIN opportunities o ON o.id = p.opportunity_id
+       LEFT JOIN proposal_versions v ON v.proposal_id = p.id AND v.version = p.current_version
+       ${w} ORDER BY p.updated_at DESC, p.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
+      params,
+    ),
+    db.get<{ n: number | string }>(`SELECT COUNT(*) AS n FROM proposals p JOIN companies c ON c.id = p.company_id ${w}`, params),
+  ]);
+  return { rows: rows.map(({ content, ...r }) => ({ ...r, content: content ? json<ProposalContent | null>(content, null) : null })), total: Number(total?.n ?? 0), page, pages: Math.max(1, Math.ceil(Number(total?.n ?? 0) / pageSize)) };
+}

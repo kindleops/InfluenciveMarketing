@@ -1,0 +1,333 @@
+/* Notifications and Integrations screens. */
+
+.page {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1200px;
+}
+.muted {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.pad {
+  padding: 0 1.25rem 0.75rem;
+}
+.note {
+  margin: 0 0 1rem;
+  max-width: 72ch;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.note b {
+  font-weight: 540;
+  color: var(--text-secondary);
+}
+.anchor {
+  scroll-margin-top: 72px;
+}
+
+/* Filters */
+.filters {
+  display: grid;
+  gap: 0.75rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px var(--ws-hair, var(--p-line));
+  transition: color 140ms, background 140ms;
+}
+.chip:hover {
+  color: var(--text-primary);
+}
+.chip[aria-current="page"] {
+  color: var(--text-primary);
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--ws-hair-strong, var(--p-line-strong));
+}
+
+/* Notification rows */
+.notes {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--ws-hair, var(--p-line));
+}
+.notes li[data-unread] {
+  background: linear-gradient(90deg, rgb(var(--st-progress, 157 176 255) / 0.045), transparent 40%);
+}
+.notes li[data-resolved] .noteTitle {
+  color: var(--text-muted);
+}
+.noteDot {
+  --t: var(--st-quiet, 244 245 247);
+  width: 8px;
+  height: 8px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: rgb(var(--t) / 0.35);
+}
+li[data-unread] .noteDot {
+  background: rgb(var(--t));
+}
+.noteDot[data-tone="critical"] {
+  --t: var(--st-critical, 255 138 122);
+}
+.noteDot[data-tone="attention"] {
+  --t: var(--st-attention, 226 200 150);
+}
+.noteDot[data-tone="progress"] {
+  --t: var(--st-progress, 157 176 255);
+}
+.noteDot[data-tone="quiet"] {
+  --t: var(--st-quiet, 244 245 247);
+}
+.noteMain {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.noteTitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 520;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.noteTitle a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.35);
+  text-underline-offset: 3px;
+}
+.noteBody {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.noteMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.noteMeta b {
+  font-weight: 540;
+  color: var(--text-secondary);
+}
+.noteActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem 0.5rem;
+  border-top: 1px solid var(--ws-hair, var(--p-line));
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.pager a {
+  color: var(--text-primary);
+}
+
+/* Preferences */
+.prefs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem 1.25rem;
+}
+.pref {
+  display: grid;
+  gap: 0.3rem;
+}
+.pref small {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Integrations */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+}
+.legend div {
+  display: grid;
+  gap: 0.3rem;
+}
+.legend dt {
+  margin: 0;
+}
+.legend dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.intSummary {
+  margin: 0 0 0.35rem;
+  max-width: 80ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.intCheck {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.purpose {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 14rem;
+  max-width: 36ch;
+}
+.purpose small {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+.format {
+  display: block;
+  min-width: 10rem;
+  max-width: 28ch;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .notes li {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.85rem 1rem;
+  }
+  .noteActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* Loading skeletons */
+.skelHead {
+  display: grid;
+  gap: 0.6rem;
+}
+.skelStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ws-hair, var(--p-line));
+}
+.skelStats > div {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--ws-base-raised, #0a0b0d);
+}
+.skelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Error and not-found */
+.state {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 620px;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--ws-panel, rgb(255 255 255 / 0.02));
+  box-shadow: inset 0 0 0 1px var(--ws-hair, var(--p-line));
+}
+.stateKicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 560;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.stateTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+.stateBody {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.stateRef {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.stateRef code {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+.stateActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+.stateLink {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.3);
+  text-underline-offset: 3px;
+}
+.stateLink:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 760px) {
+  .skelStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skelGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

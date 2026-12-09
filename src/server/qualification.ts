@@ -39,6 +39,8 @@ export type Qualification = {
   fit: { level: "strong" | "possible" | "weak"; reasons: string[] };
   risks: { risk: string; evidence: string }[];
   nextAction: { action: string; reason: string };
+  /** Facts a person corrected or confirmed after the rules ran. Carried into later runs. */
+  edits?: { label: string; previous: { value: string; provenance: Provenance } | null; by: string; at: string; note: string }[];
 };
 
 const stackLabel = (s: string) => labelOf(stackOptions, s);
@@ -184,12 +186,72 @@ export async function runQualification(db: Db, actor: Actor, oppId: string) {
   const inq = await db.get<{ payload: string }>("SELECT payload FROM inquiries WHERE opportunity_id = ? AND status <> 'duplicate' ORDER BY received_at DESC", [oppId]);
   const audit = await db.get<{ result: string }>("SELECT result FROM audits WHERE opportunity_id = ? AND status = 'completed' ORDER BY completed_at DESC", [oppId]);
   const result = qualify(opp, json<InquiryInput | null>(inq?.payload, null), json<AuditResult | null>(audit?.result, null), company);
+  // Facts a person edited survive a re-run: the person's statement wins over the rules.
+  const prev = await db.get<{ result: string }>("SELECT result FROM qualifications WHERE opportunity_id = ? ORDER BY version DESC", [oppId]);
+  const prevQ = json<Qualification | null>(prev?.result ?? null, null);
+  if (prevQ?.edits?.length) {
+    for (const e of prevQ.edits) {
+      const edited = prevQ.facts.find((f) => f.label === e.label);
+      if (!edited) continue;
+      const i = result.facts.findIndex((f) => f.label === e.label);
+      if (i >= 0) result.facts[i] = edited;
+      else result.facts.push(edited);
+    }
+    result.edits = prevQ.edits;
+  }
   return db.tx(async (tx) => {
     const v = Number((await tx.get<{ v: number | null }>("SELECT MAX(version) AS v FROM qualifications WHERE opportunity_id = ?", [oppId]))?.v ?? 0) + 1;
-    await tx.run("INSERT INTO qualifications (id, opportunity_id, version, method, result, created_by, created_at) VALUES (?,?,?,?,?,?,?)", [id("qal"), oppId, v, result.method, JSON.stringify(result), actor.id, now()]);
+    await tx.run("INSERT INTO qualifications (id, opportunity_id, version, method, result, created_by, created_at) VALUES (?,?,?,?,?,?,?)", [id("qal"), oppId, v, result.edits?.length ? "rules-v1+edited" : result.method, JSON.stringify(result), actor.id, now()]);
     await tx.run("UPDATE opportunities SET next_action = ?, updated_at = ? WHERE id = ? AND stage = 'new'", [result.nextAction.action, now(), oppId]);
     await record(tx, actor, { kind: "qualification.completed", summary: `Qualification v${v} (rules): fit ${result.fit.level}, readiness ${result.readiness.level}, complexity ${result.scope.complexity}.`, opportunityId: oppId, companyId: opp.company_id });
     await emit(tx, { type: "qualification.completed", key: `${oppId}:v${v}`, payload: { opportunityId: oppId, version: v }, correlationId: oppId });
     return { version: v, result };
+  });
+}
+
+/**
+ * Correct or confirm one fact. Creates a new qualification version (the
+ * rules' output is never overwritten in place) with the fact's new value,
+ * the provenance the person vouches for and their evidence. Only
+ * "provided" (the prospect said so) and "verified" (we checked a source)
+ * can be asserted by a person; anything else stays "unknown".
+ */
+export async function editQualificationFact(
+  db: Db,
+  actor: Actor,
+  oppId: string,
+  input: { label: string; value: string; provenance: "provided" | "verified" | "unknown"; evidence: string },
+) {
+  assertStaff(actor, "crm.write");
+  const label = input.label.trim().slice(0, 80);
+  const value = input.value.trim().slice(0, 400);
+  const evidence = input.evidence.trim().slice(0, 300);
+  if (!label || !value) throw new Error("A fact needs a label and a value.");
+  if (!["provided", "verified", "unknown"].includes(input.provenance)) throw new Error("Choose where the fact comes from.");
+  if (input.provenance !== "unknown" && evidence.length < 3) throw new Error("Say where this comes from (e.g. discovery call on a date, a document, a public page).");
+  const opp = await db.get<{ company_id: string }>("SELECT company_id FROM opportunities WHERE id = ?", [oppId]);
+  if (!opp) throw new Error("Opportunity not found.");
+  const latest = await db.get<{ version: number | string; result: string }>("SELECT version, result FROM qualifications WHERE opportunity_id = ? ORDER BY version DESC", [oppId]);
+  const q = json<Qualification | null>(latest?.result ?? null, null);
+  if (!q) throw new Error("Run qualification first; facts are edited on top of it.");
+  const i = q.facts.findIndex((f) => f.label.toLowerCase() === label.toLowerCase());
+  const before = i >= 0 ? q.facts[i] : null;
+  const fact: Fact = { label: before?.label ?? label, value, provenance: input.provenance, evidence: `${evidence || "Not known yet"} — recorded by ${actor.name}` };
+  const facts = [...q.facts];
+  if (i >= 0) facts[i] = fact;
+  else facts.push(fact);
+  const edits = [...(q.edits ?? []).filter((e) => e.label !== fact.label), { label: fact.label, previous: before ? { value: before.value, provenance: before.provenance } : null, by: actor.name, at: now(), note: evidence }];
+  const result: Qualification = { ...q, facts, edits };
+  return db.tx(async (tx) => {
+    const v = Number((await tx.get<{ v: number | null }>("SELECT MAX(version) AS v FROM qualifications WHERE opportunity_id = ?", [oppId]))?.v ?? 0) + 1;
+    await tx.run("INSERT INTO qualifications (id, opportunity_id, version, method, result, created_by, created_at) VALUES (?,?,?,?,?,?,?)", [id("qal"), oppId, v, "rules-v1+edited", JSON.stringify(result), actor.id, now()]);
+    await record(tx, actor, {
+      kind: "qualification.fact_edited",
+      summary: `${fact.label}: ${before ? `“${before.value}” (${before.provenance}) → ` : ""}“${value}” (${input.provenance}). Qualification v${v}.`,
+      detail: { label: fact.label, before, after: fact },
+      opportunityId: oppId,
+      companyId: opp.company_id,
+    });
+    return { version: v };
   });
 }

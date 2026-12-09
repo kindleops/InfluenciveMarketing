@@ -171,3 +171,21 @@ export const EXPERIMENT_STATUS = {
   running: { label: "Running", tone: "live" },
   concluded: { label: "Concluded", tone: "done" },
 } as const satisfies Record<string, { label: string; tone: Tone }>;
+
+/** Derived project status → tone. The label and definition come from the backend with it. */
+export const PROJECT_TONE: Record<import("./model").ProjectStatusKey, Tone> = {
+  on_track: "positive",
+  at_risk: "attention",
+  blocked: "blocked",
+  awaiting_client: "attention",
+  awaiting_review: "progress",
+  completed: "done",
+};
+
+export const PROJECT_STAGE: Record<string, string> = {
+  onboarding: "Onboarding",
+  active: "In delivery",
+  paused: "Paused",
+  delivered: "Delivered",
+  closed: "Closed",
+};
