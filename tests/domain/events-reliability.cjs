@@ -175,7 +175,7 @@ module.exports = async function run(url) {
     assert.equal(a.status, "failed", "AGNTEI refusal recorded, not dropped");
     assert.equal(a.adapter, "agntei");
     assert.equal(a.origin_event_id, agreed, "origin event recorded");
-    for (const missing of ["127.0.0.1", "x-agentcmd-token", "repoId", "idempotency key", "webhooks", "/v1/executions"]) assert.ok(a.error.includes(missing), `refusal names: ${missing}`);
+    for (const missing of ["network-reachable", "machine credentials", "non-code work", "idempotency key", "webhooks", "control plane"]) assert.ok(a.error.includes(missing), `refusal names: ${missing}`);
     assert.equal(await wf.createAssignment(db, founder, { key: `agntei:${tag}`, capability: "engineering", title: "dup", brief: "b" }), null, "idempotent by key");
     process.env.WORKFORCE_ADAPTER = "test";
     const tId = await wf.createAssignment(db, founder, { key: `test:${tag}`, capability: "design", title: "Test work", brief: "b", companyId: co, projectId: prj.id });

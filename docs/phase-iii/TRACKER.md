@@ -17,7 +17,7 @@ Last updated: 2026-12-08.
 | Framework | Next.js 16.3 App Router, React 19, TypeScript, CSS Modules | unchanged |
 | Hosting | No Vercel project for this site exists in the connected Vercel team. Code anticipates Vercel (`VERCEL_ENV` checks). | **Not deployed** |
 | Database | None. Portal ran on in-memory fixtures. | Postgres (prod) / SQLite (local, tests) — `src/server/db` |
-| Supabase | One project exists (`real-estate-automation`) belonging to another product. Not used: this company's data must not live in another product's database. | — |
+| Supabase | One project exists, belonging to another of the founder's businesses. Not used: this company's data must not live in another product's database. | — |
 | Auth | None (portal had a demo role cookie for fixtures). | Sessions + roles — `src/server/auth` |
 | API routes | `/api/inquiry` (validation, honeypot, webhook/Resend delivery) | + persistence, rate limit; `/api/internal/events/run`, `/api/internal/dev/seed` |
 | Email | Resend via env, inquiry-to-studio only; unconfigured | unchanged; client email gated by `comms.ts` policy + `OUTBOUND_EMAIL=on` |

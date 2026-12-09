@@ -109,7 +109,7 @@ export const ENV: EnvVar[] = [
 
 /** Integrations with no implemented interface yet: listed so the screen is complete, never as connected. */
 export const UNIMPLEMENTED: { key: IntegrationKey; label: string; reason: string }[] = [
-  { key: "signature", label: "SignPro", reason: "SignPro has no server API, machine authentication or signed webhooks (repository review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists." },
+  { key: "signature", label: "SignPro", reason: "SignPro has no supported signature API yet (review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists." },
   { key: "analytics", label: "Analytics & Search Console", reason: "Needs the final domain, a verified Search Console property and an analytics account. No variables are defined until the integration is built." },
 ];
 
@@ -236,7 +236,7 @@ export async function integrationHealth(db: Db | null, actor: Actor): Promise<{ 
     "workforce",
     "AGNTEI workforce",
     wf === "agntei" ? (has("AGNTEI_API_URL") && has("AGNTEI_API_KEY") ? probed("workforce", "awaiting_verification") : "missing") : wf === "test" ? "configured_disabled" : "unavailable",
-    "AGNTEI currently exposes a localhost-only API with a single operator token: no hosted endpoint, machine credentials, idempotency keys or webhooks. Assignments are recorded for people until those exist.",
+    "AGNTEI has no hosted, authenticated interface for assignments yet (machine credentials, idempotency keys and signed webhooks are missing). Assignments are recorded for people until those exist.",
     wf === "agntei",
   );
   const sk = process.env.STRIPE_SECRET_KEY?.trim() ?? "";

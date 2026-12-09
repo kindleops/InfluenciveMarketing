@@ -356,41 +356,9 @@ export const allWork: WorkItem[] = [
     accent: "gold",
   },
 
-  {
-    // Drafted from a review of the AGNTEI repository (kindleops/agntau, 2026-12-09).
-    // Unpublished: needs the owner's approval of every sentence and approved,
-    // sanitized screenshots. The product's own readiness ledger says it is not
-    // production-ready, so nothing here may describe it as a shipped product.
-    slug: "agntei",
-    kind: "product",
-    published: false,
-    title: "AGNTEI",
-    archetype: "A local-first command center for AI coding agents",
-    engagement: "Desktop app · local server · orchestration engine · web UI",
-    disciplines: ["Engineering", "AI agents", "Product design"],
-    duration: "In development",
-    summary:
-      "A desktop command center that plans work as missions and tasks, runs AI coding agents in isolated git worktrees against local repositories, and puts every diff, approval and deliverable in front of a person before it lands.",
-    challenge:
-      "Coding agents are capable but hard to supervise: they work in the same checkout, leave little audit trail and make it easy to merge work nobody reviewed. AGNTEI treats agents as a workforce with roles and teams, gives each task its own worktree, and keeps a person in the approval path.",
-    approach: [
-      { step: "Isolate every task", detail: "Each task runs in its own git worktree, so parallel agents never share a checkout and a rejected attempt leaves no trace on the main branch." },
-      { step: "Plan before running", detail: "Objectives and missions are planned into tasks that a person approves before any agent starts." },
-      { step: "Review as the default", detail: "Diffs, approvals, change requests and retries are first-class actions; deliverables carry an integrity header." },
-      { step: "Stay local", detail: "State lives in a local SQLite database; the server only answers on the machine it runs on." },
-    ],
-    system: [
-      { name: "Engine", detail: "Mission, task and routine orchestration with approvals and an event log, persisted in SQLite with versioned migrations." },
-      { name: "Local server", detail: "An HTTP API bound to localhost with a per-launch token and origin and host checks." },
-      { name: "Desktop and web UI", detail: "An Electron desktop app and web interface for missions, workforce, diffs and deliverables." },
-      { name: "Workforce model", detail: "Agents organised into roles and teams, assigned to projects." },
-    ],
-    signals: ["Every agent task runs in an isolated worktree", "No change lands without an approval", "Deliverables are integrity-checked"],
-    evidence: [{ claim: "Architecture, isolation model and local-only API", support: "Source in the AGNTEI repository (private)", ref: "apps/server/src/server.ts · packages/engine" }],
-    pillars: ["build", "automate"],
-    visual: "product",
-    accent: "violet",
-  },
+  // Product drafts are written and approved outside this public repository;
+  // an entry is added here only when its wording and assets are approved.
+  draftProduct("agntei", "AGNTEI"),
   draftProduct("leadcommand", "LeadCommand"),
   draftProduct("signpro", "SignPro"),
   draftProduct("reivesti", "Reivesti"),

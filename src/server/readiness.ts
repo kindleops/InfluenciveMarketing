@@ -80,8 +80,8 @@ export async function readiness(db: Db | null, actor: Actor): Promise<{ env: str
 
   // Integrations
   add({ group: "Integrations", name: "AI provider", essential: false, status: ai?.status === "ok" ? "verified" : has("ANTHROPIC_API_KEY") ? "unverified" : "blocked", evidence: ai ? `Last check: ${ai.detail}` : "No ASCNDIX AI key configured; rules-based fallbacks are labelled.", manual: "Rules-based planning and drafting." });
-  add({ group: "Integrations", name: "AGNTEI workforce", essential: false, status: "blocked", evidence: "AGNTEI's API is localhost-only with a single operator token; no hosted endpoint, machine credentials, idempotency keys or webhooks.", manual: "Assignments are recorded and picked up by people." });
-  add({ group: "Integrations", name: "SignPro", essential: false, status: "blocked", evidence: "SignPro is a front-end prototype with no API.", manual: "Manual agreement evidence." });
+  add({ group: "Integrations", name: "AGNTEI workforce", essential: false, status: "blocked", evidence: "AGNTEI has no hosted, authenticated interface for assignments yet (no machine credentials, idempotency keys or signed webhooks). Requirements contract prepared for the AGNTEI team.", manual: "Assignments are recorded and picked up by people." });
+  add({ group: "Integrations", name: "SignPro", essential: false, status: "blocked", evidence: "SignPro has no supported signature API yet.", manual: "Manual agreement evidence." });
   add({ group: "Integrations", name: "Payments", essential: false, status: pay?.status === "ok" ? "verified" : has("STRIPE_SECRET_KEY") ? "unverified" : "blocked", evidence: pay ? `Last check: ${pay.detail}` : "No Stripe key.", manual: "Manual invoices recorded in Billing; payment by bank transfer." });
   add({ group: "Integrations", name: "File storage", essential: true, status: pg ? "unverified" : "blocked", evidence: "Database storage driver (4 MB per file)." });
   add({ group: "Integrations", name: "Analytics & Search Console", essential: false, status: "not_required", evidence: "Needs the final domain first." });

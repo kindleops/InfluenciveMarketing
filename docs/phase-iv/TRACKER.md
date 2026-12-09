@@ -17,10 +17,10 @@ Last updated: 2026-12-09.
 | Branch / head | `claude/website-elite-redesign-ser92e` at `44e2d6b`, in sync with origin |
 | Migrations | 0001, 0002 |
 | Tests | Domain lifecycle (SQLite + Postgres) and 82 Playwright tests passing |
-| Vercel | One team, "Real-Estate-Automation" (`team_Qa2…`); the project list visible to this session is empty. No project for this site. |
-| Supabase | One organization, "REI Automation", on the **Pro plan (pay-as-you-go)**; one project, `real-estate-automation`. Not used: another product's database. A new project there adds compute cost. |
-| AGNTEI (`kindleops/agntau`) | Real, persisted, local-first command center for AI coding agents. HTTP API binds to **127.0.0.1** with a single per-launch operator token; `POST /api/tasks` needs a local git `repoId`; **no idempotency keys, no external ids, no outbound webhooks**; hosted cloud control plane designed but **dormant**. |
-| SignPro (`kindleops/signpro`) | A client-only React prototype: **no API, no machine auth, no webhooks**; "signature" is typed initials. Its repository **commits a Supabase anon key and an OpenAI API key in `.env`** (also shipped to the browser) — rotate that key. |
+| Vercel | The only Vercel team available belongs to another of the founder's businesses; no project exists for this site. |
+| Supabase | The only Supabase organization belongs to another business and is on a paid plan; its database is not used, and adding a project there adds monthly cost. |
+| AGNTEI | A real, persisted product, but it has no hosted, authenticated interface an external system can call (no machine credentials, idempotency keys or signed webhooks). Details and the requirements contract are kept with the founder, not in this public repository. |
+| SignPro | A prototype with no supported signature API. A security finding in that product was reported privately to the founder. |
 | AI / Stripe / Resend credentials | None in this environment. |
 
 ## 2. Architecture decisions
@@ -158,7 +158,7 @@ and Core Web Vitals on a deployed URL.
 | No MFA or password recovery | High | Fixed |
 | Workforce-returned deliverables used an unrecognised review state and could skip internal review | Medium | Fixed + test |
 | Invitation retry after a crash could skip the invitation email forever | Medium | Fixed (idempotent steps) |
-| SignPro repository commits an OpenAI key and ships it to browsers | High (other product) | Reported; rotate the key |
+| Security finding in a separate product (SignPro) | High (other product) | Reported privately to the founder; remediation tracked outside this repository |
 | CSP `'unsafe-inline'` scripts | Low–Medium | Open |
 | A visitor could reuse another visitor's unlinked AI run id (cost attribution only) | Low | Open |
 

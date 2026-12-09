@@ -16,9 +16,9 @@ import { classify } from "./classification";
  *   test    a labelled adapter for tests and local runs: accepts
  *           assignments, lets a test move them through states, and returns
  *           a deliverable for internal review on completion.
- *   agntei  refuses honestly. As reviewed on 2026-12-09 (repository
- *           kindleops/agntau), AGNTEI has no remote interface this system
- *           can call (see AGNTEI_MISSING). An assignment routed to it is
+ *   agntei  refuses honestly. As reviewed on 2026-12-09, AGNTEI has no
+ *           remote interface this system can call (see AGNTEI_MISSING; the
+ *           integration requirements contract is kept with the founder). An assignment routed to it is
  *           recorded as `failed` with the exact refusal, never silently
  *           dropped and never shown as in progress.
  *
@@ -47,12 +47,12 @@ export type AdapterId = "none" | "test" | "agntei";
 
 /** What AGNTEI would have to expose before this adapter can dispatch anything (facts verified 2026-12-09). */
 export const AGNTEI_MISSING = [
-  "a hosted, network-reachable API (the current HTTP API binds to 127.0.0.1 with Host/Origin locked to localhost)",
-  "machine credentials per integration (the current API accepts a single per-launch operator token, x-agentcmd-token)",
-  "a task endpoint that does not require a local git repoId",
-  "an idempotency key or external-reference field on task creation",
+  "a hosted, network-reachable API endpoint",
+  "scoped machine credentials per integration",
+  "a task type for non-code work (assignments not tied to a source repository)",
+  "an idempotency key and external-reference field on assignment creation",
   "signed outbound webhooks for status, blocker and completion events",
-  "a deployed cloud control plane (the designed /v1/executions API with bearer tokens and idempotencyKey is dormant)",
+  "a deployed, authenticated control plane for remote execution",
 ] as const;
 
 export const AGNTEI_REFUSAL = `AGNTEI cannot receive assignments yet. Missing: ${AGNTEI_MISSING.join("; ")}.`;
