@@ -13,12 +13,13 @@ export type UserRow = {
   password_hash: string | null;
   created_at: string;
   last_login_at: string | null;
+  mfa_enabled_at?: string | null;
 };
 
 export type Membership = { company_id: string; company_name: string; role: ClientRole; title: string | null };
 
 export type Actor =
-  | { kind: "staff"; id: string; name: string; email: string; role: StaffRole }
+  | { kind: "staff"; id: string; name: string; email: string; role: StaffRole; mfa?: boolean }
   | { kind: "client"; id: string; name: string; email: string; companyId: string; role: ClientRole; memberships: Membership[] }
   | { kind: "system"; id: null; name: string };
 
@@ -48,8 +49,48 @@ export async function createUser(
   return userId;
 }
 
+/** Sets the password and ends every existing session for the user. */
 export async function setPassword(db: Db, userId: string, password: string) {
-  await db.run("UPDATE users SET password_hash = ?, status = 'active' WHERE id = ?", [await hashPassword(password), userId]);
+  await db.run("UPDATE users SET password_hash = ?, status = 'active', password_changed_at = ? WHERE id = ?", [await hashPassword(password), now(), userId]);
+  await revokeSessions(db, userId);
+}
+
+/** End sessions for a user, optionally keeping the current one. */
+export async function revokeSessions(db: Db, userId: string, keepRaw?: string | null) {
+  if (keepRaw) await db.run("DELETE FROM sessions WHERE user_id = ? AND id <> ?", [userId, sha256(keepRaw)]);
+  else await db.run("DELETE FROM sessions WHERE user_id = ?", [userId]);
+}
+
+export async function listSessions(db: Db, userId: string, currentRaw?: string | null) {
+  const cur = currentRaw ? sha256(currentRaw) : null;
+  const rows = await db.all<{ id: string; created_at: string; last_seen_at: string; expires_at: string; user_agent: string | null; mfa_at: string | null }>(
+    "SELECT id, created_at, last_seen_at, expires_at, user_agent, mfa_at FROM sessions WHERE user_id = ? ORDER BY last_seen_at DESC",
+    [userId],
+  );
+  return rows.map((r) => ({ handle: r.id.slice(0, 10), current: r.id === cur, createdAt: r.created_at, lastSeenAt: r.last_seen_at, expiresAt: r.expires_at, userAgent: r.user_agent, mfa: Boolean(r.mfa_at) }));
+}
+
+export async function revokeSessionByHandle(db: Db, userId: string, handle: string) {
+  if (!/^[\w-]{10}$/.test(handle)) return 0;
+  const rows = await db.all<{ id: string }>("SELECT id FROM sessions WHERE user_id = ?", [userId]);
+  const hit = rows.find((r) => r.id.slice(0, 10) === handle);
+  if (!hit) return 0;
+  return (await db.run("DELETE FROM sessions WHERE id = ? AND user_id = ?", [hit.id, userId])).changes;
+}
+
+/** A signed-in session still waiting for its second factor. */
+export async function pendingMfaUser(db: Db, raw: string | undefined) {
+  if (!raw || raw.length > 100) return null;
+  const row = await db.get<{ user_id: string; email: string; name: string; expires_at: string; mfa_at: string | null; mfa_enabled_at: string | null; status: string }>(
+    "SELECT s.user_id, u.email, u.name, s.expires_at, s.mfa_at, u.mfa_enabled_at, u.status FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
+    [sha256(raw)],
+  );
+  if (!row || row.status !== "active" || Date.parse(row.expires_at) < Date.now() || !row.mfa_enabled_at || row.mfa_at) return null;
+  return { userId: row.user_id, email: row.email, name: row.name };
+}
+
+export async function markSessionMfa(db: Db, raw: string) {
+  await db.run("UPDATE sessions SET mfa_at = ? WHERE id = ?", [now(), sha256(raw)]);
 }
 
 /** Null on any failure, with the same cost either way. */
@@ -90,13 +131,15 @@ export async function memberships(db: Db, userId: string): Promise<Membership[]>
 /** Resolve a session token to an actor. `companyId` picks among a client's memberships. */
 export async function actorFromSession(db: Db, raw: string | undefined, companyId?: string | null): Promise<Actor | null> {
   if (!raw || raw.length > 100) return null;
-  const row = await db.get<UserRow & { expires_at: string; last_seen_at: string; sid: string }>(
-    "SELECT u.*, s.expires_at, s.last_seen_at, s.id AS sid FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
+  const row = await db.get<UserRow & { expires_at: string; last_seen_at: string; sid: string; mfa_at: string | null; mfa_enabled_at: string | null }>(
+    "SELECT u.*, s.expires_at, s.last_seen_at, s.id AS sid, s.mfa_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
     [sha256(raw)],
   );
   if (!row || row.status !== "active" || Date.parse(row.expires_at) < Date.now()) return null;
+  // A user with MFA on gets nothing until this session has passed the second factor.
+  if (row.mfa_enabled_at && !row.mfa_at) return null;
   if (Date.now() - Date.parse(row.last_seen_at) > 5 * 60_000) await db.run("UPDATE sessions SET last_seen_at = ? WHERE id = ?", [now(), row.sid]);
-  if (row.kind === "staff") return { kind: "staff", id: row.id, name: row.name, email: row.email, role: row.staff_role ?? "operator" };
+  if (row.kind === "staff") return { kind: "staff", id: row.id, name: row.name, email: row.email, role: row.staff_role ?? "operator", mfa: Boolean(row.mfa_enabled_at) };
   const ms = await memberships(db, row.id);
   const m = ms.find((x) => x.company_id === companyId) ?? ms[0];
   if (!m) return null;

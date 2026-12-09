@@ -4,7 +4,8 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb, requireDb } from "../db";
 import type { Actor } from "../auth/users";
-import { actorFromSession, createSession, destroySession, SESSION_DAYS } from "../auth/users";
+import { actorFromSession, createSession, destroySession, pendingMfaUser, SESSION_DAYS } from "../auth/users";
+import { mfaRequiredFor } from "../auth/mfa";
 import type { StaffCapability } from "../auth/roles";
 import { Forbidden, staffCan } from "../auth/roles";
 
@@ -22,12 +23,27 @@ export const currentActor = cache(async (): Promise<Actor | null> => {
   return actorFromSession(db, jar.get(SESSION_COOKIE)?.value, jar.get(COMPANY_COOKIE)?.value);
 });
 
-/** Pages and actions in the internal workspace. Unauthenticated → login; wrong role → Forbidden. */
-export async function requireStaff(cap?: StaffCapability): Promise<Staff> {
+/**
+ * Pages and actions in the internal workspace. Unauthenticated → login;
+ * privileged account without MFA (when enforced) → MFA enrolment; wrong
+ * role → Forbidden.
+ */
+export async function requireStaff(cap?: StaffCapability, opts: { allowWithoutMfa?: boolean } = {}): Promise<Staff> {
   const a = await currentActor();
-  if (!a || a.kind !== "staff") redirect("/workspace/login");
+  if (!a || a.kind !== "staff") {
+    const db = await getDb();
+    const raw = (await cookies()).get(SESSION_COOKIE)?.value;
+    if (db && (await pendingMfaUser(db, raw))) redirect("/workspace/login/verify");
+    redirect("/workspace/login");
+  }
+  if (!opts.allowWithoutMfa && !a.mfa && mfaRequiredFor(a.role)) redirect("/workspace/account/security?required=1");
   if (cap && !staffCan(a.role, cap)) throw new Forbidden();
   return a;
+}
+
+/** The raw session token of this request (for revoking other sessions). */
+export async function sessionToken() {
+  return (await cookies()).get(SESSION_COOKIE)?.value ?? null;
 }
 
 /** Pages and actions in the client portal. */

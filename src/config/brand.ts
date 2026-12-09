@@ -17,7 +17,14 @@ export const brand = {
   tagline: "AI that does the work.",
   description:
     "ascndix designs and engineers AI agents, workflow automation and web apps, front end to back end, with the evaluation and guardrails production needs.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  /**
+   * Canonical origin. NEXT_PUBLIC_SITE_URL once the final domain exists; on
+   * Vercel, the project's production domain until then; a reserved
+   * placeholder only in local development.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "https://example.com"),
   /**
    * The public contact address. Empty until a verified mailbox is configured
    * (NEXT_PUBLIC_CONTACT_EMAIL): every surface hides email links rather than

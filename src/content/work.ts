@@ -134,13 +134,13 @@ export const allWork: WorkItem[] = [
     published: true,
     title: "This website",
     archetype: "The studio's own marketing site, built and run in-house",
-    engagement: "Next.js app · content registry · automation theater · intake · client portal",
+    engagement: "Next.js app · content registry · intake · CRM and proposals · client portal · project delivery",
     disciplines: ["Engineering", "SEO", "Automation", "Accessibility"],
     duration: "Ongoing · maintained in its own repository",
     summary:
-      "The site you are reading. A Next.js 16 app with a typed content registry that refuses to publish thin pages, a theater that replays example automations, an intake with honest failure states, and a client portal running on fixture data.",
+      "The site you are reading, and the operating system behind it: a typed content registry that refuses to publish thin pages, an intake that saves every brief before notifying anyone, a CRM with provenance-labelled qualification, versioned proposals behind approval, and a tenant-isolated client portal for delivery.",
     metaDescription:
-      "How this site is built: Next.js 16, a typed content registry with a publish gate, an automation theater, a project intake and a client portal on fixture data.",
+      "How this site and its operating system are built: Next.js 16, a content publish gate, a saved-first intake, CRM, versioned proposals and a tenant-isolated client portal.",
     challenge:
       "A studio that sells software, automation and growth work should be able to show its own. We wanted a site where the structure enforces the rules we write for clients: no thin pages, no unlabelled example data, no form that quietly loses a lead, and accessibility checked by tests rather than by eye. This page describes what is in the source, and every claim on it points to a file you could read. It makes no claim about traffic, rankings or revenue.",
     approach: [
@@ -188,8 +188,16 @@ export const allWork: WorkItem[] = [
         detail: "A guided brief posted to an API route with server-side validation, a honeypot, webhook and email delivery, and distinct errors for misconfiguration and failed delivery.",
       },
       {
+        name: "Commercial operating system",
+        detail: "Companies, contacts and opportunities with stage entry checks, qualification that labels every fact provided, verified, inferred or unknown, a bounded public-website audit, and proposals that are versioned, approved under an authority policy and shared by expiring link.",
+      },
+      {
         name: "Client portal",
-        detail: "Approvals, campaigns, content, creative, messages, analytics and billing views with role-based permissions. It runs on developer fixture data, marks every screen as demo data and is never indexed.",
+        detail: "Real client accounts see only their own company: onboarding, approvals, deliverables, files and messages, enforced on the server. A separate public demo runs on fixture data, is marked as demo data on every screen and is never indexed.",
+      },
+      {
+        name: "Account security",
+        detail: "Hashed sessions, scrypt passwords, single-use reset links, required two-step verification for privileged roles, and a fetcher for prospect websites that checks every address it connects to.",
       },
       {
         name: "Regression suite",
@@ -203,6 +211,8 @@ export const allWork: WorkItem[] = [
       "No serious or critical axe violations",
       "Every sitemap route renders without errors",
       "Portal screens are marked as demo data and not indexed",
+      "One client can never read another client's records",
+      "Test records never count toward revenue or reports",
     ],
     evidence: [
       { claim: "Built on Next.js 16 with the App Router", support: "Source in this repository", ref: "package.json · src/app" },
@@ -211,6 +221,8 @@ export const allWork: WorkItem[] = [
       { claim: "Example flows replayed across recreated app screens", support: "Source in this repository", ref: "src/components/flows · src/content/flows.ts" },
       { claim: "Intake delivery by webhook or email, with honest failure states", support: "Source in this repository", ref: "src/app/api/inquiry/route.ts" },
       { claim: "A client portal on fixture data, marked as demo and not indexed", support: "Source in this repository", ref: "src/app/portal · src/components/portal · src/portal/source" },
+      { claim: "Commercial lifecycle: CRM, qualification, audit, proposals, agreements, onboarding", support: "Source and domain tests in this repository", ref: "src/server · tests/domain/lifecycle.cjs" },
+      { claim: "Tenant isolation, MFA, recovery and SSRF protection", support: "Test suites in this repository", ref: "e2e/security.spec.ts · tests/domain/account-security.cjs · tests/domain/ssrf.cjs" },
       { claim: "Accessibility audits with axe and end-to-end tests with Playwright", support: "Test suites in this repository", ref: "e2e/site.spec.ts · e2e/seo.spec.ts · e2e/portal.spec.ts" },
     ],
     pillars: ["build", "automate", "grow"],
@@ -344,7 +356,41 @@ export const allWork: WorkItem[] = [
     accent: "gold",
   },
 
-  draftProduct("agntei", "AGNTEI"),
+  {
+    // Drafted from a review of the AGNTEI repository (kindleops/agntau, 2026-12-09).
+    // Unpublished: needs the owner's approval of every sentence and approved,
+    // sanitized screenshots. The product's own readiness ledger says it is not
+    // production-ready, so nothing here may describe it as a shipped product.
+    slug: "agntei",
+    kind: "product",
+    published: false,
+    title: "AGNTEI",
+    archetype: "A local-first command center for AI coding agents",
+    engagement: "Desktop app · local server · orchestration engine · web UI",
+    disciplines: ["Engineering", "AI agents", "Product design"],
+    duration: "In development",
+    summary:
+      "A desktop command center that plans work as missions and tasks, runs AI coding agents in isolated git worktrees against local repositories, and puts every diff, approval and deliverable in front of a person before it lands.",
+    challenge:
+      "Coding agents are capable but hard to supervise: they work in the same checkout, leave little audit trail and make it easy to merge work nobody reviewed. AGNTEI treats agents as a workforce with roles and teams, gives each task its own worktree, and keeps a person in the approval path.",
+    approach: [
+      { step: "Isolate every task", detail: "Each task runs in its own git worktree, so parallel agents never share a checkout and a rejected attempt leaves no trace on the main branch." },
+      { step: "Plan before running", detail: "Objectives and missions are planned into tasks that a person approves before any agent starts." },
+      { step: "Review as the default", detail: "Diffs, approvals, change requests and retries are first-class actions; deliverables carry an integrity header." },
+      { step: "Stay local", detail: "State lives in a local SQLite database; the server only answers on the machine it runs on." },
+    ],
+    system: [
+      { name: "Engine", detail: "Mission, task and routine orchestration with approvals and an event log, persisted in SQLite with versioned migrations." },
+      { name: "Local server", detail: "An HTTP API bound to localhost with a per-launch token and origin and host checks." },
+      { name: "Desktop and web UI", detail: "An Electron desktop app and web interface for missions, workforce, diffs and deliverables." },
+      { name: "Workforce model", detail: "Agents organised into roles and teams, assigned to projects." },
+    ],
+    signals: ["Every agent task runs in an isolated worktree", "No change lands without an approval", "Deliverables are integrity-checked"],
+    evidence: [{ claim: "Architecture, isolation model and local-only API", support: "Source in the AGNTEI repository (private)", ref: "apps/server/src/server.ts · packages/engine" }],
+    pillars: ["build", "automate"],
+    visual: "product",
+    accent: "violet",
+  },
   draftProduct("leadcommand", "LeadCommand"),
   draftProduct("signpro", "SignPro"),
   draftProduct("reivesti", "Reivesti"),

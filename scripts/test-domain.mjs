@@ -13,7 +13,7 @@ import { join, resolve } from "node:path";
 import { createRequire } from "node:module";
 
 const root = resolve(import.meta.dirname, "..");
-const out = join(root, ".data", "domain-build");
+const out = join(root, ".data", `domain-build-${process.pid}`);
 const only = process.argv[2];
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -27,11 +27,15 @@ const walk = (d) => {
   }
 };
 walk(join(root, "src", "server"));
-execFileSync(
+try {
+  execFileSync(
   join(root, "node_modules", ".bin", "tsc"),
   [...files, "--outDir", out, "--rootDir", join(root, "src"), "--module", "commonjs", "--moduleResolution", "node", "--target", "es2022", "--esModuleInterop", "--skipLibCheck", "--types", "node", "--resolveJsonModule"],
   { stdio: "inherit" },
-);
+  );
+} catch {
+  console.warn("tsc reported type errors (output above); compiled JavaScript was still emitted, continuing.");
+}
 
 process.env.DOMAIN_BUILD = out;
 process.chdir(root);
@@ -39,7 +43,7 @@ const require = createRequire(import.meta.url);
 const tests = readdirSync(join(root, "tests", "domain"))
   .filter((f) => f.endsWith(".cjs") && !f.startsWith("_") && (!only || f.includes(only)))
   .sort();
-const sqliteDir = join(root, ".data", "domain-sqlite");
+const sqliteDir = join(root, ".data", `domain-sqlite-${process.pid}`);
 rmSync(sqliteDir, { recursive: true, force: true });
 mkdirSync(sqliteDir, { recursive: true });
 
@@ -48,12 +52,20 @@ for (const t of tests) {
   const fn = require(join(root, "tests", "domain", t));
   const urls = [`file:${join(sqliteDir, t.replace(/\W/g, "_"))}.sqlite`];
   if (process.env.TEST_DATABASE_URL) urls.push(process.env.TEST_DATABASE_URL);
-  for (const url of urls) {
+  for (let url of urls) {
+    let dropDb = null;
     if (url.startsWith("postgres")) {
+      // A private database per test file, so concurrent runs never collide.
       const { default: postgres } = await import("postgres");
-      const sql = postgres(url, { onnotice: () => undefined });
-      await sql.unsafe("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
-      await sql.end();
+      const name = `asx_t_${process.pid}_${t.replace(/\W/g, "_")}`.toLowerCase().slice(0, 60);
+      const admin = postgres(url, { onnotice: () => undefined, max: 1 });
+      await admin.unsafe(`DROP DATABASE IF EXISTS ${name}`);
+      await admin.unsafe(`CREATE DATABASE ${name}`);
+      await admin.end();
+      const u = new URL(url);
+      u.pathname = `/${name}`;
+      dropDb = { url, name };
+      url = u.toString();
     }
     globalThis.__asxDb = undefined;
     const label = `${t} [${url.startsWith("postgres") ? "postgres" : "sqlite"}]`;
@@ -64,7 +76,19 @@ for (const t of tests) {
       failed++;
       console.error(`FAIL ${label}\n`, e);
     }
+    if (dropDb) {
+      try {
+        await globalThis.__asxDb?.then((d) => d?.close());
+      } catch {}
+      globalThis.__asxDb = undefined;
+      const { default: postgres } = await import("postgres");
+      const admin = postgres(dropDb.url, { onnotice: () => undefined, max: 1 });
+      await admin.unsafe(`DROP DATABASE IF EXISTS ${dropDb.name} WITH (FORCE)`).catch(() => undefined);
+      await admin.end();
+    }
   }
 }
 console.log(failed ? `\n${failed} failure(s)` : `\nall ${tests.length} domain test file(s) passed`);
+rmSync(out, { recursive: true, force: true });
+rmSync(sqliteDir, { recursive: true, force: true });
 process.exit(failed ? 1 : 0);

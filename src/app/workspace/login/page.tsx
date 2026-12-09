@@ -45,7 +45,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           />
         )}
         <p className={s.fine}>
-          Client? <Link href="/portal/access">Go to the client portal</Link>.
+          <Link href="/account/forgot">Forgot your password?</Link> · Client? <Link href="/portal/access">Go to the client portal</Link>.
         </p>
       </div>
     </main>

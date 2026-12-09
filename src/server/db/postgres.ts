@@ -20,8 +20,20 @@ function wrap(sql: Sql | Tx, root: Sql, inTx: boolean): Db {
 
 export async function openPostgres(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
+  const host = (() => {
+    try {
+      return new URL(url).hostname;
+    } catch {
+      return "";
+    }
+  })();
+  const local = ["localhost", "127.0.0.1", "::1", ""].includes(host);
   const root = postgres(url, {
     max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+    // Transaction poolers (Supabase/Neon/PgBouncer) can't hold prepared statements.
+    prepare: false,
+    // Remote databases always use TLS unless the URL says otherwise.
+    ...(!local && !/sslmode=/.test(url) ? { ssl: "require" as const } : {}),
     idle_timeout: 20,
     connect_timeout: 10,
     onnotice: () => undefined,

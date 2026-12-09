@@ -35,6 +35,8 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const next = String(form.get("next") ?? "");
   // Only same-site workspace paths; never an absolute or protocol-relative URL.
   const safe = /^\/workspace(\/[\w\-/?=&%.]*)?$/.test(next) && !next.startsWith("//") ? next : "/workspace";
+  // Second factor: the session exists but grants nothing until verified.
+  if (user.mfa_enabled_at) redirect(`/workspace/login/verify?next=${encodeURIComponent(user.kind === "staff" ? safe : "/portal")}`);
   redirect(user.kind === "staff" ? safe : "/portal");
 }
 
