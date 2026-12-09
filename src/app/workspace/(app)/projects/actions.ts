@@ -7,7 +7,7 @@ import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { drainAll } from "@/server/handlers";
 import { addDeliverable, completeOnboardingItem, inviteClientUser, postMessage, setMilestoneStatus, setProjectHealth, startThread, submitDeliverable } from "@/server/delivery";
-import { adapterInUse, CAPABILITY_LABEL, createAssignment, testAdapterUpdate, type Capability } from "@/server/workforce";
+import { adapterInUse, CAPABILITY_LABEL, createAssignment, testAdapterComplete, testAdapterUpdate, type Capability } from "@/server/workforce";
 import type { ActionResult } from "@/components/workspace/forms";
 import { denied, httpsLink, email as parseEmail, Invalid, oneOf, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 import { ASSIGNMENT_STATUSES } from "@/components/workspace/delivery/tones";
@@ -218,6 +218,13 @@ export async function testAssignmentAction(_: ActionResult, form: FormData): Pro
     const result = text(form, "result", { max: 1000 });
     const db = await requireDb();
     if (!(await db.get("SELECT id FROM assignments WHERE id = ? AND project_id = ?", [assignmentId, projectId]))) throw new Invalid("That assignment isn't on this project.");
+    if (status === "completed") {
+      // The deliverable return path: completion hands work back for internal review.
+      const a = await db.get<{ title: string }>("SELECT title FROM assignments WHERE id = ?", [assignmentId]);
+      await testAdapterComplete(db, assignmentId, { title: a?.title ?? "Assignment output", description: result ?? null, result: result ? `${result} (test, set by ${staff.name})` : null });
+      refresh(projectId);
+      return { ok: true, message: "Test completion recorded; the deliverable is waiting for internal review." };
+    }
     await testAdapterUpdate(db, assignmentId, status, result ? `${result} (test, set by ${staff.name})` : undefined);
     refresh(projectId);
     return { ok: true, message: "Test status recorded." };

@@ -118,6 +118,9 @@ export default async function BillingPage() {
                     <td title={i.lines.map((l) => `${l.label}: ${money(l.amount, cur)}`).join("\n")}>
                       {i.number}
                       {i.isTest && <Chip>Test record</Chip>}
+                      {i.lines.length === 1 && (
+                        <span style={{ display: "block", color: "var(--text-muted)", fontSize: "0.8125rem" }}>{i.lines[0].label}</span>
+                      )}
                     </td>
                     <td className={s.hideSm}>{fmtDate(i.issuedAt, tz, "day")}</td>
                     <td>{i.dueAt ? fmtDate(i.dueAt, tz, "dayShort") : "—"}</td>

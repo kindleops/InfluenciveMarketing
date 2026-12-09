@@ -128,7 +128,7 @@ export async function testAdapterUpdate(db: Db, assignmentId: string, status: As
 /**
  * Test adapter only: the deliverable return path. Completes the assignment
  * and creates a deliverable linked to it (`deliverables.assignment_id`) in
- * `in_progress` with `review_state = internal_review`: the studio reviews it
+ * `in_progress` with `review_state = 'pending'` (awaiting internal review): the studio reviews it
  * before anything reaches the client. Idempotent per assignment.
  */
 export async function testAdapterComplete(db: Db, assignmentId: string, d: { title: string; description?: string | null; link?: string | null; result?: string | null }) {
@@ -141,7 +141,7 @@ export async function testAdapterComplete(db: Db, assignmentId: string, d: { tit
   const delId = id("dlv");
   const t = now();
   await db.tx(async (tx) => {
-    await tx.run("INSERT INTO deliverables (id, project_id, title, description, link, status, review_state, assignment_id, created_at, updated_at) VALUES (?,?,?,?,?, 'in_progress', 'internal_review', ?, ?, ?)", [
+    await tx.run("INSERT INTO deliverables (id, project_id, title, description, link, status, review_state, assignment_id, created_at, updated_at) VALUES (?,?,?,?,?, 'in_progress', 'pending', ?, ?, ?)", [
       delId,
       a.project_id,
       `${d.title.trim().slice(0, 180)} (test adapter)`,

@@ -186,8 +186,10 @@ module.exports = async function run(url) {
     assert.equal(again.deliverableId, ret.deliverableId, "deliverable return is idempotent");
     const dl = await db.get("SELECT status, review_state, assignment_id FROM deliverables WHERE id = ?", [ret.deliverableId]);
     assert.equal(dl.assignment_id, tId);
-    assert.equal(dl.review_state, "internal_review");
+    assert.equal(dl.review_state, "pending", "returned work waits for internal review");
     assert.equal(dl.status, "in_progress", "not shown to the client until reviewed and submitted");
+    const delivery = require(`${process.env.DOMAIN_BUILD}/server/delivery`);
+    await assert.rejects(delivery.submitDeliverable(db, founder, ret.deliverableId), /internal review/, "cannot reach the client before internal review");
     const done = await db.get("SELECT status, completed_at FROM assignments WHERE id = ?", [tId]);
     assert.equal(done.status, "completed");
     assert.ok(done.completed_at);

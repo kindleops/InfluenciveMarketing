@@ -30,13 +30,24 @@ let proposalUrl = "";
 let shareLink = "";
 let projectUrl = "";
 let inviteLink = "";
+let fileUrl = "";
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+
+async function clientSignIn(page: Page) {
+  await page.goto("/portal/access");
+  await page.getByLabel("Email").fill(CLIENT_EMAIL);
+  await page.getByLabel("Password").fill(CLIENT_PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.waitForURL((u) => u.pathname.startsWith("/portal") && !u.pathname.startsWith("/portal/access"));
+}
 
 /** Optional evidence capture: SHOT_DIR=… saves full-page screenshots at each step. */
 async function shot(page: Page, name: string) {
   const dir = process.env.SHOT_DIR;
   if (!dir) return;
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
+  await page.screenshot({ path: `${dir}/${name}.png` });
+  await page.screenshot({ path: `${dir}/full/${name}.png`, fullPage: true });
 }
 
 async function staffSignIn(page: Page, email = "founder@ascndix-dev.invalid") {
@@ -220,10 +231,51 @@ test("4 · a proposal is drafted, priced, approved under authority and shared se
   await shot(page, "07b-proposal-shared");
 });
 
+test("4b · the client requests a change; a revised version is approved and the link serves it", async ({ page, browser }) => {
+  const client = await browser.newContext();
+  const c = await client.newPage();
+  await c.goto(shareLink);
+  await expect(c.getByRole("main")).toContainText("$42,000");
+  const ask = c.locator("form").filter({ has: c.getByLabel("This is") });
+  await ask.getByLabel("Your name").fill("Dana Test");
+  await ask.getByLabel("This is").selectOption("changes");
+  await ask.getByLabel("Message").fill("Please split the build into two phases and adjust the total (fictional request).");
+  await ask.getByRole("button", { name: "Send to the studio" }).click();
+  await expect(c.getByText(/recorded|sent|received/i).first()).toBeVisible({ timeout: 20_000 });
+
+  await staffSignIn(page);
+  await page.goto(proposalUrl);
+  await expect(page.getByRole("main")).toContainText(/changes requested/i);
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("textbox", { name: "Amount (USD)" }).first().fill("45000");
+  await page.getByRole("textbox", { name: /Change note/ }).fill("Revised after the client's change request");
+  await page.getByRole("button", { name: "Save as new version" }).click();
+  await expect(page.getByRole("heading", { name: /Totals v3/ })).toBeVisible({ timeout: 20_000 });
+  await page.reload();
+  await page.getByRole("button", { name: /Submit v3 for approval/ }).click();
+  await expect(page.getByText("Submitted. Waiting for approval.")).toBeVisible({ timeout: 30_000 });
+  await page.reload();
+  await page.getByRole("button", { name: /^Approve v3/ }).click();
+  await expect(page.getByText(/v3 approved by/)).toBeVisible({ timeout: 30_000 });
+  await page.reload();
+  await page.getByRole("button", { name: /Generate (secure|a new) link/ }).click();
+  const secret = page.locator("input[readonly]").first();
+  await expect(secret).toHaveValue(/\/p\//, { timeout: 20_000 });
+  const revised = new URL(await secret.inputValue(), "http://localhost").pathname;
+  expect(revised).not.toBe(shareLink);
+  // The previous link no longer opens anything; the new one serves v3.
+  const old = await c.goto(shareLink);
+  expect(old?.status()).toBe(404);
+  shareLink = revised;
+  await c.goto(shareLink);
+  await expect(c.getByRole("main")).toContainText("$45,000");
+  await client.close();
+});
+
 test("5 · the client reads the proposal and accepts it (commercial acceptance, not a signature)", async ({ page }) => {
   await page.goto(shareLink);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(COMPANY);
-  await expect(page.getByRole("main")).toContainText("$42,000");
+  await expect(page.getByRole("main")).toContainText("$45,000");
   await shot(page, "08-client-proposal");
   const accept = page.locator("form").filter({ has: page.getByRole("checkbox") }).first();
   await accept.getByLabel(/name/i).first().fill("Dana Test");
@@ -370,6 +422,80 @@ test("8 · the client accepts the invitation, completes onboarding and approves 
   await ctx.close();
 });
 
+test("8b · the client uploads a brand asset; the studio reviews it before it is available", async ({ browser, page }) => {
+  const [ctx, c] = await clientContext(browser, "08b-client");
+  await clientSignIn(c);
+  await c.goto("/portal/documents");
+  const input = c.locator('input[type="file"]').first();
+  // A disguised file is refused on content, not trusted by name.
+  await input.setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("<html><script>alert(1)</script></html>") });
+  await c.getByRole("button", { name: "Upload", exact: true }).click();
+  await expect(c.getByText(/doesn.t match|not allowed|isn.t a|content/i).first()).toBeVisible({ timeout: 20_000 });
+  await input.setInputFiles({ name: "northwind-logo.png", mimeType: "image/png", buffer: PNG });
+  await c.getByRole("button", { name: "Upload", exact: true }).click();
+  await expect(c.getByText(/Uploaded|received/i).first()).toBeVisible({ timeout: 20_000 });
+  await c.reload();
+  await expect(c.getByRole("main")).toContainText("northwind-logo.png");
+  await expect(c.getByRole("main")).toContainText(/not scanned|review/i);
+  await shot(c, "11-client-files");
+
+  await staffSignIn(page);
+  await page.goto(`${projectUrl}?view=files`);
+  const row = page.locator("li, tr").filter({ hasText: "northwind-logo.png" }).first();
+  await expect(row).toContainText(/Quarantined/);
+  await row.getByRole("button", { name: "Release" }).click();
+  await expect(page.locator("li, tr").filter({ hasText: "northwind-logo.png" }).first()).toContainText(/Available/, { timeout: 20_000 });
+  await shot(page, "11b-project-files");
+
+  await c.reload();
+  const link = c.getByRole("link", { name: /northwind-logo\.png|Download/ }).first();
+  fileUrl = (await link.getAttribute("href")) ?? "";
+  expect(fileUrl).toMatch(/\/api\/files\//);
+  const dl = await c.request.get(fileUrl);
+  expect(dl.status()).toBe(200);
+  expect(dl.headers()["content-disposition"]).toContain("attachment");
+  expect(dl.headers()["x-content-type-options"]).toBe("nosniff");
+  await ctx.close();
+});
+
+test("8c · a workforce assignment (labelled test adapter) returns a deliverable that passes internal review and client approval", async ({ browser, page }) => {
+  await staffSignIn(page);
+  await page.goto(projectUrl);
+  await page.getByText("Create an assignment").click();
+  const form = page.locator("details[open] form").first();
+  await form.getByLabel("Title").fill("Intake automation build (fictional)");
+  await form.getByLabel("Brief").fill("Build the maintenance intake automation described in the agreement. Done = requests routed and logged (fictional).");
+  await form.getByRole("button", { name: "Record on test adapter" }).click();
+  await expect(page.getByText("Intake automation build (fictional)").first()).toBeVisible({ timeout: 20_000 });
+  await page.reload();
+  await page.getByText("TEST — simulate a status report").first().click();
+  const t = page.locator("details[open] form").first();
+  await t.getByLabel("Status").selectOption("completed");
+  await t.getByLabel("Result note (optional)").fill("Automation built in the test environment (fictional).");
+  await t.getByRole("button", { name: "Record test status" }).click();
+  await expect(page.getByText(/waiting for internal review/i).first()).toBeVisible({ timeout: 20_000 });
+  await page.reload();
+  const deliverables = page.getByRole("region", { name: /^Deliverables/ });
+  const item = deliverables.locator("li").filter({ hasText: "Intake automation build (fictional) (test adapter)" }).first();
+  await expect(item).toBeVisible();
+  // Not submittable to the client before the internal review.
+  await expect(item.getByRole("button", { name: "Submit for client review" })).toHaveCount(0);
+  await item.getByText("Record the internal review").click();
+  await item.locator("details[open] form").getByRole("button", { name: "Record review" }).click();
+  await page.reload();
+  const ready = page.getByRole("region", { name: /^Deliverables/ }).locator("li").filter({ hasText: "Intake automation build (fictional) (test adapter)" }).first();
+  await ready.getByRole("button", { name: "Submit for client review" }).click();
+  await expect(page.getByRole("region", { name: /^Deliverables/ })).toContainText(/submitted|awaiting/i, { timeout: 20_000 });
+
+  const [ctx, c] = await clientContext(browser, "08c-client");
+  await clientSignIn(c);
+  await c.goto("/portal/approvals");
+  await c.getByText("Intake automation build (fictional)").first().click();
+  await c.getByRole("button", { name: /^Approve/ }).first().click();
+  await expect(c.getByText(/approved/i).first()).toBeVisible({ timeout: 20_000 });
+  await ctx.close();
+});
+
 test("9 · another client sees none of it", async ({ browser, page }) => {
   // A second fictional company becomes a client through the same path: invitation from the workspace.
   await staffSignIn(page);
@@ -391,6 +517,12 @@ test("9 · another client sees none of it", async ({ browser, page }) => {
     await expect(client.getByRole("main")).not.toContainText(`Other Test Co. ${RUN}`);
     await expect(client.getByRole("main")).not.toContainText("Discovery call (fictional)"); // internal note
   }
+  // A file id from another tenant is worthless: sign in as the other company's
+  // contact is not possible without an invitation, so check anonymous access.
+  const anon = await browser.newContext();
+  const r = await anon.request.get(fileUrl);
+  expect([401, 403, 404]).toContain(r.status());
+  await anon.close();
   // The client cannot open the workspace.
   await client.goto("/workspace");
   await expect(client).toHaveURL(/\/workspace\/login/);
@@ -414,6 +546,41 @@ test("10 · the project and the command center reflect what was recorded", async
   // Test companies are never revenue.
   await page.goto("/workspace");
   await expect(page.getByRole("main")).toContainText("Live records only");
+});
+
+test("10b · a test invoice is issued and paid; it shows to the client and never as revenue", async ({ browser, page }) => {
+  await staffSignIn(page);
+  await page.goto("/workspace/billing");
+  const create = page.locator("form").filter({ has: page.getByRole("button", { name: "Record draft invoice" }) });
+  await create.getByLabel("Client").selectOption({ label: `${COMPANY} (test)` });
+  await create.getByLabel("Description").fill("Phase 1 — discovery and architecture (fictional)");
+  await create.getByLabel("Amount (USD)").fill("4200.00");
+  await create.getByRole("button", { name: "Record draft invoice" }).click();
+  await expect(page.getByText("Phase 1 — discovery and architecture (fictional)").first()).toBeVisible({ timeout: 20_000 });
+  await page.reload();
+  const row = page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first();
+  await row.getByRole("button", { name: "Mark issued" }).click();
+  await page.reload();
+  const issued = page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first();
+  await issued.getByLabel("Payment reference").fill("TEST-REF-001");
+  await issued.getByRole("button", { name: "Record payment" }).click();
+  await page.reload();
+  await expect(page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first()).toContainText(/paid/i);
+  await shot(page, "14-billing");
+
+  // Unsigned payment webhooks are refused.
+  const hook = await page.request.post("/api/webhooks/stripe", { data: { id: "evt_fake", type: "invoice.paid" } });
+  expect(hook.status()).toBeGreaterThanOrEqual(400);
+
+  const [ctx, c] = await clientContext(browser, "10b-client");
+  await clientSignIn(c);
+  await c.goto("/portal/billing");
+  await expect(c.getByRole("main")).toContainText("Phase 1 — discovery and architecture (fictional)");
+  await ctx.close();
+
+  // Live view: test money is never revenue.
+  await page.goto("/workspace");
+  await expect(page.getByRole("main")).not.toContainText("$4,200");
 });
 
 test("11 · evidence: phone-width views (only when capturing)", async ({ browser }) => {
