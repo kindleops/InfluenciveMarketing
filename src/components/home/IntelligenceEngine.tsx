@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
 import s from "./engine.module.css";
+import { brand } from "@/config/brand";
 
 /*
  * The intelligence engine: one request carried from a sentence to a result,
@@ -167,7 +168,7 @@ export function IntelligenceEngine() {
     >
       <div className={s.chrome}>
         <span className={s.crumbs}>
-          <b>ascndix</b>
+          <b>{brand.name}</b>
           <i>/</i>Runs<i>/</i>
           <span>Demo request → qualified call</span>
         </span>

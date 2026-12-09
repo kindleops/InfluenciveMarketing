@@ -7,7 +7,15 @@ import { Card, Notice, Pill, Table } from "@/components/workspace/ui";
 export const metadata: Metadata = { title: "Launch readiness" };
 export const dynamic = "force-dynamic";
 
-const TONE: Record<GateStatus, "accent" | "quiet" | "test" | undefined> = { verified: "accent", unverified: undefined, blocked: "test", not_required: "quiet" };
+const TONE: Record<GateStatus, "accent" | "quiet" | "test" | undefined> = {
+  verified: "accent",
+  manual: "accent",
+  unverified: undefined,
+  blocked_config: "test",
+  blocked_external: "test",
+  founder: "test",
+  post_launch: "quiet",
+};
 
 export default async function Readiness() {
   const me = await requireStaff("integrations.read");
@@ -18,24 +26,43 @@ export default async function Readiness() {
     <div style={{ display: "grid", gap: 20 }}>
       <header>
         <h1 style={{ margin: 0 }}>Launch readiness</h1>
-        <p style={{ margin: "6px 0 0", opacity: 0.7 }}>
-          What must be true before taking a first paying client. Statuses come from configuration and recorded evidence in this environment ({r.env}); nothing here is self-declared.
+        <p style={{ margin: "6px 0 0", opacity: 0.7, maxWidth: 760 }}>
+          What must be true at each launch level. Statuses come from configuration and recorded evidence in this environment ({r.env}); nothing here is self-declared. A level is ready when every gate it needs is verified or covered by a documented manual process.
         </p>
       </header>
-      <Notice tone={r.essentialOpen ? "warn" : "ok"} title={r.essentialOpen ? `${r.essentialOpen} essential gate${r.essentialOpen === 1 ? "" : "s"} blocked with no manual fallback` : "No essential gate is blocked without a manual fallback"}>
-        {r.summary.verified} verified · {r.summary.unverified} implemented but unverified · {r.summary.blocked} blocked · {r.summary.not_required} not required for launch. Gates with a documented manual process don&apos;t stop legitimate manual operation.
+
+      <Card title="Launch levels">
+        <Table
+          head={["Level", "Means", "State", "Still open"]}
+          rows={r.levels.map((l) => [
+            <b key="n">{l.name}</b>,
+            l.meaning,
+            <Pill key="s" tone={l.ready ? "accent" : "test"}>
+              {l.ready ? "Ready" : `${l.open.length} open`}
+            </Pill>,
+            l.ready ? "—" : (
+              <ul key="o" style={{ margin: 0, paddingLeft: 18 }}>
+                {l.open.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            ),
+          ])}
+        />
+      </Card>
+
+      <Notice tone="info" title="Status counts">
+        {(Object.keys(GATE_LABEL) as GateStatus[]).map((k) => `${r.summary[k]} ${GATE_LABEL[k].toLowerCase()}`).join(" · ")}
       </Notice>
+
       {groups.map((group) => (
-        <Card key={group} title={group} count={r.gates.filter((g) => g.group === group && g.status === "blocked").length || undefined} countTone="attention">
+        <Card key={group} title={group}>
           <Table
             head={["Gate", "Status", "Evidence", "Next step / manual process"]}
             rows={r.gates
               .filter((g) => g.group === group)
               .map((g) => [
-                <span key="n">
-                  {g.name}
-                  {g.essential ? <> <Pill tone="quiet">Essential</Pill></> : null}
-                </span>,
+                g.name,
                 <Pill key="s" tone={TONE[g.status]}>
                   {GATE_LABEL[g.status]}
                 </Pill>,

@@ -99,3 +99,16 @@ To fail over: point Production `DATABASE_URL` at the restored database and redep
 Vercel → Deployments → promote the previous deployment. Migrations are
 append-only and additive (new tables/columns), so the previous build runs
 against the newer schema.
+
+## 7. Manual fallbacks (until each integration is verified)
+
+Each fallback keeps the audit trail and the revenue figures accurate. None of
+them is presented in the product as automation.
+
+| Integration missing | Manual process | Where it is recorded |
+|---|---|---|
+| AGNTEI workforce | Assign the work to a named person; on the project, create the assignment (manual queue) and move its status as work progresses; upload the result as a deliverable; record the internal review; only then submit it to the client. | Project → Workforce assignments, Deliverables, Activity |
+| SignPro / e-signature | Prepare the agreement from the template; send the PDF through an e-signature tool the founder has authorized; when signed, record signer name, email, date, method and the provider's reference as evidence; the founder or an executive records execution. | Agreement → evidence; Activity |
+| Stripe payments | Record the invoice (draft → issued) and send it from your accounting system; when money arrives, record the payment with the bank or accounting reference. Contracted, invoiced, collected and outstanding figures stay exact. | Billing |
+| Resend email | Send invitations and updates from the studio mailbox; paste or summarize significant messages into the client's portal thread; check Opportunities and Notifications daily for new inquiries (alerts that fail are shown there). | Portal messages; Notifications |
+| Live AI provider | Rules-based planning, qualification and drafting remain, labelled as rules; an operator writes the brief. | Opportunity → Qualification, Intelligence |

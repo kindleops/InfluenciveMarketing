@@ -19,6 +19,7 @@ import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
 import s from "@/components/home/home.module.css";
+import { brand } from "@/config/brand";
 
 /**
  * The home page, in the order a buyer's questions arrive:
@@ -64,7 +65,7 @@ const STEPS = [
 
 const FAQS = [
   {
-    q: "What does ascndix build?",
+    q: `What does ${brand.name} build?`,
     a: "AI agents that work inside your tools, workflow automation between your systems, and the web apps, portals and internal tools around them, front end to back end. We also run the growth work (search, paid media, conversion) that brings demand into those systems.",
   },
   {
@@ -137,7 +138,7 @@ export default function Home() {
             <span>Software that holds it together.</span>
           </h1>
           <p className={s.heroLead} data-reveal="up" style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-            ascndix designs and engineers AI agents, workflow automation and the web apps around them, front end to back end, with the evaluation, guardrails and monitoring that production needs.
+            {brand.name} designs and engineers AI agents, workflow automation and the web apps around them, front end to back end, with the evaluation, guardrails and monitoring that production needs.
           </p>
           <div className={s.ctas} data-reveal="up" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <Button href="/start" size="lg" arrow magnetic>

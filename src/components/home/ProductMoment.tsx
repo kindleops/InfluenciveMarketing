@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import s from "./product.module.css";
+import { brand } from "@/config/brand";
 
 /*
  * Signature moment four: product transformation. Work that lives in inbox
@@ -59,7 +60,7 @@ export function ProductMoment() {
           />
         </div>
         <figcaption className={s.caption}>
-          Built in this codebase: the ascndix client portal, captured from the running app on its demo data set. No client account is shown.
+          Built in this codebase: the {brand.name} client portal, captured from the running app on its demo data set. No client account is shown.
         </figcaption>
         <ul className={s.points} role="list">
           {AFTER.map(([t, d]) => (
