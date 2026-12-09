@@ -1,5 +1,7 @@
 # Phase III — implementation tracker
 
+> Phase IV continues in `docs/phase-iv/TRACKER.md` (production infrastructure, security hardening, intelligence, application experience). This file remains the record of the Phase III lifecycle.
+
 The durable record of what exists, what is verified, what is partial,
 blocked or planned. Update it in the same commit as the work it describes.
 Statuses: **Verified** (automated test covers it), **Done** (built,

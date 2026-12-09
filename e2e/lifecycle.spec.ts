@@ -426,6 +426,7 @@ test("8b · the client uploads a brand asset; the studio reviews it before it is
   const [ctx, c] = await clientContext(browser, "08b-client");
   await clientSignIn(c);
   await c.goto("/portal/documents");
+  await c.waitForLoadState("networkidle"); // the picker's change handler exists only after hydration
   const input = c.locator('input[type="file"]').first();
   // A disguised file is refused on content, not trusted by name.
   await input.setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("<html><script>alert(1)</script></html>") });
@@ -482,8 +483,8 @@ test("8c · a workforce assignment (labelled test adapter) returns a deliverable
   await expect(item.getByRole("button", { name: "Submit for client review" })).toHaveCount(0);
   await item.getByText("Record the internal review").click();
   await item.locator("details[open] form").getByRole("button", { name: "Record review" }).click();
-  await page.reload();
   const ready = page.getByRole("region", { name: /^Deliverables/ }).locator("li").filter({ hasText: "Intake automation build (fictional) (test adapter)" }).first();
+  await expect(ready.getByRole("button", { name: "Submit for client review" })).toBeVisible({ timeout: 30_000 });
   await ready.getByRole("button", { name: "Submit for client review" }).click();
   await expect(page.getByRole("region", { name: /^Deliverables/ })).toContainText(/submitted|awaiting/i, { timeout: 20_000 });
 
@@ -560,10 +561,11 @@ test("10b · a test invoice is issued and paid; it shows to the client and never
   await page.reload();
   const row = page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first();
   await row.getByRole("button", { name: "Mark issued" }).click();
-  await page.reload();
   const issued = page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first();
+  await expect(issued.getByLabel("Payment reference")).toBeVisible({ timeout: 30_000 });
   await issued.getByLabel("Payment reference").fill("TEST-REF-001");
   await issued.getByRole("button", { name: "Record payment" }).click();
+  await expect(page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first()).toContainText(/paid/i, { timeout: 30_000 });
   await page.reload();
   await expect(page.locator("tr, li").filter({ hasText: "Phase 1 — discovery and architecture (fictional)" }).first()).toContainText(/paid/i);
   await shot(page, "14-billing");
