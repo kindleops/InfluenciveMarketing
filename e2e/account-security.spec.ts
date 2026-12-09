@@ -59,7 +59,8 @@ test("executive enrols in two-step verification and is challenged at the next si
   await page.getByLabel("6-digit code from the app").fill(totp(secret, step));
   await page.getByRole("button", { name: "Turn on two-step verification" }).click();
   await expect(page.getByRole("region", { name: "Recovery codes" })).toBeVisible();
-  await expect(page.getByText(/On since/)).toBeVisible({ timeout: 10_000 }).catch(() => undefined);
+  await page.reload();
+  await expect(page.getByText(/On since/)).toBeVisible();
   await ctx.close();
 
   // Fresh browser: password alone is not enough.
@@ -72,7 +73,7 @@ test("executive enrols in two-step verification and is challenged at the next si
   await expect(p2).toHaveURL(/\/workspace\/login\/verify/);
   await p2.getByLabel("Code").fill("000000");
   await p2.getByRole("button", { name: "Verify" }).click();
-  await expect(p2.getByRole("alert")).toContainText(/didn't work/);
+  await expect(p2.getByRole("main").getByRole("alert")).toContainText(/didn't work/);
   // The enrolment code's step was consumed; the next step's code is accepted once.
   await p2.getByLabel("Code").fill(totp(secret, step + 1));
   await p2.getByRole("button", { name: "Verify" }).click();
@@ -93,7 +94,7 @@ test("password recovery never reveals whether an account exists", async ({ page 
   const unknown = await answer("nobody-at-all@ascndix-dev.invalid");
   expect(known).toBe(unknown);
   await page.goto("/account/reset/not-a-real-token");
-  await expect(page.getByRole("alert")).toContainText(/expired or was already used/);
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(/expired or was already used/);
 });
 
 test("signing out other sessions ends them immediately", async ({ browser }) => {

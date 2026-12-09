@@ -192,7 +192,8 @@ test("4 · a proposal is drafted, priced, approved under authority and shared se
   await page.waitForURL(/\/workspace\/proposals\/pro_/, { timeout: 30_000 });
   proposalUrl = new URL(page.url()).pathname;
 
-  // Fill the placeholders and price it.
+  // Fill the placeholders and price it (after hydration: the editor's fields are uncontrolled).
+  await page.waitForLoadState("networkidle");
   for (const box of await page.getByRole("textbox").all()) {
     const v = await box.inputValue().catch(() => "");
     if (/To be (completed|agreed)/.test(v))

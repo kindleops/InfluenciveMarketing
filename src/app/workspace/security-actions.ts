@@ -65,7 +65,8 @@ export async function confirmMfaAction(_: AccountState, form: FormData): Promise
     // Other sessions predate the second factor: end them.
     await revokeSessions(db, me.id, raw);
     await record(db, me, { kind: "security.mfa_enabled", summary: `${me.name} turned on two-step verification.`, entity: { kind: "user", id: me.id } });
-    revalidatePath("/workspace/account/security");
+    // No revalidation here: the recovery codes live in this form's state and
+    // must stay on screen until the user has saved them.
     return { message: "Two-step verification is on. Other sessions were signed out.", codes };
   } catch (e) {
     return { error: e instanceof Error ? e.message : "That code didn't match." };

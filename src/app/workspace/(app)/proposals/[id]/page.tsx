@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan } from "@/server/auth/roles";
-import { COMMENT_SECTIONS, MODULES, getProposal, proposalComments, proposalHistory, proposalTotal, validateForApproval } from "@/server/proposals";
+import { COMMENT_SECTIONS, DRAFTING_LABEL, MODULES, getProposal, proposalComments, proposalHistory, proposalTotal, validateForApproval } from "@/server/proposals";
 import { commercialReview, isPriceApprover, listServices } from "@/server/catalog";
 import { trackRecent } from "@/server/recent";
 import { PLink, Status } from "@/components/portal/ui";
@@ -28,6 +28,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 const CLOSED = ["accepted", "declined", "withdrawn"];
 const SUBMITTABLE = ["draft", "changes_requested", "shared", "viewed"];
+
+function DraftingPill({ d }: { d: string | undefined }) {
+  const k = (d && d in DRAFTING_LABEL ? d : "rules") as keyof typeof DRAFTING_LABEL;
+  const short = k === "ai" ? "AI-assisted" : k === "ai-test" ? "TEST fixture" : k === "edited" ? "Edited AI draft" : "Rules";
+  return (
+    <Pill tone={k === "ai-test" ? "test" : k === "ai" ? "attention" : k === "edited" ? "accent" : "quiet"}>
+      <span title={DRAFTING_LABEL[k]}>{short}</span>
+      <span className="sr-only">: {DRAFTING_LABEL[k]}</span>
+    </Pill>
+  );
+}
 
 const SECTION_LABEL: Record<string, string> = {
   cover: "Cover",
@@ -237,6 +248,17 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
 
         <div className={s.main}>
           <Card title={`Edit version ${p.current_version}`} meta={current.note ? `Last note: ${current.note}` : undefined}>
+            {(c.drafting === "ai" || c.drafting === "ai-test" || c.drafting === "edited") && (
+              <div style={{ marginBottom: "1rem" }}>
+                <Notice tone={c.drafting === "ai-test" ? "test" : "warn"} title={DRAFTING_LABEL[c.drafting]}>
+                  {c.drafting === "ai-test"
+                    ? "This version's text came from the TEST provider fixture. It is not AI analysis and must be rewritten before any client sees it."
+                    : c.drafting === "ai"
+                      ? "This version's text was drafted with AI from the opportunity's records. Check every statement against the records before submitting."
+                      : "A person edited this version from an AI draft. Statements not yet checked against the records may remain."}
+                </Notice>
+              </div>
+            )}
             {closed ? (
               <p className={s.muted}>Closed proposals are read-only. Use the version history to view any version.</p>
             ) : canWrite ? (
@@ -445,6 +467,7 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                     <Link href={`${preview}?v=${v.version}`} className={s.link} aria-label={`View version ${v.version} read-only`}>
                       v{v.version}
                     </Link>
+                    <DraftingPill d={v.content?.drafting} />
                     {v.version === p.current_version && <Pill tone="accent">Current</Pill>}
                     {v.version === p.approved_version && <Pill>Approved</Pill>}
                     {v.version === p.shared_version && p.share_hash && <Pill>Shared</Pill>}

@@ -166,6 +166,12 @@ async function run(url) {
   assert.ok(added && added.amountCents === null, "module adds an unpriced, linked line");
   await assert.rejects(proposals.addServiceModule(db, sales, proId, other.key), /already/);
 
+  /* ---- Drafting provenance ---- */
+  const vt = await proposals.saveVersion(db, sales, proId, c3, "TEST fixture draft (fictional)", "ai-test");
+  assert.equal((await proposals.getProposal(db, proId)).versions.find((v) => v.version === vt).content.drafting, "ai-test", "drafting provenance stored");
+  const vd = await proposals.saveVersion(db, sales, proId, { ...c3, drafting: "ai" }, "Default save");
+  assert.equal((await proposals.getProposal(db, proId)).versions.find((v) => v.version === vd).content.drafting, "rules", "default provenance is rules");
+
   /* ---- Lists ---- */
   const known = { staffIds: [founder.id, sales.id] };
   const q = crm.parseOppQuery({ q: `Commercial Test Co. ${tag}`, owner: "nobody", sort: "drop table", page: "-3" }, known);

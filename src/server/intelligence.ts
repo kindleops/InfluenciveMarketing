@@ -18,7 +18,7 @@ import type { BriefInput, OpportunityBrief, Point } from "./ai/prompts/opportuni
 import { CUSTOM_LINE, proposalDraftPrompt } from "./ai/prompts/proposal-draft";
 import type { CatalogService, ProposalDraft } from "./ai/prompts/proposal-draft";
 import { MODULES, saveVersion } from "./proposals";
-import type { ProposalContent, ProposalRow } from "./proposals";
+import type { Drafting, ProposalContent, ProposalRow } from "./proposals";
 import { sanitizeAiBlueprint, type AiBlueprint } from "../components/architect/blueprintModel";
 
 /**
@@ -315,7 +315,7 @@ export async function findingsToProposal(db: Db, actor: Actor, proposalId: strin
   const additions = findings.map((f) => `${f.action} (observed on the public website: ${f.title.toLowerCase()})`).filter((x) => !content.scope.includes(x));
   if (!additions.length) return p.current_version;
   const unverified = findings.filter((f) => !isVerifiedFinding(f)).length;
-  return saveVersion(db, actor, proposalId, { ...content, scope: [...content.scope, ...additions] }, `Scope suggestions from audit findings (${additions.length})${unverified ? `; ${unverified} need verification before approval` : ""}`);
+  return saveVersion(db, actor, proposalId, { ...content, scope: [...content.scope, ...additions] }, `Scope suggestions from audit findings (${additions.length})${unverified ? `; ${unverified} need verification before approval` : ""}`, (content as { drafting?: Drafting }).drafting === "rules" || !(content as { drafting?: Drafting }).drafting ? "edited" : (content as { drafting?: Drafting }).drafting);
 }
 
 /* ---- AI proposal drafting ------------------------------------------------- */
@@ -392,7 +392,7 @@ export async function draftProposalWithAi(db: Db, actor: Actor, proposalId: stri
   };
   const testTag = outcome.provider === "test" ? "TEST fixture draft" : "AI-assisted draft";
   const note = `${testTag} (${outcome.prompt}, run ${outcome.runId}). ${pricing.length ? `Pending commercial review: ${pricing.length} line(s) without an approved fixed price. ` : ""}Review every section before approval.`;
-  const version = await saveVersion(db, actor, proposalId, content, note.slice(0, 300));
+  const version = await saveVersion(db, actor, proposalId, content, note.slice(0, 300), outcome.provider === "test" ? "ai-test" : "ai");
   return { outcome, version, pricing };
 }
 
