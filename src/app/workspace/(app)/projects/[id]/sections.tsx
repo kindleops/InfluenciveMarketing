@@ -283,8 +283,8 @@ export function Portal({ d, can, mail }: { d: D; can: Can; mail: { ready: boolea
           <div className={s.stack}>
             {isClient ? (
               <>
-                <Notice tone={mail.ready ? "info" : "warn"} title="Not emailed">
-                  The invitation link is shown here once, for you to send yourself. {mail.ready ? "An email provider is configured, but re-issued invitations are never sent automatically." : mail.reason}
+                <Notice tone={mail.ready ? "info" : "warn"} title={mail.ready ? "Emailed and shown once" : "Not emailed"}>
+                  The invitation link is shown here once. {mail.ready ? "It is also emailed with the invitation template, unless this is a test company or the communications policy holds it." : `${mail.reason} Send the link to the person yourself.`}
                 </Notice>
                 <ActionForm action={issueInvitationAction} submit="Create invitation link" variant="primary" hidden={{ projectId: d.project.id }}>
                   <Field label="Email" name="email" type="email" required />

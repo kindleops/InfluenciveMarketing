@@ -8,6 +8,7 @@ import { contactDetail } from "@/server/crm";
 import { ENGAGEMENT_LABEL, STAGES } from "@/server/lifecycle";
 import { AGREEMENT_LABEL } from "@/server/agreements";
 import { trackRecent } from "@/server/recent";
+import { deliveryLabel } from "@/server/comms";
 import { Status } from "@/components/portal/ui";
 import { Badge, Card, Empty, KV, Notice, PageHeader, Pill, Table, TestMark } from "@/components/workspace/ui";
 import { ActionForm, Field } from "@/components/workspace/forms";
@@ -25,13 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: c ? c.name : "Contact" };
 }
 
-const COMM: Record<string, { label: string; tone: "positive" | "attention" | "critical" | "quiet" }> = {
-  sent: { label: "Sent (provider accepted)", tone: "positive" },
-  drafted: { label: "Drafted — not sent", tone: "quiet" },
-  skipped: { label: "Skipped — not sent", tone: "quiet" },
-  blocked: { label: "Blocked by policy — not sent", tone: "attention" },
-  failed: { label: "Failed — not delivered", tone: "critical" },
-};
+const commTone = (m: { status: string; delivery_state: string | null }): "positive" | "attention" | "critical" | "quiet" =>
+  m.delivery_state === "delivered" ? "positive" : m.status === "failed" || m.delivery_state === "bounced" || m.delivery_state === "complained" || m.delivery_state === "failed" ? "critical" : m.status === "blocked" ? "attention" : m.status === "sent" ? "positive" : "quiet";
 
 /** One person: who they are, where they work, and every commercial record they are part of. */
 export default async function Contact({ params }: { params: Promise<{ id: string }> }) {
@@ -140,7 +136,7 @@ export default async function Contact({ params }: { params: Promise<{ id: string
             <Table
               head={["When", "Channel", "Purpose", "Status"]}
               rows={communications.map((m) => {
-                const st = COMM[m.status] ?? { label: words(m.status), tone: "quiet" as const };
+                const st = { label: deliveryLabel(m), tone: commTone(m) };
                 return [
                   <span key="w" className={s.nowrap}>{stamp(m.created_at)}</span>,
                   words(m.channel),

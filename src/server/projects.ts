@@ -300,7 +300,7 @@ export async function proposeChange(db: Db, actor: Actor, projectId: string, c: 
  *   client-requested → the studio (`project.write`; approving one with an
  *   amount needs `scope.change` policy authority)
  */
-export async function decideChange(db: Db, actor: Actor, changeId: string, decision: "approved" | "rejected", note?: string) {
+export async function decideChange(db: Db, actor: Actor, changeId: string, decision: "approved" | "rejected", note?: string, opts: { amountCents?: number | null } = {}) {
   if (decision !== "approved" && decision !== "rejected") throw new Error("Choose approve or reject.");
   const c = await db.get<ChangeRow>("SELECT * FROM change_requests WHERE id = ?", [changeId]);
   if (!c) throw new Error("Change request not found.");
@@ -312,6 +312,11 @@ export async function decideChange(db: Db, actor: Actor, changeId: string, decis
   } else {
     assertStaff(actor, "project.write");
     if (c.requested_side !== "client") throw new Forbidden("The client decides changes the studio proposed.");
+    // The studio may price a client's request as it approves it.
+    if (opts.amountCents != null) {
+      if (!Number.isSafeInteger(opts.amountCents) || opts.amountCents < 0) throw new Error("The amount must be a whole number of cents, zero or more.");
+      c.amount_cents = opts.amountCents || null;
+    }
     if (decision === "approved" && Number(c.amount_cents ?? 0) > 0) {
       const d = await decide(db, "scope.change", actor.role);
       if (!d.allowed) throw new Forbidden(`Approving a priced change needs scope authority. ${d.reason}`);
@@ -321,7 +326,7 @@ export async function decideChange(db: Db, actor: Actor, changeId: string, decis
   const text = clean(note, 2000);
   if (decision === "rejected" && actor.kind === "client" && !text) throw new Error("Say why, so the team can adjust the proposal.");
   await db.tx(async (tx) => {
-    const res = await tx.run("UPDATE change_requests SET status = ?, decided_by = ?, decided_at = ? WHERE id = ? AND status = 'proposed'", [decision, actor.id, now(), changeId]);
+    const res = await tx.run("UPDATE change_requests SET status = ?, decided_by = ?, decided_at = ?, amount_cents = ? WHERE id = ? AND status = 'proposed'", [decision, actor.id, now(), c.amount_cents == null ? null : Number(c.amount_cents), changeId]);
     if (!res.changes) throw new Error("This change has already been decided.");
     await record(tx, actor, {
       kind: decision === "approved" ? "change.approved" : "change.rejected",

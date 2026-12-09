@@ -47,7 +47,7 @@ export default async function BillingPage() {
     <>
       <PageHead
         title="Billing"
-        lead={billing.manual ? "Invoices your studio team has issued to you, and whether each is settled." : "Your engagement, invoices and any additional work you’ve approved — all in one place."}
+        lead={billing.manual ? "Invoices your studio team has issued to you, whether each is settled, and a payment link where one is available." : "Your engagement, invoices and any additional work you’ve approved — all in one place."}
       />
       <div className={s.billing}>
         <div className={s.col}>
@@ -124,6 +124,15 @@ export default async function BillingPage() {
                     <td className={s.right}>{money(i.amount, i.currency ?? cur)}</td>
                     <td>
                       <Status tone={INV[i.status].tone} label={INV[i.status].label} />
+                      {i.paymentUrl && (
+                        <>
+                          {" "}
+                          <a href={i.paymentUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>
+                            {i.status === "paid" ? "Receipt" : "Pay online"}
+                            <span className="sr-only"> for invoice {i.number} (opens the payment provider)</span>
+                          </a>
+                        </>
+                      )}
                     </td>
                     {!billing.manual && (
                       <td className={`${s.right} ${s.hideSm}`}>

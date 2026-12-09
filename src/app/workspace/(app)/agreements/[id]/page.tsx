@@ -5,6 +5,7 @@ import { requireDb, json } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { AGREEMENT_LABEL, type AgreementKind } from "@/server/agreements";
 import { brand } from "@/config/brand";
+import { trackRecent } from "@/server/recent";
 import { PageHead, PLink, Status } from "@/components/portal/ui";
 import type { Tone } from "@/portal/status";
 import { Card, KV, Notice } from "@/components/workspace/ui";
@@ -56,11 +57,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 /** Read-only agreement document. Changes happen from the opportunity. */
 export default async function AgreementView({ params }: { params: Promise<{ id: string }> }) {
-  await requireStaff("crm.read");
+  const staff = await requireStaff("crm.read");
   const { id } = await params;
   const db = await requireDb();
   const a = await db.get<AgreementRow>("SELECT * FROM agreements WHERE id = ?", [id]);
   if (!a) notFound();
+  await trackRecent(db, staff, { kind: "agreement", id, label: `${a.ref} · ${a.title}`, href: `/workspace/agreements/${id}` });
   const [company, opp, proposal, executor] = await Promise.all([
     db.get<{ name: string }>("SELECT name FROM companies WHERE id = ?", [a.company_id]),
     db.get<{ ref: string; title: string }>("SELECT ref, title FROM opportunities WHERE id = ?", [a.opportunity_id]),

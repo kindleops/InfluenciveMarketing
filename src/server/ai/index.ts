@@ -1,7 +1,7 @@
 import type { Db } from "../db";
 import { aiConfig } from "./config";
 
-export { aiConfig, aiAvailable } from "./config";
+export { aiConfig, aiAvailable, aiProviderName } from "./config";
 export type { AiConfig, ProviderName, Tier } from "./config";
 export { runTask, runOutput, monthSpendMicros } from "./run";
 export type { RunOutcome, RunStatus, Subject } from "./run";

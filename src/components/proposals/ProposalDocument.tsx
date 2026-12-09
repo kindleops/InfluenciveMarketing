@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ProposalContent } from "@/server/proposals";
-import { proposalTotal } from "@/server/proposals";
+import { MODULES, proposalTotal } from "@/server/proposals";
 import { brand } from "@/config/brand";
 import { Ascent } from "@/components/brand/Ascent";
 import { SectionIndex } from "./SectionIndex";
@@ -95,6 +95,8 @@ export function ProposalDocument({
       </div>
 
       {banner}
+
+      <Glance c={c} until={until} respond={Boolean(children)} />
 
       <div className={s.layout}>
         <SectionIndex parts={parts.map((p) => ({ id: p.id, label: p.label, sections: p.sections }))} />
@@ -292,5 +294,48 @@ function Investment({ c }: { c: ProposalContent }) {
       {c.investment.note.trim() && <p className={s.note}>{c.investment.note}</p>}
       <p className={s.currency}>All amounts in {cur}.</p>
     </div>
+  );
+}
+
+/**
+ * The proposal at a glance: what kind of engagement, what it costs (only
+ * the priced lines, as written), how it runs and until when it stands.
+ * Everything here is read from the same content as the sections below.
+ */
+function Glance({ c, until, respond }: { c: ProposalContent; until: string | null; respond: boolean }) {
+  const cur = c.investment.currency || "USD";
+  const t = proposalTotal(c);
+  const hasOneTime = c.investment.lines.some((l) => l.cadence !== "monthly" && l.amountCents != null);
+  const hasMonthly = c.investment.lines.some((l) => l.cadence === "monthly" && l.amountCents != null);
+  const investment = [hasOneTime ? amount(t.oneTime, cur) : null, hasMonthly ? `${amount(t.monthly, cur)} / month` : null].filter(Boolean).join(" + ");
+  return (
+    <section className={s.glance} aria-labelledby="glance-title">
+      <h2 className={s.glanceTitle} id="glance-title">
+        At a glance
+      </h2>
+      <dl className={s.glanceGrid}>
+        <div>
+          <dt>Engagement</dt>
+          <dd>{MODULES[c.module]?.label ?? "Engagement"}</dd>
+        </div>
+        <div>
+          <dt>Investment</dt>
+          <dd>{investment || "To be priced"}</dd>
+        </div>
+        <div>
+          <dt>How it runs</dt>
+          <dd>{c.phases.length ? `${c.phases.length} phase${c.phases.length === 1 ? "" : "s"}` : "Set out below"}</dd>
+        </div>
+        <div>
+          <dt>Valid until</dt>
+          <dd>{until ?? `${c.validDays} days from sharing`}</dd>
+        </div>
+      </dl>
+      {respond && (
+        <p className={s.glanceNote} data-noprint="">
+          Read at your own pace. At the end you can ask a question, request changes, accept or decline. Accepting records commercial acceptance only; an agreement follows for signature.
+        </p>
+      )}
+    </section>
   );
 }

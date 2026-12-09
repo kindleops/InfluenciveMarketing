@@ -14,6 +14,7 @@ import type { Provider } from "@/server/agreements";
 import { adapterInUse, CAPABILITY_LABEL } from "@/server/workforce";
 import type { Capability } from "@/server/workforce";
 import { trackRecent } from "@/server/recent";
+import { deliveryLabel } from "@/server/comms";
 import { companySizes, labelOf } from "@/content/intake";
 import { Status } from "@/components/portal/ui";
 import { Badge, Card, Empty, KV, Notice, PageHeader, Pill, Table, TestMark } from "@/components/workspace/ui";
@@ -58,14 +59,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 type Evidence = { signedBy?: string; signedAt?: string; method?: string; reference?: string; note?: string };
 const PROVIDER_LABEL: Record<Provider, string> = { manual: "Manual — studio's own process", test: "TEST ADAPTER", signpro: "SignPro" };
 
-/** Honest wording for what happened to a message. */
-const COMM_STATUS: Record<string, { label: string; tone: "positive" | "attention" | "critical" | "quiet" }> = {
-  sent: { label: "Sent (provider accepted)", tone: "positive" },
-  drafted: { label: "Drafted — not sent", tone: "quiet" },
-  skipped: { label: "Skipped — not sent", tone: "quiet" },
-  blocked: { label: "Blocked by policy — not sent", tone: "attention" },
-  failed: { label: "Failed — not delivered", tone: "critical" },
-};
+/** Tone for a message's state; the words come from deliveryLabel() so they match everywhere. */
+const commTone = (m: { status: string; delivery_state: string | null }): "positive" | "attention" | "critical" | "quiet" =>
+  m.delivery_state === "delivered" ? "positive" : m.status === "failed" || m.delivery_state === "bounced" || m.delivery_state === "complained" || m.delivery_state === "failed" ? "critical" : m.status === "blocked" ? "attention" : m.status === "sent" ? "positive" : "quiet";
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
   return (
@@ -733,7 +729,7 @@ export default async function OpportunityWorkspace({ params }: { params: Promise
               <Table
                 head={["When", "Channel", "Purpose", "To", "Status", "Delivery"]}
                 rows={ws.communications.map((m) => {
-                  const st = COMM_STATUS[m.status] ?? { label: words(m.status), tone: "quiet" as const };
+                  const st = { label: deliveryLabel(m), tone: commTone(m) };
                   return [
                     <span key="w" className={s.nowrap}>{stamp(m.created_at)}</span>,
                     words(m.channel),
@@ -752,7 +748,7 @@ export default async function OpportunityWorkspace({ params }: { params: Promise
                       <Badge tone={st.tone}>{st.label}</Badge>
                       {(m.error || m.decision) && <span className={s.sub}>{m.error ?? m.decision}</span>}
                     </span>,
-                    m.delivery_state ? `${words(m.delivery_state)}${m.delivery_at ? ` · ${stamp(m.delivery_at)}` : ""}` : m.status === "sent" ? <span key="d" className={s.muted}>No delivery report</span> : <span key="d" className={s.muted}>—</span>,
+                    m.delivery_at ? <span key="d" className={s.nowrap}>{stamp(m.delivery_at)}</span> : m.status === "sent" ? <span key="d" className={s.muted}>No delivery report yet</span> : <span key="d" className={s.muted}>Not sent</span>,
                   ];
                 })}
                 empty={<Empty compact icon="messages" title="No communications" guidance="Messages appear here when the system drafts or sends them. Nothing is emailed without a configured provider." />}

@@ -8,6 +8,7 @@ import { clientCan, Forbidden, STAFF_LABEL, type StaffRole } from "@/server/auth
 import { decideDeliverable, postMessage, startThread as startDomainThread } from "@/server/delivery";
 import { clientChanges, clientProjects, clientUpdates, decideChange, proposeChange, withdrawChange } from "@/server/projects";
 import { clientFiles, deleteFile as deleteDomainFile } from "@/server/files";
+import { clientInvoices } from "@/server/billing";
 import type {
   ActivityEvent,
   ActivityKind,
@@ -528,31 +529,26 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
 
     async billing(): Promise<Billing | null> {
       if (!clientCan(actor.role, "billing")) return null;
-      const [rows, changes] = await Promise.all([
-        db.all<{ id: string; number: string; description: string; amount_cents: number | string; currency: string; status: "issued" | "paid"; issued_at: string | null; due_at: string | null; created_at: string; is_test: number | string }>(
-          "SELECT id, number, description, amount_cents, currency, status, issued_at, due_at, created_at, is_test FROM invoices WHERE company_id = ? AND status IN ('issued', 'paid') ORDER BY COALESCE(issued_at, created_at) DESC",
-          [companyId],
-        ),
-        clientChanges(db, actor),
-      ]);
+      const [rows, changes] = await Promise.all([clientInvoices(db, actor), clientChanges(db, actor)]);
       const additionalWork = changes
         .filter((c) => c.status === "approved" && c.amountCents)
         .map((c) => ({ id: c.id, title: `${c.ref} · ${c.title}`, approvedAt: c.decidedAt ?? c.createdAt, amount: Number(c.amountCents) / 100, status: "approved" as const }));
-      if (!rows.length && !additionalWork.length) return null;
-      const today = Date.now();
-      const invoices: Invoice[] = rows.map((r) => {
-        const amount = Number(r.amount_cents) / 100;
-        const overdue = r.status === "issued" && r.due_at && Date.parse(r.due_at) < today;
+      const shown = rows.filter((r) => r.status === "issued" || r.status === "paid");
+      if (!shown.length && !additionalWork.length) return null;
+      const invoices: Invoice[] = shown.map((r) => {
+        const amount = r.amountCents / 100;
         return {
           id: r.id,
           number: r.number,
-          issuedAt: r.issued_at ?? r.created_at,
-          dueAt: r.due_at ?? undefined,
+          issuedAt: r.issuedAt ?? new Date().toISOString(),
+          dueAt: r.dueAt ?? undefined,
           amount,
           currency: r.currency && r.currency !== session.client.currency ? r.currency : undefined,
-          status: r.status === "paid" ? "paid" : overdue ? "overdue" : "due",
+          status: r.status === "paid" ? "paid" : r.overdue ? "overdue" : "due",
           lines: [{ label: r.description, amount }],
-          isTest: Number(r.is_test) > 0 || undefined,
+          isTest: r.isTest || r.testMode || undefined,
+          paymentUrl: r.paymentUrl && /^https:\/\//.test(r.paymentUrl) ? r.paymentUrl : undefined,
+          paymentNote: r.paymentStateLabel ?? undefined,
         };
       });
       return { manual: true, invoices, additionalWork };

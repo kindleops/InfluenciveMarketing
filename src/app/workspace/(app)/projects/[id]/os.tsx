@@ -524,6 +524,7 @@ export function ScopeView({ os, projectId, can }: { os: OS; projectId: string; c
               {can.write && c.awaitingViewer && (
                 <div className={o.actions}>
                   <ActionForm action={decideChangeAction} submit="Approve request" inline hidden={{ projectId, changeId: c.id, decision: "approved" }}>
+                    <Field label="Amount in dollars (optional)" name="amount" hint={can.pricedChange ? "Priced approvals are recorded against your scope authority." : "A priced approval needs scope authority."} />
                     <Field label="Note (optional)" name="note" />
                   </ActionForm>
                   <ActionForm action={decideChangeAction} submit="Decline request" variant="danger" inline hidden={{ projectId, changeId: c.id, decision: "rejected" }}>

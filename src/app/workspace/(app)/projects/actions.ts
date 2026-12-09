@@ -6,9 +6,8 @@ import { revalidatePath } from "next/cache";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { drainAll } from "@/server/handlers";
-import { addDeliverable, completeOnboardingItem, issueInvitation, postMessage, setMilestoneStatus, setProjectHealth, startThread, submitDeliverable } from "@/server/delivery";
+import { addDeliverable, completeOnboardingItem, inviteClientUser, postMessage, setMilestoneStatus, setProjectHealth, startThread, submitDeliverable } from "@/server/delivery";
 import { adapterInUse, CAPABILITY_LABEL, createAssignment, testAdapterUpdate, type Capability } from "@/server/workforce";
-import { emailProvider } from "@/server/comms";
 import type { ActionResult } from "@/components/workspace/forms";
 import { denied, httpsLink, email as parseEmail, Invalid, oneOf, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 import { ASSIGNMENT_STATUSES } from "@/components/workspace/delivery/tones";
@@ -135,18 +134,18 @@ export async function issueInvitationAction(_: ActionResult, form: FormData): Pr
     const name = text(form, "name", { max: 120 });
     const role = oneOf(form, "role", ["owner", "admin", "member", "viewer"] as const, "Choose a portal role.");
     const { db, p } = await projectRow(projectId);
-    const raw = await issueInvitation(db, staff, p.company_id, address, name, role);
+    const { raw, email: sent } = await inviteClientUser(db, staff, p.company_id, address, name, role);
     const h = await headers();
     const host = h.get("x-forwarded-host") ?? h.get("host");
     const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
     const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || (host ? `${proto}://${host}` : "");
-    const mail = emailProvider();
     refresh(projectId);
     return {
       ok: true,
-      message: mail.ready
-        ? "Invitation created. It was not emailed: re-issued invitations are shown here only. Send the link to the person yourself; it expires in 14 days."
-        : `Invitation created and not emailed. ${mail.reason} Send the link to the person yourself; it expires in 14 days.`,
+      message:
+        sent.status === "sent"
+          ? `Invitation created and submitted to the email provider (${sent.reason}). The link is also shown here once; it expires in 14 days.`
+          : `Invitation created; the email was ${sent.status} (${sent.reason}). Send the link to the person yourself; it expires in 14 days.`,
       secret: `${site}/portal/invite/${raw}`,
     };
   } catch (e) {
@@ -449,7 +448,7 @@ export async function decideChangeAction(_: ActionResult, form: FormData): Promi
     const changeId = recordId(form, "changeId", "chg");
     const decision = oneOf(form, "decision", ["approved", "rejected"] as const, "Choose approve or decline.");
     const db = await onProject("change_requests", changeId, projectId);
-    await decideChange(db, staff, changeId, decision, text(form, "note", { max: 2000 }));
+    await decideChange(db, staff, changeId, decision, text(form, "note", { max: 2000 }), { amountCents: decision === "approved" ? optionalCents(form, "amount") : null });
     refreshView(projectId);
     return { ok: true, message: decision === "approved" ? "Approved. The client sees the decision." : "Declined. The client sees the decision." };
   } catch (e) {

@@ -44,7 +44,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
   const info = await enrichOpportunities(db, rows);
   const canMove = staffCan(staff.role, "crm.write");
 
-  const columns = board.stage ? [board.stage as Stage] : board.type ? PATHS[board.type].filter((st) => st !== "won") : OPEN_STAGES;
+  const columns = board.stage ? ([board.stage] as Stage[]).filter((st) => st !== "won") : board.type ? PATHS[board.type].filter((st) => st !== "won") : OPEN_STAGES;
   const byStage = new Map<Stage, OppListRow[]>();
   for (const r of rows) byStage.set(r.stage, [...(byStage.get(r.stage) ?? []), r]);
   const won = byStage.get("won") ?? [];

@@ -877,3 +877,6 @@
 .bellRoot {
   display: contents;
 }
+.shell .main:focus-visible {
+  outline: none;
+}

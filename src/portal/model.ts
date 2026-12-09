@@ -532,8 +532,11 @@ export interface Invoice {
   currency?: string;
   status: "paid" | "due" | "overdue" | "processing";
   lines: { label: string; amount: number }[];
-  /** A test record (test company or preview deployment): never real money. */
+  /** A test record (test company, preview deployment or provider test mode): never real money. */
   isTest?: boolean;
+  /** The provider's hosted page: pay while open, the receipt once paid. */
+  paymentUrl?: string;
+  paymentNote?: string;
 }
 
 export interface Billing {

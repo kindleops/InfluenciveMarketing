@@ -21,6 +21,7 @@ import { Deliverables, Linked, Messages, Milestones, Onboarding, Portal, Timelin
 import { BoardView, FilesView, ListView, RisksView, ScopeView, STATUS_TONE, StatusCard, TimelineView, UpdateCard } from "./os";
 import { canApprovePricedChange, projectOS } from "@/server/projects";
 import { projectFiles, uploadLimits } from "@/server/files";
+import { trackRecent } from "@/server/recent";
 
 const VIEWS = ["overview", "timeline", "board", "list", "deliverables", "files", "risks", "scope", "activity"] as const;
 type View = (typeof VIEWS)[number];
@@ -38,6 +39,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const view: View = (VIEWS as readonly string[]).includes(sp.view ?? "") ? (sp.view as View) : "overview";
   const [d, os, files, pricedChange] = await Promise.all([projectDetail(db, staff, id), projectOS(db, staff, id), projectFiles(db, staff, id), canApprovePricedChange(db, staff)]);
   if (!d || !os) notFound();
+  await trackRecent(db, staff, { kind: "project", id, label: `${d.project.ref} · ${d.company.name}`, href: `/workspace/projects/${id}` }).catch(() => undefined);
 
   const can = { write: staffCan(staff.role, "project.write"), invite: staffCan(staff.role, "client.invite"), assign: staffCan(staff.role, "workforce.assign") };
   const osCan = { write: can.write, files: staffCan(staff.role, "files.write"), pricedChange };

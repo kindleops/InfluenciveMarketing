@@ -10,7 +10,15 @@ import { Card, KV, Notice, Pill, Table } from "@/components/workspace/ui";
 import { stamp } from "@/components/workspace/format";
 import { AUDIT_TONE, SEVERITY_TONE, words } from "@/components/workspace/crm/tones";
 import { PrintButton } from "@/components/workspace/crm/PrintButton";
+import { staffCan } from "@/server/auth/roles";
+import { trackRecent } from "@/server/recent";
+import { CATEGORY_LABEL } from "@/server/audit-findings";
+import type { AuditFinding, FindingCategory } from "@/server/audit-findings";
+import { Badge } from "@/components/workspace/ui";
+import { ActionForm, Select } from "@/components/workspace/forms";
+import { sendFindingsAction } from "@/components/workspace/intelligence/actions";
 import s from "@/components/workspace/crm/crm.module.css";
+import f2 from "@/components/workspace/intelligence/intelligence.module.css";
 
 export const metadata: Metadata = { title: "Website audit" };
 
@@ -37,6 +45,7 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
   if (!a || a.opportunity_id !== id) notFound();
   const opp = await db.get<{ ref: string; title: string; company: string }>("SELECT o.ref, o.title, c.name AS company FROM opportunities o JOIN companies c ON c.id = o.company_id WHERE o.id = ?", [id]);
   if (!opp) notFound();
+  await trackRecent(db, staff, { kind: "audit", id: auditId, label: `${opp.ref} · audit of ${a.url}`, href: `/workspace/opportunities/${id}/audit/${auditId}` });
   const r = a.result;
 
   const breadcrumb = (
@@ -74,6 +83,12 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
   const counts = SEVERITIES.map((sev) => ({ sev, n: r.findings.filter((f) => f.severity === sev).length }));
   const headers = Object.entries(r.http?.headers ?? {});
   const p = r.page;
+  const detailed = r.detailed ?? null;
+  const categories = detailed ? (Object.keys(CATEGORY_LABEL) as FindingCategory[]).map((c) => ({ c, list: detailed.filter((x) => x.category === c) })).filter((g) => g.list.length) : [];
+  const canBrief = staffCan(staff.role, "intelligence.run");
+  const canProposal = staffCan(staff.role, "proposal.write");
+  const proposals = detailed && canProposal ? await db.all<{ id: string; ref: string; title: string }>("SELECT id, ref, title FROM proposals WHERE opportunity_id = ? AND status NOT IN ('accepted','declined','withdrawn','expired') ORDER BY created_at DESC", [id]) : [];
+  const destinations = [...(canBrief ? [{ value: "brief", label: "Opportunity brief (engineering considerations)" }] : []), ...proposals.map((x) => ({ value: x.id, label: `${x.ref} — scope suggestions (new version)` }))];
 
   return (
     <article className={s.report} aria-labelledby="page-title">
@@ -119,6 +134,73 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
         />
       </Card>
 
+      {detailed ? (
+        <>
+          <Card title="Findings" id="findings-title" count={detailed.length} meta={<span className={s.muted}>Business Audit 2.0 · evidence for every finding</span>}>
+            {categories.length ? (
+              <div className={s.stack}>
+                <nav aria-label="Finding categories" className={`${f2.toc} ${f2.noPrint}`}>
+                  {categories.map((g) => (
+                    <a key={g.c} href={`#cat-${g.c}`}>
+                      {CATEGORY_LABEL[g.c]} ({g.list.length})
+                    </a>
+                  ))}
+                </nav>
+                {categories.map((g) => (
+                  <section key={g.c} aria-labelledby={`cat-${g.c}`}>
+                    <h3 className={s.h3} id={`cat-${g.c}`}>
+                      {CATEGORY_LABEL[g.c]} <span className={s.muted}>({g.list.length})</span>
+                    </h3>
+                    <div className={f2.findings}>
+                      {g.list.map((f) => (
+                        <FindingView key={f.id} f={f} />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <Empty icon="check" title="No findings" body="The public checks raised nothing. Operational questions still need discovery." />
+            )}
+          </Card>
+
+          {(r.passed?.length ?? 0) > 0 && (
+            <Card title="Checks that passed" id="passed-title" count={r.passed!.length}>
+              <ul className={f2.passed}>
+                {r.passed!.map((x, i) => (
+                  <li key={i}>
+                    <span>
+                      <b style={{ color: "var(--text-primary)", fontWeight: 560 }}>{x.check}</b> <span className={s.muted}>— {x.evidence}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+
+          {destinations.length > 0 && detailed.length > 0 && (
+            <div className={f2.noPrint}>
+              <Card title="Use these findings" id="use-title">
+                <p className={s.p}>Send selected findings to the opportunity brief, or copy them into a proposal draft as scope suggestions (a new version; approval still applies). Findings marked as needing verification should be confirmed first.</p>
+                <ActionForm action={sendFindingsAction} submit="Send selected findings" hidden={{ opportunityId: id, auditId: a.id }}>
+                  <fieldset className={f2.picker}>
+                    <legend className="sr-only">Findings to send</legend>
+                    {detailed.map((f) => (
+                      <label key={f.id}>
+                        <input type="checkbox" name="finding" value={f.id} defaultChecked={f.basis === "fact" && !f.verificationRequired && (f.severity === "high" || f.severity === "medium")} />
+                        <span>
+                          {f.title} <span className={s.muted}>· {words(f.severity)}{f.verificationRequired ? " · verify first" : ""}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                  <Select label="Send to" name="destination" options={destinations} />
+                </ActionForm>
+              </Card>
+            </div>
+          )}
+        </>
+      ) : (
       <Card title="Findings" id="findings-title" count={r.findings.length}>
         {areas.length ? (
           <div className={s.stack}>
@@ -156,6 +238,8 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
           <Empty icon="check" title="No findings" body="The public checks raised nothing. Operational questions still need discovery." />
         )}
       </Card>
+
+      )}
 
       <Card title="HTTP facts" id="http-title">
         {r.http ? (
@@ -246,6 +330,36 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
           Back to {opp.ref}
         </Link>
       </p>
+    </article>
+  );
+}
+
+/** One Business Audit 2.0 finding: what, the exact evidence, where and when, why it matters, what to do, how sure. */
+function FindingView({ f }: { f: AuditFinding }) {
+  return (
+    <article className={f2.finding} id={`finding-${f.id}`} aria-labelledby={`finding-${f.id}-t`}>
+      <div className={f2.findingHead}>
+        <Status tone={SEVERITY_TONE[f.severity]} label={words(f.severity)} />
+        <h4 id={`finding-${f.id}-t`}>{f.title}</h4>
+        <Badge tone={f.basis === "fact" ? "positive" : "attention"}>{f.basis === "fact" ? "Fact" : "Estimate"}</Badge>
+        {f.verificationRequired && <Badge tone="attention">Verify before relying on it</Badge>}
+      </div>
+      <pre className={f2.evidence}>
+        {f.evidence.snippet}
+        <span className={f2.selector}>{f.evidence.selector}</span>
+      </pre>
+      <dl className={f2.fgrid}>
+        <dt>Business impact</dt>
+        <dd>{f.impact}</dd>
+        <dt>Recommended action</dt>
+        <dd>{f.action}</dd>
+        <dt>Confidence</dt>
+        <dd>{words(f.confidence)}</dd>
+        <dt>Observed</dt>
+        <dd>
+          <span style={{ overflowWrap: "anywhere" }}>{f.sourceUrl}</span> · {stamp(f.observedAt)}
+        </dd>
+      </dl>
     </article>
   );
 }

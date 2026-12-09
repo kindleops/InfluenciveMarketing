@@ -12,7 +12,8 @@ import type { EngagementType } from "./lifecycle";
 import { TEMPLATES } from "./lifecycle";
 import { decide } from "./policy";
 import { createAssignment } from "./workforce";
-import { notifyStaff, sendEmail } from "./comms";
+import { notifyStaff } from "./comms";
+import { sendTemplate } from "./email";
 import { labelOf, stackOptions } from "../content/intake";
 import { classify } from "./classification";
 
@@ -41,30 +42,51 @@ export async function startEngagement(db: Db, agreementId: string): Promise<stri
     const p = await db.get<{ status: string }>("SELECT status FROM proposals WHERE id = ?", [a.proposal_id]);
     if (p?.status !== "accepted") throw new Error("The linked proposal is not accepted; onboarding refused.");
   }
-  const existing = await db.get<{ id: string; ref: string }>("SELECT id, ref FROM projects WHERE agreement_id = ?", [agreementId]);
-  if (existing) return `project ${existing.ref} already exists`;
-  const d = await decide(db, "project.create", null);
-  if (!d.allowed) throw new Error(d.reason);
-
   const opp = (await db.get<OpportunityRow>("SELECT * FROM opportunities WHERE id = ?", [a.opportunity_id]))!;
   const company = (await db.get<{ name: string; is_test: number }>("SELECT name, is_test FROM companies WHERE id = ?", [a.company_id]))!;
   const contact = opp.contact_id ? await db.get<{ name: string; email: string }>("SELECT name, email FROM contacts WHERE id = ?", [opp.contact_id]) : undefined;
+
+  let created = false;
+  const existing = await db.get<{ id: string; ref: string }>("SELECT id, ref FROM projects WHERE agreement_id = ?", [agreementId]);
+  if (!existing) {
+    const d = await decide(db, "project.create", null);
+    if (!d.allowed) throw new Error(d.reason);
+    created = await createProjectFromAgreement(db, a, opp, company, contact);
+  }
+  const project = await db.get<{ id: string; ref: string }>("SELECT id, ref FROM projects WHERE agreement_id = ?", [agreementId]);
+  if (!project) throw new Error("The project could not be created.");
+
+  // Every step below is idempotent and runs on every attempt, so a crash
+  // after the project insert never leaves the kickoff or invitation undone.
+  await createAssignment(db, SYSTEM, { key: `kickoff:${project.id}`, capability: "client_success", title: `Prepare the kickoff brief for ${company.name}`, brief: `Summarize the accepted proposal, onboarding gaps and first-phase plan for ${company.name}.`, companyId: a.company_id, opportunityId: opp.id, projectId: project.id });
+  if (created) await notifyStaff(db, ["founder", "executive", "operator"], { kind: "project.created", title: `Onboarding started: ${company.name}`, href: `/workspace/projects/${project.id}` });
+  if (contact) await ensureInvitation(db, { companyId: a.company_id, companyName: company.name, projectId: project.id, email: contact.email, name: contact.name, isTest: Boolean(Number(company.is_test)) });
+  return created ? `project ${project.ref} created` : `project ${project.ref} already exists; follow-up steps checked`;
+}
+
+async function createProjectFromAgreement(
+  db: Db,
+  a: { id: string; company_id: string },
+  opp: OpportunityRow,
+  company: { name: string },
+  contact: { name: string; email: string } | undefined,
+): Promise<boolean> {
   const inquiry = json<InquiryInput | null>((await db.get<{ payload: string }>("SELECT payload FROM inquiries WHERE opportunity_id = ? AND status <> 'duplicate' ORDER BY received_at", [opp.id]))?.payload, null);
   const blueprint = json<{ components?: string[]; objectiveNote?: string } | null>((await db.get<{ data: string }>("SELECT data FROM blueprints WHERE opportunity_id = ? ORDER BY created_at DESC", [opp.id]))?.data, null);
   const tpl = TEMPLATES[opp.engagement_type];
   const projectId = id("prj");
   const t = now();
-  let inviteToken: string | null = null;
-
+  let created = false;
   await db.tx(async (tx) => {
     await tx.run("UPDATE companies SET status = 'client', updated_at = ? WHERE id = ?", [t, a.company_id]);
     const ref = await nextRef(tx, "project", "PRJ");
     const ins = await tx.run(
       "INSERT INTO projects (id, ref, company_id, opportunity_id, agreement_id, name, template, status, health, lead_id, started_at, created_at, updated_at) VALUES (?,?,?,?,?,?,?, 'onboarding', 'on_track', ?, ?, ?, ?) ON CONFLICT (agreement_id) DO NOTHING",
-      [projectId, ref, a.company_id, opp.id, agreementId, `${tpl.label} — ${company.name}`, opp.engagement_type, opp.owner_id, t, t, t],
+      [projectId, ref, a.company_id, opp.id, a.id, `${tpl.label} — ${company.name}`, opp.engagement_type, opp.owner_id, t, t, t],
     );
     if (!ins.changes) return;
-    await classify(tx, "projects", projectId, { companyId: a.company_id, agreementId });
+    created = true;
+    await classify(tx, "projects", projectId, { companyId: a.company_id, agreementId: a.id });
     for (const [i, phase] of tpl.phases.entries()) {
       await tx.run("INSERT INTO milestones (id, project_id, name, position, status) VALUES (?,?,?,?,?)", [id("mls"), projectId, phase, i, i === 0 ? "active" : "pending"]);
     }
@@ -72,7 +94,7 @@ export async function startEngagement(db: Db, agreementId: string): Promise<stri
       engagement: `${tpl.label}. Scope from the accepted proposal; start on kickoff.`,
       processes: inquiry ? [inquiry.building, inquiry.details.challenges].filter(Boolean).join("\n\n") : undefined,
       requirements: inquiry ? [inquiry.building, inquiry.details.outcomes].filter(Boolean).join("\n\n") : undefined,
-      systems: inquiry?.details.stack.length ? inquiry.details.stack.map((s) => labelOf(stackOptions, s)).join(", ") : undefined,
+      systems: inquiry?.details.stack.length ? inquiry.details.stack.map((x) => labelOf(stackOptions, x)).join(", ") : undefined,
       goals: inquiry?.details.outcomes || undefined,
       stakeholders: contact ? `${contact.name} (${contact.email})` : undefined,
     };
@@ -92,44 +114,71 @@ export async function startEngagement(db: Db, agreementId: string): Promise<stri
         i,
       ]);
     }
-    if (contact) {
-      inviteToken = token();
-      await tx.run("INSERT INTO invitations (id, company_id, email, name, role, created_by, created_at, expires_at) VALUES (?,?,?,?, 'owner', NULL, ?, ?)", [sha256(inviteToken), a.company_id, contact.email, contact.name, t, new Date(Date.now() + 14 * 864e5).toISOString()]);
-    }
     const thread = id("thr");
     await tx.run("INSERT INTO threads (id, company_id, project_id, subject, status, created_at, updated_at) VALUES (?,?,?,?, 'open', ?, ?)", [thread, a.company_id, projectId, "Welcome and kickoff", t, t]);
     await tx.run("INSERT INTO messages (id, thread_id, author_id, author_side, body, created_at) VALUES (?,?,NULL,'system',?,?)", [id("msg"), thread, `Welcome to ${tpl.label.toLowerCase()} with us. Your onboarding checklist is ready; we've filled in what you already told us, so please correct rather than re-type.`, t]);
     await record(tx, SYSTEM, { kind: "project.created", summary: `Project ${ref} created from ${tpl.label.toLowerCase()} template with ${tpl.phases.length} milestones and ${tpl.onboarding.length} onboarding items.`, companyId: a.company_id, opportunityId: opp.id, projectId, entity: { kind: "project", id: projectId }, visibility: "client" });
     await emit(tx, { type: "project.created", key: projectId, payload: { projectId }, correlationId: opp.id });
   });
-
-  const created = await db.get<{ ref: string }>("SELECT ref FROM projects WHERE id = ?", [projectId]);
-  if (!created) return "project already existed";
-  await createAssignment(db, SYSTEM, { key: `kickoff:${projectId}`, capability: "client_success", title: `Prepare the kickoff brief for ${company.name}`, brief: `Summarize the accepted proposal, onboarding gaps and first-phase plan for ${company.name}.`, companyId: a.company_id, opportunityId: opp.id, projectId });
-  await notifyStaff(db, ["founder", "executive", "operator"], { kind: "project.created", title: `Onboarding started: ${company.name}`, href: `/workspace/projects/${projectId}` });
-  if (inviteToken && contact) {
-    const link = `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/portal/invite/${inviteToken}`;
-    const r = await sendEmail(db, SYSTEM, { purpose: "transactional", to: contact.email, subject: "Your client portal invitation", body: `Hi ${contact.name},\n\nYour portal is ready: ${link}\n\nThis link expires in 14 days.`, companyId: a.company_id, projectId, isTest: Boolean(company.is_test) });
-    await record(db, SYSTEM, { kind: "invitation.created", summary: `Portal invitation for ${contact.email}: email ${r.status} (${r.reason}).`, companyId: a.company_id, projectId, detail: { status: r.status } });
-  }
-  return `project ${created.ref} created`;
+  return created;
 }
 
-/** Operators can re-issue an invitation link (shown once). */
-export async function issueInvitation(db: Db, actor: Actor, companyId: string, email: string, name: string, role: "owner" | "admin" | "member" | "viewer") {
+const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+
+/**
+ * The automatic invitation for the engagement contact, exactly once:
+ *   - nothing to do when they already joined, or an open invitation was
+ *     already sent (a communication row exists for it, whatever its status);
+ *   - an open invitation with no communication row means a crash between the
+ *     insert and the send: its raw token is gone, so it is revoked and a
+ *     fresh one is issued and sent.
+ */
+async function ensureInvitation(db: Db, i: { companyId: string; companyName: string; projectId: string; email: string; name: string; isTest: boolean }) {
+  const email = i.email.trim().toLowerCase();
+  const joined = await db.get("SELECT 1 AS x FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.company_id = ? AND u.email = ?", [i.companyId, email]);
+  if (joined) return;
+  const open = await db.get<{ id: string; created_at: string }>(
+    "SELECT id, created_at FROM invitations WHERE company_id = ? AND email = ? AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ? ORDER BY created_at DESC LIMIT 1",
+    [i.companyId, email, now()],
+  );
+  if (open) {
+    const sent = await db.get("SELECT 1 AS x FROM communications WHERE company_id = ? AND to_address = ? AND (template = 'client_invitation' OR purpose = 'transactional') AND subject LIKE ? AND created_at >= ?", [i.companyId, email, "%invitation%", open.created_at]);
+    if (sent) return;
+    await db.run("UPDATE invitations SET revoked_at = ? WHERE id = ?", [now(), open.id]);
+  }
+  const raw = token();
+  await db.run("INSERT INTO invitations (id, company_id, email, name, role, created_by, created_at, expires_at, token_hash) VALUES (?,?,?,?, 'owner', NULL, ?, ?, ?)", [sha256(raw), i.companyId, email, i.name, now(), new Date(Date.now() + 14 * 864e5).toISOString(), sha256(raw)]);
+  const r = await sendTemplate(db, SYSTEM, { template: "client_invitation", data: { name: i.name, companyName: i.companyName, url: `${siteUrl()}/portal/invite/${raw}`, expiresDays: 14 }, to: email, companyId: i.companyId, projectId: i.projectId, isTest: i.isTest });
+  await record(db, SYSTEM, { kind: "invitation.created", summary: `Portal invitation for ${email}: email ${r.status} (${r.reason}).`, companyId: i.companyId, projectId: i.projectId, detail: { status: r.status } });
+}
+
+/**
+ * Operators invite a client user. The link is returned once (to show the
+ * operator) and emailed with the client_invitation template under the
+ * communications policy (never for test companies; only through a
+ * configured provider).
+ */
+export async function inviteClientUser(db: Db, actor: Actor, companyId: string, email: string, name: string, role: "owner" | "admin" | "member" | "viewer") {
   assertStaff(actor, "client.invite");
-  const c = await db.get<{ status: string }>("SELECT status FROM companies WHERE id = ?", [companyId]);
+  const c = await db.get<{ status: string; name: string; is_test: number | string }>("SELECT status, name, is_test FROM companies WHERE id = ?", [companyId]);
   if (c?.status !== "client") throw new Error("Only client organizations can have portal users.");
   const raw = token();
-  await db.run("INSERT INTO invitations (id, company_id, email, name, role, created_by, created_at, expires_at) VALUES (?,?,?,?,?,?,?,?)", [sha256(raw), companyId, email.trim().toLowerCase(), name.trim(), role, actor.id, now(), new Date(Date.now() + 14 * 864e5).toISOString()]);
-  await record(db, actor, { kind: "invitation.created", summary: `Invitation issued to ${email} (${role}). Link shown to the operator; not emailed.`, companyId });
-  return raw;
+  const address = email.trim().toLowerCase();
+  await db.run("INSERT INTO invitations (id, company_id, email, name, role, created_by, created_at, expires_at, token_hash) VALUES (?,?,?,?,?,?,?,?,?)", [sha256(raw), companyId, address, name.trim(), role, actor.id, now(), new Date(Date.now() + 14 * 864e5).toISOString(), sha256(raw)]);
+  const r = await sendTemplate(db, actor, { template: "client_invitation", data: { name: name.trim() || address, companyName: c.name, url: `${siteUrl()}/portal/invite/${raw}`, expiresDays: 14 }, to: address, companyId, isTest: Number(c.is_test) > 0 });
+  await record(db, actor, { kind: "invitation.created", summary: `Invitation issued to ${address} (${role}). Link shown to the operator; email ${r.status} (${r.reason}).`, companyId, detail: { status: r.status } });
+  return { raw, email: { status: r.status, reason: r.reason } };
+}
+
+/** Kept for existing callers: the raw link only. */
+export async function issueInvitation(db: Db, actor: Actor, companyId: string, email: string, name: string, role: "owner" | "admin" | "member" | "viewer") {
+  return (await inviteClientUser(db, actor, companyId, email, name, role)).raw;
 }
 
 export async function invitationByToken(db: Db, raw: string) {
   if (!raw || raw.length > 64) return null;
-  const inv = await db.get<{ id: string; company_id: string; email: string; name: string | null; role: "owner" | "admin" | "member" | "viewer"; expires_at: string; accepted_at: string | null }>("SELECT * FROM invitations WHERE id = ?", [sha256(raw)]);
-  if (!inv || inv.accepted_at || Date.parse(inv.expires_at) < Date.now()) return null;
+  const inv = await db.get<{ id: string; company_id: string; email: string; name: string | null; role: "owner" | "admin" | "member" | "viewer"; expires_at: string; accepted_at: string | null; revoked_at: string | null }>("SELECT * FROM invitations WHERE id = ?", [sha256(raw)]);
+  if (!inv || inv.accepted_at || inv.revoked_at || Date.parse(inv.expires_at) < Date.now()) return null;
   const company = await db.get<{ name: string }>("SELECT name FROM companies WHERE id = ?", [inv.company_id]);
   return { ...inv, companyName: company?.name ?? "" };
 }
@@ -154,6 +203,14 @@ export async function acceptInvitation(db: Db, raw: string, input: { name: strin
   });
 }
 
+/** Active portal users of a company with one of these roles (capped: notifications, not a mailing list). */
+async function clientRecipients(db: Db, companyId: string, roles: string[]) {
+  return db.all<{ name: string; email: string }>(
+    `SELECT u.name, u.email FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.company_id = ? AND u.kind = 'client' AND u.status = 'active' AND m.role IN (${roles.map(() => "?").join(",")}) ORDER BY m.created_at LIMIT 5`,
+    [companyId, ...roles],
+  );
+}
+
 /* ---- Client-scoped writes. Every one re-checks the actor's company. ---- */
 
 type ClientActor = Extract<Actor, { kind: "client" }>;
@@ -176,9 +233,15 @@ export async function completeOnboardingItem(db: Db, actor: Actor, itemId: strin
   await record(db, actor, { kind: "onboarding.item_done", summary: `Onboarding: ${item.label} — done.`, companyId: item.company_id, projectId: item.project_id, visibility: "client" });
   const open = await db.get<{ n: number }>("SELECT COUNT(*) AS n FROM onboarding_items WHERE project_id = ? AND status = 'todo'", [item.project_id]);
   if (Number(open?.n ?? 0) === 0) {
-    await db.run("UPDATE projects SET status = 'active', updated_at = ? WHERE id = ? AND status = 'onboarding'", [now(), item.project_id]);
+    const moved = await db.run("UPDATE projects SET status = 'active', updated_at = ? WHERE id = ? AND status = 'onboarding'", [now(), item.project_id]);
     await record(db, SYSTEM, { kind: "client.onboarded", summary: "Onboarding complete; the project is active.", companyId: item.company_id, projectId: item.project_id, visibility: "client" });
     await emit(db, { type: "client.onboarded", key: item.project_id, payload: { projectId: item.project_id } });
+    if (moved.changes) {
+      const p = await db.get<{ name: string }>("SELECT name FROM projects WHERE id = ?", [item.project_id]);
+      const total = await db.get<{ n: number | string }>("SELECT COUNT(*) AS n FROM onboarding_items WHERE project_id = ? AND status <> 'not_needed'", [item.project_id]);
+      for (const to of await clientRecipients(db, item.company_id, ["owner", "admin"]))
+        await sendTemplate(db, SYSTEM, { template: "onboarding_progress", data: { name: to.name, projectName: p?.name ?? "Your project", done: Number(total?.n ?? 0), total: Number(total?.n ?? 0), url: `${siteUrl()}/portal` }, to: to.email, companyId: item.company_id, projectId: item.project_id });
+    }
   }
 }
 
@@ -206,6 +269,8 @@ export async function submitDeliverable(db: Db, actor: Actor, deliverableId: str
     await record(tx, actor, { kind: "deliverable.submitted", summary: `Submitted for your review: ${d.title}`, companyId: p.company_id, projectId: p.id, entity: { kind: "deliverable", id: deliverableId }, visibility: "client" });
     await emit(tx, { type: "deliverable.submitted", key: `${deliverableId}:${now()}`, payload: { deliverableId, projectId: p.id } });
   });
+  for (const to of await clientRecipients(db, p.company_id, ["owner", "admin", "member"]))
+    await sendTemplate(db, actor, { template: "approval_requested", data: { name: to.name, title: d.title, projectName: p.name, url: `${siteUrl()}/portal/approvals?id=${deliverableId}` }, to: to.email, companyId: p.company_id, projectId: p.id });
 }
 
 /** Client decision on a submitted deliverable. Needs the `approve` capability on that company. */

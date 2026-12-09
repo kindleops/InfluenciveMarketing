@@ -112,8 +112,36 @@ export function hasSection(c: ProposalContent, id: SectionId): boolean {
   }
 }
 
+/**
+ * Parts whose sections may be reordered. Investment and acceptance keep a
+ * fixed order for every module: the acceptance statement and the payment
+ * schedule refer to the pricing that precedes them.
+ */
+export const MOVABLE_PARTS = ["context", "proposal", "together"] as const;
+
+/** Apply a saved reading order (unknown or misplaced ids are ignored; missing ones keep their default place). */
+export function orderedParts(order: string[] | undefined): Part[] {
+  if (!order?.length) return PARTS;
+  return PARTS.map((p) => {
+    if (!(MOVABLE_PARTS as readonly string[]).includes(p.id)) return p;
+    const rank = (id: string) => {
+      const i = order.indexOf(id);
+      return i < 0 ? 1000 + p.sections.findIndex((s) => s.id === id) : i;
+    };
+    return { ...p, sections: [...p.sections].sort((a, b) => rank(a.id) - rank(b.id)) };
+  });
+}
+
+/** Validate a submitted order: only movable section ids, each once. */
+export function cleanOrder(raw: string[]): string[] {
+  const allowed = new Set(PARTS.filter((p) => (MOVABLE_PARTS as readonly string[]).includes(p.id)).flatMap((p) => p.sections.map((s) => s.id as string)));
+  const out: string[] = [];
+  for (const id of raw) if (allowed.has(id) && !out.includes(id)) out.push(id);
+  return out;
+}
+
 export function visibleParts(c: ProposalContent): Part[] {
-  return PARTS.map((p) => ({ ...p, sections: p.sections.filter((s) => hasSection(c, s.id)) })).filter((p) => p.sections.length > 0);
+  return orderedParts(c.sectionOrder).map((p) => ({ ...p, sections: p.sections.filter((s) => hasSection(c, s.id)) })).filter((p) => p.sections.length > 0);
 }
 
 export const CADENCE_LABEL: Record<PriceLine["cadence"], string> = {

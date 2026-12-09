@@ -53,3 +53,6 @@ export function aiConfig(): AiConfig {
 
 /** True when model calls (real or test) can run. */
 export const aiAvailable = () => aiConfig().provider !== "none";
+
+/** The provider that will actually run: "anthropic" (with a key), "test" or "none". No integrations.read needed. */
+export const aiProviderName = (): ProviderName => aiConfig().provider;

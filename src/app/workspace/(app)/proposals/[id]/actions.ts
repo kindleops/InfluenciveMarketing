@@ -7,7 +7,9 @@ import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan, type StaffCapability } from "@/server/auth/roles";
 import { drainAll } from "@/server/handlers";
-import { approveProposal, getProposal, saveVersion, shareProposal, submitForReview, withdrawProposal } from "@/server/proposals";
+import { addProposalComment, addServiceModule, approveProposal, COMMENT_SECTIONS, getProposal, resolveProposalComment, saveVersion, shareProposal, submitForReview, withdrawProposal } from "@/server/proposals";
+import { listServices } from "@/server/catalog";
+import { cleanOrder } from "@/components/proposals/model";
 import type { PriceLine, ProposalContent } from "@/server/proposals";
 import type { ActionResult } from "@/components/workspace/forms";
 
@@ -61,7 +63,7 @@ function toCents(raw: string): number | null | "invalid" {
   return Number.isFinite(n) && n <= 100_000_000_00 ? n : "invalid";
 }
 
-function parseContent(form: FormData, base: ProposalContent): ProposalContent | string {
+function parseContent(form: FormData, base: ProposalContent, serviceKeys: Set<string>): ProposalContent | string {
   const names = form.getAll("phase_name").map(String);
   const details = form.getAll("phase_detail").map(String);
   const phases = names
@@ -72,6 +74,8 @@ function parseContent(form: FormData, base: ProposalContent): ProposalContent | 
   const labels = form.getAll("line_label").map(String);
   const amounts = form.getAll("line_amount").map(String);
   const cadences = form.getAll("line_cadence").map(String);
+  const linked = form.getAll("line_service").map(String);
+  const previous = new Set(base.investment.lines.map((l) => l.serviceKey).filter(Boolean));
   const priceLines: PriceLine[] = [];
   for (let i = 0; i < labels.length; i++) {
     const label = labels[i].trim().slice(0, 200);
@@ -81,7 +85,10 @@ function parseContent(form: FormData, base: ProposalContent): ProposalContent | 
     const cents = toCents(rawAmount);
     if (cents === "invalid") return `“${label}”: enter the amount as a plain number, e.g. 12500 or 12500.50.`;
     const cadence = CADENCES.includes(cadences[i] as PriceLine["cadence"]) ? (cadences[i] as PriceLine["cadence"]) : "one_time";
-    priceLines.push({ label, amountCents: cents, cadence });
+    const svc = (linked[i] ?? "").trim();
+    // A link must name a catalog service (or keep one the previous version already had).
+    if (svc && !serviceKeys.has(svc) && !previous.has(svc)) return `“${label}”: choose a service from the catalog or “Not linked”.`;
+    priceLines.push({ label, amountCents: cents, cadence, ...(svc ? { serviceKey: svc } : {}) });
   }
 
   const currency = text(form, "currency", 3).toUpperCase();
@@ -113,6 +120,7 @@ function parseContent(form: FormData, base: ProposalContent): ProposalContent | 
     nextSteps: lines(form, "nextSteps"),
     validDays,
     drafting: "rules",
+    sectionOrder: cleanOrder(form.getAll("section_order").map(String)),
   };
 }
 
@@ -130,7 +138,8 @@ export async function saveDraft(_: ActionResult, form: FormData): Promise<Action
     if (!current) return { error: "Proposal not found." };
     const base = current.versions[0]?.content;
     if (!base) return { error: "This proposal has no versions to build on." };
-    const content = parseContent(form, base);
+    const services = await listServices(db, { activeOnly: true });
+    const content = parseContent(form, base, new Set(services.map((x) => x.key)));
     if (typeof content === "string") return { error: content };
     const v = await saveVersion(db, g.staff, id, content, note);
     refresh(id);
@@ -145,9 +154,10 @@ export async function submitAction(_: ActionResult, form: FormData): Promise<Act
   if ("error" in g) return g;
   const id = pid(form);
   try {
-    await submitForReview(await requireDb(), g.staff, id);
+    const r = await submitForReview(await requireDb(), g.staff, id);
     refresh(id);
-    return { ok: true, message: "Submitted. Someone with approval authority can now review it." };
+    if (r?.pendingCommercialReview) return { ok: true, message: `Pending commercial review: ${r.issues.map((x) => x.message).join(" ")} It stays a draft; a founder or executive can approve it with a recorded exception, or fix the pricing.` };
+    return { ok: true, message: r?.escalations.length ? "Submitted. Outside your delegated pricing authority: a founder or executive must approve it." : "Submitted. Someone with approval authority can now review it." };
   } catch (e) {
     return fail(e);
   }
@@ -158,7 +168,8 @@ export async function approveAction(_: ActionResult, form: FormData): Promise<Ac
   if ("error" in g) return g;
   const id = pid(form);
   try {
-    await approveProposal(await requireDb(), g.staff, id);
+    const exception = text(form, "exception", 1000) || undefined;
+    await approveProposal(await requireDb(), g.staff, id, { exception });
     drainLater();
     refresh(id);
     return { ok: true, message: "Approved. This version can now be shared." };
@@ -207,6 +218,53 @@ export async function withdrawAction(_: ActionResult, form: FormData): Promise<A
     await withdrawProposal(await requireDb(), g.staff, id);
     refresh(id);
     return { ok: true, message: "Withdrawn. The client link no longer works." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/* ---- Review comments and catalog modules ----------------------------------------------- */
+
+export async function addCommentAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const g = await guard("crm.read");
+  if ("error" in g) return g;
+  const id = pid(form);
+  try {
+    const version = Math.round(Number(form.get("version")));
+    const sectionRaw = text(form, "section", 40);
+    const section = sectionRaw && (COMMENT_SECTIONS as readonly string[]).includes(sectionRaw) ? sectionRaw : null;
+    if (sectionRaw && !section) return { error: "Choose a section." };
+    await addProposalComment(await requireDb(), g.staff, id, { version, section, body: text(form, "body", 4000) });
+    refresh(id);
+    return { ok: true, message: "Comment added. Internal only; the client never sees it." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function resolveCommentAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const g = await guard("proposal.write");
+  if ("error" in g) return g;
+  try {
+    const commentId = String(form.get("commentId") ?? "").slice(0, 64);
+    const proposalId = await resolveProposalComment(await requireDb(), g.staff, commentId, form.get("reopen") === "1");
+    refresh(proposalId);
+    return { ok: true, message: form.get("reopen") === "1" ? "Reopened." : "Resolved." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function addModuleAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const g = await guard("proposal.write");
+  if ("error" in g) return g;
+  const id = pid(form);
+  try {
+    const key = text(form, "service", 80);
+    if (!key) return { error: "Choose a service." };
+    const v = await addServiceModule(await requireDb(), g.staff, id, key);
+    refresh(id);
+    return { ok: true, message: `Added as version ${v}, with an unpriced line linked to the catalog. Enter its price, then submit.` };
   } catch (e) {
     return fail(e);
   }

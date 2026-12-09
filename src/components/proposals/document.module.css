@@ -698,3 +698,68 @@
     break-inside: avoid;
   }
 }
+
+/* ---- At a glance ------------------------------------------------------------ */
+.glance {
+  max-width: 1240px;
+  margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) auto 0;
+  padding: 0 var(--d-pad, clamp(1.25rem, 4vw, 3rem));
+}
+.glanceTitle {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.glanceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 0;
+  border-top: 1px solid rgb(244 245 247 / 0.12);
+  border-bottom: 1px solid rgb(244 245 247 / 0.12);
+}
+.glanceGrid > div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem 1.1rem 0;
+}
+.glanceGrid > div + div {
+  padding-left: 1.1rem;
+  border-left: 1px solid rgb(244 245 247 / 0.08);
+}
+.glanceGrid dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.glanceGrid dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.glanceNote {
+  margin: 0.9rem 0 0;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+@media (max-width: 640px) {
+  .glanceGrid > div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgb(244 245 247 / 0.08);
+  }
+}
+@media print {
+  .glance {
+    margin-bottom: 1.5rem;
+  }
+  .glanceGrid dd {
+    color: #000;
+  }
+}

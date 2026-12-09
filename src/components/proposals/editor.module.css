@@ -200,3 +200,17 @@
 .wide {
   min-width: 0;
 }
+
+/* Catalog link on a price line spans the row under the amount. */
+.lineService {
+  grid-column: 1 / -1;
+}
+.orderRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}

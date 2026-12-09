@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectArchitect } from "@/components/architect/ProjectArchitect";
+import { AiArchitect } from "@/components/architect/AiArchitect";
 import { Chapter, Checks, LandingHero, PillLinks } from "@/components/landing/Landing";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
@@ -7,14 +8,19 @@ import { abs, pageMetadata } from "@/seo/site";
 
 const title = "Project Architect: Plan an AI or Software Project";
 const description =
-  "A rules-based planner, not an AI. Answer five short questions and get a blueprint: pillars, components, phases, guardrails and the questions we'd ask first.";
+  "Answer five short questions and a rules-based planner (not an AI) gives you a blueprint: pillars, components, phases, guardrails and the questions we'd ask first. Where enabled, describe it in your own words for a labelled, AI-assisted preliminary architecture.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/architect" });
 
 /**
- * The Project Architect: a rules-based planner. Five short questions map,
- * through rules written out in content/architect.ts, to a blueprint the
- * visitor can copy or send with their inquiry. No model, no network call.
+ * The Project Architect. Two planners, each labelled for what it is:
+ *   1. Rules-based (default, always available): five short questions map,
+ *      through rules written out in content/architect.ts, to a blueprint.
+ *      No model, no network call.
+ *   2. Project Architect 2.0 (only when an AI provider is configured): the
+ *      visitor describes the business in their own words; /api/architect
+ *      drafts a labelled, editable preliminary architecture with a canvas.
+ * Either can be sent with the inquiry; the CRM records which one it was.
  */
 export default function ArchitectPage() {
   return (
@@ -38,7 +44,7 @@ export default function ArchitectPage() {
         eyebrow="Project Architect"
         tone="violet"
         title={["Plan the project", "before the first call."]}
-        lead="A rules-based planner — not an AI. Your answers map to a blueprint we'd discuss on a first call: which pillar fits, the components we'd propose, the phases, the guardrails and the questions we'd ask."
+        lead="Five questions, answered by a rules-based planner that is not an AI: your answers map to a blueprint we'd discuss on a first call — which pillar fits, the components we'd propose, the phases, the guardrails and the questions we'd ask."
         primary={{ label: "Start planning", href: "#planner" }}
         secondary={{ label: "Skip to the intake", href: "/start" }}
       />
@@ -50,6 +56,15 @@ export default function ArchitectPage() {
         lead="A rules-based planner — not an AI. Your answers map to a blueprint we'd discuss on a first call. Nothing leaves this browser unless you send it."
       >
         <ProjectArchitect />
+      </Chapter>
+
+      <Chapter
+        id="describe"
+        eyebrow="Project Architect 2.0"
+        title={["Or describe it", "in your own words."]}
+        lead="Where it's switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labelled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
+      >
+        <AiArchitect />
       </Chapter>
 
       <Chapter id="how" eyebrow="How it decides" title={["Written rules,", "no guesswork."]} light tone="violet">
