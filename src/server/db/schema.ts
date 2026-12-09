@@ -800,4 +800,25 @@ CREATE INDEX IF NOT EXISTS events_type ON events(type, created_at);
 CREATE INDEX IF NOT EXISTS authority_pending ON authority_requests(status);
 `,
   },
+  {
+    id: "0004_list_indexes",
+    // Indexes for the Phase IV list, filter and timeline queries (measured
+    // with the 5,000-company performance dataset).
+    sql: `
+CREATE INDEX IF NOT EXISTS activities_entity ON activities(entity_kind, entity_id, at);
+CREATE INDEX IF NOT EXISTS opportunities_owner ON opportunities(owner_id);
+CREATE INDEX IF NOT EXISTS opportunities_engagement ON opportunities(engagement_type);
+CREATE INDEX IF NOT EXISTS opportunities_source ON opportunities(source);
+CREATE INDEX IF NOT EXISTS opportunities_stage_changed ON opportunities(stage_changed_at);
+CREATE INDEX IF NOT EXISTS opportunities_contact ON opportunities(contact_id);
+CREATE INDEX IF NOT EXISTS tasks_opportunity ON tasks(opportunity_id);
+CREATE INDEX IF NOT EXISTS communications_opportunity ON communications(opportunity_id);
+CREATE INDEX IF NOT EXISTS communications_to ON communications(to_address);
+CREATE INDEX IF NOT EXISTS proposals_company ON proposals(company_id);
+CREATE INDEX IF NOT EXISTS agreements_company ON agreements(company_id);
+CREATE INDEX IF NOT EXISTS inquiries_opportunity ON inquiries(opportunity_id);
+CREATE INDEX IF NOT EXISTS milestones_status ON milestones(project_id, status);
+CREATE INDEX IF NOT EXISTS files_status ON files(status);
+`,
+  },
 ];

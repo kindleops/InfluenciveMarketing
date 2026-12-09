@@ -119,7 +119,8 @@ function parseContent(form: FormData, base: ProposalContent, serviceKeys: Set<st
     acceptance: lines(form, "acceptance"),
     nextSteps: lines(form, "nextSteps"),
     validDays,
-    drafting: "rules",
+    // A person saving over an AI draft makes it their edit; otherwise the version stays rules-assembled.
+    drafting: base.drafting === "ai" || base.drafting === "ai-test" || base.drafting === "edited" ? "edited" : "rules",
     sectionOrder: cleanOrder(form.getAll("section_order").map(String)),
   };
 }
@@ -141,7 +142,7 @@ export async function saveDraft(_: ActionResult, form: FormData): Promise<Action
     const services = await listServices(db, { activeOnly: true });
     const content = parseContent(form, base, new Set(services.map((x) => x.key)));
     if (typeof content === "string") return { error: content };
-    const v = await saveVersion(db, g.staff, id, content, note);
+    const v = await saveVersion(db, g.staff, id, content, note, content.drafting);
     refresh(id);
     return { ok: true, message: `Saved as version ${v}. Approval was cleared; submit it for approval when ready.` };
   } catch (e) {

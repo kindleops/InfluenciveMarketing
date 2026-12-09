@@ -29,6 +29,15 @@ import type { CommercialIssue } from "./catalog";
  * promised that a person did not write or approve.
  */
 export type ModuleId = "website" | "custom_software" | "saas" | "ai_agent" | "automation" | "seo" | "growth" | "partnership" | "enterprise";
+export type Drafting = "rules" | "ai" | "ai-test" | "edited";
+export const DRAFTING: Drafting[] = ["rules", "ai", "ai-test", "edited"];
+export const DRAFTING_LABEL: Record<Drafting, string> = {
+  rules: "Assembled by rules from records",
+  ai: "AI-assisted draft — review every section",
+  "ai-test": "TEST provider fixture — not AI analysis",
+  edited: "Edited by a person from an AI draft",
+};
+
 /** `serviceKey` links a line to the service catalog; linked lines are checked against approved pricing. */
 export type PriceLine = { label: string; amountCents: number | null; cadence: "one_time" | "monthly" | "milestone"; serviceKey?: string | null };
 export type ProposalContent = {
@@ -52,7 +61,8 @@ export type ProposalContent = {
   acceptance: string[];
   nextSteps: string[];
   validDays: number;
-  drafting: "rules";
+  /** Provenance of this version's text: rules-assembled, AI-drafted (real or TEST provider), or a person's edit of an AI draft. */
+  drafting: Drafting;
   /** Optional reading order of sections within the parts that allow reordering (see components/proposals/model.ts). */
   sectionOrder?: string[];
 };
@@ -179,14 +189,18 @@ export async function getProposal(db: Db, proposalId: string) {
   return { proposal: p, versions: versions.map((v) => ({ ...v, content: json<ProposalContent>(v.content, null as never) })) };
 }
 
-export async function saveVersion(db: Db, actor: Actor, proposalId: string, content: ProposalContent, note: string) {
+/**
+ * Save a new version. `drafting` records where the text came from; it
+ * defaults to "rules" and only the values in DRAFTING are stored.
+ */
+export async function saveVersion(db: Db, actor: Actor, proposalId: string, content: ProposalContent, note: string, drafting: Drafting = "rules") {
   assertStaff(actor, "proposal.write");
   const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
   if (!p) throw new Error("Proposal not found.");
   if (["accepted", "declined", "withdrawn"].includes(p.status)) throw new Error("This proposal is closed; create a new one.");
   const v = p.current_version + 1;
   await db.tx(async (tx) => {
-    await tx.run("INSERT INTO proposal_versions (id, proposal_id, version, content, note, created_by, created_at) VALUES (?,?,?,?,?,?,?)", [id("prv"), proposalId, v, JSON.stringify({ ...content, drafting: "rules" }), note.slice(0, 300) || null, actor.id, now()]);
+    await tx.run("INSERT INTO proposal_versions (id, proposal_id, version, content, note, created_by, created_at) VALUES (?,?,?,?,?,?,?)", [id("prv"), proposalId, v, JSON.stringify({ ...content, drafting: DRAFTING.includes(drafting) ? drafting : "rules" }), note.slice(0, 300) || null, actor.id, now()]);
     // A shared proposal keeps serving its approved version until a new one is approved and re-shared.
     const status = p.status === "shared" || p.status === "viewed" || p.status === "changes_requested" ? p.status : "draft";
     await tx.run("UPDATE proposals SET current_version = ?, status = ?, updated_at = ? WHERE id = ?", [v, status, now(), proposalId]);

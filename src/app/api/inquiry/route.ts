@@ -215,7 +215,7 @@ export async function POST(req: Request) {
       `${readable.name} · ${dash(readable.role)} · ${readable.company}`,
       `${readable.email} · ${dash(readable.website)}`,
       ...(startedFrom.length ? ["", "— Started from —", ...startedFrom] : []),
-      ...(bp ? ["", "— Project Architect blueprint (rules-based, from the visitor's answers) —", ...blueprintLines({ ...bp, flows: bp.flows.map(flowTitle) }, pillarName)] : []),
+      ...(bp ? ["", `— Project Architect blueprint (${bp.source === "ai" ? "AI-generated preliminary draft, from the visitor's description; unverified" : "rules-based, from the visitor's answers"}) —`, ...blueprintLines({ ...bp, flows: bp.flows.map(flowTitle) }, pillarName)] : []),
       ...(attr.length ? ["", "— Attribution —", ...attr] : []),
       ...(elapsed !== null ? ["", `Time on form: ${readable.elapsedSeconds}s`] : []),
     ];

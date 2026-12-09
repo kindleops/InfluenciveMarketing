@@ -46,12 +46,9 @@ function authorityHref(kind: string, subjectId: string) {
   }
 }
 
-/** Mirrors `config.ts` without needing `integrations.read`: which AI provider this deployment uses. */
-export function aiProviderName(): "anthropic" | "test" | "none" | string {
-  const key = Boolean(process.env.ANTHROPIC_API_KEY?.trim());
-  const p = process.env.AI_PROVIDER?.trim() || (key ? "anthropic" : "none");
-  return p === "anthropic" && !key ? "none" : p;
-}
+/** Which AI provider this deployment uses (single source: src/server/ai/config.ts). */
+import { aiProviderName } from "./ai/config";
+export { aiProviderName };
 
 export async function commandCenter(db: Db, actor: Actor, opts: { includeTest?: boolean } = {}) {
   assertStaff(actor, "reports.read");
