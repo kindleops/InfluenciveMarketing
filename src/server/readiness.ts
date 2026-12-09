@@ -11,6 +11,7 @@ import type { Db } from "./db";
 import type { Actor } from "./auth/users";
 import { staffCan, Forbidden } from "./auth/roles";
 import { deploymentEnv } from "./config";
+import { ignoredInProduction } from "./env-guard";
 
 export type GateStatus = "verified" | "unverified" | "blocked" | "not_required";
 export type Gate = { group: string; name: string; status: GateStatus; essential: boolean; evidence: string; next?: string; manual?: string };
@@ -60,6 +61,8 @@ export async function readiness(db: Db | null, actor: Actor): Promise<{ env: str
 
   // Security
   add({ group: "Security", name: "Privileged accounts use MFA", essential: true, status: privileged > 0 && privileged === privilegedMfa ? "verified" : privileged === 0 ? "unverified" : "blocked", evidence: privileged ? `${privilegedMfa} of ${privileged} founder/executive accounts have MFA.` : "No privileged accounts yet; MFA is enforced at first sign-in in production." });
+  const ignored = ignoredInProduction();
+  add({ group: "Security", name: "No test-only settings in production", essential: true, status: ignored.length ? "blocked" : "verified", evidence: ignored.length ? `Present and ignored: ${ignored.join(", ")}.` : "Test switches (seed, test adapters, test AI provider, insecure cookies, MFA off) are ignored in a production deployment (tests/domain/env-guard.cjs).", next: ignored.length ? "Remove these variables from the Production environment." : undefined });
   add({ group: "Security", name: "Account recovery", essential: true, status: "verified", evidence: "Single-use 30-minute reset tokens, no account enumeration, sessions ended on reset (tests/domain/account-security.cjs)." });
   add({ group: "Security", name: "Tenant isolation & authorization tests", essential: true, status: "verified", evidence: "Cross-tenant and role refusals covered by domain and end-to-end suites." });
   add({ group: "Security", name: "Secure file management", essential: true, status: has("FILE_STORAGE") || pg ? "unverified" : "unverified", evidence: "Private database storage, authorized downloads, quarantine for client uploads (no malware scanner available).", next: "Decide whether quarantine + manual release is acceptable until a scanning provider is added." });

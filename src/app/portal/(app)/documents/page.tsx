@@ -9,6 +9,7 @@ import { Empty, Icon, PageHead, Panel, PanelHead, PAnchor, PLink, Status } from 
 import { Uploader } from "@/components/portal/files/Uploader";
 import { DeleteFile } from "@/components/portal/files/FileActions";
 import s from "@/components/portal/files/files.module.css";
+import { clientExtensions } from "@/server/files";
 
 export const metadata = { title: "Documents" };
 
@@ -93,7 +94,7 @@ export default async function DocumentsPage() {
                 <p className={s.hint}>{storage.reason}</p>
               ) : (
                 <>
-                  <Uploader maxBytes={maxUploadBytes()} categories={CLIENT_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c] }))} label="Upload a document" />
+                  <Uploader maxBytes={maxUploadBytes()} extensions={clientExtensions()} categories={CLIENT_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c] }))} label="Upload a document" />
                   <p className={s.hint}>
                     No malware scanner is configured, so each upload waits for a person at the studio to review it before anyone opens it. For anything asked for during
                     onboarding, upload it from <Link href="/portal/welcome">your onboarding checklist</Link> so it’s filed against that item.

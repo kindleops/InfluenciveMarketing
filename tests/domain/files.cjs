@@ -33,6 +33,15 @@ module.exports = async function run(url) {
   assert.equal(files.detectType("brief.PDF", PDF).kind, "pdf", "extension is case-insensitive");
   assert.equal(files.detectType("spec.docx", DOCX).kind, "docx");
   assert.equal(files.detectType("mark.svg", SVG).unsafe, true, "SVG is accepted but unsafe");
+  // Launch policy: clients may upload only inspectable types (no scanner yet).
+  assert.equal(files.detectType("logo.png", PNG, "client").kind, "png");
+  assert.equal(files.detectType("brief.pdf", PDF, "client").kind, "pdf");
+  for (const [n, b] of [["spec.docx", DOCX], ["mark.svg", SVG]]) assert.throws(() => files.detectType(n, b, "client"), (e) => e.status === 415 && /For safety/.test(e.message), `${n} refused from clients`);
+  const prevTypes = process.env.FILE_TYPES;
+  process.env.FILE_TYPES = "extended";
+  assert.equal(files.detectType("spec.docx", DOCX, "client").kind, "docx", "founder can widen the policy explicitly");
+  prevTypes === undefined ? delete process.env.FILE_TYPES : (process.env.FILE_TYPES = prevTypes);
+  assert.ok(!files.clientExtensions().includes("zip") && files.clientExtensions().includes("pdf"));
   assert.equal(files.servedType("image/svg+xml"), "application/octet-stream", "SVG never served as a renderable type");
   assert.throws(() => files.detectType("logo.png", PDF), (e) => e instanceof files.FileRefused && e.status === 415, "magic bytes must match the extension");
   assert.throws(() => files.detectType("run.exe", PDF), (e) => e instanceof files.FileRefused && e.status === 415, "unlisted extension refused");
@@ -140,7 +149,7 @@ module.exports = async function run(url) {
   assert.equal(svg.unsafe, true);
 
   /* ---- Soft delete ---------------------------------------------------------------- */
-  const mine = await files.uploadFile(db, dana, { name: "brief.docx", data: DOCX });
+  const mine = await files.uploadFile(db, dana, { name: "brief.pdf", data: PDF });
   const vicUpload = await files.uploadFile(db, { ...viewer, role: "member" }, { name: "other.pdf", data: PDF });
   await assert.rejects(files.deleteFile(db, dana, vicUpload.id), /only delete files you uploaded/, "clients delete only their own uploads");
   await files.deleteFile(db, dana, mine.id);

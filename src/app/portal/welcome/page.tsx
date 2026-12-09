@@ -9,6 +9,7 @@ import { Avatar, Icon, Panel, PLink, Segments } from "@/components/portal/ui";
 import { OnboardingAnswer } from "@/components/portal/onboarding/OnboardingAnswer";
 import { Uploader } from "@/components/portal/files/Uploader";
 import s from "./welcome.module.css";
+import { clientExtensions } from "@/server/files";
 
 export const metadata = { title: "Welcome" };
 
@@ -89,7 +90,7 @@ export default async function WelcomePage() {
                 ))}
               </ul>
             )}
-            {canUpload && x.status !== "done" && <Uploader maxBytes={maxBytes} onboardingItemId={x.id} category={x.assetCategory} label={`Upload a file for ${x.label}`} compact />}
+            {canUpload && x.status !== "done" && <Uploader maxBytes={maxBytes} extensions={clientExtensions()} onboardingItemId={x.id} category={x.assetCategory} label={`Upload a file for ${x.label}`} compact />}
           </div>
         ) : null}
       </li>

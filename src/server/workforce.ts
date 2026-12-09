@@ -4,6 +4,7 @@ import type { Actor } from "./auth/users";
 import { record } from "./activity";
 import { decide } from "./policy";
 import { classify } from "./classification";
+import { isProductionDeployment } from "./env-guard";
 
 /**
  * The workforce boundary.
@@ -58,7 +59,9 @@ export const AGNTEI_MISSING = [
 export const AGNTEI_REFUSAL = `AGNTEI cannot receive assignments yet. Missing: ${AGNTEI_MISSING.join("; ")}.`;
 
 export function adapterInUse(): { id: AdapterId; label: string; connected: boolean; note: string } {
-  const pick = (process.env.WORKFORCE_ADAPTER as AdapterId | undefined) ?? (process.env.NODE_ENV === "production" ? "none" : "test");
+  const configured = process.env.WORKFORCE_ADAPTER?.trim() as AdapterId | undefined;
+  // The test adapter can never run in a production deployment.
+  const pick = configured === "test" && isProductionDeployment() ? "none" : (configured ?? (process.env.NODE_ENV === "production" ? "none" : "test"));
   if (pick === "agntei") return { id: "agntei", label: "AGNTEI", connected: false, note: `Not connected. ${AGNTEI_REFUSAL} Assignments routed here are recorded as failed with this reason.` };
   if (pick === "test") return { id: "test", label: "Test adapter", connected: true, note: "TEST ADAPTER — assignments are recorded and moved by tests only. No agents run." };
   return { id: "none", label: "Manual queue", connected: true, note: "Assignments are queued for a person; no automated workforce is connected." };

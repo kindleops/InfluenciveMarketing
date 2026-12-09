@@ -9,6 +9,7 @@ import { passwordProblem, sha256 } from "@/server/auth/password";
 import { acceptInvitation, invitationByToken } from "@/server/delivery";
 import { hit, limited } from "@/server/ratelimit";
 import { clientIp, COMPANY_COOKIE, startSession } from "@/server/next/auth";
+import { insecureCookies } from "@/server/env-guard";
 
 /**
  * Accept a portal invitation: create (or reuse) the client user, sign them
@@ -46,7 +47,7 @@ export async function acceptInvite(_: AuthState, form: FormData): Promise<AuthSt
   await startSession(userId);
   (await cookies()).set(COMPANY_COOKIE, inv.company_id, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1",
+    secure: process.env.NODE_ENV === "production" && !insecureCookies(),
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 180,

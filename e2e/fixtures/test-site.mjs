@@ -10,6 +10,13 @@ http
       res.setHeader("content-type", "text/plain");
       return res.end("User-agent: *\nAllow: /\nSitemap: http://127.0.0.1:" + PORT + "/sitemap.xml\n");
     }
+    // A deliberately broken inquiry-alert webhook: the app must keep the
+    // inquiry and tell operators that the alert failed.
+    if (req.url === "/hook-fail") {
+      req.resume();
+      res.statusCode = 500;
+      return res.end("simulated provider failure");
+    }
     if (req.url === "/sitemap.xml") {
       res.setHeader("content-type", "application/xml");
       return res.end(`<?xml version="1.0"?><urlset><url><loc>http://127.0.0.1:${PORT}/</loc></url><url><loc>http://127.0.0.1:${PORT}/services</loc></url></urlset>`);

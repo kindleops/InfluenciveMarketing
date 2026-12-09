@@ -111,6 +111,19 @@ const EXT: Record<string, { kind: Kind; type: string }> = {
 
 export const ALLOWED_EXTENSIONS = Object.keys(EXT);
 
+/**
+ * Launch policy for client uploads. With no malware scanner, clients may only
+ * upload types a person can inspect safely before opening: PDF, raster images
+ * and plain text. Office documents, archives, SVG and design files can carry
+ * macros, nested payloads or script, so they are refused from clients unless
+ * the founder deliberately sets FILE_TYPES=extended. Studio uploads (files the
+ * studio itself produced) may use the full list. Quarantine + manual release
+ * still applies to every client upload; it is a review step, not a scan.
+ */
+export const CLIENT_SAFE_KINDS: Kind[] = ["pdf", "png", "jpeg", "gif", "webp", "text"];
+export const clientTypesExtended = () => process.env.FILE_TYPES?.trim() === "extended";
+export const clientExtensions = () => (clientTypesExtended() ? ALLOWED_EXTENSIONS : ALLOWED_EXTENSIONS.filter((e) => CLIENT_SAFE_KINDS.includes(EXT[e].kind)));
+
 const starts = (b: Buffer, sig: number[] | string, at = 0) => {
   const bytes = typeof sig === "string" ? [...Buffer.from(sig, "latin1")] : sig;
   if (b.length < at + bytes.length) return false;
@@ -181,10 +194,12 @@ export type Detected = { ext: string; kind: Kind; contentType: string; unsafe: b
  * what that extension claims. SVG is accepted but marked unsafe: it can
  * carry script, so it is only ever served as a download.
  */
-export function detectType(name: string, data: Buffer): Detected {
+export function detectType(name: string, data: Buffer, side: "studio" | "client" = "studio"): Detected {
   const dot = name.lastIndexOf(".");
   const ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
   const spec = EXT[ext];
+  if (spec && side === "client" && !clientTypesExtended() && !CLIENT_SAFE_KINDS.includes(spec.kind))
+    throw new FileRefused(`For safety, .${ext} files can't be uploaded here yet. Send a PDF, an image (PNG, JPEG, GIF, WEBP) or a text file, or share a link in a message.`, 415);
   if (!spec) throw new FileRefused(`Files of this type can't be uploaded. Allowed: PDF, images (PNG, JPEG, GIF, WEBP, SVG), text, CSV, Markdown, Word, Excel, PowerPoint, ZIP, Figma and Sketch files.`, 415);
   if (!data.length) throw new FileRefused("That file is empty.", 400);
   if (!contentMatches(spec.kind, data)) throw new FileRefused(`The file's contents don't match its .${ext} extension, so it wasn't accepted.`, 415);
@@ -365,7 +380,7 @@ export async function uploadFile(db: Db, actor: Actor, input: UploadInput): Prom
   if (cfg.driver === "none") throw new FileRefused(cfg.reason, 503);
   if (input.data.length > cfg.maxBytes) throw new FileRefused(`Files can be at most ${Math.round(cfg.maxBytes / 1048576)} MB.`, 413);
   const name = safeDisplayName(input.name);
-  const detected = detectType(name, input.data);
+  const detected = detectType(name, input.data, actor.kind === "client" ? "client" : "studio");
 
   const company = await db.get<{ id: string; name: string }>("SELECT id, name FROM companies WHERE id = ?", [auth.companyId]);
   if (!company) throw new Forbidden("That account doesn't exist.");
@@ -538,5 +553,5 @@ export async function deleteFile(db: Db, actor: Actor, fileId: string) {
 /** For the UI: limits stated plainly. */
 export function uploadLimits(hasDb: boolean) {
   const cfg = storageConfig(hasDb);
-  return { enabled: cfg.driver !== "none", reason: cfg.driver === "none" ? cfg.reason : null, maxBytes: cfg.maxBytes, extensions: ALLOWED_EXTENSIONS };
+  return { enabled: cfg.driver !== "none", reason: cfg.driver === "none" ? cfg.reason : null, maxBytes: cfg.maxBytes, extensions: ALLOWED_EXTENSIONS, clientExtensions: clientExtensions() };
 }

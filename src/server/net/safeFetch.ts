@@ -23,6 +23,7 @@ import https from "node:https";
 import { BlockList, isIP } from "node:net";
 import zlib from "node:zlib";
 import type { LookupFunction } from "node:net";
+import { testOnly } from "../env-guard";
 
 const blocked = new BlockList();
 for (const [net, prefix] of [
@@ -72,7 +73,7 @@ const BLOCKED_NAMES = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|lo
 
 /** host:port pairs reachable despite being private — test and development only. */
 export function allowedPrivateHosts(): string[] {
-  if (process.env.NODE_ENV === "production" && !process.env.AUDIT_TEST_MODE) return [];
+  if (process.env.NODE_ENV === "production" && !testOnly("AUDIT_TEST_MODE")) return [];
   if (process.env.VERCEL_ENV === "production") return [];
   return (process.env.AUDIT_ALLOW_PRIVATE_HOSTS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 }

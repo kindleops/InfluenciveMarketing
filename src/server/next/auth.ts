@@ -8,6 +8,7 @@ import { actorFromSession, createSession, destroySession, pendingMfaUser, SESSIO
 import { mfaRequiredFor } from "../auth/mfa";
 import type { StaffCapability } from "../auth/roles";
 import { Forbidden, staffCan } from "../auth/roles";
+import { insecureCookies } from "../env-guard";
 
 export const SESSION_COOKIE = "asx_session";
 export const COMPANY_COOKIE = "asx_company";
@@ -65,7 +66,7 @@ export async function startSession(userId: string) {
   const jar = await cookies();
   jar.set(SESSION_COOKIE, raw, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1",
+    secure: process.env.NODE_ENV === "production" && !insecureCookies(),
     sameSite: "lax",
     path: "/",
     maxAge: SESSION_DAYS * 86400,

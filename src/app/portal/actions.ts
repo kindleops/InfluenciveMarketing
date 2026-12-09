@@ -10,6 +10,7 @@ import { completeOnboardingItem } from "@/server/delivery";
 import { COMPANY_COOKIE, requireClient } from "@/server/next/auth";
 import { can } from "@/portal/access";
 import type { Capability, ClientRole, Insight, NotificationPrefs } from "@/portal/model";
+import { insecureCookies } from "@/server/env-guard";
 
 /*
  * Every action re-resolves the session and checks the capability itself —
@@ -169,7 +170,7 @@ export async function switchClient(clientId: string): Promise<ActionResult> {
         path: "/",
         sameSite: "lax",
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1",
+        secure: process.env.NODE_ENV === "production" && !insecureCookies(),
         maxAge: 60 * 60 * 24 * 180,
       });
     else jar.set(CLIENT_COOKIE, clientId, { path: "/portal", sameSite: "lax", httpOnly: true, maxAge: 60 * 60 * 24 * 180 });

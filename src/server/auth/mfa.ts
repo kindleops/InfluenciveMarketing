@@ -12,6 +12,7 @@ import type { Db } from "../db";
 import { now } from "../db";
 import type { StaffRole } from "./roles";
 import { sha256 } from "./password";
+import { insecureCookies, isProductionDeployment } from "../env-guard";
 
 export const PRIVILEGED: StaffRole[] = ["founder", "executive"];
 const STEP = 30;
@@ -19,7 +20,9 @@ const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 export function mfaRequiredFor(role: StaffRole) {
   const mode = process.env.MFA_ENFORCEMENT?.trim();
-  if (mode === "off") return false;
+  // "off" is a test switch: ignored in a production deployment.
+  if (mode === "off" && !isProductionDeployment()) return false;
+  if (isProductionDeployment()) return PRIVILEGED.includes(role);
   if (mode !== "required" && process.env.NODE_ENV !== "production") return false;
   return PRIVILEGED.includes(role);
 }
@@ -78,7 +81,7 @@ function key(): Buffer {
     if (k.length !== 32) throw new MfaUnavailable("APP_ENCRYPTION_KEY must be 32 bytes (base64 or hex).");
     return k;
   }
-  if (process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1") throw new MfaUnavailable("MFA needs APP_ENCRYPTION_KEY to be configured for this deployment.");
+  if (process.env.NODE_ENV === "production" && !insecureCookies()) throw new MfaUnavailable("MFA needs APP_ENCRYPTION_KEY to be configured for this deployment.");
   return createHash("sha256").update("ascndix-development-only-mfa-key").digest();
 }
 

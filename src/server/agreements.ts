@@ -8,6 +8,7 @@ import { decide } from "./policy";
 import type { ProposalContent } from "./proposals";
 import { brand } from "../config/brand";
 import { classify } from "./classification";
+import { testOnly } from "./env-guard";
 
 /**
  * Agreements: from accepted proposal to executed contract.
@@ -45,7 +46,7 @@ export const providerStatus = (p: Provider): { ok: boolean; reason: string } =>
   p === "manual"
     ? { ok: true, reason: "The studio sends the document and records signature evidence." }
     : p === "test"
-      ? process.env.NODE_ENV === "production" && !process.env.AGREEMENT_TEST_ADAPTER
+      ? process.env.NODE_ENV === "production" && !testOnly("AGREEMENT_TEST_ADAPTER")
         ? { ok: false, reason: "The test signature adapter is disabled in production." }
         : { ok: true, reason: "Test adapter: simulates a counterparty signature. Never use for real contracts." }
       : { ok: false, reason: "SignPro is not connected: no verified SignPro API or credentials are available to this system." };

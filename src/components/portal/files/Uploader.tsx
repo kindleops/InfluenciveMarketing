@@ -15,6 +15,7 @@ const ACCEPT = ".pdf,.png,.jpg,.jpeg,.gif,.webp,.svg,.txt,.csv,.md,.markdown,.do
  */
 export function Uploader({
   maxBytes,
+  extensions,
   onboardingItemId,
   projectId,
   category,
@@ -27,6 +28,8 @@ export function Uploader({
   allowInternal,
 }: {
   maxBytes: number;
+  /** Allowed extensions (without dots). Client uploads pass the launch-safe list from the server. */
+  extensions?: string[];
   onboardingItemId?: string;
   projectId?: string;
   category?: string;
@@ -104,7 +107,7 @@ export function Uploader({
           id={fieldId}
           className={s.fileInput}
           type="file"
-          accept={ACCEPT}
+          accept={extensions ? extensions.map((e) => `.${e}`).join(",") : ACCEPT}
           disabled={busy}
           aria-describedby={hintId}
           onChange={(e) => pick(e.currentTarget.files?.[0] ?? null)}
@@ -140,7 +143,7 @@ export function Uploader({
       </div>
       {busy && <progress className={s.progress} max={100} value={progress ?? 0} aria-label={`Uploading ${file?.name ?? "file"}`} />}
       <p id={hintId} className={s.hint} data-error={msg?.tone === "error" ? "" : undefined} data-ok={msg?.tone === "ok" ? "" : undefined} aria-live="polite">
-        {msg?.text ?? `PDF, images, text, CSV, Office documents, ZIP, Figma or Sketch · up to ${mb} MB. Never upload passwords or keys.`}
+        {msg?.text ?? `${extensions && !extensions.includes("docx") ? "PDF, images (PNG, JPEG, GIF, WEBP), text or CSV" : "PDF, images, text, CSV, Office documents, ZIP, Figma or Sketch"} · up to ${mb} MB. Never upload passwords or keys.`}
       </p>
     </div>
   );

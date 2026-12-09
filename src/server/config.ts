@@ -13,6 +13,7 @@
 import type { Db } from "./db";
 import { now } from "./db";
 import { staffCan, Forbidden } from "./auth/roles";
+import { ignoredInProduction } from "./env-guard";
 import type { Actor } from "./auth/users";
 
 export type EnvScope = "production" | "preview" | "development" | "test";
@@ -207,11 +208,16 @@ export async function integrationHealth(db: Db | null, actor: Actor): Promise<{ 
     Boolean(db),
   );
   push("site", "Site identity", has("NEXT_PUBLIC_SITE_URL") && has("NEXT_PUBLIC_CONTACT_EMAIL") ? "connected" : "missing", has("NEXT_PUBLIC_SITE_URL") ? "Canonical URL set." : "No canonical URL: the final domain has not been chosen.");
+  const ignored = ignoredInProduction();
   push(
     "security",
     "Account security",
-    has("APP_ENCRYPTION_KEY") ? "connected" : env === "production" ? "missing" : "configured_disabled",
-    has("APP_ENCRYPTION_KEY") ? "MFA secrets encrypted with a deployment key." : "No encryption key: MFA enrolment is refused in production.",
+    ignored.length ? "degraded" : has("APP_ENCRYPTION_KEY") ? "connected" : env === "production" ? "missing" : "configured_disabled",
+    ignored.length
+      ? `Test-only settings are present in production and are being ignored: ${ignored.join(", ")}. Remove them.`
+      : has("APP_ENCRYPTION_KEY")
+        ? "MFA secrets encrypted with a deployment key."
+        : "No encryption key: MFA enrolment is refused in production.",
   );
   push("scheduler", "Background scheduler", has("CRON_SECRET") ? probed("scheduler", "awaiting_verification") : "missing", has("CRON_SECRET") ? "Runner protected by CRON_SECRET; status reflects the last scheduled run." : "No scheduler secret: events only run inline after requests.");
   const emailKey = has("RESEND_API_KEY");

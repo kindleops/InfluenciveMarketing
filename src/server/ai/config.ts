@@ -7,6 +7,7 @@
  * ANTHROPIC_BASE_URL is deliberately ignored: requests always go to the
  * public Anthropic API.
  */
+import { isProductionDeployment } from "../env-guard";
 export type ProviderName = "anthropic" | "test" | "none";
 export type Tier = "fast" | "reasoning";
 
@@ -28,7 +29,8 @@ const env = (k: string) => process.env[k]?.trim() || "";
 
 export function aiConfig(): AiConfig {
   const key = env("ANTHROPIC_API_KEY");
-  const raw = env("AI_PROVIDER");
+  // The deterministic test provider is never served by a production deployment.
+  const raw = env("AI_PROVIDER") === "test" && isProductionDeployment() ? "" : env("AI_PROVIDER");
   const requested: ProviderName = raw === "anthropic" || raw === "test" || raw === "none" ? raw : key ? "anthropic" : "none";
   const budget = Number(env("AI_MONTHLY_BUDGET_USD") || "25");
   const daily = Number(env("AI_PUBLIC_DAILY_LIMIT") || "100");

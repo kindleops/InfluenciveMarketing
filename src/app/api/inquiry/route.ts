@@ -1,5 +1,6 @@
 import { NextResponse, after } from "next/server";
 import { getDb } from "@/server/db";
+import { notify } from "@/server/notifications";
 import { ingestInquiry } from "@/server/crm";
 import { hit } from "@/server/ratelimit";
 import { sha256 } from "@/server/auth/password";
@@ -128,12 +129,16 @@ export async function POST(req: Request) {
     return null;
   });
   let persisted = false;
+  let inquiryId: string | null = null;
+  let opportunityId: string | null = null;
   if (db) {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
     const ipHash = sha256(`inquiry:${ip}`);
     if (!(await hit(db, `inquiry:${ipHash}`, 6, 600))) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
     try {
-      await ingestInquiry(db, inquiry, { ipHash });
+      const r = await ingestInquiry(db, inquiry, { ipHash });
+      inquiryId = r.inquiryId;
+      opportunityId = r.opportunityId;
       persisted = true;
       after(() => drainAll(db).catch((e) => console.error("[inquiry] follow-up automation failed; the runner will retry", e)));
     } catch (e) {
@@ -184,7 +189,7 @@ export async function POST(req: Request) {
 
   if (webhook) {
     deliveries.push(
-      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(webhookPayload) }),
+      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(webhookPayload), signal: AbortSignal.timeout(8000) }),
     );
   }
   if (resendKey && to) {
@@ -246,6 +251,23 @@ export async function POST(req: Request) {
 
   const results = await Promise.allSettled(deliveries);
   const delivered = results.some((r) => r.status === "fulfilled" && r.value.ok);
+  // Record the alert outcome on the inquiry; a failure is surfaced to operators, never silent.
+  if (db && inquiryId) {
+    const outcome = results.map((r) => (r.status === "fulfilled" ? `${r.value.status}` : r.reason instanceof Error ? r.reason.name : "error"));
+    await db.run("UPDATE inquiries SET delivery = ? WHERE id = ?", [JSON.stringify({ delivered, outcome, at: new Date().toISOString() }), inquiryId]).catch(() => undefined);
+    if (!delivered)
+      await notify(db, {
+        roles: ["founder", "executive", "sales"],
+        category: "critical",
+        title: "An inquiry alert could not be delivered",
+        body: `${readable.company}: saved in the CRM, but the email/webhook alert failed (${outcome.join(", ")}).`,
+        href: opportunityId ? `/workspace/opportunities/${opportunityId}` : "/workspace/opportunities",
+        entity: opportunityId ? { kind: "opportunity", id: opportunityId } : undefined,
+        reason: "Inquiry alerts are how the team hears about new leads.",
+        action: "Open the opportunity, then check the alert configuration on Integrations",
+        dedupeKey: "inquiry-alert-failed",
+      }).catch((e) => console.error("[inquiry] could not notify operators", e));
+  }
   if (!delivered) {
     console.error("[inquiry] Delivery failed", results);
     if (persisted) return NextResponse.json({ ok: true, persisted: true, delivered: false });
