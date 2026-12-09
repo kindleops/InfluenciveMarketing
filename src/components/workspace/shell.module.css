@@ -732,8 +732,15 @@
 }
 .sheet {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   padding: 1.25rem 1rem 1rem;
+}
+.sheet > * {
+  min-width: 0;
 }
 .sheet .nav {
   gap: 1rem;

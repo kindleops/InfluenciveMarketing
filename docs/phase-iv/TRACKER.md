@@ -71,7 +71,7 @@ Last updated: 2026-12-09.
 | Item | Status | Where |
 |---|---|---|
 | Design system primitives (PageHeader, Tabs, Empty, Stat, Badge, Skeleton…) | Done | `src/components/workspace/ui.tsx` |
-| Shell: collapsible sidebar, role-filtered nav, breadcrumbs, ⌘K palette (scoped search + recents), bell, shortcuts, mobile nav; topbar brand overlap fixed | Done (e2e exercises navigation) | `src/components/workspace/shell/*` |
+| Shell: collapsible sidebar, role-filtered nav, breadcrumbs, ⌘K palette (scoped search + recents), bell, shortcuts, mobile nav; topbar brand overlap and mobile sheet overflow fixed | Done (e2e exercises navigation; screenshots reviewed) | `src/components/workspace/shell/*` |
 | Command center 2.0: commercial / delivery / intelligence / executive authority, live vs test | Verified (e2e + domain) | `/workspace`, `src/server/reports.ts` |
 | Notification center: aggregation, read/resolve, preferences | Verified (domain) | `src/server/notifications.ts` |
 | CRM 2.0: pipeline with stage requirements and blocked-move reasons, filters, saved views, opportunity workspace sections, contact detail | Verified (domain + e2e) | `src/app/workspace/(app)/{pipeline,opportunities,…}` |
@@ -113,12 +113,33 @@ Last updated: 2026-12-09.
 | 2026-12-09 | Domain suite, 11 files × SQLite + PostgreSQL 16: lifecycle, account-security, ssrf, commercial, comms, events-reliability (concurrency, stalled recovery, crash mid-workflow), files, intelligence, notifications, payments, projects | Pass |
 | 2026-12-09 | Restore drill: populated Postgres → pg_dump → pg_restore → db:status/db:verify → identical row counts | Pass |
 | 2026-12-09 | Scale dataset: 5,000 test companies with related records seeded in 7.8 s (Postgres) | Done — see §5 |
-| 2026-12-09 | Playwright: lifecycle acceptance (14 steps incl. revision, files, workforce return, invoicing), architect-ai, account-security, security, plus all Phase I–III suites | see final run below |
+| 2026-12-09 | Full Playwright suite on the production build, SQLite: **92 passed**, 1 skipped (capture-only) | Pass |
+| 2026-12-09 | Full Playwright suite with the app on **PostgreSQL 16**: 91 passed, 1 failed on a test timing race (reload before an action finished); fixed, and lifecycle + architect-ai + account-security re-run on a fresh Postgres database: **20 passed** | Pass |
+| 2026-12-09 | Capture run (screenshots + video): lifecycle + architect-ai, 17 passed | Pass |
 
 ## 5. Performance
 
-See the final report section in this file's history entry for measured page timings
-against the 5,000-company dataset (filled in after measurement).
+Production build, PostgreSQL 16 (local), 5,000 fictional test companies with
+20,000 activities, ~1,700 tasks, ~2,000 proposals, 500 projects and invoices, plus
+the acceptance data. Signed in as founder; median of 3 warm loads (first byte is
+the streamed shell; DOMContentLoaded is the full document).
+
+| Page | Warm TTFB | Warm DOMContentLoaded | Transfer |
+|---|---|---|---|
+| Command center (live / incl. test) | 29 / 24 ms | 111 / 190 ms | 22 / 55 KB |
+| Pipeline (live / incl. test) | 31 / 35 ms | 200 / 209 ms | 67 KB |
+| Opportunities list (incl. test; stage filter; search) | 20; 15; 32 ms | 139; 163; 59 ms | 29 KB |
+| Companies (incl. test) | 17 ms | 85 ms | 27 KB |
+| Proposals (incl. test) | 22 ms | 58 ms | 11 KB |
+| Projects (incl. test) | 18 ms | 224 ms | 78 KB |
+| Billing | 26 ms | 118 ms | 119 KB |
+| Automations / Tasks / Notifications | 31 / 30 / 20 ms | 64 / 56 / 51 ms | 13–25 KB |
+| Opportunity detail | 24 ms | — | — |
+
+Cold first loads were 14–84 ms TTFB. Lists are paginated (50 rows); the board
+caps cards per stage. Migration 0004 adds the indexes these queries use.
+Not measured: a remote database over the network (latency will add per query)
+and Core Web Vitals on a deployed URL.
 
 ## 6. Known limitations
 - No deployment and no production database (founder decision).

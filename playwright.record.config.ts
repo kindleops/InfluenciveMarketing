@@ -5,7 +5,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   ...base,
   testDir: "./e2e",
-  outputDir: "/tmp/claude-0/s/113331520387/scratchpad/p3/video",
+  outputDir: process.env.RECORD_DIR ?? "test-results/recordings",
   timeout: 600_000,
   use: {
     ...base.use,
