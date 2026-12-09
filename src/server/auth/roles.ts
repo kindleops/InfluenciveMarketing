@@ -27,21 +27,25 @@ export type StaffCapability =
   | "events.manage"
   | "reports.read"
   | "policy.write"
-  | "users.manage";
+  | "users.manage"
+  | "integrations.read"
+  | "intelligence.run"
+  | "catalog.write"
+  | "files.write";
 
 const ALL: StaffCapability[] = [
   "crm.read", "crm.write", "audit.run", "proposal.write", "proposal.approve", "proposal.share", "agreement.write", "agreement.execute",
   "project.read", "project.write", "client.invite", "workforce.assign", "invoice.read", "invoice.write", "communication.send",
-  "events.manage", "reports.read", "policy.write", "users.manage",
+  "events.manage", "reports.read", "policy.write", "users.manage", "integrations.read", "intelligence.run", "catalog.write", "files.write",
 ];
 
 export const STAFF_MATRIX: Record<StaffRole, readonly StaffCapability[]> = {
   founder: ALL,
   executive: ALL.filter((c) => c !== "policy.write" && c !== "users.manage"),
-  operator: ["crm.read", "crm.write", "audit.run", "proposal.write", "proposal.share", "agreement.write", "project.read", "project.write", "client.invite", "workforce.assign", "invoice.read", "communication.send", "events.manage", "reports.read"],
-  sales: ["crm.read", "crm.write", "audit.run", "proposal.write", "proposal.share", "agreement.write", "invoice.read", "communication.send", "reports.read"],
-  engineer: ["crm.read", "project.read", "project.write", "workforce.assign"],
-  designer: ["crm.read", "project.read", "project.write"],
+  operator: ["crm.read", "crm.write", "audit.run", "proposal.write", "proposal.share", "agreement.write", "project.read", "project.write", "client.invite", "workforce.assign", "invoice.read", "communication.send", "events.manage", "reports.read", "intelligence.run", "files.write"],
+  sales: ["crm.read", "crm.write", "audit.run", "proposal.write", "proposal.share", "agreement.write", "invoice.read", "communication.send", "reports.read", "intelligence.run"],
+  engineer: ["crm.read", "project.read", "project.write", "workforce.assign", "files.write"],
+  designer: ["crm.read", "project.read", "project.write", "files.write"],
 };
 
 export const STAFF_LABEL: Record<StaffRole, string> = {

@@ -43,6 +43,10 @@ const CAPABILITY_TEXT: Record<StaffCapability, string> = {
   "reports.read": "Read company reports",
   "policy.write": "Change authority policies",
   "users.manage": "Add staff members",
+  "integrations.read": "See integration health and configuration",
+  "intelligence.run": "Run AI intelligence on records",
+  "catalog.write": "Set the service catalog and approved pricing",
+  "files.write": "Upload and manage client files",
 };
 
 type Integration = { name: string; ok: boolean | "partial"; state: string; detail: string };

@@ -3,6 +3,7 @@ import { id, now } from "./db";
 import type { Actor } from "./auth/users";
 import { record } from "./activity";
 import { decide } from "./policy";
+import { classify } from "./classification";
 
 /**
  * The workforce boundary.
@@ -67,6 +68,7 @@ export async function createAssignment(
     [assignmentId, a.key, adapter.id, a.capability, a.title.slice(0, 300), a.brief.slice(0, 4000), a.companyId ?? null, a.opportunityId ?? null, a.projectId ?? null, actor.id, t, t],
   );
   if (!r.changes) return null; // already created: idempotent
+  await classify(db, "assignments", assignmentId, { companyId: a.companyId, opportunityId: a.opportunityId, projectId: a.projectId });
   await record(db, actor, { kind: "assignment.created", summary: `${CAPABILITY_LABEL[a.capability]}: ${a.title} (${adapter.label}${adapter.id === "test" ? ", test" : ""})`, companyId: a.companyId, opportunityId: a.opportunityId, projectId: a.projectId, entity: { kind: "assignment", id: assignmentId } });
   return assignmentId;
 }

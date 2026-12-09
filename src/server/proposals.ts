@@ -11,6 +11,7 @@ import type { Qualification } from "./qualification";
 import type { AuditResult } from "./audit";
 import { TEMPLATES } from "./lifecycle";
 import type { EngagementType } from "./lifecycle";
+import { classify } from "./classification";
 
 /**
  * Proposals.
@@ -160,6 +161,7 @@ export async function createProposal(db: Db, actor: Actor, oppId: string, module
     const ref = await nextRef(tx, "proposal", "PRO");
     await tx.run("INSERT INTO proposals (id, ref, opportunity_id, company_id, title, module, status, current_version, created_by, created_at, updated_at) VALUES (?,?,?,?,?,?, 'draft', 1, ?, ?, ?)", [proposalId, ref, oppId, opp.company_id, `${MODULES[mod].label} for ${company.name}`, mod, actor.id, t, t]);
     await tx.run("INSERT INTO proposal_versions (id, proposal_id, version, content, note, created_by, created_at) VALUES (?,?,1,?,?,?,?)", [id("prv"), proposalId, JSON.stringify(content), "Drafted from opportunity records (rules)", actor.id, t]);
+    await classify(tx, "proposals", proposalId, { companyId: opp.company_id, opportunityId: oppId });
     await record(tx, actor, { kind: "proposal.drafted", summary: `Proposal ${ref} drafted (${MODULES[mod].label}).`, opportunityId: oppId, companyId: opp.company_id, entity: { kind: "proposal", id: proposalId } });
   });
   return proposalId;

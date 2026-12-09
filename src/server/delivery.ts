@@ -14,6 +14,7 @@ import { decide } from "./policy";
 import { createAssignment } from "./workforce";
 import { notifyStaff, sendEmail } from "./comms";
 import { labelOf, stackOptions } from "../content/intake";
+import { classify } from "./classification";
 
 /**
  * Onboarding and delivery.
@@ -63,6 +64,7 @@ export async function startEngagement(db: Db, agreementId: string): Promise<stri
       [projectId, ref, a.company_id, opp.id, agreementId, `${tpl.label} — ${company.name}`, opp.engagement_type, opp.owner_id, t, t, t],
     );
     if (!ins.changes) return;
+    await classify(tx, "projects", projectId, { companyId: a.company_id, agreementId });
     for (const [i, phase] of tpl.phases.entries()) {
       await tx.run("INSERT INTO milestones (id, project_id, name, position, status) VALUES (?,?,?,?,?)", [id("mls"), projectId, phase, i, i === 0 ? "active" : "pending"]);
     }

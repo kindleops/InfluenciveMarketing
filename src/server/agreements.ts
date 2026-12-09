@@ -7,6 +7,7 @@ import { assertStaff } from "./crm";
 import { decide } from "./policy";
 import type { ProposalContent } from "./proposals";
 import { brand } from "../config/brand";
+import { classify } from "./classification";
 
 /**
  * Agreements: from accepted proposal to executed contract.
@@ -119,6 +120,7 @@ export async function prepareAgreement(db: Db, actor: Actor, oppId: string, kind
       now(),
       now(),
     ]);
+    await classify(tx, "agreements", agreementId, { companyId: opp.company_id, opportunityId: oppId });
     await record(tx, actor, { kind: "agreement.prepared", summary: `${AGREEMENT_LABEL[kind]} ${ref} prepared from template${proposal ? ` and proposal ${proposal.ref}` : ""}. Not binding until executed.`, opportunityId: oppId, companyId: opp.company_id, entity: { kind: "agreement", id: agreementId } });
   });
   return agreementId;

@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "test:domain": "node scripts/test-domain.mjs",
     "verify": "npm run typecheck && npm run build && npm run test:e2e"
   },
   "dependencies": {

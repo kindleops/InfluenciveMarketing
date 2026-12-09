@@ -504,4 +504,300 @@ CREATE TABLE IF NOT EXISTS counters (
     // A share link serves the version that was shared, not whatever was approved later.
     sql: `ALTER TABLE proposals ADD COLUMN shared_version INTEGER;`,
   },
+  {
+    id: "0003_production_intelligence",
+    // Phase IV: account recovery and MFA, explicit test classification on
+    // every commercial record, private files, AI run ledger, service catalog,
+    // actionable notifications, verified webhooks, project risk/scope.
+    sql: `
+ALTER TABLE users ADD COLUMN mfa_secret TEXT;
+ALTER TABLE users ADD COLUMN mfa_enabled_at TEXT;
+ALTER TABLE users ADD COLUMN mfa_recovery TEXT;
+ALTER TABLE users ADD COLUMN password_changed_at TEXT;
+ALTER TABLE sessions ADD COLUMN mfa_at TEXT;
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  ip_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS password_resets_user ON password_resets(user_id);
+
+ALTER TABLE invitations ADD COLUMN token_hash TEXT;
+ALTER TABLE invitations ADD COLUMN revoked_at TEXT;
+
+ALTER TABLE inquiries ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE proposals ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE agreements ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE projects ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE invoices ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE communications ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE assignments ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE events ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+UPDATE proposals SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE agreements SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE projects SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE invoices SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE communications SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE assignments SET is_test = 1 WHERE company_id IN (SELECT id FROM companies WHERE is_test = 1);
+UPDATE inquiries SET is_test = 1 WHERE opportunity_id IN (SELECT id FROM opportunities WHERE is_test = 1);
+
+ALTER TABLE communications ADD COLUMN delivery_state TEXT;
+ALTER TABLE communications ADD COLUMN delivery_at TEXT;
+ALTER TABLE communications ADD COLUMN template TEXT;
+
+ALTER TABLE invoices ADD COLUMN provider_ref TEXT;
+ALTER TABLE invoices ADD COLUMN payment_url TEXT;
+ALTER TABLE invoices ADD COLUMN amount_paid_cents BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE invoices ADD COLUMN amount_refunded_cents BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE invoices ADD COLUMN kind TEXT NOT NULL DEFAULT 'one_time';
+ALTER TABLE invoices ADD COLUMN payment_state TEXT;
+ALTER TABLE companies ADD COLUMN billing_ref TEXT;
+
+ALTER TABLE milestones ADD COLUMN workstream TEXT;
+ALTER TABLE milestones ADD COLUMN depends_on TEXT;
+ALTER TABLE milestones ADD COLUMN description TEXT;
+ALTER TABLE tasks ADD COLUMN milestone_id TEXT;
+ALTER TABLE tasks ADD COLUMN workstream TEXT;
+ALTER TABLE deliverables ADD COLUMN review_state TEXT;
+ALTER TABLE deliverables ADD COLUMN assignment_id TEXT;
+ALTER TABLE assignments ADD COLUMN origin_event_id TEXT;
+ALTER TABLE assignments ADD COLUMN assignee TEXT;
+ALTER TABLE assignments ADD COLUMN error TEXT;
+ALTER TABLE assignments ADD COLUMN completed_at TEXT;
+
+CREATE TABLE IF NOT EXISTS project_risks (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  detail TEXT,
+  severity TEXT NOT NULL CHECK (severity IN ('low','medium','high','critical')),
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','mitigated','closed')),
+  owner_id TEXT,
+  mitigation TEXT,
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  resolved_at TEXT
+);
+CREATE INDEX IF NOT EXISTS project_risks_project ON project_risks(project_id, status);
+
+CREATE TABLE IF NOT EXISTS change_requests (
+  id TEXT PRIMARY KEY,
+  ref TEXT NOT NULL UNIQUE,
+  project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  detail TEXT,
+  impact TEXT,
+  amount_cents BIGINT,
+  status TEXT NOT NULL DEFAULT 'proposed' CHECK (status IN ('proposed','approved','rejected','withdrawn')),
+  requested_by TEXT,
+  requested_side TEXT NOT NULL DEFAULT 'studio' CHECK (requested_side IN ('studio','client')),
+  decided_by TEXT,
+  decided_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS change_requests_project ON change_requests(project_id, status);
+
+CREATE TABLE IF NOT EXISTS files (
+  id TEXT PRIMARY KEY,
+  company_id TEXT NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+  project_id TEXT REFERENCES projects(id) ON DELETE SET NULL,
+  deliverable_id TEXT,
+  onboarding_item_id TEXT,
+  category TEXT NOT NULL,
+  name TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes BIGINT NOT NULL,
+  sha256 TEXT NOT NULL,
+  storage TEXT NOT NULL,
+  storage_key TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('quarantined','available','rejected','deleted')),
+  scan TEXT,
+  visibility TEXT NOT NULL DEFAULT 'shared' CHECK (visibility IN ('shared','internal')),
+  uploaded_by TEXT,
+  uploaded_side TEXT NOT NULL CHECK (uploaded_side IN ('studio','client')),
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  deleted_at TEXT,
+  deleted_by TEXT
+);
+CREATE INDEX IF NOT EXISTS files_company ON files(company_id, created_at);
+CREATE INDEX IF NOT EXISTS files_project ON files(project_id);
+
+CREATE TABLE IF NOT EXISTS file_blobs (
+  file_id TEXT PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE,
+  data TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ai_runs (
+  id TEXT PRIMARY KEY,
+  task TEXT NOT NULL,
+  prompt_version TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  model TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('ok','invalid_output','failed','refused','budget_blocked','unavailable')),
+  input_tokens INTEGER NOT NULL DEFAULT 0,
+  output_tokens INTEGER NOT NULL DEFAULT 0,
+  cost_micros BIGINT NOT NULL DEFAULT 0,
+  latency_ms INTEGER,
+  attempts INTEGER NOT NULL DEFAULT 1,
+  input_digest TEXT,
+  output TEXT,
+  error TEXT,
+  company_id TEXT,
+  opportunity_id TEXT,
+  project_id TEXT,
+  subject_kind TEXT,
+  subject_id TEXT,
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_by TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ai_runs_created ON ai_runs(created_at);
+CREATE INDEX IF NOT EXISTS ai_runs_opportunity ON ai_runs(opportunity_id);
+
+CREATE TABLE IF NOT EXISTS briefs (
+  id TEXT PRIMARY KEY,
+  opportunity_id TEXT NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('ai','rules','edited')),
+  run_id TEXT,
+  data TEXT NOT NULL,
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE (opportunity_id, kind, version)
+);
+
+CREATE TABLE IF NOT EXISTS services (
+  id TEXT PRIMARY KEY,
+  key TEXT NOT NULL UNIQUE,
+  pillar TEXT NOT NULL CHECK (pillar IN ('build','automate','grow')),
+  name TEXT NOT NULL,
+  description TEXT NOT NULL,
+  engagement_type TEXT NOT NULL,
+  deliverables TEXT,
+  discovery TEXT,
+  dependencies TEXT,
+  boundaries TEXT,
+  pricing_method TEXT NOT NULL,
+  cost_notes TEXT,
+  template TEXT,
+  approval TEXT,
+  price_low_cents BIGINT,
+  price_high_cents BIGINT,
+  pricing_status TEXT NOT NULL DEFAULT 'unapproved' CHECK (pricing_status IN ('unapproved','approved')),
+  approved_by TEXT,
+  approved_at TEXT,
+  active INTEGER NOT NULL DEFAULT 1,
+  position INTEGER NOT NULL DEFAULT 0,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS commercial_policies (
+  key TEXT PRIMARY KEY,
+  config TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'unapproved' CHECK (status IN ('unapproved','approved')),
+  approved_by TEXT,
+  approved_at TEXT,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS proposal_comments (
+  id TEXT PRIMARY KEY,
+  proposal_id TEXT NOT NULL REFERENCES proposals(id) ON DELETE CASCADE,
+  version INTEGER NOT NULL,
+  section TEXT,
+  author_id TEXT,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  resolved_at TEXT,
+  resolved_by TEXT
+);
+CREATE INDEX IF NOT EXISTS proposal_comments_proposal ON proposal_comments(proposal_id, created_at);
+
+ALTER TABLE notifications ADD COLUMN category TEXT NOT NULL DEFAULT 'info';
+ALTER TABLE notifications ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE notifications ADD COLUMN dedupe_key TEXT;
+ALTER TABLE notifications ADD COLUMN occurrences INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE notifications ADD COLUMN updated_at TEXT;
+ALTER TABLE notifications ADD COLUMN entity_kind TEXT;
+ALTER TABLE notifications ADD COLUMN entity_id TEXT;
+ALTER TABLE notifications ADD COLUMN reason TEXT;
+ALTER TABLE notifications ADD COLUMN action TEXT;
+ALTER TABLE notifications ADD COLUMN responsible TEXT;
+ALTER TABLE notifications ADD COLUMN resolved_at TEXT;
+ALTER TABLE notifications ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+CREATE INDEX IF NOT EXISTS notifications_dedupe ON notifications(user_id, dedupe_key);
+
+CREATE TABLE IF NOT EXISTS notification_prefs (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category TEXT NOT NULL,
+  mode TEXT NOT NULL CHECK (mode IN ('all','actionable','off')),
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, category)
+);
+
+CREATE TABLE IF NOT EXISTS webhook_events (
+  id TEXT PRIMARY KEY,
+  provider TEXT NOT NULL,
+  external_id TEXT NOT NULL,
+  type TEXT NOT NULL,
+  received_at TEXT NOT NULL,
+  signed_at TEXT,
+  status TEXT NOT NULL CHECK (status IN ('processed','ignored','failed')),
+  detail TEXT,
+  UNIQUE (provider, external_id)
+);
+
+CREATE TABLE IF NOT EXISTS integration_checks (
+  integration TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  detail TEXT,
+  checked_at TEXT NOT NULL,
+  checked_by TEXT
+);
+
+CREATE TABLE IF NOT EXISTS saved_views (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  scope TEXT NOT NULL,
+  name TEXT NOT NULL,
+  query TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS saved_views_user ON saved_views(user_id, scope);
+
+CREATE TABLE IF NOT EXISTS recent_records (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  record_id TEXT NOT NULL,
+  label TEXT NOT NULL,
+  href TEXT NOT NULL,
+  viewed_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, kind, record_id)
+);
+
+CREATE INDEX IF NOT EXISTS opportunities_updated ON opportunities(updated_at);
+CREATE INDEX IF NOT EXISTS proposals_status ON proposals(status);
+CREATE INDEX IF NOT EXISTS agreements_status ON agreements(status);
+CREATE INDEX IF NOT EXISTS projects_status ON projects(status);
+CREATE INDEX IF NOT EXISTS deliverables_status ON deliverables(status);
+CREATE INDEX IF NOT EXISTS onboarding_project ON onboarding_items(project_id, position);
+CREATE INDEX IF NOT EXISTS invoices_status ON invoices(status);
+CREATE INDEX IF NOT EXISTS tasks_assignee ON tasks(assignee_id, status);
+CREATE INDEX IF NOT EXISTS tasks_project ON tasks(project_id);
+CREATE INDEX IF NOT EXISTS communications_created ON communications(created_at);
+CREATE INDEX IF NOT EXISTS communications_ref ON communications(provider_ref);
+CREATE INDEX IF NOT EXISTS assignments_project ON assignments(project_id);
+CREATE INDEX IF NOT EXISTS events_type ON events(type, created_at);
+CREATE INDEX IF NOT EXISTS authority_pending ON authority_requests(status);
+`,
+  },
 ];

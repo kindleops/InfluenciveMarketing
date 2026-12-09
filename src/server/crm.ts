@@ -9,6 +9,8 @@ import { emit } from "./events";
 import { sha256 } from "./auth/password";
 import type { EngagementType, OppFacts, Stage } from "./lifecycle";
 import { checkStage, engagementFor, PATHS, STAGES } from "./lifecycle";
+import { classify } from "./classification";
+import { forcesTestData } from "./config";
 
 /* ---- Guards -------------------------------------------------------------- */
 
@@ -139,7 +141,7 @@ export const isReservedEmail = (email: string) => {
 
 export async function ingestInquiry(db: Db, input: InquiryInput, meta: { ipHash?: string | null; isTest?: boolean } = {}): Promise<IngestResult> {
   const email = input.email.trim().toLowerCase();
-  meta = { ...meta, isTest: meta.isTest || isReservedEmail(email) };
+  meta = { ...meta, isTest: meta.isTest || isReservedEmail(email) || forcesTestData() };
   const fingerprint = sha256([email, input.company.trim().toLowerCase(), input.building.trim().toLowerCase().slice(0, 300)].join("|"));
   const t = now();
   return db.tx(async (tx) => {
@@ -152,8 +154,8 @@ export async function ingestInquiry(db: Db, input: InquiryInput, meta: { ipHash?
 
     const insertInquiry = (status: string, oppId: string | null, dupOf: string | null) =>
       tx.run(
-        "INSERT INTO inquiries (id, received_at, status, fingerprint, email, name, company_name, payload, context, attribution, opportunity_id, duplicate_of, ip_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        [inquiryId, t, status, fingerprint, email, input.name, input.company, JSON.stringify(input), str(input.context), str(input.attribution), oppId, dupOf, meta.ipHash ?? null],
+        "INSERT INTO inquiries (id, received_at, status, fingerprint, email, name, company_name, payload, context, attribution, opportunity_id, duplicate_of, ip_hash, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        [inquiryId, t, status, fingerprint, email, input.name, input.company, JSON.stringify(input), str(input.context), str(input.attribution), oppId, dupOf, meta.ipHash ?? null, meta.isTest ? 1 : 0],
       );
 
     if (recent?.opportunity_id) {
@@ -220,7 +222,7 @@ export async function ingestInquiry(db: Db, input: InquiryInput, meta: { ipHash?
         input.scope,
         input.size,
         "Review the inquiry and the qualification analysis",
-        meta.isTest ? 1 : 0,
+        meta.isTest || Number(company?.is_test) === 1 ? 1 : 0,
         t,
         t,
         t,

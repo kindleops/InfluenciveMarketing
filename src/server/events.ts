@@ -1,5 +1,6 @@
 import type { Db } from "./db";
 import { id, json, now } from "./db";
+import { classify, refsFromPayload } from "./classification";
 
 /**
  * The outbox. Business events are written in the same transaction as the
@@ -63,7 +64,10 @@ export async function emit(
     "INSERT INTO events (id, type, idempotency_key, correlation_id, payload, status, attempts, next_attempt_at, actor_id, created_at) VALUES (?,?,?,?,?, 'pending', 0, ?, ?, ?) ON CONFLICT (idempotency_key) DO NOTHING",
     [eventId, e.type, `${e.type}:${e.key}`, e.correlationId ?? eventId, JSON.stringify(e.payload), t, e.actorId ?? null, t],
   );
-  if (r.changes) return { id: eventId, created: true };
+  if (r.changes) {
+    await classify(db, "events", eventId, refsFromPayload(e.payload));
+    return { id: eventId, created: true };
+  }
   const existing = await db.get<{ id: string }>("SELECT id FROM events WHERE idempotency_key = ?", [`${e.type}:${e.key}`]);
   return { id: existing!.id, created: false };
 }

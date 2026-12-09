@@ -4,6 +4,7 @@ import type { Actor } from "./auth/users";
 import type { PolicyAction } from "./policy";
 import { decide } from "./policy";
 import { brand } from "../config/brand";
+import { isTestRecord } from "./classification";
 
 /**
  * Communications. Every outbound message is a `communications` row with an
@@ -42,16 +43,20 @@ export async function sendEmail(
 ) {
   const commId = id("com");
   const base = [commId, "email", m.purpose, m.to, m.subject.slice(0, 300), m.body.slice(0, 20000)];
+  const test = Boolean(m.isTest) || (await isTestRecord(db, { companyId: m.companyId, opportunityId: m.opportunityId, projectId: m.projectId }));
   const refs = [m.companyId ?? null, m.opportunityId ?? null, m.projectId ?? null, m.correlationId ?? null, actor.id, now()];
   const write = (status: string, provider: string | null, decision: string, error: string | null, ref: string | null, sentAt: string | null) =>
     db.run(
       "INSERT INTO communications (id, channel, purpose, to_address, subject, body, status, provider, decision, error, provider_ref, company_id, opportunity_id, project_id, correlation_id, created_by, created_at, sent_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
       [...base, status, provider, decision, error, ref, ...refs, sentAt],
-    );
+    ).then(async (r) => {
+      if (test) await db.run("UPDATE communications SET is_test = 1 WHERE id = ?", [commId]);
+      return r;
+    });
   const d = await decide(db, POLICY[m.purpose], actor.kind === "staff" ? actor.role : null);
   if (d.mode === "draft_only") return (await write("drafted", null, d.reason, null, null, null), { id: commId, status: "drafted" as const, reason: d.reason });
   if (!d.allowed) return (await write("blocked", null, d.reason, null, null, null), { id: commId, status: "blocked" as const, reason: d.reason });
-  if (m.isTest) return (await write("skipped", null, "Test company: real email is never sent.", null, null, null), { id: commId, status: "skipped" as const, reason: "Test company." });
+  if (test) return (await write("skipped", null, "Test company: real email is never sent.", null, null, null), { id: commId, status: "skipped" as const, reason: "Test company." });
   const p = emailProvider();
   if (!p.ready) return (await write("skipped", null, p.reason, null, null, null), { id: commId, status: "skipped" as const, reason: p.reason });
   try {

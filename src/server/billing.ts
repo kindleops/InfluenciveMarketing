@@ -7,6 +7,7 @@ import { assertStaff } from "./crm";
 import { decide } from "./policy";
 import type { ProposalContent } from "./proposals";
 import { proposalTotal } from "./proposals";
+import { classify } from "./classification";
 
 /**
  * Billing. No payment provider is integrated, so this system never moves
@@ -36,6 +37,7 @@ export async function createInvoice(db: Db, actor: Actor, i: { companyId: string
   await db.tx(async (tx) => {
     const number = await nextRef(tx, "invoice", "INV");
     await tx.run("INSERT INTO invoices (id, number, company_id, project_id, description, amount_cents, currency, status, due_at, created_by, created_at) VALUES (?,?,?,?,?,?,?, 'draft', ?, ?, ?)", [invId, number, i.companyId, i.projectId ?? null, i.description.trim().slice(0, 300), i.amountCents, i.currency ?? c.currency, i.dueAt ?? null, actor.id, now()]);
+    await classify(tx, "invoices", invId, { companyId: i.companyId, projectId: i.projectId });
     await record(tx, actor, { kind: "invoice.drafted", summary: `Invoice ${number} drafted.`, companyId: i.companyId, projectId: i.projectId });
   });
   return invId;
