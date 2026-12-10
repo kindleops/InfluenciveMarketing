@@ -8,7 +8,8 @@ import type { FullConfig } from "@playwright/test";
  */
 export default async function globalSetup(config: FullConfig) {
   const base = config.projects[0]?.use?.baseURL ?? "http://localhost:3100";
-  const res = await fetch(`${base}/api/health`, { cache: "no-store" });
+  const headers: Record<string, string> = process.env.E2E_BYPASS ? { "x-vercel-protection-bypass": process.env.E2E_BYPASS } : {};
+  const res = await fetch(`${base}/api/health`, { cache: "no-store", headers });
   const h = (await res.json()) as { commit: string | null; environment: string; database: { driver: string; reachable: boolean; migrations: number | null; latest: string | null }; testRun: string | null };
   const wantDriver = (process.env.E2E_DATABASE_URL ?? "file:").startsWith("postgres") ? "postgres" : "sqlite";
   const head = execSync("git rev-parse HEAD").toString().trim();

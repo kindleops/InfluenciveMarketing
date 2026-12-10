@@ -1,12 +1,18 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { testOnly } from "@/server/env-guard";
 import { getDb } from "@/server/db";
 import { createUser, findUserByEmail } from "@/server/auth/users";
 import type { StaffRole } from "@/server/auth/roles";
 
 /**
  * Development and test fixtures: staff accounts with known passwords on the
- * reserved `.invalid` domain. Available only when ALLOW_DEV_SEED=1, and never
- * on a Vercel deployment (local production builds may use it for e2e tests). Contains no real people or customer data; the
+ * reserved `.invalid` domain. Available only when ALLOW_DEV_SEED=1:
+ *   - locally (production builds may use it for e2e tests), or
+ *   - on a Vercel *preview* deployment (isolated test database, behind Vercel
+ *     deployment protection) when the request carries x-seed-token equal to
+ *     SEED_TOKEN (≥ 24 characters).
+ * Never on a production deployment, whatever the configuration. Contains no real people or customer data; the
  * acceptance test creates its fictional client through the public website.
  */
 export const dynamic = "force-dynamic";
@@ -21,8 +27,19 @@ const STAFF: { email: string; name: string; role: StaffRole }[] = [
   { email: "engineer@ascndix-dev.invalid", name: "Test Engineer", role: "engineer" },
 ];
 
-export async function POST() {
-  if (process.env.ALLOW_DEV_SEED !== "1" || process.env.VERCEL || process.env.VERCEL_ENV) return NextResponse.json({ ok: false }, { status: 404 });
+function seedAllowed(req: Request) {
+  if (testOnly("ALLOW_DEV_SEED") !== "1") return false; // also false in any production deployment
+  const vercel = process.env.VERCEL || process.env.VERCEL_ENV;
+  if (!vercel) return true;
+  if (process.env.VERCEL_ENV !== "preview") return false;
+  const want = process.env.SEED_TOKEN ?? "";
+  const got = req.headers.get("x-seed-token") ?? "";
+  if (want.length < 24 || got.length !== want.length) return false;
+  return timingSafeEqual(Buffer.from(got), Buffer.from(want));
+}
+
+export async function POST(req: Request) {
+  if (!seedAllowed(req)) return NextResponse.json({ ok: false }, { status: 404 });
   const db = await getDb();
   if (!db) return NextResponse.json({ ok: false, error: "no_database" }, { status: 503 });
   const created: string[] = [];
