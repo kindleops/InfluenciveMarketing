@@ -65,6 +65,7 @@ export async function callAnthropic(call: ProviderCall, apiKey: string): Promise
   let usage: Usage = { input: 0, output: 0 };
   let lastError = "No attempt was made.";
   let attempts = 0;
+  let uncertain = 0;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const remaining = call.deadlineMs - (Date.now() - started);
     if (remaining <= 250) {
@@ -85,6 +86,7 @@ export async function callAnthropic(call: ProviderCall, apiKey: string): Promise
       });
     } catch (e) {
       clearTimeout(timer);
+      uncertain++;
       lastError = ctl.signal.aborted ? "The provider did not answer before the deadline." : `Network error: ${scrub(e instanceof Error ? e.message : String(e))}`;
       if (ctl.signal.aborted) break;
       await d.sleep(backoff(attempt, null));
@@ -104,23 +106,23 @@ export async function callAnthropic(call: ProviderCall, apiKey: string): Promise
         await d.sleep(backoff(attempt, res.headers.get("retry-after")));
         continue;
       }
-      return { ok: false, status: "failed", error: lastError, usage, attempts, model: call.model };
+      return { ok: false, status: "failed", error: lastError, usage, attempts, model: call.model, uncertain };
     }
     usage = addUsage(usage, toUsage(data.usage));
     const model = data.model || call.model;
     if (data.stop_reason === "refusal") {
       const why = [data.stop_details?.category, data.stop_details?.explanation].filter(Boolean).join(": ");
-      return { ok: false, status: "refused", error: `The model declined${why ? ` (${scrub(why)})` : ""}.`, usage, attempts, model };
+      return { ok: false, status: "refused", error: `The model declined${why ? ` (${scrub(why)})` : ""}.`, usage, attempts, model, uncertain };
     }
-    if (data.stop_reason === "max_tokens") return { ok: false, status: "invalid_output", error: "The output was cut off at the token limit.", usage, attempts, model };
+    if (data.stop_reason === "max_tokens") return { ok: false, status: "invalid_output", error: "The output was cut off at the token limit.", usage, attempts, model, uncertain };
     const out = (data.content ?? []).filter((b) => b.type === "text" && typeof b.text === "string").map((b) => b.text).join("");
     try {
-      return { ok: true, json: JSON.parse(out), usage, attempts, model };
+      return { ok: true, json: JSON.parse(out), usage, attempts, model, uncertain };
     } catch {
-      return { ok: false, status: "invalid_output", error: "The output was not valid JSON.", usage, attempts, model };
+      return { ok: false, status: "invalid_output", error: "The output was not valid JSON.", usage, attempts, model, uncertain };
     }
   }
-  return { ok: false, status: "failed", error: lastError, usage, attempts, model: call.model };
+  return { ok: false, status: "failed", error: lastError, usage, attempts, model: call.model, uncertain };
 }
 
 function backoff(attempt: number, retryAfter: string | null) {

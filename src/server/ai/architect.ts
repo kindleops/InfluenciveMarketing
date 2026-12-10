@@ -2,7 +2,7 @@ import type { Db } from "../db";
 import { hit } from "../ratelimit";
 import { aiConfig } from "./config";
 import { runTask } from "./run";
-import { aiBudget } from "./ledger";
+import { releasePublicSlot, takePublicSlot } from "./budget";
 import { ARCHITECT_LIMITS, architectPrompt, type ArchitectInput } from "./prompts/architect";
 import type { AiBlueprint, ArchitectAvailability } from "../../components/architect/blueprintModel";
 
@@ -52,9 +52,17 @@ export async function generatePublicBlueprint(db: Db, input: ArchitectInput, met
   const avail = architectAvailability();
   if (!avail.available) return { ok: false, error: "unavailable", status: 503 };
   if (!(await hit(db, `architect:${meta.ipHash}`, PER_VISITOR.max, PER_VISITOR.windowSeconds))) return { ok: false, error: "rate_limited", status: 429 };
-  const b = await aiBudget(db);
-  if (b.publicToday >= b.publicDailyLimit) return { ok: false, error: "daily_limit", status: 429 };
-  const out = await runTask(db, { kind: "public", id: null, name: "Website visitor" }, architectPrompt, input, { kind: "public", id: null });
+  // Atomic: concurrent visitors cannot pass the daily cap together.
+  const slot = await takePublicSlot(db, aiConfig().publicDailyLimit);
+  if (!slot) return { ok: false, error: "daily_limit", status: 429 };
+  let out: Awaited<ReturnType<typeof runTask<ArchitectInput, AiBlueprint>>>;
+  try {
+    out = await runTask(db, { kind: "public", id: null, name: "Website visitor" }, architectPrompt, input, { kind: "public", id: null });
+  } catch (e) {
+    await releasePublicSlot(db, slot);
+    throw e;
+  }
+  if (out.status === "unavailable" || out.status === "budget_blocked") await releasePublicSlot(db, slot);
   if (out.status === "ok" && out.output) return { ok: true, blueprint: out.output, runId: out.runId, mode: out.provider === "test" ? "test" : "ai", notes: out.notes };
   if (out.status === "budget_blocked") return { ok: false, error: "budget", status: 503 };
   if (out.status === "unavailable") return { ok: false, error: "unavailable", status: 503 };

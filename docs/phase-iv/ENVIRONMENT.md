@@ -32,7 +32,9 @@ Required: **always** · **production** (deployed production must have it) · **o
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
 | `INSECURE_COOKIES` | Allows session cookies over plain http for local end-to-end tests. | test | test-only | no | 1 | Cookies are Secure in production builds (correct). |
-| `ALLOW_DEV_SEED` | Enables /api/internal/dev/seed (development accounts). | development, test | test-only | no | 1 | Seed endpoint refused (correct for production). |
+| `ALLOW_DEV_SEED` | Enables /api/internal/dev/seed (development accounts). On a preview deployment it also needs SEED_TOKEN; ignored in production. | development, test, preview | test-only | no | 1 | Seed endpoint refused (correct for production). |
+| `SEED_TOKEN` | Header token required to seed test accounts on a preview deployment. | preview | test-only | yes | random string, at least 24 characters | Seeding refused on previews. |
+| `E2E_RUN_ID` | Nonce echoed by /api/health so an acceptance run can prove which server it is testing. | test, preview | test-only | no | any string | Acceptance runs refuse to start. |
 | `PORTAL_DATA` | Serves illustrative portal fixtures for the public demo. | development, test | test-only | no | fixtures | Portal demo uses fixtures only when no client session exists. |
 | `AUDIT_TEST_MODE` | Lets the website audit reach the local fixture site. | test | test-only | no | 1 | Correct for production. |
 | `AUDIT_ALLOW_PRIVATE_HOSTS` | host:port pairs the audit may reach despite being private (tests only). | test | test-only | no | 127.0.0.1:3199 | Correct for production. |
@@ -69,8 +71,8 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `ANTHROPIC_API_KEY` | Anthropic API key for the intelligence layer (ASCNDIX's own key, not another product's). | production, preview | optional | yes | sk-ant-… | AI features show as unavailable; rules-based fallbacks remain. |
 | `AI_MODEL_FAST` | Model for routine classification and summaries. | production, preview, development | optional | no | model id | claude-haiku-5-5. |
 | `AI_MODEL_REASONING` | Model for solution architecture and proposal drafting. | production, preview, development | optional | no | model id | claude-sonnet-5-5. |
-| `AI_MONTHLY_BUDGET_USD` | Hard monthly ceiling on AI spend; calls are refused above it. | production, preview, development | optional | no | number, default 25 | 25 USD per month. |
-| `AI_PUBLIC_DAILY_LIMIT` | Maximum public Project Architect generations per day across all visitors. | production, preview, development | optional | no | integer, default 100 | 100 per day. |
+| `AI_MONTHLY_BUDGET_USD` | Application-level monthly ceiling on AI spend: calls are refused when their worst case would pass it. Not a provider-side limit; set one in the provider console too. | production, preview, development | optional | no | number, default 50 | 50 USD per month. |
+| `AI_PUBLIC_DAILY_LIMIT` | Maximum public Project Architect generations per day across all visitors. | production, preview, development | optional | no | integer, default 20 | 20 per day. |
 
 ## workforce
 
@@ -104,5 +106,5 @@ Required: **always** · **production** (deployed production must have it) · **o
 
 ## Integrations with no interface yet
 
-- **SignPro** — SignPro has no server API, machine authentication or signed webhooks (repository review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists.
+- **SignPro** — SignPro has no supported signature API yet (review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists.
 - **Analytics & Search Console** — Needs the final domain, a verified Search Console property and an analytics account. No variables are defined until the integration is built.

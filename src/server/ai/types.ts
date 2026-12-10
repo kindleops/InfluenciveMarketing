@@ -49,5 +49,6 @@ export type ProviderCall = {
 };
 
 export type ProviderResult =
-  | { ok: true; json: unknown; usage: Usage; attempts: number; model: string }
-  | { ok: false; status: "refused" | "failed" | "invalid_output"; error: string; usage: Usage; attempts: number; model: string };
+  /** uncertain: attempts that ended without a response (network error, deadline); the provider may have billed them. */
+  | { ok: true; json: unknown; usage: Usage; attempts: number; model: string; uncertain?: number }
+  | { ok: false; status: "refused" | "failed" | "invalid_output"; error: string; usage: Usage; attempts: number; model: string; uncertain?: number };

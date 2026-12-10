@@ -2,7 +2,7 @@ import type { Db } from "../db";
 import type { Actor } from "../auth/users";
 import { assertStaff } from "../crm";
 import { aiConfig } from "./config";
-import { dayStart, monthSpendMicros, monthStart } from "./run";
+import { committedMicros, monthSpendMicros, monthStart, publicToday } from "./budget";
 import { PROMPTS } from "./prompts";
 
 /**
@@ -38,9 +38,8 @@ const num = (v: unknown) => Number(v ?? 0);
 
 export async function aiBudget(db: Db) {
   const cfg = aiConfig();
-  const spent = await monthSpendMicros(db);
-  const day = await db.get<{ n: number | string }>("SELECT COUNT(*) AS n FROM ai_runs WHERE task = 'architect.blueprint' AND created_at >= ? AND status IN ('ok','invalid_output','failed','refused')", [dayStart()]);
-  return { spentMicros: spent, budgetMicros: cfg.budgetMicros, publicToday: num(day?.n), publicDailyLimit: cfg.publicDailyLimit, since: monthStart() };
+  const [spent, committed, today] = await Promise.all([monthSpendMicros(db), committedMicros(db), publicToday(db)]);
+  return { spentMicros: spent, committedMicros: Math.max(committed, spent), budgetMicros: cfg.budgetMicros, publicToday: today, publicDailyLimit: cfg.publicDailyLimit, since: monthStart() };
 }
 
 export async function aiOverview(db: Db, actor: Actor, opts: { page?: number; pageSize?: number; status?: string; task?: string } = {}) {

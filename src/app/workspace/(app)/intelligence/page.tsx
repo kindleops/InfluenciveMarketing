@@ -71,7 +71,8 @@ export default async function IntelligencePage({ searchParams }: { searchParams:
             <i style={{ width: `${Math.min(100, Math.round(used * 100))}%` }} />
           </div>
           <p className={s.muted}>
-            {formatUsd(b.spentMicros)} of {formatUsd(b.budgetMicros)} since {stamp(b.since)} (UTC month). A call is refused (status budget blocked) when its worst-case cost would pass the budget. Costs use the price table in src/server/ai/pricing.ts; test-provider runs cost nothing.
+            {formatUsd(b.spentMicros)} recorded of {formatUsd(b.budgetMicros)} since {stamp(b.since)} (UTC month)
+            {b.committedMicros > b.spentMicros ? `; ${formatUsd(b.committedMicros - b.spentMicros)} more is held for calls in flight or attempts whose cost the provider did not report` : ""}. A call reserves its worst-case cost before it starts and is refused (status budget blocked) when that would pass the budget, so concurrent calls cannot overspend it together. This is an application limit, not a provider spending cap: set a limit in the provider console as well. Costs use the price table in src/server/ai/pricing.ts; test-provider runs cost nothing.
           </p>
         </div>
         {health && (

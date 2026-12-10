@@ -32,8 +32,8 @@ export function aiConfig(): AiConfig {
   // The deterministic test provider is never served by a production deployment.
   const raw = env("AI_PROVIDER") === "test" && isProductionDeployment() ? "" : env("AI_PROVIDER");
   const requested: ProviderName = raw === "anthropic" || raw === "test" || raw === "none" ? raw : key ? "anthropic" : "none";
-  const budget = Number(env("AI_MONTHLY_BUDGET_USD") || "25");
-  const daily = Number(env("AI_PUBLIC_DAILY_LIMIT") || "100");
+  const budget = Number(env("AI_MONTHLY_BUDGET_USD") || "50");
+  const daily = Number(env("AI_PUBLIC_DAILY_LIMIT") || "20");
   let provider = requested;
   let reason: string;
   if (requested === "anthropic" && !key) {
@@ -47,8 +47,8 @@ export function aiConfig(): AiConfig {
     provider,
     reason,
     models: { fast: env("AI_MODEL_FAST") || DEFAULT_MODELS.fast, reasoning: env("AI_MODEL_REASONING") || DEFAULT_MODELS.reasoning },
-    budgetMicros: Number.isFinite(budget) && budget >= 0 ? Math.round(budget * 1_000_000) : 25_000_000,
-    publicDailyLimit: Number.isFinite(daily) && daily >= 0 ? Math.floor(daily) : 100,
+    budgetMicros: Number.isFinite(budget) && budget >= 0 ? Math.round(budget * 1_000_000) : 50_000_000,
+    publicDailyLimit: Number.isFinite(daily) && daily >= 0 ? Math.floor(daily) : 20,
     keyPresent: Boolean(key),
   };
 }

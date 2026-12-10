@@ -5,7 +5,8 @@ import { classify } from "../classification";
 import type { Actor } from "../auth/users";
 import { aiConfig } from "./config";
 import type { ProviderName } from "./config";
-import { callAnthropic } from "./anthropic";
+import { callAnthropic, MAX_ATTEMPTS } from "./anthropic";
+import { monthSpendMicros, reserveBudget, settleBudget } from "./budget";
 import { contentProblems, validate } from "./schema";
 import { costMicros, priceFor } from "./pricing";
 import type { Usage } from "./pricing";
@@ -17,8 +18,10 @@ import { DATA_RULES } from "./untrusted";
  * Run one AI task and write exactly one `ai_runs` row, whatever happens:
  *
  *   unavailable     no provider configured (nothing was called)
- *   budget_blocked  this month's spend plus the call's worst case would pass
- *                   AI_MONTHLY_BUDGET_USD (nothing was called)
+ *   budget_blocked  this month's commitment plus the call's worst case would
+ *                   pass AI_MONTHLY_BUDGET_USD (nothing was called). The check
+ *                   is an atomic reservation (see ./budget), so concurrent
+ *                   calls cannot overspend it together.
  *   failed          the provider errored or timed out after bounded retries
  *   refused         the model declined
  *   invalid_output  the output failed the schema or the content checks
@@ -61,14 +64,7 @@ export function digest(v: unknown) {
   return createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex");
 }
 
-export const monthStart = (d = new Date()) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
-export const dayStart = (d = new Date()) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
-
-/** Spend this calendar month (UTC), test runs included — the budget is real money, and test runs cost nothing. */
-export async function monthSpendMicros(db: Db, at = new Date()): Promise<number> {
-  const r = await db.get<{ c: number | string | null }>("SELECT SUM(cost_micros) AS c FROM ai_runs WHERE created_at >= ?", [monthStart(at)]);
-  return Number(r?.c ?? 0);
-}
+export { monthStart, dayStart, monthSpendMicros } from "./budget";
 
 /** Worst case for one call: the rendered input (≈ 1 token per 3 characters) plus every output token. */
 export function worstCaseMicros(model: string, chars: number, maxTokens: number) {
@@ -136,27 +132,36 @@ export async function runTask<I, O>(db: Db, actor: Actor | { kind: "public"; id:
   let usage: Usage = { input: 0, output: 0 };
   let attempts = 1;
   let usedModel = model;
+  const preNotes: string[] = [];
   if (cfg.provider === "test") {
     raw = prompt.fixture(input);
     // Deterministic, nominal token counts so the ledger shows the shape of a run. Test runs cost nothing.
     usage = { input: Math.ceil((system.length + user.length) / 4), output: Math.ceil(JSON.stringify(raw).length / 4) };
   } else {
-    const spent = await monthSpendMicros(db);
+    // Every attempt could be billed at worst, so the reservation covers all of them.
     const worst = worstCaseMicros(model, system.length + user.length, prompt.maxTokens);
-    if (spent + worst > cfg.budgetMicros)
-      return finish("budget_blocked", { error: `Monthly AI budget reached: ${(spent / 1e6).toFixed(2)} of ${(cfg.budgetMicros / 1e6).toFixed(2)} USD used; this call could cost up to ${(worst / 1e6).toFixed(2)} USD.` });
+    const held = await reserveBudget(db, worst * MAX_ATTEMPTS, cfg.budgetMicros);
+    if (!held) {
+      const spent = await monthSpendMicros(db);
+      return finish("budget_blocked", { error: `Monthly AI budget reached: ${(spent / 1e6).toFixed(2)} of ${(cfg.budgetMicros / 1e6).toFixed(2)} USD recorded, with calls in flight; this call could cost up to ${((worst * MAX_ATTEMPTS) / 1e6).toFixed(2)} USD.` });
+    }
+    // An unexpected throw leaves the whole reservation held (never under-counts).
     const r = await callAnthropic({ model, system, user, schema: prompt.schema, maxTokens: prompt.maxTokens, effort: prompt.effort, deadlineMs: prompt.timeoutMs }, process.env.ANTHROPIC_API_KEY!.trim());
     usage = r.usage;
     attempts = r.attempts;
     usedModel = r.model;
-    if ("status" in r) return finish(r.status, { error: r.error, usage, attempts, model: usedModel });
+    const uncertain = r.uncertain ?? 0;
+    await settleBudget(db, held, costMicros(usedModel, usage) + uncertain * worst);
+    const heldNotes = uncertain ? [`${uncertain} attempt(s) ended without a response; up to ${((uncertain * worst) / 1e6).toFixed(2)} USD is held against the budget in case the provider billed them.`] : [];
+    if ("status" in r) return finish(r.status, { error: r.error, usage, attempts, model: usedModel, notes: heldNotes });
     raw = r.json;
+    preNotes.push(...heldNotes);
   }
 
   const v = validate<O>(prompt.schema, raw);
-  if ("errors" in v) return finish("invalid_output", { error: `Output failed the schema: ${v.errors.slice(0, 5).join("; ")}`, usage, attempts, model: usedModel });
+  if ("errors" in v) return finish("invalid_output", { error: `Output failed the schema: ${v.errors.slice(0, 5).join("; ")}`, usage, attempts, model: usedModel, notes: preNotes });
   let output = v.value;
-  const notes = v.trimmed.length ? [`Trimmed to length limits: ${v.trimmed.slice(0, 6).join(", ")}`] : [];
+  const notes = [...preNotes, ...(v.trimmed.length ? [`Trimmed to length limits: ${v.trimmed.slice(0, 6).join(", ")}`] : [])];
   if (prompt.normalize) {
     const n = prompt.normalize(output, input);
     output = n.output;
