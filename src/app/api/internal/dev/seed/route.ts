@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { hostedEnv } from "@/server/platform";
 import { NextResponse } from "next/server";
 import { testOnly } from "@/server/env-guard";
 import { getDb } from "@/server/db";
@@ -29,9 +30,9 @@ const STAFF: { email: string; name: string; role: StaffRole }[] = [
 
 function seedAllowed(req: Request) {
   if (testOnly("ALLOW_DEV_SEED") !== "1") return false; // also false in any production deployment
-  const vercel = process.env.VERCEL || process.env.VERCEL_ENV;
-  if (!vercel) return true;
-  if (process.env.VERCEL_ENV !== "preview") return false;
+  const hosted = hostedEnv();
+  if (!hosted) return true; // a local process
+  if (hosted !== "preview") return false;
   const want = process.env.SEED_TOKEN ?? "";
   const got = req.headers.get("x-seed-token") ?? "";
   if (want.length < 24 || got.length !== want.length) return false;

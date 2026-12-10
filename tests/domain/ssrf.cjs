@@ -12,6 +12,10 @@ module.exports = async function ssrf() {
   ];
   for (const ip of blocked) assert.equal(isBlockedAddress(ip), true, `${ip} must be blocked`);
   for (const ip of ["93.184.216.34", "8.8.8.8", "2606:4700:4700::1111", "::ffff:8.8.8.8", "64:ff9b::808:808", "2002:808:808::1"]) assert.equal(isBlockedAddress(ip), false, `${ip} is public`);
+  // isIP is pure (no node:net) so it runs on Workers; same contract as node:net.
+  const { isIP } = S("net/safeFetch");
+  const nodeNet = require("node:net");
+  for (const v of ["1.2.3.4", "255.255.255.255", "256.1.1.1", "01.2.3.4", "::1", "2001:db8::1", "::ffff:1.2.3.4", "fe80::1%eth0", "example.com", "1.2.3", "", ":::", "::", "1::2::3", "1:2:3:4:5:6:7:8", "1:2:3:4:5:6:7:8:9", "1:2:3:4:5:6:1.2.3.4", "::1.2.3.4:5", "fe80::1%", "gggg::1", "12345::1"]) assert.equal(isIP(v), nodeNet.isIP(v), `isIP(${JSON.stringify(v)})`);
 
   const refuse = ["ftp://example.com", "file:///etc/passwd", "http://user:pw@example.com", "http://localhost/", "http://foo.internal/", "http://metadata.google.internal/", "http://printer.local/", "http://127.0.0.1/", "http://[::1]/", "http://2130706433/", "http://0x7f000001/", "http://169.254.169.254/latest/meta-data/", "http://[::ffff:169.254.169.254]/", "https://example.com:8443/", "http://intranet/"];
   for (const u of refuse) assert.throws(() => checkUrl(u), /not public|Only|credentials|valid/, `${u} must be refused`);

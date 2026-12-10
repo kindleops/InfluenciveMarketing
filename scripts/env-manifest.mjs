@@ -21,7 +21,7 @@ for (const g of groups) {
   for (const v of ENV.filter((x) => x.integration === g)) md += `| \`${v.name}\` | ${esc(v.purpose)} | ${v.environments.join(", ")} | ${v.required} | ${v.sensitive ? "yes" : "no"} | ${esc(v.format)} | ${esc(v.absent)} |\n`;
   md += "\n";
 }
-md += `## Platform variables (set by Vercel, not by us)\n\n| Variable | Use |\n|---|---|\n| \`VERCEL_ENV\` | production / preview / development: preview deployments create only test data and are noindexed |\n| \`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL\` | canonical-origin fallback until \`NEXT_PUBLIC_SITE_URL\` exists |\n\n`;
+md += `## Platform variables and bindings (set by the host, not by us)\n\n| Name | Use |\n|---|---|\n| \`HYPERDRIVE\` (Cloudflare binding) | Postgres connection through Hyperdrive; preferred over \`DATABASE_URL\` on Workers |\n| \`WORKERS_CI\`, \`WORKERS_CI_COMMIT_SHA\` | Workers Builds: build environment and the commit reported by /api/health |\n| \`VERCEL_ENV\` | Vercel: production / preview / development (VERCEL_ENV=production can't be overridden) |\n| \`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL\` | Vercel: canonical-origin fallback until \`NEXT_PUBLIC_SITE_URL\` exists |\n\n`;
 md += `## Integrations with no interface yet\n\n${UNIMPLEMENTED.map((u) => `- **${u.label}** — ${u.reason}`).join("\n")}\n`;
 mkdirSync(join(root, "docs", "phase-iv"), { recursive: true });
 writeFileSync(join(root, "docs", "phase-iv", "ENVIRONMENT.md"), md);

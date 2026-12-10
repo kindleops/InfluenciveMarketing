@@ -10,6 +10,7 @@
  * Autonomous Operations Ready.
  */
 import type { Db } from "./db";
+import { hostedEnv, hostName } from "./platform";
 import type { Actor } from "./auth/users";
 import { staffCan, Forbidden } from "./auth/roles";
 import { deploymentEnv } from "./config";
@@ -50,7 +51,8 @@ export async function readiness(db: Db | null, actor: Actor) {
   if (actor.kind !== "staff" || !staffCan(actor.role, "integrations.read")) throw new Forbidden();
   const env = deploymentEnv();
   const pg = (process.env.DATABASE_URL ?? "").startsWith("postgres");
-  const deployed = Boolean(process.env.VERCEL_ENV);
+  const hosted = hostedEnv();
+  const deployed = hosted !== null;
   const q = async (sql: string) => (db ? num((await db.get<{ n: number }>(sql))?.n) : 0);
   const check = async (k: string) => (db ? await db.get<{ status: string; checked_at: string; detail: string | null }>("SELECT status, checked_at, detail FROM integration_checks WHERE integration = ?", [k]) : undefined);
 
@@ -70,7 +72,7 @@ export async function readiness(db: Db | null, actor: Actor) {
   const add = (x: Gate) => g.push(x);
 
   // Infrastructure
-  add({ group: "Infrastructure", name: "Hosting project (Vercel Pro or equivalent; Hobby forbids commercial use)", levels: PRE, status: deployed ? "verified" : "founder", evidence: deployed ? `Running on Vercel (${process.env.VERCEL_ENV}).` : "No deployment exists for this site.", next: "Founder chooses the team (an existing Pro team or a new one) and authorizes the project." });
+  add({ group: "Infrastructure", name: "Hosting (Cloudflare Workers Paid, or Vercel Pro; Vercel Hobby forbids commercial use)", levels: PRE, status: deployed ? "verified" : "founder", evidence: deployed ? `Running on ${hostName() ?? "a hosted platform"} (${hosted}).` : "No deployment exists for this site.", next: "Founder connects the repository to a new Cloudflare worker (Workers Builds) on the existing Workers Paid account." });
   add({ group: "Infrastructure", name: "Dedicated PostgreSQL databases (preview and production, separate)", levels: PRE, status: pg && dbCheck?.status === "ok" ? "verified" : pg ? "unverified" : "founder", evidence: pg ? (dbCheck ? `Last check ${dbCheck.status}: ${dbCheck.detail ?? ""}` : "Postgres configured; run the database check on Integrations.") : "No Postgres DATABASE_URL in this environment.", next: "Founder authorizes the provider (Neon evaluated first); never another product's database." });
   add({ group: "Infrastructure", name: "Migrations on PostgreSQL", levels: PRE, status: "verified", evidence: "0001–0004 apply; domain and browser suites pass on PostgreSQL 16 (npm run test:domain; E2E_DATABASE_URL)." });
   add({ group: "Infrastructure", name: "Preview isolated from production data and search", levels: PRE, status: "unverified", evidence: "Preview deployments create only test records and send noindex; needs its own DATABASE_URL in Vercel's Preview scope.", next: "Verify on the deployed preview." });

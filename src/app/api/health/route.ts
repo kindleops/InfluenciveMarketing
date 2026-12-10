@@ -7,9 +7,9 @@ import { testOnly } from "@/server/env-guard";
 
 export const dynamic = "force-dynamic";
 
-/** The commit this build came from: Vercel's, or the one recorded by `npm run build`. */
+/** The commit this build came from: inlined at build (next.config.ts), else the one recorded by `npm run build`. */
 function commit(): string | null {
-  const v = process.env.VERCEL_GIT_COMMIT_SHA?.trim();
+  const v = process.env.BUILD_COMMIT?.trim() || process.env.VERCEL_GIT_COMMIT_SHA?.trim();
   if (v) return v.slice(0, 12);
   try {
     return readFileSync(join(process.cwd(), ".next", "COMMIT"), "utf8").trim().slice(0, 12) || null;

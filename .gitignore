@@ -14,3 +14,8 @@ next-env.d.ts
 
 # Local database (Phase III)
 /.data/
+
+# Cloudflare (OpenNext)
+/.open-next/
+/.wrangler/
+.dev.vars

@@ -1,14 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
+import { accessHeaders } from "./e2e/global-setup";
 
 /**
  * Acceptance suite against a deployed (preview) environment.
  *
- *   E2E_BASE_URL=https://<preview-host> E2E_RUN_ID=<value set on the preview>
- *   E2E_BYPASS=<Vercel automation bypass secret> E2E_SEED_TOKEN=<SEED_TOKEN>
- *   E2E_DEPLOYED=1 npx playwright test -c playwright.deployed.config.ts
+ *   E2E_BASE_URL=https://<preview-host> E2E_SEED_TOKEN=<SEED_TOKEN>
+ *   CF_ACCESS_CLIENT_ID=… CF_ACCESS_CLIENT_SECRET=…   (Cloudflare Access service token)
+ *   npx playwright test -c playwright.deployed.config.ts
  *
- * No local server is started. Global setup verifies /api/health (run nonce,
- * Postgres, commit) before any test. Secrets come from the environment only.
+ * No local server is started. Global setup verifies /api/health (preview
+ * environment, Postgres, commit) before any test. Secrets come from the
+ * environment only.
  */
 const base = process.env.E2E_BASE_URL;
 if (!base) throw new Error("Set E2E_BASE_URL");
@@ -29,7 +31,8 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
     viewport: { width: 1440, height: 900 },
     extraHTTPHeaders: {
-      ...(process.env.E2E_BYPASS ? { "x-vercel-protection-bypass": process.env.E2E_BYPASS, "x-vercel-set-bypass-cookie": "true" } : {}),
+      ...accessHeaders(),
+      ...(process.env.E2E_BYPASS ? { "x-vercel-set-bypass-cookie": "true" } : {}),
       ...(process.env.E2E_SEED_TOKEN ? { "x-seed-token": process.env.E2E_SEED_TOKEN } : {}),
     },
     launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },

@@ -9,13 +9,14 @@ Required: **always** · **production** (deployed production must have it) · **o
 
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
-| `DATABASE_URL` | Primary database. postgres:// in deployed environments; file: for local SQLite. | production, preview, development | production | yes | postgres://user:pass@host:5432/db?sslmode=require (pooled URL on serverless) or file:./path.sqlite | Local: SQLite at .data/ascndix.sqlite. On Vercel: no database; inquiries cannot be saved and the workspace is unavailable. |
+| `DATABASE_URL` | Primary database. postgres:// in deployed environments; file: for local SQLite. | production, preview, development | production | yes | postgres://user:pass@host:5432/db?sslmode=require (pooled URL on serverless) or file:./path.sqlite | Local: SQLite at .data/ascndix.sqlite. On Cloudflare Workers a HYPERDRIVE binding is used instead when present; with neither (or on Vercel without it): no database, so inquiries cannot be saved and the workspace is unavailable. |
 | `DATABASE_POOL_MAX` | Connections per server instance. | production, preview, development | optional | no | integer, default 5 (use 1–3 with a transaction pooler) | 5 connections per instance. |
 
 ## site
 
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
+| `DEPLOY_ENV` | Deployment environment on hosts that don't set one (Cloudflare Workers): production, preview or development. Previews create only test data and are noindexed. Also set it as a Workers Builds build variable. | production, preview | optional | no | production \| preview \| development | On Cloudflare Workers the deployment counts as production (test switches stay off); a Workers Builds build without it is noindexed. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap, proposal and invitation links. | production, preview | production | no | https://domain (no trailing slash) | Falls back to a placeholder origin: canonical URLs and emailed links are wrong. Blocks launch. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact address shown on the site. | production, preview | production | no | name@domain | No email address is shown anywhere; the brief form is the only contact path. |
 
@@ -97,12 +98,14 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `FILE_STORAGE` | Where uploaded files are kept. | production, preview, development | optional | no | database \| none (default database when a database is configured) | Files are stored privately in the database (up to FILE_MAX_MB each). |
 | `FILE_MAX_MB` | Maximum upload size. | production, preview, development | optional | no | integer MB, default 4 (Vercel request bodies are limited to 4.5 MB) | 4 MB. |
 
-## Platform variables (set by Vercel, not by us)
+## Platform variables and bindings (set by the host, not by us)
 
-| Variable | Use |
+| Name | Use |
 |---|---|
-| `VERCEL_ENV` | production / preview / development: preview deployments create only test data and are noindexed |
-| `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL` | canonical-origin fallback until `NEXT_PUBLIC_SITE_URL` exists |
+| `HYPERDRIVE` (Cloudflare binding) | Postgres connection through Hyperdrive; preferred over `DATABASE_URL` on Workers |
+| `WORKERS_CI`, `WORKERS_CI_COMMIT_SHA` | Workers Builds: build environment and the commit reported by /api/health |
+| `VERCEL_ENV` | Vercel: production / preview / development (VERCEL_ENV=production can't be overridden) |
+| `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL` | Vercel: canonical-origin fallback until `NEXT_PUBLIC_SITE_URL` exists |
 
 ## Integrations with no interface yet
 

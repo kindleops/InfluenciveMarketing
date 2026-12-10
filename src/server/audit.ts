@@ -1,6 +1,4 @@
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
-import { allowedPrivateHosts, checkUrl, isBlockedAddress, safeFetch } from "./net/safeFetch";
+import { allowedPrivateHosts, checkUrl, isBlockedAddress, isIP, resolveAll, safeFetch } from "./net/safeFetch";
 import type { Db } from "./db";
 import { id, json, now } from "./db";
 import type { Actor } from "./auth/users";
@@ -56,9 +54,9 @@ export async function assertPublicUrl(raw: string): Promise<URL> {
   if (allowedPrivateHosts().includes(url.host)) return url;
   const host = url.hostname.replace(/^\[|\]$/g, "");
   if (isIP(host)) return url;
-  const addrs = await lookup(host, { all: true }).catch(() => []);
+  const addrs = await resolveAll(host);
   if (!addrs.length) throw new Error("That domain does not resolve.");
-  if (addrs.some((a) => isBlockedAddress(a.address))) throw new Error("That address is not public.");
+  if (addrs.some(isBlockedAddress)) throw new Error("That address is not public.");
   return url;
 }
 

@@ -1,0 +1,49 @@
+{
+  // Preview worker for this site on Cloudflare Workers (OpenNext adapter).
+  // The worker name is deliberately brand-neutral; the brand is configuration.
+  // Production is a separate worker with its own config, secrets and database.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "studio-preview",
+  "main": "cf-worker.mjs",
+  "compatibility_date": "2026-11-20",
+  // global_fetch_strictly_public: outbound fetch() can only reach the public
+  // internet, which backs the SSRF guard in src/server/net/safeFetch.ts.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "studio-preview" }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // The outbox runner (src/app/api/internal/events/run); needs the CRON_SECRET secret.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  // Non-secret preview configuration. Secrets (APP_ENCRYPTION_KEY, CRON_SECRET,
+  // SEED_TOKEN, and DATABASE_URL when no Hyperdrive binding is used) are set
+  // with `wrangler secret put` or in the dashboard, never here.
+  "vars": {
+    "DEPLOY_ENV": "preview",
+    "ALLOW_DEV_SEED": "1",
+    "AI_PROVIDER": "test",
+    "WORKFORCE_ADAPTER": "test",
+    "AGREEMENT_TEST_ADAPTER": "1",
+    "MFA_ENFORCEMENT": "off",
+    "PORTAL_DATA": "fixtures",
+    "INQUIRY_WEBHOOK_URL": "https://alerts.example.invalid/hook"
+  },
+  // After creating a Hyperdrive config for the preview database, add:
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive config id>" }],
+
+  "env": {
+    // PREPARED, NOT DEPLOYED. A separate worker with its own database, secrets
+    // and domain; deploy with `opennextjs-cloudflare deploy --env production`
+    // only after the production gates (docs/phase-vi/DEPLOY-CLOUDFLARE.md).
+    // vars and bindings are not inherited from the preview above, so no test
+    // switch can leak into production.
+    "production": {
+      "name": "studio-production",
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "studio-production" }],
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "vars": { "DEPLOY_ENV": "production" }
+      // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<production hyperdrive id>" }]
+    }
+  }
+}

@@ -1,12 +1,16 @@
+import { hostedEnv } from "./platform";
+
 /**
  * Test-only switches can never take effect in a production deployment.
  *
  * A misconfigured production environment must not be able to weaken
- * security or route real work to fixtures: in VERCEL_ENV=production these
- * switches read as unset, whatever their value. Preview deployments (test
- * infrastructure) may use them.
+ * security or route real work to fixtures: in a production deployment
+ * (VERCEL_ENV=production, DEPLOY_ENV=production, or a Cloudflare Worker with
+ * no DEPLOY_ENV) these switches read as unset, whatever their value. Preview
+ * deployments (test infrastructure) may use them.
  */
-export const isProductionDeployment = () => process.env.VERCEL_ENV === "production";
+export const isProductionDeployment = () => hostedEnv() === "production";
+export { hostedEnv as deployEnv };
 
 /** A test-only variable: undefined in a production deployment. */
 export function testOnly(name: string): string | undefined {

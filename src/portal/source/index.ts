@@ -1,4 +1,5 @@
 import "server-only";
+import { isProductionDeployment } from "@/server/env-guard";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import type { ClientRole } from "../model";
@@ -15,13 +16,13 @@ export const ROLE_COOKIE = "portal-demo-role";
  *
  *   fixtures     developer-only demo world. On automatically in `next dev`;
  *                elsewhere only with PORTAL_DATA=fixtures, and never on a
- *                production Vercel deployment. Every screen shows a
+ *                production deployment. Every screen shows a
  *                "Demo data" marker while it is on.
  *   unconnected  no operating backend is wired yet: the portal renders its
  *                access screen and no client data at all.
  */
 export function portalMode(): "fixtures" | "unconnected" {
-  if (process.env.VERCEL_ENV === "production") return "unconnected";
+  if (isProductionDeployment()) return "unconnected";
   const flag = process.env.PORTAL_DATA;
   if (flag === "fixtures") return "fixtures";
   if (flag === "off") return "unconnected";

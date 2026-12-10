@@ -11,6 +11,7 @@
  * non-secret formats, whether it looks valid.
  */
 import type { Db } from "./db";
+import { hostedEnv } from "./platform";
 import { now } from "./db";
 import { staffCan, Forbidden } from "./auth/roles";
 import { ignoredInProduction } from "./env-guard";
@@ -51,7 +52,8 @@ const email = (v: string) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v.trim()) |
 
 export const ENV: EnvVar[] = [
   // Database
-  { name: "DATABASE_URL", integration: "database", purpose: "Primary database. postgres:// in deployed environments; file: for local SQLite.", environments: ALL, required: "production", sensitive: true, format: "postgres://user:pass@host:5432/db?sslmode=require (pooled URL on serverless) or file:./path.sqlite", valid: (v) => /^(postgres(ql)?:\/\/|file:)/.test(v), absent: "Local: SQLite at .data/ascndix.sqlite. On Vercel: no database; inquiries cannot be saved and the workspace is unavailable." },
+  { name: "DATABASE_URL", integration: "database", purpose: "Primary database. postgres:// in deployed environments; file: for local SQLite.", environments: ALL, required: "production", sensitive: true, format: "postgres://user:pass@host:5432/db?sslmode=require (pooled URL on serverless) or file:./path.sqlite", valid: (v) => /^(postgres(ql)?:\/\/|file:)/.test(v), absent: "Local: SQLite at .data/ascndix.sqlite. On Cloudflare Workers a HYPERDRIVE binding is used instead when present; with neither (or on Vercel without it): no database, so inquiries cannot be saved and the workspace is unavailable." },
+  { name: "DEPLOY_ENV", integration: "site", purpose: "Deployment environment on hosts that don't set one (Cloudflare Workers): production, preview or development. Previews create only test data and are noindexed. Also set it as a Workers Builds build variable.", environments: DEPLOYED, required: "optional", sensitive: false, format: "production | preview | development", valid: (v) => ["production", "preview", "development"].includes(v.trim()), absent: "On Cloudflare Workers the deployment counts as production (test switches stay off); a Workers Builds build without it is noindexed." },
   { name: "DATABASE_POOL_MAX", integration: "database", purpose: "Connections per server instance.", environments: ALL, required: "optional", sensitive: false, format: "integer, default 5 (use 1–3 with a transaction pooler)", valid: (v) => /^\d+$/.test(v), absent: "5 connections per instance." },
 
   // Site identity
@@ -127,9 +129,8 @@ export function keyBytes(v: string): number {
 }
 
 export function deploymentEnv(): EnvScope {
-  if (process.env.VERCEL_ENV === "production") return "production";
-  if (process.env.VERCEL_ENV === "preview") return "preview";
-  if (process.env.VERCEL_ENV === "development") return "development";
+  const hosted = hostedEnv();
+  if (hosted) return hosted;
   if (process.env.INSECURE_COOKIES === "1" || process.env.ALLOW_DEV_SEED === "1") return "test";
   return process.env.NODE_ENV === "production" ? "production" : "development";
 }
@@ -137,7 +138,7 @@ export function deploymentEnv(): EnvScope {
 /** Preview deployments and local development may only ever hold test data. */
 export function forcesTestData() {
   const e = deploymentEnv();
-  return e === "preview" || process.env.VERCEL_ENV === "preview";
+  return e === "preview";
 }
 
 export type VarState = { name: string; set: boolean; valid: boolean | null; required: EnvVar["required"]; sensitive: boolean };

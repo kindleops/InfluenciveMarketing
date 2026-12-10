@@ -18,7 +18,13 @@ function wrap(sql: Sql | Tx, root: Sql, inTx: boolean): Db {
   return db;
 }
 
-export async function openPostgres(url: string): Promise<Db> {
+/**
+ * `viaHyperdrive`: the URL is a Cloudflare Hyperdrive binding's local
+ * endpoint; Hyperdrive holds the TLS connection to the database, so the
+ * client must not negotiate TLS itself. `perRequest`: a Workers request scope
+ * (sockets cannot outlive it), so skip the type-discovery round trip.
+ */
+export async function openPostgres(url: string, opts: { viaHyperdrive?: boolean; perRequest?: boolean } = {}): Promise<Db> {
   const { default: postgres } = await import("postgres");
   const host = (() => {
     try {
@@ -33,7 +39,8 @@ export async function openPostgres(url: string): Promise<Db> {
     // Transaction poolers (Supabase/Neon/PgBouncer) can't hold prepared statements.
     prepare: false,
     // Remote databases always use TLS unless the URL says otherwise.
-    ...(!local && !/sslmode=/.test(url) ? { ssl: "require" as const } : {}),
+    ...(!local && !opts.viaHyperdrive && !/sslmode=/.test(url) ? { ssl: "require" as const } : {}),
+    ...(opts.perRequest ? { fetch_types: false } : {}),
     idle_timeout: 20,
     connect_timeout: 10,
     onnotice: () => undefined,

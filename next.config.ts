@@ -1,18 +1,39 @@
+import { execSync } from "node:child_process";
 import type { NextConfig } from "next";
 
 /**
  * Security headers.
  *
  * - CSP: same-origin by default; no plugins, no framing, no foreign form
- *   targets. Scripts need 'unsafe-inline' for Next's inline bootstrap (no
- *   nonce pipeline yet — recorded in the Phase IV tracker); 'unsafe-eval'
- *   only in development.
+ *   targets. Prerendered public pages need 'unsafe-inline' for Next's inline
+ *   bootstrap (no per-request nonce exists for a static file); the private
+ *   surfaces get a strict nonce policy from src/proxy.ts instead.
+ *   'unsafe-eval' only in development.
  * - Private surfaces (workspace, portal, proposals, account, API) and every
  *   non-production deployment send X-Robots-Tag: noindex. Robots rules are a
  *   courtesy; authorization is enforced on the server regardless.
  */
 const dev = process.env.NODE_ENV !== "production";
-const productionDeployment = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true;
+/**
+ * Decided at build time (headers are compiled in). Vercel production is
+ * always production; on Cloudflare Workers Builds (WORKERS_CI=1) a build is
+ * production only when DEPLOY_ENV=production is set as a build variable, so a
+ * forgotten variable fails toward noindex, never toward an indexed preview.
+ */
+const buildEnv =
+  process.env.VERCEL_ENV === "production" ? "production" : process.env.DEPLOY_ENV?.trim() || process.env.VERCEL_ENV || (process.env.WORKERS_CI ? "preview" : undefined);
+const productionDeployment = buildEnv ? buildEnv === "production" : true;
+
+/** The commit this build came from, inlined so /api/health can report it on any host. */
+const buildCommit = (() => {
+  const fromCi = process.env.WORKERS_CI_COMMIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA;
+  if (fromCi) return fromCi.trim();
+  try {
+    return execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  } catch {
+    return "";
+  }
+})();
 
 const csp = [
   "default-src 'self'",
@@ -32,7 +53,6 @@ const csp = [
 ].join("; ");
 
 const common = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -46,12 +66,17 @@ const privateHeaders = [noindex, { key: "Referrer-Policy", value: "no-referrer" 
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { BUILD_COMMIT: buildCommit },
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
   experimental: { optimizePackageImports: ["motion"] },
   async headers() {
     return [
       { source: "/:path*", headers: productionDeployment ? common : [...common, noindex] },
+      // The static policy everywhere except the private surfaces, whose strict
+      // per-request nonce policy comes from src/proxy.ts. (Excluded rather than
+      // overridden: some hosts apply these headers after the proxy runs.)
+      { source: "/((?!workspace$|workspace/|portal$|portal/|account/|p/).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
       { source: "/workspace/:path*", headers: privateHeaders },
       { source: "/workspace", headers: privateHeaders },
       { source: "/portal/:path*", headers: privateHeaders },

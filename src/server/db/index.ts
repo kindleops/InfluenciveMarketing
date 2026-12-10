@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import type { Db } from "./driver";
+import { cloudflareContext, hyperdriveUrl, isWorkersRuntime } from "../platform";
 import { MIGRATIONS } from "./schema";
 
 export type { Db } from "./driver";
@@ -10,23 +11,52 @@ export type { Db } from "./driver";
  *
  *   DATABASE_URL=postgres://…   Postgres (production)
  *   DATABASE_URL=file:./x.db    SQLite at that path
+ *   HYPERDRIVE binding          Postgres through Cloudflare Hyperdrive (Workers)
  *   unset                       SQLite at .data/ascndix.sqlite — except on a
- *                               Vercel deployment, where the filesystem is
- *                               not durable: there the answer is "none", and
- *                               callers must say so instead of pretending.
+ *                               Vercel or Workers deployment, where there is
+ *                               no durable disk: there the answer is "none",
+ *                               and callers must say so instead of pretending.
  */
 export function databaseConfig(): { driver: "postgres"; url: string } | { driver: "sqlite"; file: string } | { driver: "none"; reason: string } {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = hyperdriveUrl() ?? process.env.DATABASE_URL?.trim();
   if (url && /^postgres(ql)?:\/\//.test(url)) return { driver: "postgres", url };
+  if (isWorkersRuntime()) return { driver: "none", reason: "No HYPERDRIVE binding or DATABASE_URL secret is set on this worker, and Workers have no disk for SQLite." };
   if (url && url.startsWith("file:")) return { driver: "sqlite", file: url.slice(5) };
   if (process.env.VERCEL) return { driver: "none", reason: "DATABASE_URL is not set, and a Vercel deployment has no durable disk for SQLite." };
   return { driver: "sqlite", file: join(process.cwd(), ".data", "ascndix.sqlite") };
 }
 
-const g = globalThis as unknown as { __asxDb?: Promise<Db | null> };
+const g = globalThis as unknown as { __asxDb?: Promise<Db | null>; __asxMigrated?: boolean };
+
+/**
+ * Workers cannot share a socket between requests, so there each request gets
+ * its own client (keyed by the request's ExecutionContext). Migrations run
+ * once per isolate.
+ */
+const perRequest = new WeakMap<object, Promise<Db | null>>();
+function workersDb(ctx: object): Promise<Db | null> {
+  let p = perRequest.get(ctx);
+  if (!p) {
+    p = (async () => {
+      const cfg = databaseConfig();
+      if (cfg.driver !== "postgres") return null;
+      const db = await (await import("./postgres")).openPostgres(cfg.url, { viaHyperdrive: Boolean(hyperdriveUrl()), perRequest: true });
+      if (!g.__asxMigrated) {
+        await migrate(db);
+        g.__asxMigrated = true;
+      }
+      return db;
+    })();
+    perRequest.set(ctx, p);
+    p.catch(() => perRequest.delete(ctx));
+  }
+  return p;
+}
 
 /** The process-wide database, migrated. Null when none is configured. */
 export function getDb(): Promise<Db | null> {
+  const ctx = isWorkersRuntime() ? cloudflareContext()?.ctx : undefined;
+  if (ctx) return workersDb(ctx);
   if (!g.__asxDb) {
     g.__asxDb = (async () => {
       const cfg = databaseConfig();
