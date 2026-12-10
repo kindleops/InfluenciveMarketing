@@ -843,3 +843,77 @@ export async function contactDetail(db: Db, actor: Actor, contactId: string) {
     : [[], [], await db.all<{ id: string; at: string; actor_kind: string; actor_label: string; kind: string; summary: string }>("SELECT id, at, actor_kind, actor_label, kind, summary FROM activities WHERE entity_kind = 'contact' AND entity_id = ? ORDER BY at DESC LIMIT 60", [contactId])];
   return { contact, company, opportunities, inquiries, communications: comms, portal, proposals, agreements, activity };
 }
+
+/* ---- Researched prospects (outbound, founder-reviewed) -------------------- */
+
+export type ProspectInput = {
+  company: string;
+  website?: string | null;
+  contactName?: string | null;
+  contactEmail?: string | null;
+  contactRole?: string | null;
+  engagementType: EngagementType;
+  source: "research" | "referral" | "direct";
+  summary: string;
+  /** Publicly observable facts only, each with where it was seen. */
+  evidence?: string | null;
+  /** Personal outreach draft, for review. Nothing is sent from here. */
+  outreachDraft?: string | null;
+  isTest?: boolean;
+};
+
+/**
+ * Record a researched or referred prospect as an opportunity. Same tables and
+ * lifecycle as website inquiries; no message is sent and nothing is
+ * automated. Evidence and the outreach draft are kept as notes on the timeline.
+ */
+export async function createProspect(db: Db, actor: Actor, p: ProspectInput): Promise<{ opportunityId: string; ref: string; existing: boolean }> {
+  assertStaff(actor, "crm.write");
+  const company = p.company.trim().slice(0, 160);
+  if (!company) throw new Error("Company name is required.");
+  const summary = p.summary.trim().slice(0, 600);
+  if (!summary) throw new Error("Say why this business is worth a conversation.");
+  const email = p.contactEmail?.trim().toLowerCase() || null;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("That contact email isn't valid.");
+  let website = p.website?.trim() || null;
+  if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`;
+  if (website) {
+    try {
+      new URL(website);
+    } catch {
+      throw new Error("That website address isn't valid.");
+    }
+  }
+  if (!PATHS[p.engagementType]) throw new Error("Choose an engagement type.");
+  const isTest = Boolean(p.isTest) || (email ? isReservedEmail(email) : false) || forcesTestData();
+  const t = now();
+  return db.tx(async (tx) => {
+    const domain = domainOf(website, email);
+    let co = domain ? await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE domain = ?", [domain]) : undefined;
+    if (!co) co = await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE lower(name) = ?", [company.toLowerCase()]);
+    let companyId = co?.id;
+    if (companyId) {
+      const open = await tx.get<{ id: string; ref: string }>("SELECT id, ref FROM opportunities WHERE company_id = ? AND stage NOT IN ('won','lost') ORDER BY created_at DESC", [companyId]);
+      if (open) return { opportunityId: open.id, ref: open.ref, existing: true };
+    } else {
+      companyId = id("co");
+      await tx.run("INSERT INTO companies (id, name, website, domain, status, is_test, created_at, updated_at) VALUES (?,?,?,?, 'prospect', ?, ?, ?)", [companyId, company, website, domain, isTest ? 1 : 0, t, t]);
+    }
+    let contactId: string | null = null;
+    if (p.contactName?.trim() && email) {
+      const ex = await tx.get<{ id: string }>("SELECT id FROM contacts WHERE email = ?", [email]);
+      contactId = ex?.id ?? id("ct");
+      if (!ex) await tx.run("INSERT INTO contacts (id, company_id, name, email, role_title, created_at, updated_at) VALUES (?,?,?,?,?,?,?)", [contactId, companyId, p.contactName.trim().slice(0, 120), email, p.contactRole?.trim().slice(0, 120) || null, t, t]);
+    }
+    const oppId = id("opp");
+    const ref = await nextRef(tx, "opportunity", "OPP");
+    await tx.run(
+      "INSERT INTO opportunities (id, ref, company_id, contact_id, title, stage, engagement_type, owner_id, source, source_detail, problem, next_action, is_test, created_at, updated_at, stage_changed_at) VALUES (?,?,?,?,?, 'new', ?,?,?,?,?,?,?,?,?,?)",
+      [oppId, ref, companyId, contactId, `${company} — ${summary.slice(0, 80)}`, p.engagementType, actor.id, p.source, JSON.stringify({ via: "workspace", by: actor.name }), summary, "Review the evidence and the outreach draft", isTest || Number(co?.is_test) === 1 ? 1 : 0, t, t, t],
+    );
+    await record(tx, actor, { kind: "opportunity.created", summary: `${ref} recorded by ${actor.name} (${p.source}). No message has been sent.`, opportunityId: oppId, companyId });
+    if (p.evidence?.trim()) await record(tx, actor, { kind: "note", summary: `Public evidence: ${p.evidence.trim().slice(0, 400)}`, detail: { body: p.evidence.trim().slice(0, 8000) }, opportunityId: oppId, companyId });
+    if (p.outreachDraft?.trim()) await record(tx, actor, { kind: "note", summary: `Outreach draft (for review, not sent): ${p.outreachDraft.trim().slice(0, 300)}`, detail: { body: p.outreachDraft.trim().slice(0, 8000) }, opportunityId: oppId, companyId });
+    return { opportunityId: oppId, ref, existing: false };
+  });
+}

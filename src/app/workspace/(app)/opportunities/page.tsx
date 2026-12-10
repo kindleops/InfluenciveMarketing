@@ -53,9 +53,14 @@ export default async function Opportunities({ searchParams }: { searchParams: Pr
         title="Opportunities"
         lead="Every opportunity, filterable and sortable. Potential is what an operator recorded, with its basis, never a forecast."
         actions={
-          <Link href={`/workspace/pipeline${current ? `?${current}` : ""}`} className={s.quiet}>
-            Board view
-          </Link>
+          <>
+            <Link href="/workspace/opportunities/new" className={s.quiet}>
+              New opportunity
+            </Link>
+            <Link href={`/workspace/pipeline${current ? `?${current}` : ""}`} className={s.quiet}>
+              Board view
+            </Link>
+          </>
         }
       />
 
