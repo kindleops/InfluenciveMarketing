@@ -126,9 +126,48 @@ test("security headers, noindex on private surfaces, and crawler rules", async (
   for (const path of ["/workspace/login", "/portal/access", "/account/forgot", "/p/unknown-token"]) {
     const r = await request.get(path, { maxRedirects: 0 });
     expect(r.headers()["x-robots-tag"], path).toContain("noindex");
+    // Private surfaces: strict per-request nonce policy, no 'unsafe-inline' scripts
+    const csp = r.headers()["content-security-policy"] ?? "";
+    const scripts = csp.split(";").find((d) => d.trim().startsWith("script-src")) ?? "";
+    expect(scripts, path).toMatch(/'nonce-[A-Za-z0-9+/=]{16,}'/);
+    expect(scripts, path).toContain("'strict-dynamic'");
+    expect(scripts, path).not.toContain("'unsafe-inline'");
+    expect(csp, path).toContain("frame-ancestors 'none'");
   }
+  const n1 = (await request.get("/workspace/login")).headers()["content-security-policy"];
+  const n2 = (await request.get("/workspace/login")).headers()["content-security-policy"];
+  expect(n1, "a fresh nonce per response").not.toBe(n2);
   const robots = await (await request.get("/robots.txt")).text();
-  for (const p of ["/workspace", "/portal", "/p/", "/account/", "/api/"]) expect(robots).toContain(`Disallow: ${p}`);
+  // Non-production deployments disallow everything; production lists the private paths.
+  if (!/^Disallow: \/\s*$/m.test(robots)) for (const p of ["/workspace", "/portal", "/p/", "/account/", "/api/"]) expect(robots).toContain(`Disallow: ${p}`);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).not.toMatch(/\/(workspace|portal|account)\b|\/p\//);
+});
+
+test("an injected inline script does not run on private surfaces", async ({ page }) => {
+  // Simulates stored XSS: the server's HTML arrives with an extra inline script
+  // that has no nonce. The response's own CSP header is kept.
+  const inject = async (path: string) => {
+    await page.route(`**${path}`, async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace("</body>", "<script>window.__xss=1</script></body>");
+      await route.fulfill({ response: res, body: html });
+    });
+    const violations: string[] = [];
+    page.on("console", (m) => /Content Security Policy/i.test(m.text()) && violations.push(m.text()));
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const ran = await page.evaluate(() => (window as unknown as { __xss?: number }).__xss === 1);
+    const hydrated = await page.evaluate(() => document.documentElement.classList.contains("js"));
+    await page.unroute(`**${path}`);
+    return { ran, hydrated, violations };
+  };
+  for (const path of ["/workspace/login", "/portal/access"]) {
+    const r = await inject(path);
+    expect(r.ran, `${path}: injected script blocked`).toBe(false);
+    expect(r.hydrated, `${path}: the legitimate boot script still runs`).toBe(true);
+  }
+  // The login form still works under the strict policy (client JS hydrated)
+  await page.goto("/workspace/login");
+  await expect(page.getByRole("button", { name: /sign in/i })).toBeEnabled();
 });

@@ -50,6 +50,24 @@ export const POLICIES: Record<PolicyKey, { label: string; cadence: PriceLine["ca
 };
 export const POLICY_KEYS = Object.keys(POLICIES) as PolicyKey[];
 
+/**
+ * The three commercial categories, derived from the pricing model so no
+ * service needs re-entering: discovery and strategy (advisory, assessments),
+ * implementation (fixed or milestone scope), recurring managed services
+ * (monthly). Either path leads to implementation: discovery → paid
+ * assessment → implementation, or discovery → approved proposal → implementation.
+ */
+export type CommercialCategory = "discovery" | "implementation" | "recurring";
+export const CATEGORY_LABEL: Record<CommercialCategory, string> = {
+  discovery: "Discovery and strategy",
+  implementation: "Implementation",
+  recurring: "Recurring managed services",
+};
+export function commercialCategory(method: PolicyKey): CommercialCategory {
+  if (method === "consulting") return "discovery";
+  return POLICIES[method]?.cadence === "monthly" ? "recurring" : "implementation";
+}
+
 export type PolicyConfig = { minCents: number | null; maxCents: number | null; delegateRoles: StaffRole[]; delegateMaxCents: number | null; notes: string };
 export type PolicyRow = { key: PolicyKey; config: PolicyConfig; status: "unapproved" | "approved"; approved_by: string | null; approved_at: string | null; updated_by: string | null; updated_at: string };
 

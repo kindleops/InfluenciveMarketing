@@ -1,5 +1,8 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 
+/** Local runs audit the fixture site; a deployed preview cannot reach it, so it audits a public reserved example domain. */
+const AUDIT_SITE = process.env.E2E_DEPLOYED ? process.env.E2E_AUDIT_SITE || "https://example.com" : "http://127.0.0.1:3199";
+
 /*
  * The Phase III acceptance scenario, end to end through the real UI.
  *
@@ -142,7 +145,7 @@ test("2 · the CRM has the opportunity with its context, qualification and audit
   await page.getByRole("link", { name: COMPANY }).first().click();
   await page.waitForURL(/\/workspace\/companies\/co_/);
   const edit = page.locator("form").filter({ has: page.getByLabel("Website") });
-  await edit.getByLabel("Website").fill("http://127.0.0.1:3199");
+  await edit.getByLabel("Website").fill(AUDIT_SITE);
   await edit.getByRole("button").last().click();
   await expect(edit.getByRole("status")).not.toBeEmpty({ timeout: 20_000 });
   await page.goto(oppUrl);
@@ -150,7 +153,7 @@ test("2 · the CRM has the opportunity with its context, qualification and audit
   // The public audit runs once a website is on record. Add it if the intake didn't collect one.
   const audits = page.getByRole("region", { name: /Business audit/ });
   if (!(await audits.getByText(/completed/i).count())) {
-    await audits.getByRole("textbox", { name: /Website address/ }).fill("http://127.0.0.1:3199");
+    await audits.getByRole("textbox", { name: /Website address/ }).fill(AUDIT_SITE);
     await audits.getByRole("button", { name: "Run public website audit" }).click();
     await waitForMessage(audits);
     await expect(async () => {

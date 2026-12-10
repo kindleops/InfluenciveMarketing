@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan } from "@/server/auth/roles";
-import { ensureCatalog, isPriceApprover, listPolicies, listServices, POLICIES, POLICY_KEYS } from "@/server/catalog";
+import { CATEGORY_LABEL, commercialCategory, ensureCatalog, isPriceApprover, listPolicies, listServices, POLICIES, POLICY_KEYS } from "@/server/catalog";
 import type { ServiceRow } from "@/server/catalog";
 import { ENGAGEMENT_LABEL } from "@/server/lifecycle";
 import { MODULES } from "@/server/proposals";
@@ -153,6 +153,7 @@ function ServiceCard({ svc, canWrite, approver }: { svc: ServiceRow; canWrite: b
       <KV
         rows={[
           ["Engagement", ENGAGEMENT_LABEL[svc.engagement_type] ?? svc.engagement_type],
+          ["Category", CATEGORY_LABEL[commercialCategory(svc.pricing_method)]],
           ["Pricing model", POLICIES[svc.pricing_method]?.label ?? svc.pricing_method],
           ["Price range", r ?? "No price entered"],
           ["Proposal module", svc.template ? MODULES[svc.template]?.label ?? svc.template : "—"],

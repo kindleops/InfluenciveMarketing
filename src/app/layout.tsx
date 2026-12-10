@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BOOT_SCRIPT } from "@/lib/boot-script";
 import localFont from "next/font/local";
 import { brand } from "@/config/brand";
 import "./globals.css";
@@ -85,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Reveal states are only applied when scripts run — no-JS visitors see everything. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;d.classList.add('js');})()`,
+            __html: BOOT_SCRIPT,
           }}
         />
       </head>

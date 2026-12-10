@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { brand } from "@/config/brand";
 import { Ascent } from "@/components/brand/Ascent";
 import "@/components/proposals/print.css";
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-export default function ProposalRoot({ children }: { children: React.ReactNode }) {
+export default async function ProposalRoot({ children }: { children: React.ReactNode }) {
+  // Per-request rendering: the strict CSP nonce (src/proxy.ts) needs it.
+  await connection();
   return (
     <div className={s.shell}>
       <a href="#proposal-main" className="skip-link">

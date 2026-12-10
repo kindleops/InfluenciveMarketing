@@ -53,7 +53,7 @@ export const providerStatus = (p: Provider): { ok: boolean; reason: string } =>
 
 const fmt = (cents: number | null, cur: string) => (cents == null ? "To be confirmed" : new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(cents / 100));
 
-export function renderAgreement(kind: AgreementKind, client: string, ref: string, c: ProposalContent | null, proposalRef: string | null): string {
+export function renderAgreement(kind: AgreementKind, client: string, ref: string, c: ProposalContent | null, proposalRef: string | null, owner?: string | null): string {
   const head = `${AGREEMENT_LABEL[kind]} — ${client}\nBetween ${brand.legalName} ("the Studio") and ${client} ("the Client").\nTemplate notice: this is a starting template for review by counsel before first use. It is not legal advice.\nReference: ${ref}${proposalRef ? ` · Based on accepted proposal ${proposalRef}` : ""}\n`;
   if (kind === "nda") return `${head}\n1. Each party will keep the other's confidential information confidential and use it only to evaluate or perform work together.\n2. Exclusions: information that is public, already known, independently developed or lawfully received from others.\n3. Term: [to be completed].\n4. Return or destroy confidential information on request.\n`;
   if (kind === "msa") return `${head}\n1. Services are described in statements of work that reference this agreement.\n2. Fees and payment terms are set in each statement of work.\n3. Intellectual property: [to be completed by counsel].\n4. Confidentiality, warranties, liability and termination: [to be completed by counsel].\n`;
@@ -88,15 +88,40 @@ export function renderAgreement(kind: AgreementKind, client: string, ref: string
     "8. Acceptance criteria",
     ...c.acceptance.map((s) => `  - ${s}`),
     "",
-    kind === "recurring" ? "9. Term and renewal: monthly, cancellable with [30] days' written notice. [Confirm with counsel.]" : "9. Changes to scope require a signed change order.",
+    ...(kind === "recurring" ? recurringTerms(owner) : ["9. Changes to scope require a signed change order."]),
   ].join("\n");
+}
+
+/**
+ * Recurring services: the terms a managed engagement needs beyond a statement
+ * of work. Operated manually: each month is a retainer invoice (billing.ts)
+ * and a project update; no subscription or automatic charge exists.
+ */
+function recurringTerms(owner?: string | null): string[] {
+  return [
+    "9. Service cadence and delivery",
+    "  - Work is delivered each calendar month against the scope above. Cadence of check-ins: [weekly / fortnightly / monthly — to be confirmed].",
+    "  - Delivery expectations: [response times and delivery windows — to be confirmed].",
+    "",
+    "10. Reporting",
+    "  - A written report each month in the client portal: work completed, results observed and their sources, open items, and the plan for the next month.",
+    "",
+    "11. Fees and payment",
+    "  - Monthly fees are invoiced monthly in advance. Third-party costs (software, media, usage) are disclosed in advance and passed through only as agreed in writing.",
+    "",
+    "12. Term, renewal and termination",
+    "  - Monthly term, renewing each month unless either party gives [30] days' written notice. Changes to scope or fees need a signed change order. [Confirm with counsel.]",
+    "",
+    "13. Commercial owner",
+    `  - ${owner?.trim() || "[Name]"} is the Studio's commercial owner for this agreement: renewals, scope changes and fees go through them.`,
+  ];
 }
 
 type AgreementRow = { id: string; ref: string; opportunity_id: string; proposal_id: string | null; company_id: string; kind: AgreementKind; title: string; body: string; status: "draft" | "ready" | "out_for_signature" | "executed" | "void"; provider: Provider; signers: string | null; executed_at: string | null; evidence: string | null };
 
 export async function prepareAgreement(db: Db, actor: Actor, oppId: string, kind: AgreementKind) {
   assertStaff(actor, "agreement.write");
-  const opp = await db.get<{ company_id: string }>("SELECT company_id FROM opportunities WHERE id = ?", [oppId]);
+  const opp = await db.get<{ company_id: string; owner: string | null }>("SELECT o.company_id, u.name AS owner FROM opportunities o LEFT JOIN users u ON u.id = o.owner_id WHERE o.id = ?", [oppId]);
   if (!opp) throw new Error("Opportunity not found.");
   const company = (await db.get<{ name: string }>("SELECT name FROM companies WHERE id = ?", [opp.company_id]))!;
   let proposal: { id: string; ref: string; approved_version: number } | undefined;
@@ -116,7 +141,7 @@ export async function prepareAgreement(db: Db, actor: Actor, oppId: string, kind
       opp.company_id,
       kind,
       `${AGREEMENT_LABEL[kind]} — ${company.name}`,
-      renderAgreement(kind, company.name, ref, content, proposal?.ref ?? null),
+      renderAgreement(kind, company.name, ref, content, proposal?.ref ?? null, opp.owner),
       actor.id,
       now(),
       now(),

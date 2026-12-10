@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import "@/styles/portal.css";
 
 export const metadata: Metadata = {
@@ -6,6 +7,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function PortalRoot({ children }: { children: React.ReactNode }) {
+export default async function PortalRoot({ children }: { children: React.ReactNode }) {
+  // Per-request rendering: the strict CSP nonce (src/proxy.ts) needs it.
+  await connection();
   return <div data-portal="">{children}</div>;
 }
