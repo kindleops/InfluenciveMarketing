@@ -97,10 +97,10 @@
 .topic {
   display: inline-block;
   margin: 0 0.9em 0 0.35em;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   vertical-align: 0.9em;
   color: rgb(236 231 221 / 0.62);
