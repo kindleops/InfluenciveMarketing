@@ -42,10 +42,10 @@ const ARRIVAL: Record<Arrival, { label: string; time: string; desk: string; day:
   midnight: { label: "00:30", time: "00:30", desk: "00:36", day: "Sat 13 Mar", phrase: "after midnight, as our flight lands late", dining: "Cold plate for two, in the room at 00:45", kitchen: "Cold plate for two, to the room at 00:45", folio: "Cold plate for two", cost: 54 },
 };
 
-const DIET: Record<Diet, { label: string; phrase: string; kitchen: string; note: string }> = {
-  shellfish: { label: "No shellfish", phrase: "My husband doesn't eat shellfish.", kitchen: "No shellfish: crab tart becomes leek and Comté tart", note: "no shellfish" },
-  vegetarian: { label: "Vegetarian", phrase: "We are both vegetarian.", kitchen: "Vegetarian for both: the garden menu", note: "vegetarian" },
-  none: { label: "None noted", phrase: "No dietary needs to mention.", kitchen: "No dietary notes on the profile", note: "the kitchen's choice" },
+const DIET: Record<Diet, { label: string; phrase: string; kitchen: string; note: string; letter: string }> = {
+  shellfish: { label: "No shellfish", phrase: "My husband doesn't eat shellfish.", kitchen: "No shellfish: crab tart becomes leek and Comté tart", note: "no shellfish", letter: "supper will be without shellfish" },
+  vegetarian: { label: "Vegetarian", phrase: "We are both vegetarian.", kitchen: "Vegetarian for both: the garden menu", note: "vegetarian", letter: "supper will be from the garden menu" },
+  none: { label: "None noted", phrase: "No dietary needs to mention.", kitchen: "No dietary notes on the profile", note: "no dietary notes", letter: "the kitchen is ready for you" },
 };
 
 const ROOM: Record<RoomPref, { label: string; pref: string; phrase: string; no: string; type: string; floor: number; slot: number; rate: number; reasons: string[] }> = {
@@ -267,7 +267,7 @@ export function Experience() {
                   <span className={s.num}>{ROMAN[i]}</span>
                   <span className={s.ttl}>{st.label}</span>
                   <span className={s.leader} aria-hidden="true" />
-                  <span className={s.dt}>{i === 5 ? ctx.a.day : st.date}</span>
+                  <span className={s.dt}>{(i === 5 ? ctx.a.day : st.date).replace(/^[A-Z][a-z]{2} /, "")}</span>
                   {i === sim.index && sim.playing && <i className={s.bar} style={{ "--p": sim.progress } as CSSProperties} aria-hidden="true" />}
                 </button>
               </li>
@@ -556,14 +556,16 @@ function Journey({ ctx }: { ctx: Ctx }) {
   }
 
   if (i === 8) {
-    const offers = [`Room ${r.no} is held for Friday 10 to Sunday 12 March`, `arrival at about ${a.time} is noted`, d.label === "None noted" ? "the kitchen has your notes" : `supper will be ${d.note}`, "and the car to the gallery can wait on Saturday at ten"];
+    const offers = [`Room ${r.no} is held for Friday 10 to Sunday 12 March`, `arrival at about ${a.time} is noted`, d.letter, "the car to the gallery can wait on Saturday at ten"];
     if (done.picnic) offers.push("a picnic again, if the weather holds");
-    if (done.table) offers.push("and the same table in town, if you would like it");
+    if (done.table) offers.push("the same table in town, if you would like it");
+    const shown = offers.slice(0, Math.max(1, portion(offers.length, Math.min(1, p * 1.25))));
+    const said = shown.length > 1 && shown.length === offers.length ? `${shown.slice(0, -1).join("; ")}; and ${shown[shown.length - 1]}` : shown.join("; ");
     return (
       <Page i={8} date="Mon 10 Jan · 09:30" title="Private client service." lede="She writes again for the next anniversary. Her private client manager answers from the profile: nothing is asked twice.">
         <div className={s.letter} data-private="">
           <p>
-            Dear Mrs Hart, how lovely. {offers.slice(0, portion(offers.length, Math.min(1, p * 1.25)) || 1).join("; ")}.
+            Dear Mrs Hart, how lovely. {said}.
           </p>
           <p className={s.sign}>Clara Moss, private client manager · clara@wrenmoor.example.com</p>
         </div>

@@ -32,7 +32,7 @@
 }
 .wire {
   fill: none;
-  stroke: rgb(226 190 150 / 0.42);
+  stroke: rgb(226 190 150 / 0.55);
   stroke-width: 1.25;
   transition: stroke 0.25s ease, stroke-width 0.25s ease;
 }
@@ -418,6 +418,7 @@
   color: var(--ink-2);
 }
 .linkBtn {
+  white-space: nowrap;
   min-height: 32px;
   margin-left: auto;
   padding: 0 4px;
@@ -627,7 +628,7 @@
 .parcelGhost {
   display: grid;
   gap: 3px;
-  height: 66px;
+  height: 80px;
   box-sizing: border-box;
   padding: 9px 12px;
   border-radius: 10px;
@@ -1254,7 +1255,7 @@
   transform-origin: left;
 }
 .stepName {
-  width: 200px;
+  width: 236px;
   overflow: hidden;
   color: var(--s-ink);
   white-space: nowrap;
@@ -1334,7 +1335,13 @@
     padding: 0 10px;
   }
   .barStatus {
-    max-width: 170px;
+    max-width: none;
+  }
+  .barTitle {
+    font-size: 0;
+  }
+  .barTitle b {
+    font-size: 19px;
   }
   .body {
     height: auto;
@@ -1346,6 +1353,9 @@
   .store {
     padding: 12px 14px 16px;
   }
+  .storeUrl {
+    display: none;
+  }
   .shop {
     grid-template-columns: 118px minmax(0, 1fr);
     gap: 12px 14px;
@@ -1354,10 +1364,20 @@
     height: 150px;
   }
   .machine {
-    grid-template-rows: auto 440px 120px;
+    grid-template-rows: auto 420px 120px;
   }
   .ports {
     padding: 12px;
+  }
+  .ports button {
+    padding: 6px 7px;
+  }
+  .portName {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+  }
+  .portVal {
+    font-size: 11.5px;
   }
   .detail {
     padding: 14px;

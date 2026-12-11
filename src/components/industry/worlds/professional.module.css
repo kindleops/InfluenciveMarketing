@@ -130,8 +130,8 @@
 
 /* The seal, pressed into the card. */
 .hStamp {
-  left: 43%;
-  top: 13.5%;
+  left: 44%;
+  top: 8.5%;
   width: 21%;
   aspect-ratio: 1;
   transform: rotate(-11deg);
@@ -150,8 +150,8 @@
 }
 .sealArc {
   fill: var(--ox);
-  font: 600 9.6px var(--pw-mono);
-  letter-spacing: 0.14em;
+  font: 600 8.6px var(--pw-mono);
+  letter-spacing: 0.12em;
 }
 .sealMid {
   fill: var(--ox);
@@ -160,8 +160,8 @@
 }
 .sealSub {
   fill: var(--ox);
-  font: 600 7.4px var(--pw-mono);
-  letter-spacing: 0.12em;
+  font: 600 6.8px var(--pw-mono);
+  letter-spacing: 0.04em;
 }
 
 /* The thread from enquiry to matter. */

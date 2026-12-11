@@ -103,7 +103,7 @@ function govern(cr: Record<Ch, number>, r: Rule) {
   });
   const cuts = lines.filter((l) => l.want < 0);
   const incs = lines.filter((l) => l.want > 0);
-  const sumCut = -cuts.reduce((a, l) => a + l.want, 0);
+  const sumCut = cuts.reduce((a, l) => a - l.want, 0);
   const sumInc = incs.reduce((a, l) => a + l.want, 0);
   const moved = Math.min(sumCut, sumInc);
   const giveC = moved ? apportion(cuts.map((l) => (-l.want * moved) / sumCut), moved) : cuts.map(() => 0);
@@ -189,7 +189,7 @@ export default function CampaignIntelligence() {
     { t: "09:09", text: "Consent defaults: denied until the visitor chooses", tone: "ok", meta: "j.okafor" },
     { t: "09:15", text: "5 campaigns created · naming check 5 of 5", tone: "ok", meta: "j.okafor" },
     { t: "09:21", text: <>Negative list <code>nf-neg-core</code> (14 terms) on 3 search campaigns</>, tone: "ok", meta: "j.okafor" },
-    { t: "09:28", text: "18 ad variants saved · all within length limits", tone: "ok", meta: "j.okafor" },
+    { t: "09:28", text: `${VARIANTS} ad variants saved · all within length limits`, tone: "ok", meta: "j.okafor" },
     { t: "09:40", text: `Attribution model for reporting and budgets: ${modelLabel}`, tone: "info", meta: "j.okafor" },
     { t: "09:44", text: <>Budget rule saved · <code>{ruleText}</code></>, tone: "info", meta: "j.okafor" },
     { t: "09:45", text: plan.moved ? `Governor proposal CS-1042: ${usd(plan.moved)}/day across ${plan.lines.filter((l) => l.delta).length} campaigns` : "Governor run CS-1042: no move proposed", tone: "info", meta: "governor" },
@@ -496,6 +496,20 @@ export default function CampaignIntelligence() {
                       </li>
                     ))}
                   </ul>
+                  <dl className={s.csFacts}>
+                    <div>
+                      <dt>Requested by</dt>
+                      <dd>governor · rule {ruleText}</dd>
+                    </div>
+                    <div>
+                      <dt>Evidence</dt>
+                      <dd>{modelLabel} credit · 28 days · observed conversions only</dd>
+                    </div>
+                    <div>
+                      <dt>Daily total</dt>
+                      <dd>{usd(DAILY)} before · {usd(plan.lines.reduce((a, l) => a + l.budget + l.delta, 0))} after</dd>
+                    </div>
+                  </dl>
                   <div className={s.csAct}>
                     <button type="button" className={d.btn} data-primary="" disabled={!pending} onClick={() => decide("approved")}>Approve</button>
                     <button type="button" className={d.btn} disabled={!pending} onClick={() => decide("rejected")}>Reject</button>
@@ -661,7 +675,7 @@ const CAMP: Record<Ch, Camp> = {
     lost: 3,
     groups: [{ name: "ag-brand-core", items: [["northgate facilities", "exact"], ["northgate facilities services", "phrase"], ["northgate fm", "exact"]] }],
     neg: ["login", "invoice"],
-    ad: { h: ["Northgate Facilities", "Facilities Management, US East", "Book a Site Walkthrough", "One Contract for Every Site"], d: ["Planned maintenance, cleaning and compliance for multi-site estates. Book a 30-minute call.", "One account team for HVAC, electrical and fabric repairs across your sites."] },
+    ad: { h: ["Northgate Facilities", "Facilities Management, US East", "Book a Site Walkthrough", "One Contract for Every Site"], d: ["Planned maintenance, cleaning and compliance for multi-site estates. Book a scoping call.", "One account team for HVAC, electrical and fabric repairs across your sites."] },
   },
   fm: {
     name: "nf-srch-lead-facilities-mgmt-us",
@@ -731,6 +745,7 @@ const JOURNEYS: { path: Ch[]; n: number }[] = [
 ];
 const TOTAL_QL = JOURNEYS.reduce((a, j) => a + j.n, 0); // 134
 const MODELLED_QL = 11;
+const VARIANTS = CHS.reduce((a, c) => a + CAMP[c].ad.h.length + CAMP[c].ad.d.length, 0); // 26
 
 const EVENTS = [
   { name: "qualified_lead", source: "CRM webhook", when: "Lead reaches stage Qualified", role: "Primary · bidding", tone: "ok", dedup: "ql_{leadId}", count: `${TOTAL_QL} + ${MODELLED_QL} modelled` },

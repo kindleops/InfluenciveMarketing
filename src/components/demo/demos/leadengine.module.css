@@ -68,12 +68,14 @@
 }
 .colB {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 60px 214px auto minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
 }
 .colC {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
@@ -401,7 +403,7 @@
 }
 .exitLab {
   position: absolute;
-  top: 0;
+  bottom: 2px;
   margin-left: 4px;
   font: 10px var(--font-mono);
   color: #6fdcaa;
@@ -453,6 +455,9 @@
   margin-left: -3px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.lane i:not([data-on]) {
+  visibility: hidden;
 }
 .lane i[data-on][data-k="page"] {
   background: rgb(244 245 247 / 0.7);
@@ -539,6 +544,13 @@
   color: #f4f5f7;
   font-size: 12.5px;
   white-space: nowrap;
+}
+.ruleName > span {
+  flex: none;
+}
+.ruleName > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ruleName small {
   overflow: hidden;
@@ -676,7 +688,7 @@
 }
 .stages li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-columns: minmax(0, 1fr) 156px;
   gap: 0 8px;
   padding: 5px 10px;
   border-radius: 9px;
@@ -839,6 +851,7 @@
   transition: background 300ms;
 }
 .rows time {
+  white-space: nowrap;
   font: 10.5px var(--font-mono);
   color: rgb(244 245 247 / 0.7);
 }
@@ -854,7 +867,7 @@
   font-size: 12px;
   color: #f4f5f7;
 }
-.title,
+.title > span,
 .title small {
   white-space: nowrap;
   overflow: hidden;
@@ -888,7 +901,7 @@
   color: #f1c37a;
   box-shadow: inset 0 0 0 1px rgb(241 195 122 / 0.45);
 }
-.rows li[data-st="cancelled"] .title {
+.rows li[data-st="cancelled"] .title > span {
   text-decoration: line-through;
   text-decoration-color: rgb(241 195 122 / 0.6);
 }
@@ -994,8 +1007,8 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
   font: 10.5px/1.55 var(--font-mono);
   color: #d7dae2;
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Log */
@@ -1061,7 +1074,7 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.07);
   }
   .colB {
-    height: 700px;
+    height: 780px;
     grid-template-rows: 60px 214px auto minmax(0, 1fr);
     border-bottom: 1px solid rgb(255 255 255 / 0.07);
   }
@@ -1077,10 +1090,12 @@
   .ruleName {
     display: grid;
     gap: 1px;
-    white-space: normal;
   }
-  .ruleName small {
-    white-space: nowrap;
+  .ruleName > span {
+    min-width: 0;
+  }
+  .strip ol {
+    grid-auto-columns: minmax(140px, 1fr);
   }
   .split {
     flex-direction: column;
@@ -1099,6 +1114,16 @@
     gap: 12px;
     padding: 0 12px;
   }
+  .big span {
+    display: none;
+  }
+  .stage {
+    width: 17ch;
+    min-width: 0;
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .chart {
     grid-template-columns: 50px minmax(0, 1fr);
     padding-right: 12px;
@@ -1108,7 +1133,7 @@
     display: none;
   }
   .rows li {
-    grid-template-columns: 56px minmax(0, 1fr) 68px;
+    grid-template-columns: 70px minmax(0, 1fr) 70px;
   }
   .kind {
     display: none;

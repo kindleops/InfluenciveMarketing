@@ -216,7 +216,7 @@ function build(c: Cfg) {
 
   const peak = Math.max(...changes.map((x) => score(x).total), w.threshold);
   const yMax = Math.max(100, Math.ceil((peak + 10) / 20) * 20);
-  return { c, fit, ev, acts, score, project, changes, enrichAt, enrichDone, scoredAt, mqlAt, mqlBy, handoff, routeAt, sqlAt, owner, known, taskMade, T, rowState, record, before, log, yMax, crmAt };
+  return { c, ms, fit, ev, acts, score, project, changes, enrichAt, enrichDone, scoredAt, mqlAt, mqlBy, handoff, routeAt, sqlAt, owner, known, taskMade, T, rowState, record, before, log, yMax, crmAt };
 }
 type Run = ReturnType<typeof build>;
 
@@ -261,7 +261,7 @@ export default function LeadEngine() {
     sim.replay();
   };
 
-  const stepsView = STEPS.map((st, k) => ({ id: st.id, label: st.label, detail: stamp(run.T[k]) }));
+  const stepsView = STEPS.map((st, k) => ({ id: st.id, label: st.label, detail: stamp(k < 10 ? run.ms[k] : run.T[k]) }));
   const status = sim.playing ? `${stamp(t)} · ${STEPS[i].label}` : sim.done && !pinned ? `Sales-qualified · sequence stopped (${exit.kind === "reply" ? "replied" : "booked"})` : `Paused · ${stamp(t)}`;
   const tone: Tone = sim.playing ? "run" : sim.done ? "ok" : "idle";
   const sideTabs: { id: Side; label: string; badge?: string }[] = [
@@ -554,7 +554,7 @@ function Model({ run, t, w, setW }: { run: Run; t: number; w: Weights; setW: (w:
           {RULES.filter((r) => r.group === g).map((r) => (
             <div key={r.key} className={s.rule} data-zero={live && !sc.parts[r.key].pts ? "" : undefined}>
               <span className={s.ruleName}>
-                {r.label}
+                <span>{r.label}</span>
                 <small>{evidence(r.key)}</small>
               </span>
               {slider(r.key, `${r.label} weight`, 0, r.max, r.step)}
@@ -569,7 +569,7 @@ function Model({ run, t, w, setW }: { run: Run; t: number; w: Weights; setW: (w:
       ))}
       <div className={s.rule} data-thr="">
         <span className={s.ruleName}>
-          Qualification threshold
+          <span>Qualification threshold</span>
           <small>{live ? `${sc.total} ${sc.total >= w.threshold ? "≥" : "<"} ${w.threshold} now` : "score needed for MQL"}</small>
         </span>
         {slider("threshold", "Qualification threshold", 30, 120, 5)}
@@ -669,7 +669,7 @@ function Lifecycle({ run, t }: { run: Run; t: number }) {
         {`mql   = score >= ${w.threshold} || handRaise  // reply, booking\nroute = mql && (consent || handRaise)\nsql   = owner accepts within 2h`}
       </pre>
       <div className={s.route} data-on={routed ? "" : undefined} aria-label="Routing decision" role="group">
-        <h5>Routing · territory, then round-robin with capacity</h5>
+        <h5>Routing · territory, round-robin, capacity</h5>
         {OWNERS.map((o, k) => {
           const relevant = run.known ? k < 2 : k === 2;
           const chosen = routed && o === run.owner;
@@ -724,7 +724,7 @@ function Sequence({ run, t, canAct, act, restore }: { run: Run; t: number; canAc
               <time>{stamp(r.at)}</time>
               <span className={s.kind}>{r.kind === "op" ? "Ops" : r.kind === "task" ? "Task" : "Email"}</span>
               <span className={s.title}>
-                {r.title}
+                <span>{r.title}</span>
                 <small>{note || " "}</small>
               </span>
               <span className={s.st}>{st}</span>

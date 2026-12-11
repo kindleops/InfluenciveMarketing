@@ -337,6 +337,9 @@
   color: #f4f5f7;
   font-weight: 500;
 }
+.table td:last-child {
+  white-space: nowrap;
+}
 .table tr[data-hidden] td {
   visibility: hidden;
 }
@@ -359,6 +362,9 @@
   font-family: var(--font-mono);
   font-size: 11.5px;
   white-space: nowrap;
+}
+.rankCol {
+  width: 52px;
 }
 .mono small {
   margin-left: 4px;
@@ -400,6 +406,10 @@
   font-size: 11.5px;
   color: rgb(244 245 247 / 0.62);
 }
+/* Line numbers on highlighted lines stay legible (contrast). */
+.codeBox pre span[aria-hidden="true"] {
+  color: rgb(244 245 247 / 0.58);
+}
 .codeBox,
 .tableBox {
   min-height: 0;
@@ -418,6 +428,10 @@
   gap: 10px;
   padding: 14px;
   overflow: hidden;
+}
+.titleCell {
+  width: 100%;
+  max-width: 0;
 }
 .docT {
   display: block;
@@ -808,14 +822,16 @@
   transition: width 400ms var(--ease-out);
 }
 .flags {
+  max-height: 104px;
+  overflow: auto;
+}
+.flags ul {
   display: grid;
   align-content: start;
   gap: 4px;
-  max-height: 104px;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow: auto;
 }
 .flags li {
   display: flex;
@@ -871,9 +887,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px 12px;
   }
-  .verdict {
+  .side > .verdict,
+  .side > .reset {
+    display: block;
+    height: 36px;
     min-height: 0;
-    -webkit-line-clamp: 1;
+    padding-block: 0;
+    line-height: 36px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .panel {
     height: 600px;
@@ -886,7 +910,7 @@
     overflow: auto;
   }
   .index {
-    grid-template-rows: auto auto;
+    display: block;
   }
   .ingest {
     border-left: 0;
@@ -903,10 +927,17 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.07);
   }
   .trace {
-    grid-template-rows: auto 300px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
   }
   .traceL {
-    grid-template-rows: auto 150px;
+    flex: none;
+    grid-template-rows: auto 170px;
+  }
+  .traceR {
+    flex: none;
+    height: 340px;
   }
   .evalAgg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -923,8 +954,29 @@
 }
 
 @media (max-width: 560px) {
+  .wide {
+    display: none;
+  }
+  .docs {
+    padding: 12px 10px;
+  }
+  .docs .table td,
+  .docs .table th {
+    padding-inline: 5px;
+  }
   .side {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .field {
+    grid-template-columns: minmax(0, 1fr) 176px;
+    align-items: center;
+    gap: 10px;
+  }
+  .field > span {
+    flex-direction: column;
+    gap: 1px;
+    white-space: normal;
   }
   .qText {
     flex-basis: 100%;

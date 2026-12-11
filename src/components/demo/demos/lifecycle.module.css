@@ -1208,6 +1208,22 @@ button.node:hover {
   .node[data-node="sup"] .nTitle {
     display: block;
   }
+  .node[data-node="conv"],
+  .node[data-node="sup"] {
+    column-gap: 8px;
+    padding-block: 5px;
+  }
+  .goalRail {
+    padding: 0 10px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .goalRail span {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
   .node[data-node="conv"] .nLine,
   .node[data-node="sup"] .nLine,
   .node[data-node="end"] .nLine {

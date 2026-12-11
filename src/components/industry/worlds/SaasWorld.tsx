@@ -82,6 +82,7 @@ const diff = (a: number | null, b: number | null) => (a == null || b == null ? n
 const HERO: {
   id: Exclude<Stage, "none">;
   label: string;
+  short: string;
   end: number;
   flag: string;
   cohorts: string;
@@ -89,6 +90,7 @@ const HERO: {
   {
     id: "internal",
     label: "Internal",
+    short: "Staff",
     end: 4,
     flag: "staff only",
     cohorts: `${STAFF} staff`,
@@ -96,6 +98,7 @@ const HERO: {
   {
     id: "w1",
     label: "10 accounts",
+    short: "10 accts",
     end: 10,
     flag: "on · 10",
     cohorts: `10 / ${ACCOUNTS}`,
@@ -103,6 +106,7 @@ const HERO: {
   {
     id: "w2",
     label: "25 accounts",
+    short: "25 accts",
     end: 17,
     flag: "on · 25",
     cohorts: `25 / ${ACCOUNTS}`,
@@ -110,6 +114,7 @@ const HERO: {
   {
     id: "all",
     label: "All accounts",
+    short: "All",
     end: 24,
     flag: "on · 171",
     cohorts: `171 / ${ACCOUNTS}`,
@@ -154,8 +159,8 @@ export function Hero() {
     btns.current[to]?.focus();
   };
   const train = [
-    { k: "Commit", v: COMMIT, sub: "212 tests pass" },
-    { k: "Preview", v: "pr-218", sub: "on example.com" },
+    { k: "Commit", v: COMMIT, sub: "tests pass" },
+    { k: "Preview", v: "pr-218", sub: "example.com" },
     { k: "Flag", v: "checklist_v2", sub: st.flag },
     {
       k: "Cohorts",
@@ -176,7 +181,7 @@ export function Hero() {
       <i className={s.crop} data-c="bl" aria-hidden="true" />
       <i className={s.crop} data-c="br" aria-hidden="true" />
       <div className={s.hHead}>
-        <span>Fernbrook Planner · release 2026.12.3</span>
+        <span>Fernbrook · release 2026.12.3</span>
         <span className={s.hLive}>
           <i aria-hidden="true" />
           {st.id === "all" ? "rolled out" : "rolling out"}
@@ -268,8 +273,12 @@ export function Hero() {
             tabIndex={i === sel ? 0 : -1}
             onClick={() => setSel(i)}
             onKeyDown={(e) => onKey(e, i)}
+            aria-label={h.label}
           >
-            {h.label}
+            <span className={s.full}>{h.label}</span>
+            <span className={s.short} aria-hidden="true">
+              {h.short}
+            </span>
           </button>
         ))}
       </div>
@@ -605,7 +614,7 @@ function Rollout({ reading, stage, rolled, sim, onRestore }: { reading: Reading 
     {
       id: "ctrl",
       label: "Flag off",
-      acc: `${ACCOUNTS - onAccounts(stage)} accounts now`,
+      acc: `${rolled ? ACCOUNTS : ACCOUNTS - onAccounts(stage)} accounts now`,
       c: reading?.control,
     },
   ];
@@ -624,7 +633,7 @@ function Rollout({ reading, stage, rolled, sim, onRestore }: { reading: Reading 
           {rows.map((r) => {
             const v = rate(r.c);
             return (
-              <li key={r.id} data-c={r.id} data-empty={!r.c && !r.note ? "" : undefined}>
+              <li key={r.id} data-c={r.id} data-empty={!r.c && !r.note ? "" : undefined} data-nocount={!r.c ? "" : undefined}>
                 <span className={s.coh}>
                   <i aria-hidden="true" />
                   <b>{r.label}</b>
@@ -650,7 +659,7 @@ function Rollout({ reading, stage, rolled, sim, onRestore }: { reading: Reading 
         <p className={s.def}>Activation: a trial user shares a plan with a teammate within 7 days of signup. Counts are cumulative since the flag went on; the dashed line is the flag-off rate.</p>
       </div>
 
-      <aside className={s.sum} aria-label="Reading and decision">
+      <div className={s.sum} role="group" aria-label="Reading and decision">
         <div className={s.sumTop}>
           <div>
             <span className={s.k}>Flag on</span>
@@ -660,12 +669,16 @@ function Rollout({ reading, stage, rolled, sim, onRestore }: { reading: Reading 
           <div>
             <span className={s.k}>Flag off</span>
             <b className={s.mid}>{pct(ctrl)}</b>
-            <small>{d == null ? "difference —" : `difference +${d.toFixed(1)} pts`}</small>
+            <small>{reading ? `${fmt(reading.control.aha)} of ${fmt(reading.control.users)}` : "—"}</small>
           </div>
         </div>
+        <p className={s.delta}>
+          <span>Difference</span>
+          <b data-up={d != null ? "" : undefined}>{d == null ? "—" : `+${d.toFixed(1)} pts`}</b>
+        </p>
         <dl className={s.guard}>
           <div>
-            <dt>Median setup time</dt>
+            <dt>Setup, median</dt>
             <dd>{g ? `${g[0]} · off ${g[1]}` : "—"}</dd>
           </div>
           <div>
@@ -687,7 +700,7 @@ function Rollout({ reading, stage, rolled, sim, onRestore }: { reading: Reading 
             {next ? `${next.label} →` : "Fully rolled out"}
           </button>
         )}
-      </aside>
+      </div>
     </div>
   );
 }
@@ -736,19 +749,21 @@ function Journey({ user, onUser, stage, rolled, shown }: { user: UserId; onUser:
           </div>
         </dl>
       </div>
-      <ol className={s.jList} key={`${user}-${on}`} tabIndex={0} role="region" aria-label={`${u.name}'s trial, signup to plan.shared (scrollable)`}>
-        {rows.map((r, k) => (
-          <li key={k} data-lane={r[1]} data-st={r[3]} data-hidden={k >= shown ? "" : undefined} aria-hidden={k >= shown ? true : undefined}>
-            <time>{r[0]}</time>
-            <span className={s.lane}>{r[1] === "p" ? "Product" : "Message"}</span>
-            <span className={s.jl}>
-              <b>{r[2]}</b>
-              <small>{r[4]}</small>
-            </span>
-            <span className={s.chip}>{r[3] === "aha" ? "aha" : r[3] === "down" ? "stood down" : r[3]}</span>
-          </li>
-        ))}
-      </ol>
+      <div className={s.jList} key={`${user}-${on}`} tabIndex={0} role="region" aria-label={`${u.name}'s trial, signup to plan.shared (scrollable)`}>
+        <ol>
+          {rows.map((r, k) => (
+            <li key={k} data-lane={r[1]} data-st={r[3]} data-hidden={k >= shown ? "" : undefined} aria-hidden={k >= shown ? true : undefined}>
+              <time>{r[0]}</time>
+              <span className={s.lane}>{r[1] === "p" ? "Product" : "Message"}</span>
+              <span className={s.jl}>
+                <b>{r[2]}</b>
+                <small>{r[4]}</small>
+              </span>
+              <span className={s.chip}>{r[3] === "aha" ? "aha" : r[3] === "down" ? "stood down" : r[3]}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
       <p className={s.def}>Every message checks the user&apos;s product events before it sends, and stands down when its reason no longer applies.</p>
     </div>
   );

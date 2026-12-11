@@ -595,6 +595,7 @@
 }
 .qCard[data-empty] {
   display: grid;
+  grid-template-columns: 1fr;
   place-items: center;
   background: transparent;
   box-shadow: none;
@@ -942,6 +943,12 @@
 .bAxis div {
   position: relative;
 }
+.bAxis > span {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--n0);
+}
 .bAxis i {
   position: absolute;
   top: 2px;
@@ -963,6 +970,10 @@
   border-top: 1px solid var(--line);
 }
 .bPlate {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--n0);
   display: grid;
   grid-template-columns: 1fr auto;
   align-content: center;
@@ -1094,6 +1105,7 @@
   background: var(--orange);
   box-shadow: 0 0 10px var(--orange);
   pointer-events: none;
+  z-index: 1;
 }
 .bNowLine em {
   position: absolute;
@@ -1236,6 +1248,15 @@
     height: auto;
     aspect-ratio: 410 / 240;
   }
+  .bPlate small {
+    display: none;
+  }
+  .bPlate b,
+  .bPlate > span:first-of-type {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .xBoard {
     --plate: 128px;
     min-width: 780px;
@@ -1268,7 +1289,22 @@
     gap: 6px;
   }
   .xMain {
-    grid-template-rows: auto auto 380px;
+    grid-template-rows: auto auto 420px;
+  }
+  .xRibbon {
+    height: 112px;
+  }
+  .xNow {
+    align-items: flex-start;
+    height: 40px;
+  }
+  .xStepT {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+    line-height: 1.35;
+    white-space: normal;
   }
   .xMap {
     padding: 8px;

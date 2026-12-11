@@ -342,7 +342,7 @@ export default function LifecycleStudio() {
         <>
           <span className={s.tbLabel}>Follow</span>
           <Segmented label="Customer to follow" options={FOCI} value={focus} onChange={choose} />
-          <button type="button" className={`${d.btn} ${s.send}`} data-primary="" onClick={restart} aria-label={`Send the example events and follow ${c.name}`}>
+          <button type="button" className={`${d.btn} ${s.send}`} data-primary="" onClick={restart} aria-label={`Send events and follow ${c.name}`}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 8h10M8 4l4 4-4 4" />
             </svg>
@@ -419,7 +419,7 @@ export default function LifecycleStudio() {
           <div className={s.lanes}>
             {(Object.keys(NODES) as NodeId[]).map(node)}
             <div className={s.goalRail} data-on={goal && i >= 8 ? "" : undefined}>
-              <span>Goal · subscription_started exits from any step</span>
+              <span>Goal: subscription_started exits from any step</span>
             </div>
           </div>
         </section>
@@ -729,7 +729,7 @@ const NODES: Record<NodeId, { tag: string; title: string; kind: "trigger" | "con
   nudge: { tag: "Email · no", title: "Invite nudge", kind: "email" },
   wait: { tag: "Wait", title: "Until trial_ending", kind: "wait" },
   ending: { tag: "Email", title: "Trial ending", kind: "email" },
-  end: { tag: "Exit", title: "Journey complete", kind: "exit" },
+  end: { tag: "Exit", title: "Completed", kind: "exit" },
   conv: { tag: "Exit · goal", title: "Converted", kind: "exit" },
   sup: { tag: "Exit · gate", title: "Suppressed", kind: "exit" },
 };

@@ -76,7 +76,7 @@ const PORTS: { id: string; name: string; acts: number[]; value: (o: Order, i: nu
   { id: "wms", name: "Warehouse", acts: [4, 5], value: (o, i) => (i < 4 ? "Idle" : i < 5 ? "Picking" : `${o.parcels.length} packed`) },
   { id: "carrier", name: "Carrier", acts: [5, 6], value: (o, i) => (i < 5 ? "Idle" : i < 6 ? `${o.parcels.length} label${o.parcels.length > 1 ? "s" : ""}` : "Delivered") },
   { id: "returns", name: "Returns", acts: [7, 8], value: (_, i) => (i < 7 ? "Idle" : i < 8 ? "RMA open" : "Closed") },
-  { id: "crm", name: "Lifecycle", acts: [6, 9], value: (_, i) => (i < 6 ? "Idle" : i < 9 ? "Shipped email" : "Fit guide") },
+  { id: "crm", name: "Lifecycle", acts: [9, 6], value: (_, i) => (i < 6 ? "Idle" : i < 9 ? "Shipped email" : "Fit guide") },
 ];
 
 function events(o: Order): { step: number; t: string; text: string }[] {
@@ -86,7 +86,7 @@ function events(o: Order): { step: number; t: string; text: string }[] {
     { step: 1, t: "Tue 10:42", text: `order.created · HF-1042 · ${usd(o.total)}` },
     { step: 2, t: "Tue 10:42", text: `payment.authorised · ${usd(o.total)}` },
     ...o.lines.map((l) => ({ step: 3, t: "Tue 10:42", text: `inventory.reserved · ${l.sku} ×${l.qty} · ${LOC[l.loc].short}` })),
-    ...o.parcels.map((p) => ({ step: 4, t: "Tue 11:20", text: `pick.completed · ${LOC[p.loc].short} · ${p.lines.reduce((a, l) => a + l.qty, 0)} units` })),
+    ...o.parcels.map((p) => ({ step: 4, t: "Tue 11:20", text: `pick.completed · ${LOC[p.loc].short} · ${((n) => `${n} unit${n > 1 ? "s" : ""}`)(p.lines.reduce((a, l) => a + l.qty, 0))}` })),
     ...o.parcels.map((p) => ({ step: 5, t: "Tue 11:34", text: `label.created · ${p.tracking}` })),
     { step: 6, t: "Tue 16:05", text: `payment.captured · ${usd(o.total)}` },
     { step: 6, t: "Thu 14:12", text: `shipment.delivered · ${o.parcels.length} of ${o.parcels.length}` },
@@ -276,7 +276,7 @@ export function Experience() {
             <div className={s.machine}>
               <ol className={s.ports} aria-label="Systems (each opens its step)">
                 {PORTS.map((p) => {
-                  const state = p.acts.includes(i) ? "now" : i > p.acts[0] ? "done" : "idle";
+                  const state = p.acts.includes(i) ? "now" : i > Math.min(...p.acts) ? "done" : "idle";
                   return (
                     <li key={p.id} data-state={state}>
                       <button type="button" onClick={() => sim.go(p.acts[0])} aria-current={state === "now" ? "step" : undefined}>
@@ -597,7 +597,7 @@ ${o.lines.map((l) => `    { "sku": "${l.sku}", "qty": ${l.qty}, "price": ${(l.pr
     case 3:
       return (
         <>
-          {head("Inventory", "Reserve across two locations")}
+          {head("Inventory", o.parcels.length > 1 ? "Reserve across two locations" : "One location fills the order")}
           <div className={s.tableWrap}>
             <table className={s.table}>
               <thead>

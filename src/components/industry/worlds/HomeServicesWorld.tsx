@@ -362,8 +362,19 @@ function Board({ lanes, clock, sc, i }: { lanes: Record<TechId, Lane>; clock: nu
   const S = SCEN[sc];
   const highlight = i === 5 ? NEW_JOBS : i === 8 || i === 9 ? [S.job, ...S.changed] : [];
   const pct = (m: number) => `${(m / DAY) * 100}%`;
+  const wrap = useRef<HTMLDivElement>(null);
+  const at = useRef(clock);
+  at.current = clock;
+  // On a narrow screen the board scrolls: bring "now" into view at each step.
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+    const plate = 142;
+    const x = plate + (el.scrollWidth - plate - 14) * (at.current / DAY);
+    el.scrollLeft = Math.max(0, x - el.clientWidth * 0.55);
+  }, [i]);
   return (
-    <div className={s.xBoardWrap} tabIndex={0} role="region" aria-label="Day schedule by technician (scrollable)">
+    <div ref={wrap} className={s.xBoardWrap} tabIndex={0} role="region" aria-label="Day schedule by technician (scrollable)">
       <div className={s.xBoard}>
         <div className={s.bAxis} aria-hidden="true">
           <span />
@@ -838,7 +849,11 @@ function scenario(cfg: { job: string; tag: string; need: string; plan: Plan; alt
   const late = TECHS.flatMap((t) => alt[t.id].stops.filter((x) => x.start > JOBS[x.id].win[1]).map((x) => ({ ...x, tech: t.id })))[0];
   const rejected = late
     ? `${JOBS[late.id].name} stays with ${TECHS.find((t) => t.id === late.tech)!.name} → arrives ${hhmm(late.start)}, after the ${win(JOBS[late.id])} window.`
-    : `the alternative plan drives ${driveOf(alt)} min (+${driveOf(alt) - driveOf(lanes)}) for the same windows.`;
+    : (() => {
+        const moved = BASE_IDS.find((id) => findStop(alt, id)!.tech !== findStop(lanes, id)!.tech)!;
+        const to = TECHS.find((t) => t.id === findStop(alt, moved)!.tech)!.name;
+        return `${JOBS[moved].name} moves to ${to} → ${driveOf(alt)} min of driving (+${driveOf(alt) - driveOf(lanes)}) for the same windows.`;
+      })();
   const em = findStop(lanes, cfg.job)!;
   const labour = Math.round((JOBS[cfg.job].dur / 60) * 118);
   const invoice: [string, number][] = [["Emergency call-out", 149], [`Labour · ${JOBS[cfg.job].dur / 60} h at $118`, labour], cfg.part];

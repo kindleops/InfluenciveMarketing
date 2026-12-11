@@ -855,6 +855,32 @@
 .csLines li[data-big] b {
   color: #f1c37a;
 }
+.csFacts {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+}
+.csFacts div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12px;
+}
+.csFacts dt {
+  font: 10.5px/1.6 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(244 245 247 / 0.62);
+}
+.csFacts dd {
+  margin: 0;
+  color: #d7dae2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .csAct {
   display: flex;
   flex-wrap: wrap;

@@ -59,7 +59,7 @@ const STREETS: { d: string; name: string; tx: number; ty: number; rot?: number }
   { d: "M0 214H480", name: "Alder St", tx: 116, ty: 217 },
   { d: "M0 340H480", name: "Quarry Rd", tx: 380, ty: 343 },
   { d: "M88 0V420", name: "Birch Ln", tx: 91, ty: 170, rot: 90 },
-  { d: "M224 0V420", name: "Wren St", tx: 227, ty: 290, rot: 90 },
+  { d: "M224 0V420", name: "Wren St", tx: 227, ty: 140, rot: 90 },
   { d: "M360 0V420", name: "Hollow Rd", tx: 363, ty: 150, rot: 90 },
 ];
 
@@ -200,6 +200,16 @@ export function Hero() {
         <ParcelMap sel={sel} pulse />
         <MapPins sel={sel} onPick={setSel} label={(x) => `Show the record for ${x.addr}`} />
         <span className={s.heroTag}>Fernhill · example town</span>
+      </div>
+      <div className={s.heroKey} aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <Rose x={20} y={20} r={13} p={p} />
+        </svg>
+        <span data-k="n">Ownership</span>
+        <span data-k="e">Tax</span>
+        <span data-k="s">Permits</span>
+        <span data-k="w">Listing</span>
+        <small>Signal rose · {p.short}</small>
       </div>
       <div className={s.card} role="group" aria-label={`Property record: ${p.addr}`} aria-live="polite">
         <div className={s.cardHead}>
@@ -593,7 +603,7 @@ function BuyerView({ p, step }: { p: Prop; step: number }) {
         <>
           <div className={s.recHead}>
             <h3 className={s.recAddr}>{p.addr}</h3>
-            <p>Shared {step >= 8 ? "Fri" : ""} after the valuation visit</p>
+            <p>Shared Fri, after the valuation visit</p>
           </div>
           <dl className={s.facts}>
             <div>

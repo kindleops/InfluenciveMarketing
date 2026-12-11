@@ -249,7 +249,7 @@ export default function LocalVisibility() {
         <section className={s.mapCol} aria-label="Visibility grid">
           <div className={s.mapHead}>
             <div className={s.mapTitle}>
-              <span className={s.eyebrow}>Visibility grid · example model</span>
+              <span className={s.eyebrow}>Illustrative model · not search data</span>
               <b>
                 {L.name} · “{TERMS[term].label}”
               </b>
@@ -323,7 +323,6 @@ export default function LocalVisibility() {
               <i />
               improved
             </span>
-            <b className={s.badgeIll}>Illustrative · not search data</b>
           </div>
         </section>
 

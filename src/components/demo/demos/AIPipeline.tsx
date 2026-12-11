@@ -252,9 +252,9 @@ export default function AIPipeline() {
     cfg.rerank ? `${ret.ctx.length} kept` : "off",
     `${n0(ans.prompt)} tok`,
     q.tool ? "tool call" : q.retry ? "1 retry" : "answer",
-    q.tool ? "1 call · 120 ms" : "not needed",
+    q.tool ? "120 ms" : "not needed",
     q.retry ? "fail → retry" : "valid",
-    ev.pass ? "gate passed" : "blocked",
+    !evalDone ? `${evalShown}/12 cases` : ev.pass ? "gate passed" : "blocked",
     `${usd6(ans.micro)}`,
   ];
 
@@ -395,7 +395,7 @@ export default function AIPipeline() {
                         return (
                           <tr key={x.id}>
                             <td className={s.mono}>{x.id}</td>
-                            <td>
+                            <td className={s.titleCell}>
                               <span className={s.docT}>{x.title}</span>
                               <span className={s.bar} aria-hidden="true" style={{ width: `${(x.tokens / 3200) * 100}%` }}>
                                 {Array.from({ length: c }, (_, n) => (
@@ -412,7 +412,9 @@ export default function AIPipeline() {
                     </tbody>
                     <tfoot>
                       <tr>
-                        <td colSpan={2}>Total · 6 documents (2 policies, 2 FAQs, 2 help guides)</td>
+                        <td colSpan={2}>
+                          Total · 6 documents<span className={s.wide}> (2 policies, 2 FAQs, 2 help guides)</span>
+                        </td>
                         <td className={s.num}>{n0(docsN)}</td>
                         <td className={s.num}>{i >= S.chunk ? chunkN : "—"}</td>
                         <td className={s.num}>{i >= S.embed ? chunkN : "—"}</td>
@@ -458,7 +460,7 @@ export default function AIPipeline() {
                   <table className={s.table} data-dense="">
                     <thead>
                       <tr>
-                        <th>#</th>
+                        <th className={s.rankCol}>#</th>
                         <th>chunk</th>
                         <th>section · excerpt</th>
                         <th className={s.num}>BM25</th>
@@ -515,7 +517,7 @@ export default function AIPipeline() {
             {view === "prompt" && (
               <div className={s.prompt}>
                 <div className={s.codeBox} role="region" aria-label="Assembled prompt (scrollable)" tabIndex={0}>
-                  <CodeView key={`${qid}${cfg.size}${cfg.k}${cfg.rerank}`} code={promptText(q, ret, ans.allowed, cfg)} lang="text" wrap reveal={i === S.prompt ? p : 1} label="Assembled prompt" />
+                  <CodeView key={`${qid}${cfg.size}${cfg.k}${cfg.rerank}`} code={promptText(q, ret, ans.allowed, cfg)} lang="text" wrap mark={i === S.prompt ? sectionLines(promptText(q, ret, ans.allowed, cfg), Math.min(4, Math.floor(p * 5))) : []} label="Assembled prompt" />
                 </div>
                 <div className={s.budget}>
                   <h4 className={s.h}>Input tokens · call 1</h4>
@@ -556,7 +558,7 @@ export default function AIPipeline() {
                       const sp = ans.spans[n];
                       const vis = spanVisible(n);
                       const none = sp.ms === 0;
-                      const t = n === 5 && q.retry ? "err" : none ? "idle" : "ok";
+                      const t = none ? "idle" : q.retry && (n === 2 || n === 5) ? "warn" : "ok";
                       return (
                         <li key={n}>
                           <button type="button" aria-pressed={span === n} disabled={!vis} onClick={() => setSpanPick({ n, at: i })} data-tone={vis ? t : "idle"} data-none={none || !vis ? "" : undefined}>
@@ -719,13 +721,15 @@ export default function AIPipeline() {
                       ))}
                     </ul>
                     <h4 className={s.h}>Flagged for review</h4>
-                    <ul className={s.flags} role="region" aria-label="Flagged cases (scrollable)" tabIndex={0}>
-                      {flagged.map((f, n) => (
-                        <li key={n} data-tone={f.tone}>
-                          <code>{f.t}</code> <span>{f.why}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className={s.flags} role="region" aria-label="Flagged cases (scrollable)" tabIndex={0}>
+                      <ul>
+                        {flagged.map((f, n) => (
+                          <li key={n} data-tone={f.tone}>
+                            <code>{f.t}</code> <span>{f.why}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -746,7 +750,7 @@ const SPAN_NAMES = (q: Question, cfg: Cfg) => [
   q.tool ? "llm #1 → tool call" : "llm #1 → answer",
   q.tool ? "tool · get_order_status" : "tool · none requested",
   q.tool ? "llm #2 → answer" : q.retry ? "llm #2 · retry" : "llm #2 · not needed",
-  q.retry ? "validate · 1 fail, 1 pass" : "validate · schema",
+  q.retry ? "validate · 2 attempts" : "validate · schema",
 ];
 
 function SpanDetail({ n, q, cfg, ret, ans }: { n: number; q: Question; cfg: Cfg; ret: Ret; ans: ReturnType<typeof answer> }) {
@@ -792,6 +796,14 @@ function promptText(q: Question, ret: Ret, allowed: string[], cfg: Cfg) {
       })
     : ["(no chunk passed the relevance floor)"];
   return `# system · cached prefix\n${SYSTEM}\n\n# context · ${ret.ctx.length} chunks × ${cfg.size} tokens (abbreviated)\n${ctx.join("\n")}\n\n# user\n${q.text}\n\n# tools\nget_order_status(args: GetOrderStatusArgs) → OrderStatus\n\n# response_format\nsupport_answer · citations.id ∈ {${allowed.join(", ")}}`;
+}
+
+/** 1-based line numbers of the n-th "# " section of a prompt (system, context, user, tools, response format). */
+function sectionLines(text: string, n: number) {
+  const lines = text.split("\n");
+  const starts = lines.flatMap((l, k) => (l.startsWith("# ") ? [k] : []));
+  const end = starts[n + 1] ?? lines.length;
+  return Array.from({ length: end - starts[n] }, (_, k) => starts[n] + k + 1).filter((k) => lines[k - 1] !== "");
 }
 
 function ingestCode(size: Size) {
