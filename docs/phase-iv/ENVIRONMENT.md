@@ -54,6 +54,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `INQUIRY_WEBHOOK_URL` | Optional webhook that receives each new inquiry. | production, preview | optional | yes | https URL | Inquiries are saved and visible in the workspace; no webhook delivery. |
 | `INQUIRY_TO_EMAIL` | Studio inbox for new-inquiry alerts (via Resend). | production, preview | optional | no | name@domain | No inquiry alert email. |
 | `INQUIRY_FROM_EMAIL` | Sender for inquiry alerts. | production, preview | optional | no | Name <name@verified-domain> | No inquiry alert email. |
+| `NEXT_PUBLIC_BOOKING_URL` | An approved booking page (https) offered after a brief is sent, for the first conversation. Build-time variable. | production, preview, development | optional | no | https URL of an approved scheduling page | No booking link; the confirmation says we reply with times (manual scheduling). |
 
 ## email
 

@@ -564,6 +564,8 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
   /* ---- Result screens --------------------------------------------------- */
 
   if (outcome.kind === "delivered") {
+    // An approved booking page, when one is configured; otherwise we reply with times (the manual path).
+    const booking = /^https:\/\//.test(process.env.NEXT_PUBLIC_BOOKING_URL ?? "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : null;
     return (
       <div className={`glass ${styles.done}`} data-level="3" role="status">
         <span className={styles.doneMark} aria-hidden="true">
@@ -582,15 +584,31 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
             <span>01</span>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.
           </li>
           <li>
-            <span>02</span>We reply to <b>{a.email}</b> to arrange a first conversation.
+            <span>02</span>
+            {booking ? (
+              <>
+                Pick a time for a first conversation now, or we reply to <b>{a.email}</b> with times.
+              </>
+            ) : (
+              <>
+                We reply to <b>{a.email}</b> to arrange a first conversation.
+              </>
+            )}
           </li>
           <li>
             <span>03</span>If there is a fit, we propose a focused diagnostic to scope the work.
           </li>
         </ol>
-        <Button href="/work" variant="secondary" arrow>
-          Explore our work meanwhile
-        </Button>
+        <div className={styles.doneActions}>
+          {booking && (
+            <Button href={booking} arrow>
+              Book a first conversation
+            </Button>
+          )}
+          <Button href="/work" variant="secondary" arrow>
+            Explore our work meanwhile
+          </Button>
+        </div>
       </div>
     );
   }
