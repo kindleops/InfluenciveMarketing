@@ -99,7 +99,7 @@ test("staff see the commercial model and revenue command center; anonymous visit
   await page.goto("/workspace/commercial");
   await expect(page.getByRole("heading", { name: "Commercial model", level: 1 })).toBeVisible();
   await expect(page.getByText("No agent workforce is connected")).toBeVisible();
-  await expect(page.getByRole("cell", { name: /Multi-agent orchestration/ })).toBeVisible();
+  await expect(page.getByRole("cell", { name: /^Multi-agent orchestration/ }).first()).toBeVisible();
   await page.goto("/workspace/revenue");
   await expect(page.getByRole("heading", { name: "Revenue command center", level: 1 })).toBeVisible();
   await expect(page.getByText("Prospects discovered")).toBeVisible();
