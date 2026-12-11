@@ -29,7 +29,18 @@ export function SectionDock({ items, cta }: { items: { id: string; label: string
     const end = document.querySelector('[aria-labelledby="cta-title"]') ?? document.querySelector("footer");
     let pastHero = false;
     let atEnd = false;
-    const update = () => setShown(pastHero && !atEnd);
+    // An interactive demonstration has its own controls along its bottom
+    // edge; the dock steps aside while a demo fills the band it floats over.
+    const overDemo = new Set<Element>();
+    const update = () => setShown(pastHero && !atEnd && overDemo.size === 0);
+    const band = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.isIntersecting ? overDemo.add(e.target) : overDemo.delete(e.target);
+        update();
+      },
+      { rootMargin: "-82% 0px 0px 0px" },
+    );
+    document.querySelectorAll("[data-demo]").forEach((el) => band.observe(el));
     const gate = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === hero) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
@@ -42,6 +53,7 @@ export function SectionDock({ items, cta }: { items: { id: string; label: string
     return () => {
       spy.disconnect();
       gate.disconnect();
+      band.disconnect();
     };
   }, [items]);
 

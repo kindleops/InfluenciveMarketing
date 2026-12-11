@@ -83,4 +83,11 @@ module.exports = async function consultant() {
   assert.deepEqual(s.systems.sort(), ["excel", "hubspot"]);
   assert.match(s.timeline, /3 months/);
   assert.match(s.role, /founder/);
+
+  // Hand-offs keep their origin in the CRM: a consultant summary is never filed as a Project Architect blueprint.
+  const { sourceOf } = S("crm");
+  assert.equal(sourceOf({ context: { from: "consultant", blueprint: { origin: "consultant" } } }).source, "Solutions consultant");
+  assert.equal(sourceOf({ context: { blueprint: { origin: "consultant" } } }).source, "Solutions consultant");
+  assert.equal(sourceOf({ context: { blueprint: { source: "rules" } } }).source, "Project Architect");
+  assert.equal(sourceOf({ context: { from: "architect" } }).source, "Project Architect");
 };

@@ -49,9 +49,8 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
   const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(false);
+  const [node, setNode] = useState<HTMLElement | null>(null);
   const started = useRef(false);
-  const el = useRef<HTMLElement | null>(null);
-  const io = useRef<IntersectionObserver | null>(null);
   const elapsed = useRef(0);
   const state = useRef({ index: last, playing: false });
   state.current = { index, playing };
@@ -65,14 +64,20 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
     return () => mq.removeEventListener?.("change", on);
   }, []);
 
-  const ref = useCallback((node: HTMLElement | null) => {
-    io.current?.disconnect();
-    el.current = node;
+  // The observer lives in an effect keyed on the element, so a remount
+  // (StrictMode, fast refresh, a parent re-keying) always gets a live one.
+  const ref = useCallback((el: HTMLElement | null) => setNode(el), []);
+  useEffect(() => {
     if (!node || typeof IntersectionObserver !== "function") return;
-    io.current = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
-    io.current.observe(node);
-  }, []);
-  useEffect(() => () => io.current?.disconnect(), []);
+    // "In view" = a third of the demo is visible, or, for a demo taller than
+    // the screen (stacked phone layouts), it fills a good part of the screen.
+    const io = new IntersectionObserver(
+      ([e]) => setInView(e.isIntersecting && (e.intersectionRatio >= 0.3 || e.intersectionRect.height >= window.innerHeight * 0.4)),
+      { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6] },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [node]);
 
   // First time in view: rewind and play (unless reduced motion).
   useEffect(() => {
@@ -92,7 +97,9 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
     let prev = performance.now();
     let shown = -1;
     const tick = (t: number) => {
-      const dt = Math.min(t - prev, 100);
+      // rAF timestamps are frame-start times and can precede the
+      // performance.now() read above: never let time run backwards.
+      const dt = Math.max(0, Math.min(t - prev, 100));
       prev = t;
       const i = state.current.index;
       const dur = steps[i]?.ms ?? 1000;
@@ -108,7 +115,7 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
         setIndex(i + 1);
         setProgress(0);
       } else {
-        const p = elapsed.current / dur;
+        const p = Math.max(0, Math.min(1, elapsed.current / dur));
         // ~20 updates a second is enough for typing and bars.
         if (p - shown >= 0.05) {
           shown = p;

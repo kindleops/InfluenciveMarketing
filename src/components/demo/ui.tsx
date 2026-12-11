@@ -70,7 +70,7 @@ export function Status({ tone = "run", children }: { tone?: Tone; children: Reac
   return (
     <span className={s.status} data-tone={tone}>
       <i aria-hidden="true" />
-      {children}
+      <span className={s.statusText}>{children}</span>
     </span>
   );
 }
@@ -263,9 +263,14 @@ export function EventLog({ items, shown = items.length, label }: { items: LogIte
 }
 
 /** A device outline for responsive previews. */
-export function Device({ kind, children, label }: { kind: "desktop" | "tablet" | "phone"; children: ReactNode; label: string }) {
+/**
+ * A device frame. `role="img"` (the default) suits a static picture; pass
+ * `interactive` when the screen holds working controls so assistive
+ * technology can reach them.
+ */
+export function Device({ kind, children, label, interactive = false }: { kind: "desktop" | "tablet" | "phone"; children: ReactNode; label: string; interactive?: boolean }) {
   return (
-    <div className={s.device} data-kind={kind} role="img" aria-label={label}>
+    <div className={s.device} data-kind={kind} role={interactive ? "group" : "img"} aria-label={label}>
       <div className={s.screen}>{children}</div>
     </div>
   );

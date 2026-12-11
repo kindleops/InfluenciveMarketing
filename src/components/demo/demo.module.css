@@ -706,3 +706,28 @@
     transition: none;
   }
 }
+
+/* Phones: the window lights go, and a long status shortens instead of
+   squeezing the title. The full status stays in the accessible text. */
+@media (max-width: 560px) {
+  .chrome .lights {
+    display: none;
+  }
+  .chrome .status {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 48%;
+  }
+  .chrome .status i {
+    flex: none;
+  }
+  .statusText {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .crumbs {
+    flex: 1 1 52%;
+  }
+}

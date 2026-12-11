@@ -108,6 +108,8 @@ export function sourceOf(i: InquiryInput): { source: string; detail: Record<stri
   const c = i.context ?? {};
   const a = i.attribution ?? {};
   const detail = { ...c, blueprint: c.blueprint ? true : undefined, attribution: a };
+  const bpOrigin = c.blueprint && typeof c.blueprint === "object" ? (c.blueprint as { origin?: unknown }).origin : undefined;
+  if (c.from === "consultant" || bpOrigin === "consultant") return { source: "Solutions consultant", detail };
   if (c.blueprint || c.from === "architect") return { source: "Project Architect", detail };
   if (c.flow) return { source: "Automation library", detail };
   if (c.service) return { source: "Service page", detail };
