@@ -9,26 +9,24 @@ import type { WorldId } from "./registry";
  * experience. Both render on the server too, so the page is complete before
  * hydration and without JavaScript.
  */
-const load = (id: WorldId) => {
-  switch (id) {
-    case "realestate":
-      return () => import("./worlds/RealEstateWorld");
-    case "professional":
-      return () => import("./worlds/ProfessionalWorld");
-    case "homeservices":
-      return () => import("./worlds/HomeServicesWorld");
-    case "saas":
-      return () => import("./worlds/SaasWorld");
-    case "ecommerce":
-      return () => import("./worlds/CommerceWorld");
-    case "hospitality":
-      return () => import("./worlds/HospitalityWorld");
-  }
+// Each import() is written inline inside dynamic() so Next can trace the
+// module and include its CSS in the server-rendered HTML.
+const HEROES: Record<WorldId, ComponentType> = {
+  realestate: dynamic(() => import("./worlds/RealEstateWorld").then((m) => m.Hero)),
+  professional: dynamic(() => import("./worlds/ProfessionalWorld").then((m) => m.Hero)),
+  homeservices: dynamic(() => import("./worlds/HomeServicesWorld").then((m) => m.Hero)),
+  saas: dynamic(() => import("./worlds/SaasWorld").then((m) => m.Hero)),
+  ecommerce: dynamic(() => import("./worlds/CommerceWorld").then((m) => m.Hero)),
+  hospitality: dynamic(() => import("./worlds/HospitalityWorld").then((m) => m.Hero)),
 };
-
-const IDS: WorldId[] = ["realestate", "professional", "homeservices", "saas", "ecommerce", "hospitality"];
-const HEROES = Object.fromEntries(IDS.map((id) => [id, dynamic(() => load(id)().then((m) => m.Hero))])) as Record<WorldId, ComponentType>;
-const EXPERIENCES = Object.fromEntries(IDS.map((id) => [id, dynamic(() => load(id)().then((m) => m.Experience))])) as Record<WorldId, ComponentType>;
+const EXPERIENCES: Record<WorldId, ComponentType> = {
+  realestate: dynamic(() => import("./worlds/RealEstateWorld").then((m) => m.Experience)),
+  professional: dynamic(() => import("./worlds/ProfessionalWorld").then((m) => m.Experience)),
+  homeservices: dynamic(() => import("./worlds/HomeServicesWorld").then((m) => m.Experience)),
+  saas: dynamic(() => import("./worlds/SaasWorld").then((m) => m.Experience)),
+  ecommerce: dynamic(() => import("./worlds/CommerceWorld").then((m) => m.Experience)),
+  hospitality: dynamic(() => import("./worlds/HospitalityWorld").then((m) => m.Experience)),
+};
 
 export function WorldHero({ id }: { id: WorldId }) {
   const C = HEROES[id];

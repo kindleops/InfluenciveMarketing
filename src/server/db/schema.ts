@@ -821,4 +821,66 @@ CREATE INDEX IF NOT EXISTS milestones_status ON milestones(project_id, status);
 CREATE INDEX IF NOT EXISTS files_status ON files(status);
 `,
   },
+  {
+    id: "0005_commercial_architecture",
+    // Engagement classification bands, deliverability verification, staged
+    // agent authority and a cost ledger. Nothing here is approved by default;
+    // amounts exist only once a person enters them.
+    sql: `
+CREATE TABLE IF NOT EXISTS engagement_bands (
+  key TEXT PRIMARY KEY,
+  min_cents BIGINT,
+  max_cents BIGINT,
+  notes TEXT,
+  status TEXT NOT NULL DEFAULT 'unapproved' CHECK (status IN ('unapproved','approved')),
+  approved_by TEXT,
+  approved_at TEXT,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS register_status (
+  key TEXT PRIMARY KEY,
+  deliverability TEXT NOT NULL CHECK (deliverability IN ('ready','conditional','arrangement','not_ready')),
+  note TEXT,
+  verified_by TEXT,
+  verified_at TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS authority_grants (
+  role TEXT PRIMARY KEY,
+  level INTEGER NOT NULL DEFAULT 0 CHECK (level BETWEEN 0 AND 4),
+  status TEXT NOT NULL DEFAULT 'specified' CHECK (status IN ('specified','verified','approved','active','suspended')),
+  limits TEXT,
+  verification TEXT,
+  verified_by TEXT,
+  verified_at TEXT,
+  monitoring TEXT,
+  approved_by TEXT,
+  approved_at TEXT,
+  suspended_reason TEXT,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS commercial_costs (
+  id TEXT PRIMARY KEY,
+  incurred_on TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('acquisition','delivery','contractor','inference','infrastructure','software')),
+  channel TEXT,
+  company_id TEXT,
+  project_id TEXT,
+  amount_cents BIGINT NOT NULL CHECK (amount_cents >= 0),
+  note TEXT,
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_by TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS commercial_costs_on ON commercial_costs(incurred_on);
+CREATE TABLE IF NOT EXISTS commercial_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL
+);
+`,
+  },
 ];

@@ -4,6 +4,9 @@ import { workForService } from "@/content/work";
 import { MANAGED, SYSTEMS, type Readiness } from "@/content/offerings";
 import type { Db } from "../db";
 import { listPolicies, listServices, POLICIES, type PolicyKey } from "../catalog";
+import { CLASSIFICATIONS, PATHWAYS, PATHWAY_KEYS, RECURRING, SERVICES, servicesForPage } from "../commercial/register";
+import { HARD_LIMITS, LEVELS, ACTION_LEVEL } from "../commercial/authority";
+import { agentWorkforceConnected, listBands, listDeliverability, listGrants } from "../commercial/state";
 
 /**
  * The machine-readable capability catalog: everything the company sells,
@@ -68,6 +71,7 @@ export async function capabilityCatalog(db: Db | null) {
       readiness: "available" as Readiness,
       pricing: policyOf(method),
       servicePricingApproved: row?.pricing_status === "approved",
+      registerKeys: servicesForPage(p.slug).map((x) => x.key),
       href: `/services/${p.slug}`,
     };
   });
@@ -106,5 +110,41 @@ export async function capabilityCatalog(db: Db | null) {
     href: `/managed-services#${m.slug}`,
   }));
 
-  return { version: 1, authority: AUTHORITY, counts: { services: services.length, systems: systems.length, managed: managed.length }, services, systems, managed };
+  /* ---- The commercial register: the authoritative definitions ---- */
+  const deliver = db ? await listDeliverability(db).catch(() => []) : [];
+  const bands = db ? await listBands(db).catch(() => []) : [];
+  const grants = db ? await listGrants(db).catch(() => []) : [];
+  const d = (key: string, proposed: string) => {
+    const x = deliver.find((y) => y.key === key);
+    const current = x?.current ?? proposed;
+    const verified = x?.verified ?? false;
+    // An agent may offer a service only once a founder has confirmed it is deliverable.
+    return { deliverability: current, verified, sellable: verified && (current === "ready" || current === "conditional") };
+  };
+  const register = {
+    services: SERVICES.map((x) => ({ key: x.key, name: x.name, pillar: x.pillar, classes: x.classes, pathways: x.pathways, starter: x.starter, recurring: x.recurring, pages: x.pages, basis: x.basis, pricing: policyOf(x.method), ...d(x.key, x.deliverability) })),
+    recurring: RECURRING.map((x) => ({ key: x.key, name: x.name, pillar: x.pillar, offering: x.offering, setup: x.setup, recurring: x.recurring, usage: x.usage, boundary: x.boundary, escalation: x.escalation, from: x.from, pricing: policyOf(x.method), ...d(x.key, x.deliverability) })),
+    classifications: bands.length
+      ? bands.map((b) => ({ key: b.key, label: b.label, cadence: b.cadence, scope: b.scope, status: b.status, ...(b.status === "approved" ? { bandCents: { min: b.minCents, max: b.maxCents } } : {}) }))
+      : Object.entries(CLASSIFICATIONS).map(([key, c]) => ({ key, label: c.label, cadence: c.cadence, scope: c.scope, status: "unapproved" as const })),
+    pathways: PATHWAY_KEYS.map((k) => ({ key: k, ...PATHWAYS[k] })),
+  };
+  const agentAuthority = {
+    workforceConnected: agentWorkforceConnected(),
+    levels: LEVELS,
+    actions: ACTION_LEVEL,
+    hardLimits: HARD_LIMITS,
+    roles: grants.map((g) => ({ role: g.role, name: g.name, division: g.division, ceiling: g.ceiling, specified: g.level, status: g.status, effective: g.effective, blockers: g.blockers })),
+  };
+
+  return {
+    version: 2,
+    authority: AUTHORITY,
+    counts: { services: services.length, systems: systems.length, managed: managed.length, register: register.services.length, recurring: register.recurring.length },
+    services,
+    systems,
+    managed,
+    register,
+    agentAuthority,
+  };
 }

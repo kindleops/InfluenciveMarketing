@@ -42,6 +42,7 @@ export const NAV: NavGroup[] = [
       { href: "/workspace/proposals", label: "Proposals", icon: "send", caps: ["crm.read"], key: "r" },
       { href: "/workspace/agreements", label: "Agreements", icon: "file", caps: ["crm.read"], key: "a" },
       { href: "/workspace/tasks", label: "Tasks", icon: "check", caps: ["crm.read"], key: "t" },
+      { href: "/workspace/revenue", label: "Revenue", icon: "signal", caps: ["reports.read"] },
     ],
   },
   {
@@ -68,6 +69,7 @@ export const NAV: NavGroup[] = [
     group: "Admin",
     items: [
       { href: "/workspace/catalog", label: "Catalog", icon: "grid", caps: ["catalog.write", "reports.read"] },
+      { href: "/workspace/commercial", label: "Commercial model", icon: "layers", caps: ["catalog.write", "reports.read"] },
       { href: "/workspace/settings", label: "Settings", icon: "settings", caps: [], key: "s" },
       { href: "/workspace/account/security", label: "Account security", icon: "lock", caps: [] },
     ],
