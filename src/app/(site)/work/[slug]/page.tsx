@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
-import { WORK_KIND, getWork, work, workName } from "@/content/work";
+import { WORK_KIND, WORK_STAGE, getWork, work, workName } from "@/content/work";
+import { published } from "@/seo/registry";
 import { PageHero } from "@/components/layout/PageHero";
 import { WorkVisual, workPlates } from "@/components/work/WorkVisual";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
@@ -43,6 +44,7 @@ export default async function WorkDetail({ params }: Props) {
 
   const i = work.findIndex((w) => w.slug === item.slug);
   const next = work[(i + 1) % work.length];
+  const related = (item.services ?? []).map((slug) => published.services.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p);
   const kind = WORK_KIND[item.kind];
   const results = item.kind === "client" && item.approval.approved ? item.results : [];
   const [lead, rest] = splitLead(item.challenge);
@@ -73,6 +75,7 @@ export default async function WorkDetail({ params }: Props) {
           { label: item.kind === "concept" ? "For" : "What", value: item.archetype },
           { label: "System", value: item.engagement },
           { label: "Timeline", value: item.duration },
+          ...(item.stage ? [{ label: "Stage", value: WORK_STAGE[item.stage] }] : []),
         ]}
       />
 
@@ -196,6 +199,43 @@ export default async function WorkDetail({ params }: Props) {
                   <p className={styles.evClaim}>{e.claim}</p>
                   <p className={styles.evSupport}>{e.support}</p>
                   {e.ref && <code className={styles.evRef}>{e.ref}</code>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      )}
+
+      {item.shots && item.shots.length > 0 && (
+        <Section tone="dark" labelledBy="shots-title">
+          <div className={styles.editorial}>
+            <Eyebrow index={idx()}>
+              <span id="shots-title">The software, running</span>
+            </Eyebrow>
+            <p className={styles.shotsNote}>Captured from local runs on synthetic data. No customer, financial or personal records appear.</p>
+            <div className={styles.shots}>
+              {item.shots.map((x) => (
+                <figure key={x.src} className={styles.shot}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static, pre-sized screenshots */}
+                  <img src={x.src} alt={x.alt} loading="lazy" decoding="async" width={1440} height={900} />
+                  <figcaption>{x.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {related.length > 0 && (
+        <Section tone="dark" labelledBy="services-title">
+          <div className={styles.editorial}>
+            <Eyebrow index={idx()}>
+              <span id="services-title">The services it demonstrates</span>
+            </Eyebrow>
+            <ul className={styles.related} role="list">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/services/${r.slug}`}>{r.name}</Link>
                 </li>
               ))}
             </ul>

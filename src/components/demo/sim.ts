@@ -49,6 +49,7 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
   const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(false);
+  const [near, setNear] = useState(false);
   const [node, setNode] = useState<HTMLElement | null>(null);
   const started = useRef(false);
   const elapsed = useRef(0);
@@ -76,17 +77,32 @@ export function useSimulation(steps: Step[], opts: { autoplay?: boolean } = {}):
       { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6] },
     );
     io.observe(node);
-    return () => io.disconnect();
+    // "Near" = within a screen's reach but not necessarily visible: the demo
+    // rewinds here, off screen, so the swap from the finished state to the
+    // first step never moves anything the visitor is looking at.
+    const nr = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "0px 0px 400px 0px" });
+    nr.observe(node);
+    return () => {
+      io.disconnect();
+      nr.disconnect();
+    };
   }, [node]);
 
-  // First time in view: rewind and play (unless reduced motion).
+  // First time near: rewind (off screen). First time in view: play.
+  // Reduced motion or autoplay off: neither; the finished state stays.
+  const rewound = useRef(false);
   useEffect(() => {
-    if (!inView || started.current) return;
-    started.current = true;
-    if (reduced || opts.autoplay === false) return;
+    if (started.current || rewound.current || reduced || opts.autoplay === false) return;
+    if (!near && !inView) return;
+    rewound.current = true;
     elapsed.current = 0;
     setIndex(0);
     setProgress(0);
+  }, [near, inView, reduced, opts.autoplay]);
+  useEffect(() => {
+    if (!inView || started.current) return;
+    started.current = true;
+    if (reduced || opts.autoplay === false || !rewound.current) return;
     setPlaying(true);
   }, [inView, reduced, opts.autoplay]);
 

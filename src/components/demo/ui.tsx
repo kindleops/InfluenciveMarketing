@@ -79,7 +79,7 @@ export function Status({ tone = "run", children }: { tone?: Tone; children: Reac
 export function Controls({ sim }: { sim: Sim }) {
   return (
     <div className={s.controls}>
-      <span className={s.sr} aria-live="polite">
+      <span className={s.sr} aria-live="polite" data-demo-step="">
         {sim.playing ? "" : `Step ${sim.index + 1}: ${sim.step.label}`}
       </span>
       <button type="button" className={s.ctl} onClick={sim.prev} disabled={sim.index === 0} aria-label="Previous step">

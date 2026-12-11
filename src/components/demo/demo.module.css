@@ -149,7 +149,11 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+.statusText {
+  white-space: nowrap;
+}
 .status i {
+  flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -473,7 +477,7 @@
   color: #f9c78b;
 }
 .tC {
-  color: rgb(244 245 247 / 0.36);
+  color: rgb(244 245 247 / 0.58);
   font-style: italic;
 }
 .tT {
@@ -515,7 +519,7 @@
   color: var(--c-err);
 }
 .termLine[data-tone="dim"] {
-  color: rgb(244 245 247 / 0.42);
+  color: rgb(244 245 247 / 0.58);
 }
 .prompt {
   color: var(--c-accent);

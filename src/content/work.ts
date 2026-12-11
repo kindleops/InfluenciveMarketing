@@ -11,8 +11,19 @@ import type { PillarId } from "./pillars";
  *             recurring type of company. No client is named and no result
  *             is claimed. `signals` lists what would be measured. (These
  *             were called "blueprints"; their URLs are unchanged.)
+ *   showcase  an engineering showcase: a system built to prove a capability,
+ *             not offered as a product.
  *   client    published client work. Needs the client's name, results the
  *             client has verified and an approval record.
+ *
+ * Products, internal builds and showcases also carry a lifecycle `stage`.
+ * "Deployed" is only allowed with evidence that can be checked (a `ref`).
+ * Anything proprietary (`proprietary: true`) needs a `release` approval
+ * before it can be published, and every screenshot must be from a run on
+ * synthetic data with its redaction reviewed — never a capture of real
+ * customer, financial or personal data. Related `services` link the work
+ * to the service pages it demonstrates; no entry implies that another
+ * company commissioned it.
  *
  * `published: false` keeps an entry out of every list, route, sitemap and
  * search index: only `work` (published and complete) is exported for
@@ -24,7 +35,28 @@ import type { PillarId } from "./pillars";
  */
 export type WorkVisual = "identity" | "growth" | "operations" | "product" | "codebase";
 
-export type WorkKind = "product" | "internal" | "concept" | "client";
+export type WorkKind = "product" | "internal" | "showcase" | "concept" | "client";
+
+/** Lifecycle, stated only as far as it can be shown. */
+export type WorkStage = "prototype" | "in_development" | "internal_use" | "deployed";
+
+export const WORK_STAGE: Record<WorkStage, string> = {
+  prototype: "Prototype",
+  in_development: "In development",
+  internal_use: "In internal use",
+  deployed: "Deployed",
+};
+
+/** A screenshot of the real software, run locally on synthetic data. */
+export type WorkShot = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Always true: captured from a run on synthetic data, never real records. */
+  synthetic: true;
+  /** Who checked the image for names, keys, addresses and figures, and when. */
+  redactionReviewed: { by: string; date: string } | null;
+};
 
 /** What supports a claim: e.g. a file in this repository, a signed approval. */
 export type WorkEvidence = { claim: string; support: string; ref?: string };
@@ -53,6 +85,14 @@ type WorkBase = {
   metaDescription?: string;
   visual: WorkVisual;
   accent: "brand" | "violet" | "cyan" | "gold";
+  /** Products, internal builds and showcases: where it stands. */
+  stage?: WorkStage;
+  /** Service slugs this work demonstrates (links both ways). */
+  services?: string[];
+  shots?: WorkShot[];
+  /** Proprietary systems: true until the founder approves public release. */
+  proprietary?: boolean;
+  release?: { approved: boolean; by: string; date: string };
 };
 
 export type ClientWork = WorkBase & {
@@ -63,7 +103,7 @@ export type ClientWork = WorkBase & {
   testimonial?: { quote: string; name: string; role: string };
 };
 
-export type WorkItem = (WorkBase & { kind: "product" | "internal" | "concept" }) | ClientWork;
+export type WorkItem = (WorkBase & { kind: "product" | "internal" | "showcase" | "concept" }) | ClientWork;
 
 /** How each kind is labelled wherever an entry appears. Honest first. */
 export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: string; note: string; measure: string }> = {
@@ -79,6 +119,13 @@ export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: s
     tag: "Internal build · made for our own use",
     plural: "Internal builds",
     note: "Systems we built for ourselves. Every claim points to something in the source you can verify.",
+    measure: "What is checked, and where",
+  },
+  showcase: {
+    label: "Engineering showcase",
+    tag: "Engineering showcase · built to prove a capability",
+    plural: "Engineering showcases",
+    note: "Systems built to show how we engineer, not sold as products. Each claim names what supports it.",
     measure: "What is checked, and where",
   },
   concept: {
@@ -97,7 +144,7 @@ export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: s
   },
 };
 
-export const WORK_KIND_ORDER: WorkKind[] = ["client", "product", "internal", "concept"];
+export const WORK_KIND_ORDER: WorkKind[] = ["client", "product", "internal", "showcase", "concept"];
 
 const CONCEPT_EVIDENCE: WorkEvidence = {
   claim: "The approach, the system and the measures on this page",
@@ -107,10 +154,12 @@ const CONCEPT_EVIDENCE: WorkEvidence = {
 const TODO = "TODO — needs description and evidence from the owner";
 
 /** A product named by the owner but not yet described. Never published until filled in. */
-const draftProduct = (slug: string, title: string): WorkItem => ({
+const draftProduct = (slug: string, title: string, kind: "product" | "internal" | "showcase" = "product", services: string[] = []): WorkItem => ({
   slug,
-  kind: "product",
+  kind,
   published: false,
+  proprietary: true,
+  services,
   title,
   archetype: TODO,
   engagement: TODO,
@@ -358,10 +407,14 @@ export const allWork: WorkItem[] = [
 
   // Product drafts are written and approved outside this public repository;
   // an entry is added here only when its wording and assets are approved.
-  draftProduct("agntei", "AGNTEI"),
+  draftProduct("agntei", "AGNTEI", "product", ["ai-agent-development", "ai-automation"]),
   draftProduct("leadcommand", "LeadCommand"),
-  draftProduct("signpro", "SignPro"),
+  draftProduct("signpro", "SignPro", "product", ["web-app-development", "backend-development"]),
   draftProduct("reivesti", "Reivesti"),
+  draftProduct("biluxr", "Biluxr"),
+  draftProduct("prominent-cash-offer", "Prominent Cash Offer"),
+  draftProduct("data-acquisition", "Nationwide data acquisition", "internal"),
+  draftProduct("trading-infrastructure", "AI trading infrastructure", "showcase"),
 ];
 
 /** Published and complete: the only entries any page, route or index may show. */
@@ -369,6 +422,12 @@ export function isPublishable(w: WorkItem): boolean {
   if (!w.published) return false;
   if (!w.evidence.length) return false;
   if (w.kind === "client") return !!w.client && w.results.length > 0 && w.results.every((r) => !!r.source) && w.approval.approved;
+  // Proprietary work waits for the founder's release approval.
+  if (w.proprietary && !w.release?.approved) return false;
+  // "Deployed" must be checkable.
+  if (w.stage === "deployed" && !w.evidence.some((e) => !!e.ref)) return false;
+  // Every screenshot must have had its redaction reviewed.
+  if (w.shots?.some((x) => !x.synthetic || !x.redactionReviewed)) return false;
   return true;
 }
 
@@ -383,3 +442,5 @@ export const workOfKind = (kind: WorkKind) => work.filter((w) => w.kind === kind
 export const workCounts = () => WORK_KIND_ORDER.map((kind) => ({ kind, count: workOfKind(kind).length })).filter((k) => k.count > 0);
 /** The name a published entry is shown under: the client's, or its title. */
 export const workName = (w: WorkItem) => (w.kind === "client" ? w.client : w.title);
+/** Published work that demonstrates a service. */
+export const workForService = (slug: string) => work.filter((w) => w.services?.includes(slug));

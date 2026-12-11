@@ -64,6 +64,10 @@ test.describe("service demonstrations", () => {
             for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __shift: number }).__shift += e.value;
           }).observe({ type: "layout-shift" });
         });
+        // Approach the way a visitor does: the demo comes within reach first
+        // (it rewinds there, off screen), then into view (it plays).
+        await page.evaluate((top) => window.scrollTo(0, Math.max(0, top - window.innerHeight - 200)), await demo.evaluate((el) => el.getBoundingClientRect().top + window.scrollY));
+        await page.waitForTimeout(400);
         await demo.scrollIntoViewIfNeeded();
         const box1 = await demo.boundingBox();
         await page.waitForTimeout(3500);
@@ -77,7 +81,7 @@ test.describe("service demonstrations", () => {
         await expect(pause).toBeVisible();
         if ((await pause.getAttribute("aria-label")) === "Pause") await pause.click();
         await expect(demo.getByRole("button", { name: /^(Play|Play again)$/ })).toBeVisible();
-        const live = demo.locator("[aria-live='polite']").first();
+        const live = demo.locator("[data-demo-step]");
         const before = await live.textContent();
         const next = demo.getByRole("button", { name: "Next step" });
         if (await next.isEnabled()) {
@@ -112,7 +116,7 @@ test.describe("service demonstrations · reduced motion", () => {
     await expect(demo.getByRole("button", { name: "Pause" })).toHaveCount(0);
     await expect(demo.getByRole("button", { name: /^Play/ })).toHaveCount(0);
     await demo.getByRole("button", { name: "Validate the input" }).click();
-    await expect(demo.locator("[aria-live='polite']").first()).toContainText("Validate the input");
+    await expect(demo.locator("[data-demo-step]")).toContainText("Validate the input");
   });
 });
 

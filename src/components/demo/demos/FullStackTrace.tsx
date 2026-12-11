@@ -532,7 +532,7 @@ export default function FullStackTrace() {
                   <h4>
                     Customers <span>{rows.filter((r) => r.state !== "rollback").length}</span>
                   </h4>
-                  <ul>
+                  <ul tabIndex={0} aria-label="Customer list (scrollable)">
                     {rows.map((c) => (
                       <li key={c.id} data-state={c.state}>
                         <span className={s.avatar} aria-hidden="true">

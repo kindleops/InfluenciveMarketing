@@ -766,7 +766,7 @@ export default function DesignStudio() {
             </p>
             <div className={s.stage} ref={fitRef}>
               {i === 0 && (
-                <div className={s.board}>
+                <div className={s.board} tabIndex={0} role="region" aria-label="Research findings (scrollable)">
                   {FINDINGS.map((x, n) => (
                     <div key={x.f} data-hidden={p < n * 0.2 ? "" : undefined} aria-hidden={p < n * 0.2 ? true : undefined}>
                       <Finding x={x} />

@@ -13,6 +13,7 @@ import { pageMetadata } from "@/seo/site";
 import { serviceVisual } from "@/components/home/ServiceVisuals";
 import { DemoChapter } from "@/components/demo/DemoChapter";
 import { SERVICE_DEMO } from "@/components/demo/registry";
+import { WORK_KIND, workForService, workName } from "@/content/work";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,6 +40,7 @@ export default async function ServiceLanding({ params }: Props) {
   const start = { label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[p.discipline]}` };
   const combos = combosFor({ service: p.slug });
   const demos = SERVICE_DEMO[p.slug] ?? [];
+  const relatedWork = workForService(p.slug);
   // AI and engineering services show the work product in the hero; the
   // measures move into the page so nothing is lost.
   const product = serviceVisual(p.slug);
@@ -76,6 +78,12 @@ export default async function ServiceLanding({ params }: Props) {
       {demos.map((d, n) => (
         <DemoChapter key={d} id={d} start={start} anchor={n === 0 ? "demo" : `demo-${d}`} service={p.name} />
       ))}
+
+      {relatedWork.length > 0 && (
+        <Chapter id="work" eyebrow="Built by us" title={["Where we’ve built", "this ourselves."]}>
+          <PillLinks label="Related work" items={relatedWork.map((w) => ({ label: `${workName(w)} · ${WORK_KIND[w.kind].label}`, href: `/work/${w.slug}` }))} />
+        </Chapter>
+      )}
 
       <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>
         <Bento items={p.included} />

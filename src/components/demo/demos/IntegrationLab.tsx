@@ -891,7 +891,7 @@ export default function IntegrationLab() {
 
           <section className={s.ledger} aria-label="Delivery ledger">
             <h5 className={s.h5}>Delivery ledger <span>{ev.evt}</span></h5>
-            <div className={s.lscroll}>
+            <div className={s.lscroll} tabIndex={0} role="region" aria-label="Delivery ledger rows (scrollable)">
               <table className={s.ltbl}>
                 <thead><tr><th>time</th><th>hop</th><th>request</th><th>status</th><th>try</th><th>took</th></tr></thead>
                 <tbody>
