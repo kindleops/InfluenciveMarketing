@@ -72,7 +72,8 @@ export default function Hero({ data }: { data: HeroData }) {
             ))}
           </g>
           <path className={s.park} d="M1150 560h250v200h-250zM560 640l110-30 40 90-120 50z" />
-          <path id="sd-river" className={s.river} d="M1180 -20C1120 140 1040 260 900 320S640 470 560 560 380 760 300 860" />
+          <path id="sd-river-label" fill="none" d="M300 860C380 760 480 650 560 560S760 380 900 320 1120 140 1180 -20" />
+          <path className={s.river} d="M1180 -20C1120 140 1040 260 900 320S640 470 560 560 380 760 300 860" />
           <path className={s.riverEdge} d="M1180 -20C1120 140 1040 260 900 320S640 470 560 560 380 760 300 860" />
           <g className={s.roadCase}>
             <path d="M0 430H1440M1060 0V820M200 0L700 820M600 140C800 200 1100 160 1440 220M760 820C820 640 980 600 1440 640" />
@@ -89,14 +90,14 @@ export default function Hero({ data }: { data: HeroData }) {
             HOLLIN BRIDGE
           </text>
           <text className={s.water}>
-            <textPath href="#sd-river" startOffset="44%">
+            <textPath href="#sd-river-label" startOffset="30%">
               River Lessel
             </textPath>
           </text>
           <text className={s.street} x="1350" y="422" textAnchor="end">
             HIGH STREET
           </text>
-          <text className={s.street} x="1072" y="790">
+          <text className={s.street} x="1072" y="740">
             STATION ROAD
           </text>
           <text className={s.parkLabel} x="1275" y="740" textAnchor="middle">
@@ -105,9 +106,9 @@ export default function Hero({ data }: { data: HeroData }) {
 
           <g className={s.grid} data-term={term}>
             {cells.map((x) => (
-              <g key={`${x.c}-${x.r}`} className={s.cell} data-band={band(x.n)} style={{ transitionDelay: `${Math.round(x.d * 70)}ms` }}>
-                <rect x={x.x - 17} y={x.y - 17} width="34" height="34" rx="2" />
-                <text x={x.x} y={x.y + 4} textAnchor="middle">
+              <g key={`${x.c}-${x.r}`} className={s.cell} data-band={band(x.n)} transform={`translate(${x.x} ${x.y})`} style={{ transitionDelay: `${Math.round(x.d * 70)}ms` }}>
+                <rect x="-17" y="-17" width="34" height="34" rx="2" />
+                <text y="4" textAnchor="middle">
                   {x.n > 20 ? "20+" : x.n}
                 </text>
               </g>

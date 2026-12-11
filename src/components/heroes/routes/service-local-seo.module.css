@@ -347,7 +347,7 @@
 }
 .mapNote {
   position: absolute;
-  top: 14px;
+  bottom: 14px;
   right: var(--gutter);
   margin: 0;
   padding: 0.35rem 0.6rem;
@@ -408,14 +408,30 @@
 /* ---- Narrow: the map first, the cartouche below it ------------------- */
 @media (max-width: 1099px) {
   .map {
-    height: clamp(300px, 40svh, 520px);
+    height: clamp(290px, 38svh, 520px);
   }
   .map svg {
     left: 50%;
+    top: 50%;
     right: auto;
+    bottom: auto;
     width: auto;
+    height: 470px;
     aspect-ratio: 1440 / 820;
-    transform: translateX(-64.6%);
+    transform: translate(-64.6%, -50%);
+  }
+  .cell rect {
+    x: -23px;
+    y: -23px;
+    width: 46px;
+    height: 46px;
+  }
+  .cell text {
+    font-size: 19px;
+    y: 7px;
+  }
+  .cell[data-band="d"] text {
+    font-size: 15px;
   }
   .cartouche {
     position: relative;
@@ -446,6 +462,7 @@
   }
   .mapNote {
     top: 10px;
+    bottom: auto;
     right: 10px;
     font-size: 0.625rem;
   }
