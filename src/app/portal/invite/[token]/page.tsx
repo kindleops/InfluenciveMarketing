@@ -6,7 +6,7 @@ import { brand } from "@/config/brand";
 import { getDb } from "@/server/db";
 import { invitationByToken } from "@/server/delivery";
 import { acceptInvite } from "./actions";
-import s from "../../access/access.module.css";
+import s from "./invite.module.css";
 
 // The token is in the URL: never send it on to another site.
 export const metadata: Metadata = { title: "Your invitation", referrer: "no-referrer" };
