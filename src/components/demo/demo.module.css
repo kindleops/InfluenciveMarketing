@@ -455,10 +455,18 @@
   visibility: hidden;
 }
 .caret {
-  display: inline-block;
+  /* Zero-width and inline (not inline-block), so the caret never creates a
+     line-break opportunity or widens a line: wrapped code keeps its breaks. */
+  position: relative;
+  display: inline;
+}
+.caret::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -0.2em;
   width: 7px;
   height: 1.15em;
-  margin: 0 1px -0.2em;
   background: var(--c-accent);
   animation: blink 1s steps(1) infinite;
 }
