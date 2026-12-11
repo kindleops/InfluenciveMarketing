@@ -45,7 +45,7 @@ function Dial({ phase, sel }: { phase: Phase; sel: Sel }) {
         <g key={p.id} className={c.ring} data-on={p.id === phase || undefined}>
           <circle r={RING[p.id]} className={c.ringBase} />
           <path d={arc(RING[p.id], -90, now)} className={c.ringPast} />
-          <text x={6} y={-RING[p.id] + 4} className={c.ringLabel} dominantBaseline="hanging">
+          <text x={-8} y={-RING[p.id] + 5} className={c.ringLabel} textAnchor="end" dominantBaseline="hanging">
             {p.label.toUpperCase()}
           </text>
         </g>

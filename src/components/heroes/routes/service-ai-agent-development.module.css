@@ -555,7 +555,7 @@
     margin-top: 0.9rem;
   }
   .stage {
-    aspect-ratio: 100 / 126;
+    aspect-ratio: 100 / 138;
     margin-top: 1.9rem;
   }
   .wd {
@@ -575,7 +575,7 @@
   }
   .scope {
     width: 100cqw;
-    height: 86cqw;
+    height: 100cqw;
   }
   .scope span {
     left: 0;
@@ -589,7 +589,7 @@
   }
   .door {
     left: 50cqw;
-    top: 86cqw;
+    top: 100cqw;
     width: 12cqw;
     height: 4px;
   }
@@ -633,9 +633,9 @@
   }
   .chamber {
     left: 0;
-    top: 89cqw;
+    top: 103cqw;
     width: 100cqw;
-    height: 37cqw;
+    height: 35cqw;
   }
   .chamber > .k,
   .chamberNote {
@@ -652,10 +652,11 @@
     padding: 0.55rem 0.7rem;
   }
   .blocked {
-    left: 50cqw;
-    top: calc(86cqw - 14px);
-    transform: translate(-50%, -100%);
-    font-size: 9.5px;
+    display: none;
+  }
+  .packet[data-tone="block"]::after {
+    content: " · blocked";
+    color: #fff;
   }
   .packet {
     font-size: 10px;

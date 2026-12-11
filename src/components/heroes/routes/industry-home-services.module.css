@@ -388,6 +388,32 @@
   color: #eef1ef;
 }
 
+.recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+.recent li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid var(--line);
+}
+.recent span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--dim);
+}
+.recent em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
 /* The day, across the whole board. */
 .day {
   grid-column: 1 / -1;
@@ -510,6 +536,16 @@
   }
   .hold {
     margin-top: 0.25rem;
+  }
+  .recent {
+    display: none;
+  }
+  .where {
+    display: none;
+  }
+  .tag {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 

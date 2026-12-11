@@ -73,7 +73,7 @@
   margin: 0;
   display: flex;
   gap: 18px;
-  font: 500 0.66rem var(--font-mono);
+  font: 500 0.66rem/1.4 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -99,9 +99,12 @@
   letter-spacing: -0.02em;
   color: var(--ink);
 }
-.title span,
+/* Lines are set, never re-wrapped: the serif loads late (swap), and a
+   re-wrap would shift the sheet. */
+.title > span,
 .title em {
   display: block;
+  white-space: nowrap;
 }
 .title em {
   font-style: italic;
@@ -150,6 +153,7 @@
   inset: 0 0 auto 0;
   height: 18px;
   pointer-events: none;
+  container-type: inline-size;
 }
 .rail::before {
   content: "";
@@ -175,7 +179,8 @@
 .packet {
   position: absolute;
   top: 3px;
-  left: calc(var(--at) * 100% / 9 + 11px);
+  left: 11px;
+  translate: calc(var(--at) * 100cqw / 9) 0;
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -183,14 +188,14 @@
   box-shadow:
     0 0 0 2px var(--cobalt),
     0 0 0 6px rgb(36 67 201 / 0.15);
-  transition: left 1100ms var(--ease-in-out);
+  transition: translate 1100ms var(--ease-in-out);
 }
 .packet::after {
   content: "EX-0142";
   position: absolute;
   left: 16px;
   top: -16px;
-  font: 600 0.6rem var(--font-mono);
+  font: 600 0.6rem/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--cobalt);
   white-space: nowrap;
@@ -246,7 +251,7 @@
   box-shadow: inset 0 0 0 1px rgb(36 67 201 / 0.4);
 }
 .sn {
-  font: 500 0.66rem var(--font-mono);
+  font: 500 0.66rem/1.4 var(--font-mono);
   letter-spacing: 0.08em;
 }
 .stage[data-on] .sn {
@@ -308,7 +313,7 @@
 .capEx span,
 .capUsers span {
   display: block;
-  font: 500 0.62rem var(--font-mono);
+  font: 500 0.62rem/1.4 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -325,9 +330,29 @@
 .ways {
   grid-area: ways;
 }
+.waysHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.legend {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 0.66rem/1.4 var(--font-mono);
+  color: var(--ink2);
+}
+.legend .dot {
+  position: static;
+  margin-left: 8px;
+}
 .waysTitle {
-  margin: 0 0 8px;
-  font: 500 0.66rem var(--font-mono);
+  margin: 0;
+  font: 500 0.66rem/1.4 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -411,7 +436,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 500 0.66rem var(--font-mono);
+  font: 500 0.66rem/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -475,6 +500,23 @@
   text-underline-offset: 4px;
 }
 
+/* Wide screens: fixed bands, so the late-loading serif and mono faces can
+   re-wrap inside them without moving anything below. */
+@media (min-width: 1181px) {
+  .head {
+    height: 196px;
+  }
+  .stages li {
+    height: 156px;
+  }
+  .stage {
+    overflow: hidden;
+  }
+  .caption {
+    height: 70px;
+  }
+}
+
 /* ---- Narrower desktops --------------------------------------------------- */
 @media (max-width: 1180px) {
   .sParts {
@@ -512,13 +554,22 @@
     gap: 14px;
   }
   .title {
-    font-size: clamp(2.3rem, 11vw, 3.2rem);
+    font-size: clamp(2rem, 9.2vw, 3rem);
   }
   .title em {
     padding-left: 0;
   }
+  .title em span {
+    display: block;
+  }
   .lead {
-    font-size: 0.95rem;
+    font: 400 0.92rem/1.5 var(--font-sans);
+  }
+  .sheet .ctas a {
+    height: 50px;
+    padding: 0 1.05rem 0 1.15rem;
+    font-size: 0.92rem;
+    gap: 0.6rem;
   }
   .rail {
     display: none;

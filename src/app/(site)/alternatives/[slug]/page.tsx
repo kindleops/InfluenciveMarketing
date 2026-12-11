@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { TickList } from "@/components/landing/Interactive";
 import { JsonLd } from "@/components/seo/blocks";
-import { Chapter, Checks, Convert, FaqList, LandingHero, Marquee, Options, RelatedRail, SignalPanel, Statement } from "@/components/landing/Landing";
+import { Chapter, Checks, Convert, FaqList, Marquee, Options, RelatedRail, Statement } from "@/components/landing/Landing";
+import { VersusHero } from "@/components/landing/heroes/VersusHero";
+import { firstSentence } from "@/components/landing/heroes/types";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -35,15 +37,16 @@ export default async function AlternativesPage({ params }: Props) {
     <>
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <LandingHero
+      <VersusHero
         crumbs={trail}
         eyebrow={p.hero.eyebrow}
-        tone="violet"
         title={p.hero.title}
         lead={p.hero.lead}
         primary={{ label: "Compare the options", href: "#options" }}
         secondary={{ label: "How to decide", href: "#decide" }}
-        visual={<SignalPanel label="The options" aside={`${p.options.length} routes`} items={p.options.map((o) => o.name)} chip={["Compared on", "Fit, cost and trade-offs"]} />}
+        a={{ tag: "What you’d replace", name: p.name.replace(/^Alternatives to (hiring )?(an? )?/i, ""), note: p.replacing.heading }}
+        b={{ tag: `${p.options.length} realistic routes`, name: "The alternatives", items: p.options.map((o) => o.name) }}
+        criteria={{ label: "Decide on", items: p.howToDecide.map((x) => firstSentence(x).replace(/[.:]$/, "")) }}
       />
       <Marquee items={p.options.map((x) => x.name)} tone={"violet"} />
       <Chapter id="replacing" eyebrow="What you’re replacing" title={[p.replacing.heading, ""]}>

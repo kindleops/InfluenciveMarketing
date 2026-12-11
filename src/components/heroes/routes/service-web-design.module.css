@@ -1,1 +1,508 @@
-/* service-web-design */
+/* Web design: an ivory proof sheet laid on the dark site. Ink type, one
+   warm vermilion for proof marks and grid lines, Instrument Serif display
+   with Newsreader text. Motion is limited to the grid being ruled in once. */
+.hero {
+  padding: calc(var(--header-h) + 0.25rem) 0.75rem 0.75rem;
+  background: var(--color-void);
+}
+.sheet {
+  --ink: #191612;
+  --ink-2: #47413a;
+  --ink-3: #5f584d;
+  --paper: #f3efe6;
+  --proof: #fffdf8;
+  --verm: #a7351c;
+  --grid: rgb(167 53 28 / 0.05);
+  --grid-line: rgb(167 53 28 / 0.34);
+  /* the site's tokens, re-inked for a light surface */
+  --light: var(--ink);
+  --text-inverse: var(--paper);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-faint: #8d8476;
+  --border-default: rgb(25 22 18 / 0.28);
+  --border-strong: rgb(25 22 18 / 0.5);
+  position: relative;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 1.1rem clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem) 2rem;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgb(25 22 18 / 0.035) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+    var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+}
+
+/* ---- Folio line ------------------------------------------------------- */
+.folio {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgb(25 22 18 / 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.folio .crumbs {
+  padding: 0;
+}
+.folioMid {
+  color: var(--verm);
+}
+.folioEnd {
+  justify-self: end;
+}
+
+/* ---- Display type ----------------------------------------------------- */
+.h1 {
+  margin-top: clamp(1rem, 0.5rem + 1.4vw, 1.9rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.1rem, 0.9rem + 6.3vw, 7.1rem);
+  line-height: 0.9;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+.h1 span {
+  display: block;
+}
+.h1 em {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+
+/* ---- The spread ------------------------------------------------------- */
+.spread {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(16rem, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 0.5rem + 1.6vw, 2.25rem);
+  margin-top: clamp(1.25rem, 0.5rem + 1.6vw, 2.1rem);
+}
+.proof {
+  position: relative;
+  margin: 0;
+}
+.cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.cap b {
+  font-weight: 400;
+  color: var(--verm);
+}
+.paper {
+  position: relative;
+  width: var(--pw);
+  height: var(--ph);
+  background: var(--proof);
+  box-shadow:
+    0 0 0 1px rgb(25 22 18 / 0.1),
+    0 18px 30px -22px rgb(25 22 18 / 0.45);
+}
+/* crop marks, set off the corners as on a printed proof */
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--verm), var(--verm)) 0 10px / 7px 1px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) 100% 10px / 7px 1px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) 0 calc(100% - 10px) / 7px 1px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) 100% calc(100% - 10px) / 7px 1px no-repeat;
+}
+.paper::after {
+  background:
+    linear-gradient(var(--verm), var(--verm)) 10px 0 / 1px 7px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) calc(100% - 10px) 0 / 1px 7px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) 10px 100% / 1px 7px no-repeat,
+    linear-gradient(var(--verm), var(--verm)) calc(100% - 10px) 100% / 1px 7px no-repeat;
+}
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.p1 {
+  --pw: 500px;
+  --ph: 348px;
+  --k: calc(500 / 1440);
+}
+.p2 {
+  --pw: 222px;
+  --ph: 296px;
+  --k: calc(222 / 834);
+}
+.p3 {
+  --pw: 116px;
+  --ph: 244px;
+  --k: calc(116 / 390);
+}
+
+/* ---- The page, at its real width, scaled onto the proof --------------- */
+.page {
+  --cols: 12;
+  --m: 72px;
+  --g: 24px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: calc(var(--ph) / var(--k));
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+.page[data-bp="t"] {
+  --cols: 8;
+  --m: 40px;
+  --g: 20px;
+  width: 834px;
+}
+.page[data-bp="p"] {
+  --cols: 4;
+  --m: 20px;
+  --g: 16px;
+  width: 390px;
+}
+.grid,
+.layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--g);
+  padding-inline: var(--m);
+}
+.layout {
+  position: relative;
+  inset: auto;
+  align-content: start;
+  row-gap: 0;
+}
+.grid {
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-out);
+}
+.grid i {
+  background: var(--grid);
+  border-inline: 1px solid var(--grid-line);
+  transform-origin: 50% 0;
+  animation: rule 1100ms var(--ease-out) both;
+  animation-delay: calc(300ms + var(--n) * 45ms);
+}
+.page[data-bp="t"] .grid i {
+  border-width: 2px;
+}
+.page[data-bp="p"] .grid i {
+  border-width: 2px;
+}
+@keyframes rule {
+  from {
+    transform: scaleY(0);
+  }
+}
+.sheet[data-grid="off"] .grid {
+  opacity: 0;
+}
+
+/* page content: every block is placed on the column grid */
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  border-bottom: 1px solid #e4ded2;
+  font-size: 18px;
+}
+.nav b {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+}
+.links {
+  display: flex;
+  gap: 36px;
+  color: var(--ink-2);
+}
+.links span:last-child {
+  padding: 12px 22px;
+  background: var(--ink);
+  color: var(--proof);
+}
+.page[data-bp="t"] .links span:not(:last-child),
+.page[data-bp="p"] .links span:not(:last-child) {
+  display: none;
+}
+.headline {
+  grid-column: 1 / span 7;
+  margin-top: 88px;
+  font-family: var(--font-serif);
+  font-size: 104px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.img {
+  grid-column: 8 / -1;
+  grid-row: span 2;
+  height: 520px;
+  margin-top: 96px;
+  background:
+    radial-gradient(60% 46% at 50% 100%, #ead9bd 0 99%, transparent 100%),
+    linear-gradient(90deg, transparent 0 18%, rgb(25 22 18 / 0.12) 18% 19%, transparent 19% 81%, rgb(25 22 18 / 0.12) 81% 82%, transparent 82%),
+    linear-gradient(180deg, #c8b293, #9b8061 70%, #6f5a43);
+}
+.para {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 14px;
+  margin-top: 40px;
+}
+.para i,
+.feat i {
+  height: 14px;
+  background: #d8d1c4;
+}
+.para i:last-child,
+.feat i:last-child {
+  width: 62%;
+}
+.feat {
+  grid-column: span 4;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.feat b {
+  margin-bottom: 6px;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+}
+/* tablet composition: 8 columns */
+.page[data-bp="t"] .headline {
+  grid-column: 1 / span 7;
+  margin-top: 64px;
+  font-size: 84px;
+}
+.page[data-bp="t"] .img {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  height: 380px;
+  margin-top: 40px;
+}
+.page[data-bp="t"] .para {
+  grid-column: 1 / span 6;
+}
+.page[data-bp="t"] .feat {
+  margin-top: 56px;
+}
+/* phone composition: 4 columns */
+.page[data-bp="p"] .nav {
+  height: 72px;
+}
+.page[data-bp="p"] .nav b {
+  font-size: 28px;
+}
+.page[data-bp="p"] .headline {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+  font-size: 58px;
+}
+.page[data-bp="p"] .img {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  height: 300px;
+  margin-top: 28px;
+}
+.page[data-bp="p"] .para {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+}
+.page[data-bp="p"] .feat {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+}
+
+/* ---- Notes column ------------------------------------------------------ */
+.notes {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.1rem;
+  padding-left: clamp(0rem, -1rem + 1.6vw, 1.25rem);
+  border-left: 1px solid rgb(25 22 18 / 0.18);
+}
+.notesLabel {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--verm);
+}
+.lead {
+  max-width: 36ch;
+  font-family: var(--font-newsreader);
+  font-size: clamp(1.02rem, 0.92rem + 0.3vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ctas .ink:hover {
+  background: #000;
+}
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.toggle i {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border: 1px solid var(--ink-2);
+  border-radius: 999px;
+}
+.toggle i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition: transform 250ms var(--ease-out);
+}
+.toggle[aria-pressed="true"] i {
+  border-color: var(--verm);
+}
+.toggle[aria-pressed="true"] i::after {
+  background: var(--verm);
+  transform: translateX(14px);
+}
+
+/* ---- Medium widths: the desktop proof steps down ---------------------- */
+@media (max-width: 1279px) {
+  .p1 {
+    --pw: 400px;
+    --ph: 280px;
+    --k: calc(400 / 1440);
+  }
+  .p2 {
+    --pw: 180px;
+    --ph: 240px;
+    --k: calc(180 / 834);
+  }
+  .p3 {
+    --pw: 96px;
+    --ph: 200px;
+    --k: calc(96 / 390);
+  }
+}
+@media (max-width: 1023px) {
+  .spread {
+    grid-template-columns: auto auto 1fr;
+  }
+  .proof:first-child {
+    display: none;
+  }
+}
+
+/* ---- Phone: type, then the two narrow proofs, then the notes ---------- */
+@media (max-width: 640px) {
+  .hero {
+    padding: calc(var(--header-h) + 0.25rem) 0.5rem 0.5rem;
+  }
+  .sheet {
+    padding: 0.9rem 1rem 1.5rem;
+  }
+  .folio {
+    grid-template-columns: 1fr;
+  }
+  .folioMid,
+  .folioEnd {
+    display: none;
+  }
+  .h1 {
+    font-size: 3.35rem;
+    line-height: 0.92;
+  }
+  .h1 em {
+    text-align: left;
+    padding-left: 12%;
+  }
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 1.5rem 1rem;
+  }
+  .proof {
+    justify-self: center;
+  }
+  .p2 {
+    --pw: 168px;
+    --ph: 224px;
+    --k: calc(168 / 834);
+  }
+  .p3 {
+    --pw: 104px;
+    --ph: 214px;
+    --k: calc(104 / 390);
+  }
+  .notes {
+    grid-column: 1 / -1;
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid rgb(25 22 18 / 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid i {
+    animation: none;
+  }
+  .grid,
+  .toggle i::after {
+    transition: none;
+  }
+}

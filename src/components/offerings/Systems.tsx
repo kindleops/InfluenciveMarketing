@@ -115,14 +115,21 @@ const ACCENT: Record<BusinessSystem["pillar"], string> = { build: "#9aa8ff", aut
 export function StageStrip({ slug }: { slug: string }) {
   const on = new Set(PATHS[slug]?.stages ?? []);
   return (
-    <ol className={s.strip} aria-label={`Stages it builds: ${on.size} of ${STAGES.length}`}>
-      {STAGES.map((st) => (
-        <li key={st.id} data-on={on.has(st.id) || undefined}>
-          <span aria-hidden="true">{st.n}</span>
-          <span className={on.has(st.id) ? s.stripName : "sr-only"}>{on.has(st.id) ? st.short : `${st.short} (not included)`}</span>
-        </li>
-      ))}
-    </ol>
+    <div className={s.stripWrap}>
+      <ol className={s.strip} aria-label={`Stages it builds: ${on.size} of ${STAGES.length}`}>
+        {STAGES.map((st) => (
+          <li key={st.id} data-on={on.has(st.id) || undefined}>
+            <span aria-hidden="true">{st.n}</span>
+            <span className="sr-only">{on.has(st.id) ? st.name : `${st.name} (not built)`}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={s.stripNames} aria-hidden="true">
+        {STAGES.filter((st) => on.has(st.id))
+          .map((st) => st.short)
+          .join(" · ")}
+      </p>
+    </div>
   );
 }
 

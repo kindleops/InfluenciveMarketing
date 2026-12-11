@@ -10,6 +10,9 @@ import a from "./architecture.module.css";
 
 type Link2 = { label: string; href: string };
 
+/* Numbered in the same order as the register below the hero. */
+const ORDERED = (["build", "automate", "grow"] as const).flatMap((p) => SYSTEMS.filter((x) => x.pillar === p));
+
 /* Phone layout: the nine stages fold into a 3 × 3 serpentine. */
 const SNAKE = [
   [1, 1],
@@ -24,7 +27,7 @@ const SNAKE = [
 ];
 
 export function SystemsArchitecture({ crumbs, lead, primary, secondary }: { crumbs: { name: string; path: string }[]; lead: string; primary: Link2; secondary: Link2 }) {
-  const [sys, setSys] = useState(SYSTEMS[0].slug);
+  const [sys, setSys] = useState("customer-acquisition");
   const [stage, setStage] = useState<StageId>("qualify");
   const [hop, setHop] = useState(0);
   const [live, setLive] = useState(false);
@@ -65,7 +68,10 @@ export function SystemsArchitecture({ crumbs, lead, primary, secondary }: { crum
 
           <div className={a.head}>
             <h1 id="page-title" className={a.title}>
-              <span>Start from the system</span> <em>your business is missing.</em>
+              <span>Start from the system</span>{" "}
+              <em>
+                <span>your business</span> <span>is missing.</span>
+              </em>
             </h1>
             <div className={a.aside}>
               <p className={a.lead}>{lead}</p>
@@ -128,14 +134,20 @@ export function SystemsArchitecture({ crumbs, lead, primary, secondary }: { crum
           </div>
 
           <div className={a.ways}>
-            <h2 className={a.waysTitle}>Ten ways through it</h2>
+            <div className={a.waysHead}>
+              <h2 className={a.waysTitle}>Ten ways through it</h2>
+              <p className={a.legend}>
+                <span className={a.dot} data-r="available" aria-hidden="true" /> Available now <span className={a.dot} data-r="by_arrangement" aria-hidden="true" /> By arrangement
+              </p>
+            </div>
             <ul className={a.sysList}>
-              {SYSTEMS.map((x, i) => (
+              {ORDERED.map((x, i) => (
                 <li key={x.slug}>
                   <button type="button" className={a.sys} aria-pressed={sys === x.slug} onClick={() => setSys(x.slug)}>
                     <span className={a.sysN}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={a.sysName}>{x.name}</span>
                     <span className={a.dot} data-r={x.readiness} aria-hidden="true" />
+                    <span className="sr-only">, {READINESS_LABEL[x.readiness]}</span>
                   </button>
                 </li>
               ))}

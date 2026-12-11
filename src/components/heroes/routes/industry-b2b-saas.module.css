@@ -1,1 +1,493 @@
-/* industry-b2b-saas hero */
+/* B2B SaaS: a product shot. The release instrument, wide, on its infrastructure. */
+.root {
+  --lime: #c9f36a;
+  --plat: #c9d0db;
+  --dim: rgb(226 232 240 / 0.68);
+  --edge: rgb(226 232 240 / 0.12);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  height: min(100svh, 980px);
+  min-height: 760px;
+  padding-top: calc(var(--header-h) + 1rem);
+  background:
+    radial-gradient(60% 50% at 50% 100%, #10161f 0%, transparent 70%),
+    linear-gradient(180deg, #050608 0%, #07090c 60%, #0a0d12 100%);
+  color: #f1f4f8;
+}
+
+/* ---- Headline above -------------------------------------------------------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 1.5rem 4rem;
+}
+.crumbs {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 620;
+  font-size: clamp(2.6rem, 1.2rem + 4vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.title span {
+  display: block;
+}
+.title em {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 0.7rem + 0.7vw, 1.35rem);
+  letter-spacing: -0.01em;
+  color: var(--plat);
+  padding-bottom: 0.35rem;
+  background: linear-gradient(90deg, var(--lime), rgb(201 243 106 / 0)) bottom left / 100% 1px no-repeat;
+}
+.title em::before {
+  content: "// ";
+  color: var(--lime);
+}
+.side {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 0.4rem;
+}
+.lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.ctas {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+}
+
+/* ---- The stage: infrastructure floor and the instrument ------------------ */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(1.5rem, 3.5vh, 2.75rem);
+  perspective: 1600px;
+}
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 130%;
+  max-width: 2000px;
+  aspect-ratio: 1600 / 900;
+  transform: translateX(-50%) rotateX(60deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(70% 80% at 50% 80%, #000 40%, transparent 80%);
+  mask-image: radial-gradient(70% 80% at 50% 80%, #000 40%, transparent 80%);
+}
+.floor svg {
+  width: 100%;
+  height: 100%;
+}
+.wire {
+  fill: none;
+  stroke: rgb(201 208 219 / 0.22);
+  stroke-width: 1.4;
+}
+.packet {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 18 400;
+  animation: flow 5.5s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -418;
+  }
+}
+.node rect {
+  fill: #0d1117;
+  stroke: rgb(201 208 219 / 0.4);
+}
+.node text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  fill: rgb(226 232 240 / 0.8);
+}
+
+.app {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2.5rem, 7vh, 4.5rem);
+  width: min(70rem, calc(100% - var(--gutter) * 2 - 6rem));
+  height: min(calc(100% - 3rem), 27rem);
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr) 15rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #11151b, #0c0f14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px var(--edge),
+    0 -30px 120px -40px rgb(201 243 106 / 0.18),
+    0 60px 120px -30px rgb(0 0 0 / 0.9);
+  transform: translateX(-50%) rotateX(4deg);
+  transform-origin: 50% 100%;
+}
+/* The instrument's reflection on the floor. */
+.app::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 100%;
+  height: 3rem;
+  background: radial-gradient(50% 100% at 50% 0%, rgb(201 243 106 / 0.12), transparent 70%);
+  pointer-events: none;
+}
+.chrome {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--edge);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+.live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--lime);
+}
+.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: beat 2s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Rail: the release, commit to cohort. */
+.rail {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  list-style: none;
+  border-right: 1px solid var(--edge);
+  display: grid;
+  align-content: start;
+  gap: 0;
+}
+.rail li {
+  position: relative;
+  padding: 0 0 1.05rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #f1f4f8;
+}
+.rail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28rem;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--lime);
+}
+.rail li:last-child::before {
+  background: var(--lime);
+}
+.rail li::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.95rem;
+  bottom: 0.1rem;
+  width: 1px;
+  background: rgb(201 243 106 / 0.3);
+}
+.rail li:last-child::after {
+  display: none;
+}
+.rail small {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.rail span {
+  display: block;
+  color: var(--dim);
+}
+
+/* Read-out and chart. */
+.read {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 1rem 1.3rem 1.1rem;
+}
+.figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.big {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 2rem + 2.4vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.figure p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.figure p b {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #f1f4f8;
+}
+.figure p b[data-up] {
+  color: var(--lime);
+}
+.chart {
+  position: relative;
+  min-height: 0;
+  margin: 0.8rem 0 0.75rem;
+}
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.band {
+  fill: rgb(201 243 106 / 0.035);
+  transition: fill 400ms var(--ease-out);
+}
+.band[data-on] {
+  fill: rgb(201 243 106 / 0.1);
+}
+.grid {
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-dasharray: 2 4;
+}
+.off {
+  fill: none;
+  stroke: rgb(226 232 240 / 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+.on {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.wipe {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: wipe 2.4s 0.4s var(--ease-out) both;
+}
+@keyframes wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+.axis {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.cohorts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.cohorts button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #e6ebf1;
+  font: 500 0.75rem/1 var(--font-mono);
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+.cohorts button:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.cohorts button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #11160a;
+}
+.cohorts button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* Trace: one account, signup to closed-won. */
+.trace {
+  padding: 1rem 1.1rem;
+  border-left: 1px solid var(--edge);
+  font-size: 0.78rem;
+}
+.trace h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.trace ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trace li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--edge);
+}
+.trace li span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--dim);
+}
+.trace li[data-now] {
+  color: var(--lime);
+}
+.trace p {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+/* ---- Tablet and phone ------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+  .rail {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .root {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .ctas {
+    flex-wrap: wrap;
+  }
+  .title {
+    font-size: 2.55rem;
+  }
+  .title em {
+    font-size: 0.95rem;
+  }
+  .stage {
+    flex: none;
+    height: 25rem;
+    margin-top: 1.75rem;
+  }
+  .floor {
+    width: 260%;
+    bottom: -4%;
+  }
+  .app {
+    width: calc(100% - 1.5rem);
+    height: 100%;
+    bottom: -1px;
+    grid-template-columns: minmax(0, 1fr);
+    transform: translateX(-50%);
+  }
+  .trace {
+    display: none;
+  }
+  .chrome span:nth-child(2) {
+    display: none;
+  }
+  .read {
+    padding: 0.9rem 0.9rem 1rem;
+  }
+  .figure {
+    gap: 1rem;
+  }
+  .cohorts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .wipe,
+  .live::before {
+    animation: none;
+  }
+  .packet {
+    display: none;
+  }
+}

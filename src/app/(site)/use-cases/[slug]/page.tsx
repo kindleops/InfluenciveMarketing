@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { TickList } from "@/components/landing/Interactive";
 import { JsonLd } from "@/components/seo/blocks";
-import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, Process, RelatedRail, SignalPanel, Statement } from "@/components/landing/Landing";
+import { Bento, Chapter, Convert, FaqList, Marquee, Process, RelatedRail, Statement } from "@/components/landing/Landing";
+import { StoryHero } from "@/components/landing/heroes/StoryHero";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -35,15 +36,19 @@ export default async function UseCaseLanding({ params }: Props) {
     <>
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <LandingHero
+      <StoryHero
         crumbs={trail}
-        eyebrow={p.hero.eyebrow}
-        tone="teal"
+        eyebrow={`${p.hero.eyebrow} · ${p.name}`}
         title={p.hero.title}
         lead={p.hero.lead}
         primary={start}
         secondary={{ label: "The checklist", href: "#checklist" }}
-        visual={<SignalPanel label="Before you start" aside={p.name} items={p.checklist} chip={["Run as", "A plan with owners and dates"]} />}
+        frames={[
+          { label: "Where it starts", text: p.situation.heading },
+          { label: "What goes wrong", items: p.risks.slice(0, 3).map((r) => r.title) },
+          { label: "How we’d run it", items: p.plan.map((x) => x.title), ordered: true },
+          { label: "Where it lands", text: p.checklist[p.checklist.length - 1] },
+        ]}
       />
       <Marquee items={p.risks.map((x) => x.title)} tone={"teal"} />
       <Chapter id="situation" eyebrow="The situation" title={[p.situation.heading, ""]}>

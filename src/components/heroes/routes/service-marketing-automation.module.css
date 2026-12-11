@@ -1,0 +1,261 @@
+/* Marketing automation: centred architecture on pure obsidian. Platinum
+   hairlines, one cobalt core, an amber gate when consent is missing.
+   Inter at two weights, thin then firm, centred over the hub. */
+.hero {
+  --ma-ink: #eef1f7;
+  --ma-soft: #b7bdcb;
+  --ma-plat: #d9dde6;
+  --ma-cobalt: #6f8cff;
+  --ma-amber: #f0c47a;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + 0.5rem) 0 clamp(1rem, 0.5rem + 1vw, 1.5rem);
+  color: var(--ma-ink);
+  text-align: center;
+  background:
+    radial-gradient(34% 40% at 50% 74%, rgb(70 100 230 / 0.13), transparent 70%),
+    linear-gradient(180deg, #030304, #050608 70%, var(--color-background));
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  justify-items: center;
+}
+.crumbs ol {
+  justify-content: center;
+}
+.title {
+  margin: clamp(0.9rem, 0.4rem + 1.4vw, 1.75rem) 0 0;
+  max-width: 30ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 1rem + 3.3vw, 4.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.l1 {
+  display: block;
+  font-weight: 250;
+  color: var(--ma-ink);
+}
+.l2 {
+  display: block;
+  font-weight: 640;
+  color: var(--ma-plat);
+}
+.lead {
+  margin: 1rem 0 0;
+  max-width: 72ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ma-soft);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* The hub */
+.hub {
+  position: relative;
+  margin: 0.5rem auto 0;
+  width: 100%;
+  max-width: 1440px;
+}
+.desk,
+.mobile {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-mono);
+}
+.mobile {
+  display: none;
+}
+.faint {
+  fill: none;
+  stroke: rgb(217 221 230 / 0.06);
+}
+.gate {
+  fill: rgb(255 255 255 / 0.012);
+  stroke: rgb(217 221 230 / 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.ring {
+  fill: none;
+  stroke: rgb(111 140 255 / 0.35);
+}
+.tick {
+  stroke: rgb(217 221 230 / 0.28);
+}
+.ringLabel,
+.crmLabel {
+  fill: var(--ma-soft);
+  font-size: 0.82em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.crm {
+  stroke: rgb(217 221 230 / 0.5);
+  stroke-width: 1.5;
+}
+.wire {
+  fill: none;
+  stroke: rgb(217 221 230 / 0.22);
+  stroke-width: 1;
+}
+.gatePost {
+  stroke: var(--ma-plat);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.node {
+  fill: var(--ma-plat);
+}
+.label {
+  fill: var(--ma-ink);
+  font-family: var(--font-sans);
+}
+.ownerDot {
+  fill: #0b0d14;
+  stroke: var(--ma-plat);
+  stroke-width: 1.5;
+  transition:
+    fill 300ms var(--ease-soft),
+    stroke 300ms var(--ease-soft);
+}
+.owner[data-hit] .ownerDot {
+  fill: var(--ma-cobalt);
+  stroke: #c7d2ff;
+}
+.owner[data-hit] .wire {
+  stroke: rgb(111 140 255 / 0.6);
+}
+.core {
+  stroke: rgb(140 165 255 / 0.7);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 24px rgb(80 110 255 / 0.45));
+}
+.score {
+  fill: #fff;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.scoreLabel {
+  fill: #c7d2ff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.held {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+.held[data-on] {
+  opacity: 1;
+}
+.heldText {
+  fill: var(--ma-amber);
+  font-size: 0.86em;
+}
+.dot {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px rgb(160 185 255 / 0.9));
+  transition: opacity 300ms var(--ease-soft);
+}
+.dot[data-held] {
+  fill: var(--ma-amber);
+  filter: drop-shadow(0 0 6px rgb(240 196 122 / 0.9));
+}
+
+.cap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.4rem auto 0;
+  padding-inline: var(--gutter);
+  max-width: 64rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--ma-soft);
+  text-align: left;
+}
+.pause {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ma-ink);
+  box-shadow: inset 0 0 0 1px rgb(217 221 230 / 0.22);
+}
+.pause:hover {
+  box-shadow: inset 0 0 0 1px rgb(217 221 230 / 0.45);
+}
+
+/* The hub rises into the type on large screens */
+@media (min-width: 1000px) {
+  .hub {
+    margin-top: -0.25rem;
+  }
+}
+
+/* Mobile: the hub recomposed upright, brought up under the headline */
+@media (max-width: 760px) {
+  .desk {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .wrap {
+    display: contents;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .crumbs {
+    order: 1;
+    padding-inline: var(--gutter);
+  }
+  .title {
+    order: 2;
+    padding-inline: var(--gutter);
+    font-size: clamp(2rem, 1rem + 4.6vw, 2.6rem);
+  }
+  .hub {
+    order: 3;
+    margin-top: 0.75rem;
+  }
+  .ctas {
+    order: 4;
+    padding-inline: var(--gutter);
+    margin-top: 1rem;
+  }
+  .lead {
+    order: 5;
+    padding-inline: var(--gutter);
+    font-size: 0.92rem;
+  }
+  .cap {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+}

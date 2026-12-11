@@ -63,6 +63,7 @@
 
 /* ---- The figure: labels | stack | readouts --------------------------- */
 .figure {
+  --sw: 400px;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1fr);
@@ -100,16 +101,19 @@
   width: 100%;
 }
 .colL .row {
+  width: calc(100% + var(--sw) * 0.14 - 8px);
   justify-content: flex-end;
   text-align: right;
 }
 .colR .row {
+  left: calc(var(--sw) * -0.14 + 8px);
+  width: calc(100% + var(--sw) * 0.14 - 8px);
   text-align: left;
 }
 .leader {
-  flex: 1;
+  flex: none;
+  width: calc(var(--sw) * 0.14 + 40px);
   height: 1px;
-  max-width: 84px;
   background: var(--hair);
   transition: background-color 300ms;
 }
@@ -153,6 +157,9 @@
 .row[data-lit] small {
   color: var(--uv);
 }
+.mName {
+  display: none;
+}
 .num {
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -160,6 +167,12 @@
 }
 
 /* SVG planes */
+.plane {
+  transition: transform 380ms var(--ease-out);
+}
+.plane[data-lit] {
+  transform: translateY(-7px);
+}
 .plane polygon {
   transition:
     fill 380ms var(--ease-out),
@@ -226,7 +239,7 @@
   left: 50%;
   top: 0;
   z-index: 2;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -285,6 +298,7 @@
 
 @media (max-height: 860px) and (min-width: 900px) {
   .figure {
+    --sw: 360px;
     grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
   }
   .lead {
@@ -315,17 +329,31 @@
   .colR {
     grid-column: 2;
   }
+  .figure {
+    --sw: 176px;
+  }
+  .colR .row {
+    left: calc(var(--sw) * -0.14);
+    width: calc(100% + var(--sw) * 0.14);
+  }
   .leader {
-    max-width: 14px;
+    width: calc(var(--sw) * 0.14 + 8px);
   }
   .act {
     left: 88px;
   }
   .out span {
-    font-size: 0.64rem;
+    font-size: 0.66rem;
   }
   .out small {
-    font-size: 0.6rem;
+    display: none;
+  }
+  .out .mName {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    color: var(--pt);
   }
   .row {
     gap: 0.4rem;
@@ -341,6 +369,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .packet,
+  .plane,
   .plane polygon,
   .glyph {
     transition: none;

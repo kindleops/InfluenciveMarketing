@@ -85,7 +85,7 @@ export default function Hero({ data }: { data: HeroData }) {
   return (
     <section ref={ref} aria-labelledby="page-title" className={s.root}>
       <div className="container">
-        <header className={s.bar}>
+        <div className={s.bar}>
           <div className={s.barTop}>
             <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
             <span className={s.status}>
@@ -107,7 +107,7 @@ export default function Hero({ data }: { data: HeroData }) {
               </Button>
             )}
           </div>
-        </header>
+        </div>
 
         <div className={s.board}>
           <div className={s.pane}>
@@ -206,6 +206,17 @@ export default function Hero({ data }: { data: HeroData }) {
                   <b>Reception:</b> I can get Dana to you this afternoon, 2 to 4. Shall I book it?
                 </p>
               </div>
+              <ul className={s.recent} aria-label="Earlier calls, example data">
+                <li>
+                  <span>09:47</span> Water heater quote <em>estimate sent</em>
+                </li>
+                <li>
+                  <span>09:31</span> Burst pipe, emergency <em>Marco dispatched</em>
+                </li>
+                <li>
+                  <span>09:24</span> Duct cleaning <em>booked Fri 08:00</em>
+                </li>
+              </ul>
               <div className={s.hold} data-ok={ok ? "" : undefined}>
                 <p className={s.holdHead} aria-live="polite">
                   {ok ? "Approved · sent to the customer" : "Held for approval"}

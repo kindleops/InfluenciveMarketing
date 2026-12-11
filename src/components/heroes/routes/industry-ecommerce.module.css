@@ -1,1 +1,442 @@
-/* industry-ecommerce hero */
+/* Ecommerce: a boutique at dusk. One product, lit, with its systems behind it. */
+.root {
+  --cream: #f5ede3;
+  --brass: #dcae72;
+  --dim: rgb(245 237 227 / 0.7);
+  --g1: #4f9aa3;
+  --g2: #1f4f57;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: min(100svh, 980px);
+  min-height: 780px;
+  padding-top: var(--header-h);
+  background:
+    radial-gradient(38% 62% at 50% 34%, rgb(255 214 170 / 0.16), transparent 70%),
+    radial-gradient(70% 40% at 50% 100%, rgb(120 70 40 / 0.22), transparent 70%),
+    linear-gradient(180deg, #0f0b09, #16100d 60%, #120d0b);
+  color: var(--cream);
+}
+.root[data-glaze="ember"] {
+  --g1: #d77245;
+  --g2: #7c2f16;
+}
+.root[data-glaze="moss"] {
+  --g1: #8f9b62;
+  --g2: #424a24;
+}
+.root[data-glaze="chalk"] {
+  --g1: #f1ebe0;
+  --g2: #b3a993;
+}
+/* The spotlight's cone. */
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 46rem;
+  height: 88%;
+  transform: translateX(-50%);
+  background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgb(255 226 190 / 0.07) 172deg, rgb(255 226 190 / 0.1) 180deg, rgb(255 226 190 / 0.07) 188deg, transparent 200deg);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
+  mask-image: linear-gradient(180deg, #000 40%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.frame {
+  position: relative;
+  height: 100%;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.9rem;
+}
+.crumbs {
+  padding: 0;
+}
+.crumbs ol {
+  color: rgb(245 237 227 / 0.7);
+}
+.store {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--cream);
+}
+.store small {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* The headline, set in two corners of the cover. */
+.title {
+  margin: 0;
+}
+.l1,
+.l2 {
+  position: absolute;
+  max-width: 34rem;
+  line-height: 0.94;
+}
+.l1 {
+  left: 0;
+  top: 4.6rem;
+  font-family: var(--font-sans);
+  font-weight: 250;
+  font-size: clamp(3rem, 1.4rem + 3.6vw, 5.4rem);
+  letter-spacing: -0.055em;
+}
+.l2 {
+  right: 0;
+  bottom: clamp(5.5rem, 11vh, 7.5rem);
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 1.4rem + 3.6vw, 5.4rem);
+  letter-spacing: -0.02em;
+  color: var(--brass);
+}
+
+.foot {
+  position: absolute;
+  left: 0;
+  bottom: clamp(1.75rem, 4vh, 3rem);
+  width: min(29rem, 34%);
+  display: grid;
+  gap: 1.25rem;
+}
+.lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---- The product ----------------------------------------------------------- */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 3.5rem;
+  bottom: 6.5rem;
+  aspect-ratio: 300 / 540;
+  transform: translateX(-50%);
+}
+.vase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: turn 14s var(--ease-in-out) infinite;
+}
+@keyframes turn {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.glaze stop {
+  transition: stop-color 900ms var(--ease-out);
+}
+
+/* Details on the shelf: real buttons; each opens its system. */
+.spot {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(245 237 227 / 0.94);
+  color: #241a14;
+  font: 500 0.8125rem/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.8);
+  transition:
+    background-color 240ms var(--ease-out),
+    transform 400ms var(--ease-out);
+}
+.spot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 4px rgb(220 174 114 / 0.25);
+}
+.spot[data-side="l"] {
+  flex-direction: row-reverse;
+  transform: translateX(-100%);
+}
+.spot[aria-expanded="true"],
+.spot:hover {
+  background: #fff;
+}
+.spot:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+.spot::after {
+  /* A hairline from the tag to the product. */
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 2.2rem;
+  height: 1px;
+  background: rgb(245 237 227 / 0.5);
+}
+.spot[data-side="r"]::after {
+  right: 100%;
+}
+.spot[data-side="l"]::after {
+  left: 100%;
+}
+
+.card {
+  position: absolute;
+  z-index: 3;
+  width: 16.5rem;
+  margin-top: 0.6rem;
+  padding: 0.85rem 0.95rem 0.9rem;
+  border: 1px solid rgb(220 174 114 / 0.55);
+  border-radius: 12px;
+  background: rgb(22 16 13 / 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out),
+    visibility 0s 280ms;
+}
+.card[data-side="l"] {
+  transform: translate(-100%, -4px);
+}
+.card[data-on],
+.spot:hover + .card,
+.spot:focus-visible + .card {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.card[data-side="l"][data-on],
+.spot:hover + .card[data-side="l"],
+.spot:focus-visible + .card[data-side="l"] {
+  transform: translateX(-100%);
+}
+.card b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.card p {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+/* Behind the shelf: the systems, quiet until a detail is explored. */
+.ops {
+  position: absolute;
+  right: 0;
+  top: 4.9rem;
+  width: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+.ops::before {
+  content: attr(data-label);
+  display: block;
+  padding-bottom: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.ops li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgb(245 237 227 / 0.12);
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  transition: color 300ms var(--ease-out);
+}
+.ops li span:last-child {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+  text-align: right;
+}
+.ops li[data-on] {
+  color: var(--brass);
+}
+.ops li[data-on] span:last-child {
+  opacity: 1;
+  color: var(--cream);
+}
+
+/* Discovery: the same piece in four glazes. */
+.swatches {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.5rem, 3.5vh, 2.6rem);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgb(245 237 227 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(245 237 227 / 0.14);
+}
+.swatches button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.85rem 0 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: 400 0.8125rem/1 var(--font-sans);
+  cursor: pointer;
+}
+.swatches button i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+.swatches button[aria-pressed="true"] {
+  background: rgb(245 237 227 / 0.14);
+}
+.swatches button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Phone: a vertical product page ------------------------------------- */
+@media (max-width: 900px) {
+  .root {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .l1,
+  .l2 {
+    position: static;
+    display: block;
+    max-width: none;
+    font-size: 2.9rem;
+  }
+  .l1 {
+    margin-top: 1.25rem;
+  }
+  .stage {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    order: 3;
+    width: 11.5rem;
+    height: auto;
+    margin: 0.5rem auto 0;
+    transform: none;
+  }
+  .title {
+    display: contents;
+  }
+  .l1 {
+    order: 2;
+  }
+  .l2 {
+    order: 4;
+    margin-top: 0.75rem;
+  }
+  .spot {
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+  }
+  .spot::after {
+    width: 1rem;
+  }
+  .card {
+    width: 13rem;
+  }
+  .swatches {
+    position: static;
+    order: 5;
+    align-self: center;
+    margin-top: 1.25rem;
+    transform: none;
+  }
+  .swatches button {
+    padding: 0 0.6rem 0 0.45rem;
+    font-size: 0.75rem;
+  }
+  .foot {
+    position: static;
+    order: 6;
+    width: auto;
+    margin-top: 1.5rem;
+  }
+  .ops {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vase {
+    animation: none;
+  }
+  .card,
+  .spot,
+  .glaze stop {
+    transition: none;
+  }
+}

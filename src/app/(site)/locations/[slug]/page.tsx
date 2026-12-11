@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { JsonLd } from "@/components/seo/blocks";
-import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, PillLinks, RelatedRail, Statement } from "@/components/landing/Landing";
-import { MarketBackdrop, MarketReadout } from "@/components/markets/MarketStage";
+import { Bento, Chapter, Convert, FaqList, Marquee, PillLinks, RelatedRail, Statement } from "@/components/landing/Landing";
+import { MarketHero } from "@/components/landing/heroes/MarketHero";
 import { Ledger, SectorCards } from "@/components/markets/MarketModules";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
@@ -57,20 +57,27 @@ export default async function MarketLanding({ params }: Props) {
       {business && <JsonLd data={business} />}
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
 
-      <LandingHero
+      <MarketHero
         crumbs={trail}
-        eyebrow={p.hero.eyebrow}
-        tone={tone}
         title={p.hero.title}
         lead={p.hero.lead}
         primary={start}
         secondary={{ label: `The ${p.city.split(/[–,]/)[0]} market`, href: "#market" }}
-        facts={[
-          { label: "Working hours", value: p.timeZone },
-          { label: "Serving", value: `${p.city.split(/[–,]/)[0]} and ${p.serviceArea.length} surrounding areas` },
-        ]}
-        backdrop={<MarketBackdrop slug={p.slug} neighbors={published.locations.filter((m) => m.slug !== p.slug).map((m) => ({ slug: m.slug, city: m.city.split(/[–,]/)[0] }))} />}
-        visual={<MarketReadout slug={p.slug} city={p.city} timeZone={p.timeZone} area={p.serviceArea} presence={p.presence} />}
+        market={{
+          slug: p.slug,
+          city: p.city,
+          region: p.region,
+          regionCode: p.regionCode,
+          area: p.area,
+          tone,
+          timeZone: p.timeZone,
+          presence: p.presence,
+          updated: p.updated,
+          serviceArea: p.serviceArea,
+          sectors: p.sectors.map((x) => industryBySlug(x.industry)?.name ?? x.industry),
+          no: published.locations.findIndex((m) => m.slug === p.slug) + 1,
+          of: published.locations.length,
+        }}
       />
       <Marquee items={[p.city.split(/[–,]/)[0], ...p.serviceArea]} tone={tone} />
 

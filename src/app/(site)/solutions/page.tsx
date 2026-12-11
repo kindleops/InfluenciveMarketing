@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd } from "@/seo/jsonld";
-import { Chapter, Convert, LandingHero, PillLinks } from "@/components/landing/Landing";
+import { Chapter, Convert, PillLinks } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
-import { PillarMap, SystemRoute } from "@/components/offerings/Systems";
+import { SystemEntry } from "@/components/offerings/Systems";
+import { SystemsArchitecture } from "@/components/offerings/SystemsArchitecture";
 import s from "@/components/offerings/offerings.module.css";
 import { SYSTEMS } from "@/content/offerings";
 import { allEntries } from "@/seo/registry";
@@ -16,9 +17,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const GROUPS = [
-  { id: "build", eyebrow: "Build", title: ["Software shaped", "to how you work."] as [string, string] },
-  { id: "automate", eyebrow: "Automate", title: ["Work that runs", "without anyone pushing it."] as [string, string] },
-  { id: "grow", eyebrow: "Grow", title: ["Demand you can", "measure and repeat."] as [string, string] },
+  { id: "build", eyebrow: "Register A · Build", title: ["Software shaped", "to how you work."] as [string, string] },
+  { id: "automate", eyebrow: "Register B · Automate", title: ["Work that runs", "without anyone pushing it."] as [string, string] },
+  { id: "grow", eyebrow: "Register C · Grow", title: ["Demand you can", "measure and repeat."] as [string, string] },
 ] as const;
 
 export default function SolutionsHub() {
@@ -28,23 +29,26 @@ export default function SolutionsHub() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }])} />
-      <LandingHero
+      <SystemsArchitecture
         crumbs={[{ name: "Solutions", path: "/solutions" }]}
-        eyebrow="Solutions"
-        title={["Start from the system", "your business is missing."]}
         lead="Each system below is built from services you can inspect and demonstrations you can run. It says what it fixes, how it is built, who it fits, and what keeps it running afterwards. It also says plainly what is available now and what starts by arrangement."
         primary={start}
         secondary={{ label: "Managed services", href: "/managed-services" }}
-        visual={<PillarMap systems={SYSTEMS} />}
       />
       {GROUPS.map((g) => (
-        <Chapter key={g.id} id={g.id} eyebrow={g.eyebrow} title={g.title} tone={g.id === "build" ? "violet" : g.id === "automate" ? "teal" : "gold"}>
-          <div className={s.systems}>
+        <section key={g.id} id={g.id} className={s.reg} aria-labelledby={`${g.id}-title`}>
+          <div className="container">
+            <header className={s.regHead}>
+              <p>{g.eyebrow}</p>
+              <h2 id={`${g.id}-title`}>
+                {g.title[0]} <em>{g.title[1]}</em>
+              </h2>
+            </header>
             {SYSTEMS.filter((x) => x.pillar === g.id).map((x) => (
-              <SystemRoute key={x.slug} system={x} index={n++} />
+              <SystemEntry key={x.slug} system={x} index={n++} />
             ))}
           </div>
-        </Chapter>
+        </section>
       ))}
       <Chapter id="outcomes" eyebrow="By outcome" title={["Or start from", "a single result."]} light>
         <PillLinks label="Outcomes" items={outcomes.map((e) => ({ href: e.path, label: e.title }))} />

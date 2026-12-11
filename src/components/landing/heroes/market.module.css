@@ -1,0 +1,231 @@
+/* Locations: a market report. Pure obsidian, a platinum nameplate set as wide
+   as the page, the facts as a masthead under double rules, and the region's
+   own ink for the rules and labels. Restrained light: none, bar the type. */
+.hero {
+  --ink: 130 158 255;
+  --plat: #e9eaee;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(100svh, 960px);
+  padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
+  background: #030304;
+  color: var(--plat);
+  display: flex;
+}
+.hero[data-tone="violet"] {
+  --ink: 176 156 255;
+}
+.hero[data-tone="gold"] {
+  --ink: 226 200 150;
+}
+.hero[data-tone="teal"] {
+  --ink: 120 214 200;
+}
+.frame {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.25rem, 3vh, 2.25rem);
+}
+.crumbs ol {
+  color: rgb(233 234 238 / 0.7);
+}
+
+/* ---- Masthead ---------------------------------------------------------- */
+.masthead {
+  display: grid;
+  gap: 0;
+  margin-top: clamp(0rem, 2vh, 1.5rem);
+}
+.flag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0.6rem 0;
+  border-top: 3px double rgb(var(--ink) / 0.7);
+  border-bottom: 1px solid rgb(var(--ink) / 0.35);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--ink));
+}
+.nameplate {
+  /* As wide as the column allows: sized from the name's own length. */
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(3rem, calc((min(100vw, var(--container) + var(--gutter) * 2) - var(--gutter) * 2) / (var(--len) * 0.6)), 14rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  margin: 0.08em 0 0.06em -0.04em;
+  white-space: nowrap;
+  color: var(--plat);
+  background: linear-gradient(180deg, #fbfbfc 0%, #d9dbe1 62%, #a9adb7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid rgb(var(--ink) / 0.35);
+  border-bottom: 1px solid rgb(var(--ink) / 0.35);
+}
+.facts > div {
+  padding: 0.85rem 1.1rem 0.95rem;
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+}
+.facts > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--ink));
+  margin-bottom: 0.45rem;
+}
+.facts dd {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--plat);
+}
+.facts .sub {
+  font-size: 0.8125rem;
+  color: rgb(233 234 238 / 0.68);
+}
+.clock {
+  display: inline-block;
+  min-width: 7.5ch;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.sectors {
+  text-wrap: balance;
+}
+
+/* ---- The lead story ---------------------------------------------------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: end;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1rem + 2.7vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #f2f2f4;
+  text-wrap: balance;
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-style: italic;
+  color: rgb(var(--ink));
+}
+.side {
+  display: grid;
+  gap: 1.1rem;
+}
+.lead {
+  font-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  line-height: 1.6;
+  color: rgb(233 234 238 / 0.8);
+  /* Set like a report column: justified, hyphenated, narrow. */
+  text-align: justify;
+  hyphens: auto;
+  max-width: 46ch;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Motion: the nameplate prints in once, left to right; the rules draw. */
+@media (prefers-reduced-motion: no-preference) {
+  .nameplate {
+    animation: mk-print 1.5s var(--ease-out) 0.1s both;
+  }
+  .flag {
+    animation: mk-rule 1.2s var(--ease-out) both;
+  }
+}
+@keyframes mk-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mk-rule {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---- Narrow ----------------------------------------------------------- */
+@media (max-width: 1099px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts > div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .facts > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .facts > div:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .facts > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .story {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 699px) {
+  .hero {
+    min-height: 0;
+  }
+  .flag span:nth-child(3) {
+    display: none;
+  }
+  .nameplate {
+    white-space: normal;
+    font-size: min(17vw, calc((100vw - var(--gutter) * 2) / (var(--word) * 0.62)));
+    line-height: 0.9;
+  }
+  .facts > div:nth-child(4) {
+    display: none;
+  }
+  .facts > div:nth-child(3),
+  .facts > div:nth-child(5) {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .lead {
+    text-align: left;
+  }
+}

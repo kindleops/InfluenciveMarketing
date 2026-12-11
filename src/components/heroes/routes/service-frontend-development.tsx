@@ -61,6 +61,9 @@ const ROWS = [
   ["INV-2036", "Alder Health", "$3,310.00", "Paid", "Nov 17"],
 ];
 
+const START: Tokens = { accent: "cobalt", radius: "6", shadow: "soft" };
+const show = (k: Key, v: string) => (k === "accent" ? ACCENT[v as Tokens["accent"]] : k === "radius" ? RADIUS[v as Tokens["radius"]].trim() : v);
+
 function useLive<T extends Element>() {
   const ref = useRef<T>(null);
   const [live, setLive] = useState(false);
@@ -157,14 +160,18 @@ function Screen({ kind }: { kind: "desk" | "tab" | "phone" }) {
 
 export default function Hero({ data }: { data: HeroData }) {
   const [ref, live] = useLive<HTMLElement>();
-  const [tok, setTok] = useState<Tokens>({ accent: "cobalt", radius: "6", shadow: "soft" });
+  const [tok, setTok] = useState<Tokens>(START);
+  const tokRef = useRef<Tokens>(START);
   const [last, setLast] = useState<Key>("accent");
   const [tick, setTick] = useState(0);
   const [paused, setPaused] = useState(false);
   const step = useRef(0);
 
+  const [from, setFrom] = useState<string>(show("accent", "plum"));
   const apply = (k: Key, v: string) => {
-    setTok((t) => ({ ...t, [k]: v }));
+    setFrom(show(k, tokRef.current[k]));
+    tokRef.current = { ...tokRef.current, [k]: v };
+    setTok(tokRef.current);
     setLast(k);
     setTick((n) => n + 1);
   };
@@ -183,7 +190,7 @@ export default function Hero({ data }: { data: HeroData }) {
     "--rad": RADIUS[tok.radius].trim(),
     "--sh": SHADOW[tok.shadow],
   } as CSSProperties;
-  const value = last === "accent" ? `"${ACCENT[tok.accent]}"` : last === "radius" ? `"${RADIUS[tok.radius]}"` : `"${tok.shadow}"`;
+  const value = show(last, tok[last]);
   const code: [Key | null, string][] = [
     [null, "export const tokens = {"],
     [null, "  color: {"],
@@ -195,9 +202,11 @@ export default function Hero({ data }: { data: HeroData }) {
     ["shadow", `  shadow: { card: "${tok.shadow}" },`],
     [null, "} as const;"],
     [null, ""],
-    [null, "// Button.tsx: reads tokens, never hex"],
-    [null, "export function Button(p: ButtonProps) {"],
-    [null, "  return <button className={s.accent} {...p} />;"],
+    [null, "/* Button.module.css: tokens, never hex */"],
+    [null, ".button {"],
+    ["accent", "  background: var(--color-accent);"],
+    ["radius", "  border-radius: var(--radius-md);"],
+    ["shadow", "  box-shadow: var(--shadow-card);"],
     [null, "}"],
   ];
 
@@ -279,7 +288,7 @@ export default function Hero({ data }: { data: HeroData }) {
           <div className={s.editor} aria-hidden="true">
             <div className={s.tabs}>
               <span data-on="">tokens.ts</span>
-              <span>Button.tsx</span>
+              <span>Button.module.css</span>
               <span>InvoicesPage.tsx</span>
             </div>
             <pre className={s.code}>
@@ -302,31 +311,36 @@ export default function Hero({ data }: { data: HeroData }) {
             aria-label="Illustrative preview: the same invoices screen at desktop, tablet and phone widths, restyled together whenever a design token changes."
           >
             <div className={s.device} data-d="desk">
-              <span className={s.vp}>Desktop · 1280</span>
+              <span className={s.vp}>Desktop</span>
               <div className={s.viewport}>
                 <Screen kind="desk" />
               </div>
               <span key={`a${tick}`} className={s.flash} style={{ "--delay": "0ms" } as CSSProperties} />
             </div>
             <div className={s.device} data-d="tab">
-              <span className={s.vp}>Tablet · 834</span>
+              <span className={s.vp}>Tablet</span>
               <div className={s.viewport}>
                 <Screen kind="tab" />
               </div>
               <span key={`b${tick}`} className={s.flash} style={{ "--delay": "140ms" } as CSSProperties} />
             </div>
             <div className={s.device} data-d="phone">
-              <span className={s.vp}>Phone · 390</span>
+              <span className={s.vp}>Phone</span>
               <div className={s.viewport}>
                 <Screen kind="phone" />
               </div>
               <span key={`c${tick}`} className={s.flash} style={{ "--delay": "280ms" } as CSSProperties} />
             </div>
-            <p className={s.change}>
-              <span className={s.changeKey}>{OPTIONS.find((o) => o.key === last)!.label}</span>
-              <span className={s.changeVal}>{value}</span>
-              <span className={s.changeTo}>→ {TREE.filter((t) => t.uses.includes(last)).length} components · 3 viewports</span>
-            </p>
+            <div className={s.change}>
+              <span className={s.changeHead}>
+                tokens.ts · {OPTIONS.find((o) => o.key === last)!.label}
+              </span>
+              <span className={s.del}>− {from}</span>
+              <span className={s.add}>+ {value}</span>
+              <span className={s.changeTo}>
+                {TREE.filter((t) => t.uses.includes(last)).length} components re-rendered · 3 viewports · no reload
+              </span>
+            </div>
           </div>
         </div>
       </div>

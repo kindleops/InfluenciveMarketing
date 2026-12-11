@@ -12,7 +12,7 @@ import s from "./service-ai-agent-development.module.css";
  * into the role that made it, the out-of-scope call stops at the boundary,
  * and the run waits at the one door in that boundary until a person presses it.
  * Coordinates are in container-width units (cqw): desktop space is 100 x 30,
- * the stacked mobile space is 100 x 126.
+ * the stacked mobile space is 100 x 138.
  */
 
 type P = [number, number];
@@ -24,16 +24,16 @@ const ROUTES: Record<"d" | "m", Record<Move, P[]>> = {
   d: {
     orchRes: [[27, 15], [25, 15], [25, 7.5], [23, 7.5]],
     resDraft: [[23, 7.5], [25, 7.5], [25, 22.5], [23, 22.5]],
-    draftWall: [[23, 22.5], [25, 22.5], [25, 27], [51, 27], [51, 15], [77.5, 15]],
+    draftWall: [[23, 22.5], [25, 22.5], [25, 27], [51, 27], [51, 15], [77, 15]],
     draftVer: [[23, 22.5], [25, 22.5], [25, 3], [51, 3], [51, 7.5], [53, 7.5]],
-    verGate: [[53, 7.5], [51, 7.5], [51, 15], [80.5, 15]],
+    verGate: [[53, 7.5], [51, 7.5], [51, 15], [77, 15]],
   },
   m: {
-    orchRes: [[50, 31], [50, 29], [24, 29], [24, 26]],
-    resDraft: [[24, 26], [24, 29], [5, 29], [5, 53], [24, 53], [24, 56]],
-    draftWall: [[24, 56], [24, 53], [50, 53], [50, 86]],
-    draftVer: [[24, 56], [24, 53], [95, 53], [95, 29], [76, 29], [76, 26]],
-    verGate: [[76, 26], [76, 29], [95, 29], [95, 53], [50, 53], [50, 89]],
+    orchRes: [[50, 37], [50, 35], [24, 35], [24, 32]],
+    resDraft: [[24, 32], [24, 35], [5, 35], [5, 61], [24, 61], [24, 64]],
+    draftWall: [[24, 64], [24, 61], [50, 61], [50, 99]],
+    draftVer: [[24, 64], [24, 61], [95, 61], [95, 35], [76, 35], [76, 32]],
+    verGate: [[76, 32], [76, 35], [95, 35], [95, 61], [50, 61], [50, 99]],
   },
 };
 
@@ -56,9 +56,9 @@ const WAIT = 10;
 const LAST = STEPS.length - 1;
 
 const ROLES: { id: Role; name: string; scope: string; tools: string; d: number[]; m: number[] }[] = [
-  { id: "res", name: "Researcher", scope: "read only", tools: "orders.lookup · policy.search", d: [1, 1.5, 22, 12], m: [0, 0, 48, 26] },
-  { id: "draft", name: "Drafter", scope: "drafts only", tools: "refund.draft · reply.compose", d: [1, 16.5, 22, 12], m: [0, 56, 48, 26] },
-  { id: "ver", name: "Verifier", scope: "read only", tools: "check.amount · check.citation", d: [53, 1.5, 22, 12], m: [52, 0, 48, 26] },
+  { id: "res", name: "Researcher", scope: "read only", tools: "orders.lookup · policy.search", d: [1, 1.5, 22, 12], m: [0, 0, 48, 32] },
+  { id: "draft", name: "Drafter", scope: "drafts only", tools: "refund.draft · reply.compose", d: [1, 16.5, 22, 12], m: [0, 64, 48, 32] },
+  { id: "ver", name: "Verifier", scope: "read only", tools: "check.amount · check.citation", d: [53, 1.5, 22, 12], m: [52, 0, 48, 32] },
 ];
 const REGISTRY: [string, string, boolean?][] = [
   ["orders.lookup(id: str)", "researcher"],
@@ -76,7 +76,7 @@ const PLAN: [string, string, number, number][] = [
 ];
 
 const box = (d: number[], m: number[]) => ({ "--x": d[0], "--y": d[1], "--w": d[2], "--h": d[3], "--mx": m[0], "--my": m[1], "--mw": m[2], "--mh": m[3] }) as CSSProperties;
-const tf = ([x, y]: P) => `translate(${x}cqw, ${y}cqw) translate(-50%, -50%)`;
+const tf = ([x, y]: P, a = "-50%, -50%") => `translate(${x}cqw, ${y}cqw) translate(${a})`;
 
 export default function Hero({ data }: { data: HeroData }) {
   const [i, setI] = useState(0);
@@ -121,17 +121,20 @@ export default function Hero({ data }: { data: HeroData }) {
     const mv = STEPS[i].move;
     if (!el || !mv) return;
     const pts = ROUTES[wide ? "d" : "m"][mv];
+    // Calls that reach the door rest against it, not on top of the gate.
+    const atDoor = mv === "draftWall" || mv === "verGate" ? (wide ? "-100%, -50%" : "-50%, -100%") : undefined;
+    const at = (k: number) => tf(pts[k], k === pts.length - 1 ? atDoor : undefined);
     if (reduced) {
       el.getAnimations().forEach((a) => a.cancel());
-      el.style.transform = tf(pts[pts.length - 1]);
+      el.style.transform = at(pts.length - 1);
       return;
     }
     const acc = [0];
     for (let k = 1; k < pts.length; k++) acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
     const total = acc[acc.length - 1];
-    el.style.transform = tf(pts[pts.length - 1]);
+    el.style.transform = at(pts.length - 1);
     const a = el.animate(
-      pts.map((p, k) => ({ transform: tf(p), offset: acc[k] / total })),
+      pts.map((_, k) => ({ transform: at(k), offset: acc[k] / total })),
       { duration: 700 + total * (wide ? 18 : 9), easing: "cubic-bezier(.5,0,.2,1)" },
     );
     return () => a.cancel();
@@ -179,8 +182,8 @@ export default function Hero({ data }: { data: HeroData }) {
         <svg className={`${s.wires} ${s.wd}`} viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
           <path d="M25 3H51V27H25Z M23 7.5H25 M23 22.5H25 M51 7.5H53 M51 22.5H53 M25 15H27 M49 15H51 M38 3V6 M38 24V27 M51 15H77.5 M77.5 15H80.5" />
         </svg>
-        <svg className={`${s.wires} ${s.wm}`} viewBox="0 0 100 126" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M5 29H95V53H5Z M24 26V29 M76 26V29 M24 53V56 M76 53V56 M50 29V31 M50 51V53 M5 41H10 M90 41H95 M50 53V89" />
+        <svg className={`${s.wires} ${s.wm}`} viewBox="0 0 100 138" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M5 35H95V61H5Z M24 32V35 M76 32V35 M24 61V64 M76 61V64 M50 35V37 M50 59V61 M5 48H10 M90 48H95 M50 61V100" />
         </svg>
 
         <div className={s.scope} aria-hidden="true">
@@ -188,7 +191,7 @@ export default function Hero({ data }: { data: HeroData }) {
         </div>
         <span className={s.door} data-tone={step.tone === "block" ? "block" : gate} aria-hidden="true" />
 
-        <div className={s.hub} style={box([27, 6, 22, 18], [10, 31, 80, 20])} data-state={stateOf("hub")}>
+        <div className={s.hub} style={box([27, 6, 22, 18], [10, 37, 80, 22])} data-state={stateOf("hub")}>
           <p className={s.k}>Orchestrator</p>
           <p className={s.goal}>Resolve refund request #4471</p>
           <ol className={s.plan}>
@@ -226,11 +229,11 @@ export default function Hero({ data }: { data: HeroData }) {
           );
         })}
 
-        <div className={s.registry} style={box([53, 16.5, 22, 12], [52, 56, 48, 26])}>
+        <div className={s.registry} style={box([53, 16.5, 22, 12], [52, 64, 48, 32])}>
           <p className={s.k}>Tool registry</p>
           <ul>
             {REGISTRY.map(([t, who, locked]) => (
-              <li key={t} data-locked={locked || undefined} data-hit={(locked && i >= 7) || undefined}>
+              <li key={t} data-locked={locked || undefined} data-hit={(locked && i >= 7 && i <= WAIT) || undefined}>
                 <code>{t}</code>
                 <span>{who}</span>
               </li>

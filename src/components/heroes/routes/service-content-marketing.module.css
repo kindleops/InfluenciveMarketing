@@ -1,0 +1,364 @@
+/* Content marketing: a warm, dark magazine spread. Newsreader and Instrument Serif. */
+.hero {
+  --ground: #1b1511;
+  --ivory: #f1e8d8;
+  --ivory-2: #d3c7b2;
+  --ivory-3: #b9ab93;
+  --red: #e2774f;
+  --rule: rgb(241 232 216 / 0.22);
+  position: relative;
+  padding: calc(var(--header-h) + 0.75rem) var(--gutter) clamp(1.5rem, 3.5vh, 2.75rem);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #241c16 0, var(--ground) 60%),
+    var(--ground);
+  color: var(--ivory);
+}
+
+.spread {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* ---- Masthead -------------------------------------------------------- */
+.mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--ivory);
+  box-shadow: 0 3px 0 -2px var(--ivory);
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  color: var(--ivory-2);
+}
+.issue {
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.folioTop {
+  justify-self: end;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+.crumbs {
+  padding-top: 0;
+}
+.crumbs ol {
+  color: var(--ivory-3);
+}
+
+/* ---- Headline across the fold ---------------------------------------- */
+.title {
+  margin: clamp(1.4rem, 3.4vh, 2.4rem) 0 clamp(1.4rem, 3.4vh, 2.4rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 1rem + 5.4vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+}
+.title span,
+.title em {
+  display: block;
+}
+.title em {
+  padding-left: 12%;
+  font-style: italic;
+  color: var(--red);
+}
+
+/* ---- Two pages ------------------------------------------------------- */
+.pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule);
+}
+/* The fold. */
+.pages::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 56px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.28) 48%, rgb(255 240 220 / 0.05) 52%, transparent);
+  pointer-events: none;
+}
+.left,
+.right {
+  padding-top: 1.4rem;
+  min-width: 0;
+}
+.left {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "lead ask" "ctas ask";
+  align-content: start;
+  column-gap: 2rem;
+  row-gap: 1.25rem;
+  padding-right: clamp(2rem, 4vw, 4rem);
+}
+.right {
+  padding-left: clamp(2rem, 4vw, 4rem);
+}
+.lead {
+  grid-area: lead;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ivory);
+}
+.lead::first-letter {
+  float: left;
+  margin: 0.06em 0.05em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  line-height: 0.8;
+  color: var(--red);
+}
+.ctas {
+  grid-area: ctas;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.2rem;
+}
+.ctas .primary {
+  background: var(--ivory);
+}
+.ctas .ghost {
+  color: var(--ivory);
+  min-height: 44px;
+}
+.ask {
+  grid-area: ask;
+  border-left: 1px solid var(--rule);
+  padding-left: 1.5rem;
+}
+.label {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-text);
+  font-variant: small-caps;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--ivory-2);
+}
+.question {
+  margin: 0;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-weight: 350;
+  font-size: clamp(1.5rem, 1rem + 1vw, 2.05rem);
+  line-height: 1.18;
+  color: var(--ivory);
+}
+.who {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  color: var(--ivory-2);
+}
+
+.pull {
+  margin: 0 0 1.3rem;
+  padding: 0.2rem 0 0 1.2rem;
+  border-left: 2px solid var(--red);
+}
+.pull p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.45rem, 1rem + 0.95vw, 2rem);
+  line-height: 1.12;
+  color: var(--ivory);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+}
+.colHead {
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+}
+.outline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.outline button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgb(241 232 216 / 0.1);
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  color: var(--ivory-2);
+  cursor: pointer;
+  transition: color 300ms var(--ease-out);
+}
+.outline button:hover,
+.outline button[aria-pressed="true"] {
+  color: var(--ivory);
+}
+.outline button[aria-pressed="true"] .num {
+  color: var(--red);
+}
+.outline button[aria-pressed="true"] > span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.outline button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.num {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ivory-3);
+  min-width: 0.8rem;
+  transition: color 300ms var(--ease-out);
+}
+.outline sup,
+.sources sup {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  margin-left: 0.15rem;
+  color: var(--ivory-2);
+}
+.answers {
+  margin: 0.7rem 0 0;
+  min-height: 2.9em;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ivory);
+}
+.answers span {
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ivory-3);
+}
+.sources li {
+  padding-left: 0.6rem;
+  border-left: 2px solid transparent;
+  transition: color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+.sources li[data-cited] {
+  color: var(--ivory);
+  border-left-color: var(--red);
+}
+.sources sup {
+  margin: 0 0.25rem 0 0;
+}
+.fine {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ivory-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline button,
+  .num,
+  .sources li {
+    transition: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .left {
+    grid-template-columns: 1fr;
+    grid-template-areas: "lead" "ctas" "ask";
+  }
+  .ask {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+}
+
+/* ---- Mobile: one column, the question high --------------------------- */
+@media (max-width: 760px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 0.5rem);
+  }
+  .mast {
+    grid-template-columns: 1fr;
+  }
+  .issue,
+  .folioTop {
+    display: none;
+  }
+  .title {
+    font-size: clamp(2.6rem, 12vw, 3.4rem);
+    margin: 1.1rem 0 1.2rem;
+  }
+  .title em {
+    padding-left: 0;
+  }
+  .pages {
+    grid-template-columns: 1fr;
+  }
+  .pages::before {
+    display: none;
+  }
+  .left,
+  .right {
+    padding: 1rem 0 0;
+  }
+  .left {
+    display: flex;
+    flex-direction: column;
+  }
+  .ask {
+    order: -1;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .question {
+    font-size: 1.45rem;
+  }
+  .right {
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+}
