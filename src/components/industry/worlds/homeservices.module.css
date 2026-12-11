@@ -655,15 +655,15 @@
 /* Map column */
 .xMap {
   position: relative;
-  display: grid;
-  align-items: center;
+  min-height: 0;
   padding: 12px;
   border-right: 1px solid var(--line);
   background: #0a1017;
 }
 .xMap .map {
-  max-height: 100%;
-  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
 }
 
 /* Detail panel */
@@ -1231,6 +1231,10 @@
   .xMap {
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+  .xMap .map {
+    height: auto;
+    aspect-ratio: 410 / 240;
   }
   .xBoard {
     --plate: 128px;

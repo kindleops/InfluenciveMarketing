@@ -304,7 +304,7 @@ function MapView({
         <line key={`s${r}`} x1="0" x2="410" y1={Y(r)} y2={Y(r)} className={s.mStreet} />
       ))}
       {STR.map((n, r) => (
-        <text key={n} x="404" y={Y(r) - 4} className={s.mName} textAnchor="end">
+        <text key={n} x="404" y={Y(r) + 12} className={s.mName} textAnchor="end">
           {n}
         </text>
       ))}

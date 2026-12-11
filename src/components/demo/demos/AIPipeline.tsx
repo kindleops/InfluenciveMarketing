@@ -252,7 +252,7 @@ export default function AIPipeline() {
     cfg.rerank ? `${ret.ctx.length} kept` : "off",
     `${n0(ans.prompt)} tok`,
     q.tool ? "tool call" : q.retry ? "1 retry" : "answer",
-    q.tool ? "get_order_status" : "not needed",
+    q.tool ? "1 call · 120 ms" : "not needed",
     q.retry ? "fail → retry" : "valid",
     ev.pass ? "gate passed" : "blocked",
     `${usd6(ans.micro)}`,
@@ -314,7 +314,12 @@ export default function AIPipeline() {
 
       <div className={s.grid}>
         <aside className={s.side} aria-label="Retrieval settings and release gate">
-          <h3 className={s.h}>Retrieval settings</h3>
+          <div className={s.hRow}>
+            <h3 className={s.h}>Retrieval settings</h3>
+            <button type="button" className={s.mini} onClick={() => setCfg(DEFAULT)} disabled={isDefault} aria-label="Reset settings to 512, k 4, reranker on">
+              Reset
+            </button>
+          </div>
           <div className={s.field}>
             <span>
               Chunk size <small>overlap {overlap(cfg.size)} tok</small>
@@ -333,10 +338,7 @@ export default function AIPipeline() {
             </span>
             <Segmented label="Reranker" options={[{ id: "on", label: "On" }, { id: "off", label: "Off" }]} value={cfg.rerank ? "on" : "off"} onChange={(v) => setC({ rerank: v === "on" })} />
           </div>
-          <button type="button" className={`${d.btn} ${s.reset}`} onClick={() => setCfg(DEFAULT)} disabled={isDefault}>
-            Reset to 512 · k4 · rerank
-          </button>
-          <h3 className={s.h}>Release gate</h3>
+          <h3 className={s.h}>Release gate · 12 golden cases</h3>
           <ul className={s.gate} aria-label="Release gate thresholds">
             {[
               ["Faithfulness", ev.agg.faith, GATE.faith],
@@ -691,6 +693,10 @@ export default function AIPipeline() {
                           <td>Total · {n0(ans.tokens)} tokens</td>
                           <td className={s.num}>{usd6(ans.micro)}</td>
                         </tr>
+                        <tr>
+                          <td>Day · Σ path count × path cost, {n0(served)} answers</td>
+                          <td className={s.num}>${(daily / 1e6).toFixed(2)}</td>
+                        </tr>
                       </tfoot>
                     </table>
                   </div>
@@ -698,8 +704,11 @@ export default function AIPipeline() {
                     <h4 className={s.h}>Latency by path · last 24 h (example)</h4>
                     <ul className={s.lat}>
                       {buckets.map((b) => (
-                        <li key={b.name} data-p={b === p50 ? "p50" : b === p95 ? "p95" : undefined}>
-                          <span>{b.name}</span>
+                        <li key={b.name} data-p={b === p50 || b === p95 ? "" : undefined}>
+                          <span>
+                            {(b === p50 || b === p95) && <em className={s.pMark}>{b === p50 ? "p50" : "p95"}</em>}
+                            {b.name}
+                          </span>
                           <span className={s.latBar} aria-hidden="true">
                             <i style={{ width: `${(b.ms / buckets[buckets.length - 1].ms) * 100}%` }} />
                           </span>

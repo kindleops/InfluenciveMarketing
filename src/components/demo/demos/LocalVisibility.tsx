@@ -294,7 +294,6 @@ export default function LocalVisibility() {
                 );
               })}
             </svg>
-            <span className={s.badgeIll}>Illustrative · not search data</span>
           </div>
           <dl className={s.stats}>
             {(
@@ -324,6 +323,7 @@ export default function LocalVisibility() {
               <i />
               improved
             </span>
+            <b className={s.badgeIll}>Illustrative · not search data</b>
           </div>
         </section>
 

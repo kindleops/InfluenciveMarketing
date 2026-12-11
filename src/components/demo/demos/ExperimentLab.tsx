@@ -259,7 +259,9 @@ export default function ExperimentLab() {
   const ship = fin.lo > 0;
   const worse = fin.hi < 0;
   const autoArm: Arm = step.id === "decide" ? (ship ? "variant" : "control") : step.arm;
-  const arm: Arm = armPick && armPick.at === i ? armPick.arm : autoArm;
+  // The visitor's choice of page holds until the sequence plays on past it.
+  if (armPick && sim.playing && armPick.at !== i) setArmPick(null);
+  const arm: Arm = armPick && (armPick.at === i || !sim.playing) ? armPick.arm : autoArm;
   const form = forms[arm];
 
   const series = useMemo(() => Array.from({ length: D }, (_, k) => ({ day: k + 1, ...interval(at(k + 1)) })), [D]);

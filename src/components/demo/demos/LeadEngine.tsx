@@ -164,8 +164,8 @@ function build(c: Cfg) {
       ["employees", t >= enrichAt ? String(FIRMO.employees) : "—"],
       ["industry", t >= enrichAt ? FIRMO.industry : "—"],
       ["territory", t >= enrichAt ? FIRMO.territory : "—"],
-      ["mql_at", t >= mqlAt ? iso(mqlAt) : "—"],
-      ["sql_at", t >= sqlAt ? iso(sqlAt) : "—"],
+      ["mql_at", t >= mqlAt ? stamp(mqlAt) : "—"],
+      ["sql_at", t >= sqlAt ? stamp(sqlAt) : "—"],
       ["sequence", !consent ? "not_enrolled" : t >= exit.at ? `exited_${exit.kind === "reply" ? "replied" : "booked"}` : "active"],
       ["last_engagement", last ? `${last.k} ${stamp(last.at)}` : "—"],
     ];
@@ -266,7 +266,7 @@ export default function LeadEngine() {
   const tone: Tone = sim.playing ? "run" : sim.done ? "ok" : "idle";
   const sideTabs: { id: Side; label: string; badge?: string }[] = [
     { id: "life", label: "Lifecycle" },
-    { id: "seq", label: "Sequence", badge: t >= exit.at && consent ? "exit" : undefined },
+    { id: "seq", label: "Sequence" },
     { id: "crm", label: "CRM sync" },
     { id: "log", label: "Log", badge: String(run.log.filter((x) => x.t <= t).length) },
   ];
@@ -304,7 +304,7 @@ export default function LeadEngine() {
         <div className={s.colA}>
           <section className={s.card} data-focus={focus === "capture" ? "" : undefined} aria-label="Capture form">
             <header className={s.cardHead}>
-              <h4>Capture · landing page form</h4>
+              <h4>Capture · guide form</h4>
               <time>{live ? stamp(CAPTURE) : "waiting"}</time>
             </header>
             <dl className={s.form}>
@@ -336,12 +336,12 @@ export default function LeadEngine() {
           </section>
           <section className={s.card} data-focus={focus === "enrich" ? "" : undefined} aria-label="Enrichment">
             <header className={s.cardHead}>
-              <h4>Enrichment · Firmographics API</h4>
+              <h4>Enrichment</h4>
               <Status tone={!live || t < CAPTURE + 1 ? "idle" : t >= run.enrichAt ? "ok" : t >= run.enrichDone ? "warn" : "run"}>
                 {!live ? "waiting" : t >= run.enrichAt ? (enrichOk ? "200 · 184 ms" : "retry ok") : t >= run.enrichDone ? "failed" : "calling"}
               </Status>
             </header>
-            <p className={s.provider}>example provider · GET /v2/company?domain={FIRMO.domain}</p>
+            <p className={s.provider}>Firmographics API (example provider) · GET /v2/company?domain={FIRMO.domain}</p>
             <dl className={s.firmo}>
               {[["Employees", String(FIRMO.employees)], ["Industry", FIRMO.industry], ["Headquarters", FIRMO.hq], ["Revenue band", FIRMO.revenue], ["Territory (derived)", FIRMO.territory]].map(([k, v]) => (
                 <div key={k} data-empty={t < run.enrichAt ? "" : undefined}>
@@ -400,7 +400,7 @@ export default function LeadEngine() {
         </div>
 
         <div className={s.colC} data-focus={focus === "side" ? "" : undefined}>
-          <Tabs<Side> label="Lead record views" tabs={sideTabs} value={side} onChange={(v) => setPicked({ tab: v, at: i })} />
+          <Tabs<Side> size="sm" label="Lead record views" tabs={sideTabs} value={side} onChange={(v) => setPicked({ tab: v, at: i })} />
           <div className={s.sideBody} role="tabpanel" aria-label={sideTabs.find((x) => x.id === side)?.label}>
             {side === "life" && <Lifecycle run={run} t={t} />}
             {side === "seq" && <Sequence run={run} t={t} canAct={canAct} act={act} restore={exit !== DEFAULT_EXIT ? () => setExit(DEFAULT_EXIT) : undefined} />}
@@ -758,7 +758,8 @@ function Crm({ run, t }: { run: Run; t: number }) {
   const synced = t >= run.T[10];
   const now = run.record(t);
   const changed = now.filter(([, v], k) => v !== run.before[k][1]);
-  const body = JSON.stringify({ properties: Object.fromEntries(changed) }, null, 2);
+  const wire: Record<string, string | number> = { mql_at: iso(run.mqlAt), sql_at: iso(run.sqlAt), lead_score: run.score(t).total };
+  const body = JSON.stringify({ properties: Object.fromEntries(changed.map(([k, v]) => [k, wire[k] ?? v])) }, null, 2);
   return (
     <div className={s.crm} tabIndex={0} role="region" aria-label="CRM record diff (scrollable)">
       <p className={s.crmHead} data-tone={synced ? "ok" : t >= run.crmAt ? "info" : "idle"}>
@@ -771,7 +772,7 @@ function Crm({ run, t }: { run: Run; t: number }) {
               <span className={d.sr}>Change</span>
             </th>
             <th>Field</th>
-            <th>Created {stamp(run.crmAt)}</th>
+            <th>Created</th>
             <th>Now</th>
           </tr>
         </thead>
