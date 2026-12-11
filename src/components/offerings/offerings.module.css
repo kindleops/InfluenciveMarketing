@@ -251,10 +251,12 @@
 }
 .unit[data-count="1"] .includes {
   grid-area: inc;
+  align-content: start;
   margin-top: 0;
 }
 .unit[data-count="1"] .meta {
   grid-area: meta;
+  align-content: start;
   margin-top: 0;
 }
 .unit[data-count="1"] .depends {

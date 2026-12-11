@@ -100,9 +100,9 @@ export function SystemsArchitecture({ crumbs, lead, primary, secondary }: { crum
                   <button type="button" className={a.stage} aria-pressed={stage === s.id} data-on={lit.has(s.id) || undefined} onClick={() => setStage(s.id)}>
                     <span className={a.sn}>
                       {s.n}
-                      <span className="sr-only">{lit.has(s.id) ? ", built by the selected system" : ", not in the selected system"}</span>
                     </span>
                     <span className={a.sName}>{s.name}</span>
+                    <span className="sr-only">{lit.has(s.id) ? ", built by the selected system" : ", not in the selected system"}</span>
                     <span className={a.sParts}>
                       {s.parts.map((p) => (
                         <span key={p.id} data-on={(lit.has(s.id) && parts.has(p.id)) || undefined}>
@@ -164,6 +164,11 @@ export function SystemsArchitecture({ crumbs, lead, primary, secondary }: { crum
               </span>
             </p>
             <p className={a.insName}>{system.name}</p>
+            <p className={a.insPath} aria-hidden="true">
+              {STAGES.filter((x) => lit.has(x.id))
+                .map((x) => x.short)
+                .join(" → ")}
+            </p>
             <p className={a.insOut}>{system.outcome}</p>
             <div className={a.insCtas}>
               <Link href="/start" className={a.go}>

@@ -458,6 +458,11 @@
   letter-spacing: -0.01em;
   color: var(--ink);
 }
+.insPath {
+  display: none;
+  font: 500 0.7rem/1.5 var(--font-mono);
+  color: var(--cobalt);
+}
 .insOut {
   font: 400 0.9rem/1.4 var(--font-newsreader, var(--font-serif));
   color: var(--ink2);
@@ -638,9 +643,12 @@
   .sysList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .insPath {
+    display: block;
+  }
   .inspector {
     height: auto;
-    min-height: 260px;
+    min-height: 290px;
     padding: 14px 0 0;
     border-left: 0;
     border-top: 1px solid var(--rule);
