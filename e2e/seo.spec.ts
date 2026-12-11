@@ -159,6 +159,7 @@ const livePaths = () => allEntries().filter((e) => e.kind !== "insight" && e.kin
 const HUBS = [
   "/industries",
   "/solutions",
+  "/managed-services",
   "/use-cases",
   "/compare",
   "/alternatives",

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/blocks";
+import { breadcrumbLd } from "@/seo/jsonld";
 import { Chapter, Convert, LandingHero, PillLinks } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { PillarMap, SystemRoute } from "@/components/offerings/Systems";
@@ -25,6 +27,7 @@ export default function SolutionsHub() {
   let n = 0;
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }])} />
       <LandingHero
         crumbs={[{ name: "Solutions", path: "/solutions" }]}
         eyebrow="Solutions"

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/blocks";
+import { breadcrumbLd } from "@/seo/jsonld";
 import { Chapter, Checks, Convert, LandingHero } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { ManagedCard } from "@/components/offerings/Systems";
@@ -22,6 +24,7 @@ export default function ManagedServices() {
   const start = { label: "Start a project", href: "/start" };
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Managed services", path: "/managed-services" }])} />
       <LandingHero
         crumbs={[{ name: "Managed services", path: "/managed-services" }]}
         eyebrow="Managed services"
