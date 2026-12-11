@@ -74,6 +74,8 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `AI_MODEL_REASONING` | Model for solution architecture and proposal drafting. | production, preview, development | optional | no | model id | claude-sonnet-5-5. |
 | `AI_MONTHLY_BUDGET_USD` | Application-level monthly ceiling on AI spend: calls are refused when their worst case would pass it. Not a provider-side limit; set one in the provider console too. | production, preview, development | optional | no | number, default 50 | 50 USD per month. |
 | `AI_PUBLIC_DAILY_LIMIT` | Maximum public Project Architect generations per day across all visitors. | production, preview, development | optional | no | integer, default 20 | 20 per day. |
+| `CONSULTANT_AI` | Lets the public solutions consultant phrase replies with the model. Recommendations, pricing rules and limits stay in the rules engine either way. | production, preview, development | optional | no | on \| off (default off) | Guided (rules-only) replies, labelled as such. |
+| `CONSULTANT_DAILY_LIMIT` | Maximum model-phrased consultant replies per day across all visitors; beyond it replies fall back to the rules engine. | production, preview, development | optional | no | integer, default 300 | 300 per day. |
 
 ## workforce
 

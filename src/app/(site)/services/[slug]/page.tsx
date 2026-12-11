@@ -74,7 +74,7 @@ export default async function ServiceLanding({ params }: Props) {
       </Chapter>
 
       {demos.map((d, n) => (
-        <DemoChapter key={d} id={d} start={start} anchor={n === 0 ? "demo" : `demo-${d}`} />
+        <DemoChapter key={d} id={d} start={start} anchor={n === 0 ? "demo" : `demo-${d}`} service={p.name} />
       ))}
 
       <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>

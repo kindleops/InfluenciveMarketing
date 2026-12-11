@@ -86,6 +86,7 @@ const FLOW_IDS = FLOWS.map((f) => f.id);
     attribution but never shown, so a link can't put words on the page. */
 const FROM_LABELS: Record<string, string> = {
   architect: "Project Architect",
+  consultant: "Solutions consultant",
   home: "Home page",
   automations: "Automation examples",
   services: "Services",
@@ -426,7 +427,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
     const svc = carry.service ? services.find((s) => s.slug === carry.service) : undefined;
     if (svc) lines.push(`Service — ${svc.name}`);
     if (carry.pillar) lines.push(`${pillarName(carry.pillar)} pillar`);
-    if (carry.from && FROM_LABELS[carry.from] && !(carry.from === "architect" && blueprint)) lines.push(FROM_LABELS[carry.from]);
+    if (carry.from && FROM_LABELS[carry.from] && !((carry.from === "architect" || carry.from === "consultant") && blueprint)) lines.push(FROM_LABELS[carry.from]);
     if (!lines.length && carry.need) lines.push(labelOf(needs, carry.need));
     return lines;
   }, [blueprint, carry, services]);
@@ -673,7 +674,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
             <section className={styles.blueprint} aria-labelledby="intake-bp-title">
               <div className={styles.bpHead}>
                 <p id="intake-bp-title" className={styles.bpTitle}>
-                  <span className={styles.bpTag}>Attached</span> Project Architect blueprint
+                  <span className={styles.bpTag}>Attached</span> {blueprint.origin === "consultant" ? "Summary from the solutions consultant" : "Project Architect blueprint"}
                 </p>
                 <button type="button" className={styles.bpRemove} onClick={removeBlueprint}>
                   Remove
@@ -690,7 +691,9 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
                 {blueprint.components.length > 4 && <li className={styles.bpMore}>+{blueprint.components.length - 4} more</li>}
               </ul>
               <p className={styles.bpFoot}>
-                {blueprint.source === "ai"
+                {blueprint.origin === "consultant"
+                  ? "Sent with your inquiry. A summary of what you told the consultant: a starting point for the first call, not a quote or a commitment."
+                  : blueprint.source === "ai"
                   ? "Sent with your inquiry. Drafted by the AI-assisted planner from your description and edited by you: preliminary, unverified, a starting point for the first call."
                   : "Sent with your inquiry. Rules-based, from your answers: a starting point for the first call."}
               </p>

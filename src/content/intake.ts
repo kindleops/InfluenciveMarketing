@@ -218,6 +218,8 @@ export type BlueprintHandoff = {
   runId?: string;
   /** The structured AI blueprint as the visitor last edited it. */
   detail?: AiBlueprint;
+  /** Which tool produced the hand-off. Absent means the Project Architect. */
+  origin?: "architect" | "consultant";
 };
 
 export function sanitizeBlueprint(v: unknown, opts: { flows: readonly string[] }): BlueprintHandoff | null {
@@ -239,6 +241,7 @@ export function sanitizeBlueprint(v: unknown, opts: { flows: readonly string[] }
     flows: list(o.flows, 4, 80, opts.flows),
   };
   if (o.source === "ai" || o.source === "rules") bp.source = o.source;
+  if (o.origin === "consultant") bp.origin = "consultant";
   if (bp.source === "ai") {
     const run = clean(o.runId, 40);
     if (/^air_[A-Za-z0-9_-]{8,32}$/.test(run)) bp.runId = run;
@@ -258,6 +261,7 @@ export function blueprintLines(bp: BlueprintHandoff, pillarName: (id: PillarId) 
     return s ? [`${k}: ${s}`] : [];
   };
   return [
+    ...row("Source", bp.origin === "consultant" ? "Solutions consultant (rules-based summary of the conversation)" : ""),
     ...row("Objectives", bp.objectives),
     ...row("In their words", bp.objectiveNote),
     ...row("Teams", bp.teams),
