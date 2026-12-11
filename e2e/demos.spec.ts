@@ -11,7 +11,7 @@ import { test, expect, type Page, type ConsoleMessage } from "@playwright/test";
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i, /was preloaded using link preload but not used/i];
 
-/** Service page → number of demos on it. */
+/** Page → number of demos on it. */
 const PAGES: Record<string, number> = {
   "/services/backend-development": 1,
   "/services/frontend-development": 1,
@@ -31,6 +31,13 @@ const PAGES: Record<string, number> = {
   "/services/marketing-automation": 1,
   "/services/local-seo": 1,
   "/services/custom-ai-development": 1,
+  // Industry worlds follow the same contract.
+  "/industries/real-estate": 1,
+  "/industries/professional-services": 1,
+  "/industries/home-services": 1,
+  "/industries/b2b-saas": 1,
+  "/industries/ecommerce": 1,
+  "/industries/hospitality-luxury": 1,
 };
 
 function watchConsole(page: Page) {

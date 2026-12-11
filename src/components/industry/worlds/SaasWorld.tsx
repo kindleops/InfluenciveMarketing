@@ -475,7 +475,7 @@ export function Experience() {
   const status = rolled ? `Flag off · rolled back at “${STEPS[rolledAt!].label}”` : step.status;
 
   return (
-    <section ref={sim.ref} className={`${s.world} ${s.exp}`} aria-label="Release console simulation: a feature flag rolled out by cohort in a fictional B2B SaaS product">
+    <section ref={sim.ref} className={`${s.world} ${s.exp}`} data-demo="" aria-label="Release console simulation: a feature flag rolled out by cohort in a fictional B2B SaaS product">
       <header className={s.top}>
         <span className={s.mark} aria-hidden="true" />
         <span className={s.crumb}>
