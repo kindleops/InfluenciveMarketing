@@ -3,6 +3,7 @@ import { multiLocation } from "./sectors/multi-location";
 import { dentalMedical } from "./sectors/dental-medical-practices";
 import { lawFirms } from "./sectors/law-firms";
 import { realEstate } from "./sectors/real-estate";
+import { hospitalityLuxury } from "./sectors/hospitality-luxury";
 
 export const industryPages: IndustryPage[] = [
   {
@@ -569,4 +570,5 @@ export const industryPages: IndustryPage[] = [
   realEstate,
   multiLocation,
   dentalMedical,
+  hospitalityLuxury,
 ];

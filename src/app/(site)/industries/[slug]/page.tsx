@@ -7,6 +7,9 @@ import { SectionDock } from "@/components/landing/SectionDock";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { combosFor, comboTitle, industryBySlug, published, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
+import { INDUSTRY_WORLD, WORLDS } from "@/components/industry/registry";
+import { WorldHero } from "@/components/industry/IndustryWorld";
+import { WorldChapter } from "@/components/industry/WorldChapter";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,6 +37,8 @@ export default async function IndustryLanding({ params }: Props) {
   const combos = combosFor({ industry: p.slug });
   const markets = published.locations.filter((m) => m.sectors.some((x) => x.industry === p.slug));
   const start = { label: "Start a project", href: "/start" };
+  const world = INDUSTRY_WORLD[p.slug];
+  const tone = world ? WORLDS[world].tone : "gold";
 
   return (
     <>
@@ -42,20 +47,23 @@ export default async function IndustryLanding({ params }: Props) {
       <LandingHero
         crumbs={trail}
         eyebrow={p.hero.eyebrow}
-        tone="gold"
+        tone={tone}
         title={p.hero.title}
         lead={p.hero.lead}
         primary={start}
         secondary={{ label: "The first ninety days", href: "#plan" }}
-        visual={<SignalPanel label="The numbers that matter" aside={p.name} items={p.metrics.map((m) => m.title)} chip={["Read against", "Targets set before work begins"]} />}
+        visual={world ? <WorldHero id={world} /> : <SignalPanel label="The numbers that matter" aside={p.name} items={p.metrics.map((m) => m.title)} chip={["Read against", "Targets set before work begins"]} />}
+        visualInteractive={Boolean(world)}
       />
-      <Marquee items={p.channels.map((x) => x.channel)} tone={"gold"} />
+      <Marquee items={p.channels.map((x) => x.channel)} tone={tone} />
 
       <Chapter id="market" eyebrow="The market" title={[p.context.heading, ""]}>
         <Statement body={p.context.body} />
       </Chapter>
 
-      <Chapter id="challenges" eyebrow="What gets in the way" title={["The problems", "worth solving first."]} light tone="gold">
+      {world && <WorldChapter id={world} industry={p.name} start={start} />}
+
+      <Chapter id="challenges" eyebrow="What gets in the way" title={["The problems", "worth solving first."]} light tone={tone}>
         <Bento items={p.challenges} />
       </Chapter>
 
@@ -73,8 +81,8 @@ export default async function IndustryLanding({ params }: Props) {
         <PillLinks label={`Key markets for ${p.name}`} items={markets.map((m) => ({ href: `/locations/${m.slug}`, label: m.city }))} />
       </Chapter>
 
-      {MODEL_INDUSTRIES.has(p.slug) && <ModelChapter tone="gold" />}
-      <Convert tone="gold" title={["Tell us where", "growth is stuck."]} text="A senior strategist reads every brief and replies with a first view — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      {MODEL_INDUSTRIES.has(p.slug) && <ModelChapter tone={tone} />}
+      <Convert tone={tone} title={["Tell us where", "growth is stuck."]} text="A senior strategist reads every brief and replies with a first view — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <QuestionsChapter items={published.answers.filter((a) => a.related.industries?.includes(p.slug))} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
@@ -82,6 +90,7 @@ export default async function IndustryLanding({ params }: Props) {
       <SectionDock
         items={[
           { id: "market", label: "Market" },
+          ...(world ? [{ id: "system", label: "The system" }] : []),
           { id: "challenges", label: "Challenges" },
           { id: "channels", label: "Channels" },
           { id: "plan", label: "First 90 days" },
