@@ -49,9 +49,9 @@ const DIET: Record<Diet, { label: string; phrase: string; kitchen: string; note:
 };
 
 const ROOM: Record<RoomPref, { label: string; pref: string; phrase: string; no: string; type: string; floor: number; slot: number; rate: number; reasons: string[] }> = {
-  quiet: { label: "Quiet, high", pref: "Quiet, high floor", phrase: "Somewhere quiet, high up if possible.", no: "304", type: "Upper Room", floor: 3, slot: 3, rate: 420, reasons: ["Third floor, the highest with rooms", "Garden side, away from the street", "End of the corridor, far from the lift"] },
+  quiet: { label: "Quiet, high", pref: "Quiet, high floor", phrase: "Somewhere quiet, high up if possible.", no: "304", type: "Upper Room", floor: 3, slot: 5, rate: 420, reasons: ["Third floor, the highest with rooms", "Garden side, away from the street", "End of the corridor, far from the lift"] },
   garden: { label: "Garden", pref: "Garden view", phrase: "A room over the garden would be lovely.", no: "205", type: "Garden Room", floor: 2, slot: 4, rate: 460, reasons: ["Second floor, garden side", "French windows and a balcony", "Morning light over the lawn"] },
-  lift: { label: "Near the lift", pref: "Near the lift (service note)", phrase: "Could we be near the lift? My husband walks with a cane.", no: "106", type: "Accessible King", floor: 1, slot: 5, rate: 420, reasons: ["Next to the lift, step-free from the door", "Walk-in shower with rails", "Wider door and turning space"] },
+  lift: { label: "Near the lift", pref: "Near the lift", phrase: "Could we be near the lift? My husband walks with a cane.", no: "106", type: "Accessible King", floor: 1, slot: 3, rate: 420, reasons: ["Next to the lift, step-free from the door", "Walk-in shower with rails", "Wider door and turning space"] },
 };
 
 const REQS: { id: Req; title: string; team: string; cost: number; time: string }[] = [
