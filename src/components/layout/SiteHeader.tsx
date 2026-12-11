@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Wordmark } from "@/components/brand/BrandMark";
 import { Button } from "@/components/ui/Button";
-import { primaryCta, primaryNav, servicesMenu } from "@/config/navigation";
+import { primaryCta, primaryNav, servicesMenu, signInLink } from "@/config/navigation";
 import { brand } from "@/config/brand";
 import { getLenis } from "@/components/system/SmoothScroll";
 import { openSearch } from "@/components/search/CommandPalette";
@@ -232,6 +232,13 @@ export function SiteHeader() {
                 ⌘K
               </kbd>
             </button>
+            <Link href={signInLink.href} className={styles.signIn} aria-current={isActive(signInLink.href) ? "page" : undefined}>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M2.75 13.5c.9-2.3 2.9-3.5 5.25-3.5s4.35 1.2 5.25 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+              {signInLink.label}
+            </Link>
             <Button href={primaryCta.href} size="md" arrow magnetic className={styles.cta}>
               {primaryCta.label}
             </Button>
@@ -284,6 +291,10 @@ export function SiteHeader() {
             <Button href={primaryCta.href} size="lg" arrow className={styles.menuCta}>
               {primaryCta.label}
             </Button>
+            <Link href={signInLink.href} className={styles.menuSignIn}>
+              <span>Client sign in</span>
+              <span className={styles.menuSignInHint}>Projects, approvals and invoices</span>
+            </Link>
             {brand.email && (
               <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
                 {brand.email}

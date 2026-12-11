@@ -76,11 +76,12 @@ const nextConfig: NextConfig = {
       // The static policy everywhere except the private surfaces, whose strict
       // per-request nonce policy comes from src/proxy.ts. (Excluded rather than
       // overridden: some hosts apply these headers after the proxy runs.)
-      { source: "/((?!workspace$|workspace/|portal$|portal/|account/|p/).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      { source: "/((?!workspace$|workspace/|portal$|portal/|account/|p/|sign-in$).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
       { source: "/workspace/:path*", headers: privateHeaders },
       { source: "/workspace", headers: privateHeaders },
       { source: "/portal/:path*", headers: privateHeaders },
       { source: "/portal", headers: privateHeaders },
+      { source: "/sign-in", headers: privateHeaders },
       { source: "/p/:path*", headers: privateHeaders },
       { source: "/account/:path*", headers: privateHeaders },
       { source: "/api/:path*", headers: [noindex, { key: "Cache-Control", value: "no-store" }] },

@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
   const production = env ? env === "production" : true;
   if (!production) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/portal", "/workspace", "/p/", "/account/"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/portal", "/workspace", "/p/", "/account/", "/sign-in"] },
     sitemap: `${brand.url.replace(/\/$/, "")}/sitemap.xml`,
   };
 }

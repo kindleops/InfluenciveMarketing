@@ -48,6 +48,9 @@ export const servicesMenu: { title: string; href: string; items: NavItem[] }[] =
 
 export const primaryCta: NavItem = { label: "Start a Project", href: "/start" };
 
+/** Client and team sign-in; the server routes each account to its own space. */
+export const signInLink: NavItem = { label: "Sign in", href: "/sign-in", description: "Client platform" };
+
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Services",

@@ -61,7 +61,7 @@ export const config = {
       ],
     },
     {
-      source: "/(workspace|portal)",
+      source: "/(workspace|portal|sign-in)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

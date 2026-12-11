@@ -326,6 +326,29 @@
 .menuCta {
   width: 100%;
 }
+.menuSignIn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+.menuSignInHint {
+  font-size: var(--fs-label);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.menuSignIn:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
 .menuEmail {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -362,6 +385,33 @@
     color var(--m-micro-dur) var(--m-micro-ease),
     box-shadow var(--m-micro-dur) var(--m-micro-ease),
     background var(--m-micro-dur) var(--m-micro-ease);
+}
+.signIn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--m-micro-dur) var(--m-micro-ease), background var(--m-micro-dur) var(--m-micro-ease);
+}
+.signIn:hover,
+.signIn[aria-current="page"] {
+  color: var(--text-primary);
+  background: rgb(255 255 255 / 0.05);
+}
+.signIn:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+}
+@media (max-width: 1080px) {
+  .signIn {
+    display: none;
+  }
 }
 .search:hover {
   color: var(--text-primary);
