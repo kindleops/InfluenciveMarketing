@@ -104,7 +104,7 @@ function guardrails(t: Tot) {
   const bc = Math.round(t.c * 0.418);
   const bv = Math.round(t.v * 0.412);
   const ec = Math.round(t.cc * 0.3);
-  const ev = Math.round(t.vc * 0.09);
+  const ev = Math.round(t.vc * 0.1);
   return [
     { id: "bounce", label: "Bounce rate", c: pc(bc / t.c, 1), cd: `${n0(bc)} / ${n0(t.c)}`, v: pc(bv / t.v, 1), vd: `${n0(bv)} / ${n0(t.v)}`, limit: "≤ control + 2.0 pts", ok: bv / t.v - bc / t.c <= 0.02 },
     { id: "errors", label: "Form error rate", c: pc(ec / (ec + t.cc), 1), cd: `${ec} / ${ec + t.cc} submits`, v: pc(ev / (ev + t.vc), 1), vd: `${ev} / ${ev + t.vc} submits`, limit: "≤ control", ok: ev / (ev + t.vc) <= ec / (ec + t.cc) },
@@ -513,10 +513,10 @@ function Size({ plan, mde, tab, setTab }: { plan: Plan; mde: Mde; tab: "formula"
   return (
     <div className={s.stack}>
       <div className={s.inputs}>
-        <Metric label="Baseline p₁" value={pc(P1)} delta="840 ÷ 28,000" />
-        <Metric label="MDE (relative)" value={`+${mde}%`} delta={`p₂ = ${pc(plan.p2)}`} tone="info" />
-        <Metric label="Significance α" value="0.05" delta="two-sided · z 1.960" />
-        <Metric label="Power 1 − β" value="0.80" delta="z 0.842" />
+        <Metric label="Baseline" value={pc(P1)} delta="p₁ = 840 ÷ 28,000" />
+        <Metric label="MDE, relative" value={`+${mde}%`} delta={`p₂ = ${pc(plan.p2)}`} tone="info" />
+        <Metric label="Significance" value="α 0.05" delta="two-sided · z 1.960" />
+        <Metric label="Power" value="0.80" delta="1 − β · z 0.842" />
       </div>
       <Tabs
         size="sm"
@@ -928,22 +928,29 @@ export function sampleSizePerArm(p1: number, relativeMde: number) {
 sampleSizePerArm(840 / 28000, 0.${mde}); // → ${n}
 `;
 
-const WORKER = `// workers/exp-142.ts — Cloudflare Worker in front of the page
+const WORKER = `// workers/exp-142.ts — Cloudflare Worker
 const EXP = "exp-142";
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/boiler-service") return env.ASSETS.fetch(req);
+    if (url.pathname !== "/boiler-service")
+      return env.ASSETS.fetch(req);
 
-    const vid = readCookie(req, "vid") ?? crypto.randomUUID();
-    const bucket = (await hash32(\`\${EXP}:\${vid}\`)) % 100; // stable
+    const vid =
+      readCookie(req, "vid") ?? crypto.randomUUID();
+    // same visitor, same arm, on every visit
+    const bucket = (await hash32(EXP + vid)) % 100;
     const arm = bucket < 50 ? "control" : "variant";
 
-    if (arm === "variant") url.pathname = "/boiler-service-b";
-    const res = await env.ASSETS.fetch(new Request(url, req));
-    env.EVENTS.writeDataPoint({ blobs: [EXP, arm, "exposure"], indexes: [vid] });
-    return withCookie(res, "vid", vid, { maxAgeDays: 90 });
+    if (arm === "variant") url.pathname += "-b";
+    const res =
+      await env.ASSETS.fetch(new Request(url, req));
+    env.EVENTS.writeDataPoint({
+      blobs: [EXP, arm, "exposure"],
+      indexes: [vid],
+    });
+    return withCookie(res, "vid", vid, { days: 90 });
   },
 };
 `;

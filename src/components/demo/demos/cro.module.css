@@ -93,7 +93,13 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: minmax(0, 1fr);
   height: 560px;
+}
+.left,
+.right {
+  min-height: 0;
+  overflow: hidden;
 }
 .left {
   display: grid;
@@ -770,7 +776,7 @@
   background: rgb(127 224 255 / 0.12);
   box-shadow: inset 0 0 0 1px rgb(127 224 255 / 0.28);
 }
-.calD[data-end] {
+.calD[data-on][data-end] {
   background: #8f9bff;
   color: #0a0b0d;
   font-weight: 700;
@@ -779,12 +785,15 @@
 /* Launch */
 .launch {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
 .launch .codeBox {
   max-height: 100%;
+}
+.launch .codeBox pre {
+  font-size: 11px;
 }
 .split {
   display: flex;
