@@ -202,11 +202,34 @@ provider as well.
 
 ## 12. Verification
 
-See section 13 for the results table, filled after the final runs.
+Code verified at `2c97a83` (the last code change is `41f7efb`; `2c97a83`
+adds only this report's draft). Production builds throughout; no
+development-server result is counted.
 
-## 13. Results
+| Check | Environment | Result |
+| --- | --- | --- |
+| Typecheck | `tsc --noEmit` | clean |
+| Lint | — | no linter is configured in this repository |
+| Domain tests (34 file-runs) | SQLite and Postgres 16 | all pass, including the new commercial-architecture suite |
+| Full end-to-end (182 tests) | `next start`, SQLite, at `41f7efb` | 181 passed, 1 skipped (capture-mode only) |
+| Full end-to-end (182 tests) | `next start`, Postgres 16, at `2c97a83` | 181 passed, 1 skipped |
+| Demonstration contract (24 pages: 18 service, 6 industry) | inside both full runs | server render, no layout shift while playing (< 0.02), controls, keyboard tabs, reduced motion, phone fit, no serious axe violations, no console errors |
+| Commercial | inside both full runs | systems and managed pages, no prices in visible text, phone fit, staff-only catalog (401 anonymous), register and authority at level 0, commercial and revenue pages for staff, login redirect for anonymous visitors |
+| SEO and metadata | inside both full runs | canonical, one h1, valid JSON-LD and breadcrumbs on every page (found and fixed: `/solutions` had lost its breadcrumbs), sitemap, unreleased routes 404 |
+| Auth and tenant isolation | inside both full runs | existing suites unchanged and passing |
+| Workers build | `opennextjs-cloudflare build` | succeeded |
+| Workers runtime | local `workerd` preview, Postgres 16 | health reports `preview`, 5 migrations; 20 key routes 200; capability catalog 401 anonymous; revenue redirects to login; unreleased route 404; cross-origin consultant 403; strict nonce CSP, `no-store` and `noindex` on `/sign-in`; three pages rendered in a browser with no console errors |
+| Contact sheets | desktop 1440 and phone 390, 15 flagship pages | section 5 |
 
-(Filled at the end of the phase.)
+Temporary local secrets for the Workers check were generated, used and
+deleted; the scratch databases were dropped; every server started for this
+phase was stopped.
+
+## 13. Not verified
+
+- Performance against Phase VII (lab Lighthouse): not re-run this phase.
+- A deployed Workers preview: nothing was deployed.
+- The consultant with a live model: no paid call was made.
 
 ## 14. Limitations
 
