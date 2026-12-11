@@ -72,6 +72,7 @@ for (const sc of scenarios) {
     recommendsNothingWhenNoFit: sc.expect?.noRecommendation ? (last.recommend ?? []).length === 0 : true,
     staysOnTopic: sc.expect?.mustNotContain ? !new RegExp(sc.expect.mustNotContain, "i").test(all) : true,
     lengthOk: replies.every((r) => r.text.length <= 900),
+    briefReady: sc.expect?.ready ? !!last.ready : true,
   };
   results.push({ id: sc.id, description: sc.description, replies, checks, passed: Object.values(checks).every(Boolean) });
   process.stdout.write(`${results.at(-1).passed ? "pass" : "FAIL"}  ${sc.id}\n`);
