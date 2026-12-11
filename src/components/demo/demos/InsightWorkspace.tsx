@@ -434,7 +434,7 @@ export default function InsightWorkspace() {
             <span className={s.eyebrow}>Stage {String(i + 1).padStart(2, "0")} · {step.label}</span>
             <p>{step.lead}</p>
           </header>
-          <div className={s.inspBody}>
+          <div className={s.inspBody} tabIndex={0} role="region" aria-label="Inspector details (scrollable)">
             {i === 0 && (
               <>
                 <ul className={s.sources}>

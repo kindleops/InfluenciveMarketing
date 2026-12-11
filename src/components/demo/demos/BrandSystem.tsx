@@ -698,7 +698,7 @@ export default function BrandSystem() {
           ))}
         </ol>
         <div className={s.grid}>
-          <div className={s.art} data-stage={step.id} role="region" aria-label={`Artboard: ${step.label}`}>
+          <div className={s.art} data-stage={step.id} role="region" tabIndex={0} aria-label={`Artboard: ${step.label} (scrollable)`}>
             {art}
           </div>
           <div className={s.spec} role="region" aria-label={`Specification: ${step.label}`}>
