@@ -10,6 +10,8 @@ import { pageMetadata } from "@/seo/site";
 import { INDUSTRY_WORLD, WORLDS } from "@/components/industry/registry";
 import { WorldHero } from "@/components/industry/IndustryWorld";
 import { WorldChapter } from "@/components/industry/WorldChapter";
+import { RouteHero } from "@/components/heroes/RouteHero";
+import { INDUSTRY_HERO } from "@/components/heroes/registry";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,17 +46,33 @@ export default async function IndustryLanding({ params }: Props) {
     <>
       <JsonLd data={serviceLd({ name: `Marketing for ${p.name}`, description: p.metaDescription, path, serviceType: "Marketing services", audience: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <LandingHero
-        crumbs={trail}
-        eyebrow={p.hero.eyebrow}
-        tone={tone}
-        title={p.hero.title}
-        lead={p.hero.lead}
-        primary={start}
-        secondary={{ label: "The first ninety days", href: "#plan" }}
-        visual={world ? <WorldHero id={world} /> : <SignalPanel label="The numbers that matter" aside={p.name} items={p.metrics.map((m) => m.title)} chip={["Read against", "Targets set before work begins"]} />}
-        visualInteractive={Boolean(world)}
-      />
+      {INDUSTRY_HERO[p.slug] ? (
+        <RouteHero
+          id={INDUSTRY_HERO[p.slug]!}
+          data={{
+            crumbs: trail,
+            eyebrow: p.hero.eyebrow,
+            title: [p.hero.title[0], p.hero.title[1]],
+            lead: p.hero.lead,
+            primary: start,
+            secondary: { label: "The first ninety days", href: "#plan" },
+            tone,
+            name: p.name,
+          }}
+        />
+      ) : (
+        <LandingHero
+          crumbs={trail}
+          eyebrow={p.hero.eyebrow}
+          tone={tone}
+          title={p.hero.title}
+          lead={p.hero.lead}
+          primary={start}
+          secondary={{ label: "The first ninety days", href: "#plan" }}
+          visual={world ? <WorldHero id={world} /> : <SignalPanel label="The numbers that matter" aside={p.name} items={p.metrics.map((m) => m.title)} chip={["Read against", "Targets set before work begins"]} />}
+          visualInteractive={Boolean(world)}
+        />
+      )}
       <Marquee items={p.channels.map((x) => x.channel)} tone={tone} />
 
       <Chapter id="market" eyebrow="The market" title={[p.context.heading, ""]}>

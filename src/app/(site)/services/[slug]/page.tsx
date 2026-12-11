@@ -12,6 +12,8 @@ import { combosFor, industryBySlug, published, resolveRelated, serviceBySlug } f
 import { pageMetadata } from "@/seo/site";
 import { serviceVisual } from "@/components/home/ServiceVisuals";
 import { DemoChapter } from "@/components/demo/DemoChapter";
+import { RouteHero } from "@/components/heroes/RouteHero";
+import { SERVICE_HERO } from "@/components/heroes/registry";
 import { SERVICE_DEMO } from "@/components/demo/registry";
 import { WORK_KIND, workForService, workName } from "@/content/work";
 
@@ -55,20 +57,40 @@ export default async function ServiceLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
 
-      <LandingHero
-        crumbs={trail}
-        eyebrow={`${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`}
-        tone={tone}
-        title={p.hero.title}
-        lead={p.hero.lead}
-        primary={start}
-        secondary={{ label: "What’s included", href: "#included" }}
-        facts={[
-          { label: "Engagement", value: p.engagement.model },
-          { label: "Timeframe", value: p.engagement.duration },
-        ]}
-        visual={product ?? signal}
-      />
+      {SERVICE_HERO[p.slug] ? (
+        <RouteHero
+          id={SERVICE_HERO[p.slug]!}
+          data={{
+            crumbs: trail,
+            eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
+            title: [p.hero.title[0], p.hero.title[1]],
+            lead: p.hero.lead,
+            primary: start,
+            secondary: { label: "What’s included", href: "#included" },
+            facts: [
+              { label: "Engagement", value: p.engagement.model },
+              { label: "Timeframe", value: p.engagement.duration },
+            ],
+            tone,
+            name: p.name,
+          }}
+        />
+      ) : (
+        <LandingHero
+          crumbs={trail}
+          eyebrow={`${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`}
+          tone={tone}
+          title={p.hero.title}
+          lead={p.hero.lead}
+          primary={start}
+          secondary={{ label: "What’s included", href: "#included" }}
+          facts={[
+            { label: "Engagement", value: p.engagement.model },
+            { label: "Timeframe", value: p.engagement.duration },
+          ]}
+          visual={product ?? signal}
+        />
+      )}
       <Marquee items={p.included.map((x) => x.title)} tone={tone} />
 
       <Chapter id="problem" eyebrow="The problem" title={[p.problem.heading, ""]}>
