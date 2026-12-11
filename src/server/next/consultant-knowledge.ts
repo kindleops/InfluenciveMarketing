@@ -18,7 +18,7 @@ import type { ApprovedRange, Offer } from "../consultant/engine";
 export type { ApprovedRange, Offer } from "../consultant/engine";
 
 /** Plain words buyers use, per service. Matching is whole-word, case-insensitive. */
-const TERMS: Record<string, string[]> = {
+export const TERMS: Record<string, string[]> = {
   "backend-development": ["api", "apis", "backend", "back end", "back-end", "database", "postgres", "server", "authentication", "auth", "webhook", "webhooks", "queue", "jobs", "microservice", "data model", "integration layer"],
   "frontend-development": ["front end", "front-end", "frontend", "react", "next.js", "nextjs", "interface", "design system", "components", "ui performance", "dashboard ui"],
   "web-app-development": ["saas", "portal", "internal tool", "internal tools", "mvp", "web app", "web application", "platform", "customer portal", "crm", "booking system", "marketplace"],
