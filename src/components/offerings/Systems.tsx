@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import { SERVICE_DEMO, DEMOS, type DemoId } from "@/components/demo/registry";
 import { MANAGED, READINESS_LABEL, type BusinessSystem, type ManagedService } from "@/content/offerings";
 import { published } from "@/seo/registry";
+import { DISCIPLINES, PHASES, type DisciplineId } from "./ops-data";
+import { PATHS, STAGES } from "./arch-data";
 import s from "./offerings.module.css";
 
 /** Where a demonstration lives: the first service page that shows it. */
@@ -15,97 +17,19 @@ function demoHref(id: DemoId): string | null {
 }
 const serviceName = (slug: string) => published.services.find((p) => p.slug === slug)?.name ?? null;
 
-const ACCENT: Record<BusinessSystem["pillar"], string> = { build: "#8f9bff", automate: "#7fe0ff", grow: "#f2c57a" };
+/* ---- /managed-services: the rack ----------------------------------------- */
 
-/**
- * One business system as a route: the problem it starts from, the stations
- * it is built through, the outcome it ends at, and the evidence (services
- * and demonstrations) behind every claim.
- */
-export function SystemRoute({ system, index }: { system: BusinessSystem; index: number }) {
-  const services = system.services.map((slug) => ({ slug, name: serviceName(slug) })).filter((x): x is { slug: string; name: string } => !!x.name);
-  const demos = system.demos.map((id) => ({ id, href: demoHref(id), title: `${DEMOS[id].title[0]} ${DEMOS[id].title[1]}` })).filter((d) => d.href);
-  const follow = system.followOn.map((slug) => MANAGED.find((m) => m.slug === slug)).filter((m): m is ManagedService => !!m);
-  return (
-    <article className={s.system} id={system.slug} style={{ "--accent": ACCENT[system.pillar] } as CSSProperties} aria-labelledby={`${system.slug}-name`}>
-      <header className={s.sysHead}>
-        <span className={s.num} aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <h3 id={`${system.slug}-name`}>{system.name}</h3>
-        <span className={s.ready} data-r={system.readiness}>
-          {READINESS_LABEL[system.readiness]}
-        </span>
-      </header>
-      <div className={s.sysBody}>
-        <div className={s.story}>
-          <p className={s.problem}>{system.problem}</p>
-          <p className={s.outcome}>{system.outcome}</p>
-          {system.dependsOn && <p className={s.depends}>{system.dependsOn}</p>}
-          <dl className={s.qualify}>
-            <dt>A good fit when</dt>
-            {system.qualify.map((q) => (
-              <dd key={q}>{q}</dd>
-            ))}
-          </dl>
-        </div>
-        <ol className={s.route} aria-label={`How the ${system.name.toLowerCase()} is built`}>
-          {system.parts.map((p, i) => (
-            <li key={p.name}>
-              <span className={s.station} aria-hidden="true">
-                {i + 1}
-              </span>
-              <b>{p.name}</b>
-              <span>{p.detail}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <footer className={s.evidence}>
-        <div>
-          <span className={s.label}>Built from</span>
-          <ul>
-            {services.map((x) => (
-              <li key={x.slug}>
-                <Link href={`/services/${x.slug}`}>{x.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {demos.length > 0 && (
-          <div>
-            <span className={s.label}>See the work</span>
-            <ul>
-              {demos.map((d) => (
-                <li key={d.id}>
-                  <Link href={d.href!}>{d.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {follow.length > 0 && (
-          <div>
-            <span className={s.label}>Kept running by</span>
-            <ul>
-              {follow.map((m) => (
-                <li key={m.slug}>
-                  <Link href={`/managed-services#${m.slug}`}>{m.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </footer>
-    </article>
-  );
-}
+const RACKS: { id: string; label: string; title: string; lead: string; units: DisciplineId[] }[] = [
+  { id: "build", label: "Rack A · Platform", title: "Software that stays current and secure.", lead: "Hosting, releases, errors, dependencies and access: the work that keeps a delivered application safe to change.", units: ["infra", "errors", "security"] },
+  { id: "automate", label: "Rack B · Automation and AI", title: "Automations and AI, watched every day.", lead: "Runs that recover, agents that stay inside their permissions, and spend that stays under the cap you set.", units: ["automation", "ai"] },
+  { id: "grow", label: "Rack C · Growth", title: "Growth channels, worked every month.", lead: "Search, campaigns, tests, messages and the numbers behind them, each with a written monthly account.", units: ["search", "growth", "report"] },
+];
 
-/** A managed service as a compact operating card. */
-export function ManagedCard({ m }: { m: ManagedService }) {
+/** A managed service as a module slotted into its rack unit. */
+function ManagedModule({ m }: { m: ManagedService }) {
   return (
-    <article className={s.managed} id={m.slug} style={{ "--accent": ACCENT[m.pillar] } as CSSProperties} aria-labelledby={`${m.slug}-name`}>
-      <header>
+    <article className={s.module} id={m.slug} aria-labelledby={`${m.slug}-name`}>
+      <header className={s.modHead}>
         <h3 id={`${m.slug}-name`}>{m.name}</h3>
         <span className={s.ready} data-r={m.readiness}>
           {READINESS_LABEL[m.readiness]}
@@ -132,63 +56,155 @@ export function ManagedCard({ m }: { m: ManagedService }) {
   );
 }
 
-/** The hero instrument: every system placed under its pillar. */
-export function PillarMap({ systems }: { systems: BusinessSystem[] }) {
-  const cols: { id: BusinessSystem["pillar"]; label: string }[] = [
-    { id: "build", label: "Build" },
-    { id: "automate", label: "Automate" },
-    { id: "grow", label: "Grow" },
-  ];
+export function ManagedRack() {
+  let u = 0;
   return (
-    <div className={s.map} role="img" aria-label="Business systems grouped under build, automate and grow">
-      {cols.map((c) => (
-        <div key={c.id} className={s.col} style={{ "--accent": ACCENT[c.id] } as CSSProperties}>
-          <span className={s.colHead}>{c.label}</span>
-          {systems
-            .filter((x) => x.pillar === c.id)
-            .map((x) => (
-              <span key={x.slug} className={s.node}>
-                {x.name}
-              </span>
-            ))}
-        </div>
+    <>
+      {RACKS.map((r) => (
+        <section key={r.id} id={r.id} className={s.rack} aria-labelledby={`${r.id}-title`}>
+          <div className="container">
+            <header className={s.rackHead}>
+              <p className={s.rackLabel}>{r.label}</p>
+              <h2 id={`${r.id}-title`}>{r.title}</h2>
+              <p>{r.lead}</p>
+            </header>
+            <div className={s.units}>
+              {r.units.map((id) => {
+                const d = DISCIPLINES.find((x) => x.id === id)!;
+                const n = ++u;
+                return (
+                  <div key={id} className={s.unit} data-count={d.services.length}>
+                    <div className={s.faceplate}>
+                      <span className={s.uNum}>U{String(n).padStart(2, "0")}</span>
+                      <span className={s.uCode}>{d.code}</span>
+                      <p className={s.uName}>{d.name}</p>
+                      <p className={s.pips}>
+                        <span className="sr-only">In the cycle: {PHASES.filter((p) => d.phases.includes(p.id)).map((p) => p.label).join(", ")}</span>
+                        {PHASES.map((p) => (
+                          <i key={p.id} data-on={d.phases.includes(p.id) || undefined} aria-hidden="true">
+                            {p.label}
+                          </i>
+                        ))}
+                      </p>
+                      <a className={s.back} href="#console">
+                        In the console ↑
+                      </a>
+                    </div>
+                    <div className={s.bay}>
+                      {d.services.map((slug) => {
+                        const m = MANAGED.find((x) => x.slug === slug);
+                        return m ? <ManagedModule key={slug} m={m} /> : null;
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       ))}
-    </div>
+    </>
   );
 }
 
-/**
- * The managed-services hero: a monthly run-sheet. Each row is a service, the
- * signal it watches and how often the work happens. No figures are shown,
- * because none are measured yet.
- */
-export function ManagedBoard({ services }: { services: ManagedService[] }) {
-  const pick = ["edge-operations", "application-care", "automation-operations", "ai-operations", "seo-program", "conversion-program"]
-    .map((slug) => services.find((m) => m.slug === slug))
-    .filter((m): m is ManagedService => Boolean(m));
+/* ---- /solutions: the register of systems ----------------------------------- */
+
+const ACCENT: Record<BusinessSystem["pillar"], string> = { build: "#9aa8ff", automate: "#7fe0ff", grow: "#f2c57a" };
+
+/** The nine stages as a strip, lit where the system builds something. */
+export function StageStrip({ slug }: { slug: string }) {
+  const on = new Set(PATHS[slug]?.stages ?? []);
   return (
-    <div className={s.board} role="img" aria-label="A monthly run-sheet: each managed service, what it watches and how often the work happens">
-      <div className={s.boardHead}>
-        <span>Run sheet</span>
-        <span>Every month</span>
+    <ol className={s.strip} aria-label={`Stages it builds: ${on.size} of ${STAGES.length}`}>
+      {STAGES.map((st) => (
+        <li key={st.id} data-on={on.has(st.id) || undefined}>
+          <span aria-hidden="true">{st.n}</span>
+          <span className={on.has(st.id) ? s.stripName : "sr-only"}>{on.has(st.id) ? st.short : `${st.short} (not included)`}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function SystemEntry({ system, index }: { system: BusinessSystem; index: number }) {
+  const services = system.services.map((slug) => ({ slug, name: serviceName(slug) })).filter((x): x is { slug: string; name: string } => !!x.name);
+  const demos = system.demos.map((id) => ({ id, href: demoHref(id), title: `${DEMOS[id].title[0]} ${DEMOS[id].title[1]}` })).filter((d) => d.href);
+  const follow = system.followOn.map((slug) => MANAGED.find((m) => m.slug === slug)).filter((m): m is ManagedService => !!m);
+  return (
+    <article className={s.entry} id={system.slug} style={{ "--accent": ACCENT[system.pillar] } as CSSProperties} aria-labelledby={`${system.slug}-name`}>
+      <div className={s.entryIdx}>
+        <span className={s.num} aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3 id={`${system.slug}-name`}>{system.name}</h3>
+        <span className={s.ready} data-r={system.readiness}>
+          {READINESS_LABEL[system.readiness]}
+        </span>
+        <StageStrip slug={system.slug} />
+        <a className={s.back} href="#architecture">
+          Trace it in the architecture ↑
+        </a>
       </div>
-      <ol className={s.boardRows}>
-        {pick.map((m) => (
-          <li key={m.slug} style={{ "--accent": ACCENT[m.pillar] } as CSSProperties}>
-            <i aria-hidden="true" />
-            <span className={s.boardName}>{m.name}</span>
-            <span className={s.boardWatch}>{m.watch.split(";")[0].replace(/\.$/, "")}</span>
-          </li>
-        ))}
-      </ol>
-      <div className={s.cycle} aria-hidden="true">
-        {["Watch", "Fix", "Report", "Review"].map((x, n) => (
-          <span key={x}>
-            <b>{String(n + 1).padStart(2, "0")}</b>
-            {x}
-          </span>
-        ))}
+      <div className={s.entryText}>
+        <p className={s.problem}>
+          <span>The problem</span>
+          {system.problem}
+        </p>
+        <p className={s.outcome}>{system.outcome}</p>
+        {system.dependsOn && <p className={s.depends}>{system.dependsOn}</p>}
+        <dl className={s.qualify}>
+          <dt>A good fit when</dt>
+          {system.qualify.map((q) => (
+            <dd key={q}>{q}</dd>
+          ))}
+        </dl>
       </div>
-    </div>
+      <div className={s.entrySide}>
+        <ol className={s.parts} aria-label={`How the ${system.name.toLowerCase()} is built`}>
+          {system.parts.map((p) => (
+            <li key={p.name}>
+              <b>{p.name}</b>
+              <span>{p.detail}</span>
+            </li>
+          ))}
+        </ol>
+        <div className={s.evidence}>
+          <div>
+            <span className={s.label}>Built from</span>
+            <ul>
+              {services.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/services/${x.slug}`}>{x.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {demos.length > 0 && (
+            <div>
+              <span className={s.label}>See the work</span>
+              <ul>
+                {demos.map((d) => (
+                  <li key={d.id}>
+                    <Link href={d.href!}>{d.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {follow.length > 0 && (
+            <div>
+              <span className={s.label}>Kept running by</span>
+              <ul>
+                {follow.map((m) => (
+                  <li key={m.slug}>
+                    <Link href={`/managed-services#${m.slug}`}>{m.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

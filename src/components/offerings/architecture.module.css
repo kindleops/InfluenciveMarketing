@@ -1,0 +1,597 @@
+/*
+ * /solutions: an architectural drawing pinned to an obsidian wall. Ink on
+ * warm architectural white, one deep cobalt for what the selected system
+ * builds. Serif for the statement, mono for the drawing's annotations.
+ */
+.hero {
+  --paper: #efede7;
+  --ink: #141414;
+  --ink2: #3f3e3a;
+  --ghost: #5f5d56;
+  --rule: rgb(20 20 20 / 0.14);
+  --cobalt: #2443c9;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + 0.5rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 30%),
+    linear-gradient(180deg, #050506, #08090a 70%, var(--color-background));
+}
+.wall {
+  display: grid;
+  gap: 12px;
+}
+.crumbs {
+  padding-top: 0;
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
+  grid-template-areas:
+    "mark mark"
+    "head head"
+    "plan plan"
+    "cap cap"
+    "ways insp";
+  gap: 14px 28px;
+  padding: 18px clamp(20px, 2.4vw, 36px) 22px;
+  border-radius: 6px;
+  color: var(--ink);
+  background:
+    linear-gradient(160deg, #f4f2ed, #eae8e1 70%, #e4e1d9),
+    var(--paper);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 50px 100px -40px rgb(0 0 0 / 0.95),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+}
+/* Registration marks in the corners, like a plotted sheet. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--ink2);
+  pointer-events: none;
+}
+.sheet::before {
+  left: 8px;
+  bottom: 8px;
+  border-width: 0 0 1px 1px;
+}
+.sheet::after {
+  right: 8px;
+  top: 8px;
+  border-width: 1px 1px 0 0;
+}
+.sheetMark {
+  grid-area: mark;
+  margin: 0;
+  display: flex;
+  gap: 18px;
+  font: 500 0.66rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.sheetMark span + span::before {
+  content: "/";
+  margin-right: 18px;
+  color: var(--ghost);
+}
+
+.head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
+  gap: 28px;
+  align-items: end;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.title {
+  margin: 0;
+  font: 400 clamp(2.6rem, 1rem + 4.3vw, 5rem) / 0.95 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.title span,
+.title em {
+  display: block;
+}
+.title em {
+  font-style: italic;
+  padding-left: 0.9em;
+}
+.lead {
+  margin: 0 0 14px;
+  font: 400 0.98rem/1.45 var(--font-newsreader, var(--font-serif));
+  color: var(--ink2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sheet .ink {
+  background: var(--ink);
+  color: #f4f2ed;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+}
+.sheet .inkGhost {
+  background: transparent;
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgb(20 20 20 / 0.3);
+}
+@media (hover: hover) {
+  .sheet .ink:hover {
+    background: #000;
+    box-shadow: 0 14px 28px -14px rgb(0 0 0 / 0.7);
+  }
+  .sheet .inkGhost:hover {
+    background: rgb(20 20 20 / 0.05);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+
+/* ---- The plan: nine stages on one line ----------------------------------- */
+.plan {
+  grid-area: plan;
+  position: relative;
+}
+.rail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 18px;
+  pointer-events: none;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: calc(100% / 9 - 16px);
+  top: 8px;
+  height: 1px;
+  background: var(--rule);
+}
+.rail i {
+  position: absolute;
+  top: 7px;
+  height: 3px;
+  left: calc(var(--i) * 100% / 9 + 16px);
+  width: calc(100% / 9);
+  background: transparent;
+  transition: background-color 400ms var(--ease-soft) calc(var(--i) * 50ms);
+}
+.rail i[data-on] {
+  background: var(--cobalt);
+}
+.packet {
+  position: absolute;
+  top: 3px;
+  left: calc(var(--at) * 100% / 9 + 11px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--cobalt),
+    0 0 0 6px rgb(36 67 201 / 0.15);
+  transition: left 1100ms var(--ease-in-out);
+}
+.packet::after {
+  content: "EX-0142";
+  position: absolute;
+  left: 16px;
+  top: -16px;
+  font: 600 0.6rem var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 26px 10px 10px;
+  border-radius: 4px;
+  text-align: left;
+  color: var(--ghost);
+  transition:
+    background-color 220ms var(--ease-soft),
+    color 400ms var(--ease-soft) calc(var(--i) * 50ms);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--ghost);
+  transition: box-shadow 400ms var(--ease-soft) calc(var(--i) * 50ms);
+}
+.stage[data-on] {
+  color: var(--ink);
+}
+.stage[data-on]::before {
+  background: var(--cobalt);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .stage:hover {
+    background: rgb(20 20 20 / 0.04);
+  }
+}
+.stage[aria-pressed="true"] {
+  background: rgb(36 67 201 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(36 67 201 / 0.4);
+}
+.sn {
+  font: 500 0.66rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.stage[data-on] .sn {
+  color: var(--cobalt);
+}
+.sName {
+  font: 600 0.9rem/1.15 var(--font-sans);
+  letter-spacing: -0.015em;
+  min-height: 2.3em;
+}
+.sParts {
+  display: grid;
+  gap: 3px;
+  margin-top: 4px;
+}
+.sParts span {
+  position: relative;
+  padding-left: 11px;
+  font: 500 0.66rem/1.25 var(--font-mono);
+  color: var(--ghost);
+}
+.sParts span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 5px;
+  height: 5px;
+  box-shadow: inset 0 0 0 1px var(--ghost);
+}
+.sParts span[data-on] {
+  color: var(--ink);
+}
+.sParts span[data-on]::before {
+  background: var(--cobalt);
+  box-shadow: none;
+}
+
+/* ---- Caption: the selected stage ----------------------------------------- */
+.caption {
+  grid-area: cap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  min-height: 62px;
+  padding: 10px 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.caption p {
+  margin: 0;
+}
+.capHead b {
+  color: var(--ink);
+}
+.capEx span,
+.capUsers span {
+  display: block;
+  font: 500 0.62rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.capEx {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.capUsers {
+  white-space: nowrap;
+}
+
+/* ---- Ways through: the ten systems --------------------------------------- */
+.ways {
+  grid-area: ways;
+}
+.waysTitle {
+  margin: 0 0 8px;
+  font: 500 0.66rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.sysList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.sys {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 2px 8px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 4px;
+  text-align: left;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  transition:
+    background-color 220ms var(--ease-soft),
+    color 220ms var(--ease-soft);
+}
+@media (hover: hover) {
+  .sys:hover {
+    box-shadow: inset 0 0 0 1px var(--ink2);
+  }
+}
+.sys[aria-pressed="true"] {
+  background: var(--ink);
+  color: #f4f2ed;
+}
+.sysN {
+  font: 500 0.64rem/1.6 var(--font-mono);
+}
+.sysName {
+  font: 560 0.8rem/1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.dot {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1d7a4b;
+}
+.dot[data-r="by_arrangement"] {
+  background: #b06b0c;
+}
+.sys[aria-pressed="true"] .dot {
+  box-shadow: 0 0 0 2px var(--ink);
+  background: #7fe3b0;
+}
+.sys[aria-pressed="true"] .dot[data-r="by_arrangement"] {
+  background: #f2c57a;
+}
+
+/* ---- Inspector ----------------------------------------------------------- */
+.inspector {
+  grid-area: insp;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 206px;
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+.inspector p {
+  margin: 0;
+}
+.insTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 0.66rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.ready {
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #17603b;
+  box-shadow: inset 0 0 0 1px rgb(23 96 59 / 0.45);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.ready[data-r="by_arrangement"] {
+  color: #7f4c06;
+  box-shadow: inset 0 0 0 1px rgb(127 76 6 / 0.45);
+}
+.insName {
+  font: 400 1.65rem/1.05 var(--font-serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.insOut {
+  font: 400 0.9rem/1.4 var(--font-newsreader, var(--font-serif));
+  color: var(--ink2);
+}
+.insCtas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 2px;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: 560 0.86rem var(--font-sans);
+  color: #f4f2ed;
+  background: var(--cobalt);
+  transition: background-color 200ms var(--ease-soft);
+}
+@media (hover: hover) {
+  .go:hover {
+    background: #1a34a6;
+  }
+  .go2:hover {
+    text-decoration-color: var(--ink);
+  }
+}
+.go2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 560 0.86rem var(--font-sans);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(20 20 20 / 0.35);
+  text-underline-offset: 4px;
+}
+
+/* ---- Narrower desktops --------------------------------------------------- */
+@media (max-width: 1180px) {
+  .sParts {
+    display: none;
+  }
+  .sysList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inspector {
+    height: auto;
+  }
+}
+
+/* ---- Phone: the stages fold into a serpentine ---------------------------- */
+@media (max-width: 860px) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "mark" "head" "plan" "cap" "ways" "insp";
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -0.6);
+    padding: 16px 16px 20px;
+  }
+  .sheetMark {
+    font-size: 0.6rem;
+    gap: 10px;
+  }
+  .sheetMark span + span::before {
+    margin-right: 10px;
+  }
+  .sheetMark span:last-child {
+    display: none;
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .title {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+  .title em {
+    padding-left: 0;
+  }
+  .lead {
+    font-size: 0.95rem;
+  }
+  .rail {
+    display: none;
+  }
+  .stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stages li {
+    position: relative;
+    grid-row: var(--r);
+    grid-column: var(--c);
+  }
+  .stages li::after {
+    position: absolute;
+    font: 600 0.75rem/1 var(--font-mono);
+    color: var(--ghost);
+    pointer-events: none;
+  }
+  .stages li[data-dir="r"]::after {
+    content: "→";
+    right: -12px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .stages li[data-dir="l"]::after {
+    content: "←";
+    left: -12px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .stages li[data-dir="d"]::after {
+    content: "↓";
+    left: 50%;
+    bottom: -13px;
+    translate: -50% 0;
+  }
+  .stage {
+    min-height: 72px;
+    padding: 10px 8px 8px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .stage::before {
+    display: none;
+  }
+  .stage[data-on] {
+    box-shadow:
+      inset 0 3px 0 var(--cobalt),
+      inset 0 0 0 1px var(--rule);
+  }
+  .stage[aria-pressed="true"] {
+    box-shadow:
+      inset 0 3px 0 var(--cobalt),
+      inset 0 0 0 1.5px var(--ink);
+  }
+  .sName {
+    font-size: 0.8rem;
+    min-height: 0;
+  }
+  .caption {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-height: 168px;
+    align-content: start;
+  }
+  .sysList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inspector {
+    height: auto;
+    min-height: 260px;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}

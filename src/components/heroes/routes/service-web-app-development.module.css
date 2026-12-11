@@ -1,0 +1,351 @@
+/* Full-stack web apps: a centred architectural stack of planes. Obsidian,
+   platinum hairlines, restrained ultraviolet that appears only on the layer
+   doing the work. One narrow vertical shaft of light, nothing else. */
+.hero {
+  --uv: #a596ff;
+  --uv-deep: #6a55f0;
+  --pt: #eef0f4;
+  --pt-2: #bcc1ca;
+  --pt-3: #9aa0aa;
+  --hair: rgb(238 240 244 / 0.14);
+  position: relative;
+  overflow: clip;
+  padding: calc(var(--header-h) + 0.5rem) var(--gutter) 2.25rem;
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 160px), rgb(165 150 255 / 0.05) 50%, transparent calc(50% + 160px)),
+    linear-gradient(180deg, #040405, #07070a 70%, #08090a);
+  color: var(--pt);
+}
+.hero::after {
+  /* the floor the stack stands on */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hair) 30%, var(--hair) 70%, transparent);
+}
+.crumbs {
+  display: flex;
+  justify-content: center;
+}
+.crumbs ol {
+  justify-content: center;
+}
+
+.h1 {
+  margin: 1.1rem auto 0;
+  max-width: 22ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.9rem);
+  font-weight: 230;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--pt);
+}
+.h1 span {
+  display: block;
+}
+.h1 em {
+  display: block;
+  font-family: var(--font-newsreader);
+  font-style: italic;
+  font-weight: 330;
+  letter-spacing: -0.025em;
+}
+.lead {
+  margin: 0.9rem auto 0;
+  max-width: 70ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--pt-2);
+}
+
+/* ---- The figure: labels | stack | readouts --------------------------- */
+.figure {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1fr);
+  max-width: 1120px;
+  margin: 1.4rem auto 0;
+}
+.stage {
+  position: relative;
+  grid-column: 2;
+}
+.stack {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 420;
+  overflow: visible;
+}
+.col {
+  position: relative;
+  grid-row: 1;
+}
+.colL {
+  grid-column: 1;
+}
+.colR {
+  grid-column: 3;
+}
+.row {
+  position: absolute;
+  top: var(--y);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.colL .row {
+  justify-content: flex-end;
+  text-align: right;
+}
+.colR .row {
+  text-align: left;
+}
+.leader {
+  flex: 1;
+  height: 1px;
+  max-width: 84px;
+  background: var(--hair);
+  transition: background-color 300ms;
+}
+.tag {
+  display: grid;
+  gap: 0.1rem;
+}
+.tag b {
+  font-size: 0.92rem;
+  font-weight: 450;
+  color: var(--pt);
+}
+.tag small,
+.out small {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  color: var(--pt-3);
+}
+.out {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.out span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--pt-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 300ms;
+}
+.row[data-lit] .leader {
+  background: var(--uv);
+}
+.row[data-lit] .out span,
+.row[data-lit] .tag b {
+  color: #fff;
+}
+.row[data-lit] small {
+  color: var(--uv);
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--pt-3);
+}
+
+/* SVG planes */
+.plane polygon {
+  transition:
+    fill 380ms var(--ease-out),
+    stroke 380ms var(--ease-out);
+}
+.top {
+  fill: rgb(12 12 18 / 0.82);
+  stroke: rgb(238 240 244 / 0.26);
+  stroke-width: 1;
+}
+.edgeL {
+  fill: #0d0d12;
+  stroke: rgb(238 240 244 / 0.18);
+}
+.edgeR {
+  fill: #09090d;
+  stroke: rgb(238 240 244 / 0.18);
+}
+.glyph {
+  fill: none;
+  stroke: rgb(238 240 244 / 0.3);
+  stroke-width: 0.9;
+  transition: stroke 380ms;
+}
+.glyph .fill {
+  fill: rgb(238 240 244 / 0.16);
+  stroke: none;
+  transition: fill 380ms;
+}
+.plane[data-lit] .top {
+  fill: rgb(70 52 190 / 0.55);
+  stroke: var(--uv);
+}
+.plane[data-lit] .edgeL,
+.plane[data-lit] .edgeR {
+  stroke: rgb(165 150 255 / 0.7);
+}
+.plane[data-lit] .glyph {
+  stroke: #ded8ff;
+}
+.plane[data-lit] .glyph .fill {
+  fill: #ded8ff;
+}
+.path {
+  stroke: rgb(238 240 244 / 0.2);
+  stroke-dasharray: 2 4;
+}
+.ret {
+  stroke: rgb(165 150 255 / 0.35);
+  stroke-dasharray: 1 5;
+}
+.packet {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px var(--uv));
+  transition: transform 520ms var(--ease-in-out);
+}
+.packet[data-idle] {
+  opacity: 0;
+}
+
+/* ---- The visitor's action, sitting on the UI plane -------------------- */
+.act {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  transform: translate(-50%, -60%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: #121119;
+  box-shadow:
+    inset 0 0 0 1px rgb(165 150 255 / 0.55),
+    0 10px 30px -12px rgb(106 85 240 / 0.6);
+  font-size: 0.86rem;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: box-shadow 250ms;
+}
+.act:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--uv),
+    0 12px 34px -10px rgb(106 85 240 / 0.8);
+}
+.act:disabled {
+  cursor: progress;
+}
+.act i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--uv);
+}
+.act[data-run] i {
+  animation: blink 700ms steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.status {
+  margin-top: 0.4rem;
+  height: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pt-3);
+}
+
+.ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+@media (max-height: 860px) and (min-width: 900px) {
+  .figure {
+    grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
+  }
+  .lead {
+    max-width: 82ch;
+  }
+}
+
+/* ---- Phone: stack left, the layer list beside it --------------------- */
+@media (max-width: 760px) {
+  .hero {
+    padding: calc(var(--header-h) + 0.4rem) 1rem 1.6rem;
+  }
+  .h1 {
+    font-size: 2.15rem;
+    margin-top: 0.8rem;
+  }
+  .figure {
+    grid-template-columns: 176px minmax(0, 1fr);
+    margin-top: 3.2rem;
+    column-gap: 0.25rem;
+  }
+  .stage {
+    grid-column: 1;
+  }
+  .colL {
+    display: none;
+  }
+  .colR {
+    grid-column: 2;
+  }
+  .leader {
+    max-width: 14px;
+  }
+  .act {
+    left: 88px;
+  }
+  .out span {
+    font-size: 0.64rem;
+  }
+  .out small {
+    font-size: 0.6rem;
+  }
+  .row {
+    gap: 0.4rem;
+  }
+  .lead {
+    font-size: 0.9rem;
+    margin-top: 1.2rem;
+  }
+  .ctas {
+    margin-top: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .plane polygon,
+  .glyph {
+    transition: none;
+  }
+  .act[data-run] i {
+    animation: none;
+  }
+}

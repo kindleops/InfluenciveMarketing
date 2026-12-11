@@ -1,0 +1,472 @@
+/* Email and lifecycle: a film strip of one customer's fortnight.
+   Ink-violet night, platinum axis, one beam of light as the playhead.
+   Newsreader at editorial scale; Geist Mono for the clock. */
+.hero {
+  --em-ink: #f1eef8;
+  --em-soft: #c3bdd3;
+  --em-lilac: #c9bbff;
+  --em-violet: #8f7bff;
+  --em-coral: #ff9f8c;
+  --em-line: rgb(225 218 245 / 0.16);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 0.5rem) 0 clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  color: var(--em-ink);
+  background:
+    linear-gradient(180deg, transparent 52%, rgb(143 123 255 / 0.05) 72%, transparent 96%),
+    linear-gradient(180deg, #060509, #09070f 60%, #08070c);
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title {
+  margin: clamp(0.75rem, 0.4rem + 1vw, 1.5rem) 0 0;
+  max-width: 15ch;
+  font-family: var(--font-text);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 0.6rem + 6.6vw, 7.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 72;
+}
+.l1 {
+  display: block;
+}
+.l2 {
+  display: block;
+  margin-top: 0.3em;
+  font-style: italic;
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--em-lilac);
+}
+.under {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 1.25rem;
+}
+.lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--em-soft);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* The film: full bleed, edge to edge */
+.film {
+  margin-top: clamp(1.25rem, 0.5rem + 2vw, 2.25rem);
+  border-block: 1px solid var(--em-line);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.018), rgb(255 255 255 / 0.008));
+}
+.reel {
+  padding: 0.85rem var(--gutter) 0.75rem;
+}
+.who {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--em-soft);
+}
+.who span {
+  color: var(--em-coral);
+}
+
+.axisWrap {
+  position: relative;
+  height: 226px;
+  margin: 0.25rem 0.25rem 0;
+}
+.nights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.nights i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent, rgb(143 123 255 / 0.05) 35%, transparent);
+}
+
+/* What the customer does: above the line */
+.events {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.events li {
+  position: absolute;
+  bottom: 0;
+  padding: 0 0 18px 10px;
+  translate: -1px 0;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  color: var(--em-ink);
+  border-left: 1px solid rgb(225 218 245 / 0.4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-soft);
+}
+.events li:nth-child(even) {
+  padding-bottom: 40px;
+}
+.events li::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--em-ink);
+}
+.events li[data-past] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.axis {
+  position: absolute;
+  top: 66px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(225 218 245 / 0.42);
+}
+.axis span {
+  position: absolute;
+  top: 8px;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--em-soft);
+}
+.axis span:first-child {
+  translate: 0 0;
+}
+.quiet {
+  position: absolute;
+  top: -20px;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--em-lilac);
+  white-space: nowrap;
+}
+
+/* What the program does: below the line */
+.msgs {
+  position: absolute;
+  inset: 66px 0 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.msg {
+  position: absolute;
+  top: 26px;
+  display: grid;
+  grid-template-columns: 14px auto;
+  column-gap: 0.55rem;
+  row-gap: 0.15rem;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.55rem 0.75rem 0.6rem 0.6rem;
+  translate: -13px 0;
+  border-radius: 10px;
+  background: rgb(18 15 28 / 0.9);
+  box-shadow: inset 0 0 0 1px var(--em-line);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 500ms var(--ease-soft),
+    transform 600ms var(--ease-out);
+}
+.msg[data-row="1"] {
+  top: 92px;
+}
+.msg[data-end] {
+  translate: calc(-100% + 13px) 0;
+}
+.msg::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 100%;
+  height: 26px;
+  border-left: 1px dashed rgb(225 218 245 / 0.32);
+}
+.msg[data-row="1"]::before {
+  height: 92px;
+}
+.msg[data-end]::before {
+  left: auto;
+  right: 12px;
+}
+.msg[data-past] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.glyph {
+  grid-row: span 2;
+  align-self: start;
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--em-ink);
+  box-shadow: 0 0 12px rgb(241 238 248 / 0.5);
+}
+.msg[data-state="waited"] .glyph {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--em-lilac);
+}
+.msg[data-state="down"] .glyph {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--em-coral);
+  background-image: linear-gradient(45deg, transparent 45%, var(--em-coral) 45% 58%, transparent 58%);
+}
+.msg[data-state="waiting"] .glyph {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--em-soft);
+}
+.mname {
+  font-size: 0.86rem;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+  color: var(--em-ink);
+}
+.msg[data-state="down"] .mname {
+  text-decoration: line-through;
+  text-decoration-color: var(--em-coral);
+}
+.mstate {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--em-soft);
+}
+
+/* The playhead: a beam of light */
+.headTrack {
+  position: absolute;
+  inset: -12px 0 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  translate: -1px 0;
+  background: linear-gradient(180deg, transparent, #fff 18%, rgb(201 187 255 / 0.85) 50%, transparent);
+  box-shadow:
+    0 0 14px 2px rgb(201 187 255 / 0.55),
+    0 0 60px 14px rgb(143 123 255 / 0.18);
+}
+
+/* Subtitle and transport */
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+.ctrl {
+  display: flex;
+  gap: 0.35rem;
+  flex: none;
+}
+.ctrl button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--em-ink);
+  box-shadow: inset 0 0 0 1px var(--em-line);
+  transition: box-shadow 200ms var(--ease-soft);
+}
+.ctrl button:hover {
+  box-shadow: inset 0 0 0 1px rgb(225 218 245 / 0.4);
+}
+.ctrl button:focus-visible {
+  outline: 2px solid var(--em-lilac);
+  outline-offset: 2px;
+}
+.icoPlay {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+.icoPause {
+  width: 10px;
+  height: 12px;
+  border-inline: 3.5px solid currentColor;
+}
+.icoPrev,
+.icoNext {
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  rotate: -45deg;
+  margin-left: 3px;
+}
+.icoNext {
+  rotate: 135deg;
+  margin-left: -3px;
+}
+.sub {
+  min-height: 3em;
+  margin: 0;
+  padding-top: 0.6rem;
+  max-width: 72ch;
+  font-family: var(--font-text);
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: var(--em-ink);
+}
+.sub b {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+.subState {
+  margin-right: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--em-lilac);
+}
+.subState[data-state="down"] {
+  color: var(--em-coral);
+}
+
+@media (min-width: 900px) {
+  .title {
+    max-width: none;
+  }
+  .under {
+    grid-template-columns: minmax(0, 58ch) auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+/* Mobile: the fortnight comes right after the headline; messages become marks,
+   and the subtitle carries the rule. */
+@media (max-width: 760px) {
+  .wrap {
+    display: contents;
+  }
+  .hero > .wrap > nav {
+    order: 1;
+    padding-inline: var(--gutter);
+  }
+  .title {
+    order: 2;
+    padding-inline: var(--gutter);
+    font-size: clamp(2.3rem, 1rem + 6vw, 3rem);
+  }
+  .film {
+    order: 3;
+    margin-top: 1rem;
+  }
+  .under {
+    order: 4;
+    padding-inline: var(--gutter);
+    margin-top: 1rem;
+  }
+  .lead {
+    font-size: 0.92rem;
+  }
+  .axisWrap {
+    height: 150px;
+  }
+  .events li {
+    font-size: 0.86rem;
+  }
+  .events li:nth-child(n + 4) {
+    translate: calc(-100% + 1px) 0;
+    padding: 0 10px 18px 0;
+    border-left: 0;
+    border-right: 1px solid rgb(225 218 245 / 0.4);
+  }
+  .events li:nth-child(n + 4)::after {
+    left: auto;
+    right: -4px;
+  }
+  .events li:nth-child(4) {
+    translate: 0 0;
+    padding: 0 0 40px 10px;
+    border-right: 0;
+    border-left: 1px solid rgb(225 218 245 / 0.4);
+  }
+  .events li:nth-child(4)::after {
+    left: -4px;
+    right: auto;
+  }
+  .msg,
+  .msg[data-end] {
+    top: 22px;
+    width: 14px;
+    padding: 0;
+    translate: -7px 0;
+    background: none;
+    box-shadow: none;
+  }
+  .msg[data-row="1"] {
+    top: 44px;
+  }
+  .msg::before {
+    display: none;
+  }
+  .mname,
+  .mstate {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sub {
+    min-height: 5.2em;
+    font-size: 0.98rem;
+  }
+}

@@ -1,0 +1,377 @@
+/* Professional services: elegant restraint on paper. */
+.root {
+  position: relative;
+  isolation: isolate;
+  padding: var(--header-h) 10px 0;
+  background: var(--color-background);
+}
+.paper {
+  --ink: #1c1a17;
+  --oxblood: #8a2f2a;
+  --quiet: #59534a;
+  /* The shared controls read these, so they turn to ink on paper. */
+  --light: #1c1a17;
+  --text-inverse: #f6f2ea;
+  --text-primary: #1c1a17;
+  --text-secondary: #3b3732;
+  --text-muted: #59534a;
+  --text-faint: #8a8378;
+  --border-default: rgb(28 26 23 / 0.28);
+  position: relative;
+  overflow: clip;
+  min-height: min(calc(100svh - var(--header-h)), 900px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(2rem, 5vh, 3.5rem) var(--gutter) clamp(2.5rem, 6vh, 4rem);
+  border-radius: 14px 14px 0 0;
+  color: var(--ink);
+  background:
+    radial-gradient(70% 60% at 50% 38%, #f7f4ee 0%, transparent 70%),
+    repeating-linear-gradient(90deg, rgb(28 26 23 / 0.012) 0 1px, transparent 1px 3px),
+    #efeae1;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+/* A ruled margin, like a letterpress sheet. */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgb(28 26 23 / 0.09);
+  pointer-events: none;
+}
+
+.column {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  max-width: 44rem;
+}
+.crumbs ol {
+  justify-content: center;
+}
+.kicker {
+  margin: 2.4rem 0 0;
+  font-family: var(--font-newsreader);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--quiet);
+}
+.kicker::before,
+.kicker::after {
+  content: "";
+  display: inline-block;
+  width: 2.2rem;
+  height: 1px;
+  margin: 0 0.9rem;
+  vertical-align: middle;
+  background: rgb(28 26 23 / 0.35);
+}
+.title {
+  margin: 1rem 0 0;
+  font-family: var(--font-newsreader);
+  font-weight: 300;
+  font-size: clamp(2.7rem, 1.4rem + 4.2vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.title span,
+.title em {
+  display: block;
+}
+.title em {
+  font-weight: 300;
+  color: var(--oxblood);
+}
+.lead {
+  margin: 1.6rem 0 0;
+  max-width: 50ch;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: #4a453e;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.paper .cta {
+  box-shadow: 0 14px 30px -18px rgb(28 26 23 / 0.6);
+}
+.paper .cta:hover {
+  background: #000;
+}
+.paper .ghost {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---- The objects on the desk -------------------------------------------- */
+.card,
+.folio {
+  position: absolute;
+  z-index: 0;
+  text-align: left;
+}
+.card {
+  left: clamp(1.5rem, 5vw, 6rem);
+  top: 19%;
+  width: 19rem;
+  padding: 1.1rem 1.2rem 1.15rem;
+  background: #fbf9f4;
+  border: 1px solid rgb(28 26 23 / 0.12);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 24px 40px -28px rgb(60 40 20 / 0.45),
+    0 2px 6px -3px rgb(60 40 20 / 0.2);
+  transform: rotate(-2.2deg);
+}
+.cardHead,
+.folioHead {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.cardTitle {
+  margin: 0.75rem 0 0.9rem;
+  max-width: 11em;
+  font-family: var(--font-newsreader);
+  font-size: 1.35rem;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid rgb(28 26 23 / 0.1);
+}
+.rows li span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  padding-top: 0.15em;
+}
+.fit {
+  display: inline-block;
+  width: 3.5rem;
+  height: 3px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--oxblood) 88%, rgb(28 26 23 / 0.12) 88%);
+}
+
+.seal {
+  position: absolute;
+  right: -3.2rem;
+  bottom: -2.8rem;
+  width: 7.2rem;
+  color: var(--oxblood);
+  transform: rotate(14deg);
+  mix-blend-mode: multiply;
+  animation: press 1.4s 0.9s var(--ease-out) both;
+}
+@keyframes press {
+  0% {
+    opacity: 0;
+    transform: rotate(22deg) scale(1.35);
+  }
+  55% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.9;
+    transform: rotate(14deg) scale(1);
+  }
+}
+.seal text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+}
+
+.folio {
+  right: clamp(1.5rem, 5vw, 6rem);
+  bottom: 15%;
+  width: 20rem;
+  padding: 1rem 1.2rem 0.9rem;
+  background: #fdfcf9;
+  border: 1px solid rgb(28 26 23 / 0.14);
+  box-shadow: 0 30px 50px -34px rgb(60 40 20 / 0.5);
+  transform: rotate(1.4deg);
+}
+.folio::before {
+  /* The tab of the folder. */
+  content: "";
+  position: absolute;
+  left: 1.2rem;
+  top: -0.7rem;
+  width: 5.5rem;
+  height: 0.7rem;
+  background: inherit;
+  border: 1px solid rgb(28 26 23 / 0.14);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+.folioName {
+  margin: 0.55rem 0 0.6rem;
+  font-family: var(--font-newsreader);
+  font-size: 1.3rem;
+}
+.folio .rows li {
+  grid-template-columns: 1fr auto;
+  font-family: var(--font-newsreader);
+  font-size: 0.92rem;
+}
+.folio .rows li em {
+  color: var(--quiet);
+}
+.folio .rows li em[data-you] {
+  color: var(--oxblood);
+}
+.folioFoot {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 1.9rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-newsreader);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Narrower screens: the objects sit beneath the type ---------------- */
+@media (max-width: 1239px) {
+  .paper {
+    align-content: start;
+  }
+  .desk {
+    position: relative;
+    width: min(100%, 40rem);
+    height: 21rem;
+    margin-top: 3rem;
+  }
+  .card {
+    left: 0;
+    top: 0;
+  }
+  .folio {
+    right: 0;
+    bottom: 0;
+  }
+  .desk {
+    padding-bottom: 2.5rem;
+  }
+  .caption {
+    bottom: 0;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .folio {
+    bottom: 3rem;
+  }
+}
+@media (max-width: 640px) {
+  .root {
+    padding-inline: 6px;
+  }
+  .paper {
+    padding-top: 1.75rem;
+  }
+  .paper::before {
+    inset: 10px;
+  }
+  .kicker {
+    margin-top: 1.6rem;
+    font-size: 0.95rem;
+  }
+  .kicker::before,
+  .kicker::after {
+    width: 1.2rem;
+    margin: 0 0.6rem;
+  }
+  .lead {
+    font-size: 0.98rem;
+  }
+  .ctas {
+    margin-top: 1.5rem;
+  }
+  .desk {
+    height: 26.5rem;
+    margin-top: 2.25rem;
+  }
+  .card {
+    width: 16rem;
+    padding: 0.9rem 1rem;
+  }
+  .folio {
+    top: 10.5rem;
+    bottom: auto;
+  }
+  .cardTitle {
+    font-size: 1.15rem;
+  }
+  .seal {
+    width: 5.4rem;
+    right: -1.2rem;
+    top: -1.6rem;
+    bottom: auto;
+  }
+  .cardHead span:last-child {
+    visibility: hidden;
+  }
+  .folio {
+    width: 15rem;
+  }
+  .folioHead span:last-child,
+  .folioFoot {
+    display: none;
+  }
+  .folio .rows li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal {
+    animation: none;
+    opacity: 0.9;
+  }
+}
