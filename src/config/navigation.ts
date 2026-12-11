@@ -2,6 +2,7 @@ export type NavItem = { label: string; href: string; description?: string };
 
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services", description: "AI, automation, engineering and growth" },
+  { label: "Solutions", href: "/solutions", description: "Business systems and managed services" },
   { label: "Industries", href: "/industries", description: "How the work changes by market" },
   { label: "Work", href: "/work", description: "Internal builds and concepts, labelled honestly" },
   { label: "Research", href: "/research", description: "Reports, models and field guides" },
@@ -19,6 +20,7 @@ export const servicesMenu: { title: string; href: string; items: NavItem[] }[] =
       { label: "Front-end development", href: "/services/frontend-development", description: "React and Next.js interfaces" },
       { label: "Back-end & APIs", href: "/services/backend-development", description: "APIs, data, jobs and integrations" },
       { label: "Web design", href: "/services/web-design", description: "Marketing sites that convert" },
+      { label: "Branding", href: "/services/branding", description: "Identity systems that hold up in use" },
     ],
   },
   {
@@ -41,9 +43,28 @@ export const servicesMenu: { title: string; href: string; items: NavItem[] }[] =
       { label: "Paid media", href: "/services/paid-media" },
       { label: "Conversion optimization", href: "/services/cro" },
       { label: "Marketing automation", href: "/services/marketing-automation" },
+      { label: "Email marketing", href: "/services/email-marketing" },
+      { label: "Social media", href: "/services/social-media" },
+      { label: "Content marketing", href: "/services/content-marketing" },
       { label: "Marketing analytics", href: "/services/marketing-analytics" },
     ],
   },
+  {
+    title: "Systems",
+    href: "/solutions",
+    items: [
+      { label: "Business systems", href: "/solutions", description: "Complete systems from inquiry to reporting" },
+      { label: "Managed services", href: "/managed-services", description: "Monitored, maintained, improved every month" },
+      { label: "Project Architect", href: "/architect", description: "Scope a project in a few questions" },
+      { label: "Automation examples", href: "/automations", description: "Real tools, flows played end to end" },
+    ],
+  },
+];
+
+/** Extra destinations in the mobile menu, which has no services flyout. */
+export const mobileExtraNav: NavItem[] = [
+  { label: "Managed services", href: "/managed-services", description: "Ongoing operations after launch" },
+  { label: "Project Architect", href: "/architect", description: "Scope a project in a few questions" },
 ];
 
 export const primaryCta: NavItem = { label: "Start a Project", href: "/start" };

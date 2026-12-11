@@ -525,7 +525,7 @@
   position: absolute;
   top: calc(100% + 10px);
   left: 50%;
-  width: min(860px, calc(100vw - 2 * var(--gutter)));
+  width: min(1080px, calc(100vw - 2 * var(--gutter)));
   translate: -50% 6px;
   padding: 10px;
   border-radius: 20px;
@@ -560,12 +560,15 @@
 }
 .megaInner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
 }
 .megaCol {
   padding: 12px 8px 8px;
   border-radius: 14px;
+}
+.megaCol[data-group="Systems"] {
+  background: radial-gradient(120% 80% at 100% 0%, rgb(242 197 122 / 0.08), transparent 70%);
 }
 .megaCol[data-group="Automate"] {
   background: radial-gradient(120% 80% at 0% 0%, rgb(143 155 255 / 0.1), transparent 70%);

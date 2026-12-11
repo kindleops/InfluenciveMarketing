@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Wordmark } from "@/components/brand/BrandMark";
 import { Button } from "@/components/ui/Button";
-import { primaryCta, primaryNav, servicesMenu, signInLink } from "@/config/navigation";
+import { mobileExtraNav, primaryCta, primaryNav, servicesMenu, signInLink } from "@/config/navigation";
 import { brand } from "@/config/brand";
 import { getLenis } from "@/components/system/SmoothScroll";
 import { openSearch } from "@/components/search/CommandPalette";
@@ -291,8 +291,17 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            {mobileExtraNav.map((item, n) => (
+              <li key={item.href} style={{ "--i": primaryNav.length + n } as CSSProperties}>
+                <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
+                  <span className={styles.menuIndex}>{String(primaryNav.length + n + 1).padStart(2, "0")}</span>
+                  <span className={styles.menuLabel}>{item.label}</span>
+                  <span className={styles.menuDesc}>{item.description}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
-          <div className={styles.menuFoot} style={{ "--i": primaryNav.length } as CSSProperties}>
+          <div className={styles.menuFoot} style={{ "--i": primaryNav.length + mobileExtraNav.length } as CSSProperties}>
             <Button href={primaryCta.href} size="lg" arrow className={styles.menuCta}>
               {primaryCta.label}
             </Button>
