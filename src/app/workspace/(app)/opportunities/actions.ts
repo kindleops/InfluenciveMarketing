@@ -190,9 +190,9 @@ export async function draftProposalAction(_: ActionResult, form: FormData): Prom
   let oppId: string;
   try {
     oppId = idField(form, "opportunityId", "opp");
-    const module = choiceField(form, "module", MODULE_IDS, "Proposal module");
+    const moduleId = choiceField(form, "module", MODULE_IDS, "Proposal module");
     const db = await requireDb();
-    proposalId = await createProposal(db, staff, oppId, module);
+    proposalId = await createProposal(db, staff, oppId, moduleId);
   } catch (e) {
     return { error: errorMessage(e) };
   }

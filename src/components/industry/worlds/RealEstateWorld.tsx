@@ -608,7 +608,7 @@ function BuyerView({ p, step }: { p: Prop; step: number }) {
             <path d="M6 33V15L24 3l18 12v18zM18 33V22h12v11" />
           </svg>
           <b>Not shared with buyers.</b>
-          <p>The owner hasn't agreed to share this property. Buyers see nothing, not even that it exists.</p>
+          <p>The owner hasn’t agreed to share this property. Buyers see nothing, not even that it exists.</p>
         </div>
       ) : (
         <>

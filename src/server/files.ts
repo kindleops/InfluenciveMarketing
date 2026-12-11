@@ -348,8 +348,8 @@ function uploadAuthority(actor: Actor, companyId: string | null | undefined): { 
 /** Resolve and verify the links against the company. Returns the effective project id. */
 async function verifyLinks(db: Db, companyId: string, input: UploadInput) {
   let projectId = input.projectId || null;
-  let deliverableId = input.deliverableId || null;
-  let onboardingItemId = input.onboardingItemId || null;
+  const deliverableId = input.deliverableId || null;
+  const onboardingItemId = input.onboardingItemId || null;
   if (onboardingItemId) {
     const o = await db.get<{ project_id: string }>("SELECT project_id FROM onboarding_items WHERE id = ? AND company_id = ?", [onboardingItemId, companyId]);
     if (!o) throw new Forbidden("That onboarding item isn't on this account.");

@@ -29,7 +29,7 @@ export function WorldChapter({ id, industry, start }: { id: WorldId; industry: s
               {start.label}
             </Link>
             <AskButton className={s.secondary} prompt={`We're in ${industry.toLowerCase()}. What would you build for us?`}>
-              Ask what we'd build for you
+              Ask what we’d build for you
             </AskButton>
           </div>
         </div>

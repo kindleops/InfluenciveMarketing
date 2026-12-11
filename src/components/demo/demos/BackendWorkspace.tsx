@@ -412,7 +412,7 @@ export default function BackendWorkspace() {
                       No delivery: an event is only emitted when the record is committed.
                     </p>
                   )}
-                  <p className={s.hint}>Receivers verify <code>v1 = HMAC-SHA256(secret, t + "." + body)</code> and reject timestamps older than five minutes.</p>
+                  <p className={s.hint}>Receivers verify <code>{`v1 = HMAC-SHA256(secret, t + "." + body)`}</code> and reject timestamps older than five minutes.</p>
                 </div>
               </div>
             )}
