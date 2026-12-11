@@ -64,6 +64,9 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
+  line-height: 1.5rem;
+  height: 1.5rem;
+  white-space: nowrap;
   color: var(--cream);
 }
 .store small {
@@ -375,7 +378,15 @@
     position: static;
     display: block;
     max-width: none;
-    font-size: 2.9rem;
+    font-size: min(2.9rem, 11.5vw);
+  }
+  /* The serif arrives after first paint: hold two lines either way. */
+  .l2 {
+    font-size: min(2.6rem, 10.4vw);
+    height: 1.88em;
+  }
+  .store small {
+    font-size: 0.5625rem;
   }
   .l1 {
     margin-top: 1.25rem;

@@ -8,17 +8,6 @@
   padding: calc(var(--header-h) + 1rem) 0 clamp(1.5rem, 4vh, 3rem);
   background: linear-gradient(180deg, #0a1131 0%, #080c20 34%, #06070c 70%, #050506);
 }
-/* A horizon, not a pool: one thin band of light across the width. */
-.horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: clamp(17rem, 40vh, 22rem);
-  height: 1px;
-  z-index: -1;
-  background: linear-gradient(90deg, transparent, rgb(var(--cobalt) / 0.75) 30%, rgb(190 205 255 / 0.95) 50%, rgb(var(--cobalt) / 0.75) 70%, transparent);
-  box-shadow: 0 0 40px 10px rgb(var(--cobalt) / 0.18);
-}
 .frame {
   display: grid;
   gap: clamp(1rem, 2.4vh, 1.75rem);
@@ -76,9 +65,25 @@
 /* The consultant, as the subject: wide, centred, a little shorter than on
    its own so the first screen holds it. */
 .app {
+  position: relative;
   width: min(100%, 64rem);
   justify-self: center;
+  margin-top: 0.5rem;
   scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+/* A horizon, not a pool: one thin band of light across the width, at the
+   conversation's top edge. */
+.app::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2.2rem;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(var(--cobalt) / 0.75) 25%, rgb(190 205 255 / 0.95) 50%, rgb(var(--cobalt) / 0.75) 75%, transparent);
+  box-shadow: 0 0 40px 10px rgb(var(--cobalt) / 0.18);
 }
 .app :global([data-variant="page"]) {
   height: min(66svh, 640px);
@@ -90,7 +95,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .horizon {
+  .app::before {
     animation: cn-dawn 2.2s var(--ease-out) both;
   }
   .app {
@@ -99,7 +104,7 @@
 }
 @keyframes cn-dawn {
   from {
-    transform: scaleX(0.2);
+    transform: translateX(-50%) scaleX(0.2);
     opacity: 0;
   }
 }
@@ -111,9 +116,6 @@
 }
 
 @media (max-width: 599px) {
-  .horizon {
-    top: 21rem;
-  }
   .lead {
     font-size: 0.875rem;
   }

@@ -13,7 +13,6 @@ import s from "./consult.module.css";
 export function ConsultHero({ crumbs, eyebrow, title, lead, primary, secondary, children }: HeroLinks & { eyebrow: string; title: [string, string]; lead: string; children: ReactNode }) {
   return (
     <section className={s.hero} aria-labelledby="page-title">
-      <span className={s.horizon} aria-hidden="true" />
       <div className={`container ${s.frame}`}>
         <HeroCrumbs crumbs={crumbs} className={s.crumbs} />
         <header className={s.head}>
