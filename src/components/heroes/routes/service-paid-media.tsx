@@ -200,13 +200,14 @@ export default function Hero({ data }: { data: HeroData }) {
                   </p>
                   <p className={s.heldLine}>{held ? `${money(held)} held, with a reason:` : "Released in full. A holdout region stays dark, so lift can still be read."}</p>
                   <ul className={s.reasons}>
-                    {holds.slice(0, 3).map((h) => (
-                      <li key={h.why}>
+                    {holds.slice(0, 3).map((h, i) => (
+                      <li key={h.why} className={i ? s.extra : undefined}>
                         <span>{money(h.amount)}</span>
                         {h.why}
                       </li>
                     ))}
-                    {holds.length > 3 && <li className={s.more}>and {holds.length - 3} more</li>}
+                    {holds.length > 3 && <li className={`${s.more} ${s.moreWide}`}>and {holds.length - 3} more</li>}
+                    {holds.length > 1 && <li className={`${s.more} ${s.moreNarrow}`}>and {holds.length - 1} more</li>}
                   </ul>
                 </div>
               </div>

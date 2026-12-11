@@ -88,10 +88,16 @@ export default function Hero({ data }: { data: HeroData }) {
   const order = narrow ? ORDER_NARROW : ORDER;
 
   useEffect(() => {
-    setNarrow(window.matchMedia("(max-width: 760px)").matches);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setPlaying(true);
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    // The observer's first callback arms the crawl, sized for this viewport.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setNarrow(window.matchMedia("(max-width: 760px)").matches);
+        setPlaying((p) => p || !e.target.hasAttribute("data-stopped"));
+        setVisible(e.isIntersecting);
+      },
+      { threshold: 0.2 },
+    );
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);

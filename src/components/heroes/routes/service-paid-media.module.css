@@ -312,6 +312,14 @@
   display: block;
   padding-left: 4.1rem;
 }
+.reasons .moreNarrow {
+  display: none;
+}
+@media (max-width: 999px) {
+  .reasons .moreNarrow {
+    display: block;
+  }
+}
 
 .facts {
   display: flex;
@@ -442,7 +450,8 @@
     padding: 0 0.7rem;
     font-size: 0.8rem;
   }
-  .reasons li:nth-child(n + 3) {
+  .reasons .extra,
+  .reasons .moreWide {
     display: none;
   }
   .facts {
@@ -456,7 +465,7 @@
   .bar {
     justify-content: space-between;
   }
-  .ctas :global(a) {
-    flex: 1 1 auto;
+  .ctas {
+    flex-wrap: nowrap;
   }
 }

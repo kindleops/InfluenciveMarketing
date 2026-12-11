@@ -24,8 +24,11 @@
 }
 .frame {
   display: grid;
-  align-content: space-between;
-  gap: clamp(1.25rem, 3vh, 2.25rem);
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1.5rem, 3.4vh, 2.5rem);
+}
+.masthead {
+  align-self: end;
 }
 .crumbs ol {
   color: rgb(233 234 238 / 0.7);
@@ -55,7 +58,7 @@
   /* As wide as the column allows: sized from the name's own length. */
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: clamp(3rem, calc((min(100vw, var(--container) + var(--gutter) * 2) - var(--gutter) * 2) / (var(--len) * 0.6)), 14rem);
+  font-size: clamp(3rem, calc((min(100vw, var(--container) + var(--gutter) * 2) - var(--gutter) * 2) / (var(--len) * 0.47)), 15rem);
   line-height: 0.86;
   letter-spacing: -0.06em;
   margin: 0.08em 0 0.06em -0.04em;
@@ -213,7 +216,7 @@
   }
   .nameplate {
     white-space: normal;
-    font-size: min(17vw, calc((100vw - var(--gutter) * 2) / (var(--word) * 0.62)));
+    font-size: min(19vw, calc((100vw - var(--gutter) * 2) / (var(--word) * 0.5)));
     line-height: 0.9;
   }
   .facts > div:nth-child(4) {
