@@ -228,6 +228,15 @@ export function Experience() {
 
   const m = useMemo(() => model(sc, i, approved), [sc, i, approved]);
 
+  // On a phone the folio index is a horizontal strip: keep the current folio in view.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const now = el?.querySelector<HTMLElement>('[data-state="now"]');
+    if (!el || !now || el.scrollWidth <= el.clientWidth + 1) return;
+    el.scrollLeft = Math.max(0, now.offsetLeft - (el.clientWidth - now.offsetWidth) / 2);
+  }, [i]);
+
   const choose = (id: Sc) => {
     setScId(id);
     setApproved(false);
@@ -257,7 +266,7 @@ export function Experience() {
 
       <div className={s.deskBody}>
         <nav className={s.docket} aria-label="Folios">
-          <div className={s.docketScroll} tabIndex={0} role="region" aria-label="Folio index (scrollable)">
+          <div ref={strip} className={s.docketScroll} tabIndex={0} role="region" aria-label="Folio index (scrollable)">
             <ol>
               {steps.map((st, n) => (
                 <li key={st.id} data-state={n < i ? "done" : n === i ? "now" : "next"}>
@@ -298,7 +307,7 @@ export function Experience() {
           <h3>Matter record</h3>
           <dl className={s.recList}>
             {m.record.map(([k, v, on, tone]) => (
-              <div key={k} data-on={on ? "" : undefined} data-tone={tone}>
+              <div key={k} data-on={on ? "" : undefined} data-tone={on ? tone : undefined}>
                 <dt>{k}</dt>
                 <dd>{on ? v : "pending"}</dd>
               </div>
@@ -782,22 +791,30 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
       <dl className={s.dashFigs}>
         <div>
           <dt>Utilisation · next 30 days</dt>
-          <dd>{pct(m.booked, m.cap)}</dd>
-          <small>
-            {m.booked} of {m.cap} hours booked
-          </small>
+          <dd>
+            {pct(m.booked, m.cap)}
+            <small>
+              {m.booked} of {m.cap} hours booked
+            </small>
+          </dd>
         </div>
         <div>
           <dt>Open pipeline</dt>
-          <dd>{usd(m.pipe.qualified.v + m.pipe.proposed.v)}</dd>
-          <small>{m.pipe.qualified.n + m.pipe.proposed.n} matters · {m.declined} declined QTD</small>
+          <dd>
+            {usd(m.pipe.qualified.v + m.pipe.proposed.v)}
+            <small>
+              {m.pipe.qualified.n + m.pipe.proposed.n} matters · {m.declined} declined QTD
+            </small>
+          </dd>
         </div>
         <div>
           <dt>Realisation · QTD</dt>
-          <dd>{pct(REAL.billed, REAL.std)}</dd>
-          <small>
-            {usd(REAL.billed)} billed of {usd(REAL.std)}
-          </small>
+          <dd>
+            {pct(REAL.billed, REAL.std)}
+            <small>
+              {usd(REAL.billed)} billed of {usd(REAL.std)}
+            </small>
+          </dd>
         </div>
       </dl>
       <div className={s.dashCols}>

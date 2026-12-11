@@ -1232,9 +1232,14 @@
   font-weight: 500;
   color: #f4f5f7;
 }
+.detail .checks {
+  height: 118px;
+}
 .empty {
-  margin: 10px 4px;
-  font-size: 12px;
+  margin: 8px 4px 4px;
+  font: 500 10.5px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: rgb(244 245 247 / 0.62);
 }
 

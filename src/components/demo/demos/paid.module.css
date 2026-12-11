@@ -157,6 +157,15 @@
   color: #d7dae2;
   white-space: nowrap;
 }
+.cnt {
+  font-weight: 500;
+  color: #f4f5f7;
+}
+.mod {
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: #f1c37a;
+}
 .table td code {
   font: 12px var(--font-mono);
   color: #f4f5f7;
@@ -1060,7 +1069,23 @@
   .railWrap > ol {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 168px;
+    grid-auto-columns: 210px;
+  }
+  .stack,
+  .pad,
+  .gov,
+  .credit,
+  .journeys,
+  .changes,
+  .acct,
+  .attr,
+  .fwd,
+  .consent,
+  .ads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mod {
+    display: block;
   }
   .work {
     grid-template-columns: 1fr;
@@ -1091,11 +1116,12 @@
   .consent,
   .ads,
   .attr,
-  .changes {
-    grid-template-columns: 1fr;
-  }
+  .changes,
   .acct {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .consentHead {
+    flex-wrap: wrap;
   }
   .tree,
   .journeys {
@@ -1121,7 +1147,26 @@
   .table td:nth-child(5) {
     display: none;
   }
+  .table {
+    table-layout: fixed;
+  }
   .table td {
+    white-space: normal;
+    padding: 9px 6px;
+  }
+  .table th:nth-child(1) {
+    width: 36%;
+  }
+  .table th:nth-child(4) {
+    width: 36%;
+  }
+  .table td code {
+    overflow-wrap: anywhere;
+  }
+  .table .chip {
+    white-space: normal;
+  }
+  .mod {
     white-space: normal;
   }
   .plan li {

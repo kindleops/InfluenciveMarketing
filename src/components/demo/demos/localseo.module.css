@@ -293,6 +293,13 @@
   text-align: right !important;
   font-variant-numeric: tabular-nums;
 }
+.pattern {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: calc(1.45em * 4);
+}
 .flag {
   margin-left: 8px;
   padding: 2px 6px;

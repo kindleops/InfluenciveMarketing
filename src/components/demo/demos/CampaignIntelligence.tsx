@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CodeView } from "../code";
 import { portion, useSimulation, type Step } from "../sim";
 import { DemoFrame, EventLog, Inspector, Segmented, Status, StepRail, Tabs, type LogItem, type Tone } from "../ui";
@@ -144,6 +144,13 @@ export default function CampaignIntelligence() {
 
   const i = sim.index;
   const p = sim.progress;
+  // Keep the current step visible in the horizontally scrolling strip (phones); never scrolls the page.
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = railRef.current;
+    const cur = box?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (box && cur && box.scrollWidth > box.clientWidth + 4) box.scrollLeft = Math.max(0, cur.offsetLeft - 16);
+  }, [i]);
   const step = STEPS[i];
   const view = pickView?.at === i ? pickView.v : step.view;
   const track: Track = pickTrack?.at === i ? pickTrack.v : (step.track ?? (i > 2 ? "consent" : "events"));
@@ -173,7 +180,7 @@ export default function CampaignIntelligence() {
   const ruleText = `target ${usd(rule.target)} · min ${rule.min} conv · step ${Math.round(rule.max * 100)}%`;
   const doneStatus = plan.moved === 0 ? "No move: budgets unchanged" : pending ? "Change set waiting for approval" : dec === "rejected" ? "Change set rejected" : "Budgets applied · $1,200/day";
   const status = sim.playing ? `Step ${i + 1} of ${STEPS.length} · ${step.label}` : sim.done ? doneStatus : `Paused · step ${i + 1}`;
-  const statusTone: Tone = sim.playing ? "run" : sim.done ? (pending ? "warn" : "ok") : "idle";
+  const statusTone: Tone = sim.playing ? "run" : sim.done ? (pending ? "warn" : dec === "rejected" ? "idle" : "ok") : "idle";
 
   const views: { id: View; label: string; badge?: string }[] = [
     { id: "tracking", label: "Tracking" },
@@ -233,7 +240,7 @@ export default function CampaignIntelligence() {
         </>
       }
     >
-      <div className={s.railWrap} tabIndex={0} role="region" aria-label="Build sequence (scrollable)">
+      <div ref={railRef} className={s.railWrap} tabIndex={0} role="region" aria-label="Build sequence (scrollable)">
         <StepRail sim={sim} steps={STEPS} label="Build sequence" />
       </div>
       <div className={s.work}>
@@ -265,7 +272,10 @@ export default function CampaignIntelligence() {
                             <td>{e.when}</td>
                             <td><span className={s.chip} data-tone={e.tone}>{e.role}</span></td>
                             <td><code>{e.dedup}</code></td>
-                            <td className={s.num}>{e.count}</td>
+                            <td className={s.num}>
+                              <b className={s.cnt}>{e.count}</b>
+                              {e.modelled > 0 && <small className={s.mod}> +{e.modelled} modelled</small>}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -289,7 +299,7 @@ export default function CampaignIntelligence() {
                 {track === "forwarding" && (
                   <div className={s.fwd}>
                     <div className={s.codeBox}>
-                      <CodeView key={i >= 2 ? "consent" : "dedup"} code={WORKER} lang="ts" wrap reveal={reveal(1)} mark={i === 1 && p > 0.55 ? [12, 13] : i >= 2 ? [17, 18, 19, 20] : []} label="conversions.ts" />
+                      <CodeView key={i >= 2 ? "consent" : "dedup"} code={WORKER} lang="ts" reveal={reveal(1)} mark={i === 1 && p > 0.55 ? [13, 14, 15] : i >= 2 ? [19, 20, 21, 22, 23] : []} label="conversions.ts" />
                     </div>
                     <div className={s.fwdSide}>
                       <h4 className={s.h4}>Forwarding log · example events</h4>
@@ -532,7 +542,7 @@ export default function CampaignIntelligence() {
           </div>
         </div>
 
-        <aside className={s.ledger} aria-label="Daily budget ledger">
+        <section className={s.ledger} aria-label="Daily budget ledger">
           <div className={s.lHead}>
             <span>Daily budget · example</span>
             <b>{usd(DAILY)}</b>
@@ -580,7 +590,7 @@ export default function CampaignIntelligence() {
             <span>{!proposed ? "No proposal yet" : i < 10 ? "Proposal ready · not routed" : plan.moved === 0 ? "No move this run" : pending ? "Waiting for approval" : dec === "rejected" ? "Rejected · budgets unchanged" : "Applied"}</span>
             <button type="button" className={d.btn} onClick={() => setPickView({ v: "changes", at: i })}>Open changes</button>
           </div>
-        </aside>
+        </section>
       </div>
       <p className={d.sr}>Views follow the current step; choose a view, a campaign, a journey or a rule value to look around. All figures are example data.</p>
     </DemoFrame>
@@ -759,16 +769,17 @@ const MODELLED_QL = 11;
 const VARIANTS = CHS.reduce((a, c) => a + CAMP[c].ad.h.length + CAMP[c].ad.d.length, 0); // 26
 
 const EVENTS = [
-  { name: "qualified_lead", source: "CRM webhook", when: "Lead reaches stage Qualified", role: "Primary · bidding", tone: "ok", dedup: "ql_{leadId}", count: `${TOTAL_QL} + ${MODELLED_QL} modelled` },
-  { name: "booked_call", source: "Scheduler + browser", when: "A call is booked", role: "Primary · reporting", tone: "info", dedup: "bc_{bookingId}", count: "47 + 4 modelled" },
-  { name: "form_submit", source: "Browser tag", when: "Contact form sent", role: "Secondary · observe", tone: "idle", dedup: "fs_{leadId}", count: "412" },
-  { name: "page_view", source: "Browser tag", when: "Every page", role: "Not a conversion", tone: "idle", dedup: "—", count: "—" },
+  { name: "qualified_lead", source: "CRM webhook", when: "Lead reaches stage Qualified", role: "Primary · bidding", tone: "ok", dedup: "ql_{leadId}", count: String(TOTAL_QL), modelled: MODELLED_QL },
+  { name: "booked_call", source: "Scheduler + browser", when: "A call is booked", role: "Primary · reporting", tone: "info", dedup: "bc_{bookingId}", count: "47", modelled: 4 },
+  { name: "form_submit", source: "Browser tag", when: "Contact form sent", role: "Secondary · observe", tone: "idle", dedup: "fs_{leadId}", count: "412", modelled: 0 },
+  { name: "page_view", source: "Browser tag", when: "Every page", role: "Not a conversion", tone: "idle", dedup: "—", count: "—", modelled: 0 },
 ];
 
-const WORKER = `// workers/conversions.ts · Cloudflare Worker (collect.northgate.example.com)
+const WORKER = `// workers/conversions.ts · Cloudflare Worker
+// route: collect.northgate.example.com/collect
 type Conv = {
   name: "qualified_lead" | "booked_call";
-  eventId: string; // ql_{leadId} | bc_{bookingId}: same id from every source
+  eventId: string; // ql_{leadId} | bc_{bookingId}, from every source
   clickId?: string; email?: string; at: string;
   consent: { ad_storage: Consent; ad_user_data: Consent };
 };
@@ -776,15 +787,17 @@ type Conv = {
 export default {
   async fetch(req: Request, env: Env) {
     const ev = (await req.json()) as Conv;
-    if (await env.DEDUP.get(ev.eventId)) return Response.json({ dropped: "duplicate" });
-    await env.DEDUP.put(ev.eventId, ev.at, { expirationTtl: 60 * 60 * 24 * 7 });
+    if (await env.DEDUP.get(ev.eventId))
+      return Response.json({ dropped: "duplicate" });
+    await env.DEDUP.put(ev.eventId, ev.at, { expirationTtl: 604800 });
 
     const base = { event_name: ev.name, event_id: ev.eventId,
       event_time: Math.floor(Date.parse(ev.at) / 1000) };
-    const body = ev.consent.ad_user_data === "granted" && ev.clickId
+    const ok = ev.consent.ad_user_data === "granted" && ev.clickId;
+    const body = ok
       ? { ...base, click_id: ev.clickId,
-          user: { email_sha256: await sha256(ev.email!.trim().toLowerCase()) } }
-      : { ...base, consent: "denied" }; // no identifiers: the network models it
+          user: { email_sha256: await sha256(normalise(ev.email!)) } }
+      : { ...base, consent: "denied" }; // no ids: the network models it
 
     await Promise.all(env.DESTINATIONS.map((d) => send(d, body, env)));
     return Response.json({ forwarded: env.DESTINATIONS.length });

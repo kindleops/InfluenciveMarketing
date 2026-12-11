@@ -215,9 +215,10 @@ export default function LocalVisibility() {
   const status = sim.playing ? `Step ${i + 1} of ${STEPS.length} · ${step.label}` : sim.done ? "Audit complete · 4 locations" : `Paused · step ${i + 1}`;
   const tabs: { id: Tab; label: string; badge?: string }[] = [
     { id: "grid", label: "Grid" },
-    { id: "listings", label: "Listings", badge: flagged ? `${open.length}` : undefined },
-    { id: "reviews", label: "Reviews", badge: drafted && !approved[loc] ? "1" : undefined },
-    { id: "page", label: "Location page", badge: checked >= 4 ? `${passing(loc, true)}/4` : undefined },
+    // Badges are always present (a dash until known) so the tab row never reflows.
+    { id: "listings", label: "Listings", badge: flagged ? `${open.length}` : "–" },
+    { id: "reviews", label: "Reviews", badge: drafted && !approved[loc] ? "1" : "0" },
+    { id: "page", label: "Location page", badge: checked >= 4 ? `${passing(loc, true)}/4` : "–/4" },
     { id: "summary", label: "Summary" },
   ];
   const goTab = (t: Tab) => setPicked({ tab: t, at: i });
@@ -387,7 +388,7 @@ export default function LocalVisibility() {
                       })}
                     </tbody>
                   </table>
-                  <p className={s.hint}>{read ? L.pattern : "Reading the pattern at step 2."}</p>
+                  <p className={`${s.hint} ${s.pattern}`}>{read ? L.pattern : "The pattern is read at step 2: which sectors are weak, and why."}</p>
                 </div>
                 <div className={s.model}>
                   <CodeView code={MODEL_SRC} lang="ts" label="Example model source" mark={i === S.compare ? [5, 6] : i === S.read ? [7, 8] : []} />

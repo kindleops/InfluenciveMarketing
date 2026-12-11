@@ -160,7 +160,7 @@ export default function SocialIntelligence() {
 
   const queue = SLOTS.map((sl, k) => ({ ...sl, k })).filter((sl) => sl.theme === theme);
   const focus = queue.find((q) => q.id === focusId) ?? queue.find((q) => statuses[q.k] === "review") ?? queue[0];
-  const scriptLog: LogItem[] = SCRIPT.slice(0, scripted).map((x) => ({
+  const scriptLog: LogItem[] = SCRIPT.map((x) => ({
     t: x.t,
     text: x.kind === "sent" ? <>Sent back <b>{ROW_LABEL[slotRow(x.slot)]}</b>: “{x.note}”</> : <>Approved <b>{ROW_LABEL[slotRow(x.slot)]}</b></>,
     tone: x.kind === "sent" ? "warn" : "ok",
@@ -613,7 +613,8 @@ export default function SocialIntelligence() {
                       />
                     )}
                     <div className={s.logBox} tabIndex={0} role="region" aria-label="Review log (scrollable)">
-                      {scriptLog.length + log.length ? <EventLog label="Review log" items={[...scriptLog, ...log].reverse()} /> : <p className={s.empty}>No decisions yet.</p>}
+                      <p className={s.empty}>Review log · {scripted + log.length} decision{scripted + log.length === 1 ? "" : "s"}</p>
+                      <EventLog label="Review log" items={[...[...log].reverse(), ...scriptLog]} shown={log.length + scripted} />
                     </div>
                   </div>
                 </div>

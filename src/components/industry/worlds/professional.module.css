@@ -499,6 +499,7 @@
   min-height: 0;
 }
 .docketScroll {
+  position: relative;
   height: 100%;
   overflow: auto;
   padding: 0.6rem 0;
@@ -1162,8 +1163,9 @@
   font-variant-numeric: tabular-nums;
 }
 .dashFigs small {
-  font-size: 0.82rem;
-  font-style: italic;
+  display: block;
+  margin-top: 0.2rem;
+  font: italic 400 0.82rem / 1.3 var(--pw-text);
   color: var(--ink-2);
 }
 .dashCols {
@@ -1306,13 +1308,13 @@
   color: var(--bone-3);
 }
 .recList {
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.8rem;
 }
 .recList div,
 .recFigs div {
   display: grid;
-  gap: 0.05rem;
-  padding: 0.32rem 0;
+  gap: 0;
+  padding: 0.22rem 0;
   border-bottom: 1px solid var(--nrule);
 }
 .recList dt,
@@ -1324,7 +1326,8 @@
 }
 .recList dd {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.3;
   color: var(--bone);
   white-space: nowrap;
   overflow: hidden;
@@ -1351,7 +1354,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   margin: 0;
-  font: 400 1.35rem / 1.1 var(--pw-serif);
+  font: 400 1.25rem / 1.1 var(--pw-serif);
   font-variant-numeric: tabular-nums;
 }
 .recFigs small {
@@ -1457,7 +1460,7 @@
     margin: 0.6rem;
   }
   .sheetHead {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr);
     margin: 0 1rem;
   }
   .sheetHead span:last-child {
@@ -1494,16 +1497,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .dashFigs div {
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
     padding: 0.4rem 0;
     border-left: 0;
     border-bottom: 1px solid var(--rule);
   }
+  .dashFigs div:last-child {
+    border-bottom: 0;
+  }
   .dashFigs dd {
     font-size: 1.7rem;
-    grid-row: span 2;
-    grid-column: 2;
   }
   .checkSeal {
     grid-template-columns: 6.5rem 1fr;
@@ -1551,4 +1553,8 @@
   .docket button em {
     display: none;
   }
+}
+.table th + th,
+.table td + td {
+  padding-left: 0.9rem;
 }
