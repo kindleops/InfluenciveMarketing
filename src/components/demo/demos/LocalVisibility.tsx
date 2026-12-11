@@ -43,6 +43,13 @@ const S = { scan: 0, read: 1, audit: 2, flag: 3, correct: 4, reviews: 5, draft: 
 const LOC_IDS: LocId[] = ["lark", "corr", "brin", "fenn"];
 const TERM_IDS: TermId[] = ["emergency", "boiler", "drain"];
 const DIRS = ["Maps directory", "Review site", "Local directory", "Industry directory", "Data aggregator"];
+const DIR_PATH = [
+  "Edit in the owner dashboard; changes are reviewed by the directory before they show.",
+  "Edit in the business profile; the review site may ask for verification.",
+  "Submit a correction form; the directory updates on its own schedule.",
+  "Edit the member listing; the industry body checks trading names.",
+  "Submit to the aggregator; downstream copies refresh over several weeks.",
+];
 const FIELDS: Field[] = ["name", "address", "phone", "hours"];
 const FIELD_LABEL: Record<Field, string> = { name: "Name", address: "Address", phone: "Phone", hours: "Hours" };
 const CHECK_IDS: CheckId[] = ["schema", "content", "links", "speed"];
@@ -99,7 +106,8 @@ export function exampleRank(pt: Point, loc: Location, term: Term, s: Signals) {
   const dist = Math.hypot(pt.x, pt.y);                 // grid steps from the branch
   const lift = 0.06 * s.pageChecks + 0.15 * (s.matchedFields / 20);
   const pull = 2.3 * loc.decay * term.decay * (1 - lift);
-  const rival = Math.max(0, 1 - Math.hypot(pt.x - loc.rival.x, pt.y - loc.rival.y) / 2.5) * loc.rivalWeight;
+  const near = 1 - Math.hypot(pt.x - loc.rival.x, pt.y - loc.rival.y) / 2.5;
+  const rival = Math.max(0, near) * loc.rivalWeight;  // competitor cluster
   const rank = Math.round(1 + dist ** 1.5 * pull + rival * (1 - lift) + pt.jitter);
   return Math.min(21, Math.max(1, rank));              // 21 is shown as "20+"
 }`;
@@ -249,7 +257,7 @@ export default function LocalVisibility() {
         <section className={s.mapCol} aria-label="Visibility grid">
           <div className={s.mapHead}>
             <div className={s.mapTitle}>
-              <span className={s.eyebrow}>Illustrative model · not search data</span>
+              <span className={s.eyebrow}>Example model · not search data</span>
               <b>
                 {L.name} · “{TERMS[term].label}”
               </b>
@@ -298,9 +306,9 @@ export default function LocalVisibility() {
           <dl className={s.stats}>
             {(
               [
-                ["Avg example rank", scanned < 49 ? "—" : st.avg, view === "after" ? `was ${stB.avg}` : "20+ counts as 21"],
-                ["Points in top 3", scanned < 49 ? "—" : `${st.top3}/49`, view === "after" ? `was ${stB.top3}` : "of 49"],
-                ["Points in top 10", scanned < 49 ? "—" : `${st.top10}/49`, view === "after" ? `was ${stB.top10}` : "of 49"],
+                ["Avg rank", scanned < 49 ? "—" : st.avg, view === "after" ? `was ${stB.avg}` : "20+ as 21"],
+                ["In top 3", scanned < 49 ? "—" : `${st.top3}/49`, view === "after" ? `was ${stB.top3}` : "of 49"],
+                ["In top 10", scanned < 49 ? "—" : `${st.top10}/49`, view === "after" ? `was ${stB.top10}` : "of 49"],
               ] as const
             ).map(([k, v, sub]) => (
               <div key={k}>
@@ -382,7 +390,7 @@ export default function LocalVisibility() {
                   <p className={s.hint}>{read ? L.pattern : "Reading the pattern at step 2."}</p>
                 </div>
                 <div className={s.model}>
-                  <CodeView code={MODEL_SRC} lang="ts" label="Example model source" mark={i === S.compare ? [5, 6] : []} />
+                  <CodeView code={MODEL_SRC} lang="ts" label="Example model source" mark={i === S.compare ? [5, 6] : i === S.read ? [7, 8] : []} />
                 </div>
               </div>
             )}
@@ -464,6 +472,10 @@ export default function LocalVisibility() {
                         <dd data-bad={flagged && selFound && !selFound.norm && !isFixed(loc, selKey) ? "" : undefined}>{selFound && !(selFound.norm ? false : isFixed(loc, selKey)) ? selFound.v : recordValue(loc, selF)}</dd>
                       </div>
                     </dl>
+                    <p className={s.path}>
+                      <span>How it is corrected</span>
+                      {DIR_PATH[selDi]}
+                    </p>
                     <div className={s.detailFoot}>
                       <span className={s.why}>{selFound ? selFound.note : "Identical to the location record."}</span>
                       {flagged && selFound && !selFound.norm && (
@@ -511,6 +523,7 @@ export default function LocalVisibility() {
                     </tbody>
                   </table>
                 </div>
+                <p className={s.hint}>Reply rate = replied ÷ reviews in the last 90 days. Rating = mean of all star ratings.</p>
                 <div className={s.thread}>
                   <article className={s.review} aria-label="Example review">
                     <header>
@@ -525,7 +538,7 @@ export default function LocalVisibility() {
                   </article>
                   <div className={s.draft} data-state={approved[loc] ? "ok" : drafted ? "hold" : "none"}>
                     <div className={s.draftHead}>
-                      <span className={s.eyebrow}>Reply from {BRAND}</span>
+                      <span className={s.eyebrow}>Draft reply · {L.name} team</span>
                       <span className={s.chip} data-tone={approved[loc] ? "ok" : drafted ? "warn" : "idle"}>
                         {approved[loc] ? "Approved · ready to post" : drafted ? "Held for approval" : draftReveal > 0 ? "Drafting…" : "No draft yet"}
                       </span>
@@ -612,7 +625,7 @@ export default function LocalVisibility() {
                   <table className={s.tbl}>
                     <thead>
                       <tr>
-                        <th>Location · “{TERMS[term].label}”</th>
+                        <th>Location</th>
                         <th className={s.num}>Avg rank</th>
                         <th className={s.num}>Top 3</th>
                         <th className={s.num}>Listings</th>
@@ -652,6 +665,9 @@ export default function LocalVisibility() {
                     </tbody>
                   </table>
                 </div>
+                <p className={s.hint}>
+                  Example model for “{TERMS[term].label}”. Before = as found; after = the fixes applied so far. Select a location to open its grid.
+                </p>
                 <ul className={s.honest}>
                   <li data-tone="warn">
                     <b>Search engines decide rankings.</b> The grids come from an example model with made-up inputs. They show direction under stated assumptions; they are not search data and not a forecast.
@@ -754,7 +770,7 @@ const LOCS: Record<LocId, Loc> = {
       water: "M0 268 C70 250 120 300 190 284 S300 236 360 256",
       roads: ["M0 176 C90 168 270 196 360 184", "M178 0 C170 120 196 240 182 360", "M20 360 L120 230 L170 190"],
       park: [222, 38, 92, 52],
-      labels: [[22, 111, "OLD TOWN"], [228, 30, "RETAIL PARK"], [250, 303, "MILL RIVER"]],
+      labels: [[22, 111, "OLD TOWN"], [232, 15, "RETAIL PARK"], [250, 303, "MILL RIVER"]],
     },
   },
   corr: {
@@ -786,7 +802,7 @@ const LOCS: Record<LocId, Loc> = {
       coast: true,
       roads: ["M60 150 C150 160 250 140 360 170", "M190 0 C180 110 190 250 170 360", "M80 250 L360 300"],
       park: [250, 220, 84, 60],
-      labels: [[8, 159, "QUAYSIDE"], [100, 207, "FERRY ST"], [262, 255, "THE GREEN"]],
+      labels: [[8, 159, "QUAYSIDE"], [112, 303, "FERRY ST"], [262, 255, "THE GREEN"]],
     },
   },
   brin: {

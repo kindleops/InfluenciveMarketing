@@ -162,7 +162,7 @@ export default function SocialIntelligence() {
   const focus = queue.find((q) => q.id === focusId) ?? queue.find((q) => statuses[q.k] === "review") ?? queue[0];
   const scriptLog: LogItem[] = SCRIPT.slice(0, scripted).map((x) => ({
     t: x.t,
-    text: x.kind === "sent" ? <>Sent back <b>{ROW_LABEL[slotRow(x.slot)]}</b>: “{x.note}”</> : <>Approved <b>{ROW_LABEL[slotRow(x.slot)]}</b> · T2 {FORMAT[slotRow(x.slot)].toLowerCase()}</>,
+    text: x.kind === "sent" ? <>Sent back <b>{ROW_LABEL[slotRow(x.slot)]}</b>: “{x.note}”</> : <>Approved <b>{ROW_LABEL[slotRow(x.slot)]}</b></>,
     tone: x.kind === "sent" ? "warn" : "ok",
     meta: "reviewer",
   }));
@@ -173,7 +173,7 @@ export default function SocialIntelligence() {
     if (i < 7) sim.go(8);
     const n = kind === "sent" ? note.trim() : undefined;
     setMine((m) => ({ ...m, [focus.id]: { kind, note: n } }));
-    setLog((l) => [...l, { t: `#${l.length + 1}`, text: kind === "sent" ? <>Sent back <b>{ROW_LABEL[focus.row]}</b>: “{n}”</> : <>Approved <b>{ROW_LABEL[focus.row]}</b> · {th.code} {FORMAT[focus.row].toLowerCase()}</>, tone: kind === "sent" ? "warn" : "ok", meta: "you" }]);
+    setLog((l) => [...l, { t: `#${l.length + 1}`, text: kind === "sent" ? <>Sent back <b>{th.code} {ROW_LABEL[focus.row]}</b>: “{n}”</> : <>Approved <b>{th.code} {ROW_LABEL[focus.row]}</b></>, tone: kind === "sent" ? "warn" : "ok", meta: "you" }]);
     setNote("");
     setSaid(`${kind === "sent" ? "Sent back" : "Approved"}: ${ROW_LABEL[focus.row]} for ${th.label}. Calendar updated.`);
   };
@@ -181,11 +181,11 @@ export default function SocialIntelligence() {
   const status = sim.playing ? `Step ${i + 1} of ${STEPS.length} · ${step.label}` : sim.done ? `${counts.queued} queued · awaiting final review` : `Paused · step ${i + 1}`;
   const tone: Tone = sim.playing ? "run" : sim.done ? "ok" : "idle";
   const tabs: { id: Tab; label: string; badge?: string }[] = [
-    { id: "themes", label: "Themes", badge: i >= 1 ? "4" : undefined },
+    { id: "themes", label: "Themes", badge: i >= 1 ? "4" : "0" },
     { id: "plan", label: "Plan" },
     { id: "brief", label: "Brief" },
     { id: "channels", label: "Channels" },
-    { id: "review", label: "Review", badge: i >= 7 ? String(counts.review) : undefined },
+    { id: "review", label: "Review", badge: String(i >= 7 ? counts.review : 0).padStart(2, "\u2007") },
     { id: "audience", label: "Audience" },
   ];
 
@@ -247,7 +247,7 @@ export default function SocialIntelligence() {
       </nav>
 
       <div className={s.grid}>
-        <aside className={s.listen} aria-label="Listening, example data">
+        <section className={s.listen} aria-label="Listening, example data">
           <header className={s.lHead}>
             <h3>Listening</h3>
             <span className={s.exTag}>Example data</span>
@@ -270,7 +270,8 @@ export default function SocialIntelligence() {
             })}
           </ul>
           <p className={s.sum}>{i >= 1 ? `${[...THEME_IDS, "other" as const].map((t) => count((x) => x.t === t, clustered)).join(" + ")} = ${clustered} clustered` : `${collected} collected · not yet clustered`}</p>
-          <ul className={s.inbox} tabIndex={0} role="region" aria-label="Sample of example audience questions (scrollable)">
+          <div className={s.inbox} tabIndex={0} role="region" aria-label="Sample of example audience questions (scrollable)">
+          <ul>
             {QUOTES.map((q, k) => (
               <li key={k} data-hidden={k >= quotesShown ? "" : undefined} aria-hidden={k >= quotesShown ? true : undefined} data-th={k < quotesTagged ? q.t : undefined} data-sel={k < quotesTagged && q.t === theme ? "" : undefined}>
                 <span className={s.qMeta}>
@@ -281,7 +282,8 @@ export default function SocialIntelligence() {
               </li>
             ))}
           </ul>
-        </aside>
+          </div>
+        </section>
 
         <div className={s.main}>
           <Tabs label="Studio views" tabs={tabs} value={tab} onChange={(t) => setPicked({ tab: t, at: i })} />
@@ -393,7 +395,7 @@ export default function SocialIntelligence() {
                                 <span className={s.slotTop}>
                                   <b>{THEMES[sl.theme].code}</b> {FORMAT[r]}
                                 </span>
-                                <span className={s.pill} data-tone={STATUS_TONE[st]}>{STATUS_LABEL[st]}</span>
+                                <span className={s.pill} data-tone={STATUS_TONE[st]}>{st === "queued" ? "Queued" : STATUS_LABEL[st]}</span>
                               </button>
                             </span>
                           );
@@ -537,10 +539,10 @@ export default function SocialIntelligence() {
                           <button type="button" aria-pressed={q.id === focus?.id} onClick={() => setFocusId(q.id)} data-sel={q.id === focus?.id ? "" : undefined}>
                             <span className={s.qRow}>
                               <b>{ROW_LABEL[q.row]}</b>
-                              <span className={s.pill} data-tone={st ? STATUS_TONE[st] : "idle"}>{st ? STATUS_LABEL[st] : "Not placed"}</span>
+                              <span className={s.pill} data-tone={st ? STATUS_TONE[st] : "idle"}>{st ? (st === "queued" ? "Queued" : STATUS_LABEL[st]) : "Not placed"}</span>
                             </span>
                             <span className={s.qSub} data-tone={i >= 7 ? (bad ? "warn" : "ok") : "idle"}>
-                              {FORMAT[q.row]} · {DAYS[q.day]} · {i >= 7 ? (bad ? `${bad} check needs work` : `${ck.length}/${ck.length} checks`) : "checks pending"}
+                              {FORMAT[q.row]} · {DAYS[q.day]} · {i >= 7 ? (bad ? `${bad} to fix` : `${ck.length}/${ck.length} pass`) : "checks pending"}
                             </span>
                           </button>
                         </li>
@@ -611,7 +613,7 @@ export default function SocialIntelligence() {
                       />
                     )}
                     <div className={s.logBox} tabIndex={0} role="region" aria-label="Review log (scrollable)">
-                      {scriptLog.length + log.length ? <EventLog label="Review log" items={[...scriptLog, ...log]} /> : <p className={s.empty}>No decisions yet.</p>}
+                      {scriptLog.length + log.length ? <EventLog label="Review log" items={[...scriptLog, ...log].reverse()} /> : <p className={s.empty}>No decisions yet.</p>}
                     </div>
                   </div>
                 </div>
@@ -674,7 +676,7 @@ export default function SocialIntelligence() {
                   </table>
                 </div>
                 <div className={s.byCh} aria-label={`${th.label} by channel`}>
-                  <h5>{th.code} {th.label} · by channel</h5>
+                  <h4>{th.code} {th.label} · by channel</h4>
                   <ul>
                     {CHS.map((c) => {
                       const [v, e] = AUD[theme][c];

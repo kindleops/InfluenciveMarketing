@@ -46,6 +46,15 @@
   gap: 4px;
   min-width: 0;
 }
+.mapTitle .eyebrow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mapHead [role="radiogroup"] {
+  flex: none;
+  flex-wrap: nowrap;
+}
 .mapTitle b {
   overflow: hidden;
   font: 600 14px/1.2 var(--font-sans);
@@ -394,6 +403,7 @@
 /* Listings tab */
 .listTab {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 12px;
   height: 100%;
@@ -515,9 +525,23 @@
   outline: 2px solid #8f9bff;
   outline-offset: 2px;
 }
+.path {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(244 245 247 / 0.78);
+}
+.path span {
+  display: block;
+  margin-bottom: 3px;
+  font: 500 10px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
 .detail {
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   gap: 10px;
   min-height: 0;
   padding: 12px 14px;
@@ -585,7 +609,8 @@
 /* Reviews tab */
 .revTab {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   gap: 14px;
   height: 100%;
   padding: 14px 16px;
@@ -593,8 +618,15 @@
 .thread {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
   gap: 12px;
   min-height: 0;
+}
+.sumTab .hint {
+  margin: -6px 0 0;
+}
+.revTab .hint {
+  margin: -4px 0 0;
 }
 .review,
 .draft {
@@ -633,6 +665,7 @@
 }
 .draft {
   grid-template-rows: auto 1fr auto;
+  height: 216px;
 }
 .draft[data-state="hold"] {
   box-shadow: inset 0 0 0 1px rgb(241 195 122 / 0.35);
@@ -645,6 +678,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.draftHead .eyebrow {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .draftText {
   margin: 0;
@@ -664,6 +703,7 @@
 /* Location page tab */
 .pageTab {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 12px;
   height: 100%;
@@ -765,6 +805,7 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.07);
 }
 .ldHead .eyebrow {
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -776,7 +817,8 @@
 /* Summary tab */
 .sumTab {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
   gap: 14px;
   height: 100%;
   padding: 14px 16px;
@@ -961,6 +1003,10 @@
   }
 }
 @media (max-width: 560px) {
+  .tb {
+    display: grid;
+    gap: 6px;
+  }
   .mapHead {
     align-items: flex-start;
   }

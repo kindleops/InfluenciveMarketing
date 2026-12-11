@@ -112,7 +112,7 @@ function govern(cr: Record<Ch, number>, r: Rule) {
     l.delta = -giveC[k];
     l.decision = l.delta ? "decrease" : "hold";
     l.reason = l.delta
-      ? `CPQL ${usd(l.cpql!)} is above the ${usd(r.target)} target: ${usd(l.delta)}/day (step limit ${usd(-l.want)})`
+      ? `CPQL ${usd(l.cpql!)} is above the ${usd(r.target)} target: ${usd(l.delta)}/day${l.delta === l.want ? ` (step limit ${usd(-l.want)})` : ` of ${usd(l.want)}, scaled to what others can take`}`
       : "Above target, but no eligible campaign can take the budget: hold";
   });
   incs.forEach((l, k) => {
@@ -270,6 +270,17 @@ export default function CampaignIntelligence() {
                         ))}
                       </tbody>
                     </table>
+                    <ol className={s.flow} aria-label="Where conversion events travel" data-hidden={i === 0 && p < 0.6 ? "" : undefined}>
+                      <li>
+                        <b>Sources</b>Browser tag · scheduler webhook · CRM webhook
+                      </li>
+                      <li data-core="">
+                        <b>Worker</b>collect.northgate.example.com · dedup · consent
+                      </li>
+                      <li>
+                        <b>Destinations</b>Search network API · Professional network API
+                      </li>
+                    </ol>
                     <p className={s.note} data-tone="info">
                       Bidding and the budget governor optimise on <b>qualified_lead</b> only: it is set in the CRM after a person qualifies the lead, so form spam and job seekers never count. <b>booked_call</b> is reported alongside it.
                     </p>
@@ -278,7 +289,7 @@ export default function CampaignIntelligence() {
                 {track === "forwarding" && (
                   <div className={s.fwd}>
                     <div className={s.codeBox}>
-                      <CodeView code={WORKER} lang="ts" reveal={reveal(1)} mark={i === 1 && p > 0.5 ? [8, 9, 10, 11] : []} label="conversions.ts" />
+                      <CodeView key={i >= 2 ? "consent" : "dedup"} code={WORKER} lang="ts" wrap reveal={reveal(1)} mark={i === 1 && p > 0.55 ? [12, 13] : i >= 2 ? [17, 18, 19, 20] : []} label="conversions.ts" />
                     </div>
                     <div className={s.fwdSide}>
                       <h4 className={s.h4}>Forwarding log · example events</h4>
@@ -754,10 +765,10 @@ const EVENTS = [
   { name: "page_view", source: "Browser tag", when: "Every page", role: "Not a conversion", tone: "idle", dedup: "—", count: "—" },
 ];
 
-const WORKER = `// workers/conversions.ts · Cloudflare Worker on collect.northgate.example.com
+const WORKER = `// workers/conversions.ts · Cloudflare Worker (collect.northgate.example.com)
 type Conv = {
   name: "qualified_lead" | "booked_call";
-  eventId: string; // ql_{leadId} or bc_{bookingId}: the same id from every source
+  eventId: string; // ql_{leadId} | bc_{bookingId}: same id from every source
   clickId?: string; email?: string; at: string;
   consent: { ad_storage: Consent; ad_user_data: Consent };
 };
