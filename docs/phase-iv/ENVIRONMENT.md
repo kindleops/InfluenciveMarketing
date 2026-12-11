@@ -76,6 +76,8 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `AI_PUBLIC_DAILY_LIMIT` | Maximum public Project Architect generations per day across all visitors. | production, preview, development | optional | no | integer, default 20 | 20 per day. |
 | `CONSULTANT_AI` | Lets the public solutions consultant phrase replies with the model. Recommendations, pricing rules and limits stay in the rules engine either way. | production, preview, development | optional | no | on \| off (default off) | Guided (rules-only) replies, labelled as such. |
 | `CONSULTANT_DAILY_LIMIT` | Maximum model-phrased consultant replies per day across all visitors; beyond it replies fall back to the rules engine. | production, preview, development | optional | no | integer, default 300 | 300 per day. |
+| `CONSULTANT_VISITOR_DAILY_LIMIT` | Maximum model-phrased consultant replies per visitor per day (by hashed address), checked before the site-wide daily limit. | production, preview, development | optional | no | integer, default 20 | 20 per visitor per day. |
+| `CONSULTANT_MODEL` | Model for consultant replies only. Must be a model in the pricing table (src/server/ai/pricing.ts); anything else falls back to AI_MODEL_FAST. | production, preview, development | optional | no | model id, e.g. claude-haiku-5-5 \| claude-sonnet-5-5 \| claude-opus-5-5 | AI_MODEL_FAST (claude-haiku-5-5). |
 
 ## workforce
 

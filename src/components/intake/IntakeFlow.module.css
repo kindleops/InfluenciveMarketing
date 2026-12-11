@@ -834,3 +834,31 @@
     margin-left: auto;
   }
 }
+
+/* Consent: plain words at the moment of sending; the opt-in is off by default. */
+.consent {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.consent p {
+  margin: 0 0 10px;
+  max-width: 62ch;
+}
+.consent a {
+  color: var(--text-primary);
+}
+.consent label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.consent input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}

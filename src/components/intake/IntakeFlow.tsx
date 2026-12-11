@@ -296,6 +296,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
   const [errors, setErrors] = useState<Errors>({});
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
   const [honey, setHoney] = useState("");
+  const [updates, setUpdates] = useState(false);
   const [carry, setCarry] = useState<CarryIn>({});
   const [attribution, setAttribution] = useState<Attribution>({});
   const [blueprint, setBlueprint] = useState<BlueprintHandoff | null>(null);
@@ -485,6 +486,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           details: a.details,
           context: { ...carry, blueprint },
           attribution,
+          updates,
           elapsedMs: Math.round(performance.now() - startedAt.current),
           _hp: honey,
         }),
@@ -995,6 +997,17 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
                     </div>
                   )}
                 </dl>
+              )}
+              {current.id === "review" && (
+                <div className={styles.consent}>
+                  <p>
+                    Sending this brief lets us reply to you about it. We use your details only for that, and nothing is shared. See the <a href="/privacy">privacy notice</a>.
+                  </p>
+                  <label>
+                    <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
+                    <span>Also send me occasional updates. Optional; you can stop them at any time.</span>
+                  </label>
+                </div>
               )}
             </div>
 

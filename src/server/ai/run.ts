@@ -4,11 +4,11 @@ import { id, now } from "../db";
 import { classify } from "../classification";
 import type { Actor } from "../auth/users";
 import { aiConfig } from "./config";
-import type { ProviderName } from "./config";
+import type { ProviderName, Tier } from "./config";
 import { callAnthropic, MAX_ATTEMPTS } from "./anthropic";
 import { monthSpendMicros, reserveBudget, settleBudget } from "./budget";
 import { contentProblems, validate } from "./schema";
-import { costMicros, priceFor } from "./pricing";
+import { PRICING, costMicros, priceFor } from "./pricing";
 import type { Usage } from "./pricing";
 import type { PromptDef } from "./types";
 import { promptRef } from "./types";
@@ -67,6 +67,12 @@ export function digest(v: unknown) {
 export { monthStart, dayStart, monthSpendMicros } from "./budget";
 
 /** Worst case for one call: the rendered input (≈ 1 token per 3 characters) plus every output token. */
+/** The model a prompt runs on: its own override when priced, else its tier's. */
+export function modelFor(prompt: { tier: Tier; model?: string }, models: Record<Tier, string>): string {
+  const m = prompt.model?.trim();
+  return m && PRICING[m] ? m : models[prompt.tier];
+}
+
 export function worstCaseMicros(model: string, chars: number, maxTokens: number) {
   return costMicros(model, { input: Math.ceil(chars / 3), output: maxTokens });
 }
@@ -76,7 +82,7 @@ export async function runTask<I, O>(db: Db, actor: Actor | { kind: "public"; id:
   const ref = promptRef(prompt);
   const started = Date.now();
   const inputDigest = digest({ prompt: ref, input });
-  const model = cfg.provider === "test" ? TEST_MODEL : cfg.models[prompt.tier];
+  const model = cfg.provider === "test" ? TEST_MODEL : modelFor(prompt, cfg.models);
   const base = { provider: cfg.provider, model, prompt: ref, isTest: cfg.provider === "test" };
 
   const finish = async (status: RunStatus, out: { output?: O | null; error?: string | null; usage?: Usage; attempts?: number; notes?: string[]; model?: string }): Promise<RunOutcome<O>> => {

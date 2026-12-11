@@ -108,6 +108,9 @@ export async function POST(req: Request) {
     context: {
       ...sanitizeCarryIn(rawContext, { flows: FLOW_IDS }),
       blueprint: sanitizeBlueprint(rawContext.blueprint, { flows: FLOW_IDS }),
+      // Sending the brief is consent to be contacted about it, nothing more.
+      // Marketing updates only with the explicit, default-off opt-in.
+      consent: { reply: true, updates: body.updates === true, recordedAt: new Date().toISOString() },
     },
     attribution: sanitizeAttribution(body.attribution),
   };
@@ -196,6 +199,7 @@ export async function POST(req: Request) {
     const dash = (s: string | undefined | null) => s || "—";
     const startedFrom = [
       context.from && `From: ${context.from}`,
+      `Marketing updates: ${(context.consent as { updates?: boolean } | undefined)?.updates ? "opted in" : "not opted in (reply about this brief only)"}`,
       context.need && `Need link: ${labelOf(needs, context.need)}`,
       context.pillar && `Pillar link: ${pillarName(context.pillar)}`,
       context.service && `Service page: /services/${context.service}`,

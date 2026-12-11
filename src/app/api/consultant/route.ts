@@ -60,7 +60,15 @@ export async function POST(req: Request) {
   const ai = aiConfig();
   const wantAi = process.env.CONSULTANT_AI?.trim() === "on" && ai.provider !== "none" && db && turns.some((t) => t.role === "visitor");
   const daily = Number(process.env.CONSULTANT_DAILY_LIMIT ?? 300);
-  if (wantAi && db && (await hit(db, "consultant:ai:day", Number.isFinite(daily) ? daily : 300, 86_400))) {
+  const perVisitor = Number(process.env.CONSULTANT_VISITOR_DAILY_LIMIT ?? 20);
+  // Two caps, both required: one per visitor per day, then one for everyone per day.
+  // Past either, the visitor still gets the full rules-engine answer.
+  if (
+    wantAi &&
+    db &&
+    (await hit(db, `consultant:ai:v:${sha256(ip)}`, Number.isFinite(perVisitor) ? perVisitor : 20, 86_400)) &&
+    (await hit(db, "consultant:ai:day", Number.isFinite(daily) ? daily : 300, 86_400))
+  ) {
     const candidates = (reply.recommendations.length ? reply.recommendations.map((r) => knowledge.offers.find((o) => o.slug === r.slug)!) : knowledge.offers.slice(0, 6)).filter(Boolean);
     const pricing = knowledge.ranges.length ? JSON.stringify(knowledge.ranges) : "No approved pricing. Do not give any number; say pricing follows a short scoped review.";
     const prompt = consultantPrompt(candidates.map((c) => c.slug));

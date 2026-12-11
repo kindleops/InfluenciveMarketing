@@ -18,6 +18,8 @@ export type PromptDef<I, O> = {
   /** What the output is used for, shown on the intelligence overview. */
   purpose: string;
   tier: Tier;
+  /** Optional model for this prompt only (e.g. CONSULTANT_MODEL). Used only when it is in the pricing table, so its cost is always known; otherwise the tier's model runs. */
+  model?: string;
   effort: "low" | "medium" | "high";
   maxTokens: number;
   timeoutMs: number;

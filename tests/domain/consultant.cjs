@@ -90,4 +90,12 @@ module.exports = async function consultant() {
   assert.equal(sourceOf({ context: { blueprint: { origin: "consultant" } } }).source, "Solutions consultant");
   assert.equal(sourceOf({ context: { blueprint: { source: "rules" } } }).source, "Project Architect");
   assert.equal(sourceOf({ context: { from: "architect" } }).source, "Project Architect");
+
+  // Model choice for the consultant: an override runs only when it is priced (so cost is always known).
+  const { modelFor } = S("ai/run");
+  const tiers = { fast: "claude-haiku-5-5", reasoning: "claude-sonnet-5-5" };
+  assert.equal(modelFor({ tier: "fast" }, tiers), "claude-haiku-5-5");
+  assert.equal(modelFor({ tier: "fast", model: "claude-sonnet-5-5" }, tiers), "claude-sonnet-5-5");
+  assert.equal(modelFor({ tier: "fast", model: "some-unpriced-model" }, tiers), "claude-haiku-5-5");
+  assert.equal(modelFor({ tier: "fast", model: "  " }, tiers), "claude-haiku-5-5");
 };

@@ -34,6 +34,7 @@ export function consultantPrompt(slugs: readonly string[]): PromptDef<Consultant
     title: "Solutions consultant reply",
     purpose: "Public website consultant: phrases one reply from facts the rules engine already established.",
     tier: "fast",
+    model: process.env.CONSULTANT_MODEL?.trim() || undefined,
     effort: "low",
     maxTokens: 1200,
     timeoutMs: 20_000,
