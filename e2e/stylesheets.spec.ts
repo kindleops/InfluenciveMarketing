@@ -1,0 +1,64 @@
+import { test, expect, type Page } from "@playwright/test";
+
+/*
+ * Production stylesheet integrity. A page that loads without its CSS
+ * (overlapping navigation, unstyled hero) is the failure this guards: every
+ * stylesheet a page references must load, on a direct load, after a refresh
+ * and after client-side navigation.
+ */
+const ROUTES = ["/", "/services/frontend-development", "/services/seo", "/industries/hospitality-luxury", "/solutions", "/managed-services", "/intelligence", "/sign-in"];
+
+async function sheetsLoaded(page: Page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((l) => ({ href: l.href, ok: !!l.sheet })),
+  );
+}
+
+/** The header is laid out (fixed or sticky with the brand and nav on one row), not a stack of raw links. */
+async function headerStyled(page: Page) {
+  return page.evaluate(() => {
+    const h = document.querySelector("header");
+    if (!h) return false;
+    const pos = getComputedStyle(h).position;
+    return (pos === "fixed" || pos === "sticky") && h.getBoundingClientRect().height < 160;
+  });
+}
+
+for (const route of ROUTES) {
+  test(`${route}: every stylesheet loads on direct load and after refresh`, async ({ page }) => {
+    const failed: string[] = [];
+    page.on("response", (r) => {
+      if (/\.css(\?|$)/.test(r.url()) && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
+    });
+    page.on("requestfailed", (r) => {
+      if (/\.css(\?|$)/.test(r.url())) failed.push(`failed ${r.url()}`);
+    });
+    for (const pass of ["load", "reload"]) {
+      if (pass === "load") await page.goto(route, { waitUntil: "load" });
+      else await page.reload({ waitUntil: "load" });
+      const sheets = await sheetsLoaded(page);
+      expect(sheets.length, `${route} ${pass}: stylesheets referenced`).toBeGreaterThan(0);
+      expect(sheets.filter((s) => !s.ok).map((s) => s.href), `${route} ${pass}: stylesheets not applied`).toEqual([]);
+      expect(await headerStyled(page), `${route} ${pass}: header is styled`).toBe(true);
+    }
+    expect(failed).toEqual([]);
+  });
+}
+
+test("client-side navigation to managed services and solutions keeps styles", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  for (const href of ["/managed-services", "/solutions"]) {
+    const link = page.locator(`a[href="${href}"]`).first();
+    await link.evaluate((a: HTMLAnchorElement) => a.click());
+    await page.waitForURL((u) => u.pathname === href);
+    await page.waitForLoadState("networkidle");
+    expect(await headerStyled(page), `${href}: header styled after client navigation`).toBe(true);
+    const sheets = await sheetsLoaded(page);
+    expect(sheets.filter((s) => !s.ok).map((s) => s.href)).toEqual([]);
+    const h1 = page.locator("h1#page-title");
+    await expect(h1).toBeVisible();
+    // A styled hero heading is set larger than body text.
+    const size = await h1.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(size, `${href}: hero heading is styled`).toBeGreaterThan(28);
+  }
+});
