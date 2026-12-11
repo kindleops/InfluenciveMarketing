@@ -20,6 +20,7 @@ read the name, URL or legal name through `brand`; none of them hardcodes it.
 | Mark (header, footer, workspace, portal, proposals) | `src/components/brand/BrandMark.tsx`, `Ascent.tsx`, `ascent-geometry.ts`, `mark.ts` | Replace with the definitive Ascervon geometry |
 | Favicon, touch icon, social image | `src/app/icon.svg`, `src/app/apple-icon.tsx`, `src/app/opengraph-image.tsx` | Regenerate from the final mark |
 | Downloadable logo files | `public/brand/ascndix-logo.svg`, `-logo-dark.svg`, `ascndix-mark.svg`, `-mark-dark.svg` | Replace and rename (`ascervon-*`); update README links |
+| Consultant name ("… Intelligence" in the header, panel, `/intelligence`, footer "Ask Intelligence") | Derived from `brand.name`; footer label in `src/config/navigation.ts` | Follows `brand.name` automatically |
 
 ## Internal identifiers (no visitor impact)
 
@@ -32,6 +33,7 @@ have side effects:
 | Development MFA key seed `ascndix-development-only-mfa-key` | `src/server/auth/mfa.ts` | Development only. Renaming invalidates local MFA enrolments; harmless. |
 | Local SQLite file `.data/ascndix.sqlite` | `src/server/db/index.ts`, `.env.example` | Local only. Renaming starts a fresh local database. |
 | Test accounts `*@ascndix-dev.invalid` | `src/app/api/internal/dev/seed/route.ts`, `e2e/*.spec.ts` | Test fixtures on a reserved domain. Rename together, or leave as is. |
+| Consultant transcript key `studio:consultant` | `ConsultantChat.tsx` | Already brand-neutral; no change needed. |
 | Package name `brand-platform` | `package.json` | Neutral; no change needed. |
 | Worker names `studio-preview`, `studio-production` | `wrangler.jsonc` | Deliberately brand-neutral; no change needed. |
 | Repository name `InfluenciveMarketing` | GitHub | Optional rename. Update the Workers Builds connection afterwards. |

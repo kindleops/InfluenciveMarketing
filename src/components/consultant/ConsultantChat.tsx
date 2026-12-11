@@ -10,8 +10,8 @@ import s from "./consultant.module.css";
 
 /*
  * The solutions consultant conversation. The transcript lives only in this
- * tab (sessionStorage) and is sent to the server one turn at a time; the
- * server keeps nothing. Continuing to the project brief carries a summary
+ * tab (sessionStorage); each request carries the conversation so far
+ * (bounded by the server's limits) and the server keeps nothing. Continuing to the project brief carries a summary
  * (never the transcript) into the normal intake, where the visitor reviews
  * everything before it is sent. Nothing here books, sends or quotes.
  */

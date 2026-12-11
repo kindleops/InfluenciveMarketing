@@ -533,6 +533,17 @@ export default function FullStackTrace() {
                     Customers <span>{rows.filter((r) => r.state !== "rollback").length}</span>
                   </h4>
                   <ul tabIndex={0} aria-label="Customer list (scrollable)">
+                    {/* The new customer's slot is held from the start, so the optimistic
+                        row fills it instead of pushing the list down. */}
+                    {!rowState && (
+                      <li data-state="slot" aria-hidden="true">
+                        <span className={s.avatar} />
+                        <span className={s.who}>
+                          <b>New customer</b>
+                          <small>appears here</small>
+                        </span>
+                      </li>
+                    )}
                     {rows.map((c) => (
                       <li key={c.id} data-state={c.state}>
                         <span className={s.avatar} aria-hidden="true">
@@ -650,7 +661,7 @@ export default function FullStackTrace() {
               </div>
               <p className={s.hopNote}>{view.note}</p>
               <div className={s.code}>
-                <CodeView code={view.code} lang={view.lang} reveal={sim.playing ? Math.min(1, p * 1.5) : 1} wrap label={`${STEPS[i].label} payload`} />
+                <CodeView key={i} code={view.code} lang={view.lang} reveal={sim.playing ? Math.min(1, p * 1.5) : 1} wrap label={`${STEPS[i].label} payload`} />
               </div>
               <button type="button" className={d.btn} onClick={sim.replay}>
                 Replay this request

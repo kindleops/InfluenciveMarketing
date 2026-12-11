@@ -826,3 +826,17 @@
   outline: 2px solid #4c6ef5;
   outline-offset: -2px;
 }
+/* Placeholder for the row the form will add: same height, clearly empty. */
+.list li[data-state="slot"] {
+  outline: 1px dashed #c9ced6;
+  outline-offset: -4px;
+  background: transparent;
+}
+.list li[data-state="slot"] .avatar {
+  opacity: 0.35;
+}
+.list li[data-state="slot"] b,
+.list li[data-state="slot"] small {
+  color: #5d636e;
+  font-weight: 500;
+}
