@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { Chapter, Checks, Convert, LandingHero } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
-import { ManagedCard } from "@/components/offerings/Systems";
+import { ManagedBoard, ManagedCard } from "@/components/offerings/Systems";
 import s from "@/components/offerings/offerings.module.css";
 import { MANAGED } from "@/content/offerings";
 import { pageMetadata } from "@/seo/site";
@@ -32,6 +32,7 @@ export default function ManagedServices() {
         lead="Most of what we build keeps earning only if someone watches it. Each managed service says what it includes, how often the work happens and what we monitor. Terms, response times and price are set in your agreement."
         primary={start}
         secondary={{ label: "Business systems", href: "/solutions" }}
+        visual={<ManagedBoard services={MANAGED} />}
         facts={[
           { label: "Services", value: String(MANAGED.length) },
           { label: "Pricing", value: "Set in your agreement" },

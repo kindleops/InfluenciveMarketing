@@ -156,3 +156,39 @@ export function PillarMap({ systems }: { systems: BusinessSystem[] }) {
     </div>
   );
 }
+
+/**
+ * The managed-services hero: a monthly run-sheet. Each row is a service, the
+ * signal it watches and how often the work happens. No figures are shown,
+ * because none are measured yet.
+ */
+export function ManagedBoard({ services }: { services: ManagedService[] }) {
+  const pick = ["edge-operations", "application-care", "automation-operations", "ai-operations", "seo-program", "conversion-program"]
+    .map((slug) => services.find((m) => m.slug === slug))
+    .filter((m): m is ManagedService => Boolean(m));
+  return (
+    <div className={s.board} role="img" aria-label="A monthly run-sheet: each managed service, what it watches and how often the work happens">
+      <div className={s.boardHead}>
+        <span>Run sheet</span>
+        <span>Every month</span>
+      </div>
+      <ol className={s.boardRows}>
+        {pick.map((m) => (
+          <li key={m.slug} style={{ "--accent": ACCENT[m.pillar] } as CSSProperties}>
+            <i aria-hidden="true" />
+            <span className={s.boardName}>{m.name}</span>
+            <span className={s.boardWatch}>{m.watch.split(";")[0].replace(/\.$/, "")}</span>
+          </li>
+        ))}
+      </ol>
+      <div className={s.cycle} aria-hidden="true">
+        {["Watch", "Fix", "Report", "Review"].map((x, n) => (
+          <span key={x}>
+            <b>{String(n + 1).padStart(2, "0")}</b>
+            {x}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
