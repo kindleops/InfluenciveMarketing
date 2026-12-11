@@ -324,7 +324,7 @@ export default function Hero({ data }: { data: HeroData }) {
               <li key={n} data-on={n <= i || undefined} />
             ))}
           </ol>
-          <p className={s.status} aria-live="polite">
+          <p className={s.status}>
             <span>
               {String(i + 1).padStart(2, "0")}/{STEPS.length}
             </span>{" "}

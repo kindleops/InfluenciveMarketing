@@ -8,7 +8,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: min(100svh, 880px);
+  min-height: min(90svh, 820px);
   padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
   background: linear-gradient(180deg, #1a1612, #120f0c 70%, #0c0a08);
   display: flex;

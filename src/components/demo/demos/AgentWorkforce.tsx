@@ -627,7 +627,7 @@ export default function AgentWorkforce() {
                     <Status tone={docStatus[1]}>{docStatus[0]}</Status>
                   </header>
                   <Pairs className={s.docMeta} items={o.doc.head.map(([k, v]) => [k, <Rich key={k} text={v} sources={o.sources} />])} />
-                  <div className={s.paras}>
+                  <div className={s.paras} tabIndex={0} role="region" aria-label="Draft text (scrollable)">
                     {o.doc.v1.map((t1, k) => {
                       const v2 = k < v2Count;
                       const t = v2 ? o.doc.v2[k] : t1;
@@ -644,7 +644,7 @@ export default function AgentWorkforce() {
                     {o.doc.attach}
                   </p>
                 </article>
-                <section className={s.checks} aria-label="Verifier checks">
+                <section className={s.checks} aria-label="Verifier checks (scrollable)" tabIndex={0}>
                   <h4>
                     Verifier · {checkSet ? "v2" : "v1"}
                     {stale && <em> · out of date, re-check pending</em>}

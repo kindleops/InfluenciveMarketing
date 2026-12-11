@@ -241,7 +241,7 @@ export default function Hero({ data }: { data: HeroData }) {
             ))}
           </div>
         </div>
-        <p className={s.caption} aria-live="polite">
+        <p className={s.caption} aria-live={playing ? "off" : "polite"}>
           <span>
             {String(a + 1).padStart(2, "0")} {ACTS[a].name}
           </span>
