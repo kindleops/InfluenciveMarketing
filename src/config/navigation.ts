@@ -95,6 +95,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Playbooks", href: "/playbooks" },
       { label: "Insights", href: "/insights" },
       { label: "Solutions", href: "/solutions" },
+      { label: "Managed services", href: "/managed-services" },
       { label: "Use cases", href: "/use-cases" },
       { label: "Compare", href: "/compare" },
       { label: "Alternatives", href: "/alternatives" },
