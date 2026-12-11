@@ -29,7 +29,7 @@
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--ivory);
   box-shadow: 0 3px 0 -2px var(--ivory);
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-size: 0.875rem;
   color: var(--ivory-2);
 }
@@ -52,7 +52,7 @@
 /* ---- Headline across the fold ---------------------------------------- */
 .title {
   margin: clamp(1.4rem, 3.4vh, 2.4rem) 0 clamp(1.4rem, 3.4vh, 2.4rem);
-  font-family: var(--font-serif);
+  font-family: var(--cm-display);
   font-weight: 400;
   font-size: clamp(2.7rem, 1rem + 5.4vw, 7rem);
   line-height: 0.92;
@@ -108,7 +108,7 @@
 .lead {
   grid-area: lead;
   margin: 0;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--ivory);
@@ -116,7 +116,7 @@
 .lead::first-letter {
   float: left;
   margin: 0.06em 0.05em 0 0;
-  font-family: var(--font-serif);
+  font-family: var(--cm-display);
   font-size: 3.6em;
   line-height: 0.8;
   color: var(--red);
@@ -142,7 +142,7 @@
 }
 .label {
   margin: 0 0 0.7rem;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-variant: small-caps;
   font-size: 0.95rem;
   letter-spacing: 0.08em;
@@ -150,7 +150,7 @@
 }
 .question {
   margin: 0;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-style: italic;
   font-weight: 350;
   font-size: clamp(1.5rem, 1rem + 1vw, 2.05rem);
@@ -159,7 +159,7 @@
 }
 .who {
   margin: 0.8rem 0 0;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-size: 0.875rem;
   color: var(--ivory-2);
 }
@@ -171,7 +171,7 @@
 }
 .pull p {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--cm-display);
   font-style: italic;
   font-size: clamp(1.45rem, 1rem + 0.95vw, 2rem);
   line-height: 1.12;
@@ -186,7 +186,7 @@
   margin: 0 0 0.4rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-weight: 600;
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
@@ -207,7 +207,7 @@
   padding: 0.35rem 0;
   border-bottom: 1px solid rgb(241 232 216 / 0.1);
   text-align: left;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-size: 1rem;
   color: var(--ivory-2);
   cursor: pointer;
@@ -231,7 +231,7 @@
   outline-offset: 2px;
 }
 .num {
-  font-family: var(--font-serif);
+  font-family: var(--cm-display);
   font-size: 1.25rem;
   color: var(--ivory-3);
   min-width: 0.8rem;
@@ -247,7 +247,7 @@
 .answers {
   margin: 0.7rem 0 0;
   min-height: 2.9em;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-style: italic;
   font-size: 0.9375rem;
   line-height: 1.45;
@@ -265,7 +265,7 @@
   list-style: none;
   display: grid;
   gap: 0.55rem;
-  font-family: var(--font-text);
+  font-family: var(--cm-text);
   font-size: 0.875rem;
   line-height: 1.4;
   color: var(--ivory-3);

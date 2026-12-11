@@ -87,13 +87,13 @@
   stroke-dasharray: 10 10;
 }
 .town {
-  font-family: var(--font-serif);
+  font-family: var(--ls-display);
   font-size: 30px;
   letter-spacing: 0.42em;
   fill: #4a5559;
 }
 .water {
-  font-family: var(--font-serif);
+  font-family: var(--ls-display);
   font-style: italic;
   font-size: 22px;
   letter-spacing: 0.08em;
@@ -107,7 +107,7 @@
   fill: #6a6352;
 }
 .parkLabel {
-  font-family: var(--font-serif);
+  font-family: var(--ls-display);
   font-style: italic;
   font-size: 20px;
   fill: #4f5a3d;
@@ -181,7 +181,7 @@
 }
 .pin text,
 .rival text {
-  font-family: var(--font-serif);
+  font-family: var(--ls-display);
   font-size: 21px;
   fill: var(--ink);
   paint-order: stroke;
@@ -245,7 +245,7 @@
 }
 .title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--ls-display);
   font-weight: 400;
   font-size: clamp(2.4rem, 1.2rem + 2.2vw, 3.5rem);
   line-height: 0.98;
@@ -341,7 +341,7 @@
 }
 .readout {
   margin: 0;
-  font-family: var(--font-text);
+  font-family: var(--ls-text);
   font-size: 1.05rem;
   color: var(--ink);
 }

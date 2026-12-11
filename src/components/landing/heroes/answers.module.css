@@ -1,0 +1,176 @@
+/* Answers: quiet and typographic. Warm near-black, no light at all; the
+   questions set as one long Newsreader paragraph, one lit at a time. */
+.hero {
+  --paper: #ece7dd;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(100svh, 920px);
+  padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
+  background: #0d0c0b;
+  color: var(--paper);
+  display: flex;
+}
+.frame {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: clamp(1.25rem, 3.2vh, 2.5rem);
+}
+.crumbs ol {
+  color: rgb(236 231 221 / 0.68);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: clamp(1rem, 2.5vh, 1.75rem);
+  border-bottom: 1px solid rgb(236 231 221 / 0.14);
+  margin-top: clamp(0.5rem, 3vh, 2rem);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 1.1rem + 1.9vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-weight: 300;
+}
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  text-align: right;
+  color: rgb(236 231 221 / 0.68);
+}
+.count b {
+  font-weight: 500;
+  color: var(--paper);
+}
+
+/* ---- The questions, as one paragraph --------------------------------- */
+.run {
+  align-self: center;
+}
+.run ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.45rem, 0.9rem + 1.65vw, 2.7rem);
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.run li {
+  display: inline;
+}
+.q {
+  color: rgb(236 231 221 / 0.7);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 92% / 0 1px no-repeat;
+  transition:
+    color 300ms var(--ease-soft),
+    background-size 500ms var(--ease-out);
+}
+.q:hover,
+.q:focus-visible {
+  color: #fffaf1;
+  background-size: 100% 1px;
+  animation: none !important;
+}
+.q:focus-visible {
+  outline: 2px solid #fffaf1;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.topic {
+  display: inline-block;
+  margin: 0 0.9em 0 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  vertical-align: 0.9em;
+  color: rgb(236 231 221 / 0.62);
+}
+
+/* ---- Foot ------------------------------------------------------------- */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding-top: clamp(1rem, 2.5vh, 1.75rem);
+  border-top: 1px solid rgb(236 231 221 / 0.14);
+}
+.lead {
+  max-width: 64ch;
+  font-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  line-height: 1.6;
+  color: rgb(236 231 221 / 0.78);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.ghost {
+  min-height: 44px;
+}
+
+/* Motion: one question at a time is lit, slowly, as if being read. */
+@media (prefers-reduced-motion: no-preference) {
+  .q {
+    animation: an-read calc(var(--n) * 3.2s) var(--ease-in-out) calc(var(--i) * 3.2s + 0.6s) infinite;
+  }
+}
+@keyframes an-read {
+  0%,
+  100% {
+    color: rgb(236 231 221 / 0.7);
+  }
+  4%,
+  9% {
+    color: #fffaf1;
+  }
+  14% {
+    color: rgb(236 231 221 / 0.7);
+  }
+}
+
+/* ---- Narrow ----------------------------------------------------------- */
+@media (max-width: 899px) {
+  .hero {
+    min-height: 0;
+  }
+  .frame {
+    grid-template-rows: none;
+  }
+  .foot {
+    grid-template-columns: 1fr;
+  }
+  .ctas {
+    order: -1;
+  }
+}
+@media (max-width: 599px) {
+  .run li:nth-child(n + 7) {
+    display: none;
+  }
+  .count {
+    display: none;
+  }
+}

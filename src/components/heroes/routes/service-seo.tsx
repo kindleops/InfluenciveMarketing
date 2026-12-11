@@ -83,6 +83,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  const stopped = useRef(false);
   const [visible, setVisible] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const order = narrow ? ORDER_NARROW : ORDER;
@@ -93,7 +94,7 @@ export default function Hero({ data }: { data: HeroData }) {
     const io = new IntersectionObserver(
       ([e]) => {
         setNarrow(window.matchMedia("(max-width: 760px)").matches);
-        setPlaying((p) => p || !e.target.hasAttribute("data-stopped"));
+        if (!stopped.current) setPlaying(true);
         setVisible(e.isIntersecting);
       },
       { threshold: 0.2 },
@@ -184,12 +185,21 @@ export default function Hero({ data }: { data: HeroData }) {
           <div className={s.blockHead}>
             <span>{picked === null ? (running ? "Crawling" : "Page") : "Inspecting"}</span>
             {playing && (
-              <button type="button" className={s.pause} onClick={() => (picked === null ? setPlaying(false) : setPicked(null))} aria-label={picked === null ? "Pause the crawl" : "Resume the crawl"}>
+              <button type="button" className={s.pause} onClick={() => {
+                  if (picked !== null) return setPicked(null);
+                  stopped.current = true;
+                  setPlaying(false);
+                }} aria-label={picked === null ? "Pause the crawl" : "Resume the crawl"}>
                 {picked === null ? "Pause" : "Resume"}
               </button>
             )}
             {!playing && (
-              <button type="button" className={s.pause} onClick={() => { setPicked(null); setPlaying(true); setVisible(true); }} aria-label="Play the crawl">
+              <button type="button" className={s.pause} onClick={() => {
+                  stopped.current = false;
+                  setPicked(null);
+                  setPlaying(true);
+                  setVisible(true);
+                }} aria-label="Play the crawl">
                 Play
               </button>
             )}

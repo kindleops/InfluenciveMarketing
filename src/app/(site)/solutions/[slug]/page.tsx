@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { TickList } from "@/components/landing/Interactive";
 import { JsonLd } from "@/components/seo/blocks";
-import { Chapter, Convert, Duo, FaqList, LandingHero, Marquee, Process, RelatedRail, SignalPanel, Verdict } from "@/components/landing/Landing";
+import { Chapter, Convert, Duo, FaqList, Marquee, Process, RelatedRail, Verdict } from "@/components/landing/Landing";
+import { PlanHero } from "@/components/landing/heroes/PlanHero";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -35,15 +36,16 @@ export default async function SolutionLanding({ params }: Props) {
     <>
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <LandingHero
+      <PlanHero
         crumbs={trail}
         eyebrow={p.hero.eyebrow}
-        tone="blue"
         title={p.hero.title}
         lead={p.hero.lead}
         primary={start}
         secondary={{ label: "See the plan", href: "#plan" }}
-        visual={<SignalPanel label="How we’ll know it worked" aside={p.name} items={p.measures} chip={["The outcome", "Agreed in writing up front"]} />}
+        name={p.name}
+        phases={p.plan.map((x) => x.title)}
+        measures={p.measures}
       />
       <Marquee items={p.plan.map((x) => x.title)} tone={"blue"} />
       <Chapter id="outcome" eyebrow="The outcome" title={["What changes", "when it’s done."]}>

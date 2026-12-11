@@ -1,0 +1,355 @@
+/* Solutions: a whiteprint. Architectural white sheet, cobalt ink, a faint
+   drafting grid, inside a graphite frame. Light, precise, drawn. */
+.hero {
+  --paper: #eef1f5;
+  --ink: #142c74;
+  --ink-2: #344372;
+  --ink-line: rgb(20 44 116 / 0.55);
+  --ink-faint: rgb(20 44 116 / 0.07);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(100svh, 940px);
+  padding: calc(var(--header-h) + 1rem) 0 clamp(1.5rem, 3vh, 2.5rem);
+  background: linear-gradient(180deg, #0b0c0e, #141519 60%, #0d0e10);
+  display: flex;
+}
+.frame {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1rem, 2vh, 1.5rem);
+}
+.crumbs ol {
+  color: rgb(232 234 240 / 0.7);
+}
+
+/* ---- The sheet -------------------------------------------------------- */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1.5rem, 3.5vh, 2.75rem);
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.5) inset,
+    0 40px 90px -40px rgb(0 0 0 / 0.9),
+    0 2px 0 rgb(255 255 255 / 0.06);
+}
+/* Drafting grid: fine every 16px, heavier every 80. */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(var(--ink-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-faint) 1px, transparent 1px),
+    linear-gradient(rgb(20 44 116 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 44 116 / 0.035) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+  background-position: -1px -1px;
+  /* Border of the sheet: a drawn frame line inset from the edge. */
+  outline: 1px solid var(--ink-line);
+  outline-offset: -12px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "no no" "title brief";
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.sheetNo {
+  grid-area: no;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 1rem + 3.2vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #0c1a46;
+  text-wrap: balance;
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.brief {
+  grid-area: brief;
+  display: grid;
+  gap: 1.1rem;
+}
+.lead {
+  font-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.08rem);
+  line-height: 1.58;
+  color: #27325a;
+  max-width: 48ch;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ctas .ink {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 14px 30px -16px rgb(20 44 116 / 0.9);
+}
+.ctas .ink span[aria-hidden] {
+  background: #fff;
+  color: var(--ink);
+}
+.ctas .line {
+  background: transparent;
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+@media (hover: hover) {
+  .ctas .ink:hover {
+    background: #0d2263;
+    box-shadow: 0 18px 36px -16px rgb(20 44 116 / 0.9);
+  }
+  .ctas .line:hover {
+    background: rgb(20 44 116 / 0.06);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+.ctas .ink:focus-visible,
+.ctas .line:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+/* ---- The drawing ------------------------------------------------------- */
+.drawing {
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+  margin: 0;
+}
+.dimension {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+/* The dimension line: ticks at both ends, a rule between. */
+.dimension::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  border-inline: 1px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px no-repeat;
+}
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  list-style: none;
+  padding: 0;
+}
+.room {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 1.4rem;
+  min-height: clamp(8.5rem, 24vh, 14rem);
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  background: rgb(238 241 245 / 0.82);
+}
+/* Wall hatching on the left jamb, like a section cut. */
+.room::before {
+  content: "";
+  position: absolute;
+  left: -1.5px;
+  top: 30%;
+  width: 4px;
+  height: 40%;
+  background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 4px);
+}
+/* The doorway to the next room: a dashed run the work flows along. */
+.room:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: clamp(1.25rem, 2.4vw, 2.5rem);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px);
+  background-size: 18px 2px;
+}
+.roomNo {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(2rem, 1.2rem + 1.6vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.roomName {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #0c1a46;
+  text-wrap: balance;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--ink-line);
+  font-size: 0.8125rem;
+  color: #27325a;
+}
+.legendHead {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.legend ul {
+  display: contents;
+  list-style: none;
+}
+.legend li::before {
+  content: "◇";
+  margin-right: 0.4rem;
+  color: var(--ink);
+}
+
+/* Motion: rooms are drawn in turn, then the work flows through the doors. */
+@media (prefers-reduced-motion: no-preference) {
+  .room {
+    animation: pl-draw 0.9s var(--ease-out) calc(0.2s + var(--i) * 0.14s) both;
+  }
+  .room:not(:last-child)::after {
+    animation: pl-flow 1.1s linear infinite;
+  }
+  .dimension::before {
+    animation: pl-dim 1.2s var(--ease-out) 0.1s both;
+  }
+}
+@keyframes pl-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -3rem 0 0);
+  }
+}
+@keyframes pl-flow {
+  to {
+    background-position: 18px 0;
+  }
+}
+@keyframes pl-dim {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- Narrow ------------------------------------------------------------ */
+@media (max-width: 999px) {
+  .hero {
+    min-height: 0;
+  }
+  .head {
+    grid-template-columns: 1fr;
+    grid-template-areas: "no" "title" "brief";
+  }
+  .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .room {
+    min-height: 0;
+    gap: 0.3rem;
+    padding: 0.55rem 0.75rem 0.65rem;
+  }
+  .roomNo {
+    font-size: 1.35rem;
+  }
+  .room::after {
+    display: none;
+  }
+  .room:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .sheetNo span + span {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .sheet {
+    margin-inline: calc(var(--gutter) * -0.5);
+    padding: 1.4rem 1.1rem 1.25rem;
+    gap: 1.25rem;
+  }
+  .grid {
+    outline-offset: -7px;
+  }
+  .sheet {
+    display: flex;
+    flex-direction: column;
+  }
+  .head {
+    display: contents;
+  }
+  .title {
+    order: 1;
+  }
+  .drawing {
+    order: 2;
+  }
+  .brief {
+    order: 3;
+  }
+  .dimension {
+    display: none;
+  }
+  .legend {
+    display: none;
+  }
+  .roomName {
+    font-size: 0.875rem;
+  }
+  .title {
+    font-size: clamp(2rem, 1rem + 6vw, 2.6rem);
+  }
+}

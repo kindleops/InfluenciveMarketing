@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import localFont from "next/font/local";
 import { HeroCrumbs } from "@/components/landing/Landing";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
@@ -12,6 +13,25 @@ import s from "./service-local-seo.module.css";
  * the grid re-inks outward from the shop, the way map results change with
  * where the searcher stands.
  */
+
+/* Serif faces preloaded for this route, so the cartouche does not re-flow. */
+const display = localFont({
+  src: [
+    { path: "../../../fonts/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
+    { path: "../../../fonts/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const reading = localFont({
+  src: [
+    { path: "../../../fonts/newsreader-latin-var.woff2", style: "normal", weight: "200 800" },
+    { path: "../../../fonts/newsreader-latin-var-italic.woff2", style: "italic", weight: "200 800" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const FONTS = { "--ls-display": display.style.fontFamily, "--ls-text": reading.style.fontFamily } as CSSProperties;
 
 const PIN = { x: 930, y: 430 };
 const COLS = 7;
@@ -57,7 +77,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const top10 = cells.filter((x) => x.n <= 10).length;
 
   return (
-    <section aria-labelledby="page-title" className={s.hero}>
+    <section aria-labelledby="page-title" className={s.hero} style={FONTS}>
       <div className={s.map}>
         <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Example map of a fictional town, Hollin Bridge, with a grid of ${COLS * ROWS} search points around a flower shop. For “${t.label}” the shop ranks in the top 3 at ${top3} points.`}>
           <rect width="1440" height="820" className={s.land} />

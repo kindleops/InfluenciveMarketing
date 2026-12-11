@@ -31,6 +31,7 @@
 }
 .crumbs ol {
   justify-content: center;
+  line-height: 16px;
 }
 
 .h1 {
@@ -278,6 +279,20 @@
     opacity: 0.2;
   }
 }
+.status,
+.now {
+  display: grid;
+}
+.status > *,
+.now > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.status > [data-on],
+.now > [data-on] {
+  opacity: 1;
+}
 .status {
   margin-top: 0.4rem;
   height: 1.2rem;
@@ -308,7 +323,7 @@
 
 /* ---- Phone: the stack alone, centred; the acting layer named below ---- */
 .now {
-  display: none;
+  display: none !important;
 }
 @media (max-width: 760px) {
   .hero {
@@ -318,8 +333,11 @@
   }
   .h1 {
     order: 1;
-    font-size: 2.15rem;
+    font-size: min(2.15rem, 8.6vw);
     margin-top: 0.8rem;
+  }
+  .h1 em {
+    white-space: nowrap;
   }
   .figure {
     --sw: min(300px, 100%);
@@ -333,13 +351,22 @@
   }
   .now {
     order: 3;
-    display: grid;
-    gap: 0.15rem;
-    min-height: 2.6rem;
+    display: grid !important;
+    height: 2.9rem;
+    overflow: hidden;
     margin-top: 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--pt-2);
+  }
+  .now p {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .now p > * {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .now b {
     font-family: var(--font-sans);

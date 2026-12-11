@@ -30,10 +30,10 @@ const EVENTS: { t: number; label: string }[] = [
 
 const MSGS: Msg[] = [
   { t: 0.44, row: 0, name: "Welcome", state: "sent", when: "Day 0 · 10:13", rule: "Sent a minute after signup. Nothing else is queued against it." },
-  { t: 4.33, row: 1, name: "Share your first report", state: "waited", when: "Day 3 → Day 4 · 08:00", rule: "Due at 23:10, inside quiet hours. It waited until 08:00 local time." },
-  { t: 5.1, row: 0, name: "Spring offer newsletter", state: "down", when: "Day 5", rule: "Stood down: a customer mid-onboarding is left out of offers." },
+  { t: 4.33, row: 1, name: "Share your first report", state: "waited", when: "Day 3 → 4 · 08:00", rule: "Due at 23:10, inside quiet hours. It waited until 08:00 local time." },
+  { t: 5.1, row: 0, name: "Spring offer newsletter", state: "down", when: "Day 5", rule: "A customer still in onboarding is left out of offers." },
   { t: 6.78, row: 1, name: "You left something", state: "sent", when: "Day 6 · 18:20", rule: "Sent four hours after the cart was left, outside quiet hours." },
-  { t: 7.4, row: 0, name: "Still thinking?", state: "down", when: "Day 7", rule: "Stood down: they bought at 09:05. The second reminder is cancelled." },
+  { t: 7.4, row: 0, name: "Still thinking?", state: "down", when: "Day 7", rule: "They bought at 09:05, so the second reminder is cancelled." },
   { t: 12.4, row: 1, name: "Check-in", state: "waiting", when: "Due day 15", rule: "Quiet for four days. The check-in waits, and sends only if they stay quiet." },
 ];
 
@@ -142,7 +142,7 @@ export default function Hero({ data }: { data: HeroData }) {
             <ul className={s.events} aria-label="What the customer does">
               {EVENTS.map((e) => (
                 <li key={e.label} style={{ left: pct(e.t) }} data-past={t >= e.t ? "" : undefined}>
-                  {e.label}
+                  <span>{e.label}</span>
                 </li>
               ))}
             </ul>

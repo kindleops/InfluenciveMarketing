@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import localFont from "next/font/local";
 import { HeroCrumbs } from "@/components/landing/Landing";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
@@ -12,6 +13,26 @@ import s from "./service-content-marketing.module.css";
  * article: an outline, the sources each section rests on, and a pull quote.
  * Choosing a section shows what it answers and which sources carry it.
  */
+
+/* The two serif faces this spread is set in, preloaded for this route so the
+   display type does not re-flow when the site's lazily loaded copies arrive. */
+const display = localFont({
+  src: [
+    { path: "../../../fonts/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
+    { path: "../../../fonts/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const reading = localFont({
+  src: [
+    { path: "../../../fonts/newsreader-latin-var.woff2", style: "normal", weight: "200 800" },
+    { path: "../../../fonts/newsreader-latin-var-italic.woff2", style: "italic", weight: "200 800" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const FONTS = { "--cm-display": display.style.fontFamily, "--cm-text": reading.style.fontFamily } as CSSProperties;
 
 const QUESTION = "How long does a commercial roof actually last?";
 const OUTLINE = [
@@ -31,7 +52,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const cur = OUTLINE[sec];
 
   return (
-    <section aria-labelledby="page-title" className={s.hero}>
+    <section aria-labelledby="page-title" className={s.hero} style={FONTS}>
       <div className={s.spread}>
         <div className={s.mast}>
           <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />

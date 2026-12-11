@@ -9,7 +9,7 @@ import s from "./service-ai-automation.module.css";
 /*
  * Five acts, one inbox. The same eight requests are sorted, split between a
  * rule and a model, acted on and closed. Cards move with transforms in
- * container units (desktop space 100 x 27, phone space 100 x 116), so the
+ * container units (desktop space 100 x 27, phone space 100 x 106), so the
  * story never shifts the layout around it.
  */
 
@@ -34,7 +34,7 @@ const ACTS = [
 const LAST = ACTS.length - 1;
 
 const PILE: [number, number, number][] = [[31, 4, -5], [38, 8, 4], [33, 12, -2], [45, 3, 6], [41, 13, -7], [48, 9, 3], [36, 17, 2], [47, 17, -4]];
-const PILE_M: [number, number, number][] = [[6, 14, -5], [40, 20, 4], [14, 30, -3], [44, 6, 6], [26, 42, -6], [48, 36, 3], [4, 54, 2], [38, 58, -4]];
+const PILE_M: [number, number, number][] = [[6, 12, -5], [42, 22, 4], [12, 36, -3], [46, 6, 6], [26, 52, -6], [50, 44, 3], [4, 70, 2], [40, 78, -4]];
 const lanePos = (n: number) => ITEMS.slice(0, n).filter((x) => x.via === ITEMS[n].via).length;
 
 /** Where card n sits in act a: [x, y, rotate, scale] for desktop then phone. */
@@ -42,9 +42,9 @@ function at(n: number, a: number): { d: number[]; m: number[] } {
   const k = lanePos(n);
   const model = ITEMS[n].via === "model";
   if (a === 0) return { d: [...PILE[n], 1], m: [...PILE_M[n], 1] };
-  if (a === 1) return { d: [13 + (n % 4) * 19, 4 + Math.floor(n / 4) * 8.5, 0, 1], m: [2 + (n % 2) * 50, 2 + Math.floor(n / 2) * 19, 0, 1] };
-  if (a < 4) return { d: [19 + k * 16, model ? 14 : 3, 0, 1], m: [2 + (k % 2) * 50, (model ? 74 : 8) + Math.floor(k / 2) * 19, 0, 1] };
-  return { d: [86, 20, 0, 0.3], m: [27, 96, 0, 0.3] };
+  if (a === 1) return { d: [13 + (n % 4) * 19, 4 + Math.floor(n / 4) * 8.5, 0, 1], m: [2 + (n % 2) * 50, 8 + Math.floor(n / 2) * 20, 0, 1] };
+  if (a < 4) return { d: [19 + k * 16, model ? 14.5 : 4, 0, 1], m: [2 + (k % 2) * 50, (model ? 69 : 7) + Math.floor(k / 2) * 18, 0, 1] };
+  return { d: [86, 20, 0, 0.3], m: [27, 80, 0, 0.3] };
 }
 
 export default function Hero({ data }: { data: HeroData }) {

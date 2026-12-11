@@ -1,0 +1,530 @@
+/* Charcoal screen, teal for the system. Outline = rule, fill = model. */
+.hero {
+  --char: #17191c;
+  --char-2: #202327;
+  --teal: #4fd8c7;
+  --teal-ink: #07211e;
+  --ink: #f1f3f2;
+  --ink-2: rgb(241 243 242 / 0.76);
+  --ink-3: rgb(241 243 242 / 0.66);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + 0.75rem) clamp(1.25rem, 2.8vw, 2.5rem) 2.25rem;
+  color: var(--ink);
+  background: linear-gradient(180deg, #111315, var(--char) 50%, #131517);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.sim {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* ---- The screen --------------------------------------------------------- */
+.screen {
+  margin-top: 0.9rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(70% 90% at 50% 40%, #23272b, #1a1d20 70%),
+    var(--char-2);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+  padding: 1.1rem 1.25rem 0;
+}
+.stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100 / 26;
+}
+.inboxLabel,
+.lane {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition: opacity 600ms var(--ease-out);
+}
+.inboxLabel {
+  left: 31cqw;
+  top: -0.6cqw;
+}
+.hero:not([data-act="0"]) .inboxLabel {
+  opacity: 0;
+}
+.lane {
+  left: 0;
+  width: 16.5cqw;
+  height: 5.6cqw;
+  display: grid;
+  align-content: center;
+  gap: 0.2rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--teal);
+  opacity: 0;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.lane b {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.laneRule {
+  top: 4cqw;
+}
+.laneModel {
+  top: 14.5cqw;
+  border-left-width: 6px;
+}
+.hero[data-act="2"] .lane,
+.hero[data-act="3"] .lane {
+  opacity: 1;
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15.5cqw;
+  height: 5.6cqw;
+  padding: 0.55rem 0.7rem;
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #2a2e33;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.7);
+  transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw)) rotate(var(--r)) scale(var(--s));
+  transform-origin: 50% 50%;
+  transition:
+    transform 1100ms var(--ease-in-out) calc(var(--i) * 45ms),
+    opacity 600ms var(--ease-out) calc(var(--i) * 45ms),
+    border-color 500ms,
+    background 500ms;
+}
+.from {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subj {
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chips span {
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  transition: opacity 500ms;
+}
+.cat {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--ink);
+}
+.via {
+  border: 1px solid var(--teal);
+  color: var(--teal);
+}
+.card[data-via="model"] .via {
+  background: var(--teal);
+  color: var(--teal-ink);
+}
+.hero[data-act="0"] .cat,
+.hero[data-act="0"] .via,
+.hero[data-act="1"] .via {
+  opacity: 0;
+}
+.hero[data-act="2"] .card[data-via="rule"],
+.hero[data-act="3"] .card[data-via="rule"] {
+  border-color: rgb(79 216 199 / 0.55);
+}
+.hero[data-act="2"] .card[data-via="model"],
+.hero[data-act="3"] .card[data-via="model"] {
+  border-color: var(--teal);
+  background: linear-gradient(90deg, var(--teal) 0 5px, #1f3532 5px);
+}
+.hero[data-act="3"] .subj {
+  color: #b9f3eb;
+}
+.hero[data-act="4"] .card {
+  opacity: 0;
+}
+
+.ledger {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.25fr;
+  gap: 2.5cqw;
+  align-items: start;
+  padding-top: 1.5cqw;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms var(--ease-out) 500ms,
+    visibility 0s linear 1200ms;
+}
+.hero[data-act="4"] .ledger {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 700ms var(--ease-out) 700ms,
+    visibility 0s;
+}
+.sum {
+  display: grid;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.sum b {
+  font-size: clamp(4rem, 2rem + 4vw, 7rem);
+  font-weight: 250;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--teal);
+}
+.sum span {
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.col {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.col li {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgb(79 216 199 / 0.4);
+}
+.col[data-via="model"] li {
+  border-color: var(--teal);
+  background: linear-gradient(90deg, var(--teal) 0 4px, #1f3532 4px);
+}
+.col li span {
+  margin-right: 0.35rem;
+  color: var(--ink);
+}
+.col .colHead,
+.col[data-via="model"] .colHead {
+  padding: 0 0 0.2rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3.6rem;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.caption span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* ---- Transport ------------------------------------------------------------ */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.acts {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.acts button {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.2rem;
+  border: 0;
+  border-top: 2px solid rgb(255 255 255 / 0.14);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  cursor: pointer;
+  text-align: left;
+}
+.acts button span {
+  color: inherit;
+}
+.acts button em {
+  font-style: normal;
+}
+.acts button i {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  height: 2px;
+  width: 0;
+  background: var(--teal);
+}
+.acts button[aria-current] {
+  color: var(--ink);
+}
+.acts button[aria-current] i {
+  animation: fill 3.4s linear forwards;
+}
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+.transport {
+  display: flex;
+  gap: 0.4rem;
+}
+.transport button {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.03);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+.transport button:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* ---- Title and copy ------------------------------------------------------ */
+.copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: 1.4rem;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 0.9rem + 2.2vw, 2.75rem);
+  font-weight: 620;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.l1,
+.l2 {
+  display: block;
+}
+.l2 {
+  margin-top: 0.15em;
+  font-weight: 380;
+}
+.mark {
+  padding: 0 0.16em 0.04em;
+  border-radius: 0.18em;
+  border: 2px solid var(--teal);
+  font-weight: 620;
+}
+.mark[data-via="model"] {
+  background: var(--teal);
+  color: var(--teal-ink);
+}
+.lead {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* ---- Phone: a taller screen, cards in two columns ------------------------ */
+@media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2.5rem;
+  }
+  .copy {
+    display: contents;
+  }
+  .title {
+    order: 1;
+    margin-top: 1rem;
+    font-size: 2rem;
+  }
+  .screen {
+    order: 2;
+    margin-top: 1.4rem;
+  }
+  .controls {
+    order: 3;
+  }
+  .side {
+    order: 4;
+    margin-top: 1.5rem;
+  }
+  .screen {
+    margin-inline: -0.5rem;
+    padding: 0.9rem 0.75rem 0;
+  }
+  .stage {
+    aspect-ratio: 100 / 106;
+  }
+  .card {
+    width: 46cqw;
+    height: 16cqw;
+    padding: 0.45rem 0.55rem;
+    transform: translate(calc(var(--mx) * 1cqw), calc(var(--my) * 1cqw)) rotate(var(--mr)) scale(var(--ms));
+  }
+  .from {
+    display: none;
+  }
+  .subj {
+    font-size: 11.5px;
+  }
+  .chips {
+    font-size: 9px;
+  }
+  .inboxLabel {
+    left: 0;
+    top: 0;
+  }
+  .lane {
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: 10.5px;
+  }
+  .laneRule {
+    top: 1cqw;
+  }
+  .laneModel {
+    top: 62cqw;
+  }
+  .ledger {
+    grid-template-columns: 1fr;
+    gap: 3cqw;
+    padding-top: 0;
+  }
+  .sum {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .sum b {
+    font-size: 3.4rem;
+  }
+  .sum span {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .col {
+    gap: 0.3rem;
+    font-size: 11.5px;
+  }
+  .col li {
+    padding: 0.3rem 0.5rem;
+  }
+  .caption {
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 6.6rem;
+    font-size: 0.95rem;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .acts {
+    gap: 0.25rem;
+  }
+  .acts button {
+    justify-content: center;
+  }
+  .acts button em {
+    display: none;
+  }
+  .transport button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

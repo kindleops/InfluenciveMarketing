@@ -52,6 +52,9 @@
 .head .crumbs {
   padding: 0;
 }
+.head .crumbs ol {
+  line-height: 16px;
+}
 .dwg {
   white-space: nowrap;
   color: var(--tx-2);
@@ -295,6 +298,7 @@
 }
 .label {
   display: block;
+  line-height: 16px;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.12em;
@@ -372,6 +376,7 @@
 }
 .value {
   display: block;
+  line-height: 18px;
   margin-top: 0.2rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;

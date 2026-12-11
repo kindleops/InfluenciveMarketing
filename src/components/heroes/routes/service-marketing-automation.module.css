@@ -239,14 +239,14 @@
     padding-inline: var(--gutter);
     font-size: clamp(2rem, 1rem + 4.6vw, 2.6rem);
   }
-  .hub {
-    order: 3;
-    margin-top: 0.75rem;
-  }
   .ctas {
-    order: 4;
+    order: 3;
     padding-inline: var(--gutter);
     margin-top: 1rem;
+  }
+  .hub {
+    order: 4;
+    margin-top: 0.5rem;
   }
   .lead {
     order: 5;

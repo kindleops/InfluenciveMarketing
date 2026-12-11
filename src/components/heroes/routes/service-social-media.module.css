@@ -570,6 +570,12 @@
   .title {
     order: 0;
   }
+  /* Two set lines either side of the fan's width, so the font swap cannot rewrap them. */
+  .ta,
+  .tb {
+    display: block;
+    white-space: nowrap;
+  }
   .copy {
     order: 2;
   }

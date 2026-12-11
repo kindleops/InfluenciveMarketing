@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { JsonLd } from "@/components/seo/blocks";
-import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, PillLinks, RelatedRail, SignalPanel, Statement } from "@/components/landing/Landing";
+import { Bento, Chapter, Convert, FaqList, Marquee, PillLinks, RelatedRail, Statement } from "@/components/landing/Landing";
+import { PairHero } from "@/components/landing/heroes/PairHero";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { ACCENT_TONE, DISCIPLINE_NEED } from "@/seo/accents";
 import { DISCIPLINE_ACCENT } from "@/seo/accents";
@@ -51,15 +52,16 @@ export default async function ComboLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: title, description: c.metaDescription, path, serviceType: service.name, audience: ind.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
 
-      <LandingHero
+      <PairHero
         crumbs={trail}
-        eyebrow={title}
         tone={tone}
         title={[`${service.name} for`, `${ind.name}.`]}
         lead={c.lead}
         primary={start}
         secondary={{ label: "Where we start", href: "#priorities" }}
-        visual={<SignalPanel label="What we measure" aside={ind.name} items={c.measures} chip={[service.name, ind.name]} />}
+        service={service.name}
+        industry={ind.name}
+        measures={c.measures}
       />
       <Marquee items={c.priorities.map((x) => x.title)} tone={tone} />
 

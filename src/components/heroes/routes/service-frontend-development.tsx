@@ -86,7 +86,7 @@ function Screen({ kind }: { kind: "desk" | "tab" | "phone" }) {
   return (
     <div className={s.app} data-kind={kind}>
       {kind === "desk" ? (
-        <aside className={s.side}>
+        <div className={s.side}>
           <b className={s.logo}>
             <i /> Example Co.
           </b>
@@ -95,7 +95,7 @@ function Screen({ kind }: { kind: "desk" | "tab" | "phone" }) {
               {n}
             </span>
           ))}
-        </aside>
+        </div>
       ) : (
         <div className={s.topbar}>
           <i className={s.burger} />

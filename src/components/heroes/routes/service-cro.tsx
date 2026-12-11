@@ -118,6 +118,12 @@ export default function Hero({ data }: { data: HeroData }) {
           <li key={n}>{n}</li>
         ))}
       </ol>
+      {a === "b" && (
+        <p className={s.stamp}>
+          Runs to its planned sample.
+          <span>Not called early.</span>
+        </p>
+      )}
     </figure>
   );
 

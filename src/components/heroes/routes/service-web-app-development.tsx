@@ -113,6 +113,8 @@ const LAYERS: Layer[] = [
 ];
 /* The trip: down through every layer, then back up to the screen. */
 const TRIP = [0, 1, 2, 3, 4, 5, 6, 0];
+const IDLE = "Simulation · one example action";
+const RUN = "Running · follow the light";
 const DONE = "Back on screen · saved and synced · 214 ms";
 
 function Plane({ i, lit }: { i: number; lit: boolean }) {
@@ -135,7 +137,7 @@ function Plane({ i, lit }: { i: number; lit: boolean }) {
 export default function Hero({ data }: { data: HeroData }) {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(-1);
-  const [status, setStatus] = useState("Simulation · one example action");
+  const [status, setStatus] = useState(IDLE);
   const reduced = useRef(false);
   const running = step >= 0;
   const lit = running ? TRIP[step] : -1;
@@ -146,7 +148,7 @@ export default function Hero({ data }: { data: HeroData }) {
       setStatus(DONE);
       return;
     }
-    setStatus("Running · follow the light");
+    setStatus(RUN);
     setStep(0);
   };
 
@@ -174,7 +176,7 @@ export default function Hero({ data }: { data: HeroData }) {
       if (e.isIntersecting && !played) {
         played = true;
         window.setTimeout(() => {
-          setStatus("Running · follow the light");
+          setStatus(RUN);
           setStep((s0) => (s0 < 0 ? 0 : s0));
         }, 700);
         io.disconnect();
@@ -243,12 +245,25 @@ export default function Hero({ data }: { data: HeroData }) {
         </div>
       </div>
 
-      <p className={s.now} aria-hidden="true">
-        <b>{lit >= 0 ? `${String(lit + 1).padStart(2, "0")} · ${LAYERS[lit].name}` : "Seven layers, one system"}</b>
-        <span>{lit >= 0 ? `${LAYERS[lit].did} · ${LAYERS[lit].when}` : "Interface to cloud deployment"}</span>
-      </p>
-      <p className={s.status} aria-live="polite">
-        {status}
+      {/* Every caption is rendered once and only its opacity changes, so
+          swapping captions never moves text. */}
+      <div className={s.now} aria-hidden="true">
+        {[{ name: "Seven layers, one system", did: "Interface to cloud deployment" }, ...LAYERS].map((l, i) => (
+          <p key={l.name} data-on={lit + 1 === i || undefined}>
+            <b>{i ? `${String(i).padStart(2, "0")} · ${l.name}` : l.name}</b>
+            <span>{"when" in l ? `${l.did} · ${l.when}` : l.did}</span>
+          </p>
+        ))}
+      </div>
+      <div className={s.status} aria-hidden="true">
+        {[IDLE, RUN, DONE].map((t) => (
+          <span key={t} data-on={status === t || undefined}>
+            {t}
+          </span>
+        ))}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {status === IDLE ? "" : status}
       </p>
       <div className={s.ctas}>
         <Button href={data.primary.href} arrow>

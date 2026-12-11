@@ -7,7 +7,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: min(100svh, 960px);
+  min-height: min(94svh, 900px);
   padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
   background: #030304;
   color: var(--plat);

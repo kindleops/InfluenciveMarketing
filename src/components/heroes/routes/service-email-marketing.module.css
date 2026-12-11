@@ -125,9 +125,14 @@
   white-space: nowrap;
   color: var(--em-ink);
   border-left: 1px solid rgb(225 218 245 / 0.4);
-  visibility: hidden;
-  opacity: 0;
+  opacity: 0.3;
   transition: opacity 500ms var(--ease-soft);
+}
+.events li > span {
+  visibility: hidden;
+}
+.events li[data-past] > span {
+  visibility: visible;
 }
 .events li:nth-child(even) {
   padding-bottom: 40px;
@@ -200,9 +205,8 @@
   border-radius: 10px;
   background: rgb(18 15 28 / 0.9);
   box-shadow: inset 0 0 0 1px var(--em-line);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(6px);
+  opacity: 0.35;
+  transform: translateY(4px);
   transition:
     opacity 500ms var(--ease-soft),
     transform 600ms var(--ease-out);
@@ -228,8 +232,15 @@
   left: auto;
   right: 12px;
 }
+/* Not yet reached: an empty slot on the schedule, its outcome unwritten. */
+.msg:not([data-past]) > * {
+  visibility: hidden;
+}
+.msg:not([data-past]) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(225 218 245 / 0.3);
+}
 .msg[data-past] {
-  visibility: visible;
   opacity: 1;
   transform: none;
 }

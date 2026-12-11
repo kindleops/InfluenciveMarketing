@@ -1,0 +1,264 @@
+/* Service × industry: two plates joined at a stitched seam. The service on
+   cool titanium in the discipline's own colour, read from the left; the
+   industry on a warm plate in serif italic, read from the right. */
+.hero {
+  --tone: 130 158 255;
+  --warm: 243 222 190;
+  --seam-gap: clamp(1.2rem, 3vh, 2rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(100svh, 880px);
+  padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
+  background: linear-gradient(180deg, #1a1612, #120f0c 70%, #0c0a08);
+  display: flex;
+}
+.hero[data-tone="gold"] {
+  --tone: 226 200 150;
+}
+.hero[data-tone="violet"] {
+  --tone: 176 156 255;
+}
+.hero[data-tone="teal"] {
+  --tone: 120 214 200;
+}
+.frame {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+.crumbs,
+.tagService {
+  position: relative;
+  z-index: 1;
+}
+.crumbs ol {
+  color: rgb(232 234 240 / 0.72);
+}
+.tagService,
+.tagIndustry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tagService {
+  margin-top: clamp(0.5rem, 8vh, 5.5rem);
+  color: rgb(var(--tone));
+}
+.tagIndustry {
+  justify-content: flex-end;
+  color: rgb(var(--warm));
+}
+.tagService b,
+.tagIndustry b {
+  font-weight: 500;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+
+/* ---- The headline, in two plates -------------------------------------- */
+.title {
+  position: relative;
+  margin: 0;
+}
+.plateA,
+.plateB {
+  position: relative;
+  display: block;
+}
+.plateA {
+  padding-bottom: calc(var(--seam-gap) / 2);
+  font-family: var(--font-sans);
+  font-weight: 750;
+  font-size: clamp(2.6rem, 0.8rem + 5.2vw, 6.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  color: color-mix(in oklab, rgb(var(--tone)) 45%, #f5f6f8);
+}
+/* The service plate: a titanium band from the top of the hero to the seam. */
+.plateA::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -100vw;
+  right: -100vw;
+  top: -100vh;
+  bottom: 0;
+  background:
+    linear-gradient(90deg, rgb(var(--tone) / 0.13), rgb(var(--tone) / 0.03) 45%, transparent 70%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #0e1014, #161920);
+}
+.plateB {
+  padding-top: calc(var(--seam-gap) / 2 + 0.1em);
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 1rem + 6vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: rgb(var(--warm));
+}
+/* The seam: two stitched rows, one in each plate's colour, meshing. */
+.plateB::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  top: -2px;
+  height: 5px;
+  background:
+    repeating-linear-gradient(90deg, rgb(var(--tone) / 0.9) 0 9px, transparent 9px 18px) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, rgb(var(--warm) / 0.9) 9px 18px) 0 3px / 100% 2px no-repeat;
+}
+/* The knot where the two meet: a ring with a drawn ×. */
+.plateB::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 0.75px), #f5f6f8 calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 16px 16px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), #f5f6f8 calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 16px 16px no-repeat,
+    linear-gradient(135deg, #1b1e25, #1a1612);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--tone) / 0.7),
+    0 0 0 6px rgb(12 10 8 / 0.6),
+    0 0 30px rgb(var(--tone) / 0.25);
+}
+
+/* ---- Lower plate: the argument and its measures ---------------------- */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  margin-top: clamp(0.75rem, 2.5vh, 2rem);
+  align-items: start;
+}
+.copy {
+  display: grid;
+  gap: 1.15rem;
+}
+.lead {
+  max-width: 54ch;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.13rem);
+  line-height: 1.55;
+  color: rgb(244 238 228 / 0.82);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.measures {
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+  border-left: 1px solid rgb(var(--warm) / 0.25);
+}
+.measuresHead {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--warm) / 0.85);
+}
+.measures ol {
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+}
+.measures li {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: rgb(244 238 228 / 0.86);
+}
+.measures i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: 1.9;
+  color: rgb(var(--tone));
+}
+
+/* Motion: the plates close on each other, the seam meshes, the knot turns. */
+@media (prefers-reduced-motion: no-preference) {
+  .plateA {
+    animation: pr-left 1.2s var(--ease-out) both;
+  }
+  .plateB {
+    animation: pr-right 1.2s var(--ease-out) both;
+  }
+  .plateB::before {
+    animation: pr-mesh 14s linear infinite;
+  }
+  .plateB::after {
+    animation: pr-knot 1.4s var(--ease-out) 0.3s both;
+  }
+}
+@keyframes pr-left {
+  from {
+    transform: translateX(-4rem);
+    opacity: 0;
+  }
+}
+@keyframes pr-right {
+  from {
+    transform: translateX(4rem);
+    opacity: 0;
+  }
+}
+@keyframes pr-mesh {
+  to {
+    background-position:
+      180px 0,
+      -180px 3px;
+  }
+}
+@keyframes pr-knot {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ---- Narrow ----------------------------------------------------------- */
+@media (max-width: 899px) {
+  .hero {
+    min-height: 0;
+  }
+  .lower {
+    grid-template-columns: 1fr;
+  }
+  .plateB::after {
+    left: auto;
+    right: 30%;
+    width: 36px;
+    height: 36px;
+    top: -18px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 599px) {
+  .plateA {
+    font-size: clamp(2.3rem, 0.8rem + 8vw, 3.2rem);
+  }
+  .plateB {
+    font-size: clamp(2.6rem, 1rem + 9vw, 3.8rem);
+  }
+  .measures li:nth-child(n + 4) {
+    display: none;
+  }
+}

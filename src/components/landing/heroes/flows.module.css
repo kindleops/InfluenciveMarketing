@@ -1,0 +1,253 @@
+/* Automations: an ultraviolet-black room with a light console in it. The
+   title is compact so the product sits high; the run log is the subject. */
+.hero {
+  --uv: 150 120 255;
+  --console: #eceef3;
+  --c-ink: #14151b;
+  --c-mute: #4f5263;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + 1rem) 0 0;
+  background:
+    linear-gradient(180deg, transparent 55%, rgb(var(--uv) / 0.08) 85%, transparent),
+    linear-gradient(180deg, #07060c, #0b0914);
+}
+.frame {
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.6rem);
+}
+.crumbs ol {
+  color: rgb(232 228 245 / 0.7);
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.1rem + 2.2vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #f3f1fa;
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-weight: 300;
+  color: rgb(var(--uv) / 1);
+  filter: brightness(1.35);
+}
+.side {
+  display: grid;
+  gap: 0.9rem;
+}
+.lead {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: rgb(232 228 245 / 0.78);
+  max-width: 60ch;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---- The console ------------------------------------------------------- */
+.console {
+  position: relative;
+  margin-top: clamp(0.25rem, 1.5vh, 1rem);
+  border-radius: 14px 14px 0 0;
+  background: var(--console);
+  color: var(--c-ink);
+  box-shadow:
+    0 -1px 0 rgb(255 255 255 / 0.7) inset,
+    0 -30px 80px -30px rgb(var(--uv) / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  border-bottom: 1px solid rgb(20 21 27 / 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d6b;
+  box-shadow: 0 0 0 3px rgb(31 157 107 / 0.18);
+}
+.meta {
+  color: var(--c-mute);
+}
+.jump {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms var(--ease-soft);
+}
+.jump:hover {
+  background: rgb(20 21 27 / 0.07);
+}
+.jump:focus-visible {
+  outline: 2px solid #4b2fd6;
+  outline-offset: 2px;
+}
+.cols,
+.rows li {
+  display: grid;
+  grid-template-columns: 4rem 8.5rem minmax(0, 11rem) minmax(0, 1fr) 10.5rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 0 1rem;
+}
+.cols {
+  height: 2rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+  border-bottom: 1px solid rgb(20 21 27 / 0.08);
+}
+.window {
+  position: relative;
+  height: calc(var(--row) * 5);
+  --row: 2.6rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows li {
+  height: var(--row);
+  border-bottom: 1px solid rgb(20 21 27 / 0.06);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.rows li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.time {
+  font-family: var(--font-mono);
+  color: var(--c-mute);
+}
+.team {
+  color: var(--c-mute);
+}
+.name {
+  font-weight: 600;
+}
+.path {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #2a2c38;
+}
+.path span[data-ai] {
+  color: #4b2fd6;
+  font-weight: 600;
+}
+.path i {
+  font-style: normal;
+  margin: 0 0.45rem;
+  color: #7a7d8c;
+}
+.state {
+  justify-self: start;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  background: rgb(31 157 107 / 0.12);
+  color: #11603f;
+}
+.state[data-held] {
+  background: rgb(186 120 20 / 0.14);
+  color: #7a4a05;
+}
+
+/* Motion: the log runs, newest at the top. */
+@media (prefers-reduced-motion: no-preference) {
+  .reel {
+    animation: fl-run calc(var(--n) * 2.8s) linear infinite;
+  }
+  .live i {
+    animation: fl-blink 1.6s ease-in-out infinite;
+  }
+}
+@keyframes fl-run {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fl-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---- Narrow ----------------------------------------------------------- */
+@media (max-width: 999px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+  .cols,
+  .rows li {
+    grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+    gap: 0.6rem;
+  }
+  .cols span:nth-child(2),
+  .cols span:nth-child(4),
+  .team,
+  .path {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .lead {
+    order: 2;
+  }
+  .meta {
+    display: none;
+  }
+  .window {
+    --row: 2.75rem;
+    height: calc(var(--row) * 4);
+  }
+  .rows li {
+    font-size: 0.8rem;
+  }
+}

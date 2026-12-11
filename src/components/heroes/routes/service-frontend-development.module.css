@@ -60,6 +60,7 @@
   min-width: 0;
 }
 .toolbar .crumbs ol {
+  line-height: 16px;
   flex-wrap: nowrap;
   white-space: nowrap;
 }
@@ -120,6 +121,7 @@
 }
 .kicker {
   grid-column: 1 / -1;
+  line-height: 16px;
   margin-bottom: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -733,9 +735,18 @@
   .dots {
     display: none;
   }
+  .toolbar {
+    height: auto;
+    min-height: 44px;
+    padding-block: 0.45rem;
+  }
   .toolbar .crumbs {
     flex: 1;
-    overflow: hidden;
+  }
+  .toolbar .crumbs ol {
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: 0.15rem;
   }
   .play {
     margin-left: auto;

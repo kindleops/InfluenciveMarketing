@@ -52,6 +52,12 @@
 .folio .crumbs {
   padding: 0;
 }
+.folio,
+.folio .crumbs ol,
+.cap,
+.notesLabel {
+  line-height: 16px;
+}
 .folioMid {
   color: var(--verm);
 }
@@ -71,6 +77,17 @@
 }
 .h1 span {
   display: block;
+}
+/* The display serif is not preloaded site-wide; the headline is set in as
+   ink rather than swapped in front of the reader. */
+.h1,
+.notes {
+  animation: ink 900ms var(--ease-out) 450ms both;
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
 }
 .h1 em {
   display: block;
@@ -464,7 +481,7 @@
     display: none;
   }
   .h1 {
-    font-size: 3.35rem;
+    font-size: 3.2rem;
     line-height: 0.92;
   }
   .h1 em {
@@ -480,24 +497,37 @@
     justify-self: center;
   }
   .p2 {
-    --pw: 168px;
-    --ph: 224px;
-    --k: calc(168 / 834);
+    --pw: 156px;
+    --ph: 206px;
+    --k: calc(156 / 834);
   }
   .p3 {
-    --pw: 104px;
-    --ph: 214px;
-    --k: calc(104 / 390);
+    --pw: 98px;
+    --ph: 200px;
+    --k: calc(98 / 390);
   }
   .notes {
     grid-column: 1 / -1;
+    gap: 0.9rem;
     padding: 1rem 0 0;
     border-left: 0;
     border-top: 1px solid rgb(25 22 18 / 0.18);
   }
+  /* the lead's serif loads late: keep the actions above it so a re-wrap moves nothing */
+  .notes .ctas {
+    order: 1;
+  }
+  .notes .lead {
+    order: 2;
+  }
+  .notes .toggle {
+    order: 3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .h1,
+  .notes,
   .grid i {
     animation: none;
   }

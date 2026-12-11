@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import localFont from "next/font/local";
 import { HeroCrumbs } from "@/components/landing/Landing";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
@@ -12,6 +13,17 @@ import s from "./service-marketing-analytics.module.css";
  * claims add up to far more orders than the business took. Reconciled
  * against the order system, every order is counted once.
  */
+
+/* The figure's subtitle face, preloaded for this route so it does not re-flow. */
+const reading = localFont({
+  src: [
+    { path: "../../../fonts/newsreader-latin-var.woff2", style: "normal", weight: "200 800" },
+    { path: "../../../fonts/newsreader-latin-var-italic.woff2", style: "italic", weight: "200 800" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const FONTS = { "--ma-text": reading.style.fontFamily } as CSSProperties;
 
 const MAX = 1100;
 const ORDERS = 540;
@@ -59,10 +71,12 @@ export default function Hero({ data }: { data: HeroData }) {
     touched.current = true;
     setView(v);
   };
-  let run = 0;
+  const parts = SERIES.map((x) => (rec ? x.kept : x.claimed));
+  const starts = parts.map((_, i) => parts.slice(0, i).reduce((a, b) => a + b, 0));
+  const total = parts.reduce((a, b) => a + b, 0);
 
   return (
-    <section ref={ref} aria-labelledby="page-title" className={s.hero} data-view={view}>
+    <section ref={ref} aria-labelledby="page-title" className={s.hero} data-view={view} style={FONTS}>
       <div className={s.inner}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
 
@@ -138,13 +152,10 @@ export default function Hero({ data }: { data: HeroData }) {
                 <tr className={`${s.row} ${s.sum}`}>
                   <th scope="row">{rec ? "Every order, counted once" : "The three claims, added up"}</th>
                   <td className={s.track} aria-hidden="true">
-                    {SERIES.map((x, i) => {
-                      const v = rec ? x.kept : x.claimed;
-                      const el = <Seg key={x.id} from={run} value={v} tone={x.id} delay={300 + i * 90} />;
-                      run += v;
-                      return el;
-                    })}
-                    <Seg from={run} value={rec ? UNTRACKED : 0} tone="none" delay={600} />
+                    {SERIES.map((x, i) => (
+                      <Seg key={x.id} from={starts[i]} value={parts[i]} tone={x.id} delay={300 + i * 90} />
+                    ))}
+                    <Seg from={total} value={rec ? UNTRACKED : 0} tone="none" delay={600} />
                     <span className={s.over} style={{ "--a": pct(ORDERS), "--w": (CLAIMED - ORDERS) / MAX } as CSSProperties}>
                       <em>{fmt(CLAIMED - ORDERS)} more than were sold</em>
                     </span>

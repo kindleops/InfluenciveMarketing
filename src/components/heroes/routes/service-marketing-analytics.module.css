@@ -57,7 +57,7 @@
 .sub {
   margin: 0.2rem 0 0;
   max-width: 46rem;
-  font-family: var(--font-text);
+  font-family: var(--ma-text);
   font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
   line-height: 1.45;
   color: #d3d7e2;
@@ -276,7 +276,7 @@
   padding-bottom: 5px;
   border-bottom: 1px solid var(--ink);
   text-align: center;
-  font-family: var(--font-text);
+  font-family: var(--ma-text);
   font-style: italic;
   font-size: 0.95rem;
   color: var(--ink);
@@ -390,7 +390,7 @@
   }
   .row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 9.6rem;
     grid-template-areas: "label val" "bar bar";
     align-items: end;
     padding: 0.3rem 0 0;

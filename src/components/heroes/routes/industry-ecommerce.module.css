@@ -87,7 +87,7 @@
   line-height: 0.94;
 }
 .l1 {
-  left: 0;
+  left: var(--gutter);
   top: 4.6rem;
   font-family: var(--font-sans);
   font-weight: 250;
@@ -95,7 +95,7 @@
   letter-spacing: -0.055em;
 }
 .l2 {
-  right: 0;
+  right: var(--gutter);
   bottom: clamp(5.5rem, 11vh, 7.5rem);
   text-align: right;
   font-family: var(--font-serif);
@@ -108,7 +108,7 @@
 
 .foot {
   position: absolute;
-  left: 0;
+  left: var(--gutter);
   bottom: clamp(1.75rem, 4vh, 3rem);
   width: min(29rem, 34%);
   display: grid;
@@ -263,9 +263,9 @@
 /* Behind the shelf: the systems, quiet until a detail is explored. */
 .ops {
   position: absolute;
-  right: 0;
-  top: 4.9rem;
-  width: 15rem;
+  right: var(--gutter);
+  top: 5.4rem;
+  width: 15.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -342,6 +342,9 @@
   outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
+.drawer {
+  display: none;
+}
 .sr {
   position: absolute;
   width: 1px;
@@ -383,7 +386,7 @@
     top: auto;
     bottom: auto;
     order: 3;
-    width: 11.5rem;
+    width: 9.5rem;
     height: auto;
     margin: 0.5rem auto 0;
     transform: none;
@@ -398,19 +401,67 @@
     order: 4;
     margin-top: 0.75rem;
   }
-  .spot {
-    padding: 0 0.75rem;
-    font-size: 0.75rem;
-  }
   .spot::after {
-    width: 1rem;
+    width: 0.8rem;
+  }
+  .stage {
+    margin-left: 0.25rem;
+  }
+  .spot,
+  .spot[data-side="l"] {
+    left: calc(100% + 0.9rem) !important;
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0 0.7rem;
+    font-size: 0.72rem;
+    transform: none;
+  }
+  .spot[data-k="mkt"] {
+    top: 4% !important;
+  }
+  .spot[data-k="pay"] {
+    top: 21% !important;
+  }
+  .spot[data-k="inv"] {
+    top: 38% !important;
+  }
+  .spot[data-k="ful"] {
+    top: 55% !important;
+  }
+  .spot[data-k="ret"] {
+    top: 72% !important;
+  }
+  .spot[data-side="l"]::after {
+    left: auto;
+    right: 100%;
   }
   .card {
-    width: 13rem;
+    display: none;
+  }
+  .drawer {
+    order: 5;
+    display: grid;
+    gap: 0.3rem;
+    min-height: 6.2rem;
+    margin-top: 1rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgb(220 174 114 / 0.45);
+    border-radius: 12px;
+    background: rgb(22 16 13 / 0.9);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .drawer b {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
   }
   .swatches {
     position: static;
-    order: 5;
+    order: 6;
     align-self: center;
     margin-top: 1.25rem;
     transform: none;
@@ -421,7 +472,7 @@
   }
   .foot {
     position: static;
-    order: 6;
+    order: 7;
     width: auto;
     margin-top: 1.5rem;
   }

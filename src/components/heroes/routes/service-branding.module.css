@@ -431,7 +431,7 @@
 }
 .swatches i,
 .scale span {
-  transition: opacity 300ms;
+  transition: opacity 300ms, color 300ms;
 }
 .swatches i {
   height: 46px;
@@ -456,9 +456,12 @@
   background: var(--n-signal);
   box-shadow: 0 0 0 2px var(--white);
 }
-.swatches li:not([data-used]) i,
-.scale li:not([data-used]) span {
+.swatches li:not([data-used]) i {
   opacity: 0.3;
+}
+.scale li:not([data-used]) span {
+  color: #6b6f78;
+  font-weight: 400;
 }
 
 .scale {
