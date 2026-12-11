@@ -243,6 +243,10 @@ export default function Hero({ data }: { data: HeroData }) {
         </div>
       </div>
 
+      <p className={s.now} aria-hidden="true">
+        <b>{lit >= 0 ? `${String(lit + 1).padStart(2, "0")} · ${LAYERS[lit].name}` : "Seven layers, one system"}</b>
+        <span>{lit >= 0 ? `${LAYERS[lit].did} · ${LAYERS[lit].when}` : "Interface to cloud deployment"}</span>
+      </p>
       <p className={s.status} aria-live="polite">
         {status}
       </p>

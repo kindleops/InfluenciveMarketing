@@ -760,7 +760,18 @@
     border: 0;
   }
   .rail .tree,
-  .rail .paneLabel:first-child {
+  .rail .paneLabel {
+    display: none;
+  }
+  .token {
+    display: grid;
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .tokenName {
+    margin: 0;
+  }
+  .vp {
     display: none;
   }
   .ctas {
@@ -774,6 +785,12 @@
   }
   .seg button {
     height: 38px;
+  }
+  .rail {
+    order: 5;
+  }
+  .ctas {
+    order: 4;
   }
   .device[data-d="desk"] {
     left: 14px;

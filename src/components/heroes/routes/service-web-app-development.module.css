@@ -306,64 +306,59 @@
   }
 }
 
-/* ---- Phone: stack left, the layer list beside it --------------------- */
+/* ---- Phone: the stack alone, centred; the acting layer named below ---- */
+.now {
+  display: none;
+}
 @media (max-width: 760px) {
   .hero {
-    padding: calc(var(--header-h) + 0.4rem) 1rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--header-h) + 0.4rem) 1rem 1.75rem;
   }
   .h1 {
+    order: 1;
     font-size: 2.15rem;
     margin-top: 0.8rem;
   }
   .figure {
-    grid-template-columns: 176px minmax(0, 1fr);
-    margin-top: 3.2rem;
-    column-gap: 0.25rem;
-  }
-  .stage {
-    grid-column: 1;
-  }
-  .colL {
-    display: none;
-  }
-  .colR {
-    grid-column: 2;
-  }
-  .figure {
-    --sw: 176px;
-  }
-  .colR .row {
-    left: calc(var(--sw) * -0.14);
-    width: calc(100% + var(--sw) * 0.14);
-  }
-  .leader {
-    width: calc(var(--sw) * 0.14 + 8px);
-  }
-  .act {
-    left: 88px;
-  }
-  .out span {
-    font-size: 0.66rem;
-  }
-  .out small {
-    display: none;
-  }
-  .out .mName {
+    --sw: min(300px, 100%);
+    order: 2;
     display: block;
+    width: min(300px, 100%);
+    margin: 2.4rem auto 0;
+  }
+  .col {
+    display: none;
+  }
+  .now {
+    order: 3;
+    display: grid;
+    gap: 0.15rem;
+    min-height: 2.6rem;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--pt-2);
+  }
+  .now b {
     font-family: var(--font-sans);
-    font-size: 0.78rem;
-    letter-spacing: 0;
-    color: var(--pt);
+    font-size: 0.95rem;
+    font-weight: 450;
+    color: #fff;
   }
-  .row {
-    gap: 0.4rem;
-  }
-  .lead {
-    font-size: 0.9rem;
-    margin-top: 1.2rem;
+  .status {
+    order: 4;
+    margin-top: 0.2rem;
   }
   .ctas {
+    order: 5;
     margin-top: 0.8rem;
+  }
+  .lead {
+    order: 6;
+    margin-top: 1.4rem;
+    font-size: 0.92rem;
   }
 }
 
