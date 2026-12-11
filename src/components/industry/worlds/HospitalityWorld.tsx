@@ -99,8 +99,7 @@ export function Hero() {
         </div>
         <Facade highlight={shown} label="Line drawing of the garden front of Wrenmoor House, a fictional four-storey townhouse hotel with a mansard roof, a terrace and a garden." />
         <figcaption className={s.plateFoot}>
-          <span>The garden front, in elevation</span>
-          <span>A fictional property</span>
+          <span>The garden front · a fictional property</span>
         </figcaption>
       </figure>
       <div className={s.itin} role="group" aria-label="Example guest itinerary">
@@ -679,7 +678,7 @@ function Desk({ ctx, onFulfil }: { ctx: Ctx; onFulfil: (id: "picnic" | "table") 
           );
         })}
       </ul>
-      <div className={s.log}>
+      <div className={s.log} tabIndex={0} role="region" aria-label="Desk log (scrollable)">
         <p className={s.logHead}>Desk log</p>
         <ol>
           {log.map((l) => (

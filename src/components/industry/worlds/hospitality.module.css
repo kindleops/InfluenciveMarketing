@@ -39,7 +39,7 @@
 }
 @media (max-width: 600px) {
   .hero {
-    aspect-ratio: 10 / 12;
+    aspect-ratio: 10 / 13.5;
   }
 }
 
@@ -82,6 +82,7 @@
   color: var(--hl-ink-3);
 }
 .plateFoot {
+  justify-content: flex-end;
   font: italic 400 clamp(11px, 2.3cqw, 14px) / 1.2 var(--hl-display);
   letter-spacing: 0.01em;
   text-transform: none;
@@ -235,10 +236,13 @@
 @container (max-width: 460px) {
   .plate {
     width: 92%;
-    height: 72%;
+    height: 58%;
   }
   .itin {
     width: 76%;
+  }
+  .plateFoot {
+    visibility: hidden;
   }
 }
 
@@ -883,6 +887,10 @@
   color: var(--hl-ink-3);
   cursor: default;
 }
+.log:focus-visible {
+  outline: 2px solid var(--hl-brass);
+  outline-offset: 2px;
+}
 .log {
   padding-left: 24px;
   border-left: 1px solid var(--hl-rule);
@@ -1373,12 +1381,13 @@
     font-size: 17px;
   }
   .tabs {
-    gap: 16px;
+    gap: 12px;
   }
   .tabs button {
+    white-space: nowrap;
     min-height: 34px;
     font-size: 10.5px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
   .scenario {
     flex-direction: column;
@@ -1464,8 +1473,20 @@
     gap: 8px;
   }
   .reqs li {
-    min-height: 72px;
+    grid-template-areas: "title title" "meta act";
+    min-height: 0;
     padding: 10px 12px;
+  }
+  .reqs .pill,
+  .reqs .fulfil {
+    grid-area: act;
+  }
+  .reqs li:has(.fulfil) .pill {
+    display: none;
+  }
+  .deskView .log {
+    min-height: 0;
+    overflow: auto;
   }
   .reqTitle {
     font-size: 14.5px;
@@ -1491,6 +1512,11 @@
     min-height: 50px;
     padding: 5px 0;
   }
+  .site {
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 18px;
+  }
   .siteHead {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1508,7 +1534,7 @@
     width: 100%;
   }
   .phone {
-    width: 168px;
+    width: 206px;
   }
   .notes {
     grid-template-columns: 1fr;
