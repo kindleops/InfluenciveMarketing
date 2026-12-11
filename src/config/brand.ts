@@ -18,9 +18,10 @@ export const brand = {
   description:
     "ascndix designs and engineers AI agents, workflow automation and web apps, front end to back end, with the evaluation and guardrails production needs.",
   /**
-   * Canonical origin. NEXT_PUBLIC_SITE_URL once the final domain exists; on
-   * Vercel, the project's production domain until then; a reserved
-   * placeholder only in local development.
+   * Canonical origin: NEXT_PUBLIC_SITE_URL (the workers.dev address on the
+   * preview, the final domain in production). Without it, a reserved
+   * placeholder: fine locally, a launch blocker anywhere deployed (see the
+   * config manifest). The Vercel variable is a legacy fallback only.
    */
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||

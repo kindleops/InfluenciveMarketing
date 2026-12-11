@@ -52,6 +52,9 @@ Neon Free has no charge.
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`
    - Build variable: `DEPLOY_ENV` = `preview`
+   - Build variable: `NEXT_PUBLIC_SITE_URL` = `https://studio-preview.<your-subdomain>.workers.dev`
+     (canonical tags, sitemap, and the links in proposals and invitations use it;
+     without it they point at a placeholder domain)
 4. **Secrets** (worker → Settings → Variables and Secrets → type *Secret*).
    Generate each value on your own machine and paste it only into that field:
    - `APP_ENCRYPTION_KEY`: `openssl rand -base64 32`

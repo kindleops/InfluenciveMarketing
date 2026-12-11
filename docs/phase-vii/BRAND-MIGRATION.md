@@ -60,3 +60,25 @@ have side effects:
    JSON-LD origins), then visually review the header, footer, workspace, portal,
    proposals and emails.
 6. Optionally migrate the browser storage keys (dual read for one release).
+
+## Phase VIII additions: commercial documents, client surfaces, metadata
+
+These follow `src/config/brand.ts` automatically once it changes; each still
+needs a visual check after the switch.
+
+| Surface | Reads | Check after the switch |
+| --- | --- | --- |
+| Proposals (secure link and printed) | `brand.name` in `src/components/proposals/ProposalDocument.tsx`, `src/app/p/` | Header, footer and print layout |
+| Agreements | `brand.legalName` in `src/server/agreements.ts` | **The legal entity name must be the registered entity**, not the brand; set `legalName` from the company's formation documents |
+| Transactional emails | `brand.name`, `brand.url`, `brand.positioning` in `src/server/email/layout.ts` and `templates/*` | Sender name (`OUTBOUND_FROM_EMAIL`), sending domain DNS (SPF, DKIM, DMARC) on the new domain |
+| Client portal and invitations | `brand.name` across `src/app/portal/*` | Welcome, team, help and invitation pages |
+| Solutions consultant | "… Intelligence" from `brand.name` | Header button, panel title, `/intelligence` |
+| Metadata and Open Graph | `src/seo/site.ts`, `src/app/opengraph-image.tsx`, `src/app/icon.svg`, `src/app/apple-icon.tsx` | Regenerate images from the approved mark |
+| Social profiles | `brand.social` | Handles secured (@ascervon) before linking |
+| Domain references | `NEXT_PUBLIC_SITE_URL`, `wrangler.jsonc` routes, Cloudflare zone | Canonical URLs, sitemap host, robots, redirects from any old domain |
+| Internal terminology | Comments naming "ASCNDIX" in `src/server/workforce.ts`, `src/server/config.ts` (ANTHROPIC_API_KEY purpose) | Optional; no visitor impact |
+
+Order: approval and trademark clearance → `brand.ts` (name, legal name,
+positioning) → mark and images → domain, DNS and email authentication →
+visual check of every surface above → redirects. Cloudflare stays the
+infrastructure standard; nothing in this list needs a different host.
