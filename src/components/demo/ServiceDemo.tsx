@@ -16,6 +16,12 @@ const DEMOS: Partial<Record<DemoId, ComponentType>> = {
   workflow: dynamic(() => import("./demos/WorkflowEngine")),
   seo: dynamic(() => import("./demos/SearchAudit")),
   integrations: dynamic(() => import("./demos/IntegrationLab")),
+  fullstack: dynamic(() => import("./demos/FullStackTrace")),
+  analytics: dynamic(() => import("./demos/InsightWorkspace")),
+  design: dynamic(() => import("./demos/DesignStudio")),
+  brand: dynamic(() => import("./demos/BrandSystem")),
+  aeo: dynamic(() => import("./demos/AnswerEngine")),
+  cloud: dynamic(() => import("./demos/EdgeRelease")),
 };
 
 export function ServiceDemo({ id }: { id: DemoId }) {

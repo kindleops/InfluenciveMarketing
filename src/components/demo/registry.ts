@@ -94,26 +94,30 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
   },
   aeo: {
     id: "aeo",
-    eyebrow: "See the work",
+    eyebrow: "AI search visibility",
     title: ["Made easy for answer", "engines to understand."],
     lead: "See how a business's information is reorganised into clear entities, structured data and answer-ready content — and how an illustrative AI answer could change as a result. A simulation: nobody controls what external AI systems say.",
     try: ["Compare the page before and after restructuring.", "Inspect the entity graph and the structured data.", "Ask a sample question and compare the illustrative answers and citations."],
   },
   cloud: {
     id: "cloud",
-    eyebrow: "See the work",
+    eyebrow: "Edge deployment",
     title: ["Shipped to the edge,", "watched in production."],
     lead: "A release on Cloudflare's edge, step by step: build, checks, preview, DNS and TLS, caching, database connectivity, gradual rollout, health checks and an automatic rollback when a check fails.",
     try: ["Start a release and follow it to the edge.", "Break a health check to see the rollback.", "Inspect environment configuration and cache behaviour."],
   },
 };
 
-/** Service page → demonstration. Pages without an entry keep their current layout. */
-export const SERVICE_DEMO: Partial<Record<string, DemoId>> = {
-  "backend-development": "backend",
-  "frontend-development": "frontend",
-  "ai-agent-development": "agents",
-  "workflow-automation": "workflow",
-  seo: "seo",
-  "ai-automation": "integrations",
+/** Service page → demonstrations, in page order. Pages without an entry keep their current layout. */
+export const SERVICE_DEMO: Partial<Record<string, DemoId[]>> = {
+  "backend-development": ["backend"],
+  "frontend-development": ["frontend"],
+  "ai-agent-development": ["agents"],
+  "workflow-automation": ["workflow"],
+  seo: ["seo", "aeo"],
+  "ai-automation": ["integrations"],
+  "web-app-development": ["fullstack", "cloud"],
+  "marketing-analytics": ["analytics"],
+  "web-design": ["design"],
+  branding: ["brand"],
 };

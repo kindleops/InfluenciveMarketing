@@ -38,7 +38,7 @@ export default async function ServiceLanding({ params }: Props) {
   const tone = ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]];
   const start = { label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[p.discipline]}` };
   const combos = combosFor({ service: p.slug });
-  const demo = SERVICE_DEMO[p.slug];
+  const demos = SERVICE_DEMO[p.slug] ?? [];
   // AI and engineering services show the work product in the hero; the
   // measures move into the page so nothing is lost.
   const product = serviceVisual(p.slug);
@@ -73,7 +73,9 @@ export default async function ServiceLanding({ params }: Props) {
         <Statement body={p.problem.body} />
       </Chapter>
 
-      {demo && <DemoChapter id={demo} start={start} />}
+      {demos.map((d, n) => (
+        <DemoChapter key={d} id={d} start={start} anchor={n === 0 ? "demo" : `demo-${d}`} />
+      ))}
 
       <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>
         <Bento items={p.included} />
@@ -132,7 +134,7 @@ export default async function ServiceLanding({ params }: Props) {
       <SectionDock
         items={[
           { id: "problem", label: "Problem" },
-          ...(demo ? [{ id: "demo", label: "See it work" }] : []),
+          ...(demos.length ? [{ id: "demo", label: "See it work" }] : []),
           { id: "included", label: "Included" },
           { id: "process", label: "Process" },
           { id: "fit", label: "Fit" },

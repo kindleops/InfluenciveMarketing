@@ -8,10 +8,10 @@ import s from "./chapter.module.css";
  * The "see the work" chapter on a service page: server-rendered explanation,
  * the interactive demonstration, what to try, and the next step.
  */
-export function DemoChapter({ id, start }: { id: DemoId; start: { label: string; href: string } }) {
+export function DemoChapter({ id, start, anchor = "demo" }: { id: DemoId; start: { label: string; href: string }; anchor?: string }) {
   const c = DEMOS[id];
   return (
-    <Chapter id="demo" eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
+    <Chapter id={anchor} eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
       <div className={s.stage}>
         <ServiceDemo id={id} />
       </div>
