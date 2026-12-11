@@ -22,6 +22,13 @@ const DEMOS: Partial<Record<DemoId, ComponentType>> = {
   brand: dynamic(() => import("./demos/BrandSystem")),
   aeo: dynamic(() => import("./demos/AnswerEngine")),
   cloud: dynamic(() => import("./demos/EdgeRelease")),
+  paid: dynamic(() => import("./demos/CampaignIntelligence")),
+  lifecycle: dynamic(() => import("./demos/LifecycleStudio")),
+  social: dynamic(() => import("./demos/SocialIntelligence")),
+  cro: dynamic(() => import("./demos/ExperimentLab")),
+  leadengine: dynamic(() => import("./demos/LeadEngine")),
+  localseo: dynamic(() => import("./demos/LocalVisibility")),
+  customai: dynamic(() => import("./demos/AIPipeline")),
 };
 
 export function ServiceDemo({ id }: { id: DemoId }) {

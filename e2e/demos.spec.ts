@@ -23,6 +23,14 @@ const PAGES: Record<string, number> = {
   "/services/marketing-analytics": 1,
   "/services/web-design": 1,
   "/services/branding": 1,
+  "/services/paid-media": 1,
+  "/services/email-marketing": 1,
+  "/services/social-media": 1,
+  "/services/content-marketing": 1,
+  "/services/cro": 1,
+  "/services/marketing-automation": 1,
+  "/services/local-seo": 1,
+  "/services/custom-ai-development": 1,
 };
 
 function watchConsole(page: Page) {

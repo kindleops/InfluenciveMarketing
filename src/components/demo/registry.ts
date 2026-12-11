@@ -6,7 +6,26 @@
  * ServiceDemo.tsx.
  */
 
-export type DemoId = "backend" | "frontend" | "agents" | "workflow" | "seo" | "integrations" | "fullstack" | "analytics" | "design" | "brand" | "aeo" | "cloud";
+export type DemoId =
+  | "backend"
+  | "frontend"
+  | "agents"
+  | "workflow"
+  | "seo"
+  | "integrations"
+  | "fullstack"
+  | "analytics"
+  | "design"
+  | "brand"
+  | "aeo"
+  | "cloud"
+  | "paid"
+  | "lifecycle"
+  | "social"
+  | "cro"
+  | "leadengine"
+  | "localseo"
+  | "customai";
 
 export type DemoCopy = {
   id: DemoId;
@@ -106,6 +125,83 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     lead: "A release on Cloudflare's edge, step by step: build, checks, preview, DNS and TLS, caching, database connectivity, gradual rollout, health checks and an automatic rollback when a check fails.",
     try: ["Start a release and follow it to the edge.", "Break a health check to see the rollback.", "Inspect environment configuration and cache behaviour."],
   },
+  paid: {
+    id: "paid",
+    eyebrow: "See the work",
+    title: ["A campaign, built", "and governed by numbers."],
+    lead: "Campaign construction from audience to ad: account structure, conversion tracking, attribution across touchpoints and a budget that moves only when the evidence clears a threshold you set.",
+    try: [
+      "Build the account step by step, from conversion events to ad groups and creative.",
+      "Switch the attribution model and watch credit move between channels.",
+      "Change the budget rule and see which campaigns would gain or lose spend, and why.",
+    ],
+  },
+  lifecycle: {
+    id: "lifecycle",
+    eyebrow: "See the work",
+    title: ["Every message,", "triggered by behaviour."],
+    lead: "A lifecycle programme run on events, not calendars: segments that update themselves, sequences that branch on what a customer does, consent and suppression handled first, and analytics per message.",
+    try: [
+      "Send an event and follow a customer through the sequence it triggers.",
+      "Change the segment rules and see who enters, who waits and who is suppressed.",
+      "Open each message to read its trigger, its condition and how it performed in the example data.",
+    ],
+  },
+  social: {
+    id: "social",
+    eyebrow: "See the work",
+    title: ["From audience signal", "to a published calendar."],
+    lead: "Content intelligence for social: audience questions clustered into themes, a calendar built from them, creative drafted per platform and reviewed before anything is scheduled.",
+    try: [
+      "Follow the week from listening to a reviewed calendar.",
+      "Pick a theme and see the posts, formats and platforms it produces.",
+      "Approve or send back a draft and watch the schedule update.",
+    ],
+  },
+  cro: {
+    id: "cro",
+    eyebrow: "See the work",
+    title: ["An experiment,", "run properly."],
+    lead: "A landing-page experiment from hypothesis to decision: the change, the sample size worked out before launch, traffic split, guardrail metrics and a decision rule that does not stop early on noise.",
+    try: [
+      "Switch between the control and the variant on a working page.",
+      "Change the minimum effect you care about and see the sample size and duration move.",
+      "Run the experiment to its planned end and read the decision with its interval.",
+    ],
+  },
+  leadengine: {
+    id: "leadengine",
+    eyebrow: "See the work",
+    title: ["Capture, qualify,", "follow up. In minutes."],
+    lead: "Marketing automation for inbound leads: capture with consent, enrichment, a scoring model you can read, routing to the right person and a follow-up sequence that stops the moment someone replies.",
+    try: [
+      "Submit a lead and watch it scored, routed and followed up.",
+      "Adjust the scoring weights and see who becomes sales-ready.",
+      "Reply as the lead and see every automated step stand down.",
+    ],
+  },
+  localseo: {
+    id: "localseo",
+    eyebrow: "See the work",
+    title: ["Visibility, mapped", "location by location."],
+    lead: "Local search for a multi-location business: a visibility grid around each location, listing consistency across directories, review signals and the technical fixes that lift the locations falling behind.",
+    try: [
+      "Pick a location and a search term to see its visibility grid.",
+      "Audit listing consistency and fix the mismatched entries.",
+      "Apply the location-page fixes and compare the grid before and after in the example model.",
+    ],
+  },
+  customai: {
+    id: "customai",
+    eyebrow: "See the work",
+    title: ["A model in production,", "measured before it ships."],
+    lead: "A custom AI feature end to end: retrieval over your own documents, a model call with tool use, structured output, an evaluation suite that gates the release, and monitoring for cost, latency and drift.",
+    try: [
+      "Ask a question and follow it through retrieval, the model and the tool call.",
+      "Change the retrieval settings and watch the evaluation scores respond.",
+      "Open monitoring to see cost, latency and the cases the evaluation flagged.",
+    ],
+  },
 };
 
 /** Service page → demonstrations, in page order. Pages without an entry keep their current layout. */
@@ -120,4 +216,12 @@ export const SERVICE_DEMO: Partial<Record<string, DemoId[]>> = {
   "marketing-analytics": ["analytics"],
   "web-design": ["design"],
   branding: ["brand"],
+  "paid-media": ["paid"],
+  "email-marketing": ["lifecycle"],
+  "social-media": ["social"],
+  "content-marketing": ["social"],
+  cro: ["cro"],
+  "marketing-automation": ["leadengine"],
+  "local-seo": ["localseo"],
+  "custom-ai-development": ["customai"],
 };
