@@ -563,7 +563,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 0.94fr);
-  height: 612px;
+  height: 632px;
   border-bottom: 1px solid var(--re-line);
 }
 .pane {
@@ -1002,7 +1002,7 @@
   display: grid;
   align-content: start;
   gap: 4px;
-  height: 96px;
+  height: 112px;
   margin-top: 10px;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent);
@@ -1051,7 +1051,8 @@
   background: #f7c67c;
 }
 .moveMeta {
-  font: 400 11px/32px var(--re-mono);
+  font: 400 11px/20px var(--re-mono);
+  align-self: end;
   color: var(--re-ink-3);
   white-space: nowrap;
   overflow: hidden;
