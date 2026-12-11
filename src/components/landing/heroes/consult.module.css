@@ -1,0 +1,123 @@
+/* Intelligence: deep cobalt falling to obsidian, a single horizon of light
+   behind the conversation. Centred, serif title kept short. */
+.hero {
+  --cobalt: 98 130 255;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + 1rem) 0 clamp(1.5rem, 4vh, 3rem);
+  background: linear-gradient(180deg, #0a1131 0%, #080c20 34%, #06070c 70%, #050506);
+}
+/* A horizon, not a pool: one thin band of light across the width. */
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(17rem, 40vh, 22rem);
+  height: 1px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(var(--cobalt) / 0.75) 30%, rgb(190 205 255 / 0.95) 50%, rgb(var(--cobalt) / 0.75) 70%, transparent);
+  box-shadow: 0 0 40px 10px rgb(var(--cobalt) / 0.18);
+}
+.frame {
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.75rem);
+}
+.crumbs ol {
+  color: rgb(226 232 255 / 0.7);
+}
+.head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.8rem;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(190 205 255 / 0.85);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 1.2rem + 2.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #f1f4ff;
+  text-wrap: balance;
+}
+.title span,
+.title em {
+  display: block;
+}
+.title em {
+  color: #b9c8ff;
+}
+.lead {
+  max-width: 64ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: rgb(226 232 255 / 0.78);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+}
+.ghost {
+  min-height: 44px;
+}
+
+/* The consultant, as the subject: wide, centred, a little shorter than on
+   its own so the first screen holds it. */
+.app {
+  width: min(100%, 64rem);
+  justify-self: center;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.app :global([data-variant="page"]) {
+  height: min(66svh, 640px);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--cobalt) / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 -20px 60px -30px rgb(var(--cobalt) / 0.6),
+    0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .horizon {
+    animation: cn-dawn 2.2s var(--ease-out) both;
+  }
+  .app {
+    animation: cn-rise 1s var(--ease-out) 0.15s both;
+  }
+}
+@keyframes cn-dawn {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+}
+@keyframes cn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (max-width: 599px) {
+  .horizon {
+    top: 21rem;
+  }
+  .lead {
+    font-size: 0.875rem;
+  }
+  .app :global([data-variant="page"]) {
+    height: min(72svh, 600px);
+  }
+}
