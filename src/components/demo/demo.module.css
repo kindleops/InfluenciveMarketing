@@ -710,7 +710,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .status[data-tone="run"] i,
-  .caret {
+  .caret::after {
     animation: none;
   }
   .log li,
