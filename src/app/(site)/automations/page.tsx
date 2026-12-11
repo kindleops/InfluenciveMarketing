@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { FlowTheater } from "@/components/flows/FlowTheater";
 import { FlowLibrary } from "@/components/flows/FlowLibrary";
-import { Chapter, LandingHero, PillLinks } from "@/components/landing/Landing";
+import { Chapter, PillLinks } from "@/components/landing/Landing";
+import { FlowsHero } from "@/components/landing/heroes/FlowsHero";
 import { JsonLd } from "@/components/seo/blocks";
 import { FLOWS } from "@/content/flows";
 import { breadcrumbLd } from "@/seo/jsonld";
@@ -27,17 +28,17 @@ export default function AutomationsPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Automation examples", path: "/automations" }])} />
-      <LandingHero
+      <FlowsHero
         crumbs={[{ name: "Automation examples", path: "/automations" }]}
-        eyebrow="Automation examples"
-        tone="violet"
         title={["The work, moving", "between your tools."]}
         lead={`${Count} flows of the kind we build, across sales, marketing, finance, operations and support, in systems you probably already pay for. Each shows what triggers it, where a model decides, where a person signs off, and what lands in every tool. Every value on screen is an example.`}
         primary={{ label: "Automate something", href: "/start?need=automation" }}
         secondary={{ label: `See all ${count}`, href: "#library" }}
+        flows={FLOWS}
+        tools={new Set(FLOWS.flatMap((f) => f.steps.map((x) => x.sys.name)).filter((n) => n !== "Agent")).size}
       />
 
-      <Chapter id="theater" eyebrow="Played end to end" title={["Pick a flow.", "Watch it run."]}>
+      <Chapter id="theater" eyebrow="Played end to end" title={["Pick a flow.", "Watch it run."]} flush>
         <FlowTheater flows={FLOWS} label="Example automations" />
       </Chapter>
 

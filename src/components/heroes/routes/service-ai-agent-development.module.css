@@ -555,7 +555,7 @@
     margin-top: 0.9rem;
   }
   .stage {
-    aspect-ratio: 100 / 138;
+    aspect-ratio: 100 / 146;
     margin-top: 1.9rem;
   }
   .wd {
@@ -575,7 +575,7 @@
   }
   .scope {
     width: 100cqw;
-    height: 100cqw;
+    height: 108cqw;
   }
   .scope span {
     left: 0;
@@ -589,7 +589,7 @@
   }
   .door {
     left: 50cqw;
-    top: 100cqw;
+    top: 108cqw;
     width: 12cqw;
     height: 4px;
   }
@@ -600,8 +600,12 @@
     font-size: 10px;
     letter-spacing: 0.1em;
   }
+  .tools {
+    margin-top: 0.25rem;
+    font-size: 10px;
+    line-height: 1.3;
+  }
   .k em,
-  .tools,
   .plan,
   .ticks {
     display: none;
@@ -633,7 +637,7 @@
   }
   .chamber {
     left: 0;
-    top: 103cqw;
+    top: 111cqw;
     width: 100cqw;
     height: 35cqw;
   }

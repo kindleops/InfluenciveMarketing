@@ -13,15 +13,10 @@ import s from "./flows.module.css";
  * Every row is example data.
  */
 
-const at = (i: number) => {
-  const m = 9 * 60 + 2 + i * 7;
-  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-};
-
 export function FlowsHero({ crumbs, title, lead, primary, secondary, flows, tools }: HeroLinks & { title: [string, string]; lead: string; flows: Flow[]; tools: number }) {
-  const rows = flows.map((f, i) => ({
+  const rows = flows.map((f) => ({
     id: f.id,
-    time: at(i),
+    steps: f.steps.length,
     team: f.department,
     title: f.title,
     path: [...new Set(f.steps.map((x) => x.sys.name))],
@@ -30,7 +25,7 @@ export function FlowsHero({ crumbs, title, lead, primary, secondary, flows, tool
   }));
   const row = (r: (typeof rows)[number]) => (
     <li key={r.id}>
-      <span className={s.time}>{r.time}</span>
+      <span className={s.steps}>{r.steps} steps</span>
       <span className={s.team}>{r.team}</span>
       <span className={s.name}>{r.title}</span>
       <span className={s.path}>
@@ -82,7 +77,7 @@ export function FlowsHero({ crumbs, title, lead, primary, secondary, flows, tool
             </a>
           </div>
           <div className={s.cols} aria-hidden="true">
-            <span>Time</span>
+            <span>Steps</span>
             <span>Team</span>
             <span>Flow</span>
             <span>Through</span>

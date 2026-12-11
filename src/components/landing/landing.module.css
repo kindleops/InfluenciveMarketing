@@ -524,6 +524,9 @@
   padding-block: clamp(5rem, 3.4rem + 5vw, 9rem);
   scroll-margin-top: 1rem;
 }
+.chapter[data-flush] {
+  padding-top: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+}
 .chapter[data-raised] {
   background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.018) 18%, rgb(255 255 255 / 0.018) 82%, transparent);
 }

@@ -313,6 +313,7 @@ export function Chapter({
   tone,
   light = false,
   raised = false,
+  flush = false,
   children,
 }: {
   id: string;
@@ -323,10 +324,12 @@ export function Chapter({
   /** A quiet light field behind the chapter, for glass to show. */
   light?: boolean;
   raised?: boolean;
+  /** Sits straight under a compact tool hero: less space above. */
+  flush?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={s.chapter} data-raised={raised || undefined} aria-labelledby={`${id}-title`}>
+    <section id={id} className={s.chapter} data-raised={raised || undefined} data-flush={flush || undefined} aria-labelledby={`${id}-title`}>
       {light && <LightField tone={tone} intensity="low" />}
       <div className={`container ${s.chapterFrame}`}>
         <header className={s.chapterHead}>

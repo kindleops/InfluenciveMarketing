@@ -441,9 +441,9 @@
 /* ---- Medium widths: the desktop proof steps down ---------------------- */
 @media (max-width: 1279px) {
   .p1 {
-    --pw: 400px;
-    --ph: 280px;
-    --k: calc(400 / 1440);
+    --pw: 340px;
+    --ph: 238px;
+    --k: calc(340 / 1440);
   }
   .p2 {
     --pw: 180px;
@@ -456,7 +456,7 @@
     --k: calc(96 / 390);
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1100px) {
   .spread {
     grid-template-columns: auto auto 1fr;
   }

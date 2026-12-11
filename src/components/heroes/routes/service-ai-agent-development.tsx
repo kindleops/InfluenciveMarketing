@@ -12,7 +12,7 @@ import s from "./service-ai-agent-development.module.css";
  * into the role that made it, the out-of-scope call stops at the boundary,
  * and the run waits at the one door in that boundary until a person presses it.
  * Coordinates are in container-width units (cqw): desktop space is 100 x 30,
- * the stacked mobile space is 100 x 138.
+ * the stacked mobile space is 100 x 146.
  */
 
 type P = [number, number];
@@ -29,11 +29,11 @@ const ROUTES: Record<"d" | "m", Record<Move, P[]>> = {
     verGate: [[53, 7.5], [51, 7.5], [51, 15], [77, 15]],
   },
   m: {
-    orchRes: [[50, 37], [50, 35], [24, 35], [24, 32]],
-    resDraft: [[24, 32], [24, 35], [5, 35], [5, 61], [24, 61], [24, 64]],
-    draftWall: [[24, 64], [24, 61], [50, 61], [50, 99]],
-    draftVer: [[24, 64], [24, 61], [95, 61], [95, 35], [76, 35], [76, 32]],
-    verGate: [[76, 32], [76, 35], [95, 35], [95, 61], [50, 61], [50, 99]],
+    orchRes: [[50, 41], [50, 39], [24, 39], [24, 36]],
+    resDraft: [[24, 36], [24, 39], [5, 39], [5, 65], [24, 65], [24, 68]],
+    draftWall: [[24, 68], [24, 65], [50, 65], [50, 107]],
+    draftVer: [[24, 68], [24, 65], [95, 65], [95, 39], [76, 39], [76, 36]],
+    verGate: [[76, 36], [76, 39], [95, 39], [95, 65], [50, 65], [50, 107]],
   },
 };
 
@@ -56,9 +56,9 @@ const WAIT = 10;
 const LAST = STEPS.length - 1;
 
 const ROLES: { id: Role; name: string; scope: string; tools: string; d: number[]; m: number[] }[] = [
-  { id: "res", name: "Researcher", scope: "read only", tools: "orders.lookup · policy.search", d: [1, 1.5, 22, 12], m: [0, 0, 48, 32] },
-  { id: "draft", name: "Drafter", scope: "drafts only", tools: "refund.draft · reply.compose", d: [1, 16.5, 22, 12], m: [0, 64, 48, 32] },
-  { id: "ver", name: "Verifier", scope: "read only", tools: "check.amount · check.citation", d: [53, 1.5, 22, 12], m: [52, 0, 48, 32] },
+  { id: "res", name: "Researcher", scope: "read only", tools: "orders.lookup · policy.search", d: [1, 1.5, 22, 12], m: [0, 0, 48, 36] },
+  { id: "draft", name: "Drafter", scope: "drafts only", tools: "refund.draft · reply.compose", d: [1, 16.5, 22, 12], m: [0, 68, 48, 36] },
+  { id: "ver", name: "Verifier", scope: "read only", tools: "check.amount · check.citation", d: [53, 1.5, 22, 12], m: [52, 0, 48, 36] },
 ];
 const REGISTRY: [string, string, boolean?][] = [
   ["orders.lookup(id: str)", "researcher"],
@@ -182,8 +182,8 @@ export default function Hero({ data }: { data: HeroData }) {
         <svg className={`${s.wires} ${s.wd}`} viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
           <path d="M25 3H51V27H25Z M23 7.5H25 M23 22.5H25 M51 7.5H53 M51 22.5H53 M25 15H27 M49 15H51 M38 3V6 M38 24V27 M51 15H77.5 M77.5 15H80.5" />
         </svg>
-        <svg className={`${s.wires} ${s.wm}`} viewBox="0 0 100 138" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M5 35H95V61H5Z M24 32V35 M76 32V35 M24 61V64 M76 61V64 M50 35V37 M50 59V61 M5 48H10 M90 48H95 M50 61V100" />
+        <svg className={`${s.wires} ${s.wm}`} viewBox="0 0 100 146" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M5 39H95V65H5Z M24 36V39 M76 36V39 M24 65V68 M76 65V68 M50 39V41 M50 63V65 M5 52H10 M90 52H95 M50 65V108" />
         </svg>
 
         <div className={s.scope} aria-hidden="true">
@@ -191,7 +191,7 @@ export default function Hero({ data }: { data: HeroData }) {
         </div>
         <span className={s.door} data-tone={step.tone === "block" ? "block" : gate} aria-hidden="true" />
 
-        <div className={s.hub} style={box([27, 6, 22, 18], [10, 37, 80, 22])} data-state={stateOf("hub")}>
+        <div className={s.hub} style={box([27, 6, 22, 18], [10, 41, 80, 22])} data-state={stateOf("hub")}>
           <p className={s.k}>Orchestrator</p>
           <p className={s.goal}>Resolve refund request #4471</p>
           <ol className={s.plan}>
@@ -229,7 +229,7 @@ export default function Hero({ data }: { data: HeroData }) {
           );
         })}
 
-        <div className={s.registry} style={box([53, 16.5, 22, 12], [52, 64, 48, 32])}>
+        <div className={s.registry} style={box([53, 16.5, 22, 12], [52, 68, 48, 36])}>
           <p className={s.k}>Tool registry</p>
           <ul>
             {REGISTRY.map(([t, who, locked]) => (

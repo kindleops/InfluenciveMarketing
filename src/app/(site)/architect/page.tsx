@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ProjectArchitect } from "@/components/architect/ProjectArchitect";
 import { AiArchitect } from "@/components/architect/AiArchitect";
-import { Chapter, Checks, LandingHero, PillLinks } from "@/components/landing/Landing";
+import { Chapter, Checks, PillLinks } from "@/components/landing/Landing";
+import { ArchitectHero } from "@/components/landing/heroes/ArchitectHero";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";
@@ -39,10 +40,8 @@ export default function ArchitectPage() {
           provider: organization,
         }}
       />
-      <LandingHero
+      <ArchitectHero
         crumbs={[{ name: "Project Architect", path: "/architect" }]}
-        eyebrow="Project Architect"
-        tone="violet"
         title={["Plan the project", "before the first call."]}
         lead="Five questions, answered by a rules-based planner that is not an AI: your answers map to a blueprint we'd discuss on a first call — which pillar fits, the components we'd propose, the phases, the guardrails and the questions we'd ask."
         primary={{ label: "Start planning", href: "#planner" }}
@@ -51,6 +50,7 @@ export default function ArchitectPage() {
 
       <Chapter
         id="planner"
+        flush
         eyebrow="Rules-based planner"
         title={["Five questions.", "One blueprint."]}
         lead="A rules-based planner — not an AI. Your answers map to a blueprint we'd discuss on a first call. Nothing leaves this browser unless you send it."
