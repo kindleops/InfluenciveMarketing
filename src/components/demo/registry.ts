@@ -150,7 +150,7 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
   social: {
     id: "social",
     eyebrow: "See the work",
-    title: ["From audience signal", "to a published calendar."],
+    title: ["From audience signal", "to a reviewed calendar."],
     lead: "Content intelligence for social: audience questions clustered into themes, a calendar built from them, creative drafted per platform and reviewed before anything is scheduled.",
     try: [
       "Follow the week from listening to a reviewed calendar.",
