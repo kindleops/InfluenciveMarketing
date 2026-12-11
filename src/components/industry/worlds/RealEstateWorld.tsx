@@ -59,7 +59,7 @@ const STREETS: { d: string; name: string; tx: number; ty: number; rot?: number }
   { d: "M0 214H480", name: "Alder St", tx: 116, ty: 217 },
   { d: "M0 340H480", name: "Quarry Rd", tx: 380, ty: 343 },
   { d: "M88 0V420", name: "Birch Ln", tx: 91, ty: 170, rot: 90 },
-  { d: "M224 0V420", name: "Wren St", tx: 227, ty: 140, rot: 90 },
+  { d: "M224 0V420", name: "Wren St", tx: 227, ty: 18, rot: 90 },
   { d: "M360 0V420", name: "Hollow Rd", tx: 363, ty: 150, rot: 90 },
 ];
 
@@ -219,7 +219,7 @@ export function Hero() {
           </span>
         </div>
         <div key={sel} className={s.cardBody}>
-          <h3 className={s.addr}>{p.addr}</h3>
+          <p className={s.addr}>{p.addr}</p>
           <p className={s.apn}>
             APN {p.apn} · owner since {p.since}
           </p>
@@ -388,6 +388,17 @@ export function Experience() {
             <ParcelMap sel={sel} step={step} ruler />
             <MapPins sel={sel} onPick={pick} label={(x) => `Select ${x.addr}, score ${score(x)}`} />
           </div>
+          <ul className={s.plist} aria-label="Properties carrying signals">
+            {PROP_LIST.map((x) => (
+              <li key={x.id}>
+                <button type="button" aria-pressed={x.id === sel} onClick={() => pick(x.id)}>
+                  <span>{x.addr}</span>
+                  <small>{x.sig.own[0]} owned · {x.facts.built}</small>
+                  <b>{score(x)}</b>
+                </button>
+              </li>
+            ))}
+          </ul>
           <div className={s.legend} aria-label="Map legend">
             <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
               <Rose x={14} y={14} r={10} p={LEGEND_PROP} />
@@ -588,8 +599,8 @@ function BuyerView({ p, step }: { p: Prop; step: number }) {
   return (
     <>
       <div className={s.paneHead}>
-        <span>Buyer view · Wexford Lane Homes (example)</span>
-        <span>{shared ? "Shared by owner" : "Not shared"}</span>
+        <span>Buyer · Wexford Lane (example)</span>
+        <span>{shared ? "Shared" : "Not shared"}</span>
       </div>
       {!shared ? (
         <div className={s.empty}>
@@ -627,7 +638,7 @@ function BuyerView({ p, step }: { p: Prop; step: number }) {
               <dd>{p.sig.permit[0]}</dd>
             </div>
             <div>
-              <dt>Listing history</dt>
+              <dt>Listings</dt>
               <dd>{p.sig.listing[0]}</dd>
             </div>
             <div>
