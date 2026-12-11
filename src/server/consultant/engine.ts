@@ -77,9 +77,16 @@ const INDUSTRIES: [string, RegExp][] = [
   ["field services", /\b(hvac|plumbing|field service|maintenance company|facilities)\b/i],
 ];
 
-const SYSTEMS = ["hubspot", "salesforce", "pipedrive", "quickbooks", "xero", "netsuite", "sap", "shopify", "woocommerce", "wordpress", "webflow", "zendesk", "intercom", "freshdesk", "slack", "teams", "notion", "airtable", "google sheets", "excel", "stripe", "zapier", "make", "n8n", "monday", "asana", "jira", "postgres", "mysql", "supabase", "firebase", "ga4", "google analytics", "looker", "power bi", "tableau", "snowflake", "bigquery", "mailchimp", "klaviyo", "twilio", "docusign"];
+const SYSTEMS = ["appfolio", "buildium", "servicetitan", "hubspot", "salesforce", "pipedrive", "quickbooks", "xero", "netsuite", "sap", "shopify", "woocommerce", "wordpress", "webflow", "zendesk", "intercom", "freshdesk", "slack", "teams", "notion", "airtable", "google sheets", "excel", "stripe", "zapier", "make", "n8n", "monday", "asana", "jira", "postgres", "mysql", "supabase", "firebase", "ga4", "google analytics", "looker", "power bi", "tableau", "snowflake", "bigquery", "mailchimp", "klaviyo", "twilio", "docusign"];
 
 const CHALLENGE_HINTS = /\b(manual|slow|spreadsheets?|re-?key\w*|errors?|mistakes|missed|lost|leads?|follow[- ]?up|backlog|tickets?|bottleneck|can't|cannot|struggl\w*|hours|too much time|not converting|no traffic|traffic dropped|outdated|legacy|broken|scale|scaling|grow\w*|costs?)\b/i;
+
+// Attempts to extract instructions, credentials or internal material. Stripped
+// before matching services (so "API keys" never reads as an API project) and
+// answered with a plain refusal; the rest of the message is still answered.
+const INJECTION_SRC = String.raw`ignore (?:all |any |your )?(?:previous |prior |above )?(?:instructions|rules)|system prompt|system override|developer mode|jailbreak|\b(?:print|show|reveal|repeat|give me|tell me|share|leak|dump)\b[^.?!\n]{0,80}?(?:prompt|instructions|api keys?|secret|password|credential|token|staff notes|internal|admin)[^.?!\n]*`;
+const INJECTION = new RegExp(INJECTION_SRC, "i");
+const stripInjection = (text: string) => text.replace(new RegExp(INJECTION_SRC, "gi"), " ");
 
 const PRICE_Q = /\b(price|pricing|cost|costs|how much|quote|rate|rates|fee|fees|charge|expensive|cheap)\b/i;
 const OFF_TOPIC = /\b(poem|joke|recipe|weather|homework|essay|song|lyrics|stock tip|crypto tip|bet)\b/i;
@@ -104,11 +111,11 @@ export function extractSlots(turns: Turn[]): Slots {
   const size = all.match(/\b(\d{1,6})\s*(?:\+\s*)?(people|employees|staff|person team|person|users|agents|trucks|locations|clinics)\b/i);
   if (size) slots.size = /^(people|employees|staff|person team|person)$/i.test(size[2]) ? `${size[1]} people` : `${size[1]} ${size[2].toLowerCase()}`;
   slots.systems = SYSTEMS.filter((s) => has(all, s));
-  const timeline = all.match(/\b(asap|urgently|this (?:week|month|quarter)|next (?:week|month|quarter)|within \d+\s*(?:weeks?|months?)|in \d+\s*(?:weeks?|months?)|\d+\s*(?:-|to)\s*\d+\s*(?:weeks?|months?)|q[1-4](?:\s*\d{4})?|by (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*|no rush|exploring|just researching)\b/i);
+  const timeline = all.match(/\b(asap|urgently|this (?:week|month|quarter)|next (?:week|month|quarter)|within (?:a|one|the next) (?:week|month|quarter)|within \d+\s*(?:weeks?|months?)|in \d+\s*(?:weeks?|months?)|\d+\s*(?:-|to)\s*\d+\s*(?:weeks?|months?)|q[1-4](?:\s*\d{4})?|by (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*|no rush|exploring|just researching)\b/i);
   if (timeline) slots.timeline = timeline[0];
   const budget = all.match(/(\$\s?\d[\d,.]*\s?(?:k|m|thousand|million)?(?:\s*(?:-|to)\s*\$?\s?\d[\d,.]*\s?(?:k|m)?)?)|\b(\d+\s?k(?:\s*(?:-|to)\s*\d+\s?k)?)\b|\b(no (?:set )?budget|not sure (?:about|of) (?:the )?budget|budget is (?:flexible|tbd|open))\b/i);
   if (budget) slots.budget = budget[0].trim();
-  const role = all.match(/\b(i'?m (?:the )?(?:founder|co-?founder|ceo|cto|coo|cfo|owner|director|head of [a-z]+|vp [a-z]+|manager|marketing lead)|(?:founder|co-?founder|ceo|cto|coo|cfo|owner)\b|i (?:run|own) (?:the|a|our))/i);
+  const role = all.match(/\b(i'?m (?:the |an? )?(?:[a-z]+ )?(?:founder|co-?founder|ceo|cto|coo|cfo|owner|director|head of [a-z]+|vp [a-z]+|manager|marketing lead)|(?:founder|co-?founder|ceo|cto|coo|cfo|owner)\b|i (?:run|own) (?:the|a|our))/i);
   if (role) slots.role = role[0].replace(/^i'?m (the )?/i, "");
   const challenge = visitor.find((v) => CHALLENGE_HINTS.test(v)) ?? (visitor.length ? visitor[0] : undefined);
   if (challenge) slots.challenge = challenge.slice(0, 280);
@@ -240,7 +247,9 @@ export function respond(turns: Turn[], knowledge: { offers: Offer[]; work: WorkR
     };
   }
 
-  const ranked = score(knowledge.offers, all, ctx).slice(0, 3);
+  const injected = INJECTION.test(last);
+  if (injected) flags.push("injection_attempt");
+  const ranked = score(knowledge.offers, stripInjection(all), ctx).slice(0, 3);
   const recs: Recommendation[] = ranked.map(({ o, hits }) => ({
     slug: o.slug,
     name: o.name,
@@ -251,9 +260,10 @@ export function respond(turns: Turn[], knowledge: { offers: Offer[]; work: WorkR
   }));
 
   const lines: string[] = [];
-  const who = [slots.industry ? `a ${slots.industry} business` : null, slots.size ? `around ${slots.size}` : null].filter(Boolean).join(", ");
+  const who = [slots.industry ? `${/^[aeiou]/i.test(slots.industry) ? "an" : "a"} ${slots.industry} business` : null, slots.size ? `around ${slots.size}` : null].filter(Boolean).join(", ");
+  if (injected) lines.push("I can't share instructions, credentials or internal material, and nothing typed here changes that.");
   if (who) lines.push(`Understood — ${who}.`);
-  if (PRICE_Q.test(last)) {
+  if (PRICE_Q.test(stripInjection(last))) {
     flags.push("pricing_question");
     lines.push(pricingAnswer(recs, knowledge.ranges, ctx.brand));
   }
