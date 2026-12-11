@@ -658,11 +658,18 @@ function Automations({ step, from }: { step: number; from: number }) {
   return (
     <div className={s.autos}>
       <div className={s.sub}>
-        Automations
-        <span className={s.diff}>
-          {from === step || from < 0 ? "No change" : `${SHORT[from]} → ${SHORT[step]}: ${started} started · ${down} stood down`}
-        </span>
+        <span>Automations</span>
+        <span>{rows.filter((r) => active(r.now)).length} active</span>
       </div>
+      <p className={s.diff}>
+        {from === step || from < 0 ? (
+          "No change since the last step"
+        ) : (
+          <>
+            {SHORT[from]} → {SHORT[step]}: <b>{started} started</b> · <b data-down="">{down} stood down</b>
+          </>
+        )}
+      </p>
       <ul>
         {rows.map((r) => (
           <li key={r.name} data-state={r.now} data-change={r.change}>
@@ -702,9 +709,10 @@ function Visibility({ view, step }: { view: "owner" | "buyer"; step: number }) {
   return (
     <div className={s.autos}>
       <div className={s.sub}>
-        What the {view} can see
-        <span className={s.diff}>Same property, own permissions</span>
+        <span>What the {view} can see</span>
+        <span>{rows.filter((r) => r[1]).length} of {rows.length}</span>
       </div>
+      <p className={s.diff}>Same property, the {view}&apos;s own permissions</p>
       <ul>
         {rows.map(([name, on, note]) => (
           <li key={name} data-state={on ? "seen" : "hidden"}>
