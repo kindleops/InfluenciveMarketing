@@ -11,6 +11,8 @@ import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { combosFor, industryBySlug, published, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 import { serviceVisual } from "@/components/home/ServiceVisuals";
+import { DemoChapter } from "@/components/demo/DemoChapter";
+import { SERVICE_DEMO } from "@/components/demo/registry";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,6 +38,7 @@ export default async function ServiceLanding({ params }: Props) {
   const tone = ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]];
   const start = { label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[p.discipline]}` };
   const combos = combosFor({ service: p.slug });
+  const demo = SERVICE_DEMO[p.slug];
   // AI and engineering services show the work product in the hero; the
   // measures move into the page so nothing is lost.
   const product = serviceVisual(p.slug);
@@ -69,6 +72,8 @@ export default async function ServiceLanding({ params }: Props) {
       <Chapter id="problem" eyebrow="The problem" title={[p.problem.heading, ""]}>
         <Statement body={p.problem.body} />
       </Chapter>
+
+      {demo && <DemoChapter id={demo} start={start} />}
 
       <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>
         <Bento items={p.included} />
@@ -127,6 +132,7 @@ export default async function ServiceLanding({ params }: Props) {
       <SectionDock
         items={[
           { id: "problem", label: "Problem" },
+          ...(demo ? [{ id: "demo", label: "See it work" }] : []),
           { id: "included", label: "Included" },
           { id: "process", label: "Process" },
           { id: "fit", label: "Fit" },

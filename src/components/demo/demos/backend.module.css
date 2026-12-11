@@ -1,0 +1,313 @@
+/* Back-end workspace. Fixed panel heights per breakpoint: stepping through
+   the sequence never changes the size of the demo. */
+
+.grid {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 0;
+}
+.rail {
+  border-right: 1px solid rgb(255 255 255 / 0.07);
+  max-height: 560px;
+  overflow: auto;
+}
+.main {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.panel {
+  height: 500px;
+  min-width: 0;
+  overflow: hidden;
+}
+.tbLabel {
+  font: 11px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(244 245 247 / 0.5);
+}
+.scroll {
+  height: 100%;
+  overflow: auto;
+}
+.source {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+/* Database */
+.db {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  height: 100%;
+}
+.dbCode {
+  overflow: auto;
+  border-right: 1px solid rgb(255 255 255 / 0.07);
+}
+.dbSide {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 14px;
+  overflow: auto;
+}
+.erd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ent {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font: 12px var(--font-mono);
+  color: #f4f5f7;
+}
+.ent[data-new] {
+  box-shadow:
+    inset 0 0 0 1px rgb(143 155 255 / 0.55),
+    0 0 18px -6px rgb(143 155 255 / 0.7);
+}
+.rel {
+  font: 11px var(--font-mono);
+  color: rgb(244 245 247 / 0.45);
+}
+.rows {
+  width: 100%;
+  border-collapse: collapse;
+  font: 11.5px/1.4 var(--font-mono);
+}
+.rows caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(244 245 247 / 0.5);
+}
+.rows th {
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 500;
+  color: rgb(244 245 247 / 0.5);
+  border-bottom: 1px solid rgb(255 255 255 / 0.09);
+}
+.rows td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+  color: #d7dae2;
+  white-space: nowrap;
+}
+.rows tr[data-new] td {
+  background: rgb(111 220 170 / 0.08);
+  color: #f4f5f7;
+  animation: rowIn 700ms var(--ease-out);
+}
+.rows tr[data-hidden] td {
+  visibility: hidden;
+}
+@keyframes rowIn {
+  from {
+    background: rgb(111 220 170 / 0.3);
+  }
+}
+.dbNote {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgb(var(--tone-rgb, 160 164 172) / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb, 160 164 172) / 0.2);
+  color: var(--tone, rgb(244 245 247 / 0.7));
+  font-size: 12.5px;
+}
+
+/* API */
+.api {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 12px 0;
+  height: 100%;
+  padding: 14px;
+  overflow: auto;
+}
+.arrow {
+  align-self: center;
+  justify-self: center;
+  width: 16px;
+  height: 2px;
+  background: rgb(255 255 255 / 0.15);
+  position: relative;
+}
+.arrow[data-on] {
+  background: linear-gradient(90deg, transparent, #8f9bff);
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left-color: rgb(255 255 255 / 0.3);
+}
+.pending {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  color: rgb(244 245 247 / 0.5);
+  font: 12px var(--font-mono);
+}
+.pipeline {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: p;
+}
+.pipeline li {
+  counter-increment: p;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgb(var(--tone-rgb, 160 164 172) / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb, 160 164 172) / 0.22);
+  color: var(--tone, rgb(244 245 247 / 0.55));
+  font: 12px var(--font-mono);
+  transition:
+    background 300ms,
+    color 300ms;
+}
+.pipeline li::before {
+  content: counter(p) " ";
+  opacity: 0.55;
+}
+
+/* Events */
+.events {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 14px;
+  height: 100%;
+  padding: 14px;
+  overflow: auto;
+}
+.deliv h4 {
+  margin: 0 0 8px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(244 245 247 / 0.5);
+}
+.hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: rgb(244 245 247 / 0.55);
+}
+.hint code {
+  font: 11.5px var(--font-mono);
+  color: #d7dae2;
+}
+
+/* Observability */
+.observe {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+  height: 100%;
+  padding: 14px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.spark {
+  width: 100%;
+  height: 56px;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.12);
+  stroke-width: 1.5;
+}
+.spark[data-on] {
+  stroke: #8f9bff;
+  filter: drop-shadow(0 0 6px rgb(143 155 255 / 0.5));
+}
+.observe .scroll {
+  border-radius: 10px;
+  overflow: auto;
+}
+
+.verdict {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgb(18 19 23 / 0.92);
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb) / 0.35);
+  color: var(--tone);
+  font-size: 12.5px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    overflow-x: auto;
+  }
+  .rail > ol {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(170px, 1fr);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .rail > ol > li {
+    scroll-snap-align: start;
+  }
+  .panel {
+    height: 540px;
+  }
+  .db,
+  .events {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .dbCode {
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    max-height: 230px;
+  }
+  .api {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 10px;
+  }
+  .arrow {
+    display: none;
+  }
+  .pipeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rows tr[data-new] td {
+    animation: none;
+  }
+}
