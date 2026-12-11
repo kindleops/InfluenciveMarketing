@@ -47,17 +47,7 @@ const TO_BE: Step[] = [
   { id: "send", lane: 3, col: 5, text: "Sends invoice,\nlogs it", auto: true },
   { id: "recv", lane: 0, col: 6, text: "Receives\ninvoice" },
 ];
-const ALL_IDS = [
-  "sign",
-  "won",
-  "sync",
-  "chase",
-  "reply",
-  "draft",
-  "approve",
-  "send",
-  "recv",
-];
+const ALL_IDS = ["sign", "won", "sync", "chase", "reply", "draft", "approve", "send", "recv"];
 const BOTTLENECK = "sync";
 
 const L = {
@@ -78,8 +68,7 @@ type LK = keyof typeof L;
 
 function counts(map: Step[]) {
   let hand = 0;
-  for (let k = 1; k < map.length; k++)
-    if (map[k].lane !== map[k - 1].lane && PEOPLE.has(map[k].lane)) hand++;
+  for (let k = 1; k < map.length; k++) if (map[k].lane !== map[k - 1].lane && PEOPLE.has(map[k].lane)) hand++;
   return {
     steps: map.length,
     hand,
@@ -93,21 +82,11 @@ function edge(k: LK, a: Step, b: Step) {
   const [ax, ay] = at(a.lane, a.col);
   const [bx, by] = at(b.lane, b.col);
   if (k === "d") {
-    const [x1, y1, x2, y2] = [
-      ax + box[0],
-      ay + box[1] / 2,
-      bx - 6,
-      by + box[1] / 2,
-    ];
+    const [x1, y1, x2, y2] = [ax + box[0], ay + box[1] / 2, bx - 6, by + box[1] / 2];
     const xm = (x1 + x2 + 6) / 2;
     return y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${xm}V${y2}H${x2}`;
   }
-  const [x1, y1, x2, y2] = [
-    ax + box[0] / 2,
-    ay + box[1],
-    bx + box[0] / 2,
-    by - 5,
-  ];
+  const [x1, y1, x2, y2] = [ax + box[0] / 2, ay + box[1], bx + box[0] / 2, by - 5];
   const ym = (y1 + y2 + 5) / 2;
   return x1 === x2 ? `M${x1} ${y1}V${y2}` : `M${x1} ${y1}V${ym}H${x2}V${y2}`;
 }
@@ -117,32 +96,12 @@ function Canvas({ k, map, onFix }: { k: LK; map: Step[]; onFix: () => void }) {
   const byId = new Map(map.map((x) => [x.id, x]));
   const fixed = map === TO_BE;
   return (
-    <svg
-      className={`${s.svg} ${s[k]}`}
-      viewBox={`0 0 ${W} ${H}`}
-      aria-hidden="true"
-    >
+    <svg className={`${s.svg} ${s[k]}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <defs>
-        <marker
-          id={`wf-ar-${k}`}
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
+        <marker id={`wf-ar-${k}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L8 4L0 8z" fill="#4a4e56" />
         </marker>
-        <marker
-          id={`wf-ah-${k}`}
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
+        <marker id={`wf-ah-${k}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L8 4L0 8z" fill="#b4440f" />
         </marker>
       </defs>
@@ -166,22 +125,12 @@ function Canvas({ k, map, onFix }: { k: LK; map: Step[]; onFix: () => void }) {
       <g key={fixed ? "to" : "as"} className={s.edges}>
         {map.slice(1).map((b, n) => {
           const hand = b.lane !== map[n].lane && PEOPLE.has(b.lane);
-          return (
-            <path
-              key={b.id}
-              d={edge(k, map[n], b)}
-              data-hand={hand || undefined}
-              markerEnd={`url(#wf-${hand ? "ah" : "ar"}-${k})`}
-            />
-          );
+          return <path key={b.id} d={edge(k, map[n], b)} data-hand={hand || undefined} markerEnd={`url(#wf-${hand ? "ah" : "ar"}-${k})`} />;
         })}
       </g>
       {ALL_IDS.map((id) => {
         const st = byId.get(id);
-        const last =
-          st ??
-          AS_IS.find((x) => x.id === id) ??
-          TO_BE.find((x) => x.id === id)!;
+        const last = st ?? AS_IS.find((x) => x.id === id) ?? TO_BE.find((x) => x.id === id)!;
         const [x, y] = at(last.lane, last.col);
         const neck = id === BOTTLENECK && !fixed;
         return (
@@ -203,12 +152,7 @@ function Canvas({ k, map, onFix }: { k: LK; map: Step[]; onFix: () => void }) {
               ))}
             </text>
             {st?.auto && (
-              <text
-                className={s.autoTag}
-                x={box[0] - 8}
-                y={k === "d" ? box[1] - 7 : box[1] - 5}
-                textAnchor="end"
-              >
+              <text className={s.autoTag} x={box[0] - 8} y={k === "d" ? box[1] - 7 : box[1] - 5} textAnchor="end">
                 auto
               </text>
             )}
@@ -241,8 +185,7 @@ export default function Hero({ data }: { data: HeroData }) {
           </div>
           <div className={s.barMain}>
             <h1 id="page-title" className={s.title}>
-              <span className={s.l1}>{data.title[0]}</span>{" "}
-              <span className={s.l2}>{data.title[1]}</span>
+              <span className={s.l1}>{data.title[0]}</span> <span className={s.l2}>{data.title[1]}</span>
             </h1>
             <div className={s.cta}>
               {data.secondary && (
@@ -259,18 +202,10 @@ export default function Hero({ data }: { data: HeroData }) {
 
         <div className={s.tabs}>
           <span className={s.tabsLabel}>View</span>
-          <button
-            type="button"
-            aria-pressed={!fixed}
-            onClick={() => setFixed(false)}
-          >
+          <button type="button" aria-pressed={!fixed} onClick={() => setFixed(false)}>
             As it runs today
           </button>
-          <button
-            type="button"
-            aria-pressed={fixed}
-            onClick={() => setFixed(true)}
-          >
+          <button type="button" aria-pressed={fixed} onClick={() => setFixed(true)}>
             Automated
           </button>
           <p className={s.hint} aria-live="polite">
@@ -290,11 +225,7 @@ export default function Hero({ data }: { data: HeroData }) {
                   <span className={s.neckTag} aria-hidden="true">
                     Bottleneck · queue builds here
                   </span>
-                  <button
-                    type="button"
-                    className={s.fix}
-                    onClick={() => setFixed(true)}
-                  >
+                  <button type="button" className={s.fix} onClick={() => setFixed(true)}>
                     Automate<span className={s.fixMore}> this step</span>
                   </button>
                 </>

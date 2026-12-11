@@ -14,27 +14,114 @@ import s from "./service-ai-automation.module.css";
  */
 
 type Via = "rule" | "model";
-const ITEMS: { from: string; subj: string; cat: string; via: Via; act: string }[] = [
-  { from: "ap@vendor.example.com", subj: "Invoice #882 attached", cat: "Invoice", via: "rule", act: "Matched to PO 4471, posted to AP" },
-  { from: "j.ito@example.com", subj: "Can’t log in again", cat: "Access", via: "rule", act: "Reset link sent" },
-  { from: "m.reyes@example.com", subj: "Third late order this month. Really?", cat: "Complaint", via: "model", act: "Reply drafted, a person approves" },
-  { from: "noreply@example.com", subj: "Out of office until Monday", cat: "Auto-reply", via: "rule", act: "Archived" },
-  { from: "legal@client.example.com", subj: "Does clause 7 cover data you host?", cat: "Contract", via: "model", act: "Clause cited, sent to legal" },
-  { from: "sam@example.com", subj: "Re: Re: order 1043", cat: "Duplicate", via: "rule", act: "Merged into #1043" },
-  { from: "pat@example.com", subj: "Could delivery move to the week after?", cat: "Change", via: "model", act: "New date read, order updated" },
-  { from: "billing@example.com", subj: "Receipt for subscription", cat: "Receipt", via: "rule", act: "Filed to finance" },
+const ITEMS: {
+  from: string;
+  subj: string;
+  cat: string;
+  via: Via;
+  act: string;
+}[] = [
+  {
+    from: "ap@vendor.example.com",
+    subj: "Invoice #882 attached",
+    cat: "Invoice",
+    via: "rule",
+    act: "Matched to PO 4471, posted to AP",
+  },
+  {
+    from: "j.ito@example.com",
+    subj: "Can’t log in again",
+    cat: "Access",
+    via: "rule",
+    act: "Reset link sent",
+  },
+  {
+    from: "m.reyes@example.com",
+    subj: "Third late order this month. Really?",
+    cat: "Complaint",
+    via: "model",
+    act: "Reply drafted, a person approves",
+  },
+  {
+    from: "noreply@example.com",
+    subj: "Out of office until Monday",
+    cat: "Auto-reply",
+    via: "rule",
+    act: "Archived",
+  },
+  {
+    from: "legal@client.example.com",
+    subj: "Does clause 7 cover data you host?",
+    cat: "Contract",
+    via: "model",
+    act: "Clause cited, sent to legal",
+  },
+  {
+    from: "sam@example.com",
+    subj: "Re: Re: order 1043",
+    cat: "Duplicate",
+    via: "rule",
+    act: "Merged into #1043",
+  },
+  {
+    from: "pat@example.com",
+    subj: "Could delivery move to the week after?",
+    cat: "Change",
+    via: "model",
+    act: "New date read, order updated",
+  },
+  {
+    from: "billing@example.com",
+    subj: "Receipt for subscription",
+    cat: "Receipt",
+    via: "rule",
+    act: "Filed to finance",
+  },
 ];
 const ACTS = [
-  { name: "Inbox", cap: "Eight requests land in one shared inbox. Nobody owns them yet." },
-  { name: "Classify", cap: "Each request gets a type: invoice, access, complaint, contract and the rest." },
-  { name: "Route", cap: "Five match a fixed pattern, so a rule takes them. Three need reading, so only those go to a model." },
-  { name: "Act", cap: "Rules act at once. The model reads and drafts; anything sent to a customer waits for a person." },
-  { name: "Close", cap: "All eight closed and logged. The model ran three times, not eight." },
+  {
+    name: "Inbox",
+    cap: "Eight requests land in one shared inbox. Nobody owns them yet.",
+  },
+  {
+    name: "Classify",
+    cap: "Each request gets a type: invoice, access, complaint, contract and the rest.",
+  },
+  {
+    name: "Route",
+    cap: "Five match a fixed pattern, so a rule takes them. Three need reading, so only those go to a model.",
+  },
+  {
+    name: "Act",
+    cap: "Rules act at once. The model reads and drafts; anything sent to a customer waits for a person.",
+  },
+  {
+    name: "Close",
+    cap: "All eight closed and logged. The model ran three times, not eight.",
+  },
 ];
 const LAST = ACTS.length - 1;
 
-const PILE: [number, number, number][] = [[31, 4, -5], [38, 8, 4], [33, 12, -2], [45, 3, 6], [41, 13, -7], [48, 9, 3], [36, 17, 2], [47, 17, -4]];
-const PILE_M: [number, number, number][] = [[6, 12, -5], [42, 22, 4], [12, 36, -3], [46, 6, 6], [26, 52, -6], [50, 44, 3], [4, 70, 2], [40, 78, -4]];
+const PILE: [number, number, number][] = [
+  [31, 4, -5],
+  [38, 8, 4],
+  [33, 12, -2],
+  [45, 3, 6],
+  [41, 13, -7],
+  [48, 9, 3],
+  [36, 17, 2],
+  [47, 17, -4],
+];
+const PILE_M: [number, number, number][] = [
+  [6, 12, -5],
+  [42, 22, 4],
+  [12, 36, -3],
+  [46, 6, 6],
+  [26, 52, -6],
+  [50, 44, 3],
+  [4, 70, 2],
+  [40, 78, -4],
+];
 const lanePos = (n: number) => ITEMS.slice(0, n).filter((x) => x.via === ITEMS[n].via).length;
 
 /** Where card n sits in act a: [x, y, rotate, scale] for desktop then phone. */
@@ -42,8 +129,16 @@ function at(n: number, a: number): { d: number[]; m: number[] } {
   const k = lanePos(n);
   const model = ITEMS[n].via === "model";
   if (a === 0) return { d: [...PILE[n], 1], m: [...PILE_M[n], 1] };
-  if (a === 1) return { d: [13 + (n % 4) * 19, 4 + Math.floor(n / 4) * 8.5, 0, 1], m: [2 + (n % 2) * 50, 8 + Math.floor(n / 2) * 20, 0, 1] };
-  if (a < 4) return { d: [19 + k * 16, model ? 14.5 : 4, 0, 1], m: [2 + (k % 2) * 50, (model ? 69 : 7) + Math.floor(k / 2) * 18, 0, 1] };
+  if (a === 1)
+    return {
+      d: [13 + (n % 4) * 19, 4 + Math.floor(n / 4) * 8.5, 0, 1],
+      m: [2 + (n % 2) * 50, 8 + Math.floor(n / 2) * 20, 0, 1],
+    };
+  if (a < 4)
+    return {
+      d: [19 + k * 16, model ? 14.5 : 4, 0, 1],
+      m: [2 + (k % 2) * 50, (model ? 69 : 7) + Math.floor(k / 2) * 18, 0, 1],
+    };
   return { d: [86, 20, 0, 0.3], m: [27, 80, 0, 0.3] };
 }
 
@@ -61,7 +156,9 @@ export default function Hero({ data }: { data: HeroData }) {
       setPlaying(false);
       setA(LAST);
     }
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.2,
+    });
     if (root.current) io.observe(root.current);
     return () => io.disconnect();
   }, []);
@@ -101,7 +198,17 @@ export default function Hero({ data }: { data: HeroData }) {
 
           {ITEMS.map((it, n) => {
             const p = at(n, a);
-            const style = { "--x": p.d[0], "--y": p.d[1], "--r": `${p.d[2]}deg`, "--s": p.d[3], "--mx": p.m[0], "--my": p.m[1], "--mr": `${p.m[2]}deg`, "--ms": p.m[3], "--i": n } as CSSProperties;
+            const style = {
+              "--x": p.d[0],
+              "--y": p.d[1],
+              "--r": `${p.d[2]}deg`,
+              "--s": p.d[3],
+              "--mx": p.m[0],
+              "--my": p.m[1],
+              "--mr": `${p.m[2]}deg`,
+              "--ms": p.m[3],
+              "--i": n,
+            } as CSSProperties;
             return (
               <div key={it.subj} className={s.card} style={style} data-via={it.via} aria-hidden="true">
                 <p className={s.from}>{it.from}</p>
@@ -149,7 +256,11 @@ export default function Hero({ data }: { data: HeroData }) {
               <button type="button" onClick={() => go(n)} aria-current={n === a ? "step" : undefined} aria-label={`Act ${n + 1}: ${x.name}`}>
                 <span>{String(n + 1).padStart(2, "0")}</span>
                 <em>{x.name}</em>
-                <i style={{ animationPlayState: playing && inView && n === a ? "running" : "paused" }} />
+                <i
+                  style={{
+                    animationPlayState: playing && inView && n === a ? "running" : "paused",
+                  }}
+                />
               </button>
             </li>
           ))}

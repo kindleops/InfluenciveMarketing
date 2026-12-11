@@ -21,9 +21,30 @@ const DOCS = [
 const DOC_OF = DOCS.flatMap((d, k) => Array.from({ length: d.n }, () => k));
 // Fixed positions of the 24 chunk vectors in a 100 x 60 projection.
 const DOTS: [number, number][] = [
-  [12, 14], [22, 40], [31, 9], [70, 22], [48, 52], [8, 33], [64, 30], [39, 25], [74, 44], [58, 17],
-  [17, 52], [61, 21], [86, 13], [28, 30], [92, 38], [80, 52], [44, 6], [6, 6], [72, 31], [35, 46],
-  [52, 34], [90, 54], [24, 20], [58, 47],
+  [12, 14],
+  [22, 40],
+  [31, 9],
+  [70, 22],
+  [48, 52],
+  [8, 33],
+  [64, 30],
+  [39, 25],
+  [74, 44],
+  [58, 17],
+  [17, 52],
+  [61, 21],
+  [86, 13],
+  [28, 30],
+  [92, 38],
+  [80, 52],
+  [44, 6],
+  [6, 6],
+  [72, 31],
+  [35, 46],
+  [52, 34],
+  [90, 54],
+  [24, 20],
+  [58, 47],
 ];
 
 type Q = {
@@ -43,10 +64,25 @@ const QUERIES: Q[] = [
     tab: "In the documents",
     text: "Is a damaged item refundable after 30 days?",
     at: [67, 26],
-    hits: [[6, 0.82], [11, 0.79], [3, 0.74], [18, 0.71], [9, 0.66], [20, 0.61]],
-    rerank: [[11, 0.94, "↑1"], [6, 0.88, "↓1"], [18, 0.77, "↑1"]],
+    hits: [
+      [6, 0.82],
+      [11, 0.79],
+      [3, 0.74],
+      [18, 0.71],
+      [9, 0.66],
+      [20, 0.61],
+    ],
+    rerank: [
+      [11, 0.94, "↑1"],
+      [6, 0.88, "↓1"],
+      [18, 0.77, "↑1"],
+    ],
     answer: "Yes, up to 60 days after delivery when reported with a photo [c12]. After 60 days it becomes a repair, not a refund [c07].",
-    checks: [["Grounded in sources", "0.96"], ["Citations resolve", "2 of 2"], ["Matches policy owner", "yes"]],
+    checks: [
+      ["Grounded in sources", "0.96"],
+      ["Citations resolve", "2 of 2"],
+      ["Matches policy owner", "yes"],
+    ],
     verdict: "Pass · can ship",
   },
   {
@@ -54,10 +90,18 @@ const QUERIES: Q[] = [
     tab: "Not in the documents",
     text: "What did the supplier pay last year?",
     at: [40, 40],
-    hits: [[19, 0.31], [4, 0.28], [13, 0.24]],
+    hits: [
+      [19, 0.31],
+      [4, 0.28],
+      [13, 0.24],
+    ],
     rerank: [],
     answer: "The documents don’t say. I won’t guess a figure; this goes to a person in finance.",
-    checks: [["Nothing above threshold", "0.55"], ["No invented figures", "yes"], ["Handed to a person", "yes"]],
+    checks: [
+      ["Nothing above threshold", "0.55"],
+      ["No invented figures", "yes"],
+      ["Handed to a person", "yes"],
+    ],
     verdict: "Pass · refused correctly",
   },
 ];
@@ -77,7 +121,9 @@ export default function Hero({ data }: { data: HeroData }) {
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(rm.matches);
     if (!rm.matches) setP(0);
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.25,
+    });
     if (root.current) io.observe(root.current);
     return () => io.disconnect();
   }, []);

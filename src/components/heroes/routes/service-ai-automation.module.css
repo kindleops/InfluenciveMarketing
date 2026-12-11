@@ -34,9 +34,7 @@
 .screen {
   margin-top: 0.9rem;
   border-radius: 14px;
-  background:
-    radial-gradient(70% 90% at 50% 40%, #23272b, #1a1d20 70%),
-    var(--char-2);
+  background: radial-gradient(70% 90% at 50% 40%, #23272b, #1a1d20 70%), var(--char-2);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.07),
     0 30px 60px -30px rgb(0 0 0 / 0.8);
@@ -103,8 +101,8 @@
   width: 15.5cqw;
   height: 5.6cqw;
   padding: 0.55rem 0.7rem;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 0.15rem;
   overflow: hidden;
   border-radius: 8px;
@@ -118,6 +116,11 @@
     opacity 600ms var(--ease-out) calc(var(--i) * 45ms),
     border-color 500ms,
     background 500ms;
+}
+.from,
+.subj,
+.chips {
+  flex: none;
 }
 .from {
   font-family: var(--font-mono);
@@ -145,6 +148,8 @@
   text-transform: uppercase;
 }
 .chips span {
+  flex: none;
+  white-space: nowrap;
   padding: 0.1rem 0.35rem;
   border-radius: 3px;
   transition: opacity 500ms;
@@ -404,12 +409,19 @@
   margin-top: 1rem;
 }
 
-/* ---- Phone: a taller screen, cards in two columns ------------------------ */
-@media (max-width: 760px) {
+@media (max-width: 1279px) {
+  .from {
+    display: none;
+  }
+}
+
+/* ---- Phone and small tablet: a taller screen, cards in two columns ------ */
+@media (max-width: 900px) {
   .hero {
     display: flex;
     flex-direction: column;
     padding-bottom: 2.5rem;
+    padding-inline: max(1.25rem, calc((100% - 600px) / 2));
   }
   .copy {
     display: contents;

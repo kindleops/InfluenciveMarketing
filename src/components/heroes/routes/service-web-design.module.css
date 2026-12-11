@@ -525,9 +525,8 @@
   }
 }
 
+/* Reduced motion keeps the ink-in: it is a change of opacity, not movement. */
 @media (prefers-reduced-motion: reduce) {
-  .h1,
-  .notes,
   .grid i {
     animation: none;
   }

@@ -23,9 +23,7 @@
   padding: calc(var(--header-h) + 0.75rem) clamp(1.25rem, 2.6vw, 2.5rem) 1.5rem;
   min-height: min(100svh, 940px);
   color: var(--ink);
-  background:
-    radial-gradient(34% 46% at 50% 64%, rgb(110 90 255 / 0.075), transparent 72%),
-    linear-gradient(180deg, #000 0%, var(--ob) 40%, #050407 100%);
+  background: radial-gradient(34% 46% at 50% 64%, rgb(110 90 255 / 0.075), transparent 72%), linear-gradient(180deg, #000 0%, var(--ob) 40%, #050407 100%);
 }
 
 .top {
@@ -135,7 +133,10 @@
   transform: translate(-50%, -50%);
   border-radius: 2px;
   background: rgb(255 183 104 / 0.45);
-  transition: background 400ms, box-shadow 400ms, height 500ms var(--ease-out);
+  transition:
+    background 400ms,
+    box-shadow 400ms,
+    height 500ms var(--ease-out);
 }
 .door[data-tone="waiting"] {
   background: var(--warm);
@@ -163,7 +164,9 @@
   border: 1px solid rgb(255 255 255 / 0.11);
   border-radius: 6px;
   background: #08080c;
-  transition: border-color 400ms, box-shadow 400ms;
+  transition:
+    border-color 400ms,
+    box-shadow 400ms;
 }
 .k {
   display: flex;
@@ -364,7 +367,10 @@
   font-weight: 560;
   color: #ffd9b0;
   cursor: pointer;
-  transition: background 300ms, color 300ms, box-shadow 300ms;
+  transition:
+    background 300ms,
+    color 300ms,
+    box-shadow 300ms;
 }
 .gate:disabled {
   cursor: default;
@@ -397,7 +403,9 @@
   line-height: 1.4;
   color: var(--ink-2);
   overflow: hidden;
-  transition: border-color 500ms, background 500ms;
+  transition:
+    border-color 500ms,
+    background 500ms;
 }
 .deliverable p:last-child {
   margin-top: 0.4rem;

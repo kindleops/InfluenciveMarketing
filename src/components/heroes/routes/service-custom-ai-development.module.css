@@ -245,7 +245,9 @@
   background: #fff;
   border: 1px solid var(--rule);
   border-radius: 3px;
-  box-shadow: 3px 3px 0 -1px #fff, 3px 3px 0 0 var(--rule);
+  box-shadow:
+    3px 3px 0 -1px #fff,
+    3px 3px 0 0 var(--rule);
   font-family: var(--font-mono);
   font-size: 11px;
   overflow: hidden;
@@ -269,7 +271,9 @@
   aspect-ratio: 1.5;
   border-radius: 1.5px;
   background: #1f3fd1;
-  transition: opacity 400ms calc(var(--n) * 22ms), box-shadow 300ms;
+  transition:
+    opacity 400ms calc(var(--n) * 22ms),
+    box-shadow 300ms;
 }
 .chunks i[data-doc="1"] {
   background: #7287e6;
@@ -278,7 +282,9 @@
   background: #b9c5f2;
 }
 .chunks i[data-hit] {
-  box-shadow: 0 0 0 1.5px #f6f7fb, 0 0 0 3px var(--ink);
+  box-shadow:
+    0 0 0 1.5px #f6f7fb,
+    0 0 0 3px var(--ink);
 }
 .stages > li[data-s="wait"] .chunks i {
   opacity: 0;
@@ -308,7 +314,10 @@
   stroke: var(--accent);
   stroke-width: 0.5;
   stroke-dasharray: 1.5 1.2;
-  transition: cx 600ms var(--ease-out), cy 600ms var(--ease-out), r 600ms var(--ease-out);
+  transition:
+    cx 600ms var(--ease-out),
+    cy 600ms var(--ease-out),
+    r 600ms var(--ease-out);
 }
 .qmark {
   stroke: #d0350e;

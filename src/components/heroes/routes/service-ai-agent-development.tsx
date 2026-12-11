@@ -18,47 +18,206 @@ import s from "./service-ai-agent-development.module.css";
 type P = [number, number];
 type Move = "orchRes" | "resDraft" | "draftWall" | "draftVer" | "verGate";
 type Role = "res" | "draft" | "ver";
-type Step = { hub: string; log: string; active?: Role | "hub"; move?: Move; pkt?: string; call?: [Role, string, string]; tone?: "block" | "wait" | "ok" };
+type Step = {
+  hub: string;
+  log: string;
+  active?: Role | "hub";
+  move?: Move;
+  pkt?: string;
+  call?: [Role, string, string];
+  tone?: "block" | "wait" | "ok";
+};
 
 const ROUTES: Record<"d" | "m", Record<Move, P[]>> = {
   d: {
-    orchRes: [[27, 15], [25, 15], [25, 7.5], [23, 7.5]],
-    resDraft: [[23, 7.5], [25, 7.5], [25, 22.5], [23, 22.5]],
-    draftWall: [[23, 22.5], [25, 22.5], [25, 27], [51, 27], [51, 15], [77, 15]],
-    draftVer: [[23, 22.5], [25, 22.5], [25, 3], [51, 3], [51, 7.5], [53, 7.5]],
-    verGate: [[53, 7.5], [51, 7.5], [51, 15], [77, 15]],
+    orchRes: [
+      [27, 15],
+      [25, 15],
+      [25, 7.5],
+      [23, 7.5],
+    ],
+    resDraft: [
+      [23, 7.5],
+      [25, 7.5],
+      [25, 22.5],
+      [23, 22.5],
+    ],
+    draftWall: [
+      [23, 22.5],
+      [25, 22.5],
+      [25, 27],
+      [51, 27],
+      [51, 15],
+      [77, 15],
+    ],
+    draftVer: [
+      [23, 22.5],
+      [25, 22.5],
+      [25, 3],
+      [51, 3],
+      [51, 7.5],
+      [53, 7.5],
+    ],
+    verGate: [
+      [53, 7.5],
+      [51, 7.5],
+      [51, 15],
+      [77, 15],
+    ],
   },
   m: {
-    orchRes: [[50, 41], [50, 39], [24, 39], [24, 36]],
-    resDraft: [[24, 36], [24, 39], [5, 39], [5, 65], [24, 65], [24, 68]],
-    draftWall: [[24, 68], [24, 65], [50, 65], [50, 107]],
-    draftVer: [[24, 68], [24, 65], [95, 65], [95, 39], [76, 39], [76, 36]],
-    verGate: [[76, 36], [76, 39], [95, 39], [95, 65], [50, 65], [50, 107]],
+    orchRes: [
+      [50, 41],
+      [50, 39],
+      [24, 39],
+      [24, 36],
+    ],
+    resDraft: [
+      [24, 36],
+      [24, 39],
+      [5, 39],
+      [5, 65],
+      [24, 65],
+      [24, 68],
+    ],
+    draftWall: [
+      [24, 68],
+      [24, 65],
+      [50, 65],
+      [50, 107],
+    ],
+    draftVer: [
+      [24, 68],
+      [24, 65],
+      [95, 65],
+      [95, 39],
+      [76, 39],
+      [76, 36],
+    ],
+    verGate: [
+      [76, 36],
+      [76, 39],
+      [95, 39],
+      [95, 65],
+      [50, 65],
+      [50, 107],
+    ],
   },
 };
 
 const STEPS: Step[] = [
-  { hub: "Task received", active: "hub", log: "task.received · refund request, order 4471" },
-  { hub: "Planning the run", active: "hub", log: "plan · research → draft → verify → approve" },
-  { hub: "Briefing the researcher", move: "orchRes", pkt: "brief · order 4471", log: "handoff · orchestrator → researcher" },
-  { hub: "Researcher is working", active: "res", call: ["res", 'orders.lookup({ id: "4471" })', "→ total 64.00 · delivered 28 Nov"], log: 'orders.lookup({ id: "4471" }) → found' },
-  { hub: "Researcher is working", active: "res", call: ["res", 'policy.search({ q: "damaged" })', "→ §4.2 damaged on arrival: full refund"], log: 'policy.search({ q: "damaged" }) → §4.2' },
-  { hub: "Findings to the drafter", move: "resDraft", pkt: "findings + §4.2", log: "handoff · researcher → drafter" },
-  { hub: "Drafter is working", active: "draft", call: ["draft", 'refund.draft({ id: "4471", amt: 64.00 })', "→ R-4471 drafted, not sent"], log: "refund.draft(…) → R-4471 (draft)" },
-  { hub: "Drafter tried to pay out", move: "draftWall", pkt: "payments.send(64.00)", tone: "block", log: "blocked · payments.send is outside agent scope" },
-  { hub: "Draft to the verifier", move: "draftVer", pkt: "draft R-4471", log: "handoff · drafter → verifier" },
-  { hub: "Verifier is checking", active: "ver", call: ["ver", "check.amount({ max: 64.00 })", "→ amount ✓ · policy cited ✓"], log: "check.amount ✓ · check.citation ✓" },
-  { hub: "Paused for a person", move: "verGate", pkt: "R-4471 · approve?", tone: "wait", log: "approval.requested · run paused" },
-  { hub: "Approved by a person", tone: "ok", log: "approved · payments.send(64.00) runs on a person’s authority" },
-  { hub: "Done. The run stopped.", tone: "ok", log: "complete · refund issued, reply sent, trace saved" },
+  {
+    hub: "Task received",
+    active: "hub",
+    log: "task.received · refund request, order 4471",
+  },
+  {
+    hub: "Planning the run",
+    active: "hub",
+    log: "plan · research → draft → verify → approve",
+  },
+  {
+    hub: "Briefing the researcher",
+    move: "orchRes",
+    pkt: "brief · order 4471",
+    log: "handoff · orchestrator → researcher",
+  },
+  {
+    hub: "Researcher is working",
+    active: "res",
+    call: ["res", 'orders.lookup({ id: "4471" })', "→ total 64.00 · delivered 28 Nov"],
+    log: 'orders.lookup({ id: "4471" }) → found',
+  },
+  {
+    hub: "Researcher is working",
+    active: "res",
+    call: ["res", 'policy.search({ q: "damaged" })', "→ §4.2 damaged on arrival: full refund"],
+    log: 'policy.search({ q: "damaged" }) → §4.2',
+  },
+  {
+    hub: "Findings to the drafter",
+    move: "resDraft",
+    pkt: "findings + §4.2",
+    log: "handoff · researcher → drafter",
+  },
+  {
+    hub: "Drafter is working",
+    active: "draft",
+    call: ["draft", 'refund.draft({ id: "4471", amt: 64.00 })', "→ R-4471 drafted, not sent"],
+    log: "refund.draft(…) → R-4471 (draft)",
+  },
+  {
+    hub: "Drafter tried to pay out",
+    move: "draftWall",
+    pkt: "payments.send(64.00)",
+    tone: "block",
+    log: "blocked · payments.send is outside agent scope",
+  },
+  {
+    hub: "Draft to the verifier",
+    move: "draftVer",
+    pkt: "draft R-4471",
+    log: "handoff · drafter → verifier",
+  },
+  {
+    hub: "Verifier is checking",
+    active: "ver",
+    call: ["ver", "check.amount({ max: 64.00 })", "→ amount ✓ · policy cited ✓"],
+    log: "check.amount ✓ · check.citation ✓",
+  },
+  {
+    hub: "Paused for a person",
+    move: "verGate",
+    pkt: "R-4471 · approve?",
+    tone: "wait",
+    log: "approval.requested · run paused",
+  },
+  {
+    hub: "Approved by a person",
+    tone: "ok",
+    log: "approved · payments.send(64.00) runs on a person’s authority",
+  },
+  {
+    hub: "Done. The run stopped.",
+    tone: "ok",
+    log: "complete · refund issued, reply sent, trace saved",
+  },
 ];
 const WAIT = 10;
 const LAST = STEPS.length - 1;
 
-const ROLES: { id: Role; name: string; scope: string; tools: string; d: number[]; m: number[] }[] = [
-  { id: "res", name: "Researcher", scope: "read only", tools: "orders.lookup · policy.search", d: [1, 1.5, 22, 12], m: [0, 0, 48, 36] },
-  { id: "draft", name: "Drafter", scope: "drafts only", tools: "refund.draft · reply.compose", d: [1, 16.5, 22, 12], m: [0, 68, 48, 36] },
-  { id: "ver", name: "Verifier", scope: "read only", tools: "check.amount · check.citation", d: [53, 1.5, 22, 12], m: [52, 0, 48, 36] },
+const ROLES: {
+  id: Role;
+  name: string;
+  scope: string;
+  tools: string;
+  d: number[];
+  m: number[];
+}[] = [
+  {
+    id: "res",
+    name: "Researcher",
+    scope: "read only",
+    tools: "orders.lookup · policy.search",
+    d: [1, 1.5, 22, 12],
+    m: [0, 0, 48, 36],
+  },
+  {
+    id: "draft",
+    name: "Drafter",
+    scope: "drafts only",
+    tools: "refund.draft · reply.compose",
+    d: [1, 16.5, 22, 12],
+    m: [0, 68, 48, 36],
+  },
+  {
+    id: "ver",
+    name: "Verifier",
+    scope: "read only",
+    tools: "check.amount · check.citation",
+    d: [53, 1.5, 22, 12],
+    m: [52, 0, 48, 36],
+  },
 ];
 const REGISTRY: [string, string, boolean?][] = [
   ["orders.lookup(id: str)", "researcher"],
@@ -75,7 +234,17 @@ const PLAN: [string, string, number, number][] = [
   ["Approve", "a person", 10, 12],
 ];
 
-const box = (d: number[], m: number[]) => ({ "--x": d[0], "--y": d[1], "--w": d[2], "--h": d[3], "--mx": m[0], "--my": m[1], "--mw": m[2], "--mh": m[3] }) as CSSProperties;
+const box = (d: number[], m: number[]) =>
+  ({
+    "--x": d[0],
+    "--y": d[1],
+    "--w": d[2],
+    "--h": d[3],
+    "--mx": m[0],
+    "--my": m[1],
+    "--mw": m[2],
+    "--mh": m[3],
+  }) as CSSProperties;
 const tf = ([x, y]: P, a = "-50%, -50%") => `translate(${x}cqw, ${y}cqw) translate(${a})`;
 
 export default function Hero({ data }: { data: HeroData }) {
@@ -99,7 +268,9 @@ export default function Hero({ data }: { data: HeroData }) {
     if (rm.matches) setI(WAIT);
     mw.addEventListener("change", sync);
     rm.addEventListener("change", sync);
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.2,
+    });
     if (root.current) io.observe(root.current);
     return () => {
       mw.removeEventListener("change", sync);
@@ -135,7 +306,10 @@ export default function Hero({ data }: { data: HeroData }) {
     el.style.transform = at(pts.length - 1);
     const a = el.animate(
       pts.map((_, k) => ({ transform: at(k), offset: acc[k] / total })),
-      { duration: 700 + total * (wide ? 18 : 9), easing: "cubic-bezier(.5,0,.2,1)" },
+      {
+        duration: 700 + total * (wide ? 18 : 9),
+        easing: "cubic-bezier(.5,0,.2,1)",
+      },
     );
     return () => a.cancel();
   }, [i, wide, reduced]);
@@ -209,7 +383,10 @@ export default function Hero({ data }: { data: HeroData }) {
             ))}
           </ol>
           <p className={s.status} aria-live="polite">
-            <span>{String(i + 1).padStart(2, "0")}/{STEPS.length}</span> {step.hub}
+            <span>
+              {String(i + 1).padStart(2, "0")}/{STEPS.length}
+            </span>{" "}
+            {step.hub}
           </p>
         </div>
 
@@ -249,11 +426,7 @@ export default function Hero({ data }: { data: HeroData }) {
           </button>
           <div className={s.deliverable} data-on={i === LAST || undefined}>
             <p className={s.k}>Deliverable</p>
-            {i === LAST ? (
-              <p>Refund R-4471 issued · reply sent to customer@example.com · 13-step trace saved</p>
-            ) : (
-              <p>Appears once a person approves.</p>
-            )}
+            {i === LAST ? <p>Refund R-4471 issued · reply sent to customer@example.com · 13-step trace saved</p> : <p>Appears once a person approves.</p>}
           </div>
         </div>
 

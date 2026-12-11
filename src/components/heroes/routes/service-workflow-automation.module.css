@@ -179,7 +179,9 @@
   fill: #fff;
   stroke: #2b2e33;
   stroke-width: 1;
-  transition: fill 400ms, stroke 400ms;
+  transition:
+    fill 400ms,
+    stroke 400ms;
 }
 .step text {
   font-size: 12.5px;
