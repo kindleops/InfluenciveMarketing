@@ -20,6 +20,8 @@ export type EmailContent = {
   paragraphs: string[];
   /** Label/value facts, e.g. invoice number and amount. */
   facts?: [string, string][];
+  /** A titled block of plain lines kept together, e.g. bank-transfer remittance details. */
+  block?: { title: string; lines: string[] };
   action?: { label: string; url: string };
   /** Small print under the action (expiry, why they received it). */
   footnote?: string;
@@ -69,6 +71,9 @@ export function renderLayout(c: EmailContent): RenderedEmail {
         )
         .join("")}</table>`
     : "";
+  const block = c.block?.lines.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;border-collapse:collapse;"><tr><td style="padding:14px 16px;border:1px solid ${C.line};border-radius:8px;font-size:14px;line-height:1.6;color:${C.text};"><p style="margin:0 0 6px;font-size:14px;font-weight:600;color:${C.text};">${escapeHtml(c.block.title)}</p>${c.block.lines.map((l) => escapeHtml(l)).join("<br>")}</td></tr></table>`
+    : "";
   const button =
     action?.url
       ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px;"><tr><td style="border-radius:8px;background:${C.action};" bgcolor="${C.action}"><a href="${escapeHtml(action.url)}" style="display:inline-block;padding:12px 20px;font-size:16px;font-weight:600;line-height:1.2;color:${C.actionText};text-decoration:none;border-radius:8px;">${escapeHtml(action.label)}</a></td></tr></table><p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:${C.muted};word-break:break-all;">Or open this link: <a href="${escapeHtml(action.url)}" style="color:${C.action};">${escapeHtml(action.url)}</a></p>`
@@ -103,6 +108,7 @@ export function renderLayout(c: EmailContent): RenderedEmail {
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;font-weight:600;color:${C.text};">${escapeHtml(c.heading)}</h1>
 ${c.paragraphs.map(p).join("\n")}
 ${facts}
+${block}
 ${button}
 ${foot}
 </td></tr>
@@ -117,6 +123,7 @@ ${foot}
     "",
     ...c.paragraphs.flatMap((t) => [t, ""]),
     ...(c.facts?.length ? [...c.facts.map(([k, v]) => `${k}: ${v}`), ""] : []),
+    ...(c.block?.lines.length ? [c.block.title, ...c.block.lines, ""] : []),
     ...(action?.url ? [`${action.label}: ${action.url}`, ""] : []),
     ...(c.footnote ? [c.footnote, ""] : []),
     `— ${brand.name}`,

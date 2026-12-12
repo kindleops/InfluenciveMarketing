@@ -27,6 +27,8 @@ export type LedgerRow = {
   provider_ref: string | null;
   payment_url: string | null;
   payment_state: PaymentState | null;
+  /** bank_transfer | stripe | both, set when issued (payments/bank-transfer.ts). */
+  payment_methods: string | null;
   issued_at: string | null;
   due_at: string | null;
   paid_at: string | null;
@@ -40,7 +42,7 @@ export async function invoiceLedger(db: Db, actor: Actor, page = 1) {
   const offset = Math.max(0, page - 1) * LEDGER_PAGE;
   const rows = await db.all<LedgerRow>(
     `SELECT i.id, i.number, i.company_id, c.name AS company_name, c.is_test AS company_test, i.is_test, i.project_id, p.ref AS project_ref, i.description, i.kind,
-            i.amount_cents, i.amount_paid_cents, i.amount_refunded_cents, i.currency, i.status, i.provider, i.provider_ref, i.payment_url, i.payment_state,
+            i.amount_cents, i.amount_paid_cents, i.amount_refunded_cents, i.currency, i.status, i.provider, i.provider_ref, i.payment_url, i.payment_state, i.payment_methods,
             i.issued_at, i.due_at, i.paid_at, i.created_at
      FROM invoices i JOIN companies c ON c.id = i.company_id LEFT JOIN projects p ON p.id = i.project_id
      ORDER BY i.created_at DESC LIMIT ? OFFSET ?`,

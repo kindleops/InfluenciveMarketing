@@ -105,6 +105,8 @@ export type StripeInvoice = {
   livemode: boolean;
   metadata: Record<string, string>;
   status_transitions?: { paid_at?: number | null; voided_at?: number | null; finalized_at?: number | null };
+  /** True when the invoice was marked paid outside Stripe (e.g. a bank transfer we recorded). */
+  paid_out_of_band?: boolean;
 };
 
 export type StripeCharge = {
@@ -166,6 +168,16 @@ export async function retrieveInvoice(providerRef: string) {
 
 export async function voidInvoice(invoiceId: string, providerRef: string, testRecord: boolean) {
   return stripeRequest<StripeInvoice>("POST", `/invoices/${encodeURIComponent(providerRef)}/void`, null, { idempotencyKey: `${invoiceId}:invoice.void`, testRecord });
+}
+
+/**
+ * Close a hosted invoice that the client paid another way (a bank transfer a
+ * person recorded), so its payment page can no longer take a second payment.
+ * Moves no money and touches no card: Stripe only records the invoice as
+ * paid out of band. Idempotent on our invoice id.
+ */
+export async function markPaidOutOfBand(invoiceId: string, providerRef: string, testRecord: boolean) {
+  return stripeRequest<StripeInvoice>("POST", `/invoices/${encodeURIComponent(providerRef)}/pay`, { paid_out_of_band: true }, { idempotencyKey: `${invoiceId}:invoice.paid_out_of_band`, testRecord });
 }
 
 export type StripeCreditNote = { id: string; object: "credit_note"; amount: number; invoice: string; livemode: boolean; status?: string };

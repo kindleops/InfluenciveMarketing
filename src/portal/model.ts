@@ -537,6 +537,8 @@ export interface Invoice {
   /** The provider's hosted page: pay while open, the receipt once paid. */
   paymentUrl?: string;
   paymentNote?: string;
+  /** Open and payable by bank transfer: quote this reference (the invoice number). */
+  bankReference?: string;
 }
 
 export interface Billing {
@@ -548,6 +550,14 @@ export interface Billing {
    */
   manual?: boolean;
   paymentMethod?: { brand: string; last4: string };
+  /**
+   * Bank transfer for open invoices that offer it: the configured remittance
+   * lines, or none configured (contact us). Absent when no open invoice can
+   * be paid by bank transfer, and never on test records.
+   */
+  bankTransfer?: { lines: string[] } | { contact: string };
+  /** Open test invoices: no payment expected, so no bank details are shown. */
+  bankTransferTestNote?: string;
   billingContact?: string;
   invoices: Invoice[];
   additionalWork: { id: string; title: string; approvedAt: ISODate; amount: number; status: "approved" | "in_progress" | "invoiced" }[];

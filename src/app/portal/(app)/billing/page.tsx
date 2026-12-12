@@ -47,7 +47,7 @@ export default async function BillingPage() {
     <>
       <PageHead
         title="Billing"
-        lead={billing.manual ? "Invoices your studio team has issued to you, whether each is settled, and a payment link where one is available." : "Your engagement, invoices and any additional work you’ve approved — all in one place."}
+        lead={billing.manual ? "Invoices your studio team has issued to you, whether each is settled, and how to pay each one." : "Your engagement, invoices and any additional work you’ve approved — all in one place."}
       />
       <div className={s.billing}>
         <div className={s.col}>
@@ -188,8 +188,32 @@ export default async function BillingPage() {
           <Panel as="section" aria-labelledby="pay-title">
             <PanelHead title="Payment" id="pay-title" />
             <div className={s.pad}>
-              {billing.manual ? (
-                <span>Invoices are recorded by the studio and settled outside the portal — there’s no online payment here. Message your team if you need a copy of an invoice.</span>
+              {billing.manual && billing.bankTransfer ? (
+                <>
+                  <strong>Pay by bank transfer</strong>
+                  {"lines" in billing.bankTransfer ? (
+                    <span data-testid="bank-transfer-details" style={{ whiteSpace: "pre-line" }}>
+                      {billing.bankTransfer.lines.join("\n")}
+                    </span>
+                  ) : (
+                    <span>{billing.bankTransfer.contact}</span>
+                  )}
+                  <span style={{ color: "var(--text-muted)" }}>
+                    Quote the invoice number as the payment reference so we can match your payment:{" "}
+                    {open
+                      .map((i) => i.bankReference)
+                      .filter(Boolean)
+                      .join(", ")}
+                    .
+                  </span>
+                </>
+              ) : billing.manual ? (
+                <span>
+                  {billing.bankTransferTestNote ??
+                    (open.some((i) => i.paymentUrl)
+                      ? "Open invoices with a payment link can be paid online; anything else is settled outside the portal. Message your team if you need a copy of an invoice."
+                      : "Invoices are recorded by the studio and settled outside the portal — there’s no online payment here. Message your team if you need a copy of an invoice.")}
+                </span>
               ) : (
                 <span>{billing.paymentMethod ? `${billing.paymentMethod.brand} ending ${billing.paymentMethod.last4}` : "No payment method on file"}</span>
               )}

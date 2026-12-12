@@ -5,6 +5,8 @@ import { ingestInquiry } from "@/server/crm";
 import { hit } from "@/server/ratelimit";
 import { sha256 } from "@/server/auth/password";
 import { drainAll } from "@/server/handlers";
+import { sendInquiryWebhook } from "@/server/inquiry-alert";
+import { siteUrl } from "@/server/email/layout";
 import { brand } from "@/config/brand";
 import { FLOWS } from "@/content/flows";
 import { PILLARS, type PillarId } from "@/content/pillars";
@@ -30,8 +32,12 @@ import {
  * Project inquiry endpoint.
  *
  * Delivery (configure at least one in production):
- *   INQUIRY_WEBHOOK_URL   POSTs the inquiry as JSON (Slack workflow, Zapier,
- *                         Make, a CRM webhook, …)
+ *   INQUIRY_WEBHOOK_URL   Slack, Discord, Microsoft Teams (Workflows) and
+ *                         Google Chat webhooks get that service's message
+ *                         format with the name, company and a link to the
+ *                         opportunity only; any other URL gets the inquiry
+ *                         as JSON (Zapier, Make, a CRM webhook, …). See
+ *                         src/server/inquiry-alert.ts for the guards.
  *   RESEND_API_KEY +
  *   INQUIRY_TO_EMAIL      sends a formatted email through Resend
  *   INQUIRY_FROM_EMAIL    optional sender (defaults to onboarding@resend.dev)
@@ -188,12 +194,11 @@ export async function POST(req: Request) {
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   const resendKey = process.env.RESEND_API_KEY;
   const to = process.env.INQUIRY_TO_EMAIL;
-  const deliveries: Promise<Response>[] = [];
+  const deliveries: Promise<{ ok: boolean; status: number }>[] = [];
 
   if (webhook) {
-    deliveries.push(
-      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(webhookPayload), signal: AbortSignal.timeout(8000) }),
-    );
+    const link = siteUrl(opportunityId ? `/workspace/opportunities/${opportunityId}` : "/workspace/opportunities");
+    deliveries.push(sendInquiryWebhook(webhook, { name: readable.name, company: readable.company, link }, webhookPayload));
   }
   if (resendKey && to) {
     const dash = (s: string | undefined | null) => s || "—";
@@ -239,6 +244,7 @@ export async function POST(req: Request) {
           subject: `New project inquiry — ${readable.company} (${readable.scope})${bp ? " · blueprint attached" : ""}`,
           text: lines.join("\n"),
         }),
+        signal: AbortSignal.timeout(8000),
       }),
     );
   }

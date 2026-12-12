@@ -549,9 +549,16 @@ export async function openDbPortal(db: Db, actor: ClientActor): Promise<Portal |
           isTest: r.isTest || r.testMode || undefined,
           paymentUrl: r.paymentUrl && /^https:\/\//.test(r.paymentUrl) ? r.paymentUrl : undefined,
           paymentNote: r.paymentStateLabel ?? undefined,
+          bankReference: r.remittance && r.remittance.kind !== "test" ? r.remittance.reference : undefined,
         };
       });
-      return { manual: true, invoices, additionalWork };
+      // One remittance block for every open invoice payable by bank transfer (the details are the same; the reference differs).
+      const bank = shown.map((r) => r.remittance).filter((x) => !!x);
+      const details = bank.find((x) => x.kind === "instructions");
+      const contact = bank.find((x) => x.kind === "contact");
+      const test = bank.find((x) => x.kind === "test");
+      const bankTransfer = details && details.kind === "instructions" ? { lines: details.lines } : contact && contact.kind === "contact" ? { contact: contact.note } : undefined;
+      return { manual: true, invoices, additionalWork, bankTransfer, bankTransferTestNote: test && test.kind === "test" ? test.note : undefined };
     },
 
     // Nothing is connected to this backend yet; the page says so.

@@ -116,6 +116,24 @@ export async function readiness(db: Db | null, actor: Actor) {
   add({ group: "Revenue", name: "Agreement templates reviewed", levels: REV, status: "founder", evidence: "SOW, MSA, NDA, change-order and recurring templates exist; not reviewed by counsel." });
   add({ group: "Revenue", name: "Signatures", levels: REV, status: "manual", evidence: process.env.SIGNPRO_API_URL?.trim() && process.env.SIGNPRO_API_KEY?.trim() ? "SignPro adapter configured; not yet verified against a reviewed SignPro deployment." : "SignPro adapter built and off (needs SIGNPRO_API_URL, SIGNPRO_API_KEY, SIGNPRO_WEBHOOK_SECRET and a reviewed SignPro release).", manual: "Send the approved agreement through an authorized e-signature tool; record signer, date, method and reference; founder or executive executes." });
   add({ group: "Revenue", name: "Invoicing and payment recording", levels: REV, status: pay?.status === "ok" ? "unverified" : "manual", evidence: pay ? `Last Stripe check: ${pay.detail}` : "No Stripe key.", manual: "Manual invoices in Billing; bank transfer; payment recorded with a reference." });
+  {
+    // Required in production once a real invoice payable by bank transfer exists; until then the founder supplies it.
+    const bankSet = has("BANK_TRANSFER_INSTRUCTIONS");
+    const bankInvoices = await q(
+      "SELECT COUNT(*) AS n FROM invoices i JOIN companies c ON c.id = i.company_id WHERE i.status IN ('issued','paid') AND i.is_test = 0 AND c.is_test = 0 AND i.provider <> 'stripe_test' AND (i.payment_methods IN ('bank_transfer','both') OR (i.payment_methods IS NULL AND i.provider = 'manual'))",
+    );
+    add({
+      group: "Revenue",
+      name: "Bank-transfer remittance details",
+      levels: REV,
+      status: bankSet ? "manual" : bankInvoices > 0 && env === "production" ? "blocked_config" : "founder",
+      evidence: bankSet
+        ? "BANK_TRANSFER_INSTRUCTIONS set: shown on open invoices payable by bank transfer, with the invoice number as the reference."
+        : `BANK_TRANSFER_INSTRUCTIONS not set: clients are asked to contact us for payment details.${bankInvoices ? ` ${bankInvoices} issued invoice(s) offer bank transfer.` : ""}`,
+      manual: "A person matches each incoming transfer by its reference and records the payment in Billing.",
+      next: bankSet ? undefined : "Founder supplies the business bank account's remittance details as a secret (docs/phase-x/PAYMENTS.md).",
+    });
+  }
   add({ group: "Revenue", name: "Verified business identity (entity, bank account, tax)", levels: REV, status: "founder", evidence: "Outside the software." });
 
   // Autonomous

@@ -16,6 +16,7 @@ import { NoAccess } from "@/components/workspace/delivery/NoAccess";
 import { billingOptions, invoiceLedger, type LedgerRow } from "@/components/workspace/billing/queries";
 import { billingSchedules, CADENCE_LABEL, today } from "@/server/payments/schedule";
 import { reconciliation, type ReconCategory } from "@/server/payments/reconciliation";
+import { bankTransferInstructions, effectivePaymentMethods, PAYMENT_METHODS_LABEL } from "@/server/payments/bank-transfer";
 import s from "@/components/workspace/automation/ops.module.css";
 import {
   cancelScheduleItemAction,
@@ -62,6 +63,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
   const db = await requireDb();
   const canWrite = staffCan(staff.role, "invoice.write");
   const provider = paymentProvider();
+  const bankConfigured = bankTransferInstructions() !== null;
   const compare = sp.compare === "1" && provider.connected;
   const [r, ledger, options, pol, sync, sched, rec] = await Promise.all([
     revenue(db),
@@ -110,9 +112,28 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
           inline
           hidden={{ invoiceId: i.id }}
           confirm={`Issue ${i.number} as a Stripe hosted invoice${provider.mode === "test" ? " in test mode" : ""}? The client pays on Stripe's page; nothing is charged by this system.`}
+        >
+          <Select
+            label="Client can pay by"
+            name="methods"
+            defaultValue="both"
+            options={[
+              { value: "both", label: PAYMENT_METHODS_LABEL.both },
+              { value: "stripe", label: `${PAYMENT_METHODS_LABEL.stripe} only` },
+            ]}
+          />
+        </ActionForm>
+      ),
+      i.status === "draft" && (
+        <ActionForm
+          key="issue"
+          action={issueInvoiceAction}
+          submit={provider.connected ? "Mark issued (bank transfer)" : "Mark issued"}
+          inline
+          hidden={{ invoiceId: i.id }}
+          confirm={`Mark ${i.number} as issued for payment by bank transfer? The client sees the bank-transfer details${bankConfigured ? "" : " (none are configured: they are asked to contact you)"} with ${i.number} as the reference. Nothing is charged.`}
         />
       ),
-      i.status === "draft" && <ActionForm key="issue" action={issueInvoiceAction} submit="Mark issued" inline hidden={{ invoiceId: i.id }} confirm={`Mark ${i.number} as issued? Send it through your accounting system; this system does not send it.`} />,
       i.status === "issued" && (
         <ActionForm key="pay" action={recordPaymentAction} submit="Record payment" inline hidden={{ invoiceId: i.id }}>
           <Field label="Payment reference" name="reference" required placeholder="Bank or accounting ref" />
@@ -242,6 +263,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
               </span>,
               <span key="pv" className={`${s.small} ${s.nowrap}`}>
                 {PROVIDER_LABEL[i.provider] ?? i.provider}
+                {i.status !== "draft" && <span className={s.muted}> · {PAYMENT_METHODS_LABEL[effectivePaymentMethods(i.payment_methods, i.provider)]}</span>}
               </span>,
               i.payment_url && i.status !== "void" ? (
                 <a key="u" className={s.ext} href={i.payment_url} target="_blank" rel="noopener noreferrer">

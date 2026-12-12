@@ -956,4 +956,14 @@ ALTER TABLE agreements ADD COLUMN provider_ref TEXT;
 CREATE INDEX IF NOT EXISTS agreements_provider_ref ON agreements(provider_ref);
 `,
   },
+  {
+    id: "0007_invoice_payment_methods",
+    // Which payment pathways an issued invoice offers: bank_transfer, stripe
+    // or both (payments/bank-transfer.ts). Set when the invoice is issued;
+    // NULL on invoices issued before this, which keep their old behaviour.
+    // The bank details themselves are configuration, never stored here.
+    sql: `
+ALTER TABLE invoices ADD COLUMN payment_methods TEXT;
+`,
+  },
 ];

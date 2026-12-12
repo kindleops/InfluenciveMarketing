@@ -51,7 +51,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
-| `INQUIRY_WEBHOOK_URL` | Optional webhook that receives each new inquiry. | production, preview | optional | yes | https URL | Inquiries are saved and visible in the workspace; no webhook delivery. |
+| `INQUIRY_WEBHOOK_URL` | Optional webhook that receives each new inquiry. Slack, Discord, Microsoft Teams (Workflows) and Google Chat webhook URLs are recognised and get a chat message with the name, company and a workspace link only; any other https URL gets the full inquiry as JSON. | production, preview | optional | yes | https URL | Inquiries are saved and visible in the workspace; no webhook delivery. |
 | `INQUIRY_TO_EMAIL` | Studio inbox for new-inquiry alerts (via Resend). | production, preview | optional | no | name@domain | No inquiry alert email. |
 | `INQUIRY_FROM_EMAIL` | Sender for inquiry alerts. | production, preview | optional | no | Name <name@verified-domain> | No inquiry alert email. |
 | `NEXT_PUBLIC_BOOKING_URL` | An approved booking page (https) offered after a brief is sent, for the first conversation. Build-time variable. | production, preview, development | optional | no | https URL of an approved scheduling page | No booking link; the confirmation says we reply with times (manual scheduling). |
@@ -70,7 +70,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
 | `AI_PROVIDER` | Which model provider the intelligence layer uses. | production, preview, development | optional | no | anthropic \| test \| none (default: anthropic when ANTHROPIC_API_KEY is set, else none) | Rules-based planning and drafting only, labelled as such. |
-| `ANTHROPIC_API_KEY` | Anthropic API key for the intelligence layer (ASCNDIX's own key, not another product's). | production, preview | optional | yes | sk-ant-… | AI features show as unavailable; rules-based fallbacks remain. |
+| `ANTHROPIC_API_KEY` | Anthropic API key for the intelligence layer (Ascervon's own key, not another product's). | production, preview | optional | yes | sk-ant-… | AI features show as unavailable; rules-based fallbacks remain. |
 | `AI_MODEL_FAST` | Model for routine classification and summaries. | production, preview, development | optional | no | model id | claude-haiku-5-5. |
 | `AI_MODEL_REASONING` | Model for solution architecture and proposal drafting. | production, preview, development | optional | no | model id | claude-sonnet-5-5. |
 | `AI_MONTHLY_BUDGET_USD` | Application-level monthly ceiling on AI spend: calls are refused when their worst case would pass it. Not a provider-side limit; set one in the provider console too. | production, preview, development | optional | no | number, default 50 | 50 USD per month. |
@@ -86,7 +86,17 @@ Required: **always** · **production** (deployed production must have it) · **o
 |---|---|---|---|---|---|---|
 | `WORKFORCE_ADAPTER` | Where assignments go. | production, preview, development | optional | no | none \| test \| agntei (default none) | Assignments are recorded for people to pick up; nothing is dispatched. |
 | `AGNTEI_API_URL` | AGNTEI endpoint (requires a hosted, authenticated AGNTEI API that does not exist yet). | production, preview | optional | no | https URL | AGNTEI adapter unavailable. |
-| `AGNTEI_API_KEY` | Machine credential for AGNTEI. | production, preview | optional | yes | issued by AGNTEI | AGNTEI adapter unavailable. |
+| `AGNTEI_API_KEY` | Shared signing secret for the AGNTEI pull queue (HMAC-SHA256; AGNTEI signs, the website verifies). | production, preview | optional | yes | random string, at least 32 characters | AGNTEI adapter unavailable. |
+| `AGNTEI_PULL_CAPABILITIES` | Allowlist of capabilities AGNTEI may claim from the pull queue (comma-separated). Empty means nothing may be pulled. | production, preview | optional | no | comma-separated capability keys, e.g. research,content | Pull queue off. |
+| `AGNTEI_PULL_SCOPE` | Which assignments AGNTEI may claim: test (fixture/test assignments only; the draft-only phase) or all (a later phase, by founder decision). Any other value turns the queue off. | production, preview | optional | no | test \| all (default test) | test: only fixture assignments are claimable. |
+
+## signature
+
+| Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
+|---|---|---|---|---|---|---|
+| `SIGNPRO_API_URL` | Origin of the SignPro deployment whose public API (/api/v1) sends agreements for signature. | production, preview | optional | no | https://origin (no path) | SignPro adapter off; agreements use the manual evidence workflow. |
+| `SIGNPRO_API_KEY` | SignPro API key with agreements:write, parties:write and signing:write (sk_test_ = sandbox: never executes a real agreement). | production, preview | optional | yes | sk_live_… or sk_test_… | SignPro adapter off. |
+| `SIGNPRO_WEBHOOK_SECRET` | Verifies SignPro webhook signatures (SignPro-Signature) at /api/webhooks/signpro. | production, preview | optional | yes | whsec_… | Sending through SignPro is refused: signatures could not be verified back. |
 
 ## payments
 
@@ -95,6 +105,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `STRIPE_SECRET_KEY` | Stripe API key. Test keys (sk_test_) by default. | production, preview | optional | yes | sk_test_… (sk_live_ only with PAYMENTS_LIVE=on) | Manual invoices only. |
 | `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures. | production, preview | optional | yes | whsec_… | Payment status is not synchronized; webhooks are rejected. |
 | `PAYMENTS_LIVE` | Explicit authorization to use a live Stripe key. | production | optional | no | on \| off | Live keys are refused; only test mode runs. |
+| `BANK_TRANSFER_INSTRUCTIONS` | Bank-transfer remittance details shown to the client's billing roles on an open invoice payable by bank transfer (portal and invoice email), with the invoice number as the payment reference. Required in production once manual (bank-transfer) invoices are issued; the readiness screen flags it then. Never shown on test records. | production, preview | optional | yes | 2–12 short lines (newlines or a literal \n between them): account holder, bank name, routing and account number or IBAN and SWIFT/BIC | No bank details are shown: invoices payable by bank transfer say "Contact us for payment details." |
 
 ## storage
 
@@ -114,5 +125,4 @@ Required: **always** · **production** (deployed production must have it) · **o
 
 ## Integrations with no interface yet
 
-- **SignPro** — SignPro has no supported signature API yet (review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists.
 - **Analytics & Search Console** — Needs the final domain, a verified Search Console property and an analytics account. No variables are defined until the integration is built.

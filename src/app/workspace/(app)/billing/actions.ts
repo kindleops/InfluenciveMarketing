@@ -8,7 +8,7 @@ import { drainAll } from "@/server/handlers";
 import { createInvoice, createMilestoneInvoice, createRetainerInvoice, creditInvoice, issueInvoice, recordPayment, sendHostedInvoice, syncInvoice, voidInvoice } from "@/server/billing";
 import { CADENCES, cancelScheduleItem, createBillingPlan, linkScheduleItem, raiseScheduleItem, setPlanStatus, type Cadence } from "@/server/payments/schedule";
 import type { ActionResult } from "@/components/workspace/forms";
-import { denied, dollarsToCents, Invalid, optionalDate, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
+import { denied, dollarsToCents, Invalid, oneOf, optionalDate, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 
 /**
  * Billing actions. Nothing here charges a card or refunds: invoices are
@@ -92,7 +92,7 @@ export async function issueInvoiceAction(_: ActionResult, form: FormData): Promi
     await issueInvoice(db, staff, invoiceId);
     after(() => drainAll(db));
     refresh(await projectOf(invoiceId));
-    return { ok: true, message: "Marked issued. Nothing was sent or charged by this system." };
+    return { ok: true, message: "Marked issued for payment by bank transfer. Nothing was charged; the client is emailed only if outbound email is on." };
   } catch (e) {
     return problem(e);
   }
@@ -103,11 +103,12 @@ export async function sendHostedInvoiceAction(_: ActionResult, form: FormData): 
   if ("error" in staff) return staff;
   try {
     const invoiceId = recordId(form, "invoiceId", "inv");
+    const methods = form.get("methods") ? oneOf(form, "methods", ["both", "stripe"] as const, "Choose how the client can pay.") : undefined;
     const db = await requireDb();
-    const r = await sendHostedInvoice(db, staff, invoiceId);
+    const r = await sendHostedInvoice(db, staff, invoiceId, { methods });
     after(() => drainAll(db));
     refresh(await projectOf(invoiceId));
-    return { ok: true, message: `Issued with a secure payment page${r.mode === "test" ? " (Stripe test mode: no real payment possible)" : ""}. The client is emailed the link only if outbound email is on.` };
+    return { ok: true, message: `Issued with a secure payment page${r.methods === "both" ? " and bank transfer" : ""}${r.mode === "test" ? " (Stripe test mode: no real payment possible)" : ""}. The client is emailed only if outbound email is on.` };
   } catch (e) {
     return problem(e);
   }

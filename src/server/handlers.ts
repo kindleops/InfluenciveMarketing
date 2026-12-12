@@ -168,14 +168,15 @@ export const REGISTRY: Record<string, Handler[]> = {
       run: async (db, p) => {
         const n = await invoiceNotice(db, String(p.invoiceId));
         if (!n) throw new PermanentError("invoice missing");
-        if (!n.invoice.payment_url) return "manual invoice: sent through accounting, no email";
+        // Hosted page, bank transfer or both; an invoice offering neither (none today) is not emailed.
+        if (!n.paymentUrl && !n.remittance) return "no payment pathway to send: recorded only";
         if (!n.contact) return "no client contact on record";
         const sent = await db.get("SELECT id FROM communications WHERE correlation_id = ? AND template = 'invoice_available'", [n.invoice.id]);
         if (sent) return "already recorded";
         const r = await sendTemplate(db, SYSTEM, {
           template: "invoice_available",
           to: n.contact.email,
-          data: { name: n.contact.name, number: n.invoice.number, description: n.invoice.description, amountCents: n.invoice.amount_cents, currency: n.invoice.currency, dueAt: n.invoice.due_at, url: n.invoice.payment_url, testMode: n.invoice.provider === "stripe_test" },
+          data: { name: n.contact.name, number: n.invoice.number, description: n.invoice.description, amountCents: n.invoice.amount_cents, currency: n.invoice.currency, dueAt: n.invoice.due_at, url: n.paymentUrl, testMode: n.invoice.provider === "stripe_test", remittance: n.remittance },
           companyId: n.invoice.company_id,
           projectId: n.invoice.project_id,
           correlationId: n.invoice.id,

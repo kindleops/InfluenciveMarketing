@@ -16,6 +16,7 @@ import { now } from "./db";
 import { staffCan, Forbidden } from "./auth/roles";
 import { ignoredInProduction } from "./env-guard";
 import { MAX_LINES as BANK_MAX_LINES, validInstructions } from "./payments/bank-transfer";
+import { WEBHOOK_TARGET_LABEL, webhookTarget } from "./inquiry-alert";
 import type { Actor } from "./auth/users";
 
 export type EnvScope = "production" | "preview" | "development" | "test";
@@ -71,7 +72,7 @@ export const ENV: EnvVar[] = [
   { name: "CRON_SECRET", integration: "scheduler", purpose: "Bearer token the scheduler sends to /api/internal/events/run.", environments: DEPLOYED, required: "production", sensitive: true, format: "random string, at least 24 characters", valid: minLen(24), absent: "Background events only run inline after requests; retries and delayed work wait for the next request." },
 
   // Inquiry delivery (studio-facing)
-  { name: "INQUIRY_WEBHOOK_URL", integration: "inquiry", purpose: "Optional webhook that receives each new inquiry.", environments: DEPLOYED, required: "optional", sensitive: true, format: "https URL", valid: (v) => /^https:\/\//.test(v), absent: "Inquiries are saved and visible in the workspace; no webhook delivery." },
+  { name: "INQUIRY_WEBHOOK_URL", integration: "inquiry", purpose: "Optional webhook that receives each new inquiry. Slack, Discord, Microsoft Teams (Workflows) and Google Chat webhook URLs are recognised and get a chat message with the name, company and a workspace link only; any other https URL gets the full inquiry as JSON.", environments: DEPLOYED, required: "optional", sensitive: true, format: "https URL", valid: (v) => /^https:\/\//.test(v), absent: "Inquiries are saved and visible in the workspace; no webhook delivery." },
   { name: "INQUIRY_TO_EMAIL", integration: "inquiry", purpose: "Studio inbox for new-inquiry alerts (via Resend).", environments: DEPLOYED, required: "optional", sensitive: false, format: "name@domain", valid: email, absent: "No inquiry alert email." },
   { name: "INQUIRY_FROM_EMAIL", integration: "inquiry", purpose: "Sender for inquiry alerts.", environments: DEPLOYED, required: "optional", sensitive: false, format: "Name <name@verified-domain>", valid: email, absent: "No inquiry alert email." },
 
@@ -244,7 +245,7 @@ export async function integrationHealth(db: Db | null, actor: Actor): Promise<{ 
     !emailKey ? "No Resend key: nothing is sent." : process.env.OUTBOUND_EMAIL !== "on" ? "Key present; client email switched off (OUTBOUND_EMAIL)." : "Client email enabled under the authority policy.",
     emailKey,
   );
-  push("inquiry", "Inquiry alerts", has("INQUIRY_WEBHOOK_URL") || (emailKey && has("INQUIRY_TO_EMAIL")) ? "awaiting_verification" : "configured_disabled", "Inquiries are always saved first; alerts are optional.");
+  push("inquiry", "Inquiry alerts", has("INQUIRY_WEBHOOK_URL") || (emailKey && has("INQUIRY_TO_EMAIL")) ? "awaiting_verification" : "configured_disabled", `Inquiries are always saved first; alerts are optional.${has("INQUIRY_WEBHOOK_URL") ? ` Webhook format: ${WEBHOOK_TARGET_LABEL[webhookTarget(process.env.INQUIRY_WEBHOOK_URL!.trim())]}.` : ""}`);
   const aiProvider = process.env.AI_PROVIDER?.trim() || (has("ANTHROPIC_API_KEY") ? "anthropic" : "none");
   push(
     "ai",

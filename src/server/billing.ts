@@ -12,18 +12,23 @@ import { classify, isTestRecord } from "./classification";
 import { notifyStaff } from "./comms";
 import * as stripe from "./payments/stripe";
 import type { StripeCharge, StripeEvent, StripeInvoice } from "./payments/stripe";
+import { effectivePaymentMethods, offersBankTransfer, offersStripe, remittanceFor, type PaymentMethods, type Remittance } from "./payments/bank-transfer";
 import { claimWebhook, finishWebhook, recordWebhookFailure, verifyStripeSignature } from "./webhooks";
 
 /**
  * Billing.
  *
  * Two ways an invoice reaches a client:
- *   manual   the studio records the invoice here and sends it through its
- *            own accounting; a person with authority records the payment
- *            with a bank reference.
+ *   manual   the studio records the invoice here; the client pays by bank
+ *            transfer using the remittance details from configuration
+ *            (BANK_TRANSFER_INSTRUCTIONS, payments/bank-transfer.ts) and the
+ *            invoice number as the reference; a person with authority
+ *            records the payment with the bank reference.
  *   stripe   (when STRIPE_SECRET_KEY is configured; test mode unless
  *            PAYMENTS_LIVE=on) a hosted invoice the client pays on Stripe's
  *            page. Payment state comes back only through verified webhooks.
+ *            By default it also offers bank transfer (`payment_methods`
+ *            both); "stripe" offers the hosted page only.
  *
  * This system never charges a card, never stores card data and never
  * refunds. `payment.charge` and `payment.refund` stay policy-governed
@@ -101,6 +106,7 @@ type InvoiceRecord = {
   kind: InvoiceKind;
   due_at: string | null;
   is_test: number;
+  payment_methods: string | null;
 };
 
 async function loadInvoice(db: Db, invoiceId: string) {
@@ -214,9 +220,9 @@ async function markIssued(db: Db, actor: Actor, invoiceId: string) {
   const inv = await db.get<{ number: string; company_id: string; project_id: string | null; status: string }>("SELECT * FROM invoices WHERE id = ?", [invoiceId]);
   if (!inv || inv.status !== "draft") throw new Error("Only a draft invoice can be issued.");
   await db.tx(async (tx) => {
-    const r = await tx.run("UPDATE invoices SET status = 'issued', issued_at = ?, payment_state = 'open' WHERE id = ? AND status = 'draft'", [now(), invoiceId]);
+    const r = await tx.run("UPDATE invoices SET status = 'issued', issued_at = ?, payment_state = 'open', payment_methods = 'bank_transfer' WHERE id = ? AND status = 'draft'", [now(), invoiceId]);
     if (!r.changes) throw new Error("Only a draft invoice can be issued.");
-    await record(tx, actor, { kind: "invoice.issued", summary: `Invoice ${inv.number} issued (recorded; send it through your accounting system).`, companyId: inv.company_id, projectId: inv.project_id, visibility: "client", entity: { kind: "invoice", id: invoiceId } });
+    await record(tx, actor, { kind: "invoice.issued", summary: `Invoice ${inv.number} issued for payment by bank transfer (recorded; nothing was charged).`, companyId: inv.company_id, projectId: inv.project_id, visibility: "client", entity: { kind: "invoice", id: invoiceId } });
     await emit(tx, { type: "invoice.issued", key: invoiceId, payload: { invoiceId, companyId: inv.company_id } });
   });
 }
@@ -225,8 +231,10 @@ async function markIssued(db: Db, actor: Actor, invoiceId: string) {
  * Issue a draft as a Stripe hosted invoice. Needs `invoice.issue` authority.
  * Resumable: a call that failed halfway can be repeated; Stripe idempotency
  * keys return the objects already created instead of making new ones.
+ * `methods`: "both" (default) also offers bank transfer; "stripe" offers the
+ * hosted page only. Bank transfer alone is the manual issue (issueInvoice).
  */
-export async function sendHostedInvoice(db: Db, actor: Actor, invoiceId: string) {
+export async function sendHostedInvoice(db: Db, actor: Actor, invoiceId: string, opts: { methods?: PaymentMethods } = {}) {
   assertStaff(actor, "invoice.write");
   const d = await decide(db, "invoice.issue", actor.role);
   if (!d.allowed) throw new Error(d.reason);
@@ -234,6 +242,8 @@ export async function sendHostedInvoice(db: Db, actor: Actor, invoiceId: string)
   if (!inv) throw new Error("Invoice not found.");
   const resumable = inv.status === "issued" && inv.provider.startsWith("stripe") && !inv.payment_url;
   if (inv.status !== "draft" && !resumable) throw new Error("Only a draft invoice can be sent through the payment provider.");
+  const methods: PaymentMethods = opts.methods ?? (resumable && inv.payment_methods ? effectivePaymentMethods(inv.payment_methods, inv.provider) : "both");
+  if (!offersStripe(methods)) throw new Error("Bank transfer only: issue the invoice without a payment page (Mark issued).");
   const cfg = stripe.stripeConfig();
   if (!cfg.ok) throw new Error(cfg.reason);
   const company = await db.get<{ name: string; billing_ref: string | null; is_test: number | string }>("SELECT name, billing_ref, is_test FROM companies WHERE id = ?", [inv.company_id]);
@@ -261,21 +271,21 @@ export async function sendHostedInvoice(db: Db, actor: Actor, invoiceId: string)
     const provider = cfg.mode === "live" ? "stripe" : "stripe_test";
     await db.tx(async (tx) => {
       await tx.run(
-        "UPDATE invoices SET status = 'issued', issued_at = COALESCE(issued_at, ?), provider = ?, provider_ref = ?, payment_url = ?, payment_state = 'open' WHERE id = ? AND status IN ('draft','issued')",
-        [now(), provider, s.id, s.hosted_invoice_url, inv.id],
+        "UPDATE invoices SET status = 'issued', issued_at = COALESCE(issued_at, ?), provider = ?, provider_ref = ?, payment_url = ?, payment_state = 'open', payment_methods = ? WHERE id = ? AND status IN ('draft','issued')",
+        [now(), provider, s.id, s.hosted_invoice_url, methods, inv.id],
       );
       await record(tx, actor, {
         kind: "invoice.issued",
-        summary: `Invoice ${inv.number} issued with a secure payment page${cfg.mode === "test" ? " (Stripe test mode)" : ""}.`,
+        summary: `Invoice ${inv.number} issued with a secure payment page${methods === "both" ? " and bank transfer" : ""}${cfg.mode === "test" ? " (Stripe test mode)" : ""}.`,
         companyId: inv.company_id,
         projectId: inv.project_id,
         visibility: "client",
         entity: { kind: "invoice", id: inv.id },
-        detail: { provider, providerRef: s.id },
+        detail: { provider, providerRef: s.id, paymentMethods: methods },
       });
       await emit(tx, { type: "invoice.issued", key: inv.id, payload: { invoiceId: inv.id, companyId: inv.company_id } });
     });
-    return { providerRef: s.id, paymentUrl: s.hosted_invoice_url, mode: cfg.mode };
+    return { providerRef: s.id, paymentUrl: s.hosted_invoice_url, mode: cfg.mode, methods };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     await record(db, actor, { kind: "invoice.provider_error", summary: `Stripe did not issue ${inv.number}: ${msg.slice(0, 200)}`, companyId: inv.company_id, projectId: inv.project_id, entity: { kind: "invoice", id: inv.id } });
@@ -299,13 +309,30 @@ export async function recordPayment(db: Db, actor: Actor, invoiceId: string, ref
   assertStaff(actor, "invoice.write");
   const d = await decide(db, "invoice.record_payment", actor.role);
   if (!d.allowed) throw new Error(d.reason);
-  const inv = await db.get<{ number: string; company_id: string; project_id: string | null; status: string }>("SELECT * FROM invoices WHERE id = ?", [invoiceId]);
+  const inv = await loadInvoice(db, invoiceId);
   if (!inv || inv.status !== "issued") throw new Error("Only an issued invoice can be marked paid.");
   if (!reference.trim()) throw new Error("Add the payment reference from your bank or accounting system.");
+  // An invoice that also has a Stripe page (bank transfer and Stripe both offered):
+  // close the page as paid out of band first, so the client cannot pay twice.
+  let note = "";
+  if (inv.provider.startsWith("stripe") && inv.provider_ref) {
+    const cfg = stripe.stripeConfig();
+    if (cfg.ok && (cfg.mode === "live") === (inv.provider === "stripe")) {
+      const testRecord = inv.is_test === 1 || (await isTestRecord(db, { companyId: inv.company_id, projectId: inv.project_id }));
+      try {
+        await stripe.markPaidOutOfBand(inv.id, inv.provider_ref, testRecord);
+      } catch (e) {
+        throw new Error(`Stripe did not accept the payment record: ${e instanceof Error ? e.message : String(e)}. If the client paid on the Stripe page, use Sync from Stripe instead.`);
+      }
+      note = " Its Stripe payment page was closed as paid out of band.";
+    } else {
+      note = " Its Stripe payment page could not be closed from here (Stripe is not configured in this mode): mark it paid out of band in the Stripe Dashboard.";
+    }
+  }
   await db.tx(async (tx) => {
     const r = await tx.run("UPDATE invoices SET status = 'paid', paid_at = ?, payment_state = 'recorded', amount_paid_cents = amount_cents WHERE id = ? AND status = 'issued'", [now(), invoiceId]);
     if (!r.changes) throw new Error("Only an issued invoice can be marked paid.");
-    await record(tx, actor, { kind: "payment.recorded", summary: `Payment recorded for ${inv.number} (ref ${reference.trim().slice(0, 80)}).`, companyId: inv.company_id, projectId: inv.project_id, visibility: "client", entity: { kind: "invoice", id: invoiceId } });
+    await record(tx, actor, { kind: "payment.recorded", summary: `Payment recorded for ${inv.number} (ref ${reference.trim().slice(0, 80)}).${note}`, companyId: inv.company_id, projectId: inv.project_id, visibility: "client", entity: { kind: "invoice", id: invoiceId } });
     await emit(tx, { type: "payment.recorded", key: invoiceId, payload: { invoiceId, companyId: inv.company_id } });
   });
 }
@@ -471,6 +498,11 @@ async function applyInvoiceObject(db: Db, type: string, obj: StripeInvoice, ctx:
   const sys = { kind: "workforce" as const, id: null, name: "Stripe" };
   if (type === "invoice.paid") {
     if (inv.status === "void") return false;
+    if (inv.status === "paid" && inv.payment_state === "recorded") {
+      // A person recorded a bank transfer and we closed the page out of band: Stripe is confirming that, nothing more.
+      if (obj.paid_out_of_band) return false;
+      await notifyStaff(db, ["founder", "executive"], { kind: "billing", title: `Possible double payment: ${inv.number}`, body: "A payment was recorded here, and the client also paid on the Stripe page. Check both and refund one in Stripe if so.", href: "/workspace/billing" });
+    }
     const paid = Math.max(inv.amount_paid_cents, Number(obj.amount_paid ?? 0));
     const state: PaymentState = inv.amount_refunded_cents > 0 ? (inv.amount_refunded_cents >= paid ? "refunded" : "partially_refunded") : "paid";
     if (inv.status === "paid" && inv.amount_paid_cents === paid && inv.payment_state === state) return false;
@@ -614,6 +646,10 @@ export type ClientInvoice = {
   paymentUrl: string | null;
   testMode: boolean;
   isTest: boolean;
+  /** The pathways this invoice offers. */
+  paymentMethods: PaymentMethods;
+  /** How to pay by bank transfer, while open and payable that way; null otherwise. */
+  remittance: Remittance | null;
 };
 
 /** Invoices for the signed-in client's company only (tenant-scoped; needs the `billing` capability). Drafts are never shown. */
@@ -624,8 +660,13 @@ export async function clientInvoices(db: Db, actor: Actor): Promise<ClientInvoic
     "SELECT i.*, (SELECT SUM(cn.amount_cents) FROM credit_notes cn WHERE cn.invoice_id = i.id) AS credited FROM invoices i WHERE i.company_id = ? AND i.status IN ('issued','paid','void') ORDER BY COALESCE(i.issued_at, i.created_at) DESC LIMIT 200",
     [actor.companyId],
   );
+  const company = await db.get<{ is_test: number | string }>("SELECT is_test FROM companies WHERE id = ?", [actor.companyId]);
+  const testCompany = Number(company?.is_test ?? 0) === 1;
   const today = Date.now();
-  return rows.map((r) => ({
+  return rows.map((r) => {
+    const methods = effectivePaymentMethods(r.payment_methods, r.provider);
+    const testRecord = testCompany || Number(r.is_test) === 1 || r.provider === "stripe_test";
+    return {
     id: r.id,
     number: r.number,
     description: r.description,
@@ -642,10 +683,13 @@ export async function clientInvoices(db: Db, actor: Actor): Promise<ClientInvoic
     dueAt: r.due_at,
     paidAt: r.paid_at,
     overdue: r.status === "issued" && Boolean(r.due_at) && Date.parse(r.due_at!) < today && Number(r.amount_cents) - Number(r.amount_paid_cents ?? 0) - Number(r.credited ?? 0) > 0,
-    paymentUrl: r.status === "void" ? null : r.payment_url,
+    paymentUrl: r.status === "void" || !offersStripe(methods) ? null : r.payment_url,
     testMode: r.provider === "stripe_test",
     isTest: Number(r.is_test) === 1,
-  }));
+    paymentMethods: methods,
+    remittance: remittanceFor({ number: r.number, status: r.status, methods, testRecord }),
+    };
+  });
 }
 
 /** The payment state as the client reads it, with any credit applied (shown in the portal's payment note). */
@@ -655,11 +699,24 @@ function creditLabel(label: string | null, credited: number, currency: string) {
   return label ? `${label} · ${c}` : c;
 }
 
-/** System hook used by the invoice.issued handler: the hosted link and who to send it to. */
+/**
+ * System hook used by the invoice.issued handler: the hosted link, the
+ * bank-transfer remittance (when the invoice offers it) and who to send
+ * them to.
+ */
 export async function invoiceNotice(db: Db, invoiceId: string) {
   const inv = await loadInvoice(db, invoiceId);
   if (!inv) return null;
   const contact = await db.get<{ name: string; email: string }>("SELECT name, email FROM contacts WHERE company_id = ? ORDER BY created_at LIMIT 1", [inv.company_id]);
-  const company = await db.get<{ name: string }>("SELECT name FROM companies WHERE id = ?", [inv.company_id]);
-  return { invoice: inv, contact: contact ?? null, companyName: company?.name ?? "" };
+  const company = await db.get<{ name: string; is_test: number | string }>("SELECT name, is_test FROM companies WHERE id = ?", [inv.company_id]);
+  const methods = effectivePaymentMethods(inv.payment_methods, inv.provider);
+  const testRecord = inv.is_test === 1 || Number(company?.is_test ?? 0) === 1 || inv.provider === "stripe_test";
+  return {
+    invoice: inv,
+    contact: contact ?? null,
+    companyName: company?.name ?? "",
+    methods,
+    paymentUrl: offersStripe(methods) ? inv.payment_url : null,
+    remittance: offersBankTransfer(methods) ? remittanceFor({ number: inv.number, status: inv.status, methods, testRecord }) : null,
+  };
 }
