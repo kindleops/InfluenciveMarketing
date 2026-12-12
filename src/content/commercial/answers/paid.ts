@@ -785,7 +785,7 @@ export const paidAnswers: AnswerPage[] = [
       "PPC agencies charge a share of ad spend, a flat retainer, spend-based tiers or a performance hybrid. Here's what drives the fee and how to compare quotes.",
     updated: "2026-09-30",
     shortAnswer:
-      "PPC agencies charge in a handful of ways: a percentage of ad spend, a flat monthly retainer, a fee that steps up with spend bands, or a base fee plus a performance element, often with a one-off setup fee. The amount depends on how many platforms and campaigns they manage, whether landing pages and creative are included, and how deeply they connect results to your revenue.",
+      "PPC agencies charge in a handful of ways: a share of ad spend, a flat monthly retainer, a fee that steps up with spend bands, or a base fee plus a performance element, often with a one-off setup fee. The amount depends on how many platforms and campaigns they manage, whether landing pages and creative are included, and how deeply they connect results to your revenue.",
     keyPoints: [
       "The main models are share of spend, flat retainer, tiered by spend, and performance hybrids.",
       "Scope drives price more than the model: platforms, campaigns, creative, pages and reporting.",

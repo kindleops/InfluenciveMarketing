@@ -148,7 +148,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "How long does SEO take to work for a new website?",
         body: [
-          "Longer. A new domain has no history, few or no links, and nothing for Google to judge it on yet. Even excellent pages can sit on page three while the site earns a track record with searchers and other sites.",
+          "Longer. A new domain has no history, few or no links, and nothing for Google to judge it on yet. Even excellent pages can sit on page three while the site earns a reputation with searchers and other sites.",
           "The way through is to start narrow. Target specific searches, such as a service plus a location or a precise problem, where the current results are thin. Win those, build internal links from them, and widen the targets as authority grows.",
           "If the business needs leads while that happens, run paid search alongside and use its data to learn which searches actually convert.",
         ],

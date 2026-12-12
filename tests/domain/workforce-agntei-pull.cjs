@@ -132,6 +132,9 @@ module.exports = async function run(url) {
     assert.ok(st.processed >= 6, "signed calls recorded in the replay ledger");
     assert.ok(st.requires.length >= 3, "what AGNTEI must still add is stated");
   } finally {
-    for (const k of keys) saved[k] === undefined ? delete process.env[k] : (process.env[k] = saved[k]);
+    for (const k of keys) {
+      if (saved[k] === undefined) delete process.env[k];
+      else process.env[k] = saved[k];
+    }
   }
 };

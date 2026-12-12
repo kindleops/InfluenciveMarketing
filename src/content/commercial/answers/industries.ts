@@ -42,7 +42,7 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "How do new lawyers get clients?",
         body: [
-          "Without a track record or a network, a new lawyer's first clients usually come from places where work is handed out rather than won. That buys courtroom experience and income while slower channels mature.",
+          "Without a reputation or a network, a new lawyer's first clients usually come from places where work is handed out rather than won. That buys courtroom experience and income while slower channels mature.",
           "Narrow the practice early. 'Wills and guardianship for young families in one county' is far easier to be referred for, and to rank for, than 'general practice'.",
         ],
         list: [
