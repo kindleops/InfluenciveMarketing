@@ -82,6 +82,9 @@ module.exports = async function run(url) {
     assert.match(offRow.error, /allowlist/);
 
     /* ---- Authentication ---- */
+    // The published test vector (docs/phase-x/AGNTEI-PHASE-1.md §3.3): AGNTEI's client must reproduce it exactly.
+    const vector = wf.signAgnteiRequest(SECRET, { method: "POST", path: claim, body: '{"claimId":"phase1claim000000001","limit":1}', nonce: "phase1vector0000000001", timestamp: 1765500000 });
+    assert.equal(vector["x-agntei-signature"], "v1=0ef36faf5e0ea4483352064aed0accb73e61a8c0b5ff5bc6301731ab7c4df5dd", "signing contract is stable");
     const cid = `claim${tag}bbbbbbbbbbbb`;
     const body = JSON.stringify({ claimId: cid, limit: 1 });
     assert.equal((await call(claim, body, { headers: {} })).status, 401, "unsigned refused");

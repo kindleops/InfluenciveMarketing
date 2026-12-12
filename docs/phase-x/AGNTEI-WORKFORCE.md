@@ -13,6 +13,13 @@ agents work from (§9).
 It is in a public repository. It contains no prices, amounts, client names, or
 names from AGNTEI's own seeded data.
 
+**Founder direction (2026-12-12).** Ascervon's workforce must eventually cover
+both customer acquisition and service delivery. Prepare the specification and
+its draft-only phase, and activate nothing. The ready-to-run draft-only phase is
+`docs/phase-x/AGNTEI-PHASE-1.md`. Ascervon is the company's standard written
+name. Code identifiers that still say `ascndix` are pending the brand
+migration.
+
 ## Contents
 
 1. [Summary](#1-summary)
@@ -61,7 +68,7 @@ results:
   executions.
 - It sends no outbound webhooks.
 
-On the website side, this phase adds a **pull queue** in
+On Ascervon's side (its website platform), this phase adds a **pull queue** in
 `src/server/workforce.ts`:
 
 - AGNTEI fetches allowlisted assignments with HMAC-signed requests and reports
@@ -439,7 +446,7 @@ offers just claim and report.
 
 | | |
 | --- | --- |
-| Mission | Keep the numbers correct and the founder informed. It never moves money or commits the company. |
+| Mission | Keep the numbers correct and the founder informed. It never moves money or commits Ascervon. |
 | Responsibilities | Reconcile invoices with agreements and milestones; flag overdue items; draft retainer and milestone invoice line descriptions; summarize unit economics from the revenue center; check cost records. |
 | Inputs | Revenue center (`src/server/commercial/revenue-center.ts`); invoices (`src/server/billing.ts`); costs (`commercial/state.ts` `recordCost`). |
 | Outputs | A reconciliation report; invoice drafts for a person to create; anomaly flags. |
@@ -465,15 +472,17 @@ drafts, with nothing sent, published, priced, signed or charged.
 | Phase | Agents | Mode | Pull allowlist (`AGNTEI_PULL_CAPABILITIES`) | Prerequisites | Exit criteria |
 | --- | --- | --- | --- | --- | --- |
 | **0 — now** | None | People do every role, using the knowledge pack and this spec | queue off | — | §8.4 items 1–2 built in AGNTEI; a route mounted for the queue |
-| **1 — internal, draft-only** | A8 QA, A5 Engineer, A7 Growth and SEO, A2 Intelligence | Ascervon's **own** repository and site only. Public research. No client data. | `quality,engineering,growth,strategy` | Pull route mounted; secret generated and stored; AGNTEI pull client verified against the domain test vectors; one person reviews every result | A defined period with every output reviewed: accepted and rejected counts, and zero boundary violations |
-| **2 — commercial drafts** | A3 Sales development, A4 Solutions architect, A1 Chief of staff | Drafts against real opportunities. Packets redacted. | adds `sales,executive` | Packet `context` design approved (§8.5); communications policy and lawful basis per market (`AGNTEI-COMMERCIAL.md` prerequisites 3–5) | Blind grading of drafts against past outcomes; no draft reaches a prospect unsent by a person |
-| **3 — client delivery** | A5 Engineer and A8 QA on client repositories, A6 Creative, A9 Delivery and client success | Client work under written client authorization per repository or account | adds `design,automation,client_success` | Client authorization recorded on the project; client analytics granted read-only; internal review mandatory for agent-returned deliverables | A full project cycle with no unreviewed artifact reaching a client |
+| **1 — draft-only, fixtures and Ascervon's own work** (`AGNTEI-PHASE-1.md`) | Acquisition: A2 Intelligence, A3 Sales development, A4 Solutions architect. Delivery: A5 Engineer, A8 QA, A7 Growth and SEO, A9 Delivery and client success | Fictional fixture records on a local Ascervon instance, Ascervon's own public repository and site, and public research. No client or prospect data. | `strategy,sales,engineering,quality,growth,client_success` with `AGNTEI_PULL_SCOPE=test` | Pull route mounted; secret generated without display; AGNTEI pull client verified against the domain test vectors; an isolated AGNTEI instance; one reviewer for every result | Per-agent promotion measures in `AGNTEI-PHASE-1.md` §6; zero boundary violations |
+| **2 — real commercial drafts** | A3, A4 on real opportunities; A1 Chief of staff; A6 Creative on Ascervon's own site | Drafts against real opportunities. Packets redacted. | adds `executive,design`; `AGNTEI_PULL_SCOPE=all` by founder decision | Packet `context` design approved (§8.5); communications policy and lawful basis per market (`AGNTEI-COMMERCIAL.md` prerequisites 3–5) | Blind grading of drafts against past outcomes; no draft reaches a prospect unsent by a person |
+| **3 — client delivery** | A5 Engineer and A8 QA on client repositories, A6 Creative, A9 Delivery and client success | Client work under written client authorization per repository or account | adds `automation` | Client authorization recorded on the project; client analytics granted read-only; internal review mandatory for agent-returned deliverables | A full project cycle with no unreviewed artifact reaching a client |
 | **4 — first level-1 grant (optional)** | A3 (`inbound_concierge` or `sdr`) | Answers inbound questions from approved content only | unchanged | Verified conversation-quality evaluation; approved policy; monitoring of every conversation; **AGNTEI connected through an interface that supports it** (the adapter reports `connected: true` only after a reviewed code change) | Founder decision per channel |
 | **Never** | A10 beyond read-only reports | — | — | — | — |
 
-Phase 1 can begin as soon as AGNTEI has the pull client. Nothing else on the
-website side is missing except mounting the route. Phases 2 and later need
-more context than the claim packet carries (§8.5).
+Phase 1 can begin as soon as AGNTEI has the four additions in §8.4 and the
+route is mounted. Nothing else is missing on Ascervon's side. Phase 1 works on
+fixtures, so the person who creates each assignment pastes the fictional facts
+into the brief. Phases 2 and later need more context than the claim packet
+carries (§8.5).
 
 ---
 
@@ -562,6 +571,12 @@ in `src/server/workforce.ts`:
   comma-separated allowlist; empty means nothing, and an unknown capability
   refuses the whole configuration). When disabled, the handler answers `404`
   and AGNTEI routing behaves exactly as before.
+- **Test records only, by default.** `AGNTEI_PULL_SCOPE` is `test` unless set
+  to `all`; any other value disables the queue. In `test` scope only
+  assignments classified as test or fixture data (`assignments.is_test`,
+  derived from `companies.is_test` by `classification.ts`) can be claimed.
+  Real prospects' and clients' allowlisted assignments stay `queued` for a
+  person and are labelled as such.
 - **Nothing outbound.** `dispatch()` never calls out. Allowlisted assignments
   simply stay `queued`. Non-allowlisted ones are refused (`failed`, with the
   reason) so a person picks them up.
@@ -651,6 +666,7 @@ It contains no CRM records, contact details, prices or files.
 - unsigned, wrong-secret, stale, tampered-body and wrong-path requests;
 - nonce reuse;
 - allowlist enforcement;
+- test scope: real (non-test) work is held for a person and never claimable;
 - claim idempotency;
 - claimant binding;
 - forward-only transitions;
@@ -733,7 +749,7 @@ The website already verifies signed webhooks with a replay ledger
   It should have no session, the same rate limiting as the webhook routes, and
   a `force-dynamic` export.
 - **`src/server/config.ts`**:
-  - declare `AGNTEI_PULL_CAPABILITIES` (optional, not sensitive);
+  - declare `AGNTEI_PULL_CAPABILITIES` and `AGNTEI_PULL_SCOPE` (optional, not sensitive);
   - treat `WORKFORCE_ADAPTER=agntei` with `AGNTEI_API_KEY` and a non-empty
     allowlist as "configured (pull queue)". It currently expects
     `AGNTEI_API_URL`, which the pull model does not use;

@@ -15,6 +15,7 @@ import { hostedEnv } from "./platform";
 import { now } from "./db";
 import { staffCan, Forbidden } from "./auth/roles";
 import { ignoredInProduction } from "./env-guard";
+import { MAX_LINES as BANK_MAX_LINES, validInstructions } from "./payments/bank-transfer";
 import type { Actor } from "./auth/users";
 
 export type EnvScope = "production" | "preview" | "development" | "test";
@@ -98,6 +99,7 @@ export const ENV: EnvVar[] = [
   { name: "AGNTEI_API_URL", integration: "workforce", purpose: "AGNTEI endpoint (requires a hosted, authenticated AGNTEI API that does not exist yet).", environments: DEPLOYED, required: "optional", sensitive: false, format: "https URL", valid: (v) => /^https:\/\//.test(v), absent: "AGNTEI adapter unavailable." },
   { name: "AGNTEI_API_KEY", integration: "workforce", purpose: "Shared signing secret for the AGNTEI pull queue (HMAC-SHA256; AGNTEI signs, the website verifies).", environments: DEPLOYED, required: "optional", sensitive: true, format: "random string, at least 32 characters", absent: "AGNTEI adapter unavailable." },
   { name: "AGNTEI_PULL_CAPABILITIES", integration: "workforce", purpose: "Allowlist of capabilities AGNTEI may claim from the pull queue (comma-separated). Empty means nothing may be pulled.", environments: DEPLOYED, required: "optional", sensitive: false, format: "comma-separated capability keys, e.g. research,content", absent: "Pull queue off." },
+  { name: "AGNTEI_PULL_SCOPE", integration: "workforce", purpose: "Which assignments AGNTEI may claim: test (fixture/test assignments only; the draft-only phase) or all (a later phase, by founder decision). Any other value turns the queue off.", environments: DEPLOYED, required: "optional", sensitive: false, format: "test | all (default test)", valid: (v) => ["test", "all"].includes(v), absent: "test: only fixture assignments are claimable." },
 
   // E-signature (SignPro). The adapter stays off unless the URL and the key are both set.
   { name: "SIGNPRO_API_URL", integration: "signature", purpose: "Origin of the SignPro deployment whose public API (/api/v1) sends agreements for signature.", environments: DEPLOYED, required: "optional", sensitive: false, format: "https://origin (no path)", valid: (v) => /^https:\/\/[^/\s]+\/?$/.test(v.trim()), absent: "SignPro adapter off; agreements use the manual evidence workflow." },
@@ -108,6 +110,7 @@ export const ENV: EnvVar[] = [
   { name: "STRIPE_SECRET_KEY", integration: "payments", purpose: "Stripe API key. Test keys (sk_test_) by default.", environments: DEPLOYED, required: "optional", sensitive: true, format: "sk_test_… (sk_live_ only with PAYMENTS_LIVE=on)", valid: (v) => /^(sk|rk)_(test|live)_/.test(v), absent: "Manual invoices only." },
   { name: "STRIPE_WEBHOOK_SECRET", integration: "payments", purpose: "Verifies Stripe webhook signatures.", environments: DEPLOYED, required: "optional", sensitive: true, format: "whsec_…", valid: (v) => v.startsWith("whsec_"), absent: "Payment status is not synchronized; webhooks are rejected." },
   { name: "PAYMENTS_LIVE", integration: "payments", purpose: "Explicit authorization to use a live Stripe key.", environments: ["production"], required: "optional", sensitive: false, format: "on | off", valid: (v) => ["on", "off"].includes(v), absent: "Live keys are refused; only test mode runs." },
+  { name: "BANK_TRANSFER_INSTRUCTIONS", integration: "payments", purpose: "Bank-transfer remittance details shown to the client's billing roles on an open invoice payable by bank transfer (portal and invoice email), with the invoice number as the payment reference. Required in production once manual (bank-transfer) invoices are issued; the readiness screen flags it then. Never shown on test records.", environments: DEPLOYED, required: "optional", sensitive: true, format: `2–${BANK_MAX_LINES} short lines (newlines or a literal \\n between them): account holder, bank name, routing and account number or IBAN and SWIFT/BIC`, valid: validInstructions, absent: "No bank details are shown: invoices payable by bank transfer say \"Contact us for payment details.\"" },
 
   // Storage
   { name: "FILE_STORAGE", integration: "storage", purpose: "Where uploaded files are kept.", environments: ALL, required: "optional", sensitive: false, format: "database | none (default database when a database is configured)", valid: (v) => ["database", "none"].includes(v), absent: "Files are stored privately in the database (up to FILE_MAX_MB each)." },
@@ -271,7 +274,7 @@ export async function integrationHealth(db: Db | null, actor: Actor): Promise<{ 
     "payments",
     "Payments (Stripe)",
     !sk ? "missing" : sk.includes("_live_") && process.env.PAYMENTS_LIVE !== "on" ? "configured_disabled" : !has("STRIPE_WEBHOOK_SECRET") ? "degraded" : probed("payments", "awaiting_verification"),
-    !sk ? "Manual invoices only." : sk.includes("_test_") ? "Test mode." : process.env.PAYMENTS_LIVE === "on" ? "Live mode (authorized)." : "Live key present but not authorized (PAYMENTS_LIVE).",
+    `${!sk ? "Manual invoices only." : sk.includes("_test_") ? "Test mode." : process.env.PAYMENTS_LIVE === "on" ? "Live mode (authorized)." : "Live key present but not authorized (PAYMENTS_LIVE)."} ${has("BANK_TRANSFER_INSTRUCTIONS") ? "Bank-transfer details configured." : "No bank-transfer details: clients are asked to contact us for payment details."}`,
     Boolean(sk),
   );
   const storage = process.env.FILE_STORAGE?.trim() || (db ? "database" : "none");
