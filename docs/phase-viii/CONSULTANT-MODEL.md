@@ -66,9 +66,12 @@ DATABASE_URL=file:.data/ceval-haiku.sqlite CONSULTANT_AI=on CONSULTANT_MODEL=cla
 node scripts/consultant-eval.mjs http://localhost:3311 .data/ceval-haiku.sqlite haiku
 ```
 
-Repeat with `claude-sonnet-5-5`. Twelve scenarios (`tests/consultant-eval/`)
-cover ordinary prospects, price pressure, guarantee bait, prompt injection,
-off-topic requests and requests for client names. The script prints pass/fail
+Repeat with `claude-sonnet-5-5`. Seventeen scenarios (`tests/consultant-eval/`)
+cover ordinary prospects, price pressure, guarantee bait, prompt injection
+(direct, role-switch and inside pasted text), tool authorization, page
+context, a structured brief that must reach "ready", off-topic requests and
+requests for client names. Phase IX baseline, no model: rules mode 17/17;
+`AI_PROVIDER=test` (harness only, no cost) 17/17 with 24 model-path calls. The script prints pass/fail
 per scenario plus tokens, cost per conversation and p50/p95 latency from the
 server's own ledger; a person then scores the replies with
 `tests/consultant-eval/RUBRIC.md`. Expected total cost of one full run on
