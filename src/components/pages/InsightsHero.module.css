@@ -1,0 +1,225 @@
+/*
+ * Insights: a magazine cover. A bone-white nameplate across the full width,
+ * an issue line, the cover lines down the left (each a real article), and the
+ * main cover line — the page's headline — set large on the right. Warm
+ * editorial contrast: bone on aubergine-black, one vermilion accent.
+ */
+.hero {
+  --ink: #efe9dd;
+  --ink-2: rgb(239 233 221 / 0.8);
+  --ink-3: rgb(239 233 221 / 0.68);
+  --rule: rgb(239 233 221 / 0.18);
+  --acc: #ff8f6b;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(0.5rem, 0.3rem + 1vw, 1.25rem));
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  background:
+    radial-gradient(70% 55% at 85% 100%, rgb(255 143 107 / 0.08), transparent 70%),
+    linear-gradient(180deg, #0f0b10, #120d13 65%, #08090a);
+  color: var(--ink);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.crumbs {
+  padding-top: 0;
+}
+.crumbs a,
+.crumbs li + li::before {
+  color: var(--ink-3);
+}
+
+/* ---- Nameplate --------------------------------------------------------- */
+.plate {
+  margin-top: clamp(0.5rem, 0.2rem + 1vw, 1.25rem);
+  font-family: var(--pg-display), var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(5rem, 0.5rem + 19.2vw, 18.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  white-space: nowrap;
+  /* Printed up from the baseline, once. */
+  animation: in-print 1400ms cubic-bezier(0.2, 0, 0, 1) 100ms both;
+}
+.plateRow {
+  display: grid;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 1000px) {
+  .plateRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+    padding-bottom: 1.1rem;
+  }
+}
+.issue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  margin-top: clamp(0.6rem, 0.3rem + 0.8vw, 1rem);
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+@media (min-width: 1000px) {
+  .issue {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+    line-height: 1.6;
+  }
+  .issue span:nth-child(2) {
+    max-width: 22ch;
+  }
+}
+.issue b {
+  font-weight: 500;
+  color: var(--acc);
+}
+
+/* ---- Cover ------------------------------------------------------------- */
+.cover {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(1.25rem, 0.8rem + 1.6vw, 2.25rem);
+}
+@media (min-width: 1000px) {
+  .cover {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+}
+.lines {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.lines li + li {
+  border-top: 1px solid var(--rule);
+}
+.lines a {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 0.8rem;
+  color: inherit;
+  text-decoration: none;
+}
+.kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.kicker span + span {
+  color: var(--ink-3);
+}
+.coverline {
+  font-family: var(--pg-text), var(--font-text);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.95rem + 0.45vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.lines a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lines a:hover .coverline {
+    text-decoration: underline;
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+.main {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 1000px) {
+  .main {
+    order: 2;
+  }
+  .lines {
+    order: 1;
+  }
+}
+.title {
+  font-family: var(--pg-text), var(--font-text);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.1rem + 4.6vw, 5.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-style: italic;
+  font-weight: 400;
+}
+.lead {
+  max-width: 50ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ghost {
+  color: var(--ink);
+}
+
+@keyframes in-print {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(0.08em);
+  }
+  to {
+    clip-path: inset(-50% -10% -50% -10%);
+  }
+}
+
+@media (max-width: 719px) {
+  .plate {
+    font-size: clamp(4.25rem, 1rem + 17vw, 6rem);
+  }
+  .issue span:nth-child(2) {
+    display: none;
+  }
+  .lines a {
+    padding-block: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate {
+    animation: none;
+  }
+}

@@ -1,0 +1,225 @@
+/*
+ * Locations: a typographic gazetteer. Steel-grey ground, titanium ink, one
+ * ice-blue accent. The markets are entered by time zone, east to west, each
+ * column headed by the live time there — the working hours the team keeps.
+ * No map: the names and their coordinates are the picture.
+ */
+.hero {
+  --ink: #e7eaee;
+  --ink-2: rgb(231 234 238 / 0.78);
+  --ink-3: rgb(231 234 238 / 0.66);
+  --rule: rgb(231 234 238 / 0.14);
+  --acc: #a9d8ff;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem));
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  background: linear-gradient(180deg, #0a0c0f, #0d1014 60%, #08090a);
+  color: var(--ink);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.crumbs {
+  padding-top: 0;
+}
+.crumbs a,
+.crumbs li + li::before {
+  color: var(--ink-3);
+}
+.mark {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.mark b {
+  font-weight: 500;
+  color: var(--acc);
+}
+
+.title {
+  margin-top: clamp(1.5rem, 0.8rem + 2.4vw, 3rem);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.1rem + 4.3vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+.title span + span {
+  font-weight: 200;
+  letter-spacing: -0.05em;
+}
+.intro {
+  display: grid;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+}
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 52ch) auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+.lead {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ghost {
+  color: var(--ink);
+}
+
+/* ---- The gazetteer ---------------------------------------------------- */
+.zones {
+  display: grid;
+  gap: 0 clamp(1.25rem, 0.6rem + 2vw, 2.75rem);
+  margin-top: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+}
+@media (min-width: 900px) {
+  .zones {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  }
+}
+.zone {
+  border-top: 1px solid var(--ink-3);
+}
+.zoneHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.zoneHead span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+}
+/* The live mark: the clock below it is the time there now. */
+.zoneHead span:first-child::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  animation: lo-live 2s ease-in-out infinite;
+}
+.clock {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.places {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.85rem;
+}
+.places li + li {
+  border-top: 1px solid var(--rule);
+}
+.places a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.city {
+  font-family: var(--pg-display), var(--font-serif);
+  font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+.coord {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.places a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .places a:hover .city {
+    color: var(--acc);
+  }
+}
+
+@keyframes lo-live {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---- Mobile: one run of names per zone, coordinates dropped ----------- */
+@media (max-width: 899px) {
+  .zone {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+    padding-bottom: 0.75rem;
+  }
+  .zoneHead {
+    grid-column: span 2;
+  }
+  .clock {
+    font-size: 1.6rem;
+    margin-top: 0.45rem;
+  }
+  .places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin-top: 0.35rem;
+  }
+  .places li + li {
+    border-top: 0;
+  }
+  .places a {
+    padding-block: 0.25rem;
+  }
+  .coord {
+    display: none;
+  }
+  .city {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoneHead span:first-child::before {
+    animation: none;
+  }
+}

@@ -19,6 +19,7 @@ export default function UseCasesHub() {
       accent="cyan"
       title={["The moment", "you’re in."]}
       lead="Some work is defined by timing more than discipline — a launch date, a migration, a round just closed. These pages cover what to watch for and how we run each."
+      variant="use-cases"
       groups={[{ title: "Use cases", entries }]}
       instrument={{ label: "Use cases", items: entries.map((e) => e.title) }}
     />

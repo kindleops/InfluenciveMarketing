@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
-import { PageHero } from "@/components/layout/PageHero";
-import relaunch from "@/assets/plates/relaunch.jpg";
+import { AboutHero } from "@/components/pages/AboutHero";
 import { PointOfView } from "@/components/home/PointOfView";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
@@ -40,11 +39,13 @@ const clients = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        plate={relaunch}
-        title={["The company", <em key="a" className="t-accent">behind the machine.</em>]}
+      <AboutHero
+        name={brand.name}
+        title={["The company", "behind the machine."]}
         lead={`${brand.name} is a design and engineering company. We build the AI agents, automations and software that let ambitious companies operate faster, sell better and look the part, at the same time.`}
+        words={nature.map((n) => ({ word: n.word, line: n.line }))}
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "How we work", href: "/approach" }}
       />
 
       <Section tone="void" labelledBy="nature-title">

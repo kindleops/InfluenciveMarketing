@@ -19,6 +19,7 @@ export default function CompareHub() {
       accent="violet"
       title={["Choices,", "compared honestly."]}
       lead="Side-by-side comparisons of the decisions companies make about how to grow — including the ones where the answer isn’t an agency."
+      variant="compare"
       groups={[{ title: "Compare", entries }]}
       instrument={{ label: "Compare", items: entries.map((e) => e.title) }}
     />

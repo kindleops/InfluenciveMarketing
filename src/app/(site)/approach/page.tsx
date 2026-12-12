@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { PageHero } from "@/components/layout/PageHero";
-import { ProcessArc } from "@/components/layout/HeroVisuals";
+import { ApproachHero } from "@/components/pages/ApproachHero";
+import { process } from "@/content/process";
 import { ProcessTimeline } from "@/components/home/ProcessTimeline";
 import { PointOfView } from "@/components/home/PointOfView";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
@@ -24,17 +24,17 @@ const working = [
 export default function ApproachPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Approach"
-        accent="gold"
-        visual={<ProcessArc />}
-        title={["Methodical by design.", <em key="a" className="t-accent">Creative by nature.</em>]}
+      <ApproachHero
+        title={["Methodical by design.", "Creative by nature."]}
         lead="Seven stages, each with defined outputs. The creativity lives in the work; the process is deliberately predictable — so leadership always knows what happens next."
+        stages={process}
         meta={[
           { label: "Stages", value: "07" },
           { label: "Cadence", value: "Weekly" },
           { label: "Measured by", value: "Agreed outcomes" },
         ]}
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "The stages in detail", href: "#process-stages" }}
       />
 
       <Section tone="dark" spacing="tight" labelledBy="process-stages">

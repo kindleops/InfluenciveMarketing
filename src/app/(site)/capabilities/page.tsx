@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { capabilityLayers } from "@/content/capabilities";
-import { PageHero } from "@/components/layout/PageHero";
-import { LayerStack } from "@/components/layout/HeroVisuals";
+import { CapabilitiesHero } from "@/components/pages/CapabilitiesHero";
 import { CapabilityStack } from "@/components/home/CapabilityStack";
 import { ConnectedSystem } from "@/components/home/ConnectedSystem";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
@@ -18,13 +17,12 @@ export const metadata: Metadata = {
 export default function CapabilitiesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Capabilities"
-        accent="cyan"
-        visual={<LayerStack />}
-        title={["The full stack", <em key="a" className="t-accent">of growth.</em>]}
+      <CapabilitiesHero
+        title={["The full stack", "of growth."]}
         lead="Six layers, twelve capabilities, one operating system. We build each layer to feed the next — so improvements travel through the whole machine."
-        meta={capabilityLayers.slice(0, 3).map((l) => ({ label: `Layer ${l.index}`, value: l.layer }))}
+        layers={capabilityLayers}
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "Select a layer", href: "#stack-title" }}
       />
 
       <Section tone="dark" labelledBy="stack-title" spacing="tight">

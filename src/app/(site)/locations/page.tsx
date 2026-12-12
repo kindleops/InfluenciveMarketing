@@ -8,8 +8,8 @@ import { Chapter } from "@/components/landing/Landing";
 import { LocalTime } from "@/components/markets/LocalTime";
 import { MarketMap } from "@/components/markets/MarketMap";
 import { JsonLd } from "@/components/seo/blocks";
-import { Button, Arrow } from "@/components/ui/Button";
-import { LightField } from "@/components/ui/LightField";
+import { LocationsHero, type GazetteerZone } from "@/components/pages/LocationsHero";
+import { Arrow } from "@/components/ui/Button";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { industryBySlug, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
@@ -30,58 +30,45 @@ export default function MarketsHub() {
   if (!markets.length) notFound();
   const zones = new Set(markets.map((x) => MARKET_GEO[x.slug]?.tz).filter(Boolean));
   const sectorNames = (x: (typeof markets)[number]) => x.sectors.map((y) => industryBySlug(y.industry)?.name ?? y.industry);
+  // The gazetteer: markets by time zone, east to west.
+  const zoneOf = (x: (typeof markets)[number]) => x.timeZone.split(" (")[0];
+  const byEast = [...markets].sort((a, b) => (MARKET_GEO[b.slug]?.lon ?? 0) - (MARKET_GEO[a.slug]?.lon ?? 0));
+  const gazetteer: GazetteerZone[] = [...new Set(byEast.map(zoneOf))].map((label) => {
+    const list = byEast.filter((x) => zoneOf(x) === label);
+    const tz = MARKET_GEO[list[0].slug]?.tz ?? "America/New_York";
+    return {
+      label,
+      tz,
+      places: list.map((x) => {
+        const g = MARKET_GEO[x.slug];
+        const own = g && g.tz !== tz;
+        return { city: x.city, href: `/locations/${x.slug}`, coord: g ? `${coord(g.lat, "N", "S")} ${coord(g.lon, "E", "W")}` : x.regionCode, tz: own ? g.tz : undefined, note: own ? "no daylight saving" : undefined };
+      }),
+    };
+  });
 
   return (
     <>
       <JsonLd data={collectionLd({ name: "Markets", description, path: "/locations", items: markets.map((x) => ({ name: x.city, path: `/locations/${x.slug}` })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Markets", path: "/locations" }])} />
 
-      <section className={s.hero} aria-labelledby="page-title">
-        <span className="scroll-progress" aria-hidden="true" />
-        <LightField tone="blue" />
-        <div className="container">
-          <nav aria-label="Breadcrumb">
-            <ol className={s.crumbs}>
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <span aria-current="page">Markets</span>
-              </li>
-            </ol>
-          </nav>
-          <div className={s.head}>
-            <h1 id="page-title" className={`t-display-2 t-lit ${s.title}`} data-reveal="up">
-              One team. <em className="t-accent">Every major market.</em>
-            </h1>
-            <div className={s.side} data-reveal="up" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
-              <p className={s.lead}>Working hours set to yours, wherever you are. Each market page covers how growth works there — the economy, the search landscape, the industries and the state rules that shape the marketing.</p>
-              <dl className={s.stats}>
-                <div>
-                  <dt>Markets</dt>
-                  <dd>{markets.length}</dd>
-                </div>
-                <div>
-                  <dt>Time zones</dt>
-                  <dd>{zones.size}</dd>
-                </div>
-                <div>
-                  <dt>Industries</dt>
-                  <dd>{new Set(markets.flatMap((x) => x.sectors.map((y) => y.industry))).size}</dd>
-                </div>
-              </dl>
-              <Button href="/start" arrow magnetic>
-                Start a project
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div className={`container ${s.mapWrap}`} data-reveal="scale">
-          <MarketMap markets={markets.map((x) => ({ slug: x.slug, city: x.city, region: x.region, area: x.area, sectors: sectorNames(x), href: `/locations/${x.slug}` }))} />
-        </div>
-      </section>
+      <LocationsHero
+        title={["One team.", "Every major market."]}
+        lead="Working hours set to yours, wherever you are. Each market page covers how growth works there — the economy, the search landscape, the industries and the state rules that shape the marketing."
+        zones={gazetteer}
+        counts={[
+          { label: "markets", value: markets.length },
+          { label: "time zones", value: zones.size },
+          { label: "industries", value: new Set(markets.flatMap((x) => x.sectors.map((y) => y.industry))).size },
+        ]}
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "Every market, by region", href: "#index" }}
+      />
 
       <Chapter id="index" eyebrow="Every market" title={["Pick your", "market."]} lead="Each page is written for its market — not a city name swapped into a template.">
+        <div className={s.mapWrap}>
+          <MarketMap markets={markets.map((x) => ({ slug: x.slug, city: x.city, region: x.region, area: x.area, sectors: sectorNames(x), href: `/locations/${x.slug}` }))} />
+        </div>
         <div className={s.regions}>
           {AREAS.map((a) => {
             const list = markets.filter((x) => x.area === a);

@@ -21,6 +21,7 @@ export default function GuidesHub() {
       accent="cyan"
       title={["Know how", "it actually works."]}
       lead="Explanations of the mechanics behind modern marketing — what to do, in what order, and why — so you can make better decisions whether or not you work with us."
+      variant="guides"
       groups={levels.map((l) => ({
         title: l,
         entries: entries.filter((e) => guides.find((g) => g.slug === e.slug)?.level === l),

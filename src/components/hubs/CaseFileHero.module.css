@@ -1,0 +1,313 @@
+/*
+ * /work/[slug]: the case file. A sheet of architectural white laid on the
+ * graphite wall, with a folder tab carrying the entry's kind, the title set
+ * large, a stamp in the entry's accent ink, and a drawing-style title block
+ * along the foot. One family for every case study.
+ */
+.root {
+  --wall: #141312;
+  --ink: #191816;
+  --ink-2: #3a3833;
+  --ink-3: #5a574f;
+  --sheet: #efede7;
+  --line: rgb(25 24 22 / 0.18);
+  --stampInk: #2f4fd6;
+  /* The shared controls read these, so they turn to ink on the sheet. */
+  --light: #191816;
+  --text-inverse: #efede7;
+  --text-primary: #191816;
+  --text-secondary: #3a3833;
+  --text-muted: #5a574f;
+  --text-faint: #6b675e;
+  --border-default: rgb(25 24 22 / 0.3);
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--header-h) + clamp(1.25rem, 3vh, 2rem)) 0 clamp(1.5rem, 4vh, 3rem);
+  background: var(--wall);
+}
+.root[data-accent="violet"] {
+  --stampInk: #6a3fc9;
+}
+.root[data-accent="cyan"] {
+  --stampInk: #0d6973;
+}
+.root[data-accent="gold"] {
+  --stampInk: #86560f;
+}
+
+.file {
+  position: relative;
+  margin-top: 1.6rem;
+}
+/* The folder tab, above the sheet's top edge. */
+.tab {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 1.75rem;
+  padding: 0 1.1rem 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--sheet);
+  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 100%, 0 100%);
+}
+.tab b {
+  font-weight: 500;
+  color: var(--stampInk);
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "title stamp"
+    "lead lead"
+    "block block";
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0 2rem;
+  min-height: min(calc(100svh - var(--header-h) - 6rem), 46rem);
+  padding: clamp(1rem, 2.5vh, 1.5rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 3vh, 2rem);
+  border-radius: 0 6px 6px 6px;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgb(25 24 22 / 0.025) 0 1px, transparent 1px 28px),
+    var(--sheet);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 40px 80px -40px rgb(0 0 0 / 0.85);
+  animation: lay 900ms var(--ease-out) both;
+}
+@keyframes lay {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+/* The file number, painted large in outline on the cover. */
+.numeral {
+  position: absolute;
+  top: clamp(3.5rem, 8vh, 5rem);
+  left: clamp(1rem, 2.6vw, 2.4rem);
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 4rem + 9vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(25 24 22 / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.fileNo {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.title {
+  grid-area: title;
+  align-self: end;
+  margin: clamp(1.5rem, 5vh, 3rem) 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 1rem + 7.2vw, 9.25rem);
+  line-height: 0.9;
+  text-wrap: balance;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+/* The stamp, pressed once, a little off true. */
+.stamp {
+  grid-area: stamp;
+  align-self: start;
+  justify-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  padding: 0.7rem 1rem 0.75rem;
+  border: 2px solid var(--stampInk);
+  outline: 1px solid var(--stampInk);
+  outline-offset: 3px;
+  border-radius: 4px;
+  color: var(--stampInk);
+  text-align: center;
+  transform: rotate(-6deg);
+  animation: press 700ms cubic-bezier(0.2, 1.3, 0.4, 1) 420ms both;
+}
+.stamp strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.stamp span {
+  max-width: 13rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: rotate(-11deg) scale(1.35);
+  }
+}
+
+.lead {
+  grid-area: lead;
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: end;
+  margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
+}
+.lead p {
+  margin: 0;
+  max-width: 44rem;
+  font-family: var(--font-newsreader);
+  font-size: clamp(1.08rem, 0.95rem + 0.45vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---- The title block ----------------------------------------------------- */
+.block {
+  grid-area: block;
+  align-self: end;
+  display: flex;
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  border: 1px solid var(--ink);
+}
+.block > div {
+  flex: var(--w, 1) 1 0;
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem 0.7rem;
+}
+.block > div + div {
+  border-left: 1px solid var(--line);
+}
+.block dt {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.block dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+@media (min-width: 1000px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* ---- Phones -------------------------------------------------------------- */
+@media (max-width: 999px) {
+  .block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .block > div + div {
+    border-left: 0;
+  }
+  .block > div {
+    border-top: 1px solid var(--line);
+  }
+  .block > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .block > div:nth-child(2) {
+    border-left: 1px solid var(--line);
+  }
+  .block > div:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .root {
+    padding-top: calc(var(--header-h) + 1.75rem);
+  }
+  .container {
+    padding-inline: 10px;
+  }
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "stamp"
+      "title"
+      "lead"
+      "block";
+    grid-template-rows: none;
+    min-height: 0;
+    padding: 0.9rem 1rem 1rem;
+  }
+  .fileNo,
+  .numeral {
+    display: none;
+  }
+  .title {
+    margin-top: 0.75rem;
+    font-size: clamp(2.5rem, 1rem + 7.5vw, 3.2rem);
+  }
+  .stamp {
+    justify-self: start;
+    margin-top: 1rem;
+    padding: 0.45rem 0.7rem 0.5rem;
+    transform: rotate(-3deg);
+  }
+  .stamp strong {
+    font-size: 0.6875rem;
+  }
+  .stamp span {
+    font-size: 0.5625rem;
+  }
+  .lead p {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .stamp {
+    animation: none;
+  }
+}

@@ -19,6 +19,7 @@ export default function AlternativesHub() {
       accent="violet"
       title={["Other ways", "to get it done."]}
       lead="If what you have isn’t working, these set out the realistic options — ours included — and how to choose between them."
+      variant="alternatives"
       groups={[{ title: "Alternatives", entries }]}
       instrument={{ label: "Alternatives", items: entries.map((e) => e.title) }}
     />

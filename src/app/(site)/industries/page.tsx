@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import { Hub } from "@/components/seo/Hub";
-import { allEntries } from "@/seo/registry";
+import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { IndustriesHero, WALL_ORDER } from "@/components/hubs/IndustriesHero";
+import { Chapter } from "@/components/landing/Landing";
+import { Cards, JsonLd } from "@/components/seo/blocks";
+import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
+import { allEntries, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
+
+const lead =
+  "Every market has its own economics, rules and buying behavior. These pages set out how the work changes in each — what matters, what goes wrong, and where we’d start.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries",
@@ -9,18 +16,26 @@ export const metadata: Metadata = pageMetadata({
   path: "/industries",
 });
 
+/* The hub's index, set under its own specimen-wall hero. */
 export default function IndustriesHub() {
   const entries = allEntries().filter((e) => e.kind === "industry");
+  const rank = (slug: string) => {
+    const k = WALL_ORDER.indexOf(slug);
+    return k < 0 ? WALL_ORDER.length : k;
+  };
+  const swatches = [...published.industries]
+    .sort((a, b) => rank(a.slug) - rank(b.slug))
+    .map((p) => ({ slug: p.slug, name: p.name, thesis: `${p.hero.title[0]} ${p.hero.title[1]}` }));
+
   return (
-    <Hub
-      path="/industries"
-      name="Industries"
-      eyebrow="Industries"
-      accent="gold"
-      title={["Same system.", "Different physics."]}
-      lead="Every market has its own economics, rules and buying behavior. These pages set out how the work changes in each — what matters, what goes wrong, and where we’d start."
-      groups={[{ title: "Industries", entries }]}
-      instrument={{ label: "Industries", items: entries.map((e) => e.title) }}
-    />
+    <>
+      <JsonLd data={collectionLd({ name: "Industries", description: lead, path: "/industries", items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }])} />
+      <IndustriesHero crumbs={[{ name: "Industries", path: "/industries" }]} title={["Same system.", "Different physics."]} lead={lead} swatches={swatches} indexHref="#index" />
+      <Chapter id="index" eyebrow="Index" title={["Every page,", "one line each."]} light tone="gold">
+        <Cards entries={entries} label="Industries" />
+      </Chapter>
+      <ProjectCTA />
+    </>
   );
 }

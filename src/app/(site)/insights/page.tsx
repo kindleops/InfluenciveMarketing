@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { insights } from "@/content/insights";
-import { PageHero } from "@/components/layout/PageHero";
-import { LightSlabs } from "@/components/layout/HeroVisuals";
+import { InsightsHero } from "@/components/pages/InsightsHero";
 import { InsightCards } from "@/components/insights/InsightCards";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Section } from "@/components/ui/Surface";
@@ -18,12 +17,12 @@ export default function InsightsPage() {
   const sorted = [...insights].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
-      <PageHero
-        eyebrow="Insights"
-        accent="violet"
-        visual={<LightSlabs />}
-        title={["Thinking,", <em key="a" className="t-accent">in public.</em>]}
+      <InsightsHero
+        title={["Thinking,", "in public."]}
         lead="Notes on systems, intelligence and experience — written for operators who have to make these decisions, not for search engines."
+        stories={sorted.map(({ slug, title, category, date, readingTime }) => ({ slug, title, category, date, readingTime }))}
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "Read the essays", href: "#articles-title" }}
       />
       <Section tone="dark" spacing="tight" labelledBy="articles-title">
         <h2 id="articles-title" className="sr-only">

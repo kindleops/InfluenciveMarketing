@@ -1,0 +1,392 @@
+/*
+ * /work: a catalogue raisonné. Graphite wall, platinum type, and one paper
+ * tag hung on the headline. Below it, the ledger: every published entry with
+ * its honest label. Built work wears a solid tag; a concept wears a dashed
+ * outline, because nothing was delivered.
+ */
+.root {
+  --wall: #141312;
+  --plat: #e8e6e1;
+  --plat-dim: rgb(232 230 225 / 0.74);
+  --rule: rgb(232 230 225 / 0.14);
+  --tag: #ece6da;
+  --tag-ink: #1a1815;
+  --signal: #e2603c;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + clamp(0.5rem, 2vh, 1.25rem)) 0 clamp(2rem, 5vh, 3.5rem);
+  color: var(--plat);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%),
+    var(--wall);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.mark {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plat-dim);
+}
+
+/* ---- Headline: a line of type, then a tag hung from a string ----------- */
+.title {
+  margin: clamp(1.1rem, 3.5vh, 2.25rem) 0 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 0.9rem + 5vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.048em;
+}
+.line {
+  display: block;
+}
+.tagLine {
+  display: flex;
+  align-items: center;
+  margin-top: 0.12em;
+}
+.string {
+  flex: 0 0 auto;
+  width: clamp(1.5rem, 5vw, 5.5rem);
+  height: 1px;
+  background: var(--plat-dim);
+}
+.tag {
+  position: relative;
+  display: inline-block;
+  padding: 0.06em 0.34em 0.12em 0.62em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.012em;
+  color: var(--tag-ink);
+  background: var(--tag);
+  /* A shipping tag: clipped shoulders on the string side. */
+  clip-path: polygon(0.22em 0, 100% 0, 100% 100%, 0.22em 100%, 0 calc(100% - 0.26em), 0 0.26em);
+  transform-origin: 0 50%;
+  transform: rotate(-1.4deg);
+  animation: hang 1600ms cubic-bezier(0.3, 1.4, 0.4, 1) 260ms both;
+}
+/* The punched hole the string runs through. */
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: calc(50% - 0.07em);
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: var(--wall);
+  box-shadow: 0 0 0 0.025em rgb(26 24 21 / 0.4);
+}
+@keyframes hang {
+  0% {
+    transform: rotate(-7deg);
+  }
+  45% {
+    transform: rotate(1.6deg);
+  }
+  75% {
+    transform: rotate(-2.2deg);
+  }
+  100% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+/* ---- Body: a narrow column of terms, and the ledger -------------------- */
+.body {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: clamp(1.5rem, 4.5vh, 2.75rem);
+}
+.terms {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--plat-dim);
+}
+.key {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--plat-dim);
+}
+.key li {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+/* The two kinds of label. */
+.kind {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  height: 1.45rem;
+  padding: 0 0.55rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.kind[data-k="built"] {
+  color: var(--tag-ink);
+  background: var(--tag);
+}
+.kind[data-k="concept"] {
+  color: var(--plat);
+  box-shadow: inset 0 0 0 1px transparent;
+  background:
+    linear-gradient(90deg, var(--plat-dim) 50%, transparent 0) top / 6px 1px repeat-x,
+    linear-gradient(90deg, var(--plat-dim) 50%, transparent 0) bottom / 6px 1px repeat-x,
+    linear-gradient(0deg, var(--plat-dim) 50%, transparent 0) left / 1px 6px repeat-y,
+    linear-gradient(0deg, var(--plat-dim) 50%, transparent 0) right / 1px 6px repeat-y;
+}
+.kind[data-k="client"] {
+  color: var(--tag-ink);
+  background: #f2c46d;
+}
+
+/* ---- The ledger ---------------------------------------------------------- */
+.ledger {
+  min-width: 0;
+}
+.cols,
+.row {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1.5fr) 8.4rem minmax(0, 1fr) 7.5rem 1.25rem;
+  align-items: baseline;
+  gap: 1rem;
+}
+.cols {
+  padding-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plat-dim);
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  position: relative;
+  padding: 0.85rem 0 0.9rem;
+}
+/* Each row's rule is drawn in, in order. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+  animation: rule 900ms var(--ease-out) both;
+  animation-delay: calc(360ms + var(--i) * 90ms);
+}
+.rows > li:last-child .row {
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+.row .kind {
+  animation: stamp 520ms var(--ease-out) both;
+  animation-delay: calc(620ms + var(--i) * 90ms);
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+.no {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--plat-dim);
+  font-variant-numeric: tabular-nums;
+}
+.what {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1rem + 1vw, 2.05rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--plat);
+  text-decoration: none;
+  transition: transform 500ms var(--ease-out);
+}
+/* The whole row is the link's target. */
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.name:focus-visible {
+  outline: none;
+}
+.row:has(.name:focus-visible) {
+  outline: 2px solid var(--plat);
+  outline-offset: 2px;
+}
+.arch {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--plat-dim);
+}
+.disc {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--plat-dim);
+}
+.time {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--plat-dim);
+}
+.go {
+  align-self: center;
+  color: var(--plat);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 300ms var(--ease-soft),
+    transform 500ms var(--ease-out);
+}
+.row:hover .name,
+.row:has(.name:focus-visible) .name {
+  transform: translateX(6px);
+}
+.row:hover .go,
+.row:has(.name:focus-visible) .go {
+  opacity: 1;
+  transform: none;
+}
+.row:hover {
+  background: linear-gradient(90deg, rgb(232 230 225 / 0.04), transparent 70%);
+}
+
+@media (min-width: 1100px) {
+  .body {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    align-items: start;
+  }
+  /* The ledger reads first, the terms sit at its left margin. */
+  .terms {
+    order: 0;
+  }
+}
+
+/* ---- Tablet: the ledger drops its disciplines column -------------------- */
+@media (max-width: 899px) {
+  .cols,
+  .row {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.4rem 0.9rem;
+  }
+  .cols {
+    display: none;
+  }
+  .row .kind {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+  .disc,
+  .go {
+    display: none;
+  }
+  .time {
+    grid-column: 2;
+  }
+  .rows > li:first-child .row::before {
+    background: var(--plat-dim);
+  }
+}
+
+/* ---- Phones: the ledger comes before the terms -------------------------- */
+@media (max-width: 1099px) {
+  .ledger {
+    order: -1;
+  }
+}
+@media (max-width: 639px) {
+  .mark {
+    display: none;
+  }
+  .title {
+    font-size: clamp(2.4rem, 1rem + 6.6vw, 3.1rem);
+  }
+  .string {
+    width: 1rem;
+  }
+  .row {
+    padding: 0.7rem 0;
+  }
+  .name {
+    font-size: 1.4rem;
+  }
+  .arch {
+    display: none;
+  }
+  .time {
+    font-size: 0.75rem;
+  }
+  .key li {
+    grid-template-columns: 7.6rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag,
+  .row::before,
+  .row .kind {
+    animation: none;
+  }
+  .name,
+  .go {
+    transition: none;
+  }
+}

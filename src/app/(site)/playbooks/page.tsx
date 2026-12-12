@@ -19,6 +19,7 @@ export default function PlaybooksHub() {
       accent="brand"
       title={["How we run it,", "step by step."]}
       lead="The operating procedures behind the work: who does what, how often, and how decisions get made. Take them and run them yourself."
+      variant="playbooks"
       groups={[{ title: "Playbooks", entries }]}
       instrument={{ label: "Playbooks", items: entries.map((e) => e.title) }}
     />

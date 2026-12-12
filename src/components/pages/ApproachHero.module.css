@@ -1,0 +1,316 @@
+/*
+ * Approach: the delivery process drawn as a sequence. A warm graphite ground,
+ * one gilt line drawn left to right through seven stations, each lit as the
+ * line reaches it; afterwards a small glint travels the line, a week at a time.
+ */
+.hero {
+  --ink: #f2eee6;
+  --ink-2: rgb(242 238 230 / 0.78);
+  --ink-3: rgb(242 238 230 / 0.66);
+  --rule: rgb(242 238 230 / 0.14);
+  --gilt: #e2c48f;
+  --draw: 2400ms;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem));
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  background:
+    radial-gradient(80% 60% at 50% 62%, rgb(226 196 143 / 0.07), transparent 70%),
+    linear-gradient(180deg, #0c0b09, #0e0d0b 60%, #08090a);
+  color: var(--ink);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.crumbs {
+  padding-top: 0;
+}
+.crumbs a,
+.crumbs li + li::before {
+  color: var(--ink-3);
+}
+.mark {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.mark b {
+  font-weight: 500;
+  color: var(--gilt);
+}
+
+.title {
+  margin-top: clamp(1.5rem, 0.8rem + 2.4vw, 3rem);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.2rem + 4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  font-family: var(--pg-text), var(--font-text);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--gilt);
+}
+
+/* ---- The sequence ------------------------------------------------------- */
+.seqWrap {
+  position: relative;
+  margin-top: clamp(2rem, 1rem + 3vw, 3.75rem);
+}
+.seq {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0 clamp(0.5rem, 0.2rem + 0.8vw, 1.25rem);
+}
+/* The base line and the drawn line. */
+.seq::before,
+.seq::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.15rem;
+  height: 1px;
+}
+.seq::before {
+  background: var(--rule);
+}
+.seq::after {
+  height: 2px;
+  top: calc(2.15rem - 0.5px);
+  background: linear-gradient(90deg, rgb(226 196 143 / 0.35), var(--gilt));
+  transform-origin: 0 50%;
+  animation: ap-draw var(--draw) cubic-bezier(0.45, 0, 0.2, 1) 300ms both;
+}
+.glint {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(2.15rem - 3px);
+  height: 7px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(35px 3.5px at 35px 50%, #fff4dc, rgb(226 196 143 / 0)) no-repeat;
+  opacity: 0;
+  animation: ap-glint 7s linear calc(var(--draw) + 600ms) infinite;
+}
+.seq li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  --at: calc(300ms + var(--draw) * var(--i) / 7);
+}
+.idx {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  margin-block: 0.55rem 0.85rem;
+  border-radius: 50%;
+  border: 1px solid var(--gilt);
+  background: #0d0c0a;
+  animation: ap-lit 500ms var(--ease-out) var(--at) both;
+}
+.name {
+  font-size: clamp(1.05rem, 0.85rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.line {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.out {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.out::before {
+  content: "→ ";
+  color: var(--gilt);
+}
+
+/* ---- Footing ------------------------------------------------------------ */
+.foot {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2rem, 1rem + 2.6vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 1000px) {
+  .foot {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+.lead {
+  max-width: 52ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.meta dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.meta dd {
+  margin-top: 0.3rem;
+  font-size: var(--fs-title);
+  letter-spacing: -0.015em;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ghost {
+  color: var(--ink);
+}
+
+@keyframes ap-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ap-lit {
+  from {
+    background: #0d0c0a;
+    box-shadow: none;
+  }
+  to {
+    background: var(--gilt);
+    box-shadow: 0 0 0 5px rgb(226 196 143 / 0.14);
+  }
+}
+@keyframes ap-glint {
+  0% {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  6% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Mobile: the sequence turns vertical -------------------------------- */
+@media (max-width: 899px) {
+  .seq {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 1.6rem;
+  }
+  .seq::before,
+  .seq::after {
+    left: 6px;
+    right: auto;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    height: auto;
+  }
+  .seq::after {
+    width: 2px;
+    left: 5.5px;
+    background: linear-gradient(180deg, rgb(226 196 143 / 0.35), var(--gilt));
+    transform-origin: 50% 0;
+    animation-name: ap-draw-y;
+  }
+  .glint {
+    display: none;
+  }
+  .seq li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 0.25rem;
+    padding-block: 0.3rem;
+  }
+  .dot {
+    position: absolute;
+    left: calc(-1.6rem);
+    top: 0.55rem;
+    margin: 0;
+  }
+  .line,
+  .out {
+    display: none;
+  }
+  .foot {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+  .meta {
+    order: 3;
+  }
+  .name {
+    font-size: 1.1rem;
+  }
+}
+@keyframes ap-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seq::after,
+  .dot {
+    animation: none;
+  }
+  .dot {
+    background: var(--gilt);
+  }
+  .glint {
+    display: none;
+  }
+}

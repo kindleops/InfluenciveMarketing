@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { WORK_KIND, WORK_KIND_ORDER, work, workCounts, workOfKind } from "@/content/work";
-import { PageHero } from "@/components/layout/PageHero";
+import { WORK_KIND, WORK_KIND_ORDER, work, workName, workOfKind, type WorkKind } from "@/content/work";
+import { WorkHero } from "@/components/hubs/WorkHero";
 import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
-import { WorkLedger } from "@/components/work/WorkLedger";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/blocks";
@@ -24,23 +23,31 @@ const HEADING: Record<string, string> = {
   concept: "Engagement concepts",
 };
 
+/* Built work wears a solid tag, a concept a dashed one. */
+const look = (k: WorkKind) => (k === "concept" ? "concept" : k === "client" ? "client" : "built") as "built" | "concept" | "client";
+
 export default function WorkPage() {
   const groups = WORK_KIND_ORDER.map((kind) => ({ kind, items: workOfKind(kind) })).filter((g) => g.items.length);
-  const counts = workCounts();
 
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
-      <PageHero
-        eyebrow="Work"
-        visual={<WorkLedger />}
-        title={["What we build,", <em key="a" className="t-accent">labelled honestly.</em>]}
+      <WorkHero
+        crumbs={[{ name: "Work", path: "/work" }]}
+        title={["What we build,", "labelled honestly."]}
         lead="Our own builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is and what supports it. Client work is published here only with the client’s approval and results they have verified."
-        meta={[
-          ...counts.map((c) => ({ label: WORK_KIND[c.kind].plural, value: c.count })),
-          { label: "Every claim", value: "Names its evidence" },
-        ]}
+        entries={groups.flatMap((g) => g.items).map((w, i) => ({
+          slug: w.slug,
+          no: String(i + 1).padStart(2, "0"),
+          name: workName(w),
+          archetype: w.archetype,
+          label: WORK_KIND[w.kind].label,
+          look: look(w.kind),
+          disciplines: w.disciplines,
+          duration: w.duration,
+        }))}
+        legend={[...new Set<WorkKind>([...work.map((w) => w.kind), "client"])].map((k) => ({ label: WORK_KIND[k].label, look: look(k), note: WORK_KIND[k].note }))}
       />
 
       {groups.map((g) => {

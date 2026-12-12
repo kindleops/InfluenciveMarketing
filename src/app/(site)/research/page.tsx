@@ -9,6 +9,7 @@ import { Chapter } from "@/components/landing/Landing";
 import { Cards, JsonLd } from "@/components/seo/blocks";
 import { LightField } from "@/components/ui/LightField";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { ResearchHero } from "@/components/pages/ResearchHero";
 import { Arrow } from "@/components/ui/Button";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
@@ -44,37 +45,19 @@ export default function ResearchHub() {
       <JsonLd data={collectionLd({ name: "Research", description, path: "/research", items: reports.map((r) => ({ name: r.title, path: `/research/${r.slug}` })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }])} />
 
-      <section className={s.masthead} aria-labelledby="page-title">
-        <span className="scroll-progress" aria-hidden="true" />
-        <LightField tone="blue" />
-        <div className="container">
-          <nav aria-label="Breadcrumb">
-            <ol className={s.crumbs}>
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <span aria-current="page">Research</span>
-              </li>
-            </ol>
-          </nav>
-          <div className={s.rule}>
-            <span>{reports.length} reports</span>
-            {inDesign.length > 0 && <span>{`${inDesign.length} ${inDesign.length === 1 ? "study" : "studies"} in design`}</span>}
-            {updated && (
-              <span>
-                Updated <time dateTime={updated}>{fmtDate(updated)}</time>
-              </span>
-            )}
-          </div>
-          <h1 id="page-title" className={s.name} data-reveal="up">
-            {brand.name} <em>Research</em>
-          </h1>
-          <p className={s.lead} data-reveal="up" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
-            {description}
-          </p>
-        </div>
-      </section>
+      <ResearchHero
+        name={brand.name}
+        lead={description}
+        meta={[
+          `${reports.length} ${reports.length === 1 ? "report" : "reports"}`,
+          ...(inDesign.length ? [`${inDesign.length} ${inDesign.length === 1 ? "study" : "studies"} in design`] : []),
+          ...(updated ? [`Updated ${fmtDate(updated)}`] : []),
+        ]}
+        reports={reports.map((r) => ({ no: no(r.number), title: keepHyphens(r.title), format: FORMAT_LABEL[r.format], minutes: minutes(r), href: `/research/${r.slug}`, model: hasModel(r) }))}
+        studies={inDesign.map((st) => ({ title: st.title, status: st.status }))}
+        primary={lead ? { label: `Read ${no(lead.number)}`, href: `/research/${lead.slug}` } : { label: "Read the guides", href: "/guides" }}
+        secondary={{ label: "Start a project", href: "/start" }}
+      />
 
       {reports.length === 0 ? (
         <Chapter id="reports" eyebrow="Reports" title={["Nothing published", "yet."]}>

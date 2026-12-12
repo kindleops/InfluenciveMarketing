@@ -1,0 +1,296 @@
+/*
+ * Research: a lab notebook opened at its index page. Graph paper on graphite,
+ * a vermilion margin rule, the publication's name in Newsreader, and the
+ * reports entered as numbered rows. Published rows are ticked; a study still
+ * in design carries a live status mark instead.
+ */
+.hero {
+  --ink: #eceef1;
+  --ink-2: rgb(236 238 241 / 0.78);
+  --ink-3: rgb(236 238 241 / 0.66);
+  --rule: rgb(199 206 219 / 0.15);
+  --margin: #ff7b6b;
+  --tick: #8fe3b4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem));
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  background: #0b0c0e;
+  color: var(--ink);
+}
+/* Graph paper: a fine grid with a heavier rule every fifth line. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(199 206 219 / 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(199 206 219 / 0.075) 1px, transparent 1px),
+    linear-gradient(rgb(199 206 219 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(199 206 219 / 0.035) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.page {
+  position: relative;
+}
+@media (min-width: 900px) {
+  .page {
+    padding-left: clamp(4.5rem, 2rem + 5vw, 7.5rem);
+  }
+  /* The margin: a double vermilion rule, as in a bound notebook. */
+  .page::before {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    bottom: -4rem;
+    left: clamp(3.25rem, 1.4rem + 3.6vw, 5.5rem);
+    width: 4px;
+    border-inline: 1px solid rgb(255 123 107 / 0.55);
+  }
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.crumbs {
+  padding-top: 0;
+}
+.crumbs a,
+.crumbs li + li::before {
+  color: var(--ink-3);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.head {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: clamp(1.5rem, 0.8rem + 2.6vw, 3.25rem);
+}
+@media (min-width: 1100px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: end;
+  }
+}
+.name {
+  font-family: var(--pg-text), var(--font-text);
+  font-weight: 400;
+  font-size: clamp(3rem, 1.2rem + 6.4vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.name em {
+  font-style: italic;
+  font-weight: 300;
+}
+.lead {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.ghost {
+  color: var(--ink);
+}
+.note {
+  position: absolute;
+  left: 0;
+  width: clamp(3rem, 1.2rem + 3.4vw, 5rem);
+  font-family: var(--pg-text), var(--font-text);
+  font-style: italic;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-3);
+  text-align: right;
+  padding-right: 0.5rem;
+}
+
+/* ---- The index -------------------------------------------------------- */
+.index {
+  margin-top: clamp(1.5rem, 0.8rem + 2vw, 2.75rem);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 8rem 5.5rem 2rem;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.rows {
+  list-style: none;
+  padding: 0;
+}
+.rows li {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 8rem 5.5rem 2rem;
+  gap: 1rem;
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+}
+a.row:focus-visible {
+  outline: 2px solid var(--margin);
+  outline-offset: 2px;
+}
+.no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.title {
+  font-family: var(--pg-text), var(--font-text);
+  font-size: clamp(1.05rem, 0.92rem + 0.45vw, 1.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.title small {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgb(143 227 180 / 0.5);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tick);
+  vertical-align: 0.2em;
+  white-space: nowrap;
+}
+.fmt,
+.min {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+@media (hover: hover) {
+  a.row:hover .title {
+    text-decoration: underline;
+    text-decoration-color: var(--margin);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* The tick: drawn once per published report, in order. */
+.tick {
+  width: 18px;
+  height: 14px;
+  align-self: center;
+}
+.tick path {
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  animation: rs-tick 600ms var(--ease-out) both;
+  animation-delay: calc(500ms + var(--i) * 220ms);
+}
+/* In design: a status mark that keeps breathing while the work is open. */
+.live {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  align-self: center;
+  margin-left: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--margin);
+}
+.live::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--margin);
+  animation: rs-breathe 2.4s ease-in-out infinite;
+}
+.design .title {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+@keyframes rs-tick {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rs-breathe {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 899px) {
+  .note {
+    display: none;
+  }
+  .cols {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 3.25rem minmax(0, 1fr) 1.25rem;
+    gap: 0.5rem 0.75rem;
+  }
+  .fmt,
+  .min {
+    display: none;
+  }
+  .no {
+    font-size: var(--fs-micro);
+    white-space: nowrap;
+  }
+  .title small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick path {
+    animation: none;
+  }
+  .live::after {
+    animation: none;
+  }
+}

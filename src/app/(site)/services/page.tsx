@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { services } from "@/content/services";
-import { PageHero } from "@/components/layout/PageHero";
-import { DisciplineWall } from "@/components/layout/HeroVisuals";
+import { ServicesHero, type Pillar } from "@/components/hubs/ServicesHero";
 import { ServiceNav } from "@/components/services/ServiceNav";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ServiceArt } from "@/components/home/ServiceArt";
 import { SectionHeading } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
-import { Cards } from "@/components/seo/blocks";
-import { allEntries } from "@/seo/registry";
+import { Cards, JsonLd } from "@/components/seo/blocks";
+import { allEntries, published } from "@/seo/registry";
+import { breadcrumbLd } from "@/seo/jsonld";
 import { servicesMenu } from "@/config/navigation";
 
 const GROUP_TITLES: Record<string, [string, React.ReactNode]> = {
@@ -56,15 +56,33 @@ const models = [
   },
 ];
 
+/* The three floors of the hero, from the services menu: every discipline with its own page, and that page's thesis. */
+const FLOORS: Record<string, { id: Pillar["id"]; level: string }> = {
+  Build: { id: "build", level: "L3" },
+  Automate: { id: "automate", level: "L2" },
+  Grow: { id: "grow", level: "L1" },
+};
+function pillars(): Pillar[] {
+  return servicesMenu
+    .filter((g) => FLOORS[g.title])
+    .map((g) => ({
+      ...FLOORS[g.title],
+      title: g.title,
+      rooms: g.items
+        .filter((x) => x.href.startsWith("/services/"))
+        .map((x) => ({ href: x.href, label: x.label, line: published.services.find((p) => `/services/${p.slug}` === x.href)?.hero.title[0] })),
+    }));
+}
+
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        accent="violet"
-        visual={<DisciplineWall />}
-        title={["Build it. Automate it.", <em key="a" className="t-accent">Grow it.</em>]}
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
+      <ServicesHero
+        crumbs={[{ name: "Services", path: "/services" }]}
+        title={["Build it.", "Automate it.", "Grow it."]}
         lead="AI agents and automation that take work off your team, the software they run inside, and the growth work that brings demand to it. Engage one piece or the whole system."
+        pillars={pillars()}
       />
 
       {servicesMenu.map((g, i) => {
