@@ -339,7 +339,73 @@ Details stay off this public repository by design.
 
 ## 11. Final engineering evidence
 
-<!-- filled from the final runs -->
+**Commits tested.** Code commit `7998721`. Documentation-only commits follow
+it; the Postgres run, the Workers bundle and the production-mode run used the
+build of `e7dcbbc`, whose code is identical. The e2e runner refuses a build
+from any commit other than HEAD.
+
+| Check | Result |
+| --- | --- |
+| TypeScript | 0 errors |
+| ESLint | 0 errors, 218 warnings (224 at the start of the phase) |
+| Domain tests, SQLite | 21/21 files |
+| Domain tests, Postgres | 21/21 files |
+| Production build | Passes |
+| E2E, SQLite | **209 passed, 0 failed** (1 skipped: the evidence-capture step) |
+| E2E, Postgres | **209 passed, 0 failed** (same skip) |
+| Cloudflare Workers build | Passes |
+| Local workerd, **production mode** | See below |
+| Consultant, rules mode (20 scenarios) | 20/20 |
+| Consultant, test provider (no cost) | 20/20; 28/28 model-path calls ok; 0 fallbacks |
+
+**What the e2e suites cover:**
+- authentication: sign-in, MFA and reset;
+- authorization and tenant isolation;
+- the full commercial lifecycle: inquiry → proposal → acceptance → agreement → onboarding → delivery → invoice;
+- accessibility: axe on the home page and interior routes;
+- reduced motion;
+- responsive layout;
+- navigation and every sitemap route;
+- demonstrations;
+- SEO and structured data;
+- stylesheet integrity;
+- catalog consistency;
+- bundle boundaries;
+- brand consistency;
+- the seven portfolio case studies, and the unreleased entries returning 404.
+
+**Production-mode run on local workerd.** Settings: `DEPLOY_ENV=production`,
+Postgres, and generated secrets that were never displayed. The preview's
+test-only variables were present and were ignored.
+
+| Check | Result |
+| --- | --- |
+| Health | Reports `production`, Postgres reachable, 6 migrations |
+| Public routes | 200 |
+| Dev seed, AGNTEI queue | 404 (closed) |
+| Unsigned SignPro webhook | Refused (503, not configured) |
+| Cron without its secret | 401 |
+| `/workspace` | Redirects to sign-in |
+| Consultant | Answers in rules mode (the test provider is refused in production) |
+| Headers | HSTS, CSP, frame, referrer, permissions and content-type headers present |
+
+CSP design: public pages are prerendered and carry a static policy. Private
+surfaces (workspace, portal, account, proposal links, sign-in) get a strict
+per-request nonce policy.
+
+The prerendered sitemap showed the placeholder origin when the site URL was
+missing at build time. This confirms the runbook's rule: set
+`NEXT_PUBLIC_SITE_URL` as a build variable.
+
+**Performance (lab).** Final build against the fixed Phase IX build:
+- **JavaScript:** about 40% less per page (desktop 388–412 KB → 208–259 KB).
+- **CLS:** at most 0.004.
+- **LCP:** at most 0.66 s on mobile with 4× CPU throttling, everywhere measured, including the new case studies. Re-measured with three runs: home 432 ms desktop and 504 ms mobile.
+
+These are lab numbers. Field data starts after launch.
+
+**Cleanup:** the temporary `.dev.vars` was deleted. Scratch databases were
+dropped. Every server this phase started was stopped.
 
 ## 12. Consolidated launch checklist
 
