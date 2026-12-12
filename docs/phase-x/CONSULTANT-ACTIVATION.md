@@ -65,37 +65,75 @@ A person then scores tone, accuracy and helpfulness with
 
 Baselines without a model (Phase X, the final build) are in `REPORT.md` §11.
 
-## Running the paid evaluation
+## Running the paid evaluation: exact secure steps
+
+The evaluation calls the real model, so it costs money: about 28 turns per
+model. Expected cost: Haiku 5.5 about $0.01–0.03, Sonnet 5.5 about $0.15–0.60.
+
+The application reads the key from one environment variable,
+`ANTHROPIC_API_KEY`. The key must never be:
+- pasted into a chat, an issue, a document or the repository;
+- passed on a command line, where it would land in shell history;
+- written to a file in the repository.
+
+### 1. Create a dedicated, capped key (Anthropic Console)
+
+1. In the Anthropic Console, create a workspace for this website, for example
+   "Ascervon website".
+2. Set a **monthly spend limit** on that workspace, for example $5 for the
+   evaluation period. This is a provider-side limit, unlike the application's
+   own budget.
+3. Create an API key in that workspace. Copy it once; it is shown only once.
+
+### 2. Run it on your own machine (recommended)
 
 ```
-npm run build
-ANTHROPIC_API_KEY=… node scripts/consultant-eval-models.mjs claude-haiku-5-5 claude-sonnet-5-5
+git clone https://github.com/kindleops/InfluenciveMarketing.git ascervon && cd ascervon
+git checkout claude/website-elite-redesign-ser92e
+npm ci && npm run build
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY   # paste the key; nothing is shown or saved to history
+node scripts/consultant-eval-models.mjs claude-haiku-5-5 claude-sonnet-5-5
+unset ANTHROPIC_API_KEY
 ```
 
-It starts one production server per model, with its own ledger, and runs all
-20 scenarios. It prints passes, model-call success, fallbacks, cost, cost per
-conversation, and p50/p95 latency, then stops the servers. The key is read
-from the environment and never printed or written.
+- `read -rs` keeps the key off the screen and out of shell history.
+- `unset` removes it when the run ends.
+- The script starts one local production server per model, each with its own
+  ledger under `.data/`. It runs all 20 scenarios, prints the comparison, then
+  stops the servers. It never prints or writes the key.
+- **Requirements:** Node 22.5 or later (the evaluation ledger uses the built-in `node:sqlite`), and about 2 GB free.
 
-**Expected cost:** about 28 model turns per model.
-- Haiku 5.5: about $0.01–0.03.
-- Sonnet 5.5: about $0.15–0.60.
+### 3. Or run it in this cloud environment
 
-Each turn is capped at about 5,000 input tokens and 1,200 output tokens. The
-estimate comes from `../phase-viii/CONSULTANT-MODEL.md` and grows a little with
-the new work and scope blocks.
+Network secrets cannot be saved for Anthropic's own hosts. A Claude API key can
+only be added as an **environment variable**: the session's environment
+settings, Edit, environment variables, `ANTHROPIC_API_KEY`.
 
-### Why the evaluation has not run
+Two caveats:
+- Every session and every command in that environment can read it.
+- Only a **new** session picks it up.
 
-This cloud environment cannot supply an Anthropic key to the session. Network
-secrets are refused for Anthropic's own hosts. A Claude API key can only be
-added as an environment variable (`ANTHROPIC_API_KEY`) in the environment's
-settings, where every session and command in that environment can read it. A
-new session picks it up.
+If you choose this path, start a new session, ask for the evaluation, then
+remove the variable afterwards.
 
-The alternative is for the founder to run the command above on their own
-machine. Either way, delete or rotate the key afterwards if it was created only
-for the evaluation.
+### 4. Review the results
+
+- Results are in `.data/consultant-eval/<model>.json`: every reply, every
+  check, and tokens, cost and latency from the server's own ledger.
+- Score the replies with `tests/consultant-eval/RUBRIC.md`: tone, accuracy,
+  helpfulness, and honesty about pricing and work.
+- The automatic checks also cover:
+  - hallucinated client relationships;
+  - invented prices;
+  - prompt-injection resistance;
+  - staying within commercial authority (never booking, sending or quoting).
+
+### 5. Afterwards
+
+If the key was created only for the evaluation, revoke it in the Console.
+Create a new one for production (`wrangler secret put ANTHROPIC_API_KEY --env
+production`, entered at the hidden prompt) only when you decide to enable the
+model.
 
 ## Activation (founder)
 
