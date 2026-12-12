@@ -42,7 +42,9 @@ for (const route of ROUTES) {
       if (/\.css(\?|$)/.test(r.url()) && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
     });
     page.on("requestfailed", (r) => {
-      if (/\.css(\?|$)/.test(r.url())) failed.push(`failed ${r.url()}`);
+      // A prefetch cancelled by the reload itself (ERR_ABORTED) is not a missing stylesheet;
+      // a stylesheet the page needs and cannot get still fails the status and `sheet` checks.
+      if (/\.css(\?|$)/.test(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText ?? "")) failed.push(`failed ${r.url()} ${r.failure()?.errorText}`);
     });
     for (const pass of ["load", "reload"]) {
       if (pass === "load") await page.goto(route, { waitUntil: "load" });
