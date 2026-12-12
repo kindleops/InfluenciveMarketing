@@ -96,7 +96,8 @@ export const ENV: EnvVar[] = [
   // Workforce
   { name: "WORKFORCE_ADAPTER", integration: "workforce", purpose: "Where assignments go.", environments: ALL, required: "optional", sensitive: false, format: "none | test | agntei (default none)", valid: (v) => ["none", "test", "agntei"].includes(v), absent: "Assignments are recorded for people to pick up; nothing is dispatched." },
   { name: "AGNTEI_API_URL", integration: "workforce", purpose: "AGNTEI endpoint (requires a hosted, authenticated AGNTEI API that does not exist yet).", environments: DEPLOYED, required: "optional", sensitive: false, format: "https URL", valid: (v) => /^https:\/\//.test(v), absent: "AGNTEI adapter unavailable." },
-  { name: "AGNTEI_API_KEY", integration: "workforce", purpose: "Machine credential for AGNTEI.", environments: DEPLOYED, required: "optional", sensitive: true, format: "issued by AGNTEI", absent: "AGNTEI adapter unavailable." },
+  { name: "AGNTEI_API_KEY", integration: "workforce", purpose: "Shared signing secret for the AGNTEI pull queue (HMAC-SHA256; AGNTEI signs, the website verifies).", environments: DEPLOYED, required: "optional", sensitive: true, format: "random string, at least 32 characters", absent: "AGNTEI adapter unavailable." },
+  { name: "AGNTEI_PULL_CAPABILITIES", integration: "workforce", purpose: "Allowlist of capabilities AGNTEI may claim from the pull queue (comma-separated). Empty means nothing may be pulled.", environments: DEPLOYED, required: "optional", sensitive: false, format: "comma-separated capability keys, e.g. research,content", absent: "Pull queue off." },
 
   // E-signature (SignPro). The adapter stays off unless the URL and the key are both set.
   { name: "SIGNPRO_API_URL", integration: "signature", purpose: "Origin of the SignPro deployment whose public API (/api/v1) sends agreements for signature.", environments: DEPLOYED, required: "optional", sensitive: false, format: "https://origin (no path)", valid: (v) => /^https:\/\/[^/\s]+\/?$/.test(v.trim()), absent: "SignPro adapter off; agreements use the manual evidence workflow." },
@@ -124,7 +125,6 @@ export const ENV: EnvVar[] = [
 
 /** Integrations with no implemented interface yet: listed so the screen is complete, never as connected. */
 export const UNIMPLEMENTED: { key: IntegrationKey; label: string; reason: string }[] = [
-  { key: "signature", label: "SignPro", reason: "SignPro has no supported signature API yet (review 2026-12-09). Agreements use the manual evidence workflow; no SignPro variables are defined until an interface exists." },
   { key: "analytics", label: "Analytics & Search Console", reason: "Needs the final domain, a verified Search Console property and an analytics account. No variables are defined until the integration is built." },
 ];
 
@@ -254,9 +254,17 @@ export async function integrationHealth(db: Db | null, actor: Actor): Promise<{ 
   push(
     "workforce",
     "AGNTEI workforce",
-    wf === "agntei" ? (has("AGNTEI_API_URL") && has("AGNTEI_API_KEY") ? probed("workforce", "awaiting_verification") : "missing") : wf === "test" ? "configured_disabled" : "unavailable",
-    "AGNTEI has no hosted, authenticated interface for assignments yet (machine credentials, idempotency keys and signed webhooks are missing). Assignments are recorded for people until those exist.",
+    wf === "agntei" ? (has("AGNTEI_API_KEY") && has("AGNTEI_PULL_CAPABILITIES") ? "awaiting_verification" : "missing") : wf === "test" ? "configured_disabled" : "unavailable",
+    "The website exposes a signed pull queue (/api/workforce/agntei/claim and /report), off unless configured. AGNTEI has no pull client yet; assignments are recorded for people until it does. Every agent stays at authority level 0.",
     wf === "agntei",
+  );
+  const signpro = has("SIGNPRO_API_URL") && has("SIGNPRO_API_KEY");
+  push(
+    "signature",
+    "E-signature (SignPro)",
+    !signpro ? "missing" : !has("SIGNPRO_WEBHOOK_SECRET") ? "degraded" : "awaiting_verification",
+    !signpro ? "Manual signature evidence: a person records signer, date, method and reference; a founder or executive executes." : (process.env.SIGNPRO_API_KEY ?? "").trim().startsWith("sk_test_") ? "Sandbox key: evidence never executes a real agreement." : "SignPro API configured; a person still records execution.",
+    signpro,
   );
   const sk = process.env.STRIPE_SECRET_KEY?.trim() ?? "";
   push(
