@@ -14,14 +14,25 @@ async function sheetsLoaded(page: Page) {
   );
 }
 
-/** The header is laid out (fixed or sticky with the brand and nav on one row), not a stack of raw links. */
+/** Routes outside the site chrome (no site header by design). */
+const NO_CHROME = new Set(["/sign-in"]);
+
+/**
+ * The header is laid out (fixed or sticky with the brand and nav on one row),
+ * not a stack of raw links. Pages without the site chrome must still carry the
+ * stylesheet's page background and typeface rather than browser defaults.
+ */
 async function headerStyled(page: Page) {
-  return page.evaluate(() => {
+  return page.evaluate((noChrome) => {
+    if (noChrome.includes(location.pathname)) {
+      const b = getComputedStyle(document.body);
+      return b.backgroundColor !== "rgba(0, 0, 0, 0)" && b.backgroundColor !== "rgb(255, 255, 255)" && !/^\s*(?:"?Times|serif)/i.test(b.fontFamily);
+    }
     const h = document.querySelector("header");
     if (!h) return false;
     const pos = getComputedStyle(h).position;
     return (pos === "fixed" || pos === "sticky") && h.getBoundingClientRect().height < 160;
-  });
+  }, [...NO_CHROME]);
 }
 
 for (const route of ROUTES) {

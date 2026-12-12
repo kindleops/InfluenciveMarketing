@@ -81,10 +81,17 @@
 
 /* The headline, set in two corners of the cover. */
 .title {
+  /* The two lines sit in opposite corners; the h1 itself spans the stage so
+     it has a real box (for assistive tech and visibility checks) without
+     taking pointer events from the product and its tags. */
+  position: absolute;
+  inset: 0;
   margin: 0;
+  pointer-events: none;
 }
 .l1,
 .l2 {
+  pointer-events: auto;
   position: absolute;
   max-width: 34rem;
   line-height: 0.94;
