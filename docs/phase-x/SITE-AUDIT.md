@@ -47,6 +47,10 @@ The audit scripts are in the session scratchpad (`audit.cjs`, `overlap.cjs`,
 `htmlscan.mjs` and `privlinks.cjs`). They are not committed. They hard-code
 local paths and would need a cleanup before they could live in `scripts/`.
 
+**Regression check:** the e2e specs nearest the changed markup (`site`,
+`stylesheets`, `seo`, `security`, `portal`, `demos` and `bundle-boundaries`)
+were run against the final build: **137 passed**, 0 failed.
+
 ## Coverage
 
 | Surface | Routes | Viewports | Page loads |
