@@ -218,7 +218,7 @@ Bank transfer:
       owners and admins".
 - [ ] With the variable unset, the same page shows "Contact us for payment details." and no details.
 - [ ] A test company's invoice shows the test note, never the details.
-- [ ] Workspace → Settings → Email templates → "Invoice available" preview shows the bank block (sample data).
+- [ ] Workspace → Automation → Templates → "Invoice available" preview shows the bank block (sample data).
 - [ ] Record payment with a bank reference: status Paid, client activity "Payment recorded", revenue collected.
 
 Stripe (test mode):
