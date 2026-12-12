@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import type { Metadata } from "next";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
@@ -42,7 +43,7 @@ export default async function Commercial() {
       <PageHeader
         crumbs={[{ label: "Admin" }, { label: "Commercial model" }]}
         title="Commercial model"
-        lead="The single register of what Ascervon sells, how each engagement is classified, the ways a customer can start, what each project grows into, and how much authority any agent may hold. The consultant, Project Architect, catalog, proposals and agents all read from this register."
+        lead={`The single register of what ${brand.name} sells, how each engagement is classified, the ways a customer can start, what each project grows into, and how much authority any agent may hold. The consultant, Project Architect, catalog, proposals and agents all read from this register.`}
       />
 
       <StatGrid cols={4} label="Commercial model status">

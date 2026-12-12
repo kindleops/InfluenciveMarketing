@@ -12,7 +12,7 @@ import { HARD_LIMITS } from "./commercial/authority";
 /**
  * The workforce boundary.
  *
- * ASCNDIX is the commercial and client-facing system; the intended execution
+ * Ascervon is the commercial and client-facing system; the intended execution
  * layer is AGNTEI. Adapters:
  *
  *   none    (production default) assignments are recorded as `queued` for
@@ -73,7 +73,7 @@ export function adapterInUse(): { id: AdapterId; label: string; connected: boole
   if (pick === "agntei") {
     const pull = agnteiPullConfig();
     // Connected stays false even with the pull queue on: a configured queue is not a verified workforce.
-    if (pull.enabled) return { id: "agntei", label: "AGNTEI (pull queue)", connected: false, note: `Pull queue on for: ${pull.capabilities.map((c) => CAPABILITY_LABEL[c]).join(", ")}. Those assignments wait as queued until AGNTEI claims them with a signed request; nothing is sent from this system. Results return as drafts for internal review. Not verified as connected, so no agent authority above level 0 applies.` };
+    if (pull.enabled) return { id: "agntei", label: "AGNTEI (pull queue)", connected: false, note: `Pull queue on for: ${pull.capabilities.map((c) => CAPABILITY_LABEL[c]).join(", ")}${pull.scope === "test" ? " (test and fixture records only)" : ""}. Those assignments wait as queued until AGNTEI claims them with a signed request; nothing is sent from this system. Results return as drafts for internal review. Not verified as connected, so no agent authority above level 0 applies.` };
     return { id: "agntei", label: "AGNTEI", connected: false, note: `Not connected. ${AGNTEI_REFUSAL} Assignments routed here are recorded as failed with this reason.` };
   }
   if (pick === "test") return { id: "test", label: "Test adapter", connected: true, note: "TEST ADAPTER — assignments are recorded and moved by tests only. No agents run." };
@@ -85,11 +85,13 @@ export function adapterInUse(): { id: AdapterId; label: string; connected: boole
  * the missing interfaces, unless the pull queue is configured and the
  * capability is on its allowlist: then the assignment simply stays queued.
  */
-function dispatch(adapter: AdapterId, capability: Capability): { ok: true; pull?: boolean; error?: undefined } | { ok: false; error: string } {
+function dispatch(adapter: AdapterId, capability: Capability, isTest: boolean): { ok: true; pull?: boolean; held?: boolean; error?: undefined } | { ok: false; error: string } {
   if (adapter !== "agntei") return { ok: true };
   const pull = agnteiPullConfig();
   if (!pull.enabled) return { ok: false, error: AGNTEI_REFUSAL };
   if (!pull.capabilities.includes(capability)) return { ok: false, error: `${CAPABILITY_LABEL[capability]} is not on the AGNTEI pull allowlist (AGNTEI_PULL_CAPABILITIES); a person picks it up.` };
+  // Test scope (the default): real prospects' and clients' work never becomes claimable; it stays queued for a person.
+  if (pull.scope === "test" && !isTest) return { ok: true, held: true };
   return { ok: true, pull: true };
 }
 
@@ -114,12 +116,12 @@ export async function createAssignment(
     [assignmentId, a.key, adapter.id, a.capability, a.title.slice(0, 300), a.brief.slice(0, 4000), a.companyId ?? null, a.opportunityId ?? null, a.projectId ?? null, a.originEventId ?? null, a.assignee?.slice(0, 200) ?? null, actor.id, t, t],
   );
   if (!r.changes) return null; // already created: idempotent
-  await classify(db, "assignments", assignmentId, { companyId: a.companyId, opportunityId: a.opportunityId, projectId: a.projectId });
-  const sent = dispatch(adapter.id, a.capability);
+  const isTest = await classify(db, "assignments", assignmentId, { companyId: a.companyId, opportunityId: a.opportunityId, projectId: a.projectId });
+  const sent = dispatch(adapter.id, a.capability, isTest);
   if (!sent.ok) await db.run("UPDATE assignments SET status = 'failed', error = ?, updated_at = ? WHERE id = ?", [sent.error, now(), assignmentId]);
   await record(db, actor, {
     kind: sent.ok ? "assignment.created" : "assignment.refused",
-    summary: `${CAPABILITY_LABEL[a.capability]}: ${a.title} (${adapter.label}${adapter.id === "test" ? ", test" : ""})${sent.ok ? (sent.pull ? " — queued for AGNTEI to claim" : "") : sent.error === AGNTEI_REFUSAL ? " — not dispatched: AGNTEI has no remote interface yet" : " — not dispatched: not on the AGNTEI allowlist"}`,
+    summary: `${CAPABILITY_LABEL[a.capability]}: ${a.title} (${adapter.label}${adapter.id === "test" ? ", test" : ""})${sent.ok ? (sent.pull ? " — queued for AGNTEI to claim" : sent.held ? " — kept for a person (AGNTEI pull scope: test records only)" : "") : sent.error === AGNTEI_REFUSAL ? " — not dispatched: AGNTEI has no remote interface yet" : " — not dispatched: not on the AGNTEI allowlist"}`,
     companyId: a.companyId,
     opportunityId: a.opportunityId,
     projectId: a.projectId,
@@ -208,6 +210,9 @@ export async function testAdapterComplete(db: Db, assignmentId: string, d: Deliv
  *                             (generated here, given to AGNTEI; never logged)
  *   AGNTEI_PULL_CAPABILITIES  comma-separated allowlist of capabilities AGNTEI
  *                             may claim (empty = nothing; unknown = refused)
+ *   AGNTEI_PULL_SCOPE         "test" (default): only test and fixture records
+ *                             (companies.is_test) are claimable; real work
+ *                             stays queued for a person. "all": later phases.
  * and a route forwards requests to `handleAgnteiPull`. No route does yet: the
  * transport is deliberately left for a reviewed change.
  *
@@ -248,7 +253,7 @@ export const AGNTEI_PULL_REQUIRES = [
   "routing claimed work only to agents whose tools are read-only or draft-only for this integration",
 ] as const;
 
-export type PullConfig = { enabled: true; secret: string; capabilities: Capability[]; reason?: undefined } | { enabled: false; reason: string; secret?: undefined; capabilities?: undefined };
+export type PullConfig = { enabled: true; secret: string; capabilities: Capability[]; scope: "test" | "all"; reason?: undefined } | { enabled: false; reason: string; secret?: undefined; capabilities?: undefined; scope?: undefined };
 
 export function agnteiPullConfig(): PullConfig {
   if (process.env.WORKFORCE_ADAPTER?.trim() !== "agntei") return { enabled: false, reason: "WORKFORCE_ADAPTER is not agntei." };
@@ -258,7 +263,10 @@ export function agnteiPullConfig(): PullConfig {
   if (!caps.length) return { enabled: false, reason: "AGNTEI_PULL_CAPABILITIES is empty: nothing may be pulled." };
   const unknown = caps.filter((c) => !Object.hasOwn(CAPABILITY_LABEL, c));
   if (unknown.length) return { enabled: false, reason: `AGNTEI_PULL_CAPABILITIES names unknown capabilities: ${unknown.join(", ")}.` };
-  return { enabled: true, secret, capabilities: caps as Capability[] };
+  // AGNTEI_PULL_SCOPE: "test" (default) = only test and fixture records (companies.is_test) can be claimed; "all" = a later, founder-approved phase.
+  const scopeRaw = process.env.AGNTEI_PULL_SCOPE?.trim() || "test";
+  if (scopeRaw !== "test" && scopeRaw !== "all") return { enabled: false, reason: `AGNTEI_PULL_SCOPE must be "test" or "all", not "${scopeRaw.slice(0, 20)}".` };
+  return { enabled: true, secret, capabilities: caps as Capability[], scope: scopeRaw };
 }
 
 const sha256hex = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
@@ -336,7 +344,7 @@ async function pullClaim(db: Db, cfg: Extract<PullConfig, { enabled: true }>, b:
   const owned = (await db.all<PullRow>("SELECT * FROM assignments WHERE adapter = 'agntei' AND external_id IS NOT NULL AND substr(external_id, 1, ?) = ? ORDER BY created_at, id", [tag.length, tag])).filter((a) => ownedBy(a, claimId));
   if (owned.length) return { status: 200, body: { claimId, repeated: true, assignments: owned.map(packet) } };
   const marks = cfg.capabilities.map(() => "?").join(",");
-  const candidates = await db.all<PullRow>(`SELECT * FROM assignments WHERE adapter = 'agntei' AND status = 'queued' AND capability IN (${marks}) ORDER BY created_at, id LIMIT ?`, [...cfg.capabilities, limit]);
+  const candidates = await db.all<PullRow>(`SELECT * FROM assignments WHERE adapter = 'agntei' AND status = 'queued' AND capability IN (${marks})${cfg.scope === "test" ? " AND is_test = 1" : ""} ORDER BY created_at, id LIMIT ?`, [...cfg.capabilities, limit]);
   const claimed: PullRow[] = [];
   for (const a of candidates) {
     const t = now();

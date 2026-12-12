@@ -9,6 +9,7 @@
  * Levels are not equivalent: a company can be Revenue Ready long before it is
  * Autonomous Operations Ready.
  */
+import { brand } from "../config/brand";
 import { agnteiPullConfig } from "./workforce";
 import type { Db } from "./db";
 import { hostedEnv, hostName } from "./platform";
@@ -118,7 +119,7 @@ export async function readiness(db: Db | null, actor: Actor) {
   add({ group: "Revenue", name: "Verified business identity (entity, bank account, tax)", levels: REV, status: "founder", evidence: "Outside the software." });
 
   // Autonomous
-  add({ group: "Autonomous", name: "AI provider (live)", levels: AUTO, status: ai?.status === "ok" ? "verified" : has("ANTHROPIC_API_KEY") ? "unverified" : "founder", evidence: ai ? `Last check: ${ai.detail}` : "No ASCNDIX Anthropic key; rules-based features are labelled.", next: "Founder provides a key and approves a monthly budget." });
+  add({ group: "Autonomous", name: "AI provider (live)", levels: AUTO, status: ai?.status === "ok" ? "verified" : has("ANTHROPIC_API_KEY") ? "unverified" : "founder", evidence: ai ? `Last check: ${ai.detail}` : `No ${brand.name} Anthropic key; rules-based features are labelled.`, next: "Founder provides a key and approves a monthly budget." });
   {
     const pull = agnteiPullConfig();
     add({

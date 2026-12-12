@@ -8,15 +8,19 @@
  * references the company name directly.
  */
 export const brand = {
-  /** The name is always set in lowercase. */
-  name: "ascndix",
-  /** Legal entity, used in the footer and legal pages. */
-  legalName: "ascndix",
+  /** The company name as written in running text ("Ascervon"). The header wordmark styles it (BrandMark.module.css) until the definitive identity replaces the mark. */
+  name: "Ascervon",
+  /**
+   * Legal entity, used in the footer, legal pages and agreements. Mirrors the
+   * written name until the founder supplies the registered entity name, which
+   * must replace it before any agreement is signed (launch desk).
+   */
+  legalName: "Ascervon",
   /** Core positioning line. */
   positioning: "AI Agents, Automation & Software Engineering",
   tagline: "AI that does the work.",
   description:
-    "ascndix designs and engineers AI agents, workflow automation and web apps, front end to back end, with the evaluation and guardrails production needs.",
+    "Ascervon designs and engineers AI agents, workflow automation and web apps, front end to back end, with the evaluation and guardrails production needs.",
   /**
    * Canonical origin: NEXT_PUBLIC_SITE_URL (the workers.dev address on the
    * preview, the final domain in production). Without it, a reserved

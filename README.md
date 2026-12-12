@@ -18,7 +18,7 @@ Requires Node ≥ 20.9.
 
 ## Rebranding
 
-The company is **ascndix**, always set in lowercase. The mark is the **apex**: two slabs leaning into one peak, a glass slab behind a solid one, standing on a shared baseline. It is ascent drawn as architecture, and it echoes the two glass slabs of the hero.
+The company is **Ascervon** (the visual wordmark follows the definitive identity, still in progress). The mark is the **apex**: two slabs leaning into one peak, a glass slab behind a solid one, standing on a shared baseline. It is ascent drawn as architecture, and it echoes the two glass slabs of the hero.
 
 Identity lives in a handful of files, and nothing else references it:
 
