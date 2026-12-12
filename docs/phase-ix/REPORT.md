@@ -49,7 +49,7 @@ What every route still shares:
 ## 3. Hero redesigns
 
 A route hero registry (`src/components/heroes/`) lets a route own its whole
-first screen. 29 routes now do:
+first screen. All 18 service pages and all 11 industry pages now do:
 
 - **Engineering:**
   - front-end: a live token workspace across three viewports;
@@ -87,8 +87,24 @@ Page families got their own compositions:
 | Answers | Typeset question library |
 | Automations, Project Architect, Intelligence | Product-led tool first screens |
 
-The hub and index pages were the last step. See section 7 and the final
-contact sheet.
+Hubs, index pages and company pages also got their own first screens:
+
+| Page | Composition |
+| --- | --- |
+| `/industries` | A specimen wall: each industry is a tile in its own material |
+| `/work` | A catalogue raisonné with honest kind labels |
+| Case studies | A case-file sheet with a title block and kind stamp |
+| `/services` | A building section with three floors and 18 rooms |
+| `/compare`, `/alternatives`, `/use-cases`, `/guides`, `/playbooks` | A typographic index per family |
+| `/about` | A colophon |
+| `/approach` | The seven stages drawn as one line |
+| `/capabilities` | A specimen sheet |
+| `/insights` | A magazine cover |
+| `/research` | A lab notebook |
+| `/locations` | A gazetteer by time zone, with live clocks and no map |
+| `/build`, `/automate`, `/grow` | A blueprint elevation, an approval-gated run and a compounding curve |
+
+Article and answer detail pages keep one shared reading layout on purpose.
 
 **Implemented. Verified** at 1440 and 390 and under reduced motion:
 - horizontal overflow 0;
@@ -166,7 +182,30 @@ material and are not in the repository (sent to the founder in the session).
 
 ## 8. Before and after
 
-<!-- filled after the final capture -->
+**Before** (the Phase VIII build): 34 of 40 key routes shared one hero.
+Viewed at contact-sheet size, the service, industry and family pages were
+interchangeable: headline left, glass panel right, glow behind.
+
+**After** (the final build):
+- No two of those 40 routes share a composition.
+- The 21 further hub, family and company routes on the extended sheet are distinct too.
+- Light and dark surfaces now alternate by subject: paper, ivory, cobalt, cyanotype, porcelain and stone appear next to obsidian.
+- Type varies as well: Inter at many weights, Instrument Serif, Newsreader and mono-led layouts.
+
+On mobile, the focal object now appears on the first phone screen on most
+routes. On a few long heroes (law firms, dental, multi-location, /work) the
+call to action falls just below the first screen; the focal visual stays
+high.
+
+**Creative-director review.** The sheet no longer reads as one template. A
+first pass found three hubs (`/industries`, `/work`, `/services`) that still
+did, and they were recomposed before the final capture.
+
+**Remaining:**
+- The home page, `/start` and `/sign-in` keep their earlier designs. They were already individual.
+- `/intelligence` is a centred consultant hero. It is distinct, but quieter than the rest.
+
+**Verified.** Captured from the production build of the final commit.
 
 ## 9. Catalog reconciliation
 
@@ -196,7 +235,49 @@ After the fix:
 
 ## 11. Engineering verification
 
-<!-- filled after the final run -->
+All results are on commit `eb57505`, the final code commit; later commits
+change documentation only. The e2e runner refuses a build from any other
+commit.
+
+| Check | Result |
+| --- | --- |
+| TypeScript (`tsc --noEmit`) | 0 errors |
+| ESLint (`npm run lint`, now part of `npm run verify`) | 0 errors. Warnings: 221 at the Phase IX baseline, 224 now, all react-hooks compiler advisories. |
+| Domain tests, SQLite | 17/17 files |
+| Domain tests, Postgres | 17/17 files |
+| Production build | passes |
+| E2E, SQLite | 196 passed, 0 failed |
+| E2E, Postgres | 196 passed, 0 failed |
+| No-browser guards | Catalog consistency: 5 tests. Bundle boundaries: 1 test. |
+| Cloudflare Workers build (`npm run cf:build`) | passes |
+| Local workerd | Preview environment, Postgres, temporary generated secrets. 15 routes, sitemap and health return 200. The consultant answers. `/workspace` redirects when signed out. Every stylesheet referenced is served. Secrets and the database were deleted afterwards. |
+| Consultant, rules mode | 17/17 |
+| Consultant, `AI_PROVIDER=test` (no cost) | 17/17, 24 model-path calls, 0 fallbacks |
+
+The skipped e2e test is the evidence-capture step, which runs only when
+capturing.
+
+The e2e suite covers:
+- accessibility: axe on the home page and interior routes;
+- reduced motion;
+- responsive layout;
+- navigation;
+- sign-in, MFA and reset;
+- tenant isolation;
+- the 24 demonstrations;
+- SEO: canonical, sitemap and structured data;
+- direct load of every sitemap route;
+- the new stylesheet-integrity spec.
+
+**Defects found by this verification and fixed:**
+
+1. **JS bundle regression.** JavaScript had doubled. See section 10.
+2. **E-commerce heading had no box.** Its two lines are positioned in opposite corners, so the h1 itself had no size.
+3. **CapabilityStack had invalid tab semantics.** Its mobile detail sat inside the tablist. It is now a pressed-button group.
+4. **Agent demo scroll regions were not keyboard-focusable.**
+5. **The stylesheet spec over-reached.**
+   - It assumed `/sign-in` has the site header; it does not, by design.
+   - It counted prefetches cancelled by a reload as missing CSS.
 
 ## 12. AI enablement status
 
@@ -278,4 +359,27 @@ New pre-launch checks:
 
 ## 15. Launch readiness
 
-<!-- filled after the final run -->
+| Area | Status |
+| --- | --- |
+| Public site, art direction and accessibility | **Production-ready** (verified; needs only deployment) |
+| Managed services command center, solutions system, demos and industry heroes | **Production-ready** as illustrations; their data is **simulated** and labelled |
+| Navigation | **Production-ready**. The top bar has Services, Solutions, Industries, Work, Research, Answers and About; then search, Ask (Intelligence), Sign in and Start a Project. Managed services, Project Architect and automation examples are in the Services menu's Systems column and in the mobile menu. |
+| Catalog consistency across site, register, Architect and consultant | **Verified** |
+| Consultant, rules mode | **Production-ready** |
+| Consultant, model mode | **Unapproved**, **Blocked** on a key and a founder decision (section 12) |
+| Prices | **Unapproved**. None is published, none is in code, and none is approved on the commercial desk. |
+| Portfolio and client work | **Unapproved**. Only internal builds and concepts are public. Showcase previews are in the private studio. |
+| Brand (ascndix → Ascervon) | **Unapproved**, **Blocked** on assets, approval and trademark (section 14) |
+| Credential remediation (C1–C6, other systems) | **Blocked** on the founder. All six are open (section 13). |
+| Deployment, domain and DNS | **Planned**. Nothing deployed, per the boundaries. |
+| Field performance | **Planned**. Lab only until there are visitors. |
+| Outbound and agent authority | Off. No automated outbound was activated. |
+
+**Before the founder launches, in order:**
+1. Revoke and rotate C1–C6.
+2. Approve the brand and complete trademark clearance.
+3. Approve any prices to be published.
+4. Decide on the consultant model and set a provider spend limit.
+5. Deploy the preview worker and review it on real devices.
+6. Run a trademark check on the fictional example names.
+7. Attach the domain.
