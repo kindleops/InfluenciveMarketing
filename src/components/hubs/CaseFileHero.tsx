@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
+import { SERIFS } from "@/components/pages/fonts";
 import s from "./CaseFileHero.module.css";
 
 /*
@@ -40,7 +41,7 @@ export function CaseFileHero({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section aria-labelledby="page-title" className={s.root} data-accent={accent}>
+    <section aria-labelledby="page-title" className={s.root} data-accent={accent} style={SERIFS}>
       <div className={`container ${s.container}`}>
         <div className={s.file}>
           <p className={s.tab}>

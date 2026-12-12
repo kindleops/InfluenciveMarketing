@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { WORK_KIND, WORK_KIND_ORDER, work, workName, workOfKind, type WorkKind } from "@/content/work";
 import { WorkHero } from "@/components/hubs/WorkHero";
 import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
+import { WorkCover } from "@/components/work/Cover";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/blocks";
@@ -11,15 +12,16 @@ import { pageMetadata } from "@/seo/site";
 import styles from "./page.module.css";
 
 const description =
-  "Software, automation and growth systems we build: internal builds you can verify from source and engagement concepts, each labelled by kind and evidence.";
+  "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labelled by kind and evidence.";
 
-export const metadata: Metadata = pageMetadata({ title: "Work: Internal Builds and Concepts", description, path: "/work" });
+export const metadata: Metadata = pageMetadata({ title: "Work: Own Products, Internal Builds, Concepts", description, path: "/work" });
 
 /* Section headings per kind, in display order. */
 const HEADING: Record<string, string> = {
   client: "Client work",
-  product: "Products",
+  product: "Own products",
   internal: "Internal builds",
+  showcase: "Engineering showcases",
   concept: "Engagement concepts",
 };
 
@@ -36,7 +38,7 @@ export default function WorkPage() {
       <WorkHero
         crumbs={[{ name: "Work", path: "/work" }]}
         title={["What we build,", "labelled honestly."]}
-        lead="Our own builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is and what supports it. Client work is published here only with the client’s approval and results they have verified."
+        lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."
         entries={groups.flatMap((g) => g.items).map((w, i) => ({
           slug: w.slug,
           no: String(i + 1).padStart(2, "0"),
@@ -64,7 +66,7 @@ export default function WorkPage() {
             </div>
             <div className={styles.list}>
               {g.items.map((item, i) => (
-                <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" />
+                <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" media={item.shots?.length ? <WorkCover item={item} /> : undefined} />
               ))}
             </div>
           </Section>

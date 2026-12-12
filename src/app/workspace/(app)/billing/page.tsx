@@ -185,16 +185,24 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
         </h2>
         <dl className={`${s.figures} ${s.notRevenue}`}>
           <div>
-            <span className={s.figureTag}>Not revenue</span>
-            <dt>Proposed</dt>
+            <dt>
+              <span className={s.figureTag}>Not revenue</span>
+              Proposed
+            </dt>
             <dd>{money(r.proposed, r.currency)}</dd>
-            <small>Approved proposals shared with clients and not yet accepted.</small>
+            <dd className={s.figureNote}>
+              <small>Approved proposals shared with clients and not yet accepted.</small>
+            </dd>
           </div>
           <div>
-            <span className={s.figureTag}>Not revenue</span>
-            <dt>Accepted, not signed</dt>
+            <dt>
+              <span className={s.figureTag}>Not revenue</span>
+              Accepted, not signed
+            </dt>
             <dd>{money(r.accepted, r.currency)}</dd>
-            <small>Commercially accepted, with no executed agreement yet.</small>
+            <dd className={s.figureNote}>
+              <small>Commercially accepted, with no executed agreement yet.</small>
+            </dd>
           </div>
         </dl>
         <p className={s.note}>A proposal becomes contracted revenue only when its agreement is recorded as executed with signature evidence.</p>

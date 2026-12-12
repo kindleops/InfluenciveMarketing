@@ -1,0 +1,260 @@
+/*
+ * Biluxr, "one relationship, two sides": black-and-white film stock, ivory
+ * type and the brand's italic serif. A letterboxed reel of the brand, then a
+ * duet that follows one request between the member's phone and the
+ * concierge's desk. Scenes cross-fade; under reduced motion they cut.
+ */
+.film {
+  --ivory: #eee8dc;
+  --ivory-2: rgb(238 232 220 / 0.72);
+  --stock: #050505;
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  color: var(--ivory);
+  background: var(--stock);
+  box-shadow: inset 0 0 0 1px rgb(238 232 220 / 0.1);
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+}
+/* ---- The reel: a letterboxed frame ----------------------------------- */
+.screen {
+  position: relative;
+  margin-top: var(--space-5);
+  padding-block: clamp(1rem, 3.5vw, 2.75rem);
+  background: #000;
+  border-radius: 4px;
+}
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: zoom-in;
+}
+@media (max-width: 700px) {
+  .frame {
+    aspect-ratio: 3 / 4;
+  }
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame img {
+    animation: dissolve 700ms var(--ease-soft);
+  }
+}
+@keyframes dissolve {
+  from {
+    opacity: 0.15;
+  }
+}
+.frame:focus-visible,
+.beatShot:focus-visible,
+.time button:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+.sceneText {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: var(--space-4);
+}
+.title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.25rem);
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.time button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+  background: none;
+  cursor: pointer;
+}
+.time button::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: rgb(238 232 220 / 0.3);
+}
+.time button[aria-pressed="true"] {
+  color: var(--ivory);
+}
+.time button[aria-pressed="true"]::before {
+  background: var(--ivory);
+}
+.sceneCaption {
+  font-size: var(--fs-small);
+  color: var(--ivory-2);
+}
+
+/* ---- The duet: member on the left, concierge on the right ------------ */
+.duet {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.duetTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.sides {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    gap: 0 2.5rem;
+    margin-top: var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivory-2);
+  }
+  .sides span:last-child {
+    text-align: left;
+  }
+}
+.beats {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .beats::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(rgb(238 232 220 / 0.05), rgb(238 232 220 / 0.35), rgb(238 232 220 / 0.05));
+  }
+}
+.beat {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 900px) {
+  .beat {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 calc(2.5rem + 2px);
+    align-items: center;
+  }
+  .beat[data-side="member"] .beatShotWrap {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .beat[data-side="member"] .beatText {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .beat[data-side="staff"] .beatText {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    justify-self: end;
+  }
+  .beat[data-side="staff"] .beatShotWrap {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.beatShotWrap {
+  margin: 0;
+  min-width: 0;
+}
+.beat[data-side="member"] .beatShotWrap {
+  width: min(15rem, 62%);
+}
+.beatShot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: zoom-in;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(238 232 220 / 0.18), 0 26px 60px -36px #000;
+}
+.beat[data-side="member"] .beatShot {
+  border-radius: 20px;
+  box-shadow: 0 0 0 5px #161616, 0 0 0 6px rgb(238 232 220 / 0.2), 0 26px 60px -30px #000;
+}
+.beatShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.beatText {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 34ch;
+}
+.side {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+}
+.beatTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.beatCaption {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ivory-2);
+}
+.redacted {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--ivory-2);
+}

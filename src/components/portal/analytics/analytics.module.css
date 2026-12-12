@@ -134,6 +134,8 @@
 
 /* Tables */
 .tableWrap {
+  /* Positioned, so the sr-only spans in cells are clipped here instead of widening the page on a phone. */
+  position: relative;
   overflow-x: auto;
   padding: 0 0.5rem 0.5rem;
 }

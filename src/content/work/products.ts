@@ -705,13 +705,12 @@ const prominent: WorkItem = {
     redactions: [
       "The fixture street address on the home page and in the seller portal is covered.",
       "Two captures of a state page taken mid-animation are not published, and neither is the full offer view.",
+      "Generated city pages are not shown, to keep market names out of every capture.",
     ],
   },
   shots: [
     shot(PC, "prominent-cash-offer-home-hero-desktop", "The Prominent Cash Offer home page: Sell with clarity. Close on your terms., an address field with a Continue button and three reassurance points, over an aerial view of a city at dusk.", "The home page starts with an address.", "The fixture address typed into the field is covered."),
     shot(PC, "prominent-cash-offer-home-hero-mobile", "The home page on a phone, with the headline, the address field and the Continue button.", "The home page on a phone.", "The fixture address typed into the field is covered."),
-    shot(PC, "prominent-cash-offer-market-city-desktop", "A generated city page with breadcrumbs from state to county to city, population and ZIP code counts, and an address field.", "A generated city page."),
-    shot(PC, "prominent-cash-offer-market-city-mobile", "The generated city page on a phone, with breadcrumbs and counts.", "A city page on a phone."),
     shot(PC, "prominent-cash-offer-intake-desktop", "Step 4 of 5 of the intake: name, phone and email filled with a fictional person, a reserved phone number and an example.com address, and a consent note.", "Step four of the five-step intake."),
     shot(PC, "prominent-cash-offer-intake-mobile", "The contact step of the intake on a phone.", "The intake on a phone."),
     shot(PC, "prominent-cash-offer-compare-desktop", "The comparison page contrasting a listing with a direct cash sale, with a run-your-numbers button.", "Listing against a direct sale."),
@@ -827,11 +826,11 @@ const leadcommand: WorkItem = {
       "Captured locally on synthetic data: invented sellers and streets, and the repository’s own development fixtures, which are labelled as fixtures on screen. No production data was used.",
     redactions: [
       "City and market names are removed from every capture.",
+      "The seller inbox is not published: even with invented sellers it shows outreach replies.",
       "Pipeline captures are not published, because their figures sit beside a live indicator without a synthetic label; conversation threads are not published, because they carry outreach copy.",
     ],
   },
   shots: [
-    shot(LC, "leadcommand-inbox-desktop", "The LeadCommand seller inbox: five invented sellers with a street, their latest reply and a priority-reply state.", "The seller inbox, on synthetic data.", "City and market names are removed."),
     shot(LC, "leadcommand-intelligence-command-desktop", "Intelligence Command answering a research question with cited evidence and data gaps, beside a run inspector showing models, cost and permissions; labelled dev fixtures, synthetic.", "A research answer with its evidence and run inspector."),
     shot(LC, "leadcommand-intelligence-command-approval-desktop", "A proposed pipeline stage change waiting for explicit human approval, with the intended change shown as data; labelled dev fixtures, synthetic.", "A proposed action waiting for a person."),
     shot(LC, "leadcommand-workforce-desktop", "The AI workforce: an executive command thread with a COO agent, active missions and an approvals queue that records a decision and sends nothing; labelled fixture.", "The AI workforce and its approvals queue.", "City names are removed."),

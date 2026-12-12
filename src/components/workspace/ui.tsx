@@ -82,7 +82,8 @@ export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
 export function Table({ head, rows, empty }: { head: ReactNode[]; rows: ReactNode[][]; empty?: ReactNode }) {
   if (!rows.length) return <>{empty}</>;
   return (
-    <div className={s.tableWrap}>
+    // Focusable so a keyboard can scroll a table that is wider than a phone screen.
+    <div className={s.tableWrap} tabIndex={0}>
       <table className={s.table}>
         <thead>
           <tr>

@@ -2,9 +2,10 @@ import { test, expect } from "@playwright/test";
 
 /*
  * Proprietary portfolio entries stay private until the founder releases
- * them: no route, no listing, no sitemap entry, no search result.
+ * them: no route, no listing, no sitemap entry, no search result. Seven were
+ * released on 2026-12-12 (see e2e/work-showcases.spec.ts); these were not.
  */
-const UNRELEASED = ["agntei", "leadcommand", "signpro", "reivesti", "biluxr", "prominent-cash-offer", "data-acquisition", "trading-infrastructure"];
+const UNRELEASED = ["data-acquisition", "trading-infrastructure"];
 
 test("unreleased portfolio entries have no route, listing or sitemap entry", async ({ request }) => {
   for (const slug of UNRELEASED) {

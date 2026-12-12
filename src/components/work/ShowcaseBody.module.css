@@ -1,0 +1,208 @@
+/*
+ * The body of a product or internal-system case file, below the approved
+ * case-file hero: the captures (or an individual walkthrough), what it is,
+ * what it does as verified, its architecture, status and disclosure, and
+ * the services it uses. One rhythm for every entry.
+ */
+.head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+@media (min-width: 1000px) {
+  .head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-7);
+    align-items: end;
+  }
+}
+.h2 {
+  font-size: var(--fs-display-3);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: var(--weight-display);
+  color: var(--text-primary);
+}
+.lede {
+  max-width: 62ch;
+  margin-top: var(--space-3);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.note {
+  max-width: 70ch;
+  margin-top: var(--space-6);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.note b {
+  font-weight: 520;
+  color: var(--text-primary);
+}
+
+/* ---- What it is ------------------------------------------------------ */
+.statement {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.6rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  font-weight: var(--weight-display);
+}
+.statementRest {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ---- Capabilities ---------------------------------------------------- */
+.caps {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+@media (min-width: 860px) {
+  .caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+}
+.cap {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding-block: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.capName {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.capDetail {
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.basis {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.basis::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.38em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--signal-positive);
+}
+
+/* ---- Status and disclosure ------------------------------------------- */
+.status {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 1000px) {
+  .status {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+.stateLine {
+  font-size: clamp(1.35rem, 1.05rem + 1.1vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: var(--weight-display);
+  color: var(--text-primary);
+}
+.stage {
+  display: inline-flex;
+  margin-bottom: var(--space-4);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.subhead {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.plain {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+.plain li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.plain li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+.block + .block {
+  margin-top: var(--space-6);
+}
+.disclosure {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---- Services -------------------------------------------------------- */
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.related a:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+.related a:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+}

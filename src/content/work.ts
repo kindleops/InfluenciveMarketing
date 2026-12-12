@@ -1,4 +1,5 @@
 import type { PillarId } from "./pillars";
+import { internalWork, productWork } from "./work/products";
 
 /**
  * Work.
@@ -56,7 +57,68 @@ export type WorkShot = {
   synthetic: true;
   /** Who checked the image for names, keys, addresses and figures, and when. */
   redactionReviewed: { by: string; date: string } | null;
+  /** Desktop captures are 1600×1000, phone captures 1170×1992 (both WebP). */
+  form?: "desktop" | "mobile";
+  /** A smaller rendition of the same capture for inline display. */
+  srcSm?: string;
+  /** What was covered on this capture before publication, if anything. */
+  redacted?: string;
 };
+
+/** A capability verified from the source or a local run. Never from a plan. */
+export type WorkCapability = {
+  name: string;
+  detail: string;
+  /** How it was verified, e.g. "Run locally on synthetic data" or "Read in the source". */
+  basis: string;
+};
+
+/** A drawn architecture: a flow, stacked layers and the rules around them. */
+export type WorkArchitecture = {
+  title: string;
+  /** A left-to-right sequence, e.g. an agreement's lifecycle. */
+  flow?: string[];
+  flowNote?: string;
+  /** Top to bottom: what talks to what. */
+  layers: { name: string; items: string[] }[];
+  /** Guards, principles or rules that hold across the layers. */
+  rules?: { title: string; items: string[] };
+  /** Counted facts from the source. */
+  facts?: string[];
+};
+
+/** Status, stated as far as it was checked, and the publication notes. */
+export type WorkStatus = {
+  line: string;
+  notVerified: string[];
+  /** Where the captures come from. */
+  disclosure: string;
+  /** What was covered or left out before publication, without repeating it. */
+  redactions?: string[];
+};
+
+/** An individual showcase treatment. Every `shot` names a file in `shots`. */
+export type WorkShowcase =
+  | {
+      type: "lifecycle";
+      title: string;
+      intro: string;
+      steps: { station: string; title: string; caption: string; shot: string; mobile?: string }[];
+    }
+  | {
+      type: "chapters";
+      title: string;
+      intro: string;
+      chapters: { title: string; caption: string; shot: string; mobile?: string }[];
+    }
+  | {
+      type: "reel";
+      title: string;
+      intro: string;
+      reel: { label: string; title: string; caption: string; shot: string; mobile: string }[];
+      duetTitle: string;
+      duet: { side: "member" | "staff"; title: string; caption: string; shot: string }[];
+    };
 
 /** What supports a claim: e.g. a file in this repository, a signed approval. */
 export type WorkEvidence = { claim: string; support: string; ref?: string };
@@ -90,6 +152,13 @@ type WorkBase = {
   /** Service slugs this work demonstrates (links both ways). */
   services?: string[];
   shots?: WorkShot[];
+  /** Showcase body: verified capabilities. Their presence switches the case file to the showcase layout. */
+  capabilities?: WorkCapability[];
+  architecture?: WorkArchitecture;
+  status?: WorkStatus;
+  showcase?: WorkShowcase;
+  /** Overrides the stage label where it needs a qualifier, e.g. "Deployed · per repository evidence". */
+  stageLabel?: string;
   /** Proprietary systems: true until the founder approves public release. */
   proprietary?: boolean;
   release?: { approved: boolean; by: string; date: string };
@@ -108,17 +177,17 @@ export type WorkItem = (WorkBase & { kind: "product" | "internal" | "showcase" |
 /** How each kind is labelled wherever an entry appears. Honest first. */
 export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: string; note: string; measure: string }> = {
   product: {
-    label: "Product",
-    tag: "Product · built and owned by the studio",
-    plural: "Products",
-    note: "Software we build and own. Each claim names what supports it.",
+    label: "Own product",
+    tag: "Own product · built and owned by us",
+    plural: "Own products",
+    note: "Software we build and own for ourselves. No one commissioned it. Each claim says how it was checked.",
     measure: "What we check",
   },
   internal: {
     label: "Internal build",
     tag: "Internal build · made for our own use",
     plural: "Internal builds",
-    note: "Systems we built for ourselves. Every claim points to something in the source you can verify.",
+    note: "Systems we built for ourselves. Each claim says how it was checked; where the source is public, you can check it too.",
     measure: "What is checked, and where",
   },
   showcase: {
@@ -405,15 +474,12 @@ export const allWork: WorkItem[] = [
     accent: "gold",
   },
 
-  // Product drafts are written and approved outside this public repository;
-  // an entry is added here only when its wording and assets are approved.
-  draftProduct("agntei", "AGNTEI", "product", ["ai-agent-development", "ai-automation"]),
-  draftProduct("leadcommand", "LeadCommand"),
-  draftProduct("signpro", "SignPro", "product", ["web-app-development", "backend-development"]),
-  draftProduct("reivesti", "Reivesti"),
-  draftProduct("biluxr", "Biluxr"),
-  draftProduct("prominent-cash-offer", "Prominent Cash Offer"),
-  draftProduct("data-acquisition", "Nationwide data acquisition", "internal"),
+  // Own products and internal systems, approved for publication by the
+  // founder on 2026-12-12. Wording and captures live in ./work/products.ts.
+  ...productWork,
+  ...internalWork,
+
+  // Held back: excluded by the founder. Never rendered, routed or indexed.
   draftProduct("trading-infrastructure", "AI trading infrastructure", "showcase"),
 ];
 

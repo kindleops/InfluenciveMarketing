@@ -23,7 +23,7 @@ export default async function Readiness() {
   const r = await readiness(db, me);
   const groups = [...new Set(r.gates.map((g) => g.group))];
   return (
-    <div style={{ display: "grid", gap: 20 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20 }}>
       <header>
         <h1 style={{ margin: 0 }}>Launch readiness</h1>
         <p style={{ margin: "6px 0 0", opacity: 0.7, maxWidth: 760 }}>

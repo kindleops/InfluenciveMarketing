@@ -425,6 +425,18 @@
 .notRevenue dd {
   color: var(--text-muted);
 }
+/* The tag sits inside its <dt> (a <dl> group may only hold dt/dd). */
+.figures dt .figureTag {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.35rem;
+}
+.figures dd.figureNote {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
 .figureTag {
   justify-self: start;
   margin-bottom: 0.15rem;

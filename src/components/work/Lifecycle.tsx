@@ -47,11 +47,6 @@ export function Lifecycle({ showcase, shots }: { showcase: Lifecycle; shots: Wor
 
   return (
     <div className={s.sheet}>
-      <div className={s.head}>
-        <p className={s.kicker}>{showcase.title}</p>
-        <p className={s.intro}>{showcase.intro}</p>
-      </div>
-
       <div className={s.railWrap}>
         <ol className={s.rail} aria-label="Agreement lifecycle" onKeyDown={onRailKey}>
           {steps.map((st, k) => (

@@ -21,30 +21,9 @@
   box-shadow: 0 40px 90px -50px rgb(0 0 0 / 0.95);
 }
 
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-}
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sig);
-}
-.intro {
-  max-width: 60ch;
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
 /* ---- The rail ------------------------------------------------------- */
 .railWrap {
-  margin: var(--space-5) calc(clamp(1.25rem, 3vw, 2.75rem) * -1) 0;
+  margin: 0 calc(clamp(1.25rem, 3vw, 2.75rem) * -1);
   padding: 0 clamp(1.25rem, 3vw, 2.75rem) 4px;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -186,6 +165,7 @@
 }
 /* The phone stands on the page's lower right edge on wide screens. */
 .phone {
+  display: block;
   position: absolute;
   right: clamp(-1rem, -1.5vw, -0.5rem);
   bottom: -1.5rem;
