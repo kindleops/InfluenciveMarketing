@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { HeroCrumbs } from "@/components/landing/Landing";
+import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-fintech.module.css";

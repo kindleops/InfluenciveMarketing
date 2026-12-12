@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { HeroCrumbs } from "@/components/landing/Landing";
+import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import { READINESS_LABEL, SYSTEMS } from "@/content/offerings";
 import { allParts, PATHS, STAGES, type StageId } from "./arch-data";

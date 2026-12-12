@@ -123,20 +123,7 @@ export function LandingHero({
  * route-specific heroes keep one accessible pattern (and the BreadcrumbList
  * structured data stays matched to what a visitor sees).
  */
-export function HeroCrumbs({ crumbs, className }: { crumbs: { name: string; path: string }[]; className?: string }) {
-  return (
-    <nav aria-label="Breadcrumb" className={className ? `${s.crumbsNav} ${className}` : s.crumbsNav}>
-      <ol className={s.crumbs}>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        {crumbs.map((c, i) => (
-          <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.path}>{c.name}</Link>}</li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
+export { HeroCrumbs } from "./HeroCrumbs";
 
 /** The hero's instrument: what this work is judged on, drawn as live traces. */
 export function SignalPanel({ label, aside, items, chip }: { label: string; aside?: string; items: string[]; chip?: [string, string] }) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HeroCrumbs } from "@/components/landing/Landing";
+import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import { MANAGED, READINESS_LABEL } from "@/content/offerings";
 import { DISCIPLINES, EVENTS, NOW, PHASES, type DisciplineId, type Phase } from "./ops-data";

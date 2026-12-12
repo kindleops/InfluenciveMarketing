@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HeroCrumbs } from "@/components/landing/Landing";
+import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-b2b-saas.module.css";

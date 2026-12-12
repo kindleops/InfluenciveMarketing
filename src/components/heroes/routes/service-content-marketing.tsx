@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import localFont from "next/font/local";
-import { HeroCrumbs } from "@/components/landing/Landing";
+import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./service-content-marketing.module.css";
