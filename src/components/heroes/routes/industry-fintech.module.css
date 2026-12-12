@@ -1,0 +1,385 @@
+/* Fintech: the regulated sentence, set like a printed page with its notes. */
+.root {
+  --ti: #d8dde4;
+  --ti-dim: rgb(216 221 228 / 0.72);
+  --cobalt: #6f8cff;
+  --hair: rgb(216 221 228 / 0.16);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--header-h) + clamp(1rem, 3vh, 2rem)) 0 clamp(1.5rem, 4vh, 2.75rem);
+  color: var(--ti);
+  background: linear-gradient(180deg, #05070b 0%, #070a12 55%, #0a0f1d 100%);
+}
+/* A printer's text block: faint baseline rules behind the type. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgb(111 140 255 / 0.035) 31px 32px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 90%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 60%, transparent 90%);
+  pointer-events: none;
+}
+.page {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "crumbs"
+    "title"
+    "lead"
+    "ctas"
+    "line"
+    "notes";
+  column-gap: clamp(2.5rem, 4vw, 4.5rem);
+}
+@media (min-width: 1100px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-areas:
+      "crumbs crumbs"
+      "title notes"
+      "lead notes"
+      "ctas notes"
+      "line line";
+  }
+}
+.crumbs {
+  grid-area: crumbs;
+  /* A fixed line height, so the mono webfont swap cannot change it. */
+  line-height: 1.4;
+}
+.title {
+  grid-area: title;
+  margin: clamp(1.25rem, 3.5vh, 2.25rem) 0 0;
+  font-family: var(--font-newsreader);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 0.9rem + 5.6vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums;
+  /* Narrow enough that each line wraps the same way before and after the
+     webfont arrives, so the swap never moves what follows. */
+  max-width: 9.6em;
+}
+.title > span {
+  display: block;
+}
+.title > span + span {
+  font-style: italic;
+}
+.word {
+  background-image: linear-gradient(var(--cobalt), var(--cobalt));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0 1px;
+  transition: background-size 500ms var(--ease-out), color 300ms var(--ease-soft);
+}
+.word[data-on] {
+  background-size: 100% 1px;
+}
+.mark {
+  margin-left: 0.04em;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.26em;
+  font-weight: 400;
+  letter-spacing: 0;
+  /* Raised by offset, not vertical-align, so it never changes the line box. */
+  position: relative;
+  top: -1.9em;
+  vertical-align: baseline;
+  line-height: 0;
+  color: var(--cobalt);
+  cursor: default;
+}
+
+.lead {
+  grid-area: lead;
+  margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+  max-width: 56ch;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--ti-dim);
+}
+.ctas {
+  grid-area: ctas;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ---- The approved-claims register, down the margin ------------------- */
+.notes {
+  grid-area: notes;
+  align-self: start;
+  margin-top: clamp(1.5rem, 4vh, 2.6rem);
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--hair);
+}
+.notesHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ti-dim);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.note {
+  padding: 0.85rem 0 0.95rem;
+  border-top: 1px solid var(--hair);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ti-dim);
+}
+.meta b {
+  font-weight: 400;
+  color: var(--ti);
+}
+.ok {
+  color: #9fb3ff;
+}
+.ok::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.35rem;
+  vertical-align: 0.12em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.text {
+  margin: 0.4rem 0 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ti);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-left: -0.5rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-newsreader);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ti);
+  border-radius: 6px;
+  transition: background-color var(--dur-ui) var(--ease-soft);
+}
+.back sup {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--cobalt);
+}
+.back:hover,
+.back[aria-pressed="true"] {
+  background: rgb(111 140 255 / 0.12);
+}
+.back:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The hairline from a word to its note. */
+.wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire path {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 900ms var(--ease-out) both;
+}
+.wire circle {
+  fill: var(--cobalt);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---- One example user's first thirty days ---------------------------- */
+.line {
+  grid-area: line;
+  position: relative;
+  margin: clamp(1.75rem, 5vh, 3rem) 0 0;
+  padding-top: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ti-dim);
+}
+.lineHead {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin: 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.axis {
+  position: relative;
+  height: 2.75rem;
+}
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.1rem;
+  height: 1px;
+  background: rgb(216 221 228 / 0.4);
+  transform-origin: left;
+  animation: grow 1.6s 0.2s var(--ease-out) both;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tick {
+  position: absolute;
+  top: calc(1.1rem - 6px);
+  width: 1px;
+  height: 13px;
+  margin-left: -0.5px;
+  background: var(--ti);
+}
+.day {
+  position: absolute;
+  top: 1.75rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.day[data-edge="start"] {
+  transform: none;
+}
+.day[data-edge="end"] {
+  transform: translateX(-100%);
+}
+.ring {
+  position: absolute;
+  top: calc(1.1rem - 11px);
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 1px solid var(--cobalt);
+  border-radius: 50%;
+  animation: land 700ms 1.5s var(--ease-out) both;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+.flag {
+  position: absolute;
+  bottom: calc(100% - 1.1rem + 14px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #b5c4ff;
+  animation: fade 600ms 1.9s var(--ease-out) both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Phones: the notes sit at the foot of the page -------------------- */
+@media (max-width: 1099px) {
+  .notes {
+    margin-top: 2rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .notes::before {
+    content: "";
+    display: block;
+    width: 6rem;
+    height: 1px;
+    margin-bottom: 0.9rem;
+    background: rgb(216 221 228 / 0.45);
+  }
+  .list {
+    display: grid;
+    gap: 0 2rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .lead {
+    font-size: 0.98rem;
+  }
+  .note {
+    padding: 0.6rem 0 0.4rem;
+  }
+  .line {
+    padding-top: 0;
+  }
+  .lineHead {
+    position: static;
+    margin-bottom: 1.9rem;
+    font-size: 0.625rem;
+  }
+  .flag {
+    font-size: 0.625rem;
+    transform: translateX(-11px);
+  }
+  .long {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rule,
+  .ring,
+  .flag,
+  .wire path {
+    animation: none;
+  }
+  .word {
+    transition: none;
+  }
+}
