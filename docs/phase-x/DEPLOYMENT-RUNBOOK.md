@@ -24,7 +24,7 @@ fixtures, the dev seed or test payments back on.
 
 | # | Precondition | Owner |
 | --- | --- | --- |
-| P1 | Credential incident C1–C6 remediated, or at least revoked (see `SECURITY-STATUS.md`). It does not touch this application, but it is the same founder, GitHub organization and Cloudflare account. | Founder |
+| P1 | The separate security items on the founder's private security desk are closed with evidence. | Founder |
 | P2 | Brand approved and trademark cleared, if launching as Ascervon. Otherwise launch under the current name and migrate later (`BRAND-MIGRATION.md`). | Founder |
 | P3 | `ascervon.com` registered. The zone is added to the Cloudflare account and the nameservers are switched at the registrar. | Founder |
 | P4 | A production database provider approved. This is a new recurring charge. | Founder |
