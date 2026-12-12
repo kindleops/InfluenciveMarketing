@@ -445,3 +445,133 @@ The private **launch-readiness desk** groups fifteen gates into three tiers:
 - Industry content fixes from `../phase-ix/INDUSTRY-BRIEFS.md`.
 - A workspace density pass for tap targets.
 - An error-tracking service, and a weekly off-provider database dump.
+
+---
+
+# Addendum: commercial activation round (12 December 2026)
+
+Major website development is frozen. This round covered the founder's commercial and infrastructure decisions, the final verification and the consolidated private approval desk.
+
+**What did not happen.** Nothing was deployed and no DNS was changed. No account, subscription or resource was created or bought. Nothing was charged and no payment was activated. No message was sent and no outbound was activated. No price was published or authorized. No credential incident was closed.
+
+## A1. Approval desk persistence
+
+**The fault.** Both private desks changed a decision on screen before it was stored. In a view where storage was not granted, they showed "Not saved: storage unavailable" only after the click. So a click could look like a decision, and nothing reached the application.
+
+**The fix, on both desks (launch and commercial):**
+- Controls stay disabled until storage confirms it can save.
+- A decision shows *Saved* only after the write is confirmed. On failure, the previous decision stands.
+- Every change appends to a separate history collection.
+- In a view without storage, the desk says so plainly. It offers two alternatives: a desktop browser on claude.ai, or telling Claude, who records the decision marked as recorded from the founder's message.
+- Both desks are restricted to the owner. A read at a lower access level returns nothing.
+
+**Into the application.**
+- The launch desk exports `founder-decisions/1`. The founder imports it in **Workspace → Founder decisions**, where each entry arrives as *pending* until the founder confirms or discards it.
+- The register covers 47 decisions in six categories: architecture, commercial policy, individual prices, spending, activation, and launch blockers.
+- It is founder-only; executives can read it.
+- Every confirmed change writes an append-only event and a timeline entry.
+- Recording a decision activates nothing. Each entry names where activation actually happens.
+
+**Recorded this round.** 22 decisions from the founder's message of 12 December were written to the launch desk, each marked as recorded by Claude, with a history entry:
+- architecture approved in principle;
+- ten commercial policies approved in principle;
+- the discount and AI-allowance rules;
+- AGNTEI phase 1;
+- changes requested on service ranges, entry offers and recurring fees.
+
+No price, spending or activation was recorded as approved.
+
+## A2. Application changes (all verified below)
+
+| Change | Status |
+| --- | --- |
+| Founder decisions register, desk import, append-only events (`0009_founder_decisions`) | Implemented, verified |
+| Margin policy: separate **minimum gross margin (floor)** and **target gross margin** settings, founder-only, no values in code. A proposal with an entered delivery cost is blocked below the floor unless a founder records an exception, which an edit of the total or cost voids. Between floor and target it warns. Margin is rounded down at the floor. Revenue center reads against both. (`0008_proposal_delivery_cost`) | Implemented, verified |
+| `DATABASE_AUTO_MIGRATE=off`: the application never alters the schema, so its database role needs no schema privileges; it refuses to run on a schema that is behind | Implemented, verified |
+| **Defect fixed:** workspace forms reset after a rejected submission (React resets a function-action form whenever the action returns). A founder who chose "Changes requested", was asked for a note and resubmitted had "Approved" recorded. Found by the new e2e spec; forms now keep their values until success. | Fixed, verified |
+| Portfolio hold (prominent-cash-offer, leadcommand, data-infrastructure), bank-transfer pathway, Stripe test-mode guard, inquiry webhooks for Slack, Discord, Teams and Google Chat | Implemented, verified (committed earlier this round) |
+| Public report no longer states private margin values | Done |
+
+## A3. Infrastructure and email
+
+`INFRASTRUCTURE-AND-EMAIL-PLAN.md` holds the verified facts and the checks the founder asked for before any provisioning: pricing and limits, spending alerts, resource limits, backup and restore, isolation and least privilege, cold-start behaviour, account structure, the existing Workspace organization, and DNS without MX conflicts. Corrections that follow from it:
+
+- **Neon.**
+  - Launch has **no hard spend cap**. Fixing the compute size at 0.25 CU is the real ceiling.
+  - Restore history **defaults to 1 day** and must be raised to 7.
+  - IP allow lists are Scale-only.
+  - Whether Hyperdrive keeps Neon awake is unverified, and is to be measured on staging.
+- **Hyperdrive** takes the **direct** connection string. The runbook previously said pooled.
+- **Cloudflare account.** Workers and Hyperdrive tokens and roles, and the Workers spending limit, are account-wide. The recommendation is a dedicated Ascervon account with the domain moved by the self-serve inter-account move. The founder decides.
+- **Email.** Cloudflare Email Routing conflicts with Google mail on the same domain, and is not used. Google Workspace hosts the domain as a secondary domain: one user with aliases. Resend sends from a subdomain.
+
+## A4. Delivery economics
+
+**What was measured.** Five representative entry deliverables were built by agents for fictional clients. Each was reviewed by an independent QA agent: a landing page, an internal tool, a signed-webhook automation, a website assistant with an evaluation set, and a technical SEO audit graded against 18 hidden seeded defects. QA verdicts:
+- three accepted with minor fixes;
+- the internal tool was rejected: it passed its own 101 tests but could not be used from a real browser;
+- the assistant was rejected for production, though accepted as a staging prototype. It missed most indirectly phrased emergencies on a blind question set.
+
+The SEO audit found all 18 seeded defects with no false positives.
+
+**What it means.** Independent QA, including real-browser testing, is part of every delivery model. Safety-critical AI work needs domain-expert safety sets and a real-model evaluation before go-live.
+
+**Where the rest lives.** The three operating models (founder-operated, AI-assisted with human verification, verified multi-agent) are in the private commercial desk, which is not in this repository. So are the cost floors, the entry offers across BUILD, AUTOMATE and GROW, the website-care reconciliation, the capacity scenarios by department, and the explanation of the base scenario's margin. Every price there remains unapproved.
+
+## A5. AGNTEI and acquisition
+
+- **AGNTEI.** `AGNTEI-AUTONOMY-PATHWAY.md` defines delivery certification levels D0–D4 per agent and task type, alongside the existing commercial levels 0–4. It sets promotion evidence, scoped permissions by level, quality gates, monitoring and automatic demotion. Phase 1 is approved and draft-only; the scope guard stays.
+- **Acquisition.** The pilot (network, referrals, inbound and evidence-based assessments) and its budget are in the private commercial desk. Nothing is activated.
+
+## A6. Launch blockers and what can follow launch
+
+The private launch desk separates seven groups:
+- approved architecture;
+- approved commercial policy;
+- unapproved individual prices;
+- spending authorizations;
+- production activation authorizations;
+- genuine launch blockers;
+- optional post-launch work.
+
+**Genuine launch blockers:**
+1. the exposed credentials, revoked and verified (urgent);
+2. GitHub hardening;
+3. trademark clearance for Ascervon;
+4. legal entity name and business address;
+5. counsel review;
+6. the definitive brand identity.
+
+**Then:** the spending and activation authorizations, in the order the desk gives.
+
+## A7. Final engineering evidence (commit `432bd25`)
+
+| Check | Result |
+| --- | --- |
+| TypeScript | 0 errors |
+| Lint | 0 errors |
+| Domain tests | 26/26 on SQLite and 26/26 on Postgres. New: founder decisions, margin policy, schema guard, bank transfer, inquiry alerts. |
+| Production build | OK; build commit matches HEAD |
+| End-to-end, SQLite | **210 passed**, 0 failed, 1 skipped (evidence capture) |
+| End-to-end, Postgres | **210 passed**, 0 failed, 1 skipped (evidence capture) |
+| Previous run on `2da0e46` | 2 failures, both fixed in `432bd25`: the brand name hard-coded in the desk export format, and the form-reset defect found by the new founder-decisions spec |
+| Cloudflare Workers build (`cf:build`) | OK |
+| Workers production-mode smoke (workerd, local Postgres, temporary generated secrets) | See the list below |
+| Consultant baselines | Rules mode 20/20 with 0 model calls. Test provider 20/20, 28/28 model-path calls succeeded. |
+
+**Workers smoke results:**
+- **Health:** environment production, Postgres reachable, 9 migrations (latest `0009_founder_decisions`).
+- **Responses:**
+  - home 200;
+  - test-data seed 404;
+  - AGNTEI pull 404;
+  - unsigned SignPro webhook 503;
+  - event runner without its secret 401;
+  - `/workspace` and `/workspace/decisions` signed out: 307;
+  - held case study 404;
+  - security headers present.
+- **One probe was faulty.** The smoke's own consultant request used the wrong body shape and was refused with `invalid_turns`. The consultant was verified by the baselines above instead.
+
+**Cleanup.** Servers were stopped by process id, the temporary `.dev.vars` was deleted, and the scratch databases were dropped.
+
+Later commits on this branch change documentation only.
