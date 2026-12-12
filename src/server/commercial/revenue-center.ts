@@ -12,6 +12,7 @@ import { proposalTotal, type ProposalContent } from "../proposals";
 import { ENGAGEMENT_LABEL, type EngagementType } from "../lifecycle";
 import { getSetting, COST_LABEL, type CostCategory } from "./state";
 import { serviceByKey } from "./register";
+import { classifyMeasuredMargin, getMarginPolicy, type MarginBand, type MarginPolicy } from "./margin";
 
 const n = (v: unknown) => Number(v ?? 0);
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -28,6 +29,10 @@ export type RevenueCenter = {
     newClients: number;
     cacCents: number | null;
     grossMarginPct: number | null;
+    /** The founder's minimum (floor) and target gross margin; either may be unset. */
+    marginPolicy: MarginPolicy;
+    /** Measured gross margin against both: below the floor is flagged, between is below target. */
+    marginStatus: MarginBand | "not_measured";
     contributionCents: number | null;
     costsRecorded: boolean;
   };
@@ -99,12 +104,16 @@ export async function revenueCenter(db: Db, opts: { windowDays?: number; today?:
   const costOf = (k: CostCategory) => costs.find((c) => c.category === k)!.cents;
   const costsRecorded = costRows.length > 0;
   const deliveryCost = costOf("delivery") + costOf("contractor") + costOf("inference") + costOf("infrastructure") + costOf("software") + appInferenceCents;
+  const grossMarginPct = costsRecorded && collectedInWindow > 0 ? Math.round(((collectedInWindow - deliveryCost) / collectedInWindow) * 1000) / 10 : null;
+  const marginPolicy = await getMarginPolicy(db);
   const economics = {
     costs,
     appInferenceCents,
     newClients,
     cacCents: costOf("acquisition") > 0 && newClients > 0 ? Math.round(costOf("acquisition") / newClients) : null,
-    grossMarginPct: costsRecorded && collectedInWindow > 0 ? Math.round(((collectedInWindow - deliveryCost) / collectedInWindow) * 1000) / 10 : null,
+    grossMarginPct,
+    marginPolicy,
+    marginStatus: classifyMeasuredMargin(grossMarginPct, marginPolicy),
     contributionCents: costsRecorded && collectedInWindow > 0 ? collectedInWindow - deliveryCost - costOf("acquisition") : null,
     costsRecorded,
   };

@@ -966,4 +966,54 @@ CREATE INDEX IF NOT EXISTS agreements_provider_ref ON agreements(provider_ref);
 ALTER TABLE invoices ADD COLUMN payment_methods TEXT;
 `,
   },
+  {
+    id: "0008_proposal_delivery_cost",
+    // The margin check on proposals (commercial/margin.ts): an optional
+    // estimated delivery cost in whole cents, entered by a person, and a
+    // founder's recorded margin exception. The exception holds the total and
+    // cost it was recorded against; it stops counting when either changes.
+    // The margin policy values live in commercial_settings, unset by default.
+    sql: `
+ALTER TABLE proposals ADD COLUMN delivery_cost_cents BIGINT;
+ALTER TABLE proposals ADD COLUMN margin_exception_reason TEXT;
+ALTER TABLE proposals ADD COLUMN margin_exception_by TEXT;
+ALTER TABLE proposals ADD COLUMN margin_exception_at TEXT;
+ALTER TABLE proposals ADD COLUMN margin_exception_total_cents BIGINT;
+ALTER TABLE proposals ADD COLUMN margin_exception_cost_cents BIGINT;
+`,
+  },
+  {
+    id: "0009_founder_decisions",
+    // The founder decisions register (commercial/decisions.ts). One row per
+    // catalogue key holds the current status; founder_decision_events is the
+    // append-only audit (no code path updates or deletes it). Desk imports are
+    // events too: "pending:<status>" proposals, resolved by a later event
+    // whose ref names them (one resolution per proposal, by unique index).
+    // Recording a decision activates nothing.
+    sql: `
+CREATE TABLE IF NOT EXISTS founder_decisions (
+  key TEXT PRIMARY KEY,
+  status TEXT NOT NULL CHECK (status IN ('unrecorded','approved','approved_in_principle','changes_requested','deferred','rejected')),
+  note TEXT,
+  decided_by TEXT,
+  decided_at TEXT,
+  source TEXT NOT NULL CHECK (source IN ('workspace','desk_import')),
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS founder_decision_events (
+  id TEXT PRIMARY KEY,
+  key TEXT NOT NULL,
+  from_status TEXT,
+  to_status TEXT NOT NULL,
+  note TEXT,
+  actor TEXT,
+  source TEXT NOT NULL CHECK (source IN ('workspace','desk_import')),
+  ref TEXT,
+  detail TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS founder_decision_events_key ON founder_decision_events(key, created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS founder_decision_events_ref ON founder_decision_events(ref) WHERE ref IS NOT NULL;
+`,
+  },
 ];

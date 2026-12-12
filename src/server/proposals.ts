@@ -14,6 +14,8 @@ import type { EngagementType } from "./lifecycle";
 import { classify } from "./classification";
 import { commercialReview, getService, isPriceApprover, POLICIES } from "./catalog";
 import type { CommercialIssue } from "./catalog";
+import { Forbidden } from "./auth/roles";
+import { checkProposalMargin, getMarginPolicy, type ProposalMarginCheck } from "./commercial/margin";
 
 /**
  * Proposals.
@@ -145,6 +147,13 @@ export type ProposalRow = {
   acceptance: string | null;
   created_at: string;
   updated_at: string;
+  /** Estimated cost to deliver what the lines price, whole cents; null = not entered (margin not checked). */
+  delivery_cost_cents?: number | null;
+  margin_exception_reason?: string | null;
+  margin_exception_by?: string | null;
+  margin_exception_at?: string | null;
+  margin_exception_total_cents?: number | null;
+  margin_exception_cost_cents?: number | null;
 };
 
 export function validateForApproval(c: ProposalContent): string[] {
@@ -205,8 +214,103 @@ export async function saveVersion(db: Db, actor: Actor, proposalId: string, cont
     const status = p.status === "shared" || p.status === "viewed" || p.status === "changes_requested" ? p.status : "draft";
     await tx.run("UPDATE proposals SET current_version = ?, status = ?, updated_at = ? WHERE id = ?", [v, status, now(), proposalId]);
     await record(tx, actor, { kind: "proposal.revised", summary: `${p.ref} v${v}${note ? `: ${note}` : ""}`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+    // A margin exception was recorded against a total; a new total voids it.
+    if (p.margin_exception_at && Number(p.margin_exception_total_cents) !== finalTotal(content)) await voidMarginException(tx, actor, p, `the total changed in v${v}`);
   });
   return v;
+}
+
+/* ---- Margin check ---------------------------------------------------------------------- */
+
+/** The final total a margin is measured on: every priced line, after any reduction written into the lines (one month for monthly lines). */
+export const finalTotal = (c: ProposalContent) => {
+  const t = proposalTotal(c);
+  return t.oneTime + t.monthly;
+};
+
+const numOrNull = (v: unknown) => (v == null || v === "" ? null : Number(v));
+
+/** The margin check for a proposal's version (the current one by default). */
+export async function proposalMargin(db: Db, p: ProposalRow, content?: ProposalContent): Promise<ProposalMarginCheck> {
+  let c = content;
+  if (!c) {
+    const row = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [p.id, p.current_version]);
+    c = json<ProposalContent>(row?.content, null as never);
+  }
+  const cost = numOrNull(p.delivery_cost_cents);
+  const exception =
+    p.margin_exception_at && p.margin_exception_reason
+      ? { reason: p.margin_exception_reason, by: p.margin_exception_by ?? null, at: p.margin_exception_at, totalCents: Number(p.margin_exception_total_cents), costCents: Number(p.margin_exception_cost_cents) }
+      : null;
+  return checkProposalMargin({ totalCents: c ? finalTotal(c) : 0, costCents: cost, policy: await getMarginPolicy(db), exception });
+}
+
+async function assertMarginAllows(db: Db, p: ProposalRow, content: ProposalContent, step: "approved" | "shared") {
+  const m = await proposalMargin(db, p, content);
+  if (m.blocked) throw new Error(`${p.ref} cannot be ${step}: its margin${m.marginPct == null ? "" : ` (${m.marginPct}%)`} is below the minimum gross margin (floor). Change the price or the estimated delivery cost, or ask a founder to record a margin exception.`);
+  return m;
+}
+
+async function voidMarginException(db: Db, actor: Actor, p: ProposalRow, why: string) {
+  await db.run("UPDATE proposals SET margin_exception_reason = NULL, margin_exception_by = NULL, margin_exception_at = NULL, margin_exception_total_cents = NULL, margin_exception_cost_cents = NULL, updated_at = ? WHERE id = ?", [now(), p.id]);
+  await record(db, actor, { kind: "proposal.margin_exception_voided", summary: `${p.ref}: the founder's margin exception no longer applies (${why}).`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: p.id } });
+}
+
+/**
+ * Staff who write proposals enter the estimated cost to deliver what the
+ * lines price, in whole cents (null clears it: margin not checked). A
+ * changed cost voids any margin exception.
+ */
+export async function setDeliveryCost(db: Db, actor: Actor, proposalId: string, costCents: number | null) {
+  assertStaff(actor, "proposal.write");
+  if (costCents !== null && (!Number.isInteger(costCents) || costCents < 0)) throw new Error("The estimated delivery cost must be whole, non-negative cents.");
+  if (costCents !== null && costCents > 100_000_000_00) throw new Error("That estimated delivery cost is too large.");
+  const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
+  if (!p) throw new Error("Proposal not found.");
+  if (["accepted", "declined", "withdrawn"].includes(p.status)) throw new Error("This proposal is closed; create a new one.");
+  const before = numOrNull(p.delivery_cost_cents);
+  if (before === costCents) return { changed: false };
+  await db.tx(async (tx) => {
+    await tx.run("UPDATE proposals SET delivery_cost_cents = ?, updated_at = ? WHERE id = ?", [costCents, now(), proposalId]);
+    await record(tx, actor, {
+      kind: "proposal.delivery_cost_set",
+      summary: `${p.ref}: estimated delivery cost ${before == null ? "entered" : costCents == null ? "cleared (margin not checked)" : "changed"}.`,
+      detail: { from: before, to: costCents },
+      opportunityId: p.opportunity_id,
+      companyId: p.company_id,
+      entity: { kind: "proposal", id: proposalId },
+    });
+    if (p.margin_exception_at) await voidMarginException(tx, actor, p, "the estimated delivery cost changed");
+  });
+  return { changed: true };
+}
+
+/**
+ * A founder allows a proposal below the minimum gross margin (floor), with
+ * a written reason. It holds only for the total and cost it was recorded
+ * against; editing either voids it.
+ */
+export async function recordMarginException(db: Db, actor: Actor, proposalId: string, reason: string) {
+  if (actor.kind !== "staff" || actor.role !== "founder") throw new Forbidden("A margin exception is a founder decision.");
+  const why = reason.trim().slice(0, 1000);
+  if (why.length < 10) throw new Error("Give the reason for the exception (at least 10 characters).");
+  const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
+  if (!p) throw new Error("Proposal not found.");
+  if (["accepted", "declined", "withdrawn"].includes(p.status)) throw new Error("This proposal is closed.");
+  const m = await proposalMargin(db, p);
+  if (m.status !== "below_floor") throw new Error("An exception is only needed when the margin is below the minimum gross margin (floor).");
+  const t = now();
+  await db.tx(async (tx) => {
+    await tx.run("UPDATE proposals SET margin_exception_reason = ?, margin_exception_by = ?, margin_exception_at = ?, margin_exception_total_cents = ?, margin_exception_cost_cents = ?, updated_at = ? WHERE id = ?", [why, actor.id, t, m.totalCents, m.costCents, t, proposalId]);
+    await record(tx, actor, {
+      kind: "proposal.margin_exception",
+      summary: `${p.ref} v${p.current_version}: founder exception to the minimum gross margin (floor). Reason: ${why}`,
+      detail: { version: p.current_version, reason: why, marginPct: m.marginPct, totalCents: m.totalCents, costCents: m.costCents },
+      opportunityId: p.opportunity_id,
+      companyId: p.company_id,
+      entity: { kind: "proposal", id: proposalId },
+    });
+  });
 }
 
 export async function submitForReview(db: Db, actor: Actor, proposalId: string) {
@@ -261,11 +365,13 @@ export async function approveProposal(db: Db, actor: Actor, proposalId: string, 
     if (!exec) throw new Error(`Pending commercial review: ${list} A founder or executive must approve this version.`);
     if (exception.length < 10) throw new Error(`Pending commercial review: ${list} Fix the pricing, or approve with a recorded exception (a reason of at least 10 characters).`);
   }
+  // Below the minimum gross margin (floor) needs a founder's margin exception; the commercial exception above does not cover it.
+  const margin = await assertMarginAllows(db, p, content, "approved");
   await db.tx(async (tx) => {
     await tx.run("UPDATE proposals SET status = 'approved', approved_version = current_version, approved_by = ?, approved_at = ?, updated_at = ? WHERE id = ?", [actor.id, now(), now(), proposalId]);
     if (blocking.length)
       await record(tx, actor, { kind: "proposal.commercial_exception", summary: `${p.ref} v${p.current_version} approved outside commercial policy. Exception: ${exception}`, detail: { version: p.current_version, reason: exception, issues: blocking }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
-    await record(tx, actor, { kind: "proposal.approved", summary: `${p.ref} v${p.current_version} approved for sharing. ${d.reason}`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+    await record(tx, actor, { kind: "proposal.approved", summary: `${p.ref} v${p.current_version} approved for sharing. ${d.reason}`, detail: { margin: margin.status, marginException: Boolean(margin.exception) }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
     await emit(tx, { type: "proposal.approved", key: `${proposalId}:v${p.current_version}`, payload: { proposalId, version: p.current_version }, correlationId: p.opportunity_id, actorId: actor.id });
   });
 }
@@ -276,13 +382,15 @@ export async function shareProposal(db: Db, actor: Actor, proposalId: string, ex
   const p = await db.get<ProposalRow>("SELECT * FROM proposals WHERE id = ?", [proposalId]);
   if (!p) throw new Error("Proposal not found.");
   if (p.approved_version == null || p.approved_version !== p.current_version) throw new Error("Approve the latest version before sharing it.");
+  const approved = await db.get<{ content: string }>("SELECT content FROM proposal_versions WHERE proposal_id = ? AND version = ?", [proposalId, p.approved_version]);
+  const margin = await assertMarginAllows(db, p, json<ProposalContent>(approved?.content, null as never), "shared");
   const days = Math.max(1, Math.min(90, Math.round(expiresInDays)));
   const raw = token(24);
   await db.tx(async (tx) => {
     await tx.run("UPDATE proposals SET share_hash = ?, shared_at = ?, shared_version = ?, expires_at = ?, status = 'shared', updated_at = ? WHERE id = ?", [sha256(raw), now(), p.approved_version, new Date(Date.now() + days * 864e5).toISOString(), now(), proposalId]);
     // Sharing an approved proposal opens negotiation, if the opportunity was at the proposal stage.
     await tx.run("UPDATE opportunities SET stage = 'negotiation', stage_changed_at = ?, updated_at = ? WHERE id = ? AND stage = 'proposal'", [now(), now(), p.opportunity_id]);
-    await record(tx, actor, { kind: "proposal.shared", summary: `${p.ref} v${p.current_version} shared by secure link (expires in ${days} days). The link was generated, not emailed.`, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
+    await record(tx, actor, { kind: "proposal.shared", summary: `${p.ref} v${p.current_version} shared by secure link (expires in ${days} days). The link was generated, not emailed.`, detail: { margin: margin.status, marginException: Boolean(margin.exception) }, opportunityId: p.opportunity_id, companyId: p.company_id, entity: { kind: "proposal", id: proposalId } });
     await emit(tx, { type: "proposal.shared", key: `${proposalId}:${sha256(raw).slice(0, 12)}`, payload: { proposalId }, correlationId: p.opportunity_id, actorId: actor.id });
   });
   return raw;
