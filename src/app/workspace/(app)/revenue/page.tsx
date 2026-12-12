@@ -4,6 +4,7 @@ import { requireStaff } from "@/server/next/auth";
 import { staffCan } from "@/server/auth/roles";
 import { revenueCenter, type Slice } from "@/server/commercial/revenue-center";
 import { COST_LABEL } from "@/server/commercial/state";
+import { BAND_LABEL } from "@/server/commercial/margin";
 import { Card, Notice, PageHeader, Stat, StatGrid, Table } from "@/components/workspace/ui";
 import { ActionForm, Field, Select } from "@/components/workspace/forms";
 import { money } from "@/components/workspace/format";
@@ -13,6 +14,8 @@ import s from "@/components/workspace/crm/commercial.module.css";
 export const metadata: Metadata = { title: "Revenue" };
 
 const WINDOWS = [30, 90, 180, 365];
+/** Below the minimum gross margin (floor) is flagged; between the floor and the target is a warning. */
+const MARGIN_TONE = { below_floor: "critical", below_target: "attention", on_target: "positive", above_floor: "positive", policy_not_set: "quiet", not_measured: "quiet" } as const;
 const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : "—");
 
 function slices(rows: Slice[], empty: string) {
@@ -68,7 +71,18 @@ export default async function Revenue({ searchParams }: { searchParams: Promise<
       </Card>
 
       <StatGrid cols={4} label="Economics">
-        <Stat label="Gross margin" value={e.grossMarginPct == null ? "Not measured" : `${e.grossMarginPct}%`} tone={e.grossMarginPct == null ? "quiet" : e.grossMarginPct < 40 ? "attention" : "positive"} hint={e.costsRecorded ? "Collected less delivery, contractor, inference, infrastructure and software costs" : "Record delivery costs to measure it"} />
+        <Stat
+          label="Measured gross margin"
+          value={e.grossMarginPct == null ? "Not measured" : `${e.grossMarginPct}%`}
+          tone={MARGIN_TONE[e.marginStatus]}
+          hint={
+            e.marginStatus === "not_measured"
+              ? e.costsRecorded
+                ? "Nothing collected in the window yet"
+                : "Record delivery costs to measure it"
+              : `${BAND_LABEL[e.marginStatus]} · floor ${e.marginPolicy.minimumPct == null ? "not set" : `${e.marginPolicy.minimumPct}%`} · target ${e.marginPolicy.targetPct == null ? "not set" : `${e.marginPolicy.targetPct}%`}. Collected less delivery, contractor, inference, infrastructure and software costs.`
+          }
+        />
         <Stat label="Customer acquisition cost" value={e.cacCents == null ? "Not measured" : money(e.cacCents)} hint={`${e.newClients} new clients in window`} />
         <Stat label="Contribution" value={e.contributionCents == null ? "Not measured" : money(e.contributionCents)} hint="After acquisition costs" />
         <Stat label="AI inference in the app" value={money(e.appInferenceCents)} hint="From the AI run ledger" />

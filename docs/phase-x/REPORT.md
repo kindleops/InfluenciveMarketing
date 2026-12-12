@@ -233,8 +233,8 @@ the 21 earlier items into eleven decisions, in the brief's order:
 3. Discovery pathways and fees.
 4. Payment terms.
 5. Recurring retainers.
-6. AI usage pricing: allowance, then cost plus 25%, with a cap and an 80% alert.
-7. Minimum margins: a 55% floor and a 60% target. This resolves an earlier 55-versus-60 inconsistency.
+6. AI usage pricing: an allowance, then a stated rate above it, with a cap and an early alert.
+7. Minimum margins: a floor and a separate, higher target, entered privately. This resolves an earlier inconsistency between the two.
 8. Discount authority.
 9. Contract authority: the founder is the sole signatory, after counsel review.
 10. Delivery capacity.

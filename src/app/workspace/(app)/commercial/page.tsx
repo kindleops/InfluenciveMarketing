@@ -7,10 +7,11 @@ import { isPriceApprover } from "@/server/catalog";
 import { CLASSIFICATIONS, DELIVERABILITY_LABEL, PATHWAYS, PATHWAY_KEYS, RECURRING, SERVICES, type Deliverability } from "@/server/commercial/register";
 import { DIVISIONS, HARD_LIMITS, LEVELS, type Level } from "@/server/commercial/authority";
 import { agentWorkforceConnected, listBands, listDeliverability, listGrants } from "@/server/commercial/state";
+import { getMarginPolicy, MARGIN_HELP, MARGIN_LABEL } from "@/server/commercial/margin";
 import { Badge, Card, Notice, PageHeader, Stat, StatGrid, Table } from "@/components/workspace/ui";
 import { ActionForm, Area, Field, Select } from "@/components/workspace/forms";
 import { money, stamp } from "@/components/workspace/format";
-import { approveBandAction, grantStepAction, saveBandAction, specifyGrantAction, verifyDeliverabilityAction, verifyGrantAction } from "./actions";
+import { approveBandAction, grantStepAction, saveBandAction, setMarginPolicyAction, specifyGrantAction, verifyDeliverabilityAction, verifyGrantAction } from "./actions";
 import s from "@/components/workspace/crm/commercial.module.css";
 
 export const metadata: Metadata = { title: "Commercial model" };
@@ -28,7 +29,7 @@ const band = (lo: number | null, hi: number | null, monthly: boolean) => (lo == 
 export default async function Commercial() {
   const staff = await requireStaff("crm.read");
   const db = await requireDb();
-  const [bands, deliver, grants] = await Promise.all([listBands(db), listDeliverability(db), listGrants(db)]);
+  const [bands, deliver, grants, margin] = await Promise.all([listBands(db), listDeliverability(db), listGrants(db), getMarginPolicy(db)]);
   const founder = staff.role === "founder";
   const approver = isPriceApprover(staff.role);
   const canEdit = staffCan(staff.role, "catalog.write");
@@ -52,6 +53,31 @@ export default async function Commercial() {
         <Stat label="Approved bands" value={`${approvedBands} of ${bands.length}`} tone={approvedBands ? "positive" : "attention"} hint="Unapproved bands are never quoted" />
         <Stat label="Agent authority in force" value={`${grants.filter((g) => g.effective > 0).length} roles`} tone="quiet" hint={connected ? "Agent workforce connected" : "No agent workforce connected: all roles at level 0"} />
       </StatGrid>
+
+      <Card title="Margin policy" id="margin" meta="Two separate values. Internal only; set by a founder.">
+        <Table
+          head={["", "Value", "What it means"]}
+          rows={(["minimumPct", "targetPct"] as const).map((k) => [
+            <strong key="n">{MARGIN_LABEL[k]}</strong>,
+            margin[k] == null ? <Badge key="v" tone="attention">Not set</Badge> : <strong key="v">{margin[k]}%</strong>,
+            MARGIN_HELP[k],
+          ])}
+        />
+        <p style={{ margin: ".75rem 0 0" }}>
+          <small>
+            Proposals with an estimated delivery cost are checked against both: below the floor cannot be approved or shared without a founder&apos;s margin exception; between the floor and the target is allowed with a warning. The revenue center compares measured gross margin with both. Until a value is set, nothing is compared with it.
+          </small>
+        </p>
+        {founder && (
+          <details>
+            <summary>Set the margin policy</summary>
+            <ActionForm action={setMarginPolicyAction} submit="Save margin policy" confirm="Save the margin policy? The change is recorded on the timeline with the old and new values.">
+              <Field label={`${MARGIN_LABEL.minimumPct}, %`} name="minimum" defaultValue={margin.minimumPct} hint={`${MARGIN_HELP.minimumPct} Leave blank to keep the current value.`} />
+              <Field label={`${MARGIN_LABEL.targetPct}, %`} name="target" defaultValue={margin.targetPct} hint={`${MARGIN_HELP.targetPct} Must be at or above the floor. Leave blank to keep the current value.`} />
+            </ActionForm>
+          </details>
+        )}
+      </Card>
 
       <Card title="Engagement classifications" id="bands" meta="Internal only. Bands are never shown publicly.">
         <Table

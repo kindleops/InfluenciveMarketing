@@ -7,7 +7,7 @@ import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan, type StaffCapability } from "@/server/auth/roles";
 import { drainAll } from "@/server/handlers";
-import { addProposalComment, addServiceModule, approveProposal, COMMENT_SECTIONS, getProposal, resolveProposalComment, saveVersion, shareProposal, submitForReview, withdrawProposal } from "@/server/proposals";
+import { addProposalComment, addServiceModule, approveProposal, COMMENT_SECTIONS, getProposal, recordMarginException, resolveProposalComment, saveVersion, setDeliveryCost, shareProposal, submitForReview, withdrawProposal } from "@/server/proposals";
 import { listServices } from "@/server/catalog";
 import { cleanOrder } from "@/components/proposals/model";
 import type { PriceLine, ProposalContent } from "@/server/proposals";
@@ -266,6 +266,37 @@ export async function addModuleAction(_: ActionResult, form: FormData): Promise<
     const v = await addServiceModule(await requireDb(), g.staff, id, key);
     refresh(id);
     return { ok: true, message: `Added as version ${v}, with an unpriced line linked to the catalog. Enter its price, then submit.` };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/* ---- Margin check --------------------------------------------------------------------------- */
+
+/** Blank clears the estimate (margin not checked). The domain records the change and voids any margin exception. */
+export async function setDeliveryCostAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const g = await guard("proposal.write");
+  if ("error" in g) return g;
+  const id = pid(form);
+  const cents = toCents(text(form, "cost", 20));
+  if (cents === "invalid") return { error: "Enter the estimated delivery cost as a plain number, e.g. 8000 or 8000.50, or leave it blank." };
+  try {
+    const r = await setDeliveryCost(await requireDb(), g.staff, id, cents);
+    refresh(id);
+    return { ok: true, message: !r.changed ? "No change." : cents == null ? "Estimate cleared: the margin is not checked." : "Estimate saved. The margin check below is updated." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function marginExceptionAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const g = await guard("proposal.approve");
+  if ("error" in g) return g;
+  const id = pid(form);
+  try {
+    await recordMarginException(await requireDb(), g.staff, id, text(form, "reason", 1000));
+    refresh(id);
+    return { ok: true, message: "Margin exception recorded. It holds until the total or the estimated cost changes." };
   } catch (e) {
     return fail(e);
   }

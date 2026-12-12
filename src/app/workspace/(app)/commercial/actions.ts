@@ -5,6 +5,7 @@ import { requireDb } from "@/server/db";
 import { CLASSIFICATION_KEYS, type Classification, type Deliverability } from "@/server/commercial/register";
 import { ROLES, type Level } from "@/server/commercial/authority";
 import { activateGrant, approveBand, approveGrant, COST_LABEL, recordCost, saveBand, setSetting, specifyGrant, suspendGrant, verifyDeliverability, verifyGrant, type CostCategory } from "@/server/commercial/state";
+import { setMarginPolicy } from "@/server/commercial/margin";
 import type { ActionResult } from "@/components/workspace/forms";
 import { choiceField, dollarsField, errorMessage, staffFor, textField } from "@/components/workspace/crm/server";
 
@@ -102,5 +103,24 @@ export async function setCapacityAction(_: ActionResult, form: FormData) {
     const v = Number(textField(form, "hours", { label: "Hours", max: 6, required: true }));
     await setSetting(await requireDb(), staff, "delivery_hours_per_week", v);
     return "Capacity saved.";
+  });
+}
+
+/** Blank keeps the stored value; a number replaces it. The domain validates the pair and records old → new. */
+const pctField = (form: FormData, name: string, label: string): number | undefined => {
+  const v = textField(form, name, { label, max: 8 });
+  if (v === null) return undefined;
+  const n = Number(v.replace(/%/g, "").trim());
+  if (!Number.isFinite(n)) throw new Error(`${label}: enter a percentage, for example 42.5.`);
+  return n;
+};
+
+export async function setMarginPolicyAction(_: ActionResult, form: FormData) {
+  return run("policy.write", async (staff) => {
+    const minimumPct = pctField(form, "minimum", "Minimum gross margin (floor)");
+    const targetPct = pctField(form, "target", "Target gross margin");
+    if (minimumPct === undefined && targetPct === undefined) throw new Error("Enter the minimum gross margin (floor), the target gross margin, or both.");
+    const r = await setMarginPolicy(await requireDb(), staff, { minimumPct, targetPct });
+    return r.changed ? "Margin policy saved and recorded on the timeline." : "No change: those are the current values.";
   });
 }

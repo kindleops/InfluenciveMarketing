@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { staffCan } from "@/server/auth/roles";
-import { COMMENT_SECTIONS, DRAFTING_LABEL, MODULES, getProposal, proposalComments, proposalHistory, proposalTotal, validateForApproval } from "@/server/proposals";
+import { COMMENT_SECTIONS, DRAFTING_LABEL, MODULES, getProposal, proposalComments, proposalHistory, proposalMargin, proposalTotal, validateForApproval } from "@/server/proposals";
+import { BAND_LABEL } from "@/server/commercial/margin";
 import { commercialReview, isPriceApprover, listServices } from "@/server/catalog";
 import { trackRecent } from "@/server/recent";
 import { PLink, Status } from "@/components/portal/ui";
@@ -15,7 +16,7 @@ import { ProposalEditor } from "@/components/proposals/ProposalEditor";
 import { STATUS_LABEL, amount, parseAcceptance } from "@/components/proposals/model";
 import { Timeline } from "@/components/workspace/crm/Timeline";
 import { ProposalAiDraft } from "@/components/workspace/intelligence/ProposalAiDraft";
-import { addCommentAction, addModuleAction, approveAction, resolveCommentAction, saveDraft, shareAction, submitAction, withdrawAction } from "./actions";
+import { addCommentAction, addModuleAction, approveAction, marginExceptionAction, resolveCommentAction, saveDraft, setDeliveryCostAction, shareAction, submitAction, withdrawAction } from "./actions";
 import s from "@/components/proposals/builder.module.css";
 import c2 from "@/components/workspace/crm/commercial.module.css";
 
@@ -90,7 +91,7 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
   const c = current.content;
   await trackRecent(db, staff, { kind: "proposal", id, label: `${p.ref} · ${p.title}`, href: `/workspace/proposals/${id}` });
 
-  const [company, opp, comments, history, services, review, isTestRow] = await Promise.all([
+  const [company, opp, comments, history, services, review, isTestRow, margin] = await Promise.all([
     db.get<{ name: string; is_test: number | string }>("SELECT name, is_test FROM companies WHERE id = ?", [p.company_id]),
     db.get<{ ref: string; title: string }>("SELECT ref, title FROM opportunities WHERE id = ?", [p.opportunity_id]),
     proposalComments(db, id),
@@ -98,8 +99,9 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
     listServices(db, { activeOnly: true }),
     commercialReview(db, c, staff.role),
     db.get<{ is_test: number | string }>("SELECT is_test FROM proposals WHERE id = ?", [id]),
+    proposalMargin(db, p, c),
   ]);
-  const userIds = [...new Set([p.approved_by, ...versions.map((v) => v.created_by)].filter((x): x is string => !!x))];
+  const userIds = [...new Set([p.approved_by, p.margin_exception_by ?? null, ...versions.map((v) => v.created_by)].filter((x): x is string => !!x))];
   const users = userIds.length ? await db.all<{ id: string; name: string }>(`SELECT id, name FROM users WHERE id IN (${userIds.map(() => "?").join(",")})`, userIds) : [];
   const who = (uid: string | null) => users.find((u) => u.id === uid)?.name ?? "—";
 
@@ -107,6 +109,16 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
   const canApprove = staffCan(staff.role, "proposal.approve");
   const canShare = staffCan(staff.role, "proposal.share");
   const exec = isPriceApprover(staff.role);
+  const founder = staff.role === "founder";
+  const marginTone = margin.blocked ? "critical" : margin.status === "below_floor" || margin.status === "below_target" ? "attention" : margin.status === "on_target" || margin.status === "above_floor" ? "positive" : "quiet";
+  const pctText = (v: number | null) => (v == null ? "not set" : `${v}%`);
+  const marginNote = margin.blocked ? (
+    <p className={s.warnText}>Blocked: the margin is below the minimum gross margin (floor). Change the price or the estimated delivery cost, or a founder records a margin exception (Margin card).</p>
+  ) : margin.status === "below_target" ? (
+    <p className={s.warnText}>Warning: the margin is above the floor but below the target gross margin.</p>
+  ) : margin.status === "not_checked" ? (
+    <p className={s.muted}>Margin not checked: no estimated delivery cost is entered.</p>
+  ) : null;
   const closed = CLOSED.includes(p.status);
   const isApproved = p.approved_version != null && p.approved_version === p.current_version;
   const isShared = !!p.share_hash && !closed;
@@ -314,6 +326,8 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                 ) : canApprove ? (
                   problems.length ? (
                     <p className={s.state}>Resolve the problems above first.</p>
+                  ) : margin.blocked ? (
+                    marginNote
                   ) : blocking.length ? (
                     exec ? (
                       <ActionForm action={approveAction} hidden={{ id: p.id }} submit={`Approve v${p.current_version} with a recorded exception`} variant="primary" confirm={`Approve version ${p.current_version} outside commercial policy? Your exception is recorded on the timeline.`}>
@@ -328,6 +342,7 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                 ) : (
                   <p className={s.state}>Your role cannot approve proposals. Ask a founder or executive.</p>
                 )}
+                {!closed && !isApproved && !margin.blocked && marginNote}
               </li>
 
               <li data-done={isShared && isApproved ? "" : undefined}>
@@ -335,6 +350,8 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                 <p>Generates a private link to the approved version. It is shown once and is not emailed: copy it and send it to the client yourself. Sharing again replaces the link; the old one stops working.</p>
                 {closed ? null : !isApproved ? (
                   <p className={s.state}>Approve the current version first.</p>
+                ) : margin.blocked ? (
+                  marginNote
                 ) : canShare ? (
                   <ActionForm action={shareAction} hidden={{ id: p.id }} submit={isShared ? "Generate a new link" : "Generate secure link"} confirm={isShared ? "Generate a new link? The current client link will stop working." : undefined}>
                     <Field label="Link expires after (days)" name="days" type="number" min={1} defaultValue={Math.min(90, Math.max(1, c.validDays || 30))} required hint="Between 1 and 90 days." />
@@ -342,6 +359,7 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                 ) : (
                   <p className={s.state}>Your role cannot share proposals.</p>
                 )}
+                {!closed && isApproved && !margin.blocked && marginNote}
               </li>
 
               {!closed && canWrite && (
@@ -385,6 +403,48 @@ export default async function ProposalBuilder({ params }: { params: Promise<{ id
                 Catalog
               </Link>
             </p>
+          </Card>
+
+          <Card title="Margin" meta={`v${p.current_version} · ${cur}`}>
+            <dl className={s.totals}>
+              <div>
+                <dt>Estimated delivery cost</dt>
+                <dd>{margin.costCents == null ? "Not entered" : amount(margin.costCents, cur)}</dd>
+              </div>
+              <div>
+                <dt>Gross margin on the final total</dt>
+                <dd>{margin.marginPct == null ? "—" : `${margin.marginPct}%`}</dd>
+              </div>
+            </dl>
+            <p className={s.muted}>
+              <Badge tone={marginTone}>{BAND_LABEL[margin.status]}</Badge> {margin.message}
+            </p>
+            <p className={s.muted}>
+              Minimum gross margin (floor): {pctText(margin.policy.minimumPct)} · Target gross margin: {pctText(margin.policy.targetPct)}.{" "}
+              <Link href="/workspace/commercial#margin" className={s.link}>
+                Margin policy
+              </Link>
+            </p>
+            {margin.exception && (
+              <p className={s.muted}>
+                Founder exception by {who(margin.exception.by)} · {stamp(margin.exception.at)}: {margin.exception.reason}. It stops counting if the total or the estimated cost changes.
+              </p>
+            )}
+            {!closed && canWrite && (
+              <ActionForm action={setDeliveryCostAction} hidden={{ id: p.id }} submit="Save estimate">
+                <Field
+                  label={`Estimated delivery cost (${cur})`}
+                  name="cost"
+                  defaultValue={margin.costCents == null ? null : margin.costCents / 100}
+                  hint="What it costs to deliver everything the lines price (one month for monthly lines). Leave blank to clear it. Changing it voids a margin exception."
+                />
+              </ActionForm>
+            )}
+            {!closed && founder && margin.status === "below_floor" && !margin.exception && (
+              <ActionForm action={marginExceptionAction} hidden={{ id: p.id }} submit="Record margin exception (founder)" variant="primary" confirm="Allow this proposal below the minimum gross margin (floor)? Your reason is recorded on the timeline.">
+                <Area label="Reason (required)" name="reason" rows={3} required hint="Why this proposal may go below the floor. At least 10 characters; recorded with the exception." />
+              </ActionForm>
+            )}
           </Card>
 
           {!closed && canWrite && (

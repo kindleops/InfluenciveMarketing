@@ -69,6 +69,10 @@ async function run(url) {
   assert.equal(M.classifyMeasuredMargin(10, { minimumPct: null, targetPct: null }), "policy_not_set");
   assert.equal(M.classifyMeasuredMargin(FLOOR + 1, { minimumPct: FLOOR, targetPct: null }), "above_floor");
   assert.equal(M.grossMarginPct(0, 0), null);
+  // Rounded down, so a margin a hair under the floor never rounds up past it.
+  assert.equal(M.grossMarginPct(1_000_000, 700_400), 29.9, "29.96 rounds down to 29.9");
+  assert.equal(M.marginBand(M.grossMarginPct(1_000_000, 700_400), { minimumPct: 30, targetPct: null }), "below_floor");
+  assert.equal(M.grossMarginPct(100_000, 70_000), 30, "exact values stay exact");
 
   /* ---- Revenue center ---- */
   let rc = await revenueCenter(db, { windowDays: 90 });

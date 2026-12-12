@@ -36,10 +36,14 @@ export function marginPolicyProblems(p: MarginPolicy): string[] {
   return out;
 }
 
-/** Gross margin in percent, one decimal. Null when there is nothing to divide by. */
+/**
+ * Gross margin in percent, one decimal, rounded DOWN so a margin just under the
+ * floor (54.96 against 55) is never rounded up past it. Null when there is
+ * nothing to divide by.
+ */
 export function grossMarginPct(totalCents: number, costCents: number): number | null {
   if (!(totalCents > 0)) return null;
-  return Math.round(((totalCents - costCents) / totalCents) * 1000) / 10;
+  return Math.floor(((totalCents - costCents) / totalCents) * 1000 + 1e-9) / 10;
 }
 
 /**

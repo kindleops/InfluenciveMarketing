@@ -70,6 +70,8 @@ export const NAV: NavGroup[] = [
     items: [
       { href: "/workspace/catalog", label: "Catalog", icon: "grid", caps: ["catalog.write", "reports.read"] },
       { href: "/workspace/commercial", label: "Commercial model", icon: "layers", caps: ["catalog.write", "reports.read"] },
+      // catalog.write = founder or executive: the register's readers (founders record, executives read).
+      { href: "/workspace/decisions", label: "Founder decisions", icon: "approvals", caps: ["catalog.write"] },
       { href: "/workspace/settings", label: "Settings", icon: "settings", caps: [], key: "s" },
       { href: "/workspace/account/security", label: "Account security", icon: "lock", caps: [] },
     ],

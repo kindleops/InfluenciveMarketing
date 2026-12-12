@@ -26,7 +26,7 @@ from the working tree at the time of this audit.
 | 4 | Brief → CRM opportunity | `/api/inquiry` (`route.ts:142`) → `crm.ts:146` `ingestInquiry` (dedupe by fingerprint, attribution) | Optional inquiry webhook / alert email (config) | `e2e/lifecycle.spec.ts` 1–2; `tests/domain/lifecycle.cjs` (duplicate detection); `tests/domain/consultant.cjs` (attribution) | — | Alert email: config (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`) | **Yes** (inquiries always saved; alerts optional) |
 | 5 | Opportunity → qualification and audit | `handlers.ts:29` `inquiry.submitted` → `qualify`; `handlers.ts:49` → audit when a website exists | Public-site fetch (SSRF-guarded) | `e2e/lifecycle.spec.ts` 2; `tests/domain/lifecycle.cjs`; `tests/domain/ssrf.cjs` | Owner assignment and stage moves | — | **Yes** |
 | 6 | Opportunity → discovery | `handlers.ts:66` "discovery-prep-assignment"; booking link `IntakeFlow.tsx:568` when `NEXT_PUBLIC_BOOKING_URL` is set | Booking page: external, none approved | `tests/domain/lifecycle.cjs` ("discovery prep assignment") | **Yes, by design:** a person replies with times / runs the call (`readiness.ts:101`) | Booking link: config (approved scheduling page) | **Yes, manual** (reply by email from the studio mailbox) |
-| 7 | Discovery → proposal | `proposals.ts:161` create, `:212` review, `:245` approve (pricing authority, `catalog.ts`), `:274` share (hashed token link) | — | `e2e/lifecycle.spec.ts` 3, 4, 4b; `tests/domain/lifecycle.cjs`; `tests/domain/commercial.cjs` | **Yes:** prices are entered and approved by people; no price exists in code | Proposal email: outbound email off by default; link copied by staff | **Yes** |
+| 7 | Discovery → proposal | `proposals.ts:161` create, `:212` review, `:245` approve (pricing authority, `catalog.ts`), `:274` share (hashed token link); approve and share also check the margin against the minimum gross margin (floor) and target gross margin when a delivery cost is entered (`commercial/margin.ts`) | — | `e2e/lifecycle.spec.ts` 3, 4, 4b; `tests/domain/lifecycle.cjs`; `tests/domain/commercial.cjs`; `tests/domain/margin-policy.cjs` | **Yes:** prices are entered and approved by people; no price exists in code | Proposal email: outbound email off by default; link copied by staff | **Yes** |
 | 8 | Proposal → acceptance | `proposals.ts:354` `acceptProposal` (commercial acceptance, not a signature) | — | `e2e/lifecycle.spec.ts` 5; `tests/domain/lifecycle.cjs` ("cannot accept twice") | — | — | **Yes** |
 | 9 | Acceptance → agreement (signature) | `handlers.ts:100` task; `agreements.ts:143` prepare; `:181` send (manual / test / **signpro**); `:358` execute (authority + evidence) | **SignPro adapter (new, Phase X)**: `signatures/signpro.ts`, `agreements.ts:200` `sendViaSignPro`, webhook `agreements.ts:264` + `/api/webhooks/signpro`. Disabled unless `SIGNPRO_API_URL` + `SIGNPRO_API_KEY` (+ `SIGNPRO_WEBHOOK_SECRET`) | `e2e/lifecycle.spec.ts` 6 (test adapter); `tests/domain/lifecycle.cjs`; **`tests/domain/signpro.cjs`** (fake SignPro server: idempotent create/party/send, resumable send, return-once link, verified webhook, sandbox never executes a real agreement, void revokes link) | **Yes:** execution is recorded by founder/executive (`agreement.execute`), always. Manual provider = studio sends the PDF and records signer, time, method, reference | Live SignPro: a SignPro deployment + API key + registered webhook (config), and the opportunity page change below. Not verified against a live SignPro | **Yes, manual** (manual provider + evidence). SignPro: **No** until verified live |
 | 10 | Agreement → onboarding | `handlers.ts:114` `agreement.executed` → `delivery.ts:37` `startEngagement` (client org, project, milestones, checklist, invitation, kickoff assignment), then **`billing-schedule`** (new) | Invitation email via Resend only if `OUTBOUND_EMAIL=on` | `e2e/lifecycle.spec.ts` 7; `tests/domain/lifecycle.cjs` (idempotent replay); `tests/domain/billing-schedule.cjs` (schedule created once) | Invitation link shown to the operator while outbound email is off | Invitation email: config | **Yes** (operator sends the invitation link) |
@@ -66,6 +66,26 @@ e2e step proving it; those files belong to another workstream.
    (`amountCreditedCents`, and the payment note "… · $25.00 credited"); the
    portal source (`src/portal/source/db.ts:532`) passes the note through
    unchanged. A dedicated credit line would need that file.
+
+### Margin policy: floor and target
+
+Margin is never one number. A founder sets two separate values on Workspace →
+Commercial model → Margin policy, both "not set" until entered (no value is in
+code):
+
+- **Minimum gross margin (floor)**: the lowest margin any quote may carry
+  without a recorded founder exception.
+- **Target gross margin**: what pricing aims for.
+
+At transition #7 a proposal with an estimated delivery cost is checked on its
+final total (after any discount written into its lines): below the floor it
+cannot be approved or shared without a founder's margin exception (voided if
+the total or cost is edited afterwards); between the floor and the target it
+proceeds with a warning; with no cost entered it proceeds and shows "margin
+not checked". The revenue center compares measured gross margin with both.
+Founder decisions that reach the application from the private desk, and their
+append-only audit, are described in `docs/phase-x/DECISIONS-WORKFLOW.md`.
+Tests: `tests/domain/margin-policy.cjs`, `tests/domain/founder-decisions.cjs`.
 
 ## Minimum to serve the first paying customer
 
