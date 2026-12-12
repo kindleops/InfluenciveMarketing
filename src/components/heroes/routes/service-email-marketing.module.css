@@ -428,26 +428,8 @@
   .events li {
     font-size: 0.86rem;
   }
-  .events li:nth-child(n + 4) {
-    translate: calc(-100% + 1px) 0;
-    padding: 0 10px 18px 0;
-    border-left: 0;
-    border-right: 1px solid rgb(225 218 245 / 0.4);
-  }
-  .events li:nth-child(n + 4)::after {
-    left: auto;
-    right: -4px;
-  }
-  .events li:nth-child(4) {
-    translate: 0 0;
-    padding: 0 0 40px 10px;
-    border-right: 0;
-    border-left: 1px solid rgb(225 218 245 / 0.4);
-  }
-  .events li:nth-child(4)::after {
-    left: -4px;
-    right: auto;
-  }
+  /* "Goes quiet" stays to the right of its marker: flipped left it landed on
+     "Leaves a cart" (same row) and on "Buys" (the row above) at phone widths. */
   .msg,
   .msg[data-end] {
     top: 22px;
