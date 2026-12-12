@@ -110,6 +110,12 @@ other data.
 | `NEXT_PUBLIC_BOOKING_URL` | Unset until a scheduling page is approved |
 | `FILE_STORAGE` | Unset (database storage, private, `FILE_MAX_MB` cap) |
 
+**Build-time values.** `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`
+are compiled into the bundle, and public pages are prerendered. Set them as
+build variables on the production worker's Workers Builds settings (or export
+them before `npm run cf:build` on a trusted machine) **as well as** in
+`env.production.vars`. Otherwise prerendered pages keep the old origin.
+
 Never set any test-only variable on production. The application ignores them
 there anyway: `ALLOW_DEV_SEED`, `SEED_TOKEN`, `PORTAL_DATA`,
 `AGREEMENT_TEST_ADAPTER`, `AI_PROVIDER=test`, `INSECURE_COOKIES`, `AUDIT_*`.
