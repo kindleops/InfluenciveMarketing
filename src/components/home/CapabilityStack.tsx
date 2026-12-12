@@ -35,7 +35,7 @@ export function CapabilityStack() {
 
   return (
     <div className={styles.stack} style={{ "--active": active, "--count": capabilityLayers.length } as CSSProperties}>
-      <div className={styles.list} role="tablist" aria-orientation="vertical" aria-label="Capability layers" data-stagger="">
+      <div className={styles.list} role="group" aria-label="Capability layers" data-stagger="">
         {capabilityLayers.map((l, i) => {
           const selected = i === active;
           return (
@@ -44,11 +44,9 @@ export function CapabilityStack() {
                 ref={(el) => {
                   tabs.current[i] = el;
                 }}
-                role="tab"
                 id={`${uid}-tab-${i}`}
-                aria-selected={selected}
+                aria-pressed={selected}
                 aria-controls={`${uid}-panel`}
-                tabIndex={selected ? 0 : -1}
                 className={styles.tab}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
@@ -86,7 +84,7 @@ export function CapabilityStack() {
         className={`glass ${styles.panel}`}
         data-level="3"
         data-pointer-light=""
-        role="tabpanel"
+        role="region"
         id={`${uid}-panel`}
         aria-labelledby={`${uid}-tab-${active}`}
         data-reveal="scale"

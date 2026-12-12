@@ -1,44 +1,17 @@
 /* Pillar pages. --pc is the pillar's light as an RGB triplet:
    build cobalt, automate violet, grow cyan. */
 
-.heroStage,
 .step,
 .link {
   --pc: 91 124 255;
 }
-.heroStage[data-pillar="automate"],
 .step[data-pillar="automate"],
 .link[data-pillar="automate"] {
   --pc: 176 156 255;
 }
-.heroStage[data-pillar="grow"],
 .step[data-pillar="grow"],
 .link[data-pillar="grow"] {
   --pc: 127 224 255;
-}
-
-/* ---- Hero stage: room for the Ascent motif behind the pillar object ---- */
-.heroStage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-.motif {
-  position: absolute;
-  z-index: 2;
-  bottom: calc(100% + 1.5rem);
-  right: 6%;
-  width: clamp(150px, 15vw, 230px);
-  pointer-events: none;
-  filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.6));
-}
-@media (max-width: 720px) {
-  .motif {
-    bottom: calc(100% + 0.75rem);
-    right: 0;
-    width: 120px;
-  }
 }
 
 /* ---- Shared ------------------------------------------------------------ */

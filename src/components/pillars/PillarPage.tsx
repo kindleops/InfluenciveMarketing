@@ -1,9 +1,8 @@
-import { Ascent } from "@/components/brand/Ascent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { Bento, Chapter, Convert, FaqList, LandingHero, PillLinks, Process, QuestionsChapter, Statement } from "@/components/landing/Landing";
+import { Bento, Chapter, Convert, FaqList, PillLinks, Process, QuestionsChapter, Statement } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { JsonLd } from "@/components/seo/blocks";
 import { Arrow } from "@/components/ui/Button";
@@ -12,7 +11,7 @@ import { PILLAR_PAGES, PILLARS, pillar, type PillarId } from "@/content/pillars"
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
-import { PillarVisual } from "./PillarVisual";
+import { PillarHero } from "./PillarHero";
 import s from "./PillarPage.module.css";
 
 /*
@@ -61,27 +60,21 @@ export function PillarPage({ id }: { id: PillarId }) {
       <JsonLd data={serviceLd({ name: `${p.name}: ${SERVICE_TYPE[id]}`, description: copy.metaDescription, path, serviceType: SERVICE_TYPE[id] })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
 
-      <LandingHero
-        crumbs={trail}
-        eyebrow={copy.eyebrow}
-        tone={tone}
-        title={[`${p.name}.`, p.promise]}
-        lead={p.plain}
-        primary={start}
-        secondary={{ label: "How a project runs", href: "#process" }}
-        facts={[
-          { label: "Step", value: `${pad(p.step + 1)} of ${pad(PILLARS.length)}` },
-          { label: "Works with", value: others.map((o) => o.name).join(" · ") },
-        ]}
-        visual={
-          <div className={s.heroStage} data-pillar={id}>
-            {/* The motif, with this pillar's plane lit. */}
-            <div className={s.motif} aria-hidden="true">
-              <Ascent variant="pillar" active={p.step} />
-            </div>
-            <PillarVisual id={id} />
-          </div>
-        }
+      <PillarHero
+        data={{
+          id,
+          path,
+          name: p.name,
+          promise: p.promise,
+          lead: p.plain,
+          eyebrow: copy.eyebrow,
+          primary: start,
+          secondary: { label: "How a project runs", href: "#process" },
+          facts: [
+            { label: "Step", value: `${pad(p.step + 1)} of ${pad(PILLARS.length)}` },
+            { label: "Works with", value: others.map((o) => o.name).join(" · ") },
+          ],
+        }}
       />
 
       <Chapter id="why" eyebrow={`Why ${p.name.toLowerCase()}`} title={copy.why.title}>

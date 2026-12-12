@@ -268,7 +268,7 @@
 .packets {
   position: absolute;
   inset: 0 var(--gutter);
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
 }
 .packets i {
@@ -370,6 +370,10 @@
   font-size: 1.05rem;
   color: var(--ink);
   translate: 0 -1.1rem;
+}
+.stage[data-now] {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 6px), -6px);
 }
 .stage[data-now] i {
   background: var(--acc);
@@ -562,11 +566,6 @@
     top: 0;
   }
 }
-@media (min-width: 900px) {
-  .growM {
-    display: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .elev path,
@@ -581,18 +580,18 @@
   .node[data-human] {
     animation: none;
   }
-  /* The run, settled: one item waiting at the approval step. */
+  /* The run, settled: one item waiting on the way into the approval step. */
   .packets i {
     animation: none;
     opacity: 0;
   }
   .packets i:first-child {
     opacity: 1;
-    transform: translateX(calc(100% * 7 / 12));
+    transform: translateX(calc(100% * 6 / 12));
   }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 899px) {
   .packets i:first-child {
-    transform: translateY(calc(100% * 7 / 12));
+    transform: translateY(calc(100% * 6 / 12));
   }
 }

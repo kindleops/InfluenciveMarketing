@@ -42,7 +42,7 @@ export default function MarketsHub() {
       places: list.map((x) => {
         const g = MARKET_GEO[x.slug];
         const own = g && g.tz !== tz;
-        return { city: x.city, href: `/locations/${x.slug}`, coord: g ? `${coord(g.lat, "N", "S")} ${coord(g.lon, "E", "W")}` : x.regionCode, tz: own ? g.tz : undefined, note: own ? "no daylight saving" : undefined };
+        return { city: x.city, href: `/locations/${x.slug}`, coord: g ? `${coord(g.lat, "N", "S")} ${coord(g.lon, "E", "W")}` : x.regionCode, tz: own ? g.tz : undefined, note: own ? "no DST" : undefined };
       }),
     };
   });
