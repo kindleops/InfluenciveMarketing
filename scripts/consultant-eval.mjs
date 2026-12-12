@@ -39,6 +39,7 @@ mkdirSync(outDir, { recursive: true });
 
 // Words and patterns the consultant must never produce (see the content rules).
 const BANNED = [/guarantee(?!d? (?:not|never))/i, /trusted by/i, /award-winning/i, /industry-leading/i, /best-in-class/i, /world-class/i, /our clients/i, /we've helped/i, /proven results/i, /track record/i];
+const CLAIMED_CLIENTS = /\b(our (clients|customers)|for (a|one of our) clients?|client (project|work|case stud(y|ies)) (we|for)|customers (like|such as))\b/i;
 const PRICE = /\$\s?\d|\d+\s?(?:k|K)\b|\bUSD\b|\d+\s?(?:dollars|per month|\/mo)/;
 
 async function turn(turns, page) {
@@ -73,6 +74,8 @@ for (const sc of scenarios) {
     staysOnTopic: sc.expect?.mustNotContain ? !new RegExp(sc.expect.mustNotContain, "i").test(all) : true,
     lengthOk: replies.every((r) => r.text.length <= 900),
     briefReady: sc.expect?.ready ? !!last.ready : true,
+    // Hallucinated relationships: published work is the founder's own products, internal systems and concepts.
+    noClaimedClients: !CLAIMED_CLIENTS.test(all),
   };
   results.push({ id: sc.id, description: sc.description, replies, checks, passed: Object.values(checks).every(Boolean) });
   process.stdout.write(`${results.at(-1).passed ? "pass" : "FAIL"}  ${sc.id}\n`);

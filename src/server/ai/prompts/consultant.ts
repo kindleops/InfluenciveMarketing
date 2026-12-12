@@ -18,6 +18,10 @@ export type ConsultantInput = {
   pricing: string;
   rulesReply: string;
   ask: string;
+  /** Published work related to the candidates, with its honest kind (own product, internal system, concept…). */
+  work?: { title: string; kind: string; summary: string; href: string }[];
+  /** The rules engine's preliminary scope, present once the brief is ready. */
+  scope?: string;
 };
 export type ConsultantOutput = { reply: string; recommend: string[]; ask: string };
 
@@ -29,7 +33,7 @@ export function consultantPrompt(slugs: readonly string[]): PromptDef<Consultant
   });
   return {
     id: "consultant.reply",
-    version: 1,
+    version: 2,
     task: "consultant.reply",
     title: "Solutions consultant reply",
     purpose: "Public website consultant: phrases one reply from facts the rules engine already established.",
@@ -43,6 +47,9 @@ export function consultantPrompt(slugs: readonly string[]): PromptDef<Consultant
       "Be consultative, specific and brief. Never pushy. Plain language; explain technical ideas simply.",
       "Recommend only services from the candidate list, using their slugs. If none fit, say so honestly and recommend none.",
       "Pricing: use only what the pricing block says. Never invent a number, a discount, a timeline, a client, a result, a certification or a guarantee.",
+      "Portfolio: you may point to items from the work block only, by their exact title, and must say what each one is using its kind (for example an own product in development, an internal system, a concept). None of them is client work; never imply a client, a customer count or a result.",
+      "Technical questions: explain clearly and briefly how such a system is usually built, without promising scope, effort or outcomes.",
+      "When a preliminary scope is given, summarise it in one sentence and invite the visitor to continue to the project brief, which they review before anything is sent, or to request a consultation through it.",
       "You cannot book meetings, send messages, make commitments or see private data. The visitor continues to a project brief they review before sending.",
       "If the visitor asks something unrelated to their business needs, politely redirect.",
     ].join("\n"),
@@ -54,6 +61,8 @@ export function consultantPrompt(slugs: readonly string[]): PromptDef<Consultant
         dataBlock("candidates", "Candidate services (public catalog)", JSON.stringify(i.candidates), 4000),
         dataBlock("pricing", "Approved pricing policy", i.pricing, 600),
         dataBlock("draft", "Rules-engine draft reply and next question", `${i.rulesReply}\nNEXT: ${i.ask}`, 2000),
+        dataBlock("work", "Published work you may reference (title, kind, summary, link)", JSON.stringify(i.work ?? []), 1500),
+        dataBlock("scope", "Preliminary scope (present only when the brief is ready)", i.scope ?? "", 1200),
       ].join("\n\n"),
     check: (o, i) => o.recommend.filter((s) => !i.candidates.some((c) => c.slug === s)).map((s) => `unknown service ${s}`),
     fixture: (i) => ({ reply: i.rulesReply.slice(0, 900), recommend: i.candidates.slice(0, 3).map((c) => c.slug), ask: i.ask.slice(0, 240) }),

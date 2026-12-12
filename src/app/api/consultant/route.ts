@@ -28,6 +28,15 @@ import { consultantPrompt } from "@/server/ai/prompts/consultant";
 const MAX_BODY = 32 * 1024;
 const PER_VISITOR = { max: 60, windowSeconds: 3600 };
 
+/** Up to three published work items sharing a discipline with the candidate services. */
+function relatedWork(work: { title: string; kind: string; summary: string; disciplines: string[]; href: string }[], slugs: string[]) {
+  const words = slugs.flatMap((s) => s.split("-")).filter((w) => w.length > 2);
+  return work
+    .filter((w) => w.disciplines.some((d) => words.some((x) => d.toLowerCase().includes(x))))
+    .slice(0, 3)
+    .map((w) => ({ title: w.title, kind: w.kind, summary: w.summary.split(/(?<=\.)\s/)[0], href: w.href }));
+}
+
 export async function POST(req: Request) {
   if (!(await sameOrigin(req))) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
@@ -84,6 +93,8 @@ export async function POST(req: Request) {
         pricing,
         rulesReply: reply.text,
         ask: reply.ask ?? "",
+        work: relatedWork(knowledge.work, candidates.map((c) => c.slug)),
+        scope: reply.summary ?? undefined,
       },
       { kind: "consultant", id: null },
     ).catch(() => null);
