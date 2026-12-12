@@ -110,12 +110,12 @@ async function run(url) {
   assert.deepEqual(offenders, [], "no UPDATE or DELETE on founder_decision_events anywhere in src");
 
   /* ---- Import validation ---- */
-  const ok = { format: "ascervon-decisions/1", exportedAt: "2026-12-01T10:00:00Z", decisions: [{ key: "arch.cloudflare_standard", status: "approved", note: "", decidedAt: "2026-11-30T09:00:00Z" }] };
+  const ok = { format: "founder-decisions/1", exportedAt: "2026-12-01T10:00:00Z", decisions: [{ key: "arch.cloudflare_standard", status: "approved", note: "", decidedAt: "2026-11-30T09:00:00Z" }] };
   const bad = (mut) => JSON.stringify(mut(JSON.parse(JSON.stringify(ok))));
   const refuse = async (raw, re, why) => assert.rejects(D.importDeskExport(db, founder, raw), re, why);
   await refuse("not json", /not valid JSON/, "not JSON");
   await refuse("[]", /JSON object/, "array");
-  await refuse(bad((o) => ({ ...o, format: "ascervon-decisions/2" })), /Unknown format/, "bad format");
+  await refuse(bad((o) => ({ ...o, format: "founder-decisions/2" })), /Unknown format/, "bad format");
   await refuse(bad((o) => { delete o.format; return o; }), /Unknown format/, "missing format");
   await refuse(bad((o) => ({ ...o, exportedAt: "yesterday" })), /exportedAt/, "bad date");
   await refuse(bad((o) => ({ ...o, extra: 1 })), /unexpected field/, "unknown top-level field");
@@ -129,13 +129,13 @@ async function run(url) {
   await refuse(bad((o) => ((o.decisions[0] = { key: "price.bands", status: "approved_in_principle", note: "x" }), o)), /one at a time/, "price in principle");
   await refuse(bad((o) => ((o.decisions[0] = { key: "arch.staging", status: "rejected", note: "" }), o)), /needs a note/, "missing note");
   await refuse(JSON.stringify({ ...ok, pad: "x".repeat(64 * 1024) }), /larger than 64 KB/, "oversize");
-  await refuse('{"format":"ascervon-decisions/1","exportedAt":"2026-12-01T10:00:00Z","decisions":[{"key":"arch.cloudflare_standard","status":"approved","__proto__":{"status":"approved"}}]}', /unexpected field/, "prototype tricks");
+  await refuse('{"format":"founder-decisions/1","exportedAt":"2026-12-01T10:00:00Z","decisions":[{"key":"arch.cloudflare_standard","status":"approved","__proto__":{"status":"approved"}}]}', /unexpected field/, "prototype tricks");
   await assert.rejects(D.importDeskExport(db, exec, JSON.stringify(ok)), /founder only/i, "executives cannot import");
   assert.equal((await db.all("SELECT id FROM founder_decision_events WHERE to_status LIKE 'pending:%'")).length, 0, "refused imports write nothing");
 
   /* ---- Import → pending → confirm / discard ---- */
   const exportA = {
-    format: "ascervon-decisions/1",
+    format: "founder-decisions/1",
     exportedAt: "2026-12-02T08:30:00Z",
     decisions: [
       { key: "arch.cloudflare_standard", status: "approved", note: "From the desk (fictional).", decidedAt: "2026-12-01T18:00:00Z" },

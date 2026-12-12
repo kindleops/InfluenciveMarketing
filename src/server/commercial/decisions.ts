@@ -253,7 +253,7 @@ export async function recordDecision(db: Db, actor: Actor, key: string, status: 
 
 /* ---- Desk import ------------------------------------------------------------------------- */
 
-export const DESK_FORMAT = "ascervon-decisions/1";
+export const DESK_FORMAT = "founder-decisions/1";
 export const IMPORT_MAX_BYTES = 64 * 1024;
 export type DeskEntry = { key: string; status: DecisionStatus; note: string | null; decidedAt: string | null };
 export type DeskExport = { format: typeof DESK_FORMAT; exportedAt: string; decisions: DeskEntry[] };

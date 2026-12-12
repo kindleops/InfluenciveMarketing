@@ -38,7 +38,7 @@ approve a band or a catalog price: that is still done on the Commercial model
 
    ```json
    {
-     "format": "ascervon-decisions/1",
+     "format": "founder-decisions/1",
      "exportedAt": "<ISO 8601 date and time>",
      "decisions": [{ "key": "arch.database", "status": "approved", "note": "", "decidedAt": "<ISO 8601>" }]
    }

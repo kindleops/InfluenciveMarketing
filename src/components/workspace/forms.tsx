@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
 import { PButton } from "@/components/portal/ui";
 import s from "./ui.module.css";
 
@@ -9,6 +9,12 @@ import s from "./ui.module.css";
  *   (prev: ActionResult, form: FormData) => Promise<ActionResult>
  * ActionForm shows pending state, announces errors and success, and can
  * reveal one-time secrets (share links, invitation links) after success.
+ *
+ * It submits through onSubmit inside a transition rather than the form's
+ * `action` prop: with a function action, React resets the form whenever the
+ * action returns, including when it returns a validation error, which
+ * silently put every field back to its default (a chosen status, a typed
+ * amount). Fields now keep what the person entered until the action succeeds.
  */
 export type ActionResult = { ok?: boolean; error?: string; message?: string; secret?: string } | undefined;
 
@@ -39,10 +45,13 @@ export function ActionForm({
   return (
     <form
       ref={ref}
-      action={run}
       className={`${inline ? s.formInline : s.form} ${className ?? ""}`}
       onSubmit={(e) => {
-        if (confirm && !window.confirm(confirm)) e.preventDefault();
+        e.preventDefault();
+        if (pending) return;
+        if (confirm && !window.confirm(confirm)) return;
+        const data = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+        startTransition(() => run(data));
       }}
     >
       {hidden && Object.entries(hidden).map(([k, v]) => (v == null ? null : <input key={k} type="hidden" name={k} value={String(v)} />))}
