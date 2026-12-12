@@ -28,7 +28,9 @@ import { internalWork, productWork } from "./work/products";
  *
  * `published: false` keeps an entry out of every list, route, sitemap and
  * search index: only `work` (published and complete) is exported for
- * rendering. `evidence` says what supports each claim an entry makes; an
+ * rendering. `HELD_WORK` (below) does the same for an approved entry the
+ * founder has paused, without touching its content, so releasing it again
+ * is a one-line change. `evidence` says what supports each claim an entry makes; an
  * entry that claims something has to say how a reader could check it.
  *
  * Never fabricate a client, a logo, a metric or a quote to fill a slot.
@@ -483,9 +485,31 @@ export const allWork: WorkItem[] = [
   draftProduct("trading-infrastructure", "AI trading infrastructure", "showcase"),
 ];
 
+/**
+ * Held: approved entries paused by the founder, slug → reason. A held entry
+ * behaves exactly like a draft: no route (404), no /work listing, sitemap,
+ * search index, llms.txt, JSON-LD, "next case" link or consultant reference,
+ * because every one of those reads `work` below. Its content stays in
+ * ./work/products.ts and its captures are kept out of `public/` until
+ * release (see docs/phase-x/PORTFOLIO.md, "Held entries").
+ *
+ * To release one: copy its captures back to `public/work/<slug>/` and delete
+ * its line here.
+ */
+export const HELD_WORK: Readonly<Record<string, string>> = {
+  // Founder direction: hold sensitive portfolio publication until the related security incidents are resolved.
+  "prominent-cash-offer": "security review",
+  leadcommand: "security review",
+  "data-infrastructure": "security review",
+};
+
+/** Why an entry is held, or undefined when it is not. */
+export const heldReason = (slug: string): string | undefined => (Object.hasOwn(HELD_WORK, slug) ? HELD_WORK[slug] : undefined);
+
 /** Published and complete: the only entries any page, route or index may show. */
 export function isPublishable(w: WorkItem): boolean {
   if (!w.published) return false;
+  if (heldReason(w.slug)) return false;
   if (!w.evidence.length) return false;
   if (w.kind === "client") return !!w.client && w.results.length > 0 && w.results.every((r) => !!r.source) && w.approval.approved;
   // Proprietary work waits for the founder's release approval.

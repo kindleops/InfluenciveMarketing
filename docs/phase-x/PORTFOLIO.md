@@ -5,6 +5,42 @@ Reivesti, Prominent Cash Offer, LeadCommand, and the public-records data fabric 
 principles only). Excluded: AI trading infrastructure (it stays a `published: false` draft with no route, listing,
 sitemap entry or search result). Every open redaction question was resolved as "redact".
 
+## Held entries (security review)
+
+**Status, 2026-12-12:** Prominent Cash Offer (`prominent-cash-offer`), LeadCommand (`leadcommand`) and the
+public-records data fabric (`data-infrastructure`) are **held**. The founder directed that sensitive portfolio
+publication waits until the related security incidents are resolved. Live today: SignPro, AGNTEI, Biluxr and
+Reivesti (own products), plus This website (internal build) and the four engagement concepts.
+
+How the hold works:
+
+- `HELD_WORK` in `src/content/work.ts` maps each held slug to its reason (`"security review"`). `isPublishable()`
+  refuses a held slug, so the entry drops out of `work`, which is the only list any page, route or index reads:
+  `/work/<slug>` returns 404 (`dynamicParams = false`, no static param), and the entry is absent from the /work
+  hero ledger, the /work sections and their `CollectionPage` JSON-LD, the case-file "next" link and numbering,
+  the sitemap and `llms.txt` (both via `allEntries()`), `/search-index.json`, service-page "related work", pillar
+  pages and the consultant's portfolio references (`publicWork()` in `src/server/next/consultant-knowledge.ts`).
+- The entries' wording, capabilities and evidence stay unchanged in `src/content/work/products.ts`.
+- Their captures were moved out of `public/` to `.private-portfolio/held-images/<slug>/` (git-excluded through
+  `.git/info/exclude`; `git check-ignore -v .private-portfolio/held-images/leadcommand` confirms), so they are no
+  longer served and no longer in the tree going forward. They remain in earlier commits of the history. The data
+  fabric had no captures. Prominent Cash Offer: 20 files; LeadCommand: 10 files.
+- Tests: `e2e/portfolio.spec.ts` (`UNRELEASED` now lists the three held slugs) and `e2e/work-showcases.spec.ts`
+  (expects the four live products and asserts the held ones 404 and are absent from /work, the sitemap, the search
+  index, `llms.txt` and every live case file's links).
+
+To release a held entry, once the security review is closed:
+
+1. Copy its captures back: `cp -R .private-portfolio/held-images/<slug> public/work/<slug>` (skip for
+   `data-infrastructure`, which has none). Check the file count matches the entry's `shots` (two files per shot).
+2. Delete its line from `HELD_WORK` in `src/content/work.ts`.
+3. Move it from `HELD`/`UNRELEASED` back to `APPROVED` in the two e2e specs (the previous `kind`/`captures` values
+   were: Prominent Cash Offer `Own product`, true; LeadCommand `Internal build`, true; data fabric
+   `Internal build`, false), then run both specs.
+4. Re-read the entry's "Left out" list below against the current state of the incident before shipping.
+
+The sections below describe the entries as approved on 2026-12-12; they are kept for release.
+
 ## Where things live
 
 | What | Where |

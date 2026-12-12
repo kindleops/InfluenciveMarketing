@@ -1,8 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /*
- * The founder-approved portfolio (2026-12-12): own products and internal
- * systems with their captures. Each case file renders once, with one h1,
+ * The founder-approved portfolio (2026-12-12), less the entries held for
+ * security review (HELD_WORK in src/content/work.ts): own products with
+ * their captures. Each case file renders once, with one h1,
  * captures that load and describe themselves, an honest kind label, and
  * nothing from the entries that stay private.
  */
@@ -11,10 +12,10 @@ const APPROVED = [
   { slug: "agntei", kind: "Own product", captures: true },
   { slug: "biluxr", kind: "Own product", captures: true },
   { slug: "reivesti", kind: "Own product", captures: true },
-  { slug: "prominent-cash-offer", kind: "Own product", captures: true },
-  { slug: "leadcommand", kind: "Internal build", captures: true },
-  { slug: "data-infrastructure", kind: "Internal build", captures: false },
 ];
+
+/* Approved, then held by the founder until the related security review closes. */
+const HELD = ["prominent-cash-offer", "leadcommand", "data-infrastructure"];
 
 /* Never on a public page: excluded work, and details the redaction removed. */
 const NEVER = [/trading infrastructure/i, /trading-infrastructure/i, /1240 Sycamore/i, /Foundry Street/i, /Harborview/i, /Real Estate Operations/i, /kindleops/i];
@@ -109,4 +110,29 @@ test("the catalogue lists the approved entries with honest labels and nothing ex
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const e of APPROVED) expect(sitemap).toContain(`/work/${e.slug}<`);
   expect(sitemap).not.toContain("trading-infrastructure");
+});
+
+test("held entries 404 and appear in no listing, sitemap, search index or next-case link", async ({ page, request }) => {
+  for (const slug of HELD) expect((await request.get(`/work/${slug}`)).status(), `/work/${slug}`).toBe(404);
+  // Their captures are no longer served (moved out of public/ until release).
+  for (const src of ["/work/prominent-cash-offer/prominent-cash-offer-home-hero-desktop.webp", "/work/leadcommand/leadcommand-workforce-desktop.webp"]) {
+    expect((await request.get(src)).status(), src).toBe(404);
+  }
+  const index = await (await request.get("/work")).text();
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const search = await (await request.get("/search-index.json")).text();
+  const llms = await (await request.get("/llms.txt")).text();
+  for (const slug of HELD) {
+    expect(index, `/work lists ${slug}`).not.toContain(`/work/${slug}`);
+    expect(sitemap, `sitemap lists ${slug}`).not.toContain(`/work/${slug}<`);
+    expect(search, `search index lists ${slug}`).not.toContain(`/work/${slug}`);
+    expect(llms, `llms.txt lists ${slug}`).not.toContain(`/work/${slug}`);
+  }
+  // The last published case file wraps its "next" link to a published entry, never a held one.
+  await skipIntro(page);
+  for (const e of APPROVED) {
+    await page.goto(`/work/${e.slug}`);
+    const html = await page.content();
+    for (const slug of HELD) expect(html, `${e.slug} links to ${slug}`).not.toContain(`/work/${slug}"`);
+  }
 });

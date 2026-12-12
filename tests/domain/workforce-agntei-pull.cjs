@@ -14,7 +14,7 @@ module.exports = async function run(url) {
   const users = S("auth/users");
   const wf = S("workforce");
   const tag = Math.random().toString(36).slice(2, 7);
-  const keys = ["WORKFORCE_ADAPTER", "AGNTEI_API_KEY", "AGNTEI_PULL_CAPABILITIES"];
+  const keys = ["WORKFORCE_ADAPTER", "AGNTEI_API_KEY", "AGNTEI_PULL_CAPABILITIES", "AGNTEI_PULL_SCOPE"];
   const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
   const SECRET = "test-secret-for-agntei-pull-0123456789abcdef";
   let n = 0;
@@ -35,6 +35,8 @@ module.exports = async function run(url) {
     await db.run("INSERT INTO companies (id, name, status, is_test, created_at, updated_at) VALUES (?,?, 'client', 1, ?, ?)", [co, `Pull Test ${tag}`, t, t]);
     const prj = id("prj");
     await db.run("INSERT INTO projects (id, ref, company_id, name, template, status, created_at, updated_at) VALUES (?,?,?,?, 'software', 'active', ?, ?)", [prj, `PT-PULL-${tag}`, co, "Pull test build", t, t]);
+    const realCo = id("cmp");
+    await db.run("INSERT INTO companies (id, name, status, is_test, created_at, updated_at) VALUES (?,?, 'client', 0, ?, ?)", [realCo, `Real Client ${tag}`, t, t]);
 
     /* ---- Off unless configured ---- */
     process.env.WORKFORCE_ADAPTER = "agntei";
@@ -58,6 +60,10 @@ module.exports = async function run(url) {
     const cfg = wf.agnteiPullConfig();
     assert.equal(cfg.enabled, true);
     assert.deepEqual(cfg.capabilities, ["engineering", "quality"]);
+    assert.equal(cfg.scope, "test", "test and fixture records only, by default");
+    process.env.AGNTEI_PULL_SCOPE = "everything";
+    assert.match(wf.agnteiPullConfig().reason, /AGNTEI_PULL_SCOPE/, "unknown scope refused");
+    delete process.env.AGNTEI_PULL_SCOPE;
     const ad = wf.adapterInUse();
     assert.equal(ad.id, "agntei");
     assert.equal(ad.connected, false, "a configured queue is not a connected workforce");
@@ -65,6 +71,10 @@ module.exports = async function run(url) {
 
     const a1 = await wf.createAssignment(db, founder, { key: `pull-1:${tag}`, capability: "engineering", title: "Draft the integration plan", brief: "Plan it. Contact jane.doe@example.invalid or +1 (555) 010-0199. Due 2026-12-12.", companyId: co, projectId: prj });
     const a2 = await wf.createAssignment(db, founder, { key: `pull-2:${tag}`, capability: "quality", title: "Review the checks", brief: "Review.", companyId: co, projectId: prj });
+    const real = await wf.createAssignment(db, founder, { key: `pull-real:${tag}`, capability: "engineering", title: "Real client work", brief: "b", companyId: realCo });
+    const realRow = await db.get("SELECT status, is_test FROM assignments WHERE id = ?", [real]);
+    assert.equal(realRow.status, "queued", "real work stays with a person, not refused");
+    assert.equal(Number(realRow.is_test), 0);
     const off = await wf.createAssignment(db, founder, { key: `pull-3:${tag}`, capability: "sales", title: "Not allowlisted", brief: "b", companyId: co });
     assert.equal((await db.get("SELECT status FROM assignments WHERE id = ?", [a1])).status, "queued", "allowlisted: waits for AGNTEI");
     const offRow = await db.get("SELECT status, error FROM assignments WHERE id = ?", [off]);
@@ -103,7 +113,8 @@ module.exports = async function run(url) {
     assert.equal(row.assignee, "AGNTEI");
     const cid2 = `claim${tag}cccccccccccc`;
     const second = await call(claim, { claimId: cid2, limit: 10 });
-    assert.deepEqual(second.body.assignments.map((x) => x.id), [a2], "only allowlisted, still-queued work");
+    assert.deepEqual(second.body.assignments.map((x) => x.id), [a2], "only allowlisted, still-queued, test-scope work");
+    assert.equal((await db.get("SELECT status FROM assignments WHERE id = ?", [real])).status, "queued", "real client work is never claimable in test scope");
     assert.equal((await call(claim, { claimId: "short" })).status, 400);
 
     /* ---- Report ---- */
