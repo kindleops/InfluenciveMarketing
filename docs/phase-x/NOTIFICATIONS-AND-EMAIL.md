@@ -191,6 +191,8 @@ The `rua` mailbox must exist (or forward, see below) before the record is publis
 
 ### Interim at no cost: Cloudflare Email Routing
 
+> **Superseded for Ascervon.** Google Workspace is the chosen mailbox provider (see `INFRASTRUCTURE-AND-EMAIL-PLAN.md` §3). Email Routing requires the apex MX records to itself and refuses to run alongside Google's, so it is **not** used on this domain. This section is kept only for reference.
+
 Until a mailbox provider is chosen, Cloudflare Email Routing can receive mail for the domain and forward it to an
 existing inbox. It requires the domain's DNS to be on Cloudflare (it is the same account as the Workers).
 

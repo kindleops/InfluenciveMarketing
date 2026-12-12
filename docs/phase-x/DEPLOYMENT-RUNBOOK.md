@@ -33,15 +33,21 @@ fixtures, the dev seed or test payments back on.
 
 ## 1. Production database (Postgres via Hyperdrive)
 
-1. Create a production Postgres project (Neon recommended), in a region close
-   to the expected users (US East). This is a new project, never the
-   real-estate production database.
-2. Create an application role with a strong generated password. Keep a separate
-   owner role for migrations. Use the **pooled** connection string for
-   Hyperdrive and the **direct** one for migrations.
-3. Turn on point-in-time restore. Write down the plan's history window and
-   check it in the provider's dashboard.
-4. Create a Hyperdrive configuration for the pooled string, in the Cloudflare
+Checks, costs, limits and the exact role grants are in `INFRASTRUCTURE-AND-EMAIL-PLAN.md` §1. Read it first.
+
+1. Create a production Neon Launch project in a dedicated Ascervon Neon organization, with two-factor authentication required.
+   - Region: the US region closest to the expected users. It cannot be changed later.
+   - This is a new project, never the real-estate production database.
+   - Fix the compute size (autoscaling minimum = maximum = 0.25 CU).
+   - Raise restore history to 7 days. The plan's default is 1 day.
+   - Mark the production branch protected.
+   - Set a spending notification threshold.
+2. Keep two roles:
+   - An **owner** role (created in the console) used only for migrations.
+   - An **application** role created with SQL that has data privileges only, using the grants in the plan.
+   - Set `DATABASE_AUTO_MIGRATE=off` on production so the application never needs schema privileges.
+3. Give Hyperdrive the application role's **direct** (unpooled) connection string. Neon and Cloudflare both document the direct string for Hyperdrive, because Hyperdrive does its own pooling. Use the owner's direct string for migrations.
+4. Create a Hyperdrive configuration for that string, in the Cloudflare
    dashboard or with `npx wrangler hyperdrive create`. Add the binding to
    `env.production` only:
    ```jsonc
@@ -61,7 +67,7 @@ DATABASE_URL='postgres://…direct…' node scripts/db.mjs status
 DATABASE_URL='postgres://…direct…' node scripts/db.mjs verify
 ```
 
-The application also migrates on first connection, under the same lock.
+With `DATABASE_AUTO_MIGRATE=off` (production), run this **before** deploying a release that adds a migration. The application refuses to run on a schema that is behind instead of altering it. Elsewhere, the application also migrates on first connection, under the same lock.
 Migrations are additive. For a data rollback, restore a point-in-time branch
 rather than running down-migrations.
 

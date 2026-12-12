@@ -42,7 +42,7 @@ function workersDb(ctx: object): Promise<Db | null> {
       if (cfg.driver !== "postgres") return null;
       const db = await (await import("./postgres")).openPostgres(cfg.url, { viaHyperdrive: Boolean(hyperdriveUrl()), perRequest: true });
       if (!g.__asxMigrated) {
-        await migrate(db);
+        await ensureSchema(db);
         g.__asxMigrated = true;
       }
       return db;
@@ -62,7 +62,7 @@ export function getDb(): Promise<Db | null> {
       const cfg = databaseConfig();
       if (cfg.driver === "none") return null;
       const db = cfg.driver === "postgres" ? await (await import("./postgres")).openPostgres(cfg.url) : await (await import("./sqlite")).openSqlite(cfg.file);
-      await migrate(db);
+      await ensureSchema(db);
       return db;
     })().catch((e) => {
       g.__asxDb = undefined;
@@ -83,6 +83,38 @@ export class DatabaseUnavailable extends Error {
   constructor() {
     super("No database is configured for this deployment.");
   }
+}
+
+/**
+ * Runtime migrations are on by default. Production can turn them off
+ * (DATABASE_AUTO_MIGRATE=off) so the application's database role needs no
+ * schema privileges: migrations then run separately under an owner role
+ * (`npm run db:migrate`), and the application refuses to run on a schema that
+ * is behind instead of altering it.
+ */
+export const autoMigrate = () => (process.env.DATABASE_AUTO_MIGRATE ?? "").trim().toLowerCase() !== "off";
+
+export class SchemaBehind extends Error {
+  constructor(readonly pending: string[]) {
+    super(`The database schema is behind this release (${pending.length} pending migration(s): ${pending.join(", ")}). Run npm run db:migrate with the owner role.`);
+  }
+}
+
+/** Pending migration ids, read-only. */
+export async function pendingMigrations(db: Db): Promise<string[]> {
+  let done: Set<string>;
+  try {
+    done = new Set((await db.all<{ id: string }>("SELECT id FROM schema_migrations")).map((r) => r.id));
+  } catch {
+    done = new Set();
+  }
+  return MIGRATIONS.map((m) => m.id).filter((id) => !done.has(id));
+}
+
+async function ensureSchema(db: Db) {
+  if (autoMigrate()) return migrate(db);
+  const pending = await pendingMigrations(db);
+  if (pending.length) throw new SchemaBehind(pending);
 }
 
 export async function migrate(db: Db) {

@@ -10,6 +10,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | Variable | Purpose | Environments | Required | Sensitive | Format | If absent |
 |---|---|---|---|---|---|---|
 | `DATABASE_URL` | Primary database. postgres:// in deployed environments; file: for local SQLite. | production, preview, development | production | yes | postgres://user:pass@host:5432/db?sslmode=require (pooled URL on serverless) or file:./path.sqlite | Local: SQLite at .data/ascndix.sqlite. On Cloudflare Workers a HYPERDRIVE binding is used instead when present; with neither (or on Vercel without it): no database, so inquiries cannot be saved and the workspace is unavailable. |
+| `DATABASE_AUTO_MIGRATE` | Whether the application applies pending migrations itself on first connection. Set off in production so the runtime database role needs no schema privileges; migrations then run with npm run db:migrate under the owner role, and the application refuses to run on a schema that is behind. | production, preview, development | optional | no | on \| off (default on) | on: the application migrates on first connection (needs a role that can change the schema). |
 | `DATABASE_POOL_MAX` | Connections per server instance. | production, preview, development | optional | no | integer, default 5 (use 1–3 with a transaction pooler) | 5 connections per instance. |
 
 ## site
