@@ -9,6 +9,7 @@
  * Levels are not equivalent: a company can be Revenue Ready long before it is
  * Autonomous Operations Ready.
  */
+import { agnteiPullConfig } from "./workforce";
 import type { Db } from "./db";
 import { hostedEnv, hostName } from "./platform";
 import type { Actor } from "./auth/users";
@@ -118,7 +119,19 @@ export async function readiness(db: Db | null, actor: Actor) {
 
   // Autonomous
   add({ group: "Autonomous", name: "AI provider (live)", levels: AUTO, status: ai?.status === "ok" ? "verified" : has("ANTHROPIC_API_KEY") ? "unverified" : "founder", evidence: ai ? `Last check: ${ai.detail}` : "No ASCNDIX Anthropic key; rules-based features are labelled.", next: "Founder provides a key and approves a monthly budget." });
-  add({ group: "Autonomous", name: "AGNTEI workforce", levels: AUTO, status: "blocked_external", evidence: "AGNTEI has no hosted, authenticated assignment interface yet; a requirements contract is prepared.", manual: "Work assigned internally, status recorded on assignments, deliverables uploaded, internal review before release." });
+  {
+    const pull = agnteiPullConfig();
+    add({
+      group: "Autonomous",
+      name: "AGNTEI workforce",
+      levels: AUTO,
+      status: "blocked_external",
+      evidence: pull.enabled
+        ? `Signed pull queue enabled for: ${pull.capabilities.join(", ")}. AGNTEI must still add its pull client, work-item mapping, a person starting each item, and read- or draft-only routing; every agent stays at authority level 0.`
+        : `Website-side signed pull queue built and off (${pull.reason}). AGNTEI has no hosted, authenticated interface and no pull client yet (docs/phase-x/AGNTEI-WORKFORCE.md).`,
+      manual: "Work assigned internally, status recorded on assignments, deliverables uploaded, internal review before release.",
+    });
+  }
   add({ group: "Autonomous", name: "Live payments (Stripe live mode)", levels: AUTO, status: "post_launch", evidence: "Test mode only until authorized (PAYMENTS_LIVE)." });
   add({ group: "Autonomous", name: "Analytics and Search Console", levels: AUTO, status: "post_launch", evidence: "Needs the final domain." });
 
