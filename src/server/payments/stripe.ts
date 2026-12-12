@@ -167,3 +167,24 @@ export async function retrieveInvoice(providerRef: string) {
 export async function voidInvoice(invoiceId: string, providerRef: string, testRecord: boolean) {
   return stripeRequest<StripeInvoice>("POST", `/invoices/${encodeURIComponent(providerRef)}/void`, null, { idempotencyKey: `${invoiceId}:invoice.void`, testRecord });
 }
+
+export type StripeCreditNote = { id: string; object: "credit_note"; amount: number; invoice: string; livemode: boolean; status?: string };
+
+/**
+ * A credit note against a finalized hosted invoice. Never moves money:
+ *   open invoice  `amount` lowers what the client still owes
+ *   paid invoice  `credit_amount` goes to the customer's Stripe balance and
+ *                 is used against their next invoice; no refund is created
+ * Idempotent on our own credit note id.
+ */
+export async function createCreditNote(c: { creditId: string; invoiceProviderRef: string; amountCents: number; invoicePaid: boolean; reason: string; testRecord: boolean }) {
+  if (!Number.isInteger(c.amountCents) || c.amountCents <= 0) throw new StripeError("A credit note needs a positive amount.", 0, "bad_amount", false);
+  const params: Record<string, unknown> = {
+    invoice: c.invoiceProviderRef,
+    memo: c.reason.slice(0, 500),
+    metadata: { credit_note_id: c.creditId, is_test: c.testRecord ? "1" : "0" },
+  };
+  if (c.invoicePaid) params.credit_amount = c.amountCents;
+  else params.amount = c.amountCents;
+  return stripeRequest<StripeCreditNote>("POST", "/credit_notes", params, { idempotencyKey: `${c.creditId}:credit_note.create`, testRecord: c.testRecord });
+}

@@ -883,4 +883,77 @@ CREATE TABLE IF NOT EXISTS commercial_settings (
 );
 `,
   },
+  {
+    id: "0006_billing_schedules",
+    // Phase X: milestone billing schedules and recurring billing plans drawn
+    // from executed agreements, credit notes, and the signature provider's
+    // own reference on an agreement. Amounts exist only once a person enters
+    // them (in a proposal line or a plan); nothing here is priced.
+    sql: `
+CREATE TABLE IF NOT EXISTS billing_plans (
+  id TEXT PRIMARY KEY,
+  company_id TEXT NOT NULL REFERENCES companies(id),
+  project_id TEXT REFERENCES projects(id),
+  agreement_id TEXT UNIQUE REFERENCES agreements(id),
+  label TEXT NOT NULL,
+  amount_cents BIGINT NOT NULL CHECK (amount_cents > 0),
+  currency TEXT NOT NULL,
+  cadence TEXT NOT NULL CHECK (cadence IN ('monthly','quarterly','annual')),
+  anchor_day INTEGER NOT NULL CHECK (anchor_day BETWEEN 1 AND 28),
+  next_invoice_on TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','paused','cancelled')),
+  revision INTEGER NOT NULL DEFAULT 1,
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  ended_at TEXT
+);
+CREATE INDEX IF NOT EXISTS billing_plans_company ON billing_plans(company_id, status);
+
+CREATE TABLE IF NOT EXISTS billing_schedule_items (
+  id TEXT PRIMARY KEY,
+  agreement_id TEXT NOT NULL REFERENCES agreements(id),
+  company_id TEXT NOT NULL REFERENCES companies(id),
+  project_id TEXT REFERENCES projects(id),
+  milestone_id TEXT REFERENCES milestones(id),
+  position INTEGER NOT NULL,
+  label TEXT NOT NULL,
+  amount_cents BIGINT,
+  currency TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled','invoiced','cancelled')),
+  invoice_id TEXT,
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE (agreement_id, position)
+);
+CREATE INDEX IF NOT EXISTS billing_schedule_milestone ON billing_schedule_items(milestone_id);
+
+CREATE TABLE IF NOT EXISTS credit_notes (
+  id TEXT PRIMARY KEY,
+  number TEXT NOT NULL UNIQUE,
+  invoice_id TEXT NOT NULL REFERENCES invoices(id),
+  company_id TEXT NOT NULL REFERENCES companies(id),
+  amount_cents BIGINT NOT NULL CHECK (amount_cents > 0),
+  currency TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  provider TEXT NOT NULL DEFAULT 'manual',
+  provider_ref TEXT,
+  is_test INTEGER NOT NULL DEFAULT 0,
+  created_by TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS credit_notes_invoice ON credit_notes(invoice_id);
+
+ALTER TABLE invoices ADD COLUMN plan_id TEXT;
+ALTER TABLE invoices ADD COLUMN period TEXT;
+ALTER TABLE invoices ADD COLUMN schedule_item_id TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS invoices_plan_period ON invoices(plan_id, period) WHERE plan_id IS NOT NULL AND status <> 'void';
+CREATE INDEX IF NOT EXISTS invoices_provider_ref ON invoices(provider_ref);
+
+ALTER TABLE agreements ADD COLUMN provider_ref TEXT;
+CREATE INDEX IF NOT EXISTS agreements_provider_ref ON agreements(provider_ref);
+`,
+  },
 ];

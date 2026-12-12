@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { HeroData } from "../types";
 import s from "./service-ai-agent-development.module.css";
 
@@ -190,41 +192,29 @@ const box = (d: number[], m: number[]) =>
 const tf = ([x, y]: P, a = "-50%, -50%") => `translate(${x}cqw, ${y}cqw) translate(${a})`;
 
 export default function Hero({ data }: { data: HeroData }) {
-  const [i, setI] = useState(0);
+  // null until the visitor (or the run) picks a step: reduced motion starts at the approval gate.
+  const [picked, setI] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [wide, setWide] = useState(true);
+  const reduced = useReducedMotion();
+  const wide = useMediaQuery("(min-width: 1100px)", true);
   const root = useRef<HTMLElement>(null);
   const pkt = useRef<HTMLSpanElement>(null);
+  const i = picked ?? (reduced ? WAIT : 0);
   const step = STEPS[i];
 
   useEffect(() => {
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mw = window.matchMedia("(min-width: 1100px)");
-    const sync = () => {
-      setWide(mw.matches);
-      setReduced(rm.matches);
-    };
-    sync();
-    if (rm.matches) setI(WAIT);
-    mw.addEventListener("change", sync);
-    rm.addEventListener("change", sync);
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
       threshold: 0.2,
     });
     if (root.current) io.observe(root.current);
-    return () => {
-      mw.removeEventListener("change", sync);
-      rm.removeEventListener("change", sync);
-      io.disconnect();
-    };
+    return () => io.disconnect();
   }, []);
 
   // Advance the run. It stops by itself at the approval gate and at the end.
   useEffect(() => {
     if (!playing || !inView || reduced || i === WAIT || i === LAST) return;
-    const t = window.setTimeout(() => setI((n) => n + 1), STEPS[i].move ? 2700 : 1800);
+    const t = window.setTimeout(() => setI(i + 1), STEPS[i].move ? 2700 : 1800);
     return () => window.clearTimeout(t);
   }, [i, playing, inView, reduced]);
 

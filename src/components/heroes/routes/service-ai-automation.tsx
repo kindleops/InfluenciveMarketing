@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { HeroData } from "../types";
 import s from "./service-ai-automation.module.css";
 
@@ -143,19 +144,16 @@ function at(n: number, a: number): { d: number[]; m: number[] } {
 }
 
 export default function Hero({ data }: { data: HeroData }) {
-  const [a, setA] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Reduced motion holds the last act and never autoplays.
+  const reduced = useReducedMotion();
+  const [picked, setA] = useState<number | null>(null);
+  const [play, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const a = picked ?? (reduced ? LAST : 0);
+  const playing = play && !reduced;
 
   useEffect(() => {
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (rm.matches) {
-      setReduced(true);
-      setPlaying(false);
-      setA(LAST);
-    }
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
       threshold: 0.2,
     });
@@ -165,7 +163,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
   useEffect(() => {
     if (!playing || !inView) return;
-    const t = window.setTimeout(() => setA((n) => (n + 1) % ACTS.length), a === LAST ? 5200 : 3400);
+    const t = window.setTimeout(() => setA((a + 1) % ACTS.length), a === LAST ? 5200 : 3400);
     return () => window.clearTimeout(t);
   }, [a, playing, inView]);
 

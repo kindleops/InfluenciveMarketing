@@ -570,7 +570,7 @@ export default function SearchAudit() {
 
         <div className={s.main}>
           <Tabs label="Audit views" tabs={tabs} value={tab} onChange={(t) => setPicked({ tab: t, at: i })} />
-          <div className={s.panel} role="tabpanel" aria-label={tabs.find((t) => t.id === tab)?.label}>
+          <div className={s.panel} role="tabpanel" tabIndex={0} aria-label={tabs.find((t) => t.id === tab)?.label}>
             {i < TAB_STEP[tab] ? (
               <Pending step={TAB_STEP[tab]} go={sim.go} />
             ) : tab === "crawl" ? (
@@ -582,7 +582,7 @@ export default function SearchAudit() {
                   <Metric label="4xx" value={U.slice(0, crawled).filter((x) => x.code === 404).length} tone="err" delta="not found" />
                 </div>
                 <p className={s.seed}><code>GET /robots.txt 200</code> <code>GET /sitemap.xml 200 · 20 URLs</code> <code>UA: smartphone · 2 req/s</code></p>
-                <div className={s.scroll}>
+                <div className={s.scroll} tabIndex={0} role="region" aria-label="Crawled URLs">
                   <table className={s.tbl}>
                     <thead><tr><th>Code</th><th>URL</th><th>Template</th><th className={s.num}>Depth</th><th className={s.num}>Inlinks</th><th className={s.num}>ms</th></tr></thead>
                     <tbody>
@@ -637,7 +637,7 @@ export default function SearchAudit() {
                     </div>
                   </div>
                 ))}
-                <div className={s.scroll}>
+                <div className={s.scroll} tabIndex={0} role="region" aria-label="Index coverage">
                   <table className={s.tbl}>
                     <thead><tr><th>Status / reason</th><th>Example</th><th className={s.num}>Found</th>{recrawled && <th className={s.num}>After</th>}</tr></thead>
                     <tbody>
@@ -665,7 +665,7 @@ export default function SearchAudit() {
             ) : tab === "vitals" ? (
               <div className={s.view}>
                 <p className={s.thresh}><span>LCP good ≤ 2.5 s · poor &gt; 4.0 s</span><span>INP good ≤ 200 ms · poor &gt; 500 ms</span><span>CLS good ≤ 0.1 · poor &gt; 0.25</span></p>
-                <div className={s.scroll}>
+                <div className={s.scroll} tabIndex={0} role="region" aria-label="Core Web Vitals by template">
                   <table className={`${s.tbl} ${s.vitals}`}>
                     <thead><tr><th>Template</th><th className={s.num}>Pages</th><th>LCP</th><th>INP</th><th>CLS</th></tr></thead>
                     <tbody>
@@ -760,7 +760,7 @@ export default function SearchAudit() {
                   <Segmented label="Search intent" value={intent} onChange={setIntent} options={INTENTS.map((x) => ({ id: x, label: x === "Informational" ? "Info" : x === "Transactional" ? "Transact." : x === "Navigational" ? "Nav." : x }))} />
                   <span className={s.formula}>last 28 days · example export</span>
                 </div>
-                <div className={s.scroll}>
+                <div className={s.scroll} tabIndex={0} role="region" aria-label="Search queries">
                   <table className={`${s.tbl} ${s.queries}`}>
                     <thead>
                       <tr><th>Query</th><th>Intent</th><th>Landing page</th><th className={s.num}>Clicks</th><th className={s.num}>Impr.</th><th className={s.num}>CTR</th><th className={s.num}>Pos.</th></tr>
@@ -793,7 +793,7 @@ export default function SearchAudit() {
                   <Metric label="No page at all" value={GAPS.filter((g) => g.us == null).length} tone="err" delta="content gaps" />
                   <Metric label="Ahead of both" value={GAPS.filter((g) => g.us != null && g.us < (g.a ?? 99) && g.us < (g.b ?? 99)).length} tone="ok" delta="defend" />
                 </div>
-                <div className={s.scroll}>
+                <div className={s.scroll} tabIndex={0} role="region" aria-label="Keyword gaps">
                   <table className={s.tbl}>
                     <thead>
                       <tr><th>Topic</th><th className={s.num}>Searches/mo</th><th className={s.num}>This site</th><th className={s.num}>corewell-fm</th><th className={s.num}>brightline-fm</th><th>Gap</th></tr>
@@ -877,7 +877,7 @@ export default function SearchAudit() {
                         </text>
                       </svg>
                     )}
-                    <div className={s.scroll}>
+                    <div className={s.scroll} tabIndex={0} role="region" aria-label="Striking-distance queries">
                       <table className={s.tbl}>
                         <thead><tr><th>Query</th><th className={s.num}>Pos.</th><th className={s.num}>Band</th><th className={s.num}>Impr.</th><th className={s.num}>+Clicks</th></tr></thead>
                         <tbody>

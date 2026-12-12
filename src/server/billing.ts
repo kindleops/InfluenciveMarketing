@@ -108,12 +108,34 @@ async function loadInvoice(db: Db, invoiceId: string) {
   return r ? { ...r, amount_cents: Number(r.amount_cents), amount_paid_cents: Number(r.amount_paid_cents ?? 0), amount_refunded_cents: Number(r.amount_refunded_cents ?? 0), is_test: Number(r.is_test) } : undefined;
 }
 
-export async function createInvoice(
-  db: Db,
-  actor: Actor,
-  i: { companyId: string; projectId?: string | null; description: string; amountCents: number; currency?: string; dueAt?: string | null; kind?: InvoiceKind; agreementId?: string | null },
-) {
+export type InvoiceInput = {
+  companyId: string;
+  projectId?: string | null;
+  description: string;
+  amountCents: number;
+  currency?: string;
+  dueAt?: string | null;
+  kind?: InvoiceKind;
+  agreementId?: string | null;
+  /** Recurring billing plan and its period (payments/schedule.ts). */
+  planId?: string | null;
+  period?: string | null;
+  /** Milestone billing schedule item (payments/schedule.ts). */
+  scheduleItemId?: string | null;
+};
+
+export async function createInvoice(db: Db, actor: Actor, i: InvoiceInput) {
   assertStaff(actor, "invoice.write");
+  return draftInvoice(db, actor, i);
+}
+
+/**
+ * The validated draft insert behind createInvoice. Callers own the authority
+ * check: a staff action checks `invoice.write`; the billing schedule raises
+ * drafts as the system from an executed agreement's own lines. A draft is
+ * internal until someone with `invoice.issue` authority issues it.
+ */
+export async function draftInvoice(db: Db, actor: Actor, i: InvoiceInput) {
   if (!Number.isInteger(i.amountCents) || i.amountCents <= 0) throw new Error("Amount must be a positive number.");
   const c = await db.get<{ currency: string }>("SELECT currency FROM companies WHERE id = ? AND status = 'client'", [i.companyId]);
   if (!c) throw new Error("Invoices are for client organizations.");
@@ -126,8 +148,8 @@ export async function createInvoice(
   await db.tx(async (tx) => {
     const number = await nextRef(tx, "invoice", "INV");
     await tx.run(
-      "INSERT INTO invoices (id, number, company_id, project_id, agreement_id, description, amount_cents, currency, status, due_at, kind, created_by, created_at) VALUES (?,?,?,?,?,?,?,?, 'draft', ?, ?, ?, ?)",
-      [invId, number, i.companyId, i.projectId ?? null, i.agreementId ?? null, i.description.trim().slice(0, 300), i.amountCents, i.currency ?? c.currency, i.dueAt ?? null, kind, actor.id, now()],
+      "INSERT INTO invoices (id, number, company_id, project_id, agreement_id, description, amount_cents, currency, status, due_at, kind, plan_id, period, schedule_item_id, created_by, created_at) VALUES (?,?,?,?,?,?,?,?, 'draft', ?, ?, ?, ?, ?, ?, ?)",
+      [invId, number, i.companyId, i.projectId ?? null, i.agreementId ?? null, i.description.trim().slice(0, 300), i.amountCents, i.currency ?? c.currency, i.dueAt ?? null, kind, i.planId ?? null, i.period ?? null, i.scheduleItemId ?? null, actor.id, now()],
     );
     await classify(tx, "invoices", invId, { companyId: i.companyId, projectId: i.projectId, agreementId: i.agreementId });
     await record(tx, actor, { kind: "invoice.drafted", summary: `Invoice ${number} drafted${kind !== "one_time" ? ` (${kind})` : ""}.`, companyId: i.companyId, projectId: i.projectId, entity: { kind: "invoice", id: invId } });
@@ -173,6 +195,22 @@ export async function issueInvoice(db: Db, actor: Actor, invoiceId: string) {
   assertStaff(actor, "invoice.write");
   const d = await decide(db, "invoice.issue", actor.role);
   if (!d.allowed) throw new Error(d.reason);
+  await markIssued(db, actor, invoiceId);
+}
+
+/**
+ * Issue a draft the billing schedule raised, as the system, only when the
+ * founder has set `invoice.issue` to auto. With the default (approval), the
+ * draft waits for a person and this returns false.
+ */
+export async function issueIfAutomatic(db: Db, invoiceId: string): Promise<boolean> {
+  const d = await decide(db, "invoice.issue", null);
+  if (!d.allowed) return false;
+  await markIssued(db, { kind: "system", id: null, name: "Billing schedule" }, invoiceId);
+  return true;
+}
+
+async function markIssued(db: Db, actor: Actor, invoiceId: string) {
   const inv = await db.get<{ number: string; company_id: string; project_id: string | null; status: string }>("SELECT * FROM invoices WHERE id = ?", [invoiceId]);
   if (!inv || inv.status !== "draft") throw new Error("Only a draft invoice can be issued.");
   await db.tx(async (tx) => {
@@ -284,6 +322,84 @@ export async function voidInvoice(db: Db, actor: Actor, invoiceId: string, reaso
   await db.tx(async (tx) => {
     await tx.run("UPDATE invoices SET status = 'void', payment_state = 'void' WHERE id = ? AND status IN ('draft','issued')", [invoiceId]);
     await record(tx, actor, { kind: "invoice.voided", summary: `Invoice ${inv.number} voided: ${reason.trim().slice(0, 200)}`, companyId: inv.company_id, projectId: inv.project_id, visibility: inv.status === "issued" ? "client" : "internal", entity: { kind: "invoice", id: invoiceId } });
+  });
+}
+
+/* ---- Credit notes ------------------------------------------------------------ */
+
+/** Credits already issued against an invoice, in cents. */
+export async function creditedCents(db: Db, invoiceId: string) {
+  const r = await db.get<{ n: number | string | null }>("SELECT SUM(amount_cents) AS n FROM credit_notes WHERE invoice_id = ?", [invoiceId]);
+  return Number(r?.n ?? 0);
+}
+
+/**
+ * Credit part or all of an issued or paid invoice. Needs `invoice.issue`
+ * authority (a credit changes what the client owes). Never moves money:
+ *   manual        recorded here; the matching credit note is issued from the
+ *                 accounting system, as manual invoices are
+ *   stripe        a Stripe credit note on the hosted invoice (adapter, test
+ *                 mode unless PAYMENTS_LIVE): on an open invoice it lowers
+ *                 the amount due; on a paid invoice it credits the customer's
+ *                 balance. No refund is created; refunds stay in Stripe's
+ *                 dashboard, made by a person.
+ * The total credited never exceeds the invoice amount less refunds.
+ */
+export async function creditInvoice(db: Db, actor: Actor, invoiceId: string, c: { amountCents: number; reason: string }) {
+  assertStaff(actor, "invoice.write");
+  const d = await decide(db, "invoice.issue", actor.role);
+  if (!d.allowed) throw new Error(d.reason);
+  const reason = c.reason.trim();
+  if (!reason) throw new Error("Say why the invoice is credited.");
+  if (!Number.isInteger(c.amountCents) || c.amountCents <= 0) throw new Error("Amount must be a positive number.");
+  const inv = await loadInvoice(db, invoiceId);
+  if (!inv || !["issued", "paid"].includes(inv.status)) throw new Error("Only an issued or paid invoice can be credited.");
+  const already = await creditedCents(db, invoiceId);
+  const room = inv.amount_cents - already - inv.amount_refunded_cents;
+  if (c.amountCents > room) throw new Error(`That is more than can be credited (at most ${(Math.max(0, room) / 100).toFixed(2)} ${inv.currency}).`);
+  const testRecord = inv.is_test === 1 || (await isTestRecord(db, { companyId: inv.company_id, projectId: inv.project_id }));
+  const creditId = id("crn");
+  let provider = "manual";
+  let providerRef: string | null = null;
+  if (inv.provider.startsWith("stripe") && inv.provider_ref) {
+    const cfg = stripe.stripeConfig();
+    if (!cfg.ok) throw new Error(`${cfg.reason} A credit on a Stripe-hosted invoice is made through Stripe.`);
+    if ((cfg.mode === "live") !== (inv.provider === "stripe")) throw new Error("This invoice was issued in a different Stripe mode than the one configured now.");
+    if (testRecord && cfg.mode === "live") throw new Error("Test invoices never reach Stripe live mode.");
+    try {
+      const cn = await stripe.createCreditNote({ creditId, invoiceProviderRef: inv.provider_ref, amountCents: c.amountCents, invoicePaid: inv.status === "paid", reason, testRecord });
+      provider = inv.provider;
+      providerRef = cn.id;
+    } catch (e) {
+      throw new Error(`The payment provider refused the credit: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return db.tx(async (tx) => {
+    const number = await nextRef(tx, "credit_note", "CRN");
+    await tx.run("INSERT INTO credit_notes (id, number, invoice_id, company_id, amount_cents, currency, reason, provider, provider_ref, is_test, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
+      creditId,
+      number,
+      inv.id,
+      inv.company_id,
+      c.amountCents,
+      inv.currency,
+      reason.slice(0, 300),
+      provider,
+      providerRef,
+      testRecord ? 1 : 0,
+      actor.id,
+      now(),
+    ]);
+    await record(tx, actor, {
+      kind: "invoice.credited",
+      summary: `Credit note ${number} issued against ${inv.number}: ${(c.amountCents / 100).toFixed(2)} ${inv.currency}${provider === "stripe_test" ? " (Stripe test mode)" : provider === "manual" ? " (recorded; issue it from your accounting system)" : ""}. ${reason.slice(0, 200)}`,
+      companyId: inv.company_id,
+      projectId: inv.project_id,
+      visibility: "client",
+      entity: { kind: "invoice", id: inv.id },
+      detail: { creditNoteId: creditId, provider, providerRef },
+    });
+    return { id: creditId, number, providerRef };
   });
 }
 
@@ -413,6 +529,8 @@ export type Revenue = {
   testExcluded: boolean;
   /** Invoices left out because they are test records or Stripe test mode. */
   excludedInvoices: number;
+  /** Credit notes issued against live invoices (reported separately; outstanding is net of credits on open invoices). */
+  credited: number;
 };
 
 /** Every figure is computed from records; test rows, test companies and Stripe test-mode invoices are excluded. */
@@ -441,7 +559,7 @@ export async function revenue(db: Db): Promise<Revenue> {
     `SELECT i.status,
             SUM(i.amount_cents) AS amount,
             SUM(i.amount_paid_cents) AS paid,
-            SUM(CASE WHEN i.status = 'paid' AND i.amount_paid_cents = 0 THEN i.amount_cents ELSE i.amount_paid_cents END) AS collected,
+            SUM(CASE WHEN i.status = 'paid' AND i.amount_paid_cents = 0 AND i.provider = 'manual' THEN i.amount_cents ELSE i.amount_paid_cents END) AS collected,
             SUM(i.amount_refunded_cents) AS refunded
      FROM invoices i JOIN companies c ON c.id = i.company_id
      WHERE c.is_test = 0 AND i.is_test = 0 AND i.provider <> 'stripe_test'
@@ -450,19 +568,25 @@ export async function revenue(db: Db): Promise<Revenue> {
   const excluded = await db.get<{ n: number | string }>("SELECT COUNT(*) AS n FROM invoices i JOIN companies c ON c.id = i.company_id WHERE c.is_test = 1 OR i.is_test = 1 OR i.provider = 'stripe_test'");
   const f = (s: string, k: "amount" | "paid" | "collected" | "refunded") => Number(inv.find((r) => r.status === s)?.[k] ?? 0);
   const recurring = contracted.reduce((s, c) => s + proposalTotal(c).monthly, 0);
+  const credits = await db.all<{ status: string; n: number | string | null }>(
+    `SELECT i.status, SUM(cn.amount_cents) AS n FROM credit_notes cn JOIN invoices i ON i.id = cn.invoice_id JOIN companies c ON c.id = i.company_id
+     WHERE c.is_test = 0 AND i.is_test = 0 AND cn.is_test = 0 AND i.provider <> 'stripe_test' GROUP BY i.status`,
+  );
+  const credit = (st: string) => Number(credits.find((x) => x.status === st)?.n ?? 0);
   return {
     proposed: sum(await versionContent(proposedRows)),
     accepted: sum(await versionContent(acceptedRows)),
     contracted: sum(contracted),
     invoiced: f("issued", "amount") + f("paid", "amount"),
     collected: f("paid", "collected") + f("issued", "collected"),
-    outstanding: Math.max(0, f("issued", "amount") - f("issued", "paid")),
+    outstanding: Math.max(0, f("issued", "amount") - f("issued", "paid") - credit("issued")),
     refunded: f("paid", "refunded") + f("issued", "refunded") + f("void", "refunded"),
     recurring,
     recurringMonthly: recurring,
     currency: "USD",
     testExcluded: true,
     excludedInvoices: Number(excluded?.n ?? 0),
+    credited: credits.reduce((a, x) => a + Number(x.n ?? 0), 0),
   };
 }
 
@@ -476,6 +600,8 @@ export type ClientInvoice = {
   amountCents: number;
   amountPaidCents: number;
   amountRefundedCents: number;
+  /** Credit notes issued against this invoice. */
+  amountCreditedCents: number;
   currency: string;
   status: "issued" | "paid" | "void";
   paymentState: PaymentState | null;
@@ -494,8 +620,8 @@ export type ClientInvoice = {
 export async function clientInvoices(db: Db, actor: Actor): Promise<ClientInvoice[]> {
   if (actor.kind !== "client") throw new Forbidden("Only client accounts can view client invoices.");
   if (!clientCan(actor.role, "billing")) throw new Forbidden("Billing is visible to owners and admins.");
-  const rows = await db.all<InvoiceRecord & { issued_at: string | null; paid_at: string | null }>(
-    "SELECT * FROM invoices WHERE company_id = ? AND status IN ('issued','paid','void') ORDER BY COALESCE(issued_at, created_at) DESC LIMIT 200",
+  const rows = await db.all<InvoiceRecord & { issued_at: string | null; paid_at: string | null; credited: number | string | null }>(
+    "SELECT i.*, (SELECT SUM(cn.amount_cents) FROM credit_notes cn WHERE cn.invoice_id = i.id) AS credited FROM invoices i WHERE i.company_id = ? AND i.status IN ('issued','paid','void') ORDER BY COALESCE(i.issued_at, i.created_at) DESC LIMIT 200",
     [actor.companyId],
   );
   const today = Date.now();
@@ -507,6 +633,7 @@ export async function clientInvoices(db: Db, actor: Actor): Promise<ClientInvoic
     amountCents: Number(r.amount_cents),
     amountPaidCents: Number(r.amount_paid_cents ?? 0),
     amountRefundedCents: Number(r.amount_refunded_cents ?? 0),
+    amountCreditedCents: Number(r.credited ?? 0),
     currency: r.currency,
     status: r.status as ClientInvoice["status"],
     paymentState: r.payment_state,

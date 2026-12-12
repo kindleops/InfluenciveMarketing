@@ -91,7 +91,7 @@ export function CodeView({
   const typing = reveal < 1;
   let caretPlaced = false;
   return (
-    <pre className={s.code} data-wrap={wrap ? "" : undefined} aria-label={label} tabIndex={0}>
+    <pre className={s.code} data-wrap={wrap ? "" : undefined} role={label ? "region" : undefined} aria-label={label} tabIndex={0}>
       <code>
         {lines.map((line, i) => {
           const shown = Math.max(0, Math.min(line.length, budget));

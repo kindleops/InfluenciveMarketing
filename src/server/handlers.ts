@@ -11,6 +11,14 @@ import { addTask } from "./crm";
 import { invoiceNotice } from "./billing";
 import { sendTemplate } from "./email";
 import { linkArchitectBlueprint, prepareDraftBrief } from "./intelligence";
+import { invoiceAcceptedMilestone, runBillingCycle, scheduleFromAgreement } from "./payments/schedule";
+
+/** Refusals by rule cannot succeed on retry: dead-letter them at once for a person. */
+const permanentIf = (re: RegExp) => (e: unknown) => {
+  const msg = e instanceof Error ? e.message : String(e);
+  if (re.test(msg)) throw new PermanentError(msg);
+  throw e;
+};
 
 /**
  * What happens after each business event. Every handler is idempotent: it
@@ -116,6 +124,30 @@ export const REGISTRY: Record<string, Handler[]> = {
           if (/not found|not executed|not accepted|refused/i.test(msg)) throw new PermanentError(msg);
           throw e;
         }
+      },
+    },
+    // After the project exists: milestone charges and the monthly plan from the accepted proposal's own lines.
+    { name: "billing-schedule", run: async (db, p) => scheduleFromAgreement(db, String(p.agreementId)).catch(permanentIf(/not found|not executed/i)) },
+  ],
+  // The client accepted a milestone: raise the draft invoice its billing schedule names (issued by a person unless policy is auto).
+  "milestone.completed": [{ name: "invoice-milestone", run: async (db, p) => invoiceAcceptedMilestone(db, String(p.milestoneId)) }],
+  // A recurring plan's cycle date arrived (scheduled event): one draft per period, then the next cycle is scheduled.
+  "billing.cycle_due": [
+    {
+      name: "raise-cycle-invoice",
+      run: async (db, p) => runBillingCycle(db, { planId: String(p.planId), revision: Number(p.revision), period: String(p.period) }).catch(permanentIf(/not found|client organizations/i)),
+    },
+  ],
+  // An e-signature provider reported every signature; a person with authority records execution.
+  "signature.completed": [
+    {
+      name: "notify-execution-ready",
+      run: async (db, p) => {
+        const a = await db.get<{ ref: string; opportunity_id: string; status: string }>("SELECT ref, opportunity_id, status FROM agreements WHERE id = ?", [String(p.agreementId)]);
+        if (!a) return "missing";
+        if (a.status !== "out_for_signature") return `agreement is ${a.status}`;
+        await notifyStaff(db, ["founder", "executive"], { kind: "proposal", title: `${a.ref} signed in SignPro — record execution`, href: `/workspace/opportunities/${a.opportunity_id}` });
+        return "notified";
       },
     },
   ],

@@ -551,7 +551,7 @@ export default function AnswerEngine() {
 
         <div className={s.insp}>
           <Tabs label="Analysis views" tabs={tabs} value={tab} onChange={(t) => setTPick({ tab: t, at: i })} />
-          <div className={s.panel} role="tabpanel" aria-label={tabs.find((t) => t.id === tab)?.label}>
+          <div className={s.panel} role="tabpanel" tabIndex={0} aria-label={tabs.find((t) => t.id === tab)?.label}>
             {tab === "extract" && (
               <div className={s.pad}>
                 <div className={s.extHead}>

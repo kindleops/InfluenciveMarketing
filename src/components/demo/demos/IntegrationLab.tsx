@@ -537,7 +537,8 @@ export default function IntegrationLab() {
     () => (
       <div className={s.two}>
         <Inspector label="Source event" head={`${src.name} emits ${ev.type}`} status="raised" tone="run" body={j(payload)} />
-        <div className={s.box}>
+        {/* Tables can scroll sideways on a phone: the box is a focusable, named region. */}
+        <div className={s.box} tabIndex={0} role="region" aria-label="Hub subscriptions">
           <h5>Hub subscriptions</h5>
           <table className={s.tbl}>
             <thead><tr><th>event</th><th>from</th><th>delivered to</th></tr></thead>
@@ -686,7 +687,7 @@ export default function IntegrationLab() {
           {bucket(0)}
           {bucket(1)}
         </div>
-        <div className={s.box}>
+        <div className={s.box} tabIndex={0} role="region" aria-label="Delivery attempts">
           <h5>{retryRows.length ? `Attempts to ${SYS[c === "ratelimit" ? A : B].name}` : "Attempts"}</h5>
           {retryRows.length ? (
             <table className={s.tbl}>

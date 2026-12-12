@@ -436,13 +436,9 @@ function Board({ lanes, clock, sc, i }: { lanes: Record<TechId, Lane>; clock: nu
 
 /* ---- Step detail ------------------------------------------------------------ */
 
-function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenario; clock: number; approver: (k: "text" | "review") => string; go: (n: number) => void; approve: (k: "text" | "review") => void }) {
-  const S = SCEN[sc];
-  const em = JOBS[S.job];
-  const emAt = findStop(S.lanes, S.job)!;
-  const emTech = TECHS.find((t) => t.id === emAt.tech)!;
-  const invTotal = S.invoice.reduce((a, [, v]) => a + v, 0);
-  const Act = ({ to, children, k }: { to: number; children: ReactNode; k?: "text" | "review" }) => (
+/** A step's action button: optionally records the visitor's approval, then moves the run. Module-level so it keeps its identity (and focus) across renders. */
+function Act({ to, children, k, go, approve }: { to: number; children: ReactNode; k?: "text" | "review"; go: (n: number) => void; approve: (k: "text" | "review") => void }) {
+  return (
     <button
       type="button"
       className={s.dAct}
@@ -454,6 +450,14 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
       {children}
     </button>
   );
+}
+
+function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenario; clock: number; approver: (k: "text" | "review") => string; go: (n: number) => void; approve: (k: "text" | "review") => void }) {
+  const S = SCEN[sc];
+  const em = JOBS[S.job];
+  const emAt = findStop(S.lanes, S.job)!;
+  const emTech = TECHS.find((t) => t.id === emAt.tech)!;
+  const invTotal = S.invoice.reduce((a, [, v]) => a + v, 0);
 
   if (i === 0) {
     return (
@@ -496,7 +500,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
           Hi, it’s Alder &amp; Pike — sorry we missed you. Reply with what’s going on and we’ll find you a time today, or book at alderpike.example.com/book
         </div>
         <p className={s.dHold}>Held for approval · nothing is sent until a person approves it</p>
-        <Act to={4} k="text">
+        <Act go={go} approve={approve} to={4} k="text">
           Approve and send
         </Act>
       </Panel>
@@ -515,7 +519,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
           Low water pressure upstairs since yesterday. Any time after 9.
         </div>
         <Facts rows={[["Classified", `${j.work} · ${j.skill} · ${j.dur} min`], ["Window", `${win(j)} · ${usd(j.price)}`]]} />
-        <Act to={5}>Book all three</Act>
+        <Act go={go} approve={approve} to={5}>Book all three</Act>
       </Panel>
     );
   }
@@ -560,7 +564,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
           })}
         </ul>
         <Sum rows={[["Drive, all trucks", `${driveOf(L_BASE)} min`], ["Drive model", "7 min a block E–W, 6 N–S"]]} />
-        <Act to={7}>Add the emergency call</Act>
+        <Act go={go} approve={approve} to={7}>Add the emergency call</Act>
       </Panel>
     );
   }
@@ -592,7 +596,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
         </ul>
         <p className={s.dP}>Considered and rejected: {S.rejected}</p>
         <Sum rows={[["Windows missed", "0"], ["Drive", `${driveOf(L_BASE)} → ${driveOf(S.lanes)} min`], ["Capacity used", `${num(used(L_BASE))} → ${num(used(S.lanes))} min`]]} />
-        <Act to={9}>Run to the job close</Act>
+        <Act go={go} approve={approve} to={9}>Run to the job close</Act>
       </Panel>
     );
   }
@@ -624,7 +628,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
           <small>Review request template</small>
           Thanks for having {emTech.name.split(" ")[0]} out today. If we did right by you, would you leave a short review? alderpike.example.com/r
         </div>
-        <Act to={11} k="review">
+        <Act go={go} approve={approve} to={11} k="review">
           Approve template
         </Act>
       </Panel>

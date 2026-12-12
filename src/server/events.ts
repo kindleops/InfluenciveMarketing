@@ -32,6 +32,9 @@ import { Forbidden, staffCan } from "./auth/roles";
  *   operators     dead letters stay visible until a person retries them or
  *                 resolves them with a note (`events.manage`)
  *   history       every handler run, retry and resolution is an `executions` row
+ *   scheduled     `notBefore` holds an event until a future time (a recurring
+ *                 billing cycle); the scheduled runner picks it up when due,
+ *                 and a request-scoped drain never runs it early
  */
 export type EventType =
   | "inquiry.submitted"
@@ -53,6 +56,8 @@ export type EventType =
   | "project.blocked"
   | "invoice.issued"
   | "payment.recorded"
+  | "billing.cycle_due"
+  | "signature.completed"
   | "assignment.completed";
 
 export type EventRow = {
@@ -97,13 +102,14 @@ export const isPermanent = (e: unknown) => e instanceof PermanentError || (typeo
 
 export async function emit(
   db: Db,
-  e: { type: EventType; key: string; payload: Record<string, unknown>; correlationId?: string; actorId?: string | null },
+  e: { type: EventType; key: string; payload: Record<string, unknown>; correlationId?: string; actorId?: string | null; notBefore?: string | null },
 ): Promise<{ id: string; created: boolean }> {
   const eventId = id("evt");
   const t = now();
+  const due = e.notBefore && Date.parse(e.notBefore) > Date.parse(t) ? new Date(e.notBefore).toISOString() : t;
   const r = await db.run(
     "INSERT INTO events (id, type, idempotency_key, correlation_id, payload, status, attempts, next_attempt_at, actor_id, created_at) VALUES (?,?,?,?,?, 'pending', 0, ?, ?, ?) ON CONFLICT (idempotency_key) DO NOTHING",
-    [eventId, e.type, `${e.type}:${e.key}`, e.correlationId ?? eventId, JSON.stringify(e.payload), t, e.actorId ?? null, t],
+    [eventId, e.type, `${e.type}:${e.key}`, e.correlationId ?? eventId, JSON.stringify(e.payload), due, e.actorId ?? null, t],
   );
   if (r.changes) {
     await classify(db, "events", eventId, refsFromPayload(e.payload));
@@ -139,8 +145,8 @@ export async function processDue(db: Db, registry: Record<string, Handler[]>, op
   const t = now();
   const due = opts.onlyIds?.length
     ? await db.all<EventRow>(
-        `SELECT * FROM events WHERE id IN (${opts.onlyIds.map(() => "?").join(",")}) AND (status IN ('pending','failed') OR (status = 'processing' AND locked_until < ?))`,
-        [...opts.onlyIds, t],
+        `SELECT * FROM events WHERE id IN (${opts.onlyIds.map(() => "?").join(",")}) AND ((status IN ('pending','failed') AND NOT (status = 'pending' AND next_attempt_at > ?)) OR (status = 'processing' AND locked_until < ?))`,
+        [...opts.onlyIds, t, t],
       )
     : await db.all<EventRow>(
         "SELECT * FROM events WHERE (status IN ('pending','failed') AND next_attempt_at <= ?) OR (status = 'processing' AND locked_until < ?) ORDER BY created_at LIMIT ?",

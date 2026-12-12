@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import type { HeroData } from "../types";
 import s from "./service-custom-ai-development.module.css";
 
@@ -110,17 +111,16 @@ const id = (n: number) => `c${String(n + 1).padStart(2, "0")}`;
 
 export default function Hero({ data }: { data: HeroData }) {
   const [qi, setQi] = useState(0);
-  const [p, setP] = useState(STAGES.length);
+  // The server renders the finished bench (reduced = true); with motion allowed the sweep starts from 0.
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  const [sweep, setP] = useState<number | null>(null);
   const [inView, setInView] = useState(false);
-  const [reduced, setReduced] = useState(true);
   const root = useRef<HTMLElement>(null);
+  const p = reduced ? STAGES.length : (sweep ?? 0);
   const q = QUERIES[qi];
   const hit = new Map(q.hits);
 
   useEffect(() => {
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(rm.matches);
-    if (!rm.matches) setP(0);
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
       threshold: 0.25,
     });
@@ -131,7 +131,7 @@ export default function Hero({ data }: { data: HeroData }) {
   // One sweep through the stages, then the bench holds its result.
   useEffect(() => {
     if (reduced || !inView || p >= STAGES.length) return;
-    const t = window.setTimeout(() => setP((n) => n + 1), p === 0 ? 500 : 820);
+    const t = window.setTimeout(() => setP(p + 1), p === 0 ? 500 : 820);
     return () => window.clearTimeout(t);
   }, [p, inView, reduced]);
 
