@@ -173,7 +173,10 @@ async function linkToMilestones(db: Db, agreementId: string, projectId: string):
   let n = 0;
   const link = async (item: ItemRow, milestoneId: string) => {
     const r = await db.run("UPDATE billing_schedule_items SET milestone_id = ?, project_id = ?, updated_at = ? WHERE id = ? AND milestone_id IS NULL", [milestoneId, projectId, now(), item.id]);
-    if (r.changes) (taken.add(milestoneId), (item.milestone_id = milestoneId), n++);
+    if (!r.changes) return;
+    taken.add(milestoneId);
+    item.milestone_id = milestoneId;
+    n++;
   };
   for (const item of items.filter((i) => !i.milestone_id)) {
     const m = ms.find((x) => !taken.has(x.id) && x.name.trim().toLowerCase() === item.label.trim().toLowerCase());

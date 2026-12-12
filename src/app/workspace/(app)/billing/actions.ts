@@ -5,7 +5,8 @@ import { revalidatePath } from "next/cache";
 import { requireDb } from "@/server/db";
 import { requireStaff } from "@/server/next/auth";
 import { drainAll } from "@/server/handlers";
-import { createInvoice, createMilestoneInvoice, createRetainerInvoice, issueInvoice, recordPayment, sendHostedInvoice, syncInvoice, voidInvoice } from "@/server/billing";
+import { createInvoice, createMilestoneInvoice, createRetainerInvoice, creditInvoice, issueInvoice, recordPayment, sendHostedInvoice, syncInvoice, voidInvoice } from "@/server/billing";
+import { CADENCES, cancelScheduleItem, createBillingPlan, linkScheduleItem, raiseScheduleItem, setPlanStatus, type Cadence } from "@/server/payments/schedule";
 import type { ActionResult } from "@/components/workspace/forms";
 import { denied, dollarsToCents, Invalid, optionalDate, optionalRecordId, problem, recordId, text } from "@/components/workspace/delivery/parse";
 
@@ -153,6 +154,111 @@ export async function voidInvoiceAction(_: ActionResult, form: FormData): Promis
     await voidInvoice(db, staff, invoiceId, reason);
     refresh(await projectOf(invoiceId));
     return { ok: true, message: "Invoice voided." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function creditInvoiceAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const invoiceId = recordId(form, "invoiceId", "inv");
+    const amountCents = dollarsToCents(form, "amount");
+    const reason = text(form, "reason", { max: 200, required: "Say why the invoice is credited." });
+    const db = await requireDb();
+    const r = await creditInvoice(db, staff, invoiceId, { amountCents, reason });
+    refresh(await projectOf(invoiceId));
+    return { ok: true, message: r.providerRef ? `Credit note ${r.number} issued in Stripe. No money moved; refunds stay in Stripe.` : `Credit note ${r.number} recorded. Issue the matching credit note from your accounting system.` };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+/* ---- Billing schedules and recurring plans ---- */
+
+const BILLING_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export async function createPlanAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const companyId = recordId(form, "companyId", "co");
+    const projectId = optionalRecordId(form, "projectId", "prj");
+    const label = text(form, "label", { max: 200, required: "Name what the plan is for." });
+    const amountCents = dollarsToCents(form, "amount");
+    const cadence = text(form, "cadence", { max: 12, required: "Choose a cadence." }) as Cadence;
+    if (!CADENCES.includes(cadence)) throw new Invalid("Choose monthly, quarterly or annual.");
+    const startOn = text(form, "startOn", { max: 10, required: "Choose the first invoice date." });
+    if (!BILLING_DATE.test(startOn)) throw new Invalid("Use a valid date.");
+    const db = await requireDb();
+    await createBillingPlan(db, staff, { companyId, projectId, label, amountCents, cadence, startOn });
+    after(() => drainAll(db));
+    refresh(projectId);
+    return { ok: true, message: "Billing plan created. Each cycle drafts an invoice for someone with authority to issue; nothing is charged." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function setPlanStatusAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const planId = recordId(form, "planId", "bpl");
+    const status = text(form, "status", { max: 12, required: "Choose an action." });
+    if (status !== "active" && status !== "paused" && status !== "cancelled") throw new Invalid("Choose pause, resume or cancel.");
+    const reason = text(form, "reason", { max: 200 });
+    const db = await requireDb();
+    await setPlanStatus(db, staff, planId, status, reason);
+    after(() => drainAll(db));
+    refresh();
+    return { ok: true, message: status === "active" ? "Plan resumed from its next cycle date; paused periods are not billed." : status === "paused" ? "Plan paused. No invoices are drafted until it resumes." : "Plan cancelled." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function raiseScheduleItemAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const itemId = recordId(form, "itemId", "bsi");
+    const amount = text(form, "amount", { max: 20 });
+    const db = await requireDb();
+    const invoiceId = await raiseScheduleItem(db, staff, itemId, amount ? dollarsToCents(form, "amount") : undefined);
+    refresh(await projectOf(invoiceId));
+    return { ok: true, message: "Draft invoice raised from the billing schedule. Issue it when ready." };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function linkScheduleItemAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const itemId = recordId(form, "itemId", "bsi");
+    const milestoneId = recordId(form, "milestoneId", "mls");
+    const db = await requireDb();
+    const r = await linkScheduleItem(db, staff, itemId, milestoneId);
+    refresh();
+    return { ok: true, message: r === "linked" ? "Linked. The draft invoice is raised when the client accepts that milestone." : `The milestone was already accepted: ${r}.` };
+  } catch (e) {
+    return problem(e);
+  }
+}
+
+export async function cancelScheduleItemAction(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const staff = await requireStaff("invoice.write").catch(denied);
+  if ("error" in staff) return staff;
+  try {
+    const itemId = recordId(form, "itemId", "bsi");
+    const reason = text(form, "reason", { max: 200, required: "Say why this charge is cancelled." });
+    const db = await requireDb();
+    await cancelScheduleItem(db, staff, itemId, reason);
+    refresh();
+    return { ok: true, message: "Scheduled charge cancelled." };
   } catch (e) {
     return problem(e);
   }

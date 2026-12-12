@@ -159,7 +159,10 @@ export async function reconciliation(db: Db, actor: Actor, opts: { compareProvid
                   : s.status === "paid" && r.status === "paid" && Number(s.amount_paid) !== r.paidCents
                     ? `Stripe collected ${money(Number(s.amount_paid), r.currency)}; ${money(r.paidCents, r.currency)} is recorded here.`
                     : null;
-          if (disagree) (r.issues.push(disagree), (r.category = "mismatched"));
+          if (disagree) {
+            r.issues.push(disagree);
+            r.category = "mismatched";
+          }
         } catch (e) {
           r.providerStatus = "unreachable";
           providerNote = `Some invoices could not be read from Stripe: ${e instanceof Error ? e.message.slice(0, 160) : String(e)}`;

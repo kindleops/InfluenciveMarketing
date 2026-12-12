@@ -14,12 +14,20 @@ import { ago, day, money } from "@/components/workspace/format";
 import { denied } from "@/components/workspace/delivery/parse";
 import { NoAccess } from "@/components/workspace/delivery/NoAccess";
 import { billingOptions, invoiceLedger, type LedgerRow } from "@/components/workspace/billing/queries";
+import { billingSchedules, CADENCE_LABEL, today } from "@/server/payments/schedule";
+import { reconciliation, type ReconCategory } from "@/server/payments/reconciliation";
 import s from "@/components/workspace/automation/ops.module.css";
 import {
+  cancelScheduleItemAction,
   createInvoiceAction,
   createMilestoneInvoiceAction,
+  createPlanAction,
   createRetainerInvoiceAction,
+  creditInvoiceAction,
   issueInvoiceAction,
+  linkScheduleItemAction,
+  raiseScheduleItemAction,
+  setPlanStatusAction,
   recordPaymentAction,
   sendHostedInvoiceAction,
   syncInvoiceAction,
@@ -36,6 +44,9 @@ const STATUS: Record<string, { label: string; tone: Tone }> = {
 };
 const STATE_TONE: Record<PaymentState, Tone> = { open: "attention", recorded: "positive", paid: "positive", failed: "blocked", partially_refunded: "attention", refunded: "quiet", void: "quiet" };
 const PROVIDER_LABEL: Record<string, string> = { manual: "Manual", stripe: "Stripe", stripe_test: "Stripe (test mode)" };
+const RECON: Record<ReconCategory, { label: string; tone: Tone }> = { paid: { label: "Paid", tone: "positive" }, unpaid: { label: "Unpaid", tone: "attention" }, overdue: { label: "Overdue", tone: "blocked" }, mismatched: { label: "Mismatched", tone: "blocked" } };
+const PLAN_TONE: Record<string, Tone> = { active: "positive", paused: "attention", cancelled: "quiet" };
+const ITEM_TONE: Record<string, Tone> = { scheduled: "attention", invoiced: "positive", cancelled: "quiet" };
 
 /**
  * Revenue, classified strictly, and the invoice record. With Stripe
@@ -43,14 +54,29 @@ const PROVIDER_LABEL: Record<string, string> = { manual: "Manual", stripe: "Stri
  * Stripe's page; payment state arrives only through verified webhooks.
  * Nothing here charges a card or refunds.
  */
-export default async function Billing({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export default async function Billing({ searchParams }: { searchParams: Promise<{ page?: string; compare?: string }> }) {
   const staff = await requireStaff("invoice.read").catch(denied);
   if ("error" in staff) return <NoAccess title="Billing" needs="invoice.read" />;
-  const page = Math.max(1, Math.min(500, Number.parseInt((await searchParams).page ?? "1", 10) || 1));
+  const sp = await searchParams;
+  const page = Math.max(1, Math.min(500, Number.parseInt(sp.page ?? "1", 10) || 1));
   const db = await requireDb();
   const canWrite = staffCan(staff.role, "invoice.write");
-  const [r, ledger, options, pol, sync] = await Promise.all([revenue(db), invoiceLedger(db, staff, page), billingOptions(db, staff), policies(db), webhookStatus(db, "stripe")]);
   const provider = paymentProvider();
+  const compare = sp.compare === "1" && provider.connected;
+  const [r, ledger, options, pol, sync, sched, rec] = await Promise.all([
+    revenue(db),
+    invoiceLedger(db, staff, page),
+    billingOptions(db, staff),
+    policies(db),
+    webhookStatus(db, "stripe"),
+    billingSchedules(db, staff),
+    reconciliation(db, staff, { compareProvider: compare }),
+  ]);
+  const linkable = sched.items.filter((i) => i.status === "scheduled" && !i.milestoneId && i.projectId).map((i) => i.projectId!);
+  const projectMilestones = linkable.length
+    ? await db.all<{ id: string; name: string; project_id: string; status: string }>(`SELECT id, name, project_id, status FROM milestones WHERE project_id IN (${linkable.map(() => "?").join(",")}) ORDER BY position`, Array.from(new Set(linkable)))
+    : [];
+  const attention = rec.rows.filter((x) => x.category === "mismatched" || x.category === "overdue");
   const p = (a: string) => pol.find((x) => x.action === a)!;
   const who = (a: string) => {
     const x = p(a);
@@ -67,6 +93,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
     ["Collected", r.collected, "Provider-confirmed or recorded payments"],
     ["Outstanding", r.outstanding, "Issued, not yet paid"],
     ["Refunded", r.refunded, "Refunds made in the provider, reported separately"],
+    ["Credited", r.credited, "Credit notes, reported separately; outstanding is net of them"],
     ["Recurring / month", r.recurring, "Monthly lines in executed agreements"],
   ];
 
@@ -92,6 +119,17 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
         </ActionForm>
       ),
       stripeHosted && provider.connected && i.status !== "void" && <ActionForm key="sync" action={syncInvoiceAction} submit="Sync from Stripe" variant="ghost" inline hidden={{ invoiceId: i.id }} />,
+      (i.status === "issued" || i.status === "paid") && (
+        <details key="credit" className={s.disclose}>
+          <summary>Credit</summary>
+          <div>
+            <ActionForm action={creditInvoiceAction} submit="Issue credit note" hidden={{ invoiceId: i.id }} confirm={`Credit ${i.number}?${stripeHosted ? " A Stripe credit note is created; no money moves and nothing is refunded." : " Record the matching credit note in your accounting system."}`}>
+              <Field label="Amount (USD)" name="amount" required />
+              <Field label="Reason" name="reason" required />
+            </ActionForm>
+          </div>
+        </details>
+      ),
       unpaid && (
         <details key="void" className={s.disclose}>
           <summary>Void</summary>
@@ -221,7 +259,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
           })}
           empty={
             <div className={s.pad}>
-              <Empty title="No invoices recorded" body="Invoices appear here once someone records one. Nothing is generated automatically." />
+              <Empty title="No invoices recorded" body="Invoices appear here once someone records one, or when an executed agreement's billing schedule drafts one. Drafts are never issued without authority." />
             </div>
           }
         />
@@ -242,6 +280,183 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
           </nav>
         )}
       </Card>
+
+      <Card title="Reconciliation" count={attention.length}>
+        <dl className={s.metrics}>
+          {(["paid", "unpaid", "overdue", "mismatched"] as ReconCategory[]).map((k) => (
+            <div key={k}>
+              <dt>{RECON[k].label}</dt>
+              <dd>{rec.totals[k].count}</dd>
+              <dd className={s.hint}>{money(rec.totals[k].amountCents, r.currency)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={s.note}>
+          Every issued invoice against what was collected, credited and refunded. {rec.excludedTest > 0 && `${rec.excludedTest} test or test-mode ${rec.excludedTest === 1 ? "invoice is" : "invoices are"} checked but left out of these totals. `}
+          {provider.connected ? (
+            compare ? (
+              `Compared with Stripe: ${rec.providerChecked} hosted ${rec.providerChecked === 1 ? "invoice" : "invoices"} read back.`
+            ) : (
+              <Link className={s.ext} href="/workspace/billing?compare=1">
+                Compare with Stripe (read-only)
+              </Link>
+            )
+          ) : (
+            "No payment provider to compare with."
+          )}
+        </p>
+        {rec.providerNote && <Notice tone="warn">{rec.providerNote}</Notice>}
+        {attention.length > 0 ? (
+          <ul className={s.list} role="list">
+            {attention.slice(0, 25).map((x) => (
+              <li key={x.id}>
+                <div className={s.row}>
+                  <span className={s.title}>
+                    {x.number} · {x.company} {x.test && <Pill tone="test">Test</Pill>}
+                  </span>
+                  <Status tone={RECON[x.category].tone} label={RECON[x.category].label} />
+                </div>
+                <span className={`${s.small} ${s.muted}`}>{x.issues.length ? x.issues.join(" ") : `Due ${day(x.dueAt)}; ${money(x.balanceCents, x.currency)} outstanding.`}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={s.note}>Nothing overdue or mismatched.</p>
+        )}
+        {rec.providerEvents.length > 0 && (
+          <>
+            <h3 className={s.title}>Provider events not applied</h3>
+            <ul className={s.list} role="list">
+              {rec.providerEvents.slice(0, 10).map((e) => (
+                <li key={e.externalId}>
+                  <div className={s.row}>
+                    <span className={`${s.small} ${s.nowrap}`}>
+                      {e.type} · {e.externalId}
+                    </span>
+                    <Status tone={e.status === "failed" ? "blocked" : "attention"} label={e.status === "failed" ? "Failed" : "No matching invoice"} />
+                  </div>
+                  <span className={`${s.small} ${s.muted}`}>
+                    {e.detail ?? ""} · {ago(e.receivedAt)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Card>
+
+      <div className={s.grid2}>
+        <Card title="Billing schedule" count={sched.items.filter((i) => i.status === "scheduled").length}>
+          {sched.items.length ? (
+            <ul className={s.list} role="list">
+              {sched.items.slice(0, 40).map((i) => {
+                const options = projectMilestones.filter((m) => m.project_id === i.projectId);
+                return (
+                  <li key={i.id}>
+                    <div className={s.row}>
+                      <span className={s.title}>
+                        {i.label} {i.isTest && <Pill tone="test">Test</Pill>}
+                      </span>
+                      <Status tone={ITEM_TONE[i.status] ?? "quiet"} label={i.status === "invoiced" ? `Invoiced${i.invoiceNumber ? ` · ${i.invoiceNumber}` : ""}` : i.status === "scheduled" ? "Scheduled" : "Cancelled"} />
+                    </div>
+                    <span className={`${s.small} ${s.muted}`}>
+                      {i.company} · {i.agreementRef}
+                      {i.projectRef ? ` · ${i.projectRef}` : ""} · {i.amountCents == null ? "Amount to be entered" : money(i.amountCents, i.currency)} ·{" "}
+                      {i.milestone ? `on acceptance of “${i.milestone}”${i.milestoneStatus === "done" ? " (accepted)" : ""}` : "not linked to a milestone"}
+                    </span>
+                    {canWrite && i.status === "scheduled" && (
+                      <div className={s.actions}>
+                        <ActionForm action={raiseScheduleItemAction} submit="Raise draft now" inline hidden={{ itemId: i.id }} confirm={`Raise “${i.label}” as a draft invoice now?`}>
+                          {i.amountCents == null && <Field label="Amount (USD)" name="amount" required />}
+                        </ActionForm>
+                        {!i.milestoneId && options.length > 0 && (
+                          <details className={s.disclose}>
+                            <summary>Link to a milestone</summary>
+                            <div>
+                              <ActionForm action={linkScheduleItemAction} submit="Link" hidden={{ itemId: i.id }}>
+                                <Select label="Milestone" name="milestoneId" required options={options.map((m) => ({ value: m.id, label: `${m.name}${m.status === "done" ? " (accepted: raises now)" : ""}` }))} />
+                              </ActionForm>
+                            </div>
+                          </details>
+                        )}
+                        <details className={s.disclose}>
+                          <summary>Cancel</summary>
+                          <div>
+                            <ActionForm action={cancelScheduleItemAction} submit="Cancel charge" variant="danger" hidden={{ itemId: i.id }}>
+                              <Field label="Reason" name="reason" required />
+                            </ActionForm>
+                          </div>
+                        </details>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <Empty title="No scheduled charges" body="When an agreement is executed, each milestone line of its accepted proposal becomes a scheduled charge, drafted as an invoice when the client accepts that milestone." />
+          )}
+        </Card>
+
+        <Card title="Recurring billing plans" count={sched.plans.filter((p) => p.status === "active").length}>
+          {sched.plans.length > 0 && (
+            <ul className={s.list} role="list">
+              {sched.plans.slice(0, 40).map((pl) => (
+                <li key={pl.id}>
+                  <div className={s.row}>
+                    <span className={s.title}>
+                      {pl.label} {pl.isTest && <Pill tone="test">Test</Pill>}
+                    </span>
+                    <Status tone={PLAN_TONE[pl.status] ?? "quiet"} label={pl.status === "active" ? `Next ${pl.nextInvoiceOn}` : pl.status === "paused" ? "Paused" : "Cancelled"} />
+                  </div>
+                  <span className={`${s.small} ${s.muted}`}>
+                    {pl.company} · {CADENCE_LABEL[pl.cadence]} · {money(pl.amountCents, pl.currency)}
+                    {pl.agreementRef ? ` · from ${pl.agreementRef}` : " · entered by staff"}
+                    {pl.lastInvoice ? ` · last ${pl.lastInvoice}` : ""}
+                  </span>
+                  {canWrite && pl.status !== "cancelled" && (
+                    <div className={s.actions}>
+                      {pl.status === "paused" ? (
+                        <ActionForm action={setPlanStatusAction} submit="Resume" inline hidden={{ planId: pl.id, status: "active" }} confirm="Resume from the next cycle date? Paused periods are not billed." />
+                      ) : (
+                        <details className={s.disclose}>
+                          <summary>Pause</summary>
+                          <div>
+                            <ActionForm action={setPlanStatusAction} submit="Pause plan" hidden={{ planId: pl.id, status: "paused" }}>
+                              <Field label="Reason" name="reason" required />
+                            </ActionForm>
+                          </div>
+                        </details>
+                      )}
+                      <details className={s.disclose}>
+                        <summary>Cancel</summary>
+                        <div>
+                          <ActionForm action={setPlanStatusAction} submit="Cancel plan" variant="danger" hidden={{ planId: pl.id, status: "cancelled" }}>
+                            <Field label="Reason" name="reason" required />
+                          </ActionForm>
+                        </div>
+                      </details>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {canWrite && options.companies.length > 0 ? (
+            <ActionForm action={createPlanAction} submit="Create billing plan">
+              <Select label="Client" name="companyId" required options={options.companies.map((c) => ({ value: c.id, label: `${c.name}${c.is_test ? " (test)" : ""}` }))} />
+              <Select label="Project (optional)" name="projectId" options={[{ value: "", label: "No project" }, ...options.projects.map((pr) => ({ value: pr.id, label: `${pr.ref} · ${pr.company_name}` }))]} />
+              <Field label="What it covers" name="label" required />
+              <Field label="Amount per cycle (USD)" name="amount" required />
+              <Select label="Cadence" name="cadence" required options={Object.entries(CADENCE_LABEL).map(([value, label]) => ({ value, label }))} />
+              <Field label="First invoice date" name="startOn" type="date" required defaultValue={today()} />
+            </ActionForm>
+          ) : (
+            !sched.plans.length && <Empty title="No recurring plans" body="An executed agreement's monthly lines become a plan automatically; plans can also be entered for a client here." />
+          )}
+          <p className={s.note}>Each cycle drafts one invoice per period from the scheduled event runner; someone with issuing authority issues it, manually or as a hosted payment page. No subscription is created and no card is stored or charged.</p>
+        </Card>
+      </div>
 
       <div className={s.grid2}>
         <Card title="Record an invoice">

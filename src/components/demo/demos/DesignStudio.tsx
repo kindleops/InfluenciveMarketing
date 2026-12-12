@@ -792,7 +792,7 @@ export default function DesignStudio() {
             </p>
           </div>
 
-          <aside className={s.side} aria-label={i === 0 ? "Evidence" : "Decisions"}>
+          <aside className={s.side} tabIndex={0} aria-label={i === 0 ? "Evidence" : "Decisions"}>
             {i === 0 ? (
               <>
                 <h3 className={s.sideH}>Evidence · who said what</h3>

@@ -1,0 +1,299 @@
+/*
+ * SignPro, "the executed record": the life of one agreement on a sheet of
+ * paper. A lifecycle rail in signature-ink blue across the top, one large
+ * screen at a time that turns over like a page, and a margin note beside it.
+ * The page turn is the only motion, and it is skipped under reduced motion.
+ */
+.sheet {
+  --paper: #efede7;
+  --ink: #191816;
+  --ink-2: #3a3833;
+  --ink-3: #5a574f;
+  --sig: #2f4fd6;
+  --rule: rgb(25 24 22 / 0.16);
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  border-radius: 6px;
+  color: var(--ink);
+  background:
+    linear-gradient(rgb(25 24 22 / 0.035) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--paper);
+  box-shadow: 0 40px 90px -50px rgb(0 0 0 / 0.95);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sig);
+}
+.intro {
+  max-width: 60ch;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---- The rail ------------------------------------------------------- */
+.railWrap {
+  margin: var(--space-5) calc(clamp(1.25rem, 3vw, 2.75rem) * -1) 0;
+  padding: 0 clamp(1.25rem, 3vw, 2.75rem) 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.rail {
+  display: flex;
+  min-width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rail li {
+  position: relative;
+  flex: 1 0 auto;
+}
+.rail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 2px;
+  background: var(--rule);
+}
+.rail li[data-done]::before,
+.rail li[data-current]::before {
+  background: var(--sig);
+}
+.rail li[data-current]::before {
+  right: 50%;
+}
+.rail button {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 14px 1.4rem 6px 0;
+  border: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-3);
+  background: none;
+  cursor: pointer;
+}
+.rail button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgb(25 24 22 / 0.35);
+  background: var(--paper);
+}
+.rail li[data-done] button::before {
+  border-color: var(--sig);
+  background: var(--sig);
+}
+.rail button[aria-current="step"] {
+  color: var(--ink);
+}
+.rail button[aria-current="step"]::before {
+  border-color: var(--sig);
+  background: var(--paper);
+  box-shadow: 0 0 0 4px rgb(47 79 214 / 0.18);
+}
+.rail button:hover {
+  color: var(--ink);
+}
+.rail button:focus-visible {
+  outline: 2px solid var(--sig);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- The stage: one page at a time ---------------------------------- */
+.stage {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  perspective: 2200px;
+}
+@media (min-width: 1000px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+    align-items: start;
+  }
+}
+.page {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: turn 620ms var(--ease-out);
+  }
+  .note {
+    animation: noteIn 520ms var(--ease-out);
+  }
+}
+@keyframes turn {
+  from {
+    opacity: 0.2;
+    transform: rotateY(-9deg) translateX(-10px);
+  }
+}
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+}
+.frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #0f1012;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 0 0 1px rgb(25 24 22 / 0.25), 0 24px 50px -30px rgb(25 24 22 / 0.7);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.frame:focus-visible,
+.phone:focus-visible {
+  outline: 2px solid var(--sig);
+  outline-offset: 3px;
+}
+/* The phone stands on the page's lower right edge on wide screens. */
+.phone {
+  position: absolute;
+  right: clamp(-1rem, -1.5vw, -0.5rem);
+  bottom: -1.5rem;
+  width: clamp(7.5rem, 15%, 11rem);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #0f1012;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 0 0 5px #1a1b1e, 0 26px 50px -18px rgb(0 0 0 / 0.75);
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 719px) {
+  .phone {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 46%;
+    margin: var(--space-5) 0 0 auto;
+  }
+}
+
+.note {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--sig);
+}
+@media (min-width: 1000px) {
+  .note {
+    margin-top: var(--space-2);
+  }
+}
+.step {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.caption {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.redacted {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: var(--space-4);
+}
+.btn {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(25 24 22 / 0.35);
+  cursor: pointer;
+}
+.btn[data-primary] {
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--sig);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 720px) {
+  .figure[data-phone] {
+    margin-bottom: 1.5rem;
+  }
+}

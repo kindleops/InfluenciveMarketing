@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { LocalTime } from "./LocalTime";
 import s from "./markets.module.css";
 
@@ -23,6 +24,11 @@ export function MapOverlay({ markets }: { markets: Placed[] }) {
   const reduce = useReducedMotion();
   const visible = useMemo(() => markets.filter((m) => area === "All" || m.area === area), [markets, area]);
   const root = useRef<HTMLDivElement>(null);
+  // Below the map's wide layout the pins crowd (New York and Philadelphia
+  // overlap): too close to be separate tap or focus targets. They stay as a
+  // pointer shortcut, and keyboard and screen-reader users get the same links
+  // from the market cards under the map (WCAG 2.5.8, equivalent control).
+  const crowded = useMediaQuery("(max-width: 1149px)");
 
   // The idle tour: step through the visible markets until someone takes over.
   useEffect(() => {
@@ -76,7 +82,8 @@ export function MapOverlay({ markets }: { markets: Placed[] }) {
               setTouched(true);
               setActive(m.slug);
             }}
-            tabIndex={on ? undefined : -1}
+            tabIndex={on && !crowded ? undefined : -1}
+            aria-hidden={crowded || undefined}
           >
             <span className={s.pinLabel}>{m.city}</span>
           </Link>

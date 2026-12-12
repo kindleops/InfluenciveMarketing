@@ -637,15 +637,22 @@ export async function clientInvoices(db: Db, actor: Actor): Promise<ClientInvoic
     currency: r.currency,
     status: r.status as ClientInvoice["status"],
     paymentState: r.payment_state,
-    paymentStateLabel: r.payment_state ? PAYMENT_STATE_LABEL[r.payment_state] ?? null : null,
+    paymentStateLabel: creditLabel(r.payment_state ? PAYMENT_STATE_LABEL[r.payment_state] ?? null : null, Number(r.credited ?? 0), r.currency),
     issuedAt: r.issued_at,
     dueAt: r.due_at,
     paidAt: r.paid_at,
-    overdue: r.status === "issued" && Boolean(r.due_at) && Date.parse(r.due_at!) < today,
+    overdue: r.status === "issued" && Boolean(r.due_at) && Date.parse(r.due_at!) < today && Number(r.amount_cents) - Number(r.amount_paid_cents ?? 0) - Number(r.credited ?? 0) > 0,
     paymentUrl: r.status === "void" ? null : r.payment_url,
     testMode: r.provider === "stripe_test",
     isTest: Number(r.is_test) === 1,
   }));
+}
+
+/** The payment state as the client reads it, with any credit applied (shown in the portal's payment note). */
+function creditLabel(label: string | null, credited: number, currency: string) {
+  if (!credited) return label;
+  const c = `${new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 2 }).format(credited / 100)} credited`;
+  return label ? `${label} · ${c}` : c;
 }
 
 /** System hook used by the invoice.issued handler: the hosted link and who to send it to. */
