@@ -1,0 +1,1622 @@
+[
+{
+"route": "/",
+"family": "home",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/about",
+"family": "top:about",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/alternatives",
+"family": "top:alternatives",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/alternatives/diy-website-builders",
+"family": "alternatives",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/alternatives/freelance-marketplaces",
+"family": "alternatives",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/alternatives/in-house-marketing-team",
+"family": "alternatives",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/alternatives/traditional-marketing-agency",
+"family": "alternatives",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers",
+"family": "top:answers",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/answers/ai-agent-vs-chatbot",
+"family": "answers",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/answers/can-i-do-seo-myself",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/does-website-redesign-affect-seo",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/front-end-vs-back-end-development",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-do-contractors-get-leads",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-do-dentists-get-new-patients",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-do-financial-advisors-get-clients",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-do-lawyers-get-clients",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-do-real-estate-agents-get-leads",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-does-google-ads-bidding-work",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-long-does-a-website-redesign-take",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-long-does-seo-take",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-do-ppc-agencies-charge",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-a-marketing-agency-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-a-rebrand-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-a-website-redesign-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-ai-automation-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-an-ai-receptionist-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-google-ads-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-it-cost-to-build-a-saas-product",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-it-cost-to-build-a-web-app",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-it-cost-to-build-an-ai-agent",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-law-firm-seo-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-local-seo-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-does-seo-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-much-should-i-spend-on-google-ads",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-build-an-ai-agent",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-get-cited-in-chatgpt",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-get-more-google-reviews",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-get-on-the-first-page-of-google",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-manage-multiple-google-business-profiles",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-measure-marketing-roi",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-rank-higher-on-google-maps",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-rank-in-ai-overviews",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/how-to-use-ai-in-business",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-a-marketing-agency-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-blogging-still-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-email-marketing-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-facebook-ads-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-google-ads-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-n8n-free",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/is-seo-worth-it",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/n8n-vs-zapier-vs-make",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/next-js-vs-react",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-does-a-marketing-agency-do",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-does-an-seo-agency-do",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-a-good-conversion-rate",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-a-good-cost-per-lead",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-a-good-ltv-to-cac-ratio",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-a-good-roas",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-a-marketing-retainer",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-agentic-ai",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-an-ai-agent",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-an-mvp",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-backend-development",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-customer-acquisition-cost",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-generative-engine-optimization",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-incrementality-testing",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-lifecycle-marketing",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-llms-txt",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-marketing-mix-modeling",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-offline-conversion-import",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-programmatic-seo",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-rag-in-ai",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/what-is-technical-seo",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/when-to-hire-a-marketing-agency",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/when-to-rebrand",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/when-to-redesign-a-website",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/why-are-my-google-ads-not-converting",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/why-is-my-business-not-showing-on-google-maps",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/why-is-my-website-not-converting",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/why-is-my-website-not-ranking",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/answers/will-ai-replace-seo",
+"family": "answers",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/approach",
+"family": "top:approach",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/architect",
+"family": "top:architect",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/automate",
+"family": "top:automate",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/automations",
+"family": "top:automations",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/build",
+"family": "top:build",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/capabilities",
+"family": "top:capabilities",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/compare",
+"family": "top:compare",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/compare/agency-vs-freelancers",
+"family": "compare",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/compare/agency-vs-in-house",
+"family": "compare",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/compare/fractional-cmo-vs-agency",
+"family": "compare",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/compare/full-service-vs-specialist-agency",
+"family": "compare",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/compare/retainer-vs-project",
+"family": "compare",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/compare/seo-vs-ppc",
+"family": "compare",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/grow",
+"family": "top:grow",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/guides",
+"family": "top:guides",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/guides/how-to-choose-a-marketing-agency",
+"family": "guides",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/guides/landing-page-optimization",
+"family": "guides",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/guides/marketing-attribution-models",
+"family": "guides",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/guides/technical-seo-audit",
+"family": "guides",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/guides/website-migration-seo-checklist",
+"family": "guides",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/industries",
+"family": "top:industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/b2b-saas",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/dental-medical-practices",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/ecommerce",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/fintech",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/healthcare",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/home-services",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/hospitality-luxury",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/law-firms",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/multi-location",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/professional-services",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/industries/real-estate",
+"family": "industries",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/insights",
+"family": "top:insights",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/insights/ai-is-infrastructure",
+"family": "insights",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/insights/connected-systems",
+"family": "insights",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/insights/website-as-operating-system",
+"family": "insights",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/intelligence",
+"family": "top:intelligence",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/loc>",
+"family": "top:loc>",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations",
+"family": "top:locations",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/locations/atlanta",
+"family": "locations",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/locations/austin",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/boston",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/charlotte",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/chicago",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/dallas",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/denver",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/houston",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/los-angeles",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/miami",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/minneapolis",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/new-york",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/philadelphia",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/phoenix",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/san-diego",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/san-francisco",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/seattle",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/locations/washington-dc",
+"family": "locations",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/managed-services",
+"family": "top:managed-services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/playbooks",
+"family": "top:playbooks",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/playbooks/creative-testing-system",
+"family": "playbooks",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/playbooks/speed-to-lead",
+"family": "playbooks",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/playbooks/topic-cluster-program",
+"family": "playbooks",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/privacy",
+"family": "top:privacy",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/research",
+"family": "top:research",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/research/anatomy-of-a-50k-month-acquisition-system",
+"family": "research",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/research/organic-search-after-ai-overviews",
+"family": "research",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/research/paid-search-economics-high-ticket-services",
+"family": "research",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/research/why-saas-homepages-lose-the-sale",
+"family": "research",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services",
+"family": "top:services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/ai-agent-development",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/ai-agent-development/healthcare",
+"family": "services-x-industry",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/ai-automation",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/ai-automation/dental-medical-practices",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/ai-automation/ecommerce",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/ai-automation/home-services",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/ai-automation/law-firms",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/ai-automation/real-estate",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/backend-development",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/branding",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/content-marketing",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/cro",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/cro/ecommerce",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/custom-ai-development",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/email-marketing",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/email-marketing/ecommerce",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/frontend-development",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/local-seo",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/local-seo/dental-medical-practices",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/local-seo/home-services",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/local-seo/law-firms",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/local-seo/multi-location",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/marketing-analytics",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/marketing-automation",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/paid-media",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/paid-media/b2b-saas",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/paid-media/ecommerce",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/paid-media/fintech",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/paid-media/home-services",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/seo",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/seo/b2b-saas",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/seo/ecommerce",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/seo/healthcare",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/seo/home-services",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/seo/professional-services",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/social-media",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/web-app-development",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/web-design",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/services/web-design/b2b-saas",
+"family": "services-x-industry",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/services/workflow-automation",
+"family": "services",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/sign-in",
+"family": "top:sign-in",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions",
+"family": "top:solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/go-to-market-strategy",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/lead-generation",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/lower-acquisition-cost",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/marketing-attribution",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/rebrand",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/solutions/website-redesign",
+"family": "solutions",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/start",
+"family": "top:start",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/terms",
+"family": "top:terms",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/use-cases",
+"family": "top:use-cases",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/use-cases/in-house-team-support",
+"family": "use-cases",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/use-cases/organic-traffic-drop",
+"family": "use-cases",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/use-cases/post-funding-growth",
+"family": "use-cases",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/use-cases/product-launch",
+"family": "use-cases",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/use-cases/scaling-paid-media",
+"family": "use-cases",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/use-cases/website-migration",
+"family": "use-cases",
+"tier": "sweep",
+"auth": null
+},
+{
+"route": "/work",
+"family": "top:work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/agntei",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/biluxr",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/reivesti",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/signpro",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/the-growth-engine",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/the-operating-layer",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/the-product-surface",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/the-relaunch",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/work/this-website",
+"family": "work",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/this-page-does-not-exist",
+"family": "error",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/account/forgot",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/account/reset/invalid-token-for-audit",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/access",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/invite/invalid-token-for-audit",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/p/invalid-token-for-audit",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/workspace/login",
+"family": "auth",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/welcome",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/projects",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/approvals",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/deliverables",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/documents",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/billing",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/analytics",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/growth",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/campaigns",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/campaigns/c-meta-prospect",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/content",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/creative",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/messages",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/integrations",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/team",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/settings",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/account",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/portal/help",
+"family": "portal",
+"tier": "deep",
+"auth": null
+},
+{
+"route": "/workspace",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/pipeline",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/opportunities",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/opportunities/new",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/opportunities/opp_DXAcTvzhzHZaYLfU",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/opportunities/opp_DXAcTvzhzHZaYLfU/intelligence",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/companies",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/companies/co_WMZ0oNYx_ONaXQMH",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/contacts",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/contacts/ct_GtIhfGJSJd8dYrml",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/proposals",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/agreements",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/projects",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/billing",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/tasks",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/notifications",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/intelligence",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/automation",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/automation/templates",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/integrations",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/catalog",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/commercial",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/decisions",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/revenue",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/readiness",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/settings",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+},
+{
+"route": "/workspace/account/security",
+"family": "workspace",
+"tier": "deep",
+"auth": "staff"
+}
+]

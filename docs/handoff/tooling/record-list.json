@@ -1,0 +1,165 @@
+[
+{
+"name": "home",
+"route": "/"
+},
+{
+"name": "nav",
+"route": "/",
+"menu": true
+},
+{
+"name": "frontend",
+"route": "/services/frontend-development"
+},
+{
+"name": "backend",
+"route": "/services/backend-development"
+},
+{
+"name": "fullstack",
+"route": "/services/web-app-development"
+},
+{
+"name": "agents",
+"route": "/services/ai-agent-development"
+},
+{
+"name": "customai",
+"route": "/services/custom-ai-development"
+},
+{
+"name": "automation",
+"route": "/services/workflow-automation"
+},
+{
+"name": "integrations",
+"route": "/services/ai-automation"
+},
+{
+"name": "seo",
+"route": "/services/seo"
+},
+{
+"name": "localseo",
+"route": "/services/local-seo"
+},
+{
+"name": "branding",
+"route": "/services/branding"
+},
+{
+"name": "productdesign",
+"route": "/services/web-design"
+},
+{
+"name": "paid",
+"route": "/services/paid-media",
+"views": [
+false
+]
+},
+{
+"name": "social",
+"route": "/services/social-media",
+"views": [
+false
+]
+},
+{
+"name": "email",
+"route": "/services/email-marketing",
+"views": [
+false
+]
+},
+{
+"name": "cro",
+"route": "/services/cro",
+"views": [
+false
+]
+},
+{
+"name": "ind-realestate",
+"route": "/industries/real-estate"
+},
+{
+"name": "ind-hospitality",
+"route": "/industries/hospitality-luxury"
+},
+{
+"name": "ind-ecommerce",
+"route": "/industries/ecommerce"
+},
+{
+"name": "ind-fintech",
+"route": "/industries/fintech",
+"views": [
+false
+]
+},
+{
+"name": "ind-homeservices",
+"route": "/industries/home-services",
+"views": [
+false
+]
+},
+{
+"name": "work-index",
+"route": "/work"
+},
+{
+"name": "work-agntei",
+"route": "/work/agntei"
+},
+{
+"name": "work-signpro",
+"route": "/work/signpro",
+"views": [
+false
+]
+},
+{
+"name": "managed",
+"route": "/managed-services"
+},
+{
+"name": "solutions",
+"route": "/solutions",
+"views": [
+false
+]
+},
+{
+"name": "solution-leadgen",
+"route": "/solutions/lead-generation",
+"views": [
+false
+]
+},
+{
+"name": "intelligence",
+"route": "/intelligence"
+},
+{
+"name": "architect",
+"route": "/architect"
+},
+{
+"name": "start",
+"route": "/start",
+"views": [
+false
+]
+},
+{
+"name": "signin",
+"route": "/sign-in"
+},
+{
+"name": "portal",
+"route": "/portal"
+}
+]
