@@ -7,7 +7,7 @@ import { alternativePages } from "@/content/commercial/alternatives";
 import { locationPages } from "@/content/commercial/locations";
 import { comboPages } from "@/content/commercial/combos";
 import { answerPages } from "@/content/commercial/answers";
-import type { ComboPage, Related } from "@/content/commercial/types";
+import type { AnswerTopic, ComboPage, Related } from "@/content/commercial/types";
 import { guides } from "@/content/library/guides";
 import { playbooks } from "@/content/library/playbooks";
 import { research } from "@/content/library/research";
@@ -46,6 +46,48 @@ export const publishedCombos: ComboPage[] = comboPages.filter(
   (c) => serviceBySlug(c.service) && industryBySlug(c.industry) && gate("combo", c as unknown as Parameters<typeof gate>[1]).ok,
 );
 export const comboTitle = (c: ComboPage) => `${serviceBySlug(c.service)!.name} for ${industryBySlug(c.industry)!.name}`;
+
+/*
+ * Answer cards on service and industry pages. An answer's `related` tags say
+ * where a reader of that answer might go next; read in reverse they put
+ * off-topic questions on service pages (a contractor-leads question on web
+ * design, a ChatGPT-citation question on branding). So the reverse lookup is
+ * narrower: a service page shows only answers in its own subject, and an
+ * industry-specific answer shows only on its primary industry.
+ */
+const SERVICE_ANSWER_TOPICS: Record<string, AnswerTopic[]> = {
+  "ai-automation": ["AI & automation"],
+  "ai-agent-development": ["AI & automation"],
+  "workflow-automation": ["AI & automation"],
+  "custom-ai-development": ["AI & automation"],
+  "web-app-development": ["Development"],
+  "frontend-development": ["Development"],
+  "backend-development": ["Development"],
+  seo: ["SEO", "AI search"],
+  "local-seo": ["Local SEO", "SEO"],
+  "paid-media": ["Paid media"],
+  "web-design": ["Websites & CRO"],
+  "social-media": ["Content & email"],
+  cro: ["Websites & CRO"],
+  branding: ["Brand"],
+  "content-marketing": ["Content & email", "AI search", "SEO"],
+  "email-marketing": ["Content & email"],
+  "marketing-analytics": ["Measurement", "Paid media", "Websites & CRO"],
+  "marketing-automation": ["Content & email", "AI & automation"],
+};
+
+export function answersForService(slug: string) {
+  const topics = SERVICE_ANSWER_TOPICS[slug];
+  return published.answers.filter(
+    (a) => a.related.services?.includes(slug) && (topics ? topics.includes(a.topic) : a.topic !== "Industries"),
+  );
+}
+
+export function answersForIndustry(slug: string) {
+  return published.answers.filter(
+    (a) => a.related.industries?.includes(slug) && (a.topic !== "Industries" || a.related.industries[0] === slug),
+  );
+}
 
 export type Kind =
   | "service"

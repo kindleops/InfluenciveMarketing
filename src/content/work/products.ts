@@ -580,8 +580,8 @@ const reivesti: WorkItem = {
     shot(RV, "reivesti-rentals-owners-mobile", "The owners and managers page on a phone.", "For owners and managers, on a phone."),
     shot(RV, "reivesti-dashboard-home-desktop", "The authenticated home in preview mode with a sample-data chip: a greeting, one past-due item and a focus queue of dated tasks.", "The workspace home, on sample data."),
     shot(RV, "reivesti-dashboard-home-mobile", "The workspace home on a phone with the focus queue.", "The workspace home on a phone."),
-    shot(RV, "reivesti-dashboard-portfolio-desktop", "A portfolio overview under a banner saying the portfolio is illustrative and no figure is real, with a value-over-time chart.", "An illustrative portfolio, labelled as such."),
-    shot(RV, "reivesti-dashboard-portfolio-mobile", "The illustrative portfolio on a phone, with its banner.", "The portfolio on a phone."),
+    shot(RV, "reivesti-dashboard-portfolio-desktop", "A portfolio overview under a banner saying the portfolio is illustrative and no figure is real, with a value-over-time chart drawn from sample data.", "The portfolio view on built-in sample data. Its value chart and change figure are illustrative, not an investment result."),
+    shot(RV, "reivesti-dashboard-portfolio-mobile", "The illustrative portfolio on a phone, with its banner.", "The portfolio on a phone, on sample data. No figure shown is a result."),
   ],
 };
 

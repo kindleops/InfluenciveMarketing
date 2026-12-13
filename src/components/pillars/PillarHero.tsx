@@ -198,13 +198,14 @@ function Automate({ d }: { d: PillarHeroData }) {
   );
 }
 
-/* ---- Grow: one compounding curve across the screen --------------------- */
-const f = (t: number) => (Math.exp(3 * t) - 1) / (Math.exp(3) - 1);
-const Y = (t: number) => 960 - f(t) * 880;
-const CURVE = Array.from({ length: 41 }, (_, i) => i / 40)
-  .map((t, i) => `${i ? "L" : "M"}${(t * 1000).toFixed(1)} ${Y(t).toFixed(1)}`)
-  .join("");
-const BARS = Array.from({ length: 20 }, (_, i) => (i + 0.5) / 20);
+/* ---- Grow: the journey a customer takes, drawn level -------------------
+   Not a chart. An exponential curve here read as an invented result, so the
+   line stays flat: four stages a customer passes through, and one arc from
+   "returned" back to "found", which is where growth compounds. */
+const LINE_Y = 760;
+const Y = () => LINE_Y;
+const LINE = `M0 ${LINE_Y}L1000 ${LINE_Y}`;
+const RETURN_ARC = `M950 ${LINE_Y}C900 ${LINE_Y - 300} 350 ${LINE_Y - 300} 300 ${LINE_Y}`;
 const STAGES = [
   { t: 0.3, label: "found" },
   { t: 0.52, label: "chose" },
@@ -226,26 +227,16 @@ function Grow({ d }: { d: PillarHeroData }) {
       </div>
       <div className={s.chart} aria-hidden="true">
         <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="grow-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="rgb(134 227 210)" stopOpacity="0.14" />
-              <stop offset="1" stopColor="rgb(134 227 210)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {BARS.map((t, i) => {
-            const top = 960 - (960 - Y(t)) * 0.82;
-            return <rect key={t} className={s.bar} x={t * 1000 - 14} y={top} width={28} height={1000 - top} style={v({ "--b": i })} />;
-          })}
-          <path className={s.area} d={`${CURVE}L1000 1000L0 1000Z`} />
-          <path className={s.curve} d={CURVE} pathLength={1} />
+          <path className={s.journey} d={LINE} />
+          <path className={s.journey} data-return="" d={RETURN_ARC} />
         </svg>
         {STAGES.map((st) => (
-          <span key={st.label} className={s.stage} data-now={st.now || undefined} style={v({ "--x": `${st.t * 100}%`, "--y": `${Y(st.t) / 10}%`, "--t": st.t })}>
+          <span key={st.label} className={s.stage} data-now={st.now || undefined} style={v({ "--x": `${st.t * 100}%`, "--y": `${Y() / 10}%`, "--t": st.t })}>
             <i />
             <span>{st.label}</span>
           </span>
         ))}
-        <span className={s.chartNote}>Illustrative shape · not a result</span>
+        <span className={s.chartNote}>A customer’s path · no figures implied</span>
       </div>
     </div>
   );

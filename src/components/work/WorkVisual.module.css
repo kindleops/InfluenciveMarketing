@@ -299,6 +299,22 @@
   flex-direction: column;
   gap: 0.8em;
 }
+.gLog {
+  display: grid;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gLog li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  font-size: 0.82em;
+  color: rgb(255 255 255 / 0.78);
+}
 .legend {
   display: flex;
   align-items: center;

@@ -54,30 +54,7 @@
 .stageGap {
   position: relative;
   width: 100%;
-  height: clamp(18rem, 40vh, 26rem);
-}
-/* The canvas bleeds past the gap and the page width; its edges are
-   feathered so the horizon runs off into the void. */
-.stageGap .ascent {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(560px, 88vw);
-  translate: -50% -46%;
-  filter: drop-shadow(0 40px 80px rgb(91 124 255 / 0.18));
-}
-.stageGap .canvas {
-  position: absolute;
-  inset: auto;
-  height: auto;
-  top: -32%;
-  bottom: -32%;
-  left: 50%;
-  width: 100vw;
-  max-width: none;
-  translate: -50% 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  height: clamp(2.5rem, 6vh, 4.5rem);
 }
 
 
@@ -148,13 +125,9 @@
 }
 @media (max-width: 900px) {
   .stageGap {
-    height: clamp(15rem, 56vw, 24rem);
+    height: 2rem;
   }
-  .stageGap .canvas {
-    top: -6%;
-    bottom: -6%;
   }
-}
 .askFoot {
   display: flex;
   flex-wrap: wrap;

@@ -1352,6 +1352,9 @@ html:not(.js) .glyph :global(*),
   font-weight: 520;
 }
 .relText {
+  /* Sits in a 1fr grid row: without align-self it stretches past its three
+     clamped lines and shows the text after the ellipsis. */
+  align-self: start;
   font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--text-secondary);

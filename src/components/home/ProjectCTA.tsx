@@ -3,16 +3,12 @@ import type { CSSProperties } from "react";
 import { needs } from "@/content/intake";
 import { Button } from "@/components/ui/Button";
 import { SplitText } from "@/components/ui/Typography";
-import { Ascent } from "@/components/brand/Ascent";
-import { CtaAtmosphere } from "./CtaAtmosphere";
 import styles from "./ProjectCTA.module.css";
 
 /**
  * The final call to action — "What should I do next?"
  *
- * The resolution of the film: the headline returns at the hero's scale,
- * the page's geometry converges on the Ascent, the colour field settles
- * behind it — and only then is the question asked. The first intake question
+ * The headline returns at the hero's scale, then the question is asked. The first intake question
  * is asked right here; each answer deep-links into the consultation flow.
  */
 export function ProjectCTA() {
@@ -30,12 +26,10 @@ export function ProjectCTA() {
             className={`t-display-1 t-lit ${styles.title}`}
             lines={["The next version", <>of your company <em className="t-accent">starts here.</em></>]}
           />
-          {/* The closing shot: the Ascent, the studio's motif. Three planes,
-              one beam of light gaining spectrum as it climbs. */}
-          <div className={styles.stageGap} aria-hidden="true">
-            <CtaAtmosphere />
-            <Ascent variant="hero" className={styles.ascent} />
-          </div>
+          {/* The rising-chart illustration that stood here (the Ascent over
+              glass planes) read as an invented result and was removed
+              (Phase II immediate fixes). The question follows the headline. */}
+          <div className={styles.stageGap} aria-hidden="true" />
 
           <div
             className={`glass ${styles.ask}`}

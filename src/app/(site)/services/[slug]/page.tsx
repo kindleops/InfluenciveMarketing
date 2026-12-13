@@ -8,7 +8,7 @@ import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, ModelChapter, P
 import { SectionDock } from "@/components/landing/SectionDock";
 import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME, DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
-import { combosFor, industryBySlug, published, resolveRelated, serviceBySlug } from "@/seo/registry";
+import { answersForService, combosFor, industryBySlug, published, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 import { serviceVisual } from "@/components/home/ServiceVisuals";
 import { DemoChapter } from "@/components/demo/DemoChapter";
@@ -156,7 +156,7 @@ export default async function ServiceLanding({ params }: Props) {
         secondary={{ label: "Read the questions first", href: "#faq" }}
       />
 
-      <QuestionsChapter items={published.answers.filter((a) => a.related.services?.includes(p.slug))} />
+      <QuestionsChapter items={answersForService(p.slug)} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
       <ProjectCTA />

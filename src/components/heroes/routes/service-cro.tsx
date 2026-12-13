@@ -21,11 +21,13 @@ const NOTES: Record<Arm, string[]> = {
   b: ["States the outcome", "Price moved up", "Three fields", "Says what happens"],
 };
 
-/* Illustrative journey of 1,000 example visitors per arm. */
+/* Illustrative journey of 1,000 example visitors per arm. The gap is kept
+   modest on purpose: a variant that doubles its control is the claim this
+   page argues against, and at this sample size it would not yet be a result. */
 const STEPS = ["Land", "Read the offer", "Start the form", "Send it"];
 const JOURNEY: Record<Arm, number[]> = {
   a: [1000, 610, 150, 52],
-  b: [1000, 640, 270, 104],
+  b: [1000, 624, 178, 61],
 };
 
 function Mark({ n, on }: { n: number; on: boolean }) {

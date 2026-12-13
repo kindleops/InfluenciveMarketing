@@ -4,7 +4,6 @@ import { CapabilitiesHero } from "@/components/pages/CapabilitiesHero";
 import { CapabilityStack } from "@/components/home/CapabilityStack";
 import { ConnectedSystem } from "@/components/home/ConnectedSystem";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { ModuleCard } from "@/components/hero/ModuleCard";
 import { SectionHeading } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
@@ -63,9 +62,6 @@ export default function CapabilitiesPage() {
                 </p>
               </div>
               <div className={styles.layerBody}>
-                <div className={styles.moduleWrap} data-reveal="scale">
-                  <ModuleCard layer={l.id} />
-                </div>
               <div className={styles.caps}>
                 {l.capabilities.map((c) => (
                   <div key={c.name} className={styles.cap} data-reveal="up">

@@ -97,7 +97,7 @@ function Identity() {
   );
 }
 
-/* ---- Growth: measurement + acquisition dashboard ------------------------ */
+/* ---- Growth: measurement + acquisition workbench ------------------------ */
 function Growth() {
   const channels = [
     ["Organic", 38],
@@ -116,18 +116,27 @@ function Growth() {
           </div>
         ))}
       </div>
+      {/* The measurement plan, not a chart: a rising spend-vs-pipeline curve
+          stood here and read as an invented result (Phase II fixes). */}
       <div className={`${styles.sheet} ${styles.gChart}`}>
         <div className={styles.rowBetween}>
-          <span className={styles.micro}>Acquisition efficiency · illustrative</span>
-          <span className={styles.legend}>
-            <i /> Spend <i data-b="" /> Pipeline
-          </span>
+          <span className={styles.micro}>Measurement plan · illustrative</span>
         </div>
-        <svg viewBox="0 0 300 110" preserveAspectRatio="none" className={styles.gSvg}>
-          <path className={styles.gAreaB} d="M0 92 C 40 88, 60 80, 100 70 S 170 46, 210 38 S 270 18, 300 12 L300 110 L0 110Z" />
-          <path className={styles.gLineB} d="M0 92 C 40 88, 60 80, 100 70 S 170 46, 210 38 S 270 18, 300 12" />
-          <path className={styles.gLineA} d="M0 70 C 50 68, 80 72, 120 66 S 200 64, 240 62 S 280 60, 300 60" />
-        </svg>
+        <ol className={styles.gLog}>
+          {[
+            ["Qualified lead", "CRM stage, not a form fill"],
+            ["Blended CAC", "All spend over new customers"],
+            ["Payback", "Months to recover acquisition cost"],
+            ["Attribution", "Reconciled to the CRM weekly"],
+            ["Incrementality", "Holdout before budget moves"],
+            ["Revenue", "Booked, from billing, not the ad platform"],
+          ].map(([t, d]) => (
+            <li key={t}>
+              <span>{t}</span>
+              <span className={styles.micro}>{d}</span>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className={`${styles.sheet} ${styles.gAttr}`}>
         <span className={styles.micro}>Contribution by channel</span>

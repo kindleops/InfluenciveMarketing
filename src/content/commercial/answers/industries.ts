@@ -420,7 +420,7 @@ export const industryAnswers: AnswerPage[] = [
       },
     ],
     related: {
-      industries: ["fintech", "professional-services"],
+      industries: ["professional-services", "fintech"],
       services: ["content-marketing", "email-marketing"],
       answers: ["is-email-marketing-worth-it", "what-is-customer-acquisition-cost"],
     },
