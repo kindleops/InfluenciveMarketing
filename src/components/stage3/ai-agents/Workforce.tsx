@@ -537,6 +537,7 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
 
       {/* ---- The console: every panel reads the same moment of the run ---- */}
       <div className={s.console} ref={consoleRef}>
+        <h2 className={s.srOnly}>The run, panel by panel</h2>
         <section className={s.panel} data-area="transcript" aria-labelledby="wf-transcript">
           <header className={s.pHead}>
             <h3 id="wf-transcript">Transcript</h3>
