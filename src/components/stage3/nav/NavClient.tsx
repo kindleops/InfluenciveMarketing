@@ -172,7 +172,7 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
 
   // Close the sheet when the viewport grows past the phone layout.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1080px)");
+    const mq = window.matchMedia("(min-width: 1180px)");
     const on = () => mq.matches && setSheet(false);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);

@@ -40,6 +40,8 @@
   --s3-max: 1520px;
 }
 .s3-root *, .s3-root *::before, .s3-root *::after { box-sizing: border-box; }
+/* In-page anchors land below the fixed header. */
+.s3-root [id] { scroll-margin-top: 88px; }
 .s3-root :focus-visible { outline: 2px solid var(--s3-accent-glint); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .s3-root *, .s3-root *::before, .s3-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }

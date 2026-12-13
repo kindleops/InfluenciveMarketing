@@ -1,7 +1,7 @@
 .header {
   --n-ink: #f1f0ec;
   --n-ink-2: #a9a8a3;
-  --n-ink-3: #706f6b;
+  --n-ink-3: #8a8984; /* 5.6:1 on the bar: small text meets AA */
   --n-surface: #0b0c0f;
   --n-bar: rgba(8, 9, 11, 0.94);
   --n-line: rgba(255, 255, 255, 0.1);
@@ -18,7 +18,7 @@
 .header[data-tone="light"] {
   --n-ink: #111214;
   --n-ink-2: #4c4b47;
-  --n-ink-3: #7f7d77;
+  --n-ink-3: #6b6964; /* 5.0:1 */
   --n-surface: #f6f5f1;
   --n-bar: rgba(244, 242, 236, 0.95);
   --n-line: rgba(17, 18, 20, 0.12);
@@ -28,6 +28,11 @@
 }
 .header[data-hidden] {
   transform: translateY(-100%);
+}
+/* A hidden header comes back whenever focus is inside it (skip link, Tab
+   back into the bar), so keyboard users never operate invisible controls. */
+.header:focus-within {
+  transform: none;
 }
 .skip {
   position: absolute;

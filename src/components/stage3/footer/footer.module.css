@@ -2,7 +2,7 @@
   --f-bg: #060709;
   --f-ink: #ecebe6;
   --f-ink-2: #a4a39e;
-  --f-ink-3: #6c6b67;
+  --f-ink-3: #8a8984; /* 5.7:1: the 13px legal row meets AA */
   --f-line: rgba(255, 255, 255, 0.09);
   --f-deboss: #111215;
   --f-hi: rgba(255, 255, 255, 0.045);
@@ -18,7 +18,7 @@
   --f-bg: #efede7;
   --f-ink: #121316;
   --f-ink-2: #4f4e4a;
-  --f-ink-3: #85837c;
+  --f-ink-3: #67655f; /* 5.0:1 */
   --f-line: rgba(17, 18, 20, 0.12);
   --f-deboss: #e6e3dc;
   --f-hi: rgba(255, 255, 255, 0.9);
