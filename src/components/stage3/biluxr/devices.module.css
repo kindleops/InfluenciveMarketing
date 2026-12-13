@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------ shared glass */
+.img { object-fit: cover; object-position: top center; }
+.glass {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 27%, transparent 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 30%);
+  mix-blend-mode: screen;
+}
+.sweep {
+  position: absolute; inset: -10% -60%; pointer-events: none; z-index: 4;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 250, 240, 0.0) 42%, rgba(255, 250, 240, 0.16) 48%, rgba(255, 250, 240, 0.03) 53%, transparent 58%);
+  mix-blend-mode: screen;
+  transform: translateX(-70%);
+  animation: sweep 2.6s 0.5s var(--s3-ease-move) both;
+}
+@keyframes sweep { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
+@supports (animation-timeline: view()) {
+  .sweep { animation: sweep linear both; animation-timeline: view(); animation-range: entry 30% cover 65%; }
+}
+
+/* ------------------------------------------------------------------ phone */
+.phone {
+  --pw: 320px;
+  position: relative; margin: 0; width: var(--pw); flex: none;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+.phoneBody {
+  position: relative; padding: calc(var(--pw) * 0.034);
+  border-radius: calc(var(--pw) * 0.165);
+  /* Black chrome: hard specular bands on a near-black body */
+  background:
+    linear-gradient(135deg, #4a4b4f 0%, #101012 9%, #26272a 21%, #060607 38%, #141416 55%, #050506 72%, #2c2d30 88%, #5a5b60 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+.phoneBody::before { /* inner bezel ring */
+  content: ""; position: absolute; inset: calc(var(--pw) * 0.016); border-radius: calc(var(--pw) * 0.15);
+  background: #020203; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.phoneScreen {
+  position: relative; overflow: hidden; z-index: 1;
+  border-radius: calc(var(--pw) * 0.128);
+  aspect-ratio: 390 / 745; background: #0a0a0b;
+  display: grid; grid-template-rows: 47fr 664fr 34fr;
+}
+.status { position: relative; background: #0d0d0e; }
+.island {
+  position: absolute; left: 50%; top: 22%; width: 30%; height: 56%; transform: translateX(-50%);
+  border-radius: 999px; background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.island::after { /* lens glint */
+  content: ""; position: absolute; right: 12%; top: 30%; width: 14%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3242, #07080b 70%);
+}
+.batt {
+  position: absolute; right: 9%; top: 40%; width: 6.5%; height: 22%; border-radius: 3px;
+  border: 1px solid rgba(236, 235, 230, 0.55);
+}
+.batt::after { content: ""; position: absolute; inset: 1.5px 30% 1.5px 1.5px; background: rgba(236, 235, 230, 0.8); border-radius: 1px; }
+.phoneShot { position: relative; overflow: hidden; }
+.home { position: relative; background: #0b0b0c; display: grid; place-items: center; }
+.home span { width: 36%; height: 13%; min-height: 3px; border-radius: 999px; background: rgba(236, 235, 230, 0.7); }
+.btnL, .btnL2, .btnR {
+  position: absolute; width: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, #3a3b3e, #0d0d0e 60%, #2a2b2e);
+}
+.btnL { left: -2px; top: 20%; height: 6%; }
+.btnL2 { left: -2px; top: 29%; height: 10%; }
+.btnR { right: -2px; top: 26%; height: 14%; }
+
+/* ---------------------------------------------------------------- display */
+.display {
+  --dw: 980px;
+  position: relative; margin: 0; width: var(--dw); max-width: 100%;
+  filter: drop-shadow(0 50px 70px rgba(0, 0, 0, 0.6)) drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+}
+.displayBody {
+  position: relative; padding: clamp(6px, 1.25%, 14px);
+  border-radius: clamp(8px, 1.6%, 18px);
+  background:
+    linear-gradient(160deg, #46474b 0%, #111113 7%, #1c1d1f 40%, #060607 60%, #232427 92%, #4a4b4f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+.displayScreen {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 10;
+  border-radius: clamp(2px, 0.5%, 6px); background: #0a0a0b;
+  box-shadow: 0 0 0 1px #000;
+}
+.stand { position: relative; height: clamp(40px, 9vw, 120px); display: grid; justify-items: center; }
+.neck {
+  width: 16%; height: 100%;
+  background: linear-gradient(90deg, #121214 0%, #3a3b3f 18%, #0c0c0d 40%, #1d1e21 70%, #4a4b50 92%, #121214 100%);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+.foot {
+  position: absolute; bottom: -6px; width: 30%; height: 8px; border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #4a4b50, #111113 60%);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep { display: none; }
+}

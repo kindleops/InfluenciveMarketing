@@ -2,8 +2,13 @@
    Motion — reveal choreography
 
    Elements opt in with [data-reveal="<variant>"]; <Reveal> / useReveal toggle
-   [data-inview]. States are only hidden when JS is present (html.js), so the
-   site is fully readable without scripts.
+   [data-inview].
+
+   Content is never hidden waiting for a scroll trigger: the hidden starting
+   states below apply only under html.reveal-motion, which nothing sets
+   (founder directive, 13 Dec 2026: content stays visible and usable without
+   animation). Above-the-fold entrances ([data-above]) still play from the
+   first paint, on a timer, not on scroll.
 
    Variants
      up      rise + fade (default content entrance)
@@ -24,26 +29,26 @@ html.js [data-reveal] {
 }
 
 /* enter tier — content arrives: a short rise out of a slight defocus. */
-html.js [data-reveal="up"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="up"]:not([data-inview]) {
   opacity: 0;
   transform: translate3d(0, var(--m-enter-distance), 0);
   filter: blur(var(--m-enter-blur));
 }
-html.js [data-reveal="fade"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="fade"]:not([data-inview]) {
   opacity: 0;
 }
 html.js [data-reveal="mask"] {
   --reveal-dur: var(--m-reveal-dur);
   transition-timing-function: var(--m-reveal-ease);
 }
-html.js [data-reveal="mask"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="mask"]:not([data-inview]) {
   clip-path: inset(0 0 100% 0);
   transform: translate3d(0, 6%, 0);
 }
 html.js [data-reveal="mask"][data-inview] {
   clip-path: inset(0 0 0 0);
 }
-html.js [data-reveal="blur"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="blur"]:not([data-inview]) {
   opacity: 0;
   filter: blur(var(--m-reveal-blur));
   transform: scale(1.02);
@@ -54,7 +59,7 @@ html.js [data-reveal="scale"] {
   --reveal-dur: var(--m-reveal-dur);
   transition-timing-function: var(--m-reveal-ease);
 }
-html.js [data-reveal="scale"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="scale"]:not([data-inview]) {
   opacity: 0;
   filter: blur(var(--m-reveal-blur));
   transform: perspective(1600px) translate3d(0, var(--m-reveal-distance), -80px) rotateX(7deg) scale(var(--m-reveal-scale));
@@ -64,7 +69,7 @@ html.js [data-reveal="line"] {
   transition-timing-function: var(--m-cinematic-ease);
   transform-origin: left center;
 }
-html.js [data-reveal="line"]:not([data-inview]) {
+html.js.reveal-motion [data-reveal="line"]:not([data-inview]) {
   transform: scaleX(0);
 }
 
@@ -80,7 +85,7 @@ html.js [data-reveal="line"]:not([data-inview]) {
   display: inline-block;
   will-change: transform;
 }
-html.js [data-split="lines"]:not([data-inview]) .split-line > span {
+html.js.reveal-motion [data-split="lines"]:not([data-inview]) .split-line > span {
   transform: translate3d(0, 108%, 0) rotate(1.5deg);
 }
 html.js [data-split="lines"] .split-line > span {
@@ -105,7 +110,7 @@ html.js [data-split="chars"] .char {
     filter 900ms var(--ease-out);
   transition-delay: calc(var(--reveal-delay, 0ms) + var(--line-index, 0) * 90ms + var(--ci, 0) * 15ms);
 }
-html.js [data-split="chars"]:not([data-inview]) .char {
+html.js.reveal-motion [data-split="chars"]:not([data-inview]) .char {
   transform: translate3d(0, 104%, 0);
   opacity: 0;
   filter: blur(5px);
@@ -119,7 +124,7 @@ html.js [data-stagger] > * {
     filter var(--m-enter-dur) var(--m-enter-ease);
   transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger));
 }
-html.js [data-stagger]:not([data-inview]) > * {
+html.js.reveal-motion [data-stagger]:not([data-inview]) > * {
   opacity: 0;
   transform: translate3d(0, calc(var(--m-enter-distance) * 0.75), 0);
   filter: blur(calc(var(--m-enter-blur) * 0.6));
@@ -250,24 +255,24 @@ html[data-intro="running"] header * {
     transition-delay: 0ms !important;
     transition-property: opacity !important;
   }
-  html.js [data-reveal]:not([data-inview]),
-  html.js [data-stagger]:not([data-inview]) > * {
+  html.js.reveal-motion [data-reveal]:not([data-inview]),
+  html.js.reveal-motion [data-stagger]:not([data-inview]) > * {
     transform: none !important;
     filter: none !important;
     clip-path: none !important;
   }
-  html.js [data-split]:not([data-inview]) .split-line > span {
+  html.js.reveal-motion [data-split]:not([data-inview]) .split-line > span {
     transform: none !important;
     opacity: 0;
   }
-  html.js [data-split="chars"]:not([data-inview]) .char {
+  html.js.reveal-motion [data-split="chars"]:not([data-inview]) .char {
     transform: none !important;
     filter: none !important;
   }
   html.js [data-split][data-inview] .split-line > span {
     opacity: 1;
   }
-  html.js [data-reveal="line"]:not([data-inview]) {
+  html.js.reveal-motion [data-reveal="line"]:not([data-inview]) {
     transform: none !important;
     opacity: 0;
   }

@@ -6,15 +6,10 @@ import { openSearch } from "@/components/search/CommandPalette";
 import s from "./chat.module.css";
 
 /*
- * The answer as an AI conversation: the question types itself into a
- * composer and is sent, an orb thinks, and the answer streams in.
- *
- * Everything is in the server HTML from the start — the h1 is the question,
- * the first paragraph is the full answer — so search engines, AI crawlers,
- * screen readers and visitors without scripts get the finished page. The
- * animation only changes what is visible, never what is there; text that
- * hasn't "arrived" yet keeps its space (visibility: hidden), so nothing
- * shifts as it streams. Reduced motion skips straight to the end.
+ * Answers, set as a conversation. On answer pages the question and the full
+ * answer render statically (no typing, thinking or streaming), so nothing
+ * waits and nothing shifts. Only the /answers hub's demo still plays its
+ * sequence (AskDemo).
  */
 
 type Phase = "idle" | "typing" | "sent" | "thinking" | "streaming" | "done";
@@ -114,82 +109,25 @@ export function AnswerChat({
   topic: string;
   suggestions: { q: string; href: string }[];
 }) {
-  // SSR and first paint show the finished conversation ("done"); the
-  // sequence starts after hydration. html.js + data-chat="pending" hides the
-  // unfinished parts before paint so there is no flash.
-  const [phase, setPhase] = useState<Phase | "pending">("pending");
-  const [typed, setTyped] = useState("");
-  const stream = useStream(answer, phase === "streaming");
-  useEffect(() => {
-    if (reduced()) {
-      setPhase("done");
-      return;
-    }
-    let live = true;
-    (async () => {
-      setPhase("typing");
-      await wait(350);
-      for (let i = 1; i <= question.length && live; i++) {
-        setTyped(question.slice(0, i));
-        await wait(18 + Math.random() * 32);
-      }
-      if (!live) return;
-      await wait(260);
-      setPhase("sent");
-      await wait(520);
-      setPhase("thinking");
-      await wait(1150);
-      if (live) setPhase("streaming");
-    })();
-    return () => {
-      live = false;
-    };
-  }, [question]);
-
-  useEffect(() => {
-    if (phase === "streaming" && stream.done) {
-      const t = setTimeout(() => setPhase("done"), 200);
-      return () => clearTimeout(t);
-    }
-  }, [phase, stream.done]);
-
-  const showBubble = phase === "pending" || phase === "sent" || phase === "thinking" || phase === "streaming" || phase === "done";
-  const orbState = phase === "thinking" ? "thinking" : phase === "streaming" ? "streaming" : "idle";
-
+  // Static by design: the question and the full answer are on screen at first
+  // paint, in their final layout. (The earlier typed-question / thinking /
+  // streaming sequence hid the answer for seconds and shifted the layout.)
   return (
-    <div className={s.chat} data-chat={phase}>
+    <div className={s.chat} data-chat="done">
       <div className={s.thread}>
-        <div className={s.userRow} data-show={showBubble || undefined}>
-          {/* The question being typed and sent, in the slot its bubble lands in. */}
-          <div className={s.draft} aria-hidden="true">
-            <span className={s.draftText}>
-              {typed || <span className={s.draftPh}>Ask anything</span>}
-              <span className={s.typeCaret} />
-            </span>
-            <span className={s.send} data-pressed={phase === "sent" || undefined}>
-              <SendIcon />
-            </span>
-          </div>
+        <div className={s.userRow} data-show>
           <h1 id="page-title" className={s.bubble}>
             {question}
           </h1>
         </div>
 
         <div className={s.botRow}>
-          <Orb state={orbState} />
-          <div className={s.msg} data-glow={phase === "thinking" || phase === "streaming" || undefined}>
+          <Orb />
+          <div className={s.msg}>
             <div className={s.msgHead}>
               <span>Answer · {topic}</span>
-              <span className={s.thinking} aria-hidden="true">
-                Thinking
-                <i />
-                <i />
-                <i />
-              </span>
             </div>
-            <p className={s.answer}>
-              <Streamed words={stream.words} n={phase === "streaming" ? stream.n : phase === "done" || phase === "pending" ? stream.words.length : 0} caret />
-            </p>
+            <p className={s.answer}>{answer}</p>
             <div className={s.pointsWrap}>
               <ol className={s.points} role="list" aria-label="Key points">
                 {points.map((p, i) => (
@@ -219,7 +157,7 @@ export function AnswerChat({
   );
 }
 
-/** Related questions: open one and its answer streams in. */
+/** Related questions: open one and its full answer is there at once. */
 export function StreamFaqs({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <ul className={s.faqs} role="list">
@@ -231,30 +169,16 @@ export function StreamFaqs({ faqs }: { faqs: { q: string; a: string }[] }) {
 }
 
 function StreamFaq({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  const [go, setGo] = useState(0);
-  const stream = useStream(a, go > 0, 22, go);
   return (
     <li>
-      <details
-        className={`glass ${s.faq}`}
-        data-level="2"
-        data-liquid=""
-        onToggle={(e) => {
-          const o = (e.currentTarget as HTMLDetailsElement).open;
-          setOpen(o);
-          if (o) setGo((g) => g + 1);
-        }}
-      >
+      <details className={`glass ${s.faq}`} data-level="2" data-liquid="">
         <summary>
           <span className={s.faqQ}>{q}</span>
           <i aria-hidden="true" />
         </summary>
         <div className={s.faqA}>
-          <Orb state={open && !stream.done ? "streaming" : "idle"} size={26} />
-          <p>
-            <Streamed words={stream.words} n={go > 0 ? stream.n : stream.words.length} caret />
-          </p>
+          <Orb size={26} />
+          <p>{a}</p>
         </div>
       </details>
     </li>
