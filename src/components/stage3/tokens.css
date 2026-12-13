@@ -1,0 +1,46 @@
+/* Stage 3 shared tokens. Scoped to the preview routes (.s3-root), so the live
+   site is untouched. Corporate identity is provisional and aligned with the
+   identity engagement's direction (black chrome, titanium, electric cobalt):
+   the accent is one token and can be replaced in one line. Product worlds own
+   their own palettes; they do not inherit the corporate accent. */
+.s3-root {
+  /* Corporate */
+  --s3-accent: #2f5bff;            /* ultramarine / electric cobalt (provisional) */
+  --s3-accent-deep: #1a33b8;
+  --s3-accent-glint: #8fa8ff;
+  --s3-black-chrome: #07080a;
+  --s3-obsidian: #0d0e11;
+  --s3-graphite: #17191d;
+  --s3-titanium: #8d8a84;
+  --s3-platinum: #d9dadc;
+  --s3-paper: #f4f2ec;
+  --s3-ink: #111214;
+  --s3-white-arch: #f3f2ee;
+  /* Reserved system states, never decoration */
+  --s3-vermilion: #e2492b;         /* revision marks, technical alarms */
+  --s3-signal: #22a36a;            /* operational health */
+  --s3-amber: #f0ad3c;             /* awaiting a person */
+
+  /* Type families */
+  --s3-sans: var(--s3-archivo), ui-sans-serif, system-ui, sans-serif;
+  --s3-grotesk: var(--s3-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --s3-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --s3-mono: var(--s3-plex), ui-monospace, Menlo, monospace;
+
+  /* Motion */
+  --s3-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --s3-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --s3-ease-travel: cubic-bezier(0.2, 1, 0.2, 1);
+  --s3-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --s3-micro: 140ms;
+  --s3-ui: 240ms;
+  --s3-reveal: 620ms;
+
+  --s3-gutter: clamp(16px, 4vw, 56px);
+  --s3-max: 1520px;
+}
+.s3-root *, .s3-root *::before, .s3-root *::after { box-sizing: border-box; }
+.s3-root :focus-visible { outline: 2px solid var(--s3-accent-glint); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .s3-root *, .s3-root *::before, .s3-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

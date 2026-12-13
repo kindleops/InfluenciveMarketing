@@ -23,13 +23,15 @@
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.0",
     "@opennextjs/cloudflare": "^1.20.18",
+    "@types/three": "0.181.0",
     "geist": "^1.7.2",
     "lenis": "^1.3.26",
     "motion": "^13.4.4",
     "next": "^16.4.6",
     "postgres": "^3.4.7",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "three": "0.181.2"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
