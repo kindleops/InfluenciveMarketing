@@ -58,10 +58,10 @@ export type DecisionDef = { key: string; title: string; category: DecisionCatego
 const D = (category: DecisionCategory, key: string, title: string, activation?: string): DecisionDef => ({ key, title, category, activation: activation ?? CATEGORIES[category].activation });
 
 export const DECISIONS: DecisionDef[] = [
-  D("architecture", "arch.database", "Production database: Neon Launch behind Cloudflare Hyperdrive", `${RUNBOOK}: create the database and the Hyperdrive binding`),
+  D("architecture", "arch.database", "Production database: an isolated project in the existing database organization, behind Cloudflare Hyperdrive", `${RUNBOOK}: create the database and the Hyperdrive binding`),
   D("architecture", "arch.staging", "A free staging database separate from production", `${RUNBOOK}: staging database`),
   D("architecture", "arch.cloudflare_standard", "Cloudflare Workers on the standard plan for hosting", `${RUNBOOK}: Workers plan`),
-  D("architecture", "arch.cloudflare_account", "Cloudflare account structure and who holds access", `${RUNBOOK}: account and member setup`),
+  D("architecture", "arch.cloudflare_account", "Dedicated resources and per-Worker scoped tokens in the existing Cloudflare account", `${RUNBOOK}: account and member setup`),
   D("architecture", "arch.email_workspace", "Company email on the existing Google Workspace: one mailbox with aliases", "Google Workspace admin console, by a person (docs/phase-x/NOTIFICATIONS-AND-EMAIL.md)"),
   D("architecture", "arch.transactional_email", "Transactional email through Resend with an authenticated sending identity", "DNS records and Resend domain verification by a person; OUTBOUND_EMAIL stays off until act.outbound_email"),
   D("architecture", "arch.inquiry_alerts", "How new inquiries alert the studio", "Inquiry alert configuration set by a person (docs/phase-x/NOTIFICATIONS-AND-EMAIL.md)"),
@@ -86,8 +86,8 @@ export const DECISIONS: DecisionDef[] = [
   D("price", "price.recurring_fees", "Managed-service recurring fees", "Workspace → Commercial model → Managed band approval and Catalog price approvals"),
   D("price", "price.ai_usage_rate", "Rate for AI usage above the included allowance", "Recurring service terms and Catalog, approved by a person"),
 
-  D("spending", "spend.workers_paid", "Paid Cloudflare Workers plan"),
-  D("spending", "spend.neon_launch", "Neon Launch subscription"),
+  D("spending", "spend.workers_paid", "Paid Cloudflare Workers plan (the existing subscription; no new charge)"),
+  D("spending", "spend.database", "Production database compute (new project in the existing paid organization)"),
   D("spending", "spend.workspace_seat", "Additional Google Workspace seat"),
   D("spending", "spend.trademark", "Trademark filing"),
   D("spending", "spend.counsel", "Legal counsel engagement"),
