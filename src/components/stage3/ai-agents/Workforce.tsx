@@ -103,22 +103,48 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
     totalRef.current = run.total;
   }, [run.total]);
   const [inView, setInView] = useState(true);
-  const [envOnScreen, setEnvOnScreen] = useState(false);
-  const [slotInView, setSlotInView] = useState(true);
-  const [isPhone, setIsPhone] = useState(false);
+  // Phone only: the gate may float while the visitor is inside the demo, past the gate's own slot,
+  // and the console still runs below the fold. It never floats over the hero or the sections after the console.
+  const [gateFloat, setGateFloat] = useState(false);
   const slotRef = useRef<HTMLDivElement>(null);
+  const consoleRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = slotRef.current;
     const m = matchMedia("(max-width: 760px)");
-    const onM = () => setIsPhone(m.matches);
-    onM();
-    m.addEventListener("change", onM);
-    if (!el) return () => m.removeEventListener("change", onM);
-    const io = new IntersectionObserver(([e]) => setSlotInView(e.isIntersecting), { threshold: 0.6 });
-    io.observe(el);
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const slot = slotRef.current;
+      const con = consoleRef.current;
+      if (!m.matches || !slot || !con) {
+        setGateFloat(false);
+        return;
+      }
+      const vh = window.innerHeight;
+      // The slot has left through the top, and the console still covers the bottom of the screen
+      // (with room for the floating bar), so the bar only ever sits over demo panels.
+      const inside = slot.getBoundingClientRect().bottom < 0 && con.getBoundingClientRect().bottom > vh + 24;
+      // It also steps aside while a panel heading passes through the band it would cover.
+      const band = vh - 150;
+      const overHeading =
+        inside &&
+        [...con.querySelectorAll("h3")].some((h) => {
+          const b = h.getBoundingClientRect();
+          return b.bottom > band && b.top < vh;
+        });
+      setGateFloat(inside && !overHeading);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    m.addEventListener("change", onScroll);
     return () => {
-      io.disconnect();
-      m.removeEventListener("change", onM);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      m.removeEventListener("change", onScroll);
     };
   }, []);
 
@@ -134,13 +160,10 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting && !document.hidden), { threshold: 0.12 });
     io.observe(el);
-    const io2 = new IntersectionObserver(([e]) => setEnvOnScreen(e.isIntersecting));
-    io2.observe(el);
     const onVis = () => setInView((v) => (document.hidden ? false : v || el.getBoundingClientRect().top < innerHeight));
     document.addEventListener("visibilitychange", onVis);
     return () => {
       io.disconnect();
-      io2.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
@@ -354,9 +377,28 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
     const el = listRef.current;
     if (el && sel === null) el.scrollTop = el.scrollHeight;
   }, [shown.length, sel, filter]);
+  // The context board keeps its newest fact in view, and its top edge always lands on a whole fact:
+  // a spacer under the list absorbs the remainder, so no fact opens cut in half.
   useEffect(() => {
     const el = ctxRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    const fit = () => {
+      const items = [...el.children] as HTMLElement[];
+      const box = el.clientHeight;
+      let used = 0;
+      for (let k = items.length - 1; k >= 0; k--) {
+        const h = items[k].offsetHeight + (k < items.length - 1 ? 1 : 0); // 1px grid gap
+        if (used + h > box) break;
+        used += h;
+      }
+      const overflowing = el.scrollHeight - parseFloat(el.style.paddingBottom || "0") > box + 1;
+      el.style.paddingBottom = overflowing ? `${Math.max(0, box - used)}px` : "";
+      el.scrollTop = el.scrollHeight;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [r.facts.length]);
 
   /* -- the gate ---------------------------------------------------------- */
@@ -376,8 +418,8 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
               : "Decision recorded. Closing the run."
             : "Opens after independent verification. Anything that would leave the run stops here for a person.";
 
-  // Phone: while the run waits and the gate's own slot is off screen, the gate floats at the bottom.
-  const phoneGate = r.gate === "waiting" && envOnScreen && !slotInView && isPhone;
+  // Phone: while the run waits and the visitor has scrolled past the gate into the console, it floats at the bottom.
+  const phoneGate = r.gate === "waiting" && gateFloat;
 
   const meters: { k: string; v: string; f: number; note: string }[] = [
     { k: "Calls", v: `${r.calls} / ${BUDGET.calls}`, f: r.calls / BUDGET.calls, note: "ceiling per run" },
@@ -462,7 +504,7 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
             <p className={s.gateHead}>
               <i aria-hidden="true" />
               Human approval{r.gateRound === 2 ? " · round 2" : ""}
-              {phoneGate && <span className={s.gateShort}>{draftName} verified</span>}
+              {phoneGate && <span className={s.gateShort} aria-hidden="true">{draftName} verified</span>}
             </p>
             <p className={s.gateText}>{gateText}</p>
             <div className={s.gateBtns}>
@@ -494,7 +536,7 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
       </div>
 
       {/* ---- The console: every panel reads the same moment of the run ---- */}
-      <div className={s.console}>
+      <div className={s.console} ref={consoleRef}>
         <section className={s.panel} data-area="transcript" aria-labelledby="wf-transcript">
           <header className={s.pHead}>
             <h3 id="wf-transcript">Transcript</h3>

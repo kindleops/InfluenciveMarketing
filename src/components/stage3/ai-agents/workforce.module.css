@@ -1068,10 +1068,13 @@
   max-height: 330px;
   overflow: auto;
   display: grid;
+  align-content: start;
   gap: 1px;
   scrollbar-width: thin;
+  scroll-snap-type: y proximity;
 }
 .facts li {
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "key src" "val val" "by by";
@@ -1490,6 +1493,7 @@
       0 20px 50px rgba(0, 0, 0, 0.75);
     background: #0a1a1c;
     padding: 12px 14px 12px;
+    animation: gateRise 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   /* Floating, the gate keeps only its decision; the full text stays for screen readers. */
   .gate[data-phone] .gateText {
@@ -1542,6 +1546,11 @@
   .transcript {
     max-height: 440px;
   }
+  /* On a phone the board is read in the page's own scroll: every fact whole, from the first. */
+  .facts {
+    max-height: none;
+    overflow: visible;
+  }
   .tRow {
     grid-template-columns: 62px minmax(0, 1fr) auto;
     column-gap: 8px;
@@ -1554,7 +1563,17 @@
   }
 }
 
+@keyframes gateRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .gate[data-phone] {
+    animation: none;
+  }
   .canvas {
     transition: opacity 150ms linear;
   }

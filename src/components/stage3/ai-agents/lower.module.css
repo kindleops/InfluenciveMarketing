@@ -472,51 +472,119 @@
   font-size: 11.5px !important;
 }
 
-/* Ladder: the approval aperture opening one stage at a time */
+/* Ladder: a plain timeline of artefacts. Each stage is the document it hands over,
+   set on a slide of optical glass; amber marks the gate before the next stage. */
 .ladder {
+  --gap: clamp(18px, 2.4vw, 40px);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0 clamp(18px, 2.4vw, 40px);
-  position: relative;
-}
-.ladder::before {
-  /* the light that passes further through each open gate */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: clamp(44px, 4vw, 56px);
-  height: 2px;
-  background: linear-gradient(90deg, rgba(191, 243, 255, 0.05), rgba(191, 243, 255, 0.25) 40%, var(--ice));
-  box-shadow: 0 0 18px rgba(191, 243, 255, 0.25);
+  grid-template-rows: repeat(6, auto);
+  gap: 0 var(--gap);
 }
 .lStage {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
 }
-.lAp {
+.lPlate {
+  grid-row: 1;
   position: relative;
-  width: clamp(88px, 8vw, 112px);
-  aspect-ratio: 1;
-  margin-bottom: 22px;
+  margin: 0;
+  padding: 14px 14px 16px;
+  border-radius: 6px;
+  /* clear glass: a faint tint that catches light at the corners, no frost, no blur */
+  background: linear-gradient(155deg, rgba(233, 252, 255, 0.075), rgba(127, 201, 210, 0.015) 42%, rgba(191, 243, 255, 0.045));
+  box-shadow:
+    inset 0 0 0 1px rgba(225, 250, 255, 0.16),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+    /* the slide's edge, seen in depth */
+    4px 4px 0 -1px #0b2226,
+    4px 4px 0 0 rgba(160, 228, 238, 0.12),
+    0 34px 60px -34px rgba(0, 0, 0, 0.9);
 }
-.lAp svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.8));
+.lPlate::before {
+  /* the specular line along the top edge */
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 40%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent);
 }
-.lN {
-  margin: 0 0 4px;
-  font-size: 12.5px;
-  font-weight: 600;
+.lPlate figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
   color: var(--ink3);
 }
+.lPlate figcaption code {
+  color: #8fd4df;
+  font-size: 11.5px;
+}
+.lPlate dl {
+  margin: 0;
+}
+.lPlate dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.lPlate dt {
+  color: var(--ink3);
+}
+.lPlate dt code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.lPlate dd {
+  margin: 0;
+  color: var(--ink2);
+}
+.lPlate div[data-tone="never"] dd,
+.lPlate div[data-tone="never"] dt {
+  color: var(--red);
+}
+.lPlate div[data-tone="wait"] dd,
+.lPlate div[data-tone="wait"] dt {
+  color: var(--amber);
+}
+.lRule {
+  /* one hairline joins the stages; the amber mark is the gate at the end of each */
+  grid-row: 2;
+  position: relative;
+  height: 1px;
+  margin: 26px calc(-1 * var(--gap)) 26px 0;
+  background: var(--line2);
+}
+.lStage:last-child .lRule {
+  margin-right: 0;
+}
+.lRule::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--gap) / 2);
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: var(--amber);
+}
+.lStage:last-child .lRule::after {
+  right: 0;
+}
 .lName {
+  grid-row: 3;
   margin: 0 0 10px;
   font-family: var(--s3-sans);
   font-weight: 500;
@@ -525,6 +593,7 @@
   letter-spacing: -0.01em;
 }
 .lWhat {
+  grid-row: 4;
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.55;
@@ -538,6 +607,9 @@
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
+.lGet {
+  grid-row: 5;
+}
 .lGet span,
 .lGate span {
   display: block;
@@ -547,7 +619,7 @@
   margin-bottom: 2px;
 }
 .lGate {
-  margin-top: auto;
+  grid-row: 6;
   color: var(--amber);
 }
 .team {
@@ -754,29 +826,25 @@
   }
   .ladder {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     gap: 0;
   }
-  .ladder::before {
-    left: clamp(44px, 4vw, 56px);
-    right: auto;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(180deg, rgba(191, 243, 255, 0.05), rgba(191, 243, 255, 0.25) 40%, var(--ice));
-  }
   .lStage {
-    display: grid;
-    grid-template-columns: clamp(88px, 8vw, 112px) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "ap n n" "ap name name" "ap what what" "ap get gate";
-    column-gap: 28px;
-    padding-bottom: 40px;
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "name plate" "what plate" "get plate" "gate plate";
+    align-content: start;
+    column-gap: clamp(24px, 4vw, 48px);
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--line2);
   }
-  .lAp {
-    grid-area: ap;
+  .lPlate {
+    grid-area: plate;
+    align-self: start;
   }
-  .lN {
-    grid-area: n;
+  .lRule {
+    display: none;
   }
   .lName {
     grid-area: name;
@@ -789,7 +857,7 @@
   }
   .lGate {
     grid-area: gate;
-    margin-top: 0;
+    margin-bottom: 0;
   }
 }
 
@@ -868,15 +936,12 @@
     padding: 3px 0 0;
   }
   .lStage {
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "ap n" "ap name" "ap what" "ap get" "ap gate";
-    column-gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "what" "plate" "get" "gate";
+    padding: 24px 0 28px;
   }
-  .lAp {
-    width: 64px;
-  }
-  .ladder::before {
-    left: 32px;
+  .lPlate {
+    margin: 0 4px 18px 0;
   }
   .relStrip span {
     width: 30px;

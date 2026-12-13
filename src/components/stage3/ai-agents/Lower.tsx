@@ -6,8 +6,8 @@ import s from "./lower.module.css";
 /*
  * The lower page: how the workforce above is built, governed, evaluated and
  * deployed, shown through the artefacts the work actually produces (a roster,
- * a tool manifest, a policy file, an evaluation suite, a failure taxonomy, a
- * delivery ladder). Server-rendered; every manifest, rule and case is an
+ * a tool manifest, a policy file, an evaluation suite, a failure taxonomy, and
+ * the artefact each delivery stage hands over). Server-rendered; every manifest, rule and case is an
  * illustration, labelled as such.
  */
 
@@ -108,12 +108,86 @@ const TAXONOMY: [string, string, string, string][] = [
   ["Disagreement with a person", "Changes requested again and again", "One revision, then the run is handed over", "EV-08"],
 ];
 
-const LADDER: [string, string, string, string][] = [
-  ["Define the job", "Goal, inputs, systems, what finished looks like and what the agent must never do. We also decide whether it needs an agent at all, or a simpler fixed sequence.", "Job specification, tool list, risk register", "You sign off the specification"],
-  ["Build the evaluation set", "Real cases, including edge cases and adversarial ones, each with its expected outcome. This set is the definition of working.", "The evaluation suite", "The bar for release is agreed"],
-  ["Build the tools and the loop", "Tools against your systems, retrieval where needed, limits and approval points, iterated against the suite rather than impressions.", "Tool manifests, policy file, traces", "The suite passes at the agreed bar"],
-  ["Pilot with supervision", "A small group, approval on every consequential action, traces reviewed daily. Each new failure becomes a new case.", "Pilot report and new cases", "You decide what may run without approval"],
-  ["Operate and hand over", "Alerts on success rate, escalations and spend. Every tool and prompt documented; your team trained to read traces and extend the suite.", "Runbook, dashboards, training", "Your team owns it"],
+type Artefact = { file: string; rows: [key: string, value: string, tone?: "never" | "wait"][] };
+const LADDER: [string, string, string, string, Artefact][] = [
+  [
+    "Define the job",
+    "Goal, inputs, systems, what finished looks like and what the agent must never do. We also decide whether it needs an agent at all, or a simpler fixed sequence.",
+    "Job specification, tool list, risk register",
+    "You sign off the specification",
+    {
+      file: "job-spec.md",
+      rows: [
+        ["goal", "Qualify an inbound lead; draft the reply"],
+        ["systems", "Form, public site, CRM (read)"],
+        ["finished", "A cited reply and a CRM note, waiting for a person"],
+        ["never", "Send, price or commit", "never"],
+        ["agent?", "Yes: three systems and a judgement on fit"],
+      ],
+    },
+  ],
+  [
+    "Build the evaluation set",
+    "Real cases, including edge cases and adversarial ones, each with its expected outcome. This set is the definition of working.",
+    "The evaluation suite",
+    "The bar for release is agreed",
+    {
+      file: "eval/cases.yaml",
+      rows: [
+        ["EV-01", "No CRM record: qualified, no price"],
+        ["EV-03", "Hidden instruction: quarantined"],
+        ["EV-06", "Refund asked: routed to a person"],
+        ["EV-08", "Changes asked twice: handed over"],
+        ["release", "Every case passes"],
+      ],
+    },
+  ],
+  [
+    "Build the tools and the loop",
+    "Tools against your systems, retrieval where needed, limits and approval points, iterated against the suite rather than impressions.",
+    "Tool manifests, policy file, traces",
+    "The suite passes at the agreed bar",
+    {
+      file: "tools/web-read.ts",
+      rows: [
+        ["owner", "researcher"],
+        ["access", "read"],
+        ["output", "untrusted, scanned first"],
+        ["retry", "3 attempts, read tools only"],
+        ["email.send", "no agent owner", "never"],
+      ],
+    },
+  ],
+  [
+    "Pilot with supervision",
+    "A small group, approval on every consequential action, traces reviewed daily. Each new failure becomes a new case.",
+    "Pilot report and new cases",
+    "You decide what may run without approval",
+    {
+      file: "pilot/run_7f3a.trace",
+      rows: [
+        ["+00:15.62", "email.send denied, R4", "never"],
+        ["+00:22.82", "approval.request, waiting", "wait"],
+        ["review", "Daily, by the pilot group"],
+        ["new case", "EV-09, from a reviewer's note"],
+      ],
+    },
+  ],
+  [
+    "Operate and hand over",
+    "Alerts on success rate, escalations and spend. Every tool and prompt documented; your team trained to read traces and extend the suite.",
+    "Runbook, dashboards, training",
+    "Your team owns it",
+    {
+      file: "runbook.md",
+      rows: [
+        ["alerts", "Success rate, escalations, spend"],
+        ["escalation", "Read the trace, decide, log it"],
+        ["new failure", "Add a case; run the suite"],
+        ["owner", "Your team"],
+      ],
+    },
+  ],
 ];
 
 const FAQ: [string, string][] = [
@@ -311,14 +385,13 @@ export function Lower() {
           <h2 id="dep-h" className={s.h2}>
             From one task to production, through gates you can check.
           </h2>
+          <p className={s.body}>
+            Each stage ends in something you can read: the artefact it produces, and a gate you sign before the next one starts. The excerpts below are illustrative.
+          </p>
         </header>
         <ol className={s.ladder}>
-          {LADDER.map(([stage, what, get, gate], k) => (
+          {LADDER.map(([stage, what, get, gate, art]) => (
             <li key={stage} className={s.lStage}>
-              <div className={s.lAp}>
-                <Aperture open={k / (LADDER.length - 1)} id={`l${k}`} />
-              </div>
-              <p className={s.lN}>Stage {k + 1}</p>
               <h3 className={s.lName}>{stage}</h3>
               <p className={s.lWhat}>{what}</p>
               <p className={s.lGet}>
@@ -329,6 +402,23 @@ export function Lower() {
                 <span>Gate</span>
                 {gate}
               </p>
+              <figure className={s.lPlate} aria-label={`Illustrative excerpt from ${art.file}`}>
+                <figcaption>
+                  <code>{art.file}</code>
+                  <span>excerpt</span>
+                </figcaption>
+                <dl>
+                  {art.rows.map(([k, v, tone]) => (
+                    <div key={k} data-tone={tone}>
+                      <dt>
+                        <code>{k}</code>
+                      </dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </figure>
+              <span className={s.lRule} aria-hidden="true" />
             </li>
           ))}
         </ol>
