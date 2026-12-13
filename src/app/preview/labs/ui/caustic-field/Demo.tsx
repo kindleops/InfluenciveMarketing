@@ -84,7 +84,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
             <span>Seed {v.seed}</span>
             <span>Wavelength {v.scale} px</span>
             <span>30 fps cap</span>
-            <span>{kb} KB gzipped, with the GPU runtime</span>
+            <span>{kb} KB of source gzipped, GPU runtime and comments included</span>
           </figcaption>
         </figure>
 

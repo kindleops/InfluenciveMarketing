@@ -161,7 +161,7 @@
 }
 
 .lensNote {
-  flex-basis: 100%;
+  flex-basis: 100vw;
   color: var(--l-ink-2);
 }
 

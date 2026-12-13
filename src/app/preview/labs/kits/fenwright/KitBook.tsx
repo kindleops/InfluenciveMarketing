@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { APPLICATION_FILES, BusinessCard, Hoarding, Letterhead, MarkG, SocialPortrait, SocialSquare, TitleBlockSheet, WordG } from "@/labs/kits/fenwright/applications";
+import { APPLICATION_FILES, BusinessCard, Hoarding, Letterhead, MarkG, SocialPortrait, SocialSquare, TitleBlockSheet, WordG, wordWidth } from "@/labs/kits/fenwright/applications";
 import { download, buildZip, exportSvg, markFiles } from "@/labs/kits/fenwright/export";
 import { DEFAULT_STATE, NOTICE, VERSION, acceptState, contrastPairs, grade, isDefault, siteQuery, tokensCss, tokensFrom, tokensJson, type KitState } from "@/labs/kits/fenwright/kit";
 import { ClearSpace, Convention, MarkConstruction, Misuse, WordmarkConstruction } from "@/labs/kits/fenwright/specimens";
@@ -192,9 +192,9 @@ export function KitBook() {
               </p>
               <h2 id="cover-h" className={k.coverWord}>
                 <span className={k.visuallyHidden}>Fenwright identity guidelines</span>
-                <svg viewBox="-60 -2 340 34" aria-hidden="true" style={{ display: "block", width: "100%", height: "auto", overflow: "visible" }}>
-                  <MarkG x={-60} y={-4} size={36} />
-                  <WordG x={-14} y={2} cap={24} wdth={W} pen={P} />
+                <svg viewBox={`-2 -2 ${(48 + wordWidth(24, W, P) + P * 3).toFixed(1)} 40`} aria-hidden="true" style={{ display: "block", height: "auto", justifySelf: "stretch", overflow: "visible" }}>
+                  <MarkG x={-2} y={-2} size={40} />
+                  <WordG x={46} y={6} cap={24} wdth={W} pen={P} />
                 </svg>
               </h2>
               <p className={k.coverLine}>Drawn to be built.</p>
@@ -273,27 +273,17 @@ export function KitBook() {
                 <p className={k.label}>Light and dark</p>
                 <div className={k.lightDark}>
                   <div className={k.onPaper}>
-                    <svg viewBox="0 0 140 48" aria-label="Lockup on paper" role="img" style={{ display: "block", width: "100%", height: "auto" }}>
+                    <svg viewBox="0 0 140 48" aria-label="Lockup on paper" role="img" style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
                       <MarkG x={6} y={8} size={32} />
                       <WordG x={44} y={18} cap={12} wdth={W} pen={P} />
                     </svg>
                   </div>
                   <div className={k.onInk}>
-                    <svg viewBox="0 0 140 48" aria-label="Lockup on ink" role="img" style={{ display: "block", width: "100%", height: "auto" }}>
+                    <svg viewBox="0 0 140 48" aria-label="Lockup on ink" role="img" style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
                       <MarkG x={6} y={8} size={32} ink="var(--fw-paper)" accent="var(--fw-accent-on-ink)" />
                       <WordG x={44} y={18} cap={12} wdth={W} pen={P} ink="var(--fw-paper)" />
                     </svg>
                   </div>
-                </div>
-              </>
-            }
-            right={
-              <>
-                <p className={k.label}>02 Mark</p>
-                <h3 className={k.h3}>The cut</h3>
-                <p className={k.body}>A section marker: a circle split by the cutting line, the line running past it, and a survey red pointer that says which way to look. It is the only place red appears in the logo.</p>
-                <div className={`${k.figure} ${k.figureSmall}`}>
-                  <MarkConstruction />
                 </div>
                 <p className={k.label}>Clear space</p>
                 <div className={k.figure}>
@@ -313,6 +303,16 @@ export function KitBook() {
                     <dd>x on every side, where x is the radius of the mark&rsquo;s circle</dd>
                   </div>
                 </dl>
+              </>
+            }
+            right={
+              <>
+                <p className={k.label}>02 Mark</p>
+                <h3 className={k.h3}>The cut</h3>
+                <p className={k.body}>A section marker: a circle split by the cutting line, the line running past it, and a survey red pointer that says which way to look. It is the only place red appears in the logo.</p>
+                <div className={`${k.figure} ${k.figureSmall}`}>
+                  <MarkConstruction />
+                </div>
                 <p className={k.label}>Do not</p>
                 <ul className={k.misuse}>
                   {(

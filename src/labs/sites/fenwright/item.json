@@ -1,0 +1,21 @@
+{
+  "name": "fenwright",
+  "title": "Fenwright: an architecture practice website",
+  "description": "A complete example website for a fictional architecture practice: home with an assembling axonometric and a movable section, projects register, three project pages with drawn plates and schedules, practice, journal essay and an example contact form. Every drawing is generated from one building model in SVG.",
+  "code": "W1",
+  "category": "Example website",
+  "version": "1.0.0",
+  "license": "MIT (source); CC BY 4.0 (words, drawings and identity)",
+  "collection": "C0",
+  "fictional": true,
+  "status": "founding collection",
+  "href": "/preview/labs/sites/fenwright",
+  "tags": ["website", "architecture", "portfolio", "svg drawings", "fictional", "next.js"],
+  "meta": {
+    "notice": "Fictional example by Ascervon Labs. No real people, places, clients or buildings.",
+    "portability": "src/labs/sites/fenwright imports only its own files, React and Next (next/link, next/navigation, next/font/local). routes.ts lists every route; set BASE_PATH in paths.ts to \"\" to run standalone.",
+    "fonts": "Archivo and Newsreader, SIL OFL 1.1, in fonts/ with OFL.txt.",
+    "motion": "One CSS animation (the exploded axonometric settling); none under reduced motion.",
+    "kit": "/preview/labs/kits/fenwright"
+  }
+}

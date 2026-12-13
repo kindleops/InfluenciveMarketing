@@ -307,6 +307,30 @@
   },
   {
     "kind": "kit",
+    "slug": "fenwright",
+    "code": "K3",
+    "title": "Fenwright brand kit",
+    "description": "A complete identity system for a fictional architecture practice, made from drawing conventions: lettered wordmark, section-marker mark, palette with WCAG pairs, type, grid, drawing language, voice, applications, DTCG tokens, printable guidelines and a ZIP of every file. Customisable in the browser.",
+    "category": "Brand kit",
+    "family": null,
+    "collection": "C0",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0 (kit); MIT (tokens and CSS)",
+    "status": "founding collection",
+    "tags": [
+      "brand kit",
+      "identity",
+      "architecture",
+      "design tokens",
+      "DTCG",
+      "fictional"
+    ],
+    "fictional": true,
+    "href": "/preview/labs/kits/fenwright",
+    "released": null
+  },
+  {
+    "kind": "kit",
     "slug": "halvarre",
     "code": "K5",
     "title": "Halvarre",
@@ -352,6 +376,30 @@
     ],
     "fictional": false,
     "href": "/preview/labs/playgrounds/optical-glass",
+    "released": null
+  },
+  {
+    "kind": "site",
+    "slug": "fenwright",
+    "code": "W1",
+    "title": "Fenwright: an architecture practice website",
+    "description": "A complete example website for a fictional architecture practice: home with an assembling axonometric and a movable section, projects register, three project pages with drawn plates and schedules, practice, journal essay and an example contact form. Every drawing is generated from one building model in SVG.",
+    "category": "Example website",
+    "family": null,
+    "collection": "C0",
+    "version": "1.0.0",
+    "license": "MIT (source); CC BY 4.0 (words, drawings and identity)",
+    "status": "founding collection",
+    "tags": [
+      "website",
+      "architecture",
+      "portfolio",
+      "svg drawings",
+      "fictional",
+      "next.js"
+    ],
+    "fictional": true,
+    "href": "/preview/labs/sites/fenwright",
     "released": null
   },
   {

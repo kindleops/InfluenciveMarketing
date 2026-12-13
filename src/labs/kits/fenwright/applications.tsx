@@ -93,7 +93,7 @@ export function BusinessCard({ side, wdth, pen, id }: AppProps & { side: "front"
   const vb = `${-B - SL} ${-B - SL} ${W + 2 * (B + SL)} ${H + 2 * (B + SL)}`;
   const b = BUILDINGS["four-yards"];
   return (
-    <svg viewBox={vb} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox={vb} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright business card, ${side}: 85 by 55 mm with 3 mm bleed and crop marks. ${NOTICE}.`}</title>
       <rect x={-B - SL} y={-B - SL} width={W + 2 * (B + SL)} height={H + 2 * (B + SL)} style={{ fill: "#ffffff" }} />
       {cropMarks(W, H, B, SL)}
@@ -154,7 +154,7 @@ export function Letterhead({ wdth, pen, id }: AppProps) {
   const W = 210;
   const H = 297;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright letterhead, A4, with an example letter. ${NOTICE}.`}</title>
       <rect width={W} height={H} style={{ fill: PAPER }} />
       <MarkG x={20} y={17} size={13} />
@@ -224,7 +224,7 @@ export function TitleBlockSheet({ wdth, pen, id }: AppProps) {
   const zoneW = (W - 2 * m) / 8;
   const zoneH = (H - 2 * m) / 6;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright drawing sheet, A3 landscape: section A–A of The Weighhouse with the practice title block, revision table and grid zones. ${NOTICE}.`}</title>
       <rect width={W} height={H} style={{ fill: PAPER }} />
       <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} style={{ fill: "none", stroke: INK, strokeWidth: 0.7 }} />
@@ -371,7 +371,7 @@ export function Hoarding({ wdth, pen, id }: AppProps) {
   const H = 1220;
   const b = BUILDINGS["long-room"];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright site hoarding panel, 2440 by 1220 mm, for Long Room: an axonometric of the building and the words "A reading room is being built here". ${NOTICE}.`}</title>
       <rect width={W} height={H} style={{ fill: PAPER }} />
       <DrawingMarks view={axo(b, { gap: 0, ground: true })} id={`${id}-axo`} x={60} y={120} width={1360} height={860} />
@@ -417,7 +417,7 @@ export function Hoarding({ wdth, pen, id }: AppProps) {
 export function SocialSquare({ wdth, pen, id }: AppProps) {
   const b = BUILDINGS["four-yards"];
   return (
-    <svg viewBox="0 0 1080 1080" role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox="0 0 1080 1080" role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright social post, square: the ground floor plan of Four Yards. ${NOTICE}.`}</title>
       <rect width="1080" height="1080" style={{ fill: PAPER }} />
       <T x={64} y={96} size={30} weight={560} wdth={80} tracking={0.06} upper fill="var(--fw-graphite)">
@@ -436,7 +436,7 @@ export function SocialSquare({ wdth, pen, id }: AppProps) {
 
 export function SocialPortrait({ wdth, pen, id }: AppProps) {
   return (
-    <svg viewBox="0 0 1080 1350" role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg viewBox="0 0 1080 1350" role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
       <title id={`${id}-t`}>{`Fenwright social post, portrait: a line from the journal essay "The red line". ${NOTICE}.`}</title>
       <rect width="1080" height="1350" style={{ fill: INK }} />
       <T x={72} y={120} size={30} weight={560} wdth={80} tracking={0.06} upper fill="var(--fw-concrete)">

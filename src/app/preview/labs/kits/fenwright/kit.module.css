@@ -701,13 +701,8 @@
 .gridFig,
 .phoneFig {
   display: block;
-  width: 100cqi;
   max-width: 560px;
   height: auto;
-}
-
-.page {
-  container-type: inline-size;
 }
 
 .phoneRow {

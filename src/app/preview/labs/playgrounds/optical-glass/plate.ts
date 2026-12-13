@@ -176,7 +176,7 @@ export function drawPlate(canvas: HTMLCanvasElement, spec: PlateSpec) {
   let ry = y - size * 0.9 + 26 + (narrow ? 26 : 40);
   ctx.fillRect(m, ry - 22, W - m * 2, 1);
   STRETCH.forEach((st, i) => {
-    const col = i % perRow;
+    const col = i - Math.floor(i / perRow) * perRow;
     const row = Math.floor(i / perRow);
     const cx = m + col * cellW;
     const cy = ry + row * (narrow ? 64 : 0);

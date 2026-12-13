@@ -15,7 +15,7 @@ const RED = "var(--fw-accent)";
 const CON = "var(--fw-concrete)";
 const line = (stroke = INK, w = 1, dash?: string): CSSProperties => ({ fill: "none", stroke, strokeWidth: w, strokeDasharray: dash, vectorEffect: "non-scaling-stroke" });
 const text = (size: number, fill = INK, weight = 460): CSSProperties => ({ fill, fontFamily: "var(--fw-sans)", fontSize: size, fontWeight: weight, fontVariationSettings: '"wdth" 80' });
-const svgStyle: CSSProperties = { display: "block", width: "100%", height: "auto" };
+const svgStyle: CSSProperties = { display: "block", height: "auto", justifySelf: "stretch" };
 
 /* ---------- the six conventions ---------- */
 
@@ -144,7 +144,7 @@ export function WordmarkConstruction({ wdth, pen }: { wdth: number; pen: number 
   for (let y = 0; y <= 10; y += 1) grid.push(`M-2 ${y}H${w + 2}`);
   for (let x = 0; x <= w; x += 1) grid.push(`M${x} -1V11`);
   return (
-    <svg viewBox={`-6 -5 ${w + 12} 21`} style={svgStyle} role="img" aria-label={`Construction of the wordmark: nine capitals drawn with one pen of ${pen} units on a 10-unit grid, proportion ${widthFromAxis(wdth).toFixed(2)}`}>
+    <svg viewBox={`-6 -5 ${w + 12} 22`} style={svgStyle} role="img" aria-label={`Construction of the wordmark: nine capitals drawn with one pen of ${pen} units on a 10-unit grid, proportion ${widthFromAxis(wdth).toFixed(2)}`}>
       <path d={grid.join("")} style={line(CON, 0.35)} />
       <path d={`M-2 0H${w + 2}M-2 10H${w + 2}M-2 4.8H${w + 2}`} style={line(RED, 0.6, "3 2")} />
       <path d={l.d} style={{ fill: "none", stroke: INK, strokeWidth: pen, strokeLinecap: "square", strokeLinejoin: "miter", strokeMiterlimit: 2.5, opacity: 0.9 }} />
@@ -153,7 +153,7 @@ export function WordmarkConstruction({ wdth, pen }: { wdth: number; pen: number 
       <text x="-4.6" y="-1.4" textAnchor="middle" style={text(1.3)}>
         10
       </text>
-      <text x="0" y="14" style={text(1.4, INK, 560)}>
+      <text x="0" y="14.6" style={text(1.9, INK, 560)}>
         Cap height 10 · bar 4.8 · pen {pen.toFixed(1)} · square ends, mitred corners
       </text>
     </svg>
@@ -207,7 +207,7 @@ export function Misuse({ kind, wdth, pen }: { kind: "stretch" | "recolour" | "ty
         </g>
       ) : null}
       {kind === "stretch" ? (
-        <g transform="translate(80 35) scale(1.5 0.8) translate(-80 -35)">
+        <g transform="translate(71 35) scale(1.3 0.78) translate(-71 -35)">
           <MarkG x={20} y={23} size={24} />
           <WordG x={50} y={29} cap={cap} wdth={wdth} pen={pen} />
         </g>
