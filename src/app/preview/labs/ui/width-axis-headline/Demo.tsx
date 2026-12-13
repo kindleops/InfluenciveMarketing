@@ -2,7 +2,7 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
-import s from "./page.module.css";
+import s from "./demo.module.css";
 
 /* The live demonstration with real-time customisation. Every control is a
    native input; the trigger is a radio group with arrow-key support. The

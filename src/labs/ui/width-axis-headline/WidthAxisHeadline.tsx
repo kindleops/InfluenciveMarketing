@@ -14,11 +14,13 @@
  *   `play()` is requested through `replayKey`. Nothing is hidden waiting for
  *   script.
  * - Reduced motion: the final setting, always; pointer mode is off.
- * - Screen readers hear the line once (`aria-label` on the element, letters
- *   are `aria-hidden`).
+ * - Screen readers hear the line once: the plain text is in a visually
+ *   hidden span and the animated letters are `aria-hidden`. (An aria-label
+ *   would be ignored, or prohibited, on paragraphs and other text elements.)
  */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ElementType } from "react";
+import { prefersReducedMotion as prefersReduced } from "@/labs/lib/ascervon-motion";
 import s from "./width-axis-headline.module.css";
 
 export type AxisSetting = { width: number; weight: number };
@@ -46,12 +48,6 @@ export type WidthAxisHeadlineProps = {
 };
 
 type State = "set" | "from" | "play";
-
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-
-function prefersReduced() {
-  return typeof window !== "undefined" && window.matchMedia(reducedMotionQuery).matches;
-}
 
 export function WidthAxisHeadline({
   text,
@@ -160,13 +156,13 @@ export function WidthAxisHeadline({
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       className={[s.root, className].filter(Boolean).join(" ")}
       data-state={state}
       data-trigger={trigger}
       data-reduced={forceReducedMotion ? "" : undefined}
       style={style}
     >
+      <span className={s.sr}>{text}</span>
       {words.map((w, k) =>
         w.space ? (
           <span key={k} aria-hidden="true">{" "}</span>

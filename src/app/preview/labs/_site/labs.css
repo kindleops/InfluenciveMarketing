@@ -1,0 +1,44 @@
+/* Ascervon Labs site tokens (preview). Division identities per
+   docs/labs/03-RESOURCE-ARCHITECTURE.md §3, approved as a direction (D8). */
+.labs-root {
+  --l-sans: var(--l-archivo), ui-sans-serif, system-ui, sans-serif;
+  --l-serif: var(--l-newsreader), Georgia, serif;
+  --l-grotesk: var(--l-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --l-code: var(--l-mono), ui-monospace, Menlo, monospace;
+
+  --l-field: #0b0c0e;
+  --l-field-2: #111316;
+  --l-panel: #15171b;
+  --l-ink: #eceae6;
+  --l-ink-2: #a4a29c;
+  --l-ink-3: #6f6d68;
+  --l-line: rgba(236, 234, 230, 0.13);
+  --l-line-2: rgba(236, 234, 230, 0.24);
+  --l-accent: #2f5bff;
+  --l-accent-glint: #8fa8ff;
+  --l-spectral: linear-gradient(90deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b);
+
+  /* Division accents (working values) */
+  --l-ui: #c9ccd4;
+  --l-tools: #6fcf9f;
+  --l-brand: #ef7a5c;
+  --l-templates: #e2bd57;
+  --l-play: #b896f2;
+  --l-academy: #d9a54a;
+
+  --l-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --l-gutter: clamp(16px, 4vw, 56px);
+  --l-max: 1440px;
+
+  min-height: 100vh;
+  background: var(--l-field);
+  color: var(--l-ink);
+  font-family: var(--l-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.labs-root *, .labs-root *::before, .labs-root *::after { box-sizing: border-box; }
+.labs-root :focus-visible { outline: 2px solid var(--l-accent-glint); outline-offset: 3px; }
+.labs-root a { color: inherit; }
+.labs-root code { font-family: var(--l-code); font-size: 0.92em; }
+.labs-root ::selection { background: var(--l-accent); color: #fff; }

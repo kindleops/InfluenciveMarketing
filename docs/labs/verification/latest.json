@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-13T23:06:17.139Z",
+  "app": "clean",
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "items": {
+    "width-axis-headline": {
+      "install": "ok",
+      "files": [],
+      "idempotent": true,
+      "example": true,
+      "modified": [
+        "src/components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
+        "src/components/ascervon/width-axis-headline/width-axis-headline.module.css"
+      ]
+    }
+  },
+  "tsc": "ok",
+  "build": "ok",
+  "runtime": {
+    "chromium": {
+      "version": "158.0.8127.88",
+      "pages": {
+        "width-axis-headline": {
+          "desktop": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          },
+          "phone": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": null
+          },
+          "reduced": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          }
+        }
+      }
+    },
+    "firefox": {
+      "version": "142.0.1",
+      "pages": {
+        "width-axis-headline": {
+          "desktop": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          },
+          "phone": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": null
+          },
+          "reduced": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          }
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.0",
+      "pages": {
+        "width-axis-headline": {
+          "desktop": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          },
+          "phone": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": null
+          },
+          "reduced": {
+            "errors": [],
+            "overflow": false,
+            "running": 0,
+            "anyRunning": 0,
+            "axe": []
+          }
+        }
+      }
+    }
+  }
+}

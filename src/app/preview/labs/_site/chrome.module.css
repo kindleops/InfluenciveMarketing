@@ -1,0 +1,141 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--l-ink);
+  color: var(--l-field);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 60px;
+  padding: 0 var(--l-gutter);
+  background: rgba(11, 12, 14, 0.92);
+  border-bottom: 1px solid var(--l-line);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--l-spectral);
+  opacity: 0.35;
+}
+
+.mark {
+  text-decoration: none;
+  font-weight: 760;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.mark span {
+  font-weight: 380;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: 0.01em;
+  margin-left: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.navLink {
+  text-decoration: none;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 90;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  color: var(--l-ink);
+}
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--l-line);
+  padding: 48px var(--l-gutter) 40px;
+  background: #08090a;
+}
+
+.footInner {
+  max-width: var(--l-max);
+  margin: 0 auto;
+}
+
+.footName {
+  margin: 0 0 28px;
+  font-size: clamp(36px, 7vw, 88px);
+  line-height: 0.9;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.035em;
+  color: #1b1d21;
+}
+
+.footCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+}
+
+.footLink {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--l-line);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footLine {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--l-ink-2);
+}
+
+.legal {
+  margin: 28px 0 0;
+  font-size: 13px;
+  color: var(--l-ink-3);
+  max-width: 80ch;
+}
+
+@media (max-width: 760px) {
+  .footCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header {
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+}

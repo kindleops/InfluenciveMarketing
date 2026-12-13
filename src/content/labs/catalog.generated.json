@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "component",
+    "slug": "width-axis-headline",
+    "code": "U7",
+    "title": "Width-axis headline",
+    "description": "A headline that animates the typeface's own width and weight axes, letter by letter, with no layout shift and a designed reduced-motion state.",
+    "category": "Kinetic typography",
+    "family": "Motion",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "typography",
+      "variable fonts",
+      "animation",
+      "hero"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/width-axis-headline",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 4323,
+      "files": [
+        "components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
+        "components/ascervon/width-axis-headline/width-axis-headline.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  }
+]

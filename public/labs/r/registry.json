@@ -11,12 +11,6 @@
       "description": "A headline that animates the typeface's own width and weight axes, letter by letter, with no layout shift and a designed reduced-motion state.",
       "author": "Ascervon Labs",
       "dependencies": [],
-      "cssVars": {
-        "theme": {
-          "a-display-font": "\"Archivo\", ui-sans-serif, system-ui, sans-serif",
-          "a-ink": "currentColor"
-        }
-      },
       "categories": [
         "Kinetic typography"
       ],
@@ -29,24 +23,32 @@
         },
         "fonts": "Needs a variable font with a wdth axis. Archivo (SIL OFL 1.1) is used in the demo.",
         "reducedMotion": "Renders the final setting immediately; entry and pointer modes are off; nothing is in flight.",
-        "accessibility": "One accessible name for the line via aria-label; letters are aria-hidden. Content is visible without script. Forced colours use system text.",
+        "accessibility": "Screen readers hear the line once, as plain text from a visually hidden span; the animated letters are aria-hidden. Works on headings, paragraphs and any text element. Content is visible without script. Forced colours use system text.",
         "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry animation causes no layout shift.",
         "browsers": "font-variation-settings transitions: current Chromium, Firefox and Safari. Without variable-font support the line shows in the fallback face, static.",
+        "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor.",
         "code": "U7",
         "version": "0.1.0",
         "license": "MIT",
-        "division": "ui",
-        "sourceGzipBytes": 3277,
-        "sourceSha256": "633594004427100b4047b93cbddcd494f41a5bb933d18c2b23c3b7f41143989d"
+        "collection": "C0",
+        "family": "Motion",
+        "sourceGzipBytes": 4323,
+        "sourceSha256": "3d4e77bc79500ef4d49dd021448fcde9aba7eeae583c48c48d2860dfa92d4c97"
       },
       "files": [
         {
-          "path": "registry/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
-          "type": "registry:component"
+          "path": "registry/ascervon/ui/width-axis-headline/WidthAxisHeadline.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/width-axis-headline/WidthAxisHeadline.tsx"
         },
         {
-          "path": "registry/ascervon/width-axis-headline/width-axis-headline.module.css",
-          "type": "registry:component"
+          "path": "registry/ascervon/ui/width-axis-headline/width-axis-headline.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/width-axis-headline/width-axis-headline.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
         }
       ]
     }

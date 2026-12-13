@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && (git rev-parse HEAD > .next/COMMIT 2>/dev/null || true)",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
     "test:domain": "node scripts/test-domain.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test:domain && npm run build && npm run test:e2e",
