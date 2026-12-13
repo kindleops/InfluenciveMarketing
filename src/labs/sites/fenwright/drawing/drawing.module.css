@@ -1,0 +1,31 @@
+/* MIT licence · Copyright (c) 2026 Ascervon */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg text {
+  font-kerning: normal;
+}
+
+/* The assembling axonometric: each layer settles from an exploded height,
+   lowest first. Everything is drawn from the first frame; only position
+   changes. Under reduced motion the layers are simply at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .svg[data-motion="assemble"] .layer {
+    animation: settle 1.5s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+    animation-delay: calc(var(--i) * 110ms + 150ms);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translate(0px, var(--from));
+  }
+  to {
+    transform: translate(0px, var(--to));
+  }
+}

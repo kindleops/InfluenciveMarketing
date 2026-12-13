@@ -1,0 +1,12 @@
+{
+  "name": "optical-glass",
+  "title": "Optical glass playground",
+  "description": "Light through a glass object over type you set: a lens, pill or slab refracts a live typographic plate in WebGL, with index of refraction, bezel profile, dispersion, frost and light, and exports to PNG, a share link or the matching component.",
+  "code": "P1",
+  "collection": "C0",
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "founding collection",
+  "tags": ["glass", "refraction", "webgl", "typography", "dispersion", "export"],
+  "href": "/preview/labs/playgrounds/optical-glass"
+}

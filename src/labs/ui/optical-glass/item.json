@@ -1,0 +1,45 @@
+{
+  "name": "optical-glass",
+  "title": "Optical glass",
+  "description": "A glass surface with refraction modelled from a bezel profile, a specular rim and edge dispersion, in honest tiers (refract, frost, solid), with text contrast enforced whatever is behind it.",
+  "category": "Optics and materials",
+  "code": "U2",
+  "version": "0.1.0",
+  "license": "MIT",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "OpticalGlass.tsx"
+    },
+    {
+      "path": "glass-optics.ts"
+    },
+    {
+      "path": "optical-glass.module.css"
+    }
+  ],
+  "meta": {
+    "budget": {
+      "jsKbGzipDeclared": 4,
+      "gpu": false,
+      "animationLibrary": "none"
+    },
+    "reducedMotion": "The rim light stops following the pointer and holds at lightAngle (default -45°, the top-left light). Nothing else moves. Reduced transparency is a separate setting and switches the surface to the opaque tier.",
+    "accessibility": "Text contrast is enforced, not advised. The tint never drops below the opacity at which the ink meets WCAG 2 AA (4.5:1), or AAA (7:1) when asked, over a pure white and a pure black backdrop: compositing is linear per channel and luminance rises with every channel, so those two cases bound anything that can be behind the glass, blurred, saturated or refracted. An ink that cannot reach the target is replaced by a light or dark ink, and a tint no ink can clear is darkened. A glass with no text content gets no floor. Forced colours, prefers-reduced-transparency and prefers-contrast: more give the opaque tier, and forced colours use system colours. The element is whatever you pass in as; light effects are aria-hidden.",
+    "keyboard": "None of its own: the surface is a container, and its children keep their own keyboard behaviour.",
+    "responsive": "Any size and shape. The displacement map is redrawn for the element's size after a resize settles (debounced), so refraction stays correct at every width. Padding is at least the bezel, so content never sits on the curved edge.",
+    "browsers": "Refract tier: Chromium-based browsers (Chrome, Edge, Opera, Brave) on desktop and Android, in secure contexts. Frost tier: Firefox 103 and later, Safari and every WebKit browser on iOS (Chrome on iOS included), and Chromium on plain http. Solid tier: browsers without backdrop-filter, and any browser with forced colours, reduced transparency or more contrast requested. Checked in Playwright Chromium 141 (refract drawn), Firefox 142 and WebKit 26 (frost chosen; those Linux test builds do not paint backdrop filters, so frost pixels were not inspected there).",
+    "theming": "Props set the tint, ink and opacity, because the contrast floor is computed from them. CSS: --a-glass-pad (content padding, never below the bezel), --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow), each with a fallback."
+  },
+  "collection": "C0",
+  "family": "Cinematic",
+  "status": "founding collection",
+  "tags": [
+    "glass",
+    "refraction",
+    "svg filters",
+    "contrast",
+    "surface"
+  ],
+  "example": "example.tsx"
+}

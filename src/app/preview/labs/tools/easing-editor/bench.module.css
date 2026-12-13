@@ -1,0 +1,300 @@
+/* Tools division bench: titanium and graphite, Schibsted Grotesk with
+   tabular figures, Plex Mono for values, signal green only for "done". */
+.main {
+  --t-graphite: #101214;
+  --t-graphite-2: #16191c;
+  --t-graphite-3: #1d2125;
+  --t-ti: #c3c8cd;
+  --t-ti-2: #8d949b;
+  --t-ti-line: rgba(195, 200, 205, 0.16);
+  --t-ti-line-2: rgba(195, 200, 205, 0.32);
+  --t-white: #f2f3f4;
+  --t-done: var(--l-tools);
+  --t-brushed: linear-gradient(90deg, #6d7379, #d9dde1 64px, #9aa1a7 92px, #e9ecee 131px, #80868c);
+  --bench-top: 60px;
+  flex: 1;
+  padding: 0 var(--l-gutter) 72px;
+  font-family: var(--l-grotesk);
+  background: var(--t-graphite);
+  color: var(--t-white);
+}
+
+.inner {
+  max-width: var(--l-max);
+  margin: 0 auto;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--t-ti-line);
+  position: relative;
+}
+
+.strip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  inline-size: 168px;
+  height: 1px;
+  background: var(--t-brushed);
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--t-ti-2);
+}
+
+.meta b {
+  font-weight: 500;
+  color: var(--t-ti);
+}
+
+.stripEnd {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn,
+.btnQuiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--t-ti-line-2);
+  background: transparent;
+  color: var(--t-white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn {
+  background: var(--t-white);
+  border-color: var(--t-white);
+  color: #0d0f11;
+}
+
+.btn:hover {
+  background: #ffffff;
+}
+
+.btnQuiet:hover {
+  border-color: var(--t-ti);
+}
+
+.btn:disabled,
+.btnQuiet:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--t-ti-2);
+  min-height: 1.4em;
+}
+
+.status[data-tone="done"] {
+  color: var(--t-done);
+}
+
+/* Export panel */
+.export {
+  border: 1px solid var(--t-ti-line);
+  background: var(--t-graphite-2);
+  min-width: 0;
+}
+
+.exportHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: 1px solid var(--t-ti-line);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-right: 1px solid var(--t-ti-line);
+  background: transparent;
+  color: var(--t-ti-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--t-white);
+  background: var(--t-graphite-3);
+  box-shadow: inset 0 -2px 0 var(--t-ti);
+}
+
+.exportActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.exportMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--t-ti-line);
+  font-size: 13px;
+  color: var(--t-ti-2);
+}
+
+.code {
+  margin: 0;
+  padding: 16px;
+  max-height: 420px;
+  overflow: auto;
+  font-family: var(--l-code);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #dfe2e5;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* Documentation below the tool */
+.doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 56px;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--t-ti-line);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #d4d7da;
+}
+
+.doc h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--t-white);
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 20px;
+}
+
+.doc li {
+  margin-bottom: 6px;
+}
+
+.doc a {
+  color: var(--t-white);
+  text-decoration: underline;
+  text-decoration-color: var(--t-ti-2);
+  text-underline-offset: 3px;
+}
+
+.doc code {
+  font-family: var(--l-code);
+  font-size: 0.86em;
+  color: #e6e8ea;
+}
+
+.docBlock {
+  padding-bottom: 28px;
+}
+
+.docWide {
+  grid-column: 1 / -1;
+}
+
+.service {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--t-ti-line);
+  color: var(--t-ti);
+}
+
+.small {
+  font-size: 13px;
+  color: var(--t-ti-2);
+}
+
+.num,
+.main table,
+.main output {
+  /* Tabular figures where numbers line up. Not on running text: the
+     tabular set in Schibsted Grotesk also widens the full stop and colon. */
+  font-variant-numeric: tabular-nums;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
+  }
+
+  .stripEnd {
+    margin-left: 0;
+  }
+
+  .exportHead {
+    flex-direction: column;
+  }
+
+  .exportActions {
+    margin-left: 0;
+    border-top: 1px solid var(--t-ti-line);
+  }
+}

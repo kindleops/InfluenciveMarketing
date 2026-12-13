@@ -1,0 +1,274 @@
+/* Optical glass playground. A stage: the frame disappears, the plate fills
+   the screen; controls on a narrow dark sheet beside it. */
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  block-size: calc(100svh - 61px);
+  min-block-size: 600px;
+  background: #050607;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  touch-action: none;
+  cursor: crosshair;
+  background: #e9e5dc;
+}
+
+.stage[data-tone="obsidian"] {
+  background: #0b0c0f;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100cqw;
+  block-size: 100cqh;
+}
+
+.canvas[role="img"] {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.handle {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--l-accent-glint);
+  outline-offset: 6px;
+}
+
+.cssGlass {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+}
+
+.notice {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  margin: 0;
+  max-width: 62ch;
+  padding: 10px 14px;
+  background: #0b0c0e;
+  color: var(--l-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--l-line-2);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: 24px 22px 32px;
+  border-left: 1px solid var(--l-line);
+  background: #0b0c0e;
+  font-size: 14px;
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(42px, 4vw, 58px);
+  line-height: 0.86;
+  font-weight: 880;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--l-ink-2);
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--l-ink-2);
+  font-size: 13px;
+  font-variation-settings: "wdth" 82;
+}
+
+.field input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--l-ink);
+  background: #050607;
+  border: 1px solid var(--l-line-2);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.group {
+  border: 0;
+  border-top: 1px solid var(--l-line);
+  margin: 0;
+  padding: 12px 0 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.group legend {
+  padding: 0 8px 0 0;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+}
+
+.exports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--l-line);
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border: 1px solid var(--l-line-2);
+}
+
+.primary {
+  font-weight: 600;
+  color: #08090b;
+  background: var(--l-ink);
+  border-color: var(--l-ink);
+}
+
+.secondary {
+  color: var(--l-ink);
+  background: transparent;
+}
+
+/* CopyButton renders its own status line; keep it on a row of its own. */
+.exports > span {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+.exports > span:empty {
+  display: none;
+}
+
+.status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  min-height: 1em;
+}
+
+.code {
+  border: 1px solid var(--l-line);
+}
+
+.code summary {
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.code pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  border-top: 1px solid var(--l-line);
+  background: #060708;
+  font-family: var(--l-code);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d4d2cd;
+}
+
+.code p {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--l-ink-2);
+  line-height: 1.5;
+}
+
+/* Phones and tablets: the stage first, full width, then the sheet. */
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .stage {
+    block-size: max(460px, 72svh);
+    touch-action: pan-y;
+  }
+
+  .panel {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--l-line);
+  }
+}

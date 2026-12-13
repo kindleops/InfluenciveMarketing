@@ -1,0 +1,31 @@
+/* MIT licence · Copyright (c) 2026 Ascervon
+ *
+ * The Fenwright site shell: fonts, tokens, header, footer and the fictional
+ * marker. Render it inside <body> (standalone) or inside any container (the
+ * Labs preview). */
+
+import type { CSSProperties, ReactNode } from "react";
+import { FictionalMarker } from "./components/FictionalMarker";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { TokenBridge } from "./components/TokenBridge";
+import { archivo, newsreader } from "./fonts";
+import { cssVars, tokens } from "./tokens";
+import s from "./site.module.css";
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className={`${s.root} ${archivo.variable} ${newsreader.variable}`} style={cssVars(tokens) as CSSProperties} data-fw-root="">
+      <a className={s.skip} href="#fw-main">
+        Skip to content
+      </a>
+      <Header />
+      <main id="fw-main" className={s.main}>
+        {children}
+      </main>
+      <Footer />
+      <FictionalMarker />
+      <TokenBridge />
+    </div>
+  );
+}

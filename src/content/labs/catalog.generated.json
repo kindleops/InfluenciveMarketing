@@ -1,6 +1,282 @@
 [
   {
     "kind": "component",
+    "slug": "mega-menu",
+    "code": "U12",
+    "title": "Mega-menu",
+    "description": "Premium site navigation: section panels with a statement, typeset link columns and a live preview of the focused link, becoming a full-height accordion sheet on narrow screens.",
+    "category": "Navigation",
+    "family": "Functional",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "navigation",
+      "menu",
+      "header",
+      "disclosure",
+      "responsive"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/mega-menu",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 5787,
+      "files": [
+        "components/ascervon/mega-menu/MegaMenu.tsx",
+        "components/ascervon/mega-menu/mega-menu.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "approval-gate",
+    "code": "U16",
+    "title": "Approval gate",
+    "description": "A confirmation control for consequential actions: arm, read the stated consequence, confirm by press or hold, then an undo window with a visible countdown before the action becomes final.",
+    "category": "Agent interfaces",
+    "family": "Intelligence",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "confirmation",
+      "agents",
+      "undo",
+      "payments"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/approval-gate",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 7677,
+      "files": [
+        "components/ascervon/approval-gate/ApprovalGate.tsx",
+        "components/ascervon/approval-gate/approval-gate.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "wipe-comparator",
+    "code": "U17",
+    "title": "Wipe comparator",
+    "description": "Before and after, compared with a divider that is a real slider: drag it, or use the arrow keys, Page Up, Page Down, Home and End. Works with images, video or live components, horizontally or vertically.",
+    "category": "Media",
+    "family": "Functional",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "comparison",
+      "slider",
+      "media",
+      "before and after"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/wipe-comparator",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 5683,
+      "files": [
+        "components/ascervon/wipe-comparator/WipeComparator.tsx",
+        "components/ascervon/wipe-comparator/wipe-comparator.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "optical-glass",
+    "code": "U2",
+    "title": "Optical glass",
+    "description": "A glass surface with refraction modelled from a bezel profile, a specular rim and edge dispersion, in honest tiers (refract, frost, solid), with text contrast enforced whatever is behind it.",
+    "category": "Optics and materials",
+    "family": "Cinematic",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "glass",
+      "refraction",
+      "svg filters",
+      "contrast",
+      "surface"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/optical-glass",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 10173,
+      "files": [
+        "components/ascervon/optical-glass/OpticalGlass.tsx",
+        "components/ascervon/optical-glass/glass-optics.ts",
+        "components/ascervon/optical-glass/optical-glass.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "agent-run-log",
+    "code": "U22",
+    "title": "Agent run log",
+    "description": "A structured, streaming work log for an AI agent run: the plan, tool calls with arguments, results, durations and status, citations, redactions, failures and retries, and approval requests inline. Announces sentences, not tokens.",
+    "category": "Agent interfaces",
+    "family": "Intelligence",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "agents",
+      "streaming",
+      "tool calls",
+      "citations",
+      "accessibility"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/agent-run-log",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 11199,
+      "files": [
+        "components/ascervon/agent-run-log/AgentRunLog.tsx",
+        "components/ascervon/agent-run-log/run-replay.ts",
+        "components/ascervon/agent-run-log/agent-run-log.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "citation-answer",
+    "code": "U24",
+    "title": "Citation answer",
+    "description": "An answer with a real footnote apparatus: numbered marks, a sources list with publisher, date and the quoted passage, back-links to every mention, and in-place previews. Works as plain HTML before any script runs.",
+    "category": "Agent interfaces",
+    "family": "Intelligence",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "citations",
+      "footnotes",
+      "answers",
+      "progressive enhancement"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/citation-answer",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 7077,
+      "files": [
+        "components/ascervon/citation-answer/CitationAnswer.tsx",
+        "components/ascervon/citation-answer/citation-answer.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "trace-waterfall",
+    "code": "U27",
+    "title": "Trace waterfall",
+    "description": "Request spans on one time axis, with nesting, service colours, errors and retries, and a detail drawer for the selected span. A keyboard tree grid on wide screens; an expanding span list on phones.",
+    "category": "Engineering interfaces",
+    "family": "Engineering",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "tracing",
+      "observability",
+      "tree grid",
+      "performance"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/trace-waterfall",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 9177,
+      "files": [
+        "components/ascervon/trace-waterfall/TraceWaterfall.tsx",
+        "components/ascervon/trace-waterfall/trace-waterfall.module.css",
+        "lib/ascervon-motion.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "caustic-field",
+    "code": "U3",
+    "title": "Caustic field",
+    "description": "A procedural WebGL background of light caustics, as on the floor of a pool: waves summed from first principles, light focused by the ray map's Jacobian, with seed, colour and focus controls and a CSS poster first.",
+    "category": "Optics and materials",
+    "family": "Cinematic",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "webgl",
+      "background",
+      "procedural",
+      "light",
+      "shader"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/caustic-field",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 7122,
+      "files": [
+        "components/ascervon/caustic-field/CausticField.tsx",
+        "components/ascervon/caustic-field/caustic-field.module.css",
+        "lib/ascervon-gpu.ts"
+      ]
+    }
+  },
+  {
+    "kind": "component",
+    "slug": "command-palette",
+    "code": "U35",
+    "title": "Command palette",
+    "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers word starts, grouped results and marked matches.",
+    "category": "Search",
+    "family": "Functional",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "search",
+      "command palette",
+      "keyboard",
+      "dialog",
+      "combobox"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/ui/command-palette",
+    "released": null,
+    "registry": {
+      "sourceGzipBytes": 4944,
+      "files": [
+        "components/ascervon/command-palette/CommandPalette.tsx",
+        "components/ascervon/command-palette/command-palette.module.css"
+      ]
+    }
+  },
+  {
+    "kind": "component",
     "slug": "width-axis-headline",
     "code": "U7",
     "title": "Width-axis headline",
@@ -28,5 +304,126 @@
         "lib/ascervon-motion.ts"
       ]
     }
+  },
+  {
+    "kind": "kit",
+    "slug": "halvarre",
+    "code": "K5",
+    "title": "Halvarre",
+    "description": "A complete identity system for a fictional small-batch skincare brand from the north: a drawn wordmark and mark, a contrast-tested palette, Newsreader and wide Archivo, a label grid that lists every ingredient, packaging dielines, printed and digital applications, tokens and printable guidelines. Fictional brand · example by Ascervon Labs.",
+    "category": "Brand kit",
+    "family": "Luxury",
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "CC-BY-4.0 (kit) AND MIT (tokens, CSS)",
+    "status": "founding collection",
+    "tags": [
+      "brand kit",
+      "identity",
+      "packaging",
+      "skincare",
+      "luxury",
+      "design tokens",
+      "fictional"
+    ],
+    "fictional": true,
+    "href": "/preview/labs/kits/halvarre",
+    "released": null
+  },
+  {
+    "kind": "playground",
+    "slug": "optical-glass",
+    "code": "P1",
+    "title": "Optical glass playground",
+    "description": "Light through a glass object over type you set: a lens, pill or slab refracts a live typographic plate in WebGL, with index of refraction, bezel profile, dispersion, frost and light, and exports to PNG, a share link or the matching component.",
+    "category": null,
+    "family": null,
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "glass",
+      "refraction",
+      "webgl",
+      "typography",
+      "dispersion",
+      "export"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/playgrounds/optical-glass",
+    "released": null
+  },
+  {
+    "kind": "tool",
+    "slug": "oklch-palette",
+    "code": "T1",
+    "title": "OKLCH palette",
+    "description": "Perceptually even colour scales in OKLCH from one or more seeds, gamut-mapped to sRGB with Display P3 marked, checked in a full WCAG 2 contrast matrix, previewed on an interface and exported as CSS, Tailwind v4 or DTCG 2025.10 tokens.",
+    "category": null,
+    "family": null,
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "colour",
+      "oklch",
+      "contrast",
+      "wcag",
+      "design tokens",
+      "tailwind"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/tools/oklch-palette",
+    "released": null
+  },
+  {
+    "kind": "tool",
+    "slug": "easing-editor",
+    "code": "T3",
+    "title": "Easing and spring editor",
+    "description": "One editor for cubic-bezier curves and simulated springs: drag or type the curve, watch it move a real menu, sheet and toast, and export CSS cubic-bezier() or a simplified linear(), a Web Animations snippet and a reduced-motion alternative.",
+    "category": null,
+    "family": null,
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "motion",
+      "easing",
+      "spring",
+      "linear()",
+      "cubic-bezier",
+      "reduced motion"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/tools/easing-editor",
+    "released": null
+  },
+  {
+    "kind": "tool",
+    "slug": "share-ready-head",
+    "code": "T8",
+    "title": "Share-ready head",
+    "description": "One tool for a page's head: title and description with length guidance, canonical and Open Graph tags with generic previews, a 1200 × 630 social card drawn and exported as PNG in the browser, and validated JSON-LD, exported as HTML or a Next.js metadata object.",
+    "category": null,
+    "family": null,
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "founding collection",
+    "tags": [
+      "seo",
+      "open graph",
+      "json-ld",
+      "schema.org",
+      "social card",
+      "next.js metadata"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/tools/share-ready-head",
+    "released": null
   }
 ]

@@ -1,0 +1,308 @@
+/* The typographic plate behind the optical glass demo. Container units keep
+   the composition whole at any stage width; phones get their own layout. */
+
+.plate {
+  --ink: #121316;
+  --paper: #e7e3da;
+  --rule: rgb(18 19 22 / 0.09);
+  --rule-2: rgb(18 19 22 / 0.18);
+  --lift: rgb(255 255 255 / 0.25);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 24px),
+    radial-gradient(farthest-corner at left top, var(--lift), transparent),
+    var(--paper);
+  font-family: var(--l-sans);
+}
+
+.plate[data-tone="obsidian"] {
+  --ink: #ebe7de;
+  --paper: #0c0d10;
+  --rule: rgb(235 231 222 / 0.07);
+  --rule-2: rgb(235 231 222 / 0.16);
+  --lift: rgb(235 231 222 / 0.06);
+}
+
+/* A measured scale under the top edge: where a glass bar crosses it, the
+   ticks show the bend. */
+.scale {
+  position: absolute;
+  left: 22px;
+  right: 0;
+  top: 0;
+  block-size: 92px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px) left top / auto 34px repeat-x,
+    repeating-linear-gradient(90deg, var(--rule-2) 0 1px, transparent 1px 8px) left top / auto 16px repeat-x,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px) left bottom / auto 22px repeat-x,
+    repeating-linear-gradient(90deg, var(--rule-2) 0 1px, transparent 1px 8px) left bottom / auto 10px repeat-x;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.scaleNums {
+  position: absolute;
+  left: 22px;
+  right: 0;
+  top: 36px;
+  display: flex;
+  font-family: var(--l-code);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.scaleNums span {
+  flex: 0 0 80px;
+  padding-left: 4px;
+}
+
+.plate p,
+.plate figure {
+  margin: 0;
+}
+
+.ruler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background:
+    repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 40px) left / 18px auto no-repeat,
+    repeating-linear-gradient(180deg, var(--rule-2) 0 1px, transparent 1px 8px) left / 10px auto no-repeat;
+  border-right: 1px solid var(--rule-2);
+}
+
+.label {
+  position: absolute;
+  left: 44px;
+  right: 40px;
+  top: 104px;
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  font-variation-settings: "wdth" 78;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--ink);
+  padding-top: 8px;
+}
+
+.labelEnd {
+  margin-left: auto;
+}
+
+.numerals {
+  position: absolute;
+  left: 30px;
+  top: 128px;
+  font-size: 25cqi;
+  line-height: 0.82;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.caption {
+  position: absolute;
+  left: 44px;
+  top: calc(146px + 21cqi);
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.4;
+  font-variation-settings: "wdth" 84;
+}
+
+.star {
+  position: absolute;
+  right: 44px;
+  top: 150px;
+  width: 23cqi;
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+  font-variation-settings: "wdth" 78;
+  text-align: right;
+}
+
+.star svg {
+  display: block;
+  width: auto;
+  inline-size: 23cqi;
+  block-size: 23cqi;
+}
+
+.bars {
+  position: absolute;
+  right: 44px;
+  top: calc(196px + 23cqi);
+  display: flex;
+  gap: 14px;
+  font-size: 10px;
+  font-family: var(--l-code);
+}
+
+.bars span {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.bars i {
+  display: block;
+  inline-size: calc(var(--pitch) * 5);
+  block-size: 56px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 calc(var(--pitch) / 2), transparent calc(var(--pitch) / 2) var(--pitch));
+}
+
+.bars b {
+  font-weight: 400;
+}
+
+.spectrum {
+  position: absolute;
+  left: 44px;
+  right: calc(36cqi + 60px);
+  bottom: 132px;
+  display: grid;
+  gap: 6px;
+}
+
+.band {
+  block-size: 12px;
+  background: linear-gradient(90deg, #5a1fb0, #2846ff, #00b1d6, #2fcf55, #e7db0b, #ff9800, #ff2d00, #8e0000);
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--l-code);
+  font-size: 10px;
+  border-top: 1px solid var(--ink);
+  padding-top: 4px;
+}
+
+.snell {
+  position: absolute;
+  left: 44px;
+  bottom: 34px;
+  max-width: min(46ch, 50cqi);
+  font-family: var(--l-serif);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Mini plates for the tier comparison. */
+.mini {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 18px;
+}
+
+.miniNum {
+  font-size: 30cqi;
+  line-height: 0.8;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.05em;
+}
+
+.miniStar {
+  inline-size: 30cqi;
+  block-size: 30cqi;
+}
+
+.miniBars {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  block-size: 26px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px);
+}
+
+/* Phones: a stacked composition, not the desktop plate shrunk. */
+@container (max-width: 640px) {
+  .scaleNums {
+    display: none;
+  }
+
+  .label {
+    top: 92px;
+    left: 34px;
+    right: 16px;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+
+  .labelEnd {
+    margin-left: 0;
+  }
+
+  .numerals {
+    left: 20px;
+    top: 140px;
+    font-size: 33cqi;
+  }
+
+  .caption {
+    left: 34px;
+    right: 16px;
+    top: calc(148px + 28cqi);
+  }
+
+  .star {
+    right: 16px;
+    left: auto;
+    top: calc(212px + 28cqi);
+    width: 46cqi;
+  }
+
+  .star svg {
+    inline-size: 46cqi;
+    block-size: 46cqi;
+  }
+
+  .bars {
+    left: 34px;
+    right: auto;
+    top: calc(224px + 28cqi);
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bars span {
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bars i {
+    block-size: 22px;
+  }
+
+  .bars span:nth-child(n + 4) {
+    display: none;
+  }
+
+  .spectrum {
+    left: 34px;
+    right: 16px;
+    bottom: auto;
+    top: calc(260px + 76cqi);
+  }
+
+  .snell {
+    left: 34px;
+    right: 16px;
+    max-width: none;
+    bottom: auto;
+    top: calc(312px + 76cqi);
+    font-size: 15px;
+  }
+}

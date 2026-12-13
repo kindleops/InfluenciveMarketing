@@ -1,0 +1,123 @@
+/* Optical glass · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
+   Theme with --a-glass-pad (content padding; never less than the bezel),
+   --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow).
+   Tint, ink and opacity come from props, because the contrast floor is
+   computed from them. */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border-radius: var(--og-radius, 4px);
+  padding: max(var(--a-glass-pad, 20px), var(--og-bezel, 16px));
+  color: var(--og-ink, #f4f2ee);
+  background: var(--og-solid, #101215);
+  /* Drop shadow, a hairline, and the bezel catching the light: an inset
+     glow pushed away from the light so it gathers on the lit edges. */
+  box-shadow:
+    var(--a-glass-shadow, 0 28px 56px -30px rgb(0 0 0 / 0.75)),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset calc(sin(var(--og-light, -45deg)) * var(--og-bezel, 16px) * -0.45) calc(cos(var(--og-light, -45deg)) * var(--og-bezel, 16px) * 0.45)
+      calc(var(--og-bezel, 16px) * 0.8) calc(var(--og-bezel, 16px) * -0.3) rgb(255 255 255 / 0.13);
+}
+
+.root[data-tier="frost"],
+.root[data-tier="refract"] {
+  background: var(--og-substrate, var(--og-solid, #101215));
+}
+
+.root[data-tier="frost"] {
+  -webkit-backdrop-filter: blur(var(--og-blur, 2px)) saturate(var(--og-sat, 1.5));
+  backdrop-filter: blur(var(--og-blur, 2px)) saturate(var(--og-sat, 1.5));
+}
+
+.root[data-tier="refract"] {
+  backdrop-filter: var(--og-filter, none);
+}
+
+/* No backdrop filter at all: the honest answer is an opaque surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .root[data-tier] {
+    background: var(--og-solid, #101215);
+  }
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Specular rim: a 1px ring lit on the side facing the light, with a weaker
+   reflection opposite, and a spectral fringe that grows with dispersion. */
+.rim,
+.rim::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.rim {
+  padding: 1px;
+  background: conic-gradient(
+    from calc(var(--og-light, -45deg) - 70deg),
+    transparent,
+    var(--a-glass-rim, #fff) 70deg,
+    transparent 140deg,
+    transparent 180deg,
+    rgb(255 255 255 / 0.32) 250deg,
+    transparent 320deg
+  );
+}
+
+.rim::after {
+  content: "";
+  padding: 3px;
+  opacity: var(--og-disp, 0.3);
+  filter: blur(0.5px);
+  background: conic-gradient(
+    from calc(var(--og-light, -45deg) - 50deg),
+    transparent,
+    rgb(255 120 70 / 0.8) 34deg,
+    rgb(255 230 140 / 0.7) 46deg,
+    transparent 56deg,
+    transparent 84deg,
+    rgb(110 220 255 / 0.7) 94deg,
+    rgb(110 130 255 / 0.8) 106deg,
+    transparent 140deg
+  );
+}
+
+/* Reduced transparency, or a request for more contrast: opaque. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .root[data-tier] {
+    background: var(--og-solid, #101215);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Forced colours: system colours, a plain border, no light effects. */
+@media (forced-colors: active) {
+  .root[data-tier] {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .rim {
+    display: none;
+  }
+}

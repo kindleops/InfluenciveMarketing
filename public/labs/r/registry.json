@@ -5,6 +5,405 @@
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-run-log",
+      "type": "registry:component",
+      "title": "Agent run log",
+      "description": "A structured, streaming work log for an AI agent run: the plan, tool calls with arguments, results, durations and status, citations, redactions, failures and retries, and approval requests inline. Announces sentences, not tokens.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Agent interfaces"
+      ],
+      "docs": "https://ascervon.com/labs/ui/agent-run-log",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 8,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "No typing effect: a message that is still being written shows \"Writing…\" and appears whole when complete. The caret and the running mark do not blink. Steps appear complete.",
+        "accessibility": "A labelled section with an ordered list of steps, each with a heading that states number, type, name, status and duration in words. One polite live region announces finished sentences and finished or failed steps, never single tokens; steps present at first render are not announced. Pause updates freezes the view and the announcements. Citations are links to a sources list; redactions are read as \"label, redacted\". Filters are toggle buttons with aria-pressed. Arguments and results wrap, so there are no scroll traps.",
+        "keyboard": "Tab through the filters, the pause control, citation links and anything rendered in an approval. Screen readers move step by step with the heading key.",
+        "responsive": "The log is a container: below 520 px wide the step number column narrows and headings wrap, so the body keeps the width. Code wraps instead of scrolling. Checked at 390 px.",
+        "browsers": "Container queries and useSyncExternalStore (React 18 or later): current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+        "theming": "--a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line, --a-log-alarm, --a-log-wait, --a-log-ok, --a-log-focus, --a-spec-font and --a-mono-font. All have fallbacks.",
+        "code": "U22",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Intelligence",
+        "sourceGzipBytes": 11199,
+        "sourceSha256": "6a2787aa22ff38f91e840bd7326a961cbfb65797aba841deaeda70fc114608a6"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/agent-run-log/AgentRunLog.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/agent-run-log/AgentRunLog.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/agent-run-log/run-replay.ts",
+          "type": "registry:component",
+          "target": "components/ascervon/agent-run-log/run-replay.ts"
+        },
+        {
+          "path": "registry/ascervon/ui/agent-run-log/agent-run-log.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/agent-run-log/agent-run-log.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "approval-gate",
+      "type": "registry:component",
+      "title": "Approval gate",
+      "description": "A confirmation control for consequential actions: arm, read the stated consequence, confirm by press or hold, then an undo window with a visible countdown before the action becomes final.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Agent interfaces"
+      ],
+      "docs": "https://ascervon.com/labs/ui/approval-gate",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 4,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "The hold fill and the draining undo bar are replaced by text countdowns (\"Keep holding · 0.8 s\", \"Final in 6 s\") that change in whole steps. No other motion.",
+        "accessibility": "Native buttons throughout. Arming moves focus to the consequence so it is read first. Hold to confirm always has a two-press alternative that works with mouse, touch, keyboard and assistive technology clicks. State changes are announced once in a polite live region, with one reminder three seconds before a long undo window closes. Focus follows the flow only while it is inside the gate. State is text, never colour alone.",
+        "keyboard": "Tab to the buttons. Hold Space or Enter to hold-confirm, or press twice. Escape cancels while armed.",
+        "responsive": "A single column that wraps its buttons; the confirm button grows to fill the row. Buttons are at least 44 px tall. Checked at 390 px.",
+        "browsers": "Pointer events with pointer capture, performance.now and CSS transforms: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+        "theming": "--a-gate-field, --a-gate-ink, --a-gate-ink-2, --a-gate-line, --a-gate-line-2, --a-gate-act, --a-gate-act-ink, --a-gate-alarm, --a-gate-focus, --a-gate-font, --a-spec-font and --a-mono-font. All have fallbacks.",
+        "code": "U16",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Intelligence",
+        "sourceGzipBytes": 7677,
+        "sourceSha256": "f507c9393757daf4cb1ac1dc5af410e153176440e476c6b98f8df521a8926fe6"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/approval-gate/ApprovalGate.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/approval-gate/ApprovalGate.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/approval-gate/approval-gate.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/approval-gate/approval-gate.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "caustic-field",
+      "type": "registry:component",
+      "title": "Caustic field",
+      "description": "A procedural WebGL background of light caustics, as on the floor of a pool: waves summed from first principles, light focused by the ray map's Jacobian, with seed, colour and focus controls and a CSS poster first.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Optics and materials"
+      ],
+      "docs": "https://ascervon.com/labs/ui/caustic-field",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 5,
+          "gpu": true,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "One still frame at stillTime (default 4.2 s into the motion), drawn once and never again until a prop changes. The same frame is used when still is set. The canvas appears without a fade.",
+        "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
+        "keyboard": "None: the field is decoration and never receives focus.",
+        "responsive": "Fills its nearest positioned ancestor at any size. Wavelength is set in CSS pixels, so the pattern keeps the same physical scale on phones and wide screens; device pixel ratio is capped at 1.5.",
+        "browsers": "WebGL 1 with highp fragment precision: current Chromium, Firefox and Safari, desktop and mobile. Where WebGL is unavailable, blocked, or the user agent asks to save data, the CSS poster stays. Checked in Playwright Chromium (SwiftShader WebGL) and WebKit 26 (WebGL drawn); the Playwright Firefox 142 build here has no WebGL, and the poster was shown.",
+        "theming": "Props set the colours (ink, light), because the shader needs them as numbers. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks.",
+        "code": "U3",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Cinematic",
+        "sourceGzipBytes": 7122,
+        "sourceSha256": "5d55fda61adaeac03f174de9db72cb581da061b4aa00e7cbaf5a226db00d5671"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/caustic-field/CausticField.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/caustic-field/CausticField.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/caustic-field/caustic-field.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/caustic-field/caustic-field.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-gpu.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "citation-answer",
+      "type": "registry:component",
+      "title": "Citation answer",
+      "description": "An answer with a real footnote apparatus: numbered marks, a sources list with publisher, date and the quoted passage, back-links to every mention, and in-place previews. Works as plain HTML before any script runs.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Agent interfaces"
+      ],
+      "docs": "https://ascervon.com/labs/ui/citation-answer",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 4,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "fonts": "Any. Set --a-cite-text-font for the answer and passages; the demo uses Newsreader (SIL OFL 1.1).",
+        "reducedMotion": "Previews appear in place without their short rise; back-links jump instead of scrolling smoothly. Nothing else moves.",
+        "accessibility": "Without script, marks are links to the sources list and each source links back to every mention. With script, marks are disclosure buttons (aria-expanded, aria-controls) that open a labelled preview on click, tap, Enter, Space, keyboard focus or hover, and stay open while you move into them; Escape closes and returns focus. Back-links move focus to the mention and have full names. Dates use the time element.",
+        "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links; Escape closes it.",
+        "responsive": "The component is a container: previews are clamped to its width and positioned inside it, and the sources list narrows its number column below 520 px. Checked at 390 px.",
+        "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
+        "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks.",
+        "code": "U24",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Intelligence",
+        "sourceGzipBytes": 7077,
+        "sourceSha256": "55e355fc77d8146c06651e3174c4e2222714374c9fd8db64dca519d01299db12"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/citation-answer/CitationAnswer.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/citation-answer/CitationAnswer.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/citation-answer/citation-answer.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/citation-answer/citation-answer.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers word starts, grouped results and marked matches.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Search"
+      ],
+      "docs": "https://ascervon.com/labs/ui/command-palette",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 4,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "accessibility": "A native <dialog> opened with showModal, so focus stays inside, the page behind is inert and Escape closes. The input is a combobox that owns a listbox and points at the active option with aria-activedescendant, so focus never leaves the text field. Results are grouped with role=group and labelled. The result count is announced politely as you type.",
+        "keyboard": "Cmd+K or Ctrl+K toggles (useCommandPaletteShortcut), and / opens when you are not typing in a field. Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs, Escape closes. A click on the backdrop closes.",
+        "reducedMotion": "The dialog appears without its entry movement; nothing else animates.",
+        "responsive": "Full width minus a 12px margin on phones, close to the top so the on-screen keyboard leaves room for results; the keyboard legend is hidden where there is no keyboard to need it.",
+        "browsers": "The dialog element and ::backdrop are supported in current Chromium, Firefox and Safari.",
+        "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass navigate to route href commands through your router.",
+        "code": "U35",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Functional",
+        "sourceGzipBytes": 4944,
+        "sourceSha256": "e9ff495c78eb7ced44f5f16048d461b23dc70f58840cb4e5fd553bc914722229"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/command-palette/CommandPalette.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/command-palette/CommandPalette.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/command-palette/command-palette.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/command-palette/command-palette.module.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "mega-menu",
+      "type": "registry:component",
+      "title": "Mega-menu",
+      "description": "Premium site navigation: section panels with a statement, typeset link columns and a live preview of the focused link, becoming a full-height accordion sheet on narrow screens.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Navigation"
+      ],
+      "docs": "https://ascervon.com/labs/ui/mega-menu",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 4,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "accessibility": "Uses the disclosure pattern, not ARIA menus (those are for application menus): triggers are buttons with aria-expanded and aria-controls, each panel follows its trigger in the DOM so Tab order is natural, and the current section is marked with aria-current. The preview pane is decorative (aria-hidden); every fact in it is also in the link text.",
+        "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens, Escape closes the sheet and returns focus to the Menu button.",
+        "reducedMotion": "Panels, the phone sheet and the chevrons appear and change without movement; nothing else is animated.",
+        "responsive": "Switches to a full-height sheet with accordion sections when the navigation itself is narrower than 900px (a container query, so it adapts to its slot, not just the viewport). Utilities are docked at the bottom of the sheet, in thumb reach. The page behind does not scroll while the sheet is open.",
+        "browsers": "Container queries, the hidden attribute and dialog-free disclosure: current Chromium, Firefox and Safari.",
+        "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass linkAs to render Next.js Link (or your router's link) instead of <a>.",
+        "code": "U12",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Functional",
+        "sourceGzipBytes": 5787,
+        "sourceSha256": "4eb5a93ca54acc0133f61d54300ad6582084b08e1f6783c518b7288583024364"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/mega-menu/MegaMenu.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/mega-menu/MegaMenu.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/mega-menu/mega-menu.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/mega-menu/mega-menu.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "optical-glass",
+      "type": "registry:component",
+      "title": "Optical glass",
+      "description": "A glass surface with refraction modelled from a bezel profile, a specular rim and edge dispersion, in honest tiers (refract, frost, solid), with text contrast enforced whatever is behind it.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Optics and materials"
+      ],
+      "docs": "https://ascervon.com/labs/ui/optical-glass",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 4,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "The rim light stops following the pointer and holds at lightAngle (default -45°, the top-left light). Nothing else moves. Reduced transparency is a separate setting and switches the surface to the opaque tier.",
+        "accessibility": "Text contrast is enforced, not advised. The tint never drops below the opacity at which the ink meets WCAG 2 AA (4.5:1), or AAA (7:1) when asked, over a pure white and a pure black backdrop: compositing is linear per channel and luminance rises with every channel, so those two cases bound anything that can be behind the glass, blurred, saturated or refracted. An ink that cannot reach the target is replaced by a light or dark ink, and a tint no ink can clear is darkened. A glass with no text content gets no floor. Forced colours, prefers-reduced-transparency and prefers-contrast: more give the opaque tier, and forced colours use system colours. The element is whatever you pass in as; light effects are aria-hidden.",
+        "keyboard": "None of its own: the surface is a container, and its children keep their own keyboard behaviour.",
+        "responsive": "Any size and shape. The displacement map is redrawn for the element's size after a resize settles (debounced), so refraction stays correct at every width. Padding is at least the bezel, so content never sits on the curved edge.",
+        "browsers": "Refract tier: Chromium-based browsers (Chrome, Edge, Opera, Brave) on desktop and Android, in secure contexts. Frost tier: Firefox 103 and later, Safari and every WebKit browser on iOS (Chrome on iOS included), and Chromium on plain http. Solid tier: browsers without backdrop-filter, and any browser with forced colours, reduced transparency or more contrast requested. Checked in Playwright Chromium 141 (refract drawn), Firefox 142 and WebKit 26 (frost chosen; those Linux test builds do not paint backdrop filters, so frost pixels were not inspected there).",
+        "theming": "Props set the tint, ink and opacity, because the contrast floor is computed from them. CSS: --a-glass-pad (content padding, never below the bezel), --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow), each with a fallback.",
+        "code": "U2",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Cinematic",
+        "sourceGzipBytes": 10173,
+        "sourceSha256": "26dcc1fb7de9c21baf42231e5c191205147cc80919805ea792a88d9edb58073b"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/optical-glass/OpticalGlass.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/optical-glass/OpticalGlass.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/optical-glass/glass-optics.ts",
+          "type": "registry:component",
+          "target": "components/ascervon/optical-glass/glass-optics.ts"
+        },
+        {
+          "path": "registry/ascervon/ui/optical-glass/optical-glass.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/optical-glass/optical-glass.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace waterfall",
+      "description": "Request spans on one time axis, with nesting, service colours, errors and retries, and a detail drawer for the selected span. A keyboard tree grid on wide screens; an expanding span list on phones.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Engineering interfaces"
+      ],
+      "docs": "https://ascervon.com/labs/ui/trace-waterfall",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 9,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "Spans are complete at load in every mode. With reduced motion the optional draw-in (replayKey) is off and the expand chevron does not rotate.",
+        "accessibility": "The waterfall is role=\"treegrid\" with rows that carry aria-level, aria-posinset, aria-setsize, aria-expanded and aria-selected, and one roving tab stop. Each row states its name, service and duration as text; errors and retries are labelled, never colour alone. The detail drawer is a labelled region. The phone list uses buttons with aria-expanded.",
+        "keyboard": "Tab enters the grid once. Up and Down move between rows; Right expands or moves to the first child; Left collapses or moves to the parent; Home and End jump; Enter or Space selects and opens the details; Escape closes them.",
+        "responsive": "Responds to its own width with container queries: the drawer moves below the waterfall under 980 px, and under 640 px the waterfall becomes an expanding span list with a full-width time track. Bars are placed in container units, so nothing is measured. Checked at 390 px.",
+        "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+        "theming": "--a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-ink-3, --a-trace-line, --a-trace-alarm, --a-trace-retry, --a-trace-focus, --a-trace-name-w, --a-spec-font and --a-mono-font; service colours through the services prop. All have fallbacks.",
+        "code": "U27",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Engineering",
+        "sourceGzipBytes": 9177,
+        "sourceSha256": "5629710169b132e2f2e75d1c6047ac0c868c54e7eae9beb57bab5ac94d29ea02"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/trace-waterfall/TraceWaterfall.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/trace-waterfall/TraceWaterfall.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/trace-waterfall/trace-waterfall.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/trace-waterfall/trace-waterfall.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "width-axis-headline",
       "type": "registry:component",
       "title": "Width-axis headline",
@@ -45,6 +444,55 @@
           "path": "registry/ascervon/ui/width-axis-headline/width-axis-headline.module.css",
           "type": "registry:component",
           "target": "components/ascervon/width-axis-headline/width-axis-headline.module.css"
+        },
+        {
+          "path": "registry/ascervon/lib/ascervon-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "wipe-comparator",
+      "type": "registry:component",
+      "title": "Wipe comparator",
+      "description": "Before and after, compared with a divider that is a real slider: drag it, or use the arrow keys, Page Up, Page Down, Home and End. Works with images, video or live components, horizontally or vertically.",
+      "author": "Ascervon Labs",
+      "dependencies": [],
+      "categories": [
+        "Media"
+      ],
+      "docs": "https://ascervon.com/labs/ui/wipe-comparator",
+      "meta": {
+        "budget": {
+          "jsKbGzipDeclared": 3,
+          "gpu": false,
+          "animationLibrary": "none"
+        },
+        "reducedMotion": "Keys and clicks place the divider at once, with no gliding transition. Only the visitor's own drag moves it continuously. Nothing animates on its own.",
+        "accessibility": "The grip is role=\"slider\" with aria-valuenow, a spoken aria-valuetext naming both sides, and aria-orientation. Each side is a labelled group, so either can be read in full whatever the divider shows. Visible focus ring. Forced colours use system colours.",
+        "keyboard": "Arrow keys move the divider one step the way they point (horizontal: Right and Up increase; vertical: Down and Right increase). Page Up and Page Down move ten. Home and End go to either edge.",
+        "responsive": "Both sides fill one frame of a fixed aspect ratio (prop or --a-wipe-ratio), drawn with container units, so it scales without measuring. In horizontal mode the frame still lets a phone scroll vertically. Checked at 390 px.",
+        "browsers": "Needs container query units (cqw, cqh) and the individual translate property: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+        "theming": "--a-wipe-ratio, --a-wipe-line, --a-wipe-grip, --a-wipe-ink, --a-wipe-tag, --a-wipe-focus, --a-wipe-field and --a-spec-font. All have fallbacks.",
+        "code": "U17",
+        "version": "0.1.0",
+        "license": "MIT",
+        "collection": "C0",
+        "family": "Functional",
+        "sourceGzipBytes": 5683,
+        "sourceSha256": "fbf53bcf918358af8aacf28d52945e4342643fb6021f3d6b08ddfd52ec0e2500"
+      },
+      "files": [
+        {
+          "path": "registry/ascervon/ui/wipe-comparator/WipeComparator.tsx",
+          "type": "registry:component",
+          "target": "components/ascervon/wipe-comparator/WipeComparator.tsx"
+        },
+        {
+          "path": "registry/ascervon/ui/wipe-comparator/wipe-comparator.module.css",
+          "type": "registry:component",
+          "target": "components/ascervon/wipe-comparator/wipe-comparator.module.css"
         },
         {
           "path": "registry/ascervon/lib/ascervon-motion.ts",

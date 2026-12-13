@@ -1,0 +1,49 @@
+/* Caustic field · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
+   Fills its nearest positioned ancestor. The poster (a CSS gradient in the
+   same colours, lit from the top left) shows until the first frame is drawn,
+   and stays if WebGL is unavailable. Theme with --a-caustic-fade (reveal
+   duration) and --a-caustic-z (stacking, default 0). */
+
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: var(--a-caustic-z, 0);
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  background:
+    radial-gradient(ellipse 60vmax 42vmax at left top, var(--cf-glow, rgb(242 231 207 / 0.16)), transparent),
+    radial-gradient(ellipse 90vmax 60vmax at left top, var(--cf-glow-2, rgb(242 231 207 / 0.06)), transparent),
+    var(--cf-ink, #07090b);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100cqw;
+  block-size: 100cqh;
+  opacity: 0;
+  transition: opacity var(--a-caustic-fade, 700ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.root[data-ready] .canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}
+
+/* Forced colours: the field is decoration; show the system background. */
+@media (forced-colors: active) {
+  .root {
+    background: Canvas;
+  }
+
+  .canvas {
+    display: none;
+  }
+}
