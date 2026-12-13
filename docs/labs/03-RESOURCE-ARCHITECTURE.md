@@ -8,7 +8,7 @@ Directive §01 asks us to evaluate the six proposed divisions, not to assume all
 
 | Division | Keep? | Release 1 role | Why |
 |---|---|---|---|
-| **Ascervon UI** | Yes, lead division | 24 components | Developers install and return for new releases; every install puts our engineering in a codebase. The strongest proof of creative engineering, and the closest to the commercial services (front end, design, AI interfaces). |
+| **Ascervon UI** | Yes, lead division | 27 components | Developers install and return for new releases; every install puts our engineering in a codebase. The strongest proof of creative engineering, and the closest to the commercial services (front end, design, AI interfaces). |
 | **Ascervon Tools** | Yes | 8 tools | Highest organic search potential; utilities are revisited (doc 11). Mostly cheap to run because they are browser-only. |
 | **Ascervon Brand Studio** | Yes, scoped | 5 fictional kits plus a studio with palette, type, tokens and previews | Unique among the competitors studied (doc 01): component libraries do not do brand, brand tools do not export code-grade tokens. Closest path to branding engagements. Logo *generation* is out of scope (identity is a separate engagement and generated logos would undercut it). |
 | **Ascervon Playgrounds** | Yes | 4 playgrounds | The shareable layer: they make Labs enjoyable and spread through screenshots and links. Each one also powers a tool or component (they are not orphans). |
@@ -55,7 +55,7 @@ size, last updated) and no frosted-glass cards.
 
 | Division | Count | Detail |
 |---|---|---|
-| Ascervon UI | 24 components (from 32 specified) | Doc 09 |
+| Ascervon UI | 27 components (from 34 specified) | Doc 09 |
 | Brand Studio | 5 fictional kits, 1 studio | Doc 10 |
 | Tools | 8 tools | Doc 11 |
 | Playgrounds | 4 | Section 5 below |
