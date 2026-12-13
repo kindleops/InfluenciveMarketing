@@ -8,8 +8,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
    caller's `accept`, so a crafted link can only select allowed settings. */
 
 type Primitive = string | number | boolean;
+/** Literal defaults (true, "rev", 1180) widen to their base types for state. */
+export type Widen<T> = { [K in keyof T]: T[K] extends boolean ? boolean : T[K] extends number ? number : T[K] extends string ? string : T[K] };
 
-export function useUrlState<T extends Record<string, Primitive>>(defaults: T, accept: (next: T) => T = (n) => n) {
+export function useUrlState<D extends Record<string, Primitive>>(initial: D, accept: (next: Widen<D>) => Widen<D> = (n) => n) {
+  type T = Widen<D>;
+  const defaults = initial as unknown as T;
   const [state, setState] = useState<T>(defaults);
   const loaded = useRef(false);
 
