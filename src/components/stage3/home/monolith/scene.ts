@@ -52,6 +52,14 @@ const grooveX = (k: number) => -innerW / 2 + GAP / 2 + k * (PW + GAP);
 const grooveY = (k: number) => -innerH / 2 + GAP / 2 + k * (PH + GAP);
 
 const COBALT = new THREE.Color("#3d6bff");
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+
+// The projected work: as wide as the core allows, centred a little above the middle.
+const WORK_W = innerW - 0.05;
+const WORK_H = WORK_W * 0.625;
+const WORK_Y = 0.32;
+// Where a folded lens plate parks: against the inside of the rail, outside the work's edge.
+const LENS_PARK = innerW / 2 + 0.06;
 
 // Pathways through the groove grid (column groove 0..3, row groove 0..10).
 const PATHS: [number, number][][] = [
@@ -343,14 +351,14 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
     t.anisotropy = 4;
     return t;
   });
-  const workW = innerW - 0.05;
-  const workH = workW * 0.625;
+  const workW = WORK_W;
+  const workH = WORK_H;
   const workMat = new THREE.MeshBasicMaterial({ map: workTex[0], toneMapped: false, color: 0x000000 });
   const work = new THREE.Mesh(new THREE.PlaneGeometry(workW, workH), workMat);
-  work.position.set(0, 0.32, 0.135);
+  work.position.set(0, WORK_Y, 0.135);
   mono.add(work);
   const workBack = new THREE.Mesh(new THREE.PlaneGeometry(workW + 0.04, workH + 0.04), new THREE.MeshBasicMaterial({ color: 0x020203 }));
-  workBack.position.set(0, 0.32, 0.132);
+  workBack.position.set(0, WORK_Y, 0.132);
   mono.add(workBack);
   // A hairline of cobalt light around the projected work.
   const edgeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.68, 2.6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
@@ -362,7 +370,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
     m.position.set(x as number, y as number, 0);
     edge.add(m);
   });
-  edge.position.set(0, 0.32, 0.138);
+  edge.position.set(0, WORK_Y, 0.138);
   mono.add(edge);
 
   // ----------------------------------------------------------------- plates
@@ -370,7 +378,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
   const count = COLS * ROWS * 2;
   const plates = new THREE.InstancedMesh(plateGeo, chrome, count);
   plates.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  type Plate = { home: THREE.Vector3; from: THREE.Vector3; rot: THREE.Euler; delay: number; front: boolean; dist: number; seed: number; side: number };
+  type Plate = { home: THREE.Vector3; from: THREE.Vector3; rot: THREE.Euler; delay: number; front: boolean; dist: number; seed: number; side: number; lens: boolean };
   const plateData: Plate[] = [];
   for (let face = 0; face < 2; face++) {
     for (let r = 0; r < ROWS; r++) {
@@ -389,8 +397,11 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
           .add(new THREE.Vector3((c - 1) * (0.1 + r * 0.012), 0.22 + r * 0.05 + s2 * 0.05, nz * (0.62 + r * 0.085 + s3 * 0.06)));
         const rot = new THREE.Euler(-0.22 - s1 * 0.12, (s2 - 0.5) * 0.24, (s3 - 0.5) * 0.08);
         const delay = (r / (ROWS - 1)) * 0.82 + s2 * 0.08 + (front ? 0 : 0.03);
-        const dist = Math.hypot(plateX(c) * 1.3, plateY(r) - 0.32);
-        plateData.push({ home, from, rot, delay, front, dist, seed: s1, side: c === 1 ? (s3 > 0.5 ? 1 : -1) : c === 0 ? -1 : 1 });
+        const dist = Math.hypot(plateX(c) * 1.3, plateY(r) - WORK_Y);
+        // Plates in the rows the projected work spans: in GROW they fold edge-on
+        // against the rails, so nothing stands in front of the product.
+        const lens = Math.abs(plateY(r) - WORK_Y) < WORK_H / 2 + PH / 2 - 0.04;
+        plateData.push({ home, from, rot, delay, front, dist, seed: s1, side: c === 1 ? (s3 > 0.5 ? 1 : -1) : c === 0 ? -1 : 1, lens });
       }
     }
   }
@@ -459,7 +470,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
 
   // A faint cobalt light in the lens once it opens.
   const lensGlow = new THREE.Mesh(new THREE.PlaneGeometry(workW * 2.2, workH * 2.6), new THREE.MeshBasicMaterial({ map: glowTex, color: COBALT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0 }));
-  lensGlow.position.set(0, 0.32, FACE_Z + 0.02);
+  lensGlow.position.set(0, WORK_Y, FACE_Z + 0.02);
   mono.add(lensGlow);
 
   // ---------------------------------------------------------------- state
@@ -494,8 +505,15 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
       if (p.front && grow > 0) {
         // Louvres: a wave out from the lens centre turns each plate on its vertical axis.
         const o = easeOut((grow * 1.75 - p.dist / 2.2) / 0.55);
-        if (o > 0) {
-          qOpen.setFromAxisAngle(new THREE.Vector3(0, 1, 0), o * 1.5 * p.side);
+        if (o > 0 && p.lens) {
+          // Fold fully edge-on and slide out to the rail, clear of the lens.
+          qOpen.setFromAxisAngle(Y_AXIS, o * (Math.PI / 2) * p.side);
+          q.multiply(qOpen);
+          v.z -= o * 0.05;
+          v.x += (p.side * LENS_PARK - p.home.x) * o;
+          s = 1 - o * 0.12;
+        } else if (o > 0) {
+          qOpen.setFromAxisAngle(Y_AXIS, o * 1.5 * p.side);
           q.multiply(qOpen);
           v.z += o * 0.12;
           v.x += o * p.side * 0.13;
@@ -587,16 +605,44 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
 
     const aspect = size.w / size.h;
     const portrait = aspect < 0.9;
-    let dist = 13.2 - a * 0.5 - g * 6.6;
-    if (portrait) dist = (dist + 2.2) * Math.max(1, 0.62 / aspect);
-    const camY = -0.1 + g * 0.42;
+    let far = 13.2 - a * 0.5;
+    if (portrait) far = (far + 2.2) * Math.max(1, 0.62 / aspect);
+    // GROW pushes in until the projected work is large enough to read. In
+    // portrait it takes most of the width. On a desktop the object is framed
+    // in the free band between the chapter copy (hero.module.css .panel) and
+    // the chapter rail (hud.module.css), so the work never runs under either.
+    const gc = easeOut(g);
+    const { w, h } = size;
+    const tan2 = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    let near = portrait ? Math.max(4.4, 3.5 / aspect) : Math.min(6.1, Math.max(4.4, 8.6 / aspect));
+    let growSx = 0;
+    if (!portrait && !mobile) {
+      const gutter = Math.min(56, Math.max(16, w * 0.04));
+      const bandL = gutter + Math.min(608, w * 0.42) + 32;
+      const bandR = w - gutter - (w > 1600 ? 184 : 148) - 24;
+      // The frame, seen nearly face on, spans about 1.75 units.
+      const pxPerUnit = Math.min(h / (tan2 * near), Math.max(1, bandR - bandL) / 1.75);
+      near = Math.min(6.1, h / (tan2 * pxPerUnit));
+      growSx = (bandL + bandR) / 2 / w - 0.5;
+    }
+    const dist = far + (near - far) * gc;
+    const camY = -0.1 + gc * (WORK_Y + 0.1);
     camera.position.set(0, camY, dist);
-    camera.lookAt(0, 0.2 + g * 0.12, 0);
+    camera.lookAt(0, 0.2 + gc * (WORK_Y - 0.2), 0);
     camera.aspect = aspect;
     // Lens shift keeps perspective while composing the object off-centre.
-    // Tablet portrait: move the object right so the lit verb stays legible.
-    const sx = portrait ? (size.w >= 600 ? (0.2 - g * 0.2) * (1 - cur.shift * 0.4) : 0) : mobile ? 0 : 0.11 + cur.shift * 0.11 - g * 0.05;
-    const sy = portrait ? 0.1 + cur.shift * 0.04 : 0;
+    // Phone and tablet portrait, on the title frame: move the object right of
+    // the lit verb; once the chapters run it comes back to the centre.
+    const title = 1 - cur.shift;
+    const deskSx = 0.11 + cur.shift * 0.11;
+    const sx = portrait
+      ? w >= 600
+        ? (0.2 - g * 0.2) * (1 - cur.shift * 0.4)
+        : 0.2 * title
+      : mobile
+        ? 0
+        : deskSx + (growSx - deskSx) * gc;
+    const sy = portrait ? (w >= 600 ? 0.1 : -0.04 * title + 0.1 * (1 - title)) + cur.shift * 0.04 : 0;
     camera.setViewOffset(size.w, size.h, -sx * size.w, sy * size.h, size.w, size.h);
     camera.updateProjectionMatrix();
   }

@@ -76,6 +76,11 @@ function Services({ k }: { k: keyof typeof SERVICES }) {
 export function Hero() {
   return (
     <section id="s3-stage" className={s.stage} data-chapter="intro" aria-labelledby="home-title">
+      {/* The chapter rail pins with the object but sits above the chapter copy,
+          so on a phone the copy scrolls under it and it stays readable. */}
+      <div className={s.railPin}>
+        <StageHud />
+      </div>
       <div className={s.sticky}>
         <div className={s.floor} aria-hidden="true" />
         <p className={s.verbs} aria-hidden="true">
@@ -84,8 +89,6 @@ export function Hero() {
           <span data-v="grow">Grow</span>
         </p>
         <MonolithCanvas label="A monolith of black chrome plates on a crystal core in a titanium frame. As you scroll it assembles, cobalt pathways light up through it, and its plates open like louvres to show our own products inside." />
-        <StageHud />
-        <p className={s.caption}>Rendered live in your browser · the object stands for the work; it is not a product</p>
       </div>
 
       <div className={s.flow}>

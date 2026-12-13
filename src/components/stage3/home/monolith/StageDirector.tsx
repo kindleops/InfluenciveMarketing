@@ -9,10 +9,12 @@ import s from "./hud.module.css";
    the WebGL object, the lit verb, the construction manifest, the pathway
    register and the product the lens shows. */
 
+/* `at`: the chapter-local progress a rail jump lands on, where that
+   chapter's state is fully shown and its copy is pinned beside the object. */
 const CHAPTERS = [
-  { id: "ch-build", n: "01", label: "Build" },
-  { id: "ch-automate", n: "02", label: "Automate" },
-  { id: "ch-grow", n: "03", label: "Grow" },
+  { id: "ch-build", n: "01", label: "Build", at: 0.5 },
+  { id: "ch-automate", n: "02", label: "Automate", at: 0.45 },
+  { id: "ch-grow", n: "03", label: "Grow", at: 0.42 },
 ] as const;
 
 function local(el: HTMLElement | null, vh: number) {
@@ -39,10 +41,11 @@ export function StageDirector({ sectionId }: { sectionId: string }) {
       const [l1, l2, l3] = els.map((e) => local(e, vh));
       const intro = l1 < -0.05;
       const build = 0.38 + 0.62 * smooth(l1, 0.0, 0.75);
-      const automate = smooth(l2, 0.02, 0.7);
+      const automate = smooth(l2, -0.06, 0.6);
       const grow = smooth(l3, 0.0, 0.5);
       const shift = smooth(window.scrollY / vh, 0.12, 0.8);
-      const scrolled = hoverWork >= 0 ? hoverWork : Math.min(3, Math.floor(clamp01((l3 - 0.2) / 0.7) * 4));
+      // Once the lens is open, each product gets an equal share of the hold.
+      const scrolled = hoverWork >= 0 ? hoverWork : Math.min(3, Math.floor(clamp01((l3 - 0.3) / 0.54) * 4));
       stage.set({ build, automate, grow, shift, work: scrolled });
 
       const ch = chapterOf({ automate, grow });
@@ -111,11 +114,13 @@ const getServerPaused = () => false;
 export function StageHud() {
   const chapter = useSyncExternalStore(subscribe, getChapter, getServerChapter);
   const paused = useSyncExternalStore(subscribe, getPaused, getServerPaused);
-  const go = (id: string) => {
+  const go = (id: string, at: number) => {
     const el = document.getElementById(id);
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.18;
+    // Inverse of local(): land where this chapter's progress equals `at`.
+    const r = el.getBoundingClientRect();
+    const top = r.top + window.scrollY - window.innerHeight * 0.62 + at * r.height;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
   return (
@@ -128,7 +133,7 @@ export function StageHud() {
               aria-current={chapter === c.label.toLowerCase() ? "step" : undefined}
               onClick={(e) => {
                 e.preventDefault();
-                go(c.id);
+                go(c.id, c.at);
               }}
             >
               <span className={s.n}>{c.n}</span>
