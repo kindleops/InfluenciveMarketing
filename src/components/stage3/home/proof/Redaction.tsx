@@ -42,7 +42,11 @@ export function Redaction() {
           </button>
         </div>
       </div>
-      <pre className={s.code} aria-live="polite">
+      {/* One short line is announced on a switch, not the whole payload. */}
+      <p className={s.sr} role="status">
+        {model ? "Showing the payload as the model sees it: five personal values replaced with tokens." : "Showing the payload as received, with personal data."}
+      </p>
+      <pre className={s.code}>
         <code>
           <span className={s.p}>{"{"}</span>
           {"\n"}
