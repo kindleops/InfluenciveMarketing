@@ -13,6 +13,7 @@ import {
   assertions,
   axisPos,
   clock,
+  fmtSim,
   fmtWait,
   shortId,
   validate,
@@ -207,7 +208,7 @@ function Waterfall() {
     const p = axisPos(x.run, x.t) * 100;
     paintFills(wf.current, x.t);
     if (head.current) head.current.style.left = `${p}%`;
-    setText(label.current, x.t >= 1000 ? `${(x.t / 1000).toFixed(2)} s` : `${x.t.toFixed(1)} ms`);
+    setText(label.current, fmtSim(x.t));
   }, on);
 
   // Axis ticks inside each window.
@@ -252,6 +253,7 @@ function Waterfall() {
         <>
           <span className={s.mono}>{run.requestId}</span>
           <span>{run.spans.length} spans</span>
+          {t >= run.end && <span className={s.mono}>run total {fmtSim(run.end)}</span>}
           <span className={s.mono}>
             traceparent 00-{run.request.headers.find((h) => h[0] === "traceparent")?.[1].slice(3, 11)}…
           </span>
@@ -601,6 +603,7 @@ function Database() {
   const runIndex = useTrace((x) => x.store.runIndex, on);
   const t = useStepT(M_DATABASE, on);
   const sql = run.sql.filter((q) => q.at <= t);
+  const statements = sql.filter((q) => !q.text.startsWith("--")).length;
   const scroller = useAutoscroll(sql.length + run.requestId);
   const fresh = run.insert && t >= run.insert.at ? run.insert.row : null;
   const table = (fresh ? [fresh, ...rows] : rows).slice(0, 5);
@@ -608,7 +611,7 @@ function Database() {
   const delivered = attemptsSeen.find((a) => a.ok);
   const outboxVisible = run.outboxId && run.insert && t >= (run.spans.find((x) => x.id === "outbox")?.start ?? Infinity);
   return (
-    <Panel ref={panel} title="Database" id="be-db" className={s.db} meta={<span className={s.mono}>postgres 16 · {sql.length} statements</span>}>
+    <Panel ref={panel} title="Database" id="be-db" className={s.db} meta={<span className={s.mono}>postgres 16 · {statements} {statements === 1 ? "statement" : "statements"}</span>}>
       <div className={s.sql} ref={scroller} role="group" tabIndex={0} aria-label="SQL statements for this request">
         {sql.length === 0 && <p className={s.dim}>No statements yet.</p>}
         {sql.map((q, i) => (
@@ -679,6 +682,7 @@ function Logs() {
     <Panel ref={panel} title="Logs" id="be-logs" className={s.logs} meta={<span>structured, one line per event</span>}>
       {/* Not role=log: the panel refills itself on every run, so it would never stop announcing. */}
       <div className={s.logBody} ref={scroller} role="group" tabIndex={0} aria-label="Log lines for this request">
+        {logs.length === 0 && <p className={s.dim}>No lines yet for {run.requestId}.</p>}
         {logs.map((l, i) => (
           <p key={i} className={`${s.log} ${l.level !== "INFO" ? s.logWarn : ""}`}>
             <span className={s.logT}>{clock(runIndex, l.at)}</span>

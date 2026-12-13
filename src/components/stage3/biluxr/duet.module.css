@@ -20,14 +20,17 @@
 .sideLabel > span:first-child { font-family: var(--s3-serif); font-weight: 300; font-size: 26px; line-height: 1.05; color: var(--bx-ivory); }
 .sideSub { font-family: var(--s3-sans); font-size: 12.5px; font-weight: 600; color: var(--bx-dim); }
 .memberSide .sideLabel, .staffSide .sideLabel { transition: opacity 600ms ease; }
-.duet[data-side="staff"] .memberSide .sideLabel, .duet[data-side="member"] .staffSide .sideLabel { opacity: 0.45; }
+.duet[data-side="staff"] .memberSide:not([data-marked]) .sideLabel, .duet[data-side="member"] .staffSide:not([data-marked]) .sideLabel { opacity: 0.55; }
 
 .phoneHold, .deskHold {
   transition: filter 800ms var(--s3-ease-move), transform 900ms var(--s3-ease-move);
   transform-origin: 50% 100%;
 }
-.phoneHold:not([data-active]), .deskHold:not([data-active]) { filter: brightness(0.58) saturate(0.7); transform: scale(0.975); }
-.deskHold[data-idle] { filter: brightness(0.4) saturate(0.5); }
+/* Only a device that is genuinely secondary in the beat is dimmed, and never so far that it
+   stops being legible. A side carrying a highlight (data-marked) is a subject: full brightness. */
+.phoneHold:not([data-active]), .deskHold:not([data-active]) { filter: brightness(0.78) saturate(0.85); transform: scale(0.975); }
+[data-marked] > .phoneHold:not([data-active]), [data-marked] > .deskHold:not([data-active]) { filter: none; }
+.deskHold[data-idle] { filter: brightness(0.66) saturate(0.75); }
 .phone { --pw: clamp(210px, 20vw, 300px); }
 .desk { --dw: 100%; width: 100%; }
 
@@ -36,7 +39,8 @@
 .cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 1300ms var(--s3-ease-move); will-change: transform; }
 .mark {
   position: absolute; z-index: 2; pointer-events: none; border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(214, 180, 118, 0.85), 0 0 0 200vmax rgba(3, 3, 4, 0.42);
+  /* The beat highlights a region; the scrim around it is light enough that the rest stays readable. */
+  box-shadow: 0 0 0 1px rgba(214, 180, 118, 0.85), 0 0 0 200vmax rgba(3, 3, 4, 0.24);
   opacity: 0; transition: opacity 600ms ease 650ms;
 }
 .mark[data-on] { opacity: 1; }

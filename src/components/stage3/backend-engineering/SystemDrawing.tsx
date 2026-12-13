@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { CHAIN, FILES, activeSpan, fmtWait, keyframes, BACKOFF_S, type Keyframe, type NodeId, type Run } from "./model";
+import { CHAIN, FILES, activeSpan, fmtSim, fmtWait, keyframes, BACKOFF_S, type Keyframe, type NodeId, type Run } from "./model";
 import { LEFT_FACE, add, along, box, iso, pts, type Pt } from "./iso";
 import { setText, useFrame, useShown, useStepT, useTrace } from "./TraceProvider";
 import type { Engine } from "./engine";
@@ -596,22 +596,25 @@ export function LiveCaption() {
   const span = activeSpan(run, tq);
   const ms = useRef<HTMLSpanElement>(null);
   useFrame((e) => {
-    setText(ms.current, e.t >= 1000 ? `${(e.t / 1000).toFixed(2)} s` : `${e.t.toFixed(1)} ms`);
+    setText(ms.current, fmtSim(e.t));
   });
   const responded = tq >= run.respondAt;
+  // Work continues after the response (relay, webhook): say when the run itself ends.
+  const finished = tq >= run.end && run.end > run.respondAt + 0.05;
   const fail = run.status >= 400;
   return (
     <div className={s.caption} aria-live="off">
       <p className={s.capRun}>
-        <span className={s.capId}>{run.requestId}</span> {run.label}
+        <span className={s.capId}>{run.requestId}</span> {run.label} <span className={s.capAt}>· elapsed</span>
       </p>
       <p className={s.capMs}>
-        <span ref={ms}>{tq.toFixed(1)} ms</span>
+        <span ref={ms}>{fmtSim(tq)}</span>
       </p>
       <p className={s.capSpan}>
         {responded ? (
           <span className={fail ? s.capFail : s.capOk}>
-            {run.status} {run.statusText} <span className={s.capAt}>at {run.respondAt.toFixed(1)} ms</span>
+            {run.status} {run.statusText} <span className={s.capAt}>at {fmtSim(run.respondAt)}</span>
+            {finished && <span className={s.capAt}> · done at {fmtSim(run.end)}</span>}
           </span>
         ) : (
           <span>{span.name}</span>

@@ -297,7 +297,9 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
           ) : null}
         </svg>
 
-        <div className={s.memberSide}>
+        {/* data-marked: this side shows a highlighted region in the current beat,
+            so it is a subject on screen and stays at full brightness. */}
+        <div className={s.memberSide} data-marked={!!beat.phone.mark || undefined}>
           <p className={s.sideLabel}>
             <span>The member</span>
             <span className={s.sideSub}>Member app, on a phone</span>
@@ -336,7 +338,7 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
           </div>
         </div>
 
-        <div className={s.staffSide}>
+        <div className={s.staffSide} data-marked={!!beat.desk.mark || undefined}>
           <p className={s.sideLabel}>
             <span>The concierge</span>
             <span className={s.sideSub}>Command, the staff app</span>

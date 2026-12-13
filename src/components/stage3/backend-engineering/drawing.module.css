@@ -114,6 +114,7 @@
     border-top: 1px solid var(--be-line); border-bottom: 1px solid var(--be-line); padding: 10px 0;
   }
   .capRun { grid-column: 1; }
-  .capMs { grid-column: 2; grid-row: 1 / span 2; font-size: 34px; text-shadow: none; }
-  .capSpan { grid-column: 1; }
+  .capMs { grid-column: 2; grid-row: 1; font-size: 34px; text-shadow: none; }
+  /* Full width, so the response and the run's end fit on one line. */
+  .capSpan { grid-column: 1 / -1; }
 }

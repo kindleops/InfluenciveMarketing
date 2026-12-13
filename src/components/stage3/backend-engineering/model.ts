@@ -288,6 +288,9 @@ export function clock(runIndex: number, atMs: number) {
   return `${p(h)}:${p(m)}:${p(s)}.${p(ms, 3)}`;
 }
 
+/** How every panel prints a simulated time: the same figure reads the same way everywhere. */
+export const fmtSim = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(2)} s` : `${v.toFixed(1)} ms`);
+
 /* ---- The run ------------------------------------------------------------- */
 
 export type Store = {
@@ -335,7 +338,9 @@ export function computeRun(inputs: Inputs, store: Store): Run {
     timing: { [lines("edge", "limiter.take")[0]]: "0.9 ms", [lines("edge", "forward(req")[0]]: "1.6 ms" },
     note: "TLS 1.3 terminated · quota 18 of 60 this minute · forwarded to region eu-2",
   });
-  L(0.4, "INFO", "edge", `POST /v1/service-requests rid=${requestId} quota=18/60`, "edge");
+  L(0.2, "INFO", "edge", `POST /v1/service-requests rid=${requestId} tls=1.3 ip=203.0.113.24`, "edge");
+  L(1.1, "INFO", "edge", `ratelimit ok quota=18/60 window=60s rid=${requestId}`, "edge");
+  L(2.6, "INFO", "edge", `forward region=eu-2 upstream=api rid=${requestId}`, "edge");
 
   // Auth
   if (inputs.auth === "none") {
@@ -354,9 +359,12 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       timing: { [l]: "0.2 ms" },
       note: "No authorization header · rejected before any handler code ran",
     });
-    L(3.7, "WARN", "auth", `rejected status=401 reason=no_token rid=${requestId}`, "auth");
+    L(3.1, "WARN", "auth", `missing header=authorization scheme=Bearer rid=${requestId}`, "auth");
+    L(3.7, "WARN", "auth", `rejected status=401 reason=no_token required=requests:write rid=${requestId}`, "auth");
     spans.push({ id: "respond", name: "respond 401", node: "edge", start: 3.9, dur: 1.4, depth: 0, status: "fail", note: "application/problem+json · 96 B" });
-    L(5.3, "INFO", "http", `401 POST /v1/service-requests 5.3ms rid=${requestId}`, "respond");
+    sql.push({ at: 4.1, span: "respond", text: "-- rejected before the handler: no connection taken", meta: "0 statements", tone: "fail" });
+    L(4.3, "INFO", "api", `handler skipped: unauthenticated, idempotency key not read rid=${requestId}`, "respond");
+    L(5.3, "INFO", "http", `401 POST /v1/service-requests 5.3ms bytes=96 rid=${requestId}`, "respond");
     return finish({
       inputs,
       label: "Missing auth",
@@ -414,7 +422,8 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       note: `Key ${key} seen 9.2 s ago · stored 201 replayed · handler body skipped`,
     });
     sql.push({ at: 7.4, span: "idem", text: `SELECT status, body FROM idempotency_keys\n WHERE tenant_id = $1 AND key = $2;`, meta: "0.7 ms · 1 row" });
-    L(8.1, "INFO", "idem", `replay key=${key} original=${store.lastKey!.requestId}`, "idem");
+    L(8.1, "INFO", "idem", `replay key=${key} original=${store.lastKey!.requestId} age=9.2s`, "idem");
+    L(8.4, "INFO", "api", `handler skipped: stored 201 returned rid=${requestId}`, "respond");
     spans.push({ id: "respond", name: "respond 201 (replayed)", node: "edge", start: 8.3, dur: 1.5, depth: 0, status: "replay", note: "Same body as the first response · idempotent-replayed: true" });
     L(9.8, "INFO", "http", `201 POST /v1/service-requests 9.8ms replayed=true rid=${requestId}`, "respond");
     return finish({
@@ -453,6 +462,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
     note: `Key ${key} not seen before · lock taken for this tenant and key`,
   });
   sql.push({ at: 7.6, span: "idem", text: `SELECT status, body FROM idempotency_keys\n WHERE tenant_id = $1 AND key = $2;`, meta: "0.6 ms · 0 rows" });
+  L(7.7, "INFO", "idem", `new key=${key} lock=acquired rid=${requestId}`, "idem");
 
   // Validation
   const val = validate(inputs.body);
@@ -475,9 +485,19 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       note: malformed ? "Body is not valid JSON · rejected before the schema" : `Schema v3 rejected ${Object.keys(val.errors).length} field(s) · nothing reached the database`,
     });
     const status = malformed ? 400 : 422;
-    L(9.9, "WARN", "api", `validation_failed status=${status} ${malformed ? "reason=malformed_json" : `fields=${Object.keys(val.errors).join(",")}`} rid=${requestId}`, "validate");
+    if (malformed) {
+      L(8.9, "WARN", "api", `parse_error error="${val.message}" rid=${requestId}`, "validate");
+    } else {
+      // One line per rejected field, with its path and the schema's message.
+      const entries = Object.entries(val.errors);
+      entries.forEach(([field, msgs], i) => {
+        L(Math.min(9.7, 8.4 + 0.5 * i), "WARN", "api", `invalid path=${field} error="${msgs[0]}"`, "validate");
+      });
+    }
+    L(9.9, "WARN", "api", `validation_failed status=${status} ${malformed ? "reason=malformed_json" : `fields=${Object.keys(val.errors).join(",")}`} schema=v3 rid=${requestId}`, "validate");
     spans.push({ id: "respond", name: `respond ${status}`, node: "edge", start: 10.1, dur: 1.6, depth: 0, status: "fail", note: "application/problem+json · field errors listed" });
     sql.push({ at: 10.4, span: "respond", text: "-- no transaction opened: nothing to roll back", meta: "0 statements", tone: "fail" });
+    L(10.6, "INFO", "idem", `released key=${key} stored=false reason=validation_failed`, "respond");
     L(11.7, "INFO", "http", `${status} POST /v1/service-requests 11.7ms rid=${requestId}`, "respond");
     return finish({
       inputs,
@@ -551,12 +571,15 @@ export function computeRun(inputs: Inputs, store: Store): Run {
   });
   sql.push({ at: 19.0, span: "outbox", text: "INSERT INTO outbox (topic, payload)\nVALUES ('service_request.created', $1);", meta: "1.1 ms · 1 row" });
   sql.push({ at: 28.4, span: "commit", text: "COMMIT;", meta: "3.0 ms" });
+  L(17.8, "INFO", "db", `insert table=service_requests id=${shortId(id)} rows=1`, "insert");
+  L(19.1, "INFO", "db", `insert table=outbox id=${outboxId} topic=service_request.created`, "outbox");
   L(28.5, "INFO", "db", `commit rows=2 table=service_requests,outbox ms=15.8 id=${shortId(id)}`, "commit");
 
   const resBody = JSON.stringify({ id, status: "open" }, null, 2);
   const [resLine] = lines("route", "return Response.json(");
   spans.push({ id: "respond", name: "respond 201", node: "edge", start: 28.4, dur: 2.5, depth: 0, status: "ok", file: "route", lines: [resLine], timing: { [resLine]: "0.3 ms" }, note: "201 Created · 61 B · stored against the idempotency key" });
   sql.push({ at: 29.4, span: "respond", text: "INSERT INTO idempotency_keys (tenant_id, key, status, body)\nVALUES ($1, $2, 201, $3);", meta: "0.5 ms · 1 row" });
+  L(29.6, "INFO", "idem", `stored key=${key} status=201`, "respond");
   L(30.9, "INFO", "http", `201 POST /v1/service-requests 30.9ms rid=${requestId}`, "respond");
 
   // After the response
@@ -576,6 +599,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
     note: `Claimed outbox #${outboxId} · published to partition 3 · at least once`,
   });
   sql.push({ at: 33.7, span: "relay", text: "UPDATE outbox SET claimed_at = now()\n WHERE id IN (SELECT id FROM outbox\n  WHERE delivered_at IS NULL\n  ORDER BY id LIMIT 100\n  FOR UPDATE SKIP LOCKED)\nRETURNING id, topic, payload;", meta: "2.1 ms · 1 row" });
+  L(33.8, "INFO", "relay", `claimed outbox=${outboxId} batch=1`, "relay");
   L(38.9, "INFO", "queue", `published topic=service_request.created outbox=${outboxId} partition=3`, "relay");
 
   const deliverLines = range("worker", "const body = JSON.stringify(", "signal: AbortSignal.timeout");
@@ -604,9 +628,16 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       timing: { [lines("worker", "const res = await fetch(")[0]]: `${(dur - 1.6).toFixed(1)} ms` },
       note: ok ? `POST hooks.example.com/dispatch · 200 · signed ${att.sig}` : `POST hooks.example.com/dispatch · 503 · next attempt in ${BACKOFF_S[a - 1]} s`,
     });
-    L(t0 + dur, ok ? "INFO" : "WARN", "hook", ok ? `delivered outbox=${outboxId} status=200 attempt=${a}` : `retry outbox=${outboxId} status=503 attempt=${a} in=${BACKOFF_S[a - 1]}s`, `deliver${a}`);
+    L(t0 + 0.4, "INFO", "hook", `POST hooks.example.com/dispatch outbox=${outboxId} attempt=${a} sig=${att.sig.slice(0, 12)}…`, `deliver${a}`);
+    if (ok) {
+      L(t0 + dur, "INFO", "hook", a > 1 ? `delivered outbox=${outboxId} status=200 attempt=${a} after_retries=${a - 1}` : `delivered outbox=${outboxId} status=200 attempt=${a}`, `deliver${a}`);
+    } else {
+      const wait = BACKOFF_S[a - 1];
+      L(t0 + dur - 0.9, "WARN", "hook", `failed outbox=${outboxId} status=503 attempt=${a} ms=${(dur - 1.6).toFixed(1)}`, `deliver${a}`);
+      L(t0 + dur, "WARN", "hook", `retry outbox=${outboxId} attempt=${a + 1} backoff=${wait}s next_at=${clock(n, t0 + wait * 1000).slice(0, 8)}`, `deliver${a}`);
+    }
     sql.push({
-      at: t0 + dur + 0.6,
+      at: t0 + dur - 0.5,
       span: `deliver${a}`,
       text: ok ? "UPDATE outbox SET delivered_at = now(), attempts = $2\n WHERE id = $1;" : "UPDATE outbox SET attempts = $2,\n  next_attempt_at = now() + $3::interval\n WHERE id = $1;",
       meta: "0.4 ms · 1 row",
@@ -619,8 +650,9 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       t0 = next;
     }
   }
-    const last = attempts[attempts.length - 1];
-  const end = last.start + last.dur + 1;
+  const last = attempts[attempts.length - 1];
+  // The run ends when its last span ends: one total, read the same way by every panel.
+  const end = last.start + last.dur;
 
   return finish({
     inputs,
