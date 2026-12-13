@@ -231,7 +231,7 @@
 .mark[data-tone="queued"] { border-radius: 50%; border: 1px dashed #b8b5aa; }
 
 /* ---- Side panels ---- */
-.side { position: relative; min-height: 0; overflow-y: auto; border-left: 1px solid var(--seo-line); background: #fff; overscroll-behavior: contain; }
+.side { position: relative; min-height: 0; overflow-y: auto; border-left: 1px solid var(--seo-line); background: #fff; }
 .sheetClose, .scrim { display: none; }
 
 .insp { display: grid; gap: 0; }
