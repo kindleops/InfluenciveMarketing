@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { chapterOf, stage, type StageState } from "./store";
+import s from "./monolith.module.css";
+
+/* The poster renders first (server HTML, no JS needed). The WebGL scene is a
+   dynamic import that starts only on capable devices without reduced motion
+   or save-data; it fades in over the poster once its first frame is drawn,
+   pauses off screen and in hidden tabs, and caps the pixel ratio. */
+
+const POSTERS = {
+  build: { wide: "/stage3/home/monolith-build-wide.webp", tall: "/stage3/home/monolith-build-tall.webp" },
+  automate: { wide: "/stage3/home/monolith-automate-wide.webp", tall: "/stage3/home/monolith-automate-tall.webp" },
+  grow: { wide: "/stage3/home/monolith-grow-wide.webp", tall: "/stage3/home/monolith-grow-tall.webp" },
+} as const;
+
+type Chapter = keyof typeof POSTERS;
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+export function MonolithCanvas({ label }: { label: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<"poster" | "webgl">("poster");
+  const [chapter, setChapter] = useState<Chapter>("build");
+
+  // Poster mode follows the story chapter by chapter (reduced motion, no WebGL).
+  useEffect(() => stage.subscribe((st) => setChapter(chapterOf(st))), []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (reduce.matches || nav.connection?.saveData || !webglAvailable()) return;
+
+    let disposed = false;
+    let raf = 0;
+    let visible = true;
+    let onScreen = true;
+    let handle: import("./scene").Monolith | null = null;
+    const pointer = { x: 0, y: 0 };
+    const mobileQ = window.matchMedia("(max-width: 820px)");
+
+    const loop = (now: number) => {
+      raf = 0;
+      if (!handle || !visible || !onScreen) return;
+      handle.frame(now, stage.get(), pointer, { mobile: mobileQ.matches });
+      raf = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (!raf && handle && visible && onScreen) raf = requestAnimationFrame(loop);
+    };
+
+    const resize = () => {
+      if (!handle) return;
+      const r = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, mobileQ.matches ? 1.5 : 1.75);
+      handle.resize(r.width, r.height, dpr);
+    };
+
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    const onVis = () => {
+      visible = document.visibilityState === "visible";
+      kick();
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      kick();
+    });
+    const ro = new ResizeObserver(resize);
+
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      setMode("poster");
+      setReady(false);
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+
+    import("./scene")
+      .then(({ createMonolith }) => {
+        if (disposed) return;
+        try {
+          handle = createMonolith(canvas, { antialias: (window.devicePixelRatio || 1) < 1.5 });
+        } catch {
+          return; // no usable context: the poster stays
+        }
+        setMode("webgl");
+        resize();
+        // Draw one frame, then reveal the canvas over the poster.
+        handle.frame(performance.now(), stage.get(), pointer, { mobile: mobileQ.matches });
+        requestAnimationFrame(() => !disposed && setReady(true));
+        io.observe(wrap);
+        ro.observe(wrap);
+        window.addEventListener("pointermove", onPointer, { passive: true });
+        document.addEventListener("visibilitychange", onVis);
+        kick();
+        if (new URLSearchParams(window.location.search).has("capture")) {
+          (window as unknown as { __s3home: unknown }).__s3home = {
+            set: (p: Partial<StageState>) => stage.set(p),
+            snap: () => handle?.snap(stage.get()),
+            capture: () => handle?.capture(),
+          };
+        }
+      })
+      .catch(() => {
+        /* the poster stays */
+      });
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("visibilitychange", onVis);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      handle?.dispose();
+    };
+  }, []);
+
+  return (
+    <div ref={wrapRef} className={s.wrap} data-mode={mode} data-ready={ready || undefined}>
+      {(Object.keys(POSTERS) as Chapter[]).map((k) => (
+        <picture key={k} className={s.poster} data-on={(mode === "poster" ? chapter === k : k === "build") || undefined}>
+          <source media="(max-aspect-ratio: 9/10)" srcSet={POSTERS[k].tall} />
+          <img src={POSTERS[k].wide} alt="" decoding="async" fetchPriority={k === "build" ? "high" : "low"} loading={k === "build" ? "eager" : "lazy"} />
+        </picture>
+      ))}
+      <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={label} />
+    </div>
+  );
+}

@@ -1,13 +1,95 @@
-/* Placeholder: the home flagship builder owns and replaces this module with the
-   Stage 3 footer. Every flagship imports it from here, with this signature. */
+/* Stage 3 footer. Every flagship imports it from here with this signature.
+   No call-to-action block (each page closes its own story); the footer is the
+   complete index, the legal line, and the name set in type as the last
+   architectural element of the page, debossed like the verbs that open the
+   homepage. */
+import Link from "next/link";
 import { brand } from "@/config/brand";
+import { NAV, UTILITIES } from "@/components/stage3/nav/data";
+import s from "./footer.module.css";
 
 export type Stage3FooterProps = { tone?: "dark" | "light" };
 
+const capabilities = NAV.find((n) => n.id === "capabilities")!;
+const COLUMNS = [
+  ...capabilities.groups.map((g) => ({ title: g.title, href: g.href, links: g.links })),
+  ...NAV.filter((n) => n.id !== "capabilities").map((n) => ({
+    title: n.label,
+    href: n.href,
+    links: n.groups.flatMap((g) => g.links).filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i),
+  })),
+];
+
 export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+  const year = new Date().getFullYear();
   return (
-    <footer style={{ padding: "48px var(--s3-gutter)", fontFamily: "var(--s3-sans)", color: tone === "dark" ? "#a9a9a6" : "#55565c" }}>
-      {brand.name} · Build. Automate. Grow.
+    <footer className={s.footer} data-tone={tone} aria-labelledby="s3-footer-title">
+      <h2 id="s3-footer-title" className="sr-only">
+        Site index
+      </h2>
+      <div className={s.top}>
+        <div className={s.lead}>
+          <p className={s.statement}>Software, AI and growth, engineered as one system.</p>
+          <ul role="list" className={s.utils}>
+            <li>
+              <Link href={UTILITIES.start.href} className={s.start}>
+                {UTILITIES.start.label} <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+            <li>
+              <Link href={UTILITIES.intelligence.href}>
+                <span className={s.orb} aria-hidden="true" />
+                Ask {brand.name} Intelligence
+              </Link>
+            </li>
+            <li>
+              <Link href="/architect">Project Architect</Link>
+            </li>
+            <li>
+              <Link href={UTILITIES.signIn.href}>Client sign in</Link>
+            </li>
+          </ul>
+        </div>
+        <div className={s.cols}>
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title} className={s.col}>
+              {c.href ? (
+                <Link href={c.href} className={s.colTitle}>
+                  {c.title}
+                </Link>
+              ) : (
+                <p className={s.colTitle}>{c.title}</p>
+              )}
+              <ul role="list">
+                {c.links.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+      <div className={s.base}>
+        <p>
+          © {year} {brand.legalName}
+        </p>
+        <ul role="list">
+          <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
+          <li>
+            <Link href="/terms">Terms</Link>
+          </li>
+          <li>
+            <a href="#">Back to top</a>
+          </li>
+        </ul>
+      </div>
+      <p className={s.name} aria-hidden="true">
+        {brand.name}
+      </p>
     </footer>
   );
 }
