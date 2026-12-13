@@ -1,0 +1,293 @@
+/* Wipe comparator demo. */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "stage controls" "snippet controls";
+  gap: 24px;
+}
+
+.stage {
+  grid-area: stage;
+  margin: 0;
+  min-width: 0;
+}
+
+.wipe {
+  --a-spec-font: var(--l-sans);
+  --a-wipe-ratio: 16 / 10;
+  border: 1px solid var(--l-line);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
+.readout {
+  font-variation-settings: "wdth" 80;
+}
+
+/* Side A: browser defaults. Centred, one size, underlined, crowded. */
+.plainSheet {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6cqh;
+  padding: 6cqh 6cqw;
+  background: #fbfaf7;
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: max(13px, min(2.2cqw, 3.4cqh));
+  text-align: center;
+}
+
+.plainSheet p {
+  margin: 0;
+}
+
+.plainTitle {
+  font-weight: 700;
+  font-size: 1.5em;
+}
+
+.plainSub {
+  margin-bottom: 1.2cqh !important;
+}
+
+.plainRow {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.plainFoot {
+  margin-top: 1.6cqh !important;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+/* Side B: a typographic system. Width axis for hierarchy, a grid, rules. */
+.setSheet {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 3cqh;
+  padding: 6cqh 6cqw 5cqh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 40cqh),
+    #101114;
+  color: #eceae6;
+  font-family: var(--l-sans);
+}
+
+.setSheet p {
+  margin: 0;
+}
+
+.setHead {
+  align-self: end;
+}
+
+.setMaker {
+  font-size: max(11px, min(1.5cqw, 2.6cqh));
+  font-variation-settings: "wdth" 76;
+  color: #a4a29c;
+}
+
+.setTitle {
+  margin-top: 1cqh !important;
+  font-size: min(13cqw, 20cqh);
+  line-height: 0.86;
+  font-weight: 780;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.035em;
+}
+
+.setTitle span {
+  font-weight: 260;
+  font-variation-settings: "wdth" 66;
+  color: #c9ccd4;
+}
+
+.setSub {
+  margin-top: 2cqh !important;
+  max-width: 34ch;
+  font-size: max(13px, min(2cqw, 3.4cqh));
+  line-height: 1.35;
+  color: #c9c7c1;
+}
+
+.setSpecs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid rgba(236, 234, 230, 0.3);
+}
+
+.setSpecs div {
+  padding: 1.6cqh 1.4cqw 0 0;
+}
+
+.setSpecs dt {
+  font-size: max(10px, min(1.3cqw, 2.4cqh));
+  font-variation-settings: "wdth" 76;
+  color: #8f8d87;
+}
+
+.setSpecs dd {
+  margin: 0.4cqh 0 0;
+  font-size: max(12px, min(1.8cqw, 3cqh));
+  font-weight: 560;
+  font-variation-settings: "wdth" 88;
+}
+
+.setFoot {
+  font-size: max(10px, min(1.2cqw, 2.2cqh));
+  font-variation-settings: "wdth" 76;
+  color: #6f6d68;
+}
+
+/* Controls */
+.controls {
+  grid-area: controls;
+  align-self: start;
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--l-line);
+  background: #0e1013;
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.segments {
+  display: grid;
+  border: 1px solid var(--l-line);
+}
+
+.segment {
+  font: inherit;
+  color: var(--l-ink-2);
+  background: transparent;
+  border: 0;
+  padding: 9px 4px;
+  cursor: pointer;
+}
+
+.segment[aria-checked="true"] {
+  color: #08090b;
+  background: var(--l-ink);
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+}
+
+.range input {
+  accent-color: #8fa8ff;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+}
+
+.value {
+  font-family: var(--l-code);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8fa8ff;
+}
+
+.hint {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--l-line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+
+.snippet {
+  grid-area: snippet;
+  min-width: 0;
+}
+
+.snippetLabel {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
+.code {
+  margin: 0;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #060708;
+  border: 1px solid var(--l-line);
+  font-family: var(--l-code);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d4d2cd;
+}
+
+@media (max-width: 960px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "controls" "snippet";
+  }
+
+  .controls {
+    position: static;
+  }
+}
+
+/* Phones: a taller plate, and the specification grid in two columns. */
+@media (max-width: 560px) {
+  .wipe {
+    --a-wipe-ratio: 3 / 4;
+  }
+
+  .setSpecs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .setTitle {
+    font-size: 13cqw;
+  }
+
+  .setSheet {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .setHead {
+    align-self: start;
+  }
+
+  .setSpecs {
+    align-self: end;
+  }
+}

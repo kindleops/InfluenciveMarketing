@@ -1,0 +1,31 @@
+{
+  "name": "halvarre",
+  "title": "Halvarre",
+  "description": "A complete identity system for a fictional small-batch skincare brand from the north: a drawn wordmark and mark, a contrast-tested palette, Newsreader and wide Archivo, a label grid that lists every ingredient, packaging dielines, printed and digital applications, tokens and printable guidelines. Fictional brand · example by Ascervon Labs.",
+  "category": "Brand kit",
+  "code": "K5",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0 (kit) AND MIT (tokens, CSS)",
+  "collection": "C0",
+  "family": "Luxury",
+  "status": "founding collection",
+  "fictional": true,
+  "tags": [
+    "brand kit",
+    "identity",
+    "packaging",
+    "skincare",
+    "luxury",
+    "design tokens",
+    "fictional"
+  ],
+  "href": "/preview/labs/kits/halvarre",
+  "meta": {
+    "industry": "Small-batch skincare (fictional)",
+    "idea": "Cold light, few ingredients",
+    "fonts": "Newsreader and Archivo, SIL OFL 1.1; not bundled in the download",
+    "exports": "DTCG 2025.10 tokens, CSS custom properties, SVG marks, label and carton dielines as SVG, printable guidelines (HTML, print or save as PDF), ZIP of everything; all generated in the browser",
+    "nameCheck": "General web search only (13 Dec 2026); no trademark or company register search yet",
+    "licenceNote": "Kit CC BY 4.0, tokens and CSS MIT; the marks may not be used as a real business's identity; no resale or redistribution of the unchanged kit assets (decision D3, wording pending counsel)"
+  }
+}

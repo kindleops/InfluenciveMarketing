@@ -22,14 +22,13 @@ export const DIVISIONS: { id: Exclude<Division, "home">; label: string; href: st
 export function LabsChrome({ division, children }: { division: Division; children: ReactNode }) {
   return (
     <div className={s.shell} data-division={division}>
-      <a className={s.skip} href="#main">
-        Skip to content
-      </a>
       <LabsHeader division={division} />
       {children}
       <footer className={s.footer}>
         <div className={s.footInner}>
-          <p className={s.footName}>{brand.name} Labs</p>
+          <p className={s.footName} aria-hidden="true">
+            {brand.name} Labs
+          </p>
           <nav aria-label="Labs divisions" className={s.footCols}>
             {DIVISIONS.map((d) => (
               <Link key={d.id} href={d.href} className={s.footLink}>

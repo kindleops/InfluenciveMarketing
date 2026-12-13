@@ -144,7 +144,11 @@
   font-weight: 800;
   font-variation-settings: "wdth" 125;
   letter-spacing: -0.035em;
-  color: #1b1d21;
+  /* The name as a debossed logotype (WCAG 1.4.3 exempts logotypes; it is also aria-hidden). */
+  background: linear-gradient(180deg, #24262b, #15171a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .footCols {

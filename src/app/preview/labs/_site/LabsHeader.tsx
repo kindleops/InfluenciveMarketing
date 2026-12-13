@@ -84,6 +84,9 @@ export function LabsHeader({ division }: { division: Division }) {
 
   return (
     <header className={s.header}>
+      <a className={s.skip} href="#main">
+        Skip to content
+      </a>
       <MegaMenu
         label="Labs"
         brand={

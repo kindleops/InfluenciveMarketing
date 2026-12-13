@@ -1,6 +1,8 @@
 /* Ascervon UI component page. Division identity: black chrome, optical glass,
    Archivo condensed for specifications, Plex Mono for code only, spectral edge. */
 .main {
+  width: 100%;
+  min-width: 0;
   padding: 0 var(--l-gutter) 96px;
   max-width: var(--l-max);
   margin: 0 auto;
@@ -196,6 +198,8 @@
 
 .service a {
   color: var(--l-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 960px) {

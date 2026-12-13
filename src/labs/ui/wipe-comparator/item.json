@@ -1,0 +1,41 @@
+{
+  "name": "wipe-comparator",
+  "title": "Wipe comparator",
+  "description": "Before and after, compared with a divider that is a real slider: drag it, or use the arrow keys, Page Up, Page Down, Home and End. Works with images, video or live components, horizontally or vertically.",
+  "category": "Media",
+  "code": "U17",
+  "version": "0.1.0",
+  "license": "MIT",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "WipeComparator.tsx"
+    },
+    {
+      "path": "wipe-comparator.module.css"
+    }
+  ],
+  "meta": {
+    "budget": {
+      "jsKbGzipDeclared": 3,
+      "gpu": false,
+      "animationLibrary": "none"
+    },
+    "reducedMotion": "Keys and clicks place the divider at once, with no gliding transition. Only the visitor's own drag moves it continuously. Nothing animates on its own.",
+    "accessibility": "The grip is role=\"slider\" with aria-valuenow, a spoken aria-valuetext naming both sides, and aria-orientation. Each side is a labelled group, so either can be read in full whatever the divider shows. Visible focus ring. Forced colours use system colours.",
+    "keyboard": "Arrow keys move the divider one step the way they point (horizontal: Right and Up increase; vertical: Down and Right increase). Page Up and Page Down move ten. Home and End go to either edge.",
+    "responsive": "Both sides fill one frame of a fixed aspect ratio (prop or --a-wipe-ratio), drawn with container units, so it scales without measuring. In horizontal mode the frame still lets a phone scroll vertically. Checked at 390 px.",
+    "browsers": "Needs container query units (cqw, cqh) and the individual translate property: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+    "theming": "--a-wipe-ratio, --a-wipe-line, --a-wipe-grip, --a-wipe-ink, --a-wipe-tag, --a-wipe-focus, --a-wipe-field and --a-spec-font. All have fallbacks."
+  },
+  "collection": "C0",
+  "family": "Functional",
+  "status": "founding collection",
+  "tags": [
+    "comparison",
+    "slider",
+    "media",
+    "before and after"
+  ],
+  "example": "example.tsx"
+}

@@ -16,6 +16,9 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
   const defaults = initial as unknown as T;
   const [state, setState] = useState<T>(defaults);
   const loaded = useRef(false);
+  // The commit that read the URL must not write it back (Strict Mode runs
+  // effects twice; writing the defaults would strip the shared settings).
+  const skipWrite = useRef(false);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -28,6 +31,7 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
       else if (typeof d === "string") (next as Record<string, Primitive>)[k] = raw.slice(0, 200);
     }
     loaded.current = true;
+    skipWrite.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the URL once after hydration
     setState(accept(next));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -35,6 +39,10 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
 
   useEffect(() => {
     if (!loaded.current) return;
+    if (skipWrite.current) {
+      skipWrite.current = false;
+      return;
+    }
     const q = new URLSearchParams(window.location.search);
     for (const [k, v] of Object.entries(state)) {
       if (v === defaults[k]) q.delete(k);

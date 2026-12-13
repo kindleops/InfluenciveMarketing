@@ -1,0 +1,141 @@
+/* Citation answer demo. */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "stage controls" "snippet controls";
+  gap: 24px;
+}
+
+.stage {
+  grid-area: stage;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 52px);
+  background: #08090b;
+  border: 1px solid var(--l-line);
+  position: relative;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--l-spectral);
+  opacity: 0.6;
+}
+
+.label {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-variation-settings: "wdth" 80;
+  color: var(--l-ink-2);
+}
+
+.answer {
+  --a-spec-font: var(--l-sans);
+  --a-mono-font: var(--l-code);
+  --a-cite-text-font: var(--l-serif);
+  max-width: 760px;
+}
+
+/* Controls */
+.controls {
+  grid-area: controls;
+  align-self: start;
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--l-line);
+  background: #0e1013;
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.segments {
+  display: grid;
+  border: 1px solid var(--l-line);
+}
+
+.segment {
+  font: inherit;
+  color: var(--l-ink-2);
+  background: transparent;
+  border: 0;
+  padding: 9px 4px;
+  cursor: pointer;
+}
+
+.segment[aria-checked="true"] {
+  color: #08090b;
+  background: var(--l-ink);
+}
+
+.value {
+  font-family: var(--l-code);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8fa8ff;
+}
+
+.hint {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--l-line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+
+.snippet {
+  grid-area: snippet;
+  min-width: 0;
+}
+
+.snippetLabel {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
+.code {
+  margin: 0;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #060708;
+  border: 1px solid var(--l-line);
+  font-family: var(--l-code);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d4d2cd;
+}
+
+@media (max-width: 960px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "controls" "snippet";
+  }
+
+  .controls {
+    position: static;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "trace-waterfall",
+  "title": "Trace waterfall",
+  "description": "Request spans on one time axis, with nesting, service colours, errors and retries, and a detail drawer for the selected span. A keyboard tree grid on wide screens; an expanding span list on phones.",
+  "category": "Engineering interfaces",
+  "code": "U27",
+  "version": "0.1.0",
+  "license": "MIT",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "TraceWaterfall.tsx"
+    },
+    {
+      "path": "trace-waterfall.module.css"
+    }
+  ],
+  "meta": {
+    "budget": {
+      "jsKbGzipDeclared": 9,
+      "gpu": false,
+      "animationLibrary": "none"
+    },
+    "reducedMotion": "Spans are complete at load in every mode. With reduced motion the optional draw-in (replayKey) is off and the expand chevron does not rotate.",
+    "accessibility": "The waterfall is role=\"treegrid\" with rows that carry aria-level, aria-posinset, aria-setsize, aria-expanded and aria-selected, and one roving tab stop. Each row states its name, service and duration as text; errors and retries are labelled, never colour alone. The detail drawer is a labelled region. The phone list uses buttons with aria-expanded.",
+    "keyboard": "Tab enters the grid once. Up and Down move between rows; Right expands or moves to the first child; Left collapses or moves to the parent; Home and End jump; Enter or Space selects and opens the details; Escape closes them.",
+    "responsive": "Responds to its own width with container queries: the drawer moves below the waterfall under 980 px, and under 640 px the waterfall becomes an expanding span list with a full-width time track. Bars are placed in container units, so nothing is measured. Checked at 390 px.",
+    "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+    "theming": "--a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-ink-3, --a-trace-line, --a-trace-alarm, --a-trace-retry, --a-trace-focus, --a-trace-name-w, --a-spec-font and --a-mono-font; service colours through the services prop. All have fallbacks."
+  },
+  "collection": "C0",
+  "family": "Engineering",
+  "status": "founding collection",
+  "tags": [
+    "tracing",
+    "observability",
+    "tree grid",
+    "performance"
+  ],
+  "example": "example.tsx"
+}

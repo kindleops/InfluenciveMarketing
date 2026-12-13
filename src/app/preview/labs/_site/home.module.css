@@ -8,6 +8,8 @@
 }
 
 .wrap {
+  width: 100%;
+  min-width: 0;
   max-width: var(--l-max);
   margin: 0 auto;
   padding: 0 var(--l-gutter) 96px;
@@ -349,6 +351,11 @@
 .termsList dd {
   color: var(--l-ink-2);
   line-height: 1.55;
+}
+
+.service a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .service {

@@ -80,17 +80,17 @@ export function ComponentPage({ item, demo, tutorial, related }: { item: Registr
           <section className={s.block} aria-labelledby="install">
             <h2 id="install">Install</h2>
             <p>With the shadcn CLI, from the registry:</p>
-            <pre className={s.code}>
+            <pre className={s.code} tabIndex={0}>
               <code>{`npx shadcn@latest add ${REGISTRY}/${item.name}.json`}</code>
             </pre>
             <p>
               Or once, in <code>components.json</code>, then by name:
             </p>
-            <pre className={s.code}>
+            <pre className={s.code} tabIndex={0}>
               <code>{`"registries": { "@ascervon": "${REGISTRY}/{name}.json" }\n\nnpx shadcn@latest add @ascervon/${item.name}`}</code>
             </pre>
             <p>Or download the item file and install it locally, which is how every release is verified:</p>
-            <pre className={s.code}>
+            <pre className={s.code} tabIndex={0}>
               <code>{`npx shadcn@latest add ./${item.name}.json`}</code>
             </pre>
             <p className={s.note}>The registry address is planned: nothing is published until the founder authorises the release.</p>
@@ -216,7 +216,7 @@ export function ComponentPage({ item, demo, tutorial, related }: { item: Registr
               <summary>
                 <code>{f.target ?? `lib/${f.path.split("/").pop()}`}</code>
               </summary>
-              <pre className={s.code}>
+              <pre className={s.code} tabIndex={0}>
                 <code>{f.content}</code>
               </pre>
             </details>

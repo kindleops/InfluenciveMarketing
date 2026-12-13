@@ -1,0 +1,41 @@
+{
+  "name": "approval-gate",
+  "title": "Approval gate",
+  "description": "A confirmation control for consequential actions: arm, read the stated consequence, confirm by press or hold, then an undo window with a visible countdown before the action becomes final.",
+  "category": "Agent interfaces",
+  "code": "U16",
+  "version": "0.1.0",
+  "license": "MIT",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ApprovalGate.tsx"
+    },
+    {
+      "path": "approval-gate.module.css"
+    }
+  ],
+  "meta": {
+    "budget": {
+      "jsKbGzipDeclared": 4,
+      "gpu": false,
+      "animationLibrary": "none"
+    },
+    "reducedMotion": "The hold fill and the draining undo bar are replaced by text countdowns (\"Keep holding · 0.8 s\", \"Final in 6 s\") that change in whole steps. No other motion.",
+    "accessibility": "Native buttons throughout. Arming moves focus to the consequence so it is read first. Hold to confirm always has a two-press alternative that works with mouse, touch, keyboard and assistive technology clicks. State changes are announced once in a polite live region, with one reminder three seconds before a long undo window closes. Focus follows the flow only while it is inside the gate. State is text, never colour alone.",
+    "keyboard": "Tab to the buttons. Hold Space or Enter to hold-confirm, or press twice. Escape cancels while armed.",
+    "responsive": "A single column that wraps its buttons; the confirm button grows to fill the row. Buttons are at least 44 px tall. Checked at 390 px.",
+    "browsers": "Pointer events with pointer capture, performance.now and CSS transforms: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
+    "theming": "--a-gate-field, --a-gate-ink, --a-gate-ink-2, --a-gate-line, --a-gate-line-2, --a-gate-act, --a-gate-act-ink, --a-gate-alarm, --a-gate-focus, --a-gate-font, --a-spec-font and --a-mono-font. All have fallbacks."
+  },
+  "collection": "C0",
+  "family": "Intelligence",
+  "status": "founding collection",
+  "tags": [
+    "confirmation",
+    "agents",
+    "undo",
+    "payments"
+  ],
+  "example": "example.tsx"
+}

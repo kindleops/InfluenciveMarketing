@@ -1,0 +1,116 @@
+"use client";
+
+import { useId, useMemo, useState, type KeyboardEvent } from "react";
+import { TraceWaterfall } from "@/labs/ui/trace-waterfall/TraceWaterfall";
+import { useUrlState } from "../../_site/url-state";
+import { SERVICES, buildTrace } from "./trace";
+import s from "./demo.module.css";
+
+/* Live demonstration with a deterministic example trace: a fictional shop's
+   checkout request. Inject a payment timeout to see an error and its retry.
+   Settings live in the URL. */
+
+const DEFAULTS = { fail: true, layout: "auto", rm: false };
+type Settings = typeof DEFAULTS;
+const accept = (n: Settings): Settings => ({ fail: n.fail, layout: ["auto", "waterfall", "list"].includes(n.layout) ? n.layout : "auto", rm: n.rm });
+
+function Segmented({ label, options, value, onChange }: { label: string; options: { v: string; label: string }[]; value: string; onChange: (v: string) => void }) {
+  const id = useId();
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = options.findIndex((o) => o.v === value);
+    let n = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % options.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + options.length) % options.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = options.length - 1;
+    if (n < 0) return;
+    e.preventDefault();
+    onChange(options[n].v);
+    e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]')[n]?.focus();
+  };
+  return (
+    <div className={s.field}>
+      <span id={id}>{label}</span>
+      <div role="radiogroup" aria-labelledby={id} className={s.segments} onKeyDown={onKey} style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
+        {options.map((o) => (
+          <button key={o.v} type="button" role="radio" aria-checked={value === o.v} tabIndex={value === o.v ? 0 : -1} className={s.segment} onClick={() => onChange(o.v)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Demo() {
+  const [st, set] = useUrlState(DEFAULTS, accept);
+  const spans = useMemo(() => buildTrace({ failure: st.fail }), [st.fail]);
+  const [selected, setSelected] = useState<string | null>("pay-1");
+  const [replay, setReplay] = useState(0);
+  const layout = st.layout as "auto" | "waterfall" | "list";
+
+  const jsx = `<TraceWaterfall\n  title="POST /api/checkout"\n  spans={spans} // { id, parentId, name, service, start, duration, status, attributes }\n  services={{ payments: { label: "payments" } }}\n  selectedId={selected}\n  onSelect={setSelected}${layout === "auto" ? "" : `\n  layout="${layout}"`}\n/>`;
+
+  return (
+    <div className={s.demo}>
+      <div className={s.stage}>
+        <p className={s.label}>Example data · a fictional checkout request. Services, timings and attributes are made up.</p>
+        <TraceWaterfall
+          className={s.trace}
+          title="POST /api/checkout"
+          spans={spans}
+          services={SERVICES}
+          selectedId={selected}
+          onSelect={setSelected}
+          layout={layout}
+          replayKey={replay}
+          headingLevel={2}
+          forceReducedMotion={st.rm}
+        />
+      </div>
+
+      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the trace">
+        <label className={s.check}>
+          <input
+            type="checkbox"
+            checked={st.fail}
+            onChange={(e) => {
+              set("fail", e.target.checked);
+              setSelected("pay-1");
+            }}
+          />
+          Inject a payment timeout and retry
+        </label>
+        <Segmented
+          label="Composition"
+          value={layout}
+          onChange={(v) => set("layout", v)}
+          options={[
+            { v: "auto", label: "Auto" },
+            { v: "waterfall", label: "Waterfall" },
+            { v: "list", label: "Phone list" },
+          ]}
+        />
+        <button type="button" className={s.reset} onClick={() => setReplay((n) => n + 1)} disabled={st.rm}>
+          Draw the spans in
+        </button>
+        <label className={s.check}>
+          <input type="checkbox" checked={st.rm} onChange={(e) => set("rm", e.target.checked)} />
+          Preview reduced motion
+        </label>
+        <p className={s.hint}>
+          {st.rm
+            ? "Reduced motion: spans are always complete. Nothing draws in."
+            : "Tab into the waterfall, then use the arrow keys: Up and Down move, Right opens a span's children, Left closes them or goes to the parent. Enter shows the details."}
+        </p>
+      </form>
+
+      <div className={s.snippet}>
+        <p className={s.snippetLabel}>Current settings as code</p>
+        <pre className={s.code}>
+          <code>{jsx}</code>
+        </pre>
+      </div>
+    </div>
+  );
+}
