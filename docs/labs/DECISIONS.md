@@ -38,3 +38,14 @@ of those still needs explicit, separate authorisation.
 | §08 | Find out whether OpenNext serves Labs routes as static assets or through the Worker, and measure costs. Use a sanitised distribution repository. Inspect every file before publication. **Do not rely on noindex or a preview flag as access control.** | docs 05, 06; the local-only Labs preview gate |
 | §09 | An implementation-ready distribution plan for every release | doc 13 |
 | §10 | The implementation sequence 1 to 12 | doc 12 |
+
+## Findings that affect a decision
+
+- **D3 and CC BY 4.0 (found while building Halvarre, 13 Dec 2026).** CC BY 4.0 lets anyone
+  redistribute and even sell unchanged copies, so it cannot carry D3's condition that
+  unchanged creative assets may not be redistributed or resold. To honour D3, the kits'
+  creative assets (marks, imagery, layouts) need a custom licence, drafted by counsel. That
+  licence would allow use and adaptation, including commercial use of what people make, but
+  not redistribution or resale of the unchanged assets. Tokens and code can stay MIT. Until
+  counsel decides, kit pages and their `LICENSE.txt` show the terms as **proposed**, and say
+  plainly that CC BY alone does not prevent resale.

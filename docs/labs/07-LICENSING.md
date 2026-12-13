@@ -70,6 +70,10 @@ If submissions open (doc 04 §7):
 
 ## 6. Open questions for counsel
 
+0. **Kits licence and D3.** CC BY 4.0 allows unchanged copies to be resold, so it cannot meet
+   D3. Kits need a counsel-drafted licence: use and adapt, commercial use of derived work
+   allowed, no redistribution or resale of the unchanged assets. See `DECISIONS.md`.
+
 1. Template licence wording (section 1) and whether a non-resale clause is enforceable as
    drafted.
 2. Whether CC BY 4.0 for kits needs a trademark disclaimer for the fictional names.
