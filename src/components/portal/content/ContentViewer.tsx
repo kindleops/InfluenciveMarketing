@@ -50,7 +50,7 @@ export function ContentViewer({
           </span>
           <FullscreenButton targetId="content-stage" />
         </div>
-        <div className={v.canvas}>
+        <div className={v.canvas} tabIndex={0} role="region" aria-label="Preview">
           <div className={v.canvasInner} style={{ "--pw": pw } as CSSProperties}>
             <Preview preview={item.preview} brand={brandName} sizes="(min-width: 900px) 55vw, 90vw" priority />
           </div>

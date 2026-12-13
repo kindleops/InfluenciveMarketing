@@ -112,7 +112,7 @@ export default async function DeliverablesPage({ searchParams }: { searchParams:
                 <FullscreenButton targetId="deliverable-stage" />
                 <DownloadButton href={selected.fileUrl} name={selected.title} allowed={can(session.user.role, "download")} />
               </div>
-              <div className={v.canvas}>
+              <div className={v.canvas} tabIndex={0} role="region" aria-label="Preview">
                 <div
                   className={v.canvasInner}
                   style={{ "--pw": selected.preview.aspect === "16/9" || selected.preview.aspect === "3/2" ? "760px" : "420px" } as CSSProperties}

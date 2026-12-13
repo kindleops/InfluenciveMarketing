@@ -68,7 +68,7 @@ export function CreativeViewer({
           <FullscreenButton targetId="creative-stage" />
           <DownloadButton href={asset.fileUrl} name={asset.title} allowed={can(role, "download")} />
         </div>
-        <div className={v.canvas}>
+        <div className={v.canvas} tabIndex={0} role="region" aria-label="Preview">
           {compare && before ? (
             <div className={v.compare}>
               {[before, current].map((x) => (

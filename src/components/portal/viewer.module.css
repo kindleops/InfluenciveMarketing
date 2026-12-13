@@ -213,3 +213,9 @@ a.rev:hover {
     grid-template-columns: 1fr;
   }
 }
+/* The canvas scrolls when a tall preview overflows, so it takes focus
+   for keyboard scrolling. The portal focus ring is drawn inside it so the
+   stage edge does not clip it. */
+.canvas:focus-visible {
+  outline-offset: -3px;
+}
