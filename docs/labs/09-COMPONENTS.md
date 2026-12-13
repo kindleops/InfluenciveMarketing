@@ -129,3 +129,28 @@ under any name.
 
 Each component passes the CI gates (doc 05 §8), then a founder review in groups by category,
 before it is published. A component that does not reach the bar moves to the next release.
+
+## 6. Long-term component architecture (expanded for F-13D-LABS §04)
+
+Labs serves two audiences: creative developers and practical application developers. The
+architecture has six families. **The ten Founding Collection components are marked (FC).**
+Each family's later items are planned into collections (doc 12). They are not built all at
+once.
+
+| Family | Purpose | Components (FC = Founding Collection; Cn = planned collection) |
+|---|---|---|
+| **Cinematic** | Material, light and space | Optical glass U2 (FC); caustic field U3 (FC); refraction lens U1 (C1); black chrome type U4 (C1); spectral edge U5 (C1); procedural backgrounds (C1); physical materials: titanium, paper, obsidian surfaces (C1); spatial compositions and 3D interactions (S, after flagship approvals); silk field U6 (S) |
+| **Motion** | Movement with purpose | Width-axis headline U7 (FC); typesetter U8 (C1); light-pass page transition U13 (C1); scroll chapter stage U10 (C1); animation sequences and interactive reveals (C1); advanced micro-interactions: machined button U15, segmented control U19 (C3) |
+| **Functional** | What every application needs | Mega-menu U12 (FC); command palette U35 (FC); wipe comparator U17 (FC); search interface, advanced table, filtering system, calendar and date range, scheduling, file upload, complex forms (C3); reading progress U14 (C3) |
+| **Intelligence** | AI and agent interfaces | Approval gate U16 (FC); agent run log U22 (FC); citation answer U24 (FC); AI conversation interface, tool execution panel, orchestration graph U23, evaluation ledger U25, workflow builder, operational intelligence panel, redaction field U18 (C2) |
+| **Engineering** | Technical traces and systems | Trace waterfall U27 (FC); log tail U28 and architecture graph U29 (C2) |
+| **Commerce** | Selling well | Product gallery, product configurator, cart and checkout, pricing section, customer account (C5) |
+| **Sections** | Complete website sections, composed from the families above | Heroes, navigation, footers, editorial, portfolio showcase, service presentation, conversion, contact (C5). Each ships as a `registry:block`. |
+
+### Choosing the founding ten
+
+The selection follows the criteria in doc 12 §3: originality, demonstrable usefulness,
+distribution potential, coverage of both audiences, and use by Labs itself. Six of the ten
+serve application developers (mega-menu, command palette, wipe comparator, approval gate,
+run log, trace). Three serve creative developers (glass, caustics, headline). Citation
+answer serves both.

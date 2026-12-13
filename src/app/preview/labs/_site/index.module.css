@@ -1,0 +1,270 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.index {
+  padding: 72px 0 0;
+}
+
+.indexHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: end;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--l-line-2);
+}
+
+.indexTitle {
+  margin: 0;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 0.95;
+  font-weight: 780;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.03em;
+}
+
+.filters {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.searchField input {
+  font: inherit;
+  font-size: 15px;
+  width: min(340px, 80vw);
+  padding: 10px 12px;
+  background: #08090b;
+  color: var(--l-ink);
+  border: 1px solid var(--l-line);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--l-line);
+  background: transparent;
+  color: var(--l-ink-2);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--l-ink);
+  color: var(--l-field);
+  border-color: var(--l-ink);
+}
+
+.count {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--l-code);
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
+.indexBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 40px;
+  align-items: start;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas: "code title kind" "code desc desc";
+  gap: 4px 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--l-line);
+  text-decoration: none;
+  color: var(--l-ink);
+}
+
+.row:hover .rowTitle,
+.row:focus-visible .rowTitle {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.rowCode {
+  grid-area: code;
+  font-size: 22px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  color: var(--l-ink-3);
+  letter-spacing: -0.02em;
+}
+
+.row:hover .rowCode,
+.row:focus-visible .rowCode {
+  color: var(--l-ink);
+}
+
+.rowTitle {
+  grid-area: title;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 650;
+  line-height: 1.1;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.015em;
+}
+
+.flag {
+  margin-left: 10px;
+  padding: 1px 6px;
+  border: 1px solid var(--l-line-2);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--l-ink-2);
+  letter-spacing: 0;
+  vertical-align: 5px;
+}
+
+.rowKind {
+  grid-area: kind;
+  justify-self: end;
+  font-size: 13px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+}
+
+.rowDesc {
+  grid-area: desc;
+  font-size: 14px;
+  color: var(--l-ink-2);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+.none {
+  padding: 28px 0;
+  color: var(--l-ink-2);
+}
+
+.pane {
+  position: sticky;
+  top: 84px;
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid var(--l-line);
+  background: linear-gradient(160deg, #15171b, #0d0e11);
+}
+
+.paneCode {
+  margin: 0 0 14px;
+  font-size: 88px;
+  line-height: 0.85;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.05em;
+  background: var(--l-spectral);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow-wrap: anywhere;
+}
+
+.paneTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 680;
+}
+
+.paneDesc {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--l-ink-2);
+}
+
+.paneFacts {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+.paneFacts dt {
+  color: var(--l-ink-2);
+}
+
+.paneFacts dd {
+  margin: 0;
+}
+
+.paneCmd {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: #060708;
+  border: 1px solid var(--l-line);
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.paneLink {
+  display: inline-block;
+  padding: 10px 14px;
+  background: var(--l-ink);
+  color: var(--l-field);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .indexBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas: "code title" "code kind" "code desc";
+  }
+
+  .rowKind {
+    justify-self: start;
+  }
+
+  .rowCode {
+    font-size: 16px;
+  }
+
+  .indexHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .count {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}

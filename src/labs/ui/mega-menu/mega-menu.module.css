@@ -1,0 +1,311 @@
+/* Mega-menu · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
+   Theme: --a-ink, --a-ink-2 (secondary text), --a-field (panel), --a-line,
+   --a-accent, --a-font. All have fallbacks. Switches to the phone sheet when
+   the navigation itself is narrower than 900px (container query). */
+
+.root {
+  --ink: var(--a-ink, #eceae6);
+  --ink-2: var(--a-ink-2, #a4a29c);
+  --field: var(--a-field, #0d0e11);
+  --line: var(--a-line, rgba(236, 234, 230, 0.14));
+  --accent: var(--a-accent, #8fa8ff);
+  container-type: inline-size;
+  width: 100%;
+  position: relative;
+  font-family: var(--a-font, inherit);
+  color: var(--ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.brand {
+  margin-right: 20px;
+  flex: none;
+}
+
+.triggers {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: static;
+}
+
+.trigger,
+.sheetTrigger,
+.sheetButton {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--ink-2);
+  font-variation-settings: "wdth" 92;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.trigger[aria-current="true"] {
+  color: var(--ink);
+}
+
+.trigger[aria-current="true"] {
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+.chevron {
+  width: 10px;
+  height: 6px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  background: var(--field);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+  animation: drop 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.panelInner {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr) minmax(220px, 1fr);
+  gap: 40px;
+  padding: 32px 0 36px;
+}
+
+.statement p {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.overview {
+  font-size: 14px;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px 32px;
+  min-width: 0;
+}
+
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupTitle {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.02em;
+}
+
+.link {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link:hover .linkLabel,
+.link:focus-visible .linkLabel {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.linkLabel {
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-2);
+  vertical-align: 2px;
+}
+
+.note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.preview {
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+}
+
+.utilities {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheetButton {
+  display: none;
+  margin-left: auto;
+  padding: 10px 4px 10px 12px;
+  font-size: 14px;
+}
+
+.sheet {
+  position: fixed;
+  inset: 60px 0 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--field);
+  border-top: 1px solid var(--line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: rise 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheetSections {
+  margin: 0;
+  padding: 8px 20px;
+  list-style: none;
+}
+
+.sheetSections > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.sheetTrigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 18px 0;
+  font-size: 22px;
+  font-weight: 650;
+  font-variation-settings: "wdth" 110;
+  text-align: left;
+}
+
+.sheetPanel {
+  padding: 0 0 20px;
+}
+
+.sheetPanel .statement {
+  margin-bottom: 20px;
+}
+
+.sheetPanel .statement p {
+  font-size: 16px;
+}
+
+.sheetPanel .groups {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sheetUtilities {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--field);
+}
+
+@container (max-width: 899px) {
+  .triggers,
+  .utilities {
+    display: none;
+  }
+
+  .sheetButton {
+    display: block;
+  }
+}
+
+@container (min-width: 900px) {
+  .sheet {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .sheet {
+    animation: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel,
+  .sheet {
+    border: 1px solid CanvasText;
+  }
+}

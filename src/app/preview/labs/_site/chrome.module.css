@@ -22,11 +22,12 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  min-height: 60px;
   padding: 0 var(--l-gutter);
+  --a-field: #0d0e11;
+  --a-ink: var(--l-ink);
+  --a-ink-2: var(--l-ink-2);
+  --a-line: var(--l-line);
+  --a-accent: var(--l-accent-glint);
   background: rgba(11, 12, 14, 0.92);
   border-bottom: 1px solid var(--l-line);
 }
@@ -58,24 +59,70 @@
   margin-left: 2px;
 }
 
-.nav {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
-.navLink {
-  text-decoration: none;
-  padding: 8px 10px;
-  font-size: 14px;
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid var(--l-line);
+  background: transparent;
   color: var(--l-ink-2);
-  font-variation-settings: "wdth" 90;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 200px;
+  justify-content: space-between;
 }
 
-.navLink:hover,
-.navLink[aria-current="page"] {
+.search:hover {
   color: var(--l-ink);
+  border-color: var(--l-line-2);
+}
+
+.search kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--l-line);
+}
+
+.preview {
+  display: grid;
+  gap: 6px;
+}
+
+.previewCode {
+  margin: 0 0 6px;
+  font-size: 64px;
+  line-height: 0.9;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.04em;
+  background: var(--l-spectral);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.previewKind,
+.previewMeta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+}
+
+.previewTitle {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.previewText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
 }
 
 .footer {
@@ -133,9 +180,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .header {
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-block: 10px;
+  .search {
+    min-width: 0;
+    flex: 1;
   }
 }

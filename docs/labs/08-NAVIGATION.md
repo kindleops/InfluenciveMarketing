@@ -29,25 +29,39 @@ URL rules:
   infinite variants never compete in search (doc 04).
 - No resource lives at two URLs.
 
-## 2. In the site navigation
+## 2. In the site navigation (revised for D4)
 
-The Stage 3 navigation has six commercial sections (Capabilities, Solutions, Industries,
-Work, Research, Company) and utilities (search, Ask, Sign in, Start a project).
+The founder **changed** D4: Labs gets prominent public placement, a Labs mega-menu and a
+dedicated footer section. The earlier "utility link only" recommendation is withdrawn.
 
-**Recommendation: Labs is a utility, not a seventh section.**
+- **Desktop:** "Labs" is a primary navigation item. It sits after the six commercial
+  sections and before the utilities, and is visually separated from them by a hairline, so
+  it reads as a destination of its own rather than a seventh service. It opens a Labs
+  mega-menu with:
+  - a statement;
+  - columns per division (UI, Brand Studio, Tools, Templates, Playgrounds), with the newest
+    items first;
+  - a preview pane showing the focused resource;
+  - "Latest release" with a link to the release notes.
+- **Phone:** "Labs" is a full row in the navigation sheet, with the same divisions as an
+  accordion.
+- **Footer:** a dedicated "Labs" section listing the six divisions, the release notes and
+  the RSS feed.
+- **Search:** the site's ⌘K search includes Labs resources, under a "Labs" group.
 
-- The six sections answer "what can Ascervon do for my business". Labs answers "what can I
-  use today". Mixing them weakens both. The founder asked for "clear commercial
-  discoverability" in the nav (PHASE-II-DIRECTIVE §B10); a seventh section dilutes it.
-- Desktop: "Labs" sits as the first utility, before search, set in the same type as the
-  section labels. On hover or focus it opens a compact panel: the six divisions with one
-  line each and the latest release, following the disclosure pattern already used by the
-  Stage 3 nav (buttons with `aria-expanded`, Escape closes).
-- Phone: "Labs" is a row in the docked utilities of the sheet.
-- Footer: a "Labs" column in the index, listing the six divisions and the release feed.
+The Labs mega-menu is the Founding Collection's own `mega-menu` component (U12), fed by the
+generated catalogue. Labs uses it today in its own header (`src/app/preview/labs/_site/LabsHeader.tsx`, `buildSections`).
 
-**Alternative: Labs inside Research** (as "Research › Labs"). Cheaper, but buries the free
-resources one level down and mixes them with reports and answers. Not recommended.
+### Coordination with the Phase II navigation
+
+The Stage 3 navigation (`src/components/stage3/nav/`) belongs to the Phase II engagement and
+is still awaiting the founder's review. **Labs does not edit it.** Integration is prepared:
+
+1. `buildSections(catalog)` already produces the Labs panel's data. The Stage 3 nav can take
+   it as a seventh panel: a `NavSection` with `preview: "labs"`.
+2. When the Phase II navigation is approved, the Phase II session (or this one, if asked)
+   adds the panel and the footer column in one change, reviewed alongside the flagships.
+3. Until then, Labs pages carry their own header and footer section.
 
 ## 3. Inside Labs
 
@@ -77,10 +91,10 @@ away. Examples, to be added only after each flagship is approved:
 
 ## 5. Sequencing
 
-1. Labs ships first with its own bar and a footer link only, so it does not depend on the
-   new navigation being approved.
-2. When the Stage 3 navigation is approved, the "Labs" utility and its panel are added
-   there.
+1. Labs ships first with its own header (mega-menu and search) and footer section, so it
+   does not depend on the new navigation being approved.
+2. When the Stage 3 navigation is approved, the "Labs" primary item, its mega-menu panel
+   and the footer section are added there (section 2).
 3. Cross-links are added page by page as flagships and later product worlds are approved.
 
 ## 6. Indexing
@@ -89,5 +103,7 @@ away. Examples, to be added only after each flagship is approved:
   the typed registries) and listed in `llms.txt`.
 - `/labs/r/*`, configuration variants, and export endpoints are excluded from the sitemap;
   registry JSON is served with `X-Robots-Tag: noindex`.
-- The proof-of-concept route in this branch is under `/preview/labs/…`, which the existing
-  preview layout already marks `noindex` and `robots.ts` already disallows.
+- The Founding Collection previews are under `/preview/labs/…`. They are **local only**.
+  Their layout returns 404 on every hosted environment, preview and staging included,
+  because noindex and environment flags are not access control (F-13D-LABS §08). A founder
+  review on a deployed environment would need real authentication, decided separately.

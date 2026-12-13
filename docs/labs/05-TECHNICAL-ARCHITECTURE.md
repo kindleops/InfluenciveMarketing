@@ -1,5 +1,23 @@
 # 05 · Technical architecture
 
+> **Revised for F-13D-LABS (13 Dec 2026).**
+> - **Previews are local only.** `src/app/preview/labs/layout.tsx` returns 404 on every
+>   hosted environment, preview and staging included. Noindex and environment flags are
+>   not treated as access control.
+> - **Registry layout, verified with the shadcn CLI:**
+>   - components install to `components/ascervon/<slug>/`;
+>   - the shared runtime installs to `lib/ascervon-*.ts`;
+>   - the generator rewrites `@/labs/lib/*` imports to the registry form
+>     `@/registry/ascervon/lib/*`, which the CLI maps to the installing project's lib alias.
+> - **Verification:** every item is installed from its local file into a clean app (doc 15).
+> - **OpenNext:** this site uses `static-assets-incremental-cache`, so prerendered pages are
+>   stored in static assets under `cdn-cgi/_next_cache/`, which only the Worker can read.
+>   **Every page view runs the Worker.** Files in `public/` (registry JSON, images, kit
+>   downloads) and the `_next/static` bundles are served directly as free static assets.
+>   Costs are in doc 06.
+> - **Distribution:** a dedicated, sanitised repository generated from an allowlist
+>   (doc 13 §3). It is never a mirror of this application.
+
 Status: proposal for founder review. Nothing is provisioned or deployed.
 
 ## 1. Principles (from directive §10, applied)

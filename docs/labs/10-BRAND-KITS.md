@@ -1,5 +1,9 @@
 # 10 · Brand Studio and the initial branding kit collection
 
+Revised for F-13D-LABS §06: browser-only, no paid generative AI, deterministic wordmark and
+geometric experiments. Founding Collection kits: **Fenwright (K3)** and **Halvarre (K5)**.
+The interactive studio is collection C6.
+
 Status: proposal. Every brand below is **fictional**, made by Ascervon Labs as an example.
 None is client work. Names were checked on 13 Dec 2026 with a general web search for the
 exact name (results summarised in section 4); that is not a trademark clearance, and a
@@ -12,7 +16,9 @@ registry search is part of phase 1 before any kit is published.
 | Capability | Release 1 | How |
 |---|---|---|
 | Business name | Yes | Typed; set live across every preview |
-| Logo upload | Yes (SVG, PNG, JPEG, WebP) | Read locally, never uploaded; SVG sanitised before embedding (doc 05 §5.2). The studio **does not generate logos**: identity design is a craft and a separate Ascervon engagement; a generator would undercut both. Without an upload, the name is set as a wordmark in the chosen typeface. |
+| Logo upload | Yes (SVG, PNG, JPEG, WebP) | Read locally and never uploaded. SVG is sanitised before embedding (doc 05 §5.2). |
+| Wordmark experimentation | Yes | The business name set in curated OFL families. Width, weight, case and spacing come from deterministic rules, so the same inputs always give the same result. Shown as studies to choose from and refine. |
+| Simple geometric identity experiments | Yes (F-13D-LABS §06) | Deterministic constructions from basic shapes (monogram frames, grid marks, cut letters), generated in the browser with no AI service. They are **explorations**. The studio says plainly that generated marks are not claimed to be unique, distinctive or cleared for trademark use, and that a real identity needs design and clearance work, which is where Ascervon's identity service comes in. |
 | Colour palette | Yes | Tool T1's engine: OKLCH scales, roles (ink, surface, accent, states), contrast matrix |
 | Typography pairing | Yes | Tool T2's engine: curated OFL families, fluid scale |
 | Brand board | Yes | One composed sheet: name, mark, palette, type specimen, imagery direction, voice line |

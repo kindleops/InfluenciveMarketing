@@ -1,32 +1,103 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState, type ReactNode } from "react";
+import catalog from "@/content/labs/catalog.generated.json";
+import { CommandPalette, useCommandPaletteShortcut, type Command } from "@/labs/ui/command-palette/CommandPalette";
+import { MegaMenu, type MegaLink, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import type { Division } from "./LabsChrome";
 import s from "./chrome.module.css";
 
-/* Labs header. The mega-menu and command palette (Founding Collection
-   components) replace the plain links once they land. */
-const LINKS: { id: Division; label: string; href: string }[] = [
-  { id: "ui", label: "UI", href: "/preview/labs/ui" },
-  { id: "brand", label: "Brand Studio", href: "/preview/labs/kits" },
-  { id: "tools", label: "Tools", href: "/preview/labs/tools" },
-  { id: "templates", label: "Templates", href: "/preview/labs/sites" },
-  { id: "playgrounds", label: "Playgrounds", href: "/preview/labs/playgrounds" },
-];
+/* The Labs header: the Founding Collection's own mega-menu and command
+   palette, fed by the generated catalogue, so every new resource appears in
+   navigation and search without hand-editing. */
+
+export type CatalogEntry = (typeof catalog)[number];
+
+const FAMILY_ORDER = ["Cinematic", "Motion", "Functional", "Intelligence", "Engineering"];
+const KIND_LABEL: Record<string, string> = { component: "Component", tool: "Tool", playground: "Playground", kit: "Brand kit", site: "Example website" };
+
+function linkOf(e: CatalogEntry): MegaLink {
+  return { label: e.title, href: e.href, note: e.description.split(/(?<=\.)\s/)[0], badge: e.fictional ? "Fictional" : undefined };
+}
+
+export function buildSections(entries: CatalogEntry[]): MegaSection[] {
+  const of = (k: string) => entries.filter((e) => e.kind === k);
+  const families = FAMILY_ORDER.map((f) => ({ title: f, links: of("component").filter((e) => e.family === f).map(linkOf) })).filter((g) => g.links.length);
+  return [
+    { id: "ui", label: "UI", href: "/preview/labs/ui", statement: "Original components with source, install commands and measured budgets.", groups: families },
+    { id: "brand", label: "Brand Studio", href: "/preview/labs/kits", statement: "Complete fictional identity systems to study, customise and export.", groups: [{ title: "Brand kits", links: of("kit").map(linkOf) }] },
+    { id: "tools", label: "Tools", href: "/preview/labs/tools", statement: "Utilities that run in your browser. Nothing is uploaded and nothing needs an account.", groups: [{ title: "Tools", links: of("tool").map(linkOf) }] },
+    { id: "templates", label: "Templates", href: "/preview/labs/sites", statement: "Complete example websites with editable source, tokens and instructions.", groups: [{ title: "Example websites", links: of("site").map(linkOf) }] },
+    { id: "playgrounds", label: "Playgrounds", href: "/preview/labs/playgrounds", statement: "Experiments you can steer, share and export.", groups: [{ title: "Playgrounds", links: of("playground").map(linkOf) }] },
+  ].filter((sec) => sec.groups.some((g) => g.links.length));
+}
+
+function Preview({ link }: { link: MegaLink }) {
+  const e = (catalog as CatalogEntry[]).find((x) => x.href === link.href);
+  if (!e) return null;
+  return (
+    <div className={s.preview}>
+      <p className={s.previewCode}>{e.code ?? KIND_LABEL[e.kind]}</p>
+      <p className={s.previewKind}>
+        {KIND_LABEL[e.kind]}
+        {e.family ? ` · ${e.family}` : ""} · v{e.version}
+      </p>
+      <p className={s.previewTitle}>{e.title}</p>
+      <p className={s.previewText}>{e.description}</p>
+      <p className={s.previewMeta}>
+        {e.fictional ? "Fictional brand · " : ""}
+        {e.license} · {e.status}
+      </p>
+    </div>
+  );
+}
 
 export function LabsHeader({ division }: { division: Division }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  useCommandPaletteShortcut(setOpen);
+  const entries = catalog as CatalogEntry[];
+  const sections = useMemo(() => buildSections(entries), [entries]);
+  const commands = useMemo<Command[]>(
+    () => [
+      ...entries.map((e) => ({ id: `${e.kind}-${e.slug}`, label: e.title, group: `${KIND_LABEL[e.kind]}s`, hint: e.code ?? undefined, keywords: [...e.tags, e.family ?? "", e.category ?? ""].filter(Boolean), href: e.href })),
+      ...sections.map((sec) => ({ id: `div-${sec.id}`, label: `All of ${sec.label}`, group: "Divisions", href: sec.href })),
+      { id: "home", label: "Labs home", group: "Divisions", href: "/preview/labs" },
+    ],
+    [entries, sections],
+  );
+
+  const search = (
+    <button type="button" className={s.search} onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K /">
+      <span>Search Labs</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+  );
+
+  const linkAs = ({ href, children, ...rest }: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void }) => (
+    <Link href={href} {...rest}>
+      {children}
+    </Link>
+  );
+
   return (
     <header className={s.header}>
-      <Link href="/preview/labs" className={s.mark} aria-label="Ascervon Labs home">
-        Ascervon <span>Labs</span>
-      </Link>
-      <nav aria-label="Labs" className={s.nav}>
-        {LINKS.map((l) => (
-          <Link key={l.id} href={l.href} className={s.navLink} aria-current={l.id === division ? "page" : undefined}>
-            {l.label}
+      <MegaMenu
+        label="Labs"
+        brand={
+          <Link href="/preview/labs" className={s.mark} aria-label="Ascervon Labs home">
+            Ascervon <span>Labs</span>
           </Link>
-        ))}
-      </nav>
+        }
+        sections={sections}
+        currentId={division === "home" ? undefined : division}
+        renderPreview={(l) => <Preview link={l} />}
+        utilities={search}
+        linkAs={linkAs}
+      />
+      <CommandPalette open={open} onOpenChange={setOpen} commands={commands} label="Search Labs" placeholder="Search components, tools, kits…" navigate={(h) => router.push(h)} />
     </header>
   );
 }

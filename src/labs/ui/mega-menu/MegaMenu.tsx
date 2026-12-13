@@ -1,0 +1,263 @@
+"use client";
+
+/*
+ * Mega-menu · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
+ *
+ * A premium site navigation: a bar of section triggers that open large
+ * panels (a statement, typeset link columns and a live preview of whatever
+ * link has focus or hover). On narrow screens it becomes a full-height sheet
+ * with the same sections as an accordion and utilities docked at the bottom.
+ *
+ * Accessibility: the disclosure pattern (not ARIA menus, which are for
+ * application menus). Triggers are buttons with aria-expanded and
+ * aria-controls; each panel follows its trigger in the DOM, so Tab order is
+ * natural. Left and Right move between triggers, Down enters the open panel,
+ * Escape closes and returns focus to the trigger. Clicking outside closes.
+ * Reduced motion: panels and the sheet appear without movement.
+ */
+
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { rovingIndex } from "@/labs/lib/ascervon-motion";
+import s from "./mega-menu.module.css";
+
+export type MegaLink = { label: string; href: string; note?: string; badge?: string };
+export type MegaGroup = { title: string; links: MegaLink[] };
+export type MegaSection = {
+  id: string;
+  label: string;
+  /** Optional overview link shown at the head of the panel. */
+  href?: string;
+  /** One or two sentences at the head of the panel. */
+  statement?: string;
+  groups: MegaGroup[];
+};
+
+export type MegaMenuProps = {
+  /** Accessible name of the navigation landmark. */
+  label: string;
+  /** The brand or home link, rendered at the start of the bar. */
+  brand: ReactNode;
+  sections: MegaSection[];
+  /** Renders the preview pane for the focused or hovered link. */
+  renderPreview?: (link: MegaLink, section: MegaSection) => ReactNode;
+  /** Utilities at the end of the bar (search, sign in) and docked in the phone sheet. */
+  utilities?: ReactNode;
+  /** The section to mark as current (aria-current on its trigger). */
+  currentId?: string;
+  /** Renders links. Defaults to <a>; pass Next's Link for client navigation. */
+  linkAs?: (props: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void; "aria-current"?: "page" }) => ReactNode;
+};
+
+/** The navigation switches to the phone sheet below this width (its own width, via a container query). */
+const COLLAPSE = 900;
+
+const DefaultLink: NonNullable<MegaMenuProps["linkAs"]> = ({ href, children, ...rest }) => (
+  <a href={href} {...rest}>
+    {children}
+  </a>
+);
+
+export function MegaMenu({ label, brand, sections, renderPreview, utilities, currentId, linkAs = DefaultLink }: MegaMenuProps) {
+  const id = useId();
+  const [open, setOpen] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ section: string; link: MegaLink } | null>(null);
+  const [sheet, setSheet] = useState(false);
+  const [sheetSection, setSheetSection] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const sheetButton = useRef<HTMLButtonElement>(null);
+  const Link = linkAs;
+
+  const close = useCallback((returnFocus = false) => {
+    setOpen((current) => {
+      if (returnFocus && current) triggers.current[sections.findIndex((x) => x.id === current)]?.focus();
+      return null;
+    });
+  }, [sections]);
+
+  // Click outside and Escape anywhere close the open panel.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) close();
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, close]);
+
+  // The phone sheet: Escape closes, the page behind does not scroll.
+  useEffect(() => {
+    if (!sheet) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSheet(false);
+        sheetButton.current?.focus();
+      }
+    };
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [sheet]);
+
+  // Growing past the phone width closes the sheet.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      if (e.contentRect.width >= COLLAPSE) setSheet(false);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key === "ArrowDown" && open === sections[i].id) {
+      e.preventDefault();
+      document.getElementById(`${id}-panel-${sections[i].id}`)?.querySelector<HTMLElement>("a")?.focus();
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(sections[i].id);
+      requestAnimationFrame(() => document.getElementById(`${id}-panel-${sections[i].id}`)?.querySelector<HTMLElement>("a")?.focus());
+      return;
+    }
+    const n = rovingIndex(e.key, i, sections.length, "horizontal");
+    if (n < 0) return;
+    e.preventDefault();
+    triggers.current[n]?.focus();
+    if (open) setOpen(sections[n].id);
+  };
+
+  const preview = (section: MegaSection) => {
+    if (!renderPreview) return null;
+    const link = focus?.section === section.id ? focus.link : section.groups[0]?.links[0];
+    if (!link) return null;
+    return (
+      <div className={s.preview} aria-hidden="true">
+        {renderPreview(link, section)}
+      </div>
+    );
+  };
+
+  const panelBody = (section: MegaSection, phone = false) => (
+    <>
+      {section.statement || section.href ? (
+        <div className={s.statement}>
+          {section.statement ? <p>{section.statement}</p> : null}
+          {section.href ? (
+            <Link href={section.href} className={s.overview} onClick={() => (phone ? setSheet(false) : close())}>
+              {`All of ${section.label}`}
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+      <div className={s.groups}>
+        {section.groups.map((g) => (
+          <div key={g.title} className={s.group}>
+            <p className={s.groupTitle}>{g.title}</p>
+            <ul>
+              {g.links.map((l) => (
+                <li key={l.href + l.label}>
+                  <Link
+                    href={l.href}
+                    className={s.link}
+                    onClick={() => (phone ? setSheet(false) : close())}
+                    onFocus={() => setFocus({ section: section.id, link: l })}
+                    onMouseEnter={() => setFocus({ section: section.id, link: l })}
+                  >
+                    <span className={s.linkLabel}>
+                      {l.label}
+                      {l.badge ? <span className={s.badge}>{l.badge}</span> : null}
+                    </span>
+                    {l.note ? <span className={s.note}>{l.note}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+
+  return (
+    <nav ref={root} aria-label={label} className={s.root} data-open={open ? "" : undefined}>
+      <div className={s.bar}>
+        <div className={s.brand}>{brand}</div>
+
+        <ul className={s.triggers}>
+          {sections.map((sec, i) => {
+            const expanded = open === sec.id;
+            return (
+              <li key={sec.id} className={s.item}>
+                <button
+                  ref={(el) => {
+                    triggers.current[i] = el;
+                  }}
+                  type="button"
+                  className={s.trigger}
+                  aria-expanded={expanded}
+                  aria-controls={`${id}-panel-${sec.id}`}
+                  aria-current={currentId === sec.id ? "true" : undefined}
+                  onClick={() => setOpen(expanded ? null : sec.id)}
+                  onKeyDown={(e) => onTriggerKey(e, i)}
+                >
+                  {sec.label}
+                  <svg className={s.chevron} viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </button>
+                <div id={`${id}-panel-${sec.id}`} className={s.panel} hidden={!expanded}>
+                  <div className={s.panelInner}>
+                    {panelBody(sec)}
+                    {preview(sec)}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        {utilities ? <div className={s.utilities}>{utilities}</div> : null}
+
+        <button ref={sheetButton} type="button" className={s.sheetButton} aria-expanded={sheet} aria-controls={`${id}-sheet`} onClick={() => setSheet((v) => !v)}>
+          {sheet ? "Close" : "Menu"}
+        </button>
+      </div>
+
+      <div id={`${id}-sheet`} className={s.sheet} hidden={!sheet}>
+        <ul className={s.sheetSections}>
+          {sections.map((sec) => {
+            const expanded = sheetSection === sec.id;
+            return (
+              <li key={sec.id}>
+                <button type="button" className={s.sheetTrigger} aria-expanded={expanded} aria-controls={`${id}-sheet-${sec.id}`} onClick={() => setSheetSection(expanded ? null : sec.id)}>
+                  {sec.label}
+                  <svg className={s.chevron} viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </button>
+                <div id={`${id}-sheet-${sec.id}`} className={s.sheetPanel} hidden={!expanded}>
+                  {panelBody(sec, true)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {utilities ? <div className={s.sheetUtilities}>{utilities}</div> : null}
+      </div>
+    </nav>
+  );
+}

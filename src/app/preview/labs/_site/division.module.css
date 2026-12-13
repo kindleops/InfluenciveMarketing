@@ -1,0 +1,35 @@
+.main {
+  padding: 0 var(--l-gutter) 96px;
+  max-width: var(--l-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.head {
+  padding: 64px 0 8px;
+  max-width: 980px;
+}
+
+.kicker {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 85;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(48px, 9vw, 128px);
+  line-height: 0.88;
+  font-weight: 800;
+  font-variation-settings: "wdth" 122;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  margin: 24px 0 0;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--l-ink-2);
+}
