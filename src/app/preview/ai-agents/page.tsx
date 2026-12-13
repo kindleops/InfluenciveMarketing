@@ -11,7 +11,7 @@ export default function AiAgentsPreview() {
   return (
     <div className={s.page}>
       <Stage3Nav tone="dark" current="agents" />
-      <main>
+      <main id="main">
         <Workforce
           intro={
             <>

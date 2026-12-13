@@ -101,6 +101,8 @@ export function Stage({
           return;
         }
         handle.current = h;
+        // Created inside the pre-load margin: start paused unless the stage is actually on screen.
+        sync();
         h.update(latest.current);
         requestAnimationFrame(() => requestAnimationFrame(() => !disposed && setReady(true)));
         ro = new ResizeObserver(() => h.resize());
@@ -127,7 +129,14 @@ export function Stage({
     document.addEventListener("visibilitychange", onVis);
     const onMode = () => handle.current?.setLayout(media.matches ? "tall" : "wide", toolNamesRef.current, reservedRef.current);
     media.addEventListener("change", onMode);
-    cv.addEventListener("webglcontextlost", () => setFailed(true));
+    // A lost context cannot draw again: fall back to the still and free the scene.
+    const onLost = () => {
+      setFailed(true);
+      ro?.disconnect();
+      handle.current?.dispose();
+      handle.current = null;
+    };
+    cv.addEventListener("webglcontextlost", onLost);
     return () => {
       disposed = true;
       near.disconnect();
@@ -135,6 +144,7 @@ export function Stage({
       ro?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       media.removeEventListener("change", onMode);
+      cv.removeEventListener("webglcontextlost", onLost);
       handle.current?.dispose();
       handle.current = null;
     };

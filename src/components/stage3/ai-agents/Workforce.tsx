@@ -21,8 +21,9 @@ function Rich({ text, sources }: { text: string; sources: [string, string][] }) 
 function Cite({ id, sources }: { id: string; sources: [string, string][] }) {
   const label = sources.find(([k]) => k === id)?.[1] ?? id;
   return (
-    <abbr className={s.cite} title={label} aria-label={`source ${id}: ${label}`}>
+    <abbr className={s.cite} title={label}>
       {id}
+      <span className={s.srOnly}>{`, source: ${label}`}</span>
     </abbr>
   );
 }
@@ -273,18 +274,40 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
     if (!reduced) setPlaying(true);
   };
 
+  // Timeline shortcuts belong to the section, but never to a control that owns its own keys:
+  // form fields, radio groups, tab lists, scrollable code blocks and grouped choices.
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
-    const tag = (e.target as HTMLElement).tagName;
-    if (e.key === "ArrowRight" && tag !== "INPUT") {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    const el = e.target as HTMLElement;
+    const tag = el.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return;
+    if (el.closest("[role=radiogroup], [role=tablist], [role=listbox], [role=slider], pre, fieldset")) return;
+    if (e.key === "ArrowRight") {
       e.preventDefault();
       stepFwd();
-    } else if (e.key === "ArrowLeft" && tag !== "INPUT") {
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       stepBack();
-    } else if (e.key === " " && !["BUTTON", "INPUT", "A", "SUMMARY"].includes(tag)) {
+    } else if (e.key === " " && !["BUTTON", "A", "SUMMARY"].includes(tag)) {
       e.preventDefault();
       toggle();
     }
+  };
+
+  // Objective radios: one tab stop, arrows move and select, Home and End jump to the ends.
+  const objGroup = useRef<HTMLDivElement>(null);
+  const onObjKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = Math.max(0, OBJ_LIST.findIndex((x) => x.id === objId));
+    const last = OBJ_LIST.length - 1;
+    let n = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = i === last ? 0 : i + 1;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = i === 0 ? last : i - 1;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = last;
+    if (n < 0) return;
+    e.preventDefault();
+    chooseObjective(OBJ_LIST[n].id);
+    objGroup.current?.querySelectorAll<HTMLButtonElement>("[role=radio]")[n]?.focus();
   };
 
   /* -- derived --------------------------------------------------------- */
@@ -424,9 +447,9 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
 
           <fieldset className={s.objectives}>
             <legend>Choose the objective</legend>
-            <div role="radiogroup" aria-label="Objective">
+            <div role="radiogroup" aria-label="Objective" ref={objGroup} onKeyDown={onObjKey}>
               {OBJ_LIST.map((x) => (
-                <button key={x.id} type="button" role="radio" aria-checked={objId === x.id} className={s.objBtn} onClick={() => chooseObjective(x.id)}>
+                <button key={x.id} type="button" role="radio" aria-checked={objId === x.id} tabIndex={objId === x.id ? 0 : -1} className={s.objBtn} onClick={() => chooseObjective(x.id)}>
                   <b>{x.label}</b>
                   <code>{x.ref}</code>
                 </button>

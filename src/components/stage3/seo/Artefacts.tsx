@@ -83,7 +83,7 @@ export function PullRequest() {
           <li data-ok="">Staging re-crawl: 0 canonical conflicts on 24 URLs</li>
           <li>Merge, deploy, then request indexing for the three changed URLs</li>
         </ul>
-        <pre className={s.diff}>
+        <pre className={s.diff} tabIndex={0} aria-label="Diff of the canonical fix">
           <code>
             {i.diff.split("\n").slice(0, 12).map((l, k) => (
               <span key={k} data-k={l.startsWith("---") || l.startsWith("+++") ? "f" : l[0] === "+" ? "a" : l[0] === "-" ? "d" : undefined}>{l}{"\n"}</span>

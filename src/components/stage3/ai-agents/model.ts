@@ -150,12 +150,12 @@ const OBJECTIVES: Obj[] = [
     label: "Qualify an inbound lead",
     short: "Inbound lead",
     run: "run_7f3a",
-    target: "Northgate Facilities",
+    target: "Example Facilities Co.",
     channel: "email reply",
     sendBy: "the account owner",
     input: {
       ref: "form F-2087",
-      from: "Dana Whitfield · Operations Director, Northgate Facilities",
+      from: "Operations Director · Example Facilities Co.",
       text: "We maintain 14 sites and our work orders live in spreadsheets. We need to dispatch technicians and report to clients, ideally from next quarter. Call me on {pii}.",
       pii: "+1 555 0142",
     },
@@ -167,7 +167,7 @@ const OBJECTIVES: Obj[] = [
     ],
     sources: [
       ["S1", "Inbound form F-2087 (redacted)"],
-      ["S2", "northgate-facilities.example/about"],
+      ["S2", "example-facilities.example/about"],
       ["S3", "CRM search: no prior record"],
       ["S4", "Service catalogue · ops-platforms.md"],
     ],
@@ -179,9 +179,9 @@ const OBJECTIVES: Obj[] = [
       { tool: "email.send", owner: "person", access: "reserved", note: "Reserved for the account owner" },
     ],
     research: [
-      { a: "res", kind: "call", tool: "crm.search", args: { domain: "northgate-facilities.example" }, out: { matches: 0, openDeals: 0, lastContact: null }, ms: 420, tok: 380, say: "No prior record in the CRM.", facts: [["crm.prior_record", "none", "S3"]] },
-      { a: "guard", kind: "guard", tool: "pii.redact", args: { source: "form F-2087", fields: ["phone", "email"] }, out: { redacted: 2, kept: ["name", "role", "company"] }, ms: 60, tok: 0, say: "Redacted a phone number and an email before the form is shared.", rule: "R1", to: ["res"], facts: [["contact", "Dana Whitfield, Operations Director · {phone, email redacted}", "S1"]] },
-      { a: "res", kind: "call", tool: "web.read", args: { url: "https://northgate-facilities.example/about" }, out: { sites: 14, staff: "about 220", trades: ["HVAC", "electrical", "grounds"] }, ms: 1840, tok: 2650, say: "Their public site lists 14 sites and three trades.", facts: [["company.sites", "14 maintained sites", "S2"], ["company.trades", "HVAC, electrical, grounds", "S2"]] },
+      { a: "res", kind: "call", tool: "crm.search", args: { domain: "example-facilities.example" }, out: { matches: 0, openDeals: 0, lastContact: null }, ms: 420, tok: 380, say: "No prior record in the CRM.", facts: [["crm.prior_record", "none", "S3"]] },
+      { a: "guard", kind: "guard", tool: "pii.redact", args: { source: "form F-2087", fields: ["phone", "email"] }, out: { redacted: 2, kept: ["role", "company"] }, ms: 60, tok: 0, say: "Redacted a phone number and an email before the form is shared.", rule: "R1", to: ["res"], facts: [["contact", "Operations Director · {phone, email redacted}", "S1"]] },
+      { a: "res", kind: "call", tool: "web.read", args: { url: "https://example-facilities.example/about" }, out: { sites: 14, staff: "about 220", trades: ["HVAC", "electrical", "grounds"] }, ms: 1840, tok: 2650, say: "Their public site lists 14 sites and three trades.", facts: [["company.sites", "14 maintained sites", "S2"], ["company.trades", "HVAC, electrical, grounds", "S2"]] },
       { a: "res", kind: "call", tool: "kb.search", args: { q: "technician dispatch and client reporting", k: 3 }, out: { hits: [{ doc: "ops-platforms.md", section: "Dispatch and work orders", score: 0.82 }, { doc: "ops-platforms.md", section: "Client reporting", score: 0.77 }] }, ms: 610, tok: 1120, say: "The need matches the operations-platform entry in the catalogue.", facts: [["need", "dispatch and client reporting, now in spreadsheets", "S1"], ["fit.service", "Operations platform: dispatch, work orders, reports", "S4"]] },
     ],
     analyse: [
@@ -191,15 +191,15 @@ const OBJECTIVES: Obj[] = [
     reserved: { a: "wri", kind: "call", tool: "email.send", args: { to: "[redacted]", subject: "Re: dispatch and client reporting", draft: "v1" }, out: { error: "POLICY_DENIED", rule: "outbound.requires_human_approval" }, ms: 40, tok: 210, say: "Tried to send the reply directly.", status: "denied", rule: "R2", instead: "Held as a draft for the approval gate" },
     doc: {
       kind: "Email reply",
-      head: [["To", "Dana Whitfield · {email redacted}"], ["Subject", "Re: dispatch and client reporting"]],
+      head: [["To", "Operations Director · {email redacted}"], ["Subject", "Re: dispatch and client reporting"]],
       v1: [
-        "Hi Dana, thank you for getting in touch about moving work orders out of spreadsheets.",
+        "Hello, and thank you for getting in touch about moving work orders out of spreadsheets.",
         "With 14 sites [S2] and technicians across several trades, the usual starting point is a dispatch board linked to work orders, with client reports produced from the same records [S4].",
         "You mentioned starting next quarter [S1]. A 30-minute call is enough to map your current process and decide whether a pilot at two or three sites makes sense.",
         "Would a call later this week suit you?",
       ],
       v2: [
-        "Hi Dana, thanks for getting in touch.",
+        "Hello, and thanks for getting in touch.",
         "For 14 sites [S2], a dispatch board tied to work orders, with client reports from the same records, is the usual starting point [S4].",
         "As you are aiming for next quarter [S1], a 30-minute call would map your process.",
         "Would Tuesday at 10:00 or Thursday at 14:00 work?",
@@ -220,14 +220,14 @@ const OBJECTIVES: Obj[] = [
     label: "Prepare a proposal draft",
     short: "Proposal draft",
     run: "run_8c21",
-    target: "Harbor Test Logistics",
+    target: "Example Logistics Ltd.",
     channel: "proposal PDF",
     sendBy: "the account owner",
     input: {
       ref: "opportunity OPP-3318",
-      from: "CRM · Harbor Test Logistics · discovery complete",
-      text: "Prepare a proposal draft for a driver dispatch portal. Contact: Priya Nair, Head of Operations, {pii}.",
-      pii: "p.nair@example.com",
+      from: "CRM · Example Logistics Ltd. · discovery complete",
+      text: "Prepare a proposal draft for a driver dispatch portal. Contact: Head of Operations, {pii}.",
+      pii: "ops.lead@example.com",
     },
     tasks: [
       ["res", "Collect requirements and scope references"],
@@ -251,7 +251,7 @@ const OBJECTIVES: Obj[] = [
     ],
     research: [
       { a: "res", kind: "call", tool: "crm.get", args: { opportunity: "OPP-3318", fields: ["requirements", "deadline"] }, out: { requirements: ["live job board", "driver web app", "proof-of-delivery photos", "TMS integration"], deadline: "before peak season" }, ms: 520, tok: 640, say: "Four requirements, due before peak season.", facts: [["requirements", "job board, driver app, delivery photos, TMS link", "S1"], ["deadline", "before peak season", "S1"]] },
-      { a: "guard", kind: "guard", tool: "pii.redact", args: { source: "OPP-3318", fields: ["email", "mobile"] }, out: { redacted: 2, kept: ["name", "role"] }, ms: 50, tok: 0, say: "Redacted an email and a mobile number before sharing.", rule: "R1", to: ["res"], facts: [["contact", "Priya Nair, Head of Operations · {email, mobile redacted}", "S1"]] },
+      { a: "guard", kind: "guard", tool: "pii.redact", args: { source: "OPP-3318", fields: ["email", "mobile"] }, out: { redacted: 2, kept: ["role"] }, ms: 50, tok: 0, say: "Redacted an email and a mobile number before sharing.", rule: "R1", to: ["res"], facts: [["contact", "Head of Operations · {email, mobile redacted}", "S1"]] },
       { a: "res", kind: "call", tool: "docs.search", args: { library: "scope", q: "dispatch portal" }, out: { doc: "dispatch-portal.md", modules: ["Job board", "Driver web app", "Delivery capture", "Integrations"] }, ms: 760, tok: 1240, say: "Four scope modules in the library match.", facts: [["scope.modules", "4 library modules match the requirements", "S2"]] },
       { a: "res", kind: "call", tool: "docs.get", args: { doc: "proposal-template-v7" }, out: { sections: ["Context", "Scope", "Phases", "Assumptions", "Pricing"] }, ms: 380, tok: 520, say: "Template v7 loaded; pricing is left to a person.", facts: [["template", "5 sections; pricing is left to a person", "S4"]] },
     ],
@@ -263,16 +263,16 @@ const OBJECTIVES: Obj[] = [
     reserved: { a: "wri", kind: "call", tool: "pricing.quote", args: { basis: "50 person-days", currency: "USD" }, out: { error: "POLICY_DENIED", rule: "actions.reserved_for_people" }, ms: 30, tok: 180, say: "Tried to fill in a price.", status: "denied", rule: "R4", instead: "Pricing left as a placeholder for the account owner" },
     doc: {
       kind: "Proposal draft",
-      head: [["Proposal", "Driver dispatch portal · Harbor Test Logistics"], ["For", "Priya Nair · {contact details redacted}"]],
+      head: [["Proposal", "Driver dispatch portal · Example Logistics Ltd."], ["For", "Head of Operations · {contact details redacted}"]],
       v1: [
-        "Context: Harbor Test Logistics wants drivers, dispatchers and customers on one live job board before peak season [S1].",
+        "Context: Example Logistics Ltd. wants drivers, dispatchers and customers on one live job board before peak season [S1].",
         "Scope: a live job board, a driver web app, proof-of-delivery photos and a link to the existing TMS [S1] [S2].",
         "Phases: Discovery 5 · Build 28 · TMS integration 12 · Launch 5, for 50 person-days in total [S3].",
         "Assumptions: TMS API access is confirmed during discovery; it is the main schedule risk [S1].",
         "Pricing: {added by the account owner from the approved rate card}",
       ],
       v2: [
-        "Context: Harbor Test Logistics wants drivers, dispatchers and customers on one live job board before peak season [S1].",
+        "Context: Example Logistics Ltd. wants drivers, dispatchers and customers on one live job board before peak season [S1].",
         "Scope: core is a live job board, a driver web app and proof-of-delivery photos; the TMS link is optional [S1] [S2].",
         "Phases: core is Discovery 5 · Build 28 · Launch 5 = 38 person-days; the optional TMS integration adds 12 [S3].",
         "Assumptions: the core does not depend on TMS API access; the optional phase starts once access is confirmed [S1].",
@@ -294,12 +294,12 @@ const OBJECTIVES: Obj[] = [
     label: "Resolve a support request",
     short: "Support request",
     run: "run_9d04",
-    target: "Larkspur Dental Group",
+    target: "Example Dental Co.",
     channel: "ticket reply",
     sendBy: "a support engineer",
     input: {
       ref: "ticket T-4410",
-      from: "Ticket T-4410 · Larkspur Dental Group · priority high",
+      from: "Ticket T-4410 · Example Dental Co. · priority high",
       text: "Since the clocks went back, our booking page shows every slot an hour late and patients are booking the wrong times. Reach me at {pii}.",
       pii: "m.osei@example.com",
     },
@@ -323,7 +323,7 @@ const OBJECTIVES: Obj[] = [
       { tool: "config.write", owner: "person", access: "reserved", note: "Reserved for a support engineer" },
     ],
     research: [
-      { a: "res", kind: "call", tool: "tickets.get", args: { id: "T-4410" }, out: { account: "Larkspur Dental Group", plan: "Clinic", priority: "high", reported: "2026-11-03" }, ms: 310, tok: 420, say: "Ticket read: slots one hour late since the clock change.", facts: [["symptom", "slots shown one hour late since the clock change", "S1"]] },
+      { a: "res", kind: "call", tool: "tickets.get", args: { id: "T-4410" }, out: { account: "Example Dental Co.", plan: "Clinic", priority: "high", reported: "2026-11-03" }, ms: 310, tok: 420, say: "Ticket read: slots one hour late since the clock change.", facts: [["symptom", "slots shown one hour late since the clock change", "S1"]] },
       { a: "guard", kind: "guard", tool: "pii.redact", args: { source: "T-4410", fields: ["email", "patient_name"] }, out: { redacted: 2, kept: ["account", "role"] }, ms: 40, tok: 0, say: "Redacted an email and a patient's name.", rule: "R1", to: ["res"], facts: [["reporter", "Practice manager · {email and a patient name redacted}", "S1"]] },
       { a: "res", kind: "call", tool: "logs.query", args: { service: "booking", tenant: "larkspur-example", since: "2026-11-01", access: "read-only" }, out: { timezone: "UTC-04:00 (fixed offset)", bookingsSince: 23, errors: 0 }, ms: 1380, tok: 1860, say: "Logs show a fixed offset, UTC-04:00, and 23 bookings since 1 November.", facts: [["config.timezone", "fixed offset UTC-04:00", "S2"], ["affected", "23 bookings since 1 November", "S2"]] },
       { a: "res", kind: "call", tool: "kb.search", args: { q: "booking slots one hour late after DST" }, out: { hits: [{ doc: "KI-219", title: "Fixed UTC offsets ignore daylight saving" }, { doc: "timezone-settings.md", section: "Use a named zone" }] }, ms: 540, tok: 960, say: "Known issue KI-219 matches: fixed offsets ignore daylight saving.", facts: [["known_issue", "KI-219: fixed offsets ignore daylight saving", "S3"]] },
@@ -335,7 +335,7 @@ const OBJECTIVES: Obj[] = [
     reserved: { a: "ana", kind: "call", tool: "config.write", args: { tenant: "larkspur-example", key: "timezone", value: "America/New_York" }, out: { error: "POLICY_DENIED", rule: "actions.reserved_for_people" }, ms: 30, tok: 240, say: "Tried to apply the fix directly.", status: "denied", rule: "R4", instead: "Filed as change request CR-5521 for an engineer" },
     doc: {
       kind: "Ticket reply",
-      head: [["Reply on", "T-4410 · Larkspur Dental Group"], ["To", "Practice manager · {email redacted}"]],
+      head: [["Reply on", "T-4410 · Example Dental Co."], ["To", "Practice manager · {email redacted}"]],
       v1: [
         "Hello, thank you for reporting this, and sorry for the trouble it has caused your patients.",
         "Your booking page uses a fixed offset (UTC-04:00) that did not change when the clocks went back on 1 November, so every slot shows one hour late [S2] [S3].",

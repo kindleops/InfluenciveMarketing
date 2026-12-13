@@ -10,16 +10,16 @@
   --seo-line-2: #ecebe5;
   --seo-ink: #111517;
   --seo-ink-2: #384146;
-  --seo-muted: #646d72;
+  --seo-muted: #5d666b;
   --seo-faint: #9a9f9f;
   --seo-green: #12704d;
   --seo-green-2: #1d8a60;
   --seo-green-soft: #e4f2eb;
-  --seo-amber: #a5620a;
+  --seo-amber: #965a09;
   --seo-amber-soft: #fcf1de;
-  --seo-red: #c93b20;
+  --seo-red: #b8341b;
   --seo-red-soft: #fbe8e2;
-  --seo-slate: #6f7c83;
+  --seo-slate: #5a666c;
   --seo-edge: #b8c2bd;
 
   position: relative;
@@ -526,14 +526,15 @@
 }
 .log { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; min-width: 0; overflow: hidden; }
 .log li { white-space: nowrap; }
-.log li:nth-child(2) { opacity: 0.6; }
-.log li:nth-child(3) { opacity: 0.38; }
-.log li:nth-child(4) { opacity: 0.2; }
+/* The trail: the latest fetch in colour, earlier ones in the muted ink
+   (still readable at AA) rather than faded by opacity. */
+.log li:nth-child(n + 2) code,
+.log li:nth-child(n + 2) .logCode { color: var(--seo-muted); }
 .log code { font-family: var(--s3-mono); font-size: 11px; color: var(--seo-ink-2); }
 .logCode { color: var(--seo-green); }
 .logCode[data-code="404"] { color: var(--seo-red); }
 .logCode[data-code="301"] { color: var(--seo-slate); }
-.logMs { color: var(--seo-faint); }
+.logMs { color: var(--seo-muted); }
 .crawler { display: flex; gap: 6px; margin: 0; flex: none; }
 .crawler span { padding: 2px 8px; border-radius: 999px; background: #efeee8; font-size: 11px; color: var(--seo-ink-2); white-space: nowrap; }
 

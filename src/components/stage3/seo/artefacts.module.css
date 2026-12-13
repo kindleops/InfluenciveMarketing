@@ -25,7 +25,7 @@
 .why { display: block; margin-top: 3px; font-weight: 400; color: #646d72; font-size: 12.5px; max-width: 420px; }
 .path { display: inline-block; font-family: var(--s3-mono); font-size: 11.5px; color: #384146; margin-right: 6px; }
 .path[data-ok] { color: #12704d; }
-td .path:not([data-ok]) { color: #a5620a; }
+td .path:not([data-ok]) { color: #965a09; }
 .foot { margin: 10px 0 0; font-size: 12px; color: #6a7276; line-height: 1.5; }
 
 .map { list-style: none; margin: 0; padding: 0; }
@@ -35,8 +35,8 @@ td .path:not([data-ok]) { color: #a5620a; }
 }
 .map li:last-child { border-bottom: 0; }
 .map code { font-family: var(--s3-mono); font-size: 11.5px; overflow-wrap: anywhere; }
-.arrow { position: relative; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; background: #eef0f1; color: #6f7c83; }
-.arrow[data-kind="c"] { background: #fcf1de; color: #a5620a; }
+.arrow { position: relative; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; background: #eef0f1; color: #5a666c; }
+.arrow[data-kind="c"] { background: #fcf1de; color: #965a09; }
 .mapWhy { grid-column: 1 / -1; font-size: 12px; color: #646d72; }
 
 .pr { display: grid; gap: 12px; padding-top: 10px; }
@@ -46,6 +46,7 @@ td .path:not([data-ok]) { color: #a5620a; }
 .checks li[data-ok]::before { background: #12704d; border-color: #12704d; }
 .checks li[data-ok]::after { content: ""; position: absolute; left: 4px; top: 5px; width: 6px; height: 3.5px; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(-45deg); }
 .diff { margin: 0; padding: 12px 0; border-radius: 9px; background: #111618; color: #c9d1ce; font-family: var(--s3-mono); font-size: 11.5px; line-height: 1.65; overflow-x: auto; }
+.diff:focus-visible { outline: 2px solid #12704d; outline-offset: 2px; }
 .diff span { display: block; padding: 0 14px; white-space: pre; }
 .diff span[data-k="f"] { color: #8a9692; }
 .diff span[data-k="a"] { background: rgba(46, 160, 110, 0.18); color: #a8e6c6; }

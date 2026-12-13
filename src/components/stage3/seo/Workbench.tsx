@@ -8,11 +8,11 @@ import { Remediation, type Phase } from "./Remediation";
 import { codeOf, graphOf, health, HOST, ISSUES, NONE, ORPHAN, stateOf, U, type Fx, type IssueId } from "./model";
 import s from "./workbench.module.css";
 
-/* The audit workspace. Opens mid-crawl (15 of 24 URLs fetched, populated
-   graph, issues already flagged), finishes the crawl live, then lets the
-   visitor inspect, diagnose, read the query data and ship fixes that a
-   re-crawl verifies. Server-rendered in that mid-crawl state, so it reads
-   without JavaScript. */
+/* The audit workspace. Server-rendered with the crawl complete, so it reads
+   in full without JavaScript. With JavaScript (and motion allowed) it rewinds
+   to mid-crawl (15 of 24 URLs fetched, populated graph, issues already
+   flagged), finishes the crawl live, then lets the visitor inspect, diagnose,
+   read the query data and ship fixes that a re-crawl verifies. */
 
 type View = "architecture" | "diagnosis" | "intelligence" | "remediation";
 const VIEWS: { id: View; label: string; short: string }[] = [
@@ -33,7 +33,7 @@ function affectedBy(fx: Fx): number[] {
 }
 
 export default function Workbench() {
-  const [crawled, setCrawled] = useState(START);
+  const [crawled, setCrawled] = useState(U.length);
   const [view, setView] = useState<View>("architecture");
   const [sel, setSel] = useState(5);
   const [lens, setLens] = useState<IssueId | null>(null);
@@ -46,27 +46,31 @@ export default function Workbench() {
   const [sheet, setSheet] = useState(false);
   const [q, setQ] = useState(1);
   const reduced = useRef(false);
-  const timers = useRef<number[]>([]);
+  // Crawl and deploy run on separate clocks, so neither can cancel the other's steps.
+  const crawlTimers = useRef<number[]>([]);
+  const deployTimers = useRef<number[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const g = useMemo(() => graphOf(live), [live]);
 
   // Live crawl: continue from the server-rendered mid-crawl state.
   const runCrawl = useCallback((from: number) => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
+    crawlTimers.current.forEach(clearTimeout);
+    crawlTimers.current = [];
     if (reduced.current) {
       setCrawled(U.length);
       return;
     }
     setCrawled(from);
     for (let k = from + 1; k <= U.length; k++) {
-      timers.current.push(window.setTimeout(() => setCrawled(k), (k - from) * 620));
+      crawlTimers.current.push(window.setTimeout(() => setCrawled(k), (k - from) * 620));
     }
   }, []);
 
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Rewind the server-rendered complete crawl to mid-crawl; it replays once on screen.
+    if (!reduced.current) setCrawled(START);
     const el = rootRef.current;
     let started = false;
     let inView = false;
@@ -84,11 +88,14 @@ export default function Workbench() {
     }, { threshold: 0.15 });
     if (el) io.observe(el);
     document.addEventListener("visibilitychange", sync);
-    const t = timers.current;
+    const crawlT = crawlTimers;
+    const deployT = deployTimers;
     return () => {
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      t.forEach(clearTimeout);
+      // Read the arrays at unmount: runCrawl and deploy replace them.
+      crawlT.current.forEach(clearTimeout);
+      deployT.current.forEach(clearTimeout);
     };
   }, [runCrawl]);
 
@@ -111,20 +118,26 @@ export default function Workbench() {
     setView("remediation");
   };
 
+  const clearDeploy = () => {
+    deployTimers.current.forEach(clearTimeout);
+    deployTimers.current = [];
+  };
   const deploy = () => {
+    clearDeploy();
     const next: Fx = { ...live };
     ISSUES.forEach((i) => staged[i.id] && (next[i.id] = true));
     setBefore(live);
     setPhase("deploying");
     setLens(null);
     const step = reduced.current ? 1 : 900;
-    timers.current.push(window.setTimeout(() => setPhase("recrawl"), step));
-    timers.current.push(window.setTimeout(() => {
+    deployTimers.current.push(window.setTimeout(() => setPhase("recrawl"), step));
+    deployTimers.current.push(window.setTimeout(() => {
       setLive(next);
       setPhase("verified");
     }, reduced.current ? 2 : step + 2400));
   };
   const revert = () => {
+    clearDeploy();
     setLive(NONE);
     setBefore(null);
     setPhase("idle");
@@ -145,9 +158,11 @@ export default function Workbench() {
   const done = crawled >= U.length;
   const openIssues = ISSUES.filter((i) => !live[i.id]);
   const nStaged = ISSUES.filter((i) => staged[i.id] && !live[i.id]).length;
-  const lastFetched = U[Math.max(0, crawled - 1)];
   const log = U.slice(Math.max(0, crawled - 4), crawled).reverse();
   const checking = phase === "recrawl";
+  const busy = phase === "deploying" || checking;
+  // One line per milestone (start and finish), never per fetched URL. Deploy phases speak in Remediation.
+  const crawlNews = done ? `Crawl complete: ${U.length} URLs fetched.` : "Crawling the site.";
   const graphLabel = `Site architecture of ${HOST}: ${Math.min(crawled, U.length)} of 24 URLs fetched, columns by click depth. Use arrow keys to move between URLs, Enter to open the diagnosis.`;
 
   return (
@@ -170,13 +185,13 @@ export default function Workbench() {
             </button>
           ))}
         </nav>
-        <div className={s.crawlState} aria-live="polite">
+        <div className={s.crawlState}>
           <span className={s.crawlRing} data-done={done ? "" : undefined} style={{ "--p": crawled / U.length } as React.CSSProperties} aria-hidden="true" />
           <span className={s.crawlText}>
             <b className={s.num}>{checking ? "Re-crawling" : done ? `${U.length} URLs` : `${crawled} / ${U.length}`}</b>
             <span>{checking ? "affected branch" : done ? (phase === "verified" ? "re-crawl verified" : "crawl complete") : "crawling…"}</span>
           </span>
-          <button type="button" className={s.recrawl} onClick={() => runCrawl(1)} disabled={!done || checking}>Crawl again</button>
+          <button type="button" className={s.recrawl} onClick={() => runCrawl(1)} disabled={!done || busy}>Crawl again</button>
         </div>
       </div>
 
@@ -261,7 +276,7 @@ export default function Workbench() {
           <span className={s.num}>2 req/s</span>
         </p>
       </div>
-      <p className={s.sr} aria-live="polite">{done ? `Crawl complete. Last fetched ${lastFetched.p}.` : ""}</p>
+      <p className={s.sr} role="status">{crawlNews}</p>
       {view === "architecture" && sheet && <button type="button" className={s.scrim} aria-label="Close details" onClick={() => setSheet(false)} />}
       <SheetKeys open={sheet} onClose={() => setSheet(false)} />
     </div>

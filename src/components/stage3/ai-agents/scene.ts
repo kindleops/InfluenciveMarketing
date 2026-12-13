@@ -325,7 +325,18 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
   let tools = opts.tools;
   let reserved = opts.reserved;
   const beams = new Map<string, Beam>();
-  const geoms: THREE.BufferGeometry[] = [];
+  // Shared across every rebuild; disposed once, in dispose().
+  const shared = new Set<THREE.Material>([glass, chrome, titanium]);
+
+  /** Free every geometry and material under root, except the shared materials and the sprites' common quad. */
+  function release(root: THREE.Object3D) {
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.geometry && !(o as THREE.Sprite).isSprite) m.geometry.dispose();
+      const mats = m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : [];
+      for (const mat of mats) if (!shared.has(mat)) mat.dispose();
+    });
+  }
 
   const sprite = (color: THREE.Color, scale: number) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.8 }));
@@ -344,14 +355,11 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
 
   function build() {
     scene.remove(world);
-    world.traverse((o) => {
-      if ((o as THREE.Mesh).geometry) (o as THREE.Mesh).geometry.dispose();
-    });
-    beams.forEach((b) => {
-      b.mesh.geometry.dispose();
-      b.mat.dispose();
-    });
+    // Beams, packets, cores, rims, cages and glows all live under world.
+    release(world);
     beams.clear();
+    gateRim = null;
+    gateGlow = null;
     world = new THREE.Group();
     scene.add(world);
     agents = {};
@@ -594,6 +602,7 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
 
   function update(s: SceneState) {
     state = s;
+    invalidate();
     const latest = new Map<string, { n: number; live: boolean; status: Status }>();
     for (const e of s.edges) {
       const k = `${e.from}>${e.to}`;
@@ -658,11 +667,18 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
     camera.fov = ref.fov;
     camera.projectionMatrix.makePerspective(left, right, top, -top, camera.near, camera.far);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    invalidate();
   }
 
-  /* Labels follow the projected anchors (the camera drifts a little). */
+  /* Labels follow the projected anchors (the camera drifts a little).
+     They are written only when the camera moved or the labels or layout changed. */
   const v = new THREE.Vector3();
+  const lastCam = new THREE.Vector3(NaN, NaN, NaN);
+  let labelsDirty = true;
   function placeLabels() {
+    if (!labelsDirty && camera.position.equals(lastCam)) return;
+    labelsDirty = false;
+    lastCam.copy(camera.position);
     camera.updateMatrixWorld();
     const els = opts.labels();
     const N = NODES[mode];
@@ -680,11 +696,20 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
     }
   }
 
-  build();
-  resize();
-
+  /* The loop runs while active. Under reduced motion nothing moves on its own,
+     so a frame is drawn only when the state, the layout or the size changes. */
   let active = true;
   let raf = 0;
+  function invalidate() {
+    labelsDirty = true;
+    kick();
+  }
+  function kick() {
+    if (raf || !active) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
   let last = performance.now();
   let time = 0;
   let pointer = { x: 0, y: 0 };
@@ -697,21 +722,20 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
 
   const tmpCol = new THREE.Color();
   function frame(now: number) {
-    raf = requestAnimationFrame(frame);
-    if (!active) {
-      last = now;
-      return;
-    }
-    const dt = Math.min(0.1, (now - last) / 1000);
+    raf = 0;
+    if (!active) return;
+    if (!opts.reduced) raf = requestAnimationFrame(frame);
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
     last = now;
-    if (dt > 0.05) slowFrames++;
+    if (dt > 0.05 && !opts.reduced) slowFrames++;
     if (slowFrames > 40 && renderer.getPixelRatio() > 1) {
       renderer.setPixelRatio(1);
       resize();
       slowFrames = 0;
     }
     time += opts.reduced ? 0 : dt;
-    const ease = 1 - Math.exp(-dt * 6);
+    // Reduced motion: each drawn frame lands on its final values, with no easing.
+    const ease = opts.reduced ? 1 : 1 - Math.exp(-dt * 6);
 
     // camera drift and parallax (none under reduced motion)
     const cam = CAMERA[mode];
@@ -802,7 +826,7 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
     }
     // membrane
     memU.uTime.value = time;
-    alarm += (alarmTarget - alarm) * Math.min(1, dt * 4);
+    alarm += (alarmTarget - alarm) * (opts.reduced ? 1 : Math.min(1, dt * 4));
     memU.uAlarm.value.set(alarmColor.r, alarmColor.g, alarmColor.b, alarm);
     for (let i = 0; i < 4; i++) {
       const h = hits[i];
@@ -814,7 +838,9 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
     placeLabels();
     opts.onFrame?.();
   }
-  raf = requestAnimationFrame(frame);
+  build();
+  resize();
+  kick();
 
   return {
     update,
@@ -829,16 +855,16 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
     resize,
     setActive(on) {
       active = on;
+      if (on) invalidate();
     },
     dispose() {
+      active = false;
       cancelAnimationFrame(raf);
+      raf = 0;
       canvas.parentElement?.removeEventListener("pointermove", onPointer);
-      beams.forEach((b) => {
-        b.mesh.geometry.dispose();
-        b.mat.dispose();
-      });
-      world.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-      geoms.forEach((g) => g.dispose());
+      // Floor, backdrop, motes, membrane and the built world, with all their materials.
+      release(scene);
+      beams.clear();
       glass.dispose();
       chrome.dispose();
       titanium.dispose();

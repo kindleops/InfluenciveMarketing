@@ -67,16 +67,20 @@ export function ArchitectureGraph({ g, fx, crawled, sel, onSelect, onOpen, lens,
   });
 
   const order = U.map((_, k) => k).sort((a, b) => pos[a][0] - pos[b][0] || pos[a][1] - pos[b][1]);
+  // One node is always the tab stop: the selection once fetched, otherwise the first fetched URL.
+  const fetched = order.filter(seen);
+  const tabStop = seen(sel) ? sel : (fetched[0] ?? -1);
   const onKey = (e: KeyboardEvent, k: number) => {
-    const at = order.indexOf(k);
+    // Arrows move between fetched URLs only; queued ones are skipped.
+    const at = fetched.indexOf(k);
     let next: number | null = null;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = order[Math.min(order.length - 1, at + 1)];
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = order[Math.max(0, at - 1)];
-    if (e.key === "Home") next = order[0];
-    if (e.key === "End") next = order[order.length - 1];
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = fetched[Math.min(fetched.length - 1, at + 1)];
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = fetched[Math.max(0, at - 1)];
+    if (e.key === "Home") next = fetched[0];
+    if (e.key === "End") next = fetched[fetched.length - 1];
     if (next != null) {
       e.preventDefault();
-      if (!seen(next)) return;
+      if (next === k) return;
       onSelect(next);
       requestAnimationFrame(() => (document.querySelector(`[data-node="${next}"]`) as SVGGElement | null)?.focus());
     }
@@ -217,7 +221,7 @@ export function ArchitectureGraph({ g, fx, crawled, sel, onSelect, onOpen, lens,
             className={s.node}
             style={{ transform: `translate(${nx}px, ${ny}px)`, "--scan-delay": `${(nx / VB_W) * 2.2}s` } as CSSProperties}
             role="button"
-            tabIndex={known ? (sel === k ? 0 : -1) : -1}
+            tabIndex={k === tabStop ? 0 : -1}
             aria-pressed={sel === k}
             aria-label={`${x.p}, ${known ? `HTTP ${code}, ${STATE[stateOf(k, fx)].short}, link equity ${g.eq[k]}, ${open.length} open issue${open.length === 1 ? "" : "s"}` : "discovered, not fetched yet"}`}
             aria-disabled={!known}
