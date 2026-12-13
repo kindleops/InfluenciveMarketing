@@ -97,6 +97,7 @@ export const DECISIONS: DecisionDef[] = [
   D("activation", "act.provision_staging", "Provision the staging environment", `${RUNBOOK}: staging`),
   D("activation", "act.provision_production", "Provision the production environment", `${RUNBOOK}: production`),
   D("activation", "act.dns_email_records", "Publish DNS and email authentication records", `${RUNBOOK}: DNS`),
+  D("activation", "act.enable_r2", "Enable object storage and create the private backup bucket", `${RUNBOOK}: backups and recovery`),
   D("activation", "act.deploy_production", "Deploy to production", `${RUNBOOK}: deploy`),
   D("activation", "act.stripe_live", "Take live card payments through Stripe", "PAYMENTS_LIVE and live keys set by a person (docs/phase-x/PAYMENTS.md)"),
   D("activation", "act.outbound_email", "Send email to clients from the application", "OUTBOUND_EMAIL set by a person (docs/phase-x/NOTIFICATIONS-AND-EMAIL.md)"),
