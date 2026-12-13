@@ -575,3 +575,22 @@ The private launch desk separates seven groups:
 **Cleanup.** Servers were stopped by process id, the temporary `.dev.vars` was deleted, and the scratch databases were dropped.
 
 Later commits on this branch change documentation only.
+
+## A8. Revision, 13 December: existing Cloudflare account and database
+
+The founder directed that Ascervon run inside the **existing paid Cloudflare account**, where the domain is already registered, with **no second account and no second Workers Paid subscription**. Ascervon's data must stay isolated from the other businesses, and existing paid infrastructure is preferred. The revised `INFRASTRUCTURE-AND-EMAIL-PLAN.md` and `DEPLOYMENT-RUNBOOK.md` replace the 12 December recommendation (`PRODUCTION-OPTIONS.md` is marked superseded).
+
+- **Cloudflare.**
+  - Dedicated Workers `ascervon-staging` and `ascervon-production` (renamed in `wrangler.jsonc`, validated with a wrangler dry run), plus their own Hyperdrive configurations, secrets, a backup bucket, and account-owned API tokens scoped with **per-Worker permissions** (generally available since 2026-09-15).
+  - Workers Builds is not used, because its automatic token is account-wide.
+  - **Still shared, stated honestly:** members with account-wide roles; account-level Hyperdrive, D1 and KV permissions; the spending limit; the audit log; billing. There is also a possible binding gap, to be tested on staging.
+  - The other businesses' existing tokens are to be narrowed so that they cannot reach Ascervon's resources.
+- **Database.**
+  - A **new Supabase project in the existing Pro organization**: about $9.81 a month for Micro compute, plus about $4 only if the IPv4 add-on proves necessary. It has its own Postgres server, credentials, keys, backups and network settings.
+  - Members and billing are shared on Pro. That is mitigated by adding no members and using only project-scoped tokens.
+  - **Rejected:**
+    - Cloudflare D1: no interactive transactions, which the application relies on.
+    - The other business's project: no isolation.
+    - Free tiers for production: restore window or plan rules.
+  - Staging is a separate database in the Ascervon project, at $0.
+- **Unchanged.** Nothing was created, bought, deployed or changed in DNS.

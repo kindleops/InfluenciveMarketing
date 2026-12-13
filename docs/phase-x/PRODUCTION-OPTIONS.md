@@ -1,5 +1,7 @@
 # Production infrastructure options
 
+> **Superseded on 13 December 2026** by `INFRASTRUCTURE-AND-EMAIL-PLAN.md`. The founder chose the existing paid Cloudflare account (no second account, no second Workers Paid subscription) and a new Supabase project in the existing Pro organization, in place of Neon. This document is kept as the record of the options assessed on 12 December.
+
 Prices were read from each vendor's own pricing page on 2026-12-12, in USD, unless the text says otherwise. Exceptions are marked *snippet*: the vendor's page could not be loaded, so the figure comes from search results or a third-party page. Prices change, so confirm each one on the vendor's page at purchase.
 
 Nothing here has been bought, created or configured. Every option is a founder decision on the private launch desk.

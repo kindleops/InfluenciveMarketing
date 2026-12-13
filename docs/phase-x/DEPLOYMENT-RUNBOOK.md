@@ -10,11 +10,9 @@
   command that never prints it. Never paste a secret into chat, an issue, a
   pull request or a document.
 
-The worker is OpenNext on Cloudflare Workers. `wrangler.jsonc` already defines
-two workers:
-- `studio-preview` (top level): test adapters and the dev seed are on.
-- `env.production`, named `studio-production`: it sets only
-  `DEPLOY_ENV=production` and inherits no preview variable or binding.
+The site runs on Cloudflare Workers through OpenNext, inside the **existing paid Cloudflare account**, which is shared with other businesses. It uses dedicated, scoped Ascervon resources (`INFRASTRUCTURE-AND-EMAIL-PLAN.md` §3). `wrangler.jsonc` defines two Workers:
+- `ascervon-staging` (top level): test adapters and the dev seed are on.
+- `env.production`, named `ascervon-production`: it sets only `DEPLOY_ENV=production` and inherits no staging variable or binding.
 
 Under `DEPLOY_ENV=production` the application refuses every test-only switch
 (`src/server/env-guard.ts`). A misconfigured production worker cannot turn
@@ -25,36 +23,54 @@ fixtures, the dev seed or test payments back on.
 | # | Precondition | Owner |
 | --- | --- | --- |
 | P1 | The separate security items on the founder's private security desk are closed with evidence. | Founder |
-| P2 | Brand approved and trademark cleared, if launching as Ascervon. Otherwise launch under the current name and migrate later (`BRAND-MIGRATION.md`). | Founder |
-| P3 | `ascervon.com` registered. The zone is added to the Cloudflare account and the nameservers are switched at the registrar. | Founder |
-| P4 | A production database provider approved. This is a new recurring charge. | Founder |
+| P2 | Brand approved and trademark cleared. | Founder |
+| P3 | `ascervon.com` is in the existing Cloudflare account. **It already is: no move and no second account.** | Founder |
+| P4 | Authorization to create the Supabase project (about $9.81 a month for Micro compute in the existing Pro organization) and the Cloudflare resources ($0). | Founder |
 | P5 | Transactional email provider account (Resend), with the sending domain verified. | Founder |
-| P6 | Two-factor authentication on the Cloudflare, GitHub, Neon, Resend, Stripe and Anthropic accounts. Scoped API tokens only. | Founder |
+| P6 | Two-factor authentication on the Cloudflare, Supabase, GitHub, Resend, Stripe and Anthropic accounts. In Cloudflare, two-factor is enforced for all members. No new members are added to the Cloudflare account or the Supabase organization. | Founder |
+| P7 | **The other businesses' existing Cloudflare tokens are reviewed.** Any account-wide Workers, Hyperdrive or D1 token is replaced with per-Worker tokens, so that it cannot reach Ascervon's resources (plan §3.4). | Founder |
 
-## 1. Production database (Postgres via Hyperdrive)
+## 1. Cloudflare resources (existing account; founder in the dashboard)
 
-Checks, costs, limits and the exact role grants are in `INFRASTRUCTURE-AND-EMAIL-PLAN.md` §1. Read it first.
+1. **Create the two Workers once**, by name: `ascervon-staging` and `ascervon-production`. Creating a Worker needs Admin on all Workers, which the founder has; per-Worker roles cannot create one.
+2. **Create account-owned API tokens** (My Profile is not used; use Manage Account → Account API Tokens). Each token gets an expiry and, where practical, an IP filter:
 
-1. Create a production Neon Launch project in a dedicated Ascervon Neon organization, with two-factor authentication required.
-   - Region: the US region closest to the expected users. It cannot be changed later.
-   - This is a new project, never the real-estate production database.
-   - Fix the compute size (autoscaling minimum = maximum = 0.25 CU).
-   - Raise restore history to 7 days. The plan's default is 1 day.
-   - Mark the production branch protected.
-   - Set a spending notification threshold.
-2. Keep two roles:
-   - An **owner** role (created in the console) used only for migrations.
-   - An **application** role created with SQL that has data privileges only, using the grants in the plan.
-   - Set `DATABASE_AUTO_MIGRATE=off` on production so the application never needs schema privileges.
-3. Give Hyperdrive the application role's **direct** (unpooled) connection string. Neon and Cloudflare both document the direct string for Hyperdrive, because Hyperdrive does its own pooling. Use the owner's direct string for migrations.
-4. Create a Hyperdrive configuration for that string, in the Cloudflare
-   dashboard or with `npx wrangler hyperdrive create`. Add the binding to
-   `env.production` only:
-   ```jsonc
-   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive config id>" }]
-   ```
-   The id is an identifier, not a secret, but keep account-specific ids out of
-   documents.
+   | Token | Permissions |
+   | --- | --- |
+   | `ascervon-deploy-staging` | Workers → **Specified Workers: `ascervon-staging`** → Editor |
+   | `ascervon-deploy-production` | Workers → **Specified Workers: `ascervon-production`** → Editor. 90-day expiry. Stored only on the founder's machine. |
+   | `ascervon-logs` | Workers → Specified Workers: both → Metadata Read-only |
+
+   No Ascervon token gets Hyperdrive, D1, KV or account-wide Workers permissions.
+3. **Do not use Workers Builds.** Its automatic token can edit every Worker, KV and R2 in the account. Deploy from the founder's machine (§6).
+4. **Binding test on staging, before launch.** With `ascervon-deploy-staging`, try to deploy `ascervon-staging` with a binding to a throwaway KV namespace that the token has no permission on. Record whether Cloudflare refuses it. If it does not refuse, keep both deploy tokens strictly on the founder's machine and note it on the launch gate.
+5. **Spending.** Usage notifications and budget alerts, alerts only. A Workers spending limit would block every business's Workers, so none is set.
+
+## 1a. Production database (new Supabase project, existing Pro organization)
+
+Costs, isolation and the exact grants are in `INFRASTRUCTURE-AND-EMAIL-PLAN.md` §2. Read it first.
+
+1. Supabase → the existing Pro organization → **New project** `ascervon-production`, Micro compute, in the US region closest to the expected users. The region cannot be changed later.
+   - Generate the database password with a password manager.
+   - This is a new project. It is **never** the other business's project.
+2. **Project settings:**
+   - SSL enforcement on.
+   - No additional organization members.
+   - Any personal access token used for Ascervon is **scoped to this project only**, with an expiry.
+3. **Roles.** Keep the `postgres` owner role for migrations only. Create `ascervon_app` with data privileges only (plan §2.5). Set `DATABASE_AUTO_MIGRATE=off` on production.
+4. **Staging database.** `CREATE DATABASE ascervon_staging;` with its own role and grants, in the same project, holding test data only (plan §2.6).
+5. **Connection test on staging, in this order** (plan §2.4). Use the first that works and record it on the gate:
+   1. Hyperdrive to the **session pooler** (IPv4, port 5432, $0).
+   2. Hyperdrive to the direct connection.
+   3. The IPv4 add-on (about $4 a month), with authorization.
+6. **Hyperdrive configurations** (dashboard; Hyperdrive permissions are account-level, so the founder does this):
+   - Create `ascervon-staging-db` and `ascervon-production-db`, each with its database's `ascervon_app` credentials.
+   - Add each binding to its Worker only:
+     ```jsonc
+     "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive config id>" }]
+     ```
+     The id is an identifier, not a secret, but keep account-specific ids out of documents.
+   - Hyperdrive never returns the origin password.
 
 ## 2. Schema
 
@@ -68,8 +84,8 @@ DATABASE_URL='postgres://…direct…' node scripts/db.mjs verify
 ```
 
 With `DATABASE_AUTO_MIGRATE=off` (production), run this **before** deploying a release that adds a migration. The application refuses to run on a schema that is behind instead of altering it. Elsewhere, the application also migrates on first connection, under the same lock.
-Migrations are additive. For a data rollback, restore a point-in-time branch
-rather than running down-migrations.
+Migrations are additive. For a data rollback, restore Supabase's daily backup, or restore the latest
+daily dump into a new database, rather than running down-migrations.
 
 ## 3. Secrets (production worker only)
 
@@ -118,9 +134,8 @@ other data.
 
 **Build-time values.** `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`
 are compiled into the bundle, and public pages are prerendered. Set them as
-build variables on the production worker's Workers Builds settings (or export
-them before `npm run cf:build` on a trusted machine) **as well as** in
-`env.production.vars`. Otherwise prerendered pages keep the old origin.
+exported environment variables before `npm run cf:build` on the founder's
+machine **as well as** in `env.production.vars` (Workers Builds is not used). Otherwise prerendered pages keep the old origin.
 
 Never set any test-only variable on production. The application ignores them
 there anyway: `ALLOW_DEV_SEED`, `SEED_TOKEN`, `PORTAL_DATA`,
@@ -137,10 +152,17 @@ npm run cf:build        # OpenNext Workers bundle
 
 ## 6. Deploy
 
-Either:
-- **Workers Builds** on the production worker only, with the deploy command
-  `npx opennextjs-cloudflare deploy --env production`; or
-- from a trusted machine: `npx opennextjs-cloudflare deploy --env production`.
+From the founder's machine only, with the per-Worker token in the
+environment for that command (never in a file, never in CI for this public
+repository):
+
+```
+read -rs CLOUDFLARE_API_TOKEN && export CLOUDFLARE_API_TOKEN   # ascervon-deploy-production
+npx opennextjs-cloudflare deploy --env production
+unset CLOUDFLARE_API_TOKEN
+```
+
+Workers Builds is not used (§1, step 3).
 
 The cron trigger (`*/5 * * * *`) calls `/api/internal/events/run` with
 `CRON_SECRET`. It drives the event outbox: notifications, reminders and
@@ -148,7 +170,7 @@ scheduled work.
 
 ## 7. Domain, TLS and redirects (**DNS change: founder authorization required**)
 
-1. Add custom domains to `env.production`:
+1. **The founder attaches the custom domains in the dashboard** (Workers → `ascervon-production` → Domains). Custom domains do not take per-Worker roles yet, so the deploy token cannot do it. Equivalent configuration, for reference:
    ```jsonc
    "routes": [
      { "pattern": "ascervon.com", "custom_domain": true },
@@ -175,8 +197,7 @@ Add the sending domain in Resend and create the records it lists:
 Add DMARC: `_dmarc.ascervon.com TXT "v=DMARC1; p=none; rua=mailto:<reports mailbox>"`.
 Move it to `p=quarantine` after two clean weeks.
 
-Inbound mail (MX) is separate: use the founder's mailbox provider, or
-Cloudflare Email Routing to it.
+Inbound mail (MX) is Google Workspace. Cloudflare Email Routing is **not** used on this domain, because it conflicts with Google's MX. The complete, conflict-free record set is in `INFRASTRUCTURE-AND-EMAIL-PLAN.md` §4.4.
 
 ## 9. First account
 
@@ -220,7 +241,7 @@ The seeded journeys need `SEED_TOKEN`, so run them only on the preview worker.
 
 | Item | Approach |
 | --- | --- |
-| Database | Provider point-in-time restore; uploaded files live in the database, so they are included. Plus a weekly logical dump (`pg_dump -Fc` with the direct URL) to an off-provider location the founder controls. Test a restore into a branch once before launch and quarterly after. |
+| Database | Supabase Pro daily backups, kept 7 days, restored in place (with downtime). Plus a **daily** logical dump (`pg_dump -Fc` over the direct connection) to the private R2 bucket `ascervon-db-backups`, written with a bucket-scoped token from the founder's machine or a private scheduled job, never from this public repository's CI. Uploaded files live in the database, so both include them. Test a restore into the staging database before launch, then quarterly. |
 | Secrets | Recorded in the founder's password manager, except those that can simply be regenerated (`CRON_SECRET`). |
 | Code | The repository plus Workers versions. |
 
@@ -230,7 +251,7 @@ The seeded journeys need `SEED_TOKEN`, so run them only on the preview worker.
 | --- | --- |
 | Code | `npx wrangler rollback --env production`, to the previous version. Alternatively, redeploy a known-good commit. |
 | Configuration | Revert the `wrangler.jsonc` change and redeploy. Secrets are changed with `wrangler secret put`. |
-| Data | Restore a point-in-time branch, verify it, then point Hyperdrive at it. Migrations are additive, so the previous code version runs on the newer schema. |
+| Data | Restore the latest daily dump into a new database (or the Supabase daily backup in place), verify it, then point Hyperdrive at it. Migrations are additive, so the previous code version runs on the newer schema. |
 | DNS | Remove the custom domain from the worker. The `workers.dev` address keeps serving if it was left enabled. |
 
 ## 14. Rate limiting and abuse
