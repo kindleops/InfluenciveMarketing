@@ -115,18 +115,13 @@ test.describe("home page", () => {
     await expect(steps.filter({ hasText: "Draft answer" })).toHaveCount(1);
     await expect(steps.filter({ hasText: "Owner reviews" })).toHaveCount(0);
 
-    // Finale: the closing scene still settles as it reaches the centre.
-    await page.locator("section[aria-labelledby='cta-title'] [class*='stageGap']").scrollIntoViewIfNeeded();
-    const readSettle = () =>
-      page.evaluate(() =>
-        parseFloat(getComputedStyle(document.querySelector("section[aria-labelledby='cta-title']")!).getPropertyValue("--settle")),
-      );
-    await expect
-      .poll(async () => {
-        await page.mouse.wheel(0, 40); // arrive the way a visitor does
-        return readSettle();
-      }, { timeout: 8000 })
-      .toBeGreaterThan(0.5);
+    // Finale: the closing question follows the headline directly. The
+    // rising-chart illustration that used to settle here was removed (Phase II
+    // immediate fixes: decorative charts read as invented results).
+    const cta = page.locator("section[aria-labelledby='cta-title']");
+    await cta.scrollIntoViewIfNeeded();
+    await expect(cta.getByText("What do you need help with?")).toBeVisible();
+    await expect(cta.getByRole("link", { name: "Start a Project" })).toBeVisible();
   });
 
   test("the team switcher responds to pointer and keyboard", async ({ page }) => {
