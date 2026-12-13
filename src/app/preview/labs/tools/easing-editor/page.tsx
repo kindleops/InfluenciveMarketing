@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import item from "@/labs/tools/easing-editor/item.json";
-import { ToolPage } from "./bench";
+import { ToolPage } from "../../_site/tool-bench/bench";
 import { Tool } from "./Tool";
 
 export const metadata: Metadata = {

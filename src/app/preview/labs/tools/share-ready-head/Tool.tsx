@@ -10,8 +10,8 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { CARD_H, CARD_W, contrast, drawCard, type CardFonts, type CardInput } from "@/labs/tools/share-ready-head/card";
 import { APP_CATEGORIES, AVAILABILITY, DOCS, LIMITS, htmlHead, jsonLdFile, lengthGuide, nextMetadata, resolved, validate, type Issue } from "@/labs/tools/share-ready-head/head";
 import { useUrlState } from "../../_site/url-state";
-import { ExportPanel, Status, saveFile, useBenchTop, useNote } from "./bench-client";
-import b from "./bench.module.css";
+import { ExportPanel, Status, saveFile, useBenchTop, useNote } from "../../_site/tool-bench/bench-client";
+import b from "../../_site/tool-bench/bench.module.css";
 import s from "./tool.module.css";
 
 const SITE = "https://larkspur-vane.example";

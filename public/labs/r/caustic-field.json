@@ -31,7 +31,7 @@
   "docs": "https://ascervon.com/labs/ui/caustic-field",
   "meta": {
     "budget": {
-      "jsKbGzipDeclared": 5,
+      "jsKbGzipDeclared": 3.5,
       "gpu": true,
       "animationLibrary": "none"
     },
@@ -39,7 +39,7 @@
     "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
     "keyboard": "None: the field is decoration and never receives focus.",
     "responsive": "Fills its nearest positioned ancestor at any size. Wavelength is set in CSS pixels, so the pattern keeps the same physical scale on phones and wide screens; device pixel ratio is capped at 1.5.",
-    "browsers": "WebGL 1 with highp fragment precision: current Chromium, Firefox and Safari, desktop and mobile. Where WebGL is unavailable, blocked, or the user agent asks to save data, the CSS poster stays. Checked in Playwright Chromium (SwiftShader WebGL) and WebKit 26 (WebGL drawn); the Playwright Firefox 142 build here has no WebGL, and the poster was shown.",
+    "browsers": "WebGL 1 with highp fragment precision: current Chromium, Firefox and Safari, desktop and mobile. Where WebGL is unavailable, blocked, or the user agent asks to save data, the CSS poster stays. Checked in Playwright Chromium 158 (SwiftShader WebGL) and WebKit 26 (WebGL drawn); the Playwright Firefox 142 build here has no WebGL, and the poster was shown.",
     "theming": "Props set the colours (ink, light), because the shader needs them as numbers. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks.",
     "code": "U3",
     "version": "0.1.0",

@@ -9,9 +9,9 @@ import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import { fitBezier, maxError, sampleBezier, simplify, simulateSpring, toBezierCss, toLinearCss, type Bezier, type Pt } from "@/labs/tools/easing-editor/easing";
 import { cssSnippet, dtcgSnippet, waapiSnippet, type Reduced } from "@/labs/tools/easing-editor/snippets";
 import { useUrlState } from "../../_site/url-state";
-import { ExportPanel, useBenchTop } from "./bench-client";
-import b from "./bench.module.css";
-import { NumText, Slider } from "./fields";
+import { ExportPanel, useBenchTop } from "../../_site/tool-bench/bench-client";
+import b from "../../_site/tool-bench/bench.module.css";
+import { NumText, Slider } from "../../_site/tool-bench/fields";
 import s from "./tool.module.css";
 
 const DEFAULTS = {

@@ -26,9 +26,9 @@ import {
   type Seed,
 } from "@/labs/tools/oklch-palette/palette";
 import { useUrlState } from "../../_site/url-state";
-import { ExportPanel, Status, useBenchTop, useNote, writeClipboard } from "./bench-client";
-import b from "./bench.module.css";
-import { Slider } from "./fields";
+import { ExportPanel, Status, useBenchTop, useNote, writeClipboard } from "../../_site/tool-bench/bench-client";
+import b from "../../_site/tool-bench/bench.module.css";
+import { Slider } from "../../_site/tool-bench/fields";
 import s from "./tool.module.css";
 
 const EXAMPLE: Seed[] = [

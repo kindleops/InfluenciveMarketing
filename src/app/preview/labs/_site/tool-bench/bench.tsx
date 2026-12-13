@@ -4,7 +4,7 @@
    the related service. Shared verbatim by the T1, T3 and T8 pages. */
 
 import type { ReactNode } from "react";
-import { LabsChrome } from "../../_site/LabsChrome";
+import { LabsChrome } from "../LabsChrome";
 import { ShareLink } from "./bench-client";
 import s from "./bench.module.css";
 
