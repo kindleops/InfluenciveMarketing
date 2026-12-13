@@ -71,6 +71,8 @@ export default async function CampaignRoom({ params, searchParams }: Props) {
     approvals: "Approvals",
   };
   const started = daysUntil(c.start, now, tz) <= 0;
+  // A finished campaign reports its whole flight; anything running, the last 30 days.
+  const finished = c.status === "complete";
 
   const kpi = (k: KpiReading, primary?: boolean) => {
     const def = METRICS[k.key];
@@ -144,7 +146,7 @@ export default async function CampaignRoom({ params, searchParams }: Props) {
               </Panel>
             )}
             <Panel aria-labelledby="kpi-title">
-              <PanelHead title="Results" id="kpi-title" meta={started ? "Last 30 days" : `Starts ${until(c.start, now, tz).toLowerCase()}`} />
+              <PanelHead title="Results" id="kpi-title" meta={!started ? `Starts ${until(c.start, now, tz).toLowerCase()}` : finished ? "Whole flight" : "Last 30 days"} />
               {c.primary || c.secondary.length ? (
                 <div className={s.kpis}>
                   {c.primary && kpi(c.primary, true)}

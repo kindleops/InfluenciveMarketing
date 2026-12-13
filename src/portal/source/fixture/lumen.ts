@@ -31,7 +31,7 @@ export function buildLumen(now: number): World {
     specs: null,
     days: [],
     paidChannels: [],
-    campaignChannel: {},
+    campaignShares: {},
     targets: {},
     workstreams: [
       { id: "lw-kickoff", name: "Onboarding & discovery", state: "in_progress", progress: { type: "steps", done: 2, total: 7, unit: "setup steps" }, ownerId: "t-avery", next: { label: "Analytics access", at: at(2) } },

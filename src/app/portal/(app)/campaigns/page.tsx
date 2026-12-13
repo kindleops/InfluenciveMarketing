@@ -1,7 +1,7 @@
 import { IntentLink as Link } from "@/components/portal/ui/IntentLink";
 import { requirePortal } from "@/portal/server";
 import { delta, fmtDate, formatMetric, METRICS, metricLabel, money } from "@/portal/format";
-import { CAMPAIGN_ORDER, CAMPAIGN_STATUS, CHANNEL } from "@/portal/status";
+import { CAMPAIGN_ORDER, CAMPAIGN_STATUS, CHANNEL, isLive, monthlyMedia } from "@/portal/status";
 import type { Campaign } from "@/portal/model";
 import { Avatar, Delta, Empty, Meter, PageHead, Panel, Status } from "@/components/portal/ui";
 import { Segmented } from "@/components/portal/ui/Segmented";
@@ -11,7 +11,7 @@ export const metadata = { title: "Campaigns" };
 
 const FILTERS = {
   all: { label: "All", test: (_: Campaign) => true },
-  live: { label: "Live", test: (c: Campaign) => c.status === "live" || c.status === "optimizing" },
+  live: { label: "Live", test: isLive },
   upcoming: { label: "Upcoming", test: (c: Campaign) => ["scheduled", "preparing", "draft", "awaiting_approval"].includes(c.status) },
   complete: { label: "Complete & paused", test: (c: Campaign) => c.status === "complete" || c.status === "paused" },
 } as const;
@@ -29,9 +29,8 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
     .filter(FILTERS[show].test)
     .sort((a, b) => CAMPAIGN_ORDER.indexOf(a.status) - CAMPAIGN_ORDER.indexOf(b.status) || b.start.localeCompare(a.start));
   const live = campaigns.filter(FILTERS.live.test);
-  const monthly = campaigns.filter((c) => c.budget?.period === "monthly" && FILTERS.live.test(c));
-  const spent = monthly.reduce((n, c) => n + (c.budget?.spent ?? 0), 0);
-  const planned = monthly.reduce((n, c) => n + (c.budget?.total ?? 0), 0);
+  // The same figure Billing shows as media under management this month.
+  const { spent, planned } = monthlyMedia(campaigns);
   const awaiting = campaigns.filter((c) => c.status === "awaiting_approval");
   const next = campaigns.filter((c) => c.status === "scheduled").sort((a, b) => a.start.localeCompare(b.start))[0];
 

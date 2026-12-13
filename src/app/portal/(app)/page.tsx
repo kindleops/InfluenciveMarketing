@@ -5,7 +5,7 @@ import { can } from "@/portal/access";
 import { daysUntil, delta, due, fmtDate, formatMetric, greeting, METRICS, metricLabel, until } from "@/portal/format";
 import { hrefFor } from "@/portal/nav";
 import { resolveRange } from "@/portal/range";
-import { WORK_STATE } from "@/portal/status";
+import { awaitingYou, isLive, WORK_STATE } from "@/portal/status";
 import { ActivityStream } from "@/components/portal/ActivityStream";
 import { Sparkline } from "@/components/portal/charts/Sparkline";
 import { Horizon, type HorizonItem } from "@/components/portal/command/Horizon";
@@ -31,7 +31,7 @@ async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requi
   const { client, user } = session;
   const range = resolveRange({ range: "30d" }, tz, now);
 
-  const [people, approvals, tasks, workstreams, campaigns, experiments, activity, insights, report, onboarding, team, invoices] = await Promise.all([
+  const [people, approvals, tasks, workstreams, campaigns, experiments, activity, insights, report, onboarding, team, invoices, changes] = await Promise.all([
     source.people(),
     source.approvals(),
     source.tasks(),
@@ -44,9 +44,12 @@ async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requi
     source.onboarding(),
     source.team(),
     source.billing(),
+    source.changes ? source.changes() : Promise.resolve([]),
   ]);
 
-  const pending = approvals.filter((a) => a.state === "pending");
+  // The same count as the sidebar badge and the Approvals page.
+  const awaiting = awaitingYou(approvals, changes);
+  const pending = awaiting.approvals;
   const attention = [
     ...pending.map((a) => ({
       id: a.id,
@@ -71,7 +74,7 @@ async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requi
   ].sort((a, b) => Number(b.high) - Number(a.high) || (a.dueAt ?? "~").localeCompare(b.dueAt ?? "~"));
 
   const moving = workstreams.filter((w) => w.state !== "next" && w.state !== "delivered" && w.state !== "paused");
-  const live = campaigns.filter((c) => c.status === "live" || c.status === "optimizing");
+  const live = campaigns.filter(isLive);
   const running = experiments.filter((e) => e.status === "running");
   const setupOpen = onboarding.filter((o) => o.status !== "done");
   const lead = team.find((t) => t.lead) ?? team[0];
@@ -130,9 +133,9 @@ async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requi
               </span>
             </li>
             <li>
-              <Status tone={pending.length ? "attention" : "quiet"} label="" />
+              <Status tone={awaiting.count ? "attention" : "quiet"} label="" />
               <span>
-                <strong>{pending.length}</strong> decision{pending.length === 1 ? "" : "s"} waiting on you
+                <strong>{awaiting.count}</strong> decision{awaiting.count === 1 ? "" : "s"} waiting on you
               </span>
             </li>
             {live.length > 0 && (
@@ -199,8 +202,9 @@ async function DemoCommand({ portal }: { portal: Awaited<ReturnType<typeof requi
           <PanelHead
             title="Needs your attention"
             id="attention-title"
-            count={attention.length}
-            countTone={attention.length ? "attention" : undefined}
+            count={awaiting.count}
+            countTone={awaiting.count ? "attention" : undefined}
+            meta={tasks.length ? `+ ${tasks.length} task${tasks.length === 1 ? "" : "s"}` : undefined}
             action={pending.length > 0 ? <TextLink href="/portal/approvals">All approvals</TextLink> : undefined}
           />
           {attention.length === 0 ? (

@@ -7,22 +7,57 @@
  * "fixtures" (see ../index.ts).
  */
 import type { ClientRole, DateRange } from "../../model";
+import { resolveRange, todayIn } from "../../range";
+import { monthlyMedia } from "../../status";
 import type { Portal, PortalSource, Person } from "../types";
 import { buildHalden } from "./halden";
 import { buildLumen } from "./lumen";
-import { buildReport } from "./metrics";
+import { buildReport, settleCampaigns } from "./metrics";
 import { TEAM } from "./team";
 import type { World } from "./world";
 
-type Store = { built: number; worlds: Record<string, World> };
+/** Bump when the shape of the world changes, so a running dev server rebuilds it. */
+const VERSION = 3;
+type Store = { built: number; version?: number; worlds: Record<string, World> };
 const g = globalThis as unknown as { __portalFixture?: Store };
 
 function store(): Store {
-  if (!g.__portalFixture) {
+  if (!g.__portalFixture || g.__portalFixture.version !== VERSION) {
     const now = Date.now();
-    g.__portalFixture = { built: now, worlds: { halden: buildHalden(now), lumen: buildLumen(now) } };
+    g.__portalFixture = { built: now, version: VERSION, worlds: { halden: buildHalden(now), lumen: buildLumen(now) } };
   }
   return g.__portalFixture;
+}
+
+function report(w: World, range: DateRange) {
+  if (!w.specs) return null;
+  return buildReport({
+    days: w.days,
+    range,
+    specs: w.specs,
+    paid: w.paidChannels,
+    metrics: w.client.metrics,
+    targets: w.targets,
+    campaigns: w.campaigns,
+    shares: w.campaignShares,
+    creatives: w.creative,
+    seed: 3,
+  });
+}
+
+/**
+ * Derive every figure that more than one page shows from the same daily
+ * results, for the same default window Overview and Analytics open on: each
+ * campaign's readings and budget spent, media under management, and the copy
+ * that quotes them.
+ */
+function settle(w: World, now: number) {
+  if (!w.specs) return;
+  const tz = w.client.timezone;
+  const range = resolveRange({ range: "30d" }, tz, now);
+  const campaigns = settleCampaigns({ days: w.days, campaigns: w.campaigns, shares: w.campaignShares, range, monthStart: `${todayIn(tz, now).slice(0, 8)}01` });
+  if (w.billing?.mediaManaged) Object.assign(w.billing.mediaManaged, monthlyMedia(w.campaigns));
+  w.narrate?.({ range, report: report(w, range)!, campaigns });
 }
 
 let seq = 0;
@@ -32,6 +67,7 @@ const nowIso = () => new Date().toISOString();
 export function openFixturePortal(clientId?: string, roleOverride?: ClientRole): Portal {
   const { worlds } = store();
   const w = worlds[clientId ?? ""] ?? worlds.halden;
+  settle(w, Date.now());
   const baseUser = w.users.find((u) => u.id === w.sessionUserId)!;
   const user = { ...baseUser, role: roleOverride ?? baseUser.role };
 
@@ -65,21 +101,7 @@ export function openFixturePortal(clientId?: string, roleOverride?: ClientRole):
     approvals: async () => w.approvals,
     threads: async () => w.threads,
     deliverables: async () => w.deliverables,
-    analytics: async (range: DateRange) => {
-      if (!w.specs) return null;
-      return buildReport({
-        days: w.days,
-        range,
-        specs: w.specs,
-        paid: w.paidChannels,
-        metrics: w.client.metrics,
-        targets: w.targets,
-        campaigns: w.campaigns,
-        campaignChannel: w.campaignChannel,
-        creatives: w.creative,
-        seed: 3,
-      });
-    },
+    analytics: async (range: DateRange) => report(w, range),
     opportunities: async () => w.opportunities,
     experiments: async () => w.experiments,
     insights: async () => w.insights,

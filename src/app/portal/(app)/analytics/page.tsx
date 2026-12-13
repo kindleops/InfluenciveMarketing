@@ -250,7 +250,7 @@ function Report({
                 href: hrefFor({ kind: "campaign", id: c.id }),
                 value: c.revenue,
                 display: money(c.revenue, cur, { compact: true }),
-                sub: `${count(c.conversions)} ${metricLabel("conversions", labels).toLowerCase()}${c.spend ? ` · ${(c.revenue / c.spend).toFixed(1)}× ROAS` : ` · ${CHANNEL[c.channel]}`}`,
+                sub: `${count(c.conversions)} ${metricLabel("conversions", labels).toLowerCase()}${c.spend ? ` · ${formatMetric("roas", c.revenue / c.spend, cur)} ROAS` : ` · ${CHANNEL[c.channel]}`}`,
               }))}
             />
           ) : (

@@ -1,5 +1,7 @@
 import type {
+  Approval,
   ApprovalCategory,
+  Campaign,
   CampaignStatus,
   Channel,
   ContentStage,
@@ -57,6 +59,28 @@ export const CAMPAIGN_ORDER: CampaignStatus[] = [
   "paused",
   "complete",
 ];
+
+/** Running right now. The one test behind every "live" count in the portal. */
+export const isLive = (c: Pick<Campaign, "status">) => c.status === "live" || c.status === "optimizing";
+
+/** Always-on (monthly) media across live campaigns this month. Campaigns and Billing both show it. */
+export function monthlyMedia(campaigns: Pick<Campaign, "status" | "budget">[]) {
+  const monthly = campaigns.filter((c) => c.budget?.period === "monthly" && isLive(c));
+  return {
+    spent: monthly.reduce((n, c) => n + (c.budget?.spent ?? 0), 0),
+    planned: monthly.reduce((n, c) => n + (c.budget?.total ?? 0), 0),
+  };
+}
+
+/**
+ * Decisions waiting on the client: pending approvals plus scope changes that
+ * await them. The sidebar badge, Overview and Approvals all count this.
+ */
+export function awaitingYou<A extends Pick<Approval, "state">, C extends { awaitingYou: boolean }>(approvals: A[], changes: C[] = []) {
+  const a = approvals.filter((x) => x.state === "pending");
+  const c = changes.filter((x) => x.awaitingYou);
+  return { approvals: a, changes: c, count: a.length + c.length };
+}
 
 export const CHANNEL: Record<Channel, string> = {
   meta: "Meta Ads",

@@ -23,13 +23,13 @@ import type {
   Workstream,
   Client,
 } from "../../model";
-import { clock, rng } from "./kit";
-import { buildDaily, type ChannelSpec } from "./metrics";
-import type { World } from "./world";
+import { formatMetric, money, percent } from "../../format";
+import { clock } from "./kit";
+import { buildDaily, DEVICES, windowValue, type CampaignShare, type ChannelSpec } from "./metrics";
+import type { Figures, World } from "./world";
 
 export function buildHalden(now: number): World {
   const { at, h } = clock(now);
-  const r = rng(7);
   // Early access opens on a Thursday roughly seven weeks out.
   const EA = (() => {
     for (let i = 50; i < 57; i++) if (new Date(at(i)).getUTCDay() === 4) return i;
@@ -37,6 +37,9 @@ export function buildHalden(now: number): World {
   })();
   const day = (iso: string) =>
     new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York" }).format(new Date(iso));
+  /** Month and quarter names come from the fixture clock, never from the copy. */
+  const monthOf = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "America/New_York" }).format(new Date(iso));
+  const shortDay = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }).format(new Date(iso));
 
   const client: Client = {
     id: "halden",
@@ -72,23 +75,33 @@ export function buildHalden(now: number): World {
   const days = buildDaily(specs, now, 214, 11, 18_400);
 
   /* ---- Campaigns ---------------------------------------------------- */
-  const series = (base: number, drift: number, jitter: number, n = 30) => {
-    const out: Campaign["series"] = [];
-    for (let i = n - 1; i >= 0; i--) {
-      const v = base * (1 + drift * ((n - i) / n)) * (1 - jitter / 2 + r() * jitter);
-      const p = base * (1 - jitter / 2 + r() * jitter);
-      out.push({ date: at(-i - 1).slice(0, 10), value: Math.round(v * 100) / 100, previous: Math.round(p * 100) / 100 });
-    }
-    return out;
+  // Readings (KPI values, series, budget spent) are left at zero here: they
+  // are filled from the daily results on every read (see settleCampaigns),
+  // through each campaign's share of its channels below.
+  const NB_BUDGET = 9_000;
+  const NB_PROPOSED = 13_000;
+  const PROSPECT_CAC_TARGET = 165;
+  const AUTUMN_BUDGET = 6_000;
+  const AUTUMN_GOAL = 42_000;
+  const campaignShares: Record<string, CampaignShare> = {
+    "c-meta-prospect": { channels: ["paid_social"], spend: 0.8, orders: 0.66, sessions: 0.72 },
+    "c-retarget": { channels: ["paid_social"], spend: 0.14, orders: 0.26, sessions: 0.16 },
+    "c-search-nb": { channels: ["paid_search"], spend: 0.7, orders: 0.46, sessions: 0.55, leads: 0.72 },
+    "c-search-brand": { channels: ["paid_search"], spend: 0.26, orders: 0.42, sessions: 0.38, leads: 0.12 },
+    "c-trade": { channels: ["linkedin"], spend: 0.94, sessions: 0.9, leads: 0.9 },
+    "c-winback": { channels: ["email"], orders: 0.24, sessions: 0.22 },
+    "c-seo": { channels: ["organic"], orders: 0.4, sessions: 0.46, leads: 0.5 },
+    // The product page test splits all traffic 50/50; this is the room-led arm.
+    "c-pdp": { channels: ["*"], sessions: 0.5, orders: 0.54, overlay: true },
+    "c-autumn": { channels: ["paid_social", "paid_search", "email"], spend: 0.3, orders: 0.3, sessions: 0.3 },
   };
-
   const campaigns: Campaign[] = [
     {
       id: "c-winter",
-      name: "Winter Light — holiday launch",
-      objective: "Holiday revenue",
+      name: "Winter Light — collection launch",
+      objective: "Launch revenue",
       brief:
-        "Launch the Winter Light edit to existing customers first, then open it to prospecting audiences for the gifting window. Success is holiday revenue at or above a 3.0 blended ROAS, without discounting the core collection.",
+        "Launch the Winter Light edit to existing customers first, then open it to prospecting audiences. Success is launch revenue at or above a 3.0 blended ROAS, without discounting the core collection.",
       channel: "launch",
       status: "awaiting_approval",
       ownerId: "t-avery",
@@ -120,18 +133,17 @@ export function buildHalden(now: number): World {
       id: "c-meta-prospect",
       name: "Always-on prospecting",
       objective: "New customers",
-      brief: "Keep a steady flow of first-time buyers from design-intent audiences on Meta, at or below a $95 acquisition cost.",
+      brief: `Keep a steady flow of first-time buyers from design-intent audiences on Meta, at or below a ${money(PROSPECT_CAC_TARGET)} acquisition cost.`,
       channel: "meta",
       status: "optimizing",
       ownerId: "t-theo",
       start: at(-176),
-      budget: { total: 16_000, spent: 11_420, period: "monthly" },
-      primary: { key: "cac", value: 82.4, previous: 97.1, target: 95 },
+      budget: { total: 16_000, spent: 0, period: "monthly" },
+      primary: { key: "cac", value: 0, target: PROSPECT_CAC_TARGET },
       secondary: [
-        { key: "roas", value: 2.84, previous: 2.31 },
-        { key: "conversions", value: 139, previous: 118 },
+        { key: "roas", value: 0 },
+        { key: "conversions", value: 0 },
       ],
-      series: series(90, -0.16, 0.18),
       audience: {
         summary: "Broad targeting guided by creative, with three interest seeds used only for new-creative learning.",
         segments: [
@@ -147,8 +159,7 @@ export function buildHalden(now: number): World {
       ],
       creativeIds: ["cr-stairwell", "cr-glass-stack", "cr-corridor"],
       experimentIds: ["x-angle"],
-      interpretation:
-        "Acquisition cost is down 15% in 30 days and has held under target for three weeks. The stairwell film is doing most of the work; we’re testing whether a craft message can match it before holiday spend arrives.",
+      // interpretation: written from its figures in narrate()
     },
     {
       id: "c-search-nb",
@@ -159,22 +170,21 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-theo",
       start: at(-64),
-      budget: { total: 9_000, spent: 6_110, period: "monthly" },
-      primary: { key: "roas", value: 3.42, previous: 2.9, target: 3 },
+      budget: { total: NB_BUDGET, spent: 0, period: "monthly" },
+      primary: { key: "roas", value: 0, target: 3 },
       secondary: [
-        { key: "conversions", value: 71, previous: 58 },
-        { key: "qualified_leads", value: 22, previous: 15 },
+        { key: "conversions", value: 0 },
+        { key: "qualified_leads", value: 0 },
       ],
-      series: series(3.1, 0.12, 0.24),
       timeline: [
         { at: at(-30), title: "Added 140 negative keywords", byId: "t-theo" },
         { at: at(-15), title: "New landing page for linear systems", byId: "t-sam" },
-        { at: at(-6), title: "Budget increase proposed", detail: "$9,000 → $13,000 per month. Awaiting approval.", byId: "t-theo" },
+        { at: at(-6), title: "Budget increase proposed", detail: `${money(NB_BUDGET)} → ${money(NB_PROPOSED)} per month. Awaiting approval.`, byId: "t-theo" },
       ],
       creativeIds: [],
       experimentIds: [],
       interpretation:
-        "This is our most efficient new-customer channel and it’s limited by budget on most weekdays by 2pm. More budget here is the clearest lever we have before the holiday window.",
+        "This is our most efficient new-customer channel and it’s limited by budget on most weekdays by 2pm. More budget here is the clearest lever we have before the Winter Light launch.",
     },
     {
       id: "c-search-brand",
@@ -185,10 +195,9 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-theo",
       start: at(-205),
-      budget: { total: 2_500, spent: 1_690, period: "monthly" },
-      primary: { key: "roas", value: 11.8, previous: 12.4 },
-      secondary: [{ key: "conversions", value: 96, previous: 101 }],
-      series: series(12, -0.03, 0.2),
+      budget: { total: 2_500, spent: 0, period: "monthly" },
+      primary: { key: "roas", value: 0 },
+      secondary: [{ key: "conversions", value: 0 }],
       timeline: [{ at: at(-40), title: "Target impression share lowered to 90%", byId: "t-theo" }],
       creativeIds: [],
       experimentIds: [],
@@ -203,10 +212,9 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-avery",
       start: at(-48),
-      budget: { total: 4_200, spent: 2_960, period: "monthly" },
-      primary: { key: "qualified_leads", value: 34, previous: 21 },
-      secondary: [{ key: "spend", value: 2_960, previous: 3_050 }],
-      series: series(1.1, 0.4, 0.5),
+      budget: { total: 4_200, spent: 0, period: "monthly" },
+      primary: { key: "qualified_leads", value: 0 },
+      secondary: [{ key: "spend", value: 0 }],
       audience: {
         summary: "Job titles in architecture and interior design at firms of 10–500 people, in the eight largest US metro areas.",
         segments: [
@@ -221,7 +229,7 @@ export function buildHalden(now: number): World {
       ],
       creativeIds: ["cr-spec-guide"],
       experimentIds: [],
-      interpretation: "Trade inquiries are up 62% since the offer changed. Sales says the quality is holding; next is measuring how many become specified projects.",
+      // interpretation: written from its figures in narrate()
     },
     {
       id: "c-retarget",
@@ -232,10 +240,9 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-theo",
       start: at(-150),
-      budget: { total: 3_000, spent: 2_140, period: "monthly" },
-      primary: { key: "roas", value: 6.1, previous: 5.8 },
-      secondary: [{ key: "conversions", value: 44, previous: 41 }],
-      series: series(5.9, 0.03, 0.3),
+      budget: { total: 3_000, spent: 0, period: "monthly" },
+      primary: { key: "roas", value: 0 },
+      secondary: [{ key: "conversions", value: 0 }],
       timeline: [{ at: at(-33), title: "Window shortened from 30 to 14 days", byId: "t-theo" }],
       creativeIds: ["cr-glass-stack"],
       experimentIds: [],
@@ -249,9 +256,8 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-iris",
       start: at(-92),
-      primary: { key: "revenue", value: 18_940, previous: 12_310 },
-      secondary: [{ key: "conversions", value: 47, previous: 31 }],
-      series: series(620, 0.3, 0.5),
+      primary: { key: "revenue", value: 0 },
+      secondary: [{ key: "conversions", value: 0 }],
       timeline: [
         { at: at(-45), title: "Email 2 rewritten around care & maintenance", byId: "t-iris" },
         { at: at(-10), title: "Send time moved to 7am local", byId: "t-iris" },
@@ -269,16 +275,15 @@ export function buildHalden(now: number): World {
       status: "live",
       ownerId: "t-iris",
       start: at(-120),
-      primary: { key: "sessions", value: 9_840, previous: 6_120 },
-      secondary: [{ key: "conversions", value: 38, previous: 22 }],
-      series: series(260, 0.6, 0.3),
+      primary: { key: "sessions", value: 0 },
+      secondary: [{ key: "conversions", value: 0 }],
       timeline: [
         { at: at(-19), title: "“How high to hang a pendant” published", byId: "t-iris" },
         { at: at(-5), title: "Guide 6 of 12 published", detail: "“Layering light in open-plan rooms”", byId: "t-iris" },
       ],
       creativeIds: [],
       experimentIds: [],
-      interpretation: "Six guides are live and together bring in 61% more organic sessions than the pages they replaced. Two already rank on page one.",
+      // interpretation: written from its figures in narrate()
     },
     {
       id: "c-pdp",
@@ -290,9 +295,8 @@ export function buildHalden(now: number): World {
       ownerId: "t-jules",
       start: at(-11),
       end: at(10),
-      primary: { key: "conversion_rate", value: 0.0151, previous: 0.0139 },
-      secondary: [{ key: "sessions", value: 8_240 }],
-      series: series(0.0145, 0.06, 0.16, 11),
+      primary: { key: "conversion_rate", value: 0 },
+      secondary: [{ key: "sessions", value: 0 }],
       timeline: [
         { at: at(-11), title: "Experiment launched at 50/50", byId: "t-sam" },
         { at: at(-3), title: "Mid-test check: no errors, sample on track", byId: "t-avery" },
@@ -329,16 +333,16 @@ export function buildHalden(now: number): World {
       ownerId: "t-avery",
       start: at(-62),
       end: at(-41),
-      budget: { total: 38_000, spent: 37_240, period: "flight" },
-      primary: { key: "revenue", value: 142_600, target: 120_000 },
-      secondary: [{ key: "roas", value: 3.83, target: 3 }],
+      budget: { total: AUTUMN_BUDGET, spent: 0, period: "flight" },
+      primary: { key: "revenue", value: 0, target: AUTUMN_GOAL },
+      secondary: [{ key: "roas", value: 0, target: 3 }],
       timeline: [
         { at: at(-62), title: "Launched", byId: "t-theo" },
-        { at: at(-41), title: "Closed at 119% of revenue goal", byId: "t-avery" },
+        { at: at(-41), title: "Closed", byId: "t-avery" }, // titled from its figures in narrate()
       ],
       creativeIds: ["cr-corridor"],
       experimentIds: [],
-      interpretation: "Beat the revenue goal by 19%. Early access for past customers drove 38% of launch revenue — the model for Winter Light.",
+      // interpretation: written from its figures in narrate()
     },
     {
       id: "c-seeding",
@@ -526,7 +530,7 @@ export function buildHalden(now: number): World {
       comments: [],
     },
     {
-      id: "cr-holiday-copy",
+      id: "cr-winter-copy",
       title: "Winter Light messaging",
       kind: "copy",
       format: "Messaging framework · 6 pages",
@@ -548,6 +552,85 @@ export function buildHalden(now: number): World {
     },
   ];
 
+  /* ---- Content ------------------------------------------------------ */
+  const c = (
+    id: string,
+    title: string,
+    type: ContentItem["type"],
+    stage: ContentItem["stage"],
+    platform: string,
+    day: number | undefined,
+    ownerId: string,
+    copy: ContentItem["copy"],
+    preview: ContentItem["preview"],
+    extra: Partial<ContentItem> = {},
+  ): ContentItem => ({
+    id,
+    title,
+    type,
+    stage,
+    platform,
+    publishAt: day === undefined ? undefined : at(day, day < 0 ? 14 : 15, day % 2 ? 30 : 0),
+    ownerId,
+    copy,
+    preview,
+    revisions: [{ version: "v1", at: at((day ?? 0) - 8), byId: ownerId, note: "First draft." }],
+    comments: [],
+    ...extra,
+  });
+
+  const content: ContentItem[] = [
+    c("ct-guide-6", "Layering light in open-plan rooms", "article", "published", "Journal", -5, "t-iris", { headline: "Layering light in open-plan rooms", body: "Open-plan rooms ask one ceiling to do the work of three. Start with the task — the kitchen island, the reading chair — and build outward in layers." }, { plate: "horizon", aspect: "16/9", layout: "page", tone: "blue", headline: "Layering light" }, { campaignId: "c-seo" }),
+    c("ct-post-stair", "Stairwell, after dark", "social_post", "published", "Instagram", -3, "t-iris", { body: "Three floors, one pendant. The Strata, hung 3.2m in a client’s stairwell in Hudson." }, { plate: "horizon", aspect: "4/5", layout: "frame", tone: "blue" }),
+    c("ct-email-journal", `${monthOf(at(-2))} journal`, "email", "published", "Email", -2, "t-iris", { headline: "Getting the evening light right", body: "This month: three rooms that get the evening right, and the guide everyone’s asking for." }, { plate: "relaunch", aspect: "3/4", layout: "email", tone: "gold", headline: `${monthOf(at(-2))} journal` }),
+    c("ct-reel-craft", "How Strata is made", "reel", "scheduled", "Instagram", 1, "t-noor", { body: "Forty minutes, eleven layers of glass. Sound on." }, { plate: "product", aspect: "9/16", layout: "film", tone: "gold", headline: "How Strata is made" }),
+    c("ct-post-trade", "For the trade: specification guide", "social_post", "scheduled", "LinkedIn", 2, "t-avery", { body: "Our specification guide is ready for architects and designers — photometrics, mounting details and finishes in one place." }, { plate: "operations", aspect: "1/1", layout: "frame", tone: "violet" }, { campaignId: "c-trade" }),
+    c("ct-guide-7", "How to light a dining table", "article", "client_review", "Journal", 9, "t-iris", { headline: "How to light a dining table", body: "Hang the pendant 75–85cm above the table and size it to about two-thirds of the table’s width. Then add one soft source elsewhere in the room so faces aren’t lit only from above." }, { plate: "relaunch", aspect: "16/9", layout: "page", tone: "gold", headline: "Lighting a dining table" }, { campaignId: "c-seo", approvalId: "a-content-batch", revisions: [{ version: "v1", at: at(-4), byId: "t-iris", note: "First draft." }, { version: "v2", at: h(-26), byId: "t-iris", note: "Intro rewritten to answer the question first." }] }),
+    c("ct-post-evening", "Evening light at home", "social_post", "client_review", "Instagram", 7, "t-iris", { body: "Three homes, three ways our customers light the hours after dark." }, { plate: "relaunch", aspect: "4/5", layout: "frame", tone: "gold" }, { approvalId: "a-content-batch" }),
+    c("ct-carousel-rooms", "Five rooms, one fixture", "carousel", "client_review", "Instagram", 10, "t-jules", { body: "Same Linea pendant, five very different rooms. Swipe →" }, { plate: "growth", aspect: "1/1", layout: "frame", tone: "teal", headline: "Five rooms" }, { approvalId: "a-content-batch" }),
+    c("ct-post-detail", "Detail: the brass canopy", "social_post", "client_review", "Instagram", 12, "t-iris", { body: "The part nobody looks at, and we care about most." }, { plate: "product", aspect: "4/5", layout: "frame", tone: "gold" }, { approvalId: "a-content-batch" }),
+    c("ct-post-studio", "Inside the glass studio", "social_post", "client_review", "Instagram", 14, "t-iris", { body: "Every Strata passes through four pairs of hands." }, { plate: "operations", aspect: "4/5", layout: "frame", tone: "violet" }, { approvalId: "a-content-batch" }),
+    c("ct-email-winter", "Winter Light — early access", "email", "design", "Email", EA, "t-iris", { headline: "You’re in early", body: "For 48 hours, the Winter Light edit is yours before anyone else’s." , cta: "Shop early access" }, { plate: "horizon", aspect: "3/4", layout: "email", tone: "gold", headline: "You’re in early" }, { campaignId: "c-winter" }),
+    c("ct-landing-winter", "Winter Light landing page", "landing_copy", "drafting", "Website", EA - 2, "t-iris", { headline: "Long evenings, well lit.", body: "Six pieces for the darkest months, chosen for the rooms you use most after five." }, { plate: "relaunch", aspect: "16/9", layout: "page", tone: "gold", headline: "Winter Light" }, { campaignId: "c-winter" }),
+    c("ct-reel-tour", "Home tour: the architect’s loft", "reel", "design", "Instagram", 18, "t-noor", { body: "A loft in Portland lit with three Halden pieces." }, { plate: "growth", aspect: "9/16", layout: "film", tone: "teal", headline: "The architect’s loft" }),
+    c("ct-guide-8", "Choosing color temperature", "article", "internal_review", "Journal", 20, "t-iris", { headline: "Warm, neutral or cool?", body: "Color temperature decides how a room feels after dark. Here’s how to choose for each room." }, { plate: "horizon", aspect: "16/9", layout: "page", tone: "blue", headline: "Color temperature" }, { campaignId: "c-seo" }),
+    c("ct-ad-trade", "Trade: sample kit offer", "ad_creative", "internal_review", "LinkedIn", 16, "t-jules", { headline: "Specify with samples in hand", body: "Request a finish sample kit for your next project.", cta: "Request a kit" }, { plate: "operations", aspect: "1/1", layout: "ad", tone: "violet", headline: "Specify with samples" }, { campaignId: "c-trade" }),
+    c("ct-concept-spring", "Spring concept: open windows", "campaign_concept", "idea", "Campaign", undefined, "t-noor", { body: "Light that works with daylight rather than against it." }, { aspect: "3/2", layout: "type", tone: "teal", headline: "Open windows" }),
+    c("ct-guide-9", "Lighting a home office", "article", "idea", "Journal", undefined, "t-iris", { body: "Screen glare, video calls and the late afternoon slump." }, { aspect: "16/9", layout: "type", tone: "blue", headline: "Home office" }, { campaignId: "c-seo" }),
+    c("ct-post-archive", "Summer terrace series", "social_post", "archived", "Instagram", -70, "t-iris", { body: "Retired with the summer collection." }, { plate: "growth", aspect: "4/5", layout: "frame", tone: "teal" }),
+    c("ct-post-approved", "Behind the finish", "social_post", "approved", "Instagram", 4, "t-iris", { body: "Six finishes, one rule: they have to look better in ten years." }, { plate: "product", aspect: "4/5", layout: "frame", tone: "gold" }),
+    c("ct-email-care", "Care & maintenance", "email", "published", "Email", -9, "t-iris", { headline: "Five minutes a year", body: "How to keep glass and brass looking new." }, { plate: "operations", aspect: "3/4", layout: "email", tone: "violet", headline: "Care & maintenance" }, { campaignId: "c-winback" }),
+  ];
+
+  // The content batch is described from the pieces actually attached to it.
+  const batch = (() => {
+    const items = content.filter((x) => x.approvalId === "a-content-batch").sort((a, b) => (a.publishAt ?? "").localeCompare(b.publishAt ?? ""));
+    const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const n = (k: number) => words[k] ?? String(k);
+    const noun: Partial<Record<ContentItem["type"], [string, string]>> = {
+      social_post: ["Instagram post", "Instagram posts"],
+      carousel: ["carousel", "carousels"],
+      article: ["guide", "guides"],
+      email: ["email", "emails"],
+      reel: ["reel", "reels"],
+    };
+    const kinds = [...new Set(items.map((x) => x.type))].map((t) => {
+      const k = items.filter((x) => x.type === t).length;
+      const [one, many] = noun[t] ?? ["piece", "pieces"];
+      return `${n(k)} ${k === 1 ? one : many}`;
+    });
+    const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(", ")} and ${kinds.at(-1)}` : (kinds[0] ?? "");
+    const first = items[0]?.publishAt ?? at(7);
+    const last = items.at(-1)?.publishAt ?? first;
+    const month = Number(new Intl.DateTimeFormat("en-US", { month: "numeric", timeZone: "America/New_York" }).format(new Date(first)));
+    const count = n(items.length);
+    return {
+      count: items.length,
+      quarter: `Q${Math.floor((month - 1) / 3) + 1}`,
+      summary: `${count[0].toUpperCase()}${count.slice(1)} pieces publishing ${shortDay(first)} – ${shortDay(last)}: ${list}.`,
+    };
+  })();
+
   /* ---- Approvals ---------------------------------------------------- */
   const approvals: Approval[] = [
     {
@@ -565,7 +648,7 @@ export function buildHalden(now: number): World {
       dueAt: at(1, 21),
       after: "We book the early-access emails, build launch audiences and share the dates with your warehouse team.",
       revision: "v2",
-      subject: { kind: "campaign", id: "c-winter", label: "Winter Light — holiday launch" },
+      subject: { kind: "campaign", id: "c-winter", label: "Winter Light — collection launch" },
       figures: [
         { label: "Early access", value: day(at(EA)), note: "Past customers & subscribers" },
         { label: "Public launch", value: day(at(EA + 4)), note: "All channels" },
@@ -609,8 +692,8 @@ export function buildHalden(now: number): World {
       state: "pending",
       priority: "normal",
       impact: "high",
-      summary: "Increase the monthly budget for non-brand search from $9,000 to $13,000 starting next week.",
-      why: "The campaign runs out of budget by about 2pm on most weekdays while returning 3.4× on spend. We’re missing profitable searches every afternoon.",
+      summary: `Increase the monthly budget for non-brand search from ${money(NB_BUDGET)} to ${money(NB_PROPOSED)} starting next week.`,
+      why: "", // quotes the campaign's return on spend: written in narrate()
       changes: [],
       preparedById: "t-theo",
       requestedAt: h(-20),
@@ -619,9 +702,9 @@ export function buildHalden(now: number): World {
       revision: "v1",
       subject: { kind: "campaign", id: "c-search-nb", label: "Non-brand search: pendants & linear" },
       figures: [
-        { label: "Current", value: "$9,000 / mo" },
-        { label: "Proposed", value: "$13,000 / mo", note: "+$4,000" },
-        { label: "Return on spend, 30 days", value: "3.42×", note: "Target 3.0×" },
+        { label: "Current", value: `${money(NB_BUDGET)} / mo` },
+        { label: "Proposed", value: `${money(NB_PROPOSED)} / mo`, note: `+${money(NB_PROPOSED - NB_BUDGET)}` },
+        { label: "Return on spend, 30 days", value: "" }, // from the campaign's figures in narrate()
       ],
       audit: [{ at: h(-20), actorId: "t-theo", action: "requested", revision: "v1" }],
     },
@@ -650,20 +733,20 @@ export function buildHalden(now: number): World {
     },
     {
       id: "a-content-batch",
-      title: "Approve Q4 content batch",
+      title: `Approve ${batch.quarter} content batch`,
       category: "content",
       state: "pending",
       priority: "normal",
       impact: "standard",
-      summary: "Six pieces for late October: three Instagram posts, one carousel, one guide and one email.",
-      why: "Approving the batch together lets us schedule the rest of October in one pass and keeps publishing on its usual rhythm.",
+      summary: batch.summary,
+      why: "Approving the batch together lets us schedule every piece in one pass and keeps publishing on its usual rhythm.",
       changes: ["Guide intro rewritten to answer the question in the first paragraph."],
       preparedById: "t-iris",
       requestedAt: h(-26),
       dueAt: at(5, 21),
       after: "Everything approved is scheduled automatically. Pieces with changes go back to Iris.",
       revision: "v1",
-      subject: { kind: "content", id: "ct-guide-7", label: "Q4 content batch" },
+      subject: { kind: "content", id: "ct-guide-7", label: `${batch.quarter} content batch` },
       audit: [{ at: h(-26), actorId: "t-iris", action: "requested", revision: "v1" }],
     },
     {
@@ -717,7 +800,7 @@ export function buildHalden(now: number): World {
       state: "approved",
       priority: "normal",
       impact: "standard",
-      summary: "Choose one of three concepts for the holiday campaign.",
+      summary: "Choose one of three concepts for the Winter Light campaign.",
       why: "Everything else in the launch builds on this.",
       changes: [],
       preparedById: "t-noor",
@@ -754,63 +837,13 @@ export function buildHalden(now: number): World {
     },
   ];
 
-  /* ---- Content ------------------------------------------------------ */
-  const c = (
-    id: string,
-    title: string,
-    type: ContentItem["type"],
-    stage: ContentItem["stage"],
-    platform: string,
-    day: number | undefined,
-    ownerId: string,
-    copy: ContentItem["copy"],
-    preview: ContentItem["preview"],
-    extra: Partial<ContentItem> = {},
-  ): ContentItem => ({
-    id,
-    title,
-    type,
-    stage,
-    platform,
-    publishAt: day === undefined ? undefined : at(day, day < 0 ? 14 : 15, day % 2 ? 30 : 0),
-    ownerId,
-    copy,
-    preview,
-    revisions: [{ version: "v1", at: at((day ?? 0) - 8), byId: ownerId, note: "First draft." }],
-    comments: [],
-    ...extra,
-  });
-
-  const content: ContentItem[] = [
-    c("ct-guide-6", "Layering light in open-plan rooms", "article", "published", "Journal", -5, "t-iris", { headline: "Layering light in open-plan rooms", body: "Open-plan rooms ask one ceiling to do the work of three. Start with the task — the kitchen island, the reading chair — and build outward in layers." }, { plate: "horizon", aspect: "16/9", layout: "page", tone: "blue", headline: "Layering light" }, { campaignId: "c-seo" }),
-    c("ct-post-stair", "Stairwell, after dark", "social_post", "published", "Instagram", -3, "t-iris", { body: "Three floors, one pendant. The Strata, hung 3.2m in a client’s stairwell in Hudson." }, { plate: "horizon", aspect: "4/5", layout: "frame", tone: "blue" }),
-    c("ct-email-oct", "October journal", "email", "published", "Email", -2, "t-iris", { headline: "What changes when the clocks go back", body: "This month: three rooms that get the evening right, and the guide everyone’s asking for." }, { plate: "relaunch", aspect: "3/4", layout: "email", tone: "gold", headline: "October journal" }),
-    c("ct-reel-craft", "How Strata is made", "reel", "scheduled", "Instagram", 1, "t-noor", { body: "Forty minutes, eleven layers of glass. Sound on." }, { plate: "product", aspect: "9/16", layout: "film", tone: "gold", headline: "How Strata is made" }),
-    c("ct-post-trade", "For the trade: specification guide", "social_post", "scheduled", "LinkedIn", 2, "t-avery", { body: "Our specification guide is ready for architects and designers — photometrics, mounting details and finishes in one place." }, { plate: "operations", aspect: "1/1", layout: "frame", tone: "violet" }, { campaignId: "c-trade" }),
-    c("ct-guide-7", "How to light a dining table", "article", "client_review", "Journal", 9, "t-iris", { headline: "How to light a dining table", body: "Hang the pendant 75–85cm above the table and size it to about two-thirds of the table’s width. Then add one soft source elsewhere in the room so faces aren’t lit only from above." }, { plate: "relaunch", aspect: "16/9", layout: "page", tone: "gold", headline: "Lighting a dining table" }, { campaignId: "c-seo", approvalId: "a-content-batch", revisions: [{ version: "v1", at: at(-4), byId: "t-iris", note: "First draft." }, { version: "v2", at: h(-26), byId: "t-iris", note: "Intro rewritten to answer the question first." }] }),
-    c("ct-post-evening", "The first dark evening", "social_post", "client_review", "Instagram", 7, "t-iris", { body: "The clocks go back this weekend. Here’s how our customers light the long evenings." }, { plate: "relaunch", aspect: "4/5", layout: "frame", tone: "gold" }, { approvalId: "a-content-batch" }),
-    c("ct-carousel-rooms", "Five rooms, one fixture", "carousel", "client_review", "Instagram", 10, "t-jules", { body: "Same Linea pendant, five very different rooms. Swipe →" }, { plate: "growth", aspect: "1/1", layout: "frame", tone: "teal", headline: "Five rooms" }, { approvalId: "a-content-batch" }),
-    c("ct-post-detail", "Detail: the brass canopy", "social_post", "client_review", "Instagram", 12, "t-iris", { body: "The part nobody looks at, and we care about most." }, { plate: "product", aspect: "4/5", layout: "frame", tone: "gold" }, { approvalId: "a-content-batch" }),
-    c("ct-post-studio", "Inside the glass studio", "social_post", "client_review", "Instagram", 14, "t-iris", { body: "Every Strata passes through four pairs of hands." }, { plate: "operations", aspect: "4/5", layout: "frame", tone: "violet" }, { approvalId: "a-content-batch" }),
-    c("ct-email-winter", "Winter Light — early access", "email", "design", "Email", EA, "t-iris", { headline: "You’re in early", body: "For 48 hours, the Winter Light edit is yours before anyone else’s." , cta: "Shop early access" }, { plate: "horizon", aspect: "3/4", layout: "email", tone: "gold", headline: "You’re in early" }, { campaignId: "c-winter" }),
-    c("ct-landing-winter", "Winter Light landing page", "landing_copy", "drafting", "Website", EA - 2, "t-iris", { headline: "Long evenings, well lit.", body: "Six pieces for the darkest months, chosen for the rooms you use most after five." }, { plate: "relaunch", aspect: "16/9", layout: "page", tone: "gold", headline: "Winter Light" }, { campaignId: "c-winter" }),
-    c("ct-reel-tour", "Home tour: the architect’s loft", "reel", "design", "Instagram", 18, "t-noor", { body: "A loft in Portland lit with three Halden pieces." }, { plate: "growth", aspect: "9/16", layout: "film", tone: "teal", headline: "The architect’s loft" }),
-    c("ct-guide-8", "Choosing color temperature", "article", "internal_review", "Journal", 20, "t-iris", { headline: "Warm, neutral or cool?", body: "Color temperature decides how a room feels after dark. Here’s how to choose for each room." }, { plate: "horizon", aspect: "16/9", layout: "page", tone: "blue", headline: "Color temperature" }, { campaignId: "c-seo" }),
-    c("ct-ad-trade", "Trade: sample kit offer", "ad_creative", "internal_review", "LinkedIn", 16, "t-jules", { headline: "Specify with samples in hand", body: "Request a finish sample kit for your next project.", cta: "Request a kit" }, { plate: "operations", aspect: "1/1", layout: "ad", tone: "violet", headline: "Specify with samples" }, { campaignId: "c-trade" }),
-    c("ct-concept-spring", "Spring concept: open windows", "campaign_concept", "idea", "Campaign", undefined, "t-noor", { body: "Light that works with daylight rather than against it." }, { aspect: "3/2", layout: "type", tone: "teal", headline: "Open windows" }),
-    c("ct-guide-9", "Lighting a home office", "article", "idea", "Journal", undefined, "t-iris", { body: "Screen glare, video calls and the late afternoon slump." }, { aspect: "16/9", layout: "type", tone: "blue", headline: "Home office" }, { campaignId: "c-seo" }),
-    c("ct-post-archive", "Summer terrace series", "social_post", "archived", "Instagram", -70, "t-iris", { body: "Retired with the summer collection." }, { plate: "growth", aspect: "4/5", layout: "frame", tone: "teal" }),
-    c("ct-post-approved", "Behind the finish", "social_post", "approved", "Instagram", 4, "t-iris", { body: "Six finishes, one rule: they have to look better in ten years." }, { plate: "product", aspect: "4/5", layout: "frame", tone: "gold" }),
-    c("ct-email-care", "Care & maintenance", "email", "published", "Email", -9, "t-iris", { headline: "Five minutes a year", body: "How to keep glass and brass looking new." }, { plate: "operations", aspect: "3/4", layout: "email", tone: "violet", headline: "Care & maintenance" }, { campaignId: "c-winback" }),
-  ];
-
   /* ---- Workstreams & tasks ----------------------------------------- */
   const workstreams: Workstream[] = [
     { id: "w-site", name: "Website redesign", state: "in_progress", progress: { type: "steps", done: 14, total: 18, unit: "templates" }, ownerId: "t-jules", next: { label: "Homepage direction review", at: at(4, 21) }, ref: { kind: "creative", id: "cr-homepage", label: "Homepage direction" } },
     { id: "w-paid", name: "Paid acquisition", state: "performing", progress: { type: "live", since: at(-176) }, ownerId: "t-theo", next: { label: "Budget decision · non-brand search", at: at(3, 21) }, ref: { kind: "campaign", id: "c-meta-prospect", label: "Always-on prospecting" } },
     { id: "w-seo", name: "Lighting design guides", state: "active", progress: { type: "steps", done: 6, total: 12, unit: "published" }, ownerId: "t-iris", next: { label: "Guide 7 in your review", at: at(5, 21) }, ref: { kind: "campaign", id: "c-seo", label: "Lighting design guides" } },
     { id: "w-film", name: "Brand film", state: "needs_approval", progress: { type: "stage", label: "Rough cut v2" }, ownerId: "t-noor", next: { label: "Picture lock", at: at(6, 21) }, ref: { kind: "creative", id: "cr-film", label: "Brand film — rough cut" } },
-    { id: "w-winter", name: "Winter Light launch", state: "blocked", progress: { type: "stage", label: "Waiting on dates & creative" }, ownerId: "t-avery", next: { label: "Early access", at: at(EA) }, ref: { kind: "campaign", id: "c-winter", label: "Winter Light — holiday launch" } },
+    { id: "w-winter", name: "Winter Light launch", state: "blocked", progress: { type: "stage", label: "Waiting on dates & creative" }, ownerId: "t-avery", next: { label: "Early access", at: at(EA) }, ref: { kind: "campaign", id: "c-winter", label: "Winter Light — collection launch" } },
     { id: "w-email", name: "Lifecycle email", state: "improving", progress: { type: "steps", done: 3, total: 5, unit: "flows live" }, ownerId: "t-iris", next: { label: "Post-purchase flow draft", at: at(8) } },
   ];
 
@@ -818,6 +851,29 @@ export function buildHalden(now: number): World {
     { id: "k-photos", title: "Send product photography for the Alpine restock", reason: "We can’t finish the restock visuals without studio shots of the new brass finish.", dueAt: at(3, 21), ownerId: "t-noor", action: "Reply with files", ref: { kind: "creative", id: "cr-restock", label: "Alpine pendant — restock visuals" } },
     { id: "k-shopify", title: "Grant Shopify staff access for the checkout test", reason: "Sam needs collaborator access to set up the checkout trust experiment.", dueAt: at(5, 21), ownerId: "t-sam", action: "Open Integrations" },
   ];
+
+  /* ---- Monthly reports ---------------------------------------------- */
+  // Each report covers the calendar month before it was delivered; names and
+  // figures come from the clock and the daily results.
+  const monthWindow = (offset: number) => {
+    const d = new Date(at(REPORT_DAY));
+    const from = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + offset, 1));
+    const to = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + offset + 1, 0));
+    const ymd = (t: Date) => t.toISOString().slice(0, 10);
+    return { name: new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(from), from: ymd(from), to: ymd(to), days: to.getUTCDate() };
+  };
+  const REPORT_DAY = -2;
+  const latest = monthWindow(-1);
+  const before = monthWindow(-2);
+  const paidChannels = ["paid_social", "paid_search", "linkedin"];
+  const monthly = (m: { from: string; to: string }, key: "revenue" | "cac") => windowValue(days, paidChannels, m.from, m.to, key);
+  const revenueChange = (monthly(latest, "revenue") - monthly(before, "revenue")) / monthly(before, "revenue");
+  const cacNow = monthly(latest, "cac");
+  const cacBefore = monthly(before, "cac");
+  const moved = (change: number) => (Math.abs(change) < 0.005 ? "level" : `${change > 0 ? "up" : "down"} ${percent(Math.abs(change), Math.abs(change) < 0.1 ? 1 : 0)}`);
+  const reportHeadline = `revenue ${moved(revenueChange)} on ${before.name}, with acquisition cost at ${money(Math.round(cacNow))} against ${money(Math.round(cacBefore))}`;
+  // The report before it was delivered the same day of the previous month.
+  const PREVIOUS_REPORT_DAY = REPORT_DAY - before.days;
 
   /* ---- Messages ----------------------------------------------------- */
   const threads: MessageThread[] = [
@@ -850,7 +906,7 @@ export function buildHalden(now: number): World {
       status: "open",
       unread: 0,
       messages: [
-        { id: "m5", authorId: "t-theo", at: h(-20), body: "Short version: non-brand search is capped by budget most weekdays by early afternoon, and it’s returning 3.4× on spend. I’ve put the numbers in the approval. Happy to walk through it on a call.", attachments: [{ name: "search-budget-impression-share.pdf", size: 820_000, kind: "pdf" }] },
+        { id: "m5", authorId: "t-theo", at: h(-20), body: "" /* quotes the campaign's return: narrate() */, attachments: [{ name: "search-budget-impression-share.pdf", size: 820_000, kind: "pdf" }] },
         { id: "m6", authorId: "u-morgan", at: h(-8), body: "Makes sense. Pat will want to see how it lands against the quarter — can you include that?" },
       ],
     },
@@ -867,12 +923,12 @@ export function buildHalden(now: number): World {
     },
     {
       id: "m-report",
-      subject: "September report",
-      ref: { kind: "deliverable", id: "d-sep-report", label: "September performance report" },
+      subject: `${latest.name} report`,
+      ref: { kind: "deliverable", id: "d-month-report", label: `${latest.name} performance report` },
       status: "resolved",
       unread: 0,
       messages: [
-        { id: "m9", authorId: "t-avery", at: at(-2), body: "September’s report is in Deliverables. Headline: revenue up 21% on August, with acquisition cost at its lowest since we started." },
+        { id: "m9", authorId: "t-avery", at: at(REPORT_DAY), body: `${latest.name}’s report is in Deliverables. Headline: ${reportHeadline}.` },
         { id: "m10", authorId: "u-morgan", at: at(-1), body: "Great month. Thanks all." },
       ],
     },
@@ -915,14 +971,14 @@ export function buildHalden(now: number): World {
   });
 
   const deliverables: Deliverable[] = [
-    d("d-sep-report", "September performance report", "reports", "Monthly reporting", "t-avery", -2, "Report · 18 pages", "Revenue up 21% on August; acquisition cost at its lowest since the engagement began. Includes the Winter Light plan.", { aspect: "3/4", layout: "doc", tone: "blue", headline: "September", sub: "Performance report" }, { commentCount: 2 }),
-    d("d-aug-report", "August performance report", "reports", "Monthly reporting", "t-avery", -33, "Report · 16 pages", "Autumn launch results and the first read on the trade program.", { aspect: "3/4", layout: "doc", tone: "blue", headline: "August", sub: "Performance report" }),
+    d("d-month-report", `${latest.name} performance report`, "reports", "Monthly reporting", "t-avery", REPORT_DAY, "Report · 18 pages", `${reportHeadline[0].toUpperCase()}${reportHeadline.slice(1)}. Includes the Winter Light plan.`, { aspect: "3/4", layout: "doc", tone: "blue", headline: latest.name, sub: "Performance report" }, { commentCount: 2 }),
+    d("d-prev-report", `${before.name} performance report`, "reports", "Monthly reporting", "t-avery", PREVIOUS_REPORT_DAY, "Report · 16 pages", "Launch results and the first read on the trade program.", { aspect: "3/4", layout: "doc", tone: "blue", headline: before.name, sub: "Performance report" }),
     d("d-brand", "Brand guidelines", "brand", "Brand refresh", "t-jules", -150, "Guidelines · 64 pages", "Wordmark, color, type, photography and voice.", { plate: "product", aspect: "3/4", layout: "doc", tone: "gold", headline: "Halden", sub: "Brand guidelines 2.1" }, { versions: [{ version: "v2.0", at: at(-180), byId: "t-jules", note: "Delivered." }, { version: "v2.1", at: at(-150), byId: "t-jules", note: "Wordmark spacing tightened." }] }),
     d("d-strategy", "Growth strategy — second half", "strategy", "Growth system", "t-ryan", -120, "Strategy · 32 pages", "Where growth comes from next: trade, search and repeat customers.", { plate: "horizon", aspect: "3/4", layout: "doc", tone: "blue", headline: "Growth strategy", sub: "Second half" }),
     d("d-research", "Customer research synthesis", "research", "Growth system", "t-avery", -168, "Research · 22 pages", "Twelve customer interviews and 1,400 survey responses: why people buy Halden, and why they don’t.", { plate: "operations", aspect: "3/4", layout: "doc", tone: "violet", headline: "What customers told us" }),
     d("d-design-system", "Website design system", "website", "Website redesign", "t-jules", -40, "Figma library · 180 components", "Components and templates behind the new site.", { plate: "relaunch", aspect: "16/9", layout: "page", tone: "violet", headline: "Design system" }, { status: "in_review" }),
     d("d-lookbook", "Autumn lookbook photography", "media", "Autumn collection", "t-noor", -70, "42 images · RAW + JPEG", "Graded selects from the autumn shoot, cleared for web, paid and print.", { plate: "operations", aspect: "3/2", layout: "frame", tone: "violet", sub: "42 images" }),
-    d("d-winter-brief", "Winter Light campaign brief", "campaigns", "Winter Light", "t-avery", -16, "Brief · 9 pages", "Goal, audiences, channel plan and timeline for the holiday launch.", { plate: "horizon", aspect: "3/4", layout: "doc", tone: "gold", headline: "Winter Light", sub: "Campaign brief" }),
+    d("d-winter-brief", "Winter Light campaign brief", "campaigns", "Winter Light", "t-avery", -16, "Brief · 9 pages", "Goal, audiences, channel plan and timeline for the Winter Light launch.", { plate: "horizon", aspect: "3/4", layout: "doc", tone: "gold", headline: "Winter Light", sub: "Campaign brief" }),
     d("d-film-script", "Brand film script & boards", "creative", "Brand film", "t-noor", -38, "Script + storyboards · 20 pages", "Approved script and storyboards for the brand film.", { plate: "growth", aspect: "16/9", layout: "doc", tone: "blue", headline: "Made for the dark" }),
     d("d-paid-playbook", "Paid media playbook", "documents", "Paid acquisition", "t-theo", -90, "Playbook · 14 pages", "How budgets, testing and creative rotation work on your accounts.", { aspect: "3/4", layout: "doc", tone: "teal", headline: "Paid media playbook" }),
     d("d-seo-strategy", "Search content strategy", "strategy", "Lighting design guides", "t-iris", -118, "Strategy · 12 pages", "The twelve guides, the searches each one answers and how they link to collections.", { plate: "growth", aspect: "3/4", layout: "doc", tone: "teal", headline: "Search content strategy" }),
@@ -931,12 +987,12 @@ export function buildHalden(now: number): World {
 
   /* ---- Growth ------------------------------------------------------- */
   const opportunities: Opportunity[] = [
-    { id: "o-nonbrand", title: "Shift search testing toward non-brand demand", type: "search", observation: "Branded searches account for 42% of paid search orders. They’d mostly buy anyway, so they flatter the channel’s return.", evidence: { label: "Brand share of search orders", value: "42%" }, expectedImpact: "More genuinely new customers from the same spend", confidence: "high", action: "Raise non-brand budget; hold brand at 90% impression share.", ownerId: "t-theo", status: "accepted", horizon: "now" },
-    { id: "o-mobile", title: "Close the mobile conversion gap", type: "conversion", observation: "Mobile brings 68% of sessions but only 55% of orders. The gap is widest on product pages with long spec tables.", evidence: { label: "Mobile vs desktop conversion", value: "1.2% vs 2.1%" }, expectedImpact: "Est. +6–9% orders if mobile closes a third of the gap", confidence: "medium", action: "Collapse spec tables on mobile; sticky add-to-cart.", ownerId: "t-jules", status: "in_progress", horizon: "now" },
+    { id: "o-nonbrand", title: "Shift search testing toward non-brand demand", type: "search", observation: "", evidence: { label: "Brand share of search orders", value: "" }, expectedImpact: "More genuinely new customers from the same spend", confidence: "high", action: "Raise non-brand budget; hold brand at 90% impression share.", ownerId: "t-theo", status: "accepted", horizon: "now" },
+    { id: "o-mobile", title: "Close the mobile conversion gap", type: "conversion", observation: `Mobile brings ${percent(DEVICES[0].sessions, 0)} of sessions but only ${percent(DEVICES[0].orders, 0)} of orders. The gap is widest on product pages with long spec tables.`, evidence: { label: "Mobile vs desktop conversion", value: "" }, expectedImpact: "Est. +6–9% orders if mobile closes a third of the gap", confidence: "medium", action: "Collapse spec tables on mobile; sticky add-to-cart.", ownerId: "t-jules", status: "in_progress", horizon: "now" },
     { id: "o-postpurchase", title: "Post-purchase care flow", type: "email", observation: "The care-and-maintenance angle lifted win-back revenue per recipient by 54%. New customers never see it.", evidence: { label: "Win-back revenue per recipient", value: "+54%" }, expectedImpact: "Earlier second purchase for new customers", confidence: "medium", action: "Three-email care sequence after delivery.", ownerId: "t-iris", status: "proposed", horizon: "next" },
     { id: "o-trade-retarget", title: "Retarget specification guide readers", type: "retargeting", observation: "About 1 in 5 people who download the specification guide return within a month, but we don’t follow up.", evidence: { label: "Guide downloads, 30 days", value: "212" }, expectedImpact: "More qualified trade inquiries at lower cost", confidence: "exploratory", action: "LinkedIn + email sequence with project case studies.", ownerId: "t-avery", status: "proposed", horizon: "next" },
     { id: "o-content-gap", title: "Outdoor lighting guides", type: "content", observation: "“Outdoor wall light height” and related searches have steady volume and weak competing pages. We don’t have an outdoor guide.", evidence: { label: "Monthly searches, cluster", value: "≈ 18k" }, expectedImpact: "Spring organic demand ahead of the outdoor range", confidence: "exploratory", action: "Add three outdoor guides to phase 2.", ownerId: "t-iris", status: "proposed", horizon: "later" },
-    { id: "o-checkout", title: "Checkout reassurance", type: "cro", observation: "31% of checkouts that start don’t finish; exit surveys mention shipping damage and returns.", evidence: { label: "Checkout completion", value: "69%" }, expectedImpact: "Est. +3–5% completed checkouts", confidence: "medium", action: "Test packaging and returns reassurance in checkout.", ownerId: "t-sam", status: "accepted", horizon: "next" },
+    { id: "o-checkout", title: "Checkout reassurance", type: "cro", observation: "", evidence: { label: "Checkout completion", value: "" }, expectedImpact: "Est. +3–5% completed checkouts", confidence: "medium", action: "Test packaging and returns reassurance in checkout.", ownerId: "t-sam", status: "accepted", horizon: "next" },
   ];
 
   const experiments: Experiment[] = [
@@ -949,20 +1005,20 @@ export function buildHalden(now: number): World {
   ];
 
   const insights: Insight[] = [
-    { id: "i-brand", title: "Paid search looks better than it is", observation: "Paid search is generating volume, but branded searches account for 42% of its orders.", reasoning: "People searching for Halden by name mostly buy anyway, so the channel’s blended return overstates what it adds. Non-brand search is capped by budget while returning 3.4× on spend.", metric: { label: "Brand share of search orders", value: "42%" }, action: "Shift the next test and budget toward non-brand acquisition.", ownerId: "t-theo", status: "new", ref: { kind: "approval", id: "a-budget", label: "Raise non-brand search budget" } },
-    { id: "i-mobile", title: "Mobile shoppers stall on product pages", observation: "Mobile is 68% of sessions but 55% of orders.", reasoning: "Session recordings show mobile shoppers scrolling past long specification tables before reaching the add-to-cart button.", metric: { label: "Mobile conversion rate", value: "1.2%" }, action: "Collapse specifications on mobile and test a sticky add-to-cart.", ownerId: "t-jules", status: "in_progress", ref: { kind: "opportunity", id: "o-mobile", label: "Close the mobile conversion gap" } },
-    { id: "i-winback", title: "Care content brings customers back", observation: "Win-back revenue per recipient rose 54% after the care-and-maintenance rewrite.", reasoning: "Customers respond to help with what they already own more than to new products. New customers never receive this content.", metric: { label: "Win-back revenue, 30 days", value: "$18,940" }, action: "Build a post-purchase care flow.", ownerId: "t-iris", status: "new", ref: { kind: "opportunity", id: "o-postpurchase", label: "Post-purchase care flow" } },
+    { id: "i-brand", title: "Paid search looks better than it is", observation: "", reasoning: "", metric: { label: "Brand share of search orders", value: "" }, action: "Shift the next test and budget toward non-brand acquisition.", ownerId: "t-theo", status: "new", ref: { kind: "approval", id: "a-budget", label: "Raise non-brand search budget" } },
+    { id: "i-mobile", title: "Mobile shoppers stall on product pages", observation: `Mobile is ${percent(DEVICES[0].sessions, 0)} of sessions but ${percent(DEVICES[0].orders, 0)} of orders.`, reasoning: "Session recordings show mobile shoppers scrolling past long specification tables before reaching the add-to-cart button.", metric: { label: "Mobile conversion rate", value: "" }, action: "Collapse specifications on mobile and test a sticky add-to-cart.", ownerId: "t-jules", status: "in_progress", ref: { kind: "opportunity", id: "o-mobile", label: "Close the mobile conversion gap" } },
+    { id: "i-winback", title: "Care content brings customers back", observation: "Win-back revenue per recipient rose 54% after the care-and-maintenance rewrite.", reasoning: "Customers respond to help with what they already own more than to new products. New customers never receive this content.", metric: { label: "Win-back revenue, 30 days", value: "" }, action: "Build a post-purchase care flow.", ownerId: "t-iris", status: "new", ref: { kind: "opportunity", id: "o-postpurchase", label: "Post-purchase care flow" } },
   ];
 
   /* ---- Timeline & notifications ------------------------------------ */
   const activity: ActivityEvent[] = [
     { id: "e1", at: h(-18), kind: "changes", title: "Brand film rough cut v2 ready for review", detail: "Cut to 1:32 with the licensed score.", actorId: "t-noor", ref: { kind: "approval", id: "a-film", label: "Brand film — rough cut v2" } },
     { id: "e2", at: h(-20), kind: "budget", title: "Search budget increase proposed", detail: "$9,000 → $13,000 per month", actorId: "t-theo", ref: { kind: "approval", id: "a-budget", label: "Raise non-brand search budget" } },
-    { id: "e3", at: h(-26), kind: "scheduled", title: "October content batch sent for review", detail: "Six pieces", actorId: "t-iris", ref: { kind: "approval", id: "a-content-batch", label: "Approve Q4 content batch" } },
+    { id: "e3", at: h(-26), kind: "scheduled", title: `${batch.quarter} content batch sent for review`, detail: `${batch.count} pieces`, actorId: "t-iris", ref: { kind: "approval", id: "a-content-batch", label: `Approve ${batch.quarter} content batch` } },
     { id: "e4", at: h(-44), kind: "changes", title: "Winter Light creative v3", detail: "Shorter headline, cleaner mobile layout.", actorId: "t-noor", ref: { kind: "approval", id: "a-winter-creative", label: "Approve Winter Light creative set" } },
-    { id: "e5", at: at(-2), kind: "delivered", title: "September performance report delivered", actorId: "t-avery", ref: { kind: "deliverable", id: "d-sep-report", label: "September performance report" } },
+    { id: "e5", at: at(REPORT_DAY), kind: "delivered", title: `${latest.name} performance report delivered`, actorId: "t-avery", ref: { kind: "deliverable", id: "d-month-report", label: `${latest.name} performance report` } },
     { id: "e6", at: at(-3), kind: "approved", title: "Creator shot lists approved", actorId: "u-chris", ref: { kind: "campaign", id: "c-creator", label: "Creator test: home tours" } },
-    { id: "e7", at: at(-3), kind: "improved", title: "Acquisition cost held under target for 21 days", detail: "$82 vs $95 target", actorId: "t-theo", ref: { kind: "campaign", id: "c-meta-prospect", label: "Always-on prospecting" } },
+    { id: "e7", at: at(-3), kind: "improved", title: "Prospecting acquisition cost reviewed", actorId: "t-theo", ref: { kind: "campaign", id: "c-meta-prospect", label: "Always-on prospecting" } }, // titled from its figures in narrate()
     { id: "e8", at: at(-4), kind: "experiment", title: "Messaging test started", detail: "Craft vs. atmosphere", actorId: "t-avery", ref: { kind: "experiment", id: "x-angle", label: "Craft vs. atmosphere messaging" } },
     { id: "e9", at: at(-5), kind: "published", title: "Guide 6 of 12 published", detail: "Layering light in open-plan rooms", actorId: "t-iris", ref: { kind: "content", id: "ct-guide-6", label: "Layering light in open-plan rooms" } },
     { id: "e10", at: at(-8), kind: "connected", title: "Trade inquiries now route to your CRM", actorId: "t-sam", ref: { kind: "campaign", id: "c-trade", label: "Trade program: architects & designers" } },
@@ -975,7 +1031,7 @@ export function buildHalden(now: number): World {
     { id: "n1", at: h(-18), kind: "approval", title: "Your approval is needed", body: "Brand film — rough cut v2", href: "/portal/approvals?id=a-film", read: false },
     { id: "n2", at: h(-20), kind: "approval", title: "Budget decision requested", body: "Raise non-brand search budget", href: "/portal/approvals?id=a-budget", read: false },
     { id: "n3", at: h(-30), kind: "reply", title: "Avery replied", body: "Winter Light dates — one question on shipping", href: "/portal/messages?thread=m-winter", read: false },
-    { id: "n4", at: at(-2), kind: "report", title: "September report available", href: "/portal/deliverables?id=d-sep-report", read: true },
+    { id: "n4", at: at(REPORT_DAY), kind: "report", title: `${latest.name} report available`, href: "/portal/deliverables?id=d-month-report", read: true },
     { id: "n5", at: at(-11), kind: "launch", title: "Product page experiment launched", href: "/portal/campaigns/c-pdp", read: true },
   ];
 
@@ -1017,7 +1073,8 @@ export function buildHalden(now: number): World {
       { id: "aw-film", title: "Brand film production", approvedAt: at(-60), amount: 24_000, status: "in_progress" },
       { id: "aw-photo", title: "Autumn photography day", approvedAt: at(-160), amount: 6_500, status: "invoiced" },
     ],
-    mediaManaged: { label: "Media under management this month", spent: 24_320, planned: 34_700 },
+    // Filled from the live campaigns' monthly budgets on every read (monthlyMedia).
+    mediaManaged: { label: "Media under management this month", spent: 0, planned: 0 },
   };
 
   const integrations: Integration[] = [
@@ -1041,14 +1098,83 @@ export function buildHalden(now: number): World {
     { id: "billing", label: "Billing details", detail: "ACH on file", status: "done", owner: "client" },
   ];
 
+  /* ---- Copy that quotes derived figures ----------------------------- */
+  // Rewritten on every read from the same figures the pages show, so a
+  // number in a sentence never disagrees with the number on the card.
+  const byId = <T extends { id: string }>(list: T[], id: string) => list.find((x) => x.id === id)!;
+  const ratio = (v: number) => `${v.toFixed(2)}×`;
+  const narrate = ({ report, campaigns: fig }: Figures) => {
+    const trend = (v: number, p: number | undefined, unit = "") => {
+      if (p === undefined || p === 0) return "";
+      const d = (v - p) / Math.abs(p);
+      return Math.abs(d) < 0.005 ? `, level with the 30 days before` : `, ${moved(d)}${unit} on the 30 days before`;
+    };
+
+    const prospect = fig["c-meta-prospect"];
+    const cac = prospect.value("cac");
+    const under = cac <= PROSPECT_CAC_TARGET;
+    byId(campaigns, "c-meta-prospect").interpretation = `Acquisition cost is ${money(cac)} over the last 30 days${trend(cac, prospect.previous("cac"))}, ${under ? "under" : "above"} the ${money(PROSPECT_CAC_TARGET)} target. The stairwell film is doing most of the work; we’re testing whether a craft message can match it before Winter Light spend arrives.`;
+    Object.assign(byId(activity, "e7"), {
+      title: `Prospecting acquisition cost ${under ? "under" : "above"} target`,
+      detail: `${money(cac)} vs ${money(PROSPECT_CAC_TARGET)} target, last 30 days`,
+    });
+
+    const trade = fig["c-trade"];
+    const leads = trade.value("qualified_leads");
+    byId(campaigns, "c-trade").interpretation = `${leads} trade inquiries in the last 30 days${trend(leads, trade.previous("qualified_leads"))}. Sales says the quality is holding; next is measuring how many become specified projects.`;
+
+    const seo = fig["c-seo"];
+    const sessions = seo.value("sessions");
+    byId(campaigns, "c-seo").interpretation = `Six guides are live and brought ${sessions.toLocaleString("en-US")} organic sessions in the last 30 days${trend(sessions, seo.previous("sessions"))}. Two already rank on page one.`;
+
+    const autumn = fig["c-autumn"];
+    const vsGoal = autumn.value("revenue") / AUTUMN_GOAL;
+    const autumnCampaign = byId(campaigns, "c-autumn");
+    autumnCampaign.timeline[1].title = `Closed at ${percent(vsGoal, 0)} of revenue goal`;
+    autumnCampaign.interpretation = `${vsGoal >= 1 ? "Beat" : "Missed"} the revenue goal by ${percent(Math.abs(vsGoal - 1), 0)}. Early access for past customers drove 38% of launch revenue, which is why Winter Light opens with it.`;
+
+    const nb = fig["c-search-nb"];
+    const nbRoas = ratio(nb.value("roas"));
+    const budget = byId(approvals, "a-budget");
+    budget.why = `The campaign runs out of budget by about 2pm on most weekdays while returning ${nbRoas} on spend over the last 30 days. We’re missing profitable searches every afternoon.`;
+    budget.figures![2] = { label: "Return on spend, 30 days", value: nbRoas, note: `Target ${ratio(3)}` };
+    byId(byId(threads, "m-budget").messages, "m5").body = `Short version: non-brand search is capped by budget most weekdays by early afternoon, and it’s returning ${nbRoas} on spend. I’ve put the numbers in the approval. Happy to walk through it on a call.`;
+
+    const searchOrders = report.channels.find((c) => c.id === "paid_search")?.conversions ?? 0;
+    const brandShare = percent(searchOrders ? fig["c-search-brand"].value("conversions") / searchOrders : 0, 0);
+    Object.assign(byId(insights, "i-brand"), {
+      observation: `Paid search is generating volume, but branded searches account for ${brandShare} of its orders.`,
+      reasoning: `People searching for Halden by name mostly buy anyway, so the channel’s blended return overstates what it adds. Non-brand search is capped by budget while returning ${nbRoas} on spend.`,
+      metric: { label: "Brand share of search orders", value: brandShare },
+    });
+    Object.assign(byId(opportunities, "o-nonbrand"), {
+      observation: `Branded searches account for ${brandShare} of paid search orders. They’d mostly buy anyway, so they flatter the channel’s return.`,
+      evidence: { label: "Brand share of search orders", value: brandShare },
+    });
+
+    // Same precision as the Devices panel in Analytics.
+    const device = (label: string) => formatMetric("conversion_rate", report.devices?.find((d) => d.label === label)?.conversionRate ?? 0);
+    byId(insights, "i-mobile").metric = { label: "Mobile conversion rate", value: device("Mobile") };
+    byId(opportunities, "o-mobile").evidence = { label: "Mobile vs desktop conversion", value: `${device("Mobile")} vs ${device("Desktop")}` };
+
+    const step = (name: string) => report.journey?.find((j) => j.step === name)?.count ?? 0;
+    const completion = step("Checkout started") ? step("Orders") / step("Checkout started") : 0;
+    Object.assign(byId(opportunities, "o-checkout"), {
+      observation: `${percent(1 - completion, 0)} of checkouts that start don’t finish; exit surveys mention shipping damage and returns.`,
+      evidence: { label: "Checkout completion", value: percent(completion, 0) },
+    });
+
+    byId(insights, "i-winback").metric = { label: "Win-back revenue, 30 days", value: money(fig["c-winback"].value("revenue")) };
+  };
+
   return {
     client,
     users,
     sessionUserId: "u-morgan",
     specs,
     days,
-    paidChannels: ["paid_social", "paid_search", "linkedin"],
-    campaignChannel: { meta: "paid_social", google: "paid_search", linkedin: "linkedin", email: "email", seo: "organic" },
+    paidChannels,
+    campaignShares,
     targets: { roas: 3, cac: 95 },
     workstreams,
     tasks,
@@ -1067,5 +1193,6 @@ export function buildHalden(now: number): World {
     integrations,
     onboarding,
     prefs: { approvals: true, launches: true, deliverables: true, replies: true, reports: true, digest: "weekly" },
+    narrate,
   };
 }

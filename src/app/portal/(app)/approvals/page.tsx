@@ -4,7 +4,7 @@ import { requirePortal } from "@/portal/server";
 import { can, ROLE_LABEL } from "@/portal/access";
 import { ago, due, fmtDate } from "@/portal/format";
 import { hrefFor, REF_ICON } from "@/portal/nav";
-import { APPROVAL_CATEGORY } from "@/portal/status";
+import { APPROVAL_CATEGORY, awaitingYou } from "@/portal/status";
 import type { Approval, ApprovalCategory } from "@/portal/model";
 import { ApprovalList, type ListItem } from "@/components/portal/approvals/ApprovalList";
 import { Decision } from "@/components/portal/approvals/Decision";
@@ -45,14 +45,15 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
   const now = Date.now();
   const tz = session.client.timezone;
   const [approvals, people, changes] = await Promise.all([source.approvals(), source.people(), source.changes ? source.changes() : Promise.resolve([])]);
-  const changesForYou = changes.filter((c) => c.awaitingYou);
+  const awaiting = awaitingYou(approvals, changes);
+  const changesForYou = awaiting.changes;
   const openChanges = changes.filter((c) => c.status === "proposed");
 
   const show = sp.show === "decided" ? "decided" : "waiting";
   const cat = sp.cat && sp.cat in APPROVAL_CATEGORY ? (sp.cat as ApprovalCategory) : undefined;
   const byDue = (a: Approval, b: Approval) =>
     Number(b.priority === "high") - Number(a.priority === "high") || (a.dueAt ?? "~").localeCompare(b.dueAt ?? "~");
-  const waiting = approvals.filter((a) => a.state === "pending").sort(byDue);
+  const waiting = [...awaiting.approvals].sort(byDue);
   const decided = approvals.filter((a) => a.state !== "pending").sort((a, b) => (b.audit.at(-1)?.at ?? "").localeCompare(a.audit.at(-1)?.at ?? ""));
   const pool = (show === "waiting" ? waiting : decided).filter((a) => !cat || a.category === cat);
   const cats = [...new Set((show === "waiting" ? waiting : decided).map((a) => a.category))];
@@ -89,8 +90,8 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
       <PageHead
         title="Approvals"
         lead={
-          waiting.length + changesForYou.length
-            ? `${waiting.length + changesForYou.length} decision${waiting.length + changesForYou.length === 1 ? "" : "s"} waiting on you. Each one shows what it is, why it matters and what happens next.`
+          awaiting.count
+            ? `${awaiting.count} decision${awaiting.count === 1 ? "" : "s"} waiting on you. Each one shows what it is, why it matters and what happens next.`
             : "Nothing is waiting on you. Decisions appear here the moment the team needs one."
         }
       />

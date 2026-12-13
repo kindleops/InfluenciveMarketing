@@ -1,5 +1,6 @@
 import type {
   ActivityEvent,
+  AnalyticsReport,
   Approval,
   Billing,
   Campaign,
@@ -7,6 +8,7 @@ import type {
   ClientTask,
   ClientUser,
   ContentItem,
+  DateRange,
   CreativeAsset,
   Deliverable,
   Experiment,
@@ -20,7 +22,16 @@ import type {
   Opportunity,
   Workstream,
 } from "../../model";
-import type { ChannelSpec, Day } from "./metrics";
+import type { CampaignFigures, CampaignShare, ChannelSpec, Day } from "./metrics";
+
+/** Figures derived from the daily results for the default window (the last 30 complete days). */
+export interface Figures {
+  range: DateRange;
+  /** The account report for that window: what Overview and Analytics show. */
+  report: AnalyticsReport;
+  /** Each campaign's figures for that window (whole flight once finished). */
+  campaigns: Record<string, CampaignFigures>;
+}
 
 /** Everything the fixture source knows about one client. */
 export interface World {
@@ -31,7 +42,8 @@ export interface World {
   specs: ChannelSpec[] | null;
   days: Day[];
   paidChannels: string[];
-  campaignChannel: Record<string, string>;
+  /** Each campaign's slice of the channel results; campaigns not listed report no results. */
+  campaignShares: Record<string, CampaignShare>;
   targets: Partial<Record<MetricKey, number>>;
   workstreams: Workstream[];
   tasks: ClientTask[];
@@ -50,4 +62,6 @@ export interface World {
   integrations: Integration[];
   onboarding: OnboardingStep[];
   prefs: NotificationPrefs;
+  /** Rewrites copy that quotes derived figures, so it always matches them. */
+  narrate?: (f: Figures) => void;
 }

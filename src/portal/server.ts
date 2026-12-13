@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getPortal, type Portal } from "./source";
 import { ROLE_LABEL, can } from "./access";
 import { ago } from "./format";
+import { awaitingYou } from "./status";
 import type { ShellData } from "@/components/portal/shell/types";
 
 /** For pages inside the portal: the session, or off to the access screen. */
@@ -58,7 +59,7 @@ export async function loadShell(portal: Portal): Promise<ShellData> {
     },
     demo: session.demo,
     counts: {
-      approvals: approvals.filter((a) => a.state === "pending").length + changes.filter((c) => c.awaitingYou).length,
+      approvals: awaitingYou(approvals, changes).count,
       messages: threads.reduce((n, t) => n + t.unread, 0),
     },
     notifications: [...notifications]

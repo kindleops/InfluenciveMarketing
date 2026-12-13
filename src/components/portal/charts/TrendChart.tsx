@@ -92,11 +92,13 @@ export function TrendChart({
     const ih = height - m.top - m.bottom;
     const x = (i: number) => left + (series.length === 1 ? iw / 2 : (i / (series.length - 1)) * iw);
     const y = (v: number) => m.top + ih - ((v - lo) / (hi - lo)) * ih;
+    // A gap (no reading that day) ends the line; the next reading starts a new one.
     const path = (get: (p: (typeof series)[number]) => number | undefined) =>
       series
         .map((p, i) => {
           const v = get(p);
-          return v === undefined ? "" : `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+          const gap = i === 0 || get(series[i - 1]) === undefined;
+          return v === undefined ? "" : `${gap ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
         })
         .join("");
     const xt = Math.max(2, Math.min(6, series.length, Math.floor(iw / 88)));
