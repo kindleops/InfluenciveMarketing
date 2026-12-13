@@ -1,0 +1,119 @@
+/* The system drawing: an illuminated axonometric model on obsidian. */
+
+.wrap { position: relative; width: 100%; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.column { display: none; max-width: 440px; margin: 0 auto; }
+@media (max-width: 1099px) {
+  .wide { display: none; }
+  .column { display: block; }
+}
+
+/* Ground plane */
+.lattice polyline { stroke: rgba(222, 236, 226, 0.045); stroke-width: 1; fill: none; }
+.boundary { fill: rgba(75, 246, 161, 0.012); stroke: rgba(222, 236, 226, 0.22); stroke-width: 1; stroke-dasharray: 0.0024 0.002; }
+.groundText { font-family: var(--s3-sans); font-variation-settings: "wdth" 80; font-size: 12.5px; letter-spacing: 0.04em; fill: rgba(222, 236, 226, 0.42); }
+.column .groundText { font-size: 11px; }
+
+/* Conduits */
+.pipeShadow { stroke: rgba(0, 0, 0, 0.55); stroke-width: 7; stroke-linecap: round; }
+.pipe { stroke: rgba(222, 236, 226, 0.26); stroke-width: 1.4; transition: stroke var(--s3-ui) var(--s3-ease-move); }
+.pipeLit { stroke: rgba(75, 246, 161, 0.62); }
+.pipeFail { stroke: var(--be-ver); }
+.pipeSkip { stroke-dasharray: 0.015 0.025; stroke: rgba(222, 236, 226, 0.16); }
+.cut line { stroke: var(--be-ver); stroke-width: 2.4; stroke-linecap: square; }
+
+/* Blocks: obsidian faces lit from the upper left */
+.fTop { fill: #1d2023; stroke: rgba(230, 240, 234, 0.34); stroke-width: 1; stroke-linejoin: round; }
+.fLeft { fill: #121416; stroke: rgba(230, 240, 234, 0.2); stroke-width: 1; stroke-linejoin: round; }
+.fRight { fill: #0b0c0e; stroke: rgba(230, 240, 234, 0.16); stroke-width: 1; stroke-linejoin: round; }
+.screen { fill: rgba(75, 246, 161, 0.07); stroke: rgba(75, 246, 161, 0.3); stroke-width: 0.8; }
+.etch { stroke: rgba(230, 240, 234, 0.16); stroke-width: 1; }
+.code { stroke: rgba(230, 240, 234, 0.13); stroke-width: 0.9; }
+.codeLit { stroke: var(--be-ph); stroke-width: 1.3; filter: drop-shadow(0 0 3px rgba(75, 246, 161, 0.8)); }
+.faceText { font-family: var(--s3-mono); fill: rgba(230, 240, 234, 0.5); letter-spacing: 0.02em; }
+.tick { stroke: rgba(230, 240, 234, 0.32); stroke-width: 1; }
+.tickLit { stroke: var(--be-ph); stroke-width: 1.6; }
+.slabLit .fTop { fill: #17362a; stroke: var(--be-ph); }
+.slabLit .fLeft, .slabLit .fRight { stroke: rgba(75, 246, 161, 0.7); }
+.slabLit .faceText { fill: var(--be-ph); }
+.ext .fTop, .ext .fLeft, .ext .fRight { fill: rgba(12, 13, 15, 0.6); stroke-dasharray: 0.018 0.014 !important; }
+.ringBase { fill: none; stroke: rgba(230, 240, 234, 0.18); stroke-width: 1; }
+.ring { fill: none; stroke: var(--be-ph); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+
+.pool { fill: var(--pool); opacity: 0; transition: opacity 420ms var(--s3-ease-out); }
+
+/* States */
+.done .fTop { stroke: rgba(75, 246, 161, 0.45); }
+.active .pool { opacity: 1; }
+.active .fTop { fill: #183428; stroke: var(--be-ph); }
+.active .fLeft { fill: #0f1d17; stroke: rgba(75, 246, 161, 0.75); }
+.active .fRight { fill: #0a130f; stroke: rgba(75, 246, 161, 0.6); }
+.fail .pool { fill: var(--poolf); opacity: 1; }
+.fail .fTop { fill: #2f1712; stroke: var(--be-ver); }
+.fail .fLeft, .fail .fRight { stroke: rgba(255, 85, 51, 0.7); }
+.skip { opacity: 0.38; }
+.skip .fTop, .skip .fLeft, .skip .fRight { stroke-dasharray: 0.02 0.025 !important; }
+
+/* Labels */
+.lName { font-family: var(--s3-sans); font-variation-settings: "wdth" 78; font-weight: 620; font-size: 17px; fill: #e8ece9; letter-spacing: 0.005em; }
+.lMetric { font-family: var(--s3-mono); font-size: 12.5px; fill: rgba(222, 236, 226, 0.55); font-variant-numeric: tabular-nums; }
+.column .lName { font-size: 15px; }
+.column .lMetric { font-size: 12px; }
+.l_active .lMetric, .l_done .lMetric { fill: rgba(75, 246, 161, 0.9); }
+.l_fail .lName { fill: #ffb4a3; }
+.l_fail .lMetric { fill: var(--be-ver); }
+.l_skip { opacity: 0.45; }
+.waitText { font-family: var(--s3-mono); font-size: 13px; fill: var(--be-ph); }
+
+/* Packet */
+.packet { pointer-events: none; opacity: 0; }
+.core { fill: #eafff3; }
+.halo { fill: rgba(75, 246, 161, 0.22); filter: blur(4px); }
+.evt { display: none; fill: #eafff3; }
+.packet[data-kind="response"] .core { fill: none; stroke: #eafff3; stroke-width: 2; }
+.packet[data-kind="event"] .core { display: none; }
+.packet[data-kind="event"] .evt { display: block; }
+.packet[data-fail="1"] .core, .packet[data-fail="1"] .evt { fill: var(--be-ver); stroke: var(--be-ver); }
+.packet[data-fail="1"][data-kind="response"] .core { fill: none; }
+.packet[data-fail="1"] .halo { fill: rgba(255, 85, 51, 0.28); }
+.trail { pointer-events: none; }
+.trail circle { fill: var(--be-ph); }
+.trail[data-fail="1"] circle { fill: var(--be-ver); }
+
+/* Construction: the model assembles itself on first paint (CSS only, so it
+   also runs without JavaScript; the end state is the resting state). */
+@media (prefers-reduced-motion: no-preference) {
+  .lattice { animation: be-fade 900ms var(--s3-ease-out) both; }
+  .boundary { stroke-dasharray: 1; animation: be-draw 1100ms var(--s3-ease-move) 150ms both, be-dash 0s linear 1300ms forwards; }
+  .block { animation: be-rise 640ms var(--s3-ease-out) both; animation-delay: calc(240ms + var(--i) * 75ms); }
+  .block polygon { stroke-dasharray: 1; animation: be-draw 700ms var(--s3-ease-move) both; animation-delay: calc(200ms + var(--i) * 75ms); }
+  .conduits .pipe { stroke-dasharray: 1; animation: be-draw 520ms var(--s3-ease-move) both; animation-delay: calc(820ms + var(--i) * 60ms); }
+  .conduits .pipeSkip { animation: none; stroke-dasharray: 0.015 0.025; }
+  .label { animation: be-fade 500ms var(--s3-ease-out) both; animation-delay: calc(1000ms + var(--i) * 40ms); }
+  .groundText { animation: be-fade 600ms var(--s3-ease-out) 1100ms both; }
+}
+@keyframes be-fade { from { opacity: 0; } }
+@keyframes be-rise { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes be-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes be-dash { to { stroke-dasharray: 0.0024 0.002; } }
+
+/* Live caption in the open interior of the chevron */
+.caption { position: absolute; left: 50%; top: 66%; transform: translateX(-50%); text-align: center; color: #e8ece9; width: min(36%, 520px); pointer-events: none; }
+.caption p { margin: 0; }
+.capRun { font-family: var(--s3-sans); font-variation-settings: "wdth" 85; font-size: clamp(14px, 1vw, 17px); color: rgba(222, 236, 226, 0.66); }
+.capId { font-family: var(--s3-mono); font-size: 0.86em; color: rgba(222, 236, 226, 0.5); margin-right: 0.5em; }
+.capMs { font-family: var(--s3-mono); font-weight: 400; font-size: clamp(44px, 4.4vw, 84px); letter-spacing: -0.04em; line-height: 1.04; font-variant-numeric: tabular-nums; color: var(--be-ph); text-shadow: 0 0 28px rgba(75, 246, 161, 0.35); }
+.capSpan { font-family: var(--s3-mono); font-size: clamp(13px, 0.95vw, 16px); color: rgba(222, 236, 226, 0.75); min-height: 1.5em; }
+.capOk { color: var(--be-ph); }
+.capFail { color: var(--be-ver); }
+.capAt { color: rgba(222, 236, 226, 0.5); }
+@media (max-width: 1099px) {
+  .caption {
+    position: relative; left: auto; top: auto; transform: none; width: auto; text-align: left; margin: 0 auto 14px; max-width: 440px;
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px;
+    border-top: 1px solid var(--be-line); border-bottom: 1px solid var(--be-line); padding: 10px 0;
+  }
+  .capRun { grid-column: 1; }
+  .capMs { grid-column: 2; grid-row: 1 / span 2; font-size: 34px; text-shadow: none; }
+  .capSpan { grid-column: 1; }
+}

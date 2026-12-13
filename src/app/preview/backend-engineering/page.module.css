@@ -1,0 +1,17 @@
+/* Back-end engineering world: obsidian field, phosphor green for live and
+   healthy states, vermilion only for failures. */
+.page {
+  --be-bg: #08090a;
+  --be-ink: #e6ebe7;
+  --be-ink2: rgba(222, 236, 226, 0.66);
+  --be-ink3: rgba(222, 236, 226, 0.44);
+  --be-line: rgba(222, 236, 226, 0.085);
+  --be-line2: rgba(222, 236, 226, 0.18);
+  --be-ph: #4bf6a1;
+  --be-ver: #ff5533;
+  position: relative;
+  background: var(--be-bg);
+  color: var(--be-ink);
+  min-height: 100vh;
+  overflow-x: clip;
+}

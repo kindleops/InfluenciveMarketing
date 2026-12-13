@@ -38,8 +38,8 @@ export const BAD_BODY = `{
 export const PRESETS: { id: PresetId; label: string; flag: string; inputs: Inputs }[] = [
   { id: "valid", label: "Valid request", flag: "--payload ok", inputs: { auth: "bearer", body: VALID_BODY, receiver: "up", key: "new" } },
   { id: "badPayload", label: "Bad payload", flag: "--payload bad", inputs: { auth: "bearer", body: BAD_BODY, receiver: "up", key: "new" } },
-  { id: "noAuth", label: "Missing token", flag: "--no-auth", inputs: { auth: "none", body: VALID_BODY, receiver: "up", key: "new" } },
-  { id: "receiverDown", label: "Receiver down", flag: "--receiver down", inputs: { auth: "bearer", body: VALID_BODY, receiver: "down", key: "new" } },
+  { id: "noAuth", label: "Missing auth", flag: "--no-auth", inputs: { auth: "none", body: VALID_BODY, receiver: "up", key: "new" } },
+  { id: "receiverDown", label: "Webhook down", flag: "--receiver down", inputs: { auth: "bearer", body: VALID_BODY, receiver: "down", key: "new" } },
   { id: "duplicate", label: "Same key twice", flag: "--key reuse", inputs: { auth: "bearer", body: VALID_BODY, receiver: "up", key: "reuse" } },
 ];
 
@@ -53,7 +53,7 @@ export const FILES: Record<FileId, { name: string; code: string }> = {
     code: `// edge.ts · runs in front of the API, before application code
 export default {
   async fetch(req: Request) {
-    const caller = req.headers.get("authorization") ?? clientIp(req);
+    const caller = bearer(req) ?? clientIp(req);
     const quota = await limiter.take(caller, { perMinute: 60 });
     if (!quota.ok) return problem(429, "Too many requests");
 
@@ -71,8 +71,9 @@ export async function requireScope(req: Request, scope: Scope) {
   if (!token) throw new HttpError(401, "Sign in required");
 
   const session = await sessions.verify(token);
-  if (!session) throw new HttpError(401, "Token expired or revoked");
-  if (!session.scopes.includes(scope)) throw new HttpError(403, "Missing scope");
+  if (!session) throw new HttpError(401, "Token expired");
+  if (!session.scopes.includes(scope))
+    throw new HttpError(403, "Missing scope");
 
   log.info("auth.ok", { tenant: session.tenantId, scope });
   return session;
@@ -97,7 +98,7 @@ export async function POST(req: Request) {
 
   return idempotent(session.tenantId, key, async () => {
     const parsed = ServiceRequestInput.safeParse(await req.json());
-    if (!parsed.success) return problem(422, parsed.error.flatten());
+    if (!parsed.success) return invalid(parsed.error);
 
     const row = await db.transaction(async (tx) => {
       const r = await tx.insert(serviceRequests).values({
@@ -109,7 +110,7 @@ export async function POST(req: Request) {
       return r;
     });
 
-    return Response.json({ id: row.id, status: row.status }, { status: 201 });
+    return Response.json(toDto(row), { status: 201 });
   });
 }
 `,
@@ -126,18 +127,23 @@ export async function relay() {
 }
 
 export async function deliver(event: OutboxRow, attempt: number) {
-  const body = JSON.stringify({ id: event.id, type: event.topic, data: event.payload });
+  const body = JSON.stringify({
+    id: event.id, type: event.topic, data: event.payload,
+  });
   const t = Math.floor(Date.now() / 1000);
   const sig = hmacSha256(signingKey, \`\${t}.\${body}\`);
 
   const res = await fetch(endpoint.url, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-signature": \`t=\${t},v1=\${sig}\` },
+    headers: {
+      "content-type": "application/json",
+      "x-signature": \`t=\${t},v1=\${sig}\`,
+    },
     body,
     signal: AbortSignal.timeout(8_000),
   });
 
-  if (res.ok) return outbox.markDelivered(event.id, { attempt, status: res.status });
+  if (res.ok) return outbox.delivered(event.id, attempt);
   const wait = BACKOFF_S[attempt - 1];
   if (wait === undefined) return deadLetter(event, res.status);
   return retryIn(wait, event, attempt + 1);
@@ -294,6 +300,8 @@ export type Store = {
 };
 
 export const BACKOFF_S = [30, 120, 600];
+/** Every run is drawn on the same first window, so scenarios compare at one scale. */
+export const AXIS_MS = 62;
 
 export function computeRun(inputs: Inputs, store: Store): Run {
   const n = store.runIndex;
@@ -351,7 +359,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
     L(5.3, "INFO", "http", `401 POST /v1/service-requests 5.3ms rid=${requestId}`, "respond");
     return finish({
       inputs,
-      label: "Missing token",
+      label: "Missing auth",
       status: 401,
       statusText: "Unauthorized",
       respondAt: 5.3,
@@ -369,7 +377,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       },
       key,
       requestId,
-      windows: [{ from: 0, to: 32 }],
+      windows: [{ from: 0, to: AXIS_MS }],
     });
   }
 
@@ -428,7 +436,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       },
       key,
       requestId,
-      windows: [{ from: 0, to: 32 }],
+      windows: [{ from: 0, to: AXIS_MS }],
     });
   }
   spans.push({
@@ -495,7 +503,7 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       },
       key,
       requestId,
-      windows: [{ from: 0, to: 32 }],
+      windows: [{ from: 0, to: AXIS_MS }],
     });
   }
 
@@ -571,11 +579,11 @@ export function computeRun(inputs: Inputs, store: Store): Run {
   L(38.9, "INFO", "queue", `published topic=service_request.created outbox=${outboxId} partition=3`, "relay");
 
   const deliverLines = range("worker", "const body = JSON.stringify(", "signal: AbortSignal.timeout");
-  const [okL, waitL, retryL] = lines("worker", "if (res.ok) return outbox.markDelivered", "const wait = BACKOFF_S[attempt - 1]", "return retryIn(");
+  const [okL, waitL, retryL] = lines("worker", "if (res.ok) return outbox.delivered", "const wait = BACKOFF_S[attempt - 1]", "return retryIn(");
   const sigFor = (k: number) => `t=${1781334067 + k},v1=${hex(n * 13 + k, 4)}…${hex(n * 17 + k, 4)}`;
   const failures = inputs.receiver === "down" ? 2 : 0;
   let t0 = 40.2;
-  let windows: Run["windows"] = [{ from: 0, to: 62 }];
+  const windows: Run["windows"] = [{ from: 0, to: AXIS_MS }];
   for (let a = 1; a <= failures + 1; a++) {
     const ok = a > failures;
     const dur = ok ? 17.7 : 12.4;
@@ -611,13 +619,12 @@ export function computeRun(inputs: Inputs, store: Store): Run {
       t0 = next;
     }
   }
-  if (failures) windows = windows.map((w, i) => (i === 0 ? { from: 0, to: 62 } : w));
-  const last = attempts[attempts.length - 1];
+    const last = attempts[attempts.length - 1];
   const end = last.start + last.dur + 1;
 
   return finish({
     inputs,
-    label: failures ? "Receiver down" : "Valid request",
+    label: failures ? "Webhook down" : "Valid request",
     status: 201,
     statusText: "Created",
     respondAt: 30.9,
@@ -665,7 +672,7 @@ export const PLAYBACK = 150;
 export const GAP_REAL = 1500;
 
 /** Knots mapping real playback time to simulated time. */
-export function knots(run: Run): [number, number][] {
+export function knots(run: Run, rate = PLAYBACK): [number, number][] {
   const out: [number, number][] = [[0, 0]];
   let real = 0;
   let sim = 0;
@@ -678,7 +685,7 @@ export function knots(run: Run): [number, number][] {
       out.push([real, sim]);
     }
     const to = Math.min(w.to, i === wins.length - 1 ? run.end : w.to);
-    real += (to - sim) * PLAYBACK;
+    real += (to - sim) * rate;
     sim = to;
     out.push([real, sim]);
   }
@@ -748,3 +755,163 @@ export const HISTORY: Row[] = [
 ];
 
 export const INITIAL_STORE: Store = { runIndex: 41, nextOutbox: 4182 };
+
+/* ---- Where the packet is: keyframes for the system drawing ------------- */
+
+/** The service, in the order a request travels through it. */
+export const CHAIN: NodeId[] = ["client", "edge", "auth", "handler", "db", "relay", "queue", "worker", "receiver"];
+
+export type PacketKind = "request" | "response" | "event";
+export type Keyframe = { node: NodeId; at: number; kind: PacketKind; fail?: boolean };
+
+/**
+ * The packet sits at a node while that node's span runs and travels between
+ * adjacent nodes in the gaps. A keyframe whose node is not adjacent to the
+ * previous one starts a new packet (the response, or the outbox event).
+ */
+export function keyframes(run: Run): Keyframe[] {
+  const out: Keyframe[] = [];
+  const span = (id: string) => run.spans.find((s) => s.id === id);
+  const enter = (s: Span) => s.start + Math.min(0.5, s.dur * 0.3);
+  const push = (node: NodeId, at: number, kind: PacketKind, fail?: boolean) => out.push({ node, at, kind, fail });
+
+  push("client", 0, "request");
+  const path: [string, NodeId][] = [["edge", "edge"], ["auth", "auth"], ["idem", "handler"], ["validate", "handler"], ["tx", "db"]];
+  let last: NodeId = "client";
+  let stop: Span | undefined;
+  for (const [id, node] of path) {
+    const s = span(id);
+    if (!s) continue;
+    if (node !== last) push(node, enter(s), "request");
+    push(node, s.start + s.dur, "request", s.status === "fail");
+    last = node;
+    if (s.status !== "ok") {
+      stop = s;
+      break;
+    }
+  }
+  // The response walks back to the caller during the respond span.
+  const respond = span("respond")!;
+  const back = CHAIN.slice(0, CHAIN.indexOf(last)).reverse();
+  const fail = run.status >= 400;
+  const t0 = Math.max(respond.start, stop ? stop.start + stop.dur : respond.start);
+  const t1 = run.respondAt;
+  back.forEach((node, i) => push(node, t0 + ((i + 1) / back.length) * (t1 - t0), "response", fail));
+
+  // After the response: the outbox event and every delivery attempt.
+  const relay = span("relay");
+  if (relay) {
+    push("db", relay.start - 0.2, "event");
+    push("relay", relay.start + 0.6, "event");
+    push("relay", relay.start + relay.dur, "event");
+    push("queue", relay.start + relay.dur + 0.5, "event");
+    const first = run.attempts[0];
+    push("queue", first.start - 0.6, "event");
+    push("worker", first.start, "event");
+    for (const a of run.attempts) {
+      push("worker", a.start + 0.8, "event");
+      push("receiver", a.start + a.dur * 0.55, "event");
+      push("worker", a.start + a.dur, "event", !a.ok);
+    }
+  }
+  return out;
+}
+
+/* ---- Verification: what this exchange proves -------------------------- */
+
+export type Assertion = { at: number; text: string };
+
+/** Invariants checked against the run. All hold: failures are handled, not hidden. */
+export function assertions(run: Run): Assertion[] {
+  const a: Assertion[] = [];
+  const r = run.respondAt;
+  // Every check resolves within the run, so a finished run shows every result.
+  const add = (at: number, text: string) => a.push({ at: Math.min(at, run.end), text });
+  if (run.status === 401) {
+    add(r, "401 is a declared response for this operation");
+    add(r + 0.2, "WWW-Authenticate header present");
+    add(r + 0.4, "No handler code ran");
+    add(r + 0.6, "No rows written, no event emitted");
+  } else if (run.status === 422 || run.status === 400) {
+    const fields = (() => {
+      try {
+        return Object.keys((JSON.parse(run.response.body) as { errors?: object }).errors ?? {}).join(", ");
+      } catch {
+        return "";
+      }
+    })();
+    add(r, `${run.status} is a declared response for this operation`);
+    add(r + 0.2, fields ? `Problem body names the fields: ${fields}` : "Problem body explains the parse error");
+    add(r + 0.4, "No transaction opened, no rows written");
+    add(r + 0.6, "No event emitted, no webhook sent");
+  } else if (run.statusText.includes("replayed")) {
+    add(r, "Same status and body as the first response");
+    add(r + 0.2, "Handler skipped: no second row");
+    add(r + 0.4, "No second event, no second webhook");
+  } else {
+    const commit = run.spans.find((s) => s.id === "commit")!;
+    add(commit.start + commit.dur, "Row and outbox event committed together");
+    add(r, "201 body matches the ServiceRequest schema");
+    add(r + 0.3, "Response stored against the idempotency key");
+    const first = run.attempts[0];
+    add(first.start + 1, "Webhook signed: HMAC-SHA256 over t.body");
+    if (run.attempts.length > 1) {
+      const second = run.attempts[1];
+      add(second.start, `Backoff honoured: next attempt after ${BACKOFF_S[0]} s`);
+    }
+    const last = run.attempts[run.attempts.length - 1];
+    add(last.start + last.dur, run.attempts.length > 1 ? `Delivered once after ${run.attempts.length - 1} failures, no duplicate` : "Delivered exactly once");
+  }
+  return a;
+}
+
+/** This run, written as the regression test that pins its behaviour. */
+export function asTest(run: Run): string {
+  const auth = run.inputs.auth === "bearer";
+  const name =
+    run.status === 401
+      ? "rejects a call without a token with 401"
+      : run.status === 422
+        ? "rejects an invalid payload with 422"
+        : run.status === 400
+          ? "rejects malformed JSON with 400"
+          : run.statusText.includes("replayed")
+            ? "replays the stored response for a reused key"
+            : run.attempts.length > 1
+              ? "retries a failed delivery with backoff"
+              : "creates a request and returns 201";
+  const lines = [
+    `it("${name}", async () => {`,
+    `  const res = await api.post("/v1/service-requests", body, {`,
+    `    token: ${auth ? "dispatcher" : "null"}, key: "${run.key}",`,
+    `  });`,
+    `  expect(res.status).toBe(${run.status});`,
+  ];
+  if (run.status === 422) {
+    const fields = Object.keys((JSON.parse(run.response.body) as { errors: object }).errors);
+    lines.push(`  expect(Object.keys(res.body.errors)).toEqual(${JSON.stringify(fields).replace(/,/g, ", ")});`);
+  }
+  if (run.status >= 400 || run.statusText.includes("replayed")) lines.push(`  expect(await db.count("service_requests")).toBe(before);`);
+  else lines.push(`  expect(await db.count("outbox", { delivered: true })).toBe(1);`);
+  if (run.attempts.length > 1) lines.push(`  expect(hook.attempts.map((a) => a.status)).toEqual([503, 503, 200]);`);
+  lines.push(`});`);
+  return lines.join("\n");
+}
+
+/** The contract suite, and which case each kind of run exercises. */
+export const SUITE: { name: string; ms: number; matches: (r: Run) => boolean }[] = [
+  { name: "creates a request and returns 201", ms: 41, matches: (r) => r.status === 201 && r.attempts.length === 1 },
+  { name: "rejects an invalid payload with 422", ms: 6, matches: (r) => r.status === 422 },
+  { name: "rejects malformed JSON with 400", ms: 3, matches: (r) => r.status === 400 },
+  { name: "rejects a call without a token with 401", ms: 3, matches: (r) => r.status === 401 },
+  { name: "rejects a viewer without requests:write with 403", ms: 4, matches: () => false },
+  { name: "replays the stored response for a reused key", ms: 9, matches: (r) => r.statusText.includes("replayed") },
+  { name: "commits the row and its event in one transaction", ms: 12, matches: (r) => r.status === 201 && !r.statusText.includes("replayed") },
+  { name: "retries a failed delivery with backoff", ms: 9, matches: (r) => r.attempts.length > 1 },
+  { name: "signs webhooks with HMAC-SHA256 over t.body", ms: 2, matches: (r) => r.attempts.length > 0 },
+];
+
+/** Human format for a backoff in seconds. */
+export const fmtWait = (s: number) => (s >= 60 ? `${s / 60} min` : `${s} s`);
+/** Milliseconds with one decimal and tabular-friendly output. */
+export const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(ms >= 10000 ? 1 : 2)} s` : `${ms.toFixed(1)} ms`);
