@@ -11,7 +11,7 @@ type Shot = { src: string; alt: string };
 export function Phone({
   shot,
   sizes = "(max-width: 760px) 70vw, 340px",
-  preload,
+  eager,
   className = "",
   style,
   children,
@@ -19,7 +19,7 @@ export function Phone({
 }: {
   shot: Shot;
   sizes?: string;
-  preload?: boolean;
+  eager?: boolean;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -37,7 +37,7 @@ export function Phone({
             <span className={d.batt} />
           </div>
           <div className={d.phoneShot}>
-            <Image src={shot.src} alt={shot.alt} fill sizes={sizes} quality={82} preload={preload} className={d.img} />
+            <Image src={shot.src} alt={shot.alt} fill sizes={sizes} quality={82} loading={eager ? "eager" : undefined} fetchPriority={eager ? "high" : undefined} className={d.img} />
             {children}
           </div>
           <div className={d.home} aria-hidden>
@@ -54,7 +54,7 @@ export function Phone({
 export function Display({
   shot,
   sizes = "(max-width: 760px) 100vw, 980px",
-  preload,
+  eager,
   className = "",
   stand = true,
   style,
@@ -63,7 +63,7 @@ export function Display({
 }: {
   shot: Shot;
   sizes?: string;
-  preload?: boolean;
+  eager?: boolean;
   className?: string;
   stand?: boolean;
   style?: CSSProperties;
@@ -75,7 +75,7 @@ export function Display({
     <figure className={`${d.display} ${className}`} style={style}>
       <div className={d.displayBody}>
         <div className={d.displayScreen}>
-          {layer ?? <Image src={shot.src} alt={shot.alt} fill sizes={sizes} quality={82} preload={preload} className={d.img} />}
+          {layer ?? <Image src={shot.src} alt={shot.alt} fill sizes={sizes} quality={82} loading={eager ? "eager" : undefined} fetchPriority={eager ? "high" : undefined} className={d.img} />}
           {children}
           <span className={d.glass} aria-hidden />
           <span className={d.sweep} aria-hidden />

@@ -146,7 +146,7 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
   }, [intensity]);
 
   return (
-    <div ref={wrap} className={s.silk} aria-hidden="false">
+    <div ref={wrap} className={s.silk}>
       <div className={s.poster} />
       <canvas ref={canvas} className={s.canvas} role="img" aria-label={label} />
     </div>

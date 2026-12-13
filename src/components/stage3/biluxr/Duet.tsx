@@ -35,7 +35,7 @@ const BEATS: Beat[] = [
     side: "member",
     title: "The member asks, in their own words.",
     caption: "A free-text composer on the member home asks What can we arrange. The request reaches the concierge’s queue with a first-response timer and an owner.",
-    phone: { shot: "home", cam: { x: 0.5, y: 0.6, s: 1.18 }, mark: P(62, 826, 1046, 778) },
+    phone: { shot: "home", mark: P(44, 812, 1082, 806) },
     desk: { shot: "queue", cam: { x: 0.55, y: 0.46, s: 1.22 }, mark: D(286, 434, 1277, 71) },
     travel: "out",
   },
@@ -46,7 +46,7 @@ const BEATS: Beat[] = [
     caption: "It turns the brief into intent, clarifying questions and a summary as schema-validated structured output. The reading is marked Awaiting review.",
     note: "In this capture the reading comes from the labelled demo heuristic, not from Claude: no key was present.",
     phone: { shot: "home" },
-    desk: { shot: "workspace", cam: { x: 0.86, y: 0.88, s: 2.15 }, mark: D(1176, 738, 388, 262) },
+    desk: { shot: "workspace", cam: { x: 0.8, y: 0.84, s: 1.8 }, mark: D(1176, 738, 388, 262) },
   },
   {
     flow: "Concierge review",
@@ -60,8 +60,8 @@ const BEATS: Beat[] = [
     flow: "Options",
     side: "member",
     title: "Options return to the phone.",
-    caption: "The member sees the request with its options ready: category, date, place and party, as the concierge set them.",
-    phone: { shot: "request", cam: { x: 0.5, y: 0.36, s: 1.2 }, mark: P(62, 492, 1046, 520) },
+    caption: "The request comes back to the member marked Options ready, with its category, date, place and party, and the concierge’s options below.",
+    phone: { shot: "request", mark: P(30, 470, 1110, 560) },
     desk: { shot: "workspace", idle: true },
     travel: "back",
   },
@@ -69,8 +69,8 @@ const BEATS: Beat[] = [
     flow: "Member decides",
     side: "member",
     title: "The member accepts or declines.",
-    caption: "Each option is held until a stated time and answered one by one. The arrangement stays the member’s decision.",
-    phone: { shot: "request", cam: { x: 0.5, y: 0.8, s: 1.32 }, mark: P(62, 1322, 1046, 520) },
+    caption: "Each option is held until a stated time and is accepted or declined one by one. The arrangement stays the member’s decision.",
+    phone: { shot: "request", mark: P(30, 1300, 1110, 500) },
     desk: { shot: "workspace", idle: true },
   },
 ];
@@ -78,8 +78,11 @@ const BEATS: Beat[] = [
 const BEAT_MS = 5200;
 const TRAVEL_MS = 1300;
 
-function camStyle(c?: Cam) {
+/* On a phone the desk is a third of its desktop width, so its camera pushes
+   further in to keep the highlighted region legible. */
+function camStyle(c?: Cam, boost = 1) {
   if (!c) return { transform: "translate(0,0) scale(1)" };
+  c = { ...c, s: 1 + (c.s - 1) * boost };
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
   const tx = clamp(0.5 - c.s * c.x, 1 - c.s, 0) * 100;
   const ty = clamp(0.5 - c.s * c.y, 1 - c.s, 0) * 100;
@@ -98,10 +101,10 @@ function Mark({ r, on }: { r?: Rect; on: boolean }) {
   );
 }
 
-export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
+export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staffNote?: string }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [ended, setEnded] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
   const deskRef = useRef<HTMLDivElement>(null);
@@ -111,6 +114,14 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
   const [geo, setGeo] = useState<{ w: number; h: number; d: string } | null>(null);
   const started = useRef(false);
   const reduced = useRef(false);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   const beat = BEATS[i];
 
@@ -202,17 +213,31 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
     return () => io.disconnect();
   }, [go]);
 
-  /* The playhead. */
+  /* The playhead: the current stop's rule fills over the beat. Written to
+     the DOM directly so a frame never re-renders the screens. */
+  const fills = useRef<(HTMLSpanElement | null)[]>([]);
+  const paint = useCallback((cur: number, k: number) => {
+    fills.current.forEach((el, n) => {
+      if (el) el.style.transform = `scaleX(${n < cur ? 1 : n === cur ? k : 0})`;
+    });
+  }, []);
+
   useEffect(() => {
-    if (!playing) return;
+    if (!playing) {
+      paint(i, 1);
+      return;
+    }
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
       const k = Math.min(1, (now - t0) / BEAT_MS);
-      setProgress(k);
+      paint(i, k);
       if (k >= 1) {
         if (i < BEATS.length - 1) go(i + 1);
-        else setPlaying(false);
+        else {
+          setPlaying(false);
+          setEnded(true);
+        }
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -224,16 +249,16 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", vis);
     };
-  }, [playing, i, go]);
+  }, [playing, i, go, paint]);
 
   const choose = (n: number) => {
     setPlaying(false);
-    setProgress(1);
+    setEnded(false);
     go(n);
   };
   const toggle = () => {
     if (playing) return setPlaying(false);
-    setProgress(0);
+    setEnded(false);
     if (i === BEATS.length - 1) go(0);
     setPlaying(true);
   };
@@ -249,7 +274,7 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
             <>
               <path ref={pathRef} d={geo.d} className={s.line} />
               <path ref={trailRef} d={geo.d} className={s.trail} />
-              <circle ref={pulseRef} r={4} cx={-20} cy={-20} className={s.pulse} />
+              <circle ref={pulseRef} r={5} cx={-20} cy={-20} className={s.pulse} />
             </>
           ) : null}
         </svg>
@@ -306,8 +331,8 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
                     const on = beat.desk.shot === k;
                     return (
                       <div key={k} className={s.layer} data-on={on || undefined} aria-hidden={!on}>
-                        <div className={s.cam} style={camStyle(on ? beat.desk.cam : undefined)}>
-                          <Image src={shots[k].src} alt={shots[k].alt} fill sizes="(max-width: 820px) 100vw, 900px" quality={82} className={d.img} />
+                        <div className={s.cam} style={camStyle(on ? beat.desk.cam : undefined, narrow ? 1.9 : 1)}>
+                          <Image src={shots[k].src} alt={shots[k].alt} fill sizes="(max-width: 900px) 200vw, 1600px" quality={82} className={d.img} />
                           <Mark r={on ? beat.desk.mark : undefined} on={on && !!beat.desk.mark} />
                         </div>
                       </div>
@@ -318,6 +343,7 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
               </div>
             </figure>
           </div>
+          {staffNote ? <p className={s.redact}>{staffNote}</p> : null}
         </div>
       </div>
 
@@ -325,7 +351,8 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
         <div className={s.copy} aria-live="polite">
           <p className={s.flowNow}>
             <span className={s.flowN}>{String(i + 1).padStart(2, "0")}</span>
-            {beat.flow}
+            <span>{beat.flow}</span>
+            <span className={s.flowSide}>{beat.side === "member" ? "On the member’s phone" : "In Command, at the concierge’s desk"}</span>
           </p>
           <h3 className={s.title} key={`t${i}`}>
             {beat.title}
@@ -337,14 +364,20 @@ export function Duet({ shots }: { shots: Record<Key, DuetShot> }) {
         <div className={s.transport}>
           <button type="button" className={s.play} onClick={toggle} aria-pressed={playing}>
             <span className={s.playIcon} data-playing={playing || undefined} aria-hidden />
-            {playing ? "Pause" : i === BEATS.length - 1 && progress >= 1 ? "Play again" : "Play the sequence"}
+            {playing ? "Pause" : ended ? "Play again" : "Play the request"}
           </button>
           <ol className={s.track} aria-label="The request, from brief to decision">
             {BEATS.map((b, n) => (
               <li key={b.flow} className={s.stop} data-done={n < i || undefined} data-now={n === i || undefined} data-side={b.side}>
                 <button type="button" onClick={() => choose(n)} aria-current={n === i ? "step" : undefined}>
                   <span className={s.rule}>
-                    <span className={s.fill} style={{ transform: `scaleX(${n < i ? 1 : n === i ? (playing ? progress : 1) : 0})` }} />
+                    <span
+                      className={s.fill}
+                      ref={(el) => {
+                        fills.current[n] = el;
+                      }}
+                      style={{ transform: `scaleX(${n < i || (n === i && !playing) ? 1 : 0})` }}
+                    />
                   </span>
                   <span className={s.stopLabel}>{b.flow}</span>
                   <span className={s.stopSide}>{b.side === "member" ? "Phone" : "Command"}</span>
