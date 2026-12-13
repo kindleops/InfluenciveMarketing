@@ -1,16 +1,19 @@
 {
-  // Preview worker for this site on Cloudflare Workers (OpenNext adapter).
-  // The worker name is deliberately brand-neutral; the brand is configuration.
-  // Production is a separate worker with its own config, secrets and database.
+  // Staging worker for this site on Cloudflare Workers (OpenNext adapter).
+  // The workers run inside a Cloudflare account shared with other businesses,
+  // so their names carry a dedicated ascervon- prefix: per-Worker API tokens,
+  // bindings and the audit log are scoped by these names. Production is a
+  // separate worker with its own config, secrets, Hyperdrive and database
+  // (docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md, DEPLOYMENT-RUNBOOK.md).
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "studio-preview",
+  "name": "ascervon-staging",
   "main": "cf-worker.mjs",
   "compatibility_date": "2026-11-20",
   // global_fetch_strictly_public: outbound fetch() can only reach the public
   // internet, which backs the SSRF guard in src/server/net/safeFetch.ts.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "studio-preview" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ascervon-staging" }],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
@@ -39,8 +42,8 @@
     // vars and bindings are not inherited from the preview above, so no test
     // switch can leak into production.
     "production": {
-      "name": "studio-production",
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "studio-production" }],
+      "name": "ascervon-production",
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ascervon-production" }],
       "triggers": { "crons": ["*/5 * * * *"] },
       "vars": { "DEPLOY_ENV": "production" }
       // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<production hyperdrive id>" }]

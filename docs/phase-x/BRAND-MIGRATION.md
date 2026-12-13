@@ -173,7 +173,8 @@ if renamed.
 | Test accounts `*@ascndix-dev.invalid` | `src/app/api/internal/dev/seed/route.ts:24-28`; `e2e/account-security.spec.ts:50,69,93,94,105,106`; `e2e/architect-ai.spec.ts:20`; `e2e/commercial.spec.ts:13`; `e2e/conversion.spec.ts:81`; `e2e/lifecycle.spec.ts:56,298`; `e2e/security.spec.ts:34,43,50,56` | Seed and specs must change together (the script does both). A seeded preview database keeps the old accounts and gains new ones; re-seed or ignore |
 | Code comments | `src/server/workforce.ts:12` ("ASCNDIX is …"); `src/server/commercial/register.ts:2` ("what Ascervon sells") | None. The script updates the first; the second is already right |
 | Repository name `InfluenciveMarketing` | GitHub; referenced in `docs/phase-iv/RUNBOOK.md:27`, `docs/phase-vi/DEPLOY-CLOUDFLARE.md:48` | Optional. If renamed, reconnect Workers Builds to the new name; GitHub redirects old clone URLs |
-| Brand-neutral already | `studio:consultant` (consultant transcript), package `brand-platform`, workers `studio-preview` / `studio-production` | No change |
+| Brand-neutral already | `studio:consultant` (consultant transcript), package `brand-platform` | No change |
+| Named for Ascervon on purpose | workers `ascervon-staging` / `ascervon-production` (dedicated, scoped resources in a shared Cloudflare account) | A rename means new Workers and re-attaching the domain; done only if the launch name changes |
 
 **Dual-read helper: described, not implemented.** All four keys are
 sessionStorage, so the exposure is one tab across one deploy, and adding a
@@ -246,7 +247,7 @@ text vs a lowercase wordmark), and written confirmation of trademark clearance.
    positioning/tagline, OG composition, social URLs, README mark text,
    `npm run env:manifest`).
 6. **Verify locally** (§7, steps 1–3), commit as **one** commit.
-7. **Preview**: deploy to `studio-preview`, run the deployed acceptance suite,
+7. **Preview**: deploy to `ascervon-staging`, run the deployed acceptance suite,
    do the visual review (§7, steps 4–9).
 8. **Domain** (founder authorization: DNS change): production build variables,
    custom domains, redirects, email DNS (§8). Rebuild production so the new
@@ -401,7 +402,7 @@ specs), and nothing named "ascndix" remains in `src/`, `public/`, the README or
     `https://ascervon.com/api/health` reports `environment: "production"` and the
     commit; no `X-Robots-Tag` on public pages, `noindex` on `/workspace`,
     `/portal`, `/p/`; `Strict-Transport-Security` present;
-    `studio-production.<subdomain>.workers.dev` no longer answers; the
+    `ascervon-production.<subdomain>.workers.dev` no longer answers; the
     Integrations screen's Resend check reports the sender domain verified.
 
 ## 8. Production domain preparation (inactive)
@@ -416,7 +417,7 @@ Domains resolve the zone by name within the account).
 
 ```jsonc
 "production": {
-  "name": "studio-production",
+  "name": "ascervon-production",
   // Serve only on the custom domains: no duplicate site on *.workers.dev.
   // (Today env.production would inherit "workers_dev": true from the top level.)
   "workers_dev": false,
@@ -424,7 +425,7 @@ Domains resolve the zone by name within the account).
     { "pattern": "ascervon.com", "custom_domain": true },
     { "pattern": "www.ascervon.com", "custom_domain": true }
   ],
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "studio-production" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ascervon-production" }],
   "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
     "DEPLOY_ENV": "production",
@@ -458,9 +459,9 @@ Changing any of them needs a rebuild and redeploy, not just a variable edit.
 | --- | --- | --- |
 | `www.ascervon.com/*` | `https://ascervon.com/$1`, 301, query kept | Cloudflare Redirect Rule (Single Redirect) on the `ascervon.com` zone; rules run before the Worker |
 | `http://` | `https://` | "Always Use HTTPS" on the zone |
-| `studio-production.<subdomain>.workers.dev` | none (disabled) | `"workers_dev": false` above |
+| `ascervon-production.<subdomain>.workers.dev` | none (disabled) | `"workers_dev": false` above |
 | An interim production domain, if launched before the switch (the runbook allows it) | `https://ascervon.com/$1`, 301, path and query kept | Redirect Rule or Bulk Redirect on the interim zone; keep the interim domain registered and redirecting for at least 12 months; Search Console change of address |
-| `studio-preview.<subdomain>.workers.dev` | none | Stays the Access-protected, noindex preview with its own database. Do not redirect it |
+| `ascervon-staging.<subdomain>.workers.dev` | none | Stays the Access-protected, noindex preview with its own database. Do not redirect it |
 | A legacy Vercel deployment, if one still exists (`vercel.json`, `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL` fallback in `brand.ts:28`) | `https://ascervon.com` | Remove the Vercel project, or set its domain to redirect; otherwise it is an indexable duplicate (`VERCEL_ENV=production`) |
 | Old logo URLs `/brand/ascndix-*.svg` | none | Never linked from the site; 404 is acceptable |
 

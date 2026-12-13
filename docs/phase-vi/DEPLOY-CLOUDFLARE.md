@@ -8,7 +8,7 @@ account identifiers or secrets.
 
 | File | Purpose |
 |---|---|
-| `wrangler.jsonc` | Preview worker `studio-preview` (top level) and a **prepared, undeployed** production worker `studio-production` (`env.production`). Worker names are brand-neutral. |
+| `wrangler.jsonc` | Preview worker `ascervon-staging` (top level) and a **prepared, undeployed** production worker `ascervon-production` (`env.production`). Worker names carry the `ascervon-` prefix so they can be scoped and audited inside the shared account. |
 | `cf-worker.mjs` | Worker entry: the OpenNext handler plus a Cron Trigger that calls the outbox runner with the `CRON_SECRET` bearer token. |
 | `open-next.config.ts` | Prerendered pages served from the build's static assets (read-only cache). |
 | `public/_headers` | Long-lived caching for hashed `/_next/static/*` files. |
@@ -46,13 +46,13 @@ Neon Free has no charge.
    secret (step 4) instead.
 3. **Workers Builds.** Workers & Pages → Create → Import a repository →
    `kindleops/InfluenciveMarketing`:
-   - Worker name: `studio-preview` (must match `wrangler.jsonc`)
+   - Worker name: `ascervon-staging` (must match `wrangler.jsonc`)
    - Production branch: `claude/website-elite-redesign-ser92e` (this worker is a
      preview, so its "production branch" is the branch under review)
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`
    - Build variable: `DEPLOY_ENV` = `preview`
-   - Build variable: `NEXT_PUBLIC_SITE_URL` = `https://studio-preview.<your-subdomain>.workers.dev`
+   - Build variable: `NEXT_PUBLIC_SITE_URL` = `https://ascervon-staging.<your-subdomain>.workers.dev`
      (canonical tags, sitemap, and the links in proposals and invitations use it;
      without it they point at a placeholder domain)
 4. **Secrets** (worker → Settings → Variables and Secrets → type *Secret*).
@@ -66,7 +66,7 @@ Neon Free has no charge.
    enable **Cloudflare Access**, limited to your own email. For automated
    acceptance tests, create a Zero Trust **service token** and add a *Service Auth*
    policy to the same application.
-6. **Verify.** Open `https://studio-preview.<your-subdomain>.workers.dev/api/health`
+6. **Verify.** Open `https://ascervon-staging.<your-subdomain>.workers.dev/api/health`
    (signed in through Access). Expect `environment: "preview"`, `database.driver:
    "postgres"`, `reachable: true`, 4 migrations, and the deployed commit.
 
@@ -84,7 +84,7 @@ What the preview can't do, by configuration:
 ## Deployed acceptance suite
 
 ```
-E2E_BASE_URL=https://studio-preview.<subdomain>.workers.dev \
+E2E_BASE_URL=https://ascervon-staging.<subdomain>.workers.dev \
 E2E_SEED_TOKEN=<SEED_TOKEN> CF_ACCESS_CLIENT_ID=<id> CF_ACCESS_CLIENT_SECRET=<secret> \
 npx playwright test -c playwright.deployed.config.ts
 ```

@@ -35,7 +35,7 @@ have side effects:
 | Test accounts `*@ascndix-dev.invalid` | `src/app/api/internal/dev/seed/route.ts`, `e2e/*.spec.ts` | Test fixtures on a reserved domain. Rename together, or leave as is. |
 | Consultant transcript key `studio:consultant` | `ConsultantChat.tsx` | Already brand-neutral; no change needed. |
 | Package name `brand-platform` | `package.json` | Neutral; no change needed. |
-| Worker names `studio-preview`, `studio-production` | `wrangler.jsonc` | Deliberately brand-neutral; no change needed. |
+| Worker names (now `ascervon-staging`, `ascervon-production`) | `wrangler.jsonc` | Renamed in Phase X for scoping inside a shared Cloudflare account. |
 | Repository name `InfluenciveMarketing` | GitHub | Optional rename. Update the Workers Builds connection afterwards. |
 
 ## Copy and documentation
