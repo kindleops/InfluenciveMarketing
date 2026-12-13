@@ -73,7 +73,7 @@ desktop and phone captures, recordings, accessibility and performance measuremen
 
 | Phase II event | Effect on Labs |
 |---|---|
-| Flagship approvals | Unlock the matching signature components and the cross-links from those pages |
+| Flagship approvals | Allow release of the matching signature components and the cross-links from those pages |
 | Stage 4 shared system | Engines move into a neutral module shared by the site and Labs (Appendix A) |
 | Navigation approval | Adds the "Labs" utility to the header |
 | Typography decision | If Schibsted Grotesk or Archivo is retired, Labs division type systems follow |

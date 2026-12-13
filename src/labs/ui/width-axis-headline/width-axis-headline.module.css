@@ -26,8 +26,9 @@
 
 .glyph {
   position: absolute;
-  inset: 0 auto 0 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  display: flex;
+  justify-content: center;
   white-space: pre;
   font-variation-settings: "wdth" var(--w-to), "wght" var(--g-to);
 }
@@ -49,7 +50,7 @@
 
 .root[data-trigger="pointer"] .glyph {
   position: static;
-  transform: none;
+  display: inline;
   --p: 0;
   font-variation-settings:
     "wdth" calc(var(--w-to) + (var(--w-peak) - var(--w-to)) * var(--p)),
