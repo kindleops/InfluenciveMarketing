@@ -89,7 +89,7 @@ export function Concierge() {
             <li>quiet room, high floor</li>
           </ul>
         </header>
-        <ol className={s.messages} ref={threadRef}>
+        <ol className={s.messages} ref={threadRef} tabIndex={0} aria-label="Conversation">
           {state.messages.map((m, i) => (
             <li key={i} className={s.msg} data-from={m.from}>
               <p>{m.text}</p>
@@ -110,7 +110,7 @@ export function Concierge() {
               Send
             </button>
           </div>
-          <div className={s.suggest} aria-label="Or try one of these">
+          <div className={s.suggest} role="group" aria-label="Or try one of these">
             {SUGGEST.map((q) => (
               <button key={q} type="button" onClick={() => send(q)}>
                 {q}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { check, DAYS, dateNum, dow, free, KINDS, longDate, MONTHS, reference, rules, shortDate, type RoomKind } from "./reservations-engine";
+import { check, DAYS, dateNum, dow, free, KINDS, longDate, monthOf, MONTHS, reference, rules, shortDate, type RoomKind } from "./reservations-engine";
+import { radioKeys } from "./radio-keys";
 import s from "./reservations.module.css";
 
 const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six"];
@@ -16,7 +17,7 @@ export function Reservations() {
   const [hover, setHover] = useState<number | null>(null);
   const [focusDay, setFocusDay] = useState(11);
   const [month, setMonth] = useState(0); // phone: one month at a time
-  const [held, setHeld] = useState<{ ref: string; kind: RoomKind; a: number; d: number } | null>(null);
+  const [held, setHeld] = useState<{ ref: string; kind: RoomKind; a: number; d: number; guests: number } | null>(null);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
 
   const end = d ?? (hover !== null && hover > a ? hover : null);
@@ -32,6 +33,17 @@ export function Reservations() {
       setD(null);
     }
     setFocusDay(day);
+    setMonth(monthOf(day));
+  };
+  // Phone: one month is shown at a time. The calendar's single tab stop must
+  // always be a day in the visible month, so move it along with the month.
+  const showMonth = (mi: number) => {
+    setMonth(mi);
+    if (monthOf(focusDay) !== mi) setFocusDay(monthOf(a) === mi ? a : MONTHS[mi].start);
+  };
+  const changeGuests = (by: number) => {
+    setHeld(null);
+    setGuests((g) => Math.max(1, Math.min(4, g + by)));
   };
   const applyAlt = (k: RoomKind, alt: { a: number; d: number }) => {
     setHeld(null);
@@ -39,7 +51,7 @@ export function Reservations() {
     setD(alt.d);
     setKind(k);
     setFocusDay(alt.a);
-    setMonth(alt.a < 31 ? 0 : 1);
+    setMonth(monthOf(alt.a));
   };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, day: number) => {
     const map: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -50,7 +62,7 @@ export function Reservations() {
     if (to < 0 || to >= DAYS) return;
     e.preventDefault();
     setFocusDay(to);
-    setMonth(to < 31 ? 0 : 1);
+    setMonth(monthOf(to));
     if (d === null) setHover(to);
     requestAnimationFrame(() => cells.current[to]?.focus());
   };
@@ -64,11 +76,11 @@ export function Reservations() {
           <p className={s.calTitle}>
             <span>Wrenmoor House</span> Reservations
           </p>
-          <div className={s.monthNav} aria-label="Month">
-            <button type="button" onClick={() => setMonth(0)} aria-pressed={month === 0}>
+          <div className={s.monthNav} role="group" aria-label="Month">
+            <button type="button" onClick={() => showMonth(0)} aria-pressed={month === 0}>
               March
             </button>
-            <button type="button" onClick={() => setMonth(1)} aria-pressed={month === 1}>
+            <button type="button" onClick={() => showMonth(1)} aria-pressed={month === 1}>
               April
             </button>
           </div>
@@ -142,13 +154,23 @@ export function Reservations() {
           ))}
         </div>
 
-        <div className={s.kinds} role="radiogroup" aria-label="Kind of room">
+        <div
+          className={s.kinds}
+          role="radiogroup"
+          aria-label="Kind of room"
+          onKeyDown={(e) =>
+            radioKeys(e, (n) => {
+              setKind(KINDS[n].id);
+              setHeld(null);
+            })
+          }
+        >
           {KINDS.map((k) => {
             const v = verdicts?.find((x) => x.kind === k.id);
             const status = !v ? "pending" : v.ok ? (v.left === 1 ? "last" : "free") : "no";
             return (
               <div key={k.id} className={s.kind} data-status={status} data-on={kind === k.id ? "" : undefined}>
-                <button type="button" role="radio" aria-checked={kind === k.id} className={s.kindMain} onClick={() => { setKind(k.id); setHeld(null); }}>
+                <button type="button" role="radio" aria-checked={kind === k.id} tabIndex={kind === k.id ? 0 : -1} className={s.kindMain} onClick={() => { setKind(k.id); setHeld(null); }}>
                   <span className={s.kindName}>{k.name}</span>
                   <span className={s.kindNote}>{k.note}</span>
                   <span className={s.kindStatus}>
@@ -194,11 +216,11 @@ export function Reservations() {
         <div className={s.guestRow}>
           <p className={s.lab}>Guests</p>
           <div className={s.stepper}>
-            <button type="button" onClick={() => setGuests((g) => Math.max(1, g - 1))} disabled={guests <= 1} aria-label="One guest fewer">
+            <button type="button" onClick={() => changeGuests(-1)} disabled={guests <= 1} aria-label="One guest fewer">
               −
             </button>
             <output aria-live="polite">{guests}</output>
-            <button type="button" onClick={() => setGuests((g) => Math.min(4, g + 1))} disabled={guests >= 4} aria-label="One guest more">
+            <button type="button" onClick={() => changeGuests(1)} disabled={guests >= 4} aria-label="One guest more">
               +
             </button>
           </div>
@@ -231,7 +253,7 @@ export function Reservations() {
                 Held · <span className={s.mono}>{held.ref}</span>
               </p>
               <p>
-                {KINDS.find((k) => k.id === held.kind)!.name}, {shortDate(held.a)} to {shortDate(held.d)}, for {guests === 1 ? "one guest" : `${WORDS[guests].toLowerCase()} guests`}. Held for twenty minutes, until <span className={s.mono}>10:36</span>.
+                {KINDS.find((k) => k.id === held.kind)!.name}, {shortDate(held.a)} to {shortDate(held.d)}, for {held.guests === 1 ? "one guest" : `${WORDS[held.guests].toLowerCase()} guests`}. Held for twenty minutes, until <span className={s.mono}>10:36</span>.
               </p>
               <p className={s.heldNext}>A reservations person confirms by email within the hour and asks the one question the house does not yet know: what time you expect to arrive.</p>
               <button type="button" className={s.release} onClick={() => setHeld(null)}>
@@ -243,7 +265,7 @@ export function Reservations() {
               type="button"
               className={s.hold}
               disabled={!chosen?.ok || d === null}
-              onClick={() => d !== null && setHeld({ ref: reference(kind, a, d), kind, a, d })}
+              onClick={() => d !== null && setHeld({ ref: reference(kind, a, d), kind, a, d, guests })}
             >
               {chosen?.ok ? `Hold the ${kindInfo.name}` : d === null ? "Choose a departure day" : "Not open for these nights"}
             </button>

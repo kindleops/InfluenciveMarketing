@@ -171,7 +171,7 @@ export function Backstage() {
                   <span className={s.who} data-sys={r.from === "System" ? "" : undefined}>{r.from === "System" ? "Prepared by the system" : r.from}</span>
                   {r.to && (
                     <span className={s.handoff}>
-                      <span className={s.arrow} aria-label="handed to">
+                      <span className={s.arrow} role="img" aria-label="handed to">
                         <svg viewBox="0 0 20 8" aria-hidden="true"><path d="M0 4h18M14 1l4 3-4 3" /></svg>
                       </span>
                       <span className={s.who}>{r.to}</span>

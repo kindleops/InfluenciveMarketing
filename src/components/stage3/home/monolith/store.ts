@@ -19,7 +19,8 @@ export type StageState = {
 
 type Listener = (s: StageState) => void;
 
-const state: StageState = { build: 0.38, automate: 0, grow: 0, shift: 0, work: 0, paused: false };
+const INITIAL: StageState = { build: 0.38, automate: 0, grow: 0, shift: 0, work: 0, paused: false };
+const state: StageState = { ...INITIAL };
 const listeners = new Set<Listener>();
 
 export const stage = {
@@ -33,6 +34,11 @@ export const stage = {
       }
     }
     if (changed) listeners.forEach((l) => l(state));
+  },
+  /** Back to the opening values. The store is module-level, so it outlives a
+      client navigation away from the page; the director calls this on mount. */
+  reset() {
+    stage.set(INITIAL);
   },
   subscribe(l: Listener) {
     listeners.add(l);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore, type CSSProperties } from "react";
+import { radioKeys } from "./radio-keys";
 import s from "./routefork.module.css";
 
 const RM = "(prefers-reduced-motion: reduce)";
@@ -99,9 +100,9 @@ export function RouteFork() {
           <b>Inbound requests</b>
           <span>Example workflow · simulated run</span>
         </p>
-        <div className={s.switch} role="radiogroup" aria-label="Run the workflow with">
+        <div className={s.switch} role="radiogroup" aria-label="Run the workflow with" onKeyDown={(e) => radioKeys(e, (n) => setSc((Object.keys(LABELS) as Scenario[])[n]))}>
           {(Object.keys(LABELS) as Scenario[]).map((k) => (
-            <button key={k} type="button" role="radio" aria-checked={sc === k} data-k={k} onClick={() => setSc(k)}>
+            <button key={k} type="button" role="radio" aria-checked={sc === k} tabIndex={sc === k ? 0 : -1} data-k={k} onClick={() => setSc(k)}>
               {LABELS[k]}
             </button>
           ))}

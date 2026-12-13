@@ -4,7 +4,7 @@
   --shift: 0;
   --hero-ink: #ecebe6;
   --hero-dim: #a4a39e;
-  --hero-faint: #6c6b67;
+  --hero-faint: #7d7c77; /* 4.8:1 on the stage ground */
   --hero-line: rgba(255, 255, 255, 0.1);
   position: relative;
   background: #060709;
@@ -308,7 +308,7 @@
   color: var(--s3-accent-glint);
 }
 .manifest li[data-state="queued"] {
-  color: #5f5e5a;
+  color: #7b7a75;
 }
 
 .register li {
@@ -342,7 +342,7 @@
   color: var(--s3-amber);
 }
 .register li[data-state="off"] {
-  color: #5f5e5a;
+  color: #7b7a75;
 }
 .register li[data-state="off"] i {
   opacity: 0.25;

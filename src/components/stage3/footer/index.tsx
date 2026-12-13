@@ -87,9 +87,9 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
           </li>
         </ul>
       </div>
-      <p className={s.name} aria-hidden="true">
-        {brand.name}
-      </p>
+      {/* Decoration only: drawn from data-name by CSS so it is not read as
+          low-contrast text (the name is announced in the legal row). */}
+      <p className={s.name} aria-hidden="true" data-name={brand.name} />
     </footer>
   );
 }

@@ -7,7 +7,13 @@ import s from "./monolith.module.css";
 /* The poster renders first (server HTML, no JS needed). The WebGL scene is a
    dynamic import that starts only on capable devices without reduced motion
    or save-data; it fades in over the poster once its first frame is drawn,
-   pauses off screen and in hidden tabs, and caps the pixel ratio. */
+   pauses off screen and in hidden tabs, and caps the pixel ratio.
+   It renders on demand: every frame while a transition runs, about 30 fps
+   for the idle motion, and not at all once settled with motion paused. Scroll
+   (stage changes), the pointer, resizes and unpausing wake it. A lost context
+   stops it for good and the poster comes back. */
+
+const IDLE_MS = 1000 / 30 - 2;
 
 const POSTERS = {
   build: { wide: "/stage3/home/monolith-build-wide.webp", tall: "/stage3/home/monolith-build-tall.webp" },
@@ -20,7 +26,11 @@ type Chapter = keyof typeof POSTERS;
 function webglAvailable() {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return false;
+    // Release the probe's context now rather than waiting for GC.
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }
@@ -48,18 +58,39 @@ export function MonolithCanvas({ label }: { label: string }) {
     let raf = 0;
     let visible = true;
     let onScreen = true;
+    let busy = true; // a transition is running: draw every frame
+    let lastDraw = 0;
     let handle: import("./scene").Monolith | null = null;
     const pointer = { x: 0, y: 0 };
     const mobileQ = window.matchMedia("(max-width: 820px)");
+    let unsubscribe = () => {};
 
+    const draw = (now: number) => {
+      if (!handle) return;
+      lastDraw = now;
+      busy = handle.frame(now, stage.get(), pointer, { mobile: mobileQ.matches });
+    };
     const loop = (now: number) => {
       raf = 0;
       if (!handle || !visible || !onScreen) return;
-      handle.frame(now, stage.get(), pointer, { mobile: mobileQ.matches });
+      if (!busy) {
+        // Settled: stop while paused; otherwise only the idle motion is left, at about 30 fps.
+        if (stage.get().paused) return;
+        if (now - lastDraw < IDLE_MS) {
+          raf = requestAnimationFrame(loop);
+          return;
+        }
+      }
+      draw(now);
       raf = requestAnimationFrame(loop);
     };
     const kick = () => {
       if (!raf && handle && visible && onScreen) raf = requestAnimationFrame(loop);
+    };
+    // Something changed (scroll, pointer, size, pause): draw until it settles.
+    const wake = () => {
+      busy = true;
+      kick();
     };
 
     const resize = () => {
@@ -67,25 +98,43 @@ export function MonolithCanvas({ label }: { label: string }) {
       const r = wrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, mobileQ.matches ? 1.5 : 1.75);
       handle.resize(r.width, r.height, dpr);
+      wake(); // resizing clears the drawing buffer
     };
 
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+      wake();
     };
     const onVis = () => {
       visible = document.visibilityState === "visible";
-      kick();
+      wake();
     };
     const io = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
-      kick();
+      wake();
     });
     const ro = new ResizeObserver(resize);
 
-    const onLost = (e: Event) => {
-      e.preventDefault();
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      io.disconnect();
+      ro.disconnect();
+      unsubscribe();
+      window.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("visibilitychange", onVis);
+      try {
+        handle?.dispose();
+      } catch {
+        /* the context is already gone */
+      }
+      handle = null;
+    };
+    // A lost context stops rendering for good; the poster (which follows the chapters) takes over.
+    const onLost = () => {
+      stop();
       setMode("poster");
       setReady(false);
     };
@@ -102,10 +151,11 @@ export function MonolithCanvas({ label }: { label: string }) {
         setMode("webgl");
         resize();
         // Draw one frame, then reveal the canvas over the poster.
-        handle.frame(performance.now(), stage.get(), pointer, { mobile: mobileQ.matches });
-        requestAnimationFrame(() => !disposed && setReady(true));
+        draw(performance.now());
+        requestAnimationFrame(() => !disposed && handle && setReady(true));
         io.observe(wrap);
         ro.observe(wrap);
+        unsubscribe = stage.subscribe(wake);
         window.addEventListener("pointermove", onPointer, { passive: true });
         document.addEventListener("visibilitychange", onVis);
         kick();
@@ -123,13 +173,8 @@ export function MonolithCanvas({ label }: { label: string }) {
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      ro.disconnect();
-      window.removeEventListener("pointermove", onPointer);
-      document.removeEventListener("visibilitychange", onVis);
+      stop();
       canvas.removeEventListener("webglcontextlost", onLost);
-      handle?.dispose();
     };
   }, []);
 

@@ -31,6 +31,7 @@ export function StageDirector({ sectionId }: { sectionId: string }) {
     const workRows = Array.from(section.querySelectorAll<HTMLElement>("[data-work]"));
     let raf = 0;
     let hoverWork = -1;
+    stage.reset(); // a fresh visit starts unpaused, on the title frame
 
     const update = () => {
       raf = 0;

@@ -18,7 +18,12 @@ import { LENS_WORK, type StageState } from "./store";
 
 export type Monolith = {
   resize(w: number, h: number, dpr: number): void;
-  frame(now: number, s: StageState, pointer: { x: number; y: number }, opts: { mobile: boolean }): void;
+  /**
+   * Advance and draw one frame. Returns true while something is still
+   * transitioning (the intro, damped stage values, pointer follow, node fades);
+   * false once settled, when only idle motion (if not paused) remains.
+   */
+  frame(now: number, s: StageState, pointer: { x: number; y: number }, opts: { mobile: boolean }): boolean;
   /** Snap the damped values to the target (first frame, reduced motion). */
   snap(s: StageState): void;
   capture(): string;
@@ -464,6 +469,10 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
   let t = 0;
   let introStart = Number.NaN;
   const px = { x: 0, y: 0 };
+  // Set by apply(): is any damped value still short of its target?
+  let moving = true;
+  const EPS = 5e-4;
+  const off = (a: number, b: number, eps = EPS) => Math.abs(a - b) > eps;
   let size = { w: 1, h: 1 };
   const m4 = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -512,6 +521,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
     cur.automate = damp(cur.automate, s.automate, k, dt);
     cur.grow = damp(cur.grow, s.grow, k * 0.8, dt);
     cur.shift = damp(cur.shift, s.shift, 4, dt);
+    moving = cur.intro < 1 || off(cur.build, targetBuild) || off(cur.automate, s.automate) || off(cur.grow, s.grow) || off(cur.shift, s.shift);
 
     const b = cur.build;
     const a = cur.automate;
@@ -551,6 +561,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
       const on = rev >= j.at - 0.001 && rev > 0 ? 1 : 0;
       const mat = n.material as THREE.MeshBasicMaterial;
       mat.opacity = damp(mat.opacity, on * 0.9 * fade, 8, dt);
+      if (off(mat.opacity, on * 0.9 * fade, 0.004)) moving = true;
     });
 
     // Lens.
@@ -607,6 +618,7 @@ export function createMonolith(canvas: HTMLCanvasElement, opts: { antialias: boo
       // Idle motion (bob, sway, pulses) only advances while not paused.
       apply(sec, t, dt, s, o.mobile);
       renderer.render(scene, camera);
+      return moving || off(px.x, pointer.x) || off(px.y, pointer.y);
     },
     snap(s) {
       cur.build = s.build;

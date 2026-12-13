@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { radioKeys } from "./radio-keys";
 import s from "./journey.module.css";
 
 /*
@@ -117,6 +118,10 @@ export function Journey() {
         <Choice label="Room" value={pref} set={setPref} opts={(Object.keys(PREF) as Pref[]).map((k) => [k, PREF[k].label])} />
       </div>
 
+      {/* One persistent live region with a one-line summary; the scene itself remounts (for its entrance) and is not live. */}
+      <p className={s.sr} role="status">
+        {`Moment ${i + 1} of ${MOMENTS.length}: ${m.title}. ${m.stage}.`}
+      </p>
       <div className={s.body}>
         <nav className={s.spine} aria-label="Moments of the stay">
           <ol ref={spineList}>
@@ -143,7 +148,7 @@ export function Journey() {
           </div>
         </nav>
 
-        <article className={s.scene} key={`${m.id}-${arrival}-${diet}-${pref}`} aria-live="polite">
+        <article className={s.scene} key={`${m.id}-${arrival}-${diet}-${pref}`}>
           <p className={s.kicker}>
             <span>Moment {m.n}</span>
             <span className={s.mono}>
@@ -303,9 +308,9 @@ function Choice<T extends string>({ label, value, set, opts }: { label: string; 
   return (
     <div className={s.choice}>
       <span className={s.choiceLab} aria-hidden="true">{label}</span>
-      <div role="radiogroup" aria-label={label} className={s.choiceOpts}>
+      <div role="radiogroup" aria-label={label} className={s.choiceOpts} onKeyDown={(e) => radioKeys(e, (n) => set(opts[n][0]))}>
         {opts.map(([id, l]) => (
-          <button key={id} type="button" role="radio" aria-checked={id === value} onClick={() => set(id)}>
+          <button key={id} type="button" role="radio" aria-checked={id === value} tabIndex={id === value ? 0 : -1} onClick={() => set(id)}>
             {l}
           </button>
         ))}

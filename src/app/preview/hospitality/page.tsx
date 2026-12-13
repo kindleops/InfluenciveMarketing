@@ -68,7 +68,7 @@ export default function HospitalityFlagship() {
   return (
     <div className={s.page}>
       <Stage3Nav tone="dark" current="hospitality" />
-      <main>
+      <main id="main">
         <Hero />
 
         {/* ---- Prologue ---- */}

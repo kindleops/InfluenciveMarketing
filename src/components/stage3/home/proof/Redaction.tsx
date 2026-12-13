@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { radioKeys } from "./radio-keys";
 import s from "./redact.module.css";
 
 /* The redacted JSON, elevated: the same payload as it arrives and as the
@@ -32,11 +33,11 @@ export function Redaction() {
           <b>refund_request</b>
           <span>Fictional customer · example data</span>
         </p>
-        <div className={s.switch} role="radiogroup" aria-label="Show the payload">
-          <button type="button" role="radio" aria-checked={!model} onClick={() => setView("raw")}>
+        <div className={s.switch} role="radiogroup" aria-label="Show the payload" onKeyDown={(e) => radioKeys(e, (n) => setView(n === 0 ? "raw" : "model"))}>
+          <button type="button" role="radio" aria-checked={!model} tabIndex={model ? -1 : 0} onClick={() => setView("raw")}>
             As received
           </button>
-          <button type="button" role="radio" aria-checked={model} onClick={() => setView("model")}>
+          <button type="button" role="radio" aria-checked={model} tabIndex={model ? 0 : -1} onClick={() => setView("model")}>
             As the model sees it
           </button>
         </div>

@@ -138,7 +138,11 @@ a.colTitle:hover {
 .base a:hover {
   color: var(--f-ink);
 }
-/* The name, set in type and debossed into the floor of the page. */
+/* The name, set in type and debossed into the floor of the page. Drawn by
+   ::before from data-name: it is decoration, not text. */
+.name::before {
+  content: attr(data-name);
+}
 .name {
   margin: 0;
   padding: 0 var(--s3-gutter);
