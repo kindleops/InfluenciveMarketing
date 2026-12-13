@@ -219,7 +219,7 @@
 .mark[data-k="unexercised"] { border: 1.25px dashed var(--bx-ink-on-paper); }
 .capList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
 .cap { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 18px 0 20px; border-top: 1px solid var(--bx-line); }
-.capN { font-family: var(--s3-sans); font-size: 12px; color: #77756f; font-variant-numeric: tabular-nums; padding-top: 4px; }
+.capN { font-family: var(--s3-sans); font-size: 12px; color: #67655f; font-variant-numeric: tabular-nums; padding-top: 4px; }
 .capName { margin: 0 0 6px; font-family: var(--s3-serif); font-weight: 400; font-size: 22px; line-height: 1.15; letter-spacing: -0.005em; }
 .capDetail { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; color: #33322f; }
 .capBasis { margin: 0; display: flex; gap: 8px; align-items: baseline; font-family: var(--s3-sans); font-size: 12.5px; line-height: 1.45; color: #55534f; }

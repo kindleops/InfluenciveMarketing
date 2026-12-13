@@ -40,6 +40,14 @@ void main(){
 export function Silk({ label, intensity = 1 }: { label: string; intensity?: number }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  // Read by the frame loop, so a new intensity never rebuilds the GL program.
+  const level = useRef(intensity);
+  const redraw = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    level.current = intensity;
+    redraw.current?.();
+  }, [intensity]);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -48,76 +56,114 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
     const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
     if (!gl) return; // poster stays
 
-    const compile = (type: number, src: string) => {
-      const sh = gl.createShader(type)!;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    type Res = { prog: WebGLProgram; vs: WebGLShader; fs: WebGLShader; buf: WebGLBuffer | null; uR: WebGLUniformLocation | null; uT: WebGLUniformLocation | null; uK: WebGLUniformLocation | null };
+    let res: Res | null = null;
+
+    const release = () => {
+      if (!res || gl.isContextLost()) {
+        res = null;
+        return;
+      }
+      gl.deleteBuffer(res.buf);
+      gl.detachShader(res.prog, res.vs);
+      gl.detachShader(res.prog, res.fs);
+      gl.deleteShader(res.vs);
+      gl.deleteShader(res.fs);
+      gl.deleteProgram(res.prog);
+      res = null;
     };
-    const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uR = gl.getUniformLocation(prog, "r");
-    const uT = gl.getUniformLocation(prog, "t");
-    const uK = gl.getUniformLocation(prog, "k");
+
+    /* Compile, link and bind once per context (again only after a restore). */
+    const init = (): boolean => {
+      const compile = (type: number, src: string) => {
+        const sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return sh;
+        gl.deleteShader(sh);
+        return null;
+      };
+      const vs = compile(gl.VERTEX_SHADER, VERT);
+      const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+      const prog = gl.createProgram();
+      if (!vs || !fs || !prog) {
+        if (vs) gl.deleteShader(vs);
+        if (fs) gl.deleteShader(fs);
+        if (prog) gl.deleteProgram(prog);
+        return false;
+      }
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      const buf = gl.createBuffer();
+      res = { prog, vs, fs, buf, uR: null, uT: null, uK: null };
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        release();
+        return false;
+      }
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      res.uR = gl.getUniformLocation(prog, "r");
+      res.uT = gl.getUniformLocation(prog, "t");
+      res.uK = gl.getUniformLocation(prog, "k");
+      return true;
+    };
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scale = 0.55; // soft surface: render below CSS resolution, upscale
     const resize = () => {
+      if (!res) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const w = Math.max(2, Math.round(host.clientWidth * dpr * scale));
       const hh = Math.max(2, Math.round(host.clientHeight * dpr * scale));
       if (cv.width !== w || cv.height !== hh) {
         cv.width = w;
         cv.height = hh;
-        gl.viewport(0, 0, w, hh);
       }
-      gl.uniform2f(uR, cv.width, cv.height);
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(res.uR, cv.width, cv.height);
     };
-    resize();
 
     let raf = 0;
     let visible = true;
     let running = false;
-    let shown = false;
     const t0 = performance.now() - 40000; // start mid-drift, not at the seed
     const draw = (now: number) => {
-      gl.uniform1f(uT, (now - t0) / 1000);
-      gl.uniform1f(uK, intensity);
+      if (!res) return;
+      gl.uniform1f(res.uT, (now - t0) / 1000);
+      gl.uniform1f(res.uK, level.current);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!shown) {
-        shown = true;
-        cv.dataset.on = "1";
-      }
+      cv.dataset.on = "1";
     };
     const loop = (now: number) => {
       draw(now);
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (running || reduced) return;
+      if (running || reduced || !res) return;
       running = true;
       raf = requestAnimationFrame(loop);
     };
     const stop = () => {
       running = false;
       cancelAnimationFrame(raf);
+      raf = 0;
     };
-    const sync = () => (visible && !document.hidden ? start() : stop());
+    // No loop on a lost context: `res` is null until the context is restored.
+    const sync = () => (visible && !document.hidden && res ? start() : stop());
 
+    if (!init()) return;
+    resize();
     draw(performance.now());
+    redraw.current = () => {
+      if (!running) draw(performance.now());
+    };
+
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       sync();
@@ -130,20 +176,31 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
     ro.observe(host);
     document.addEventListener("visibilitychange", sync);
     const lost = (e: Event) => {
-      e.preventDefault();
+      e.preventDefault(); // allow a restore
       stop();
-      delete cv.dataset.on;
+      res = null; // its objects died with the context
+      delete cv.dataset.on; // the poster shows again
+    };
+    const restored = () => {
+      if (!init()) return;
+      resize();
+      draw(performance.now());
+      sync();
     };
     cv.addEventListener("webglcontextlost", lost);
+    cv.addEventListener("webglcontextrestored", restored);
 
     return () => {
       stop();
+      redraw.current = null;
       io.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", sync);
       cv.removeEventListener("webglcontextlost", lost);
+      cv.removeEventListener("webglcontextrestored", restored);
+      release();
     };
-  }, [intensity]);
+  }, []);
 
   return (
     <div ref={wrap} className={s.silk}>

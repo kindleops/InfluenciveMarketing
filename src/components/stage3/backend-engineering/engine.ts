@@ -65,10 +65,14 @@ export class Engine {
   auto: boolean;
   /** Set when the visitor has scrubbed or picked a span: playback paused there. */
   inspecting: boolean;
+  /** Set once the visitor has driven the model (chosen, sent, played, scrubbed). */
+  interacted = false;
   private k: [number, number][];
   private real: number;
   private holdLeft = 0;
   private raf = 0;
+  private startTimer = 0;
+  private disposed = false;
   private last = 0;
   private visible = true;
   private onscreen = true;
@@ -135,7 +139,10 @@ export class Engine {
   }
 
   start(delay = 0) {
-    window.setTimeout(() => {
+    window.clearTimeout(this.startTimer);
+    this.startTimer = window.setTimeout(() => {
+      this.startTimer = 0;
+      if (this.disposed) return;
       this.playing = true;
       this.loop();
       this.emit();
@@ -152,7 +159,7 @@ export class Engine {
   }
 
   private loop() {
-    const should = this.playing && this.visible && this.onscreen;
+    const should = !this.disposed && this.playing && this.visible && this.onscreen;
     if (should && !this.raf) {
       this.last = performance.now();
       this.raf = requestAnimationFrame(this.tick);
@@ -219,6 +226,7 @@ export class Engine {
   /** The visitor picked a scenario: run it now (never an inert click). */
   choose(id: PresetId, reduced = false) {
     this.auto = false;
+    this.interacted = true;
     const p = PRESETS.find((x) => x.id === id)!;
     const inputs: Inputs = id === "duplicate" ? { ...this.inputs, key: "reuse", auth: "bearer", receiver: "up" } : p.inputs;
     this.begin(id, inputs, reduced);
@@ -230,6 +238,7 @@ export class Engine {
   /** Send the body as edited in the request panel. */
   sendBody(reduced = false) {
     this.auto = false;
+    this.interacted = true;
     const inputs: Inputs = { ...this.inputs, body: this.body, key: "new" };
     const preset = this.body === VALID_BODY ? (this.inputs.auth === "none" ? "noAuth" : this.inputs.receiver === "down" ? "receiverDown" : "valid") : this.body === BAD_BODY ? "badPayload" : "custom";
     this.begin(preset, inputs, reduced);
@@ -238,8 +247,16 @@ export class Engine {
     this.emit();
   }
 
+  /** Editing the request body: the page stops cycling scenarios, so the draft survives. */
   setBody(body: string) {
     this.body = body;
+    this.auto = false;
+    this.emit();
+  }
+  /** The visitor took hold of a control (focused the body): stop cycling scenarios. */
+  takeOver() {
+    if (!this.auto) return;
+    this.auto = false;
     this.emit();
   }
   restoreBody() {
@@ -253,6 +270,7 @@ export class Engine {
   }
 
   toggle() {
+    this.interacted = true;
     if (this.playing) {
       this.playing = false;
       this.auto = false;
@@ -274,6 +292,7 @@ export class Engine {
     this.real = realAt(this.k, this.t);
     this.playing = false;
     this.auto = false;
+    this.interacted = true;
     this.inspecting = true;
     this.loop();
     this.emit();
@@ -288,7 +307,14 @@ export class Engine {
   }
 
   dispose() {
+    this.disposed = true;
+    window.clearTimeout(this.startTimer);
+    this.startTimer = 0;
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
+  }
+  /** Re-arm after dispose (React may unmount and remount the same provider). */
+  attach() {
+    this.disposed = false;
   }
 }

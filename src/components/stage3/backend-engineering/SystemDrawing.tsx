@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { CHAIN, FILES, activeSpan, fmtWait, keyframes, BACKOFF_S, type Keyframe, type NodeId, type Run } from "./model";
 import { LEFT_FACE, add, along, box, iso, pts, type Pt } from "./iso";
-import { useFrame, useTrace } from "./TraceProvider";
+import { setText, useFrame, useShown, useStepT, useTrace } from "./TraceProvider";
 import type { Engine } from "./engine";
 import s from "./drawing.module.css";
 
@@ -313,7 +313,18 @@ function metric(run: Run, n: NodeId, t: number, st: NodeState): string {
   }
 }
 
-function Labels({ L, run, t, st }: { L: Layout; run: Run; t: number; st: Record<NodeId, NodeState> }) {
+function Labels({ L, run, t, st, on }: { L: Layout; run: Run; t: number; st: Record<NodeId, NodeState>; on: boolean }) {
+  // The running millisecond counters are written per frame; React only
+  // re-renders the labels when a node changes state.
+  const metrics = useRef<(SVGTextElement | null)[]>([]);
+  useFrame((e) => {
+    CHAIN.forEach((n, i) => {
+      const el = metrics.current[i];
+      if (!el) return;
+      const text = metric(e.run, n, e.t, st[n]);
+      setText(el, text);
+    });
+  }, on);
   return (
     <g className={s.labels}>
       {CHAIN.map((n, i) => {
@@ -328,7 +339,15 @@ function Labels({ L, run, t, st }: { L: Layout; run: Run; t: number; st: Record<
             <text x={x} y={y} textAnchor={below ? "middle" : "start"} className={s.lName}>
               {P.name}
             </text>
-            <text x={x} y={y + (below ? 19 : 18)} textAnchor={below ? "middle" : "start"} className={s.lMetric}>
+            <text
+              ref={(el) => {
+                metrics.current[i] = el;
+              }}
+              x={x}
+              y={y + (below ? 19 : 18)}
+              textAnchor={below ? "middle" : "start"}
+              className={s.lMetric}
+            >
               {metric(run, n, t, st[n])}
             </text>
           </g>
@@ -435,16 +454,34 @@ function Conduits({ L, run, t, st }: { L: Layout; run: Run; t: number; st: Recor
 
 /* ---- the drawing ----------------------------------------------------------- */
 
+/** Every moment the drawing's discrete layer (node states, cuts, lit lines) can change at. */
+function drawingMarks(run: Run): number[] {
+  const m: number[] = [0.6, run.respondAt, run.insert?.at ?? Infinity];
+  for (const x of run.spans) {
+    const end = x.start + x.dur;
+    m.push(x.start, end, end + 0.3, end + 0.4, x.start + x.dur * 0.5);
+  }
+  for (const a of run.attempts) m.push(a.start, a.start + a.dur * 0.4, a.start + a.dur);
+  const relay = run.spans.find((x) => x.id === "relay");
+  if (relay) m.push(relay.start + relay.dur);
+  const stop = stopTime(run, keyframes(run));
+  if (stop !== null) m.push(stop);
+  return m;
+}
+const captionMarks = (run: Run) => [...run.spans.flatMap((x) => [x.start, x.start + x.dur]), run.respondAt];
+
 function Drawing({ L }: { L: Layout }) {
-  const run = useTrace((e) => e.run);
-  // Quantised time for the discrete layer (labels, states); packets use the frame loop.
-  const tq = useTrace((e) => Math.round(e.t * 10) / 10);
+  // Only the composition on screen listens to the clock (the other one is display:none).
+  const [svgRef, on] = useShown<SVGSVGElement>();
+  const run = useTrace((e) => e.run, on);
+  // Stepped time for the discrete layer (labels, states); packets use the frame loop.
+  const tq = useStepT(drawingMarks, on);
   const st = states(run, tq);
   const span = activeSpan(run, tq);
   const executed = new Set<number>();
   for (const x of run.spans) if (x.file === "route" && x.start <= tq && x.lines) x.lines.forEach((l) => executed.add(l));
   const lit = span.file === "route" && span.lines && tq < span.start + span.dur + 0.4 ? span.lines : [];
-  const rows = useTrace((e) => e.rows.length + (e.run.insert && e.t >= e.run.insert.at ? 1 : 0));
+  const rows = useTrace((e) => e.rows.length + (e.run.insert && e.t >= e.run.insert.at ? 1 : 0), on);
   const slab = (() => {
     if (!(tq >= span.start && tq < span.start + span.dur + 0.3)) return -1;
     if (span.id === "idem" || span.id === "respond") return run.insert || span.id === "idem" ? 0 : -1;
@@ -498,14 +535,14 @@ function Drawing({ L }: { L: Layout }) {
       ring.style.strokeDashoffset = String(1 - k);
       ring.style.opacity = k > 0 ? "1" : "0";
     }
-  });
+  }, on);
 
   const waiting = run.attempts.findIndex((a, i) => i < run.attempts.length - 1 && tq >= a.start + a.dur && tq < run.attempts[i + 1].start);
   const order = [...CHAIN].sort((a, b) => L.at[a][1] - L.at[b][1]);
   const wtop = top(L, "worker");
 
   return (
-    <svg className={`${s.svg} ${s[L.id]}`} viewBox={L.vb.join(" ")} role="img" aria-label={`Drawing of the service-request API: caller, edge, auth, handler, Postgres, outbox relay, queue, delivery worker and partner endpoint. Current request: ${run.label}, ${tq >= run.respondAt ? `${run.status} ${run.statusText}` : "in flight"}.`}>
+    <svg ref={svgRef} className={`${s.svg} ${s[L.id]}`} viewBox={L.vb.join(" ")} role="img" aria-label={`Drawing of the service-request API: caller, edge, auth, handler, Postgres, outbox relay, queue, delivery worker and partner endpoint. Current request: ${run.label}, ${tq >= run.respondAt ? `${run.status} ${run.statusText}` : "in flight"}.`}>
       <defs>
         <radialGradient id={`pool-${L.id}`}>
           <stop offset="0" stopColor="var(--be-ph)" stopOpacity="0.32" />
@@ -528,7 +565,7 @@ function Drawing({ L }: { L: Layout }) {
           retry in {fmtWait(BACKOFF_S[waiting])}
         </text>
       )}
-      <Labels L={L} run={run} t={tq} st={st} />
+      <Labels L={L} run={run} t={tq} st={st} on={on} />
       <g ref={trail} className={s.trail} aria-hidden="true">
         {Array.from({ length: 7 }, (_, i) => (
           <circle key={i} r={(5.5 - i * 0.55) * (L.id === "wide" ? 1 : 0.8)} cx={-99} cy={-99} />
@@ -555,14 +592,11 @@ export function SystemDrawing() {
 /** Large live readout set in the drawing's open interior. */
 export function LiveCaption() {
   const run = useTrace((e) => e.run);
-  const tq = useTrace((e) => Math.round(e.t * 10) / 10);
+  const tq = useStepT(captionMarks);
   const span = activeSpan(run, tq);
   const ms = useRef<HTMLSpanElement>(null);
   useFrame((e) => {
-    if (ms.current) {
-      const t = e.t;
-      ms.current.textContent = t >= 1000 ? `${(t / 1000).toFixed(2)} s` : `${t.toFixed(1)} ms`;
-    }
+    setText(ms.current, e.t >= 1000 ? `${(e.t / 1000).toFixed(2)} s` : `${e.t.toFixed(1)} ms`);
   });
   const responded = tq >= run.respondAt;
   const fail = run.status >= 400;

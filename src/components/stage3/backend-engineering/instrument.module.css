@@ -149,6 +149,8 @@
 .code code, .codeBlock code { display: block; min-width: max-content; }
 .cl { display: grid; grid-template-columns: 3.1em auto 1fr; align-items: baseline; padding-right: 10px; position: relative; white-space: pre; transition: background var(--s3-micro); }
 .cln { color: rgba(222, 236, 226, 0.26); text-align: right; padding-right: 1.1em; font-variant-numeric: tabular-nums; user-select: none; }
+/* Line numbers are decoration: drawn from data-n so they are not read or copied. */
+.cln::before { content: attr(data-n); }
 .clt { min-width: 0; }
 .ran .cln { color: var(--be-ph); box-shadow: inset -2px 0 0 rgba(75, 246, 161, 0.55); }
 .cur { background: linear-gradient(90deg, rgba(75, 246, 161, 0.2), rgba(75, 246, 161, 0.05)); }

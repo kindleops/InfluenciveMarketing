@@ -55,7 +55,7 @@
 }
 
 /* ---- the run ---- */
-.run { padding: clamp(40px, 4.5vw, 76px) var(--s3-gutter) clamp(56px, 7vw, 100px); max-width: calc(var(--s3-max) + 2 * var(--s3-gutter)); margin: 0 auto; }
+.run { scroll-margin-top: 88px; padding: clamp(40px, 4.5vw, 76px) var(--s3-gutter) clamp(56px, 7vw, 100px); max-width: calc(var(--s3-max) + 2 * var(--s3-gutter)); margin: 0 auto; }
 .runIntro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: end; margin-bottom: 28px; }
 .h2 { margin: 0; font-variation-settings: "wdth" 100; font-weight: 420; font-size: clamp(34px, 3.4vw, 60px); line-height: 1; letter-spacing: -0.035em; color: #f1f4f2; }
 .runLead { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--be-ink2); max-width: 62ch; }

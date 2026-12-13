@@ -4,7 +4,7 @@
   --be-bg: #08090a;
   --be-ink: #e6ebe7;
   --be-ink2: rgba(222, 236, 226, 0.66);
-  --be-ink3: rgba(222, 236, 226, 0.44);
+  --be-ink3: rgba(222, 236, 226, 0.53); /* 4.5:1 or better on every panel ground */
   --be-line: rgba(222, 236, 226, 0.085);
   --be-line2: rgba(222, 236, 226, 0.18);
   --be-ph: #4bf6a1;

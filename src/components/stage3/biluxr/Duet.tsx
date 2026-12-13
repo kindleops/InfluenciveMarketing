@@ -160,7 +160,20 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
     return () => window.clearTimeout(t);
   }, [i, measure]);
 
-  /* The request travelling along the hairline. */
+  /* The request travelling along the hairline. One pulse at a time: a new
+     beat (or unmount) cancels the pending start and the running chain. */
+  const travelRaf = useRef(0);
+  const travelTimer = useRef(0);
+  const cancelTravel = useCallback(() => {
+    window.clearTimeout(travelTimer.current);
+    cancelAnimationFrame(travelRaf.current);
+    travelTimer.current = 0;
+    travelRaf.current = 0;
+    if (pulseRef.current) pulseRef.current.style.opacity = "0";
+    if (trailRef.current) trailRef.current.style.opacity = "0";
+  }, []);
+  useEffect(() => cancelTravel, [cancelTravel]);
+
   const travel = useCallback((dir: "out" | "back") => {
     if (reduced.current) return;
     const path = pathRef.current, pulse = pulseRef.current, trail = trailRef.current;
@@ -180,18 +193,19 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
       pulse.style.opacity = k < 0.06 ? String(k / 0.06) : k > 0.92 ? String((1 - k) / 0.08) : "1";
       trail.style.strokeDashoffset = String(dir === "out" ? seg - at : -(at - 0)) ;
       trail.style.opacity = pulse.style.opacity;
-      if (k < 1) requestAnimationFrame(step);
+      travelRaf.current = k < 1 ? requestAnimationFrame(step) : 0;
     };
-    requestAnimationFrame(step);
+    travelRaf.current = requestAnimationFrame(step);
   }, []);
 
   const go = useCallback(
     (n: number) => {
       setI(n);
-      const b = BEATS[n];
-      if (b.travel) window.setTimeout(() => travel(b.travel!), b.travel === "out" ? 450 : 150);
+      cancelTravel();
+      const dir = BEATS[n].travel;
+      if (dir) travelTimer.current = window.setTimeout(() => travel(dir), dir === "out" ? 450 : 150);
     },
-    [travel],
+    [travel, cancelTravel],
   );
 
   /* Autoplay once, the first time the stage is mostly in view. */
@@ -251,12 +265,16 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
     };
   }, [playing, i, go, paint]);
 
+  /* Announced only when the visitor picks a step; autoplay stays silent. */
+  const [said, setSaid] = useState("");
   const choose = (n: number) => {
     setPlaying(false);
     setEnded(false);
     go(n);
+    setSaid(`Step ${n + 1} of ${BEATS.length}, ${BEATS[n].flow}: ${BEATS[n].title}`);
   };
   const toggle = () => {
+    setSaid("");
     if (playing) return setPlaying(false);
     setEnded(false);
     if (i === BEATS.length - 1) go(0);
@@ -348,7 +366,10 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
       </div>
 
       <div className={s.deck}>
-        <div className={s.copy} aria-live="polite">
+        <div className={s.copy}>
+          <p className={s.sr} role="status">
+            {said}
+          </p>
           <p className={s.flowNow}>
             <span className={s.flowN}>{String(i + 1).padStart(2, "0")}</span>
             <span>{beat.flow}</span>
@@ -362,7 +383,7 @@ export function Duet({ shots, staffNote }: { shots: Record<Key, DuetShot>; staff
         </div>
 
         <div className={s.transport}>
-          <button type="button" className={s.play} onClick={toggle} aria-pressed={playing}>
+          <button type="button" className={s.play} onClick={toggle}>
             <span className={s.playIcon} data-playing={playing || undefined} aria-hidden />
             {playing ? "Pause" : ended ? "Play again" : "Play the request"}
           </button>

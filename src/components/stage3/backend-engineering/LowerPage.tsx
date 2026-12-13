@@ -259,7 +259,7 @@ function Migration() {
                 ))}
               </pre>
             </div>
-            <span className={s.migTrack} aria-label={`Release ${m.release}`}>
+            <span className={s.migTrack} role="img" aria-label={`Release ${m.release}`}>
               <span className={s.migBar} style={{ left: `${(m.span[0] / cols) * 100}%`, width: `${((m.span[1] - m.span[0]) / cols) * 100}%` }} />
             </span>
             <span className={s.migLock}>
@@ -366,7 +366,7 @@ export function LowerPage() {
             </div>
             <div className={s.oaCheck}>
               <p className={s.subHead}>A proposed change, as the pull request shows it</p>
-              <pre className={s.diff}>
+              <pre className={s.diff} tabIndex={0}>
                 {DIFF.map((d, i) => (
                   <span key={i} className={d.sign === "+" ? s.add : d.sign === "-" ? s.del : s.ctx}>
                     <span className={s.sign}>{d.sign}</span>

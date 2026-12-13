@@ -63,13 +63,11 @@ export function hl(line: string, lang: Lang): ReactNode[] {
 /** A whole block, one element per line, for static artefacts. */
 export function Code({ code, lang, className, mark }: { code: string; lang: Lang; className?: string; mark?: (line: number) => string | undefined }) {
   return (
-    <pre className={`${s.codeBlock} ${className ?? ""}`}>
+    <pre className={`${s.codeBlock} ${className ?? ""}`} tabIndex={0}>
       <code>
         {code.split("\n").map((l, i) => (
           <span key={i} className={`${s.cl} ${mark?.(i + 1) ?? ""}`}>
-            <span className={s.cln} aria-hidden="true">
-              {i + 1}
-            </span>
+            <span className={s.cln} data-n={i + 1} aria-hidden="true" />
             <span className={s.clt}>{hl(l, lang)}</span>
           </span>
         ))}
