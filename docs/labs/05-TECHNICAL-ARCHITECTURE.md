@@ -60,7 +60,8 @@ reduced motion, performance and licence. The registry item is produced by
   description, dependencies, files, category, licence).
 - `scripts/labs-registry.mjs` reads the manifests and source files and writes:
   - `public/labs/r/<slug>.json`: one registry item, with each file's content inlined;
-  - `public/labs/r/registry.json`: the index.
+  - `public/labs/r/registry.json`: the flat index, without inlined file content, which is
+    what the public shadcn directory requires for a listing (doc 01 §5).
 - The format follows the published shadcn registry schemas (doc 01 §5 lists the schema
   URLs). A developer installs with:
 
@@ -76,6 +77,9 @@ reduced motion, performance and licence. The registry item is produced by
   variables so the CLI can merge them.
 - `--check` mode regenerates in memory and fails CI if the committed JSON differs, so the
   published source can never drift from the reviewed source.
+- **Accessible primitives underneath.** Interactive pieces (menus, dialogs, sliders,
+  tabs) build on an accessible unstyled primitive library (Base UI, MIT, now the shadcn
+  default; or React Aria, Apache-2.0) instead of hand-written ARIA. Decision in phase 1.
 - **No npm package in release 1.** A registry is static files on our own domain; npm
   publishing is a separate authorisation (doc 12, decisions).
 

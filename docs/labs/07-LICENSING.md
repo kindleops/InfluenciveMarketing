@@ -8,7 +8,7 @@ and, before public release, to review by counsel. This document is not legal adv
 | What | Proposed licence | Why |
 |---|---|---|
 | Ascervon UI component source, tool source we open, registry JSON | **MIT** | Short, permissive, allows commercial use, and is the norm in the ecosystem developers will install into (doc 01 lists the licences of comparable libraries). One copyright line: "Copyright (c) 2026 Ascervon". |
-| Shader and playground presets we author | **MIT** (as code) | Shaders are code. Avoids the non-commercial default that Shadertoy content carries (doc 01). |
+| Shader and playground presets we author | **MIT** (as code) | Shaders are code. Avoids the non-commercial default widely reported for Shadertoy content (doc 01). |
 | Brand Studio fictional kits (artwork, tokens, layouts) | **CC BY 4.0** for the kits as reference material; tokens and CSS under MIT | Attribution keeps the fictional kits identifiable as Ascervon examples when shared. Tokens are code, so MIT. |
 | Templates (proposals, briefs, decks, plans) | **Template licence**: use, edit and use commercially for your own work or work you do for others; do not resell or redistribute the template itself as a template | Templates are the resources most often scraped and resold. This is the one place a custom licence is worth its cost. Needs counsel's drafting. Alternative: CC BY 4.0 (simpler, allows resale). Decision D3. |
 | Academy text and guides | **CC BY 4.0** (text) with code samples under MIT | Teaching material should travel with credit. |
@@ -22,9 +22,10 @@ text at `/labs/licences/<id>`, and the downloaded files include a `LICENSE` file
 - **No copied code, artwork or assets** from shadcn/ui, React Bits, Magic UI, Aceternity UI,
   21st.dev or anyone else, even where their licence would allow it. Original work only
   (directive §02). We may depend on permissively licensed *libraries* (section 3).
-- **No Shadertoy derivatives.** Shadertoy content defaults to a non-commercial,
-  share-alike licence (doc 01); we write our shaders from first principles and cite the
-  published techniques (for example a noise function's paper) in comments.
+- **No Shadertoy or Book of Shaders derivatives.** Shadertoy's default is widely reported
+  as non-commercial and share-alike, and the Book of Shaders reserves all rights (doc 01).
+  We write our shaders from first principles and cite the
+  published techniques (for example a noise function's paper) in a provenance note on every shader.
 - **No stock photography or AI-generated imagery presented as real.** Brand kit imagery is
   either drawn or rendered by us (procedural, 3D or typographic), or omitted.
 - **No real company names, logos or trademarks** in fictional kits, previews or mockups.
