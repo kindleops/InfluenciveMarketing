@@ -1,0 +1,210 @@
+/* The opening. A slow push-in on the house while its lamps come on in three
+   groups (screen-blended light layers). Type sits in the sky. */
+.hero {
+  position: relative;
+  min-height: max(100svh, 720px);
+  overflow: hidden;
+  background: #0c1513;
+  color: var(--h-ivory);
+  isolation: isolate;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transform-origin: 68% 62%;
+  animation: push 18s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+.stage picture, .stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.stage img { object-fit: cover; object-position: 72% 50%; }
+.light { mix-blend-mode: screen; animation: lamp 2.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.light[data-g="g1"] { animation-delay: 0.7s; }
+.light[data-g="g2"] { animation-delay: 2.1s; }
+.light[data-g="g3"] { animation-delay: 3.4s; }
+@keyframes lamp {
+  0% { opacity: 0; }
+  12% { opacity: 0.35; }
+  18% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+@keyframes push {
+  from { transform: scale(1.075); }
+  to { transform: scale(1); }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 12, 10, 0.72) 0%, rgba(6, 12, 10, 0.5) 30%, rgba(6, 12, 10, 0.12) 50%, rgba(6, 12, 10, 0) 60%),
+    linear-gradient(0deg, rgba(5, 10, 8, 0.82) 0%, rgba(5, 10, 8, 0) 26%),
+    linear-gradient(180deg, rgba(5, 10, 8, 0.45) 0%, rgba(5, 10, 8, 0) 18%);
+  pointer-events: none;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(120px, 19vh, 210px) var(--s3-gutter) 200px;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+.kicker {
+  margin: 0 0 22px;
+  font-family: var(--s3-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--h-brass-l);
+}
+.kicker span { color: var(--h-ivory); margin-right: 12px; padding-right: 12px; border-right: 1px solid rgba(207, 174, 118, 0.5); }
+.title {
+  margin: 0;
+  max-width: 9.6em;
+  font-family: var(--s3-serif);
+  font-weight: 340;
+  font-size: clamp(56px, 7.4vw, 128px);
+  line-height: 0.94;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  color: #f6f1e7;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.25);
+}
+.lead {
+  margin: clamp(22px, 3vh, 34px) 0 0;
+  max-width: 34em;
+  font-family: var(--s3-sans);
+  font-size: clamp(16px, 1.15vw, 18.5px);
+  line-height: 1.6;
+  color: rgba(246, 241, 231, 0.86);
+  text-wrap: pretty;
+}
+.ctas { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 30px; }
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  background: var(--h-brass-l);
+  color: #12241a;
+  font: 650 14px/1 var(--s3-sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color var(--s3-micro) ease;
+}
+.primary::after { content: ""; width: 18px; height: 1px; background: currentColor; box-shadow: 0 0 0 0 currentColor; }
+.primary:hover { background: #dcbd86; }
+.secondary {
+  color: var(--h-ivory);
+  font: 500 14px/1.2 var(--s3-sans);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 241, 231, 0.45);
+  padding-bottom: 3px;
+}
+.secondary:hover { border-bottom-color: var(--h-brass-l); }
+
+/* ---- tonight at the house ---- */
+.ticker {
+  position: absolute;
+  z-index: 3;
+  left: var(--s3-gutter);
+  right: var(--s3-gutter);
+  bottom: 54px;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(207, 174, 118, 0.35);
+}
+.tickLab { margin: 0; font: 600 11px/1 var(--s3-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--h-brass-l); }
+.tickLine {
+  margin: 0;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-family: var(--s3-serif);
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.35;
+  color: #f3eee3;
+  animation: tick 700ms var(--s3-ease-out) both;
+}
+@keyframes tick { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tickT { font-family: var(--s3-mono); font-size: 13px; color: var(--h-brass-l); flex: none; }
+.tickCtl { display: flex; gap: 2px; }
+.tickCtl button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(243, 238, 227, 0.25);
+  background: rgba(6, 12, 10, 0.25);
+  color: var(--h-ivory);
+  cursor: pointer;
+}
+.tickCtl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.caption {
+  position: absolute;
+  z-index: 3;
+  left: var(--s3-gutter);
+  right: var(--s3-gutter);
+  bottom: 18px;
+  max-width: 1520px;
+  margin: 0 auto;
+  font: 400 11.5px/1.4 var(--s3-sans);
+  color: rgba(243, 238, 227, 0.55);
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .stage { transform-origin: 50% 55%; }
+  .stage img { object-position: 50% 50%; }
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(5, 10, 8, 0.55) 0%, rgba(5, 10, 8, 0.1) 40%, rgba(5, 10, 8, 0) 55%),
+      linear-gradient(0deg, rgba(5, 10, 8, 0.9) 0%, rgba(5, 10, 8, 0.45) 14%, rgba(5, 10, 8, 0) 30%);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  /* Portrait: the picture owns the first screen. Headline in the sky, the two
+     actions on the dark canal, and the lead, the evening notes and the caption
+     follow beneath on night ground, so no text sits on the lit facade. */
+  .hero { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .stage, .shade { position: relative; inset: auto; grid-area: 1 / 1; height: max(100svh, 640px); }
+  .copy { display: contents; }
+  .top { grid-area: 1 / 1; align-self: start; position: relative; z-index: 2; padding: clamp(92px, 12vh, 140px) 20px 0; }
+  .ctas { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; margin: 0; padding: 0 20px clamp(24px, 4.5vh, 40px); }
+  .lead { grid-row: 2; position: relative; z-index: 2; margin: 0; padding: 26px 20px 0; max-width: 34em; }
+  .ticker {
+    grid-row: 3;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 26px 20px 0;
+    grid-template-columns: 1fr auto;
+  }
+  .tickLine { grid-column: 1 / -1; grid-row: 2; }
+  .caption { grid-row: 4; position: relative; left: auto; right: auto; bottom: auto; margin: 14px 20px 0; padding-bottom: 28px; }
+}
+@media (max-width: 760px) {
+  .title { font-size: clamp(44px, 12.4vw, 58px); line-height: 0.97; letter-spacing: -0.028em; max-width: 8em; }
+  .kicker { font-size: 11px; margin-bottom: 16px; }
+  .lead { font-size: 15.5px; }
+  .primary, .secondary { font-size: 13.5px; }
+  .tickLine { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the end state at once: every lamp lit, no push-in */
+  .stage { animation: none; transform: none; }
+  .light { animation: none; opacity: 1; }
+}
