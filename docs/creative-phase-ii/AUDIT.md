@@ -206,7 +206,25 @@ stacked:
 
 Pages run 15,000–24,000 px tall on phones, and the home page about 42,500 px.
 
-### 3.8 What to preserve
+### 3.8 Motion (from the recordings)
+
+- **Reveals lag the reader.** Nearly every heading and block arrives with a
+  blur-and-fade reveal. At ordinary scroll speed the recordings pass through
+  frames where headings are still blurred and sections are empty. Motion is
+  applied uniformly rather than choreographed, and no single moment is staged.
+- **Kinetic type as filler.** Oversized marquee lines (a scrolling list of
+  service names, a giant footer marquee) recur across pages and carry no
+  information.
+- **Demonstrations look idle.** Changing a scenario tab before pressing the
+  run button changes a few labels and nothing else, so the first interaction
+  looks inert. The resting state is empty rather than mid-run.
+- **Persistent chrome.** A floating section-navigation pill stays on screen
+  over the content on service pages, in addition to the sticky header.
+- **What works.** The hero run on the home page and the step playback in the
+  demos move only when something changes. That principle should govern
+  everything.
+
+### 3.9 What to preserve
 
 - **Drawing-sheet heroes:**
   - back-end;
