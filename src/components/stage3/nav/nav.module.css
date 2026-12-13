@@ -172,6 +172,11 @@
 .start:hover {
   filter: brightness(1.06);
 }
+/* A page's own link colour (e.g. "a { color: inherit }") must never
+   recolour the call to action. */
+.header a.start {
+  color: var(--n-btn-ink);
+}
 
 /* ------------------------------------------------------------- the panel */
 .panel {

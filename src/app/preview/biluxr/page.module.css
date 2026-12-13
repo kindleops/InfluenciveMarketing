@@ -16,7 +16,8 @@
   font-family: var(--s3-grotesk);
   overflow-x: clip;
 }
-.page a { color: inherit; }
+/* Links in the film inherit its ink; the shared nav and footer keep their own. */
+.page main a { color: inherit; }
 
 /* ------------------------------------------------------------- shared */
 .slate {
