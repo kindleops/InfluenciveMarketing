@@ -322,6 +322,8 @@ export function roomHrefs(room: Room): string[] {
 /**
  * Saved demo states that exist today: each link opens a playground or a
  * component demo with these settings applied through its own URL keys.
+ * Component links also say mode=developer, so they open on the live
+ * configuration that reads those keys rather than on the Experience.
  * "Random experiment" picks one of these, nothing else.
  */
 export const EXPERIMENTS: { href: string; title: string; what: string }[] = [
@@ -346,22 +348,22 @@ export const EXPERIMENTS: { href: string; title: string; what: string }[] = [
     what: "The playground with a frosted quartz pill (index 1.46).",
   },
   {
-    href: "/preview/labs/ui/caustic-field?light=%23bfe3ff&scale=420&focus=3.2&seed=311",
+    href: "/preview/labs/ui/caustic-field?light=%23bfe3ff&scale=420&focus=3.2&seed=311&mode=developer",
     title: "A cold pool",
     what: "The caustic field with pale blue light, wide cells and a sharp focus.",
   },
   {
-    href: "/preview/labs/ui/caustic-field?light=%23ffb070&ink=%23120a06&scale=180&speed=0.2&focus=1.6&disp=0.4&seed=42",
+    href: "/preview/labs/ui/caustic-field?light=%23ffb070&ink=%23120a06&scale=180&speed=0.2&focus=1.6&disp=0.4&seed=42&mode=developer",
     title: "Late sun on water",
     what: "The caustic field in warm light with strong dispersion, moving slowly.",
   },
   {
-    href: "/preview/labs/ui/optical-glass?plate=paper&tint=%23f3f1ec&n=1.8&thick=40&bezel=28&disp=0.7",
+    href: "/preview/labs/ui/optical-glass?plate=paper&tint=%23f3f1ec&n=1.8&thick=40&bezel=28&disp=0.7&mode=developer",
     title: "Heavy glass on paper",
     what: "The optical glass component on the paper plate, with a high index and strong dispersion.",
   },
   {
-    href: "/preview/labs/ui/wipe-comparator?o=vertical&start=30",
+    href: "/preview/labs/ui/wipe-comparator?o=vertical&start=30&mode=developer",
     title: "A vertical wipe",
     what: "The wipe comparator turned on its side, starting near the top.",
   },
