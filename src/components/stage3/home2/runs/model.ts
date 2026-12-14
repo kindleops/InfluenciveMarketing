@@ -11,21 +11,36 @@ export type Placed = RunNode & { role: "src" | "person" | "agent" | "tool"; d: P
 
 const spread = (n: number, a: number, b: number) => Array.from({ length: n }, (_, k) => (n === 1 ? (a + b) / 2 : a + ((b - a) * k) / (n - 1)));
 
+/** The verifier is always the agent with this id. It sits apart from the team. */
+export const VERIFIER = "verify";
+
+/** True when a person stands at the permission boundary in this run (it has an approval stage). */
+export const hasGate = (sc: Scenario) => sc.stages.some((st) => st.scene.kind === "approve");
+
+/** Layout constants for the map, in percent of its box: lanes for the wide composition. */
+export const LANE = { src: 11.5, agents: 34, gate: 59.5, tools: 85.5 };
+/** The permission boundary sits on y = BOUND in the phone composition. */
+export const BOUND_M = 57;
+
 /** Node positions in percent of the map box, for the wide (d) and phone (m) compositions. */
 export function place(sc: Scenario): Placed[] {
   const { src, person, agents, tools } = sc.nodes;
+  const gate = hasGate(sc);
   const out: Placed[] = [];
-  out.push({ ...src, role: "src", d: { x: 12, y: 38 }, m: { x: 26, y: 9 } });
-  out.push({ ...person, role: "person", d: { x: 12, y: 78 }, m: { x: 74, y: 9 } });
-  const ay = spread(agents.length, 26, 86);
-  agents.forEach((a, k) => out.push({ ...a, role: "agent", d: { x: 46, y: ay[k] }, m: { x: k % 2 ? 74 : 26, y: 33 + Math.floor(k / 2) * 17 } }));
-  const ty = spread(tools.length, tools.length > 4 ? 22 : 26, tools.length > 4 ? 88 : 86);
+  out.push({ ...src, role: "src", d: { x: LANE.src, y: 26 }, m: { x: 25, y: 8 } });
+  out.push({ ...person, role: "person", d: gate ? { x: LANE.gate, y: 50 } : { x: LANE.src, y: 70 }, m: gate ? { x: 50, y: BOUND_M } : { x: 75, y: 8 } });
+  const team = agents.filter((a) => a.id !== VERIFIER);
+  const ay = spread(team.length, 19, 61);
+  team.forEach((a, k) => out.push({ ...a, role: "agent", d: { x: LANE.agents, y: ay[k] }, m: { x: k % 2 ? 75 : 25, y: 24 + Math.floor(k / 2) * 17 } }));
+  const v = agents.find((a) => a.id === VERIFIER);
+  if (v) out.push({ ...v, role: "agent", d: { x: LANE.agents, y: 86 }, m: { x: 75, y: 41 } });
+  const ty = spread(tools.length, tools.length > 4 ? 17 : 21, tools.length > 4 ? 89 : 85);
   tools.forEach((t, k) => {
     let m: Pt;
-    if (tools.length <= 4) m = { x: k % 2 ? 74 : 26, y: 76 + Math.floor(k / 2) * 16 };
-    else if (k < 3) m = { x: [17, 50, 83][k], y: 76 };
-    else m = { x: [33, 67][k - 3], y: 92 };
-    out.push({ ...t, role: "tool", d: { x: 84, y: ty[k] }, m });
+    if (tools.length <= 4) m = { x: k % 2 ? 75 : 25, y: 73 + Math.floor(k / 2) * 16 };
+    else if (k < 3) m = { x: [17, 50, 83][k], y: 73 };
+    else m = { x: [33, 67][k - 3], y: 89 };
+    out.push({ ...t, role: "tool", d: { x: LANE.tools, y: ty[k] }, m });
   });
   return out;
 }
@@ -38,7 +53,7 @@ function curveD(a: Pt, b: Pt): Bez {
     return [a, { x: mx, y: a.y }, { x: mx, y: b.y }, b];
   }
   // Same column (one agent handing to another): a bracket to the left, wider for longer hops.
-  const o = 11 + Math.abs(b.y - a.y) * 0.12;
+  const o = 13 + Math.abs(b.y - a.y) * 0.1;
   return [a, { x: a.x - o, y: a.y }, { x: b.x - o, y: b.y }, b];
 }
 function curveM(a: Pt, b: Pt): Bez {
@@ -150,6 +165,20 @@ export function tally(sc: Scenario, i: number, p: number) {
     }
   });
   return { calls, records, approvals, checks, checksAll };
+}
+
+/** On-screen pace: every stage plays at this fraction of its authored duration. */
+export const PACE = 0.64;
+
+/** A result of the run has landed once its stage is mostly through. */
+export function landed(sc: Scenario, at: string, i: number, p: number) {
+  const j = sc.stages.findIndex((st) => st.id === at);
+  return j >= 0 && (j < i || (j === i && p >= 0.72));
+}
+
+/** Systems the verifier has checked by (i, p). */
+export function checked(sc: Scenario, i: number, p: number) {
+  return new Set(arrived(sc, i, p).filter((m) => m.from === VERIFIER && m.kind === "call").map((m) => m.to));
 }
 
 /** When verification check k starts inside its stage. */

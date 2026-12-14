@@ -3,8 +3,7 @@
 import type { CSSProperties } from "react";
 import { ease, span } from "../live/hooks";
 import type { Scenario, Scene, Seg } from "./scenarios";
-import { APPROVED_AT, checkAt, fieldAt, human, mmss, tally } from "./model";
-import { Code } from "./Code";
+import { APPROVED_AT, VERIFIER, checkAt, fieldAt, human, mmss, tally } from "./model";
 import { Mark } from "./RunMap";
 import s from "./runs.module.css";
 
@@ -208,32 +207,40 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
     }
 
     case "call": {
-      const t = span(p, 0.1, 0.6);
       const sending = p >= 0.6 && p < 0.72;
       const back = p >= 0.72;
       return (
         <div className={s.sCall}>
-          <div className={s.term}>
-            <div className={s.termHead}>
-              <Mark logo={scene.logo} mono={scene.mono} size={16} />
-              <span>{scene.tool}</span>
-              <code className={s.method}>{scene.method}</code>
-              <span className={s.typed}>typed · validated</span>
+          <div className={s.action} data-state={back ? "ok" : sending ? "send" : "wait"}>
+            <div className={s.actHead}>
+              <span className={s.tile}>
+                <Mark logo={scene.logo} mono={scene.mono} size={18} />
+              </span>
+              <span className={s.actT}>
+                <em>{scene.tool}</em>
+                <b>{scene.action}</b>
+              </span>
+              <span className={s.typedTag}>Typed · validated</span>
             </div>
-            <pre className={s.pre}>
-              <Code src={scene.code} upto={scene.code.length * t} caret={p > 0.1 && p < 0.6} />
-            </pre>
-            <div className={s.termFoot} data-state={back ? "ok" : sending ? "send" : "wait"}>
+            <dl className={s.actFields}>
+              {scene.fields.map(([k, v], n) => (
+                <div key={k} data-on={on(p, 0.1 + n * 0.11)}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className={s.actFoot}>
               {back ? (
                 <>
                   <span className={s.status}>{scene.status}</span>
-                  <span>{scene.result}</span>
+                  <span className={s.actRes}>{scene.result}</span>
                   <span className={s.ms}>{scene.ms} ms</span>
                 </>
               ) : sending ? (
-                <span>Sending request…</span>
+                <span>Sending the request…</span>
               ) : (
-                <span>Composing request</span>
+                <span>Composing the request</span>
               )}
               <i className={s.sendBar} style={{ transform: `scaleX(${ease(span(p, 0.6, 0.72)).toFixed(3)})` }} />
             </div>
@@ -308,6 +315,12 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
     case "approve": {
       const waited = scene.wait * span(p, 0.18, APPROVED_AT);
       const ok = p >= APPROVED_AT;
+      // The writes this approval releases: every system the later stages write to.
+      const j = sc.stages.findIndex((x) => x.scene === scene);
+      const sys = [sc.nodes.src, ...sc.nodes.tools];
+      const held = [...new Set(sc.stages.slice(j + 1).flatMap((x) => x.moves.filter((m) => m.from !== VERIFIER && m.kind !== "ok").map((m) => m.to)))]
+        .map((id) => sys.find((n) => n.id === id))
+        .filter((n) => n !== undefined);
       return (
         <div className={s.sApprove} data-ok={ok || undefined}>
           <div className={s.ask} data-on={on(p, 0.04)}>
@@ -332,6 +345,17 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
               <span className={s.fakeBtn}>Edit first</span>
               <span className={s.fakeBtn}>Decline</span>
             </div>
+          </div>
+          <div className={s.held} data-ok={ok || undefined} data-on={on(p, 0.12)}>
+            <p className={s.heldK}>{ok ? "Released through the permission boundary" : "Held at the permission boundary until a person approves"}</p>
+            <ul>
+              {held.map((n) => (
+                <li key={n.id}>
+                  <Mark logo={n.logo} mono={n.mono} size={14} />
+                  {n.short ?? n.name}
+                </li>
+              ))}
+            </ul>
           </div>
           <p className={s.stamp} data-on={on(p, APPROVED_AT + 0.03)}>
             <Check />
@@ -440,7 +464,7 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
               <li key={c.t} data-state={state}>
                 <span className={s.vI}>{state === "ok" ? <Check /> : <i />}</span>
                 <span className={s.vT}>{c.t}</span>
-                <code className={s.vP}>{state === "wait" ? "queued" : c.probe}</code>
+                <span className={s.vP}>{state === "wait" ? "Queued" : state === "run" ? "Checking" : (c.probe.split("→")[1] ?? "passed").trim()}</span>
               </li>
             );
           })}
@@ -463,7 +487,7 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
                   <b>{l.t}</b>
                   <span>{l.d}</span>
                 </span>
-                <code className={s.landRef}>{l.ref}</code>
+                <span className={s.landRef}>{l.ref}</span>
               </li>
             ))}
           </ul>

@@ -4,7 +4,8 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useLive, useTimeline } from "../live/hooks";
 import { Scenarios } from "../live/Controls";
 import { SCENARIOS, type Scenario } from "./scenarios";
-import { Console, Record, type Ctl } from "./Console";
+import { Console, type Ctl } from "./Console";
+import { PACE } from "./model";
 import s from "./runs.module.css";
 
 /*
@@ -32,7 +33,7 @@ export function IllustrativeRuns() {
   const expandBtn = useRef<HTMLButtonElement>(null);
 
   const sc = SCENARIOS.find((x) => x.id === sid) ?? SCENARIOS[0];
-  const beats = useMemo(() => sc.stages.map((x) => ({ id: x.id, dur: x.dur })), [sc]);
+  const beats = useMemo(() => sc.stages.map((x) => ({ id: x.id, dur: x.dur * PACE })), [sc]);
   const tl = useTimeline(beats, { active: active || (open && !reduced), reduced, hold: 6 });
   const last = sc.stages.length - 1;
 
@@ -86,27 +87,19 @@ export function IllustrativeRuns() {
   const closeDlg = () => dlg.current?.close();
 
   const chips = SCENARIOS.map((x) => ({ id: x.id, label: x.chip }));
+  const tabs = <Scenarios label="Example runs" value={sid} options={chips} onChange={choose} />;
+  const hint = reduced
+    ? "Step through the run, or choose any stage to inspect it."
+    : auto && tl.playing
+      ? "Plays through all four departments. Pick one, or choose any stage."
+      : "Choose any stage to inspect it. Replay to watch it again.";
 
   return (
     <div ref={ref} className={s.root} data-active={active || undefined}>
       <p className={s.vh}>
-        Illustrative example runs with synthetic data. Currently showing: {sc.title}. {sc.summary} Use the stage list to inspect any stage, or open the expanded view.
+        Illustrative example runs with synthetic data. Currently showing: {sc.title}. {sc.summary} Use the stage timeline to inspect any stage, open the inspector for logs and tool calls, or open the expanded view.
       </p>
-      <div className={s.top}>
-        <div className={s.pick}>
-          <p className={s.pickL}>Choose a run</p>
-          <Scenarios label="Example runs" value={sid} options={chips} onChange={choose} />
-        </div>
-        <p className={s.pickNote}>
-          {reduced
-            ? "Step through the run, or click any stage to inspect it."
-            : auto && tl.playing
-              ? "Plays through all four departments. Pick one, step through it, or click any stage to inspect it."
-              : "Click any stage to inspect it. Replay to watch it again."}
-        </p>
-      </div>
-
-      <Console sc={sc} ctl={ctl} variant="inline" inspOpen={inspOpen} onInsp={() => setInspOpen((v) => !v)} onExpand={openDlg} expandRef={expandBtn} />
+      <Console sc={sc} ctl={ctl} variant="inline" tabs={tabs} hint={hint} inspOpen={inspOpen} onInsp={setInspOpen} onExpand={openDlg} expandRef={expandBtn} />
 
       <dialog
         ref={dlg}
@@ -141,13 +134,7 @@ export function IllustrativeRuns() {
               </svg>
             </button>
           </div>
-          {open ? (
-            <>
-              <Scenarios label="Example runs" value={sid} options={chips} onChange={choose} />
-              <Console sc={sc} ctl={ctl} variant="xl" inspOpen onInsp={() => undefined} />
-              <Record sc={sc} i={tl.i} p={tl.p} go={ctl.go} />
-            </>
-          ) : null}
+          {open ? <Console sc={sc} ctl={ctl} variant="xl" tabs={tabs} inspOpen onInsp={() => undefined} /> : null}
         </div>
       </dialog>
     </div>
