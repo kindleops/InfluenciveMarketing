@@ -145,7 +145,7 @@ export default function HospitalityFlagship() {
 
         {/* ---- III. Journey ---- */}
         <section id="journey" className={s.roomBand} aria-labelledby="jour-title">
-          <Still name="room-304" className={s.roomArt} alt="Room 304 at Wrenmoor House, a fictional hotel: late afternoon sun through a tall sash window lays the glazing bars across the floor and the foot of the bed." />
+          <Still name="room-304" className={s.roomArt} alt="Room 304 at Wrenmoor House, a fictional hotel: late afternoon sun through a tall sash window lays the glazing bars across the rug and the foot of the bed; garden flowers stand by the window and a fire is laid, unlit, in the marble fireplace." />
           <div className={s.roomCopy}>
             <p className={s.chapNum}>Chapter III</p>
             <h2 id="jour-title" className={s.chapTitle}>
