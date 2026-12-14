@@ -1,0 +1,1040 @@
+/* MIT licence · Copyright (c) 2026 Ascervon
+   Tools directory: the bench. Graphite and titanium, Schibsted Grotesk,
+   tabular figures for every number, Plex Mono for values and file names,
+   signal green only where something passes. Square corners throughout. */
+
+.main {
+  --t-graphite: #101214;
+  --t-graphite-2: #16191c;
+  --t-graphite-3: #1d2125;
+  --t-ti: #c3c8cd;
+  --t-ti-2: #8d949b;
+  --t-ti-line: rgba(195, 200, 205, 0.16);
+  --t-ti-line-2: rgba(195, 200, 205, 0.32);
+  --t-white: #f2f3f4;
+  --t-done: var(--l-tools);
+  --t-brushed: linear-gradient(90deg, #6d7379, #d9dde1 64px, #9aa1a7 92px, #e9ecee 131px, #80868c);
+  flex: 1;
+  padding: 0 var(--l-gutter) 96px;
+  font-family: var(--l-grotesk);
+  color: var(--t-white);
+}
+
+.inner {
+  max-width: var(--l-max);
+  margin: 0 auto;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 32px 64px;
+  align-items: end;
+  padding: 64px 0 36px;
+  border-bottom: 1px solid var(--t-ti-line);
+  position: relative;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  inline-size: 168px;
+  height: 1px;
+  background: var(--t-brushed);
+}
+
+.kicker {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--t-ti-2);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(56px, 10vw, 144px);
+  line-height: 0.86;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  margin: 24px 0 0;
+  max-width: 58ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--t-ti);
+}
+
+.spec {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--t-ti-line-2);
+  font-size: 14px;
+}
+
+.spec > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--t-ti-line);
+}
+
+.spec dt {
+  color: var(--t-ti-2);
+}
+
+.spec dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ---------- Jump row ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--t-ti-line);
+}
+
+.jumpLink {
+  padding: 12px 18px 12px 0;
+  margin-right: 18px;
+  font-size: 14px;
+  color: var(--t-ti);
+  text-decoration: none;
+}
+
+.jumpLink .num {
+  color: var(--t-ti-2);
+  margin-right: 4px;
+}
+
+.jumpLink:hover {
+  color: var(--t-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--t-ti-2);
+}
+
+/* ---------- Stations ---------- */
+.bench {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+.station {
+  border-bottom: 1px solid var(--t-ti-line);
+  scroll-margin-top: 80px;
+}
+
+.stationGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 290px);
+  grid-template-areas: "meta instrument outputs";
+  gap: 32px 40px;
+  padding: 48px 0;
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.code {
+  margin: 0 0 6px;
+  font-size: 72px;
+  line-height: 0.8;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--t-ti-2);
+}
+
+.metaLine {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--t-ti-2);
+}
+
+.h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.does {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--t-ti);
+}
+
+.open {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--t-white);
+  color: #0d0f11;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.open:hover {
+  background: #ffffff;
+}
+
+/* The instrument: a lighter bench plate with corner registration ticks. */
+.instrument {
+  grid-area: instrument;
+  align-self: start;
+  min-width: 0;
+  position: relative;
+  padding: 20px 22px 22px;
+  background: var(--t-graphite-2);
+  border: 1px solid var(--t-ti-line);
+}
+
+.instrument::before,
+.instrument::after {
+  content: "";
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  border-color: var(--t-ti-2);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.instrument::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.instrument::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.try {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--t-ti-2);
+}
+
+.outputs {
+  grid-area: outputs;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.h3 {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--t-ti-line-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t-ti);
+}
+
+.h3 ~ .h3 {
+  margin-top: 14px;
+}
+
+.outList,
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.outList li,
+.linkList li {
+  display: grid;
+  gap: 2px;
+}
+
+.outList span,
+.linkList span {
+  color: var(--t-ti-2);
+}
+
+.file {
+  font-family: var(--l-code);
+  font-size: 12.5px;
+  color: var(--t-white);
+  overflow-wrap: anywhere;
+}
+
+.linkList a {
+  color: var(--t-white);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--t-ti-2);
+}
+
+/* ---------- Shared mini parts ---------- */
+.mini {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.miniControls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 20px;
+}
+
+.miniActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn,
+.btnQuiet,
+.copyBtn,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--t-ti-line-2);
+  background: transparent;
+  color: var(--t-white);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--t-ti);
+  border-color: var(--t-ti);
+  color: #0d0f11;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--t-white);
+}
+
+.btnQuiet:hover,
+.copyBtn:hover,
+.chip:hover {
+  border-color: var(--t-ti);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--t-graphite-3);
+  border-color: var(--t-white);
+}
+
+.readout {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border-top: 1px solid var(--t-ti-line);
+  border-left: 1px solid var(--t-ti-line);
+}
+
+.readout > div {
+  padding: 8px 10px;
+  border-right: 1px solid var(--t-ti-line);
+  border-bottom: 1px solid var(--t-ti-line);
+}
+
+.readout dt {
+  font-size: 12px;
+  color: var(--t-ti-2);
+}
+
+.readout dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.readout code {
+  font-family: var(--l-code);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.verdict {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--t-ti-line-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--t-ti);
+}
+
+.verdict[data-pass] {
+  border-color: var(--t-done);
+  color: var(--t-done);
+}
+
+.trackNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--t-ti-2);
+}
+
+/* ---------- Palette strip ---------- */
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  forced-color-adjust: none;
+}
+
+.stripStep {
+  min-width: 0;
+  min-height: 92px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  position: relative;
+}
+
+.stripStep[data-seed] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.stripNum {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stripHex {
+  font-family: var(--l-code);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+.stripMark {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* ---------- Easing ---------- */
+.easeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.easeGraph {
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 260px;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+}
+
+.gridMain {
+  stroke: var(--t-ti-line-2);
+  stroke-width: 1;
+}
+
+.gridLine {
+  stroke: var(--t-ti-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.axis {
+  fill: var(--t-ti-2);
+  font-size: 11px;
+  font-family: var(--l-grotesk);
+}
+
+.arm {
+  stroke: var(--t-ti-2);
+  stroke-width: 1;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--t-white);
+  stroke-width: 2.25;
+}
+
+.hit {
+  fill: transparent;
+  cursor: grab;
+}
+
+.handle {
+  fill: var(--t-graphite);
+  stroke: var(--t-white);
+  stroke-width: 2;
+  cursor: grab;
+  outline: none;
+}
+
+.handleRing {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.handle:focus-visible + .handleRing {
+  stroke: var(--l-accent-glint);
+}
+
+.easeSide {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 40px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--t-ti-line);
+}
+
+.trackLine {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 19px;
+  height: 1px;
+  background: var(--t-ti-line-2);
+}
+
+.tick {
+  position: absolute;
+  top: 26px;
+  inline-size: 1px;
+  block-size: 10px;
+  margin-left: -1px;
+  background: var(--t-ti);
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 13px;
+  inline-size: 12px;
+  block-size: 12px;
+  background: var(--t-white);
+}
+
+/* ---------- Copy value ---------- */
+.copyValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.copyCode {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--t-graphite);
+  border: 1px solid var(--t-ti-line);
+  font-family: var(--l-code);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.copyStatus {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--t-ti-2);
+  min-height: 1.4em;
+}
+
+.copyStatus[data-tone="done"] {
+  color: var(--t-done);
+}
+
+/* ---------- Share-ready head ---------- */
+.headGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.headFields {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.lenField {
+  display: grid;
+  gap: 6px;
+}
+
+.lenLabel {
+  font-size: 13px;
+  color: var(--t-ti);
+}
+
+.input {
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--t-ti-line-2);
+  background: var(--t-graphite);
+  color: var(--t-white);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.gauge {
+  container-type: inline-size;
+  position: relative;
+  block-size: 8px;
+  background: var(--t-graphite);
+  box-shadow: inset 0 0 0 1px var(--t-ti-line);
+}
+
+.gaugeBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(195, 200, 205, 0.18);
+  border-inline: 1px solid var(--t-ti-2);
+}
+
+.gaugeFill {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  background: var(--t-ti);
+}
+
+.gaugeFill[data-verdict="within"] {
+  background: var(--t-done);
+}
+
+.gaugeText {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--t-ti-2);
+}
+
+.gaugeText[data-verdict="within"] {
+  color: var(--t-ti);
+}
+
+.pass {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-right: 6px;
+  background: var(--t-done);
+}
+
+.example {
+  margin: 0;
+  font-size: 12px;
+  color: var(--t-ti-2);
+}
+
+.cardFig {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1200 / 630;
+  background: #111315;
+  box-shadow: 0 0 0 1px var(--t-ti-line);
+}
+
+.cardCap {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--t-ti-2);
+}
+
+/* ---------- Glass section ---------- */
+.glassSvg {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 260px;
+}
+
+.dome {
+  fill: rgba(195, 200, 205, 0.08);
+  stroke: var(--t-ti);
+  stroke-width: 1.25;
+}
+
+.plate {
+  stroke: var(--t-ti-2);
+  stroke-width: 2;
+}
+
+.ray {
+  stroke: var(--t-ti-2);
+  stroke-width: 1;
+}
+
+.rayGhost {
+  stroke: var(--t-ti-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+
+.rayIn {
+  stroke: var(--t-white);
+  stroke-width: 1.25;
+}
+
+.land {
+  fill: var(--t-white);
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: end;
+}
+
+.chip .num {
+  margin-left: 6px;
+  color: var(--t-ti-2);
+  font-family: var(--l-code);
+  font-size: 12px;
+}
+
+/* ---------- Hand-offs and planned ---------- */
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 12px 40px;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.sectionLede {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--t-ti);
+}
+
+.handoffs {
+  padding: 56px 0 0;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--t-ti-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t-ti-2);
+  border-bottom-color: var(--t-ti-line-2);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table td {
+  color: var(--t-ti);
+}
+
+.table code {
+  font-family: var(--l-code);
+  font-size: 12.5px;
+  color: var(--t-white);
+  overflow-wrap: anywhere;
+}
+
+.planned {
+  padding: 64px 0 0;
+  scroll-margin-top: 80px;
+}
+
+.plannedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--t-ti-line-2);
+}
+
+.plannedItem {
+  padding: 16px 24px 8px 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--t-ti);
+}
+
+.plannedItem + .plannedItem {
+  padding-left: 24px;
+  border-left: 1px solid var(--t-ti-line);
+}
+
+.plannedItem:first-child .plannedTitle {
+  color: var(--t-ti);
+}
+
+.plannedItem p {
+  margin: 0 0 8px;
+}
+
+.plannedItem code {
+  font-family: var(--l-code);
+  font-size: 0.88em;
+}
+
+.plannedTitle {
+  margin: 4px 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--t-white);
+}
+
+.plannedTitle a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--t-ti-2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .stationGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "meta outputs"
+      "instrument instrument";
+  }
+}
+
+@media (max-width: 860px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
+
+  .easeGrid,
+  .headGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .easeGraph {
+    max-inline-size: 240px;
+  }
+
+  .sectionHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plannedGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plannedItem + .plannedItem {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--t-ti-line);
+  }
+}
+
+/* Phones: one column, the instrument straight after the name, outputs after. */
+@media (max-width: 640px) {
+  .stationGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "meta"
+      "instrument"
+      "outputs";
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  .code {
+    font-size: 56px;
+  }
+
+  .instrument {
+    margin-inline: calc(var(--l-gutter) * -1);
+    padding: 16px var(--l-gutter) 18px;
+    border-inline: 0;
+  }
+
+  .instrument::before,
+  .instrument::after {
+    display: none;
+  }
+
+  /* The strip keeps all eleven steps; hex moves to the readout's seed value. */
+  .stripStep {
+    min-height: 64px;
+    padding: 6px 2px;
+    align-items: center;
+  }
+
+  .stripHex {
+    display: none;
+  }
+
+  .stripNum {
+    font-size: 10.5px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .stripMark {
+    font-size: 0;
+  }
+
+  .stripMark::after {
+    content: "";
+    display: block;
+    inline-size: 5px;
+    block-size: 5px;
+    background: currentColor;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--t-ti-line);
+  }
+
+  .table th,
+  .table td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .table td:nth-child(2)::before {
+    content: "to ";
+    color: var(--t-ti-2);
+  }
+}
+
+@media (forced-colors: active) {
+  .code {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+
+  .gaugeFill,
+  .pass,
+  .dot,
+  .tick {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
