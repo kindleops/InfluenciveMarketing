@@ -429,12 +429,12 @@
         "browsers": "font-variation-settings transitions: current Chromium, Firefox and Safari. Without variable-font support the line shows in the fallback face, static.",
         "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor. The entry curve is the easing prop: any CSS easing function, such as cubic-bezier() or linear(), for example one made in the Labs easing editor. Wave: wavePeriod and waveDepth. Pointer: peakWidth, peakWeight and pointerReach.",
         "code": "U7",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "license": "MIT",
         "collection": "C0",
         "family": "Motion",
-        "sourceGzipBytes": 5620,
-        "sourceSha256": "ac541308d69a951350734c5ca835462646d2d45f2d8bbeb299b680d4b231348b"
+        "sourceGzipBytes": 5871,
+        "sourceSha256": "bba2cebb80420fbee60e8a6d014d55f5ccd45e8df4402a92d51e64e12d76d9ac"
       },
       "files": [
         {

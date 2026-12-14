@@ -30,8 +30,9 @@ export function Tutorial() {
       <h3>Wave and pointer</h3>
       <p>
         <code>trigger=&quot;wave&quot;</code> sends a slow swell through the line: each letter eases from its final setting towards the start setting and back,
-        a stagger behind its neighbour, with negative delays so the line is already mid-swell when it appears. It stays inside the box reserved for the final
-        setting, so nothing reflows. <code>trigger=&quot;pointer&quot;</code> widens letters near the pointer, and with <code>peakWeight</code> makes them heavier
+        a stagger behind its neighbour. It runs <code>waveRepeat</code> swells (one by default) and comes to rest, so motion that starts by itself ends well
+        inside five seconds; <code>waveRepeat=&quot;infinite&quot;</code> keeps it going, and then the page needs a pause control (WCAG 2.2.2). It stays
+        inside the box reserved for the final setting, so nothing reflows. <code>trigger=&quot;pointer&quot;</code> widens letters near the pointer, and with <code>peakWeight</code> makes them heavier
         too. Distances are measured from where each letter rests, read once and again only after a resize, scroll or font load, so moving the pointer never
         forces the browser to lay the page out. The pointer is followed within <code>pointerReach</code> letter-heights of the line, so stacked lines respond
         together.

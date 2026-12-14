@@ -4,7 +4,7 @@
   "description": "A headline that animates the typeface's own width and weight axes, letter by letter, with no layout shift and a designed reduced-motion state.",
   "category": "Kinetic typography",
   "code": "U7",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "dependencies": [],
   "files": [

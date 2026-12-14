@@ -62,6 +62,8 @@ export type WidthAxisHeadlineProps = {
   wavePeriod?: number;
   /** How far each letter travels from the final setting towards the start setting, 0 to 1 (wave mode). */
   waveDepth?: number;
+  /** Swells before the wave comes to rest (wave mode). Default 1. "infinite" keeps it going: give the page a pause control (WCAG 2.2.2). */
+  waveRepeat?: number | "infinite";
   /** Change this value to replay the entry animation. */
   replayKey?: number;
   /** Render the reduced-motion state regardless of the visitor's setting (for previews). */
@@ -85,6 +87,7 @@ export function WidthAxisHeadline({
   pointerReach = 2.2,
   wavePeriod = 2600,
   waveDepth = 0.7,
+  waveRepeat = 1,
   replayKey = 0,
   forceReducedMotion = false,
   className,
@@ -211,6 +214,7 @@ export function WidthAxisHeadline({
     "--g-peak": peakWeight ?? to.weight,
     "--period": `${wavePeriod}ms`,
     "--depth": Math.min(1, Math.max(0, waveDepth)),
+    "--repeat": waveRepeat === "infinite" ? "infinite" : String(Math.max(1, Math.round(waveRepeat))),
     "--stagger": `${stagger}ms`,
     "--dur": `${duration}ms`,
     "--count": count,

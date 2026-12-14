@@ -73,11 +73,13 @@
 }
 
 /* Wave: each letter swells from its final setting towards the start and
-   back, a stagger behind its neighbour, inside its reserved box. Negative
-   delays start the line mid-swell, so there is no cold start. */
+   back, a stagger behind its neighbour, inside its reserved box. It runs
+   --repeat swells (one by default) and comes to rest, so motion that starts
+   by itself ends well inside five seconds (WCAG 2.2.2). A continuous wave
+   ("infinite") needs a pause control from the page that uses it. */
 .root[data-trigger="wave"] .glyph {
-  animation: wave var(--period, 2600ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: calc(var(--i) * var(--stagger) * 3 - var(--period, 2600ms) * 4);
+  animation: wave var(--period, 2600ms) cubic-bezier(0.45, 0, 0.55, 1) var(--repeat, 1) both;
+  animation-delay: calc(var(--i) * var(--stagger) * 3);
 }
 
 @keyframes wave {
@@ -101,7 +103,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root .glyph {
+  /* [data-trigger] matches the wave rule's specificity, so this wins. */
+  .root .glyph,
+  .root[data-trigger] .glyph {
     font-variation-settings: "wdth" var(--w-to), "wght" var(--g-to);
     transition: none;
     animation: none;

@@ -28,7 +28,7 @@ const manifest: Manifest = Object.fromEntries(
 
 export default function Page() {
   return (
-    <LabsChrome division="playgrounds">
+    <LabsChrome division="playgrounds" footer="compact">
       <Composer manifest={manifest} />
     </LabsChrome>
   );

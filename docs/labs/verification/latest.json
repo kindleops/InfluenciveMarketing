@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T08:11:16.431Z",
+  "date": "2026-12-14T17:52:23.475Z",
   "app": "clean",
   "browsers": [
     "chromium",
@@ -307,14 +307,14 @@
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": []
           },
           "phone": {
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": null
           },
           "reduced": {
@@ -542,14 +542,14 @@
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": []
           },
           "phone": {
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": null
           },
           "reduced": {
@@ -777,14 +777,14 @@
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": []
           },
           "phone": {
             "errors": [],
             "overflow": false,
             "running": 0,
-            "anyRunning": 0,
+            "anyRunning": 10,
             "axe": null
           },
           "reduced": {

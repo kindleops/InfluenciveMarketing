@@ -57,40 +57,39 @@ devices remain a launch task.
     browsers);
   - every interaction path (each component's own test notes on its page cover more).
 
-## 4. Results: run of 2026-12-14 08:11 UTC
+## 4. Results: run of 2026-12-14 17:52 UTC (round two, F-15D and F-16D)
 
-This run followed the component-page refinement, which changed three shipped components:
-`agent-run-log` 0.1.2 and `citation-answer` 0.1.3 (touch targets of at least 24 px),
-and `width-axis-headline` 0.1.1 (an optional `easing` prop), then the creative re-review's
-must-fix: `optical-glass` 0.1.1 (displacement clamped so a sample never leaves the glass).
-An earlier run at 07:44 UTC, before the glass fix, was also clean. The harness is the
-corrected one: a hard reset to the baseline commit, and a check that the app is clean
-before each run. In the clean app, TypeScript **passed** and the production build
-**passed**.
+After the round-two redesign every component changed version (most to 0.2.0, with tokenised
+colours, light schemes and new options, all backward compatible). The harness is unchanged:
+a hard reset to the baseline commit, a clean check, install from the local registry files
+(now in `labs-static/r/`), an idempotent second install, then `tsc` and `next build` in
+the clean app (both **passed**) and three browsers.
 
-Browsers: chromium 158.0.8127.88, firefox 142.0.1, webkit 26.0. Each browser cell covers desktop, phone and reduced motion: axe
-(WCAG 2 A and AA), console errors, horizontal overflow and, under reduced motion, running
-animations. **Files** counts the new files written in a fresh app; shared
-`lib/ascervon-*` files are counted only for the first item that adds them.
+Browsers: chromium 158.0.8127.88, firefox 142.0.1, webkit 26.0. Each browser cell covers desktop, phone and reduced motion: axe (WCAG 2
+A and AA, 2.1 AA, 2.2 AA), console errors, horizontal overflow and infinite animations
+still running.
 
 | Item | Version | Install | Idempotent | Files | Chromium | Firefox | WebKit |
 |---|---|---|---|---|---|---|---|
-| `agent-run-log` | 0.1.2 | ok | yes | 4 | clean | clean | clean |
-| `approval-gate` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
-| `caustic-field` | 0.1.0 | ok | yes | 3 | clean | clean | clean |
-| `citation-answer` | 0.1.3 | ok | yes | 2 | clean | clean | clean |
-| `command-palette` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
-| `mega-menu` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
-| `optical-glass` | 0.1.1 | ok | yes | 3 | clean | clean | clean |
-| `trace-waterfall` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
-| `width-axis-headline` | 0.1.1 | ok | yes | 2 | clean | clean | clean |
-| `wipe-comparator` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
+| `agent-run-log` | 0.2.0 | ok | yes | 4 | clean | clean | clean |
+| `approval-gate` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
+| `caustic-field` | 0.2.0 | ok | yes | 3 | clean | clean | clean |
+| `citation-answer` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
+| `command-palette` | 0.2.1 | ok | yes | 2 | clean | clean | clean |
+| `mega-menu` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
+| `optical-glass` | 0.2.0 | ok | yes | 3 | clean | clean | clean |
+| `trace-waterfall` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
+| `width-axis-headline` | 0.3.0 | ok | yes | 2 | clean | clean | clean |
+| `wipe-comparator` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
 
-All 30 browser runs are clean. The moderate `heading-order` findings of the previous run
-(2026-12-14 01:06) on four items came from the verification examples placing a level-3
-heading directly under the page h1. The examples now pass `headingLevel={2}`, the
-documented use, and the findings are gone. The machine-readable result is
-`verification/latest.json`.
+All 30 browser runs are clean. An earlier run the same day found one real defect: the
+width-axis headline's new `wave` trigger kept running under reduced motion (a CSS
+specificity bug) and looped indefinitely with no pause control (WCAG 2.2.2). Version 0.3.0
+fixes both: the reduced-motion rule wins, and the wave runs `waveRepeat` swells (one by
+default) and comes to rest; a continuous wave is opt-in and the page must offer a pause.
+
+**What this does not cover:** real devices, real GPUs, Safari on Apple hardware and screen
+readers. WebKit stands in for Safari; SwiftShader stands in for a GPU.
 
 ## 5. Other verification
 

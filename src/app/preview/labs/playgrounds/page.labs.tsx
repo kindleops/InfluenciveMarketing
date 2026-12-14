@@ -11,7 +11,7 @@ export default function Page() {
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Playgrounds</p>
           <h1 className={s.title}>Playgrounds</h1>
-          <p className={s.lede}>Experiments with light, type and code that you can steer, share as a link and export. The Composer is a proof of concept and is labelled experimental wherever it appears.</p>
+          <p className={s.lede}>Experiments with light, type and code that you can steer, share as a link and export. The Composer is an experimental beta, labelled as one wherever it appears.</p>
         </header>
         <Showcase kind="playground" ratio="13 / 24" />
       </main>

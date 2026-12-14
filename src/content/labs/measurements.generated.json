@@ -130,12 +130,12 @@
         "src/labs/ui/width-axis-headline/WidthAxisHeadline.tsx"
       ],
       "js": {
-        "minified": 3565,
-        "gzip": 1707
+        "minified": 3653,
+        "gzip": 1749
       },
       "css": {
-        "minified": 1855,
-        "gzip": 660
+        "minified": 1862,
+        "gzip": 662
       },
       "declaredJsKbGzip": 3,
       "withinBudget": true
