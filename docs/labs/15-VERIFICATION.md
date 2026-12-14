@@ -57,11 +57,13 @@ devices remain a launch task.
     browsers);
   - every interaction path (each component's own test notes on its page cover more).
 
-## 4. Results: run of 2026-12-14 07:44 UTC
+## 4. Results: run of 2026-12-14 08:11 UTC
 
 This run followed the component-page refinement, which changed three shipped components:
 `agent-run-log` 0.1.2 and `citation-answer` 0.1.3 (touch targets of at least 24 px),
-and `width-axis-headline` 0.1.1 (an optional `easing` prop). The harness is the
+and `width-axis-headline` 0.1.1 (an optional `easing` prop), then the creative re-review's
+must-fix: `optical-glass` 0.1.1 (displacement clamped so a sample never leaves the glass).
+An earlier run at 07:44 UTC, before the glass fix, was also clean. The harness is the
 corrected one: a hard reset to the baseline commit, and a check that the app is clean
 before each run. In the clean app, TypeScript **passed** and the production build
 **passed**.
@@ -79,7 +81,7 @@ animations. **Files** counts the new files written in a fresh app; shared
 | `citation-answer` | 0.1.3 | ok | yes | 2 | clean | clean | clean |
 | `command-palette` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
 | `mega-menu` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
-| `optical-glass` | 0.1.0 | ok | yes | 3 | clean | clean | clean |
+| `optical-glass` | 0.1.1 | ok | yes | 3 | clean | clean | clean |
 | `trace-waterfall` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
 | `width-axis-headline` | 0.1.1 | ok | yes | 2 | clean | clean | clean |
 | `wipe-comparator` | 0.1.0 | ok | yes | 2 | clean | clean | clean |

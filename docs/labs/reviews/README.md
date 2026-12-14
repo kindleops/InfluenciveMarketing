@@ -102,7 +102,7 @@ unreadable are now kept readable with a "Correct the contrast" control in both k
 
 | Item | Severity | Disposition |
 |---|---|---|
-| N1 · The glass renders as hard colour bands in the hero and on the gallery tile | Must-fix | **Fixed** (optical glass 0.1.1). On a short or narrow glass the bezel offset sampled past the far side of the backdrop. Offsets are now clamped; dispersion is lowered in the hero and off on the small tile. Clean-app re-verification in three browsers: see doc 15 §4. Real-GPU checks remain a launch task. |
+| N1 · The glass renders as hard colour bands in the hero and on the gallery tile | Must-fix | **Fixed** (optical glass 0.1.1). On a short or narrow glass the bezel offset sampled past the far side of the backdrop. Offsets are now clamped; dispersion is lowered in the hero and off on the small tile. Re-verified in the clean app in Chromium, Firefox and WebKit (doc 15 §4, run of 08:11 UTC). Real-GPU checks remain a launch task. |
 | N2 · The same gallery is hung on the homepage, Explore and UI | Should-fix | Open. Give each its own job: the homepage a short excerpt, Explore the full hang, UI the family index. |
 | N3 · Large item codes (U35, T8) imply an unseen catalogue | Should-fix | Open. Shrink them or explain the numbering. |
 | N4 · Previews in menus and the index show page chrome | Should-fix | Partly addressed: previews were re-captured from the demo area with the dev indicator hidden. Cropped component posters remain to do. |
