@@ -90,13 +90,12 @@ export function exportSource(doc: Composition, opts: ExportOptions = {}): string
     " *",
     ...(remote.length
       ? [
-          " * Install the components first. The shadcn CLI writes them to components/ascervon/",
-          " * and the shared runtime to your lib folder. No npm packages beyond React and Next.js:",
-          ...remote.map((c) => ` *   ${c}`),
-          " * (The registry address is planned. Until it is published, download each item file",
-          " * from Labs and install it locally:",
+          " * Install the components first: download each item file from Labs, then run the",
+          " * commands below. The shadcn CLI writes them to components/ascervon/ and the shared",
+          " * runtime to your lib folder. No npm packages beyond React and Next.js:",
           ...local.map((c) => ` *   ${c}`),
-          " * )",
+          " * Planned, not yet published: the same items from the registry address,",
+          ...remote.map((c) => ` *   ${c}`),
           " *",
         ]
       : []),
@@ -156,7 +155,7 @@ export function exportSource(doc: Composition, opts: ExportOptions = {}): string
     ...importLines,
     "",
     ...fontDecls,
-    `/* Tokens, derived by the Composer. WCAG 2 contrast: ink ${tokens.ratios.ink.toFixed(1)}:1, secondary ink ${tokens.ratios.ink2.toFixed(1)}:1, text on accent ${tokens.ratios.onAccent.toFixed(1)}:1. */`,
+    `/* Tokens, derived by the Composer. WCAG 2 contrast: ink ${tokens.ratios.ink.toFixed(1)}:1, secondary ink ${tokens.ratios.ink2.toFixed(1)}:1, text on accent ${tokens.ratios.onAccent.toFixed(1)}:1${tokens.ratios.onAccent < 4.5 && all.glass.type === "optical" && all.glass.props.button ? " (fails WCAG AA for the button label; choose another accent)" : ""}. */`,
     `const TOKENS = {\n${vars}\n} as CSSProperties;`,
     "",
     ...hoists.flatMap((h) => [h, ""]),
