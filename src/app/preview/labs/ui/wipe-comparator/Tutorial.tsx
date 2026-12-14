@@ -14,7 +14,7 @@ export function Tutorial() {
       </p>
       <h3>2. The divider is a slider</h3>
       <p>
-        The grip has <code>role=&quot;slider&quot;</code>, a value from 0 to 100 and a spoken value such as &quot;Browser defaults 38, Typographic system 62, of
+        The grip has <code>role=&quot;slider&quot;</code>, a value from 0 to 100 and a spoken value such as &quot;First draft 38, Typographic system 62, of
         100&quot;. Arrow keys move it by one step, Page Up and Page Down by ten, Home and End to either edge. Each layer is a labelled group, so a screen reader
         can read either side in full, whatever the divider shows.
       </p>

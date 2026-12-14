@@ -27,19 +27,22 @@ const SPECS: [string, string][] = [
   ["Finish", "Graphite, raw brass"],
 ];
 
+/* A competent first draft: everything correct, nothing composed. Same
+   content as the refined side, so the comparison is fair. */
 function Unrefined() {
   return (
     <div className={s.plainSheet}>
-      <p className={s.plainTitle}>HALYARD 40 DESK LAMP!!</p>
-      <p className={s.plainSub}>
-        <u>New</u> from Halyard Works (a fictional maker) - the lamp for your desk
-      </p>
-      {SPECS.map(([k, v]) => (
-        <p key={k} className={s.plainRow}>
-          {k}: {v}
-        </p>
-      ))}
-      <p className={s.plainFoot}>Example layout. Click here to find out more about this lamp and other lamps</p>
+      <p className={s.plainMaker}>Halyard Works · fictional maker</p>
+      <p className={s.plainTitle}>Halyard 40 Desk Lamp</p>
+      <ul className={s.plainList}>
+        {SPECS.map(([k, v]) => (
+          <li key={k}>
+            <span>{k}:</span> {v}
+          </li>
+        ))}
+      </ul>
+      <span className={s.plainButton}>View product</span>
+      <p className={s.plainFoot}>Example layout</p>
     </div>
   );
 }
@@ -102,7 +105,7 @@ export function Demo() {
   const orientation = st.o as WipeOrientation;
   const shown = now ?? st.start;
 
-  const jsx = `<WipeComparator\n  before={<Unrefined />}\n  after={<Refined />}\n  beforeLabel="Browser defaults"\n  afterLabel="Typographic system"\n  orientation="${orientation}"\n  defaultValue={${st.start}}${st.labels ? "" : "\n  showLabels={false}"}${st.drag === "grip" ? '\n  dragFrom="grip"' : ""}\n/>`;
+  const jsx = `<WipeComparator\n  before={<Unrefined />}\n  after={<Refined />}\n  beforeLabel="First draft"\n  afterLabel="Typographic system"\n  orientation="${orientation}"\n  defaultValue={${st.start}}${st.labels ? "" : "\n  showLabels={false}"}${st.drag === "grip" ? '\n  dragFrom="grip"' : ""}\n/>`;
 
   return (
     <div className={s.demo}>
@@ -112,7 +115,7 @@ export function Demo() {
           className={s.wipe}
           before={<Unrefined />}
           after={<Refined />}
-          beforeLabel="Browser defaults"
+          beforeLabel="First draft"
           afterLabel="Typographic system"
           orientation={orientation}
           defaultValue={st.start}

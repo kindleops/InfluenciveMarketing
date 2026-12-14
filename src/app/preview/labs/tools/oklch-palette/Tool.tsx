@@ -31,12 +31,14 @@ import b from "../../_site/tool-bench/bench.module.css";
 import { Slider } from "../../_site/tool-bench/fields";
 import s from "./tool.module.css";
 
+/* Opens on Ascervon's own working system colours (ultramarine accent,
+   warm titanium neutral, signal green, amber, vermilion), not a generic set. */
 const EXAMPLE: Seed[] = [
-  { name: "primary", role: "p", l: 0.5321, c: 0.1912, h: 259.5 },
-  { name: "neutral", role: "n", l: 0.5523, c: 0.0141, h: 259.5 },
-  { name: "success", role: "s", l: 0.5874, c: 0.1385, h: 152.2 },
-  { name: "warning", role: "w", l: 0.7642, c: 0.1563, h: 72.4 },
-  { name: "danger", role: "d", l: 0.5702, c: 0.2085, h: 27.1 },
+  { name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 },
+  { name: "titanium", role: "n", l: 0.6202, c: 0.0108, h: 75.4 },
+  { name: "signal", role: "s", l: 0.6197, c: 0.1386, h: 158.6 },
+  { name: "amber", role: "w", l: 0.7887, c: 0.1478, h: 74.8 },
+  { name: "vermilion", role: "d", l: 0.6146, c: 0.1952, h: 35.2 },
 ];
 
 const DEFAULTS = {

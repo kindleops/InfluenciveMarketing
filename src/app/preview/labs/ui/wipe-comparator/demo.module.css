@@ -39,10 +39,10 @@
   justify-items: center;
   gap: 0.6cqh;
   padding: 6cqh 6cqw;
-  background: #fbfaf7;
-  color: #111;
-  font-family: "Times New Roman", Times, serif;
-  font-size: max(13px, min(2.2cqw, 3.4cqh));
+  background: #f6f7f9;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: max(13px, min(2cqw, 3.2cqh));
   text-align: center;
 }
 
@@ -50,23 +50,43 @@
   margin: 0;
 }
 
-.plainTitle {
-  font-weight: 700;
-  font-size: 1.5em;
+.plainMaker {
+  font-size: 0.8em;
+  color: #6b7280;
 }
 
-.plainSub {
+.plainTitle {
+  font-weight: 700;
+  font-size: 1.6em;
   margin-bottom: 1.2cqh !important;
 }
 
-.plainRow {
-  font-family: Arial, Helvetica, sans-serif;
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4cqh;
+}
+
+.plainList span {
+  color: #6b7280;
+}
+
+.plainButton {
+  margin-top: 2cqh;
+  padding: 0.5em 1.4em;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9em;
 }
 
 .plainFoot {
-  margin-top: 1.6cqh !important;
-  color: #0000ee;
-  text-decoration: underline;
+  margin-top: 1.4cqh !important;
+  font-size: 0.75em;
+  color: #6b7280;
 }
 
 /* Side B: a typographic system. Width axis for hierarchy, a grid, rules. */

@@ -200,3 +200,32 @@
     flex: 1;
   }
 }
+
+/* Division identities (D8, a direction): each room changes material and type
+   below the shared header. UI stays black chrome. */
+.shell[data-division="tools"] main {
+  --l-field: #131518;
+  background: linear-gradient(180deg, #17191d, #111316 420px);
+}
+
+.shell[data-division="playgrounds"] main {
+  background: #000;
+}
+
+.shell[data-division="brand"] main {
+  --l-ink: #16181a;
+  --l-ink-2: #55534e;
+  --l-ink-3: #6a6863;
+  --l-line: rgba(22, 24, 26, 0.14);
+  --l-line-2: rgba(22, 24, 26, 0.28);
+  --l-field: #efece6;
+  --l-pane: #f8f6f1;
+  --l-code-bg: #e4e0d8;
+  background: #efece6;
+  color: #16181a;
+  color-scheme: light;
+}
+
+.shell[data-division="templates"] main {
+  background: linear-gradient(180deg, #1a1915, #0e0d0b 520px);
+}
