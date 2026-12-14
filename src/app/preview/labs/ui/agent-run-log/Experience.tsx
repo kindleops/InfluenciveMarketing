@@ -31,36 +31,43 @@ const has = (steps: RunStep[], id: string, done = true) =>
 function KilnChart() {
   const lo = 1180;
   const hi = 1250;
-  const x = (c: number) => 8 + ((c - lo) / (hi - lo)) * 284;
+  const x = (c: number) => 56 + ((c - lo) / (hi - lo)) * 232;
   return (
     <figure className={s.chart}>
-      <svg viewBox="0 0 300 112" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 300 128" aria-hidden="true" focusable="false">
         {[1180, 1200, 1220, 1240].map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={6} y2={92} className={s.gridLine} />
-            <text x={x(t)} y={106} className={s.tick} textAnchor="middle">
+            <line x1={x(t)} x2={x(t)} y1={14} y2={104} className={s.gridLine} />
+            <text x={x(t)} y={120} className={s.tick} textAnchor="middle">
               {t}
             </text>
           </g>
         ))}
-        <line x1={x(KILN.target)} x2={x(KILN.target)} y1={2} y2={92} className={s.target} />
+        <line x1={x(KILN.target)} x2={x(KILN.target)} y1={12} y2={104} className={s.target} />
+        <text x={x(KILN.target)} y={9} className={s.tick} textAnchor="middle">
+          target
+        </text>
         {KILN.batches.map((b, i) => {
-          const y = 16 + i * 21;
+          const y = 26 + i * 22;
           const low = b.peak < KILN.target - 10;
           return (
             <g key={b.id}>
-              <line x1={x(lo)} x2={x(b.peak)} y1={y} y2={y} className={low ? s.stemLow : s.stem} />
-              <circle cx={x(b.peak)} cy={y} r={low ? 5 : 4} className={low ? s.dotLow : s.dot} />
-              <text x={low ? x(b.peak) + 10 : x(b.peak) - 10} y={y + 4} className={low ? s.labelLow : s.label} textAnchor={low ? "start" : "end"}>
+              <text x={0} y={y + 4} className={low ? s.labelLow : s.label}>
                 {b.id}
-                {low ? ` · ${b.peak} °C` : ""}
               </text>
+              <line x1={x(lo)} x2={x(b.peak)} y1={y} y2={y} className={low ? s.stemLow : s.stem} />
+              <circle cx={x(b.peak)} cy={y} r={low ? 5.5 : 4.5} className={low ? s.dotLow : s.dot} />
+              {low ? (
+                <text x={x(b.peak) + 10} y={y + 4} className={s.labelLow}>
+                  {b.peak} °C
+                </text>
+              ) : null}
             </g>
           );
         })}
       </svg>
       <figcaption>
-        Peak kiln temperature by batch, °C. The line marks the {KILN.target} °C target.
+        Peak kiln temperature by batch, °C, against the {KILN.target} °C target.
         <span className={s.sr}> {KILN.batches.map((b) => `${b.id}: ${b.peak} °C`).join("; ")}.</span>
       </figcaption>
     </figure>

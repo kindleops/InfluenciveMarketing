@@ -8,7 +8,8 @@ import s from "./modes.module.css";
 
 /* The two modes of a component page (F-15D §3).
    - Experience: the component in a designed application, full bleed, with
-     one quiet control (full screen) and the title in a slim bar above.
+     nothing laid over it: the title, the switch and Full screen are in the
+     slim bar above; in full screen a thin strip above the work holds Exit.
    - Developer: the live configuration stage, then the overview, limitations
      and the documentation tabs.
    The mode is in the URL (use-mode.ts). Only the active mode's live piece is
@@ -47,6 +48,15 @@ export function ComponentModes({ title, aside, actions, experience, colophon, de
   const devPanel = useRef<HTMLDivElement>(null);
   const tablist = useRef<HTMLDivElement>(null);
   const pending = useRef<string | null>(null);
+  const expFrame = useRef<HTMLElement>(null);
+  const fsToggle = useRef<HTMLButtonElement>(null);
+  const fsExit = useRef<HTMLButtonElement>(null);
+  const [said, setSaid] = useState("");
+  const say = useCallback((text: string) => {
+    setSaid("");
+    window.setTimeout(() => setSaid(text), 30);
+  }, []);
+  const fs = useFullscreen({ frame: expFrame, toggle: fsToggle, focusIn: fsExit, say, name: title });
 
   // A link to something in Developer mode (#install, #source, #developer…)
   // opens Developer mode there.
@@ -134,13 +144,39 @@ export function ComponentModes({ title, aside, actions, experience, colophon, de
               ))}
             </div>
           ) : null}
+          {both && live("experience") ? (
+            <button ref={fsToggle} type="button" className={s.full} aria-pressed={fs.full} onClick={fs.flip}>
+              <svg viewBox="0 0 20 20" aria-hidden="true" className={s.fullIcon}>
+                <path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" />
+              </svg>
+              <span className={s.fullLabel}>Full screen</span>
+            </button>
+          ) : null}
           {actions ? <div className={s.actions}>{actions}</div> : null}
         </div>
       </div>
+      <p className={s.sr} role="status">
+        {said}
+      </p>
 
       {both ? (
         <div role="tabpanel" id={panelId("experience")} aria-labelledby={tabId("experience")} hidden={!live("experience")} className={s.panel}>
-          {live("experience") ? <ExperienceFrame name={title}>{experience}</ExperienceFrame> : null}
+          {live("experience") ? (
+            <section ref={expFrame} className={s.experience} data-mode={fs.mode} aria-label={`${title}, experience`}>
+              {fs.full ? (
+                <div className={s.fsStrip}>
+                  <p className={s.fsName}>{title}</p>
+                  <button ref={fsExit} type="button" className={s.fsExit} onClick={() => fs.leave()}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true" className={s.fullIcon}>
+                      <path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" />
+                    </svg>
+                    Exit full screen
+                  </button>
+                </div>
+              ) : null}
+              <div className={s.slot}>{experience}</div>
+            </section>
+          ) : null}
           {colophon}
         </div>
       ) : null}
@@ -157,35 +193,6 @@ export function ComponentModes({ title, aside, actions, experience, colophon, de
         {developer}
       </div>
     </div>
-  );
-}
-
-/** The Experience, full bleed, at least one screen tall, with a real full screen. */
-function ExperienceFrame({ name, children }: { name: string; children: ReactNode }) {
-  const frame = useRef<HTMLElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const [said, setSaid] = useState("");
-  const say = useCallback((text: string) => {
-    setSaid("");
-    window.setTimeout(() => setSaid(text), 30);
-  }, []);
-  const fs = useFullscreen({ frame, toggle: button, say, name });
-
-  return (
-    <section ref={frame} className={s.experience} data-mode={fs.mode} aria-label={`${name}, experience`}>
-      <div className={s.slot}>{children}</div>
-      <div className={s.chrome}>
-        <button ref={button} type="button" className={s.full} aria-pressed={fs.full} onClick={fs.flip}>
-          <svg viewBox="0 0 20 20" aria-hidden="true" className={s.fullIcon}>
-            {fs.full ? <path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" /> : <path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" />}
-          </svg>
-          <span className={s.fullLabel}>Full screen</span>
-        </button>
-      </div>
-      <p className={s.sr} role="status">
-        {said}
-      </p>
-    </section>
   );
 }
 

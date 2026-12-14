@@ -19,7 +19,7 @@ export const DIVISIONS: { id: Exclude<Division, "home">; label: string; href: st
   { id: "tools", label: "Tools", href: "/preview/labs/tools", line: "Run in the browser, nothing uploaded" },
   { id: "templates", label: "Websites", href: "/preview/labs/sites", line: "Complete example websites" },
   { id: "playgrounds", label: "Playgrounds", href: "/preview/labs/playgrounds", line: "Experiments to steer and export" },
-  { id: "academy", label: "Academy", href: "/preview/labs#tutorials", line: "A tutorial beside every resource" },
+  { id: "academy", label: "Academy", href: "/preview/labs/ui", line: "A tutorial on each component's page" },
 ];
 
 function FullFooter() {

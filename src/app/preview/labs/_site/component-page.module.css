@@ -104,6 +104,11 @@
   grid-area: lead;
 }
 
+/* On phones the bar gives the favourite's place to Full screen. */
+.colFav {
+  display: none;
+}
+
 .colophon .facts {
   grid-area: facts;
 }
@@ -466,6 +471,11 @@
 @media (max-width: 640px) {
   .colophon {
     padding-top: 40px;
+  }
+
+  .colFav {
+    display: block;
+    margin-top: 24px;
   }
 
   .overview {

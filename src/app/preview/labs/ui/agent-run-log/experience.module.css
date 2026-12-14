@@ -489,17 +489,16 @@
 .label,
 .labelLow {
   font-family: var(--e-code);
-  font-size: 9.5px;
+  font-size: 11px;
   fill: var(--e-ink-3);
 }
 
 .label {
-  font-size: 10px;
+  fill: var(--e-ink-2);
 }
 
 .labelLow {
   fill: var(--e-clay);
-  font-size: 10.5px;
   font-weight: 600;
 }
 

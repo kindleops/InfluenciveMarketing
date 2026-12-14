@@ -19,6 +19,8 @@
 }
 
 .header {
+  /* Holds still during view transitions (labs.css); ignored where unsupported. */
+  view-transition-name: labs-header;
   position: sticky;
   top: 0;
   z-index: 40;

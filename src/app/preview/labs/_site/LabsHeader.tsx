@@ -164,7 +164,7 @@ export function LabsHeader({ division }: { division: Division }) {
   const sections = useMemo(() => buildSections(ENTRIES), []);
   const search = useLabsSearch(sections);
   return (
-    <header className={s.header} data-labs-chrome="" style={{ viewTransitionName: "labs-header" }}>
+    <header className={s.header} data-labs-chrome="">
       <a className={s.skip} href="#main">
         Skip to content
       </a>

@@ -30,8 +30,10 @@ export function inertOutside(el: HTMLElement): () => void {
 type Options = {
   /** The region that goes full screen. */
   frame: RefObject<HTMLElement | null>;
-  /** The toggle, inside the region: focus returns to it. */
+  /** The toggle: focus returns to it when full screen ends. */
   toggle: RefObject<HTMLElement | null>;
+  /** Where focus goes while full screen, when the toggle is outside the region. Defaults to the toggle. */
+  focusIn?: RefObject<HTMLElement | null>;
   /** Announces a sentence in the caller's live region. */
   say: (text: string) => void;
   /** What is shown, for the announcement ("Optical glass"). */
@@ -40,7 +42,7 @@ type Options = {
   escapeTaken?: () => boolean;
 };
 
-export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options) {
+export function useFullscreen({ frame, toggle, focusIn, say, name, escapeTaken }: Options) {
   const [mode, setMode] = useState<FullscreenMode>("off");
   const taken = useRef(escapeTaken);
   useEffect(() => {
@@ -93,7 +95,7 @@ export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options
     const undo = inertOutside(el);
     const overflow = document.documentElement.style.overflow;
     if (mode === "overlay") document.documentElement.style.overflow = "hidden";
-    if (!el.contains(document.activeElement)) button?.focus();
+    if (!el.contains(document.activeElement)) requestAnimationFrame(() => (focusIn?.current ?? button)?.focus());
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented || mode !== "overlay") return;
       // A dialog, or a menu the visitor is in, closes first.
@@ -106,10 +108,16 @@ export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options
       undo();
       document.documentElement.style.overflow = overflow;
       document.removeEventListener("keydown", esc);
-      // Back on the page: keep focus on the toggle if it was lost.
-      if (!document.activeElement || document.activeElement === document.body) button?.focus({ preventScroll: true });
+      // Back on the page: keep focus on the toggle if it was lost. While the
+      // browser is still leaving native full screen it refuses focus outside
+      // the region, so try again once it has left.
+      const restore = () => {
+        if (!document.activeElement || document.activeElement === document.body) button?.focus({ preventScroll: true });
+      };
+      restore();
+      if (document.fullscreenElement) document.addEventListener("fullscreenchange", restore, { once: true });
     };
-  }, [mode, leave, frame, toggle]);
+  }, [mode, leave, frame, toggle, focusIn]);
 
   // Leaving the page while in full screen.
   useEffect(() => () => void (document.fullscreenElement && document.exitFullscreen().catch(() => undefined)), []);

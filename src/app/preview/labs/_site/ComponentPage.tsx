@@ -393,6 +393,9 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
             {m.family} component, Founding Collection
           </h2>
           <p className={s.statement}>{item.description}</p>
+          <div className={s.colFav}>
+            <FavoriteToggle href={href} title={item.title} />
+          </div>
         </div>
         <nav className={s.routes} aria-label={`${item.title} in Developer mode`}>
           <a href="#developer" className={`${s.route} ${s.routeMain}`}>

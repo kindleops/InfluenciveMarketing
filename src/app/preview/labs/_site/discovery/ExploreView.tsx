@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useId, useMemo, ViewTransition } from "react";
+import { useId, useMemo } from "react";
+import { flushSync } from "react-dom";
 import { useUrlState } from "../url-state";
 import { useFavorites } from "../favorites";
 import { Filters, IndexList, emptyMessage, type SetFilter } from "../ResourceIndex";
@@ -19,8 +20,17 @@ import s from "./discovery.module.css";
    Typing in the search field always takes you to the index. The mode, the
    search and the facets live in one URL (view, q, kind, family, fav), so any
    state can be shared; older links with view=gallery still open the
-   exhibition. Switching mode cross-fades where the browser supports view
-   transitions, and simply swaps where it does not. */
+   exhibition. Both modes stay mounted (the one not shown is hidden), so
+   switching is immediate and the exhibition keeps its state; the switch
+   cross-fades where the browser supports view transitions and simply swaps
+   where it does not (or under reduced motion, see labs.css). */
+
+/** Runs a state change inside a view transition where supported. */
+function swap(change: () => void) {
+  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (typeof d.startViewTransition !== "function") return change();
+  d.startViewTransition(() => flushSync(change));
+}
 
 const DEFAULTS = { view: "gallery", kind: "all", family: "all", q: "", fav: false };
 
@@ -41,7 +51,7 @@ export function ExploreView() {
   const total = ENTRIES.length;
 
   const show = (v: "gallery" | "index") =>
-    startTransition(() => {
+    swap(() => {
       if (v === "gallery") {
         set("kind", "all");
         set("family", "all");
@@ -53,15 +63,14 @@ export function ExploreView() {
 
   const search = (q: string) => {
     set("q", q);
-    if (view !== "index") startTransition(() => set("view", "index"));
+    if (view !== "index") swap(() => set("view", "index"));
   };
 
   return (
     <>
       <header className={s.exploreHead}>
         <p className={s.exploreWhere}>Explore</p>
-        <ViewTransition key={view} enter="labs-enter" exit="labs-exit" default="none">
-          {view === "gallery" ? (
+        {view === "gallery" ? (
             <div className={s.exploreTitleBlock}>
               <h1 className={s.exploreTitle}>
                 The Founding <span>Collection</span>
@@ -78,7 +87,6 @@ export function ExploreView() {
               <p className={s.exploreNote}>{CODE_NOTE}</p>
             </div>
           )}
-        </ViewTransition>
       </header>
 
       <div className={s.modeBar}>
@@ -106,40 +114,35 @@ export function ExploreView() {
         </div>
       </div>
 
-      <ViewTransition key={view} enter="labs-enter" exit="labs-exit" default="none">
-        {view === "index" ? (
-          <section aria-labelledby="explore-index" className={s.indexBody}>
-            <h2 id="explore-index" className={s.srOnly}>
-              Results
-            </h2>
-            <div className={s.indexFilters}>
-              <Filters st={st} set={setFilter} count={list.length} total={ENTRIES.length} search={false} />
-              {filtered ? (
-                <button
-                  type="button"
-                  className={s.textBtn}
-                  onClick={() =>
-                    startTransition(() => {
-                      set("kind", "all");
-                      set("family", "all");
-                      set("q", "");
-                      set("fav", false);
-                      set("view", "index");
-                    })
-                  }
-                >
-                  Clear search and facets
-                </button>
-              ) : null}
-            </div>
-            <IndexList list={list} empty={emptyMessage(st)} />
-          </section>
-        ) : (
-          <div>
-            <Exhibition />
-          </div>
-        )}
-      </ViewTransition>
+      <section aria-labelledby="explore-index" className={s.indexBody} hidden={view !== "index"}>
+        <h2 id="explore-index" className={s.srOnly}>
+          Results
+        </h2>
+        <div className={s.indexFilters}>
+          <Filters st={st} set={setFilter} count={list.length} total={ENTRIES.length} search={false} />
+          {filtered ? (
+            <button
+              type="button"
+              className={s.textBtn}
+              onClick={() =>
+                swap(() => {
+                  set("kind", "all");
+                  set("family", "all");
+                  set("q", "");
+                  set("fav", false);
+                  set("view", "index");
+                })
+              }
+            >
+              Clear search and facets
+            </button>
+          ) : null}
+        </div>
+        <IndexList list={list} empty={emptyMessage(st)} />
+      </section>
+      <div hidden={view === "index"}>
+        <Exhibition />
+      </div>
     </>
   );
 }
