@@ -216,7 +216,14 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
   );
 
   return (
-    <nav ref={root} aria-label={label} className={s.root} data-open={open ? "" : undefined}>
+    <nav
+      ref={root}
+      aria-label={label}
+      onBlur={(e) => {
+        // Close the open panel when focus moves out of the navigation (WCAG 2.4.11: nothing focused may hide behind it).
+        if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null);
+      }}
+      className={s.root} data-open={open ? "" : undefined}>
       <div className={s.bar}>
         <div className={s.brand}>{brand}</div>
 

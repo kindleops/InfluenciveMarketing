@@ -266,11 +266,17 @@ export function CommandPalette({ commands, open, onOpenChange, label = "Command 
 const always = () => true;
 
 /**
- * Opens the palette with Cmd+K or Ctrl+K, and with "/" when focus is not in a
- * text field. Pass `when` to stand aside (for example, a site-wide palette
- * yielding to a page that has its own).
+ * Opens the palette with Cmd+K or Ctrl+K. A single-key "/" shortcut is off by
+ * default (WCAG 2.1.4: single-character shortcuts must be avoidable); turn it
+ * on with `slash: true` only where people can also switch it off. Pass `when`
+ * to stand aside (for example, a site-wide palette yielding to a page that
+ * has its own).
  */
-export function useCommandPaletteShortcut(setOpen: (open: boolean | ((o: boolean) => boolean)) => void, when: () => boolean = always) {
+export function useCommandPaletteShortcut(
+  setOpen: (open: boolean | ((o: boolean) => boolean)) => void,
+  when: () => boolean = always,
+  { slash = false }: { slash?: boolean } = {},
+) {
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (!when()) return;
@@ -278,12 +284,12 @@ export function useCommandPaletteShortcut(setOpen: (open: boolean | ((o: boolean
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((o) => !o);
-      } else if (e.key === "/" && !typing) {
+      } else if (slash && e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setOpen, when]);
+  }, [setOpen, when, slash]);
 }

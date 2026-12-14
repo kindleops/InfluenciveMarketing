@@ -77,7 +77,7 @@ export function LabsHeader({ division }: { division: Division }) {
   );
 
   const search = (
-    <button type="button" className={s.search} onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K /">
+    <button type="button" className={s.search} onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
       <span>Search Labs</span>
       <kbd>Ctrl K</kbd>
     </button>

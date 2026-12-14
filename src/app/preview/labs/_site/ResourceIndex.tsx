@@ -101,7 +101,7 @@ export function ResourceIndex({ kind: fixedKind, title }: { kind?: string; title
         </ol>
 
         {shown ? (
-          <aside className={s.pane} aria-label="Preview">
+          <div className={s.pane}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
             <img className={s.paneImg} src={previewOf(shown)} alt="" width={960} height={600} decoding="async" />
             <p className={s.paneKicker}>
@@ -132,7 +132,7 @@ export function ResourceIndex({ kind: fixedKind, title }: { kind?: string; title
             <Link href={shown.href} className={s.paneLink}>
               Open {shown.title}
             </Link>
-          </aside>
+          </div>
         ) : null}
       </div>
     </section>

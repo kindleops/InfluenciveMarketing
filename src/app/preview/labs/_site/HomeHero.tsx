@@ -20,10 +20,12 @@ export function HomeHero() {
   const [pos, setPos] = useState<P>({ x: 0.62, y: 0.5 });
   const drag = useRef<{ dx: number; dy: number } | null>(null);
   const held = useRef(false);
+  // WCAG 2.2.2: the moving stage can be paused (it starts still under reduced motion).
+  const [paused, setPaused] = useState(false);
 
   // A slow Lissajous drift across the name; stops while held and under reduced motion.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
@@ -40,7 +42,7 @@ export function HomeHero() {
       cancelAnimationFrame(raf);
       io.disconnect();
     };
-  }, []);
+  }, [paused]);
 
   const toLocal = (e: RPointerEvent) => {
     const r = stage.current!.getBoundingClientRect();
@@ -64,10 +66,15 @@ export function HomeHero() {
   return (
     <section className={s.hero} aria-labelledby="labs-title">
       <div className={s.heroField} aria-hidden="true">
-        <CausticField ink="#07080a" light="#6d86ff" intensity={0.7} scale={480} speed={0.3} seed={7} className={s.heroCaustic} />
+        <CausticField ink="#07080a" light="#6d86ff" intensity={0.7} scale={480} speed={0.3} seed={7} still={paused} className={s.heroCaustic} />
       </div>
       <div className={s.heroInner}>
-        <p className={s.heroKicker}>Founding Collection · local preview</p>
+        <div className={s.heroTop}>
+          <p className={s.heroKicker}>Founding Collection · local preview</p>
+          <button type="button" className={s.heroPause} aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+            {paused ? "Play motion" : "Pause motion"}
+          </button>
+        </div>
         <div ref={stage} className={s.stage}>
           <h1 id="labs-title" className={s.heroName}>
             <span>Ascervon</span> <span>Labs</span>

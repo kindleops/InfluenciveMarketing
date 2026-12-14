@@ -8,7 +8,7 @@
     "category": "Navigation",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -22,7 +22,7 @@
     "href": "/preview/labs/ui/mega-menu",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 6138,
+      "sourceGzipBytes": 6243,
       "files": [
         "components/ascervon/mega-menu/MegaMenu.tsx",
         "components/ascervon/mega-menu/mega-menu.module.css",
@@ -254,7 +254,7 @@
     "category": "Search",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -268,7 +268,7 @@
     "href": "/preview/labs/ui/command-palette",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 5042,
+      "sourceGzipBytes": 5172,
       "files": [
         "components/ascervon/command-palette/CommandPalette.tsx",
         "components/ascervon/command-palette/command-palette.module.css"

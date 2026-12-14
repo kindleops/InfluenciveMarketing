@@ -29,7 +29,7 @@ export function Tutorial() {
         see it. Give the menu the full width of your header.
       </p>
       <h3>With Next.js</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`<MegaMenu
   label="Main"
   brand={<Link href="/">Acme</Link>}

@@ -23,9 +23,9 @@ export function Tutorial() {
         match without being shown.
       </p>
       <h3>Wire it up</h3>
-      <pre>
+      <pre tabIndex={0}>
         <code>{`const [open, setOpen] = useState(false);
-useCommandPaletteShortcut(setOpen); // Cmd/Ctrl+K and "/"
+useCommandPaletteShortcut(setOpen); // Cmd/Ctrl+K (a "/" shortcut is opt-in)
 
 <CommandPalette
   open={open}

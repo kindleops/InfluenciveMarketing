@@ -224,18 +224,18 @@
           "animationLibrary": "none"
         },
         "accessibility": "A native <dialog> opened with showModal, so focus stays inside, the page behind is inert and Escape closes. The input is a combobox that owns a listbox and points at the active option with aria-activedescendant, so focus never leaves the text field. Results are grouped with role=group and labelled. The result count is announced politely as you type.",
-        "keyboard": "Cmd+K or Ctrl+K toggles (useCommandPaletteShortcut), and / opens when you are not typing in a field. Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs, Escape closes. A click on the backdrop closes.",
+        "keyboard": "Cmd+K or Ctrl+K toggles (useCommandPaletteShortcut). A single-key / shortcut is available but off by default (WCAG 2.1.4); enable it with { slash: true } only alongside a way to turn it off. Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs, Escape closes. A click on the backdrop closes.",
         "reducedMotion": "The dialog appears without its entry movement; nothing else animates.",
         "responsive": "Full width minus a 12px margin on phones, close to the top so the on-screen keyboard leaves room for results; the keyboard legend is hidden where there is no keyboard to need it.",
         "browsers": "The dialog element and ::backdrop are supported in current Chromium, Firefox and Safari.",
         "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass navigate to route href commands through your router.",
         "code": "U35",
-        "version": "0.1.0",
+        "version": "0.1.2",
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 5042,
-        "sourceSha256": "25c01ab9a3fc7ab22216828589e5aece501472e489114a77d315e290a624011a"
+        "sourceGzipBytes": 5172,
+        "sourceSha256": "482995afb4e4d941e4e53d4a61125f490ad4f817c39cc8db9f7a71253b26da5a"
       },
       "files": [
         {
@@ -269,18 +269,18 @@
           "animationLibrary": "none"
         },
         "accessibility": "Uses the disclosure pattern, not ARIA menus (those are for application menus): triggers are buttons with aria-expanded and aria-controls, each panel follows its trigger in the DOM so Tab order is natural, and the current section is marked with aria-current. The preview pane is decorative (aria-hidden); every fact in it is also in the link text.",
-        "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens the open sheet keeps Tab within itself and its Close button, and Escape closes it and returns focus to the Menu button.",
+        "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens the open sheet keeps Tab within itself and its Close button, and Escape closes it and returns focus to the Menu button. When focus leaves the navigation, the open panel closes, so nothing focused is hidden behind it.",
         "reducedMotion": "Panels, the phone sheet and the chevrons appear and change without movement; nothing else is animated.",
         "responsive": "Switches to a full-height sheet with accordion sections when the navigation itself is narrower than 900px (a container query, so it adapts to its slot, not just the viewport). Utilities are docked at the bottom of the sheet, in thumb reach. The page behind does not scroll while the sheet is open.",
         "browsers": "Container queries, the hidden attribute and dialog-free disclosure: current Chromium, Firefox and Safari.",
         "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass linkAs to render Next.js Link (or your router's link) instead of <a>.",
         "code": "U12",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 6138,
-        "sourceSha256": "1cbe472daa5a955f84df703dbed4127239aaf9e380017cef33ed7a19ee6a4702"
+        "sourceGzipBytes": 6243,
+        "sourceSha256": "9304f4b3b33ec99ef84434afe81375635056f2f162a7b3ad00a552f5a3ff6233"
       },
       "files": [
         {
