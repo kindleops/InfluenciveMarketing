@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { declineSoftware, forceGl, gpuWorthTrying } from "../gpu";
 import s from "./silk.module.css";
 
 /* Black silk under a single moving light: a procedural fragment shader in raw
    WebGL (no library), monochrome, rendered at reduced resolution because the
    surface is soft by nature. The CSS poster underneath is the complete picture
    without WebGL; the canvas fades in over it once the first frame is drawn.
-   Pauses off screen and when the tab is hidden; one still frame under reduced
-   motion. */
+   Under reduced motion, Save-Data, on low-end devices and where the browser
+   would draw in software, WebGL is never started and the poster is the
+   picture. Otherwise the shader compiles after first paint without blocking
+   (KHR_parallel_shader_compile where offered), the loop pauses off screen and
+   in hidden tabs, and resolution and frame rate step down on a slow device. */
 
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
@@ -53,8 +57,11 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
     const cv = canvas.current;
     const host = wrap.current;
     if (!cv || !host) return;
-    const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
-    if (!gl) return; // poster stays
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !gpuWorthTrying()) return; // poster stays
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: !forceGl() });
+    if (!gl || declineSoftware(gl)) return; // poster stays
+    const parallel = gl.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
 
     type Res = { prog: WebGLProgram; vs: WebGLShader; fs: WebGLShader; buf: WebGLBuffer | null; uR: WebGLUniformLocation | null; uT: WebGLUniformLocation | null; uK: WebGLUniformLocation | null };
     let res: Res | null = null;
@@ -80,9 +87,7 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
         if (!sh) return null;
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
-        if (gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return sh;
-        gl.deleteShader(sh);
-        return null;
+        return sh; // status is checked through the link, once it has finished
       };
       const vs = compile(gl.VERTEX_SHADER, VERT);
       const fs = compile(gl.FRAGMENT_SHADER, FRAG);
@@ -98,6 +103,13 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
       gl.linkProgram(prog);
       const buf = gl.createBuffer();
       res = { prog, vs, fs, buf, uR: null, uT: null, uK: null };
+      return true;
+    };
+    /* Bind once linking has finished; asking for LINK_STATUS any earlier would block. */
+    const ready = () => !parallel || !res || gl.getProgramParameter(res.prog, parallel.COMPLETION_STATUS_KHR);
+    const bind = (): boolean => {
+      if (!res) return false;
+      const { prog, buf } = res;
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
         release();
         return false;
@@ -114,8 +126,7 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
       return true;
     };
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const scale = 0.55; // soft surface: render below CSS resolution, upscale
+    let scale = 0.55; // soft surface: render below CSS resolution, upscale
     const resize = () => {
       if (!res) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -140,12 +151,30 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       cv.dataset.on = "1";
     };
+    /* Adaptive quality: if frames run long, render fewer pixels, then draw
+       every other frame. The silk is slow-moving, so neither step shows. */
+    let last = 0;
+    let slow = 0;
+    let skip = false;
+    let odd = false;
     const loop = (now: number) => {
-      draw(now);
+      const dt = last ? now - last : 16;
+      last = now;
+      if (dt > 24) slow++;
+      else if (slow > 0) slow--;
+      if (slow > 30) {
+        slow = 0;
+        if (scale > 0.36) {
+          scale = Math.max(0.35, scale - 0.1);
+          resize();
+        } else skip = true;
+      }
+      odd = !odd;
+      if (!skip || odd) draw(now);
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (running || reduced || !res) return;
+      if (running || !res) return;
       running = true;
       raf = requestAnimationFrame(loop);
     };
@@ -157,23 +186,40 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
     // No loop on a lost context: `res` is null until the context is restored.
     const sync = () => (visible && !document.hidden && res ? start() : stop());
 
-    if (!init()) return;
-    resize();
-    draw(performance.now());
-    redraw.current = () => {
-      if (!running) draw(performance.now());
-    };
-
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    });
-    io.observe(host);
-    const ro = new ResizeObserver(() => {
+    let alive = true;
+    let wait = 0;
+    let io: IntersectionObserver | null = null;
+    let ro: ResizeObserver | null = null;
+    const boot = () => {
+      if (!alive) return;
+      if (!ready()) {
+        wait = requestAnimationFrame(boot); // poll, never block
+        return;
+      }
+      if (!bind()) return;
       resize();
-      if (!running) draw(performance.now());
+      draw(performance.now());
+      redraw.current = () => {
+        if (!running) draw(performance.now());
+      };
+      io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        sync();
+      });
+      io.observe(host);
+      ro = new ResizeObserver(() => {
+        resize();
+        if (!running) draw(performance.now());
+      });
+      ro.observe(host);
+    };
+    // After first paint and when the main thread is idle: start compiling.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idle = (cb: () => void): number => (hasIdle ? window.requestIdleCallback(cb, { timeout: 1500 }) : globalThis.setTimeout(cb, 300) as unknown as number);
+    const startId = idle(() => {
+      if (!alive || !init()) return;
+      boot();
     });
-    ro.observe(host);
     document.addEventListener("visibilitychange", sync);
     const lost = (e: Event) => {
       e.preventDefault(); // allow a restore
@@ -183,18 +229,31 @@ export function Silk({ label, intensity = 1 }: { label: string; intensity?: numb
     };
     const restored = () => {
       if (!init()) return;
-      resize();
-      draw(performance.now());
-      sync();
+      const after = () => {
+        if (!alive) return;
+        if (!ready()) {
+          wait = requestAnimationFrame(after);
+          return;
+        }
+        if (!bind()) return;
+        resize();
+        draw(performance.now());
+        sync();
+      };
+      after();
     };
     cv.addEventListener("webglcontextlost", lost);
     cv.addEventListener("webglcontextrestored", restored);
 
     return () => {
+      alive = false;
+      if (hasIdle) window.cancelIdleCallback(startId);
+      else globalThis.clearTimeout(startId);
+      cancelAnimationFrame(wait);
       stop();
       redraw.current = null;
-      io.disconnect();
-      ro.disconnect();
+      io?.disconnect();
+      ro?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       cv.removeEventListener("webglcontextlost", lost);
       cv.removeEventListener("webglcontextrestored", restored);

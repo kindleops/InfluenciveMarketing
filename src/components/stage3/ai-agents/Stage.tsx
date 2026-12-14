@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CAMERA, NODES, chipLabelPoint, labelBelow, labelPoint, project, shelf, type Mode } from "./layout";
 import type { SceneHandle, SceneState } from "./scene";
+import { gpuWorthTrying } from "../gpu";
 import s from "./workforce.module.css";
 
 export type StageLabel = { id: string; name: string; sub: string; tone: string; pressed?: boolean; agent?: boolean };
@@ -73,11 +74,14 @@ export function Stage({
     const cv = canvas.current;
     if (!el || !cv) return;
     let disposed = false;
+    let shown = false;
     let io: IntersectionObserver | null = null;
     let ro: ResizeObserver | null = null;
+    // Reduced motion, Save-Data and low-end devices keep the designed poster:
+    // the scene is never loaded or compiled for them. The labels and panels
+    // carry every state either way.
+    if (reduced || !gpuWorthTrying()) return;
     const media = matchMedia(mq);
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saveData) return;
     let visible = true;
     let onScreen = true;
     const sync = () => handle.current?.setActive(visible && onScreen);
@@ -95,6 +99,13 @@ export function Stage({
           reserved,
           reduced,
           labels: () => labelEls.current,
+          // Reveal the canvas only once a real frame has been drawn.
+          onFrame: () => {
+            if (!shown) {
+              shown = true;
+              setReady(true);
+            }
+          },
         });
         if (!h) {
           setFailed(true);
@@ -104,7 +115,6 @@ export function Stage({
         // Created inside the pre-load margin: start paused unless the stage is actually on screen.
         sync();
         h.update(latest.current);
-        requestAnimationFrame(() => requestAnimationFrame(() => !disposed && setReady(true)));
         ro = new ResizeObserver(() => h.resize());
         ro.observe(el);
       } catch {
@@ -235,7 +245,7 @@ export function Stage({
       </div>
       </div>
       {children}
-      {failed && <p className={s.noGl}>Showing a still of the floor: this browser did not start WebGL. Every state is live in the labels and panels.</p>}
+      {failed && <p className={s.noGl}>Showing a still of the floor: this device’s graphics can’t draw the live floor smoothly, so it stays still. Every state is live in the labels and panels.</p>}
     </div>
   );
 }

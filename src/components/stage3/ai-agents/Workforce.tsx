@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { AG, AGENTS, BUDGET, FAILURES, OBJ, OBJ_LIST, PHASE, RULES, buildRun, clock, evState, json, openingT, readRun, toolsFor, type AgentId, type AgentState, type Decision, type FailId, type ObjId, type Reading, type Run, type RunEv, type Status } from "./model";
 import { Stage, type StageLabel, type StageTool } from "./Stage";
 import type { SceneState } from "./scene";
@@ -70,16 +70,15 @@ function shortSub(a: AgentId, r: Reading): string {
 
 /* ---- The clock ------------------------------------------------------------ */
 
+const RM = "(prefers-reduced-motion: reduce)";
+function subRM(cb: () => void) {
+  const m = matchMedia(RM);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+/** Server snapshot is "reduced", so nothing animates or loads before hydration. */
 function useReduced() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const m = matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduced(m.matches);
-    on();
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(subRM, () => matchMedia(RM).matches, () => true);
 }
 
 /* ---- Component ---------------------------------------------------------- */

@@ -14,6 +14,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CAMERA, MEMBRANE, NODES, chipLabelPoint, labelPoint, shelf, type Mode, type V3 } from "./layout";
 import type { AgentId, AgentState, Node, Status } from "./model";
+import { declineSoftware, rendererOptions } from "../gpu";
 
 export type SceneState = {
   agents: Record<AgentId, AgentState>;
@@ -194,8 +195,12 @@ type Beam = { mesh: THREE.Mesh; mat: THREE.ShaderMaterial; level: number; head: 
 export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools: string[]; reserved: string; reduced: boolean; labels: () => Record<string, HTMLElement | null>; onFrame?: () => void }): SceneHandle | null {
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas, ...rendererOptions({ alpha: false }) });
   } catch {
+    return null;
+  }
+  if (declineSoftware(renderer.getContext())) {
+    renderer.dispose();
     return null;
   }
   const dprCap = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -700,12 +705,15 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
      so a frame is drawn only when the state, the layout or the size changes. */
   let active = true;
   let raf = 0;
+  // Nothing is drawn until every shader has compiled off the main thread
+  // (KHR_parallel_shader_compile where the GPU offers it); the poster stays up.
+  let compiled = false;
   function invalidate() {
     labelsDirty = true;
     kick();
   }
   function kick() {
-    if (raf || !active) return;
+    if (raf || !active || !compiled) return;
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
@@ -840,7 +848,11 @@ export function createScene(canvas: HTMLCanvasElement, opts: { mode: Mode; tools
   }
   build();
   resize();
-  kick();
+  const warmed = () => {
+    compiled = true;
+    kick();
+  };
+  renderer.compileAsync(scene, camera).then(warmed, warmed);
 
   return {
     update,
