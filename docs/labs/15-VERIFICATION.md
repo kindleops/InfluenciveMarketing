@@ -57,35 +57,38 @@ devices remain a launch task.
     browsers);
   - every interaction path (each component's own test notes on its page cover more).
 
-## 4. Results: run of 2026-12-14 01:06 UTC
+## 4. Results: run of 2026-12-14 07:44 UTC
 
-The run used the corrected harness: a hard reset to the baseline commit, and a check that the
-app is clean before each run. The clean app is TypeScript **passed** and the production
-build **passed**.
+This run followed the component-page refinement, which changed three shipped components:
+`agent-run-log` 0.1.2 and `citation-answer` 0.1.3 (touch targets of at least 24 px),
+and `width-axis-headline` 0.1.1 (an optional `easing` prop). The harness is the
+corrected one: a hard reset to the baseline commit, and a check that the app is clean
+before each run. In the clean app, TypeScript **passed** and the production build
+**passed**.
 
-In the table:
-- **Files** counts the new files written in a fresh app. Shared `lib/ascervon-*` files are
-  counted only for the first item that adds them.
-- **Browsers** gives each engine's result: clean, or the axe findings, console errors,
-  overflow or running animations recorded for it.
+Browsers: chromium 158.0.8127.88, firefox 142.0.1, webkit 26.0. Each browser cell covers desktop, phone and reduced motion: axe
+(WCAG 2 A and AA), console errors, horizontal overflow and, under reduced motion, running
+animations. **Files** counts the new files written in a fresh app; shared
+`lib/ascervon-*` files are counted only for the first item that adds them.
 
-| Item | Install | Idempotent | Files | Browsers (desktop, phone, reduced motion) |
-|---|---|---|---|---|
-| `agent-run-log` | ok | yes | 4 | chromium 158.0.8127.88: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · firefox 142.0.1: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · webkit 26.0: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) |
-| `approval-gate` | ok | yes | 2 | chromium 158.0.8127.88: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · firefox 142.0.1: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · webkit 26.0: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) |
-| `caustic-field` | ok | yes | 3 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
-| `citation-answer` | ok | yes | 2 | chromium 158.0.8127.88: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · firefox 142.0.1: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · webkit 26.0: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) |
-| `command-palette` | ok | yes | 2 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
-| `mega-menu` | ok | yes | 2 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
-| `optical-glass` | ok | yes | 3 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
-| `trace-waterfall` | ok | yes | 2 | chromium 158.0.8127.88: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · firefox 142.0.1: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) · webkit 26.0: desktop: axe heading-order (moderate); reduced: axe heading-order (moderate) |
-| `width-axis-headline` | ok | yes | 2 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
-| `wipe-comparator` | ok | yes | 2 | chromium 158.0.8127.88: clean · firefox 142.0.1: clean · webkit 26.0: clean |
+| Item | Version | Install | Idempotent | Files | Chromium | Firefox | WebKit |
+|---|---|---|---|---|---|---|---|
+| `agent-run-log` | 0.1.2 | ok | yes | 4 | clean | clean | clean |
+| `approval-gate` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
+| `caustic-field` | 0.1.0 | ok | yes | 3 | clean | clean | clean |
+| `citation-answer` | 0.1.3 | ok | yes | 2 | clean | clean | clean |
+| `command-palette` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
+| `mega-menu` | 0.1.2 | ok | yes | 2 | clean | clean | clean |
+| `optical-glass` | 0.1.0 | ok | yes | 3 | clean | clean | clean |
+| `trace-waterfall` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
+| `width-axis-headline` | 0.1.1 | ok | yes | 2 | clean | clean | clean |
+| `wipe-comparator` | 0.1.0 | ok | yes | 2 | clean | clean | clean |
 
-**Heading order:** the moderate `heading-order` findings in this run came from the
-verification examples. They put components at their default heading level (3) directly
-under the page's `h1`. The examples now pass `headingLevel={2}`, which is the documented
-use. The components were not at fault: each one takes `headingLevel`.
+All 30 browser runs are clean. The moderate `heading-order` findings of the previous run
+(2026-12-14 01:06) on four items came from the verification examples placing a level-3
+heading directly under the page h1. The examples now pass `headingLevel={2}`, the
+documented use, and the findings are gone. The machine-readable result is
+`verification/latest.json`.
 
 ## 5. Other verification
 

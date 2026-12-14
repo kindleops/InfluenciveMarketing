@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T01:06:45.770Z",
+  "date": "2026-12-14T07:44:07.822Z",
   "app": "clean",
   "browsers": [
     "chromium",
@@ -124,13 +124,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -144,13 +138,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "approval-gate": {
@@ -159,13 +147,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -179,13 +161,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "caustic-field": {
@@ -217,13 +193,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -237,13 +207,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "command-palette": {
@@ -321,13 +285,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -341,13 +299,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "width-axis-headline": {
@@ -407,13 +359,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -427,13 +373,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "approval-gate": {
@@ -442,13 +382,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -462,13 +396,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "caustic-field": {
@@ -500,13 +428,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -520,13 +442,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "command-palette": {
@@ -604,13 +520,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -624,13 +534,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "width-axis-headline": {
@@ -690,13 +594,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -710,13 +608,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "approval-gate": {
@@ -725,13 +617,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -745,13 +631,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "caustic-field": {
@@ -783,13 +663,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -803,13 +677,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "command-palette": {
@@ -887,13 +755,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           },
           "phone": {
             "errors": [],
@@ -907,13 +769,7 @@
             "overflow": false,
             "running": 0,
             "anyRunning": 0,
-            "axe": [
-              {
-                "id": "heading-order",
-                "impact": "moderate",
-                "nodes": 1
-              }
-            ]
+            "axe": []
           }
         },
         "width-axis-headline": {

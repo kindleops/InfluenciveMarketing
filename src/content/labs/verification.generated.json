@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T01:06:45.770Z",
+  "date": "2026-12-14T07:44:07.822Z",
   "tsc": "passed",
   "build": "passed",
   "items": {
@@ -15,27 +15,18 @@
       "browsers": {
         "chromium": {
           "version": "158.0.8127.88",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "firefox": {
           "version": "142.0.1",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "webkit": {
           "version": "26.0",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         }
       }
     },
@@ -49,27 +40,18 @@
       "browsers": {
         "chromium": {
           "version": "158.0.8127.88",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "firefox": {
           "version": "142.0.1",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "webkit": {
           "version": "26.0",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         }
       }
     },
@@ -109,27 +91,18 @@
       "browsers": {
         "chromium": {
           "version": "158.0.8127.88",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "firefox": {
           "version": "142.0.1",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "webkit": {
           "version": "26.0",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         }
       }
     },
@@ -219,27 +192,18 @@
       "browsers": {
         "chromium": {
           "version": "158.0.8127.88",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "firefox": {
           "version": "142.0.1",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         },
         "webkit": {
           "version": "26.0",
-          "ok": false,
-          "notes": [
-            "desktop: axe heading-order (moderate)",
-            "reduced: axe heading-order (moderate)"
-          ]
+          "ok": true,
+          "notes": []
         }
       }
     },
