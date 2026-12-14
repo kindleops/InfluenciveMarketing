@@ -4,7 +4,7 @@
   "description": "One tool for a page's head: title and description with length guidance, canonical and Open Graph tags with generic previews, a 1200 × 630 social card drawn and exported as PNG in the browser, and validated JSON-LD, exported as HTML or a Next.js metadata object.",
   "code": "T8",
   "collection": "C0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "founding collection",
   "tags": ["seo", "open graph", "json-ld", "schema.org", "social card", "next.js metadata"],

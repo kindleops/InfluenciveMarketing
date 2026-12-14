@@ -96,7 +96,7 @@ readers. WebKit stands in for Safari; SwiftShader stands in for a GPU.
 **The Fenwright example website, packaged** (`scripts/labs-package-site.mjs`):
 - `npm install`, `next typegen && tsc --noEmit` and `next build` (Turbopack) all pass;
 - 11 static pages;
-- the ZIP holds 58 files, with no `.env*`, `node_modules`, `.next` or manifests.
+- the ZIP holds 50 files (plus 9 directory entries), with no `.env*`, `node_modules`, `.next` or manifests.
 
 **Cloudflare build** (`npm run cf:build`) passes, re-run after the refinement round
 (14 Dec, 08:30 UTC). In local workerd:

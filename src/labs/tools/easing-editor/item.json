@@ -4,7 +4,7 @@
   "description": "One editor for cubic-bezier curves and simulated springs: drag or type the curve, watch it move a real menu, sheet and toast, and export CSS cubic-bezier() or a simplified linear(), a Web Animations snippet and a reduced-motion alternative.",
   "code": "T3",
   "collection": "C0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "founding collection",
   "tags": ["motion", "easing", "spring", "linear()", "cubic-bezier", "reduced motion"],

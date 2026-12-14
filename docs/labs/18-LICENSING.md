@@ -39,14 +39,16 @@ These come from the repository as it stands on 14 Dec 2026 (details and commands
    Instrument Serif and Geist Mono. The Fenwright kit ZIP and the
    Fenwright site ZIP bundle Archivo and Newsreader with `OFL.txt`; the Halvarre kit does not
    bundle fonts.
-3. **Kit and site asset sources carry the MIT header.** The files that hold the marks, artwork
-   generators, voice lines and site content (`src/labs/kits/halvarre/marks.ts`, `art.ts`,
-   `botanicals.ts`, `campaign.ts`, `voice.ts`, `src/labs/kits/fenwright/kit.ts`,
-   `applications.tsx`, `src/labs/sites/fenwright/marks.ts`, `content.ts` and the drawing
-   generators) all begin "MIT licence · Copyright (c) 2026 Ascervon". The packaged Fenwright site
-   ZIP includes `marks.ts` and `content.ts` under an MIT `LICENSE`. If those files were
-   published as they are, the MIT grant would arguably reach the marks and content too, which
-   would defeat D3's no-resale condition for those assets. Section 6 proposes the fix.
+3. **Kit and site asset sources no longer carry the MIT header** (changed 14 Dec, after the
+   first version of this document). The files that hold the marks, artwork generators, voice
+   lines and site content (`src/labs/kits/halvarre/marks.ts`, `art.ts`, `botanicals.ts`,
+   `campaign.ts`, `scenes.ts`, `voice.ts`, `src/labs/kits/fenwright/kit.ts`, `applications.tsx`,
+   `specimens.tsx`, `src/labs/sites/fenwright/marks.ts`, `content.ts`,
+   `drawing/examples.ts`) now carry a conservative header: fictional demonstration brand
+   assets, not licensed under MIT, terms proposed and pending legal review. The packaged
+   Fenwright site's `LICENSE` lists those files and says MIT does not cover them, and its
+   `package.json` licence field reads "SEE LICENSE IN LICENSE". Section 6 still sets out the
+   options counsel should choose between.
 4. **Composer is deterministic.** It is not a generative AI system: it emits a React file from a
    fixed template, the parts the visitor selects, their settings and any text they type.
 5. **No code is vendored.** Searches for copied or adapted code found none. Published methods

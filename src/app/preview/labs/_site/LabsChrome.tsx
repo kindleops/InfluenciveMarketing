@@ -64,7 +64,7 @@ function FullFooter() {
         </nav>
         <div className={s.footCol}>
           <h2 className={s.footHead}>Colophon</h2>
-          <p className={s.footText}>Set in Archivo, Newsreader, Schibsted Grotesk and IBM Plex Mono, each under the SIL Open Font Licence.</p>
+          <p className={s.footText}>Set in Archivo, Newsreader, Schibsted Grotesk and IBM Plex Mono; some example applications add Inter, Instrument Serif and Geist Mono. All seven are under the SIL Open Font Licence.</p>
           <p className={s.footText}>Code under MIT unless a resource says otherwise. Every brand in Labs is fictional.</p>
         </div>
       </div>
