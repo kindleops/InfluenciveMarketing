@@ -7,7 +7,7 @@ export const metadata = { title: "Your favourites" };
 
 export default function Page() {
   return (
-    <LabsChrome division="home">
+    <LabsChrome division="explore">
       <main id="main" className={d.main}>
         <header className={d.head}>
           <p className={d.kicker}>

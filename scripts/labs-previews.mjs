@@ -34,6 +34,8 @@ for (const e of catalog) {
   const key = `${e.kind}-${e.slug}`;
   if (only && !only.has(key)) continue;
   await page.goto(BASE + e.href, { waitUntil: "networkidle", timeout: 90000 });
+  // The Next dev indicator is not part of the work.
+  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
   await page.waitForTimeout(2500);
   // Components: frame the live demonstration. Everything else: the first screen below the Labs header.
   const demo = e.kind === "component" ? page.locator('section[aria-label="Live demonstration"]') : null;

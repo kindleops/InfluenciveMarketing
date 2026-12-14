@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import catalog from "@/content/labs/catalog.generated.json";
+import { COLLECTIONS } from "@/content/labs/collections";
+import { DISCOVER } from "./discover";
 import { CommandPalette, useCommandPaletteShortcut, type Command } from "@/labs/ui/command-palette/CommandPalette";
 import { MegaMenu, type MegaLink, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import type { Division } from "./LabsChrome";
@@ -29,6 +31,16 @@ export function buildSections(entries: CatalogEntry[]): MegaSection[] {
   const of = (k: string) => entries.filter((e) => e.kind === k);
   const families = FAMILY_ORDER.map((f) => ({ title: f, links: of("component").filter((e) => e.family === f).map(linkOf) })).filter((g) => g.links.length);
   return [
+    {
+      id: "explore",
+      label: "Explore",
+      href: "/preview/labs/explore",
+      statement: "Every resource in one place: a gallery of working previews, a searchable index, and curated reading orders.",
+      groups: [
+        { title: "Ways in", links: DISCOVER.map(({ label, href, note }) => ({ label, href, note })) },
+        { title: "Collections", links: COLLECTIONS.map((c) => ({ label: c.title, href: `/preview/labs/collections/${c.slug}` })) },
+      ],
+    },
     { id: "ui", label: "UI", href: "/preview/labs/ui", statement: "Original components with source, install commands and measured budgets.", groups: families },
     { id: "brand", label: "Brand Studio", href: "/preview/labs/kits", statement: "Complete fictional identity systems to study, customise and export.", groups: [{ title: "Brand kits", links: of("kit").map(linkOf) }] },
     { id: "tools", label: "Tools", href: "/preview/labs/tools", statement: "Utilities that run in your browser. Nothing is uploaded and nothing needs an account.", groups: [{ title: "Tools", links: of("tool").map(linkOf) }] },
@@ -79,6 +91,8 @@ export function LabsHeader({ division }: { division: Division }) {
       ...entries.map((e) => ({ id: `${e.kind}-${e.slug}`, label: e.title, group: `${KIND_LABEL[e.kind]}s`, hint: e.code ?? undefined, keywords: [...e.tags, e.family ?? "", e.category ?? ""].filter(Boolean), href: e.href })),
       ...sections.map((sec) => ({ id: `div-${sec.id}`, label: `All of ${sec.label}`, group: "Divisions", href: sec.href })),
       { id: "home", label: "Labs home", group: "Divisions", href: "/preview/labs" },
+      ...DISCOVER.map((d) => ({ id: `discover-${d.href}`, label: d.label, group: "Discover", keywords: d.keywords, href: d.href })),
+      ...COLLECTIONS.map((c) => ({ id: `collection-${c.slug}`, label: c.title, group: "Collections", keywords: ["collection"], href: `/preview/labs/collections/${c.slug}` })),
     ],
     [entries, sections],
   );

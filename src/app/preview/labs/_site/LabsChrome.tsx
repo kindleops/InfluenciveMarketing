@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { LabsHeader } from "./LabsHeader";
+import { DISCOVER } from "./discover";
 import s from "./chrome.module.css";
 
 /* The Labs shell for every Labs page: the Labs header (mega-menu and search)
    and the Labs footer section. The site's main header joins above it when
    the Stage 3 navigation is approved (doc 08); until then Labs stands alone. */
 
-export type Division = "home" | "ui" | "tools" | "brand" | "templates" | "playgrounds" | "academy";
+export type Division = "home" | "explore" | "ui" | "tools" | "brand" | "templates" | "playgrounds" | "academy";
 
 export const DIVISIONS: { id: Exclude<Division, "home">; label: string; href: string; line: string }[] = [
   { id: "ui", label: "UI", href: "/preview/labs/ui", line: "Original components with source, install and measured budgets" },
@@ -34,6 +35,13 @@ export function LabsChrome({ division, children }: { division: Division; childre
               <Link key={d.id} href={d.href} className={s.footLink}>
                 <span>{d.label}</span>
                 <span className={s.footLine}>{d.line}</span>
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Discover Labs" className={s.footDiscover}>
+            {DISCOVER.map((d) => (
+              <Link key={d.href} href={d.href} className={s.footSmall}>
+                {d.label}
               </Link>
             ))}
           </nav>

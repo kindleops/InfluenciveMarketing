@@ -10,7 +10,7 @@ export const metadata = { title: "Explore" };
    their own slice of the same gallery and index. */
 export default function Page() {
   return (
-    <LabsChrome division="home">
+    <LabsChrome division="explore">
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Explore · Collection C0 · local preview</p>

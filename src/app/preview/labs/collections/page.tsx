@@ -12,7 +12,7 @@ export const metadata = { title: "Collections" };
 export default function Page() {
   const cols = liveCollections();
   return (
-    <LabsChrome division="home">
+    <LabsChrome division="explore">
       <main id="main" className={d.main}>
         <header className={d.head}>
           <p className={d.kicker}>Explore · Collections</p>

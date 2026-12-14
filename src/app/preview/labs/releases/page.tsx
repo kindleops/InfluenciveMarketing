@@ -32,7 +32,7 @@ export default function Page() {
   const summary = groups.map((g) => count(g.items.length, ...NOUN[g.kind])).join(", ").replace(/, ([^,]*)$/, " and $1");
 
   return (
-    <LabsChrome division="home">
+    <LabsChrome division="explore">
       <main id="main" className={d.main}>
         <header className={d.head}>
           <p className={d.kicker}>Releases</p>

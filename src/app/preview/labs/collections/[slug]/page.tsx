@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
   if (!c) notFound();
   const others = liveCollections().filter((x) => x.slug !== c.slug);
   return (
-    <LabsChrome division="home">
+    <LabsChrome division="explore">
       <main id="main" className={d.main} data-tone={c.tone}>
         <header className={d.head}>
           <p className={d.kicker}>
