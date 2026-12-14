@@ -34,8 +34,9 @@ These come from the repository as it stands on 14 Dec 2026 (details and commands
 1. **Installed components pull in no npm packages.** All ten registry items
    (`labs-static/r/*.json`) declare `"dependencies": []` and no registry dependencies. They need
    React 18 or later and a bundler with CSS Modules. Installing one adds only Ascervon files.
-2. **Fonts are separate works under the SIL Open Font License 1.1.** Archivo, Newsreader,
-   Schibsted Grotesk and IBM Plex Mono are used by Labs pages. The Fenwright kit ZIP and the
+2. **Fonts are separate works under the SIL Open Font License 1.1.** Labs pages use Archivo,
+   Newsreader, Schibsted Grotesk and IBM Plex Mono, and the component Experience modes add Inter,
+   Instrument Serif and Geist Mono. The Fenwright kit ZIP and the
    Fenwright site ZIP bundle Archivo and Newsreader with `OFL.txt`; the Halvarre kit does not
    bundle fonts.
 3. **Kit and site asset sources carry the MIT header.** The files that hold the marks, artwork

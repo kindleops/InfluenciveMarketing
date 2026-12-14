@@ -200,7 +200,7 @@ export const PARTS: readonly PartDef[] = [
     summary: "Section panels on wide screens, a sheet below 900 px. Fixed example data.",
     component: MEGA,
     props: {
-      brand: { kind: "text", label: "Brand name", maxLength: 24, default: "Fallowmere", required: true, hint: "A fictional studio. Up to 24 characters." },
+      brand: { kind: "text", label: "Brand name", maxLength: 24, default: "Wrenmoor", required: true, hint: "A fictional studio. Up to 24 characters." },
     },
     source: (p) => ({
       imports: [importOf(MEGA, ["MegaMenu"], ["MegaSection"])],

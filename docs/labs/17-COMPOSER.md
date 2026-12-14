@@ -87,9 +87,9 @@ dark ground cannot be chosen.
   corner 2, convex profile, ground tone, sheen 0, Archivo running text), so a 0.1.0 link decodes to the
   same section. Field-level fallbacks in the parser are pinned to the 0.1.0 defaults (the Pool
   composition), so changing the starting composition reinterprets no link. One deliberate
-  exception: the default brand of the navigation changed from "Northfold" to "Fallowmere"
+  exception: the default brand of the navigation changed from "Northfold" to "Wrenmoor" (first "Fallowmere", renamed after name research)
   (lane D2: a registered company uses the old name), so a 0.1.0 link that kept the default
-  brand now shows Fallowmere.
+  brand now shows Wrenmoor.
 - Only props that differ from the part's defaults are written. The five presets encode to
   987 (Broadsheet), 916 (Launch), 886 (Elevation), 854 (Night desk) and 335 (Pool) characters.
 - **In the URL:** `?c=<base64url of the JSON>`, plus `&view=tablet|phone|all`, which is view
@@ -271,7 +271,7 @@ Disposition: corrected, awaiting independent re-review.
 | Pool | bone on obsidian, caustic field | the 0.1.0 setting | crown | split |
 
 Fictional names used: Halden Press (existing, citation answer), Datumvale (the mega-menu's
-fictional brand, lane L5), Fallowmere (replaces Northfold, lane D2), Larkspur & Vane (existing,
+fictional brand, lane L5), Wrenmoor (replaces Northfold, then Fallowmere, lane D2), Larkspur & Vane (existing,
 share-ready head). "Field 4" is a fictional product name in the Launch copy.
 
 **Limitations, stated in the workspace** ("What it is not"): one section type with five slots,

@@ -52,7 +52,7 @@ export const SOURCES: CitationSource[] = [
   {
     id: "swrg",
     title: "Vapour-open boards on brick: a monitored comparison",
-    publisher: "Solid Wall Retrofit Group (fictional)",
+    publisher: "Lathbrook Masonry Circle (fictional)",
     date: "2023-11-27",
     passage: "Walls lined with vapour-open wood fibre stayed close to their earlier moisture levels over three winters. Walls lined with foil-faced foam wetted up at the brick face.",
   },

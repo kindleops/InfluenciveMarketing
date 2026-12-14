@@ -27,7 +27,7 @@ resold unchanged (D3). Paid collections may follow; none exist.
 | D-6 | Structure of a future commercial component licence | Per seat or per project; unlimited end products; no redistribution as a library, kit or template; separate files and headers from MIT code |
 | D-7 | Whether to keep MIT alone or offer MIT OR Apache-2.0 | Keep MIT unless you see patent exposure in the shipped techniques |
 | D-8 | Handling of IBM Plex Mono (Reserved Font Name "Plex") | Your view on C9 below, then either keep, switch to unmodified upstream files, or replace the family |
-| D-9 | Which fictional names to rename | Doc 20 recommends renaming Northline, Kiln Log, Halyard Works, Saltglass Baths, Northfold, Millbrook Bakers' Guild and Coastal Kitchen Safety Collective, and, subject to the founder, Fenwright |
+| D-9 | Which fictional names to rename | Seven names flagged in the first pass have been renamed or removed. Doc 20 now recommends renaming Fallowmere and Solid Wall Retrofit Group, clarifying "Field 4", and, subject to the founder, renaming Fenwright |
 | D-10 | Legal entity name for copyright lines | Pending in founder decisions; "Copyright (c) 2026 Ascervon" is a placeholder |
 
 ## Questions

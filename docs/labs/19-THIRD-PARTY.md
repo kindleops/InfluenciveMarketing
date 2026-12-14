@@ -16,8 +16,10 @@ read; rerun section 9 before any release.
   `useSyncExternalStore`) and CSS Modules support.
 - **Labs pages run on React, React DOM and Next.js** (all MIT). Labs does not use three.js,
   Motion, Lenis or `next/image`, although the wider site installs them.
-- **Seven OFL font families** are in `src/fonts`; Labs styles use four (Archivo, Newsreader,
-  Schibsted Grotesk, IBM Plex Mono). The Fenwright kit and site ZIPs bundle Archivo and
+- **Seven OFL font families** are in `src/fonts`, and Labs now uses all seven: four for the
+  Labs site (Archivo, Newsreader, Schibsted Grotesk, IBM Plex Mono) and Inter, Instrument Serif
+  and Geist Mono in the Experience modes of five component pages (updated after the round-two
+  Experience work). The Fenwright kit and site ZIPs bundle Archivo and
   Newsreader with `OFL.txt`. **IBM Plex Mono declares the Reserved Font Name "Plex"** (see
   section 4).
 - **No vendored or adapted third-party code** was found. Published methods and constants are
@@ -117,13 +119,16 @@ with fontTools); Reserved Font Names are from the upstream licence texts listed 
 | Newsreader | `newsreader-latin-var.woff2`, `newsreader-latin-var-italic.woff2` | The Newsreader Project Authors (Production Type), 2020 | OFL 1.1 | None declared | Labs editorial type; Fenwright and Halvarre; citation answer demo |
 | Schibsted Grotesk | `schibsted-grotesk-latin-var.woff2` | The Schibsted-Grotesk Project Authors, 2023 | OFL 1.1 | None declared | Labs tools division |
 | IBM Plex Mono | `ibm-plex-mono-latin-400-normal.woff2`, `ibm-plex-mono-latin-500-normal.woff2` | IBM Corp., 2017 | OFL 1.1 | **"Plex"** | Labs code and values |
-| Inter | `inter-latin-var.woff2`, `inter-latin-var-italic.woff2` | The Inter Project Authors, 2016 | OFL 1.1 | None declared | Site root layout, which also wraps Labs pages; not used by Labs styles |
-| Instrument Serif | `instrument-serif-latin-400-*.woff2` | The Instrument Serif Project Authors, 2022 | OFL 1.1 (`@fontsource/instrument-serif` 5.3.0 reads `OFL-1.1`) | None declared | Site root layout, which also wraps Labs pages; not used by Labs styles |
-| Geist Mono | `geist-mono-var.woff2` | The Geist Project Authors, 2024 | OFL 1.1 (`geist` 1.7.2 reads "SIL OPEN FONT LICENSE", not an SPDX identifier) | None declared | Site root layout, which also wraps Labs pages; not used by Labs styles |
+| Inter | `inter-latin-var.woff2`, `inter-latin-var-italic.woff2` | The Inter Project Authors, 2016 | OFL 1.1 | None declared | Site root layout; agent run log and command palette Experiences |
+| Instrument Serif | `instrument-serif-latin-400-*.woff2` | The Instrument Serif Project Authors, 2022 | OFL 1.1 (`@fontsource/instrument-serif` 5.3.0 reads `OFL-1.1`) | None declared | Site root layout; citation answer and mega-menu Experiences |
+| Geist Mono | `geist-mono-var.woff2` | The Geist Project Authors, 2024 | OFL 1.1 (`geist` 1.7.2 reads "SIL OPEN FONT LICENSE", not an SPDX identifier) | None declared | Site root layout; agent run log and trace waterfall Experiences |
 
 Notes:
-- Labs loads its four families with `next/font/local` from `src/app/preview/labs/_site/fonts.ts`;
-  the Fenwright site loads Archivo and Newsreader from its own `fonts/` folder.
+- Labs loads its four site families with `next/font/local` from
+  `src/app/preview/labs/_site/fonts.ts`; five component pages load their Experience type from
+  their own `fonts.ts` (agent run log, citation answer, command palette, mega-menu, trace
+  waterfall), all from `src/fonts`. The Fenwright site loads Archivo and Newsreader from its own
+  `fonts/` folder. None of these Experience fonts is part of a registry item.
 - The Archivo and Newsreader files in `src/fonts`, `src/labs/sites/fenwright/fonts` and
   `labs-static/kits/fenwright/fonts` are byte-identical (same SHA-256).
 - `src/fonts/LICENSES.md` records the files as Latin subsets from the Fontsource packages. Those

@@ -80,7 +80,7 @@ const LAUNCH: Composition = {
     navigation: part("navigation", "mega-menu", { brand: "Datumvale" }),
     headline: part("headline", "width-axis", { text: "Every edge in focus", size: "xl", fromWidth: 62, fromWeight: 100, toWidth: 125, toWeight: 640, leading: 0.86, tracking: -0.045 }),
     glass: part("glass", "optical", {
-      line: "Field 4, a fictional instrument, ships in spring. Example launch copy.",
+      line: "The Datumvale model 4 survey scanner, a fictional product, ships in spring. Example launch copy.",
       label: "Reserve one",
       href: "#reserve",
       refraction: 1.9,
@@ -101,10 +101,10 @@ const ELEVATION: Composition = {
   tokens: { pair: "basalt-limestone", accent: "#9b5f2e", width: 118, face: "archivo" },
   parts: {
     background: part("background", "paper", { texture: "elevation" }),
-    navigation: part("navigation", "mega-menu", { brand: "Fallowmere" }),
+    navigation: part("navigation", "mega-menu", { brand: "Wrenmoor" }),
     headline: part("headline", "width-axis", { text: "A room for the long view", size: "m", motion: "none", fromWidth: 125, fromWeight: 200, toWidth: 125, toWeight: 260, leading: 1.02, tracking: 0.01 }),
     glass: part("glass", "optical", {
-      line: "Fallowmere is a fictional studio. Four storeys of limestone, one window to the north.",
+      line: "Wrenmoor is a fictional studio. Four storeys of limestone, one window to the north.",
       button: false,
       refraction: 1.52,
       blur: 0,

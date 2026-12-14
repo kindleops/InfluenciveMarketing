@@ -1,66 +1,96 @@
 # 20 · Fictional names: preliminary similarity research
 
 Status: **preliminary research, not trademark clearance** (F-16D §8). It records what a general
-web search found on 14 Dec 2026 for every fictional brand, company and product name used in Labs
-examples, and recommends keeping or renaming each one. It makes no clearance claim of any kind.
-**A professional search (trademark registers, company registers and common-law use, in every
-market where Labs will be visible) is needed before any of these names is used publicly.**
+web search found on 14 Dec 2026 for every fictional brand, company, place and product name used
+in Labs examples, and recommends keeping or renaming each one. It makes no clearance claim of
+any kind. **A professional search (trademark registers, company registers and common-law use, in
+every market where Labs will be visible) is needed before any of these names is used publicly.**
 
 Every fictional name stays labelled as it is today ("Fictional brand · example by Ascervon
 Labs", "fictional company", "Example data"). Nothing here changes that disclosure, and any
 replacement name carries the same label.
 
+**Revision 2 (14 Dec 2026, after the round-two renames).** The lanes renamed or removed the
+names this document first flagged; section 2.2 records what happened to each. The names the
+round introduced were searched the same way and are in sections 2.1 and 3. Fenwright is **not**
+renamed: that remains a founder decision.
+
 ## 1. Method and its limits
 
-- **Inventory.** A search of `src/labs`, `src/app/preview/labs` and
-  `src/content/labs/collections.ts` for capitalised words not used elsewhere in lower case, for
-  strings next to "fictional" or "Example data", and for company-like endings (Press, Works,
-  Baths, Guild, School, Studio, "&"). Planned kit names in doc 10 are included.
+- **Inventory.** Two passes (before and after the round-two changes) over `src/labs`,
+  `src/app/preview/labs` and `src/content/labs`: capitalised words not used elsewhere in lower
+  case, strings next to "fictional" or "Example data", company-like endings (Press, Works,
+  Baths, Guild, School, Studio, Library, Group, Journal, Quarterly, "&"), place words (Lake,
+  Street, valley) and named colour sets. Planned kit names in doc 10 are included. No real
+  people's names were found in demo data.
 - **Search.** One general web search engine (US-based), standard mode, one to three queries per
-  name: the exact name in quotes, and the name with its fictional industry. Results that the
+  name: the exact name in quotes, and the name with its fictional field. Results that the
   engine surfaced from the UK company register, USPTO records on Justia and app stores are
   reported where they appeared.
 - **Not done.** No search of the USPTO, UKIPO, EUIPO or WIPO databases directly; no systematic
-  Companies House or other company-register search; no domain or social-handle check; no
-  search in languages other than English; **no image search for visual similarity of marks**.
-  Our marks are drawn from geometry by Ascervon (doc 10 §3), but no comparison with other
-  marks has been made. A professional search should include figurative marks.
-- **Risk ratings** describe the chance that a reader confuses the fictional example with a
-  real business, or that a real business objects. Low: no exact match and no close match in a
-  related field. Medium: a close match in a related field, or an exact match in an unrelated
-  or unclear field. High: an exact or near-exact match in the same or an adjacent field.
-- **Citation demos.** The citation answer demo quotes passages and attributes them to fictional
-  publishers. A name that matches a real organisation there risks looking like a false quote,
-  so those names are rated more cautiously.
+  Companies House or other company-register search; no domain or social-handle check; no search
+  in languages other than English; **no image search for visual similarity of marks**. Our
+  marks are drawn from geometry by Ascervon (doc 10 §3), but no comparison with other marks has
+  been made. A professional search should include figurative marks.
+- **Risk ratings** describe the chance that a reader confuses the fictional example with a real
+  business, or that a real business objects. Low: no exact match and no close match in a related
+  field. Medium: a close match in a related field, an exact match in an unrelated or unclear
+  field, or the same name already used as a fictional example by another design resource.
+  High: an exact or near-exact match in the same or an adjacent field.
+- **Citation demo.** The citation answer quotes passages and attributes them to fictional
+  sources. A name that matches a real organisation there risks looking like a false quote, so
+  those names are rated more cautiously.
 
 ## 2. Summary
 
+### 2.1 Names in use now
+
 | Name | Used for (fictional) | Where | Risk | Recommendation |
 |---|---|---|---|---|
-| Fenwright | Architecture practice (kit K3, site W1) | `src/labs/kits/fenwright`, `src/labs/sites/fenwright`, kit and site pages | **Medium** | Rename before public use, subject to the founder; preferred alternative Fenholm |
+| Fenwright (also "Fenwright Journal", "Fenwright site record") | Architecture practice (kit K3, site W1); its journal and survey record as citation sources | kits, site, citation `content.ts` | **Medium** | Founder decision. Research recommends a rename before public use; preferred Fenholm. The journal and record names follow that decision. |
 | Halvarre | Small-batch skincare (kit K5) | `src/labs/kits/halvarre`, kit page | Low | Keep |
-| Northfold | Studio (Composer default brand, carried into exported code); a baking school in the citation demo | `src/labs/composer/registry.ts`, `Composer.tsx`, citation `content.ts` | **Medium** | Rename; preferred Fallowmere; give the baking school a different name |
-| Northline | Building-survey software company and its app (mega-menu, approval gate) | mega-menu demo and example, `GateLive.tsx`, `MegaLive.tsx` | **High** | Rename; preferred Datumvale |
-| Larkspur & Vane | Stoneware tableware shop | share-ready head tool, tools directory | Low | Keep |
-| Saltglass Baths / Saltgate Baths | Bathhouse (the same demo, spelled two ways) | caustic field demo; home discovery card | **Medium** | Use one name; rename to Brinehall Baths |
-| Halyard Works, Halyard 40 desk lamp | Lamp maker and product | wipe comparator demo | **Medium to high** | Rename; preferred Cleatwell Works |
-| Kiln Log | Pottery app (structured data example) | share-ready head tool | **High** | Rename to a brand-prefixed description, for example "Larkspur & Vane firing diary" |
-| Halden Press | Publisher (citation demo; Composer "Gallery" preset) | citation `content.ts`, `src/labs/composer/schema.ts` | Low to medium | Keep pending the professional search; alternatives ready |
-| The Rye Ledger | Baking journal (citation demo) | citation `content.ts` | Low | Keep |
-| Millbrook Bakers' Guild | Bakers' association quoted in the citation demo | citation `content.ts` | Medium | Rename; preferred Sorrelby Bakers' Guild |
-| Coastal Kitchen Safety Collective | Kitchen safety group quoted in the citation demo | citation `content.ts` | Low to medium | Rename; preferred Galleyward Kitchen Safety Collective |
-| Acme | Placeholder brand in a code sample | mega-menu `Tutorial.tsx` | Low to medium | Replace with the mega-menu's fictional company name |
+| Halvarre colour names (Night spruce, Rosehip, Meltwater, Peat and the rest) | Palette names in the kit | `src/labs/kits/halvarre/brand.ts` | Low | Keep |
+| Datumvale, Datumvale Plan | Building-records company; its drawing app and survey-to-handover platform | mega-menu, command palette, approval gate, discovery cards, Composer "Launch" preset, mega-menu example | Low to medium | Keep pending the professional search; note Datvale (below) |
+| Fallowmere | Composer's default studio, written into exported code | `src/labs/composer/registry.ts`, `schema.ts`, `Composer.tsx` | **Medium** | Rename: another UI template vendor uses "Fallowmere Interiors" as its fictional studio. Preferred Wrenmoor. |
+| Ferrowick | Brand in the mega-menu tutorial's code sample | mega-menu `Tutorial.tsx` | Low | Keep |
+| Larkspur & Vane, "Larkspur & Vane firing diary" | Stoneware studio; its firing records app (structured data example) and a data source in the agent run log | share-ready head tool, tools directory, agent run log | Low | Keep |
+| Brinehall Baths, "Brinehall mineral bath salt" | Bathhouse and its retail product | caustic field, wipe comparator, discovery card | Low | Keep |
+| Harbour Street Library | A surveyed library building | command palette, wipe comparator | Low | Keep |
+| Lake Imbery, the Imbery valley ("Sheet 14") | A mapped landscape | wipe comparator | Low | Keep |
+| Field 4 | "A fictional instrument" in Composer's Launch copy | `src/labs/composer/schema.ts` | Low to medium | Say what it is and tie it to the brand, for example "the Datumvale model 4 survey scanner" |
+| Halden Press | Publisher: citation source, Composer "Gallery" preset, and the archive search in the trace waterfall | citation `content.ts`, `schema.ts`, trace waterfall | Low to medium | Keep pending the professional search |
+| Building Fabric Quarterly | Journal quoted in the citation demo | citation `content.ts` | Low | Keep |
+| Solid Wall Retrofit Group | Group quoted in the citation demo | citation `content.ts` | **Medium** | Rename: close to the NIA Solid Wall Group and other UK "Retrofit Group"s in the same subject. Preferred Lathbrook Masonry Circle. |
 | Example Press, Example Guild | Placeholder publishers | citation `example.tsx` (verification only) | Low | Keep |
-| Four Yards, The Weighhouse, Long Room | Fenwright's fictional projects | Fenwright site and kit | Low | Keep |
+| Four Yards, The Weighhouse, Long Room | Fenwright's fictional projects | site, kit, citation demo | Low | Keep |
+| Ash Glaze Mug and other product descriptions | Products | share-ready head, agent run log, Halvarre | Low | Keep |
 | Teskwell, Marrowby, Quillmere | Planned kits (doc 10), not in code | doc 10 | Low | Keep; search again before building |
+
+### 2.2 Names retired in round two
+
+| First-pass name | First-pass risk | What happened | Replacement and its risk |
+|---|---|---|---|
+| Northline | High | Renamed | Datumvale: low to medium (section 3.3) |
+| Northfold (Composer studio; baking school) | Medium | Renamed; the baking school was removed with the old citation story | Fallowmere: medium (section 3.4), rename recommended again |
+| Saltglass Baths / Saltgate Baths | Medium | Renamed, one spelling everywhere | Brinehall Baths: low |
+| Halyard Works, Halyard 40 desk lamp | Medium to high | Removed: the wipe comparator now shows Brinehall Baths, Harbour Street Library and the Imbery valley | "Cleatwell" was not used; none needed |
+| Kiln Log | High | Renamed | "Larkspur & Vane firing diary": low |
+| Millbrook Bakers' Guild | Medium | Removed with the old citation story | "Sorrelby" was not used |
+| Coastal Kitchen Safety Collective | Low to medium | Removed with the old citation story | "Galleyward" was not used |
+| The Rye Ledger, Northfold Baking School | Low; medium | Removed with the old citation story | Building Fabric Quarterly, Solid Wall Retrofit Group and the Fenwright sources replace them |
+| Acme | Low to medium | Renamed | Ferrowick: low |
+
+Cleatwell, Sorrelby and Galleyward appear nowhere in the code, so they had only the first search
+recorded in revision 1 (no exact match for each) and were not searched again.
 
 ## 3. The names in detail
 
-### 3.1 Fenwright
+### 3.1 Fenwright, Fenwright Journal and the Fenwright site record
 
-**Fictional use.** An architecture practice; the identity is built from drawing conventions. The
-copy is set in a UK context (planning authority, quantity surveyor). A founder benchmark under
-F-15D §1.
+**Fictional use.** An architecture practice whose identity is built from drawing conventions;
+UK context (planning authority, quantity surveyor). A founder benchmark under F-15D §1. In round
+two the citation demo also quotes "Fenwright Journal (fictional practice)" and "Fenwright site
+record (fictional practice)".
 
 **Found.**
 - No business named "Fenwright" in the results.
@@ -76,17 +106,14 @@ F-15D §1.
 
 **Assessment.** "Fenwright" sounds the same as "Fenn Wright". The real firm works in the built
 environment (building surveying and property), next to architecture, in the same country the
-fictional practice appears to be in. A reader hearing the name, or searching it, could connect
-the two. The clothing marks are a different field. "Wright" is a common surname among UK
-practices, which adds a little noise but is not the main concern.
+fictional practice appears to be in. The round-two citation demo makes the overlap closer: it
+quotes a Fenwright "condition survey", which is the kind of document a building surveyor
+produces. The clothing marks are a different field.
 
-**Risk: medium.** The similarity is aural rather than visual, and the services differ, but the
-fields are adjacent and the market is the same. That is material enough to recommend a rename.
-
-**Recommendation.** Rename before any public use, subject to the founder's view, since Fenwright
-is a benchmark. The identity itself (drawing conventions, section marker, palette, type) does
-not depend on the name; the lettered wordmark and lockups would be redrawn, and the slug would
-change. Alternatives, each given a first search:
+**Risk: medium.** **Status: not renamed; founder decision.** The research recommendation is
+unchanged: rename before public use. The identity does not depend on the name; the lettered
+wordmark and lockups would be redrawn, and the slug would change. Alternatives, each given a
+first search:
 
 | Alternative | First search | Note |
 |---|---|---|
@@ -94,221 +121,201 @@ change. Alternatives, each given a first search:
 | Marlwright | No exact match | Keeps the "maker" ending, but "-wright" still sits near Wright & Wright and Fenn Wright |
 | Ordmoor | No exact match. Near: [Fordmoor](https://britishplacenames.uk/fordmoor-devon-st057031/maps), a Devon hamlet | Further from the current identity |
 
-### 3.2 Halvarre
+Until the founder decides, the citation demo's "site record" source could be named something a
+practice, not a surveyor, would publish (for example "Fenwright project notes").
 
-**Fictional use.** Small-batch skincare from the north.
+### 3.2 Halvarre and its colour names
+
+**Fictional use.** Small-batch skincare from the north. The kit names its colours Snow, Spruce,
+Lingonberry, Birch, Lichen, Frost and Polar night, with edition palettes using Night spruce,
+Rosehip, Meltwater, Peat and similar names.
 
 **Found.** No exact match for "Halvarre", or for "Halvar" or "Halvarr" as a skincare brand.
 Nearest: [Halwey Skincare](https://reviews.femaledaily.com/brands/product/halwey-skincare). Halvar is
-a Nordic given name. Nordic skincare brands in results (Mantle, Verso, Froya Organics, Nörre
-Nordic) share no element with the name.
+a Nordic given name. Of the colour names, **Meltwater** is the name of a large media
+intelligence company ([meltwater.com](https://www.meltwater.com/en/company)); the others are
+plain words.
 
-**Risk: low.** No match in the field; the nearest name differs in spelling and sound.
-**Recommendation: keep.**
+**Risk: low.** No match for the brand in its field. The colour names are descriptive words used
+as colour labels inside a fictional kit, not as brands, and the one company name among them is
+in an unrelated field. **Recommendation: keep.**
 
-### 3.3 Northfold
+### 3.3 Datumvale and Datumvale Plan
 
-**Fictional use.** The default brand in Composer ("A fictional studio"), which is written into
-the user's exported React file unless changed; and "Northfold Baking School" in the citation
-demo.
-
-**Found.**
-- **NORTHFOLD LIMITED**, a UK private company incorporated 3 Feb 2025, active, "other business
-  support service activities" ([Companies House 16224313](https://find-and-update.company-information.service.gov.uk/company/16224313)).
-- **NORTHFOLK**, US registered marks of Northfolk LLC for education and entertainment services
-  and for class 9 goods ([90447190](https://www.trademarkelite.com/trademark/trademark-detail/90447190/NORTHFOLK),
-  [90447188](https://www.trademarkelite.com/trademark/trademark-detail/90447188/NORTHFOLK)).
-- [Northforge](https://lbbonline.com/news/Getting-To-Know-Northforge?edition=europe), an animation
-  studio in Leeds.
-- No baking school of that name.
-
-**Assessment.** An exact-name company exists in the UK in an unspecified services field, and a
-one-letter variant is registered in the US with a software class. Because Composer puts the name
-into code that users ship, the cost of a clash would fall on users.
-
-**Risk: medium. Recommendation: rename**, and stop using one name for two unrelated fictional
-organisations.
-
-| Alternative | First search | Note |
-|---|---|---|
-| **Fallowmere** (preferred) | No exact match. Near: [Fowlmere](https://en.wikipedia.org/wiki/Fowlmere), a Cambridgeshire village | Place-like, calm, distinct |
-| Wrenmoor | No exact match | |
-| Harrowfield | No exact match for "Harrowfield Studio"; Harewood Studio (an architecture project) appeared | Could suggest Harrow |
-
-### 3.4 Northline
-
-**Fictional use.** A software platform for building surveys ("One record for every building
-you survey, model and hand over"), its navigation in the mega-menu demo, a developer-tools
-company in the mega-menu example, and "the fictional Northline app" whose live site is replaced
-in the approval gate card.
+**Fictional use.** A building-records company ("survey to handover"), its home page and
+navigation (mega-menu), its drawing app Datumvale Plan (command palette), a release sign-off in
+its product (approval gate), the brand in Composer's "Launch" preset, and the mega-menu
+verification example.
 
 **Found.**
-- **Northline**, an Australian freight and logistics company founded in 1983
-  ([northline.com.au](https://www.northline.com.au/?p=9026)).
-- **Northline Software**, a custom software development agency (web, mobile, SaaS)
-  ([site](https://custom-software-development-company.pages.dev/)).
-- **Northline Capture**, an iOS field app for fire-safety consultants who record a building's
-  layout and deficiencies on site ([listing](https://iphoneaddict.fr/apps/utilitaires/northline-capture-719.html)).
-- A seller trading as Northline offering a "Full Website Stack" ([Whop](https://whop.com/joined/northlinewebsites/products/revenue-machine-pro-73/)).
-- **NORTHLINE**, a registered US word mark for executive search services
-  ([Justia 86599045](https://trademark.justia.com/865/99/northline-86599045.html)), and Northline
-  Systems, Inc., owner of a software mark ([Justia](https://trademark.justia.com/owners/northline-systems-inc-933912)).
+- No exact match for "Datumvale", "Datum Plan" or "Datumplan".
+- **Datvale**, a free iPhone and iPad app that estimates renovation and construction materials
+  and costs ([App Store](https://apps.apple.com/be/app/datvale/id6740435663)).
+- Construction software with a "Datum" element: [DATUM+ Field OS](https://www.producthunt.com/products/datum-construction)
+  (construction field management), Datum Hub, Datumate.
 
-**Assessment.** The name is in active use by several businesses, two of them in software, and
-one is a building-survey field app, which is close to the fictional product.
+**Assessment.** No exact match. "Datvale" is the nearest name and sits in a neighbouring field
+(construction estimating), but differs by two letters and the "datum" word; the "Datum" prefix
+is common across construction technology, which makes the prefix weak rather than risky.
 
-**Risk: high. Recommendation: rename.**
+**Risk: low to medium. Recommendation: keep** pending the professional search, which should
+include Datvale and the Datum-prefixed construction marks.
 
-| Alternative | First search | Note |
-|---|---|---|
-| **Datumvale** (preferred) | No exact match (results were about "datum" and DATEVALUE) | "Datum" fits surveying |
-| Corbelry | No exact match (results were about corbels) | Architectural, harder to say |
-| Quoinfield | No exact match. Near: [CoinField](https://www.cbinsights.com/company/coinfield), a crypto platform, which sounds the same | Least preferred |
+### 3.4 Fallowmere
 
-The approval gate card and the mega-menu example (developer tools) can use the same replacement,
-so Labs keeps one fictional software company.
-
-### 3.5 Larkspur & Vane
-
-**Fictional use.** A small studio making stoneware tableware; its domain is
-`larkspur-vane.example`.
-
-**Found.** No business named "Larkspur & Vane" or "Larkspur and Vane". Nearest:
-[Larkspur Botanicals](https://thevendry.com/pro/4774/larkspur-botanicals), a florals and event
-design firm in New York and New Jersey. No stoneware brand called Larkspur appeared.
-
-**Risk: low.** The pairing is distinctive and the nearest name is in another field.
-**Recommendation: keep.**
-
-### 3.6 Saltglass Baths and Saltgate Baths
-
-**Fictional use.** A bathhouse, in the caustic field demo (`ui/caustic-field/Demo.tsx`:
-"Saltglass Baths") and in the home discovery card (`_site/discovery/live/CausticLive.tsx`:
-"Saltgate Baths"). The two spellings refer to the same example.
+**Fictional use.** Composer's default studio ("A fictional studio"), written into the user's
+exported React file unless they change it, and the brand in Composer's "Elevation" preset.
 
 **Found.**
-- No business named "Saltglass". **Saltgrass**, a spa at Hotel Bardo in Savannah, Georgia
-  ([Leading Hotels](https://www.lhw.com/hotel/hotel-bardo-savannah-savannah-usa/services-amenities/spa),
-  [Spa and Beauty Today](https://spaandbeautytoday.com/articles/spa-profile-saltgrass-spa-at-hotel-bardo-savannah?format=amp)),
-  differs by one letter and is in the same field.
-- [SALT Glass Studios](https://www.jarrold.co.uk/brands/salt-glass-studios), a glass studio in
-  Norwich; salt glaze is also a pottery term.
-- No business named "Saltgate". Salt-prefixed spa names are common (Salt & Ivy, Saltmoore,
-  Salthouse Spa, Saltus Spa).
+- No business named Fallowmere. Nearest place name: [Fowlmere](https://en.wikipedia.org/wiki/Fowlmere),
+  a Cambridgeshire village.
+- **"Fallowmere Interiors"**, a fictional interior design studio used as sample content in a
+  website template published by another design resource, Made Good Designs ("MGD UI screens"):
+  its footer says it "is a fictional interior design studio created for this template"
+  ([template page](https://madegooddesigns.com/inspiration/ui/raw/508ab18755e5.html)).
 
-**Risk: medium** for Saltglass (one letter from a spa); low for Saltgate on its own, though the
-"Salt" opening is crowded in spas. **Recommendation:** use one name in both places, and move away
-from "Salt".
+**Assessment.** Not a trademark conflict: the other use is fictional too. But it is the same
+kind of name used for the same purpose (a fictional design studio in a published UI resource),
+so a visitor who has seen both could assume one copied the other, which cuts against the Labs
+originality rule. Because Composer writes the name into users' code, a change later costs users
+more than a change now.
 
-| Alternative | First search | Note |
+**Risk: medium. Recommendation: rename.**
+
+| Alternative | Searches | Note |
 |---|---|---|
-| **Brinehall Baths** (preferred) | No exact match | Keeps the mineral-water idea |
-| Tidewell Baths | No exact match | |
-| Saltgate Baths | No exact match | Already in the code, but in the crowded "Salt" group |
+| **Wrenmoor** (preferred) | Two searches, no exact match. Near: Warren Moor (a Welsh field name), Wrenbury (a Cheshire village) | Short, place-like |
+| Harrowfield | Two searches, no exact match. Near: Harris & Harris, Harp & Harp (design studios) | Could suggest Harrow |
 
-### 3.7 Halyard Works and the Halyard 40 desk lamp
-
-**Fictional use.** A lamp maker and its desk lamp, shown in two treatments in the wipe
-comparator demo.
-
-**Found.** No company named "Halyard Works". Two lighting products named **Halyard**: a linear
-lighting system by Nemo Lighting ([nemolighting.com](https://www.nemolighting.com/product/halyard/))
-and a rope-wrapped lamp base sold in Australia
-([product sheet](https://cdn.shopify.com/s/files/1/0237/5801/2480/files/Print_HALYARD_Base.pdf)).
-
-**Risk: medium to high.** The product name matches real lighting products in the same category.
-**Recommendation: rename the maker and the product.**
-
-| Alternative | First search | Note |
-|---|---|---|
-| **Cleatwell Works** (preferred) | No exact match | Keeps a nautical, made-object feel |
-| Ottermill Works | No exact match; but "Ott" opens [OttLite](https://www.target.com/c/lamps-lighting-home-decor/ottlite/-/N-5xttmZ68w1b), a task-lamp brand | Backup only |
-| Spindrel | Rejected: close to "Spindle" lamps ([Monologue London](https://monologuelondon.com/products/spindle-table-lamp)) | |
-
-The product could be named by type and number only ("Model 40 desk lamp").
-
-### 3.8 Kiln Log
-
-**Fictional use.** The example `SoftwareApplication` in the share-ready head tool, a utilities app
-from Larkspur & Vane.
-
-**Found.** **Kiln Log: Pottery & Ceramics**, an Android app for potters
-([CoddyKit](https://www.coddykit.com/apps/kiln-log)), and **KilnLog**, a browser-based firing log
-([site](https://alexeysamosadov.github.io/kilnlog/kiln-firing-log-app.html)). The field is crowded
-with similar names: [Kilnbook](https://apps.apple.com/app/id6829310012),
-[PotteryNotes](https://apps.apple.com/us/app/potterynotes/id537451083), Coneglow, ClayNote.
-
-**Risk: high.** Exact matches in the same category.
-**Recommendation: rename** to a description that carries the fictional brand, so it is not a
-free-standing product name: "Larkspur & Vane firing diary". First searches on coined options,
-"Saggar Notes" and "Conebook", found no exact match, but both sit close to existing pottery apps
-(PotteryNotes, Kilnbook), so they are not recommended.
-
-### 3.9 Halden Press
-
-**Fictional use.** A publisher quoted in the citation demo, and the brand in Composer's "Gallery"
-preset ("Editions, catalogues and the type that sets them. A fictional press.").
-
-**Found.** No publisher named "Halden Press". Halden is a Norwegian town with local newspapers
-(Halden Arbeiderblad). [Halden Bookworks](https://kursagenten.no/skole/Halden-Bookworks), a book
-arts centre with a letterpress shop in Halden. [Hallen House Publishing](https://bookroo.com/publishers/hallen-house-publishing).
-
-**Risk: low to medium.** No exact match, but the distinctive word is a town name shared with a
-letterpress studio, close to the fictional field, and the citation demo attributes quotations to
-it. **Recommendation:** keep pending the professional search; if the founder prefers caution,
-first searches for **Quernhill Press** and **Lathmere Press** found no exact match.
-
-### 3.10 The Rye Ledger
-
-**Fictional use.** A baking journal quoted in the citation demo.
-
-**Found.** No journal of that name; related titles are different ("The Rye Baker", a cookbook).
-**Risk: low. Recommendation: keep.**
-
-### 3.11 Millbrook Bakers' Guild
-
-**Fictional use.** A bakers' association quoted in the citation demo.
-
-**Found.** No guild of that name. [Millbrooks Bakery](https://www.yellow.co.nz/pukekohe/bpp/millbrooks-bakery-579373795)
-in Pukekohe, New Zealand; a cancelled US mark MILLBROOK BAKERY BREADS
-([Justia](https://trademark.justia.com/736/79/millbrook-bakery-breads-73679183.html)); bakeries in
-towns called Millbrook.
-
-**Risk: medium**, mainly because the demo quotes it: a passage attributed to a name that
-matches a real bakery could read as a false quotation. **Recommendation: rename.** First search for
-**Sorrelby Bakers' Guild** found no match.
-
-### 3.12 Coastal Kitchen Safety Collective
-
-**Fictional use.** A kitchen safety group quoted in the citation demo.
-
-**Found.** No safety collective of that name. "Coastal Kitchen" is used by several restaurants
-([Jacksonville](https://www.visitjacksonville.com/directory/coastal-kitchen),
-[Dana Point](https://visitdanapoint.com/?p=6714), a Seattle restaurant that closed in 2024).
-
-**Risk: low to medium.** The full name differs, but its first two words name real restaurants
-and the demo quotes it on food safety. **Recommendation: rename.** First search for
-**Galleyward Kitchen Safety Collective** found no match.
-
-### 3.13 Acme
+### 3.5 Ferrowick
 
 **Fictional use.** The brand in the mega-menu tutorial's code sample.
 
-**Found.** A long-standing placeholder name, and also a real name for many businesses with
-registered marks (for example [Acme Staple Company](https://trademark.justia.com/owners/acme-staple-company-inc-2917701),
-[Acme Printing Ink Company](https://trademarks.justia.com/owners/acme-printing-ink-company-168580/)).
+**Found.** No exact match. Near: Y Ferwig (Verwick), a Welsh village; Ferryden, a Scottish
+village; Ferrières, French place names.
 
-**Risk: low to medium.** **Recommendation:** use the mega-menu demo's fictional company (the
-Northline replacement), so the tutorial and the demo agree.
+**Risk: low. Recommendation: keep.**
 
-### 3.14 Placeholders and project names
+### 3.6 Larkspur & Vane and the firing diary
+
+**Fictional use.** A small studio making stoneware tableware (`larkspur-vane.example`); its
+"firing diary" app as the structured-data example; the firing diary as a data source in the
+agent run log.
+
+**Found.** No business named "Larkspur & Vane" or "Larkspur and Vane". Nearest:
+[Larkspur Botanicals](https://thevendry.com/pro/4774/larkspur-botanicals), a florals and event
+design firm. The replaced name "Kiln Log" matched real pottery apps; the new name is a
+description carrying the fictional brand, not a free-standing product name.
+
+**Risk: low. Recommendation: keep.**
+
+### 3.7 Brinehall Baths and "Brinehall mineral bath salt"
+
+**Fictional use.** A bathhouse (caustic field, wipe comparator, discovery card) and a jar of
+mineral bath salt sold under its name (caustic field Experience).
+
+**Found.** Two searches: no business, bathhouse or bath-salt product named "Brinehall" or "Brine
+Hall". Bath-salt results were other brands (for example Blue Lagoon's mineral bath salt) with no
+shared name element.
+
+**Risk: low. Recommendation: keep.**
+
+### 3.8 Harbour Street Library
+
+**Fictional use.** A library building, drawn as a survey plan (command palette) and a point
+cloud (wipe comparator).
+
+**Found.** No library of that name. "Harbour Street" is a common street name (for example
+[1 Harbour Street, Peterhead](https://en.wikipedia.org/wiki/1_Harbour_Street,_Peterhead), a listed
+building); libraries named after harbours exist in other forms (Sheet Harbour, West Harbour).
+
+**Risk: low.** A generic street-and-building name, labelled fictional. **Recommendation: keep.**
+
+### 3.9 Lake Imbery and the Imbery valley
+
+**Fictional use.** A mapped valley with a lake, "Sheet 14" (wipe comparator).
+
+**Found.** No place called Imbery. Nearest: Imbil, a town in Queensland; Valley Lake, Mount
+Gambier.
+
+**Risk: low. Recommendation: keep.**
+
+### 3.10 Field 4
+
+**Fictional use.** "Field 4, a fictional instrument, ships in spring. Example launch copy." in
+Composer's Launch preset, beside the Datumvale brand.
+
+**Found.** "Field" names several music instruments: Teenage Engineering's OP-1 Field
+([listing](https://www.zzounds.com/item--TEEOP1FIELD)), Electro-Smith's Field
+([electro-smith.com](https://electro-smith.com/products/field)), Cinematique's FIELD. No product
+called "Field 4" appeared.
+
+**Assessment.** No exact match, but "instrument" with "Field" reads as a music product, where
+"Field" is already used by known makers.
+
+**Risk: low to medium. Recommendation:** make it clearly a survey instrument tied to the
+fictional brand, for example "the Datumvale model 4 survey scanner".
+
+### 3.11 Halden Press
+
+**Fictional use.** A publisher: a citation source ("Retrofit for Solid Walls, second edition"),
+the brand in Composer's "Gallery" preset, and the publisher whose archive search the trace
+waterfall follows.
+
+**Found.** Two searches: no publisher named "Halden Press". Halden is a Norwegian town with local
+newspapers. [Halden Bookworks](https://kursagenten.no/skole/Halden-Bookworks), a book arts centre
+with a letterpress shop in Halden. [Hallen House Publishing](https://bookroo.com/publishers/hallen-house-publishing).
+
+**Risk: low to medium.** No exact match, but the distinctive word is a town name shared with a
+letterpress studio, close to the fictional field, and the name now appears in three resources.
+**Recommendation:** keep pending the professional search. If the founder prefers caution, first
+searches for **Quernhill Press** and **Lathmere Press** found no exact match.
+
+### 3.12 Building Fabric Quarterly
+
+**Fictional use.** A journal quoted in the citation demo ("Moisture in solid brick walls after
+internal insulation").
+
+**Found.** No publication of that name. "Building fabric" is a standard term
+([Designing Buildings](https://www.designingbuildings.co.uk/wiki/Building_fabric)). Real
+quarterlies nearby in name or field: arq, Architectural Research Quarterly
+([Cambridge](https://cambridge.org/core/journals/arq-architectural-research-quarterly/information/about-this-journal)),
+and the Journal of Building Survey, Appraisal & Valuation.
+
+**Risk: low.** Descriptive, no exact match, different titles. **Recommendation: keep.**
+
+### 3.13 Solid Wall Retrofit Group
+
+**Fictional use.** A group quoted in the citation demo on vapour-open boards on brick walls.
+
+**Found.**
+- No organisation of that exact name.
+- The **NIA Solid Wall Group**, set up by the National Insulation Association for solid wall
+  insulation ([Specification Online](https://specificationonline.co.uk/articles/2016-03-22/national-insulation-association-establishes-new-industry-group-to-lead-the-expansion-of-the-solid-wall-insulation-market)).
+- UK groups named "Retrofit Group": the Supply Chain Sustainability School's
+  [Retrofit Group](https://www.supplychainschool.co.uk/partners/leadership-groups/retrofit-group/)
+  and CIBSE's [Heritage and Retrofit Group](https://www.cibse.org/get-involved/special-interest-groups/heritage-and-retrofit-group/).
+
+**Assessment.** The name combines the two descriptive phrases real UK bodies use, on the same
+technical subject, and the demo attributes a quoted finding to it. A reader could take the quote
+as coming from one of those bodies.
+
+**Risk: medium. Recommendation: rename** to a name with a coined element and without "Retrofit
+Group".
+
+| Alternative | First search | Note |
+|---|---|---|
+| **Lathbrook Masonry Circle** (preferred) | No exact match for "Lathbrook"; results were general retrofit groups | Coined place-like element |
+| Quoinstone Circle | No exact match for "Quoinstone"; results were about quoins | Ties to masonry |
+
+### 3.14 Placeholders, projects and products
 
 - **Example Press, Example Guild** (verification example only): no publisher of that name found;
   clearly placeholders. Low; keep.
-- **Four Yards, The Weighhouse, Long Room** (Fenwright's projects): descriptive building names.
-  "Weigh house" is a historic building type ([overview](https://wikiwand.com/en/Weigh_house));
-  no gallery of that name appeared. Each is already labelled fictional, with fictional clients.
-  Low; keep.
+- **Four Yards, The Weighhouse, Long Room** (Fenwright's projects, now also in the citation
+  demo): descriptive building names. "Weigh house" is a historic building type
+  ([overview](https://wikiwand.com/en/Weigh_house)); no gallery of that name appeared. Each is
+  labelled fictional, with fictional clients. Low; keep.
 - **Product names** such as Ash Glaze Mug and Halvarre's Facial oil, Night balm and Hand cream
   are plain descriptions. Low; keep.
 
@@ -322,30 +329,49 @@ Northline replacement), so the tutorial and the demo agree.
 
 Keep; search again, with registers, before any of these kits is built.
 
-## 4. What renaming would touch (for the lead to route)
+### 3.16 Retired names (revision 1 findings, kept for the record)
 
-This lane writes documents only. If the founder accepts the recommendations, the owners are:
+- **Northline.** An Australian freight company ([northline.com.au](https://www.northline.com.au/?p=9026)),
+  Northline Software, a Northline building-survey field app, and a registered US NORTHLINE mark
+  ([Justia 86599045](https://trademark.justia.com/865/99/northline-86599045.html)). High; renamed.
+- **Northfold.** NORTHFOLD LIMITED, a UK company ([Companies House 16224313](https://find-and-update.company-information.service.gov.uk/company/16224313));
+  NORTHFOLK US marks. Medium; renamed.
+- **Saltglass Baths.** One letter from the Saltgrass spa at Hotel Bardo, Savannah
+  ([Leading Hotels](https://www.lhw.com/hotel/hotel-bardo-savannah-savannah-usa/services-amenities/spa)). Medium; renamed.
+- **Halyard.** Lighting products named Halyard ([Nemo Lighting](https://www.nemolighting.com/product/halyard/)). Medium to high; removed.
+- **Kiln Log.** Pottery apps of that name ([CoddyKit](https://www.coddykit.com/apps/kiln-log)). High; renamed.
+- **Millbrook Bakers' Guild.** Millbrooks Bakery, New Zealand ([listing](https://www.yellow.co.nz/pukekohe/bpp/millbrooks-bakery-579373795)). Medium; removed.
+- **Coastal Kitchen Safety Collective.** Restaurants named Coastal Kitchen ([Jacksonville](https://www.visitjacksonville.com/directory/coastal-kitchen)). Low to medium; removed.
+- **Acme.** A placeholder that is also a real name for many businesses
+  ([Acme Staple Company](https://trademark.justia.com/owners/acme-staple-company-inc-2917701)). Low to medium; renamed.
+
+## 4. What the open recommendations would touch (for the lead to route)
+
+This lane writes documents only. If the founder accepts the open recommendations, the owners are:
 
 | Name | Owning lane | Files |
 |---|---|---|
-| Fenwright | L9 | `src/labs/kits/fenwright/**`, `src/labs/sites/fenwright/**`, `labs-static/kits/fenwright/**`, `labs-static/sites/fenwright/**`, kit and site pages; slugs, registry and catalogue entries; doc 10 |
-| Northfold (Composer) | L7 | `src/labs/composer/registry.ts`, `Composer.tsx`, `docs/labs/17-COMPOSER.md` |
-| Northfold Baking School, Millbrook, Coastal Kitchen, Halden Press (citation) | L4 | `src/app/preview/labs/ui/citation-answer/content.ts` |
-| Halden Press (Composer preset) | L7 | `src/labs/composer/schema.ts` |
-| Northline, Acme | L5 and L2 | mega-menu `Demo.tsx`, `Tutorial.tsx`, `src/labs/ui/mega-menu/example.tsx`; `_site/discovery/live/GateLive.tsx`, `MegaLive.tsx` |
-| Saltglass / Saltgate | L6 and L2 | `ui/caustic-field/Demo.tsx`; `_site/discovery/live/CausticLive.tsx` |
-| Halyard Works | L5 | `ui/wipe-comparator/Demo.tsx` |
-| Kiln Log | L8 | `tools/share-ready-head/Tool.tsx` |
+| Fenwright (founder decision) | L9, and L4 for the citation sources | `src/labs/kits/fenwright/**`, `src/labs/sites/fenwright/**`, `labs-static/kits/fenwright/**`, `labs-static/sites/fenwright/**`, kit and site pages, slugs, registry and catalogue entries, doc 10; `ui/citation-answer/content.ts` |
+| Fallowmere | L7 | `src/labs/composer/registry.ts`, `schema.ts`, `src/app/preview/labs/playgrounds/composer/Composer.tsx`, `docs/labs/17-COMPOSER.md` |
+| Field 4 | L7 | `src/labs/composer/schema.ts` |
+| Solid Wall Retrofit Group | L4 | `src/app/preview/labs/ui/citation-answer/content.ts` (and its `[swrg]` key if renamed) |
 
-Any name introduced by a lane in this round should be added here and searched the same way
-before the round closes.
+Any further name introduced before the round closes should be added here and searched the same
+way.
 
 ## 5. Before public use
 
 1. A professional search by a trademark adviser for each kept or new name, covering word and
    figurative marks in the UK, EU and US registers and company registers, in the classes that
-   match each fictional industry.
+   match each fictional field.
 2. A visual comparison of the Fenwright and Halvarre marks (or their replacements) with marks
    found in that search.
 3. The fictional disclosure stays on every surface, as now.
 4. No name is described as cleared, unique or available anywhere in Labs.
+
+## Applied after revision 2 (lead, 14 Dec)
+
+- Fallowmere is renamed **Wrenmoor** in the Composer (default brand, Elevation preset, export).
+- Solid Wall Retrofit Group is renamed **Lathbrook Masonry Circle** in the citation demo.
+- "Field 4, a fictional instrument" now reads "The Datumvale model 4 survey scanner, a fictional product".
+- Fenwright is unchanged: the founder's decision.

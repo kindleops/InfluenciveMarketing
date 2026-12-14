@@ -379,7 +379,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   };
 
   const api: InspectorApi = { doc, tokens, still, choosePart, setProp, setProps, setTokens, replay: () => setReplay((n) => n + 1) };
-  const brand = String(finalProps("navigation", doc.parts.navigation).brand ?? "Fallowmere");
+  const brand = String(finalProps("navigation", doc.parts.navigation).brand ?? "Wrenmoor");
   const onGlass = useCallback((r: GlassResolution) => setGlassTier(r.tier), []);
   const hero = useMemo(() => ({ doc, still: stillChoice, replayKey, fonts }), [doc, stillChoice, replayKey, fonts]);
 
