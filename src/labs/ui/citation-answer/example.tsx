@@ -6,7 +6,7 @@ import { CitationAnswer } from "@/labs/ui/citation-answer/CitationAnswer";
 export default function Example() {
   return (
     <div style={{ fontFamily: "system-ui", padding: 24, maxWidth: 720 }}>
-      <CitationAnswer
+      <CitationAnswer headingLevel={2}
         question="Example data: fictional sources"
         answer={["Water boils sooner at altitude [a]. Pasta therefore takes longer to cook up a mountain [a] [b]."]}
         sources={[

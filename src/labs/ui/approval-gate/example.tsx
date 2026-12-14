@@ -6,7 +6,7 @@ import { ApprovalGate } from "@/labs/ui/approval-gate/ApprovalGate";
 export default function Example() {
   return (
     <div style={{ fontFamily: "system-ui", padding: 24, display: "grid", gap: 24, maxWidth: 560 }}>
-      <ApprovalGate
+      <ApprovalGate headingLevel={2}
         kicker="Example data"
         action="Delete project"
         consequence={<p>The project and its 12 files are removed for everyone.</p>}
@@ -14,7 +14,7 @@ export default function Example() {
         mode="hold"
         undoMs={5000}
       />
-      <ApprovalGate action="Publish post" consequence={<p>The post becomes public.</p>} undoMs={0} />
+      <ApprovalGate headingLevel={2} action="Publish post" consequence={<p>The post becomes public.</p>} undoMs={0} />
     </div>
   );
 }

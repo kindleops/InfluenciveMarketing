@@ -13,9 +13,9 @@ const SPANS: TraceSpan[] = [
 export default function Example() {
   return (
     <div style={{ fontFamily: "system-ui", padding: 24, display: "grid", gap: 24 }}>
-      <TraceWaterfall title="GET /items (example data)" spans={SPANS} defaultSelectedId="c" />
+      <TraceWaterfall headingLevel={2} title="GET /items (example data)" spans={SPANS} defaultSelectedId="c" />
       <div style={{ maxWidth: 380 }}>
-        <TraceWaterfall title="Same trace, narrow" spans={SPANS} />
+        <TraceWaterfall headingLevel={2} title="Same trace, narrow" spans={SPANS} />
       </div>
     </div>
   );

@@ -15,8 +15,8 @@ export default function Example() {
   const fixed: RunStep[] = [{ id: "x", type: "tool", name: "search", status: "error", durationMs: 3000, error: "Timed out" }];
   return (
     <div style={{ fontFamily: "system-ui", padding: 24, display: "grid", gap: 24, maxWidth: 760 }}>
-      <AgentRunLog title="Example run" steps={run.steps} status={run.status} sources={[{ id: "S1", title: "Order A-100", detail: "Example data" }]} />
-      <AgentRunLog title="One failed call" steps={fixed} status="failed" forceReducedMotion />
+      <AgentRunLog headingLevel={2} title="Example run" steps={run.steps} status={run.status} sources={[{ id: "S1", title: "Order A-100", detail: "Example data" }]} />
+      <AgentRunLog headingLevel={2} title="One failed call" steps={fixed} status="failed" forceReducedMotion />
     </div>
   );
 }
