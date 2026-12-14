@@ -1,0 +1,469 @@
+/* Concept C: an editorial spread on architectural ivory.
+   Ink and graphite do the work; deep cobalt appears once, as the core. */
+
+.hero {
+  --ground: #f3f2ee;
+  --ink: #111214;
+  --graphite: #45464a; /* 8.9:1 on the ground */
+  --mute: #66655f; /* 5.4:1 */
+  --rule: rgb(17 18 20 / 0.16);
+  --hair: rgb(17 18 20 / 0.09);
+  --cobalt: var(--s3-accent-deep);
+  --serif: var(--c-serif), var(--s3-serif);
+  position: relative;
+  background: var(--ground);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "h1"
+    "photo"
+    "dek"
+    "fig";
+  padding: 80px var(--s3-gutter) 56px;
+  max-inline-size: 1920px;
+  margin-inline: auto;
+}
+
+/* ---- Running head --------------------------------------------------------- */
+.head {
+  grid-area: head;
+  margin: 0;
+  padding-block: 10px 0;
+  border-block-start: 1px solid var(--rule);
+  font: 560 10.5px/1.2 var(--s3-sans);
+  font-variation-settings: "wdth" 122;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+/* ---- Headline --------------------------------------------------------------- */
+.h1 {
+  grid-area: h1;
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-weight: 360;
+  font-size: min(10.3vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  font-variation-settings: "opsz" 72;
+  font-optical-sizing: none;
+  hanging-punctuation: allow-end;
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+.h1 em {
+  font-style: italic;
+  font-weight: 330;
+  letter-spacing: -0.03em;
+}
+
+/* ---- Standfirst and the call to action -------------------------------------- */
+.dek {
+  grid-area: dek;
+  margin-block-start: 16px;
+}
+.standfirst {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.4;
+  font-weight: 400;
+  font-variation-settings: "opsz" 16;
+  font-optical-sizing: none;
+  color: var(--graphite);
+  max-inline-size: 34ch;
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-block-start: 18px;
+  block-size: 52px;
+  padding: 0 22px 0 24px;
+  background: var(--ink);
+  color: var(--ground);
+  font: 560 14.5px/1 var(--s3-sans);
+  font-variation-settings: "wdth" 108;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--s3-ui) var(--s3-ease-out);
+}
+.cta svg {
+  transition: transform var(--s3-ui) var(--s3-ease-out);
+}
+.cta:hover {
+  background: var(--cobalt);
+}
+.cta:hover svg {
+  transform: translateX(3px);
+}
+.cta:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* ---- Fig. 1, the photograph ------------------------------------------------- */
+.photo {
+  grid-area: photo;
+  margin: 20px calc(-1 * var(--s3-gutter)) 0;
+  display: flex;
+  flex-direction: column;
+}
+.picture {
+  display: block;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  aspect-ratio: 4 / 3;
+  background: #e4e2dc;
+}
+.img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.photoCap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px var(--s3-gutter) 0;
+  font: 400 12.5px/1.4 var(--serif);
+  font-style: italic;
+  color: var(--graphite);
+}
+.capFig {
+  font: 600 10px/1 var(--s3-sans);
+  font-style: normal;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.capMono {
+  display: none;
+  margin-inline-start: auto;
+  font: 400 11px/1.4 var(--s3-mono);
+  font-style: normal;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+
+/* ---- Fig. 2, the installation ---------------------------------------------- */
+.exhibit {
+  grid-area: fig;
+  margin: 44px 0 0;
+}
+.plate {
+  position: relative;
+  touch-action: pan-y;
+}
+.drawing {
+  display: block;
+  inline-size: min(100%, 300px);
+  block-size: auto;
+  aspect-ratio: 166 / 182;
+  margin-inline: auto;
+  overflow: visible;
+}
+.numeral {
+  font: 400 5.4px var(--s3-mono);
+  fill: var(--mute);
+  transition: fill-opacity 420ms var(--s3-ease-out);
+}
+.plate[data-focus] .numeral {
+  fill-opacity: 0.45;
+}
+.plate[data-focus="build"] .numeral[data-id="build"],
+.plate[data-focus="automate"] .numeral[data-id="automate"],
+.plate[data-focus="grow"] .numeral[data-id="grow"] {
+  fill-opacity: 1;
+  fill: var(--ink);
+}
+
+.hatchGround {
+  fill: var(--ground);
+}
+.hatchGlassGround {
+  fill: #eef0ef;
+}
+.hatchLine {
+  stroke: var(--ink);
+  stroke-width: 0.26;
+}
+.axis {
+  fill: none;
+  stroke: var(--mute);
+  stroke-width: 0.3;
+  stroke-dasharray: 7 1.6 1 1.6;
+}
+.stratum {
+  transition: opacity 420ms var(--s3-ease-out);
+}
+.side {
+  fill: var(--ground);
+}
+.stratum[data-kind="glass"] .side {
+  fill: #eef0ef;
+}
+.top {
+  fill: #f8f7f4;
+}
+.stratum[data-kind="glass"] .top {
+  fill: #f1f3f2;
+}
+.fine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.2;
+  stroke-opacity: 0.75;
+}
+.edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+.coreSide {
+  fill: var(--s3-accent);
+}
+.coreCut {
+  fill: var(--cobalt);
+}
+.coreTop {
+  fill: var(--s3-accent);
+}
+.coreEdge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.35;
+}
+.leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.24;
+  transition: stroke-opacity 420ms var(--s3-ease-out);
+}
+
+/* Focus: the chosen stratum stays in ink; the others recede to a trace. */
+.plate[data-focus] .stratum {
+  opacity: 0.26;
+}
+.plate[data-focus="build"] .stratum[data-id="build"],
+.plate[data-focus="automate"] .stratum[data-id="automate"],
+.plate[data-focus="grow"] .stratum[data-id="grow"] {
+  opacity: 1;
+}
+.plate[data-focus] .leader {
+  stroke-opacity: 0.25;
+}
+.plate[data-focus="build"] .leader[data-id="build"],
+.plate[data-focus="automate"] .leader[data-id="automate"],
+.plate[data-focus="grow"] .leader[data-id="grow"] {
+  stroke-opacity: 1;
+}
+
+/* The index: a building directory, top floor first. Below the drawing on
+   small screens; beside it, on the leaders, on the spread. */
+.index {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--hair);
+}
+.entry {
+  border-block-end: 1px solid var(--hair);
+}
+.entryBtn {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 8px;
+  inline-size: 100%;
+  margin: 0;
+  padding: 10px 0 11px;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: start;
+  cursor: default;
+}
+.entryName,
+.entryLine {
+  transition: color 420ms var(--s3-ease-out);
+}
+.entryBtn:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+/* Receding entries change colour, not opacity, so they keep AA contrast. */
+.plate[data-focus] .entryBtn[aria-pressed="false"] .entryName,
+.plate[data-focus] .entryBtn[aria-pressed="false"] .entryLine {
+  color: var(--mute);
+}
+.entryN {
+  grid-row: span 2;
+  font: 400 11px/16px var(--s3-mono);
+  color: var(--mute);
+}
+.entryName {
+  font: 600 10.5px/16px var(--s3-sans);
+  font-variation-settings: "wdth" 120;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.entryLine {
+  grid-column: 2;
+  margin-block-start: 3px;
+  font: 400 15px/1.36 var(--serif);
+  font-variation-settings: "opsz" 12;
+  color: var(--graphite);
+  max-inline-size: 36ch;
+  text-wrap: pretty;
+}
+
+.caption {
+  margin-block-start: 12px;
+  font: italic 400 12.5px/1.4 var(--serif);
+  color: var(--graphite);
+}
+.caption .capFig {
+  margin-inline-end: 10px;
+}
+
+/* ---- Tablet ---------------------------------------------------------------- */
+@media (min-width: 700px) {
+  .capMono {
+    display: inline;
+  }
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 24px;
+    grid-template-areas:
+      "head head head head head head"
+      "h1 h1 h1 h1 h1 h1"
+      "photo photo photo photo photo photo"
+      "dek dek dek fig fig fig";
+    padding-block: 96px 64px;
+  }
+  .h1 {
+    font-size: clamp(52px, 7.6vw, 76px);
+  }
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+  .img {
+    object-position: 46% 62%;
+  }
+  .dek,
+  .exhibit {
+    margin-block-start: 40px;
+  }
+}
+
+/* ---- The spread -------------------------------------------------------------- */
+@media (min-width: 1080px) {
+  .hero {
+    min-block-size: max(100svh, 760px);
+  }
+  .grid {
+    min-block-size: max(100svh, 760px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "head head head head head head head head photo photo photo photo"
+      "h1 h1 h1 h1 h1 h1 h1 h1 photo photo photo photo"
+      "dek dek dek fig fig fig fig fig photo photo photo photo";
+    padding-block: 92px 40px;
+  }
+  .head {
+    margin-inline-end: 24px;
+  }
+  .h1 {
+    margin-block-start: clamp(22px, 3.4vh, 44px);
+    margin-inline-end: 24px;
+    font-size: clamp(60px, min(6.6vw, 10.8vh), 128px);
+  }
+
+  .dek {
+    align-self: end;
+    margin-block-start: 0;
+    padding-block-end: 46px;
+  }
+  .standfirst {
+    font-size: clamp(17px, 1.25vw, 21px);
+    max-inline-size: 30ch;
+  }
+  .exhibit {
+    align-self: end;
+    margin: 0 24px 0 0;
+  }
+  .plate {
+    --ph: clamp(280px, 38vh, 430px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    block-size: var(--ph);
+  }
+  .drawing {
+    inline-size: auto;
+    block-size: 100%;
+    margin: 0;
+  }
+  .index {
+    position: relative;
+    margin: 0;
+    border: 0;
+  }
+  .entry {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--y);
+    border: 0;
+    transform: translateY(-11px);
+  }
+  .entryBtn {
+    display: block;
+    padding: 2px 0 4px 4px;
+  }
+  .entryN {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .entryName {
+    display: block;
+  }
+  .entryLine {
+    display: block;
+    font-size: 13.5px;
+    max-inline-size: 28ch;
+  }
+  .photo {
+    margin: 0 calc(-1 * var(--s3-gutter)) 0 0;
+    min-block-size: 0;
+  }
+  .picture {
+    aspect-ratio: auto;
+  }
+  .img {
+    object-position: 44% 60%;
+  }
+  .photoCap {
+    padding-inline: 0 var(--s3-gutter);
+  }
+}

@@ -1,0 +1,288 @@
+/* Concept B: the operating system. One continuous space in CSS 3D.
+   Wide screens: the copy holds the left, the space fills the hero behind it.
+   Narrower screens: the copy, then a deck of products in depth, one in front. */
+
+.hero {
+  --ink: #f1efe9;
+  --dim: #b0aea8;
+  --ti: #8d8a84;
+  --hdr: 68px;
+  position: relative; isolation: isolate; overflow: clip;
+  min-block-size: max(100svh, 780px);
+  background: #0a0b0e; color: var(--ink);
+  display: grid;
+}
+
+/* The room: graphite, lit from above and behind, with a floor that meets a
+   far wall at a soft horizon. The products throw their own colour low. */
+.env {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(64% 52% at 80% -8%, rgb(217 218 220 / 0.10), transparent 70%),
+    radial-gradient(26% 16% at 78% 96%, rgb(47 91 255 / 0.12), transparent 72%),
+    radial-gradient(20% 14% at 54% 97%, rgb(255 222 182 / 0.07), transparent 72%),
+    linear-gradient(180deg, transparent 63.6%, rgb(217 218 220 / 0.06) 64%, transparent 64.4%),
+    linear-gradient(180deg, #0b0c0f 0%, #101216 46%, #16181d 64%, #0f1013 66%, #0b0c0e 100%);
+}
+.env::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ space */
+.viewport { position: absolute; inset: 0; z-index: -1; perspective: 1500px; perspective-origin: 64% 46%; }
+.rig {
+  position: absolute; left: 64%; top: 46%; inline-size: 0; block-size: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * 1.4deg)) rotateY(calc(var(--px, 0) * -2.2deg));
+  transition: transform 1400ms var(--s3-ease-out);
+}
+/* The space keeps its proportion to the screen. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .viewport { perspective-origin: 70% 46%; }
+  .rig { left: 70%; scale: 0.72; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .viewport { perspective-origin: 66% 46%; }
+  .rig { left: 66%; scale: 0.88; }
+}
+@media (min-width: 1600px) { .rig { scale: 1.14; } }
+@media (min-width: 1880px) { .rig { scale: 1.26; } }
+.world {
+  position: absolute; left: 0; top: 0; transform-style: preserve-3d;
+  transform: var(--cam);
+  transition: transform 2000ms var(--s3-ease-move);
+}
+
+/* A product is a slab: a face, and four thin edges that show only when they
+   turn toward the camera. Depth and focus darken it with a veil, not a
+   filter, so the slab keeps its volume. */
+.product {
+  --t: 7px; --r: 12px; --edge: #2a2c31; --veil: 0;
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: var(--place) translate(-50%, -50%);
+  transform-style: preserve-3d; transition: opacity 1000ms;
+}
+.product[data-id="guest"] { --t: 10px; --r: 50px; --edge: linear-gradient(90deg, #6f6c67, #d9dadc 40%, #8d8a84); }
+.product[data-id="desk"] { --t: 6px; --r: 14px; --edge: linear-gradient(90deg, #b9b8b3, #e9e8e3); }
+.product[data-id="agents"] { --t: 7px; --r: 12px; --edge: linear-gradient(90deg, #1a2140, #2b3a7a); }
+.product[data-id="demand"] { --t: 8px; --r: 6px; --edge: linear-gradient(90deg, #2a2c31, #3b3e44); }
+.product:not([data-focus]) { --veil: 0.46; }
+.hero[data-b-step="still"] .product[data-id="desk"] { --veil: 0.12; }
+.hero[data-b-step="still"] .product[data-id="demand"] { --veil: 0.3; }
+.hero[data-b-step="system"] .product[data-id="desk"] { --veil: 0.12; }
+.hero[data-b-step="system"] .product[data-id="demand"] { --veil: 0.3; }
+.face { position: absolute; inset: 0; container: bprod / size; transform: translateZ(var(--t)); }
+/* The front row stands over a dark mirror: the reflection is the face itself,
+   mirrored about the floor line, so it is placed by the geometry. */
+@media (min-width: 1000px) {
+  .product[data-id="guest"] .face, .product[data-id="agents"] .face {
+    -webkit-box-reflect: below var(--gap) linear-gradient(transparent 62%, rgb(0 0 0 / 0.16));
+  }
+}
+.product[data-id="guest"] { --gap: 62px; }
+.product[data-id="agents"] { --gap: 98px; }
+.face::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--r); pointer-events: none;
+  background: #0a0b0e; opacity: var(--veil); transition: opacity 1200ms var(--s3-ease-out);
+}
+.edge { position: absolute; display: block; background: var(--edge); backface-visibility: hidden; }
+.edge[data-e="l"], .edge[data-e="r"] { top: var(--r); bottom: var(--r); inline-size: var(--t); }
+.edge[data-e="t"], .edge[data-e="b"] { left: var(--r); right: var(--r); block-size: var(--t); }
+.edge[data-e="l"] { left: 0; transform-origin: 0 50%; transform: rotateY(-90deg); }
+.edge[data-e="r"] { right: 0; transform-origin: 100% 50%; transform: rotateY(90deg); }
+.edge[data-e="t"] { top: 0; transform-origin: 50% 0; transform: rotateX(90deg); }
+.edge[data-e="b"] { bottom: 0; transform-origin: 50% 100%; transform: rotateX(-90deg); }
+
+/* The floor catches each product's light. */
+.floor {
+  position: absolute; left: 0; top: 0; inline-size: 1500px; block-size: 1200px; transform-origin: 0 0;
+  transform: translate3d(-1600px, 400px, -1740px) rotateX(90deg) scale(2.4);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(26 28 34 / 0.9), rgb(18 19 24 / 0.5) 50%, transparent 72%);
+  pointer-events: none;
+}
+.pool { position: absolute; inline-size: 300px; block-size: 220px; margin: -110px 0 0 -150px; border-radius: 50%; }
+.pool[data-id="guest"] { background: radial-gradient(closest-side, rgb(255 226 188 / 0.16), transparent); }
+.pool[data-id="desk"] { background: radial-gradient(closest-side, rgb(240 240 236 / 0.12), transparent); inline-size: 420px; margin-inline-start: -210px; }
+.pool[data-id="agents"] { background: radial-gradient(closest-side, rgb(47 91 255 / 0.22), transparent); }
+.pool[data-id="demand"] { background: radial-gradient(closest-side, rgb(143 168 255 / 0.10), transparent); }
+
+/* Threads: the record's path between products, lit as far as it has come. */
+.thread {
+  position: absolute; left: 0; top: 0; block-size: 2px; margin-block-start: -1px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(143 168 255 / 0), rgb(143 168 255 / 0.75) 8%, rgb(190 205 255 / 0.85) 50%, rgb(143 168 255 / 0.75) 92%, rgb(143 168 255 / 0));
+  box-shadow: 0 0 10px 1px rgb(47 91 255 / 0.35);
+  opacity: 0; transition: opacity 900ms;
+}
+.thread i {
+  position: absolute; left: 0; top: -2px; inline-size: 180px; block-size: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgb(214 224 255 / 0.95) 75%, #fff);
+  box-shadow: 0 0 16px 3px rgb(143 168 255 / 0.7);
+  opacity: 0; transform: translateX(-180px);
+}
+/* A thread lights only while the enquiry travels along it, then lets go:
+   at rest the products are connected by the record they share, not by wires. */
+.hero[data-b-step="desk"] .thread[data-id="guest-desk"],
+.hero[data-b-step="agents"] .thread[data-id="desk-agents"],
+.hero[data-b-step="demand"] .thread[data-id="agents-demand"],
+.hero[data-b-step="system"] .thread[data-id="demand-guest"] { animation: bTrail 2600ms var(--s3-ease-out) both; }
+.hero[data-b-step="desk"] .thread[data-id="guest-desk"] i,
+.hero[data-b-step="agents"] .thread[data-id="desk-agents"] i,
+.hero[data-b-step="demand"] .thread[data-id="agents-demand"] i,
+.hero[data-b-step="system"] .thread[data-id="demand-guest"] i { animation: bPulse 2000ms var(--s3-ease-move) both; }
+@keyframes bTrail { 0% { opacity: 0; } 12%, 70% { opacity: 0.75; } 100% { opacity: 0; } }
+@keyframes bPulse {
+  0% { opacity: 0; transform: translateX(-180px); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--len)); }
+}
+
+/* The enquiry itself, a small ivory card carried through the system. It
+   flies port to port and docks (fades) into the product that receives it. */
+.token {
+  position: absolute; left: 0; top: 0; transform: var(--at) var(--face) translateZ(60px) translate(-50%, -50%);
+  transition: transform 2000ms var(--s3-ease-move);
+  display: grid; gap: 5px; padding: 9px 13px 10px; border-radius: 3px; white-space: nowrap;
+  background: linear-gradient(180deg, #fbf8f1, #ebe4d7); color: #221d18;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7) inset, 0 16px 28px -12px rgb(0 0 0 / 0.75), 0 0 46px 6px rgb(255 232 200 / 0.18);
+}
+.tokK { font: 500 9.5px/1 var(--s3-grotesk); letter-spacing: 0.16em; text-transform: uppercase; color: #9b5a3c; }
+.tokV { font: 400 15px/1 var(--s3-serif); }
+.hero[data-b-step="guest"] .token { animation: bTokIn 600ms 2700ms both; }
+.hero[data-b-step="desk"] .token { animation: bDockD 2200ms both; }
+.hero[data-b-step="agents"] .token { animation: bDockA 2200ms both; }
+.hero[data-b-step="demand"] .token { animation: bDockG 2200ms both; }
+.hero[data-b-step="system"] .token { animation: bDockS 2200ms both; }
+@keyframes bTokIn { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
+@keyframes bDockD { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
+@keyframes bDockA { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
+@keyframes bDockG { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
+@keyframes bDockS { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
+
+@media (min-width: 1000px) {
+  .product[data-gone] { opacity: 0; transition-duration: 450ms; }
+}
+
+/* Reduced motion: a chosen pillar lands on its finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::before, .hero *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+}
+
+/* ------------------------------------------------------------------- copy */
+.copy {
+  position: relative; z-index: 1;
+  inline-size: min(520px, 40vw);
+  padding: calc(var(--hdr) + clamp(40px, 9vh, 110px)) 0 clamp(28px, 5vh, 56px) var(--s3-gutter);
+  display: flex; flex-direction: column; align-items: flex-start;
+  box-sizing: content-box;
+}
+/* Scrims keep the copy and the navigation clear of whatever the camera
+   brings past them. */
+.copy::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -14% 0 -40%; pointer-events: none;
+  background: linear-gradient(90deg, rgb(10 11 14 / 0.96) 55%, rgb(10 11 14 / 0.7) 78%, rgb(10 11 14 / 0));
+}
+.hero::before {
+  content: ""; position: absolute; z-index: 0; inset: 0 0 auto; block-size: 140px; pointer-events: none;
+  background: linear-gradient(180deg, #0a0b0e 40%, rgb(10 11 14 / 0));
+}
+.h1 {
+  margin: 0; max-inline-size: 13.5em;
+  font-family: var(--s3-sans); font-weight: 360; font-variation-settings: "wdth" 94;
+  font-size: clamp(40px, 3.5vw, 58px); line-height: 1.04; letter-spacing: -0.032em;
+  color: var(--ink); text-wrap: balance;
+}
+.lead { margin: 26px 0 0; max-inline-size: 28rem; font: 400 clamp(16px, 1.12vw, 18px)/1.55 var(--s3-sans); color: var(--dim); text-wrap: pretty; }
+.ctas { margin-block-start: 34px; display: flex; gap: 16px; }
+.primary {
+  display: inline-flex; align-items: center; gap: 14px; block-size: 52px; padding: 0 22px 0 24px; border-radius: 2px;
+  background: linear-gradient(180deg, #f4f3ef, #d8d6d0);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 12px 32px -12px rgb(0 0 0 / 0.9);
+  color: #0d0e11; font: 620 15px/1 var(--s3-sans); font-variation-settings: "wdth" 104; text-decoration: none; white-space: nowrap;
+}
+.primary svg { transition: transform var(--s3-ui) var(--s3-ease-out); }
+.primary:hover svg { transform: translateX(3px); }
+
+/* The brand line is the control: each pillar flies the camera to what it makes. */
+.pillars { margin-block-start: auto; padding-block-start: 40px; display: flex; gap: clamp(18px, 2vw, 30px); }
+.pillar {
+  position: relative; display: grid; padding: 10px 0 12px; border: 0; background: none; cursor: pointer;
+  color: var(--ti); text-align: start;
+  transition: color var(--s3-ui);
+}
+.pillar:hover { color: #d8d6d0; }
+.pillar[aria-pressed="true"] { color: var(--ink); }
+.pName { font: 560 20px/1 var(--s3-sans); font-variation-settings: "wdth" 120; letter-spacing: 0.035em; text-transform: uppercase; }
+.pLine { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pBar { position: absolute; left: 0; right: 0; bottom: 0; block-size: 1px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
+.pBar::after { content: ""; position: absolute; inset: 0; background: var(--s3-accent-glint); transform: scaleX(0); transform-origin: 0 50%; }
+.pillar[aria-pressed="true"] .pBar::after { transform: none; }
+.pillar[data-run] .pBar::after { animation: bRun var(--dur) linear both; }
+@keyframes bRun { from { transform: scaleX(0); } to { transform: none; } }
+.caption { margin: 16px 0 0; min-block-size: 2.9em; max-inline-size: 27rem; font: 400 15px/1.45 var(--s3-sans); color: #c9c7c1; text-wrap: pretty; }
+.fine { margin: 10px 0 0; font: 400 12px/1.4 var(--s3-mono); color: var(--ti); }
+
+.hero[data-b-paused] .thread, .hero[data-b-paused] .thread i, .hero[data-b-paused] .token, .hero[data-b-paused] .pBar::after { animation-play-state: paused; }
+
+/* ----------------------------------------------------- deck (under 1000px) */
+@media (max-width: 999px) {
+  .rig { scale: none; }
+  .hero { display: flex; flex-direction: column; min-block-size: 0; padding: calc(var(--hdr) + 28px) var(--s3-gutter) 28px; }
+  .copy { display: contents; }
+  .copy::before, .hero::before { display: none; }
+  .h1 { order: 1; font-size: clamp(30px, 6vw, 48px); max-inline-size: 16em; }
+  .lead { order: 2; margin-block-start: 16px; }
+  .ctas { order: 3; margin-block-start: 22px; }
+  .viewport {
+    order: 4; position: relative; inset: auto; z-index: 0; margin-block-start: 26px; margin-inline: calc(var(--s3-gutter) * -1);
+    block-size: var(--deckH); perspective: 1100px; perspective-origin: 50% 30%; touch-action: pan-y;
+    --deckH: 560px;
+  }
+  .pillars { order: 5; margin-block-start: 8px; padding-block-start: 0; }
+  .caption { order: 6; margin-block-start: 8px; }
+  .fine { order: 7; }
+  .rig { left: 50%; top: 50%; transform: none; }
+  .world { transform: none; }
+  .floor, .thread, .token { display: none; }
+  .product {
+    transform: translate3d(var(--dx, 0), var(--dy, 0), var(--dz, 0)) translate(-50%, -50%);
+    transition: transform 900ms var(--s3-ease-move), opacity 700ms;
+    width: var(--w) !important; height: var(--h) !important;
+  }
+  .product[data-id="guest"] { --w: 300px; --h: min(620px, calc(var(--deckH) - 40px)); }
+  .product[data-id="desk"] { --w: min(720px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 460px; }
+  .product[data-id="agents"] { --w: min(640px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 450px; }
+  .product[data-id="demand"] { --w: min(660px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 430px; }
+  .product[data-o="0"] { --dx: 0px; --dy: 12px; --dz: 0px; z-index: 4; }
+  .product[data-o="1"] { --dx: 8%; --dy: -18px; --dz: -180px; z-index: 3; }
+  .product[data-o="2"] { --dx: 14%; --dy: -44px; --dz: -360px; z-index: 2; opacity: 0.55; }
+  .product[data-o="-1"] { --dx: -30%; --dy: 40px; --dz: 160px; z-index: 5; opacity: 0; pointer-events: none; }
+  .product:not([data-o="0"]) { --veil: 0.5; }
+  .product[data-o="0"] { --veil: 0; }
+  .edge { display: none; }
+}
+
+@media (max-width: 699px) {
+  .hero { padding-block-start: calc(var(--hdr) + 16px); padding-block-end: 22px; }
+  .h1 { font-size: clamp(28px, 7.9vw, 34px); line-height: 1.06; font-variation-settings: "wdth" 90; }
+  .lead { font-size: 15px; line-height: 1.5; margin-block-start: 12px; }
+  .viewport { order: 3; --deckH: 372px; margin-block-start: 14px; perspective: 900px; perspective-origin: 50% 20%; }
+  .pillars { order: 4; gap: 0; justify-content: space-between; margin-block-start: 6px; }
+  .ctas { order: 5; margin-block-start: 14px; }
+  .caption { order: 6; margin-block-start: 18px; }
+  .primary { block-size: 48px; }
+  .product[data-id="guest"], .product[data-id="desk"], .product[data-id="agents"], .product[data-id="demand"] { --w: min(342px, calc(100vw - 2 * var(--s3-gutter) - 20px)); --h: calc(var(--deckH) - 34px); }
+  .product[data-o="0"] { --dy: 14px; }
+  .product[data-o="1"] { --dx: 5%; --dy: -10px; --dz: -110px; }
+  .product[data-o="2"] { --dx: 9%; --dy: -30px; --dz: -220px; }
+  .product[data-o="1"] { --veil: 0.4; }
+  .pillar { padding-block: 12px; }
+  .pName { font-size: 15px; }
+  .caption { font-size: 14px; min-block-size: 2.9em; }
+  .fine { font-size: 11px; }
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .copy { inline-size: 37vw; }
+  .h1 { font-size: 36px; }
+  .lead { font-size: 15.5px; }
+}

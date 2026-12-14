@@ -1,0 +1,361 @@
+/* Concept A: the instrument in a gallery.
+   The stage covers the hero at the poster's own aspect ratio (object-fit:
+   cover, done with container units), so the poster, the live canvas, the
+   light layers and the pillar labels stay in register at every size. Label
+   anchors are projected from the scene (instrument.ts project()). */
+
+.hero {
+  --ink: #f3f2ee;
+  --dim: #b4b2ac;
+  --hdr: 68px;
+  --ar: 1.7778;
+  /* The stage, in the units of whichever container measures it (.frame and
+     .pillars both cover the hero): object-fit cover at the poster's ratio. */
+  --sh: max(100cqh, 100cqw / var(--ar));
+  --sw: calc(var(--sh) * var(--ar));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-block-size: max(100svh, 640px);
+  display: grid;
+  align-items: center;
+  background: #0c0d0f;
+  color: var(--ink);
+  touch-action: pan-y;
+}
+
+/* ------------------------------------------------------------------ stage */
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  container-type: size;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: var(--sw);
+  block-size: var(--sh);
+  translate: -50% -50%;
+}
+.poster,
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.poster img,
+.light img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.poster {
+  transition: opacity 600ms var(--s3-ease-out);
+}
+/* A pillar's light: the difference its light makes, added over the poster. */
+.light {
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 520ms var(--s3-ease-out);
+}
+@supports (mix-blend-mode: plus-lighter) {
+  .light {
+    mix-blend-mode: plus-lighter;
+  }
+}
+.hero[data-focus="build"] .light[data-p="build"],
+.hero[data-focus="automate"] .light[data-p="automate"],
+.hero[data-focus="grow"] .light[data-p="grow"] {
+  opacity: 1;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity 700ms var(--s3-ease-out);
+}
+.stage[data-ready] .canvas {
+  opacity: 1;
+}
+.stage[data-ready] .poster {
+  opacity: 0;
+  transition-delay: 700ms;
+}
+.stage[data-ready] .light {
+  display: none;
+}
+
+/* Keeps the copy legible where the wall is lit, without a visible panel. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(8 9 11 / 0.62) 0%, rgb(8 9 11 / 0.4) 30%, rgb(8 9 11 / 0) 52%),
+    linear-gradient(180deg, rgb(8 9 11 / 0.5) 0%, rgb(8 9 11 / 0) 18%);
+}
+
+/* ------------------------------------------------------------------- copy */
+.copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 26px;
+  inline-size: min(48vw, 700px);
+  padding: calc(var(--hdr) + 24px) 0 48px var(--s3-gutter);
+  margin-inline-start: max(0px, calc((100vw - var(--s3-max)) / 2));
+}
+.kicker {
+  margin: 0;
+  font: 500 12.5px/1.2 var(--s3-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a9a8a3;
+}
+.h1 {
+  margin: 0;
+  font-family: var(--s3-sans);
+  font-weight: 500;
+  font-variation-settings: "wdth" 118;
+  font-size: clamp(40px, 4.45vw, 78px);
+  line-height: 0.99;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead {
+  margin: 0;
+  max-inline-size: 34rem;
+  font: 400 clamp(16px, 1.16vw, 18.5px) / 1.55 var(--s3-sans);
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  block-size: 52px;
+  margin-block-start: 6px;
+  padding: 0 22px 0 24px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f6f5f1, #dcdad4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 14px 34px -14px rgb(0 0 0 / 0.9);
+  color: #0d0e11;
+  font: 620 15px/1 var(--s3-sans);
+  font-variation-settings: "wdth" 108;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--s3-micro) var(--s3-ease-out);
+}
+.primary svg {
+  transition: transform var(--s3-ui) var(--s3-ease-out);
+}
+.primary:hover svg {
+  transform: translateX(3px);
+}
+.primary:active {
+  transform: translateY(1px);
+}
+
+/* ---------------------------------------------------------------- pillars */
+/* Each label sits in one column to the right of the piece, at the height of
+   its part; a hairline runs from the label to the part it names. */
+.pillars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  container-type: size;
+  pointer-events: none;
+}
+.pillars ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pillar {
+  --lx: 0.775;
+  position: absolute;
+  left: calc((100cqw - var(--sw)) / 2 + var(--sw) * var(--lx));
+  top: calc((100cqh - var(--sh)) / 2 + var(--sh) * var(--ay));
+  inline-size: min(17rem, calc(100cqw - (100cqw - var(--sw)) / 2 - var(--sw) * var(--lx) - var(--s3-gutter)));
+  translate: 0 -22px;
+  pointer-events: auto;
+}
+.pillar[data-p="build"] {
+  --ax: 0.71;
+  --ay: 0.792;
+}
+.pillar[data-p="automate"] {
+  --ax: 0.682;
+  --ay: 0.561;
+}
+.pillar[data-p="grow"] {
+  --ax: 0.638;
+  --ay: 0.31;
+}
+.pillar::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: calc(100% + 10px);
+  inline-size: calc(var(--sw) * (var(--lx) - var(--ax)) - 10px);
+  block-size: 1px;
+  background: linear-gradient(90deg, rgb(143 168 255 / 0.9), rgb(243 242 238 / 0.32) 18%);
+  opacity: 0.55;
+  transform-origin: 100% 50%;
+  transition: opacity var(--s3-ui) var(--s3-ease-out);
+  pointer-events: none;
+}
+.pillar[data-on]::before {
+  opacity: 1;
+}
+.pLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pN {
+  font: 500 12px/1 var(--s3-mono);
+  color: var(--s3-accent-glint);
+}
+.pName {
+  font: 600 15px/1 var(--s3-sans);
+  font-variation-settings: "wdth" 125;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-block-end: 1px solid transparent;
+  padding-block-end: 4px;
+  transition: border-color var(--s3-ui) var(--s3-ease-out);
+}
+.pillar[data-on] .pName,
+.pLink:hover .pName {
+  border-color: rgb(243 242 238 / 0.5);
+}
+.pLine {
+  display: block;
+  max-inline-size: 22rem;
+  padding-inline-start: 31px;
+  font: 400 14px/1.45 var(--s3-sans);
+  color: var(--dim);
+  text-wrap: pretty;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity var(--s3-ui) var(--s3-ease-out), translate var(--s3-ui) var(--s3-ease-out);
+}
+.pillar[data-on] .pLine {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Narrow desktops and tablets in landscape: the column tightens. */
+@media (max-width: 1180px) and (min-aspect-ratio: 4/5) {
+  .copy {
+    inline-size: min(50vw, 560px);
+  }
+  .pillar {
+    --lx: 0.765;
+  }
+  .pName {
+    font-size: 13.5px;
+    letter-spacing: 0.07em;
+  }
+  .pLine {
+    font-size: 13px;
+    padding-inline-start: 0;
+  }
+}
+
+/* ----------------------------------------------------------------- portrait
+   Phones and tall tablets get their own composition: the copy above, the
+   piece below it, the pillars in a row along the polished floor. */
+@media (max-aspect-ratio: 4/5) {
+  .hero {
+    --ar: 0.4615;
+    /* Phones fill exactly; taller crops (tablets) are capped so the piece
+       keeps its base, and the stage narrows and feathers into the room. */
+    --sh: max(100cqh, min(100cqw / var(--ar), 112cqh));
+    align-items: start;
+    min-block-size: max(100svh, 640px);
+  }
+  .stage {
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .shade {
+    background: linear-gradient(180deg, rgb(8 9 11 / 0.55) 0%, rgb(8 9 11 / 0.3) 30%, rgb(8 9 11 / 0) 46%);
+  }
+  .copy {
+    inline-size: auto;
+    gap: 14px;
+    margin: 0;
+    padding: calc(var(--hdr) + 14px) var(--s3-gutter) 0;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .h1 {
+    font-size: clamp(30px, 8.4vw, 46px);
+    font-variation-settings: "wdth" 112;
+    line-height: 1.02;
+  }
+  .lead {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .primary {
+    block-size: 48px;
+    margin-block-start: 4px;
+  }
+  .pillar {
+    --lx: 0.725;
+    inline-size: calc(100cqw - (100cqw - var(--sw)) / 2 - var(--sw) * var(--lx) - 8px);
+  }
+  .pillar[data-p="build"] {
+    --ax: 0.655;
+    --ay: 0.862;
+  }
+  .pillar[data-p="automate"] {
+    --ax: 0.655;
+    --ay: 0.735;
+  }
+  .pillar[data-p="grow"] {
+    --ax: 0.475;
+    --ay: 0.555;
+  }
+  .pillar::before {
+    right: calc(100% + 6px);
+    inline-size: calc(var(--sw) * (var(--lx) - var(--ax)) - 6px);
+  }
+  .pLink {
+    gap: 6px;
+  }
+  .pN {
+    font-size: 10.5px;
+  }
+  .pName {
+    font-size: 11.5px;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: 0.05em;
+  }
+  .pLine {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
