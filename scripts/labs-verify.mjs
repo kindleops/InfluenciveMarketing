@@ -82,7 +82,7 @@ for (const it of items) {
     const dir = join(app, "src/app/labs-verify", it.name);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "example.tsx"), code);
-    writeFileSync(join(dir, "page.tsx"), `import Example from "./example";\n\nexport default function Page() {\n  return (\n    <main>\n      <Example />\n    </main>\n  );\n}\n`);
+    writeFileSync(join(dir, "page.tsx"), `import Example from "./example";\n\nexport default function Page() {\n  return (\n    <main>\n      <h1 style={{ font: "600 14px system-ui", margin: 16 }}>${it.title}: verification example</h1>\n      <Example />\n    </main>\n  );\n}\n`);
     r.example = true;
   }
 }

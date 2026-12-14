@@ -179,14 +179,14 @@
         "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links; Escape closes it.",
         "responsive": "The component is a container: previews are clamped to its width and positioned inside it, and the sources list narrows its number column below 520 px. Checked at 390 px.",
         "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
-        "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks.",
+        "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks. Default colours follow the page's color-scheme through light-dark(): dark ink on light pages, light ink on dark ones; the preview keeps its own dark surface and inks.",
         "code": "U24",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 7077,
-        "sourceSha256": "55e355fc77d8146c06651e3174c4e2222714374c9fd8db64dca519d01299db12"
+        "sourceGzipBytes": 7296,
+        "sourceSha256": "264bace4ac0705cd95fed03a84d998d9d2899dd3d7e8f72b37a1e2e4721c2bcc"
       },
       "files": [
         {

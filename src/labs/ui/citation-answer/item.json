@@ -4,7 +4,7 @@
   "description": "An answer with a real footnote apparatus: numbered marks, a sources list with publisher, date and the quoted passage, back-links to every mention, and in-place previews. Works as plain HTML before any script runs.",
   "category": "Agent interfaces",
   "code": "U24",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -27,7 +27,7 @@
     "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links; Escape closes it.",
     "responsive": "The component is a container: previews are clamped to its width and positioned inside it, and the sources list narrows its number column below 520 px. Checked at 390 px.",
     "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
-    "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks."
+    "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks. Default colours follow the page's color-scheme through light-dark(): dark ink on light pages, light ink on dark ones; the preview keeps its own dark surface and inks."
   },
   "collection": "C0",
   "family": "Intelligence",

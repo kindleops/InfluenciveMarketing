@@ -1,16 +1,19 @@
 /* Citation answer · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme with --a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark (mark colour),
    --a-cite-mark-line, --a-cite-mark-wash,
-   --a-cite-pop (preview surface), --a-cite-focus, --a-cite-text-font (answer and
+   --a-cite-pop (preview surface) with --a-cite-pop-ink and --a-cite-pop-ink-2,
+   --a-cite-mark-ink, --a-cite-focus, --a-cite-text-font (answer and
    passages), --a-spec-font (labels) and --a-mono-font (numbers). */
 
 .root {
-  --ink: var(--a-cite-ink, #eceae6);
-  --ink-2: var(--a-cite-ink-2, #a8a6a0);
-  --line: var(--a-cite-line, rgba(236, 234, 230, 0.16));
-  --markc: var(--a-cite-mark, #e6d9b3);
-  --mark-line: var(--a-cite-mark-line, rgba(230, 217, 179, 0.5));
-  --mark-wash: var(--a-cite-mark-wash, rgba(230, 217, 179, 0.09));
+  /* Defaults follow the page's color-scheme: dark ink on light pages,
+     light ink on dark ones. Set color-scheme on a parent, or the variables. */
+  --ink: var(--a-cite-ink, light-dark(#16181a, #eceae6));
+  --ink-2: var(--a-cite-ink-2, light-dark(#55534e, #a8a6a0));
+  --line: var(--a-cite-line, light-dark(rgba(22, 24, 26, 0.16), rgba(236, 234, 230, 0.16)));
+  --markc: var(--a-cite-mark, light-dark(#7a5a10, #e6d9b3));
+  --mark-line: var(--a-cite-mark-line, light-dark(rgba(122, 90, 16, 0.5), rgba(230, 217, 179, 0.5)));
+  --mark-wash: var(--a-cite-mark-wash, light-dark(rgba(122, 90, 16, 0.08), rgba(230, 217, 179, 0.09)));
   --mono: var(--a-mono-font, ui-monospace, Menlo, monospace);
   --spec: var(--a-spec-font, inherit);
   container-type: inline-size;
@@ -71,7 +74,7 @@
 
 .mark:hover,
 .mark[aria-expanded="true"] {
-  color: #0b0c0e;
+  color: var(--a-cite-mark-ink, light-dark(#ffffff, #0b0c0e));
   background: var(--markc);
   border-color: var(--markc);
 }
@@ -89,8 +92,13 @@
   outline-offset: 2px;
 }
 
-/* The preview: optical glass edge on black, inside the answer's width. */
+/* The preview: optical glass edge on black, inside the answer's width. It
+   keeps its own dark surface, so it sets its own inks. */
 .pop {
+  --ink: var(--a-cite-pop-ink, #eceae6);
+  --ink-2: var(--a-cite-pop-ink-2, #a8a6a0);
+  --markc: var(--a-cite-pop-mark, #e6d9b3);
+  --line: rgba(236, 234, 230, 0.16);
   position: absolute;
   z-index: 5;
   top: 1.55em;

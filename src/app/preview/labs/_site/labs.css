@@ -30,6 +30,7 @@
   --l-gutter: clamp(16px, 4vw, 56px);
   --l-max: 1440px;
 
+  color-scheme: dark;
   min-height: 100vh;
   background: var(--l-field);
   color: var(--l-ink);
