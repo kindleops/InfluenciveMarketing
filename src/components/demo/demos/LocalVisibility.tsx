@@ -8,7 +8,7 @@ import d from "../demo.module.css";
 import s from "./localseo.module.css";
 
 /*
- * Local search for a fictional multi-location business, Northgate Home
+ * Local search for a fictional multi-location business, Varnholt Home
  * Services, with four branches in fictional towns. Every panel reads the
  * same tables at the bottom of this file: the listing audit counts the
  * same 20 fields the consistency score divides by, the review table is
@@ -54,8 +54,8 @@ const FIELDS: Field[] = ["name", "address", "phone", "hours"];
 const FIELD_LABEL: Record<Field, string> = { name: "Name", address: "Address", phone: "Phone", hours: "Hours" };
 const CHECK_IDS: CheckId[] = ["schema", "content", "links", "speed"];
 const TOTAL_FIELDS = DIRS.length * FIELDS.length;
-const BRAND = "Northgate Home Services";
-const HOST = "northgate.example.com";
+const BRAND = "Varnholt Home Services";
+const HOST = "varnholt.example.com";
 
 /* ---- The illustrative model --------------------------------------------- */
 
@@ -787,7 +787,7 @@ const LOCS: Record<LocId, Loc> = {
     pattern: "The quayside to the west is weakest: three competing listings sit near the old ferry street, where two directories still place this branch.",
     found: {
       "0:hours": { v: "Mon–Fri 07:00–17:00", note: "Saturday hours missing on the maps listing." },
-      "1:name": { v: "Northgate Plumbing & Heating", note: "The former trading name." },
+      "1:name": { v: "Varnholt Plumbing & Heating", note: "The former trading name." },
       "2:address": { v: "9 Ferry Street, Corrandale", note: "The previous premises, vacated last year." },
       "3:address": { v: "9 Ferry Street, Corrandale", note: "The previous premises, copied from the local directory." },
       "4:phone": { v: "01632 960 119", note: "A disconnected number from the previous premises." },
@@ -820,7 +820,7 @@ const LOCS: Record<LocId, Loc> = {
     found: {
       "0:phone": { v: "01632 960 373", note: "Two digits transposed on the maps listing." },
       "1:address": { v: "Unit 5 Heathfield Yd, Brindlemoor", note: "“Yd” and “Yard” normalise to the same address.", norm: true },
-      "3:name": { v: "Northgate Home Svcs Brindlemoor Plumbers", note: "Abbreviated and padded with keywords." },
+      "3:name": { v: "Varnholt Home Svcs Brindlemoor Plumbers", note: "Abbreviated and padded with keywords." },
       "4:hours": { v: "Open 24 hours", note: "The branch does not offer a 24-hour service." },
     },
     checks: { schema: fail("invalid · telephone ≠ record", VALID), content: pass("34% text shared"), links: pass("5 links from service pages"), speed: fail("LCP 4.1 s", "LCP 2.2 s") },
@@ -848,7 +848,7 @@ const LOCS: Record<LocId, Loc> = {
     rivalWeight: 9,
     pattern: "Visible only close to the branch. The south, around the retail strip, is weakest: competitors are dense there and this listing's details disagree across directories.",
     found: {
-      "0:name": { v: "Northgate Plumbing & Heating", note: "The former trading name on the maps listing." },
+      "0:name": { v: "Varnholt Plumbing & Heating", note: "The former trading name on the maps listing." },
       "0:hours": { v: "Mon–Fri 09:00–17:00", note: "Weekday hours from an old template; Saturday missing." },
       "1:phone": { v: "01632 960 042", note: "An old number that now forwards to voicemail." },
       "2:address": { v: "41 Station Road, Fennick Cross", note: "Station Road is a different street from Station Approach." },

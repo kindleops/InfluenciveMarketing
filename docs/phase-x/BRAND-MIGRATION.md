@@ -583,9 +583,9 @@ Line numbers as of 2026-12-12 (some files are being edited in parallel).
 | 50 | Linden Row | service demo | Linden Row (Clinics), customer | `demo/demos/LifecycleStudio.tsx:748`; `demo/demos/WorkflowEngine.tsx:138` |
 | 51 | Lumen Dental Group | service demo | dental group (also the portal demo client) | `demo/demos/FullStackTrace.tsx:101` |
 | 52 | Marlow Street Clinics | service demo | lead | `demo/demos/LeadEngine.tsx:873` |
-| 53 | Northgate Facilities | service demo | facilities-management company | `demo/demos/AgentWorkforce.tsx:96,99`; `demo/demos/CampaignIntelligence.tsx:11,239,699`; `demo/demos/FrontendStudio.tsx:554`; `demo/demos/FullStackTrace.tsx:159`; `demo/demos/IntegrationLab.tsx:53`; `demo/demos/LifecycleStudio.tsx:741`; `demo/demos/SearchAudit.tsx:121,222`; `demo/demos/SocialIntelligence.tsx:208,492,718`; `demo/demos/WorkflowEngine.tsx:117` |
-| 54 | Northgate Home Services | service demo | field-service company | `demo/demos/DesignStudio.tsx:13`; `demo/demos/LocalVisibility.tsx:57` |
-| 55 | Northgate Plumbing | service demo | plumbing business | `demo/demos/LocalVisibility.tsx:790,851` |
+| 53 | Varnholt Facilities | service demo | facilities-management company | `demo/demos/AgentWorkforce.tsx:96,99`; `demo/demos/CampaignIntelligence.tsx:11,239,699`; `demo/demos/FrontendStudio.tsx:554`; `demo/demos/FullStackTrace.tsx:159`; `demo/demos/IntegrationLab.tsx:53`; `demo/demos/LifecycleStudio.tsx:741`; `demo/demos/SearchAudit.tsx:121,222`; `demo/demos/SocialIntelligence.tsx:208,492,718`; `demo/demos/WorkflowEngine.tsx:117` |
+| 54 | Varnholt Home Services | service demo | field-service company | `demo/demos/DesignStudio.tsx:13`; `demo/demos/LocalVisibility.tsx:57` |
+| 55 | Varnholt Plumbing | service demo | plumbing business | `demo/demos/LocalVisibility.tsx:790,851` |
 | 56 | Orchard Row Clinics | service demo | customer | `demo/demos/FrontendStudio.tsx:76` |
 | 57 | Orrin & Vale | service demo | marine instruments company (identity demo) | `demo/demos/BrandSystem.tsx:11,312,417,476,511,535,596,613,712` |
 | 58 | Pike Street Bakery | service demo | lead | `demo/demos/LeadEngine.tsx:874` |

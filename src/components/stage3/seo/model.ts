@@ -1,5 +1,5 @@
 /*
- * Search audit model: one fictional property, northgate-facilities.example,
+ * Search audit model: one fictional property, varnholt-facilities.example,
  * 24 URLs. Copied and extended from the site's SearchAudit demonstration
  * engine so this flagship never edits shared files. Every figure the
  * workspace shows (coverage, link equity, depths, redirect chains, query
@@ -7,7 +7,7 @@
  * the numbers always agree. Nothing here predicts rankings or traffic.
  */
 
-export const HOST = "northgate-facilities.example";
+export const HOST = "varnholt-facilities.example";
 
 export type IssueId = "canonical" | "orphan" | "broken" | "lcp" | "schema" | "thin";
 export type Tpl = "home" | "service" | "location" | "blog" | "product" | "utility";
@@ -50,7 +50,7 @@ export const U: Url[] = [
   u("/blog/fire-door-regulations/", "blog", 200, 2, 3, "indexed", 3, 192),
   u("/blog/hvac-energy-costs/", "blog", 200, 2, 2, "indexed", 3, 201),
   u("/products/asset-tracker/", "product", 200, 2, 3, "indexed", 4, 214),
-  u("/products/compliance-portal/", "product", 200, 2, 2, "indexed", 4, 209, "http://northgate-facilities.example/products/compliance-portal"),
+  u("/products/compliance-portal/", "product", 200, 2, 2, "indexed", 4, 209, "http://varnholt-facilities.example/products/compliance-portal"),
   u("/services/hvac/", "service", 301, 3, 2, "redirect", 16, 38),
   u("/blog/hvac-energy-costs/?utm_source=newsletter", "blog", 200, 3, 1, "canonical", 14, 196, "/blog/hvac-energy-costs/"),
   u("/blog/legionella-risk-guide/", "blog", 404, 3, 2, "notfound", 14, 41),
@@ -313,7 +313,7 @@ export const ISSUES: Issue[] = [
 +const jsonLd = {
 +  "@context": "https://schema.org",
 +  "@type": "LocalBusiness",
-+  name: \`Northgate Facilities, \${city}\`,
++  name: \`Varnholt Facilities, \${city}\`,
 +  url: canonical,
 +  telephone: office.phone,
 +  address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "GB" },
@@ -353,30 +353,30 @@ export const issuesAt = (k: number, fx: Fx) => ISSUES.filter((x) => !fx[x.id] &&
 
 type Facts = { title: string; desc: string; h1: string; words: number };
 export const FACTS: Facts[] = [
-  { title: "Northgate Facilities | Planned and Reactive Facilities Maintenance", desc: "Planned maintenance, compliance inspections and reactive repairs for offices, schools and light-industrial sites across Yorkshire and the North West.", h1: "Facilities maintenance for the North of England", words: 640 },
-  { title: "Facilities Services | Northgate Facilities", desc: "HVAC maintenance, electrical compliance, fire safety inspection and planned preventative maintenance, delivered by directly employed engineers.", h1: "Services", words: 410 },
-  { title: "Our Locations | Northgate Facilities", desc: "Offices in Leeds, Manchester, Sheffield, York and Bradford, each with engineers based locally for reactive call-outs.", h1: "Locations", words: 260 },
-  { title: "Guides and Insights | Northgate Facilities", desc: "Practical guides on compliance, maintenance planning and running commercial buildings efficiently.", h1: "Guides", words: 180 },
-  { title: "Software for Facilities Teams | Northgate Facilities", desc: "Asset tracking and a compliance portal for estates teams that need every certificate and inspection in one place.", h1: "Products", words: 320 },
-  { title: "HVAC Maintenance Contracts | Northgate Facilities", desc: "Planned HVAC maintenance contracts for commercial buildings: quarterly servicing, F-gas compliance and a four-hour reactive response.", h1: "HVAC maintenance contracts", words: 1180 },
-  { title: "Commercial EICR and Electrical Compliance | Northgate Facilities", desc: "EICR testing, remedial works and certification for commercial premises, scheduled around your occupancy.", h1: "Electrical compliance", words: 1040 },
-  { title: "Fire Safety Inspection for Commercial Buildings | Northgate", desc: "Fire door, alarm and emergency lighting inspections with digital certificates and a remedial schedule.", h1: "Fire safety inspection", words: 990 },
-  { title: "Planned Preventative Maintenance (PPM) | Northgate Facilities", desc: "A planned preventative maintenance programme built from your asset register, with every task logged and evidenced.", h1: "Planned preventative maintenance", words: 1260 },
-  { title: "Facilities Management in Leeds | Northgate Facilities", desc: "Facilities maintenance in Leeds from engineers based at our Kirkstall office, covering planned and reactive work.", h1: "Facilities management in Leeds", words: 760 },
-  { title: "Facilities Management in Manchester | Northgate Facilities", desc: "Planned maintenance and compliance inspections for Manchester offices, schools and warehouses.", h1: "Facilities management in Manchester", words: 690 },
-  { title: "Facilities Management in Sheffield | Northgate Facilities", desc: "Reactive repairs and planned maintenance across Sheffield and South Yorkshire.", h1: "Facilities management in Sheffield", words: 655 },
-  { title: "Facilities Management in York | Northgate Facilities", desc: "We provide facilities management in York and the surrounding area. Contact us for a quote.", h1: "Facilities management in York", words: 142 },
-  { title: "Facilities Management in Bradford | Northgate Facilities", desc: "We provide facilities management in Bradford and the surrounding area. Contact us for a quote.", h1: "Facilities management in Bradford", words: 138 },
-  { title: "Planned Preventative Maintenance Checklist (Free Template) | Northgate", desc: "A room-by-room PPM checklist for commercial buildings, with inspection intervals for HVAC, electrical, water and fire systems.", h1: "The planned preventative maintenance checklist", words: 2140 },
-  { title: "Fire Door Regulations for Commercial Buildings, Explained | Northgate", desc: "What the fire door regulations require of building owners, how often doors must be checked, and what an inspection records.", h1: "Fire door regulations, explained", words: 1870 },
-  { title: "Commercial HVAC Energy Costs: Where the Money Goes | Northgate", desc: "How servicing, controls and set-points change the running cost of commercial heating and cooling.", h1: "Commercial HVAC energy costs", words: 1650 },
-  { title: "Asset Tracker for Facilities Teams | Northgate Facilities", desc: "Track every asset, its service history and its next inspection date in one register your engineers update on site.", h1: "Asset tracker", words: 830 },
-  { title: "Compliance Management Portal | Northgate Facilities", desc: "Certificates, inspections and remedial actions for every site, with reminders before anything lapses.", h1: "Compliance portal", words: 880 },
+  { title: "Varnholt Facilities | Planned and Reactive Facilities Maintenance", desc: "Planned maintenance, compliance inspections and reactive repairs for offices, schools and light-industrial sites across Yorkshire and the North West.", h1: "Facilities maintenance for the North of England", words: 640 },
+  { title: "Facilities Services | Varnholt Facilities", desc: "HVAC maintenance, electrical compliance, fire safety inspection and planned preventative maintenance, delivered by directly employed engineers.", h1: "Services", words: 410 },
+  { title: "Our Locations | Varnholt Facilities", desc: "Offices in Leeds, Manchester, Sheffield, York and Bradford, each with engineers based locally for reactive call-outs.", h1: "Locations", words: 260 },
+  { title: "Guides and Insights | Varnholt Facilities", desc: "Practical guides on compliance, maintenance planning and running commercial buildings efficiently.", h1: "Guides", words: 180 },
+  { title: "Software for Facilities Teams | Varnholt Facilities", desc: "Asset tracking and a compliance portal for estates teams that need every certificate and inspection in one place.", h1: "Products", words: 320 },
+  { title: "HVAC Maintenance Contracts | Varnholt Facilities", desc: "Planned HVAC maintenance contracts for commercial buildings: quarterly servicing, F-gas compliance and a four-hour reactive response.", h1: "HVAC maintenance contracts", words: 1180 },
+  { title: "Commercial EICR and Electrical Compliance | Varnholt Facilities", desc: "EICR testing, remedial works and certification for commercial premises, scheduled around your occupancy.", h1: "Electrical compliance", words: 1040 },
+  { title: "Fire Safety Inspection for Commercial Buildings | Varnholt", desc: "Fire door, alarm and emergency lighting inspections with digital certificates and a remedial schedule.", h1: "Fire safety inspection", words: 990 },
+  { title: "Planned Preventative Maintenance (PPM) | Varnholt Facilities", desc: "A planned preventative maintenance programme built from your asset register, with every task logged and evidenced.", h1: "Planned preventative maintenance", words: 1260 },
+  { title: "Facilities Management in Leeds | Varnholt Facilities", desc: "Facilities maintenance in Leeds from engineers based at our Kirkstall office, covering planned and reactive work.", h1: "Facilities management in Leeds", words: 760 },
+  { title: "Facilities Management in Manchester | Varnholt Facilities", desc: "Planned maintenance and compliance inspections for Manchester offices, schools and warehouses.", h1: "Facilities management in Manchester", words: 690 },
+  { title: "Facilities Management in Sheffield | Varnholt Facilities", desc: "Reactive repairs and planned maintenance across Sheffield and South Yorkshire.", h1: "Facilities management in Sheffield", words: 655 },
+  { title: "Facilities Management in York | Varnholt Facilities", desc: "We provide facilities management in York and the surrounding area. Contact us for a quote.", h1: "Facilities management in York", words: 142 },
+  { title: "Facilities Management in Bradford | Varnholt Facilities", desc: "We provide facilities management in Bradford and the surrounding area. Contact us for a quote.", h1: "Facilities management in Bradford", words: 138 },
+  { title: "Planned Preventative Maintenance Checklist (Free Template) | Varnholt", desc: "A room-by-room PPM checklist for commercial buildings, with inspection intervals for HVAC, electrical, water and fire systems.", h1: "The planned preventative maintenance checklist", words: 2140 },
+  { title: "Fire Door Regulations for Commercial Buildings, Explained | Varnholt", desc: "What the fire door regulations require of building owners, how often doors must be checked, and what an inspection records.", h1: "Fire door regulations, explained", words: 1870 },
+  { title: "Commercial HVAC Energy Costs: Where the Money Goes | Varnholt", desc: "How servicing, controls and set-points change the running cost of commercial heating and cooling.", h1: "Commercial HVAC energy costs", words: 1650 },
+  { title: "Asset Tracker for Facilities Teams | Varnholt Facilities", desc: "Track every asset, its service history and its next inspection date in one register your engineers update on site.", h1: "Asset tracker", words: 830 },
+  { title: "Compliance Management Portal | Varnholt Facilities", desc: "Certificates, inspections and remedial actions for every site, with reminders before anything lapses.", h1: "Compliance portal", words: 880 },
   { title: "", desc: "", h1: "", words: 0 },
-  { title: "Commercial HVAC Energy Costs: Where the Money Goes | Northgate", desc: "How servicing, controls and set-points change the running cost of commercial heating and cooling.", h1: "Commercial HVAC energy costs", words: 1650 },
+  { title: "Commercial HVAC Energy Costs: Where the Money Goes | Varnholt", desc: "How servicing, controls and set-points change the running cost of commercial heating and cooling.", h1: "Commercial HVAC energy costs", words: 1650 },
   { title: "", desc: "", h1: "", words: 0 },
-  { title: "Thank You | Northgate Facilities", desc: "", h1: "Thanks, we have your request", words: 60 },
-  { title: "Legionella Risk Assessment for Commercial Buildings | Northgate", desc: "Legionella risk assessments, water hygiene monitoring and written schemes of control for commercial premises.", h1: "Legionella risk assessment", words: 1120 },
+  { title: "Thank You | Varnholt Facilities", desc: "", h1: "Thanks, we have your request", words: 60 },
+  { title: "Legionella Risk Assessment for Commercial Buildings | Varnholt", desc: "Legionella risk assessments, water hygiene monitoring and written schemes of control for commercial premises.", h1: "Legionella risk assessment", words: 1120 },
 ];
 
 /* ---- Canonical resolution --------------------------------------------------- */
@@ -502,7 +502,7 @@ export function health(fx: Fx) {
 export type QRow = { page: number; imp: number; clicks: number; pos: number };
 export type Query = { q: string; intent: Intent; cluster: string; rows: QRow[]; intended?: number; by?: IssueId[]; note?: string };
 export const QUERIES: Query[] = [
-  { q: "northgate facilities", intent: "Navigational", cluster: "Brand", rows: [{ page: 0, imp: 1240, clicks: 610, pos: 1.2 }] },
+  { q: "varnholt facilities", intent: "Navigational", cluster: "Brand", rows: [{ page: 0, imp: 1240, clicks: 610, pos: 1.2 }] },
   { q: "hvac maintenance contract leeds", intent: "Commercial", cluster: "HVAC", rows: [{ page: 5, imp: 2100, clicks: 51, pos: 8.4 }, { page: 16, imp: 800, clicks: 7, pos: 14.9 }], intended: 5, by: ["canonical"], note: "The service page and a guide take turns. The service page's canonical loop weakens the one that should win." },
   { q: "commercial hvac energy costs", intent: "Informational", cluster: "HVAC", rows: [{ page: 16, imp: 2300, clicks: 69, pos: 7.3 }], intended: 16 },
   { q: "fire door inspection regulations", intent: "Informational", cluster: "Fire safety", rows: [{ page: 15, imp: 3800, clicks: 152, pos: 6.1 }, { page: 7, imp: 600, clicks: 3, pos: 19.4 }], intended: 15 },

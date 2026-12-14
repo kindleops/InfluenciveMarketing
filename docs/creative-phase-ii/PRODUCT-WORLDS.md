@@ -314,7 +314,7 @@ founder decision, and none is a trademark claim.
 ### Crawl: SEO (`SearchAudit`)
 
 - **Scenario, kept:** a 24-URL technical audit of
-  `northgate-facilities.example`, with fixes and a re-crawl.
+  `varnholt-facilities.example`, with fixes and a re-crawl.
 - **Verb:** audit.
 - **Primitive:** a site tree drawn left to right from the root, with issues
   annotated on the nodes they affect.
@@ -333,7 +333,7 @@ founder decision, and none is a trademark claim.
 
 ### Gridmap: local SEO (`LocalVisibility`)
 
-- **Scenario, kept:** four branches of Northgate Home Services, with listing
+- **Scenario, kept:** four branches of Varnholt Home Services, with listing
   audit, reviews and an illustrative visibility grid.
 - **Verb:** locate.
 - **Primitive:** a geo-grid over a drawn street map (vector, quiet), with the
@@ -348,7 +348,7 @@ founder decision, and none is a trademark claim.
 
 ### Allocation: paid media (`CampaignIntelligence`)
 
-- **Scenario, kept:** the Northgate Facilities account, with tracking first,
+- **Scenario, kept:** the Varnholt Facilities account, with tracking first,
   then build, then attribution, then a budget governor.
 - **Verb:** allocate.
 - **Primitive:** an instrument panel. Each campaign has a channel strip with
@@ -432,7 +432,7 @@ founder decision, and none is a trademark claim.
 
 ### Canvas: web and product design (`DesignStudio`)
 
-- **Scenario, kept:** Northgate's "Book a visit" screen, from research matrix
+- **Scenario, kept:** Varnholt's "Book a visit" screen, from research matrix
   to wireframe, design and prototype. The phone layout is a recomposition.
 - **Verb:** compose.
 - **Primitive:** a design canvas with a layer panel and a grid overlay toggle.

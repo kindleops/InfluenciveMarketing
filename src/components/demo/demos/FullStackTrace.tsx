@@ -156,7 +156,7 @@ function makeRun(n: number, v: Values, outcome: Outcome): Run {
     at: new Date(ts * 1000 + 52).toISOString(),
   };
 }
-const EXAMPLE_RUN = makeRun(0, { name: "Northgate Facilities", email: "ops@northgate.example.com", plan: "growth" }, "success");
+const EXAMPLE_RUN = makeRun(0, { name: "Varnholt Facilities", email: "ops@varnholt.example.com", plan: "growth" }, "success");
 
 /* ---- What each hop carries, built from the run ---------------------------- */
 

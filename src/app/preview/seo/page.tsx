@@ -81,7 +81,7 @@ export default function SeoFlagship() {
         <section className={s.product} aria-label="Example audit workspace">
           <Workbench />
           <div className={s.productMeta}>
-            <p><b>Example audit, live.</b> northgate-facilities.example is a fictional property; every figure is computed from one example crawl. Not a forecast.</p>
+            <p><b>Example audit, live.</b> varnholt-facilities.example is a fictional property; every figure is computed from one example crawl. Not a forecast.</p>
             <ol className={s.viewKey}>
               {VIEWS.map(([t, d]) => (
                 <li key={t}><b>{t}</b><span>{d}</span></li>

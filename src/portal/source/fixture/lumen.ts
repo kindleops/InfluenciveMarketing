@@ -35,7 +35,7 @@ export function buildLumen(now: number): World {
     targets: {},
     workstreams: [
       { id: "lw-kickoff", name: "Onboarding & discovery", state: "in_progress", progress: { type: "steps", done: 2, total: 7, unit: "setup steps" }, ownerId: "t-avery", next: { label: "Analytics access", at: at(2) } },
-      { id: "lw-plan", name: "90-day growth plan", state: "next", progress: { type: "stage", label: "Starts after discovery" }, ownerId: "t-ryan", next: { label: "Plan review", at: at(12) } },
+      { id: "lw-plan", name: "90-day growth plan", state: "next", progress: { type: "stage", label: "Starts after discovery" }, ownerId: "t-lead", next: { label: "Plan review", at: at(12) } },
     ],
     tasks: [
       { id: "lk-ga", title: "Share Google Analytics access", reason: "We need read access to baseline your current patient inquiries before planning.", dueAt: at(2, 21), ownerId: "t-avery", action: "Open setup" },
@@ -53,7 +53,7 @@ export function buildLumen(now: number): World {
         messages: [
           {
             id: "lm1",
-            authorId: "t-ryan",
+            authorId: "t-lead",
             at: h(-20),
             body: "Welcome aboard. This week is discovery: we’ll get access to your analytics and ad accounts, interview two of your front-desk leads, and come back with a 90-day plan. Everything we do will show up here as it happens.",
           },
@@ -65,10 +65,10 @@ export function buildLumen(now: number): World {
     experiments: [],
     insights: [],
     activity: [
-      { id: "le1", at: h(-20), kind: "message", title: "Ryan sent a welcome note", actorId: "t-ryan" },
-      { id: "le2", at: h(-22), kind: "connected", title: "Engagement started", actorId: "t-ryan" },
+      { id: "le1", at: h(-20), kind: "message", title: "Morgan sent a welcome note", actorId: "t-lead" },
+      { id: "le2", at: h(-22), kind: "connected", title: "Engagement started", actorId: "t-lead" },
     ],
-    notifications: [{ id: "ln1", at: h(-20), kind: "reply", title: "Ryan sent you a message", body: "Welcome to the engagement", href: "/portal/messages?thread=lm-welcome", read: false }],
+    notifications: [{ id: "ln1", at: h(-20), kind: "reply", title: "Morgan sent you a message", body: "Welcome to the engagement", href: "/portal/messages?thread=lm-welcome", read: false }],
     billing: {
       engagement: {
         name: "Growth System",
@@ -78,7 +78,7 @@ export function buildLumen(now: number): World {
         retainer: 12_000,
         nextBillingDate: at(27),
         scope: ["Strategy & reporting", "Paid acquisition", "Website & conversion"],
-        leadId: "t-ryan",
+        leadId: "t-lead",
       },
       invoices: [
         { id: "linv-1", number: "LD-0001", issuedAt: at(-3), dueAt: at(12), amount: 12_000, status: "due", lines: [{ label: "Growth System retainer — month 1", amount: 12_000 }] },

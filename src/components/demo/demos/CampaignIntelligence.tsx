@@ -8,7 +8,7 @@ import d from "../demo.module.css";
 import s from "./paid.module.css";
 
 /*
- * Paid media: one fictional B2B account, Northgate Facilities, run as an
+ * Paid media: one fictional B2B account, Varnholt Facilities, run as an
  * operating environment rather than a report. Tracking comes first (which
  * events count, how they reach the networks, what consent changes), then
  * the account is built, then the journeys are attributed, and only then
@@ -220,7 +220,7 @@ export default function CampaignIntelligence() {
       className={s.root}
       label="Paid media demonstration: tracking, account structure, attribution and budget governance for one example account"
       title="campaign-ops"
-      path={["northgate-facilities", "last 28 days"]}
+      path={["varnholt-facilities", "last 28 days"]}
       status={status}
       tone={statusTone}
       sim={sim}
@@ -236,7 +236,7 @@ export default function CampaignIntelligence() {
               if (sim.index < 7) sim.go(7);
             }}
           />
-          <span className={s.tbNote}>Example account · Northgate Facilities</span>
+          <span className={s.tbNote}>Example account · Varnholt Facilities</span>
         </>
       }
     >
@@ -285,7 +285,7 @@ export default function CampaignIntelligence() {
                         <b>Sources</b>Browser tag · scheduler webhook · CRM webhook
                       </li>
                       <li data-core="">
-                        <b>Worker</b>collect.northgate.example.com · dedup · consent
+                        <b>Worker</b>collect.varnholt.example.com · dedup · consent
                       </li>
                       <li>
                         <b>Destinations</b>Search network API · Professional network API
@@ -314,7 +314,7 @@ export default function CampaignIntelligence() {
                       <span className={s.tbLabel}>Visitor consent</span>
                       <Segmented label="Visitor consent" options={[{ id: "granted", label: "Granted" }, { id: "denied", label: "Denied" }]} value={consent} onChange={(v) => setConsent(v as Consent)} />
                     </div>
-                    <Inspector key={`in-${consent}`} label="Event from the browser tag" head="POST /collect · collect.northgate.example.com" body={incoming(consent)} />
+                    <Inspector key={`in-${consent}`} label="Event from the browser tag" head="POST /collect · collect.varnholt.example.com" body={incoming(consent)} />
                     <Inspector key={`out-${consent}`} label="Event forwarded by the Worker" head="POST → Search network conversions API" status={consent === "granted" ? "Observed" : "Modelled"} tone={consent === "granted" ? "ok" : "warn"} body={outgoing(consent)} />
                     <ul className={s.outcome} data-tone={consent === "granted" ? "ok" : "warn"} aria-label="What happens to this click">
                       {(consent === "granted" ? GRANTED : DENIED).map((t) => (
@@ -499,7 +499,7 @@ export default function CampaignIntelligence() {
             {view === "changes" && (
               <div className={s.changes}>
                 <div>
-                  <h4 className={s.h4}>Change log · account northgate-facilities</h4>
+                  <h4 className={s.h4}>Change log · account varnholt-facilities</h4>
                   <EventLog label="Change log" items={log} shown={logShown} />
                 </div>
                 <div className={s.cs} data-tone={!proposed || i < 10 ? "idle" : plan.moved === 0 ? "idle" : pending ? "warn" : dec === "rejected" ? "err" : "ok"} role="group" aria-label="Change set CS-1042">
@@ -625,7 +625,7 @@ function AdView({ ch, combo, onNext }: { ch: Ch; combo: number; onNext: () => vo
   return (
     <div className={s.ads}>
       <div className={s.preview} data-kind={c.kind} aria-label={`Ad preview, combination ${k + 1} of ${n}`} role="group">
-        <span className={s.adTag}>{c.kind === "search" ? "Sponsored" : c.kind === "pro" ? "Promoted" : "Video ad · 15 s"} · northgate.example.com</span>
+        <span className={s.adTag}>{c.kind === "search" ? "Sponsored" : c.kind === "pro" ? "Promoted" : "Video ad · 15 s"} · varnholt.example.com</span>
         {c.kind === "video" && <span className={s.thumb} aria-hidden="true">▶</span>}
         <b className={s.adH}>{hs.join(" | ")}</b>
         <span className={s.adD}>{desc}</span>
@@ -694,9 +694,9 @@ const CAMP: Record<Ch, Camp> = {
     budget: 100,
     spend: 2380,
     lost: 3,
-    groups: [{ name: "ag-brand-core", items: [["northgate facilities", "exact"], ["northgate facilities services", "phrase"], ["northgate fm", "exact"]] }],
+    groups: [{ name: "ag-brand-core", items: [["varnholt facilities", "exact"], ["varnholt facilities services", "phrase"], ["varnholt fm", "exact"]] }],
     neg: ["login", "invoice"],
-    ad: { h: ["Northgate Facilities", "Facilities Management, US East", "Book a Site Walkthrough", "One Contract for Every Site"], d: ["Planned maintenance, cleaning and compliance for multi-site estates. Book a scoping call.", "One account team for HVAC, electrical and fabric repairs across your sites."] },
+    ad: { h: ["Varnholt Facilities", "Facilities Management, US East", "Book a Site Walkthrough", "One Contract for Every Site"], d: ["Planned maintenance, cleaning and compliance for multi-site estates. Book a scoping call.", "One account team for HVAC, electrical and fabric repairs across your sites."] },
   },
   fm: {
     name: "nf-srch-lead-facilities-mgmt-us",
@@ -747,7 +747,7 @@ const CAMP: Record<Ch, Camp> = {
     lost: null,
     groups: [{ name: "aud-remarketing-30d", items: [["Site visitors, last 30 days", "include"], ["Similar to qualified leads", "include"], ["Converted (qualified_lead)", "exclude"]] }],
     neg: ["converted leads", "mobile app placements"],
-    ad: { h: ["A day on a Northgate site", "Planned maintenance, start to sign-off"], d: ["A 15-second walk through one planned maintenance visit, from arrival to the SLA log.", "What a quarterly HVAC visit looks like on a multi-site contract, in 15 seconds."] },
+    ad: { h: ["A day on a Varnholt site", "Planned maintenance, start to sign-off"], d: ["A 15-second walk through one planned maintenance visit, from arrival to the SLA log.", "What a quarterly HVAC visit looks like on a multi-site contract, in 15 seconds."] },
   },
 };
 
@@ -776,7 +776,7 @@ const EVENTS = [
 ];
 
 const WORKER = `// workers/conversions.ts · Cloudflare Worker
-// route: collect.northgate.example.com/collect
+// route: collect.varnholt.example.com/collect
 type Conv = {
   name: "qualified_lead" | "booked_call";
   eventId: string; // ql_{leadId} | bc_{bookingId}, from every source

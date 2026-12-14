@@ -9,7 +9,7 @@ import s from "./seo.module.css";
 
 /*
  * Search: an example technical audit of one fictional B2B site,
- * northgate-facilities.example. A crawler walks 24 URLs; the site map, the
+ * varnholt-facilities.example. A crawler walks 24 URLs; the site map, the
  * index coverage, the issue list, the query export and the opportunity
  * model are all computed from the same tables below, so every count adds
  * up. The visitor applies fixes; the re-crawl and the illustrative model
@@ -37,7 +37,7 @@ const STEPS: (Step & { detail: string; tab: Tab })[] = [
 ];
 const S = { crawl: 0, links: 1, index: 2, vitals: 3, issues: 4, queries: 5, gaps: 6, fix: 7, recrawl: 8, model: 9 } as const;
 const TAB_STEP: Record<Tab, number> = { crawl: 0, links: 1, coverage: 2, vitals: 3, issues: 4, queries: 5, gaps: 6, model: 9 };
-const HOST = "northgate-facilities.example";
+const HOST = "varnholt-facilities.example";
 
 /* ---- The site: 24 URLs in crawl (breadth-first) order -------------------- */
 
@@ -63,7 +63,7 @@ const U: Url[] = [
   u("/blog/fire-door-regulations/", "blog", 200, 2, 3, "indexed", 3, 192),
   u("/blog/hvac-energy-costs/", "blog", 200, 2, 2, "indexed", 3, 201),
   u("/products/asset-tracker/", "product", 200, 2, 3, "indexed", 4, 214),
-  u("/products/compliance-portal/", "product", 200, 2, 2, "indexed", 4, 209, "http://northgate-facilities.example/products/compliance-portal"),
+  u("/products/compliance-portal/", "product", 200, 2, 2, "indexed", 4, 209, "http://varnholt-facilities.example/products/compliance-portal"),
   u("/services/hvac/", "service", 301, 3, 2, "redirect", 16, 38),
   u("/blog/hvac-energy-costs/?utm_source=newsletter", "blog", 200, 3, 1, "canonical", 14, 196, "/blog/hvac-energy-costs/"),
   u("/blog/legionella-risk-guide/", "blog", 404, 3, 2, "notfound", 14, 41),
@@ -118,7 +118,7 @@ const ISSUES: Issue[] = [
     urls: [[5, "canonical → /services/hvac/ (301)"], [13, "canonical → /locations/leeds/"], [18, "canonical → http:// variant (301)"]],
     found: `<!-- GET /services/hvac-maintenance/ · 200 -->
 <head>
-  <title>HVAC Maintenance Contracts | Northgate Facilities</title>
+  <title>HVAC Maintenance Contracts | Varnholt Facilities</title>
   <link rel="canonical" href="https://${HOST}/services/hvac/">
 </head>
 <!-- GET /services/hvac/ → 301 → /services/hvac-maintenance/ -->`,
@@ -219,7 +219,7 @@ const ISSUES: Issue[] = [
 +const jsonLd = {
 +  "@context": "https://schema.org",
 +  "@type": "LocalBusiness",
-+  name: \`Northgate Facilities, \${city}\`,
++  name: \`Varnholt Facilities, \${city}\`,
 +  url: canonical,
 +  telephone: office.phone, // e.g. +44 113 496 0000
 +  address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "GB" },
@@ -270,7 +270,7 @@ const pagesOf = (t: Tpl) => U.filter((x) => x.t === t && x.code === 200).length;
 
 type Query = { q: string; intent: Intent; page: number; clicks: number; imp: number; pos: number; by?: IssueId[]; band?: [number, number] };
 const QUERIES: Query[] = [
-  { q: "northgate facilities", intent: "Navigational", page: 0, clicks: 610, imp: 1240, pos: 1.2 },
+  { q: "varnholt facilities", intent: "Navigational", page: 0, clicks: 610, imp: 1240, pos: 1.2 },
   { q: "hvac maintenance contract leeds", intent: "Commercial", page: 5, clicks: 58, imp: 2900, pos: 8.4, by: ["canonical"], band: [5, 7] },
   { q: "planned preventative maintenance checklist", intent: "Informational", page: 14, clicks: 81, imp: 5400, pos: 11.6 },
   { q: "fire door inspection regulations", intent: "Informational", page: 15, clicks: 152, imp: 3800, pos: 6.1 },

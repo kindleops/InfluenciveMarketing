@@ -114,7 +114,7 @@ type Facts = {
 };
 const SC: Record<Sc, Facts> = {
   new: {
-    inq: "inq_7Q2M", name: "Dana Reyes", email: "dana.reyes@northgate.example.com", company: "Northgate Facilities", domain: "northgate.example.com",
+    inq: "inq_7Q2M", name: "Dana Reyes", email: "dana.reyes@varnholt.example.com", company: "Varnholt Facilities", domain: "varnholt.example.com",
     msg: "We want to automate work-order intake across our 14 sites.", band: "20k-40k", topic: "automating work-order intake",
     emp: 240, industry: "Facilities management", sites: 14, value: 28000, intent: "new_project", conf: 0.86,
     owner: { id: "usr_priya", name: "Priya Nair", pod: "operations", how: "round_robin" }, open: 3, due: "2026-12-15 10:00", sla: 2,

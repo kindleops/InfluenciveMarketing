@@ -205,7 +205,7 @@ export default function SocialIntelligence() {
       label="Social media and content intelligence demonstration: from audience questions to a reviewed content calendar"
       title="content-studio"
       className={s.root}
-      path={["Northgate Facilities", "week of 14 Dec"]}
+      path={["Varnholt Facilities", "week of 14 Dec"]}
       status={status}
       tone={tone}
       sim={sim}
@@ -432,7 +432,7 @@ export default function SocialIntelligence() {
                       </li>
                     ))}
                   </ol>
-                  <p className={s.slug}>URL · northgate.example.com/insights/{th.slug}</p>
+                  <p className={s.slug}>URL · varnholt.example.com/insights/{th.slug}</p>
                 </div>
                 <div className={s.bSide}>
                   <h5>Sources to cite</h5>
@@ -489,7 +489,7 @@ export default function SocialIntelligence() {
                           <span className={s.ph} style={{ "--ar": sp.ar || 1.91 } as CSSProperties}>{i >= 5 ? `${sp.ratio} · ${sp.px}` : "Spec at step 6"}</span>
                         ) : c === "forum" ? (
                           <div className={s.post} aria-hidden="true">
-                            <span className={s.postHead}>Reply · Northgate Facilities</span>
+                            <span className={s.postHead}>Reply · Varnholt Facilities</span>
                             <span className={s.postBody}>{cut.copy}</span>
                             <span className={s.postLink}>{cut.link} ↗</span>
                           </div>
@@ -715,7 +715,7 @@ function Art({ t, c, card }: { t: ThemeId; c: Ch; card: number }) {
         <path d={ICON[t]} />
       </svg>
       <span className={s.artH}>{head}</span>
-      <span className={s.artMark}>Northgate Facilities</span>
+      <span className={s.artMark}>Varnholt Facilities</span>
       {c === "img" && <span className={s.artDots}><i data-on="" /><i /><i /></span>}
       {c === "vid" && <span className={s.artCc}>CC · {card + 1}/{cut.cards!.length}</span>}
     </div>
@@ -753,9 +753,9 @@ const THEMES: Record<ThemeId, Theme> = {
     sources: ["Site Access and Key Control SOP v3 (internal, example)", "Night Crew Induction Checklist (internal, example)", "Visit log export, sample (internal, example)"],
     heroAlt: "A cleaner signing a key fob out at a reception desk at night, with the sign-out log open on a tablet.", slug: "after-hours-access",
     cuts: {
-      pro: { headline: "Who is in your building at 2 a.m.?", copy: "Who holds the keys to your office overnight? Our guide walks through key custody, individual alarm codes, how night crews are vetted, and the visit log you can read the next morning. northgate.example.com/insights/after-hours-access #FacilitiesManagement", alt: "Graphic with a key icon and the headline 'Who is in your building at 2 a.m.?' on a dark teal background." },
+      pro: { headline: "Who is in your building at 2 a.m.?", copy: "Who holds the keys to your office overnight? Our guide walks through key custody, individual alarm codes, how night crews are vetted, and the visit log you can read the next morning. varnholt.example.com/insights/after-hours-access #FacilitiesManagement", alt: "Graphic with a key icon and the headline 'Who is in your building at 2 a.m.?' on a dark teal background." },
       vid: { cards: ["Who holds your keys at night?", "Every fob is signed out and logged.", "Each cleaner has their own alarm code.", "The visit log is yours by 7 a.m."], captions: true, copy: "How after-hours access works, in 30 seconds. Full guide in the link." },
-      forum: { link: "After-hours access, explained", copy: "Good question. On our sites keys and fobs are signed out per shift and logged. Every cleaner has an individual alarm code, so a trigger is traceable to one person. Night crews complete a vetting and induction checklist before their first shift. We wrote up the whole process in After-hours access, explained (northgate.example.com/insights/after-hours-access)." },
+      forum: { link: "After-hours access, explained", copy: "Good question. On our sites keys and fobs are signed out per shift and logged. Every cleaner has an individual alarm code, so a trigger is traceable to one person. Night crews complete a vetting and induction checklist before their first shift. We wrote up the whole process in After-hours access, explained (varnholt.example.com/insights/after-hours-access)." },
     },
   },
   green: {
@@ -768,7 +768,7 @@ const THEMES: Record<ThemeId, Theme> = {
     cuts: {
       img: { slides: ["Fragrance-free by default", "Safety data sheets on request", "Tell us about sensitivities"], copy: "Three things to know about the products we use in your office. Swipe through, then read the full guide via the link in our profile. #HealthyWorkplace #FragranceFree", alt: "Slide 1 of 3: a leaf icon above the words 'Fragrance-free by default' on dark green. Slides 2 and 3 repeat the layout for the other two points." },
       vid: { cards: ["Headaches after the cleaners leave?", "We use fragrance-free products by default in every single office that we look after.", "Safety data sheets are yours on request.", "Read the full guide."], captions: true, copy: "Fragrance-free by default, and the data sheets to back it up. Full guide in the link." },
-      forum: { link: "What we clean with, and why", copy: "Short answer: yes, you can ask for fragrance-free. It is our default in occupied offices. We can share the safety data sheet for every product before the first visit. If someone on your team has asthma or another sensitivity, tell us through the site request form and we adjust the product list and timing. More detail in What we clean with, and why (northgate.example.com/insights/fragrance-free)." },
+      forum: { link: "What we clean with, and why", copy: "Short answer: yes, you can ask for fragrance-free. It is our default in occupied offices. We can share the safety data sheet for every product before the first visit. If someone on your team has asthma or another sensitivity, tell us through the site request form and we adjust the product list and timing. More detail in What we clean with, and why (varnholt.example.com/insights/fragrance-free)." },
     },
   },
   pricing: {
@@ -779,9 +779,9 @@ const THEMES: Record<ThemeId, Theme> = {
     sources: ["Quote Calculator Methodology (internal, example)", "Standard Scope of Works v5 (internal, example)", "Master Service Agreement template (internal, example)"],
     heroAlt: "A printed cleaning quote with four highlighted lines for floor area, frequency, fit-out and access hours.", slug: "cleaning-quotes",
     cuts: {
-      pro: { headline: "What goes into a cleaning quote?", copy: "Two quotes for the same office can differ a lot, usually because the scope differs. Our guide breaks a quote into its four inputs, shows standard scope versus add-ons line by line, and ends with a checklist for comparing quotes like for like. northgate.example.com/insights/cleaning-quotes #FacilitiesManagement", alt: "Graphic listing four quote inputs, floor area, frequency, fit-out and access, under the headline 'What goes into a cleaning quote?' on dark amber." },
+      pro: { headline: "What goes into a cleaning quote?", copy: "Two quotes for the same office can differ a lot, usually because the scope differs. Our guide breaks a quote into its four inputs, shows standard scope versus add-ons line by line, and ends with a checklist for comparing quotes like for like. varnholt.example.com/insights/cleaning-quotes #FacilitiesManagement", alt: "Graphic listing four quote inputs, floor area, frequency, fit-out and access, under the headline 'What goes into a cleaning quote?' on dark amber." },
       vid: { cards: ["Why do cleaning quotes differ?", "Floor area and frequency.", "Fit-out and access hours.", "Compare scope line by line."], captions: true, copy: "Four inputs behind every cleaning quote. Full checklist in the link." },
-      forum: { link: "How to read a cleaning quote", copy: "Internal glass is in our standard scope. External windows are an add-on, priced separately because they need different access and equipment. That one difference explains a lot of the gap between quotes. We put a line-by-line breakdown, with questions to ask any provider, in How to read a cleaning quote (northgate.example.com/insights/cleaning-quotes)." },
+      forum: { link: "How to read a cleaning quote", copy: "Internal glass is in our standard scope. External windows are an add-on, priced separately because they need different access and equipment. That one difference explains a lot of the gap between quotes. We put a line-by-line breakdown, with questions to ask any provider, in How to read a cleaning quote (varnholt.example.com/insights/cleaning-quotes)." },
     },
   },
   hygiene: {
@@ -793,7 +793,7 @@ const THEMES: Record<ThemeId, Theme> = {
     heroAlt: "An office kitchen with numbered markers on the kettle, fridge handle, tap and light switch.", slug: "hygiene-schedule",
     cuts: {
       img: { slides: ["Map the touch points", "Midday checks where it counts", "Colour-coded, never mixed"], copy: "Kitchens, washrooms and touch points: our three-part hygiene schedule for shared offices. Full guide via the link in our profile. #WorkplaceHygiene", alt: "Clean kitchen." },
-      pro: { headline: "A hygiene schedule for shared offices", copy: "How often should kitchen surfaces be wiped, and when does a midday washroom check make sense? Our guide sets out daily, midday and weekly tasks by room, with a touch-point map you can adapt. northgate.example.com/insights/hygiene-schedule #OfficeManagement", alt: "Graphic with a floor-plan icon marking touch points and the headline 'A hygiene schedule for shared offices' on dark indigo." },
+      pro: { headline: "A hygiene schedule for shared offices", copy: "How often should kitchen surfaces be wiped, and when does a midday washroom check make sense? Our guide sets out daily, midday and weekly tasks by room, with a touch-point map you can adapt. varnholt.example.com/insights/hygiene-schedule #OfficeManagement", alt: "Graphic with a floor-plan icon marking touch points and the headline 'A hygiene schedule for shared offices' on dark indigo." },
       vid: { cards: ["Door handles. Lift buttons. Kettles.", "We map every touch point.", "Then set a check for each one.", "Full schedule in the link."], captions: true, copy: "The touch points shared offices miss. Full schedule in the link." },
     },
   },

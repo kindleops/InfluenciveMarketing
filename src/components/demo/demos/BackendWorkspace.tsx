@@ -145,7 +145,7 @@ function requestFor(sc: Scenario) {
   const body =
     sc === "invalid"
       ? { accountId: "b81e0c52-3a9f-4f61-8a2d-5c7e1f0d9b33", subject: "", priority: "urgent" }
-      : { accountId: "b81e0c52-3a9f-4f61-8a2d-5c7e1f0d9b33", subject: "Chiller fault, unit 4", priority: "urgent", site: "Northgate depot" };
+      : { accountId: "b81e0c52-3a9f-4f61-8a2d-5c7e1f0d9b33", subject: "Chiller fault, unit 4", priority: "urgent", site: "Varnholt depot" };
   const headers: [string, string][] = [
     ["host", "api.example.com"],
     ["content-type", "application/json"],

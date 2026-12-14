@@ -1,11 +1,11 @@
 import type { TeamMember } from "../../model";
 
 /*
- * DEVELOPER FIXTURE. Apart from the founder, these are placeholder people
+ * DEVELOPER FIXTURE. These are fictional placeholder people
  * used to exercise the UI. A production source returns the real roster.
  */
 export const TEAM: TeamMember[] = [
-  { id: "t-ryan", name: "Ryan Kindle", title: "Founder", focus: "Strategy and the whole engagement", lead: true },
+  { id: "t-lead", name: "Morgan Ellery", title: "Engagement Lead", focus: "Strategy and the whole engagement", lead: true },
   { id: "t-avery", name: "Avery Chen", title: "Growth Strategist", focus: "Roadmap, experiments and reporting" },
   { id: "t-noor", name: "Noor Haddad", title: "Creative Director", focus: "Brand, campaign creative and film" },
   { id: "t-theo", name: "Theo Marsh", title: "Media Buyer", focus: "Meta and Google acquisition" },

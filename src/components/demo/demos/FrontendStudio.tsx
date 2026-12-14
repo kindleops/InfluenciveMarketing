@@ -530,7 +530,7 @@ export default function FrontendStudio() {
           <nav className={s.nav} aria-label="Preview: primary" {...sel(isSel("nav") || isSel("shell"), "SidebarNav")}>
             <div className={s.logo}>
               <i aria-hidden="true" />
-              <span>Northgate</span>
+              <span>Varnholt</span>
             </div>
             {NAV.map((n, k) => (
               <a key={n} href="#pipeline" aria-current={n === "Pipeline" ? "page" : undefined} onClick={(e) => e.preventDefault()}>
@@ -551,7 +551,7 @@ export default function FrontendStudio() {
             <header className={s.header} {...sel(isSel("header"), "PageHeader")}>
               <div>
                 <h3>Pipeline</h3>
-                <p>Northgate Facilities · FY27 Q1</p>
+                <p>Varnholt Facilities · FY27 Q1</p>
               </div>
               <button type="button" className={s.btn} {...sel(isSel("button"), "Button")}>Export</button>
               <button type="button" className={s.btn} data-variant="primary" {...sel(isSel("button"), "Button")}>New deal</button>

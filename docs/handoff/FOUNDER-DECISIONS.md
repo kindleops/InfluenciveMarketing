@@ -7,6 +7,10 @@ Attribution key:
 - **F-13D-S3**: founder message, 13 Dec 2026, "Creative Direction Review & Stage 3
   Flagship Authorization".
 - **F-13D-HO**: founder message, 13 Dec 2026, archive and handoff request.
+- **F-14D-P2A**: founder message, 14 Dec 2026, "Phase II: Stage 3 Creative Approval, Service
+  Expansion & Comprehensive Implementation".
+- **F-14D-HOME**: founder message, 14 Dec 2026, "Critical Homepage Creative Direction Revision".
+- **F-13D-LABS**: founder message, 13 Dec 2026, "Ascervon Labs" (worked on branch `claude/ascervon-labs`).
 
 Values (prices, margins) are deliberately omitted here: the repository is public. They live
 in the private commercial desk, the private launch desk and the app's settings.
@@ -53,9 +57,29 @@ was later verified to work in the artifact viewer.
 | Acquisition pilot | Plan and budget documented (private) | F-12D |
 | Boundaries | No deploy, purchases, DNS changes, payment activation, unapproved pricing or outbound communications without authorisation | F-12D, F-13D-infra, F-13D-P2 §40, F-13D-S3 §16 |
 
+## Stage 3 review outcome (F-14D-P2A, F-14D-HOME)
+
+Recorded from the founder's written messages. Nothing here was clicked in a studio.
+
+| Decision | Detail | Source |
+|---|---|---|
+| Phase II direction | **Approved** overall, after review of the actual captures, recordings and reviews. Next controlled implementation stage authorised, in eight reviewable waves. | F-14D-P2A §00, §05 |
+| Homepage | **Reversed in part.** The Stage 3 homepage overcorrected toward minimalism. Rebuild from the pre-Stage-3 homepage structure (Illustrative Runs, Flows in Motion, engineering showcases, Product Transformation, Production not demos, the six agent safeguards, integrations, Straight Answers), every visual alive, plus three new hero alternatives. Other five flagships keep their approved directions. | F-14D-HOME |
+| Biluxr demo values | Booking values may stay only when unmistakably labelled synthetic. Uncalibrated AI confidence figures removed. Done: the confidence reading is masked in the published capture, and the two Duet steps showing options carry a synthetic-booking note. | F-14D-P2A §01.1 |
+| Fictional SEO client | "Northgate Facilities" replaced by **Varnholt Facilities** (web search found no firm of that name), reserved `.example` domains kept. Every Northgate variant in demos was renamed. | F-14D-P2A §01.2 |
+| Portal demo person | The founder's name replaced by a fictional engagement lead ("Morgan Ellery", id `t-lead`). | F-14D-P2A §01.3 |
+| Handoff branch | May be moved to the latest authoritative work after preserving its original revision, verifying history, without destructive force-pushes. | F-14D-P2A §01.4 |
+| Creative Audit Studio | Restore from the supplied old-account archive; reconcile with written directives; do not invent historical approvals. **The archive has not reached this session.** | F-14D-P2A §01.5, §10 |
+| Service expansion | Addendum text received (F-14D-P2A §06–§08). Evaluate a target of about 50 to 60 capabilities without forcing page counts, an Ascervon Creative practice, and 13 candidate industries. No invented prices, capacity or results; no activation of unverified services. | F-14D-P2A §06–§08 |
+| Performance | The 3D regressions on Home, AI agents and Biluxr must be engineered before public activation, without removing the cinematic direction. Reduced motion must not initialise expensive scenes. Software-rendered results kept separate from real-device measurements. | F-14D-P2A §04 |
+| Labs | Established parallel initiative; coordinate shared techniques; no flagship code in the public registry before publication and licensing rights are approved. | F-14D-P2A §09 |
+| Lint | Founder asked to resolve "four warnings". Correction: the baseline has **217** warnings; four were the auto-fixable unused directives (now removed). The rest are mostly React Compiler hook rules and are tracked for a planned pass. | F-14D-P2A §11 |
+| Boundaries | No production deployment, DNS changes, additional Cloudflare accounts, subscriptions, paid APIs, public publication, unapproved pricing, customer communications, real transactions or publication of confidential assets. | F-14D-P2A §12 |
+
 ## Pending or awaiting the founder
-- Stage 3 flagship review (not yet built).
-- The service expansion addendum's full text (not received).
+- The old-account Creative Audit Studio archive (not received in this session).
+- Choice among the three homepage hero alternatives (to be built).
+- Twelve Ascervon Labs decisions (D1 to D12, on the Labs review page).
 - Final typography (after rendered comparison).
 - Final palette and logo (Lumen identity engagement).
 - Named people for `/about`.

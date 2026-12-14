@@ -212,7 +212,7 @@ export function Diagnosis({ k, g, fx, onSelect, onStage, staged }: {
                 <p className={s.serpSite}>
                   <span className={s.serpFav} aria-hidden="true">N</span>
                   <span>
-                    <b>Northgate Facilities</b>
+                    <b>Varnholt Facilities</b>
                     <span>{`https://${HOST} › ${crumbs.join(" › ")}`}</span>
                   </span>
                 </p>

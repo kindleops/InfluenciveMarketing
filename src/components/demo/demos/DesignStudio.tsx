@@ -10,7 +10,7 @@ import s from "./design.module.css";
  * UI/UX and product design: one screen, from research to a working build.
  *
  * The product is the "Book a visit" screen of a fictional field-service
- * company, Northgate Home Services. Four research findings come from a
+ * company, Varnholt Home Services. Four research findings come from a
  * participant matrix (the counts are computed from it), and every design
  * decision after that cites one of them. Wireframe, design and prototype are
  * the same <Booking> component at three fidelity levels; the phone layout is
@@ -215,7 +215,7 @@ function Booking({ fid, view, st, act, hl }: { fid: Fid; view: View; st: PS; act
   const top =
     view === "desktop" ? (
       <header className={s.top}>
-        <span className={s.logo}>{wire ? "[ logo ]" : <><i aria-hidden="true" />Northgate</>}</span>
+        <span className={s.logo}>{wire ? "[ logo ]" : <><i aria-hidden="true" />Varnholt</>}</span>
         <nav aria-label="Site">
           <span>Services</span>
           <span>My bookings</span>
@@ -740,7 +740,7 @@ export default function DesignStudio() {
     <DemoFrame
       label="UI and product design demonstration: one booking screen from research to a working prototype"
       title="product-studio"
-      path={["northgate-booking", step.id]}
+      path={["varnholt-booking", step.id]}
       status={status}
       tone={tone}
       sim={sim}

@@ -25,14 +25,14 @@ export const VALID_BODY = `{
   "accountId": "b81e0c52-3a9f-4f61-8a2d-5c7e1f0d9b33",
   "subject": "Chiller fault, unit 4",
   "priority": "urgent",
-  "site": "Northgate depot"
+  "site": "Varnholt depot"
 }`;
 
 export const BAD_BODY = `{
   "accountId": "b81e0c52-3a9f-4f61-8a2d-5c7e1f0d9b33",
   "subject": " ",
   "priority": "asap",
-  "site": "Northgate depot"
+  "site": "Varnholt depot"
 }`;
 
 export const PRESETS: { id: PresetId; label: string; flag: string; inputs: Inputs }[] = [
