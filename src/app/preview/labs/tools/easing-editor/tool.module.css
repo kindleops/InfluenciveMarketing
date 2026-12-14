@@ -678,3 +678,47 @@
     stroke: Highlight;
   }
 }
+
+/* ---------- Hand-off to the motion components ---------- */
+.useIt {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--t-ti-line);
+}
+
+.useTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.useBody {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.useBody > a {
+  text-decoration: none;
+}
+
+.useBody .hint {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.useBody .hint a {
+  color: var(--t-white);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--t-ti-2);
+}
+
+@media (max-width: 640px) {
+  .useIt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

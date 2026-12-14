@@ -8,6 +8,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Keyboard
 import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import { fitBezier, maxError, sampleBezier, simplify, simulateSpring, toBezierCss, toLinearCss, type Bezier, type Pt } from "@/labs/tools/easing-editor/easing";
 import { cssSnippet, dtcgSnippet, waapiSnippet, type Reduced } from "@/labs/tools/easing-editor/snippets";
+import { MOTION_COMPONENTS, easeLink } from "@/labs/tools/easing-editor/handoff";
 import { useUrlState } from "../../_site/url-state";
 import { ExportPanel, useBenchTop } from "../../_site/tool-bench/bench-client";
 import b from "../../_site/tool-bench/bench.module.css";
@@ -352,8 +353,41 @@ export function Tool() {
         <section className={s.exports} aria-label="Export">
           <ExportPanel label="Output format" tabs={tabs} value={st.tab} onChange={(v) => set("tab", v)} />
         </section>
+
+        <UseIt easing={curve.easing} fallback={curve.fallback?.css} />
       </div>
     </div>
+  );
+}
+
+/* ---------------- Hand-off to the motion components ---------------- */
+
+function UseIt({ easing, fallback }: { easing: string; fallback?: string }) {
+  const link = easeLink(easing, fallback);
+  return (
+    <section className={s.useIt} aria-labelledby="use-it-title">
+      <h2 id="use-it-title" className={s.useTitle}>
+        Use it in a component
+      </h2>
+      <div className={s.useBody}>
+        <a className={b.btn} href={link.href}>
+          Use in the width-axis headline
+        </a>
+        <p className={s.hint}>
+          Opens the kinetic headline with <code>{link.sent.length > 64 ? `${link.sent.slice(0, 60)}…` : link.sent}</code> as its easing
+          {link.shortened ? `. This linear() is ${easing.length} characters, longer than a link carries, so the link sends its closest cubic-bezier()` : ""}.
+        </p>
+        <p className={s.hint}>
+          The CSS value works anywhere CSS takes a timing function. Labs motion components move on the Out curve, this editor&apos;s default; to swap in yours, replace{" "}
+          <code>cubic-bezier(0.16, 1, 0.3, 1)</code> in the component&apos;s CSS module:{" "}
+          {MOTION_COMPONENTS.map((m, i) => (
+            <span key={m.href}>
+              <a href={m.href}>{m.title}</a> ({m.where}){i < MOTION_COMPONENTS.length - 1 ? ", " : "."}
+            </span>
+          ))}
+        </p>
+      </div>
+    </section>
   );
 }
 
