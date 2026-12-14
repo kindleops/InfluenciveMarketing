@@ -26,6 +26,7 @@ import { Cadence } from "./Cadence";
 import { Faq } from "./Faq";
 import { HeroSwitch } from "./HeroSwitch";
 import { Marquee } from "./live/Marquee";
+import { Ways } from "./Ways";
 import s from "./home.module.css";
 
 /*
@@ -293,17 +294,7 @@ export function HomeView({ hero }: { hero: HeroVariant }) {
             <h2 id="ways-title" className={s.waysTitle}>
               The next version of your company <span>starts here.</span>
             </h2>
-            <ul className={s.waysList} role="list">
-              {WAYS.map((w) => (
-                <li key={w.href}>
-                  <Link href={w.href} className={s.way}>
-                    <span className={s.wayK}>{w.k}</span>
-                    <span className={s.wayT}>{w.title}</span>
-                    <span className={s.wayD}>{w.text}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Ways ways={WAYS} />
           </div>
         </section>
       </main>

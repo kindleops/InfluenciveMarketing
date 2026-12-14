@@ -15,6 +15,7 @@
   font-family: var(--s3-sans);
   overflow-x: clip;
   min-height: 100vh;
+  counter-reset: chapter;
 }
 
 .wrap { inline-size: 100%; max-inline-size: 1360px; margin-inline: auto; padding-inline: var(--s3-gutter); }
@@ -28,13 +29,35 @@
 
 /* ---- Section heads ------------------------------------------------------ */
 .head { display: grid; gap: 18px; max-inline-size: 980px; margin-block-end: clamp(36px, 5vw, 64px); }
-.label { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--s3-sans); color: var(--s3-accent-glint); letter-spacing: 0.01em; }
-.label::before { content: ""; inline-size: 18px; block-size: 1px; background: currentColor; }
+/* Each section is a numbered chapter: a tabular index in Plex Mono, a
+   hairline, then the label. The counter follows document order, so a
+   section that is not rendered leaves no gap in the numbering. */
+.head .label { counter-increment: chapter; }
+.label { margin: 0; display: inline-flex; align-items: center; gap: 12px; font: 500 13px/1 var(--s3-sans); color: var(--s3-accent-glint); letter-spacing: 0.01em; }
+.label::before {
+  content: counter(chapter, decimal-leading-zero);
+  padding-inline-end: 12px; border-inline-end: 1px solid var(--line2);
+  font: 500 12px/1 var(--s3-mono); font-variant-numeric: tabular-nums; color: var(--mute);
+}
+/* Two voices in one headline: the statement in heavy, condensed Archivo,
+   the answer in a light weight at normal width, in titanium. */
 .h2 {
   margin: 0; font-family: var(--s3-sans); font-weight: 640; font-stretch: 88%;
   font-size: clamp(36px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.03em; color: #f4f3ef; text-wrap: balance;
+  font-kerning: normal; font-optical-sizing: auto;
 }
-.h2 span { color: #6c6a64; }
+.h2 span { color: #8d8a84; font-weight: 340; font-stretch: 96%; letter-spacing: -0.035em; }
+
+/* Heads rise into place as they enter the viewport. Scroll-linked, so the
+   state always matches the scroll position and nothing waits on a timer. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .head > * { animation: headIn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .head > .h2 { animation-range: entry 4% entry 62%; }
+    .head > .lead { animation-range: entry 10% entry 70%; }
+  }
+}
+@keyframes headIn { from { opacity: 0; transform: translateY(22px); } }
 .lead { margin: 0; max-inline-size: 64ch; font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.6; color: var(--dim); }
 .kicker { margin: 0; font: 500 13px/1 var(--s3-sans); color: var(--s3-accent-glint); }
 .note { margin: 18px 0 0; max-inline-size: 80ch; font-size: 13px; line-height: 1.5; color: var(--mute); }
@@ -114,7 +137,30 @@
 /* ---- Ways in ------------------------------------------------------------ */
 .ways { padding-block: clamp(96px, 12vw, 180px); border-block-start: 1px solid var(--line); background: radial-gradient(70% 60% at 50% 100%, rgb(47 91 255 / 0.12), transparent 70%); }
 .waysTitle { margin: 0 0 clamp(40px, 5vw, 72px); max-inline-size: 16ch; font-weight: 660; font-stretch: 84%; font-size: clamp(44px, 7vw, 112px); line-height: 0.94; letter-spacing: -0.035em; color: #f4f3ef; }
-.waysTitle span { color: #6c6a64; }
+.waysTitle span { color: #8d8a84; font-weight: 340; font-stretch: 96%; }
+
+/* "What do you need help with?" A native radio group drawn as chips. */
+.need { margin: 0 0 28px; padding: 0; border: 0; min-inline-size: 0; display: grid; gap: 16px; }
+.needQ { padding: 0; margin-block-end: 16px; font: 600 clamp(19px, 1.6vw, 22px)/1.2 var(--s3-sans); letter-spacing: -0.01em; color: #f4f3ef; }
+.needChips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--line2); background: rgb(255 255 255 / 0.025); color: #d9d8d3; font: 500 15px/1 var(--s3-sans);
+  transition: border-color var(--s3-ui), background var(--s3-ui), color var(--s3-ui);
+}
+.chip span::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; border: 1px solid #8a8984; flex: none;
+  transition: background var(--s3-ui), border-color var(--s3-ui), box-shadow var(--s3-ui);
+}
+.chip:hover span { border-color: #8a8984; color: #fff; }
+.chip input:checked + span { border-color: rgb(143 168 255 / 0.7); background: rgb(47 91 255 / 0.16); color: #fff; }
+.chip input:checked + span::before { background: var(--s3-accent-glint); border-color: var(--s3-accent-glint); box-shadow: 0 0 0 3px rgb(47 91 255 / 0.25); }
+.chip input:focus-visible + span { outline: 2px solid var(--s3-accent-glint); outline-offset: 2px; }
+.needNote { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--dim); }
+.needNote b { color: #f4f3ef; font-weight: 560; }
+.way[data-primary] { border-color: rgb(143 168 255 / 0.55); background: linear-gradient(180deg, rgb(47 91 255 / 0.14), rgb(47 91 255 / 0.02) 70%); }
 .waysList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .way { display: grid; gap: 12px; align-content: start; block-size: 100%; padding: 28px; border-radius: 18px; border: 1px solid var(--line2); background: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent); color: var(--ink); text-decoration: none; transition: border-color var(--s3-ui), transform var(--s3-ui) var(--s3-ease-out); }
 .way:hover { border-color: rgb(143 168 255 / 0.5); transform: translateY(-2px); }
