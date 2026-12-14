@@ -4,11 +4,13 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useLive, useTimeline, useFrame, ease, span, type Beat } from "../live/hooks";
 import { Transport, Scenarios, Synthetic } from "../live/Controls";
 import { FLOWS, type Flow, type Step, type Tone } from "./data";
-import { AppWindow, Mark, type WinState } from "./apps";
+import { AppWindow, Mark, PRODUCTS, productOf, type WinState } from "./apps";
 import f from "./fim.module.css";
 
 /*
- * Flows in motion. One run at a time, played across the tools it touches.
+ * Flows in motion. One run at a time, played across the client products it
+ * touches: each step is its own product (an orders console, a till, a
+ * decision desk, a daybook…), wired to a real service as its endpoint.
  * The applications stand on a drum in depth; the camera turns from tool to
  * tool as the work moves, a payload crosses the rail between them, each
  * window plays its part (a model decides, a person signs off, an error is
@@ -35,6 +37,9 @@ function localOf(k: number, i: number, p: number, n: number) {
   if (k > i) return 0;
   return k === 0 ? span(p, 0.02, 0.92) : span(p, 0.5, 0.97);
 }
+
+/** A step's product name, for labels. */
+const pn = (s: Step) => PRODUCTS[productOf(s.screen)].name;
 
 function stateOf(step: Step, lp: number, k: number, i: number, n: number): WinState {
   if (i >= n || k < i) return "done";
@@ -104,7 +109,9 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
   const k = Math.min(i, n - 1);
   const retries = steps.filter((s) => s.error).length;
   const people = steps.filter((s) => s.kind === "human").length;
-  const beatLabel = done ? "Run complete" : `${cur.sys.name} · ${cur.says}`;
+  const beatLabel = done ? "Run complete" : `${pn(cur)} · ${cur.says}`;
+  // The hand-off: the payload's arrival at the next product's intake, 0..1.
+  const arrive = (j: number) => (j > 0 && j === i && !done ? q(span(p, 0.16, 0.46)) : 0);
 
   return (
     <div className={f.theater} data-done={done || undefined}>
@@ -119,7 +126,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
         <ol>
           {steps.map((s, j) => (
             <li key={j}>
-              {s.sys.name}, {KIND[s.kind].toLowerCase()}: {s.says}.{s.error ? ` ${s.error.what}; ${s.error.fix.toLowerCase()}.` : ""} Lands: {s.lands}.
+              {pn(s)} (via {s.sys.name}), {KIND[s.kind].toLowerCase()}: {s.says}.{s.error ? ` ${s.error.what}; ${s.error.fix.toLowerCase()}.` : ""} Lands: {s.lands}.
             </li>
           ))}
         </ol>
@@ -151,7 +158,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
               </span>
               <b>{cur.says}</b>
               <span className={f.readS}>
-                <Mark sys={cur.sys} size={14} /> {cur.sys.name} · <code>{cur.action}</code>
+                {pn(cur)} · <Mark sys={cur.sys} size={14} /> {cur.sys.name} <code>{cur.action}</code>
               </span>
             </>
           )}
@@ -173,10 +180,10 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
                   data-front={Math.abs(d) < 0.5 || undefined}
                   style={{ "--d": String(d), "--col": String((j % cols) - (cols - 1) / 2), "--row": String(Math.floor(j / cols) - 0.5), "--fade": String(fade) } as CSSProperties}
                 >
-                  <AppWindow step={s} lp={lp} state={st} echo={echoes[j]} />
+                  <AppWindow step={s} lp={lp} state={st} echo={echoes[j]} from={j > 0 ? pn(steps[j - 1]) : undefined} ar={arrive(j)} out={(i === j + 1 && tokenOn) || undefined} />
                   <span className={f.stamp}>
                     <i />
-                    <b>{s.sys.name}</b>
+                    <b>{pn(s)}</b>
                     {s.lands}
                   </span>
                 </div>
@@ -186,8 +193,11 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
               <span key={g} className={f.rail} data-lit={i > g || undefined} data-run={(i === g + 1 && tokenOn) || undefined} style={{ "--d": String(g + 0.5 - c) } as CSSProperties} />
             ))}
             {tokenOn && (
-              <span className={f.token} style={{ "--d": String(i - 1 + u - c), "--u": String(u) } as CSSProperties}>
+              <span className={f.token} style={{ "--g": String(i - 1 - c), "--u": String(u) } as CSSProperties}>
                 <i />
+                <small>
+                  {pn(steps[i - 1])} <span aria-hidden="true">→</span> {pn(steps[i])}
+                </small>
                 <code>{steps[i].payload}</code>
               </span>
             )}
@@ -201,13 +211,15 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
           const was = (s.error && lps[j] >= 0.58) || undefined;
           return (
             <li key={j}>
-              <button type="button" className={f.stepBtn} data-state={st} data-cur={(j === i && !done) || undefined} aria-current={j === i && !done ? "step" : undefined} onClick={() => tl.go(j)} aria-label={`Step ${j + 1}: ${s.sys.name}, ${s.says}`}>
+              <button type="button" className={f.stepBtn} data-state={st} data-cur={(j === i && !done) || undefined} aria-current={j === i && !done ? "step" : undefined} onClick={() => tl.go(j)} aria-label={`Step ${j + 1}: ${pn(s)} via ${s.sys.name}, ${s.says}`}>
                 <span className={f.stepIcon}>
                   <Mark sys={s.sys} size={16} />
                 </span>
                 <span className={f.stepText}>
-                  <b>{s.sys.name}</b>
-                  <small>{KIND[s.kind]}</small>
+                  <b>{pn(s)}</b>
+                  <small>
+                    {s.sys.name} · {KIND[s.kind]}
+                  </small>
                 </span>
                 <i className={f.stepDot} data-recovered={was} />
               </button>
@@ -241,7 +253,16 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
                 <span className={f.ltext}>{l.text}</span>
               </li>
             ))}
-            {!shown.length && <li className={f.empty}>Waiting for the first event…</li>}
+            {!shown.length && (
+              <li data-tone="muted">
+                <span className={f.ts}>{stamp(0)}</span>
+                <span className={f.lsys}>
+                  <Mark sys={steps[0].sys} size={12} />
+                  {steps[0].sys.name.toLowerCase()}
+                </span>
+                <span className={f.ltext}>run armed · listening for {steps[0].action}</span>
+              </li>
+            )}
           </ol>
         </div>
         <div className={f.landed}>
@@ -253,7 +274,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
             {steps.map((s, j) => (
               <li key={j} data-on={lps[j] >= 1 || undefined}>
                 <Mark sys={s.sys} size={14} />
-                <b>{s.sys.name}</b>
+                <b>{pn(s)}</b>
                 <span>{lps[j] >= 1 ? s.lands : "…"}</span>
               </li>
             ))}
@@ -265,7 +286,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
           <i aria-hidden="true" />
           {flow.person}
         </p>
-        <Synthetic>Illustrative run · synthetic data · recreated interfaces, not screenshots or a live system</Synthetic>
+        <Synthetic>Illustrative run · synthetic data · fictional client products on .example domains, not screenshots or a live system</Synthetic>
       </div>
     </div>
   );

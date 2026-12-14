@@ -91,18 +91,32 @@
 .root[data-active] .rail[data-run] { animation-play-state: running; }
 @keyframes dash { to { background-position: 24px 0; } }
 
+/* The token is a real box (a 0×0 layer in a 3D context is culled with its children). Its origin, the
+   travelling bead, sits at (160px, 78px) inside it. */
 .token {
-  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 0; block-size: 0;
-  --a: calc(var(--d) * var(--D));
-  transform: translateZ(calc(var(--R) * -1)) rotateY(var(--a)) translateZ(calc(var(--R) + 60px)) translateY(27px);
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 320px; block-size: 96px; margin: -78px 0 0 -160px; pointer-events: none;
+  transform-origin: 160px 78px;
+  /* Outlet to inlet: from the sending window's edge to the receiving window's edge, not centre to centre. */
+  --h: atan2(calc(var(--ww) / 2), var(--R));
+  --a: calc(var(--g) * var(--D) + var(--h) + var(--u) * (var(--D) - 2 * var(--h)));
+  transform: translateZ(calc(var(--R) * -1)) rotateY(var(--a)) translateZ(calc(var(--R) + 70px)) translateY(27px);
 }
-.token i { position: absolute; inset-inline-start: -9px; inset-block-start: -9px; inline-size: 18px; block-size: 18px; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, var(--s3-accent-glint) 45%, rgb(47 91 255 / 0) 72%); box-shadow: 0 0 30px 8px rgb(47 91 255 / 0.55); }
+.token i { position: absolute; inset-inline-start: 151px; inset-block-start: 69px; inline-size: 18px; block-size: 18px; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, var(--s3-accent-glint) 45%, rgb(47 91 255 / 0) 72%); box-shadow: 0 0 30px 8px rgb(47 91 255 / 0.55); }
 .token i::before { content: ""; position: absolute; inset-block-start: 8px; inset-inline-end: 9px; inline-size: 140px; block-size: 2px; background: linear-gradient(90deg, transparent, rgb(143 168 255 / 0.9)); }
 .token code {
-  position: absolute; inset-inline-start: 50%; inset-block-end: 20px; transform: translateX(-50%); white-space: nowrap;
+  position: absolute; inset-inline-start: 50%; inset-block-end: 38px; transform: translateX(-50%); white-space: nowrap;
   padding: 8px 12px; border-radius: 10px; font: 500 13px/1 var(--s3-mono); color: #e8edff;
   background: linear-gradient(180deg, rgb(30 42 90 / 0.95), rgb(16 22 52 / 0.95)); box-shadow: inset 0 0 0 1px rgb(143 168 255 / 0.55), 0 14px 30px rgb(0 0 0 / 0.6), 0 0 30px -6px rgb(47 91 255 / 0.7);
 }
+
+/* The label rides the middle of the journey; at each end only the bead plugs into the port. */
+.token code, .token small { opacity: clamp(0, min(calc(var(--u) * 7), calc((1 - var(--u)) * 4.5)), 1); }
+.token small {
+  position: absolute; inset-inline-start: 50%; inset-block-end: 74px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 9px; border-radius: 999px; font: 600 12px/1 var(--s3-sans); letter-spacing: 0.01em; color: #dfe6ff;
+  background: rgb(10 14 32 / 0.85); box-shadow: inset 0 0 0 1px rgb(143 168 255 / 0.3);
+}
+.token small span { color: var(--s3-accent-glint); }
 
 .floor {
   position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
@@ -150,7 +164,7 @@
 .log li[data-tone="bad"] .ltext { color: #f5a08e; }
 .log li[data-tone="warn"] .ltext { color: #f6cb7f; }
 .log li[data-tone="info"] .ltext { color: #c3d0ff; }
-.log .empty { display: block; color: var(--mute); }
+.log li[data-tone="muted"] .ltext { color: var(--mute); }
 @keyframes lineIn { from { opacity: 0; transform: translateY(6px); } }
 .ts { color: var(--mute); font-variant-numeric: tabular-nums; }
 .lsys { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); white-space: nowrap; overflow: hidden; }
@@ -204,9 +218,10 @@
   .rail::before { inset: 0 -4px auto; }
   .rail::after { inset: auto -4px 0; }
   .rail[data-run] { background: repeating-linear-gradient(180deg, var(--s3-accent-glint) 0 6px, transparent 6px 12px); background-size: 2px 24px; animation-name: dashY; }
-  .token { transform: translateZ(calc(var(--R) * -1)) rotateX(calc(var(--a) * -1)) translateZ(calc(var(--R) + 50px)) translateY(26px); }
+  .token { --h: atan2(calc(var(--wh) / 2), var(--R)); transform: translateZ(calc(var(--R) * -1)) rotateX(calc(var(--a) * -1)) translateZ(calc(var(--R) + 50px)) translateY(26px); }
   .token i::before { inset-block-start: auto; inset-block-end: 9px; inset-inline-start: 8px; inline-size: 2px; block-size: 90px; background: linear-gradient(0deg, rgb(143 168 255 / 0.9), transparent); }
-  .token code { inset-block-end: 16px; font-size: 12px; padding: 7px 10px; }
+  .token code { inset-block-end: 34px; font-size: 12px; padding: 7px 10px; }
+  .token small { inset-block-end: 66px; }
   .floor { display: none; }
   .strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .stepBtn { min-block-size: 44px; padding: 0; justify-content: center; }
