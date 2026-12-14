@@ -1,0 +1,114 @@
+diff --git a/src/app/account/[[...missing]]/page.tsx b/src/app/account/[[...missing]]/page.tsx
+new file mode 100644
+index 0000000..7ff596b
+--- /dev/null
++++ b/src/app/account/[[...missing]]/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++
++/**
++ * Unmatched URLs under this private prefix. Rendering the 404 here, inside the
++ * segment's per-request layout, keeps the proxy's CSP nonce on its scripts
++ * while the root not-found stays static (see src/app/not-found.tsx).
++ */
++export default function Missing() {
++  notFound();
++}
+diff --git a/src/app/not-found.tsx b/src/app/not-found.tsx
+index 9622f08..1e7cca7 100644
+--- a/src/app/not-found.tsx
++++ b/src/app/not-found.tsx
+@@ -1,18 +1,20 @@
+-import { connection } from "next/server";
+ import { SiteChrome } from "@/components/layout/SiteChrome";
+ import { NotFoundBody } from "@/components/layout/NotFoundBody";
+ 
+ /**
+- * Unmatched URLs and notFound() outside the (site) group (e.g. /p/[token]):
+- * the 404 brings its own site chrome.
++ * Unmatched public URLs: the 404 brings its own site chrome.
+  *
+- * Rendered per request: under /workspace, /portal, /account and /p the proxy
+- * sends a nonce-based CSP, and a prerendered 404 carries no nonce, so every
+- * script on it was blocked (no menu, no hydration). Dynamic rendering lets
+- * Next.js stamp the request's nonce on its scripts.
++ * Static on purpose. Next.js renders this component into the tree of every
++ * route under the root layout, so a request API here (connection(), cookies(),
++ * headers()) would make the whole public site dynamic.
++ *
++ * Unmatched URLs under the private prefixes (/workspace, /portal, /account,
++ * /p) never reach this file directly: catch-all pages in those segments call
++ * notFound(), so their 404 renders inside the segment's per-request layout
++ * and Next.js stamps the proxy's CSP nonce on its scripts (SITE-AUDIT row 2).
++ * A new private prefix needs its own catch-all.
+  */
+-export default async function NotFound() {
+-  await connection();
++export default function NotFound() {
+   return (
+     <SiteChrome>
+       <NotFoundBody />
+diff --git a/src/app/p/[token]/[...missing]/page.tsx b/src/app/p/[token]/[...missing]/page.tsx
+new file mode 100644
+index 0000000..7ff596b
+--- /dev/null
++++ b/src/app/p/[token]/[...missing]/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++
++/**
++ * Unmatched URLs under this private prefix. Rendering the 404 here, inside the
++ * segment's per-request layout, keeps the proxy's CSP nonce on its scripts
++ * while the root not-found stays static (see src/app/not-found.tsx).
++ */
++export default function Missing() {
++  notFound();
++}
+diff --git a/src/app/p/page.tsx b/src/app/p/page.tsx
+new file mode 100644
+index 0000000..7ff596b
+--- /dev/null
++++ b/src/app/p/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++
++/**
++ * Unmatched URLs under this private prefix. Rendering the 404 here, inside the
++ * segment's per-request layout, keeps the proxy's CSP nonce on its scripts
++ * while the root not-found stays static (see src/app/not-found.tsx).
++ */
++export default function Missing() {
++  notFound();
++}
+diff --git a/src/app/portal/[...missing]/page.tsx b/src/app/portal/[...missing]/page.tsx
+new file mode 100644
+index 0000000..7ff596b
+--- /dev/null
++++ b/src/app/portal/[...missing]/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++
++/**
++ * Unmatched URLs under this private prefix. Rendering the 404 here, inside the
++ * segment's per-request layout, keeps the proxy's CSP nonce on its scripts
++ * while the root not-found stays static (see src/app/not-found.tsx).
++ */
++export default function Missing() {
++  notFound();
++}
+diff --git a/src/app/workspace/[...missing]/page.tsx b/src/app/workspace/[...missing]/page.tsx
+new file mode 100644
+index 0000000..7ff596b
+--- /dev/null
++++ b/src/app/workspace/[...missing]/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++
++/**
++ * Unmatched URLs under this private prefix. Rendering the 404 here, inside the
++ * segment's per-request layout, keeps the proxy's CSP nonce on its scripts
++ * while the root not-found stays static (see src/app/not-found.tsx).
++ */
++export default function Missing() {
++  notFound();
++}

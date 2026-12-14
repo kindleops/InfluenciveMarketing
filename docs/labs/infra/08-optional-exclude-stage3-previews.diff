@@ -1,0 +1,60 @@
+diff --git a/next.config.ts b/next.config.ts
+index 10a0f95..60572fd 100644
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -72,9 +72,18 @@ const privateHeaders = [noindex, { key: "Referrer-Policy", value: "no-referrer"
+  */
+ const labsRoutes = dev || process.env.LABS_BUILD === "on";
+ 
++/**
++ * Stage 3 prototypes (src/app/preview, outside Labs) name their pages
++ * page.preview.tsx. They are routes only in `next dev`, or in a review build
++ * made with STAGE3_PREVIEW=on in the build environment (the same variable the
++ * runtime gate in src/app/preview/layout.tsx reads, so a review deployment sets
++ * it for both). A production build leaves them out: no pages, no chunks.
++ */
++const previewRoutes = dev || process.env.STAGE3_PREVIEW === "on";
++
+ const nextConfig: NextConfig = {
+   reactStrictMode: true,
+-  pageExtensions: labsRoutes ? ["labs.tsx", "labs.ts", "tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js"],
++  pageExtensions: [...(labsRoutes ? ["labs.tsx", "labs.ts"] : []), ...(previewRoutes ? ["preview.tsx"] : []), "tsx", "ts", "jsx", "js"],
+   // A build without Labs must not type-check the dev server's route types,
+   // which include the Labs routes.
+   typescript: { tsconfigPath: labsRoutes ? "tsconfig.json" : "tsconfig.build.json" },
+diff --git a/src/app/preview/ai-agents/page.tsx b/src/app/preview/ai-agents/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/ai-agents/page.tsx
+rename to src/app/preview/ai-agents/page.preview.tsx
+diff --git a/src/app/preview/backend-engineering/page.tsx b/src/app/preview/backend-engineering/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/backend-engineering/page.tsx
+rename to src/app/preview/backend-engineering/page.preview.tsx
+diff --git a/src/app/preview/biluxr/page.tsx b/src/app/preview/biluxr/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/biluxr/page.tsx
+rename to src/app/preview/biluxr/page.preview.tsx
+diff --git a/src/app/preview/home-stage3/page.tsx b/src/app/preview/home-stage3/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/home-stage3/page.tsx
+rename to src/app/preview/home-stage3/page.preview.tsx
+diff --git a/src/app/preview/home/hero/[v]/page.tsx b/src/app/preview/home/hero/[v]/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/home/hero/[v]/page.tsx
+rename to src/app/preview/home/hero/[v]/page.preview.tsx
+diff --git a/src/app/preview/home/page.tsx b/src/app/preview/home/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/home/page.tsx
+rename to src/app/preview/home/page.preview.tsx
+diff --git a/src/app/preview/hospitality/page.tsx b/src/app/preview/hospitality/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/hospitality/page.tsx
+rename to src/app/preview/hospitality/page.preview.tsx
+diff --git a/src/app/preview/page.tsx b/src/app/preview/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/page.tsx
+rename to src/app/preview/page.preview.tsx
+diff --git a/src/app/preview/seo/page.tsx b/src/app/preview/seo/page.preview.tsx
+similarity index 100%
+rename from src/app/preview/seo/page.tsx
+rename to src/app/preview/seo/page.preview.tsx

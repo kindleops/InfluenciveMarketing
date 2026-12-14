@@ -1,0 +1,18 @@
+diff --git a/src/app/(site)/layout.tsx b/src/app/(site)/layout.tsx
+index 851fff9..bc0ccb8 100644
+--- a/src/app/(site)/layout.tsx
++++ b/src/app/(site)/layout.tsx
+@@ -1,5 +1,13 @@
+ import { SiteChrome } from "@/components/layout/SiteChrome";
+ 
++/**
++ * The public site is prerendered. "error" turns any request API (cookies(),
++ * headers(), connection(), searchParams) in a public page, in the shared
++ * chrome or in the root not-found into a build failure, instead of silently
++ * making every public route render per request.
++ */
++export const dynamic = "error";
++
+ export default function SiteLayout({ children }: { children: React.ReactNode }) {
+   return <SiteChrome>{children}</SiteChrome>;
+ }

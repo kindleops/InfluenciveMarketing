@@ -1,341 +1,407 @@
-# 16 · Infrastructure: why public pages run the Worker on every request
+# 16 · Infrastructure: Worker requests, CPU, database and bytes per page view
 
-Status: investigation only (refinement lane R6, directive §08), 14 Dec 2026. **No site
-code, configuration or package file was changed, nothing was deployed and no Cloudflare API
-was called.** Every experiment ran in throwaway copies of the repository in the session
-scratchpad. This document is separate from the Founding Collection. The fixes it proposes
-are for the Phase II engineering owner to apply and verify later.
+Status: round 2 (lane D1, directive F-16D §1), 14 Dec 2026. Round 1 (lane R6) found the
+cause of the dynamic public site and measured the prefetch load; its method and findings
+are kept below where they still hold. **No site code, configuration or package file in the
+repository was changed, nothing was deployed and no Cloudflare API was called.** Every
+experiment ran in throwaway copies in the session scratchpad. The patches are in
+[`infra/`](infra/README.md) for the Phase II engineering owner to review and apply.
 
 ## 1. Summary
 
-1. **One line makes the whole public site dynamic.** `src/app/not-found.tsx:15` calls
-   `await connection()`. Next.js passes the root not-found component as a boundary prop into
-   the tree of **every** route, and React Server Components render that prop during
-   prerendering. So every prerender calls `connection()` and bails out to dynamic rendering.
-   That is why the build "generates 311 pages" but writes only 7 prerendered entries plus 1
-   fetch entry (the "8" in [06 §7](06-OPERATING-COSTS.md#7-measured-14-dec-2026-f-13d-labs-08)).
-   Proven two ways: removing that one call turns 42 public route patterns static (28 `○`
-   pages and 14 `●` families, 188 pages), so 223 entries reach OpenNext's cache; and
-   `dynamic = "error"` on `/about` fails the build with "couldn't be rendered statically
-   because it used `connection()`". The `/about` tree has no other `connection()` call.
-2. **The call exists for a good security reason**, and a safe fix keeps that reason. It was
-   added so that 404s under the private prefixes carry the per-request CSP nonce
-   ([SITE-AUDIT row 2](../phase-x/SITE-AUDIT.md)). The fix makes unmatched private URLs
-   render their 404 inside the private segment's own dynamic layout, via catch-all pages
-   that call `notFound()`. The root 404 can then be static. Tested: private 404s still get
-   a fresh nonce on every script, look the same, show no CSP errors, and `/p/<bad token>`
-   is unchanged.
-3. **Static does not mean "no Worker".** With OpenNext on Workers, every page and every
-   RSC request still runs the Worker. Only files in `.open-next/assets` (such as
-   `/_next/static/*` and `public/`) bypass it. A static page costs a cache read instead of a
-   render. Measured locally, sequential and warm: about **12 to 17 ms** of isolate CPU per
-   cache hit, against **21 to 42 ms** to render the same page.
-4. **The larger cost driver is link prefetching, not rendering.** One real page view in
-   Chromium made **55 to 60 Worker invocations** on a desktop viewport, and **104 to 111**
-   with a scroll to the end. Only 2 or 3 of these are the document and its icon; the rest are
-   `<Link>` viewport prefetches from the header, mega menu, footer and page links. A mobile
-   viewport made 26 (no scroll) to 92 (full scroll). [06 §7](06-OPERATING-COSTS.md) assumed
-   **2** Worker requests per view; the measured figure is far higher, and the owner of 06
-   should revise it. Making pages static does **not** reduce this count: static routes are
-   prefetched in full, as several segment requests per link. Intent-based prefetching in the
-   site chrome does reduce it (section 6, step 5).
-5. **Unknown slugs on static families render on demand and log an error each time**,
-   because the read-only static-assets cache refuses the write. Set `dynamicParams = false`
-   where `generateStaticParams` lists every page. `/work/[slug]` already does this, and its
-   unknown slugs are served from cache.
+| Per real page view, 11 public routes, Chromium | Today | Patches 01–05 (static site, chrome prefetch on intent) | All patches (01–06, 09, 10) |
+|---|---|---|---|
+| Worker invocations, desktop, idle | **57.7** (52 to 70) | 16.5 | **7.9** (6 to 9) |
+| Worker invocations, desktop, scrolled to the end | **115.4** (90 to 177) | 35.9 | **9.2** (6 to 18) |
+| Worker invocations, phone, idle | **26.7** (22 to 44) | 16.4 | **7.2** (2 to 9) |
+| Worker invocations, phone, scrolled to the end | **73.5** (31 to 105) | 35.8 | **9.2** (6 to 18) |
+| Bytes from the Worker, desktop scrolled (brotli estimate) | 412 KB | 466 KB | **45 KB** |
+| Isolate CPU per desktop view, local profiler on a loaded machine (relative only, section 4.4) | 4,394 to 5,115 ms | not measured | **521 to 1,025 ms** |
+| Database statements on a public page view | 0 | 0 | 0 |
+| Duplicate requests in one view | `/start` prefetched up to **9 times** | 1 (a second `/_tree` for `/start` on `/services/seo`) | 1 (same) |
+| Public routes rendered per request | 128 `ƒ` routes, 7 prerendered entries | 0 public `ƒ` routes, 223 prerendered | same |
+
+1. **The not-found fix is the precondition, intent prefetch is the lever.** Making the site
+   static (patch 01) turns each document and navigation into a cache read, but a static
+   route is prefetched in full (two to four segment requests per link), so on its own it
+   would raise bytes per view. Prefetching on hover, focus and touch in the chrome
+   (04, 05) and the long in-page link lists (06) is what brings a view from 58 to 115
+   invocations down to 8 or 9. Hovering across the whole header and services menu adds
+   about 2 invocations per link hovered, once (22 for 11 links in the test), and no
+   request repeats.
+2. **What is left per view:** the document, `/icon.svg`, the "Start a Project" button's
+   prefetch of `/start` (4 segment requests; buttons keep viewport prefetch on purpose),
+   and one or two in-page links outside the converted lists.
+3. **Navigation stays responsive.** On a throttled connection (150 ms, 1.6 Mbps) with a
+   hover before the click, most clicks needed no request at all after the patches
+   (it was all prefetched on intent); the median time to the destination's heading was
+   lower than today in 9 of 10 cases. A click with no hover first costs one navigation
+   request plus the route's two segment requests (section 4.6).
+4. **Private surfaces unchanged in behaviour.** Every private page and private 404 still
+   carries a fresh per-response nonce on every script, `'strict-dynamic'`, no
+   `'unsafe-inline'`, `noindex`, and blocks an injected inline script. Staff sign-in,
+   17 workspace pages, client navigation, sign-out, the portal and account recovery work
+   in the patched build (section 4.7).
+6. **Images ran the Worker without being optimised.** There is no `IMAGES` binding, so
+   every `next/image` request went through the Worker and came back as the original file
+   (2.8 MB on `/work`, five invocations). Patch 09 serves the same files as static assets.
 
 ## 2. Method
 
 | Step | What | Where |
 |---|---|---|
-| Read | Root and site layouts, `SiteChrome`, the proxy, `next.config.ts`, `open-next.config.ts`, `wrangler.jsonc`, `cf-worker.mjs`, every segment config (`dynamic`, `dynamicParams`, `connection()`), Next 16 docs (`caching-without-cache-components`, `prefetching`, `optimizing-prefetching`, `not-found`), Next's `create-component-tree.js`, OpenNext's `static-assets-incremental-cache`, routing handler and `populate-cache` | repository and `node_modules` |
-| Build | Three scratch copies (`node_modules` hard-linked, so nothing in the repo was written): **BASE** = the repository as is; **EXP** = BASE with `connection()` removed from the root not-found and five private catch-all pages added; **INTC** = EXP plus OpenNext `enableCacheInterception`. Each ran `npm run cf:build` | scratchpad `r6/{base,exp,intc}` |
-| Bisect | `export const dynamic = "error"` on `/about` (BASE), and on the `(site)` layout (EXP) | scratchpad `r6/dbg` |
-| Serve | `wrangler dev` (4.171.0, local workerd) on each build. A wrapper entry logs each Worker invocation. The static-assets cache was populated the way `opennextjs-cloudflare populateCache` does it (copy `.open-next/cache` to `assets/cdn-cgi/_next_cache`) | ports 8790 to 8792, stopped afterwards |
-| Count invocations | Wrangler's local observability store (`/cdn-cgi/local/explorer/api/local/observability/query`): one root span per Worker invocation, plus one child `fetch` span per cache read from the `ASSETS` binding | `tools/measure.sh`, `tools/pageview.mjs` |
-| Measure CPU | V8 sampling profiler over the inspector protocol (`--inspector-port`): isolate busy time (all non-idle samples, GC included) divided by request count, sequential warm requests | `tools/profile.mjs`, `tools/replay.mjs`, `tools/hot.mjs` |
-| Real page views | Playwright Chromium (desktop 1440×900, mobile 390×844) loading `/`, scrolling, and clicking from `/services`; the page view's requests were then replayed one by one under the profiler | `tools/pageview.mjs`, `tools/replay.mjs` |
-| Safety checks | Response headers, CSP nonce on every script, screenshots and console errors for private and public 404s | `tools/measure.sh`, `tools/shot.mjs` |
+| Copies | `tar` of the repository without `node_modules`, `.next`, `.open-next`, `.git`; `node_modules` hard-linked (a symlink is refused by Turbopack: "files outside of the workspace root are not compiled"); a local git history per copy so each patch is a `git diff` | scratchpad `d1/{base,fix,full,merged,nf}` |
+| Builds | **Today** = the branch as is (`ae1cf18`; no shared file changed up to `6bba061`). **01–05** = static site plus chrome intent prefetch. **All** = 01–06, 09 and 10. Each built with `npm run cf:build` (OpenNext 1.20.20, Next 16.4.6) | logs in `d1/out/*-build.log` |
+| Serve | `wrangler dev` (local workerd), the site's `wrangler.jsonc` with `main` pointed at a wrapper that logs each invocation and the cron removed; `.open-next/cache` copied to `assets/cdn-cgi/_next_cache` as `populateCache` does | ports 8795 to 8798, stopped afterwards |
+| Database | Postgres 16, a private local cluster with `log_statement=all`, reached by the Worker's own per-request client (`DATABASE_URL` in `.dev.vars`, the path Hyperdrive takes in production); seeded by the dev seed route and `scripts/seed-scale.mjs 60` (fictional test companies) | port 55432 |
+| Invocations | Wrangler's local observability store: one root span per invocation | `tools/pageview.mjs` |
+| Page views | Chromium, desktop 1440×900 and phone 390×844 (touch), after a warm-up view: load and stay idle (network idle plus 2.5 s), then scroll to the end; desktop hover over 5 header links, Services and 4 menu links, a repeated hover and keyboard focus; phone menu open | `tools/pageview.mjs` |
+| Bytes | Every response body the browser received from the origin: raw size, and a brotli level 5 estimate for text types (local workerd does not compress the way Cloudflare's edge does) | same |
+| Navigation | Click to the destination `<h1>` on a throttled connection, 3 repetitions, with a 400 ms hover before the click and with none; phone tap in the menu | `tools/nav.mjs` |
+| Private surfaces | CSP header and nonce on every script, injected inline script, hydration, screenshots; auth flows; database statements per view grouped by connection | `tools/private.mjs`, `tools/nf-check.mjs` |
+| CPU | V8 sampling profiler over the inspector: one desktop view's Worker requests recorded, then replayed sequentially, builds interleaved per round | `tools/replay.mjs`, `tools/cpu-rounds.sh` |
+| Stage 3 chrome and patch 08 | A scratch merge of the Phase II branch (`d5ea8ed`) and this branch, built with `next build` and served with `next start`; RSC requests counted in the browser (each is a Worker invocation on Cloudflare) | `tools/merged-runs*.sh`, `tools/stage3.mjs` |
 
-All scripts, logs and screenshots are in
-`/tmp/claude-0/s/331450893377/scratchpad/r6/`. That folder is temporary; the tables below
-copy the numbers that matter.
+All scripts and raw results are in `/tmp/claude-0/s/331450893377/scratchpad/d1/` (tools,
+out, shots). That folder is temporary; the tables below copy what matters.
 
-## 3. Findings, with evidence
+**What local measurement cannot show.** Invocation counts and database statements are
+exact for the scenario run. Bytes are exact before compression; the compressed figures are
+estimates. CPU is the local profiler's isolate busy time on a shared 4-core machine that
+other lanes were loading at the same time (load average about 23): it is a **relative**
+measure between builds run in the same round, not Cloudflare's billed CPU time
+(section 4.4). Local workerd reports `cpu_time_ms` as 0, and wrangler does not report
+billable CPU.
 
-### F1. The root not-found's `connection()` makes every route under the root layout dynamic
+## 3. Findings
 
-- `src/app/not-found.tsx:1` imports and `:15` awaits `connection()`. Its comment
-  (`:9-12`) gives the reason: under `/workspace`, `/portal`, `/account` and `/p` the proxy
-  sends a nonce CSP, and a prerendered 404 has no nonce, so its scripts were blocked.
-- Next 16.4.6 builds a not-found element for every segment that has a `not-found` file
-  (`node_modules/next/dist/server/app-render/create-component-tree.js:282-288`). It hands
-  that element to the `children` slot's `LayoutRouter` as the `notFound` prop (`:310`,
-  `:417`). `LayoutRouter` is a client component, so the server component inside that prop is
-  rendered during serialisation, whether or not a 404 happens. For the root layout segment
-  this is `src/app/not-found.tsx`. Every route's prerender therefore runs `connection()`.
-- In BASE, the bisect turns `/about` into a build failure: `Error: Route /about with
-  dynamic = "error" couldn't be rendered statically because it used connection()`.
-  The `/about` tree contains no other `connection()`. A repository-wide search finds
-  `connection()` only in the root not-found and in the private and preview layouts.
-- In EXP, removing the call and changing nothing else in the public tree gives:
+### F1. The root not-found's `connection()` makes every public route dynamic (round 1, confirmed)
 
-| Build | `ƒ` dynamic | `○` static | `●` SSG pages | Prerender manifest routes | OpenNext cache entries |
-|---|---|---|---|---|---|
-| BASE (repository as is) | 153 | 6 | 0 | 7 | 7 + 1 fetch entry |
-| EXP (fix) | 116 (111 original + 5 new private catch-alls) | 34 | 188 (14 families) | 223 | 223 + 1 fetch entry |
+`src/app/not-found.tsx:15` awaits `connection()` so that private 404s get the CSP nonce.
+Next renders the root not-found into every route's tree during prerendering, so every
+public prerender bailed out to dynamic. Today's build: 128 `ƒ` routes and 6 `○`, 7
+prerender-manifest routes. With patch 01: **no public `ƒ` route**, 34 `○` and 44 `●`
+pattern rows, **223 prerendered routes** and 224 cache entries. `dynamic = "error"` on
+the `(site)` layout (patch 02) builds, which proves nothing else in the public tree reads
+request data. Sitemap parity: all 215 sitemap URLs are prerendered and every SSG family's
+count matches (answers 73, services 40, locations 18, industries 11, work 9, compare,
+solutions and use cases 6 each, guides 5, alternatives and research 4 each, insights and
+playbooks 3 each), so `dynamicParams = false` (patch 03) removes no real page.
 
-  "Generating static pages (311/311)" counts prerender **attempts**. In BASE, every attempt
-  that touched the root not-found bailed out to dynamic and was discarded. Neither
-  `.next/server/app` nor OpenNext had HTML for those routes; OpenNext did not ignore any
-  prerendered HTML.
-- With the call removed, `dynamic = "error"` on `src/app/(site)/layout.tsx` builds cleanly
-  (EXP tree, same 116/34 split). So nothing else in the shared chrome (`SiteChrome`,
-  `SiteHeader`, `SiteFooter`, consultant, command palette) reads request data. The public
-  client components keep their state in the browser (for example, `ConsultantChat` uses
-  `sessionStorage`). `IntakeFlow`'s `useSearchParams` stays behind a client boundary
-  (`/start` is `○`).
+### F2. Viewport prefetching is most of the Worker load; buttons and lists repeat it
 
-### F2. Other causes checked and ruled out (or deliberate)
+Next 16 prefetches every `<Link>` as it enters the viewport. Today the routes are dynamic,
+so each link costs one route-tree request; the header, services menu (hidden but laid
+out), mobile menu and footer hold about 80 links, so 52 to 70 invocations happen before the
+visitor scrolls. Dynamic prefetches are not kept in the client cache
+(`staleTimes.dynamic` is 0), so the five links to `/start` on a page were prefetched up to
+**9 times in one view**. After patch 01, `/start` is static and fetched once (one stray
+duplicate `/_tree` remains on `/services/seo`, inside Next's own scheduler).
 
-| Candidate | Finding |
-|---|---|
-| Root layout `src/app/layout.tsx` | No request APIs. Fonts and boot script are static. |
-| `(site)` layout and template | `src/app/(site)/layout.tsx:3-5` renders `SiteChrome` only. `template.tsx` is static markup. |
-| `SiteFooter.tsx:13` `new Date().getFullYear()` | Allowed without Cache Components. Once static, the year is fixed at build time (each deploy rebuilds). |
-| Proxy `src/proxy.ts:54-70` | The matcher covers only `/(workspace\|portal\|account\|p)/:path*` and `/(workspace\|portal\|sign-in)`, minus prefetches. It does not touch public routes and does not affect static classification. |
-| `next.config.ts` | Headers only. `:79` keeps the static CSP off the private prefixes. No experimental flag affects rendering mode (only `optimizePackageImports`). |
-| Segment configs | `force-dynamic` appears only on `/robots.txt` (`src/app/robots.ts:11`, a deliberate runtime environment check), API routes and private pages. `force-static` on `llms.txt` and `search-index.json`. |
-| Private layouts | `connection()` in `workspace/layout.tsx:14`, `portal/layout.tsx:12`, `account/layout.tsx:8`, `p/layout.tsx:21`, `sign-in/layout.tsx:13`, `preview/layout.tsx:17`, `preview/labs/layout.tsx:22`. These are correct and must stay. |
-| OpenNext config | `open-next.config.ts:8` uses the read-only static-assets cache. It serves whatever Next prerenders and could not be the cause. |
+### F3. Static routes prefetch more bytes per link
 
-### F3. How OpenNext serves a page on Workers
+A static route is prefetched in full: route tree, page segment and head, 2 to 4 requests
+per destination, served from the cache entry (`services.cache` is 783 KB with HTML, RSC
+and segments). With patches 01–05 only, `/answers` still made 110 invocations scrolled
+(the 73-link answers index) and Worker bytes rose from 412 to 466 KB per desktop view.
+Patch 06 (in-page lists on intent) is what brings bytes down to 45 KB.
 
-- `wrangler.jsonc:15` binds `.open-next/assets` as `ASSETS`. A request whose path matches a
-  file there is served by Workers Static Assets **without** running the Worker. Measured:
-  `/brand/ascndix-logo.svg` and `/_next/static/chunks/*.js` produced no Worker span. A path
-  with no matching file (for example `/favicon-does-not-exist`) runs the Worker.
-- Every other request runs `cf-worker.mjs` → `.open-next/worker.js`. That runs the
-  middleware handler (`worker.js:33`, the routing layer, which also runs `src/proxy.ts` when
-  it matches) and then imports the Next server function (`:38`).
-- Prerendered pages live at `cdn-cgi/_next_cache/<build id>/…` inside the assets
-  (`static-assets-incremental-cache.js:6`). Only the Worker can read them, through
-  `ASSETS.fetch`, and it parses each entry as JSON (`:42`). `opennextjs-cloudflare
-  populateCache`/`deploy` copies `.open-next/cache` into place (`populate-cache.js:534`). A
-  bare `wrangler dev` without that step would have no cache.
-- One entry holds the page's HTML, its RSC payload and every prefetch segment. In EXP,
-  `services.cache` is 783 KB (HTML 247 KB, RSC 136 KB, 5 segments), `index.cache` is 896 KB
-  and `locations.cache` is 1.1 MB. 216 of 223 entries exceed 200 KB; the whole cache is
-  102 MB in 223 files. Every segment prefetch for a route reads and parses that route's
-  whole entry.
-- Edge caching cannot take public pages off the Worker in this setup. On Workers, the
-  Worker runs in front of the CDN cache, so `Cache-Control: s-maxage=31536000` on static
-  pages (measured in EXP) does not stop invocations. Avoiding the Worker would mean
-  publishing HTML as plain static assets. That would bypass Next's RSC and prefetch
-  handling and the `next.config.ts` headers, so this document does not recommend it.
+### F4. `next/image` runs the Worker and optimises nothing
 
-### F4. Prefetching dominates Worker invocations per page view
+`next.config.ts` sets AVIF and WebP formats, but `wrangler.jsonc` has no `IMAGES` binding.
+OpenNext's image handler (`cli/templates/images.js:94`) then returns the original file.
+Each image and width became a Worker invocation that streamed the same bytes a static
+asset would: `/work` made 5 such requests for 2.8 MB. Patch 09 (`images.unoptimized`)
+points `<Image>` at the static files: no Worker, identical bytes. Real optimisation would
+need resized files generated at build time (preferred, free) or the Images binding (a
+separate paid product; not proposed).
 
-Next 16 prefetches every `<Link>` as it enters the viewport. A static route is prefetched
-in full; a dynamic route without `loading.js` gets only its route tree
-(`node_modules/next/dist/docs/01-app/02-guides/prefetching.md`, "Prefetching static vs.
-dynamic routes"). The public chrome uses plain `next/link` (`SiteHeader.tsx:141-287`, the
-mega menu included). The portal already prefetches on intent instead
-(`src/components/portal/ui/IntentLink.tsx:13-21`).
+### F5. Private pages: one session lookup per view, but list pages fan out
 
-### F5. Unknown slugs on SSG families
+| Workspace view (today) | Statements | Connections | Session lookups | Note |
+|---|---|---|---|---|
+| `/workspace` (dashboard) | 52 | 2 | 1 | many small counts and lists, run in parallel over 2 connections |
+| `/workspace/revenue` | 38 | 2 | 1 | |
+| `/workspace/opportunities/:id` | 36 | 5 | 1 | |
+| `/workspace/contacts` | 48 | **47** | 1 | 45 detail prefetches, each opening its own connection for a title query |
+| `/workspace/readiness` | 13 | 2 | 1 | the same `integration_checks` query 3 times with different keys (small N+1) |
+| `/workspace/notifications` | 5 | 4 | 1 | the unread count read twice in one view |
+| Public pages, `/portal` (fixtures), `/sign-in`, `/account/forgot` | 0 | 0 | 0 | |
 
-With the default `dynamicParams = true`, a request such as `/services/not-a-service` is
-rendered on demand (404, `x-nextjs-cache: MISS`). Next then tries to cache the result, and
-the read-only cache logs `ERROR StaticAssetsIncrementalCache: Failed to set to read-only
-cache` once per request. `/work/[slug]` sets `dynamicParams = false`
-(`src/app/(site)/work/[slug]/page.tsx:23`), so its unknown slugs return the cached 404.
+- `currentActor()` is wrapped in React `cache()`, so a page reads the session once, however
+  many components ask. No same-SQL, same-parameter duplicate inside one request was found.
+- On Workers, `getDb()` opens a client per request, and the client's pool (`DATABASE_POOL_MAX`,
+  default 5) opens up to five connections when a page runs queries in parallel. Through
+  Hyperdrive these are pooled, but each is still a connection set-up from the Worker.
+- The workspace's own `<Link>`s prefetch on sight. With a `loading.tsx` boundary each
+  prefetch renders the layout and the page's metadata, so list pages made 37 to 88 Worker
+  invocations per view and, on `/contacts`, 45 extra title queries. The fix for both is the portal's
+  existing `IntentLink` pattern on workspace list links (not prepared here: 40 workspace
+  files, private surface, Phase II owner's call).
+
+### F6. Client resources (desktop, first view, all patches)
+
+| Kind | Files | Raw | Transferred (brotli estimate) | Note |
+|---|---|---|---|---|
+| Fonts | 7 to 9 | 605 KB | 605 KB (woff2) | Newsreader regular and italic (279 KB) load on most pages, not only research pages; Instrument Serif italic is fetched twice on `/about` under two file names (22 KB) |
+| JavaScript | 12 to 13 | 754 KB | 222 KB | today 684 KB raw, 201 KB br; static prefetch loads the destination's chunks with it |
+| CSS | 7 to 8 | 414 KB | 81 KB | |
+| Document | 1 | 170 to 180 KB | about 21 KB | |
+| Images | 1 to 5 | up to 2.8 MB | same | originals, not resized (F4) |
+
+Static assets are free to serve ("Requests to static assets are free and unlimited",
+[Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)), so these
+cost the visitor time, not the account money. The font weight is the largest fixed cost
+of a first view; trimming the Newsreader files where they are not used is a design
+decision for the Phase II owner.
+
+### F7. Other API calls a page makes
+
+| Call | When | Worker? | Assessment |
+|---|---|---|---|
+| `GET /api/architect` | On mount of `/architect` | Yes, once per view | Reads runtime configuration (provider availability), so it cannot be baked into a static page. Keep; it is one request on one page. |
+| `GET /search-index.json` | When the command palette first opens | Yes (static route, cache hit) | Could be generated into `public/` at build time to bypass the Worker. Low priority: only on open. |
+| `POST /api/consultant`, `/api/inquiry` | On visitor action | Yes | Necessary. |
+| `/icon.svg` | First view | Yes (route handler) | Moving the icon to `public/` would make it a free asset. Low priority. |
+
+### F8. Unknown slugs and the read-only cache (round 1, fixed by patch 03)
+
+Without `dynamicParams = false`, an unknown slug rendered on demand and logged
+`Failed to set to read-only cache` on every request (49 ms CPU locally, against 12 ms for
+a cached 404).
+
+### F9. Stage 3 chrome (Phase II branch)
+
+Measured on the merge with `STAGE3_PREVIEW=on`, `/preview/home`, RSC requests per view:
+
+| Scenario | Stage 3 chrome today | With patch 07 |
+|---|---|---|
+| Desktop, scrolled to the end | 128 (78 routes) | 26 (14 routes) |
+| Desktop, open the first menu panel and hover 3 links | 42 (28 routes) | 12 (6 routes) |
+| Phone, scrolled to the end | 36 (21 routes) | 30 (18 routes) |
+| Phone, open the menu sheet | 16 (8 routes) | 6 (3 routes) |
+
+Opening a Stage 3 panel today prefetches every link in it at once. On phones the footer is
+folded, so the remaining requests come from page content, which patch 07 does not touch.
 
 ## 4. Measurements
 
-**What local measurement can and cannot show.** Local workerd records spans, but its
-`cpu_time_ms` field is always 0, and wrangler does not report billable CPU locally. CPU
-here is the V8 sampling profiler's busy time for the Worker isolate. It includes GC and VM
-work and runs on this machine's hardware with the inspector attached. Treat it as a
-**relative** measure between builds, not as Cloudflare's billed CPU time. Runs with a
-browser on the same 4 cores inflated samples badly (up to 137 ms per invocation), so those
-CPU figures were discarded. The CPU figures below come only from sequential requests with no
-browser running. Invocation counts are exact: one root span per invocation, cross-checked
-against the wrapper's log lines.
+### 4.1 Worker invocations per view
 
-### 4.1 Worker invocations per request type (one request each)
+Desktop (1440×900), idle / after scrolling to the end:
 
-| Request | BASE | EXP |
-|---|---|---|
-| `/`, `/services`, `/about`, `/services/seo`, `/services/seo/ecommerce`, `/answers/…`, `/work/…`, `/start` | Worker; rendered; `Cache-Control: private, no-cache, no-store` | Worker; `x-nextjs-cache: HIT` (one `ASSETS` cache read each); `Cache-Control: s-maxage=31536000` |
-| `/services` RSC request | Worker, rendered | Worker, cache hit |
-| `/sign-in`, `/robots.txt` | Worker, rendered | Worker, rendered (by design) |
-| `/sitemap.xml` | Worker, cache hit | Worker, cache hit |
-| `/brand/*.svg`, `/_next/static/*` | **No Worker** (static assets) | **No Worker** |
-| Unknown public URL | Worker, rendered 404 | Worker, cached 404 (`HIT`) |
-
-### 4.2 Isolate CPU per request (sequential, warm, 3 interleaved rounds of 25 requests)
-
-BASE and EXP ran side by side, and rounds alternated between them to cancel drift. Each
-cell gives the median, then the range across rounds.
-
-| Request | BASE: rendered | EXP: cache hit |
-|---|---|---|
-| `/` | 32.0 ms (27.6 to 35.6) | 17.2 ms (15.9 to 19.7) |
-| `/services` | 42.4 ms (37.3 to 42.5) | 16.1 ms (15.9 to 17.0) |
-| `/about` | 21.0 ms (18.7 to 21.2) | 12.5 ms (11.1 to 14.7) |
-| `/services/seo` | 32.8 ms (27.4 to 33.1) | 14.8 ms (13.8 to 16.1) |
-| `/answers/what-is-an-ai-agent` | 22.5 ms (22.2 to 23.3) | 11.8 ms (10.8 to 12.3) |
-| `/services` (RSC navigation) | 27.1 ms (25.8 to 27.2) | 13.7 ms (12.5 to 14.0) |
-| `/robots.txt` (control: dynamic in both) | 8.2 ms (8.1 to 8.3) | 8.6 ms (6.8 to 11.8) |
-
-The control row shows a floor of about 7 to 12 ms. Every request pays it: routing, the
-middleware handler and the Next server function, before any page work. A cache hit costs
-roughly that floor plus reading and parsing a large JSON entry. Wall time per request was a
-few milliseconds above CPU in every row.
-
-**Cache interception (INTC)** serves cache entries from the routing layer. In a second set
-of rounds with all three builds running, it was not cheaper than EXP (`/` median 27.3 ms
-against 23.0 ms; `/services` 24.0 against 16.9; `/services/seo` 17.9 against 17.9). It
-also changed response headers (`stale-while-revalidate=2592000`, `x-opennext-cache`).
-No local benefit was measured, so it is not recommended without production evidence.
-(Absolute numbers in that set run higher because three isolates shared the CPU.)
-
-**Unknown slug** (`/services/not-a-service`, EXP): 48.9 ms per request, rendered, plus one
-error log line. `/work/not-a-case` (`dynamicParams = false`): 11.8 ms, cache hit.
-
-### 4.3 A real page view (Chromium, after a warm-up view)
-
-| Scenario | BASE invocations | EXP invocations | EXP, mobile 390×844 |
+| Route | Today | 01–05 | All patches |
 |---|---|---|---|
-| Load `/`, no scroll | 55 | 59 to 60 | 26 |
-| Load `/`, scroll to the end | 109 to 111 | 104 | 92 |
-| Load `/services`, click the first service link | 55 | 57 to 58 | 49 |
+| `/` | 55 / 109 | 10 / 38 | 8 / 18 |
+| `/services` | 53 / 99 | 31 / 46 | 8 / 8 |
+| `/services/seo` | 53 / 130 | 13 / 57 | 9 / 11 |
+| `/work` | 64 / 116 | 24 / 31 | 6 / 6 |
+| `/work/this-website` | 56 / 103 | 11 / 13 | 8 / 10 |
+| `/about` | 55 / 97 | 10 / 10 | 8 / 8 |
+| `/research` | 60 / 127 | 16 / 38 | 8 / 8 |
+| `/insights` | 60 / 118 | 16 / 32 | 8 / 8 |
+| `/insights/connected-systems` | 57 / 103 | 8 / 12 | 8 / 8 |
+| `/answers` | 70 / 177 | 34 / 110 | 8 / 8 |
+| `/start` (contact) | 52 / 90 | 8 / 8 | 8 / 8 |
+| **Mean** | **57.7 / 115.4** | 16.5 / 35.9 | **7.9 / 9.2** |
 
-Of these, the document and `/icon.svg` account for 2 (3 with a click). The rest are RSC
-prefetches (`Next-Router-Prefetch`, `Next-Router-Segment-Prefetch: /_tree`, `/_index` and
-per-page segments). In EXP the click itself caused **no** new request, because the target
-was already prefetched.
+Phone (390×844, touch), idle / after scrolling to the end:
 
-Replaying one desktop view's Worker requests sequentially under the profiler gave this
-isolate CPU per view:
+| Route | Today | 01–05 | All patches |
+|---|---|---|---|
+| `/` | 22 / 35 | 10 / 23 | 8 / 18 |
+| `/services` | 44 / 44 | 46 / 46 | 8 / 8 |
+| `/services/seo` | 23 / 31 | 13 / 25 | 9 / 11 |
+| `/work` | 31 / 46 | 24 / 31 | 2 / 6 |
+| `/work/this-website` | 23 / 90 | 11 / 13 | 8 / 10 |
+| `/about` | 22 / 84 | 10 / 10 | 8 / 8 |
+| `/research` | 27 / 104 | 16 / 38 | 8 / 8 |
+| `/insights` | 28 / 101 | 16 / 32 | 8 / 8 |
+| `/insights/connected-systems` | 22 / 90 | 6 / 12 | 6 / 8 |
+| `/answers` | 30 / 105 | 22 / 156 | 8 / 8 |
+| `/start` | 22 / 78 | 6 / 8 | 6 / 8 |
+| **Mean** | **26.7 / 73.5** | 16.4 / 35.8 | **7.2 / 9.2** |
 
-| Page view | BASE | EXP |
+Interaction (desktop, cumulative from the idle count):
+
+| Scenario | Today | All patches |
 |---|---|---|
-| `/` (56 / 59 requests) | 907 to 1,379 ms (16 to 25 ms per request) | 1,048 to 1,339 ms (18 to 23 ms per request) |
-| `/services` (54 / 57 requests) | 519 to 763 ms (10 to 14 ms per request) | 1,076 to 1,258 ms (19 to 22 ms per request) |
+| `/`: hover 5 header links, Services, 4 menu links, hover one again, keyboard focus on it and on a new one | 55 → 55 (all already prefetched on sight) | 8 → 30 (11 destinations, about 2 each, none repeated) |
+| `/services`: the same | 53 → 53 | 8 → 30 |
+| Phone: open the menu | 22 → 22 (menu links already prefetched) | 8 → 8 (nothing until a link is touched) |
 
-So, for a whole page view, the static fix alone does **not** lower CPU locally. The fix
-makes each document and navigation cheaper. But static routes are then prefetched in full,
-and each segment prefetch re-reads a large cache entry. Fewer prefetches is the lever that
-moves both requests and CPU.
+No console errors in any view, either build.
 
-### 4.4 Measuring this in production, safely and without new spending
+### 4.2 Bytes per view (brotli estimate of what the browser received, KB)
 
-On the existing account, after the founder authorises a staging deploy:
+| Desktop, scrolled | Today: Worker / all | All patches: Worker / all |
+|---|---|---|
+| `/` | 257 / 1,102 | 133 / 1,169 |
+| `/services` | 88 / 1,051 | 38 / 1,049 |
+| `/services/seo` | 112 / 1,119 | 53 / 1,108 |
+| `/work` | 2,922 / 3,981 | 32 / 3,940 |
+| `/answers` | 155 / 1,080 | 42 / 989 |
+| **Mean of 11 routes** | **412 / 1,315** | **45 / 1,295** |
 
-1. **Workers Metrics** (dashboard, the `ascervon-staging` Worker): requests and CPU time
-   quantiles per Worker. Free; nothing to enable.
-2. **Workers Logs / Observability** is already on (`wrangler.jsonc:19`). Query invocations
-   grouped by URL path and request headers (RSC, prefetch), with the per-invocation CPU time
-   and wall time fields that Workers Logs records. Before raising log volume, check the
-   included allowance on the current pricing page. If needed, sample with
-   `head_sampling_rate` instead of turning on anything paid.
-3. **GraphQL Analytics API** (Workers invocations dataset) for request sums and CPU time
-   quantiles per script, using a read-only Account Analytics token. Confirm field names
-   against Cloudflare's current documentation before use.
-4. **Before and after on staging**: run the same Playwright page-view script
-   (`tools/pageview.mjs`) against the staging URL a fixed number of times, then compare
-   invocation counts and CPU time per path in Observability. Never run load tests against
-   production.
+Total bytes per view hardly change: the same fonts, scripts and images load; what moves
+is the share that passes through the Worker (images move to free static assets, and
+unused prefetches disappear).
+
+### 4.3 Requests by type, one desktop view (mean of 11 routes, idle)
+
+| Type | Today | All patches |
+|---|---|---|
+| Document | 1 | 1 |
+| RSC prefetch | 55 | 5.8 |
+| Static chunks (JS, CSS, fonts) | 26 | 28 |
+
+### 4.4 Isolate CPU per view (local profiler, relative only)
+
+One desktop view per route (loaded, idle 6 s, scrolled to the end) was recorded in
+Chromium, the browser closed, and its Worker requests replayed sequentially under the
+profiler, twice per round, two rounds, builds alternating. The machine was shared with
+other lanes (load average about 27), so absolute values are three to five times round 1's
+quiet-machine figures; compare builds within this table only.
+
+| Route | Today: Worker requests, CPU per view (median of 4) | All patches: Worker requests, CPU per view (median of 4) | Patched as a share of today |
+|---|---|---|---|
+| `/` | 104 to 107, 5,049 ms | 15 to 16, 1,025 ms | about one fifth |
+| `/about` | 93 to 95, 5,115 ms | 7, 848 ms | about one sixth |
+| `/services` | 93 to 94, 4,394 ms | 7, 521 ms | about one eighth |
+
+CPU per request rises with the patches (a cache hit parses a large cache entry, and a
+static segment prefetch reads the whole route's entry), but the request count falls much
+further, so CPU per view falls to between one eighth and one fifth. On round 1's quiet
+machine a rendered page cost 21 to 42 ms, a cache hit 12 to 17 ms and a whole desktop
+view today 907 to 1,379 ms; 06 §7 uses those quiet figures for its planning estimate
+(about 1,370 ms today, about 190 ms patched), which matches the ratio measured here.
+
+### 4.5 Database per view
+
+See F5. Public pages, before and after: 0 statements. Private pages: identical statement
+counts before and after patches 01–09.
+
+### 4.6 Navigation (throttled: 150 ms latency, 1.6 Mbps down; median of 3, ms to the destination's `<h1>`)
+
+| Click | Today, hover 400 ms first | All patches, hover first | Today, no hover | All patches, no hover |
+|---|---|---|---|---|
+| Header: `/services` → `/about` | 3,158 | 8,492 (2,091 to 23,766, one stalled run) | 2,771 | 1,340 |
+| Header: `/about` → `/work` | 5,586 | 1,251 | 3,113 | 1,475 |
+| Footer: `/` → `/industries/fintech` | 2,824 | 1,443 | 2,886 | 2,584 |
+| Footer: `/` → `/services/seo` | 5,923 | 3,780 | 5,335 | 3,187 |
+| Services menu: `/about` → `/services/seo` | 4,170 | 3,780 | 6,158 | 3,391 |
+| Phone menu tap: `/` → `/about` | 2,186 | 755 | n/a | n/a |
+
+Requests after the click: today 2 to 50 (the click competes with the prefetch flood);
+with the patches 0 after a hover (already prefetched), 1 to 3 without one. A tap on a
+phone, and a click without hover, cost the navigation request **and** a prefetch of the
+same route's tree and page segment that Next starts itself (3 requests instead of 1 or 2):
+a small, bounded duplicate inside the router, not in the patch. The machine was shared and
+loaded, so single runs vary widely; the outlier in the first row is one stalled run.
+
+### 4.7 Private surfaces and the CSP nonce (today and all patches)
+
+| Path | Status | CSP | Fresh nonce each response | Scripts carrying the nonce | Injected inline script | `noindex` |
+|---|---|---|---|---|---|---|
+| `/workspace/login`, `/portal/access`, `/account/forgot`, `/sign-in` | 200 | nonce, `'strict-dynamic'`, no `'unsafe-inline'` | yes | all but the boot script, which the policy allows by hash | blocked | yes |
+| `/workspace/does-not-exist`, `/portal/does-not-exist`, `/p/abc/def`, `/account/does-not-exist`, `/workspace/login/nope/deeper` | 404 | same | yes | **all** | blocked | yes |
+| `/p/not-a-real-token` | 404 | same | yes | all | blocked | yes |
+
+The patched private 404s render through the private segment's catch-all, so the server
+sends Next's error shell (`<html id="__next_error__">`) and the 404 page renders on the
+client: the same mechanism `/p/<unknown token>` already uses today. Screenshots match
+today's (`d1/shots/`), the client router works (the "Back to home" link navigates without
+a reload), and there are no CSP or other console errors. A no-JavaScript client sees an
+empty page for these private 404s. Adding `not-found.tsx` inside each private segment was
+tried and did not change this.
+
+| Flow | Today | All patches |
+|---|---|---|
+| Unauthenticated `/workspace/pipeline` redirects to `/workspace/login` | yes | yes |
+| Staff sign-in (founder, dev seed) lands on `/workspace` | yes | yes |
+| 17 workspace pages render signed in | yes | yes |
+| Client navigation `/workspace` → pipeline | yes | yes |
+| Sign-out (cookies cleared) then `/workspace/pipeline` redirects to login | yes | yes |
+| Portal pages (fixtures), `/sign-in`, `/account/forgot` | 200 | 200 |
+| Account recovery with an unknown email (no enumeration message) | yes | yes |
 
 ## 5. Route families
 
-### 5.1 Public: can safely be static or cached (all verified static in EXP)
+### 5.1 Public: static after patch 01 (verified)
 
-| Family | Pages | Now | After fix | How |
+| Family | Pages | Today | After | How |
 |---|---|---|---|---|
-| `/`, `/about`, `/approach`, `/architect`, `/automate`, `/automations`, `/build`, `/capabilities`, `/grow`, `/intelligence`, `/managed-services`, `/start`, `/privacy`, `/terms` | 14 | ƒ | ○ | Root not-found fix only |
-| Index pages: `/alternatives`, `/answers`, `/compare`, `/guides`, `/industries`, `/insights`, `/locations`, `/playbooks`, `/research`, `/services`, `/solutions`, `/use-cases`, `/work` | 13 | ƒ | ○ | Root not-found fix only |
-| `/answers/[slug]` | 73 | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/services/[slug]`, `/services/[slug]/[industry]` | 18 + 22 | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/locations/[slug]` | 18 | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/industries/[slug]` | 11 | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/work/[slug]` | 9 | ƒ | ● | Fix (already `dynamicParams = false`) |
-| `/compare`, `/solutions`, `/use-cases` `[slug]` | 6 each | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/guides/[slug]`, `/alternatives/[slug]`, `/research/[slug]`, `/insights/[slug]`, `/playbooks/[slug]` | 5, 4, 4, 3, 3 | ƒ | ● | Fix, plus `dynamicParams = false` |
-| `/_not-found` (unmatched public URLs) | 1 | ƒ | ○ | Root not-found fix plus private catch-alls (section 6, step 2) |
-| `sitemap.xml`, `llms.txt`, `search-index.json`, icons, OG image | 6 | ○ | ○ | Already static. `/icon.svg` still runs the Worker once per first visit; moving it to `public/` would make it a plain asset (low priority). |
+| `/`, `/about`, `/approach`, `/architect`, `/automate`, `/automations`, `/build`, `/capabilities`, `/grow`, `/intelligence`, `/managed-services`, `/start`, `/privacy`, `/terms` | 14 | ƒ | ○ | 01 |
+| Index pages (`/alternatives`, `/answers`, `/compare`, `/guides`, `/industries`, `/insights`, `/locations`, `/playbooks`, `/research`, `/services`, `/solutions`, `/use-cases`, `/work`) | 13 | ƒ | ○ | 01 |
+| `[slug]` families and `/services/[slug]/[industry]` | 188 | ƒ | ● | 01 plus 03 (`/work/[slug]` already closed) |
+| `/_not-found` | 1 | ƒ | ○ | 01 |
+| `sitemap.xml`, `llms.txt`, `search-index.json`, icons, OG image | 6 | ○ | ○ | already static |
 
-Set `dynamicParams = false` only after checking that each family's `generateStaticParams`
-lists every published page (compare with `sitemap.xml`). Otherwise a real page would 404.
+**Caching and revalidation.** The site uses OpenNext's read-only static-assets cache
+(`open-next.config.ts`). Prerendered pages change only with a deploy; there is no
+time-based revalidation and none is proposed. Content changes already ship by deploy.
+Static pages are served with `Cache-Control: s-maxage=31536000`, but on Workers the
+Worker runs in front of the CDN, so that header does not save invocations (round 1, F3).
 
 ### 5.2 Must stay dynamic
 
-| Family | Why |
+`/workspace/*`, `/portal/*`, `/account/*`, `/sign-in`, `/p/[token]` (authentication,
+tenant data, per-request nonce), `/api/*`, `/preview/*` and `/preview/labs/*` (runtime
+gates), `/robots.txt` (reads the deployment environment), and the new private catch-alls.
+
+## 6. Options considered and not proposed
+
+| Option | Why not |
 |---|---|
-| `/workspace/*`, `/portal/*` | Authenticated, tenant-scoped data. Per-request nonce CSP from the proxy. The layout `connection()` calls stay. |
-| `/account/*`, `/sign-in`, `/p/[token]` | Authentication and recovery flows, and secret proposal links. Per-request nonce CSP. Never cache. |
-| `/api/*` | Handlers; `Cache-Control: no-store` (`next.config.ts`). |
-| `/preview/*`, `/preview/labs/*` | Runtime gates (`stage3Preview()`, development-only Labs gate). A static build would bake in the build machine's decision, which is the wrong side of the gate. Keep `connection()`. |
-| `/robots.txt` | Reads the deployment's runtime environment so previews disallow everything. Tiny (about 8 ms CPU); crawler traffic only. |
-| New private 404 catch-alls (fix) | Must render per request so the nonce applies. |
+| OpenNext `enableCacheInterception` | Round 1 measured no local CPU gain and changed response headers. |
+| Workers Cache (`"cache": { "enabled": true }`) | Serves cached responses without running the Worker, so CPU is not billed on hits, but "every request to your Worker is charged at the standard Workers request rate, including requests that are normally free" ([Workers Cache](https://developers.cloudflare.com/workers/cache/)), which would bill the 28 static asset requests of a first view. RSC requests also vary by headers. Worth a staging experiment only after these patches. |
+| Publishing HTML as plain static assets | Bypasses Next's RSC and prefetch handling and the `next.config.ts` headers. |
+| Cloudflare Images binding | A separate paid product; build-time resized files would do. |
+| Viewport prefetch off for buttons too | Saves about 4 invocations per view (the `/start` prefetch), at the cost of the main call to action's instant navigation. A product decision; easy to add to 06. |
 
-## 6. Recommended sequence for the Phase II engineering owner
+## 7. Sequence for the Phase II owner
 
-Each step can ship on its own. Measure (section 4.4) before step 1 and after steps 2 and 5.
+1. **Staging baseline** (section 8): invocations and CPU per path for a fixed sample.
+3. **01, 02, 03**: static public site with private 404s through the catch-alls, the build
+   guard, closed slug families. Extend `e2e/account-security.spec.ts` with
+   `/workspace/does-not-exist`, `/portal/does-not-exist`, `/p/abc/def` (nonce policy, no
+   CSP errors). Record the decision next to SITE-AUDIT row 2. Any new private prefix needs
+   its own catch-all.
+4. **04, 05**, then **06** and **09**. Check navigation on a throttled phone profile.
+5. At the Phase II merge: **07** (Stage 3 chrome) and, if wanted, **08** (exclude Stage 3
+   previews from production builds; set `STAGE3_PREVIEW=on` in the build environment of
+   review deployments).
+6. **Re-measure on staging** and replace the local figures in
+   [06 §7](06-OPERATING-COSTS.md#7-measured-14-dec-2026-f-13d-labs-08).
+7. Later, separately: workspace list links on intent (F5), resized images (F4), fonts (F6).
 
-1. **Baseline in staging.** Record invocations per path and CPU time for a fixed sample of
-   page views.
-2. **Static public site, nonce preserved on private 404s** (verified in EXP):
-   - Remove `connection()` from `src/app/not-found.tsx` and update its comment.
-   - Add catch-all pages that only call `notFound()`, so unmatched private URLs render
-     inside the dynamic private layouts:
-     - `src/app/workspace/[...missing]/page.tsx`
-     - `src/app/portal/[...missing]/page.tsx`
-     - `src/app/account/[[...missing]]/page.tsx`
-     - `src/app/p/page.tsx`
-     - `src/app/p/[token]/[...missing]/page.tsx`
-   - Extend `e2e/account-security.spec.ts:126` with `/workspace/does-not-exist`,
-     `/portal/does-not-exist` and `/p/abc/def`, asserting the nonce policy and no CSP
-     console errors.
-   - Record the decision next to [SITE-AUDIT row 2](../phase-x/SITE-AUDIT.md).
-3. **Regression guard.** Add `export const dynamic = "error"` to `src/app/(site)/layout.tsx`.
-   It passes on the fixed tree. Any future request API in the public chrome or pages, or a
-   dynamic root not-found, then fails the build instead of silently making the site dynamic.
-4. **`dynamicParams = false`** on the 13 remaining SSG families, after the sitemap parity
-   check in section 5.1.
-5. **Prefetch policy for the site chrome.** Header, mega menu and footer links should
-   prefetch on intent (pointer, focus, touch), following `IntentLink` or the documented
-   hover-prefetch pattern. Keep viewport prefetch for the main calls to action only. The
-   expected floor is the document plus whatever the visitor shows intent for: from about 26
-   to 110 invocations per view now, down towards 2 to 5. Check that navigation still feels
-   immediate on a slow connection.
-6. **Re-measure in staging.** Update [06 §7](06-OPERATING-COSTS.md) with production figures.
-   Its "2 Worker requests per view" assumption should change to the measured count.
-7. **Optional, evidence first.** Consider `enableCacheInterception` only if production
-   cache-hit CPU stays high after step 5. Locally it showed no gain.
+## 8. What a staging measurement would add
 
-## 7. Risks and how the plan respects the founder's limits
+Local runs give exact request counts and relative CPU. A staging deploy on the existing
+account (founder's authorisation needed; no new spending) would add:
+
+1. **Billed CPU time** per invocation from Workers Metrics and Workers Logs (each
+   invocation's CPU and wall time), on Cloudflare's hardware, without the profiler.
+2. **Real compression and edge behaviour**: brotli sizes, CDN caching of static assets,
+   and whether any static response is served without the Worker.
+3. **Hyperdrive behaviour**: connection set-up time and query latency to the real
+   database, and whether the per-request pool of 5 matters.
+4. **Cold starts**: isolate start-up CPU, which a warm local isolate never pays.
+5. **Log volume** per invocation, which sets the observability bill (06 §7).
+
+Method: run `tools/pageview.mjs` against the staging URL a fixed number of times before
+and after the patches, then compare invocations and CPU per path in Workers
+Observability. Use `head_sampling_rate` if log volume matters. Never load-test
+production.
+
+## 9. Risks
 
 | Risk | Mitigation |
 |---|---|
-| Private 404s lose the nonce and stop hydrating (the original SITE-AUDIT bug) | The catch-alls render inside layouts that keep `connection()`. Measured in EXP: every script on `/workspace/does-not-exist`, `/portal/does-not-exist`, `/p/abc/def` and `/p/not-a-real-token` carries that response's nonce. Screenshots match BASE and show no CSP console errors. **Any new private prefix needs its own catch-all**; the e2e test in step 2 catches omissions. |
-| Bare `/account` and `/p` get the static CSP | Same in BASE and EXP: the proxy matcher does not match the bare paths. They are 404s with no private data. Not changed here. If wanted, widen the matcher separately. |
-| Authentication or tenant data in static HTML | The public tree reads no cookies, headers or session (proven by `dynamic = "error"` building cleanly). Static HTML is shared by all visitors and contains only public content. No private route becomes static. |
-| Preview authorisation | Preview and Labs preview layouts keep `connection()` and their runtime gates. No preview route is listed for caching. |
-| Content changes need a deploy | Already true: the static-assets cache is read-only (`open-next.config.ts:4-8`). Do not add `revalidate` without changing the cache. |
-| Footer year fixed at build time | Acceptable with regular deploys, or move it client-side. |
-| Missing slug in `generateStaticParams` after `dynamicParams = false` | Sitemap parity check in CI (section 5.1). |
-| Fewer prefetches make navigation slower | Intent prefetch starts on pointer or focus, before the click. Measure on a throttled mobile profile before shipping. |
-| Local numbers misread as bills | Section 4 states the limits. Use production Workers Metrics and Logs for any cost figure. |
-
-## Appendix: reproducing
-
-The scratch copies were made with `tar` (excluding `node_modules`, `.next`, `.open-next`
-and `.git`) plus `cp -al node_modules`. Then: `npm run cf:build`; copy `.open-next/cache`
-to `.open-next/assets/cdn-cgi/_next_cache`; and run `npx wrangler dev -c r6-wrangler.jsonc
---port 8790 --inspector-port 9239`. `r6-wrangler.jsonc` is the site config with `main` set
-to a logging wrapper and the cron removed. The inspector proxy needs an `Origin` header
-(`https://devtools.devprod.cloudflare.dev`). The repository's own `.next` and `.open-next`
-were not rebuilt by this lane. Both are gitignored (`.gitignore:2`, `:19`).
+| Private 404s lose the nonce | Verified on every private prefix (4.7). Catch-alls are needed for any new private prefix; the e2e test in step 3 catches omissions. |
+| Private 404s need JavaScript to show content | Same as today's `/p/<unknown token>`; private routes are `noindex`. If server HTML matters, investigate Next's error-shell path for `notFound()` under these layouts before applying 01. |
+| Authentication or tenant data in static HTML | The public tree reads no request data (`dynamic = "error"` builds); no private route becomes static. |
+| A slug missing from `generateStaticParams` | Sitemap parity checked (F1); add the check to CI. |
+| Slower navigation without viewport prefetch | Measured (4.6). Hover or touch starts the fetch before the click; a cold click costs one request. |
+| Footer year fixed at build time | Acceptable with regular deploys. |
+| Local numbers read as bills | Sections 2 and 8; 06 §7 separates local estimates from billing. |

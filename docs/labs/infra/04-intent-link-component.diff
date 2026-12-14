@@ -1,0 +1,93 @@
+diff --git a/src/components/ui/IntentLink.tsx b/src/components/ui/IntentLink.tsx
+new file mode 100644
+index 0000000..78dad0e
+--- /dev/null
++++ b/src/components/ui/IntentLink.tsx
+@@ -0,0 +1,87 @@
++"use client";
++
++import Link from "next/link";
++import { useRouter } from "next/navigation";
++import { useRef, type ComponentProps } from "react";
++
++/**
++ * A next/link that prefetches on intent instead of on sight. Used by the site
++ * chrome (header, services menu, mobile menu, footer).
++ *
++ * A plain <Link> prefetches every destination as it scrolls into view, and
++ * every prefetch runs the Worker. The chrome alone holds about 80 links, so one
++ * page view asked the Worker for dozens of routes the visitor never opened
++ * (docs/labs/16-INFRASTRUCTURE.md). Here a route is prefetched only when the
++ * visitor shows intent:
++ *
++ *   - pointer over the link (mouse after a short dwell, so a sweep across the
++ *     services menu does not warm every item it crosses; pen and touch at once),
++ *   - keyboard focus,
++ *   - touchstart (ahead of the tap's click).
++ *
++ * Each destination is asked for at most once per client-cache lifetime,
++ * whichever link or event asks first, so hover then focus then tap never
++ * repeats the request. Clicking a link that was never warmed still navigates
++ * on the client; it fetches the route on the click instead.
++ */
++
++/** Next.js keeps a prefetched static route for 5 minutes (staleTimes.static default). */
++const CLIENT_CACHE_MS = 5 * 60_000;
++/** Mouse dwell before a hover counts as intent. */
++const DWELL_MS = 65;
++
++const warmed = new Map<string, number>();
++
++function internalPath(href: ComponentProps<typeof Link>["href"]): string | null {
++  if (typeof href !== "string") return null;
++  if (!href.startsWith("/") || href.startsWith("//")) return null;
++  return href.split("#")[0] || "/";
++}
++
++export function IntentLink({ href, onPointerEnter, onPointerLeave, onPointerDown, onFocus, onTouchStart, ...rest }: Omit<ComponentProps<typeof Link>, "prefetch">) {
++  const router = useRouter();
++  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
++
++  const warm = () => {
++    clearTimeout(timer.current);
++    const path = internalPath(href);
++    if (!path) return;
++    const at = warmed.get(path);
++    if (at !== undefined && Date.now() - at < CLIENT_CACHE_MS) return;
++    warmed.set(path, Date.now());
++    router.prefetch(path);
++  };
++
++  return (
++    <Link
++      href={href}
++      prefetch={false}
++      onPointerEnter={(e) => {
++        if (e.pointerType === "mouse") {
++          clearTimeout(timer.current);
++          timer.current = setTimeout(warm, DWELL_MS);
++        } else warm();
++        onPointerEnter?.(e);
++      }}
++      onPointerLeave={(e) => {
++        clearTimeout(timer.current);
++        onPointerLeave?.(e);
++      }}
++      onPointerDown={(e) => {
++        // A press before the dwell ends: the click's own navigation fetches the route.
++        clearTimeout(timer.current);
++        onPointerDown?.(e);
++      }}
++      onFocus={(e) => {
++        // Keyboard focus only; a mouse press also focuses the link, and its click navigates anyway.
++        if (e.currentTarget.matches(":focus-visible")) warm();
++        onFocus?.(e);
++      }}
++      onTouchStart={(e) => {
++        warm();
++        onTouchStart?.(e);
++      }}
++      {...rest}
++    />
++  );
++}

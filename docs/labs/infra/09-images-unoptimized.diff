@@ -1,0 +1,13 @@
+diff --git a/next.config.ts b/next.config.ts
+index 10a0f95..afcbea0 100644
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -82,3 +82,7 @@ const nextConfig: NextConfig = {
+   poweredByHeader: false,
+-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
++  // No IMAGES binding is configured on the Worker, so /_next/image ran the
++  // Worker only to pass the original file through, once per image and width.
++  // Unoptimized, <Image> points at the static asset itself: no Worker, same bytes.
++  // Remove this line if the Cloudflare Images binding is ever added.
++  images: { unoptimized: true, formats: ["image/avif", "image/webp"], qualities: [75, 82] },
+   experimental: { optimizePackageImports: ["motion"] },

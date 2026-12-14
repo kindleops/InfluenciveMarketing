@@ -1,0 +1,195 @@
+diff --git a/src/app/(site)/alternatives/[slug]/page.tsx b/src/app/(site)/alternatives/[slug]/page.tsx
+index 665be56..6a792a2 100644
+--- a/src/app/(site)/alternatives/[slug]/page.tsx
++++ b/src/app/(site)/alternatives/[slug]/page.tsx
+@@ -14,6 +14,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.alternatives.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.alternatives.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/answers/[slug]/page.tsx b/src/app/(site)/answers/[slug]/page.tsx
+index 2dc9949..006b6e3 100644
+--- a/src/app/(site)/answers/[slug]/page.tsx
++++ b/src/app/(site)/answers/[slug]/page.tsx
+@@ -17,6 +17,10 @@ import s from "@/components/answers/answer.module.css";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.answers.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.answers.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/compare/[slug]/page.tsx b/src/app/(site)/compare/[slug]/page.tsx
+index be752c5..3f8ebd0 100644
+--- a/src/app/(site)/compare/[slug]/page.tsx
++++ b/src/app/(site)/compare/[slug]/page.tsx
+@@ -13,6 +13,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.compare.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.compare.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/guides/[slug]/page.tsx b/src/app/(site)/guides/[slug]/page.tsx
+index ac5e854..5e57c5c 100644
+--- a/src/app/(site)/guides/[slug]/page.tsx
++++ b/src/app/(site)/guides/[slug]/page.tsx
+@@ -7,6 +7,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.guides.find((g) => g.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.guides.map((g) => ({ slug: g.slug }));
+ }
+diff --git a/src/app/(site)/industries/[slug]/page.tsx b/src/app/(site)/industries/[slug]/page.tsx
+index ef397b3..de1b86e 100644
+--- a/src/app/(site)/industries/[slug]/page.tsx
++++ b/src/app/(site)/industries/[slug]/page.tsx
+@@ -18,6 +18,10 @@ type Props = { params: Promise<{ slug: string }> };
+ /* Lead-driven, high-ticket industries: the paid search model earns its place. */
+ const MODEL_INDUSTRIES = new Set(["law-firms", "dental-medical-practices", "professional-services", "home-services", "real-estate"]);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.industries.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/insights/[slug]/page.tsx b/src/app/(site)/insights/[slug]/page.tsx
+index 5a4643d..1806424 100644
+--- a/src/app/(site)/insights/[slug]/page.tsx
++++ b/src/app/(site)/insights/[slug]/page.tsx
+@@ -12,6 +12,10 @@ import styles from "./page.module.css";
+ 
+ type Props = { params: Promise<{ slug: string }> };
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return insights.map((i) => ({ slug: i.slug }));
+ }
+diff --git a/src/app/(site)/locations/[slug]/page.tsx b/src/app/(site)/locations/[slug]/page.tsx
+index 5fb594d..ba23134 100644
+--- a/src/app/(site)/locations/[slug]/page.tsx
++++ b/src/app/(site)/locations/[slug]/page.tsx
+@@ -15,6 +15,10 @@ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.locations.find((p) => p.slug === slug);
+ 
+ /* Market pages: written for each market, honest about how we're present. */
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.locations.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/playbooks/[slug]/page.tsx b/src/app/(site)/playbooks/[slug]/page.tsx
+index 2c99220..745a8f0 100644
+--- a/src/app/(site)/playbooks/[slug]/page.tsx
++++ b/src/app/(site)/playbooks/[slug]/page.tsx
+@@ -7,6 +7,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.playbooks.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.playbooks.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/research/[slug]/page.tsx b/src/app/(site)/research/[slug]/page.tsx
+index 2616e2f..2260446 100644
+--- a/src/app/(site)/research/[slug]/page.tsx
++++ b/src/app/(site)/research/[slug]/page.tsx
+@@ -8,6 +8,10 @@ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.research.find((r) => r.slug === slug);
+ 
+ /* Reports that clear the gate; a study only with a complete, reviewed method. */
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.research.map((r) => ({ slug: r.slug }));
+ }
+diff --git a/src/app/(site)/services/[slug]/[industry]/page.tsx b/src/app/(site)/services/[slug]/[industry]/page.tsx
+index 209278a..55a40be 100644
+--- a/src/app/(site)/services/[slug]/[industry]/page.tsx
++++ b/src/app/(site)/services/[slug]/[industry]/page.tsx
+@@ -13,6 +13,10 @@ import { pageMetadata } from "@/seo/site";
+ 
+ type Props = { params: Promise<{ slug: string; industry: string }> };
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return publishedCombos.map((c) => ({ slug: c.service, industry: c.industry }));
+ }
+diff --git a/src/app/(site)/services/[slug]/page.tsx b/src/app/(site)/services/[slug]/page.tsx
+index 736d3dd..31cb1ed 100644
+--- a/src/app/(site)/services/[slug]/page.tsx
++++ b/src/app/(site)/services/[slug]/page.tsx
+@@ -24,6 +24,10 @@ const MODEL_SERVICES = new Set(["paid-media"]);
+ /* Services that show how a production agent is built. */
+ const ARCHITECTURE_SERVICES = new Set(["ai-agent-development", "custom-ai-development"]);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.services.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/solutions/[slug]/page.tsx b/src/app/(site)/solutions/[slug]/page.tsx
+index 8a7f4fa..b451d0d 100644
+--- a/src/app/(site)/solutions/[slug]/page.tsx
++++ b/src/app/(site)/solutions/[slug]/page.tsx
+@@ -13,6 +13,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.solutions.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.solutions.map((p) => ({ slug: p.slug }));
+ }
+diff --git a/src/app/(site)/use-cases/[slug]/page.tsx b/src/app/(site)/use-cases/[slug]/page.tsx
+index fe199ea..a1508f7 100644
+--- a/src/app/(site)/use-cases/[slug]/page.tsx
++++ b/src/app/(site)/use-cases/[slug]/page.tsx
+@@ -13,6 +13,10 @@ import { pageMetadata } from "@/seo/site";
+ type Props = { params: Promise<{ slug: string }> };
+ const get = (slug: string) => published.useCases.find((p) => p.slug === slug);
+ 
++/* Only the pages listed below exist; any other slug is a cached 404,
++   never rendered on demand. */
++export const dynamicParams = false;
++
+ export function generateStaticParams() {
+   return published.useCases.map((p) => ({ slug: p.slug }));
+ }

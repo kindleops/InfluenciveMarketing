@@ -1,0 +1,220 @@
+diff --git a/src/components/stage3/footer/index.tsx b/src/components/stage3/footer/index.tsx
+index bebede0..9b27ada 100644
+--- a/src/components/stage3/footer/index.tsx
++++ b/src/components/stage3/footer/index.tsx
+@@ -4,6 +4,7 @@
+    architectural element of the page, debossed like the verbs that open the
+    homepage. */
+ import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { brand } from "@/config/brand";
+ import { NAV, UTILITIES } from "@/components/stage3/nav/data";
+ import { FooterFold } from "./FooterFold";
+@@ -38,16 +39,16 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+               </Link>
+             </li>
+             <li>
+-              <Link href={UTILITIES.intelligence.href}>
++              <IntentLink href={UTILITIES.intelligence.href}>
+                 <span className={s.orb} aria-hidden="true" />
+                 Ask {brand.name} Intelligence
+-              </Link>
++              </IntentLink>
+             </li>
+             <li>
+-              <Link href="/architect">Project Architect</Link>
++              <IntentLink href="/architect">Project Architect</IntentLink>
+             </li>
+             <li>
+-              <Link href={UTILITIES.signIn.href}>Client sign in</Link>
++              <IntentLink href={UTILITIES.signIn.href}>Client sign in</IntentLink>
+             </li>
+           </ul>
+         </div>
+@@ -61,12 +62,12 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+                 <ul role="list">
+                   {c.href ? (
+                     <li>
+-                      <Link href={c.href}>{c.title} overview</Link>
++                      <IntentLink href={c.href}>{c.title} overview</IntentLink>
+                     </li>
+                   ) : null}
+                   {c.links.map((l) => (
+                     <li key={l.href + l.label}>
+-                      <Link href={l.href}>{l.label}</Link>
++                      <IntentLink href={l.href}>{l.label}</IntentLink>
+                     </li>
+                   ))}
+                 </ul>
+@@ -81,10 +82,10 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+         </p>
+         <ul role="list">
+           <li>
+-            <Link href="/privacy">Privacy</Link>
++            <IntentLink href="/privacy">Privacy</IntentLink>
+           </li>
+           <li>
+-            <Link href="/terms">Terms</Link>
++            <IntentLink href="/terms">Terms</IntentLink>
+           </li>
+           <li>
+             <a href="#">Back to top</a>
+diff --git a/src/components/stage3/nav/NavClient.tsx b/src/components/stage3/nav/NavClient.tsx
+index 21a6ab5..f42e42e 100644
+--- a/src/components/stage3/nav/NavClient.tsx
++++ b/src/components/stage3/nav/NavClient.tsx
+@@ -1,6 +1,7 @@
+ "use client";
+ 
+ import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+ import { brand } from "@/config/brand";
+ import { CURRENT_MAP, LAUNCHES, NAV, UTILITIES, type NavSection } from "./data";
+@@ -235,9 +236,9 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+         Skip to content
+       </a>
+       <nav ref={navRef} className={s.bar} aria-label="Primary" onPointerLeave={(e) => e.pointerType === "mouse" && open >= 0 && scheduleClose()} onPointerEnter={() => clearTimeout(closeTimer.current)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && open >= 0 && setOpen(-1)}>
+-        <Link href="/preview/home" className={s.wordmark} aria-current={current === "home" ? "page" : undefined}>
++        <IntentLink href="/preview/home" className={s.wordmark} aria-current={current === "home" ? "page" : undefined}>
+           {brand.name}
+-        </Link>
++        </IntentLink>
+ 
+         <ul className={s.items} role="list">
+           {NAV.map((sec, i) => {
+@@ -268,24 +269,24 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+                     <div className={s.statement}>
+                       <p className={s.statementLabel}>{sec.label}</p>
+                       <p className={s.statementText}>{sec.statement}</p>
+-                      <Link href={sec.href} className={s.statementLink} onClick={() => setOpen(-1)}>
++                      <IntentLink href={sec.href} className={s.statementLink} onClick={() => setOpen(-1)}>
+                         {sec.id === "capabilities" ? "All services" : sec.id === "company" ? "About us" : `All ${sec.label.toLowerCase()}`} <span aria-hidden="true">→</span>
+-                      </Link>
++                      </IntentLink>
+                     </div>
+                     <div className={s.groups}>
+                       {sec.groups.map((g, gi) => (
+                         <div key={g.title} className={s.group} onPointerEnter={() => setFocus((f) => (f.group === gi ? f : { group: gi, link: -1 }))}>
+                           {g.href ? (
+-                            <Link href={g.href} className={s.groupTitle} onFocus={() => setFocus({ group: gi, link: -1 })} onClick={() => setOpen(-1)}>
++                            <IntentLink href={g.href} className={s.groupTitle} onFocus={() => setFocus({ group: gi, link: -1 })} onClick={() => setOpen(-1)}>
+                               {g.title}
+-                            </Link>
++                            </IntentLink>
+                           ) : (
+                             <p className={s.groupTitle}>{g.title}</p>
+                           )}
+                           <ul role="list" data-dense={g.links.length > 6 || undefined}>
+                             {g.links.map((l, li) => (
+                               <li key={l.href + l.label}>
+-                                <Link
++                                <IntentLink
+                                   href={l.href}
+                                   className={s.link}
+                                   aria-current={isCurrentLink(l.href) ? "page" : undefined}
+@@ -295,7 +296,7 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+                                 >
+                                   <span className={s.linkLabel}>{l.label}</span>
+                                   {l.note && <span className={s.linkNote}>{l.note}</span>}
+-                                </Link>
++                                </IntentLink>
+                               </li>
+                             ))}
+                           </ul>
+@@ -311,13 +312,13 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+         </ul>
+ 
+         <div className={s.utils}>
+-          <Link href={UTILITIES.intelligence.href} className={s.intel}>
++          <IntentLink href={UTILITIES.intelligence.href} className={s.intel}>
+             <span className={s.orb} aria-hidden="true" />
+             {UTILITIES.intelligence.label}
+-          </Link>
+-          <Link href={UTILITIES.signIn.href} className={s.signin}>
++          </IntentLink>
++          <IntentLink href={UTILITIES.signIn.href} className={s.signin}>
+             {UTILITIES.signIn.label}
+-          </Link>
++          </IntentLink>
+           <Link href={UTILITIES.start.href} className={s.start}>
+             {UTILITIES.start.label}
+           </Link>
+@@ -332,9 +333,9 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+ 
+       <div id={`${uid}-sheet`} ref={sheetRef} className={s.sheet} hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu">
+         <div className={s.sheetTop}>
+-          <Link href="/preview/home" className={s.wordmark} onClick={() => setSheet(false)}>
++          <IntentLink href="/preview/home" className={s.wordmark} onClick={() => setSheet(false)}>
+             {brand.name}
+-          </Link>
++          </IntentLink>
+           <button
+             type="button"
+             className={s.closeBtn}
+@@ -361,19 +362,19 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+                     {sec.groups.map((g) => (
+                       <div key={g.title} className={s.accGroup}>
+                         {g.href ? (
+-                          <Link href={g.href} className={s.accGroupTitle} onClick={() => setSheet(false)}>
++                          <IntentLink href={g.href} className={s.accGroupTitle} onClick={() => setSheet(false)}>
+                             {g.title} <span aria-hidden="true">→</span>
+-                          </Link>
++                          </IntentLink>
+                         ) : (
+                           <p className={s.accGroupTitle}>{g.title}</p>
+                         )}
+                         <ul role="list">
+                           {g.links.map((l) => (
+                             <li key={l.href + l.label}>
+-                              <Link href={l.href} onClick={() => setSheet(false)} aria-current={isCurrentLink(l.href) ? "page" : undefined}>
++                              <IntentLink href={l.href} onClick={() => setSheet(false)} aria-current={isCurrentLink(l.href) ? "page" : undefined}>
+                                 {l.label}
+                                 {sec.id === "work" && l.note && <small>{l.note}</small>}
+-                              </Link>
++                              </IntentLink>
+                             </li>
+                           ))}
+                         </ul>
+@@ -387,19 +388,19 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+           <section className={s.rail} aria-label="Our own products">
+             <p className={s.railHead}>
+               <span>Our own products</span>
+-              <Link href="/work" onClick={() => setSheet(false)}>
++              <IntentLink href="/work" onClick={() => setSheet(false)}>
+                 All work <span aria-hidden="true">→</span>
+-              </Link>
++              </IntentLink>
+             </p>
+             <ul role="list">
+               {LAUNCHES.map((p) => (
+                 <li key={p.slug}>
+-                  <Link href={`/work/${p.slug}`} onClick={() => setSheet(false)}>
++                  <IntentLink href={`/work/${p.slug}`} onClick={() => setSheet(false)}>
+                     {/* eslint-disable-next-line @next/next/no-img-element -- small lazy thumbnails inside the menu dialog */}
+                     <img src={p.image} alt="" loading="lazy" decoding="async" />
+                     <b>{p.title}</b>
+                     <small>{p.status}</small>
+-                  </Link>
++                  </IntentLink>
+                 </li>
+               ))}
+             </ul>
+@@ -407,13 +408,13 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+         </div>
+         <div className={s.dock}>
+           <div className={s.dockRow}>
+-            <Link href={UTILITIES.intelligence.href} className={s.dockIntel} onClick={() => setSheet(false)}>
++            <IntentLink href={UTILITIES.intelligence.href} className={s.dockIntel} onClick={() => setSheet(false)}>
+               <span className={s.orb} aria-hidden="true" />
+               Ask Intelligence
+-            </Link>
+-            <Link href={UTILITIES.signIn.href} className={s.dockSign} onClick={() => setSheet(false)}>
++            </IntentLink>
++            <IntentLink href={UTILITIES.signIn.href} className={s.dockSign} onClick={() => setSheet(false)}>
+               {UTILITIES.signIn.label}
+-            </Link>
++            </IntentLink>
+           </div>
+           <Link href={UTILITIES.start.href} className={s.dockStart} onClick={() => setSheet(false)}>
+             {UTILITIES.start.label}

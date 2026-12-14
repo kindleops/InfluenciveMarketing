@@ -1,0 +1,176 @@
+diff --git a/src/components/layout/SiteFooter.tsx b/src/components/layout/SiteFooter.tsx
+index 4a5a519..c8399a0 100644
+--- a/src/components/layout/SiteFooter.tsx
++++ b/src/components/layout/SiteFooter.tsx
+@@ -1,4 +1,4 @@
+-import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { brand } from "@/config/brand";
+ import { footerNav, legalNav } from "@/config/navigation";
+ import { Wordmark } from "@/components/brand/BrandMark";
+@@ -46,9 +46,9 @@ export function SiteFooter() {
+ 
+         <div className={styles.grid}>
+           <div className={styles.brandCol}>
+-            <Link href="/" aria-label={`${brand.name} — home`} className={styles.brandLink}>
++            <IntentLink href="/" aria-label={`${brand.name} — home`} className={styles.brandLink}>
+               <Wordmark />
+-            </Link>
++            </IntentLink>
+             <p className="t-small">{brand.description}</p>
+           </div>
+ 
+@@ -58,9 +58,9 @@ export function SiteFooter() {
+               <ul role="list">
+                 {group.items.map((item) => (
+                   <li key={item.href + item.label}>
+-                    <Link href={item.href} className={styles.link}>
++                    <IntentLink href={item.href} className={styles.link}>
+                       {item.label}
+-                    </Link>
++                    </IntentLink>
+                   </li>
+                 ))}
+               </ul>
+@@ -90,9 +90,9 @@ export function SiteFooter() {
+           <ul role="list" className={styles.legal}>
+             {legalNav.map((l) => (
+               <li key={l.href}>
+-                <Link href={l.href} className={styles.link}>
++                <IntentLink href={l.href} className={styles.link}>
+                   {l.label}
+-                </Link>
++                </IntentLink>
+               </li>
+             ))}
+             <li>
+diff --git a/src/components/layout/SiteHeader.tsx b/src/components/layout/SiteHeader.tsx
+index 18a3434..a9792e3 100644
+--- a/src/components/layout/SiteHeader.tsx
++++ b/src/components/layout/SiteHeader.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { usePathname } from "next/navigation";
+ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+ import { Wordmark } from "@/components/brand/BrandMark";
+@@ -138,9 +138,9 @@ export function SiteHeader() {
+       >
+         <div className={styles.bar}>
+           <span className={styles.material} aria-hidden="true" />
+-          <Link href="/" className={styles.brand} aria-label={`${brand.name} — home`}>
++          <IntentLink href="/" className={styles.brand} aria-label={`${brand.name} — home`}>
+             <Wordmark animate />
+-          </Link>
++          </IntentLink>
+ 
+           <nav aria-label="Primary" className={styles.nav}>
+             <ul
+@@ -170,7 +170,7 @@ export function SiteHeader() {
+                       }
+                     : {})}
+                 >
+-                  <Link
++                  <IntentLink
+                     href={item.href}
+                     className={styles.link}
+                     aria-current={isActive(item.href) ? "page" : undefined}
+@@ -184,35 +184,35 @@ export function SiteHeader() {
+                         <path d="m2.5 4 2.5 2.5L7.5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                       </svg>
+                     )}
+-                  </Link>
++                  </IntentLink>
+                   {item.href === "/services" && (
+                     <div className={styles.mega}>
+                       <div className={styles.megaInner}>
+                         {servicesMenu.map((g) => (
+                           <div key={g.title} className={styles.megaCol} data-group={g.title}>
+-                            <Link href={g.href} className={styles.megaTitle}>
++                            <IntentLink href={g.href} className={styles.megaTitle}>
+                               {g.title}
+                               <span aria-hidden="true"> →</span>
+-                            </Link>
++                            </IntentLink>
+                             <ul role="list">
+                               {g.items.map((x) => (
+                                 <li key={x.href}>
+-                                  <Link href={x.href} className={styles.megaLink}>
++                                  <IntentLink href={x.href} className={styles.megaLink}>
+                                     <b>{x.label}</b>
+                                     {x.description && <span>{x.description}</span>}
+-                                  </Link>
++                                  </IntentLink>
+                                 </li>
+                               ))}
+                             </ul>
+                           </div>
+                         ))}
+                       </div>
+-                      <Link href="/services" className={styles.megaFoot}>
++                      <IntentLink href="/services" className={styles.megaFoot}>
+                         All services
+                         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                           <path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                         </svg>
+-                      </Link>
++                      </IntentLink>
+                     </div>
+                   )}
+                 </li>
+@@ -237,13 +237,13 @@ export function SiteHeader() {
+               <span className={styles.askOrb} aria-hidden="true" />
+               Ask
+             </button>
+-            <Link href={signInLink.href} className={styles.signIn} aria-current={isActive(signInLink.href) ? "page" : undefined}>
++            <IntentLink href={signInLink.href} className={styles.signIn} aria-current={isActive(signInLink.href) ? "page" : undefined}>
+               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                 <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.4" />
+                 <path d="M2.75 13.5c.9-2.3 2.9-3.5 5.25-3.5s4.35 1.2 5.25 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+               </svg>
+               <span className={styles.signInLabel}>{signInLink.label}</span>
+-            </Link>
++            </IntentLink>
+             <Button href={primaryCta.href} size="md" arrow magnetic className={styles.cta}>
+               {primaryCta.label}
+             </Button>
+@@ -284,20 +284,20 @@ export function SiteHeader() {
+           <ul role="list" className={styles.menuList}>
+             {primaryNav.map((item, i) => (
+               <li key={item.href} style={{ "--i": i } as CSSProperties}>
+-                <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
++                <IntentLink href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
+                   <span className={styles.menuIndex}>{String(i + 1).padStart(2, "0")}</span>
+                   <span className={styles.menuLabel}>{item.label}</span>
+                   <span className={styles.menuDesc}>{item.description}</span>
+-                </Link>
++                </IntentLink>
+               </li>
+             ))}
+             {mobileExtraNav.map((item, n) => (
+               <li key={item.href} style={{ "--i": primaryNav.length + n } as CSSProperties}>
+-                <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
++                <IntentLink href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
+                   <span className={styles.menuIndex}>{String(primaryNav.length + n + 1).padStart(2, "0")}</span>
+                   <span className={styles.menuLabel}>{item.label}</span>
+                   <span className={styles.menuDesc}>{item.description}</span>
+-                </Link>
++                </IntentLink>
+               </li>
+             ))}
+           </ul>
+@@ -317,10 +317,10 @@ export function SiteHeader() {
+               <span>Ask {brand.name} Intelligence</span>
+               <span className={styles.menuSignInHint}>Find what fits your business</span>
+             </button>
+-            <Link href={signInLink.href} className={styles.menuSignIn}>
++            <IntentLink href={signInLink.href} className={styles.menuSignIn}>
+               <span>Client sign in</span>
+               <span className={styles.menuSignInHint}>Projects, approvals and invoices</span>
+-            </Link>
++            </IntentLink>
+             {brand.email && (
+               <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
+                 {brand.email}

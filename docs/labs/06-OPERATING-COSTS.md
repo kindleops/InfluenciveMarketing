@@ -89,87 +89,99 @@ AI APIs.
 
 ## 7. Measured (14 Dec 2026, F-13D-LABS §08)
 
-### How each Labs route is served
+Revised by lane D1 (F-16D §1) on 14 Dec 2026 for the **whole website**, not Labs alone.
+Evidence and method: [doc 16](16-INFRASTRUCTURE.md). Patches:
+[`infra/`](infra/README.md). Earlier versions of this section assumed 2 Worker requests
+per view, then corrected it to 55 to 111 (doc 16 round 1); both are superseded by 7.2.
 
-The site was built with `npm run cf:build` (OpenNext 1.20.20, the site's own
-`open-next.config.ts`) and the Worker was run locally with `wrangler dev`. We also read
-the adapter's source (`static-assets-incremental-cache`).
+### 7.1 How the site is served and billed
 
 | What | Served by | Billed as |
 |---|---|---|
-| Labs pages (and every site page) | The Worker. Prerendered pages are stored under `cdn-cgi/_next_cache/`, which only the Worker can read. | A Worker request plus its CPU time |
-| `/labs/r/*.json` (registry), `/labs/previews/*`, `/labs/kits/*`, `/labs/sites/*` (downloads), `/_next/static/*` | Workers Static Assets directly; the Worker does not run | Free ("free and unlimited", section 1) |
-| `/preview/labs/*` | The Worker, which returns **404**: the local-only gate holds in a production-like build | A Worker request |
+| Every page, every RSC request (navigation and prefetch), route handlers (`/icon.svg`, `/robots.txt`, `/api/*`), and today `/_next/image` | The Worker (OpenNext). Prerendered pages are read from `cdn-cgi/_next_cache/` in the static assets, which only the Worker can read | One Worker request each, plus its CPU time |
+| `/_next/static/*` (JS, CSS, fonts), `public/` files (brand, images, video), Labs registry and downloads once released | Workers Static Assets; the Worker does not run | Free: "Requests to static assets are free and unlimited" |
+| Database | Postgres through Hyperdrive in production (`src/server/db/index.ts`); SQLite only on a developer's machine; D1 is not used | Hyperdrive on Workers Paid: queries "Unlimited", "connection pooling and query caching are included in Workers Paid plan, so do not incur any additional charges". The Postgres host is billed by its own provider (not Cloudflare; not priced here) |
+| Logs and traces | Workers Logs (`observability.enabled: true` in `wrangler.jsonc`), every invocation | Ingested and stored GB (below) |
+| Bandwidth | Cloudflare network | "There are no additional charges for data transfer (egress) or throughput (bandwidth)" |
 
-**Finding outside Labs (for the Phase II engineering owner):** in this build, 153 routes
-are dynamic (ƒ) and 6 are static (○). Next.js generated 311 pages at build time, but only 8
-entries reached OpenNext's cache. So ordinary public pages are rendered on every request
-instead of served from the prerender cache. The cause is in the site's foundation, not in
-Labs, and Labs did not change it. Labs routes should be confirmed static when the
-`(labs)` route group is created, so each Labs view costs a cache read rather than a full
-render.
+### 7.2 Inputs: measured locally, per page view
 
-### Request timings (local workerd, warm, six requests each)
-
-| Request | Wall time per request |
-|---|---|
-| `/` (rendered by the Worker) | 22 to 31 ms |
-| `/services` | 33 to 46 ms |
-| `/about` | 15 to 17 ms |
-| `/labs/r/registry.json` (static asset) | 2 to 4 ms |
-| `/labs/previews/*.webp` (static asset) | 2 to 3 ms |
-
-Local wall time is an upper bound on billable CPU time, because it includes I/O and
-start-up work that Cloudflare does not bill as CPU. We use **30 ms CPU per page view** as a
-conservative estimate. We also assume **two Worker requests per view**: the page itself
-plus one navigation or prefetch request. Static files add no cost.
-
-### Scenarios (Labs alone, published list prices from section 1)
-
-Workers Paid includes 10 million requests and 30 million CPU ms a month, shared with the
-rest of the site. Above that: $0.30 per million requests and $0.02 per million CPU ms.
-
-| Labs page views a month (illustrative) | Worker requests | CPU ms | Cost above the included allowance, if Labs used it alone |
+| Input | Today | With the patches (01–06, 09, 10) | Source and limits |
 |---|---|---|---|
-| 50,000 | 0.1 M | 1.5 M | $0 |
-| 500,000 | 1 M | 15 M | $0 |
-| 5,000,000 | 10 M | 150 M | about $2.40 (CPU) |
-| 20,000,000 (stress case) | 40 M | 600 M | about $20.40 ($9 requests and $11.40 CPU) |
+| Worker requests per view, mean of 11 public routes: desktop idle / scrolled; phone idle / scrolled | 57.7 / 115.4; 26.7 / 73.5 | 7.9 / 9.2; 7.2 / 9.2 | Exact counts, local workerd, Chromium (doc 16 §4.1) |
+| Planning figure (mean of the four, plus intent prefetches) | **68** | **12** (8.4 measured, plus about 4 for two hovered or touched links) | The intent allowance is an assumption |
+| Isolate CPU per Worker request | prefetch of a dynamic route 10 to 25 ms; rendered page 21 to 42 ms | cache hit 12 to 17 ms; full-route segment prefetch higher per request, far fewer requests | Local V8 profiler busy time on a quiet machine (doc 16 round 1); round 2 runs on a loaded machine gave the same ordering with higher absolute values. **Not billed CPU** |
+| Planning CPU per view | **about 1,370 ms** (68 × about 20 ms; round 1 measured 907 to 1,379 ms for one desktop view) | **about 190 ms** (12 × about 16 ms) | Local estimate; an upper bound is likely, because the profiler counts GC and VM work and runs with the inspector attached |
+| Database statements per view | public pages 0; workspace pages 4 to 52, plus one title query per detail prefetch on list pages | public 0; workspace the same | Local Postgres statement log (doc 16 F5) |
+| Bytes through the Worker per view (brotli estimate) | 412 KB desktop scrolled | 45 KB | Free either way (no egress charge) |
+| Bytes to the visitor, first view | about 1.3 MB (fonts 605 KB) | about 1.3 MB | Visitor cost, not account cost |
+| Log volume per invocation | not measurable locally | | **Assumption: 0.5 to 1.5 KB.** Staging gives the real figure |
 
-Registry fetches, preview images and downloads are static and cost nothing at any of these
-volumes. Analytics Engine events stay within its included 10 million data points up to the
-5 M scenario (and its billing is not yet active; section 1).
+### 7.3 Published list prices used (Workers Paid, read 14 Dec 2026)
 
-**Conclusion above superseded by section 7.1.** It rested on an assumed two Worker
-requests per view; the measured count is far higher.
+| Item | Included each month | Above that | Source |
+|---|---|---|---|
+| Plan | "minimum charge of $5 USD per month for an account" | | [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) |
+| Requests | "10 million included per month" | "+$0.30 per additional million" | same |
+| CPU time | "30 million CPU milliseconds included per month" | "+$0.02 per additional million CPU milliseconds" | same |
+| Static assets | "free and unlimited" | | same |
+| Bandwidth | "no additional charges for data transfer (egress) or throughput (bandwidth)" | | same |
+| Hyperdrive | queries "Unlimited" | no additional charges | [Hyperdrive pricing](https://developers.cloudflare.com/hyperdrive/platform/pricing/) |
+| Observability ingestion (Workers Logs, traces) | "50 GB per billing cycle" | "$0.25 per GB" | [Observability pricing](https://developers.cloudflare.com/observability/pricing/) ("takes effect on December 1, 2026") |
+| Observability storage | "10 GB-month per billing cycle" | "$0.10 per GB-month" | same; retention is 7 days ([Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)) |
+| D1 (not used; for comparison only) | 25 billion rows read, 50 million rows written, 5 GB | $0.001 per million rows read, $1.00 per million rows written, $0.75 per GB-month | [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) |
 
-### 7.1 Correction from the infrastructure investigation (doc 16)
+The included allowances are per account. The account is shared with the founder's other
+businesses (`wrangler.jsonc` header), so the real headroom is whatever they leave; the
+tables below show this site's usage as if it had the allowance to itself, and its gross
+usage so the shared total can be added up privately.
 
-Doc 16 counted Worker invocations for real page views in Chromium (local workerd,
-wrangler's local observability). One desktop view of `/` made **55 to 60** invocations,
-and **104 to 111** with scrolling; a phone view made 26 to 92. Only two or three of
-those are the page and its icon. The rest are `<Link>` prefetches from the header,
-mega-menu and footer, and every one of them runs the Worker, static or not.
+### 7.4 Site-wide scenarios (illustrative traffic, not forecasts)
 
-The cause of the "153 dynamic routes" finding is also now known: one `connection()` call
-in the root `not-found.tsx` (doc 16, F1). Fixing it makes the public pages static, but on
-its own it does not lower CPU for a whole view, because prefetches still run the Worker.
-The lever is prefetching on hover, focus or touch in the site chrome (doc 16, §6 step 5).
+Local estimates at list price, above the included allowances, with this site alone on the
+account. Storage of logs assumes the 7-day retention averages a quarter of a month's
+ingestion.
 
-Revised estimates. CPU here is the local V8 profiler's busy time, about 1,000 to 1,300 ms
-per view: an upper bound for comparing builds, not Cloudflare's billed CPU. The second
-case assumes intent prefetching brings a view to about 5 invocations at 25 ms each. Both
-are estimates, not measurements of production.
+| Page views a month | | Worker requests | Request cost | CPU (local estimate) | CPU cost | Log ingestion at 0.5 to 1.5 KB | Log cost | **Total above the $5 plan** |
+|---|---|---|---|---|---|---|---|---|
+| 100,000 | Today | 6.8 M | $0 | 137 M ms | $2.14 | 3 to 10 GB | $0 | **about $2** |
+| | Patched | 1.2 M | $0 | 19 M ms | $0 | 1 to 2 GB | $0 | **$0** |
+| 1,000,000 | Today | 68 M | $17.40 | 1,370 M ms | $26.80 | 34 to 102 GB | $0 to $14.40 | **about $44 to $59** |
+| | Patched | 12 M | $0.60 | 190 M ms | $3.20 | 6 to 18 GB | $0 | **about $4** |
+| 10,000,000 | Today | 680 M | $201 | 13,700 M ms | $273 | 340 to 1,020 GB | $79 to $265 | **about $555 to $740** |
+| | Patched | 120 M | $33 | 1,900 M ms | $37 | 60 to 180 GB | $3 to $36 | **about $73 to $106** |
 
-| Labs page views a month (illustrative) | As built today: 60 requests and 1,300 CPU ms per view | With intent prefetch: 5 requests and 125 CPU ms per view |
+- **Database:** $0 at Cloudflare in every row (Hyperdrive queries are unlimited on
+  Workers Paid). Public pages make no queries. Private pages are a small share of views;
+  their statements are paid for by the Postgres host's own plan, outside this table.
+- **Storage:** $0. Static assets carry no storage charge; the prerendered cache adds
+  102 MB in 224 files, inside the "100,000 files" and "25 MiB" per-file limits.
+- **Bandwidth:** $0 at any volume.
+- **Labs** adds its own page views at the same per-view figures; its registry, previews
+  and downloads are static and free.
+
+### 7.5 Local estimates versus production billing
+
+| Figure | How solid | What replaces it |
 |---|---|---|
-| 50,000 | about $0.70 (CPU) | $0 |
-| 500,000 | about $18.40 ($6.00 requests, $12.40 CPU) | about $0.65 (CPU) |
-| 5,000,000 | about $216 ($87 requests, $129 CPU) | about $16.40 ($4.50 requests, $11.90 CPU) |
+| Worker requests per view | Exact for the scenarios measured; real visitors scroll and hover differently | Workers Metrics request counts per path on staging, then production |
+| CPU per view | Local profiler busy time, likely an upper bound, absolute values sensitive to machine load | Workers Logs per-invocation CPU time on staging (billed CPU) |
+| Log bytes per invocation | Assumed | Observability ingestion shown in the dashboard after a staging run |
+| Database | Statement counts are exact; their cost is the Postgres host's | The host's own usage page |
 
-Revised conclusion: Labs stays cheap at modest volume either way, but the site's
-prefetching, not Labs itself, decides the cost at scale. Production figures should come
-from Workers Metrics on staging once the founder authorises a staging deploy (doc 16,
-§4.4); nothing paid needs enabling to measure. These are site-wide engineering changes for
-the Phase II owner, not Labs changes, and none of them touches preview authorisation,
-authentication, tenant isolation or private-page CSP (doc 16, risk table).
+A staging measurement (doc 16 §8) would give billed CPU per invocation, real log volume,
+compressed sizes, cold-start CPU and Hyperdrive latency, all with the founder's
+authorisation and without new spending. Setting `head_sampling_rate` below 1 in
+`observability` would cut log cost proportionally if the volume turns out high.
+
+### 7.6 Conclusion
+
+Today the website's prefetching, not its rendering and not Labs, decides the Cloudflare
+bill: about 68 Worker requests and over a second of CPU per view, and, with logging on for
+every invocation, a log bill of the same order as the request bill at high traffic. With
+the patches a view costs about 12 requests and about 190 ms of CPU (local estimate). Per
+1,000 views above the allowances that is about $0.0036 in requests and $0.0038 in CPU,
+against about $0.020 and $0.027 today. Requests then stay inside the included 10 million
+up to about 830,000 views a month; the CPU allowance, on the local estimate, lasts to
+about 160,000 views, and staging will show whether billed CPU is lower. None of this needs
+a new product or plan.
