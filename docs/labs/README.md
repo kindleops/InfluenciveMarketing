@@ -5,6 +5,11 @@ Status, 14 Dec 2026:
 - the plan was **approved in principle** (F-13D-LABS; decisions in `DECISIONS.md`);
 - the **Founding Collection (C0) is built for local review**, and the creative refinement
   round (F-14D-REFINE, `DIRECTIVE-REFINEMENT.md`) is done;
+- **round two (F-15D and F-16D, `DIRECTIVE-F15-F16.md`) is done**: Experience and
+  Developer modes, the Light room homepage, the Explore exhibition, redesigned component
+  applications, brand films, the Composer beta, production-build exclusion of Labs, the
+  infrastructure patches (proposed), licensing, names, commercial, discovery and integration
+  plans, the 25-resource dossier (24) and third-round independent reviews (`reviews/`);
 - nothing is deployed, published or posted.
 
 **Branch:** `claude/ascervon-labs`. Nothing is
@@ -54,13 +59,14 @@ builds that kind of thing for real.
 | 21 | [Commercial architecture (proposed)](21-COMMERCIAL.md) | F-16D §09 |
 | 22 | [Organic discovery](22-ORGANIC-DISCOVERY.md) | F-16D §10 |
 | 23 | [Phase II integration plan](23-PHASE-II-INTEGRATION.md) | F-16D §11 |
+| 24 | [Founding Collection dossier, 25 resources](24-DOSSIER.md) | F-16D §06 |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
 | · | [Builder brief](BUILDER-BRIEF.md) | Conventions for every lane |
 
 ## The Founding Collection (C0), local preview
 
-Run the site with `STAGE3_PREVIEW=on` and `next dev`, then open `/preview/labs`. These pages
+Run the site with `STAGE3_PREVIEW=on` and `next dev -H 127.0.0.1`, then open `/preview/labs`. These pages
 are local only: they return 404 on any hosted environment and in any production build.
 
 | Division | Items |
