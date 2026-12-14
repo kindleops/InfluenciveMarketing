@@ -188,6 +188,12 @@
 .node[data-queued] .pill { fill: rgba(255, 255, 255, 0.5); stroke: #cdcabf; stroke-dasharray: 3 3; }
 .node[data-queued] .pathText { fill: #a7aaa6; }
 .node[data-dim] { opacity: 0.22; }
+.node[data-unfound] { opacity: 0; pointer-events: none; }
+/* Before hydration the crawl has not started: show the empty depth grid,
+   not the finished map that the server rendered for readers without scripts. */
+@media (scripting: enabled) {
+  .app[data-boot] .graph > g:not(.col), .app[data-boot] .crawlText, .app[data-boot] .outline ul, .app[data-boot] .side > * { opacity: 0; }
+}
 .pathText { font-size: 11.5px; font-weight: 500; fill: var(--seo-ink); }
 .gOk { fill: var(--seo-green); }
 .gWarn { fill: var(--seo-amber); }

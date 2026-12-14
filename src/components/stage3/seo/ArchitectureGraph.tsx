@@ -55,6 +55,12 @@ type Props = {
 
 export function ArchitectureGraph({ g, fx, crawled, sel, onSelect, onOpen, lens, overlays, checking, changed, label }: Props) {
   const seen = (k: number) => k < crawled;
+  // Discovery: a URL appears once a fetched page links to it (or the sitemap
+  // names it), so the tree grows outward from the home page as it is crawled.
+  const found = (k: number) => {
+    const par = U[k].par;
+    return seen(k) || k === 0 || k === ORPHAN || (par != null && seen(par));
+  };
   const lensSet = lens ? new Set(ISSUE[lens].urls.map(([n]) => n)) : null;
   const pos = U.map((_, k) => posOf(k, g));
 
@@ -226,6 +232,7 @@ export function ArchitectureGraph({ g, fx, crawled, sel, onSelect, onOpen, lens,
             aria-label={`${x.p}, ${known ? `HTTP ${code}, ${STATE[stateOf(k, fx)].short}, link equity ${g.eq[k]}, ${open.length} open issue${open.length === 1 ? "" : "s"}` : "discovered, not fetched yet"}`}
             aria-disabled={!known}
             data-queued={!known ? "" : undefined}
+            data-unfound={!found(k) ? "" : undefined}
             data-sel={sel === k ? "" : undefined}
             data-tone={tone}
             data-frontier={frontier ? "" : undefined}

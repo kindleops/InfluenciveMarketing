@@ -10,8 +10,9 @@ import s from "./workbench.module.css";
 
 /* The audit workspace. Server-rendered with the crawl complete, so it reads
    in full without JavaScript. With JavaScript (and motion allowed) it rewinds
-   to mid-crawl (15 of 24 URLs fetched, populated graph, issues already
-   flagged), finishes the crawl live, then lets the visitor inspect, diagnose,
+   to the home page and crawls live: each URL appears when a fetched page
+   links to it, the inspector follows the crawler, and the finished crawl
+   settles on the canonical conflict. Then the visitor can inspect, diagnose,
    read the query data and ship fixes that a re-crawl verifies. */
 
 type View = "architecture" | "diagnosis" | "intelligence" | "remediation";
@@ -21,7 +22,7 @@ const VIEWS: { id: View; label: string; short: string }[] = [
   { id: "intelligence", label: "Search intelligence", short: "Queries" },
   { id: "remediation", label: "Remediation", short: "Fix" },
 ];
-const START = 15;
+const START = 1;
 const INITIAL_STAGED: Fx = { ...NONE, canonical: true, orphan: true, broken: true };
 
 function affectedBy(fx: Fx): number[] {
@@ -34,6 +35,9 @@ function affectedBy(fx: Fx): number[] {
 
 export default function Workbench() {
   const [crawled, setCrawled] = useState(U.length);
+  const [booted, setBooted] = useState(false);
+  // Until the visitor picks a URL, the inspector follows the crawler.
+  const [picked, setPicked] = useState(false);
   const [view, setView] = useState<View>("architecture");
   const [sel, setSel] = useState(5);
   const [lens, setLens] = useState<IssueId | null>(null);
@@ -62,15 +66,22 @@ export default function Workbench() {
       return;
     }
     setCrawled(from);
+    // An accelerating clock: the first fetches are read slowly enough to follow,
+    // then the crawler speeds up as the queue fills, about five seconds in all.
+    let at = 0;
     for (let k = from + 1; k <= U.length; k++) {
-      crawlTimers.current.push(window.setTimeout(() => setCrawled(k), (k - from) * 620));
+      at += Math.max(110, 420 - (k - from - 1) * 22);
+      crawlTimers.current.push(window.setTimeout(() => setCrawled(k), at));
     }
   }, []);
 
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Rewind the server-rendered complete crawl to mid-crawl; it replays once on screen.
+    // Rewind the server-rendered complete crawl to the home page; the crawl
+    // then plays once on screen. Until hydration the graph is hidden by CSS
+    // (scripting: enabled), so the finished map never flashes first.
     if (!reduced.current) setCrawled(START);
+    setBooted(true);
     const el = rootRef.current;
     let started = false;
     let inView = false;
@@ -101,6 +112,7 @@ export default function Workbench() {
 
   const select = (k: number) => {
     setSel(k);
+    setPicked(true);
     setSheet(true);
   };
   const openDiagnosis = (k: number) => {
@@ -166,7 +178,7 @@ export default function Workbench() {
   const graphLabel = `Site architecture of ${HOST}: ${Math.min(crawled, U.length)} of 24 URLs fetched, columns by click depth. Use arrow keys to move between URLs, Enter to open the diagnosis.`;
 
   return (
-    <div className={s.app} ref={rootRef} data-view={view} aria-label="Search audit workspace, example data" role="region">
+    <div className={s.app} ref={rootRef} data-view={view} data-boot={booted ? undefined : ""} aria-label="Search audit workspace, example data" role="region">
       {/* Application bar */}
       <div className={s.bar}>
         <div className={s.property}>
@@ -242,7 +254,7 @@ export default function Workbench() {
         {view === "architecture" && (
           <aside className={s.side} data-sheet={sheet ? "" : undefined} aria-label="Selected URL details">
             <button type="button" className={s.sheetClose} onClick={() => setSheet(false)} aria-label="Close details">Close</button>
-            <Inspector k={sel} g={g} fx={live} staged={staged} onStage={toggleStage} onDiagnose={() => openDiagnosis(sel)} onSelect={(k) => setSel(k)} />
+            <Inspector k={!done && !picked && crawled > 0 ? crawled - 1 : sel} g={g} fx={live} staged={staged} onStage={toggleStage} onDiagnose={() => openDiagnosis(sel)} onSelect={(k) => setSel(k)} />
           </aside>
         )}
         {view === "remediation" && (
