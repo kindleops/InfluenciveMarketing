@@ -347,3 +347,11 @@
   .dollyTrack { height: auto; }
   .dollySticky { position: relative; }
 }
+
+/* Skip layout, paint and image decode of the reels below the fold until they
+   near the viewport. The reel and duet stack every frame in one place, so
+   without this a phone decodes a dozen captures on first load. */
+.house, .request, .reading, .spec, .credits { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+@media (max-width: 760px) {
+  .house, .request, .reading, .spec, .credits { contain-intrinsic-size: auto 1800px; }
+}

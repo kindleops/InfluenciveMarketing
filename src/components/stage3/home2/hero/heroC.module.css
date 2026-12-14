@@ -1,0 +1,122 @@
+/* Hero C: monumental type. Three words in black chrome that turn to optical
+   glass when their part of the system runs. */
+
+.hero {
+  --hdr: 68px;
+  --vbr: 0.17674; /* word viewBox height / width (152 / 860) */
+  display: grid;
+}
+.defs { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+
+.backdrop {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(48% 40% at 30% 46%, rgb(47 91 255 / 0.1), transparent 72%),
+    radial-gradient(80% 60% at 50% 110%, rgb(47 91 255 / 0.1), transparent 70%),
+    linear-gradient(180deg, #050608 0%, #08090c 60%, #060709 100%);
+}
+/* an architectural grid on the wall, fading toward the edges */
+.backdrop::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+    linear-gradient(180deg, rgb(255 255 255 / 0.03) 1px, transparent 1px) 0 0 / 100% 96px;
+  mask-image: radial-gradient(80% 70% at 45% 45%, #000 20%, transparent 80%);
+}
+
+.inner {
+  inline-size: 100%; max-inline-size: 1720px; margin-inline: auto;
+  padding: calc(var(--hdr) + clamp(16px, 3.6vh, 48px)) var(--s3-gutter) clamp(22px, 3.4vh, 44px);
+  display: grid; grid-template-rows: auto auto; align-content: space-between; row-gap: 28px;
+  min-block-size: inherit;
+}
+
+.h1 { margin: 0; font: inherit; }
+.words {
+  --lh: min(calc((100svh - 330px) / 3), calc((min(100vw, 1720px) - 2 * var(--s3-gutter) - 360px) * var(--vbr)), 290px);
+  display: grid; row-gap: clamp(2px, 0.9vh, 12px);
+}
+.line {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 3vw, 56px);
+}
+.word { display: block; block-size: max(var(--lh), 56px); inline-size: auto; aspect-ratio: 860 / 152; overflow: visible; }
+
+.glyphs { font-family: var(--s3-sans); font-weight: 800; font-size: 200px; }
+.depth1 { fill: #08090b; }
+.depth2 { fill: #030304; }
+.behind { transition: opacity 700ms var(--s3-ease-out); }
+.spot { mix-blend-mode: screen; }
+.bevel { fill: none; stroke: url(#hc-bevel); stroke-width: 1.5; }
+
+/* ---- activity: code */
+.code text { font: 400 13px var(--s3-mono); }
+.tk { fill: #8fa8ff; }
+.ts { fill: #b9c8ff; }
+.ti { fill: #f1f0ec; }
+.tp { fill: #9a9993; }
+.tc { fill: #6f7aa6; }
+.tn { fill: #f0ad3c; }
+.caret { fill: #dfe6ff; }
+
+/* ---- activity: workflow */
+.lane { stroke: rgb(143 168 255 / 0.16); stroke-width: 1; stroke-dasharray: 2 5; }
+.route { fill: none; stroke: #4a72ff; stroke-width: 2.5; stroke-linejoin: round; }
+.node rect { fill: #0a1240; stroke: #8fa8ff; stroke-width: 2; }
+.nodeP rect { fill: #2a1d05; stroke: #f0ad3c; stroke-width: 2; }
+.pk { fill: #dfe6ff; }
+.pkOk { fill: #3fc38a; }
+.pkWait { fill: #f0ad3c; }
+
+/* ---- activity: demand */
+.vgrid { stroke: rgb(143 168 255 / 0.12); stroke-width: 1; }
+.s1 { fill: none; stroke: #dfe6ff; stroke-width: 3; stroke-linejoin: round; }
+.s2 { fill: none; stroke: #6f8cff; stroke-width: 2.5; stroke-linejoin: round; }
+.s3 { fill: none; stroke: #3fc38a; stroke-width: 2; stroke-linejoin: round; }
+.scan { stroke: #fff; stroke-width: 1.5; opacity: 0.6; }
+
+/* ---- captions beside each word */
+.cap { display: grid; gap: 8px; align-content: center; max-inline-size: 300px; padding-inline-start: 18px; border-inline-start: 1px solid rgb(255 255 255 / 0.1); transition: border-color 500ms; }
+.line[data-lit] .cap { border-color: var(--s3-accent); }
+.capN { font: 500 12px/1 var(--s3-mono); color: #7b7a75; }
+.capN b { font: 600 15px/1 var(--s3-sans); color: #a4a39e; margin-inline-start: 6px; transition: color 500ms; }
+.line[data-lit] .capN b { color: #f4f3ef; }
+.capT { font: 400 14.5px/1.45 var(--s3-sans); color: #8a8984; transition: color 500ms; }
+.line[data-lit] .capT { color: #c9c8c3; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1.3 var(--s3-mono); color: #6c6b67; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #3a3a3e; flex: none; }
+.status[data-tone="run"] { color: #8fa8ff; }
+.status[data-tone="run"]::before { background: #2f5bff; box-shadow: 0 0 8px #2f5bff; }
+.status[data-tone="ok"] { color: #3fc38a; }
+.status[data-tone="ok"]::before { background: #22a36a; }
+.status[data-tone="wait"] { color: #f0ad3c; }
+.status[data-tone="wait"]::before { background: #f0ad3c; }
+
+/* ---- the foot: what we do, and the way in */
+.foot {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 48px; row-gap: 22px;
+  padding-block-start: 22px; border-block-start: 1px solid rgb(255 255 255 / 0.08);
+}
+.lead { max-inline-size: 46rem; }
+.actions { display: grid; gap: 16px; justify-items: end; }
+.tools { display: flex; align-items: center; gap: 16px; }
+
+@media (max-width: 1100px) {
+  .foot { grid-template-columns: minmax(0, 1fr); }
+  .actions { justify-items: start; }
+  .cap { padding-inline-start: 14px; }
+  .capT { font-size: 13.5px; }
+}
+
+/* Phone: the words take the full measure; the captions run beneath each one
+   as a single live line. */
+@media (max-width: 760px) {
+  .inner { padding-block-start: calc(var(--hdr) + 16px); row-gap: 20px; align-content: start; }
+  .words { row-gap: 12px; }
+  .line { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .word { inline-size: 100%; block-size: auto; }
+  .cap { max-inline-size: none; padding-inline-start: 10px; gap: 4px; }
+  .capT { display: none; }
+  .capN b { font-size: 14px; }
+  .foot { padding-block-start: 18px; row-gap: 18px; }
+  .tools { flex-wrap: wrap; gap: 10px; }
+}

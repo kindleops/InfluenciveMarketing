@@ -1,0 +1,45 @@
+/* Editor surfaces shared by the engineering demos. Machine text only. */
+.lines {
+  --lh: 20px;
+  min-inline-size: max-content;
+  padding-block: 10px;
+  font: 400 12px/var(--lh) var(--s3-mono);
+  color: #c9cacc;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+.line { position: relative; display: flex; white-space: pre; padding-inline-end: 18px; }
+.line[data-cur] { background: rgb(255 255 255 / 0.035); }
+.line[data-flash]::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: var(--s3-accent); }
+.line[data-mark="run"] { background: linear-gradient(90deg, rgb(47 91 255 / 0.28), rgb(47 91 255 / 0.08) 70%, transparent); }
+.line[data-mark="run"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 2px; background: var(--s3-accent-glint); box-shadow: 0 0 10px var(--s3-accent); }
+.line[data-mark="ok"]::before { content: ""; position: absolute; inset-block: 4px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: rgb(34 163 106 / 0.8); }
+.ln { flex: none; inline-size: 40px; padding-inline-end: 14px; text-align: end; color: #7c7d82; user-select: none; }
+.line[data-cur] .ln { color: #a4a39e; }
+.lt { flex: none; }
+
+.p { color: #7b7a75; }
+.tag { color: #c7d3ff; }
+.key { color: #8fa8ff; }
+.str { color: #dccfb3; }
+.num { color: #f0efe9; }
+.attr { color: #a9b3cc; }
+.fn { color: #ffffff; }
+.type { color: #c7d3ff; }
+.com { color: #8b8c91; }
+.sel { background: rgb(47 91 255 / 0.42); border-radius: 2px; color: #fff; }
+
+.caret {
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1.15em;
+  vertical-align: -0.2em;
+  margin-inline: -1px;
+  border-radius: 1px;
+  background: #f4f3ef;
+  box-shadow: 0 0 8px rgb(143 168 255 / 0.6);
+  animation: blink 1.05s steps(1) infinite;
+  animation-play-state: paused;
+}
+[data-active] .caret { animation-play-state: running; }
+@keyframes blink { 50% { opacity: 0; } }

@@ -1,0 +1,53 @@
+/* Shared by the three hero alternatives: CTAs, the lead, the section frame. */
+
+.hero {
+  --ink: #ecebe6;
+  --dim: #a4a39e;
+  --mute: #8a8984;
+  --line: rgb(255 255 255 / 0.08);
+  --line2: rgb(255 255 255 / 0.14);
+  position: relative;
+  isolation: isolate;
+  min-block-size: max(100svh, 700px);
+  background: #060709;
+  color: var(--ink);
+  overflow: clip;
+}
+
+.lead {
+  margin: 0;
+  max-inline-size: 40rem;
+  font: 400 clamp(16px, 1.15vw, 19px) / 1.55 var(--s3-sans);
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.lead strong { color: var(--ink); font-weight: 520; }
+
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.primary {
+  display: inline-flex; align-items: center; gap: 14px;
+  block-size: 52px; padding: 0 22px 0 24px; border-radius: 2px;
+  background: linear-gradient(180deg, #f4f3ef, #d6d5d0);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 12px 32px -12px rgb(0 0 0 / 0.9);
+  color: #0d0e11; font: 620 15px/1 var(--s3-sans); font-variation-settings: "wdth" 104;
+  text-decoration: none; white-space: nowrap;
+  transition: transform var(--s3-micro) var(--s3-ease-out);
+}
+.primary svg { transition: transform var(--s3-ui) var(--s3-ease-out); }
+.primary:hover svg { transform: translateX(3px); }
+.primary:active { transform: translateY(1px); }
+.secondary {
+  display: inline-flex; align-items: center; gap: 12px; min-block-size: 44px;
+  color: #e6e5e0; font: 520 15px/1 var(--s3-sans); text-decoration: none; white-space: nowrap;
+  border-block-end: 1px solid rgb(255 255 255 / 0.18);
+  transition: border-color var(--s3-micro);
+}
+.secondary:hover { border-color: var(--s3-accent-glint); }
+.play {
+  inline-size: 26px; block-size: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #c9d4ff 0%, #4a72ff 48%, #13216e 100%);
+  box-shadow: 0 0 0 4px rgb(47 91 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.play svg { inline-size: 12px; block-size: 12px; fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.syn { margin: 0; font: 400 12px/1.4 var(--s3-mono); color: #8d8a84; }
