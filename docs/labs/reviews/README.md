@@ -120,3 +120,25 @@ unreadable are now kept readable with a "Correct the contrast" control in both k
 - **Browsers:** WebKit stands in for Safari; real Apple devices remain a launch task.
 - **WebGL:** headless runs use software rendering, so GPU performance on real devices is
   untested.
+
+## Round three: creative review 3 and technical review 3 (14 Dec)
+
+**Creative review 3** (`review-creative-3.md`): N2 to N9, S4 and S13 resolved or close. New
+must-fix R1 (home hero glass read as chrome with colour lines) was fixed by lane L1: tube
+columns with one index, visible refraction of the window, sea and headlands, no hairlines,
+floor-to-ceiling columns, re-rendered posters. Remaining for the founder's eye: the upper
+frame is mostly dark and small edge artefacts show under software rendering; a real-GPU check
+is still required. Should-fix R2 to R8 were fixed by lanes L2, L7 and L9 (whole-word posters,
+phone posters from phone layouts, "Light bends here" limited to two places, three distinct
+division layouts, opaque bars, Fenwright film holds each scene, Halvarre phone caption below
+the product, Composer Launch no longer covers the headline).
+
+**Technical review 3** (`review-technical-3.md`): 0 critical, 0 high, 4 medium, 18 low.
+M1 (clipped long headline words), M2 (confirmations announced into an inert region) and M3
+(failing custom accent) are fixed in the Composer; M4 (stale pointer positions) is fixed in
+the width-axis headline 0.3.1. The dev server now listens on 127.0.0.1 only, and stray log
+files were removed. Deferred lows are recorded in doc 17 §9.
+
+**Composer disposition:** the technical review's conditions (M1 and M2) are met, so the
+Composer is ready for inclusion as an **experimental beta** in the Founding Collection,
+subject to the founder's decision. It stays labelled experimental, with its limits stated.
