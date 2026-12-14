@@ -25,6 +25,7 @@ import {
   type Scale,
   type Seed,
 } from "@/labs/tools/oklch-palette/palette";
+import { KITS, brandRoles, kitImportHref, type RolePick } from "@/labs/tools/oklch-palette/handoff";
 import { useUrlState } from "../../_site/url-state";
 import { ExportPanel, Status, useBenchTop, useNote, writeClipboard } from "../../_site/tool-bench/bench-client";
 import b from "../../_site/tool-bench/bench.module.css";
@@ -114,6 +115,8 @@ export function Tool() {
     return `ascervon.com/labs/tools/oklch-palette${qs ? `?${qs}` : ""}`;
   }, [st]);
 
+  const roles = useMemo(() => brandRoles(scales, names, settings), [scales, names, settings]);
+
   const exportsTabs = useMemo(() => {
     const o = { p3: st.p3, source };
     return [
@@ -201,6 +204,8 @@ export function Tool() {
 
       <Matrix scales={scales} names={names} fg={st.fg} bg={st.bg} min={st.min} onFg={(v) => set("fg", v)} onBg={(v) => set("bg", v)} onMin={(v) => set("min", v)} />
 
+      <Handoff roles={roles} />
+
       <section className={s.section} aria-labelledby="exports-title">
         <div className={s.sectionHead}>
           <h2 id="exports-title" className={s.h2}>
@@ -214,6 +219,63 @@ export function Tool() {
         <ExportPanel label="Export format" tabs={exportsTabs} value={st.out} onChange={(v) => set("out", v)} />
       </section>
     </div>
+  );
+}
+
+/* ---------------- Hand-off to Brand Studio ---------------- */
+
+function Handoff({ roles }: { roles: RolePick[] }) {
+  const primary = roles[0].hex;
+  return (
+    <section className={s.section} aria-labelledby="handoff-title">
+      <div className={s.sectionHead}>
+        <h2 id="handoff-title" className={s.h2}>
+          Open in a brand kit
+        </h2>
+        <p className={s.hint}>Five roles travel in the link. The kit fits them to its own palette and checks contrast as its customiser does.</p>
+      </div>
+      <div className={s.handoff}>
+        <table className={s.roleTable}>
+          <caption className={b.sr}>How the palette maps to brand kit roles</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kit role</th>
+              <th scope="col">Colour</th>
+              <th scope="col">Taken from, and why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {roles.map((r) => (
+              <tr key={r.role}>
+                <th scope="row">{r.role}</th>
+                <td>
+                  <span className={s.roleChip} style={{ background: r.hex }} aria-hidden="true" />
+                  <code>{r.hex}</code>
+                </td>
+                <td>
+                  {r.from}
+                  <span className={s.roleRule}>{r.rule}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className={s.handoffActions}>
+          {KITS.map((k) => (
+            <a key={k.id} className={b.btn} href={kitImportHref(k.id, roles)}>
+              Open in {k.title}
+            </a>
+          ))}
+          <a className={b.btnQuiet} href={`/preview/labs/tools/share-ready-head?accent=${primary.replace("#", "%23")}`}>
+            Primary as a social card accent
+          </a>
+          <p className={s.hint}>
+            Change a seed&apos;s role above to change what travels: the Accent role, for instance, picks the accent. Fenwright and Halvarre are fictional brands; the link
+            only carries colours.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 

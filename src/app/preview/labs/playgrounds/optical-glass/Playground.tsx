@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
-import { Check, CopyButton, Range, Segments, clamp, oneOf, useLiveUrlState } from "../../ui/optical-glass/controls";
+import { Check, Range, Segments, clamp, oneOf, useLiveUrlState } from "../../ui/optical-glass/controls";
+import { componentLink } from "./component-link";
 import { createGlassRenderer, halfSize, type GlassRenderer, type Profile, type Scene, type Shape } from "./glass-gl";
 import { drawPlate, loadPlateFonts, type PlateFonts } from "./plate";
 import s from "./playground.module.css";
@@ -263,6 +264,11 @@ export function Playground() {
   };
 
   const preset = presetOf(v);
+  const exportGeom = (() => {
+    const [hx, hy, r] = halfSize(v.shape as Shape, v.size);
+    return { hx, hy, r, bezel: Math.min(v.bezel, hx, hy) };
+  })();
+  const asComponent = componentLink(v, exportGeom.r, exportGeom.bezel);
   const jsx = (() => {
     const [hx, hy, r] = halfSize(v.shape as Shape, v.size);
     return [
@@ -282,6 +288,31 @@ export function Playground() {
       "</OpticalGlass>",
     ].join("\n");
   })();
+
+  const [manual, setManual] = useState<"jsx" | "link" | null>(null);
+  const manualRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (manual) manualRef.current?.focus();
+  }, [manual]);
+  const copy = async (what: "jsx" | "link") => {
+    const text = what === "jsx" ? jsx : link();
+    let ok = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      setManual(null);
+      setStatus(what === "jsx" ? "Copied the component JSX" : "Copied a link to these settings");
+    } else {
+      setManual(what);
+      setStatus("Clipboard unavailable here. The text is selected below: press Ctrl+C or Cmd+C to copy it.");
+    }
+  };
 
   const savePng = () => {
     const c = renderer.current && glCanvas.current ? glCanvas.current : poster.current;
@@ -426,13 +457,30 @@ export function Playground() {
           <button type="button" className={s.primary} onClick={savePng}>
             Download PNG
           </button>
-          <CopyButton label="Copy as component" text={() => jsx} className={s.secondary} />
-          <CopyButton label="Copy share link" text={link} className={s.secondary} />
+          <button type="button" className={s.secondary} onClick={() => copy("jsx")}>
+            Copy as component
+          </button>
+          <a className={s.secondary} href={asComponent.href}>
+            Open as a component
+          </a>
+          <button type="button" className={s.secondary} onClick={() => copy("link")}>
+            Copy share link
+          </button>
           <button type="button" className={s.secondary} onClick={reset}>
             Reset
           </button>
           <p className={s.status} role="status">
             {status}
+          </p>
+          {manual ? (
+            <label className={s.manual}>
+              <span>{manual === "link" ? "Share link, selected for copying" : "Component JSX, selected for copying"}</span>
+              <textarea ref={manualRef} readOnly rows={manual === "link" ? 3 : 8} value={manual === "link" ? link() : jsx} onFocus={(e) => e.currentTarget.select()} />
+            </label>
+          ) : null}
+          <p className={s.handoff}>
+            Open as a component carries the profile, bezel, thickness, index, dispersion, frost, radius, light angle and plate to the optical glass component page
+            {asComponent.clamped.length ? `; its controls stop sooner, so ${asComponent.clamped.join(", ")}` : ""}.
           </p>
         </div>
 

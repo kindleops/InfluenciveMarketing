@@ -13,6 +13,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ToolPage
+      works={[
+        { kind: "Brand kit · fictional", title: "Fenwright", href: "/preview/labs/kits/fenwright", note: "Open in Fenwright sends primary, accent, ink, paper and neutral to its customiser." },
+        { kind: "Brand kit · fictional", title: "Halvarre", href: "/preview/labs/kits/halvarre", note: "The same five roles, fitted to Halvarre's labels and contrast rules." },
+        { kind: "Tool", title: "Share-ready head", href: "/preview/labs/tools/share-ready-head", note: "Your primary as the accent of the 1200 × 630 social card." },
+        { kind: "Tools", title: "All tools", href: "/preview/labs/tools", note: "What each tool exports and how they connect." },
+      ]}
       info={{ code: item.code, title: item.title, version: item.version, license: item.license, description: item.description, href: item.href }}
       how={
         <>

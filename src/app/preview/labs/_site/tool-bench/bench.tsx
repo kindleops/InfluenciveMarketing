@@ -4,9 +4,13 @@
    the related service. Shared verbatim by the T1, T3 and T8 pages. */
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { LabsChrome } from "../LabsChrome";
 import { ShareLink } from "./bench-client";
 import s from "./bench.module.css";
+
+/** A related resource for the "Works with" strip: what it is and what travels between them. */
+export type WorksWith = { title: string; href: string; kind: string; note: string };
 
 export type ToolInfo = { code: string; title: string; version: string; license: string; description: string; href: string };
 
@@ -17,6 +21,7 @@ export function ToolPage({
   limits,
   service,
   extra,
+  works,
 }: {
   info: ToolInfo;
   children: ReactNode;
@@ -24,6 +29,7 @@ export function ToolPage({
   limits: ReactNode;
   service: ReactNode;
   extra?: ReactNode;
+  works?: WorksWith[];
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,6 +63,23 @@ export function ToolPage({
           </header>
 
           {children}
+
+          {works?.length ? (
+            <nav className={s.works} aria-label="Works with">
+              <p className={s.worksLabel}>Works with</p>
+              <ul className={s.worksList}>
+                {works.map((w) => (
+                  <li key={w.href + w.title}>
+                    <Link href={w.href} className={s.worksLink}>
+                      <span className={s.worksKind}>{w.kind}</span>
+                      <span className={s.worksTitle}>{w.title}</span>
+                      <span className={s.worksNote}>{w.note}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
 
           <div className={s.doc}>
             <section className={s.docBlock} aria-labelledby="how">

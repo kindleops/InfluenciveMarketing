@@ -272,3 +272,39 @@
     border-top: 1px solid var(--l-line);
   }
 }
+
+/* Hand-off to the component page, and the manual-copy fallback. */
+a.secondary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.handoff {
+  flex-basis: 100vw;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+
+.manual {
+  flex-basis: 100vw;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+.manual textarea {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--l-line-2);
+  background: #060708;
+  color: #d4d2cd;
+  font-family: var(--l-code);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
