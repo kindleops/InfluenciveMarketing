@@ -25,7 +25,6 @@ export function architectAvailability(): ArchitectAvailability {
 const cap = (v: unknown, n: number) =>
   typeof v === "string"
     ? v
-        // eslint-disable-next-line no-control-regex
         .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]+/g, " ")
         .trim()
         .slice(0, n)

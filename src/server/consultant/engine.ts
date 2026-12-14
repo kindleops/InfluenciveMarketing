@@ -304,7 +304,6 @@ export function cleanTurns(v: unknown): Turn[] | null {
     const role = (t as { role?: unknown }).role;
     const text = (t as { text?: unknown }).text;
     if ((role !== "visitor" && role !== "consultant") || typeof text !== "string") return null;
-    // eslint-disable-next-line no-control-regex
     out.push({ role, text: text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, LIMITS.chars) });
   }
   return out;

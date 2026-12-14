@@ -120,7 +120,6 @@ export type UtmKey = (typeof UTM_KEYS)[number];
 export const clean = (v: unknown, max: number): string =>
   typeof v === "string"
     ? v
-        // eslint-disable-next-line no-control-regex
         .replace(/[\u0000-\u001f\u007f]+/g, " ")
         .replace(/\s+/g, " ")
         .trim()
@@ -131,7 +130,6 @@ export const clean = (v: unknown, max: number): string =>
 export const cleanText = (v: unknown, max: number): string =>
   typeof v === "string"
     ? v
-        // eslint-disable-next-line no-control-regex
         .replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ")
         .replace(/\n{3,}/g, "\n\n")
         .trim()
