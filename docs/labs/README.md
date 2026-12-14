@@ -48,6 +48,13 @@ builds that kind of thing for real.
 | 15 | [Registry and browser verification](15-VERIFICATION.md) | F-13D-LABS §07 |
 | 16 | [Infrastructure: why routes run the Worker](16-INFRASTRUCTURE.md) | F-14D-REFINE §08 |
 | 17 | [Composer architecture and proof of concept](17-COMPOSER.md) | F-14D-REFINE §04 |
+| 18 | [Licensing architecture (proposed)](18-LICENSING.md) | F-16D §07 |
+| 19 | [Third-party assets and dependencies](19-THIRD-PARTY.md) | F-16D §07 |
+| 20 | [Fictional names: preliminary research](20-FICTIONAL-NAMES.md) | F-16D §08 |
+| 21 | [Commercial architecture (proposed)](21-COMMERCIAL.md) | F-16D §09 |
+| 22 | [Organic discovery](22-ORGANIC-DISCOVERY.md) | F-16D §10 |
+| 23 | [Phase II integration plan](23-PHASE-II-INTEGRATION.md) | F-16D §11 |
+| C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
 | · | [Builder brief](BUILDER-BRIEF.md) | Conventions for every lane |
 
