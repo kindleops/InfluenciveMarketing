@@ -118,11 +118,6 @@ export function KitsDiptych() {
           <Plate key={e.href} entry={e} span={12 / Math.min(2, kits.length)} ratio="13 / 24" level={2} eager={i === 0} />
         ))}
       </div>
-      <div className={s.diptychFacts}>
-        {kits.map((e) => (
-          <Facts key={e.href} e={e} />
-        ))}
-      </div>
     </div>
   );
 }
@@ -168,7 +163,7 @@ export function SiteSpread() {
   );
 }
 
-/** Playgrounds: each a working stage, full width, with its facts in one line. */
+/** Playgrounds: each a working stage, full width; the plate's label is the one line of facts. */
 export function PlaygroundStages() {
   const items = ENTRIES.filter((e) => e.kind === "playground");
   return (
@@ -178,7 +173,6 @@ export function PlaygroundStages() {
           <div className={s.stageWall}>
             <Plate entry={e} span={12} ratio={i === 0 ? "9 / 21" : "8 / 21"} feature level={2} eager={i === 0} />
           </div>
-          <Facts e={e} />
         </section>
       ))}
     </div>
