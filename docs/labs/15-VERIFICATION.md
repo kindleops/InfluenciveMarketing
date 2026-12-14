@@ -99,9 +99,21 @@ documented use, and the findings are gone. The machine-readable result is
 - 11 static pages;
 - the ZIP holds 58 files, with no `.env*`, `node_modules`, `.next` or manifests.
 
-**Cloudflare build** (`npm run cf:build`) passes. In local workerd:
-- `/preview/labs` returns 404, so the local-only gate holds in a production-like build;
-- registry and preview files are served as static assets.
+**Cloudflare build** (`npm run cf:build`) passes, re-run after the refinement round
+(14 Dec, 08:30 UTC). In local workerd:
+- every Labs page returns 404, including the new ones (`/preview/labs`, `/explore`,
+  `/releases`, a component page, the Composer), so the local-only gate holds in a
+  production-like build;
+- registry JSON, preview images and the kit and site ZIPs under `public/labs` (3 MB) are
+  served as static assets with status 200.
+
+**Before this branch is merged into anything that deploys:** the pages are gated, but the
+files in `public/labs` are not. A deploy would publish the registry, previews and
+downloads at `/labs/...` before the founder has approved a release. Nothing in them is
+confidential (MIT source, fictional kits, example data), but publishing them unapproved
+would break the release discipline in F-14D-REFINE §10. Move them out of `public/` (for
+example into the sanitised distribution repository, D5) or add them only in the release
+commit.
 
 Doc 06 §7 has the timings; doc 16 has the infrastructure investigation.
 
