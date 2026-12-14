@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { LabsChrome } from "../_site/LabsChrome";
-import { liveCollections, type Entry } from "../_site/discovery/catalog";
+import { coverOf, displayTitle, liveCollections, type Entry } from "../_site/discovery/catalog";
 import { FavoritesCount } from "../_site/discovery/FavoritesCount";
 import { Poster } from "../_site/discovery/Poster";
 import d from "../_site/division.module.css";
@@ -24,7 +24,7 @@ function Contents({ entries }: { entries: { entry: Entry }[] }) {
           <span className={s.contentsNo} aria-hidden="true">
             {i + 1}
           </span>
-          <Link href={entry.href}>{entry.title}</Link>
+          <Link href={entry.href}>{displayTitle(entry)}</Link>
         </li>
       ))}
     </ol>
@@ -35,7 +35,7 @@ export default function Page() {
   const cols = liveCollections();
   return (
     <LabsChrome division="explore">
-      <main id="main" className={d.main}>
+      <main id="main" className={d.main} data-flush="">
         <header className={s.head}>
           <p className={s.where}>
             <Link href="/preview/labs/explore">Explore</Link> · Collections
@@ -46,7 +46,7 @@ export default function Page() {
 
         <ol className={s.covers}>
           {cols.map((c, i) => {
-            const lead = c.entries[0]?.entry;
+            const lead = coverOf(c);
             const layout = LAYOUT[i % LAYOUT.length];
             const href = `/preview/labs/collections/${c.slug}`;
             return (

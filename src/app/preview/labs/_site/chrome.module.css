@@ -30,7 +30,8 @@
   --a-ink-2: var(--l-ink-2);
   --a-line: var(--l-line);
   --a-accent: var(--l-accent-glint);
-  background: rgba(11, 12, 14, 0.92);
+  /* Opaque: nothing scrolling beneath may show through the header. */
+  background: #0b0c0e;
   border-bottom: 1px solid var(--l-line);
 }
 
@@ -104,6 +105,13 @@
   border: 1px solid var(--l-line-2);
 }
 
+/* No keyboard hint on touch screens. */
+@media (hover: none) and (pointer: coarse) {
+  .search kbd {
+    display: none;
+  }
+}
+
 /* The menu's preview pane */
 .preview {
   display: grid;
@@ -127,6 +135,13 @@
   line-height: 1.15;
   font-weight: 680;
   letter-spacing: -0.01em;
+}
+
+.previewNote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--l-ink-2);
 }
 
 .previewText {

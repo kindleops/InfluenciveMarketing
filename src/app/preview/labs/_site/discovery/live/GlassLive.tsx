@@ -88,8 +88,8 @@ export default function GlassLive() {
         dispersion={0}
         blur={0}
         radius={10}
-        tint="#101215"
-        opacity={0.12}
+        tint="#dfe6ee"
+        opacity={0.06}
         role="slider"
         tabIndex={0}
         aria-label="Glass position"

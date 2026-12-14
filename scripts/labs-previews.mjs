@@ -65,11 +65,14 @@ const FORMATS = [
   { name: "tablet", suffix: "-tablet", W: 768, H: 1024, out: [900, 1200], kinds: ["site"] },
 ];
 
+/** Pages captured where they sit at the top of the page (their own sticky header would cover a scrolled target). */
+const NATURAL = new Set(["site-fenwright"]);
+
 /** Query strings to capture with, where the default state is hung elsewhere already. */
 const CAPTURE = {
   // The homepage leads with the default "Light bends here" plate; everywhere
   // else the playground shows its flint-bar preset on obsidian.
-  "playground-optical-glass": "?tone=obsidian&shape=slab&size=300&bezel=40&n=1.62&thick=64&disp=0.12&spec=0.8&profile=chamfer&text=Flint%20glass%2C%20n%201.62",
+  "playground-optical-glass": "?tone=obsidian&shape=slab&size=300&bezel=40&n=1.62&thick=64&disp=0.12&spec=0.8&profile=chamfer&text=Flint%20glass",
 };
 
 /** The selector chain, most specific first. Every entry ends at "main". */
@@ -95,6 +98,7 @@ const HIDE = `
   nextjs-portal, [data-labs-chrome], [data-poster-hide], [role="toolbar"], [data-stage-tool],
   [role="tablist"][aria-label="Page mode"], section[aria-label$=", experience"] > :not(:first-child) {
     visibility: hidden !important;
+    opacity: 0 !important;
   }
   *, *::before, *::after { caret-color: transparent !important; }
 `;
@@ -145,7 +149,8 @@ async function capture(e, key, f) {
   }
   const focus = (await handle.getAttribute("data-labs-poster")) || "top";
   const ratio = f.out[0] / f.out[1];
-  const toTop = () => handle.evaluate((el, top) => window.scrollBy(0, el.getBoundingClientRect().top - top), rule === "first screen of main" ? HEADER : 0);
+  const toTop = () =>
+    NATURAL.has(key) ? page.evaluate(() => window.scrollTo(0, 0)) : handle.evaluate((el, top) => window.scrollBy(0, el.getBoundingClientRect().top - top), rule === "first screen of main" ? HEADER : 0);
   await toTop();
   await page.waitForTimeout(800);
   let b = await handle.boundingBox();
@@ -171,8 +176,14 @@ from PIL import Image
 im = Image.open(${JSON.stringify(png)}).convert("RGB")
 w, h = im.size
 t = ${f.out[0]} / ${f.out[1]}
-if w / h > t:
+if w / h > t * 1.12:
     nw = int(h * t); x = (w - nw) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((x, 0, x + nw, h))
+elif w / h > t:
+    # A little too wide: keep every word and extend the ground above and below instead.
+    nh = int(round(w / t)); top = im.getpixel((w // 2, 0)); bottom = im.getpixel((w // 2, h - 1))
+    canvas = Image.new("RGB", (w, nh), top)
+    canvas.paste(Image.new("RGB", (w, nh - (nh - h) // 2), bottom), (0, (nh - h) // 2))
+    canvas.paste(im, (0, (nh - h) // 2)); im = canvas
 else:
     nh = int(w / t); y = (h - nh) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((0, y, w, y + nh))
 im = im.resize((${f.out[0]}, ${f.out[1]}), Image.LANCZOS)

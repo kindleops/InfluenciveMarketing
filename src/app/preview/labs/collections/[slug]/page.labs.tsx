@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { COLLECTIONS } from "@/content/labs/collections";
 import { LabsChrome } from "../../_site/LabsChrome";
-import { liveCollections } from "../../_site/discovery/catalog";
+import { coverOf, liveCollections } from "../../_site/discovery/catalog";
 import { Plate } from "../../_site/discovery/Gallery";
 import { Poster } from "../../_site/discovery/Poster";
 import d from "../../_site/division.module.css";
@@ -33,10 +33,10 @@ export default async function Page({ params }: Props) {
   const at = all.findIndex((x) => x.slug === c.slug);
   const next = all[(at + 1) % all.length];
   const others = all.filter((x) => x.slug !== c.slug && x.slug !== next.slug);
-  const lead = c.entries[0]?.entry;
+  const lead = coverOf(c);
   return (
     <LabsChrome division="explore">
-      <main id="main" className={d.main}>
+      <main id="main" className={d.main} data-flush="">
         <header className={`${s.colHead} ${s.toned}`} data-tone={c.tone}>
           <p className={s.where}>
             <Link href="/preview/labs/collections">Collections</Link> · {c.entries.length} pieces, in reading order

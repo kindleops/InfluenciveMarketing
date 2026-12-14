@@ -190,8 +190,8 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   const start = performance.now();
   const p0 = PRESETS[clamp(opts.preset ?? 0, 0, PRESETS.length - 1)];
   // `target` is where input or drift asks the light to be; `cur` follows it.
-  const target = { az: -0.06, elK: 1, px: 0, preset: PRESETS.indexOf(p0) };
-  const cur = { az: -0.06, elK: 1, px: 0 };
+  const target = { az: p0.az, elK: 1, px: 0, preset: PRESETS.indexOf(p0) };
+  const cur = { az: p0.az, elK: 1, px: 0 };
   const look = { el: p0.el, sun: [...p0.sun], skyLo: [...p0.skyLo], skyHi: [...p0.skyHi], sea: [...p0.sea], expo: p0.expo };
   let lastInput = -1e9;
 
@@ -212,6 +212,8 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   let alive = true;
   let first = true;
   let settled = false;
+  // New input since the last frame (when the light jumps rather than glides).
+  let dirty = false;
   let drawnScale = 0;
 
   const ambientOn = () => !isStill() && !paused && !slow;
@@ -320,7 +322,8 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
       return;
     }
     const left = step(dt, now);
-    const moving = left > 2e-4 || (ambientOn() && now - lastInput > 6000);
+    const moving = left > 2e-4 || dirty || (ambientOn() && now - lastInput > 6000);
+    dirty = false;
     if (moving) {
       govern(now);
       lastDraw = now;
@@ -389,6 +392,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   const input = () => {
     lastInput = performance.now();
     settled = false;
+    dirty = true;
     wake();
   };
 

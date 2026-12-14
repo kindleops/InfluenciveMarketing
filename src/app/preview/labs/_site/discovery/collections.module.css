@@ -626,9 +626,10 @@
     margin-inline: calc(-1 * var(--l-gutter));
   }
 
+  /* Phone covers use the phone poster, whole and upright. */
   .coverFrame,
   .cover[data-layout] .coverFrame {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     box-shadow: none;
   }
 
@@ -638,7 +639,7 @@
   }
 
   .colBanner {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     margin-inline: calc(-1 * var(--l-gutter));
   }
 

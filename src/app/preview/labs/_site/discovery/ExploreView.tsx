@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { useUrlState } from "../url-state";
 import { useFavorites } from "../favorites";
@@ -46,6 +46,10 @@ export function ExploreView() {
   // A filtered link always opens the index: the exhibition is never filtered.
   const view = st.view === "index" || filtered ? "index" : "gallery";
   const searchId = useId();
+  const panelId = useId();
+  // On phones the facets fold behind one button, so the first result is in the first screen.
+  const [facetsOpen, setFacetsOpen] = useState(false);
+  const active = (st.kind !== "all" ? 1 : 0) + (st.family !== "all" ? 1 : 0) + (st.fav ? 1 : 0);
 
   const rooms = ROOMS.filter((r) => roomHrefs(r).some((h) => byHref(h)));
   const total = ENTRIES.length;
@@ -118,7 +122,13 @@ export function ExploreView() {
         <h2 id="explore-index" className={s.srOnly}>
           Results
         </h2>
-        <div className={s.indexFilters}>
+        <button type="button" className={s.facetToggle} aria-expanded={facetsOpen} aria-controls={panelId} onClick={() => setFacetsOpen((o) => !o)}>
+          <span>
+            Filter{active ? ` (${active} on)` : ""} · {list.length} of {ENTRIES.length}
+          </span>
+          <span aria-hidden="true">{facetsOpen ? "−" : "+"}</span>
+        </button>
+        <div id={panelId} className={s.indexFilters} data-open={facetsOpen ? "" : undefined}>
           <Filters st={st} set={setFilter} count={list.length} total={ENTRIES.length} search={false} />
           {filtered ? (
             <button

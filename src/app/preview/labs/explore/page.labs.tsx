@@ -10,7 +10,7 @@ export const metadata = { title: "Explore", description: "The Founding Collectio
 export default function Page() {
   return (
     <LabsChrome division="explore">
-      <main id="main" className={s.main} data-page="explore">
+      <main id="main" className={s.main} data-page="explore" data-flush="">
         <ExploreView />
       </main>
     </LabsChrome>

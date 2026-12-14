@@ -148,7 +148,7 @@ writeFileSync(
       name: `${slug}-example-site`,
       version: item.version,
       private: true,
-      description: `${item.title}: ${item.description}`,
+      description: `${brand} example website by Ascervon Labs (fictional brand). ${item.description}`,
       license: "SEE LICENSE IN LICENSE",
       scripts: { dev: "next dev", build: "next build", start: "next start", typecheck: "next typegen && tsc --noEmit" },
       dependencies: { next: dep("next"), react: dep("react"), "react-dom": dep("react-dom") },

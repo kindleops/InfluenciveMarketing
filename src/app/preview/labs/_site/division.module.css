@@ -78,3 +78,8 @@
 .lede + .lede {
   margin-top: 14px;
 }
+
+/* Pages that end on a full-width band run straight into the footer. */
+.main[data-flush] {
+  padding-bottom: 0;
+}

@@ -24,7 +24,6 @@ export function Poster({ entry, eager = false, className, style, phone = true }:
   return (
     <picture className={s.picture}>
       {phone ? <source media={PHONE_MEDIA} srcSet={phonePreviewOf(entry)} width={800} height={1000} /> : null}
-      {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
       <img src={previewOf(entry)} alt="" width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} className={className} style={style} onError={() => setBroken(true)} />
     </picture>
   );

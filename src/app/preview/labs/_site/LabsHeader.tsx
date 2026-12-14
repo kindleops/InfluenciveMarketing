@@ -63,10 +63,44 @@ export function buildSections(entries: CatalogEntry[]): MegaSection[] {
 
 const byHref = (href: string) => ENTRIES.find((x) => x.href === href);
 
+/** For the Explore menu's own links: the piece that opens each way in, and a line about it. */
+const WAY_IN: Record<string, { href: string; note: string }> = {
+  "/preview/labs/explore": { href: "/preview/labs/ui/caustic-field", note: "Five rooms, most pieces running. The first room opens on the caustic field." },
+  "/preview/labs/explore?view=index": { href: "/preview/labs/ui/trace-waterfall", note: "Every resource as text, with search, facets, versions and related pieces." },
+  "/preview/labs/collections": { href: "/preview/labs/ui/citation-answer", note: "Five reading orders, each with a note on every piece." },
+  "/preview/labs/collections/favourites": { href: "/preview/labs/kits/halvarre", note: "The pieces you mark, kept in this browser only." },
+  "/preview/labs/releases": { href: "/preview/labs/ui/mega-menu", note: "What each release adds, piece by piece." },
+};
+
+function wayIn(link: MegaLink): { e: CatalogEntry; title: string; note: string } | null {
+  const w = WAY_IN[link.href];
+  if (w) {
+    const e = byHref(w.href);
+    return e ? { e, title: link.label, note: w.note } : null;
+  }
+  const c = COLLECTIONS.find((x) => link.href === `/preview/labs/collections/${x.slug}`);
+  if (c) {
+    const e = byHref(c.slug === "light-and-glass" ? "/preview/labs/ui/caustic-field" : c.items[0]?.href ?? "");
+    return e ? { e, title: c.title, note: c.line } : null;
+  }
+  return null;
+}
+
 /** The menu's preview pane: the poster, then facts the link does not already say. */
 function Preview({ link }: { link: MegaLink }) {
   const e = byHref(link.href);
-  if (!e) return null;
+  if (!e) {
+    const w = wayIn(link);
+    if (!w) return null;
+    return (
+      <div className={s.preview}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+        <img className={s.previewImg} src={previewOf(w.e)} alt="" width={800} height={500} loading="lazy" decoding="async" />
+        <p className={s.previewTitle}>{w.title}</p>
+        <p className={s.previewNote}>{w.note}</p>
+      </div>
+    );
+  }
   return (
     <div className={s.preview}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}

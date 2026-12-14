@@ -119,9 +119,11 @@
   position: absolute;
   transform: translate(-50%, -50%);
   width: clamp(170px, 46%, 360px);
-  min-height: 76px;
+  min-height: 92px;
   display: grid;
-  align-items: center;
+  /* The label rides in the bar's lower right, so the figure stays readable through the glass. */
+  align-items: end;
+  justify-items: end;
   cursor: grab;
   touch-action: none;
 }
@@ -131,6 +133,7 @@
 }
 
 .glassLabel {
+  padding: 0 4px 2px 0;
   font-size: 13px;
   font-variation-settings: "wdth" 90;
   letter-spacing: 0.01em;

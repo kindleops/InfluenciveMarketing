@@ -417,7 +417,10 @@ void main() {
       float polish = 0.8 + 0.2 * vnoise(p.xz * 0.45) - 0.12 * vnoise(p.xz * 6.0 + 7.0);
       float F = fresnel(-rd.y);
       vec3 r = reflect(rd, vec3(0.0, 1.0, 0.0));
-      col += traceLite(p + vec3(0.0, 0.002, 0.0), r) * F * 0.42 * polish;
+      vec3 rc = traceLite(p + vec3(0.0, 0.002, 0.0), r);
+      // Honed stone softens what it mirrors: highlights are compressed, so the sun never stamps the window's shape on the floor.
+      rc /= 1.0 + max(rc.r, max(rc.g, rc.b)) * 0.6;
+      col += rc * F * 0.5 * polish;
     } else {
       col = surface(p, rd, nr);
     }
