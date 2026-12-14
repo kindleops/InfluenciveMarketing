@@ -100,10 +100,23 @@ const stageTour = async (p) => {
 };
 
 /* ---------- what to capture ---------- */
+/* Component pages: Experience mode (default) and Developer mode, desktop and phone. */
+const expTour = async (p) => {
+  const box = await p.locator('section[aria-label$=", experience"]').first().boundingBox().catch(() => null);
+  const y = box ? box.y + box.height * 0.5 : 450;
+  await sweep(p, y, 160, 1280, 24);
+  await wait(p, 900);
+  await scroll(p, 900, 120, 90);
+};
 const ui = (slug, play) => ({
   resource: `ui-${slug}`,
   path: `/preview/labs/ui/${slug}`,
-  interactions: [...(play ? [{ name: "use", act: play }] : []), { name: "stage-tools", act: stageTour }],
+  shotModes: [["experience", ""], ["developer", "?mode=developer"]],
+  interactions: [
+    { name: "experience", act: expTour },
+    { name: "experience-phone", viewport: PHONE, act: async (p) => { await wait(p, 1500); await scroll(p, 1400, 140, 100); } },
+    { name: "developer", path: `/preview/labs/ui/${slug}?mode=developer`, act: async (p) => { if (play) await play(p); await stageTour(p); } },
+  ],
 });
 
 const TARGETS = [
@@ -126,6 +139,11 @@ const TARGETS = [
     ],
   },
   { resource: "collections", path: "/preview/labs/collections", interactions: [{ name: "browse", act: async (p) => scroll(p, 2400) }] },
+  {
+    resource: "favourites",
+    path: "/preview/labs/collections/favourites",
+    interactions: [{ name: "saved-pieces", act: async (p) => { await p.evaluate(() => { try { localStorage.setItem("ascervon-labs:favorites", JSON.stringify(["/preview/labs/ui/optical-glass", "/preview/labs/kits/halvarre", "/preview/labs/tools/oklch-palette"])); } catch {} }); await p.reload({ waitUntil: "networkidle" }); await wait(p, 1500); await scroll(p, 1600); } }],
+  },
   { resource: "releases", path: "/preview/labs/releases", interactions: [{ name: "browse", act: async (p) => scroll(p, 2000) }] },
   {
     resource: "command-palette-site",
@@ -238,23 +256,25 @@ for (const t of TARGETS) {
   if (shots && t.shots !== false) {
     const dir = join(OUT, "screenshots", t.resource);
     mkdirSync(dir, { recursive: true });
+    for (const [mode, query] of t.shotModes ?? [["", ""]])
     for (const [name, viewport] of [["1440", DESK], ["768", { width: 768, height: 1024 }], ["390", PHONE]]) {
-      const ctx = await browser.newContext({ viewport, deviceScaleFactor: name === "390" ? 2 : 1, hasTouch: name === "390" });
+      const ctx = await browser.newContext({ viewport, deviceScaleFactor: name === "768" ? 1 : 2, hasTouch: name === "390" });
       await ctx.addInitScript(HIDE_DEV);
       const p = await ctx.newPage();
       const errors = [];
       p.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
       try {
-        const res = await p.goto(BASE + t.path, { waitUntil: "networkidle", timeout: 90000 });
+        const res = await p.goto(BASE + t.path + query, { waitUntil: "networkidle", timeout: 90000 });
         await wait(p, 1500);
-        await p.screenshot({ path: join(dir, `${name}-first.jpg`), quality: 84, type: "jpeg" });
+        const tag = mode ? `${mode}-${name}` : name;
+        await p.screenshot({ path: join(dir, `${tag}-first.jpg`), quality: 84, type: "jpeg" });
         /* walk the page once so lazy sections mount before the full capture */
         await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } window.scrollTo(0, 0); });
         await wait(p, 800);
-        await p.screenshot({ path: join(dir, `${name}-full.jpg`), quality: 78, type: "jpeg", fullPage: true });
-        entry.screenshots.push({ width: name, status: res?.status(), errors });
+        await p.screenshot({ path: join(dir, `${tag}-full.jpg`), quality: 78, type: "jpeg", fullPage: true });
+        entry.screenshots.push({ width: name, mode, status: res?.status(), errors });
       } catch (e) {
-        entry.screenshots.push({ width: name, error: String(e).slice(0, 200) });
+        entry.screenshots.push({ width: name, mode, error: String(e).slice(0, 200) });
       }
       await ctx.close();
     }
