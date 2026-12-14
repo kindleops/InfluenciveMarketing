@@ -1,33 +1,37 @@
-/* Editor surfaces shared by the engineering demos. Machine text only. */
+/* Editor surfaces shared by the engineering demos. Machine text only.
+   Each demo themes the editor through these custom properties: the front end
+   sets a warm Geist Mono theme, the back end a cool Plex Mono blueprint. */
 .lines {
   --lh: 20px;
   min-inline-size: max-content;
   padding-block: 10px;
-  font: 400 12px/var(--lh) var(--s3-mono);
-  color: #c9cacc;
+  font: 400 var(--code-size, 12px)/var(--lh) var(--code-font, var(--s3-mono));
+  color: var(--c-text, #c9cacc);
   font-variant-ligatures: none;
   tab-size: 2;
 }
-.line { position: relative; display: flex; white-space: pre; padding-inline-end: 18px; }
-.line[data-cur] { background: rgb(255 255 255 / 0.035); }
-.line[data-flash]::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: var(--s3-accent); }
-.line[data-mark="run"] { background: linear-gradient(90deg, rgb(47 91 255 / 0.28), rgb(47 91 255 / 0.08) 70%, transparent); }
-.line[data-mark="run"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 2px; background: var(--s3-accent-glint); box-shadow: 0 0 10px var(--s3-accent); }
-.line[data-mark="ok"]::before { content: ""; position: absolute; inset-block: 4px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: rgb(34 163 106 / 0.8); }
-.ln { flex: none; inline-size: 40px; padding-inline-end: 14px; text-align: end; color: #7c7d82; user-select: none; }
-.line[data-cur] .ln { color: #a4a39e; }
+.line { position: relative; display: flex; white-space: pre; padding-inline-end: 18px; transition: background 260ms; }
+.line[data-cur] { background: var(--c-cur, rgb(255 255 255 / 0.035)); }
+.line[data-flash]::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: var(--c-flash, var(--s3-accent)); }
+.line[data-mark="run"] { background: var(--c-run-bg, linear-gradient(90deg, rgb(47 91 255 / 0.28), rgb(47 91 255 / 0.08) 70%, transparent)); }
+.line[data-mark="run"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 2px; background: var(--c-run, var(--s3-accent-glint)); box-shadow: 0 0 10px var(--c-run, var(--s3-accent)); }
+.line[data-mark="ok"]::before { content: ""; position: absolute; inset-block: 4px; inset-inline-start: 0; inline-size: 2px; border-radius: 2px; background: var(--c-ok, rgb(34 163 106 / 0.8)); }
+.line[data-mark="link"] { background: var(--c-link-bg, rgb(47 91 255 / 0.16)); box-shadow: inset 0 1px 0 var(--c-link-edge, rgb(143 168 255 / 0.3)), inset 0 -1px 0 var(--c-link-edge, rgb(143 168 255 / 0.3)); }
+.line[data-mark="link"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 3px; background: var(--c-link, var(--s3-accent)); }
+.ln { flex: none; inline-size: var(--gutter, 40px); padding-inline-end: 14px; text-align: end; color: var(--c-ln, #7c7d82); user-select: none; font-variant-numeric: tabular-nums; }
+.line[data-cur] .ln, .line[data-mark="link"] .ln { color: var(--c-ln-cur, #a4a39e); }
 .lt { flex: none; }
 
-.p { color: #7b7a75; }
-.tag { color: #c7d3ff; }
-.key { color: #8fa8ff; }
-.str { color: #dccfb3; }
-.num { color: #f0efe9; }
-.attr { color: #a9b3cc; }
-.fn { color: #ffffff; }
-.type { color: #c7d3ff; }
-.com { color: #8b8c91; }
-.sel { background: rgb(47 91 255 / 0.42); border-radius: 2px; color: #fff; }
+.p { color: var(--c-p, #7b7a75); }
+.tag { color: var(--c-tag, #c7d3ff); }
+.key { color: var(--c-key, #8fa8ff); }
+.str { color: var(--c-str, #dccfb3); }
+.num { color: var(--c-num, #f0efe9); }
+.attr { color: var(--c-attr, #a9b3cc); }
+.fn { color: var(--c-fn, #ffffff); }
+.type { color: var(--c-type, #c7d3ff); }
+.com { color: var(--c-com, #8b8c91); font-style: var(--c-com-style, normal); }
+.sel { background: var(--c-sel, rgb(47 91 255 / 0.42)); border-radius: 2px; color: #fff; }
 
 .caret {
   display: inline-block;
@@ -36,8 +40,8 @@
   vertical-align: -0.2em;
   margin-inline: -1px;
   border-radius: 1px;
-  background: #f4f3ef;
-  box-shadow: 0 0 8px rgb(143 168 255 / 0.6);
+  background: var(--c-caret, #f4f3ef);
+  box-shadow: 0 0 8px var(--c-caret-glow, rgb(143 168 255 / 0.6));
   animation: blink 1.05s steps(1) infinite;
   animation-play-state: paused;
 }

@@ -1,20 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useLive, useTimeline, ease, span } from "../live/hooks";
+import { memo, useMemo, useRef, useState, type RefObject } from "react";
+import { useLive, useTimeline, useFrame, ease, span } from "../live/hooks";
 import { Transport, Scenarios, Synthetic } from "../live/Controls";
-import { CodeLines, plan, typed } from "./code";
+import { CodeLines, plan, still, typed, type Plan, type View } from "./code";
 import { useFit } from "./fit";
-import { FILES, JOBS, LIVE_JOB, STATUS_LABEL, STEPS, TAB_ORDER, type Job, type Theme } from "./feData";
+import { RoomArt } from "./art";
+import { D5, FILES, LIVE_STAY, S, STATUS_LABEL, STAYS, STEPS, SWEEP, TAB_ORDER, type Comp, type Stay, type Step, type Theme } from "./feData";
 import s from "./fe.module.css";
 
 /*
- * Front end, being built. A developer writes a dispatch console for Halden
- * (fictional) in eight edits; after each save the preview hot-reloads in a
- * desktop frame and a phone frame that share one state. The code on screen
- * is the code for what appears: a component line typed is a component that
- * appears, a token changed is a surface restyled, a container query typed is
- * the phone layout fixing itself. Everything renders from (beat, progress).
+ * Front end, being built. The demo opens on the finished product: the front
+ * desk of Hollowmere (fictional), a group of country house hotels, with
+ * today's arrivals, the stay, the room and the car that meets the train. The
+ * editor walks the code that makes each component, then the build rewinds and
+ * plays forward edit by edit. After each save the preview hot-reloads in a
+ * desktop frame and a phone frame that share one state, and the line that
+ * produces a component is wired to it as it mounts. Everything renders from
+ * (beat, progress).
  */
 
 type Ui = {
@@ -24,61 +27,115 @@ type Ui = {
   list: boolean;
   styled: boolean;
   split: boolean;
-  data: "none" | "skeleton" | "loaded";
+  data: "fixture" | "skeleton" | "loaded";
   rows: number;
   selected: boolean;
-  assigned: boolean;
+  sent: boolean;
   toast: number;
   cursor: { x: number; y: number; o: number; down: number } | null;
   responsive: boolean;
   live: number;
-  crew: number;
+  car: number;
   hmr: number;
   theme: Theme;
+  link: Comp | null;
+  rewind: number;
 };
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const save = (b: number) => STEPS[b].w[1] + 0.07;
 
-function derive(i: number, p: number, theme: Theme, done: (sub: string) => boolean): Ui {
+/** The opening beat: the finished app, a sweep from code to component, then a rewind. */
+function opening(p: number, theme: Theme, hold: boolean): Ui {
+  const r = hold ? 0 : ease(span(p, 0.6, 0.95));
+  const on = (x: number) => r < x;
+  const sw = hold ? -1 : Math.floor((p - 0.05) / 0.105);
+  return {
+    shell: on(0.93),
+    rail: on(0.86),
+    header: on(0.82),
+    list: on(0.78),
+    styled: on(0.68),
+    split: on(0.58),
+    data: on(0.48) ? "loaded" : "fixture",
+    rows: on(0.48) ? 6 : 0,
+    selected: on(0.3),
+    sent: on(0.22),
+    toast: 0,
+    cursor: null,
+    responsive: on(0.4),
+    live: on(0.1) ? 1 : 0,
+    car: on(0.22) ? 0.62 : 0,
+    hmr: 0,
+    theme,
+    link: p >= 0.05 && sw >= 0 && sw < SWEEP.length ? SWEEP[sw].comp : null,
+    rewind: r,
+  };
+}
+
+function derive(i: number, p: number, theme: Theme, done: (sub: string) => boolean, link: Comp | null, hold: boolean): Ui {
+  if (i === S.result) return opening(p, theme, hold);
   const after = (b: number, x: number) => i > b || (i === b && p >= x);
-  const w = (b: number) => STEPS[b].w[1] + 0.07;
-  let data: Ui["data"] = "none";
+  let data: Ui["data"] = "fixture";
   let rows = 0;
-  if (i > 4) {
+  if (i > S.data) {
     data = "loaded";
     rows = 6;
-  } else if (i === 4 && p >= w(4)) {
-    data = p < 0.72 ? "skeleton" : "loaded";
-    rows = data === "loaded" ? Math.min(6, Math.floor((p - 0.72) / 0.03) + 1) : 0;
+  } else if (i === S.data && p >= save(S.data)) {
+    data = p < 0.7 ? "skeleton" : "loaded";
+    rows = data === "loaded" ? Math.min(6, Math.floor((p - 0.7) / 0.035) + 1) : 0;
   }
   let cursor: Ui["cursor"] = null;
-  if (i === 5 && p > 0.36) {
+  if (i === S.interact && p > 0.36) {
     const a = ease(span(p, 0.38, 0.5));
     const b = ease(span(p, 0.55, 0.68));
-    const x = lerp(lerp(500, 168, a), 470, b);
-    const y = lerp(lerp(70, 150, a), 372, b);
+    const x = lerp(lerp(500, 176, a), 466, b);
+    const y = lerp(lerp(70, 156, a), 374, b);
     const down = Math.max(span(p, 0.5, 0.515) * (1 - span(p, 0.53, 0.55)), span(p, 0.69, 0.705) * (1 - span(p, 0.72, 0.74)));
     cursor = { x, y, o: span(p, 0.36, 0.4) * (1 - span(p, 0.9, 0.96)), down };
   }
+  const sent = after(S.interact, 0.705);
+  const car = !sent ? 0 : i === S.interact ? 0.3 * ease(span(p, 0.72, 1)) : i === S.live ? 0.3 + 0.32 * ease(span(p, 0.62, 1)) : 0.3;
   return {
-    shell: after(0, w(0)),
-    rail: i > 1 || (i === 1 && done("<Rail")),
-    header: i > 1 || (i === 1 && done("<Header")),
-    list: i > 1 || (i === 1 && done("<JobList")),
-    styled: after(2, w(2)),
-    split: after(3, w(3)),
+    shell: after(S.code, save(S.code)),
+    rail: i > S.compose || (i === S.compose && done("<Rail")),
+    header: i > S.compose || (i === S.compose && done("<Header")),
+    list: i > S.compose || (i === S.compose && done("<ArrivalList")),
+    styled: after(S.tokens, save(S.tokens)),
+    split: after(S.layout, save(S.layout)),
     data,
     rows,
-    selected: after(5, 0.515),
-    assigned: after(5, 0.705),
-    toast: i === 5 ? span(p, 0.71, 0.75) * (1 - span(p, 0.93, 0.99)) : 0,
+    selected: after(S.interact, 0.515),
+    sent,
+    toast: i === S.interact ? span(p, 0.71, 0.75) * (1 - span(p, 0.93, 0.99)) : 0,
     cursor,
-    responsive: after(6, w(6)),
-    live: i === 7 ? ease(span(p, 0.62, 0.76)) : 0,
-    crew: i === 7 ? ease(span(p, 0.62, 1)) : 0,
-    hmr: p >= w(i) ? 1 - span(p, w(i), w(i) + 0.16) : 0,
+    responsive: after(S.responsive, save(S.responsive)),
+    live: i === S.live ? ease(span(p, 0.62, 0.76)) : i > S.live ? 1 : 0,
+    car,
+    hmr: p >= save(i) && i > 0 ? 1 - span(p, save(i), save(i) + 0.16) : 0,
     theme,
+    link,
+    rewind: 0,
   };
+}
+
+/** Which line-to-component link is lit at (step, p), if any. */
+function activeLink(step: Step, p: number, pl: Plan): { sub: string; comp: Comp } | null {
+  let best: { sub: string; comp: Comp; at: number } | null = null;
+  for (const l of step.links) {
+    let at = save(STEPS.indexOf(step));
+    if (l.on === "typed") {
+      const r = pl.rows.find((x) => (x.kind === "ins" || x.kind === "mod") && x.text.includes(l.sub));
+      if (r && pl.total) {
+        const end = r.at + (r.kind === "mod" ? (r.mid ?? "").length : r.text.length);
+        at = step.w[0] + (end / pl.total) * (step.w[1] - step.w[0]) + 0.01;
+      }
+    }
+    if (p >= at && (!best || at > best.at)) best = { ...l, at };
+  }
+  if (!best) return null;
+  const nextAt = step.links.length > 1 ? 0.24 : 0.34;
+  return p < best.at + nextAt ? best : null;
 }
 
 export function FrontEndBuild() {
@@ -87,29 +144,67 @@ export function FrontEndBuild() {
   const [theme, setTheme] = useState<Theme>("paper");
   const { i, p } = tl;
   const step = STEPS[i];
+  // A visitor who lands on the opening beat (stepping, or reduced motion) sees the finished app, not the rewound frame.
+  const hold = i === S.result && !tl.playing;
 
   const pl = useMemo(() => plan(step.from(theme), step.to(theme)), [step, theme]);
   const q = span(p, step.w[0], step.w[1]);
-  const typing = q > 0 && q < 1;
-  const view = typed(pl, q, { sel: p > step.w[0] * 0.4, autoIn: q >= 1 });
+  const typing = i > 0 && q > 0 && q < 1;
+  let view: { lines: View[]; caretLine: number };
+  let lk: { sub: string; comp: Comp } | null;
+  if (i === S.result) {
+    const r = hold ? 0 : ease(span(p, 0.6, 0.95));
+    const all = still(D5);
+    const keep = all.length * (1 - r);
+    const n = Math.ceil(keep);
+    const lines = all.slice(0, n).map((l, k) => (k === n - 1 && r > 0 ? { ...l, text: l.text.slice(0, Math.round(l.text.length * (1 - (n - keep)))) } : l));
+    const sw = hold ? -1 : Math.floor((p - 0.05) / 0.105);
+    lk = p >= 0.05 && sw >= 0 && sw < SWEEP.length ? SWEEP[sw] : null;
+    const at = lk ? lines.findIndex((l) => l.text.includes(lk!.sub)) : -1;
+    const caretLine = r > 0 ? Math.max(0, lines.length - 1) : at >= 0 ? at : 10;
+    if (r > 0 && lines.length) lines[caretLine] = { ...lines[caretLine], caret: lines[caretLine].text.length };
+    view = { lines, caretLine };
+  } else {
+    view = typed(pl, q, { sel: p > step.w[0] * 0.4, autoIn: q >= 1 });
+    lk = activeLink(step, p, pl);
+  }
+  if (lk) {
+    const at = view.lines.findIndex((l) => l.text.includes(lk!.sub));
+    if (at >= 0) view.lines[at] = { ...view.lines[at], mark: "link" };
+  }
   const done = (sub: string) => {
     const r = pl.rows.find((x) => x.kind === "ins" && x.text.includes(sub));
     return !r || Math.round(q * pl.total) >= r.at + r.text.length;
   };
-  const ui = derive(i, p, theme, done);
+  const ui = derive(i, p, theme, done, lk?.comp ?? null, hold);
 
-  const saved = p >= step.w[1] + 0.07;
-  const compiling = p >= step.w[1] && !saved;
-  const checks = i === 7 ? [0.36, 0.44, 0.52].filter((x) => p >= x).length : 0;
+  const saved = i > 0 && p >= step.w[1] + 0.07;
+  const compiling = i > 0 && p >= step.w[1] && !saved;
+  const checks = i === S.live ? [0.36, 0.44, 0.52].filter((x) => p >= x).length : 0;
+  const mounted = [ui.shell, ui.rail, ui.header, ui.list, ui.split].filter(Boolean).length;
 
   const deskRef = useFit<HTMLDivElement>(600, 1.08);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const wire = useLinkWire(bodyRef, active && ui.link !== null && ui.rewind === 0, ui.link);
+
+  const status = i === S.result
+    ? ui.rewind > 0
+      ? { state: "rewind", text: "Rewinding to the first line" }
+      : { state: "ok", text: "Finished build · in sync on both viewports" }
+    : compiling
+      ? { state: "compiling", text: `Compiling ${FILES[step.file].name}` }
+      : saved
+        ? { state: "ok", text: `Preview updated · ${step.ms} ms` }
+        : typing
+          ? { state: "edit", text: "Editing" }
+          : { state: "idle", text: "Ready" };
 
   return (
     <figure ref={ref} className={s.root} data-active={active || undefined} aria-labelledby="fe-name" aria-describedby="fe-sum">
       <figcaption className={s.sr}>
         <span id="fe-name">Front-end build, played step by step</span>
         <span id="fe-sum">
-          An editor and a live preview side by side. A developer writes a dispatch console for a fictional field-service company in eight edits: the component is written, its parts assemble, design tokens style it, the layout splits into a list and a detail panel, jobs load behind skeletons, assigning a crew starts working, a container query fixes the phone layout, and a live job feed arrives in both the desktop and phone previews at once. Use the controls to step through.
+          An editor and a live preview side by side. It opens on the finished app, the front desk for a fictional group of country house hotels, showing today&apos;s arrivals, a selected stay with its room and the car sent to meet the train. The build then rewinds and is written again in eight edits: the component is written, its parts assemble, design tokens style it, the layout splits into a list and a stay panel, arrivals load behind skeletons, sending a car starts working, a container query fixes the phone layout, and a live booking feed arrives in both the desktop and phone previews at once. Each line of code is linked to the component it produces. Use the controls to step through.
         </span>
       </figcaption>
 
@@ -117,7 +212,7 @@ export function FrontEndBuild() {
         <ol className={s.steps} aria-label="Build steps">
           {STEPS.map((x, k) => (
             <li key={x.id}>
-              <button type="button" className={s.step} onClick={() => tl.go(k)} aria-current={k === i ? "step" : undefined} data-done={k < i || undefined} aria-label={`Step ${k + 1}: ${x.label}`}>
+              <button type="button" className={s.step} onClick={() => tl.go(k)} aria-current={k === i ? "step" : undefined} data-done={k < i || undefined} data-first={k === 0 || undefined} aria-label={`Step ${k + 1}: ${x.label}`}>
                 <span className={s.stepBar} aria-hidden="true">
                   <i style={{ transform: `scaleX(${k < i ? 1 : k === i ? p : 0})` }} />
                 </span>
@@ -135,9 +230,9 @@ export function FrontEndBuild() {
         </div>
       </div>
 
-      <div className={s.body}>
+      <div className={s.body} ref={bodyRef}>
         {/* Editor */}
-        <div className={s.editor} aria-hidden="true">
+        <div className={s.editor} aria-hidden="true" data-rewind={ui.rewind > 0 || undefined}>
           <div className={s.tabs}>
             {TAB_ORDER.map((f) => (
               <span key={f} className={s.tab} data-on={f === step.file || undefined}>
@@ -147,11 +242,26 @@ export function FrontEndBuild() {
               </span>
             ))}
           </div>
-          <div className={s.code} data-follow="">
+          <div className={s.crumbs}>
+            <span>src</span>
+            <i>/</i>
+            <span>desk</span>
+            <i>/</i>
+            <b>{FILES[step.file].name}</b>
+            {lk ? (
+              <span className={s.linkTag}>
+                <svg viewBox="0 0 12 12">
+                  <path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4l1.2-1.2M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" />
+                </svg>
+                {labelFor(lk.comp)}
+              </span>
+            ) : null}
+          </div>
+          <div className={s.code}>
             <CodeLines lines={view.lines} lang={FILES[step.file].lang} caretLine={view.caretLine} className={s.codeLines} />
           </div>
           <div className={s.status}>
-            {i === 7 && p >= 0.34 ? (
+            {i === S.live && p >= 0.34 ? (
               <span className={s.checks}>
                 {["Types", "Accessibility", "Budgets"].map((c, k) => (
                   <span key={c} data-ok={k < checks || undefined}>
@@ -163,9 +273,15 @@ export function FrontEndBuild() {
                 ))}
               </span>
             ) : (
-              <span className={s.hmr} data-state={compiling ? "compiling" : saved ? "ok" : typing ? "edit" : "idle"}>
-                <i />
-                {compiling ? `Compiling ${FILES[step.file].name}` : saved ? `Preview updated · ${step.ms} ms` : typing ? "Editing" : "Ready"}
+              <span className={s.hmr} data-state={status.state}>
+                {status.state === "rewind" ? (
+                  <svg viewBox="0 0 14 10" className={s.rw}>
+                    <path d="M7 1 2 5l5 4zM13 1 8 5l5 4z" />
+                  </svg>
+                ) : (
+                  <i />
+                )}
+                {status.text}
               </span>
             )}
             <span className={s.pos}>
@@ -176,7 +292,7 @@ export function FrontEndBuild() {
 
         {/* Desktop preview */}
         <div className={s.desk} ref={deskRef} aria-hidden="true">
-          <div className={s.deskFrame}>
+          <div className={s.deskFrame} data-theme={ui.theme}>
             <div className={s.chrome}>
               <span className={s.dots}>
                 <i />
@@ -187,12 +303,12 @@ export function FrontEndBuild() {
                 <svg viewBox="0 0 12 12">
                   <path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" />
                 </svg>
-                localhost:3000/dispatch
+                localhost:3000/arrivals
               </span>
-              <span className={s.vp}>1280 px</span>
+              <span className={s.vp}>{i > 0 && mounted < 5 ? `${mounted} of 5 mounted` : "1280 px"}</span>
             </div>
-            <div className={s.screen}>
-              <DesktopApp ui={ui} />
+            <div className={s.screen} data-link={ui.link === "Theme" || undefined}>
+              <DesktopAppM ui={ui} />
               <span className={s.hmrRing} style={{ opacity: ui.hmr }} />
             </div>
           </div>
@@ -201,7 +317,7 @@ export function FrontEndBuild() {
         {/* Phone preview */}
         <div className={s.phoneWrap} aria-hidden="true">
           <div className={s.phone}>
-            <div className={s.phoneScreen}>
+            <div className={s.phoneScreen} data-link={ui.link === "Phone" || undefined} data-dark={(ui.theme === "obsidian" && ui.styled) || undefined}>
               <span className={s.island} />
               <div className={s.statusBar}>
                 <span>09:12</span>
@@ -213,12 +329,12 @@ export function FrontEndBuild() {
               </div>
               <div className={s.phoneView} data-on={!ui.responsive || undefined}>
                 <div className={s.squeezed}>
-                  <DesktopApp ui={ui} />
+                  <DesktopAppM ui={ui} mirror />
                 </div>
-                {ui.shell ? <span className={s.overflow}>Overflows at 390 px</span> : null}
+                {ui.shell && ui.rewind === 0 ? <span className={s.overflow}>Overflows at 390 px</span> : null}
               </div>
               <div className={s.phoneView} data-on={ui.responsive || undefined}>
-                <PhoneApp ui={ui} />
+                <PhoneAppM ui={ui} />
               </div>
               <span className={s.hmrRing} style={{ opacity: ui.hmr }} />
             </div>
@@ -228,6 +344,13 @@ export function FrontEndBuild() {
             {ui.live > 0.5 ? "Same feed, both viewports" : "390 px"}
           </span>
         </div>
+
+        <svg className={s.wire} aria-hidden="true" style={{ opacity: wire ? 1 : 0 }}>
+          <path data-w="glow" />
+          <path data-w="line" />
+          <circle data-w="a" r="3.5" />
+          <circle data-w="b" r="4.5" />
+        </svg>
       </div>
 
       <div className={s.foot}>
@@ -238,57 +361,140 @@ export function FrontEndBuild() {
   );
 }
 
-/* ---- The app being built -------------------------------------------------- */
-
-function Avatar({ c }: { c: string }) {
-  return <span className={s.av}>{c}</span>;
+function labelFor(c: Comp) {
+  if (c === "Theme") return "every surface";
+  if (c === "Send") return "<Button onClick>";
+  if (c === "Phone") return "phone layout";
+  if (c === "Feed") return "new booking row";
+  return `<${c} />`;
 }
 
-function Pill({ job }: { job: Job }) {
+/**
+ * Draws a wire from the linked line of code to the component it produces.
+ * Positions are read from the DOM on the shared clock and written straight
+ * to the SVG, so following a moving component costs no React render.
+ */
+function useLinkWire(body: RefObject<HTMLDivElement | null>, on: boolean, link: Comp | null) {
+  useFrame(on, () => {
+    const el = body.current;
+    if (!el) return;
+    const line = el.querySelector<HTMLElement>("[data-linkline]");
+    const target = link === "Phone" ? el.querySelector<HTMLElement>(`.${s.phoneScreen}`) : el.querySelector<HTMLElement>(`.${s.desk} [data-link]`);
+    const ed = el.querySelector<HTMLElement>(`.${s.editor}`);
+    const svg = el.querySelector<SVGSVGElement>(`.${s.wire}`);
+    if (!line || !target || !ed || !svg) return;
+    const b = el.getBoundingClientRect();
+    const lr = line.getBoundingClientRect();
+    const er = ed.getBoundingClientRect();
+    const tr = target.getBoundingClientRect();
+    const side = tr.left > er.right - 4;
+    const ly = Math.min(er.bottom - 40, Math.max(er.top + 70, lr.top + lr.height / 2));
+    let ax: number, ay: number, bx: number, by: number, d: string;
+    if (side) {
+      ax = er.right - 10 - b.left;
+      ay = ly - b.top;
+      bx = tr.left - b.left;
+      by = Math.min(tr.bottom - 8, Math.max(tr.top + 8, tr.top + Math.min(tr.height / 2, 24))) - b.top;
+      const mx = (ax + bx) / 2;
+      d = `M${ax} ${ay} C${mx} ${ay} ${mx} ${by} ${bx} ${by}`;
+    } else {
+      ax = Math.min(er.right - 20, lr.left + 140) - b.left;
+      ay = er.bottom - 6 - b.top;
+      bx = tr.left + Math.min(tr.width / 2, 60) - b.left;
+      by = tr.top - b.top;
+      const my = (ay + by) / 2;
+      d = `M${ax} ${ay} C${ax} ${my} ${bx} ${my} ${bx} ${by}`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+    svg.querySelectorAll("path").forEach((pth) => pth.setAttribute("d", d));
+    svg.querySelector('[data-w="a"]')?.setAttribute("cx", String(ax));
+    svg.querySelector('[data-w="a"]')?.setAttribute("cy", String(ay));
+    svg.querySelector('[data-w="b"]')?.setAttribute("cx", String(bx));
+    svg.querySelector('[data-w="b"]')?.setAttribute("cy", String(by));
+  });
+  return on;
+}
+
+/* ---- The app being built -------------------------------------------------- */
+
+/**
+ * The app re-renders only when something it shows has changed. Most frames
+ * of a beat are typing in the editor, where the preview holds still, so the
+ * two previews skip those frames entirely.
+ */
+function sameUi(a: Ui, b: Ui) {
+  for (const k of Object.keys(a) as (keyof Ui)[]) {
+    if (k === "hmr") continue;
+    if (k === "cursor") {
+      const x = a.cursor;
+      const y = b.cursor;
+      if (x === y) continue;
+      if (!x || !y || x.x !== y.x || x.y !== y.y || x.o !== y.o || x.down !== y.down) return false;
+      continue;
+    }
+    if (a[k] !== b[k]) return false;
+  }
+  return true;
+}
+
+function Pill({ stay }: { stay: Stay }) {
   return (
-    <span className={s.pill} data-s={job.status}>
-      {job.status === "enroute" && job.crew ? `En route · ${job.crew}` : STATUS_LABEL[job.status]}
+    <span className={s.pill} data-s={stay.status}>
+      {stay.status === "enroute" && stay.car ? `Car ${stay.car} en route` : STATUS_LABEL[stay.status]}
     </span>
   );
 }
 
-function jobsFor(ui: Ui): Job[] {
-  return JOBS.map((j, k) => (k === 0 && ui.assigned ? { ...j, status: "enroute" as const, crew: "B" } : j));
+function staysFor(ui: Ui): Stay[] {
+  return STAYS.map((j, k) => (k === 0 && ui.sent ? { ...j, status: "enroute" as const, car: "2" } : j));
 }
 
-function DesktopApp({ ui }: { ui: Ui }) {
-  const jobs = jobsFor(ui);
-  const count = 12 + (ui.live > 0.5 ? 1 : 0);
-  const unassigned = jobs.filter((j) => j.status === "unassigned").length + (ui.live > 0.5 ? 1 : 0);
+function Thumb({ stay, ui, big }: { stay: Stay; ui: Ui; big?: boolean }) {
+  return (
+    <span className={big ? s.hero : s.thumb}>
+      {ui.styled ? <RoomArt art={stay.art} className={s.art} /> : <span className={s.ph} />}
+    </span>
+  );
+}
+
+const FIXTURES = [0, 1, 2, 3];
+
+function DesktopApp({ ui, mirror }: { ui: Ui; mirror?: boolean }) {
+  const stays = staysFor(ui);
+  const count = 7 + (ui.live > 0.5 ? 1 : 0);
+  const needs = stays.filter((j) => j.status === "needscar").length + (ui.live > 0.5 ? 1 : 0);
+  const L = (c: Comp) => (!mirror && ui.link === c) || undefined;
   return (
     <div className={s.app} data-theme={ui.theme} data-wire={!ui.styled || undefined} data-shell={ui.shell || undefined} data-split={ui.split || undefined}>
-      {!ui.shell ? <div className={s.blank}>Waiting for the first render</div> : null}
-      <div className={s.appTop} data-c="Shell">
+      <div className={s.appTop} data-c="Shell" data-on={ui.shell || undefined} data-link={L("Shell")}>
         <span className={s.brand}>
-          <span className={s.mark} />
-          Halden
+          <svg viewBox="0 0 20 20" className={s.mark}>
+            <circle cx="10" cy="10" r="8.6" />
+            <path d="M4.4 11.6c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0M5.6 14.4c1.5-.9 2.9-.9 4.4 0s2.9.9 4.4 0M7 8.2a3 3 0 0 1 6 0" />
+          </svg>
+          Hollowmere
         </span>
         <span className={s.crumb}>
-          <span>/</span> Dispatch
+          <span>/</span> Lakeside House
         </span>
         <span className={s.search}>
-          Search jobs, sites, crews <kbd>⌘K</kbd>
+          Search guests, rooms, cars <kbd>⌘K</kbd>
         </span>
-        <span className={s.me}>OP</span>
+        <span className={s.me}>FD</span>
       </div>
       <div className={s.appBody}>
-        <nav className={s.rail} data-on={ui.rail || undefined} data-c="Rail">
-          {["dispatch", "map", "crews", "inbox"].map((k, n) => (
+        <nav className={s.rail} data-c="Rail" data-on={ui.rail || undefined} data-link={L("Rail")}>
+          {["arrivals", "rooms", "cars", "inbox"].map((k, n) => (
             <span key={k} data-on={n === 0 || undefined}>
               <RailIcon k={k} />
             </span>
           ))}
         </nav>
         <div className={s.main}>
-          <header className={s.head} data-on={ui.header || undefined} data-c="Header">
+          <header className={s.head} data-c="Header" data-on={ui.header || undefined} data-link={L("Header")}>
             <div>
               <h4>
-                Dispatch
+                Arrivals
                 {ui.live > 0 ? (
                   <span className={s.liveChip} style={{ opacity: ui.live }}>
                     <i />
@@ -297,70 +503,87 @@ function DesktopApp({ ui }: { ui: Ui }) {
                 ) : null}
               </h4>
               <p>
-                Tue 15 Dec{ui.data === "loaded" ? ` · ${count} jobs · 4 crews out` : ""}
+                Tue 15 December{ui.data === "loaded" ? ` · ${count} arrivals · ${needs} need a car` : ""}
               </p>
             </div>
             <div className={s.headR}>
               <span className={s.seg}>
-                <i data-on="">All</i>
-                <i>Unassigned {ui.data === "loaded" ? unassigned : ""}</i>
+                <i data-on="">Today</i>
+                <i>Tomorrow</i>
               </span>
-              <span className={s.newBtn}>New job</span>
+              <span className={s.newBtn}>New booking</span>
             </div>
           </header>
           <div className={s.board}>
-            <section className={s.list} data-on={ui.list || undefined} data-c="JobList">
+            <section className={s.list} data-c="ArrivalList" data-on={ui.list || undefined} data-link={L("ArrivalList")}>
               <div className={s.listHead}>
-                <span>Time</span>
-                <span>Job</span>
-                <span className={s.colCrew}>Crew</span>
-                <span>Status</span>
+                <span className={s.cTime}>Due</span>
+                <span />
+                <span>Guest · room</span>
+                <span className={s.cParty}>Party</span>
+                <span className={s.cStat}>Status</span>
               </div>
               <div className={s.rows}>
-                {ui.data === "none" ? <div className={s.empty}>No jobs yet</div> : null}
+                {ui.data === "fixture"
+                  ? FIXTURES.map((k) => (
+                      <div key={k} className={s.row} data-fix="">
+                        <span className={`${s.time} ${s.cTime}`}>12:00</span>
+                        <span className={s.thumb}>
+                          <span className={s.ph} />
+                        </span>
+                        <span className={s.jt}>
+                          <b>Guest name</b>
+                          <span>Room name</span>
+                        </span>
+                        <span className={s.cParty}>2 guests</span>
+                        <span className={`${s.pill} ${s.cStat}`}>Status</span>
+                      </div>
+                    ))
+                  : null}
                 {ui.data === "skeleton"
                   ? [0, 1, 2, 3, 4, 5].map((k) => (
                       <div key={k} className={s.row} data-skel="">
-                        <span className={s.sk} style={{ inlineSize: 30 }} />
+                        <span className={`${s.sk} ${s.cTime}`} style={{ inlineSize: 32 }} />
+                        <span className={s.sk} style={{ inlineSize: 34, blockSize: 34, borderRadius: 8 }} />
                         <span className={s.sk2}>
-                          <span className={s.sk} style={{ inlineSize: `${70 - k * 6}%` }} />
+                          <span className={s.sk} style={{ inlineSize: `${74 - k * 6}%` }} />
                           <span className={s.sk} style={{ inlineSize: `${44 + (k % 3) * 8}%` }} />
                         </span>
-                        <span className={s.colCrew}>
-                          <span className={s.sk} style={{ inlineSize: 22, blockSize: 22, borderRadius: 99 }} />
-                        </span>
-                        <span className={s.sk} style={{ inlineSize: 62, blockSize: 18, borderRadius: 99 }} />
+                        <span className={`${s.sk} ${s.cParty}`} style={{ inlineSize: 40 }} />
+                        <span className={`${s.sk} ${s.cStat}`} style={{ inlineSize: 76, blockSize: 20, borderRadius: 99 }} />
                       </div>
                     ))
                   : null}
                 {ui.data === "loaded" ? (
                   <>
-                    <div className={s.row} data-new="" style={{ opacity: ui.live, transform: `translateY(${(1 - ui.live) * -10}px)` }}>
-                      <JobRow job={LIVE_JOB} />
+                    <div className={s.row} data-new="" data-link={L("Feed")} style={{ opacity: ui.live, transform: `translateY(${(1 - ui.live) * -12}px)` }}>
+                      <StayRow stay={LIVE_STAY} ui={ui} fresh />
                     </div>
-                    {jobs.map((j, k) => (
+                    {stays.map((j, k) => (
                       <div
                         key={j.id}
                         className={s.row}
                         data-sel={(k === 0 && ui.selected) || undefined}
-                        data-flash={(k === 0 && ui.assigned && !ui.live) || undefined}
-                        style={{ opacity: k < ui.rows ? 1 : 0, transform: `translateY(${ui.live * 44 + (k < ui.rows ? 0 : 6)}px)` }}
+                        data-flash={(k === 0 && ui.sent && !ui.live) || undefined}
+                        style={{ opacity: k < ui.rows ? 1 : 0, transform: `translateY(${ui.live * 48 + (k < ui.rows ? 0 : 8)}px)` }}
                       >
-                        <JobRow job={j} />
+                        <StayRow stay={j} ui={ui} />
                       </div>
                     ))}
                   </>
                 ) : null}
               </div>
             </section>
-            <section className={s.detail} data-c="JobDetail">
-              {ui.selected ? <Detail ui={ui} /> : (
+            <section className={s.detail} data-c="StayPanel" data-on={ui.split || undefined} data-link={L("StayPanel")}>
+              {ui.selected ? (
+                <Detail ui={ui} link={L("Send")} />
+              ) : (
                 <div className={s.detailEmpty}>
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 6h16M4 12h10M4 18h7" />
+                  <svg viewBox="0 0 48 32">
+                    <path d="M4 28h40M9 28V15l15-10 15 10v13M19 28v-8h10v8M14 17h4v4h-4zM30 17h4v4h-4z" />
                   </svg>
-                  <b>Select a job</b>
-                  <span>Nearby crews and the route appear here.</span>
+                  <b>Select an arrival</b>
+                  <span>The stay, the room and the car appear here.</span>
                 </div>
               )}
             </section>
@@ -372,7 +595,7 @@ function DesktopApp({ ui }: { ui: Ui }) {
           <svg viewBox="0 0 12 12">
             <path d="m2.5 6.2 2.3 2.3 4.7-4.9" />
           </svg>
-          Crew B assigned · customer notified
+          Car 2 sent · guest told by text
           <b>Undo</b>
         </div>
       ) : null}
@@ -388,90 +611,101 @@ function DesktopApp({ ui }: { ui: Ui }) {
   );
 }
 
-function JobRow({ job }: { job: Job }) {
+function StayRow({ stay, ui, fresh }: { stay: Stay; ui: Ui; fresh?: boolean }) {
   return (
     <>
-      <span className={s.time}>{job.at}</span>
+      <span className={`${s.time} ${s.cTime}`}>{stay.at}</span>
+      <Thumb stay={stay} ui={ui} />
       <span className={s.jt}>
         <b>
-          {job.urgent ? <i className={s.urgent} /> : null}
-          {job.title}
+          {stay.guest}
+          {fresh ? <em className={s.newTag}>New</em> : null}
         </b>
-        <span>{job.site}</span>
+        <span>
+          <i className={s.room}>{stay.room}</i>
+          <span className={s.subTime}> · {stay.at}</span>
+        </span>
       </span>
-      <span className={s.colCrew}>{job.crew ? <Avatar c={job.crew} /> : <span className={s.noCrew} />}</span>
-      <Pill job={job} />
+      <span className={s.cParty}>
+        {stay.party} {stay.party > 1 ? "guests" : "guest"}
+        <small>
+          {stay.nights} {stay.nights > 1 ? "nights" : "night"}
+        </small>
+      </span>
+      <span className={s.cStat}>
+        <Pill stay={stay} />
+      </span>
     </>
   );
 }
 
-function Detail({ ui }: { ui: Ui }) {
-  // Route from crew B to the depot, in map coordinates.
-  const route = "M18 66 L52 66 L52 44 L118 44 L118 26 L196 26";
-  const k = ui.crew * 0.38;
-  const pts: [number, number][] = [[18, 66], [52, 66], [52, 44], [118, 44], [118, 26], [196, 26]];
-  const crewAt = alongPts(pts, k);
-  const eta = ui.crew > 0.5 ? 9 : 14;
+function Detail({ ui, link }: { ui: Ui; link?: true }) {
+  const stay = staysFor(ui)[0];
+  // Car 2 drives from the garage at the house to Kelso station, in map coordinates.
+  const route = "M196 22 L160 22 L160 44 L104 44 L104 62 L22 62";
+  const pts: [number, number][] = [[196, 22], [160, 22], [160, 44], [104, 44], [104, 62], [22, 62]];
+  const at = alongPts(pts, ui.car);
+  const eta = Math.max(4, Math.round(14 - ui.car * 13));
   return (
     <div className={s.det}>
-      <div className={s.detTop}>
-        <span className={s.mono}>J-2041</span>
-        <span className={s.urgentChip}>Urgent</span>
+      <div className={s.detHero}>
+        <Thumb stay={stay} ui={ui} big />
+        <span className={s.detId}>{stay.id}</span>
+        <span className={s.detCap}>
+          <b>{stay.room}</b>
+          <span>Lakeside suite · sleeps 3</span>
+        </span>
       </div>
-      <b className={s.detTitle}>Chiller fault, unit 4</b>
-      <span className={s.detMeta}>Varnholt depot · Bay 4 · 09:30 to 11:00</span>
+      <div className={s.detMeta}>
+        <span>
+          {stay.guest} · {stay.party} guests · {stay.nights} nights
+        </span>
+        <span className={s.detDue}>Train {stay.at}</span>
+      </div>
       <div className={s.map}>
-        <svg viewBox="0 10 214 74" preserveAspectRatio="xMidYMid slice">
-          <path className={s.water} d="M-4 64 C40 54 70 88 120 76 S190 50 220 60 V96 H-4z" />
-          {[14, 40, 66].map((y) => (
+        <svg viewBox="0 8 214 70" preserveAspectRatio="xMidYMid slice">
+          <path className={s.water} d="M-4 74 C40 64 70 92 120 82 S190 60 220 70 V96 H-4z" />
+          {[10, 32, 54].map((y) => (
             <path key={`h${y}`} className={s.street} d={`M0 ${y + 12}H214`} />
           ))}
-          {[30, 82, 140, 176].map((x) => (
+          {[30, 104, 160, 188].map((x) => (
             <path key={`v${x}`} className={s.street} d={`M${x} 0V92`} />
           ))}
-          <path className={s.block} d="M60 4h50v16H60zM148 34h22v22h-22zM8 30h32v10H8z" />
+          <path className={s.block} d="M40 26h50v12H40zM116 26h36v12h-36zM8 34h16v20H8zM170 48h30v10h-30z" />
           <path className={s.routeBase} d={route} />
-          <path className={s.route} d={route} pathLength={1} style={{ strokeDashoffset: ui.assigned ? 0 : 1 }} />
-          <circle className={s.siteRing} cx="196" cy="26" r="9" />
-          <circle className={s.site} cx="196" cy="26" r="4" />
-          <g transform={`translate(${crewAt[0]} ${crewAt[1]})`}>
+          <path className={s.route} d={route} pathLength={1} style={{ strokeDashoffset: ui.sent ? 0 : 1 }} />
+          <circle className={s.siteRing} cx="22" cy="62" r="9" />
+          <circle className={s.site} cx="22" cy="62" r="4" />
+          <rect className={s.house} x="190" y="16" width="12" height="12" rx="2" />
+          <g transform={`translate(${at[0]} ${at[1]})`}>
             <circle className={s.crewDot} r="7" />
             <text className={s.crewTxt} y="3.4">
-              B
+              2
             </text>
           </g>
         </svg>
-        <span className={s.eta}>{eta} min</span>
+        <span className={s.eta}>{ui.sent ? `${eta} min to Kelso` : "Kelso station"}</span>
       </div>
-      <span className={s.detLabel}>Nearest crews</span>
-      <div className={s.crews}>
+      <div className={s.cars}>
         <div data-on="">
-          <Avatar c="B" />
-          <span>
-            <b>Crew B</b>
-            <small>2 technicians · 6.2 km</small>
-          </span>
-          <em>{eta} min</em>
+          <b>Car 2</b>
+          <small>Estate · {ui.sent ? `${eta} min` : "14 min"}</small>
         </div>
         <div>
-          <Avatar c="C" />
-          <span>
-            <b>Crew C</b>
-            <small>1 technician · 9.8 km</small>
-          </span>
-          <em>23 min</em>
+          <b>Car 4</b>
+          <small>Saloon · 23 min</small>
         </div>
       </div>
-      <span className={s.assign} data-done={ui.assigned || undefined} data-press={(ui.cursor?.down ?? 0) > 0.3 && ui.cursor !== null && ui.cursor.y > 300 ? "" : undefined}>
-        {ui.assigned ? (
+      <span className={s.assign} data-c="Send" data-on="" data-link={link} data-done={ui.sent || undefined} data-press={(ui.cursor?.down ?? 0) > 0.3 && ui.cursor !== null && ui.cursor.y > 300 ? "" : undefined}>
+        {ui.sent ? (
           <>
             <svg viewBox="0 0 12 12">
               <path d="m2.5 6.2 2.3 2.3 4.7-4.9" />
             </svg>
-            Crew B assigned
+            Car 2 on its way to Kelso
           </>
         ) : (
-          "Assign Crew B"
+          "Send Car 2 to meet the train"
         )}
       </span>
     </div>
@@ -492,13 +726,15 @@ function alongPts(pts: [number, number][], k: number): [number, number] {
 }
 
 function PhoneApp({ ui }: { ui: Ui }) {
-  const jobs = jobsFor(ui);
-  const list = (ui.live > 0 ? [LIVE_JOB, ...jobs] : jobs).slice(0, 5);
+  const stays = staysFor(ui);
+  const next = stays[0];
+  const list = (ui.live > 0 ? [LIVE_STAY, ...stays.slice(1)] : stays.slice(1)).slice(0, 4);
+  const eta = Math.max(4, Math.round(14 - ui.car * 13));
   return (
     <div className={s.papp} data-theme={ui.theme} data-wire={!ui.styled || undefined}>
       <div className={s.pHead}>
         <h4>
-          Dispatch
+          Arrivals
           {ui.live > 0 ? (
             <span className={s.liveChip} style={{ opacity: ui.live }}>
               <i />
@@ -506,41 +742,35 @@ function PhoneApp({ ui }: { ui: Ui }) {
             </span>
           ) : null}
         </h4>
-        <p>Tue 15 Dec · {12 + (ui.live > 0.5 ? 1 : 0)} jobs</p>
+        <p>Tue 15 Dec · {7 + (ui.live > 0.5 ? 1 : 0)} arrivals</p>
       </div>
-      <div className={s.pChips}>
-        <span data-on="">All</span>
-        <span>Unassigned</span>
-        <span>En route</span>
+      <div className={s.pNext} data-flash={(ui.sent && !ui.live) || undefined}>
+        <Thumb stay={next} ui={ui} big />
+        <span className={s.pNextTag}>Next · {next.at}</span>
+        <span className={s.pNextCap}>
+          <b>{next.room}</b>
+          <span>{ui.sent ? `Car 2 · ${eta} min to Kelso` : `${next.guest} · needs a car`}</span>
+        </span>
       </div>
       <div className={s.pCards}>
         {list.map((j) => (
-          <div
-            key={j.id}
-            className={s.pCard}
-            data-new={j.id === LIVE_JOB.id || undefined}
-            data-flash={(j.id === "J-2041" && ui.assigned && !ui.live) || undefined}
-            style={j.id === LIVE_JOB.id ? { opacity: ui.live, transform: `translateY(${(1 - ui.live) * -10}px)` } : undefined}
-          >
-            <div className={s.pCardTop}>
-              <b>
-                {j.urgent ? <i className={s.urgent} /> : null}
-                {j.title}
-              </b>
-              <span className={s.time}>{j.at}</span>
-            </div>
-            <div className={s.pCardBot}>
-              <span>{j.site}</span>
-              <Pill job={j} />
-            </div>
+          <div key={j.id} className={s.pCard} data-new={j.id === LIVE_STAY.id || undefined} style={j.id === LIVE_STAY.id ? { opacity: ui.live, transform: `translateY(${(1 - ui.live) * -10}px)` } : undefined}>
+            <Thumb stay={j} ui={ui} />
+            <span className={s.pMain}>
+              <b>{j.guest}</b>
+              <span>
+                <i className={s.room}>{j.room}</i> · {j.at}
+              </span>
+            </span>
+            <span className={s.pDot} data-s={j.status} />
           </div>
         ))}
       </div>
       <nav className={s.pTabs}>
         {[
-          ["dispatch", "Jobs"],
-          ["map", "Map"],
-          ["crews", "Crews"],
+          ["arrivals", "Arrivals"],
+          ["rooms", "Rooms"],
+          ["cars", "Cars"],
           ["inbox", "Inbox"],
         ].map(([k, l], n) => (
           <span key={k} data-on={n === 0 || undefined}>
@@ -553,11 +783,14 @@ function PhoneApp({ ui }: { ui: Ui }) {
   );
 }
 
+const DesktopAppM = memo(DesktopApp, (a, b) => a.mirror === b.mirror && sameUi(a.ui, b.ui));
+const PhoneAppM = memo(PhoneApp, (a, b) => sameUi(a.ui, b.ui));
+
 function RailIcon({ k }: { k: string }) {
   const d: Record<string, string> = {
-    dispatch: "M4 5h12M4 10h12M4 15h7",
-    map: "M3 5.5 7.5 4l5 1.6L17 4v10.5l-4.5 1.5-5-1.6L3 16zM7.5 4v10.4M12.5 5.6V16",
-    crews: "M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2.5 16c.4-2.6 2.2-4 4.5-4s4.1 1.4 4.5 4M13 9.2a2.2 2.2 0 1 0 0-4.4M14 12.2c1.8.3 3.1 1.6 3.5 3.8",
+    arrivals: "M3 15.5h14M5.5 15.5V8.2L10 5l4.5 3.2v7.3M8.5 15.5v-3.6h3v3.6",
+    rooms: "M3 14V6M3 11h14v3M17 14v-3.2a2 2 0 0 0-2-2H9.5V11M5.6 9.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z",
+    cars: "M3.5 12.5 5 8.4A2 2 0 0 1 6.9 7h6.2a2 2 0 0 1 1.9 1.4l1.5 4.1v2.5h-13zM3.5 12.5h13M6 15v1.5M14 15v1.5M6 10.5h.01M14 10.5h.01",
     inbox: "M3 11.5 5 4.5h10l2 7v4H3zM3 11.5h4.2l1 2h3.6l1-2H17",
   };
   return (

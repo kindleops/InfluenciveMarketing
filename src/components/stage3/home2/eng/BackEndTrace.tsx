@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode, type RefObject } from "react";
+import { memo, useEffect, useMemo, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useLive, useTimeline, ease, span } from "../live/hooks";
 import { Transport, Synthetic } from "../live/Controls";
 import { CodeLines, Paint, plan, still, typed, type View } from "./code";
@@ -8,24 +8,46 @@ import { B, BSTEPS, CHECKS, EXEC, LOGS, MIGRATION, NEW_ROW, OLD_ROWS, ROUTE_0, R
 import s from "./be.module.css";
 
 /*
- * Back end, traced. One operation, POST /v1/refunds, followed through every
- * layer it touches: the handler is opened and one line is written, a
- * migration adds the column that line needs, the request is sent, the
- * caller is authenticated, the order is locked, the rows are written, an
- * event goes through the outbox to a queue, the webhook fails once and is
- * retried, the tests run and the operation is verified. A light travels the
- * execution path and between the panels so the eye follows the operation.
+ * Back end, traced, drawn as a blueprint. One operation, POST /v1/refunds,
+ * followed through every layer it touches. The service is drawn as a plan;
+ * the request travels through it as light, and each statement, timing and
+ * retry is annotated on the drawing like a technical sheet. Below the sheet,
+ * the source and a console (terminal, Postgres, events) follow the same run:
+ * the handler is opened and one line is written, a migration adds the
+ * column, the request is sent, the caller is authenticated, the order is
+ * locked, the rows are written, an event goes through the outbox to a queue,
+ * the webhook fails once and is retried, the tests run and the operation is
+ * verified.
  */
 
 type T = { i: number; p: number };
 const at = ({ i, p }: T, b: string, x: number) => i > B[b] || (i === B[b] && p >= x);
 const now = ({ i }: T, b: string) => i === B[b];
 
+/** The three panels a beat can focus. */
+type Zone = "source" | "console" | "schedule";
+const zoneOf = (f: PanelId): Zone => (f === "editor" ? "source" : f === "check" ? "schedule" : "console");
+type View3 = "term" | "pg" | "events";
+
+/** Which console view is showing: the focused one, or the last one focused. */
+function consoleView(i: number): View3 {
+  for (let k = i; k >= 0; k--) {
+    const f = BSTEPS[k].focus;
+    if (f === "term" || f === "pg" || f === "events") return f;
+  }
+  return "term";
+}
+
 export function BackEndTrace() {
   const { ref, active, reduced } = useLive<HTMLElement>(1.5);
   const tl = useTimeline(BSTEPS, { active, reduced });
   const t: T = { i: tl.i, p: tl.p };
   const step = BSTEPS[tl.i];
+  const zone = zoneOf(step.focus);
+  const view = consoleView(tl.i);
+  // Only the showing view and, while it fades out, the one before it are drawn.
+  const prevView = tl.i > 0 ? consoleView(tl.i - 1) : view;
+  const draw = (v: View3) => v === view || (v === prevView && tl.p < 0.2);
   const anchors = useAnchors(ref);
 
   return (
@@ -33,42 +55,86 @@ export function BackEndTrace() {
       <figcaption className={s.sr}>
         <span id="be-name">Back-end trace of one refund request</span>
         <span id="be-sum">
-          One operation, a refund of 4200 against order ord_7Q2K9, followed through a fictional service. The handler is opened and a reason field is added; a migration adds the matching column; the request is sent with its token redacted; the caller is authenticated; the order is locked and the refund row written; a refund.created event goes through an outbox to a queue; the response returns 201; the webhook fails once with 503 and succeeds on retry; five tests pass; and a checklist verifies each effect. Use the controls to step through.
+          One operation, a refund of 4200 against order ord_7Q2K9, followed through a fictional service drawn as a plan. The handler is opened and a reason field is added; a migration adds the matching column; the request is sent with its token redacted; the caller is authenticated; the order is locked and the refund row written; a refund.created event goes through an outbox to a queue; the response returns 201; the webhook fails once with 503 and succeeds on retry; five tests pass; and a schedule verifies each effect. Use the controls to step through.
         </span>
       </figcaption>
 
-      {/* Desktop and tablet: the whole system at once */}
+      {/* Desktop and tablet: the sheet, the source and the console */}
       <div className={s.desk} aria-hidden="true">
-        <div className={s.topRow}>
-          <section className={s.panel} data-focus={step.focus === "check" ? "" : undefined} data-kind="iso">
-            <PanelHead id="iso" title="Execution path" meta="POST /v1/refunds · lumen" />
-            <IsoPath t={t} />
+        <section className={s.sheet} data-focus={zone === "schedule" || undefined}>
+          <header className={s.sheetHead}>
+            <span className={s.anchor} data-anchor="plan" />
+            <b>Plan 02 · Refunds service</b>
+            <span className={s.sheetMeta}>POST /v1/refunds · tenant lumen · trc_5d0e9a7b</span>
+            <span className={s.sheetStep}>
+              <i>{String(tl.i + 1).padStart(2, "0")}</i>
+              {step.note}
+            </span>
+          </header>
+          <div className={s.sheetBody}>
+            <div className={s.planCol}>
+              <Plan t={t} />
+              <LogTape t={t} />
+            </div>
+            <aside className={s.schedule}>
+              <div className={s.schedHead}>
+                <span className={s.anchor} data-anchor="schedule" />
+                <b>Schedule of effects</b>
+                <CheckMeta t={t} />
+              </div>
+              <Checklist t={t} />
+              <dl className={s.titleBlock}>
+                <div>
+                  <dt>Drawn</dt>
+                  <dd>15 Dec · 12:04</dd>
+                </div>
+                <div>
+                  <dt>Rev</dt>
+                  <dd>0042</dd>
+                </div>
+                <div>
+                  <dt>Scale</dt>
+                  <dd>1 : 1 ms</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+        <div className={s.lower}>
+          <section className={s.panel} data-focus={zone === "source" || undefined}>
+            <header className={s.ph}>
+              <span className={s.anchor} data-anchor="source" />
+              <b>Source</b>
+              <span className={s.pm}>{editorMeta(t)}</span>
+            </header>
+            <div className={s.source}>
+              <Explorer t={t} />
+              <EditorPanel t={t} />
+            </div>
           </section>
-          <section className={s.panel} data-focus={step.focus === "check" || undefined}>
-            <PanelHead id="check" title="Verification" meta={<CheckMeta t={t} />} />
-            <Checklist t={t} />
-          </section>
-        </div>
-        <div className={s.grid}>
-          <section className={`${s.panel} ${s.gEditor}`} data-focus={step.focus === "editor" || undefined}>
-            <PanelHead id="editor" title="Editor" meta={editorMeta(t)} />
-            <EditorPanel t={t} />
-          </section>
-          <section className={`${s.panel} ${s.gTerm}`} data-focus={step.focus === "term" || undefined}>
-            <PanelHead id="term" title="Terminal" meta="zsh · local" />
-            <TermPanel t={t} />
-          </section>
-          <section className={`${s.panel} ${s.gEvents}`} data-focus={step.focus === "events" || undefined}>
-            <PanelHead id="events" title="Events and webhooks" meta="outbox → queue → worker" />
-            <EventsPanel t={t} />
-          </section>
-          <section className={`${s.panel} ${s.gPg}`} data-focus={step.focus === "pg" || undefined}>
-            <PanelHead id="pg" title="Postgres" meta="lumen_dev" />
-            <PgPanel t={t} />
-          </section>
-          <section className={`${s.panel} ${s.gLogs}`}>
-            <PanelHead id="logs" title="Logs" meta="structured · newest last" />
-            <LogsPanel t={t} />
+          <section className={s.panel} data-focus={zone === "console" || undefined}>
+            <header className={s.ph}>
+              <span className={s.anchor} data-anchor="console" />
+              <b>Console</b>
+              <span className={s.ctabs}>
+                {(["term", "pg", "events"] as View3[]).map((v) => (
+                  <span key={v} data-on={v === view || undefined} data-busy={busy(t, v) || undefined}>
+                    {v === "term" ? "Terminal" : v === "pg" ? "Postgres" : "Events"}
+                  </span>
+                ))}
+              </span>
+            </header>
+            <div className={s.consoleBody} data-view={view}>
+              <div className={s.cv} data-on={view === "term" || undefined}>
+                {draw("term") ? <TermPanel t={t} /> : null}
+              </div>
+              <div className={s.cv} data-on={view === "pg" || undefined}>
+                {draw("pg") ? <PgPanel t={t} /> : null}
+              </div>
+              <div className={s.cv} data-on={view === "events" || undefined}>
+                {draw("events") ? <EventsPanel t={t} /> : null}
+              </div>
+            </div>
           </section>
         </div>
         <Comet t={t} anchors={anchors} />
@@ -103,23 +169,52 @@ export function BackEndTrace() {
   );
 }
 
-/* ---- Panel chrome ------------------------------------------------------------ */
-
-function PanelHead({ id, title, meta }: { id: PanelId | "iso"; title: string; meta?: ReactNode }) {
-  return (
-    <header className={s.ph}>
-      <span className={s.anchor} data-anchor={id} />
-      <b>{title}</b>
-      {meta ? <span className={s.pm}>{meta}</span> : null}
-    </header>
-  );
+/** A console view has something new in this beat. */
+function busy(t: T, v: View3) {
+  const id = BSTEPS[t.i].id;
+  if (v === "term") return id === "migrate" || id === "request" || id === "response" || id === "tests";
+  if (v === "pg") return id === "migrate" || id === "query" || id === "row" || id === "event";
+  return id === "event" || id === "webhook";
 }
 
 function editorMeta(t: T) {
   if (t.i === B.migrate) return "db/migrations/0042_refund_reason.sql";
   if (t.i === B.tests) return "test/refunds.test.ts";
-  if (t.i === 0 && t.p < 0.6) return "⌘P";
+  if (t.i === 0 && t.p < 0.66) return "Quick open";
   return "src/api/refunds/route.ts";
+}
+
+/* ---- Explorer -------------------------------------------------------------- */
+
+function Explorer({ t }: { t: T }) {
+  const open = t.i > 0 || t.p >= 0.62;
+  const file = t.i === B.migrate ? "mig" : t.i === B.tests ? "test" : open ? "route" : "";
+  const tree: { k: string; d: number; name: string; dir?: boolean; tag?: string; hide?: boolean }[] = [
+    { k: "src", d: 0, name: "src", dir: true },
+    { k: "api", d: 1, name: "api/refunds", dir: true },
+    { k: "route", d: 2, name: "route.ts", tag: at(t, "write", 0.72) ? "M" : undefined },
+    { k: "dom", d: 1, name: "domain", dir: true },
+    { k: "refund", d: 2, name: "refund.ts" },
+    { k: "db", d: 0, name: "db/migrations", dir: true },
+    { k: "m41", d: 1, name: "0041_orders_idx.sql" },
+    { k: "mig", d: 1, name: "0042_refund_reason.sql", tag: "A", hide: !at(t, "migrate", 0.04) },
+    { k: "tst", d: 0, name: "test", dir: true },
+    { k: "test", d: 1, name: "refunds.test.ts" },
+  ];
+  return (
+    <nav className={s.tree}>
+      <span className={s.treeHead}>lumen-refunds</span>
+      {tree.map((n) =>
+        n.hide ? null : (
+          <span key={n.k} className={s.node0} data-dir={n.dir || undefined} data-on={n.k === file || undefined} style={{ paddingInlineStart: 12 + n.d * 12 }}>
+            <i data-k={n.dir ? "dir" : n.name.endsWith(".sql") ? "sql" : "ts"} />
+            <span>{n.name}</span>
+            {n.tag ? <em data-t={n.tag}>{n.tag}</em> : null}
+          </span>
+        ),
+      )}
+    </nav>
+  );
 }
 
 /* ---- Editor -------------------------------------------------------------------- */
@@ -157,7 +252,7 @@ function EditorPanel({ t, compact }: { t: T; compact?: boolean }) {
   let cur = 0;
   let lang: "tsx" | "sql" = "tsx";
   if (i === B.open) {
-    lines = p >= 0.6 ? still(ROUTE_0) : [];
+    lines = p >= 0.66 ? still(ROUTE_0) : [];
     cur = 4;
   } else if (i === B.write) {
     const v = typed(ROUTE_PLAN, span(p, 0.2, 0.72));
@@ -182,25 +277,27 @@ function EditorPanel({ t, compact }: { t: T; compact?: boolean }) {
     cur = e.cur;
   }
   const tabs = [
-    { k: "route.ts", on: i !== B.migrate && i !== B.tests, show: i > 0 || p >= 0.6 },
+    { k: "route.ts", on: i !== B.migrate && i !== B.tests, show: i > 0 || p >= 0.66 },
     { k: "0042_refund_reason.sql", on: i === B.migrate, show: i >= B.migrate },
     { k: "refunds.test.ts", on: i === B.tests, show: i >= B.tests },
   ];
   const authCard = i === B.auth && p >= 0.3;
+  const palette = i === B.open && p < 0.7;
   return (
     <div className={s.editor} data-compact={compact || undefined}>
       <div className={s.tabs}>
         {tabs.filter((x) => x.show).map((x) => (
           <span key={x.k} data-on={x.on || undefined}>
+            <i data-k={x.k.endsWith(".sql") ? "sql" : "ts"} />
             {x.k}
           </span>
         ))}
       </div>
-      <div className={s.codeWrap}>
+      <div className={s.codeWrap} data-empty={lines.length === 0 || undefined}>
         <div className={s.follow} style={{ ["--cl" as string]: cur, ["--n" as string]: lines.length }}>
-          <CodeLines lines={lines} lang={lang} caretLine={i === B.open && p < 0.6 ? -1 : cur} />
+          <CodeLines lines={lines} lang={lang} caretLine={i === B.open && p < 0.66 ? -1 : cur} />
           {authCard ? (
-            <div className={s.hover} style={{ top: 10 + 11 * 20 + 2, opacity: span(p, 0.3, 0.4) }}>
+            <div className={s.hover} style={{ top: 12 + 11 * 21 + 4, opacity: span(p, 0.3, 0.4) }}>
               <span className={s.hoverOk}>
                 <Tick /> Bearer token verified
               </span>
@@ -213,7 +310,7 @@ function EditorPanel({ t, compact }: { t: T; compact?: boolean }) {
             </div>
           ) : null}
         </div>
-        {i === B.open && p < 0.66 ? <Palette p={p} /> : null}
+        {palette ? <Palette p={p} /> : null}
       </div>
     </div>
   );
@@ -222,29 +319,62 @@ function EditorPanel({ t, compact }: { t: T; compact?: boolean }) {
 function Palette({ p }: { p: number }) {
   const query = "refunds route";
   const n = Math.round(span(p, 0.1, 0.38) * query.length);
-  const results = [
-    ["route.ts", "src/api/refunds"],
-    ["refunds.test.ts", "test"],
-    ["refund.ts", "src/domain"],
+  const typedQ = query.slice(0, n);
+  const results: [string, string, "ts" | "sql"][] = [
+    ["route.ts", "src/api/refunds", "ts"],
+    ["refunds.test.ts", "test", "ts"],
+    ["refund.ts", "src/domain", "ts"],
+    ["0041_orders_idx.sql", "db/migrations", "sql"],
   ];
+  const vis = span(p, 0.02, 0.08) * (1 - span(p, 0.62, 0.7));
   return (
-    <div className={s.palette} style={{ opacity: span(p, 0.02, 0.08) * (1 - span(p, 0.6, 0.66)), transform: `translate(-50%, ${(1 - span(p, 0.02, 0.1)) * -6}px)` }}>
+    <div className={s.palette} style={{ opacity: vis, transform: `translate(-50%, ${(1 - span(p, 0.02, 0.1)) * -8}px) scale(${0.98 + 0.02 * span(p, 0.02, 0.1)})` }}>
       <div className={s.palIn}>
-        <span className={s.palK}>⌘P</span>
-        <span>
-          {query.slice(0, n)}
+        <svg viewBox="0 0 16 16" className={s.palIcon}>
+          <circle cx="7" cy="7" r="4.2" />
+          <path d="m10.2 10.2 3.3 3.3" />
+        </svg>
+        <span className={s.palQ}>
+          {typedQ || <span className={s.palHint}>Go to file</span>}
           <span className={s.palCaret} />
         </span>
+        <kbd>⌘P</kbd>
       </div>
-      {n > 3
-        ? results.map(([f, d], k) => (
-            <div key={f} className={s.palRow} data-on={k === 0 || undefined} data-press={(k === 0 && p >= 0.52) || undefined}>
-              <b>{f}</b>
-              <span>{d}</span>
-            </div>
-          ))
-        : null}
+      <div className={s.palList}>
+        <span className={s.palGroup}>{n > 3 ? `${results.length} matches` : "Recently opened"}</span>
+        {results.map(([f, d, k], j) => (
+          <div key={f} className={s.palRow} data-on={(n > 3 && j === 0) || undefined} data-press={(j === 0 && p >= 0.52) || undefined} style={{ opacity: n > 3 || j < 3 ? 1 : 0.55 }}>
+            <i data-k={k} />
+            <b>{highlight(f, n > 3 ? "route" : "")}</b>
+            <span>{d}</span>
+          </div>
+        ))}
+      </div>
+      <div className={s.palFoot}>
+        <span>
+          <kbd>↑</kbd>
+          <kbd>↓</kbd> move
+        </span>
+        <span>
+          <kbd>↵</kbd> open
+        </span>
+        <span>
+          <kbd>esc</kbd> close
+        </span>
+      </div>
     </div>
+  );
+}
+
+function highlight(name: string, q: string): ReactNode {
+  const k = q ? name.indexOf(q) : -1;
+  if (k < 0) return name;
+  return (
+    <>
+      {name.slice(0, k)}
+      <mark>{name.slice(k, k + q.length)}</mark>
+      {name.slice(k + q.length)}
+    </>
   );
 }
 
@@ -289,7 +419,10 @@ function termLines(t: T): TL[] {
     });
     if (at(t, "tests", 0.9)) out.push({ text: " Tests  5 passed (5)", kind: "http" });
   }
-  if (i === B.open || (i === B.write && out.length === 0)) out.push({ text: "$ ", kind: "cmd" });
+  if (i === B.open || (i === B.write && out.length === 0)) {
+    out.push({ text: "  lumen-refunds · main · node 22 · pg 16", kind: "wait" });
+    out.push({ text: "$ ", kind: "cmd" });
+  }
   return out;
 }
 
@@ -343,8 +476,11 @@ function PgPanel({ t }: { t: T }) {
   return (
     <div className={s.pg}>
       <div className={s.qlog}>
+        <span className={s.subHead}>
+          Statements <em>lumen_dev</em>
+        </span>
         <div className={s.qIn}>
-          {log.length === 0 ? <div className={s.qEmpty}>No statements yet</div> : null}
+          {log.length === 0 ? <div className={s.qEmpty}>Connected · lumen_dev · 0 statements this session</div> : null}
           {log.slice(-5).map((x) => (
             <div key={x.sql} className={s.q} data-fresh={fresh(x.b, x.at) || undefined}>
               <span className={s.qSql}>
@@ -379,7 +515,7 @@ function PgPanel({ t }: { t: T }) {
             <span>{NEW_ROW.at}</span>
           </div>
           {OLD_ROWS.map((r) => (
-            <div key={r.id} className={s.tr} style={{ transform: `translateY(${inserted ? 0 : -24}px)` }}>
+            <div key={r.id} className={s.tr} style={{ transform: `translateY(${inserted ? 0 : -26}px)` }}>
               <span>{r.id}</span>
               <span>{r.order}</span>
               <span>{r.amount}</span>
@@ -409,6 +545,9 @@ function EventsPanel({ t }: { t: T }) {
   const a2done = at(t, "webhook", 0.86);
   return (
     <div className={s.ev}>
+      <span className={s.subHead}>
+        Outbox <em>refunds.events</em>
+      </span>
       <div className={s.evRow} data-on={outbox || undefined}>
         <span className={s.evDot} data-s={relayed ? "ok" : outbox ? "run" : undefined} />
         <span className={s.evMain}>
@@ -419,17 +558,16 @@ function EventsPanel({ t }: { t: T }) {
           {relayed ? "relayed · partition 2" : outbox ? "in outbox" : "not emitted"}
         </span>
       </div>
-      <div className={s.dvHead}>
-        <span>Deliveries</span>
-        <span className={s.mono}>POST lumen-ops.example/hooks/refunds</span>
-      </div>
+      <span className={s.subHead}>
+        Deliveries <em>POST lumen-ops.example/hooks/refunds</em>
+      </span>
       <div className={s.dv} data-on={a1 || undefined}>
         <span className={s.dvN}>1</span>
         <span className={s.dvBar}>
           <i style={{ transform: `scaleX(${wh ? span(p, 0.02, 0.3) : a1done ? 1 : 0})` }} data-s={a1done ? "err" : undefined} />
         </span>
         <span className={s.dvRes} data-s={a1done ? "err" : undefined}>
-          {a1done ? "503 · 312 ms" : a1 ? "sending" : relayed ? "queued" : ""}
+          {a1done ? "503 · 312 ms" : a1 ? "sending" : relayed ? "queued" : "–"}
         </span>
       </div>
       <div className={s.dvBack} data-on={a1done || undefined}>
@@ -437,7 +575,7 @@ function EventsPanel({ t }: { t: T }) {
         <span className={s.dvBar}>
           <i style={{ transform: `scaleX(${back})` }} />
         </span>
-        <span className={s.mono}>{a1done && !a2 ? `retry in ${(2 * (1 - back)).toFixed(1)} s` : a1done ? "2 s" : ""}</span>
+        <span className={s.mono}>{a1done && !a2 ? `retry in ${(2 * (1 - back)).toFixed(1)} s` : a1done ? "2.0 s" : "–"}</span>
       </div>
       <div className={s.dv} data-on={a2 || undefined}>
         <span className={s.dvN}>2</span>
@@ -445,7 +583,7 @@ function EventsPanel({ t }: { t: T }) {
           <i style={{ transform: `scaleX(${wh ? span(p, 0.7, 0.86) : a2done ? 1 : 0})` }} data-s={a2done ? "ok" : undefined} />
         </span>
         <span className={s.dvRes} data-s={a2done ? "ok" : undefined}>
-          {a2done ? "200 · 84 ms" : a2 ? "sending" : ""}
+          {a2done ? "200 · 84 ms" : a2 ? "sending" : "–"}
         </span>
       </div>
       <div className={s.sig} data-on={a2done || undefined}>
@@ -455,28 +593,34 @@ function EventsPanel({ t }: { t: T }) {
   );
 }
 
-/* ---- Logs ------------------------------------------------------------------------ */
+/* ---- Logs: a tape under the plan ------------------------------------------------- */
+
+const PRIOR = { t: "12:03:58.114", lvl: "info" as const, msg: "http.response", kv: "GET /v1/orders status=200 ms=6" };
 
 function visibleLogs(t: T) {
   return LOGS.filter((x) => at(t, x.b, x.at));
 }
 
-function LogsPanel({ t }: { t: T }) {
+function LogTape({ t }: { t: T }) {
   const logs = visibleLogs(t);
+  const shown = [PRIOR, ...logs].slice(-3);
   return (
-    <div className={s.logs}>
-      <div className={s.logIn}>
-        {logs.map((x) => (
-          <LogLine key={x.t + x.msg} x={x} fresh={now(t, x.b) && t.p < x.at + 0.16} />
+    <div className={s.tape}>
+      <span className={s.tapeHead}>
+        Logs <em>{logs.length} in this trace</em>
+      </span>
+      <div className={s.tapeIn}>
+        {shown.map((x) => (
+          <LogLine key={x.t + x.msg} x={x} fresh={logs.includes(x as (typeof LOGS)[number]) && now(t, (x as (typeof LOGS)[number]).b) && t.p < (x as (typeof LOGS)[number]).at + 0.18} prior={x === PRIOR} />
         ))}
       </div>
     </div>
   );
 }
 
-function LogLine({ x, fresh }: { x: (typeof LOGS)[number]; fresh?: boolean }) {
+function LogLine({ x, fresh, prior }: { x: { t: string; lvl: string; msg: string; kv: string }; fresh?: boolean; prior?: boolean }) {
   return (
-    <div className={s.log} data-lvl={x.lvl} data-fresh={fresh || undefined}>
+    <div className={s.log} data-lvl={x.lvl} data-fresh={fresh || undefined} data-prior={prior || undefined}>
       <span className={s.lt}>{x.t.slice(6)}</span>
       <span className={s.lv}>{x.lvl}</span>
       <span className={s.lm}>{x.msg}</span>
@@ -485,14 +629,14 @@ function LogLine({ x, fresh }: { x: (typeof LOGS)[number]; fresh?: boolean }) {
   );
 }
 
-/* ---- Verification ---------------------------------------------------------------- */
+/* ---- Verification: the schedule -------------------------------------------------- */
 
 function CheckMeta({ t }: { t: T }) {
   const n = CHECKS.filter((c) => at(t, c.b, c.at)).length;
   const verified = at(t, "verify", 0.5);
   return (
     <span className={s.vMeta} data-ok={verified || undefined}>
-      {verified ? "Verified · trc_5d0e9a7b" : `${n} of ${CHECKS.length}`}
+      {verified ? "Verified" : `${n} of ${CHECKS.length}`}
     </span>
   );
 }
@@ -507,14 +651,17 @@ function Checklist({ t }: { t: T }) {
         const run = !ok && k === doneN && t.i >= B[c.b] - 1 && t.i > 1;
         return (
           <div key={c.k} className={s.ck} data-s={ok ? "ok" : run ? "run" : undefined}>
+            <span className={s.ckN}>{String(k + 1).padStart(2, "0")}</span>
+            <span className={s.ckT}>
+              <span className={s.ckK}>{c.k}</span>
+              <span className={s.ckV}>{c.v}</span>
+            </span>
             <span className={s.ckI}>{ok ? <Tick /> : null}</span>
-            <span className={s.ckK}>{c.k}</span>
-            <span className={s.ckV}>{c.v}</span>
           </div>
         );
       })}
-      <div className={s.seal} style={{ opacity: now(t, "verify") ? span(t.p, 0.45, 0.6) : verified ? 1 : 0 }}>
-        <Tick /> Operation verified · 11 spans · 201 in 17 ms
+      <div className={s.seal} style={{ opacity: now(t, "verify") ? span(t.p, 0.45, 0.6) : verified ? 1 : 0.0 }}>
+        <Tick /> Verified · 11 spans · 201 in 17 ms
       </div>
     </div>
   );
@@ -528,37 +675,23 @@ function Tick() {
   );
 }
 
-/* ---- The execution path, in isometric ----------------------------------------- */
+/* ---- The plan: the service drawn as an architectural sheet --------------------- */
 
 type Pt = [number, number];
-const CC = Math.cos(Math.PI / 6);
-const iso = (x: number, y: number, z = 0): Pt => [(x - y) * CC, (x + y) * 0.5 - z];
-const pts = (l: Pt[]) => l.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ");
-function box(g: Pt, a: number, b: number, h: number, z0 = 0) {
-  const P = (x: number, y: number, z: number): Pt => {
-    const o = iso(x, y, z + z0);
-    return [g[0] + o[0], g[1] + o[1]];
-  };
-  const A = a / 2;
-  const Bb = b / 2;
-  return {
-    top: [P(-A, -Bb, h), P(A, -Bb, h), P(A, Bb, h), P(-A, Bb, h)],
-    right: [P(A, -Bb, 0), P(A, Bb, 0), P(A, Bb, h), P(A, -Bb, h)],
-    left: [P(-A, Bb, 0), P(A, Bb, 0), P(A, Bb, h), P(-A, Bb, h)],
-    P,
-  };
-}
+const VW = 960;
+const VH = 300;
+const pct = (x: number, y: number): CSSProperties => ({ left: `${(x / VW) * 100}%`, top: `${(y / VH) * 100}%` });
 
-type NodeK = "slab" | "box" | "db" | "queue" | "cube";
-const NODES: { id: string; label: string; sub: string; done: string; x: number; y: number; k: NodeK }[] = [
-  { id: "client", label: "Client", sub: "http", done: "201 · 17 ms", x: 46, y: 96, k: "slab" },
-  { id: "api", label: "API", sub: "route.ts", done: "route.ts", x: 150, y: 96, k: "box" },
-  { id: "auth", label: "Auth", sub: "requireScope", done: "4.1 ms", x: 254, y: 96, k: "box" },
-  { id: "pg", label: "Postgres", sub: "refunds", done: "6 statements", x: 366, y: 118, k: "db" },
-  { id: "outbox", label: "Outbox", sub: "same commit", done: "evt_9H4TQ", x: 472, y: 162, k: "box" },
-  { id: "queue", label: "Queue", sub: "refunds.events", done: "partition 2", x: 582, y: 162, k: "queue" },
-  { id: "worker", label: "Worker", sub: "deliver()", done: "attempt 2", x: 690, y: 162, k: "box" },
-  { id: "hook", label: "Merchant", sub: "webhook", done: "200 · 84 ms", x: 790, y: 104, k: "cube" },
+type NodeK = "client" | "box" | "db" | "queue" | "ext";
+const NODES: { id: string; label: string; sub: string; done: string; x: number; y: number; w: number; h: number; k: NodeK }[] = [
+  { id: "client", label: "Client", sub: "httpie", done: "201 · 17 ms", x: 70, y: 88, w: 100, h: 52, k: "client" },
+  { id: "api", label: "API", sub: "route.ts", done: "POST · 17 ms", x: 222, y: 88, w: 112, h: 52, k: "box" },
+  { id: "auth", label: "Auth", sub: "requireScope", done: "4.1 ms", x: 374, y: 88, w: 108, h: 52, k: "box" },
+  { id: "pg", label: "Postgres", sub: "refunds", done: "6 statements", x: 522, y: 88, w: 80, h: 80, k: "db" },
+  { id: "outbox", label: "Outbox", sub: "same commit", done: "evt_9H4TQ", x: 522, y: 230, w: 108, h: 52, k: "box" },
+  { id: "queue", label: "Queue", sub: "refunds.events", done: "partition 2", x: 672, y: 230, w: 136, h: 46, k: "queue" },
+  { id: "worker", label: "Worker", sub: "deliver()", done: "attempt 2", x: 818, y: 230, w: 104, h: 52, k: "box" },
+  { id: "hook", label: "Merchant", sub: "lumen-ops", done: "200 · 84 ms", x: 818, y: 76, w: 108, h: 50, k: "ext" },
 ];
 
 type NS = "idle" | "active" | "done" | "err";
@@ -625,99 +758,201 @@ function alongNodes(path: number[], k: number): Pt {
   return P[P.length - 1];
 }
 
-function IsoPath({ t }: { t: T }) {
+/** The edge between node a and node b, from boundary to boundary, with room for the arrowhead. */
+function edge(a: (typeof NODES)[number], b: (typeof NODES)[number]): [Pt, Pt] {
+  const hx = (n: typeof a) => n.w / 2 + 3;
+  const hy = (n: typeof a) => (n.k === "db" ? n.w / 2 : n.h / 2) + 3;
+  if (a.y === b.y) {
+    const dir = Math.sign(b.x - a.x);
+    return [
+      [a.x + dir * hx(a), a.y],
+      [b.x - dir * (hx(b) + 3), b.y],
+    ];
+  }
+  const dir = Math.sign(b.y - a.y);
+  return [
+    [a.x, a.y + dir * hy(a)],
+    [b.x, b.y - dir * (hy(b) + 3)],
+  ];
+}
+
+const pts = (l: Pt[]) => l.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ");
+
+function Plan({ t }: { t: T }) {
   const st = nodeStates(t);
   const lt = light(t);
-  const lit = (a: number, b: number) => st[a] === "done" && (st[b] === "done" || st[b] === "active");
   const pos = lt ? alongNodes(lt.path, lt.k) : null;
-  const trail = lt ? [0.16, 0.12, 0.08, 0.04, 0].map((d) => alongNodes(lt.path, Math.max(0, lt.k - d))) : [];
-  const migrating = t.i === B.migrate;
+  const trail = lt ? Array.from({ length: 9 }, (_, n) => alongNodes(lt.path, Math.max(0, lt.k - 0.2 + n * 0.025))) : [];
+  const lit = (a: number, b: number) => st[a] === "done" && (st[b] === "done" || st[b] === "active");
+  const sql = SQL_LOG.filter((x) => x.b !== "migrate" && at(t, x.b, x.at));
+  const migrated = at(t, "migrate", 0.55);
+  const a1 = at(t, "webhook", 0.3);
+  const a2 = at(t, "webhook", 0.86);
+  const backoff = now(t, "webhook") ? span(t.p, 0.34, 0.7) : at(t, "webhook", 0.7) ? 1 : 0;
+  const responded = at(t, "response", 0.55);
+  const authOk = at(t, "auth", 0.4);
   return (
-    <div className={s.iso}>
-      <svg viewBox="0 0 860 222" preserveAspectRatio="xMidYMid meet">
+    <div className={s.plan}>
+      <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid meet" className={s.planSvg}>
         <defs>
-          <radialGradient id="be-glow">
-            <stop offset="0" stopColor="#8fa8ff" stopOpacity="0.9" />
-            <stop offset="0.4" stopColor="#2f5bff" stopOpacity="0.35" />
+          <radialGradient id="be-light">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="0.22" stopColor="#bcd4ff" stopOpacity="0.85" />
+            <stop offset="0.55" stopColor="#4d7dff" stopOpacity="0.3" />
             <stop offset="1" stopColor="#2f5bff" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="be-glow-err">
-            <stop offset="0" stopColor="#ff8a70" stopOpacity="0.9" />
-            <stop offset="0.4" stopColor="#e2492b" stopOpacity="0.35" />
+          <radialGradient id="be-light-err">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="0.25" stopColor="#ffb3a3" stopOpacity="0.85" />
             <stop offset="1" stopColor="#e2492b" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="be-glow-ok">
-            <stop offset="0" stopColor="#7fe0b2" stopOpacity="0.9" />
-            <stop offset="0.4" stopColor="#22a36a" stopOpacity="0.35" />
+          <radialGradient id="be-light-ok">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="0.25" stopColor="#b9f0d4" stopOpacity="0.85" />
             <stop offset="1" stopColor="#22a36a" stopOpacity="0" />
           </radialGradient>
+          <pattern id="be-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 0V6" className={s.hatch} />
+          </pattern>
+          <marker id="be-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1 1.5 9 5 1 8.5" className={s.arrowHead} />
+          </marker>
         </defs>
+
+        {/* Service boundary */}
+        <path className={s.boundary} d="M146 30 H748 V136 H940 V286 H146 Z" />
+
+        {/* Overall dimension: the request, end to end */}
+        <g className={s.dim} data-on={responded || undefined}>
+          <path d="M70 8 V20 M522 8 V20 M70 14 H522" />
+          <path d="M70 14 l7 -3 v6z M522 14 l-7 -3 v6z" className={s.dimHead} />
+        </g>
+
+        {/* Edges */}
         {NODES.slice(1).map((n, k) => {
           const a = NODES[k];
+          const [p0, p1] = edge(a, n);
           const async = k >= 3;
-          return <line key={n.id} x1={a.x} y1={a.y} x2={n.x} y2={n.y} className={s.edge} data-async={async || undefined} data-lit={lit(k, k + 1) || undefined} />;
+          return <line key={n.id} x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} className={s.edge} data-async={async || undefined} data-lit={lit(k, k + 1) || undefined} data-err={(k === 6 && st[7] === "err") || undefined} markerEnd="url(#be-arrow)" />;
         })}
+        {/* Ingress and egress marks where the boundary is crossed */}
+        <path className={s.gate} d="M146 78 v20 M141 78 h10 M141 98 h10" />
+        <path className={s.gate} d="M806 136 h24 M806 131 v10 M830 131 v10" />
+
+        {/* Leader from the statement notes to Postgres */}
+        <path className={s.leader} data-on={sql.length > 0 || undefined} d="M450 164 H470 L494 120" />
+        <circle className={s.leaderDot} data-on={sql.length > 0 || undefined} cx="494" cy="120" r="2.5" />
+
+        {/* Retry annotation: two attempts and the backoff between them */}
+        <g className={s.retry} data-on={a1 || undefined}>
+          <path d="M832 148 h14 M832 196 h14 M839 148 V196" className={s.retryDim} />
+          <path d="M839 148 l-3 6 h6z M839 196 l-3 -6 h6z" className={s.dimHead} />
+          <circle cx="839" cy={196 - 48 * backoff} r="3" className={s.retryTick} />
+        </g>
+
+        {/* Nodes */}
         {NODES.map((n, k) => (
-          <IsoNode key={n.id} n={n} s={st[k]} pulse={(migrating && k === 3) || (t.i === B.row && k === 3)} />
+          <PlanNodeM key={n.id} n={n} s={st[k]} pulse={(t.i === B.migrate && k === 3) || (t.i === B.row && k === 3)} />
         ))}
+
+        {/* Revision mark for the migration */}
+        <g className={s.rev} data-on={migrated || undefined}>
+          <path d="M476 52 l8 -14 l8 14z" />
+        </g>
+
+        {/* The request, as light */}
         {lt && pos ? (
           <g>
+            <polyline points={pts(trail)} className={s.trailGlow} data-tone={lt.tone} />
             <polyline points={pts(trail)} className={s.trail} data-tone={lt.tone} />
-            <circle cx={pos[0]} cy={pos[1]} r="24" fill={`url(#be-glow${lt.tone === "err" ? "-err" : lt.tone === "ok" ? "-ok" : ""})`} />
-            <circle cx={pos[0]} cy={pos[1]} r="4" className={s.dot} />
+            <circle cx={pos[0]} cy={pos[1]} r="26" fill={`url(#be-light${lt.tone === "err" ? "-err" : lt.tone === "ok" ? "-ok" : ""})`} />
+            <circle cx={pos[0]} cy={pos[1]} r="3" className={s.dot} />
           </g>
         ) : null}
       </svg>
+
+      {/* Labels are HTML so they stay readable at every width */}
+      {NODES.map((n, k) => (
+        <span key={n.id} className={s.nl} data-s={st[k]} data-k={n.k} style={pct(n.x, n.y)}>
+          <b>{n.label}</b>
+          <span>{st[k] === "done" ? n.done : st[k] === "err" ? "503 · retrying" : n.sub}</span>
+        </span>
+      ))}
+      <span className={s.note} style={pct(296, 14)} data-on={responded || undefined}>
+        request · 201 · 17 ms end to end
+      </span>
+      <span className={s.note} data-k="auth" style={pct(374, 116)} data-on={authOk || undefined}>
+        scope refunds:write
+      </span>
+      <span className={s.revNote} style={pct(468, 46)} data-on={migrated || undefined}>
+        <b>0042</b> refunds.reason added
+      </span>
+      <div className={s.notes} style={pct(166, 150)} data-on={sql.length > 0 || undefined}>
+        <span className={s.notesHead}>Statements · one transaction</span>
+        {SQL_LOG.filter((x) => x.b !== "migrate").map((x, k) => {
+          const on = at(t, x.b, x.at);
+          return (
+            <span key={x.sql} className={s.stmt} data-on={on || undefined} data-fresh={(on && now(t, x.b) && t.p < x.at + 0.16) || undefined}>
+              <i>{k + 1}</i>
+              <span>{x.sql.split(" where")[0].split(" set")[0].split(" (")[0]}</span>
+              <em>{x.ms}</em>
+            </span>
+          );
+        })}
+      </div>
+      <div className={s.retryNotes} style={pct(800, 141)} data-on={a1 || undefined}>
+        <span data-s="err">
+          <i>1</i> 503 · 312 ms
+        </span>
+        <span data-s="wait">backoff 2.0 s</span>
+        <span data-s={a2 ? "ok" : undefined} data-on={a2 || undefined}>
+          <i>2</i> 200 · 84 ms
+        </span>
+      </div>
     </div>
   );
 }
 
-function IsoNode({ n, s: state, pulse }: { n: (typeof NODES)[number]; s: NS; pulse: boolean }) {
-  const g: Pt = [n.x, n.y];
-  const faces: { top: Pt[]; right: Pt[]; left: Pt[] }[] = [];
-  let foot = 16;
-  if (n.k === "slab") {
-    faces.push(box(g, 40, 28, 7));
-    faces.push(box(g, 22, 3, 18, 7));
-    foot = 17;
-  } else if (n.k === "box") faces.push(box(g, 28, 28, 24));
-  else if (n.k === "db") {
-    [0, 11, 22].forEach((z) => faces.push(box(g, 36, 36, 8, z)));
-    foot = 18;
-  } else if (n.k === "queue") {
-    faces.push(box(g, 62, 22, 12));
-    foot = 21;
-  } else faces.push(box(g, 30, 30, 30));
-  const yLab = n.y + foot + 16;
+function PlanNode({ n, s: state, pulse }: { n: (typeof NODES)[number]; s: NS; pulse: boolean }) {
+  const x0 = n.x - n.w / 2;
+  const y0 = n.y - n.h / 2;
+  const tick = 6;
+  const corners = [
+    [x0, y0, 1, 1],
+    [x0 + n.w, y0, -1, 1],
+    [x0, y0 + n.h, 1, -1],
+    [x0 + n.w, y0 + n.h, -1, -1],
+  ];
   return (
     <g className={s.node} data-s={state} data-k={n.k} data-pulse={pulse || undefined}>
-      <ellipse cx={n.x} cy={n.y + 2} rx="34" ry="17" className={s.halo} />
-      {faces.map((f, k) => (
-        <g key={k}>
-          <polygon points={pts(f.left)} className={s.fl} />
-          <polygon points={pts(f.right)} className={s.fr} />
-          <polygon points={pts(f.top)} className={s.ft} />
-        </g>
-      ))}
-      {n.k === "queue"
-        ? [-15, 0, 15].map((x) => {
-            const b = box(g, 62, 22, 12);
-            return <line key={x} x1={b.P(x, -11, 12)[0]} y1={b.P(x, -11, 12)[1]} x2={b.P(x, 11, 12)[0]} y2={b.P(x, 11, 12)[1]} className={s.seg} />;
-          })
-        : null}
-      <text x={n.x} y={yLab} className={s.nl}>
-        {n.label}
-      </text>
-      <text x={n.x} y={yLab + 15} className={s.ns}>
-        {state === "done" ? n.done : state === "err" ? "503 · retrying" : n.sub}
-      </text>
+      {n.k === "db" ? (
+        <>
+          <circle cx={n.x} cy={n.y} r={n.w / 2 + 6} className={s.halo} />
+          <circle cx={n.x} cy={n.y} r={n.w / 2} className={s.body} />
+          <circle cx={n.x} cy={n.y} r={n.w / 2 - 6} className={s.inner} />
+          <circle cx={n.x} cy={n.y} r={n.w / 2 - 6} fill="url(#be-hatch)" className={s.hatchFill} />
+          <path d={`M${n.x - n.w / 2 - 8} ${n.y}h${n.w + 16}M${n.x} ${n.y - n.w / 2 - 8}v${n.w + 16}`} className={s.center} />
+        </>
+      ) : (
+        <>
+          <rect x={x0 - 6} y={y0 - 6} width={n.w + 12} height={n.h + 12} rx="3" className={s.halo} />
+          <rect x={x0} y={y0} width={n.w} height={n.h} className={s.body} />
+          <rect x={x0 + 4} y={y0 + 4} width={n.w - 8} height={n.h - 8} className={s.inner} />
+          {n.k === "queue" ? [1, 2, 3].map((q) => <path key={q} d={`M${x0 + (n.w / 4) * q} ${y0 + 4}v${n.h - 8}`} className={s.inner} />) : null}
+          {corners.map(([cx, cy, dx, dy], k) => (
+            <path key={k} d={`M${cx - dx * 4} ${cy}h${dx * (tick + 4)}M${cx} ${cy - dy * 4}v${dy * (tick + 4)}`} className={s.reg} />
+          ))}
+        </>
+      )}
     </g>
   );
 }
 
+const PlanNodeM = memo(PlanNode);
+
 /* ---- The light between panels ---------------------------------------------------- */
 
-type Anchors = Partial<Record<PanelId, Pt>> & { w?: number; h?: number };
+type Anchors = Partial<Record<Zone | "plan", Pt>> & { w?: number; h?: number };
 
 function useAnchors(root: RefObject<HTMLElement | null>) {
   const [a, setA] = useState<Anchors>({});
@@ -730,7 +965,7 @@ function useAnchors(root: RefObject<HTMLElement | null>) {
       const next: Anchors = { w: r.width, h: r.height };
       el.querySelectorAll<HTMLElement>("[data-anchor]").forEach((n) => {
         const b = n.getBoundingClientRect();
-        next[n.dataset.anchor as PanelId] = [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2];
+        next[n.dataset.anchor as Zone] = [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2];
       });
       setA(next);
     };
@@ -743,8 +978,8 @@ function useAnchors(root: RefObject<HTMLElement | null>) {
 }
 
 function Comet({ t, anchors }: { t: T; anchors: Anchors }) {
-  const prev = t.i > 0 ? BSTEPS[t.i - 1].focus : null;
-  const cur = BSTEPS[t.i].focus;
+  const prev = t.i > 0 ? zoneOf(BSTEPS[t.i - 1].focus) : null;
+  const cur = zoneOf(BSTEPS[t.i].focus);
   const k = ease(span(t.p, 0, 0.26));
   const from = prev ? anchors[prev] : undefined;
   const to = anchors[cur];
@@ -769,8 +1004,8 @@ function Comet({ t, anchors }: { t: T; anchors: Anchors }) {
       <path d={path.d} className={s.cometPath} />
       <polyline points={pts(tail)} className={s.cometGlow} />
       <polyline points={pts(tail)} className={s.cometTail} />
-      <circle cx={head[0]} cy={head[1]} r="30" fill="url(#be-glow)" />
-      <circle cx={head[0]} cy={head[1]} r="4" className={s.dot} />
+      <circle cx={head[0]} cy={head[1]} r="26" fill="url(#be-light)" />
+      <circle cx={head[0]} cy={head[1]} r="3" className={s.dot} />
       <circle cx={path.to[0]} cy={path.to[1]} r={6 + 14 * span(t.p, 0.2, 0.36)} className={s.cometRing} style={{ opacity: span(t.p, 0.2, 0.26) * (1 - span(t.p, 0.3, 0.4)) }} />
     </svg>
   );
@@ -793,7 +1028,7 @@ function GuideCard({ t }: { t: T }) {
       <div className={s.gBody} data-id={id}>
         {body}
       </div>
-      <div className={s.gLog}>{last ? <LogLine x={last} /> : <span className={s.qEmpty}>No log lines yet</span>}</div>
+      <div className={s.gLog}>{last ? <LogLine x={last} /> : <LogLine x={PRIOR} prior />}</div>
     </>
   );
 }

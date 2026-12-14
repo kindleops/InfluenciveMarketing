@@ -1,97 +1,100 @@
 /*
  * The front-end demo's script: the files a developer edits, version by
  * version, and the beats that tie each edit to what changes in the preview.
- * The app is a dispatch console for Halden, a fictional field-service firm.
- * Every name and number here is invented.
+ * The app is the front desk for Hollowmere, a fictional group of country
+ * house hotels: today's arrivals, the stay, the room and the car that meets
+ * the train. Every name, room and number here is invented.
  */
 import type { Beat } from "../live/hooks";
 
 export type Theme = "paper" | "obsidian";
-export type FileId = "dispatch" | "tokens" | "detail" | "css";
+export type FileId = "desk" | "tokens" | "stay" | "css";
 
 export const FILES: Record<FileId, { name: string; lang: "tsx" | "css" }> = {
-  dispatch: { name: "Dispatch.tsx", lang: "tsx" },
+  desk: { name: "FrontDesk.tsx", lang: "tsx" },
   tokens: { name: "tokens.ts", lang: "tsx" },
-  detail: { name: "JobDetail.tsx", lang: "tsx" },
-  css: { name: "dispatch.css", lang: "css" },
+  stay: { name: "StayPanel.tsx", lang: "tsx" },
+  css: { name: "desk.css", lang: "css" },
 };
-export const TAB_ORDER: FileId[] = ["dispatch", "tokens", "detail", "css"];
+export const TAB_ORDER: FileId[] = ["desk", "tokens", "stay", "css"];
 
 const D1 = [
-  `import { Shell } from "@halden/ui";`,
+  `import { Shell } from "@hm/ui";`,
   ``,
-  `export function Dispatch() {`,
+  `export function FrontDesk() {`,
   `  return (`,
-  `    <Shell title="Dispatch">`,
+  `    <Shell title="Arrivals">`,
   `    </Shell>`,
   `  );`,
   `}`,
 ];
 const D2 = [
-  `import { Shell, Rail, Header } from "@halden/ui";`,
-  `import { JobList } from "./JobList";`,
+  `import { Shell, Rail, Header } from "@hm/ui";`,
+  `import { ArrivalList } from "./ArrivalList";`,
+  `import { fixtures } from "./fixtures";`,
   ``,
-  `export function Dispatch() {`,
+  `export function FrontDesk() {`,
   `  return (`,
-  `    <Shell title="Dispatch">`,
-  `      <Rail active="dispatch" />`,
+  `    <Shell title="Arrivals">`,
+  `      <Rail active="arrivals" />`,
   `      <Header day="Tue 15 Dec" />`,
-  `      <JobList jobs={[]} />`,
+  `      <ArrivalList stays={fixtures} />`,
   `    </Shell>`,
   `  );`,
   `}`,
 ];
 const D3 = [
-  `import { Shell, Rail, Header } from "@halden/ui";`,
-  `import { JobList } from "./JobList";`,
-  `import { JobDetail } from "./JobDetail";`,
+  `import { Shell, Rail, Header } from "@hm/ui";`,
+  `import { ArrivalList } from "./ArrivalList";`,
+  `import { StayPanel } from "./StayPanel";`,
+  `import { fixtures } from "./fixtures";`,
   ``,
-  `export function Dispatch() {`,
+  `export function FrontDesk() {`,
   `  return (`,
-  `    <Shell title="Dispatch" layout="split">`,
-  `      <Rail active="dispatch" />`,
+  `    <Shell title="Arrivals" layout="split">`,
+  `      <Rail active="arrivals" />`,
   `      <Header day="Tue 15 Dec" />`,
-  `      <JobList jobs={[]} />`,
-  `      <JobDetail />`,
+  `      <ArrivalList stays={fixtures} />`,
+  `      <StayPanel />`,
   `    </Shell>`,
   `  );`,
   `}`,
 ];
 const D4 = [
-  `import { Shell, Rail, Header } from "@halden/ui";`,
-  `import { JobList } from "./JobList";`,
-  `import { JobDetail } from "./JobDetail";`,
-  `import { useJobs } from "./data";`,
+  `import { Shell, Rail, Header } from "@hm/ui";`,
+  `import { ArrivalList } from "./ArrivalList";`,
+  `import { StayPanel } from "./StayPanel";`,
+  `import { useStays } from "./data";`,
   ``,
-  `export function Dispatch() {`,
-  `  const { jobs, loading } = useJobs();`,
+  `export function FrontDesk() {`,
+  `  const stays = useStays();`,
   ``,
   `  return (`,
-  `    <Shell title="Dispatch" layout="split">`,
-  `      <Rail active="dispatch" />`,
+  `    <Shell title="Arrivals" layout="split">`,
+  `      <Rail active="arrivals" />`,
   `      <Header day="Tue 15 Dec" />`,
-  `      <JobList jobs={jobs} loading={loading} />`,
-  `      <JobDetail />`,
+  `      <ArrivalList stays={stays} />`,
+  `      <StayPanel />`,
   `    </Shell>`,
   `  );`,
   `}`,
 ];
-const D5 = [
-  `import { Shell, Rail, Header } from "@halden/ui";`,
-  `import { JobList } from "./JobList";`,
-  `import { JobDetail } from "./JobDetail";`,
-  `import { useJobs, useJobFeed } from "./data";`,
+export const D5 = [
+  `import { Shell, Rail, Header } from "@hm/ui";`,
+  `import { ArrivalList } from "./ArrivalList";`,
+  `import { StayPanel } from "./StayPanel";`,
+  `import { useStays, useBookingFeed } from "./data";`,
   ``,
-  `export function Dispatch() {`,
-  `  const { jobs, loading, mutate } = useJobs();`,
-  `  useJobFeed(mutate);`,
+  `export function FrontDesk() {`,
+  `  const stays = useStays();`,
+  `  useBookingFeed(stays.mutate);`,
   ``,
   `  return (`,
-  `    <Shell title="Dispatch" layout="split">`,
-  `      <Rail active="dispatch" />`,
+  `    <Shell title="Arrivals" layout="split">`,
+  `      <Rail active="arrivals" />`,
   `      <Header day="Tue 15 Dec" />`,
-  `      <JobList jobs={jobs} loading={loading} />`,
-  `      <JobDetail />`,
+  `      <ArrivalList stays={stays} />`,
+  `      <StayPanel />`,
   `    </Shell>`,
   `  );`,
   `}`,
@@ -101,43 +104,46 @@ const tokens = (t: Theme | null) => [
   `// tokens.ts · one source for every viewport`,
   `export const tokens = defineTokens({`,
   `  surface: ${t ? `"${t}"` : `"none"`},`,
-  `  ink: ${t ? (t === "paper" ? `"#111214"` : `"#ecebe6"`) : `"inherit"`},`,
-  `  accent: ${t ? `"#2f5bff"` : `"inherit"`},`,
-  `  radius: ${t ? 14 : 0},`,
-  `  font: ${t ? `"Archivo Variable"` : `"system-ui"`},`,
+  `  ink: ${t ? (t === "paper" ? `"#1d1a16"` : `"#efe9dd"`) : `"inherit"`},`,
+  `  accent: ${t ? (t === "paper" ? `"#9a4b2c"` : `"#e08a63"`) : `"inherit"`},`,
+  `  radius: ${t ? 12 : 0},`,
+  `  serif: ${t ? `"Newsreader"` : `"system-ui"`},`,
+  `  sans: ${t ? `"Inter"` : `"system-ui"`},`,
   `});`,
 ];
 
 const J0 = [
-  `export function JobDetail() {`,
-  `  const job = useSelectedJob();`,
-  `  const crews = useNearestCrews(job);`,
-  `  if (!job) return <EmptyState />;`,
+  `export function StayPanel() {`,
+  `  const stay = useSelectedStay();`,
+  `  const cars = useNearestCars(stay);`,
+  `  if (!stay) return <EmptyState />;`,
   ``,
   `  return (`,
-  `    <Panel title={job.title} meta={job.site}>`,
-  `      <RouteMap from={crews[0]} to={job.site} />`,
-  `      <CrewList crews={crews} />`,
+  `    <Panel title={stay.room} meta={stay.guest}>`,
+  `      <RoomImage room={stay.room} />`,
+  `      <TransferMap car={cars[0]} stay={stay} />`,
+  `      <CarChoice cars={cars} />`,
   `      <Button>`,
-  `        Assign {crews[0].name}`,
+  `        Send {cars[0].name}`,
   `      </Button>`,
   `    </Panel>`,
   `  );`,
   `}`,
 ];
 const J1 = [
-  `export function JobDetail() {`,
-  `  const job = useSelectedJob();`,
-  `  const crews = useNearestCrews(job);`,
-  `  const assign = useAssign({ optimistic: true });`,
-  `  if (!job) return <EmptyState />;`,
+  `export function StayPanel() {`,
+  `  const stay = useSelectedStay();`,
+  `  const cars = useNearestCars(stay);`,
+  `  const send = useDispatch({ optimistic: true });`,
+  `  if (!stay) return <EmptyState />;`,
   ``,
   `  return (`,
-  `    <Panel title={job.title} meta={job.site}>`,
-  `      <RouteMap from={crews[0]} to={job.site} />`,
-  `      <CrewList crews={crews} />`,
-  `      <Button onClick={() => assign(job, crews[0])}>`,
-  `        Assign {crews[0].name}`,
+  `    <Panel title={stay.room} meta={stay.guest}>`,
+  `      <RoomImage room={stay.room} />`,
+  `      <TransferMap car={cars[0]} stay={stay} />`,
+  `      <CarChoice cars={cars} />`,
+  `      <Button onClick={() => send(stay, cars[0])}>`,
+  `        Send {cars[0].name}`,
   `      </Button>`,
   `    </Panel>`,
   `  );`,
@@ -152,7 +158,7 @@ const C0 = [
   ``,
   `.board {`,
   `  display: grid;`,
-  `  grid-template-columns: 290px 1fr;`,
+  `  grid-template-columns: 300px 1fr;`,
   `}`,
 ];
 const C1 = [
@@ -164,15 +170,26 @@ const C1 = [
   ``,
   `.board {`,
   `  display: grid;`,
-  `  grid-template-columns: 290px 1fr;`,
+  `  grid-template-columns: 300px 1fr;`,
   `}`,
   ``,
   `@container (width < 480px) {`,
   `  .board { grid-template-columns: 1fr; }`,
-  `  .detail { display: none; }`,
+  `  .stay { display: none; }`,
   `  .rail { position: fixed; inset: auto 0 0; }`,
   `}`,
 ];
+
+/** Components the preview can point at; each has a line of code that makes it. */
+export type Comp = "Shell" | "Rail" | "Header" | "ArrivalList" | "StayPanel" | "Theme" | "Send" | "Phone" | "Feed";
+
+export type Link = {
+  /** A substring of the line that produces the component. */
+  sub: string;
+  comp: Comp;
+  /** When the link lights: as the line is typed, or once the save lands. */
+  on: "typed" | "saved";
+};
 
 export type Step = Beat & {
   label: string;
@@ -184,32 +201,53 @@ export type Step = Beat & {
   w: [number, number];
   /** Simulated hot-reload time shown after the save. */
   ms: number;
+  links: Link[];
 };
 
 export const STEPS: Step[] = [
-  { id: "code", label: "Code is written", short: "Code", dur: 6.5, file: "dispatch", from: () => [], to: () => D1, w: [0.08, 0.6], ms: 112 },
-  { id: "compose", label: "Components assemble", short: "Compose", dur: 6, file: "dispatch", from: () => D1, to: () => D2, w: [0.08, 0.6], ms: 64 },
-  { id: "tokens", label: "Tokens style both viewports", short: "Tokens", dur: 5.5, file: "tokens", from: () => tokens(null), to: (t) => tokens(t), w: [0.1, 0.56], ms: 91 },
-  { id: "layout", label: "The layout splits", short: "Layout", dur: 4.8, file: "dispatch", from: () => D2, to: () => D3, w: [0.1, 0.48], ms: 58 },
-  { id: "data", label: "Data loads", short: "Data", dur: 6, file: "dispatch", from: () => D3, to: () => D4, w: [0.06, 0.44], ms: 77 },
-  { id: "interact", label: "Assigning a crew works", short: "Interact", dur: 8, file: "detail", from: () => J0, to: () => J1, w: [0.04, 0.34], ms: 69 },
-  { id: "responsive", label: "The phone layout follows", short: "Responsive", dur: 7, file: "css", from: () => C0, to: () => C1, w: [0.06, 0.6], ms: 83 },
-  { id: "live", label: "Live, checked, in sync", short: "Live", dur: 7.5, file: "dispatch", from: () => D4, to: () => D5, w: [0.06, 0.3], ms: 72 },
+  { id: "result", label: "The finished app, then rewound", short: "Result", dur: 6.4, file: "desk", from: () => D5, to: () => D5, w: [0, 0], ms: 0, links: [] },
+  { id: "code", label: "Code is written", short: "Code", dur: 5, file: "desk", from: () => [], to: () => D1, w: [0.06, 0.56], ms: 112, links: [{ sub: "<Shell", comp: "Shell", on: "saved" }] },
+  {
+    id: "compose", label: "Components assemble", short: "Compose", dur: 6, file: "desk", from: () => D1, to: () => D2, w: [0.06, 0.62], ms: 64,
+    links: [
+      { sub: "<Rail", comp: "Rail", on: "typed" },
+      { sub: "<Header", comp: "Header", on: "typed" },
+      { sub: "<ArrivalList", comp: "ArrivalList", on: "typed" },
+    ],
+  },
+  { id: "tokens", label: "Tokens style both viewports", short: "Tokens", dur: 5.4, file: "tokens", from: () => tokens(null), to: (t) => tokens(t), w: [0.08, 0.52], ms: 91, links: [{ sub: "surface", comp: "Theme", on: "saved" }] },
+  { id: "layout", label: "The layout splits", short: "Layout", dur: 4.8, file: "desk", from: () => D2, to: () => D3, w: [0.08, 0.46], ms: 58, links: [{ sub: "<StayPanel", comp: "StayPanel", on: "saved" }] },
+  { id: "data", label: "Data loads", short: "Data", dur: 6, file: "desk", from: () => D3, to: () => D4, w: [0.06, 0.44], ms: 77, links: [{ sub: "useStays()", comp: "ArrivalList", on: "saved" }] },
+  { id: "interact", label: "Sending a car works", short: "Interact", dur: 8, file: "stay", from: () => J0, to: () => J1, w: [0.04, 0.32], ms: 69, links: [{ sub: "onClick", comp: "Send", on: "saved" }] },
+  { id: "responsive", label: "The phone layout follows", short: "Responsive", dur: 7, file: "css", from: () => C0, to: () => C1, w: [0.06, 0.58], ms: 83, links: [{ sub: "@container", comp: "Phone", on: "saved" }] },
+  { id: "live", label: "Live, checked, in sync", short: "Live", dur: 7.5, file: "desk", from: () => D4, to: () => D5, w: [0.06, 0.3], ms: 72, links: [{ sub: "useBookingFeed(", comp: "Feed", on: "saved" }] },
+];
+
+export const S = Object.fromEntries(STEPS.map((x, k) => [x.id, k])) as Record<string, number>;
+
+/** The opening beat sweeps these lines of the finished file, one component at a time. */
+export const SWEEP: { sub: string; comp: Comp }[] = [
+  { sub: "<Shell", comp: "Shell" },
+  { sub: "<Rail", comp: "Rail" },
+  { sub: "<Header", comp: "Header" },
+  { sub: "<ArrivalList", comp: "ArrivalList" },
+  { sub: "<StayPanel", comp: "StayPanel" },
 ];
 
 /* ---- The app's data ------------------------------------------------------ */
 
-export type Status = "unassigned" | "enroute" | "onsite" | "scheduled";
-export type Job = { id: string; title: string; site: string; at: string; status: Status; crew?: string; urgent?: boolean };
+export type Status = "needscar" | "enroute" | "checkedin" | "ready";
+export type Art = "boathouse" | "orchard" | "fell" | "library" | "heron" | "garden" | "wren";
+export type Stay = { id: string; guest: string; room: string; art: Art; at: string; party: number; nights: number; status: Status; car?: string; from: string };
 
-export const JOBS: Job[] = [
-  { id: "J-2041", title: "Chiller fault, unit 4", site: "Varnholt depot · Bay 4", at: "09:30", status: "unassigned", urgent: true },
-  { id: "J-2036", title: "Lift inspection", site: "Corvane House", at: "08:00", status: "onsite", crew: "D" },
-  { id: "J-2038", title: "Boiler service", site: "Lumen Studios", at: "10:00", status: "enroute", crew: "A" },
-  { id: "J-2039", title: "Door closer refit", site: "Brindlemoor Library", at: "11:30", status: "scheduled", crew: "C" },
-  { id: "J-2040", title: "Lighting survey", site: "Halden Quay, unit 2", at: "13:00", status: "scheduled", crew: "A" },
-  { id: "J-2043", title: "Leak under sink", site: "12 Fenwick Row", at: "15:00", status: "unassigned" },
+export const STAYS: Stay[] = [
+  { id: "S-2041", guest: "Halvorsen party", room: "The Boathouse", art: "boathouse", at: "15:40", party: 3, nights: 2, status: "needscar", from: "Kelso station" },
+  { id: "S-2036", guest: "R. Ashdown", room: "Orchard Room", art: "orchard", at: "12:30", party: 2, nights: 3, status: "checkedin", from: "Own car" },
+  { id: "S-2038", guest: "Okafor & Lind", room: "Fell View", art: "fell", at: "14:05", party: 2, nights: 1, status: "enroute", car: "1", from: "Kelso station" },
+  { id: "S-2039", guest: "M. Lindqvist", room: "The Library", art: "library", at: "16:15", party: 1, nights: 4, status: "ready", from: "Own car" },
+  { id: "S-2040", guest: "Marchetti family", room: "Heron Loft", art: "heron", at: "17:30", party: 4, nights: 2, status: "ready", from: "Airport" },
+  { id: "S-2043", guest: "J. Tennant", room: "Walled Garden", art: "garden", at: "19:00", party: 2, nights: 2, status: "needscar", from: "Kelso station" },
 ];
-export const LIVE_JOB: Job = { id: "J-2044", title: "Freezer alarm", site: "Corvane Market", at: "12:10", status: "unassigned", urgent: true };
+export const LIVE_STAY: Stay = { id: "S-2044", guest: "Varga party", room: "The Wren Room", art: "wren", at: "18:20", party: 2, nights: 1, status: "needscar", from: "Kelso station" };
 
-export const STATUS_LABEL: Record<Status, string> = { unassigned: "Unassigned", enroute: "En route", onsite: "On site", scheduled: "Scheduled" };
+export const STATUS_LABEL: Record<Status, string> = { needscar: "Needs a car", enroute: "Car on its way", checkedin: "Checked in", ready: "Room ready" };

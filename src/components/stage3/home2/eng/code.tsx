@@ -123,8 +123,8 @@ export type View = {
   sel?: [number, number];
   /** Freshly added by the editor or just completed. */
   flash?: boolean;
-  /** Executing line marker (back end trace). */
-  mark?: "run" | "ok" | "err";
+  /** Executing line marker (back end trace), or the line linked to a component (front end). */
+  mark?: "run" | "ok" | "err" | "link";
 };
 
 /**
@@ -278,7 +278,7 @@ export function CodeLines({ lines, lang, caretLine = -1, className }: { lines: V
   return (
     <div className={`${s.lines} ${className ?? ""}`} style={{ ["--cl" as string]: Math.max(0, caretLine), ["--n" as string]: lines.length }}>
       {lines.map((l, i) => (
-        <div key={i} className={s.line} data-cur={i === caretLine || undefined} data-flash={l.flash || undefined} data-mark={l.mark}>
+        <div key={i} className={s.line} data-cur={i === caretLine || undefined} data-flash={l.flash || undefined} data-mark={l.mark} data-linkline={l.mark === "link" || undefined}>
           <span className={s.ln} aria-hidden="true">
             {i + 1}
           </span>
