@@ -11,8 +11,9 @@ import "./_site/labs.css";
    - the server is a development server (`next dev`), so no production build
      on any host, recognised or not, can serve them; and
    - no hosted environment is detected (preview and staging included).
-   Static files under public/labs/ are not covered by this gate; they are
-   reviewed and released with each collection (docs/labs/13-DISTRIBUTION.md). */
+   Static files live in labs-static/, outside public/, and are served only by
+   the equally gated route at ./files/[...path]; a deploy publishes none of
+   them (docs/labs/15-VERIFICATION.md §5). */
 export const metadata: Metadata = {
   title: { default: "Ascervon Labs", template: "%s · Ascervon Labs (local preview)" },
   robots: { index: false, follow: false, nocache: true },

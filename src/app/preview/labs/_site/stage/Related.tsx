@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { relatedTo } from "./relations";
 import s from "./related.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* Related resources: real relationships first, each with its reason. The
    images are captures of the resources themselves. */
@@ -19,7 +20,7 @@ export function Related({ kind, slug }: { kind: string; slug: string }) {
         {items.map((r) => (
           <li key={`${r.kind}-${r.slug}`} className={s.item}>
             <Link href={r.href} className={s.link}>
-              <span className={s.image} style={{ backgroundImage: `url(/labs/previews/${r.kind}-${r.slug}.webp)` }} aria-hidden="true" />
+              <span className={s.image} style={{ backgroundImage: `url(${labsFile(`previews/${r.kind}-${r.slug}.webp`)})` }} aria-hidden="true" />
               <span className={s.meta}>
                 {KIND[r.kind] ?? r.kind}
                 {r.code ? ` · ${r.code}` : ""}

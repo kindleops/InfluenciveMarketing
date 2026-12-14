@@ -64,8 +64,20 @@ const common = [
 const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
 const privateHeaders = [noindex, { key: "Referrer-Policy", value: "no-referrer" }];
 
+/**
+ * Ascervon Labs (src/app/preview/labs) names its route files page.labs.tsx,
+ * layout.labs.tsx, route.labs.ts. They are routes only in `next dev`, or in a
+ * build made with LABS_BUILD=on once the founder approves a release. Any other
+ * build leaves them out entirely: no Labs pages, client chunks or files.
+ */
+const labsRoutes = dev || process.env.LABS_BUILD === "on";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  pageExtensions: labsRoutes ? ["labs.tsx", "labs.ts", "tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js"],
+  // A build without Labs must not type-check the dev server's route types,
+  // which include the Labs routes.
+  typescript: { tsconfigPath: labsRoutes ? "tsconfig.json" : "tsconfig.build.json" },
   env: { BUILD_COMMIT: buildCommit },
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },

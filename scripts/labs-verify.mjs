@@ -59,7 +59,7 @@ git("reset", "-q", "--hard", "HEAD");
 git("clean", "-fdq", "-e", "node_modules", "-e", ".next");
 if (git("status", "--porcelain").trim()) throw new Error("clean app did not reset to its baseline");
 
-const regDir = join(ROOT, "public/labs/r");
+const regDir = join(ROOT, "labs-static/r");
 const items = readdirSync(regDir)
   .filter((f) => f.endsWith(".json") && f !== "registry.json")
   .map((f) => JSON.parse(readFileSync(join(regDir, f), "utf8")))

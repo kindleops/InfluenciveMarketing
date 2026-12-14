@@ -51,7 +51,7 @@ const copyTree = (from, to) => {
 };
 mkdirSync(join(outDir, "src/site"), { recursive: true });
 copyTree(SRC, join(outDir, "src/site"));
-const pub = join(ROOT, "public/labs/sites", slug);
+const pub = join(ROOT, "labs-static/sites", slug);
 // Public assets, without the packaged download itself.
 if (existsSync(pub)) cpSync(pub, join(outDir, "public"), { recursive: true, filter: (src) => !src.endsWith(".zip") });
 

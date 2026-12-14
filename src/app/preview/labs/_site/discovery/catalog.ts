@@ -1,5 +1,6 @@
 import catalog from "@/content/labs/catalog.generated.json";
 import { COLLECTIONS, type Collection } from "@/content/labs/collections";
+import { labsFile } from "@/labs/static-path";
 
 /* Discovery helpers shared by the gallery, the index, collections, releases
    and favourites. Everything is derived from the generated catalogue, so a new
@@ -16,7 +17,7 @@ export const KIND_LABEL: Record<string, string> = { component: "Component", tool
 export const KIND_PLURAL: Record<string, string> = { component: "Components", tool: "Tools", playground: "Playgrounds", kit: "Brand kits", site: "Example websites" };
 export const KIND_ORDER = ["component", "playground", "kit", "site", "tool"];
 
-export const previewOf = (e: { kind: string; slug: string }) => `/labs/previews/${e.kind}-${e.slug}.webp`;
+export const previewOf = (e: { kind: string; slug: string }) => labsFile(`previews/${e.kind}-${e.slug}.webp`);
 
 /** Kind, family and category as one metadata line, e.g. "Component · Cinematic · Optics and materials". */
 export function kindLine(e: Entry): string {

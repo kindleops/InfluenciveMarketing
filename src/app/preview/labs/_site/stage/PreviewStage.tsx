@@ -5,6 +5,7 @@ import { copyText } from "../url-state";
 import { exampleFile, saveText, type ExampleSpec } from "./example-file";
 import { PHONE_WIDTH, type StageState } from "./use-stage";
 import s from "./stage.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* The shared preview stage for every Ascervon UI component page.
    - A labelled toolbar of real buttons: phone width and light environment
@@ -292,7 +293,7 @@ export function PreviewStage({
               <button type="button" data-stage-tool="" className={s.tool} onClick={download}>
                 Download .tsx
               </button>
-              <a data-stage-tool="" className={s.tool} href={`/labs/r/${slug}.json`} download={`${slug}.json`}>
+              <a data-stage-tool="" className={s.tool} href={labsFile(`r/${slug}.json`)} download={`${slug}.json`}>
                 Item .json
               </a>
             </span>

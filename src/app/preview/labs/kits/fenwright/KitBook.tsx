@@ -16,6 +16,7 @@ import { Customiser } from "./Customiser";
 import { Launch } from "./Launch";
 import { SiteMiniature } from "./SiteMiniature";
 import k from "./kit.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* The Fenwright identity book. Composed as printed spreads (running heads,
    folios, a fold between pages) on the Labs field, driven live by the
@@ -1048,7 +1049,7 @@ export function KitBook() {
                   </li>
                 </ul>
                 <p className={k.small}>
-                  Default files are also published as static files: <a href="/labs/kits/fenwright/fenwright.tokens.json">tokens.json</a>, <a href="/labs/kits/fenwright/fenwright.css">fenwright.css</a>, <a href="/labs/kits/fenwright/fenwright-lockup-light.svg">lockup.svg</a>, <a href="/labs/kits/fenwright/fenwright-kit.zip">fenwright-kit.zip</a>.
+                  Default files are also available as static files: <a href={labsFile("kits/fenwright/fenwright.tokens.json")}>tokens.json</a>, <a href={labsFile("kits/fenwright/fenwright.css")}>fenwright.css</a>, <a href={labsFile("kits/fenwright/fenwright-lockup-light.svg")}>lockup.svg</a>, <a href={labsFile("kits/fenwright/fenwright-kit.zip")}>fenwright-kit.zip</a>.
                 </p>
                 <div className={k.licence}>
                   <p className={k.label}>Terms of use</p>

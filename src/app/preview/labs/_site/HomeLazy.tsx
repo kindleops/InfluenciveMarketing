@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { useInView } from "./discovery/useInView";
 import s from "./home.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* Homepage sections that are interactive but heavy (the brand kits' drawing
    code, the glass engine): each loads in its own chunk only when its section
@@ -14,8 +15,8 @@ const BrandPreview = dynamic(() => import("./discovery/BrandPreview"), { ssr: fa
 const HomePlayground = dynamic(() => import("./HomePlayground"), { ssr: false, loading: () => null });
 
 const VIEWS = {
-  brand: { load: BrandPreview, poster: "/labs/previews/kit-halvarre.webp", label: "Brand preview" },
-  playground: { load: HomePlayground, poster: "/labs/previews/playground-optical-glass.webp", label: "Optical glass playground demonstration" },
+  brand: { load: BrandPreview, poster: labsFile("previews/kit-halvarre.webp"), label: "Brand preview" },
+  playground: { load: HomePlayground, poster: labsFile("previews/playground-optical-glass.webp"), label: "Optical glass playground demonstration" },
 } as const;
 
 export function HomeLazy({ view }: { view: keyof typeof VIEWS }) {

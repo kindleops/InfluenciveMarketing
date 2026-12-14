@@ -107,13 +107,27 @@ documented use, and the findings are gone. The machine-readable result is
 - registry JSON, preview images and the kit and site ZIPs under `public/labs` (3 MB) are
   served as static assets with status 200.
 
-**Before this branch is merged into anything that deploys:** the pages are gated, but the
-files in `public/labs` are not. A deploy would publish the registry, previews and
-downloads at `/labs/...` before the founder has approved a release. Nothing in them is
-confidential (MIT source, fictional kits, example data), but publishing them unapproved
-would break the release discipline in F-14D-REFINE §10. Move them out of `public/` (for
-example into the sanitised distribution repository, D5) or add them only in the release
-commit.
+**Unapproved assets are now excluded at build time** (14 Dec, after F-15D):
+- `public/labs` moved to `labs-static/` at the repository root, outside `public/`. In the
+  local preview the files are served by `/preview/labs/files/[...path]`, which repeats both
+  Labs gates (route handlers do not run layouts), accepts only plain file names with a known
+  type, and refuses anything outside `labs-static/`.
+- Labs route files are named `page.labs.tsx`, `layout.labs.tsx`, `route.labs.ts`.
+  `next.config.ts` registers the `.labs.*` extensions only in `next dev` or when
+  `LABS_BUILD=on`, so a production build contains no Labs routes, client chunks or server
+  code. Production builds type-check with `tsconfig.build.json`, which leaves out the dev
+  server's route types.
+- Checked against a production-equivalent build (`npm run cf:build`, local workerd): the
+  words Halvarre, Fenwright, Northfold, Lingonberry, "Ascervon Labs", "approval-gate",
+  "caustic" and "labs-static" appear in **no** file under `.open-next/assets` or
+  `.open-next/server-functions` (before the change they were in 11 to 14 public client
+  chunks). Direct requests to every former `/labs/...` file, `/preview/labs/...` page and
+  `/preview/labs/files/...` return 404, while `/`, `/services`, `/about` and `/work` return
+  200.
+- **Not covered by a build:** the GitHub repository `kindleops/InfluenciveMarketing` is
+  public, so everything committed on this branch (source, docs, `labs-static/`) is readable
+  there. Making the repository private, or moving Labs to a private repository, is the
+  founder's call.
 
 Doc 06 §7 has the timings; doc 16 has the infrastructure investigation.
 

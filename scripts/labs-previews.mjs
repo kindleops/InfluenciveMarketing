@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Captures a preview image of every Labs catalogue entry, from the running
- * local preview, into public/labs/previews/<kind>-<slug>.webp (960 x 600).
+ * local preview, into labs-static/previews/<kind>-<slug>.webp (960 x 600).
  * These are captures of Labs' own original work, used by the homepage,
  * the mega-menu preview pane and the index preview pane.
  *
@@ -19,7 +19,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const argv = process.argv.slice(2);
 const BASE = argv.includes("--base") ? argv[argv.indexOf("--base") + 1] : "http://localhost:3000";
 const only = argv.includes("--only") ? new Set(argv[argv.indexOf("--only") + 1].split(",")) : null;
-const OUT = join(ROOT, "public/labs/previews");
+const OUT = join(ROOT, "labs-static/previews");
 const TMP = join(OUT, ".tmp");
 mkdirSync(TMP, { recursive: true });
 

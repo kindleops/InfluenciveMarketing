@@ -9,6 +9,7 @@ import { cssVars, type Tokens } from "@/labs/sites/fenwright/tokens";
 import { lockupSvg, markSvg, widthFromAxis, wordmarkSvg } from "@/labs/sites/fenwright/marks";
 import { LICENCE_TEXT, NOTICE, readme, tokensCss, tokensJson } from "./kit";
 import { zip, type ZipEntry } from "./zip";
+import { labsFile } from "@/labs/static-path";
 
 const FONT_STACKS: Record<string, string> = {
   "var(--fw-sans)": "Archivo, 'Arial Narrow', sans-serif",
@@ -85,7 +86,7 @@ export async function buildZip(t: Tokens, wdth: number, pen: number, custom: boo
   }
   for (const f of FONT_FILES) {
     try {
-      const res = await fetch(`/labs/kits/fenwright/fonts/${f}`);
+      const res = await fetch(labsFile(`kits/fenwright/fonts/${f}`));
       if (res.ok) entries.push({ name: `fenwright-kit/fonts/${f}`, data: new Uint8Array(await res.arrayBuffer()) });
     } catch {
       // Fonts are optional in the archive; the README says where they come from.

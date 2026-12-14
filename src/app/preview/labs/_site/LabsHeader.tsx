@@ -10,6 +10,7 @@ import { CommandPalette, useCommandPaletteShortcut, type Command } from "@/labs/
 import { MegaMenu, type MegaLink, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import type { Division } from "./LabsChrome";
 import s from "./chrome.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* The Labs header: the Founding Collection's own mega-menu and command
    palette, fed by the generated catalogue, so every new resource appears in
@@ -25,7 +26,7 @@ function linkOf(e: CatalogEntry): MegaLink {
   return { label: e.title, href: e.href, note: e.kind === "component" ? undefined : e.description.split(/(?<=\.)\s/)[0], badge: e.fictional ? "Fictional" : undefined };
 }
 
-export const previewOf = (e: { kind: string; slug: string }) => `/labs/previews/${e.kind}-${e.slug}.webp`;
+export const previewOf = (e: { kind: string; slug: string }) => labsFile(`previews/${e.kind}-${e.slug}.webp`);
 
 export function buildSections(entries: CatalogEntry[]): MegaSection[] {
   const of = (k: string) => entries.filter((e) => e.kind === k);

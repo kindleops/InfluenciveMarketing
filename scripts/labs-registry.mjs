@@ -16,7 +16,7 @@
  *   - shipped files may import nothing else from this repository
  *
  * Outputs:
- *   public/labs/r/<slug>.json, public/labs/r/registry.json   static registry
+ *   labs-static/r/<slug>.json, labs-static/r/registry.json   static registry (served locally at /preview/labs/files/r/)
  *   src/content/labs/registry/<slug>.json                     for Labs pages
  *   src/content/labs/catalog.generated.json                   every resource
  */
@@ -29,7 +29,7 @@ import { gzipSync } from "node:zlib";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src/labs");
 const LIB = join(SRC, "lib");
-const OUT_PUBLIC = join(ROOT, "public/labs/r");
+const OUT_PUBLIC = join(ROOT, "labs-static/r");
 const OUT_CONTENT = join(ROOT, "src/content/labs/registry");
 const CATALOG = join(ROOT, "src/content/labs/catalog.generated.json");
 const HOMEPAGE = "https://ascervon.com/labs";

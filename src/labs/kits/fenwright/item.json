@@ -21,7 +21,7 @@
   "meta": {
     "notice": "Fictional brand · example by Ascervon Labs. The marks may not be used as the identity of a real business.",
     "nameCheck": "General web search for the exact name only (13 Dec 2026, doc 10 section 4); not a trademark or company-register clearance.",
-    "fonts": "Archivo and Newsreader, SIL OFL 1.1, shipped in public/labs/kits/fenwright/fonts with OFL.txt.",
+    "fonts": "Archivo and Newsreader, SIL OFL 1.1, shipped in labs-static/kits/fenwright/fonts with OFL.txt.",
     "exports": [
       "DTCG 2025.10 tokens JSON",
       "CSS custom properties",

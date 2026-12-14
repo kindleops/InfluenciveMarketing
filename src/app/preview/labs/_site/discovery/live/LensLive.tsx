@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
 import s from "./live.module.css";
+import { labsFile } from "@/labs/static-path";
 
 /* A hint of P1 on its own capture: a round optical-glass lens (the same
    engine) you can drag over the still of the playground. The playground
@@ -10,7 +11,7 @@ import s from "./live.module.css";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export default function LensLive({ src = "/labs/previews/playground-optical-glass.webp" }: { src?: string }) {
+export default function LensLive({ src = labsFile("previews/playground-optical-glass.webp") }: { src?: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const [p, setP] = useState({ x: 30, y: 40 });
   const drag = useRef(false);
