@@ -6,7 +6,7 @@
   position: relative;
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: clamp(620px, 86svh, 920px);
+  min-block-size: 560px;
   overflow: hidden;
   container-type: size;
   background: #07080b;
@@ -50,8 +50,8 @@
   --y: 0.4;
   position: absolute;
   z-index: 3;
-  left: calc(var(--x) * (100cqw - var(--size)));
-  top: calc(var(--y) * (100cqh - var(--size)));
+  left: calc(var(--x) * (100% - var(--size)));
+  top: calc(var(--y) * (100% - var(--size)));
   inline-size: var(--size);
   block-size: var(--size);
 }
@@ -128,7 +128,7 @@
 
 .folio {
   position: absolute;
-  top: clamp(16px, 4cqh, 36px);
+  top: clamp(16px, 3cqi, 36px);
   left: clamp(16px, 3.4cqi, 48px);
   right: clamp(16px, 3.4cqi, 48px);
   z-index: 2;
@@ -148,7 +148,7 @@
   position: absolute;
   z-index: 2;
   right: clamp(16px, 4cqi, 64px);
-  bottom: clamp(84px, 12cqh, 120px);
+  bottom: clamp(84px, 8cqi, 120px);
   inline-size: min(440px, 38cqi);
 }
 
@@ -210,10 +210,9 @@
 }
 
 .feedInner {
-  max-inline-size: 1040px;
-  margin-inline: auto;
+  max-inline-size: 1320px;
   padding: 96px clamp(16px, 4cqi, 48px) 24px;
-  padding-inline-end: calc(clamp(16px, 4cqi, 48px) + 260px);
+  padding-inline-end: calc(clamp(16px, 2cqi, 32px) + 272px);
 }
 
 .feedHead {
@@ -228,7 +227,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 40px;
 }
@@ -390,7 +389,7 @@
   position: absolute;
   z-index: 2;
   right: 16px;
-  bottom: 84px;
+  bottom: 96px;
 }
 
 .dockGroup {
@@ -499,7 +498,7 @@
 
 .tableNote {
   position: absolute;
-  top: clamp(16px, 4cqh, 32px);
+  top: clamp(16px, 3cqi, 32px);
   left: clamp(16px, 3.4cqi, 48px);
   right: clamp(16px, 3.4cqi, 48px);
   display: flex;
@@ -521,11 +520,11 @@
   position: absolute;
   z-index: 6;
   left: 16px;
-  right: 16px;
+  right: 96px;
   bottom: 16px;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
   pointer-events: none;
 }
@@ -634,13 +633,8 @@
 
   .controls {
     left: 12px;
-    right: 12px;
+    right: 76px;
     bottom: 12px;
-  }
-
-  .switcher {
-    inline-size: 100%;
-    justify-content: space-between;
   }
 
   .switch button,

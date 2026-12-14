@@ -133,7 +133,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
           <CausticField {...props} still={v.still} />
           <div className={s.scrim} aria-hidden="true" />
           <div className={s.heroText}>
-            <p className={s.kicker}>Saltglass Baths · fictional brand · example composition</p>
+            <p className={s.kicker}>Brinehall Baths · fictional brand · example composition</p>
             <p className={s.headline}>The pools open at six</p>
             <p className={s.sub}>Three pools under north light. Cold, warm and still.</p>
           </div>

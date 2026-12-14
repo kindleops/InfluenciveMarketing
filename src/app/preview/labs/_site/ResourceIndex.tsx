@@ -5,7 +5,8 @@ import { useId, useMemo, useState, type ReactNode } from "react";
 import { collectionsOf } from "@/content/labs/collections";
 import { useUrlState } from "./url-state";
 import { useFavorites } from "./favorites";
-import { ENTRIES, KIND_LABEL, fileCount, kindLine, licenceOf, related, type Entry } from "./discovery/catalog";
+import { ENTRIES, fileCount, licenceOf, lineOf, metaLine, related, type Entry } from "./discovery/catalog";
+import { relatedTo } from "./stage/relations";
 import { FAMILIES, KINDS, acceptFilters, applyFilters, type FilterState } from "./discovery/filters";
 import { FavoriteToggle } from "./discovery/FavoriteToggle";
 import { Poster } from "./discovery/Poster";
@@ -22,17 +23,19 @@ const REGISTRY = "https://ascervon.com/labs/r";
 export type SetFilter = <K extends keyof FilterState>(k: K, v: FilterState[K]) => void;
 
 /** Search field and facets. Used by the index and by the explore page's gallery. */
-export function Filters({ st, set, fixedKind, count, total }: { st: FilterState; set: SetFilter; fixedKind?: string; count: number; total: number }) {
+export function Filters({ st, set, fixedKind, count, total, search = true }: { st: FilterState; set: SetFilter; fixedKind?: string; count: number; total: number; search?: boolean }) {
   const searchId = useId();
   const kind = fixedKind ?? st.kind;
   return (
     <div className={s.filters}>
-      <div className={s.searchField}>
-        <label htmlFor={searchId} className={s.srOnly}>
-          Search the catalogue
-        </label>
-        <input id={searchId} type="search" value={st.q} placeholder="Search by name, tag, family or collection" onChange={(e) => set("q", e.target.value)} maxLength={60} autoComplete="off" />
-      </div>
+      {search ? (
+        <div className={s.searchField}>
+          <label htmlFor={searchId} className={s.srOnly}>
+            Search the catalogue
+          </label>
+          <input id={searchId} type="search" value={st.q} placeholder="Search by name, tag, family or collection" onChange={(e) => set("q", e.target.value)} maxLength={60} autoComplete="off" />
+        </div>
+      ) : null}
       {fixedKind ? null : (
         <div className={s.chips} role="group" aria-label="Kind">
           {KINDS.map((k) => (
@@ -57,23 +60,25 @@ export function Filters({ st, set, fixedKind, count, total }: { st: FilterState;
         </button>
       </div>
       <p className={s.count} role="status" aria-live="polite">
-        {count} of {total}
+        {count === total ? `All ${total}` : `${count} of ${total}`}
       </p>
     </div>
   );
 }
 
+/** One related piece, with the reason it is related (never a bare list). */
 function RelatedLine({ e }: { e: Entry }) {
-  const list = related(e, 3);
-  if (!list.length) return null;
+  let first: { href: string; title: string; why: string } | undefined;
+  if (e.kind === "component") first = relatedTo(e.kind, e.slug, 1)[0];
+  else {
+    const r = related(e, 1)[0];
+    if (r) first = { href: r.href, title: r.title, why: r.slug === e.slug ? "The same fictional brand." : "In the same collection." };
+  }
+  if (!first) return null;
   return (
     <p className={s.rowRelated}>
-      <span>Related</span>
-      {list.map((r) => (
-        <Link key={r.href} href={r.href}>
-          {r.title}
-        </Link>
-      ))}
+      <span>Pairs with</span> <Link href={first.href}>{first.title}</Link>
+      <span className={s.rowWhy}>{first.why}</span>
     </p>
   );
 }
@@ -86,15 +91,10 @@ function Pane({ e }: { e: Entry }) {
       <div className={s.paneShot}>
         <Poster key={e.href} entry={e} className={s.paneImg} />
       </div>
-      <p className={s.paneKicker}>
-        {e.code ? `${e.code} · ` : ""}
-        {kindLine(e)}
-      </p>
       <p className={s.paneTitle}>{e.title}</p>
+      <p className={s.paneKicker}>{metaLine(e)}</p>
       <p className={s.paneDesc}>{e.description}</p>
       <dl className={s.paneFacts}>
-        <dt>Version</dt>
-        <dd>{e.version}</dd>
         <dt>Licence</dt>
         <dd>{licenceOf(e)}</dd>
         {files ? (
@@ -145,16 +145,13 @@ export function IndexList({ list, empty }: { list: Entry[]; empty: ReactNode }) 
         {list.map((e) => (
           <li key={e.href} className={s.item}>
             <Link href={e.href} className={s.row} onMouseEnter={() => setHover(e.href)} onFocus={() => setHover(e.href)}>
-              <span className={s.rowCode}>{e.code ?? "·"}</span>
               <span className={s.rowTitle}>
                 {e.title}
                 {e.fictional ? <span className={s.flag}>Fictional</span> : null}
+                {e.status !== "founding collection" ? <span className={s.flag}>Experimental</span> : null}
               </span>
-              <span className={s.rowKind}>
-                {KIND_LABEL[e.kind]}
-                {e.family ? ` · ${e.family}` : ""} · v{e.version}
-              </span>
-              <span className={s.rowDesc}>{e.description}</span>
+              <span className={s.rowKind}>{metaLine(e)}</span>
+              <span className={s.rowDesc}>{lineOf(e)}</span>
             </Link>
             <RelatedLine e={e} />
             <div className={s.rowFav}>

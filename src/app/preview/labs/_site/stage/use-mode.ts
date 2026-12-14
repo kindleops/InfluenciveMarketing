@@ -53,7 +53,7 @@ export function usePageMode(enabled: boolean) {
 
   useBeforePaint(() => {
     if (!enabled) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the URL once after hydration, before paint
+    // Reading the URL once after hydration, before paint.
     setState(readMode(new URLSearchParams(window.location.search)));
   }, [enabled]);
 

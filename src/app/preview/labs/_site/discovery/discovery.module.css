@@ -86,78 +86,226 @@
   color: var(--l-ink-2);
 }
 
-/* Explore */
-.exploreBar {
+/* Explore: the head, then a bar that keeps the two modes apart */
+.exploreHead {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(28px, 3vw, 40px);
+}
+
+.exploreWhere {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--l-ink-2);
+}
+
+.exploreTitleBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+
+.exploreTitle {
+  margin: 0;
+  font-size: clamp(52px, 8.4vw, 136px);
+  line-height: 0.86;
+  font-weight: 820;
+  font-variation-settings: "wdth" 116;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.exploreTitle span {
+  display: block;
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: normal;
+  letter-spacing: -0.035em;
+}
+
+.exploreLede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.exploreNote {
+  grid-column: 2;
+  margin: 0;
+  max-width: 50ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+
+.modeBar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: end;
-  gap: 16px 32px;
-  margin-top: 48px;
+  gap: 18px 40px;
   border-bottom: 1px solid var(--l-line-2);
 }
 
-.views {
+.modes {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0;
+  gap: 4px clamp(20px, 3vw, 40px);
 }
 
-.view {
+.mode {
   font: inherit;
   display: grid;
-  gap: 2px;
-  padding: 10px 28px 14px 0;
-  margin-right: 8px;
+  gap: 4px;
+  padding: 10px 0 16px;
   text-align: left;
   color: var(--l-ink-2);
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  text-decoration: none;
   cursor: pointer;
+  transition: color 240ms var(--l-ease), border-color 240ms var(--l-ease);
 }
 
-.view[aria-pressed="true"] {
+.mode[aria-pressed="true"] {
   color: var(--l-ink);
   border-bottom-color: var(--l-ink);
 }
 
-.view:hover {
+.mode:hover {
   color: var(--l-ink);
 }
 
-.viewName {
-  font-size: clamp(24px, 2.6vw, 34px);
+.modeName {
+  font-size: clamp(26px, 2.6vw, 36px);
   line-height: 1;
-  font-weight: 720;
+  font-weight: 740;
   font-variation-settings: "wdth" 112;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.viewLine {
-  font-size: 13px;
+.modeLine {
+  font-size: 14px;
+}
+
+.modeTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+}
+
+.modeSearch {
+  display: grid;
+  gap: 6px;
+}
+
+.modeSearch label {
+  font-size: 14px;
   color: var(--l-ink-2);
 }
 
-.exploreBar .random {
-  margin-bottom: 12px;
+.modeSearch input {
+  font: inherit;
+  font-size: 16px;
+  width: min(320px, 100%);
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--l-ink);
+  background: rgba(236, 234, 230, 0.04);
+  border: 1px solid var(--l-line-2);
 }
 
-.exploreFilters {
+.modeSearch input:focus-visible {
+  outline-offset: 0;
+}
+
+.modeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.modeLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.indexBody {
+  padding-top: 8px;
+}
+
+.indexFilters {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   padding: 18px 0 20px;
   border-bottom: 1px solid var(--l-line);
 }
 
-.exploreFilters .textBtn {
+.indexFilters .textBtn {
   justify-self: start;
 }
 
-.exploreBody {
-  padding-top: 48px;
+@media (max-width: 860px) {
+  .exploreTitleBlock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exploreNote {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .exploreHead {
+    padding: 28px 0 20px;
+  }
+
+  .exploreWhere {
+    margin-bottom: 10px;
+  }
+
+  .exploreTitle {
+    font-size: clamp(44px, 13vw, 60px);
+  }
+
+  .modeBar {
+    gap: 4px;
+  }
+
+  .modes {
+    width: 100%;
+  }
+
+  .mode {
+    flex: 1;
+    padding-bottom: 12px;
+  }
+
+  .modeName {
+    font-size: 24px;
+  }
+
+  .modeLine {
+    display: none;
+  }
+
+  .modeTools {
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  .modeSearch,
+  .modeSearch input {
+    width: 100%;
+  }
 }
 
 /* Collections index */

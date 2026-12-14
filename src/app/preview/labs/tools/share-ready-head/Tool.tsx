@@ -6,7 +6,7 @@
    drawn on a 1200 × 630 canvas, and JSON-LD with validation. The previews
    are generic approximations, not any real platform's interface. */
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CARD_H, CARD_W, contrast, drawCard, type CardFonts, type CardInput } from "@/labs/tools/share-ready-head/card";
 import { APP_CATEGORIES, AVAILABILITY, DOCS, LIMITS, htmlHead, jsonLdFile, lengthGuide, nextMetadata, resolved, validate, type Issue } from "@/labs/tools/share-ready-head/head";
 import { useUrlState } from "../../_site/url-state";
@@ -179,15 +179,27 @@ function useCardFonts(): CardFonts | null {
   return fonts;
 }
 
-function CardCanvas({ input, fonts, label, className, main }: { input: CardInput; fonts: CardFonts | null; label: string; className?: string; main?: boolean }) {
+/** The card drawn at 1200 × 630, or at a fraction of that for thumbnails (the drawing is the same, scaled). A thumbnail with no label is decorative. */
+function CardCanvas({ input, fonts, label, className, main, scale = 1 }: { input: CardInput; fonts: CardFonts | null; label?: string; className?: string; main?: boolean; scale?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
     const ctx = c?.getContext("2d");
     if (!ctx) return;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     drawCard(ctx, input, fonts ?? { sans: "sans-serif", sansWide: null, serif: "serif", grotesk: "sans-serif", mono: "monospace" });
-  }, [input, fonts]);
-  return <canvas ref={ref} width={CARD_W} height={CARD_H} className={className} role="img" aria-label={label} data-card="" data-main={main ? "" : undefined} />;
+  }, [input, fonts, scale]);
+  return (
+    <canvas
+      ref={ref}
+      width={Math.round(CARD_W * scale)}
+      height={Math.round(CARD_H * scale)}
+      className={className}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      data-card={label ? "" : undefined}
+      data-main={main ? "" : undefined}
+    />
+  );
 }
 
 /* ---------------- Form fields ---------------- */
@@ -276,16 +288,25 @@ function Select({ k, label, st, set, options }: { k: keyof State; label: string;
   );
 }
 
+/** A type ruler: ticks every ten characters, the guidance range shaded, the count drawn to scale. */
 function Guide({ value, min, max, inherited }: { value: string; min: number; max: number; inherited?: boolean }) {
   const g = lengthGuide(value, min, max);
+  const scale = Math.ceil((max * 1.3) / 10) * 10;
+  const f = (n: number) => `${((Math.min(n, scale) / scale) * 100).toFixed(2)}%`;
   return (
     <span className={s.guide} data-verdict={g.verdict}>
-      <span className={s.meter} aria-hidden="true">
-        <span style={{ inlineSize: `${Math.min(1, g.count / (max * 1.3)) * 120}px` }} />
-        <i style={{ insetInlineStart: `${(min / (max * 1.3)) * 120}px` }} />
-        <i style={{ insetInlineStart: `${(max / (max * 1.3)) * 120}px` }} />
+      <span className={s.ruler} aria-hidden="true" style={{ "--tick": `${(1000 / scale).toFixed(3)}%` } as CSSProperties}>
+        <span className={s.rulerBand} style={{ left: f(min), width: `calc(${f(max)} - ${f(min)})` }} />
+        <span className={s.rulerFill} style={{ width: f(g.count) }} />
+        <span className={s.rulerHead} style={{ left: f(g.count) }} />
+        <span className={s.rulerNum} style={{ left: f(min) }}>
+          {min}
+        </span>
+        <span className={s.rulerNum} style={{ left: f(max) }}>
+          {max}
+        </span>
       </span>
-      {inherited ? `Empty: uses the page value (${g.count} characters)` : g.text}
+      <span className={s.guideText}>{inherited ? `Empty: uses the page value (${g.count} characters)` : g.text}</span>
     </span>
   );
 }
@@ -303,12 +324,14 @@ export function Tool() {
   useBenchTop(rootRef);
   const [note, show] = useNote();
   const tplId = useId();
+  const [pv, setPv] = useState<"search" | "card">("search");
 
   const domain = domainOf(st.url);
   const card: CardInput = useMemo(
     () => ({ template: st.tpl as CardInput["template"], title: st.cTitle || r.ogTitle, kicker: st.cKick, site: st.site, domain, accent: st.accent, tone: st.tone as "dark" | "light" }),
     [st.tpl, st.cTitle, r.ogTitle, st.cKick, st.site, domain, st.accent, st.tone],
   );
+  const thumbs = useMemo(() => ({ ledger: { ...card, template: "ledger" as const }, folio: { ...card, template: "folio" as const }, specimen: { ...card, template: "specimen" as const } }), [card]);
   const cardLabel = `Social card preview, ${CARD_W} by ${CARD_H}: “${card.title}”, ${card.kicker}, ${card.site}, ${card.domain}`;
 
   const tabs = useMemo(
@@ -355,6 +378,20 @@ export function Tool() {
 
       <div className={s.layout}>
         <div className={s.results} role="region" aria-label="Previews and checks" tabIndex={0}>
+          <div className={s.pinned} data-show={pv}>
+          <div className={s.pvSwitch} role="radiogroup" aria-label="Preview pinned above the form">
+            {(
+              [
+                ["search", "Search result"],
+                ["card", "Link card"],
+              ] as const
+            ).map(([id, label]) => (
+              <label key={id} className={s.pvOpt}>
+                <input type="radio" name={`${tplId}-pv`} checked={pv === id} onChange={() => setPv(id)} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
           <section className={s.searchBox} aria-labelledby="pv-search">
             <h2 id="pv-search" className={s.h3}>
               Search result <span className={s.approx}>generic approximation</span>
@@ -374,8 +411,7 @@ export function Tool() {
             </div>
           </section>
 
-          <div className={s.rest}>
-            <section aria-labelledby="pv-card">
+            <section aria-labelledby="pv-card" className={s.cardBox}>
               <h2 id="pv-card" className={s.h3}>
                 Link card <span className={s.approx}>generic approximation</span>
               </h2>
@@ -389,8 +425,11 @@ export function Tool() {
                   <span className={s.linkDesc}>{r.ogDescription}</span>
                 </div>
               </div>
-              <p className={s.small}>Each app lays out link previews its own way and may crop the image. The image shown is the card designed on this page; your og:image URL must serve that file.</p>
+              <p className={`${s.small} ${s.cardNote}`}>Each app lays out link previews its own way and may crop the image. The image shown is the card designed on this page; your og:image URL must serve that file.</p>
             </section>
+          </div>
+
+          <div className={s.rest}>
 
             <section aria-labelledby="checks" className={s.checks}>
               <h2 id="checks" className={s.h3}>
@@ -410,6 +449,9 @@ export function Tool() {
                 <ul className={s.issueList}>
                   {issues.map((i, n) => (
                     <li key={n} data-level={i.level}>
+                      <span className={s.proofMark} aria-hidden="true">
+                        {i.level === "error" ? "×" : i.level === "required" ? "!" : "+"}
+                      </span>
                       <a href={`#f-${i.field}`}>
                         {i.type}: {i.message}
                       </a>{" "}
@@ -429,7 +471,12 @@ export function Tool() {
 
         <form className={s.form} onSubmit={(e) => e.preventDefault()} aria-label="Head settings">
           <fieldset className={s.group}>
-            <legend className={s.legend}>Page</legend>
+            <legend className={s.legend}>
+              <span className={s.legendNum} aria-hidden="true">
+                1
+              </span>
+              Page
+            </legend>
             <Field {...ff} k="title" label="Title" hint={<Guide value={st.title} {...LIMITS.title} />} />
             <Field {...ff} k="desc" label="Meta description" area hint={<Guide value={st.desc} {...LIMITS.description} />} />
             <Field {...ff} k="url" label="Canonical URL" type="url" mono />
@@ -441,7 +488,12 @@ export function Tool() {
           </fieldset>
 
           <fieldset className={s.group}>
-            <legend className={s.legend}>Sharing (Open Graph)</legend>
+            <legend className={s.legend}>
+              <span className={s.legendNum} aria-hidden="true">
+                2
+              </span>
+              Sharing (Open Graph)
+            </legend>
             <Field {...ff} k="ogTitle" label="og:title" placeholder="Empty: uses the title" hint={<Guide value={r.ogTitle} {...LIMITS.ogTitle} inherited={!st.ogTitle} />} />
             <Field {...ff} k="ogDesc" label="og:description" area placeholder="Empty: uses the meta description" hint={<Guide value={r.ogDescription} {...LIMITS.ogDescription} inherited={!st.ogDesc} />} />
             <Field {...ff} k="img" label="og:image URL (where you will host the card)" type="url" mono />
@@ -456,7 +508,12 @@ export function Tool() {
           </fieldset>
 
           <fieldset className={s.group}>
-            <legend className={s.legend}>Social card, 1200 × 630</legend>
+            <legend className={s.legend}>
+              <span className={s.legendNum} aria-hidden="true">
+                3
+              </span>
+              Social card, 1200 × 630
+            </legend>
             <div className={s.tpls} role="radiogroup" aria-labelledby={`${tplId}-l`}>
               <span id={`${tplId}-l`} className={s.subLabel}>
                 Template
@@ -469,6 +526,9 @@ export function Tool() {
                 <label key={id} className={s.tpl}>
                   <input type="radio" name="tpl" checked={st.tpl === id} onChange={() => set("tpl", id)} />
                   <span>
+                    <span className={s.tplThumb}>
+                      <CardCanvas input={thumbs[id as CardInput["template"]]} fonts={fonts} className={s.tplCanvas} scale={0.3} />
+                    </span>
                     {label}
                     <small>{sub}</small>
                   </span>
@@ -481,7 +541,9 @@ export function Tool() {
               <div className={s.field}>
                 <label htmlFor="f-accent">Accent colour</label>
                 <span className={s.colorRow}>
-                  <input id="f-accent" type="color" value={st.accent} onChange={(e) => set("accent", e.target.value)} className={s.color} />
+                  <span className={s.colorSwatch} style={{ background: st.accent }}>
+                    <input id="f-accent" type="color" value={st.accent} onChange={(e) => set("accent", e.target.value)} className={s.color} />
+                  </span>
                   <code>{st.accent}</code>
                 </span>
               </div>
@@ -505,7 +567,12 @@ export function Tool() {
           </fieldset>
 
           <fieldset className={s.group}>
-            <legend className={s.legend}>Structured data (JSON-LD)</legend>
+            <legend className={s.legend}>
+              <span className={s.legendNum} aria-hidden="true">
+                4
+              </span>
+              Structured data (JSON-LD)
+            </legend>
             <div className={s.typeList}>
               {types.map(([k, label]) => (
                 <label key={k} className={s.check}>

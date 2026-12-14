@@ -308,12 +308,12 @@
   }
 
   .barInner {
-    gap: 8px 12px;
+    gap: 8px;
     padding: 8px 0;
   }
 
   .name {
-    flex-basis: 120px;
+    flex-basis: 92px;
   }
 
   .title {
@@ -328,7 +328,7 @@
   .mode {
     font-size: 14px;
     min-height: 38px;
-    padding: 0 11px;
+    padding: 0 9px;
     gap: 7px;
   }
 

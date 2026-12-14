@@ -191,7 +191,7 @@ function Editorial({ calm }: { calm: boolean }) {
         </p>
       </OpticalGlass>
       {w ? (
-        <Loose label="Dome lens over the skyline" start={narrow ? [0.62, 0.12] : [0.36, 0.36]} size={lens} calm={calm} path={narrow ? [0.2, 0.1] : [0.14, 0.18]}>
+        <Loose label="Dome lens over the skyline" start={narrow ? [0.6, 0.14] : [0.34, 0.3]} size={lens} calm={calm} path={narrow ? [0.22, 0.12] : [0.16, 0.22]} shadow={false}>
           <OpticalGlass
             className={s.dome}
             radius={999}
@@ -216,8 +216,9 @@ const FEED: { tone: DuskTone; seed: number; title: string; meta: string; tall?: 
   { tone: "blue", seed: 3, title: "Blue hour from the bridge", meta: "Frame 02" },
   { tone: "night", seed: 21, title: "Night, the office floors", meta: "Frame 03" },
   { tone: "dusk", seed: 7, title: "Low sun across the water", meta: "Frame 04" },
-  { tone: "blue", seed: 15, title: "Harbour, first lights", meta: "Frame 05", tall: true },
+  { tone: "blue", seed: 15, title: "Harbour, first lights", meta: "Frame 05" },
   { tone: "night", seed: 9, title: "Late, one floor lit", meta: "Frame 06" },
+  { tone: "dusk", seed: 27, title: "Roofline, 19:05", meta: "Frame 07" },
 ];
 
 function Interface({ calm, paused }: { calm: boolean; paused: boolean }) {
@@ -291,7 +292,7 @@ function Interface({ calm, paused }: { calm: boolean; paused: boolean }) {
         </div>
       </div>
 
-      <OpticalGlass as="header" className={s.bar} tint="#f3f1ec" opacity={0.4} sheen={0.55} dispersion={0.3} bezel={14} thickness={20} radius={18} blur={3} saturation={1.6} forceReducedMotion={calm}>
+      <OpticalGlass as="header" className={s.bar} tint="#0d0f14" opacity={0.3} sheen={0.6} dispersion={0.3} bezel={14} thickness={20} radius={18} blur={3} saturation={1.6} forceReducedMotion={calm}>
         <span className={s.barName}>Frames</span>
         <span className={s.barTabs} role="group" aria-label="Show">
           {(["all", "dusk", "blue", "night"] as const).map((t) => (
@@ -321,7 +322,7 @@ function Interface({ calm, paused }: { calm: boolean; paused: boolean }) {
         </dl>
       </OpticalGlass>
 
-      <OpticalGlass className={s.dock} tint="#101215" opacity={0.35} sheen={0.7} dispersion={0.35} bezel={14} thickness={22} radius={999} blur={4} forceReducedMotion={calm}>
+      <OpticalGlass className={s.dock} tint="#f3f1ec" opacity={0.5} sheen={0.7} dispersion={0.35} bezel={14} thickness={22} radius={999} blur={4} forceReducedMotion={calm}>
         <span role="group" aria-label="Layout" className={s.dockGroup}>
           <button type="button" aria-pressed={layout === "grid"} onClick={() => setLayout("grid")}>
             Grid
@@ -367,10 +368,10 @@ function ObjectStudy({ calm }: { calm: boolean }) {
       </div>
       <p className={s.tableNote} aria-hidden="true">
         <span>Contact sheet, 24 frames, drawn in SVG</span>
-        <span>Loupe: a full dome, n 1.52</span>
+        <span>Glass dome paperweight, n 1.52</span>
       </p>
       {w ? (
-        <Loose label="Glass loupe on the contact sheet" start={narrow ? [0.4, 0.3] : [0.36, 0.26]} size={lens} calm={calm} path={[0.18, 0.22]} period={30} className={s.loupe}>
+        <Loose label="Glass dome on the contact sheet" start={narrow ? [0.4, 0.3] : [0.36, 0.26]} size={lens} calm={calm} path={[0.18, 0.22]} period={30} className={s.loupe}>
           <OpticalGlass
             className={s.dome}
             radius={999}

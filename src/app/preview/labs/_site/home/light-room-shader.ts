@@ -43,7 +43,7 @@ uniform vec4 u_col[7];
 #define NC 7
 const float BACK = -9.0;
 const float DEPTH = 0.7;
-const vec4 SLOT = vec4(-9.0, 0.28, 9.0, 2.55);
+const vec4 SLOT = vec4(-8.2, 0.3, 2.6, 3.0);
 const vec3 RMIN = vec3(-11.0, 0.0, -9.0);
 const vec3 RMAX = vec3(11.0, 5.6, 16.0);
 const vec3 IOR = vec3(1.508, 1.522, 1.548);
@@ -67,7 +67,7 @@ float fresnel(float c) {
 }
 
 vec3 skyGrad(float y) {
-  return mix(u_skyLo, u_skyHi, pow(clamp(y * 2.4, 0.0, 1.0), 0.6));
+  return mix(u_skyLo, u_skyHi, pow(clamp(y * 6.0, 0.0, 1.0), 0.7));
 }
 
 /* What the window looks out on: sky above a calm sea, the sun in it. */
@@ -75,7 +75,7 @@ vec3 outside(vec3 rd) {
   float s = max(dot(rd, u_sun), 0.0);
   vec3 c;
   if (rd.y >= 0.0) {
-    c = skyGrad(rd.y) + u_skyLo * 0.55 * exp(-rd.y * 26.0);
+    c = skyGrad(rd.y) + u_skyLo * 0.35 * exp(-rd.y * 30.0);
     c += u_sunCol * (pow(s, 2400.0) * 26.0 + pow(s, 120.0) * 0.32 + pow(s, 9.0) * 0.07);
   } else {
     float y = -rd.y;
@@ -127,7 +127,7 @@ vec3 colLight(vec3 p) {
         vec3 f = r * IOR / (2.0 * (IOR - 1.0));
         vec3 w = max(r * abs(1.0 - along / f), vec3(0.022 + soft));
         vec3 x = q / w;
-        vec3 band = (1.0 - smoothstep(vec3(0.78), vec3(1.0), x)) * (0.7 + 0.75 * x * x * x * x) * min(r / w, vec3(9.0));
+        vec3 band = (1.0 - smoothstep(vec3(0.78), vec3(1.0), x)) * (0.7 + 0.75 * x * x * x * x) * min(r / w, vec3(5.0));
         vec3 t = (1.0 - sh) + band * vec3(0.78, 0.9, 0.86);
         m *= mix(vec3(1.0), t, under);
       }
@@ -140,16 +140,16 @@ vec3 colLight(vec3 p) {
 vec3 fill(vec3 p, vec3 n) {
   vec3 w = vec3(clamp(p.x, SLOT.x, SLOT.z), clamp(p.y, SLOT.y, SLOT.w), BACK) - p;
   float d = length(w);
-  vec3 sky = (u_skyLo * 0.75 + u_skyHi * 0.25) * max(dot(n, w / max(d, 1e-3)), 0.0) * 0.45 / (1.0 + d * d * 0.08);
+  vec3 sky = (u_skyLo * 0.75 + u_skyHi * 0.25) * max(dot(n, w / max(d, 1e-3)), 0.0) * 0.6 / (1.0 + d * d * 0.06);
   vec3 b = u_bounce - p;
   float db = length(b);
-  vec3 sun = u_sunCol * max(u_sun.y, 0.0) * max(dot(n, b / max(db, 1e-3)), 0.0) * 0.09 / (1.0 + db * db * 0.12);
+  vec3 sun = u_sunCol * max(u_sun.y, 0.0) * max(dot(n, b / max(db, 1e-3)), 0.0) * 0.16 / (1.0 + db * db * 0.08);
   return sky + sun + vec3(0.0012, 0.0013, 0.0016);
 }
 
 vec3 floorShade(vec3 p) {
-  float stone = vnoise(p.xz * 0.8) * 0.6 + vnoise(p.xz * 3.7 + 7.0) * 0.4;
-  vec3 alb = vec3(0.052, 0.05, 0.048) * (0.72 + 0.56 * stone);
+  float stone = vnoise(p.xz * 0.45) * 0.6 + vnoise(p.xz * 6.0 + 7.0) * 0.4;
+  vec3 alb = vec3(0.05, 0.048, 0.046) * (0.84 + 0.32 * stone);
   float ao = 1.0;
   for (int i = 0; i < NC; i++) {
     vec4 c = u_col[i];
@@ -340,7 +340,7 @@ vec3 shafts(vec3 ro, vec3 rd, float tEnd, float j) {
   float mu = dot(rd, u_sun);
   float g = 0.68;
   float hg = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5);
-  return u_sunCol * acc * dt * (hg * 0.0011 + 0.00022);
+  return u_sunCol * acc * dt * (hg * 0.00009 + 0.00006);
 }
 
 vec3 aces(vec3 x) {
@@ -373,12 +373,10 @@ void main() {
     tEnd = tr;
     if (nr.y > 0.5) {
       col = floorShade(p);
-      float stone = vnoise(p.xz * 0.8);
+      float polish = 0.8 + 0.2 * vnoise(p.xz * 0.45) - 0.12 * vnoise(p.xz * 6.0 + 7.0);
       float F = fresnel(-rd.y);
       vec3 r = reflect(rd, vec3(0.0, 1.0, 0.0));
-      float tr2;
-      vec3 rc = traceLite(p + vec3(0.0, 0.002, 0.0), r);
-      col += rc * F * (0.32 + 0.3 * stone);
+      col += traceLite(p + vec3(0.0, 0.002, 0.0), r) * F * 0.42 * polish;
     } else if (nr.z > 0.5 && p.x > SLOT.x && p.x < SLOT.z && p.y > SLOT.y && p.y < SLOT.w) {
       col = windowView(p, rd);
     } else {

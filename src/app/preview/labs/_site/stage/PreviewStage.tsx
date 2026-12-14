@@ -115,7 +115,7 @@ export function PreviewStage({
   const narrow = useNarrow();
   // null: the default for the width (open beside the stage, closed on phones).
   const [panelChoice, setPanel] = useState<boolean | null>(null);
-  const [more, setMore] = useState(false);
+  const [moreChoice, setMore] = useState(false);
   const [said, setSaid] = useState("");
   const [width, setWidth] = useState<number | null>(null);
   const [fit, setFit] = useState(1);
@@ -126,6 +126,8 @@ export function PreviewStage({
   const env = themes ? stage.env : "dark";
   const phone = stage.view === "phone";
   const panel = panelChoice ?? !narrow;
+  // More exists on phones only.
+  const more = moreChoice && narrow;
   const sheetOpen = narrow && panel && !!controls;
   const say = useCallback((text: string) => {
     // Clear first so the same sentence is announced again.
@@ -216,9 +218,6 @@ export function PreviewStage({
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, [more]);
-  useEffect(() => {
-    if (!narrow) setMore(false);
-  }, [narrow]);
   const afterChoice = (e: MouseEvent<HTMLSpanElement>) => {
     if (!more || !(e.target as Element).closest("button, a")) return;
     setMore(false);

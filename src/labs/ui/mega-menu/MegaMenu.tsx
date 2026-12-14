@@ -3,10 +3,11 @@
 /*
  * Mega-menu · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
  *
- * A premium site navigation: a bar of section triggers that open large
- * panels (a statement, typeset link columns and a live preview of whatever
- * link has focus or hover). On narrow screens it becomes a full-height sheet
- * with the same sections as an accordion and utilities docked at the bottom.
+ * Site navigation: a bar of section triggers that open large panels (a
+ * statement, typeset link columns and a live preview of whatever link has
+ * focus or hover, faded in as it changes). On narrow screens it becomes a
+ * full-height sheet with the same sections as an accordion and utilities
+ * docked at the bottom; the sheet can show the preview too (sheetPreview).
  *
  * Accessibility: the disclosure pattern (not ARIA menus, which are for
  * application menus). Triggers are buttons with aria-expanded and
@@ -46,6 +47,14 @@ export type MegaMenuProps = {
   currentId?: string;
   /** A section to show open on first render (for demos and landing states). */
   defaultOpen?: string;
+  /** Show the open section's preview inside the phone sheet as well. */
+  sheetPreview?: boolean;
+  /** Open the phone sheet on first render (for demos and phone landing states). */
+  defaultSheetOpen?: boolean;
+  /** The sheet section to show expanded on first render. */
+  defaultSheetSection?: string;
+  /** Stop the page behind from scrolling while the phone sheet is open (default true). Turn off when the menu sits inside a contained frame. */
+  lockScroll?: boolean;
   /** Renders links. Defaults to <a>; pass Next's Link for client navigation. */
   linkAs?: (props: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void; "aria-current"?: "page" }) => ReactNode;
 };
@@ -59,12 +68,25 @@ const DefaultLink: NonNullable<MegaMenuProps["linkAs"]> = ({ href, children, ...
   </a>
 );
 
-export function MegaMenu({ label, brand, sections, renderPreview, utilities, currentId, defaultOpen, linkAs = DefaultLink }: MegaMenuProps) {
+export function MegaMenu({
+  label,
+  brand,
+  sections,
+  renderPreview,
+  utilities,
+  currentId,
+  defaultOpen,
+  sheetPreview = false,
+  defaultSheetOpen = false,
+  defaultSheetSection,
+  lockScroll = true,
+  linkAs = DefaultLink,
+}: MegaMenuProps) {
   const id = useId();
   const [open, setOpen] = useState<string | null>(defaultOpen ?? null);
   const [focus, setFocus] = useState<{ section: string; link: MegaLink } | null>(null);
-  const [sheet, setSheet] = useState(false);
-  const [sheetSection, setSheetSection] = useState<string | null>(null);
+  const [sheet, setSheet] = useState(defaultSheetOpen);
+  const [sheetSection, setSheetSection] = useState<string | null>(defaultSheetSection ?? null);
   const root = useRef<HTMLElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const sheetButton = useRef<HTMLButtonElement>(null);
@@ -125,13 +147,13 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
       }
     };
     const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    if (lockScroll) document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = prev;
+      if (lockScroll) document.documentElement.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
     };
-  }, [sheet, id]);
+  }, [sheet, id, lockScroll]);
 
   // Growing past the phone width closes the sheet.
   useEffect(() => {
@@ -163,13 +185,15 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
     if (open) setOpen(sections[n].id);
   };
 
-  const preview = (section: MegaSection) => {
+  const preview = (section: MegaSection, phone = false) => {
     if (!renderPreview) return null;
     const link = focus?.section === section.id ? focus.link : section.groups[0]?.links[0];
     if (!link) return null;
     return (
-      <div className={s.preview} aria-hidden="true">
-        {renderPreview(link, section)}
+      <div className={phone ? `${s.preview} ${s.sheetPreview}` : s.preview} aria-hidden="true">
+        <div key={link.href + link.label} className={s.previewFade}>
+          {renderPreview(link, section)}
+        </div>
       </div>
     );
   };
@@ -280,6 +304,7 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
                   </svg>
                 </button>
                 <div id={`${id}-sheet-${sec.id}`} className={s.sheetPanel} hidden={!expanded}>
+                  {sheetPreview ? preview(sec, true) : null}
                   {panelBody(sec, true)}
                 </div>
               </li>

@@ -1,0 +1,501 @@
+/* The exhibition: five rooms, each a full-width band with its own ground and
+   type, so the collection does not read as one long dark catalogue. The room
+   bands reach the window's edges without overflowing it (box-shadow and
+   clip-path), and their plates keep to the page grid. */
+
+.exhibition {
+  display: grid;
+}
+
+/* ---------- floor plan ---------- */
+
+.plan {
+  position: sticky;
+  top: 60px;
+  z-index: 30;
+  margin: 0 calc(-1 * var(--l-gutter));
+  padding: 0 var(--l-gutter);
+  background: rgba(9, 10, 12, 0.9);
+  border-bottom: 1px solid var(--l-line);
+  backdrop-filter: blur(10px);
+}
+
+.plan ol {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.plan li {
+  flex: 0 0 auto;
+}
+
+.plan a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 22px 13px 0;
+  margin-right: 6px;
+  font-size: 15px;
+  color: var(--l-ink-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 240ms var(--l-ease), border-color 240ms var(--l-ease);
+}
+
+.plan a:hover {
+  color: var(--l-ink);
+}
+
+.plan a[aria-current] {
+  color: var(--l-ink);
+  border-bottom-color: currentColor;
+}
+
+.planNo {
+  font-family: var(--l-code);
+  font-size: 13px;
+}
+
+.planName {
+  font-weight: 600;
+}
+
+/* ---------- rooms ---------- */
+
+.room {
+  --bg: #060709;
+  position: relative;
+  padding: clamp(72px, 9vw, 136px) 0 clamp(88px, 10vw, 152px);
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+  color: var(--l-ink);
+  scroll-margin-top: 108px;
+}
+
+.room[data-room="light"] {
+  --bg: #050608;
+}
+
+.room[data-room="type"] {
+  --bg: #e7e2d8;
+  --l-ink: #17161a;
+  --l-ink-2: #4b4842;
+  --l-ink-3: #5f5b55;
+  --l-line: rgba(23, 22, 26, 0.14);
+  --l-line-2: rgba(23, 22, 26, 0.3);
+  --l-field: #e7e2d8;
+  --frame-edge: rgba(23, 22, 26, 0.5);
+  color-scheme: light;
+}
+
+.room[data-room="agents"] {
+  --bg: #0b1116;
+  --l-ink: #e7ecef;
+  --l-ink-2: #a3b0ba;
+  --l-line: rgba(231, 236, 239, 0.12);
+  --l-line-2: rgba(231, 236, 239, 0.24);
+  --l-field: #0b1116;
+}
+
+.room[data-room="brands"] {
+  --bg: #efece6;
+  --l-ink: #16181a;
+  --l-ink-2: #55534e;
+  --l-ink-3: #6a6863;
+  --l-line: rgba(22, 24, 26, 0.14);
+  --l-line-2: rgba(22, 24, 26, 0.28);
+  --l-field: #efece6;
+  --frame-edge: rgba(22, 24, 26, 0.22);
+  color-scheme: light;
+}
+
+.room[data-room="product"] {
+  --bg: #151719;
+  --l-field: #151719;
+}
+
+.room[data-room="more"] {
+  --bg: #0b0c0e;
+}
+
+/* ---------- room heads ---------- */
+
+.roomHead {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.2vw, 32px);
+  row-gap: 20px;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.roomNo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--l-code);
+  font-size: 15px;
+  color: var(--l-ink-2);
+}
+
+.roomTitle {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-size: clamp(56px, 9vw, 148px);
+  line-height: 0.86;
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.roomText {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.roomLine {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.roomFacts {
+  margin: 0;
+  font-size: 15px;
+  color: var(--l-ink-2);
+}
+
+.roomFacts a {
+  color: var(--l-ink);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Each room sets its title in its own voice. */
+.room[data-room="light"] .roomTitle {
+  font-family: var(--l-serif);
+  font-weight: 300;
+  font-variation-settings: normal;
+  font-style: italic;
+  letter-spacing: -0.035em;
+  font-size: clamp(80px, 14vw, 236px);
+  line-height: 0.8;
+}
+
+.room[data-room="type"] .roomHead,
+.room[data-room="brands"] .roomHead {
+  align-items: start;
+}
+
+.room[data-room="type"] .roomTitle {
+  grid-column: 1 / -1;
+  font-weight: 760;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.02em;
+  font-size: clamp(64px, 11vw, 180px);
+}
+
+.room[data-room="type"] .roomText,
+.room[data-room="brands"] .roomText {
+  grid-column: 6 / span 6;
+}
+
+.room[data-room="agents"] .roomTitle {
+  font-family: var(--l-grotesk);
+  font-weight: 640;
+  font-variation-settings: normal;
+  letter-spacing: -0.04em;
+}
+
+.room[data-room="brands"] .roomTitle {
+  grid-column: 1 / span 9;
+  font-family: var(--l-serif);
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.room[data-room="product"] .roomTitle {
+  font-weight: 860;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.055em;
+  font-size: clamp(52px, 7.6vw, 124px);
+}
+
+/* ---------- the lead installation ---------- */
+
+.lead {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: clamp(16px, 2.2vw, 32px);
+}
+
+/* A lead that spans the room reaches the window's edges; its label keeps to the grid. */
+.lead[data-bleed] {
+  margin-inline: calc(-1 * var(--l-gutter));
+}
+
+.lead[data-bleed] > article > :last-child {
+  padding-inline: var(--l-gutter);
+}
+
+.leadAside {
+  grid-column: span var(--span);
+  grid-row: 1;
+  align-self: stretch;
+  display: grid;
+  align-content: end;
+  min-width: 0;
+}
+
+.wallText {
+  margin: 0;
+  font-family: var(--l-serif);
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* The agents room reads in order: four verbs set into the wall. */
+.sequence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--l-line-2);
+}
+
+.sequence li {
+  display: grid;
+  grid-template-columns: 2.2ch minmax(0, 1fr);
+  grid-template-areas: "no verb" ". link";
+  gap: 2px 14px;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--l-line);
+}
+
+.seqNo {
+  grid-area: no;
+  font-family: var(--l-grotesk);
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--l-ink-2);
+}
+
+.seqVerb {
+  grid-area: verb;
+  font-family: var(--l-grotesk);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.seqLink {
+  grid-area: link;
+  font-size: 15px;
+  color: var(--l-ink-2);
+  text-underline-offset: 4px;
+}
+
+.seqLink:hover {
+  color: var(--l-ink);
+}
+
+/* ---------- the rest of the room ---------- */
+
+.rest {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+  margin-top: clamp(56px, 6vw, 96px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: clamp(16px, 2.2vw, 32px);
+}
+
+.textCell {
+  grid-column: span var(--span);
+  grid-row: span 2;
+  align-self: end;
+}
+
+/* Frames arrive as they scroll in, where the browser can tie motion to the
+   scroll. Only position and a clip move; nothing is ever transparent, and
+   without support (or with reduced motion) everything simply stands. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lead > article > :first-child,
+    .row > article > :first-child {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .room[data-room="type"] .roomTitle {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(48px);
+    clip-path: inset(0 0 14% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes widen {
+  from {
+    font-variation-settings: "wdth" 62;
+    font-weight: 300;
+  }
+  to {
+    font-variation-settings: "wdth" 125;
+    font-weight: 820;
+  }
+}
+
+/* ---------- tablets ---------- */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .roomTitle,
+  .room[data-room] .roomTitle {
+    grid-column: 1 / -1;
+  }
+
+  .roomText,
+  .room[data-room] .roomText {
+    grid-column: 1 / span 9;
+  }
+
+  .lead[data-aside] {
+    grid-template-rows: auto auto auto;
+  }
+
+  .lead[data-aside] > article {
+    grid-column: 1 / -1;
+  }
+
+  .leadAside {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 28px;
+  }
+}
+
+/* ---------- phones: the lead full bleed, the rest a strip to swipe ---------- */
+
+@media (max-width: 700px) {
+  .plan {
+    position: static;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .plan a {
+    padding: 12px 16px 12px 0;
+    font-size: 14px;
+  }
+
+  .room {
+    padding: 56px 0 64px;
+    scroll-margin-top: 64px;
+  }
+
+  .roomHead {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 28px;
+    row-gap: 12px;
+  }
+
+  .roomTitle,
+  .room[data-room] .roomTitle,
+  .roomText,
+  .room[data-room] .roomText {
+    grid-column: 1;
+  }
+
+  .room[data-room] .roomTitle {
+    font-size: clamp(48px, 15vw, 72px);
+  }
+
+  .room[data-room="light"] .roomTitle {
+    font-size: 96px;
+  }
+
+  .roomLine {
+    font-size: 16px;
+  }
+
+  .lead {
+    --phone-ratio: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    margin-inline: calc(-1 * var(--l-gutter));
+  }
+
+  .lead > article > :last-child {
+    padding-inline: var(--l-gutter);
+  }
+
+  .leadAside {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 32px var(--l-gutter) 0;
+  }
+
+  .rest {
+    --phone-ratio: 4 / 5;
+    display: flex;
+    gap: 14px;
+    margin: 44px calc(-1 * var(--l-gutter)) 0;
+    padding: 2px var(--l-gutter) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--l-gutter);
+    container-type: normal;
+    overscroll-behavior-x: contain;
+  }
+
+  .row {
+    display: contents;
+  }
+
+  .row > article {
+    flex: 0 0 min(78vw, 340px);
+    scroll-snap-align: start;
+  }
+
+  .textCell {
+    flex: 0 0 min(78vw, 340px);
+  }
+
+  .sequence li {
+    padding: 12px 0 14px;
+  }
+}

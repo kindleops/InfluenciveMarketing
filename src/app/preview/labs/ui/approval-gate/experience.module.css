@@ -30,7 +30,6 @@
     radial-gradient(60% 50% at 0% 100%, rgba(116, 221, 176, 0.06), transparent 70%),
     var(--night);
   overflow: clip;
-  border-radius: 4px;
 }
 
 .app {

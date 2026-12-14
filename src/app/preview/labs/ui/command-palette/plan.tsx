@@ -1,4 +1,4 @@
-/* Northline · Harbour Street Library: the drawing the command palette works
+/* Datumvale · Harbour Street Library: the drawing the command palette works
    on. A fictional building, drawn from one small model (rooms, doors,
    windows) so that search, selection, areas and tags all agree with the
    picture. Units are metres; the SVG viewBox is in metres too. Example data. */

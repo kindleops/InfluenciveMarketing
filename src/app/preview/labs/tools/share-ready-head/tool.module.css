@@ -1,19 +1,21 @@
 /* MIT licence · Copyright (c) 2026 Ascervon
-   T8 · Share-ready head. Tools identity: titanium and graphite. */
+   T8 · Share-ready head, the proof desk: paper and ink, section heads set
+   in Newsreader, character counts as type rulers, and the previews laid on
+   a light table beside the manuscript. Proof-mark red only for errors. */
 .tool {
-  margin-top: 16px;
+  margin-top: 18px;
   display: grid;
-  gap: 48px;
+  gap: 56px;
 }
 
 .example {
-  margin: 0 0 -28px;
-  font-size: 13.5px;
+  margin: 0 0 -32px;
+  font-size: 14px;
   color: var(--t-ti-2);
 }
 
 .example b {
-  color: var(--t-ti);
+  color: var(--t-white);
   font-weight: 600;
 }
 
@@ -24,12 +26,13 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
   grid-template-areas: "form results";
-  gap: 28px;
+  gap: 32px;
   align-items: start;
 }
 
+/* The light table: a deeper paper plate holding the proofs. */
 .results {
   grid-area: results;
   position: sticky;
@@ -37,29 +40,48 @@
   max-height: calc(100vh - var(--bench-top) - 32px);
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
   display: grid;
-  gap: 22px;
+  gap: 24px;
   min-width: 0;
-  padding-right: 2px;
+  padding: 22px;
+  border-radius: 6px;
+  background: var(--t-graphite-3);
+  box-shadow: inset 0 0 0 1px var(--t-ti-line);
 }
 
+.results:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+
+.pinned,
 .rest {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   min-width: 0;
+}
+
+.pvSwitch {
+  display: none;
 }
 
 .form {
   grid-area: form;
   min-width: 0;
-  border: 1px solid var(--t-ti-line);
+  border-radius: 6px;
   background: var(--t-graphite-2);
+  box-shadow:
+    0 0 0 1px var(--t-ti-line),
+    0 1px 0 var(--t-ti-line),
+    0 16px 40px rgba(60, 50, 30, 0.08);
 }
 
 .h2 {
-  margin: 0 0 14px;
-  font-size: 20px;
-  font-weight: 700;
+  margin: 0 0 16px;
+  font-family: var(--t-head-font);
+  font-size: 30px;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -69,22 +91,28 @@
   align-items: baseline;
   gap: 4px 10px;
   margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--t-head-font);
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .approx {
-  font-size: 12px;
+  font-family: var(--l-grotesk);
+  font-size: 12.5px;
   font-weight: 400;
+  font-style: italic;
   color: var(--t-ti-2);
 }
 
-/* Generic search result: neutral paper, no real platform's styling. */
+/* Generic search result: white sheet, no real platform's styling. */
 .serp {
-  padding: 16px 18px;
-  background: #f4f4f2;
+  padding: 18px 20px;
+  border-radius: 4px;
+  background: #ffffff;
   color: #1c1e20;
-  border: 1px solid var(--t-ti-line);
+  box-shadow:
+    0 1px 2px rgba(40, 30, 10, 0.12),
+    0 8px 22px rgba(40, 30, 10, 0.08);
 }
 
 .serpSite {
@@ -103,8 +131,9 @@
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 26px;
-  block-size: 26px;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
   background: #1c1e20;
   color: #f4f4f2;
   font-weight: 700;
@@ -125,7 +154,7 @@
 
 .serpTitle {
   margin: 10px 0 4px;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.3;
   font-weight: 600;
   color: #1c1e20;
@@ -141,7 +170,7 @@
 .serpDesc {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #3c4146;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -151,8 +180,13 @@
 
 /* Generic link card */
 .linkCard {
-  border: 1px solid var(--t-ti-line-2);
-  background: var(--t-graphite-2);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1c1e20;
+  box-shadow:
+    0 1px 2px rgba(40, 30, 10, 0.12),
+    0 10px 26px rgba(40, 30, 10, 0.1);
 }
 
 .linkImgWrap {
@@ -170,12 +204,12 @@
   display: grid;
   gap: 3px;
   padding: 12px 14px 14px;
-  border-top: 1px solid var(--t-ti-line);
+  border-top: 1px solid #e2e2de;
 }
 
 .linkDomain {
   font-size: 12px;
-  color: var(--t-ti-2);
+  color: #5d6166;
 }
 
 .linkTitle {
@@ -185,7 +219,7 @@
 
 .linkDesc {
   font-size: 13.5px;
-  color: var(--t-ti);
+  color: #3c4146;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -193,25 +227,28 @@
 }
 
 .small {
-  margin: 8px 0 0;
-  font-size: 12.5px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--t-ti-2);
 }
 
-/* Checks */
+/* Checks, as proof marks in the margin */
 .checks {
-  border: 1px solid var(--t-ti-line);
-  padding: 14px 16px;
+  padding: 16px 18px;
+  border-radius: 4px;
   background: var(--t-graphite-2);
+  box-shadow: inset 0 0 0 1px var(--t-ti-line);
 }
 
 .checkSummary {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0 0 12px;
+  font-size: 14.5px;
 }
 
 .ok {
   color: var(--t-done);
+  font-weight: 600;
 }
 
 .issueList {
@@ -219,40 +256,72 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 6px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 13.5px;
 }
 
 .issueList li {
-  padding-left: 12px;
-  border-left: 2px solid var(--t-ti-2);
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
 }
 
-.issueList li[data-level="error"],
-.issueList li[data-level="required"] {
-  border-left-color: var(--t-white);
+.issueList li > a:first-of-type {
+  grid-column: 2;
+}
+
+.issueList .docLink {
+  grid-column: 2;
+}
+
+.proofMark {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--t-ti-2);
+  color: var(--t-ti);
+  font-family: var(--l-newsreader), Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.issueList li[data-level="error"] .proofMark,
+.issueList li[data-level="required"] .proofMark {
+  border-color: var(--t-signal);
+  background: var(--t-signal);
+  color: #ffffff;
 }
 
 .issueList a {
   color: var(--t-white);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--t-ti-2);
+  text-decoration-color: var(--t-ti-line-2);
+}
+
+.issueList a:hover {
+  text-decoration-color: currentColor;
 }
 
 .issueList .docLink {
   color: var(--t-ti-2);
-  font-size: 12px;
+  font-size: 12.5px;
+  justify-self: start;
 }
 
-/* Form */
+/* ---------- The manuscript (form) ---------- */
 .group {
   margin: 0;
-  padding: 18px 20px 22px;
+  padding: 24px 28px 28px;
   border: 0;
   border-bottom: 1px solid var(--t-ti-line);
   display: grid;
-  gap: 14px;
+  gap: 18px;
   min-width: 0;
 }
 
@@ -262,12 +331,30 @@
 
 .legend {
   float: left;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   padding: 0;
-  margin-bottom: 2px;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-family: var(--t-head-font);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--t-white);
+}
+
+.legendNum {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--t-ti-line-2);
+  font-family: var(--l-grotesk);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--t-ti);
+  transform: translateY(-3px);
 }
 
 .legend + * {
@@ -278,21 +365,37 @@
   display: grid;
   gap: 6px;
   min-width: 0;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--t-ti);
   align-content: start;
 }
 
 .input {
-  min-height: 38px;
+  min-height: 40px;
   min-width: 0;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--t-ti-line-2);
-  background: var(--t-graphite);
+  border-radius: var(--t-radius);
+  background: #ffffff;
   color: var(--t-white);
   font: inherit;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: 15px;
   line-height: 1.4;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.input:hover {
+  border-color: var(--t-ti-2);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--t-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-focus) 26%, transparent);
 }
 
 textarea.input {
@@ -300,13 +403,13 @@ textarea.input {
 }
 
 .input[aria-invalid="true"] {
-  border-color: var(--t-white);
-  box-shadow: inset 3px 0 0 var(--t-white);
+  border-color: var(--t-signal);
+  box-shadow: inset 3px 0 0 var(--t-signal);
 }
 
 .mono {
   font-family: var(--l-code);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .input::placeholder {
@@ -315,77 +418,117 @@ textarea.input {
 
 .hint {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--t-ti-2);
+  font-weight: 400;
 }
 
 .issue {
-  font-size: 12.5px;
-  color: var(--t-white);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t-signal);
 }
 
 .issue[data-level="recommended"] {
   color: var(--t-ti);
+  font-weight: 400;
 }
 
+/* Character count as a type ruler */
 .guide {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
   color: var(--t-ti-2);
-  font-variant-numeric: tabular-nums;
 }
 
-.guide[data-verdict="within"] {
+.guideText {
+  font-weight: 500;
+}
+
+.guide[data-verdict="within"] .guideText {
   color: var(--t-done);
 }
 
-.guide[data-verdict="long"] {
-  color: var(--t-white);
+.guide[data-verdict="long"] .guideText {
+  color: var(--t-signal);
 }
 
-.meter {
+.ruler {
   position: relative;
-  flex: none;
-  inline-size: 120px;
-  block-size: 6px;
-  background: var(--t-graphite-3);
-  box-shadow: inset 0 0 0 1px var(--t-ti-line);
+  display: block;
+  block-size: 22px;
+  margin-top: 2px;
+  background:
+    repeating-linear-gradient(90deg, var(--t-ti-2) 0 1px, transparent 1px var(--tick)) 0 0 / 100% 6px no-repeat,
+    linear-gradient(var(--t-ti-line-2), var(--t-ti-line-2)) 0 6px / 100% 1px no-repeat;
 }
 
-.meter span {
+.rulerBand {
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  background: currentColor;
+  top: 7px;
+  block-size: 8px;
+  background: color-mix(in srgb, var(--t-done) 18%, transparent);
+  box-shadow:
+    inset 1px 0 0 var(--t-done),
+    inset -1px 0 0 var(--t-done);
 }
 
-.meter i {
+.rulerFill {
   position: absolute;
-  inset-block: -3px;
-  inline-size: 1px;
-  background: var(--t-ti);
+  left: 0;
+  top: 9px;
+  block-size: 4px;
+  border-radius: 0 2px 2px 0;
+  background: var(--t-white);
+  transition: width 0.2s var(--l-ease);
+}
+
+.guide[data-verdict="long"] .rulerFill {
+  background: var(--t-signal);
+}
+
+.rulerHead {
+  position: absolute;
+  top: 0;
+  block-size: 16px;
+  inline-size: 2px;
+  margin-left: -1px;
+  background: var(--t-white);
+  transition: left 0.2s var(--l-ease);
+}
+
+.guide[data-verdict="long"] .rulerHead {
+  background: var(--t-signal);
+}
+
+.rulerNum {
+  position: absolute;
+  top: 14px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--t-ti-2);
 }
 
 .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: 14px;
   align-items: start;
 }
 
 .three {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .check {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  font-size: 13.5px;
+  font-size: 14px;
   cursor: pointer;
   align-self: end;
 }
@@ -400,14 +543,15 @@ textarea.input {
 
 .subLabel {
   grid-column: 1 / -1;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--t-ti);
 }
 
 .tpls {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .tpl {
@@ -427,59 +571,102 @@ textarea.input {
   flex: 1;
   display: grid;
   gap: 2px;
-  padding: 10px 12px;
+  align-content: start;
+  padding: 8px 8px 10px;
   border: 1px solid var(--t-ti-line-2);
-  font-size: 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 14.5px;
   font-weight: 600;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.tpl:hover > span {
+  border-color: var(--t-ti-2);
+}
+
+.tplThumb {
+  display: block;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 0 0 1px var(--t-ti-line);
+}
+
+.tplCanvas {
+  display: block;
+  inline-size: 100cqi;
+  block-size: auto;
 }
 
 .tpl small {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--t-ti-2);
 }
 
 .tpl input:checked + span {
   border-color: var(--t-white);
-  background: var(--t-graphite-3);
-  box-shadow: inset 0 -2px 0 var(--t-ti);
+  box-shadow: inset 0 0 0 1px var(--t-white);
 }
 
 .tpl input:focus-visible + span {
-  outline: 2px solid var(--l-accent-glint);
+  outline: 2px solid var(--t-focus);
   outline-offset: 2px;
 }
 
 .colorRow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .colorRow code {
   font-family: var(--l-code);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--t-white);
 }
 
+.colorSwatch {
+  position: relative;
+  display: block;
+  inline-size: 64px;
+  block-size: 40px;
+  border-radius: var(--t-radius);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  forced-color-adjust: none;
+}
+
 .color {
-  inline-size: 52px;
-  block-size: 38px;
-  padding: 2px;
-  border: 1px solid var(--t-ti-line-2);
-  background: var(--t-graphite);
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 
+.colorSwatch:has(.color:focus-visible) {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+
 .cardFig {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   display: grid;
   gap: 10px;
 }
 
 .cardWrap {
   container-type: inline-size;
-  border: 1px solid var(--t-ti-line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(40, 30, 10, 0.16),
+    0 14px 34px rgba(40, 30, 10, 0.14);
 }
 
 .cardCap {
@@ -488,7 +675,7 @@ textarea.input {
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--t-ti-2);
 }
 
@@ -500,8 +687,8 @@ textarea.input {
 
 .typeBlock {
   display: grid;
-  gap: 12px;
-  padding: 14px 0 4px;
+  gap: 14px;
+  padding: 18px 0 6px;
   border-top: 1px solid var(--t-ti-line);
 }
 
@@ -510,12 +697,18 @@ textarea.input {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  font-size: 15px;
+  font-family: var(--t-head-font);
+  font-size: 19px;
+}
+
+.typeHead b {
+  font-weight: 600;
 }
 
 .typeHead a {
+  font-family: var(--l-grotesk);
   text-decoration: underline;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--t-ti);
   text-underline-offset: 3px;
 }
@@ -524,45 +717,97 @@ textarea.input {
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .faq {
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed var(--t-ti-line);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--t-ti-line-2);
 }
 
 .exports {
   min-width: 0;
 }
 
-/* Phone: the search result stays in view above the form */
+/* Phone and small tablet: one proof stays pinned above the form; a switch
+   chooses which. The checks follow the form. */
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "search" "form" "rest";
+    grid-template-areas: "pin" "form" "rest";
   }
 
   .results {
     display: contents;
   }
 
-  .searchBox {
-    grid-area: search;
+  .pinned {
+    grid-area: pin;
     position: sticky;
     top: var(--bench-top);
     z-index: 20;
+    gap: 8px;
     margin: 0 calc(-1 * var(--l-gutter));
     padding: 8px var(--l-gutter) 10px;
-    background: var(--t-graphite);
+    background: color-mix(in srgb, var(--t-graphite-3) 94%, transparent);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--t-ti-line-2);
   }
 
-  .searchBox .h3 {
-    margin-bottom: 6px;
-    font-size: 13px;
+  .pvSwitch {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 7px;
+    background: var(--t-graphite);
+    box-shadow: inset 0 0 0 1px var(--t-ti-line);
+  }
+
+  .pvOpt {
+    position: relative;
+    flex: 1;
+    display: flex;
+  }
+
+  .pvOpt input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .pvOpt span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+    border-radius: 5px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--t-ti-2);
+  }
+
+  .pvOpt input:checked + span {
+    background: var(--t-white);
+    color: var(--t-on-white);
+    font-weight: 600;
+  }
+
+  .pvOpt input:focus-visible + span {
+    outline: 2px solid var(--t-focus);
+    outline-offset: 1px;
+  }
+
+  .pinned[data-show="search"] .cardBox,
+  .pinned[data-show="card"] .searchBox {
+    display: none;
+  }
+
+  .pinned .h3 {
+    display: none;
   }
 
   .serp {
@@ -579,6 +824,31 @@ textarea.input {
     -webkit-line-clamp: 2;
   }
 
+  .linkCard {
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+    border-radius: 8px;
+  }
+
+  .linkText {
+    border-top: 0;
+    align-content: center;
+    padding: 8px 10px;
+  }
+
+  .linkTitle {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+
+  .linkDesc {
+    font-size: 12px;
+  }
+
+  .cardNote {
+    display: none;
+  }
+
   .rest {
     grid-area: rest;
   }
@@ -588,7 +858,7 @@ textarea.input {
   }
 
   .example {
-    margin-bottom: -36px;
+    margin-bottom: -40px;
   }
 }
 
@@ -599,19 +869,50 @@ textarea.input {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .typeList,
-  .tpls {
+  .typeList {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
+  .tpls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tpl > span {
+    padding: 5px 5px 7px;
+    font-size: 13px;
+  }
+
+  .tpl small {
+    display: none;
+  }
+
   .group {
-    padding: 16px 14px 18px;
+    padding: 18px 16px 22px;
+  }
+
+  .legend {
+    font-size: 21px;
+  }
+
+  .example {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rulerFill,
+  .rulerHead,
+  .input,
+  .tpl > span {
+    transition: none;
   }
 }
 
 /* Forced colours drop the fill and inset bar that mark the chosen template. */
 @media (forced-colors: active) {
-  .tpl input:checked + span {
+  .tpl input:checked + span,
+  .pvOpt input:checked + span {
     color: HighlightText;
     background: Highlight;
     border-color: Highlight;
@@ -619,5 +920,10 @@ textarea.input {
 
   .tpl input:checked + span small {
     color: HighlightText;
+  }
+
+  .rulerFill,
+  .rulerHead {
+    background: CanvasText;
   }
 }

@@ -1,12 +1,34 @@
+import caustic from "@/content/labs/registry/caustic-field.json";
+import glass from "@/content/labs/registry/optical-glass.json";
+import headline from "@/content/labs/registry/width-axis-headline.json";
+import mega from "@/content/labs/registry/mega-menu.json";
 import { LabsChrome } from "../../_site/LabsChrome";
 import { Composer } from "./Composer";
+import type { Manifest } from "./ExportSheet";
 
-export const metadata = { title: "Composer (proof of concept)" };
+export const metadata = { title: "Composer (experimental beta)" };
+
+type Item = { name: string; title: string; dependencies?: string[]; files: { path: string; target?: string }[]; meta: { version: string } };
+
+/* The export sheet lists, per component, the version and the files the
+   shadcn CLI writes. Read here on the server from the generated registry
+   items, so the client receives a few lines instead of the sources. */
+const manifest: Manifest = Object.fromEntries(
+  ([caustic, mega, headline, glass] as Item[]).map((i) => [
+    i.name,
+    {
+      title: i.title,
+      version: i.meta.version,
+      dependencies: i.dependencies ?? [],
+      files: i.files.map((f) => f.target ?? `lib/${f.path.split("/").pop()}`),
+    },
+  ]),
+);
 
 export default function Page() {
   return (
     <LabsChrome division="playgrounds">
-      <Composer />
+      <Composer manifest={manifest} />
     </LabsChrome>
   );
 }

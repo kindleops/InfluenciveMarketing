@@ -71,12 +71,20 @@ export function DuskImage({ tone = "dusk", seed = 4, lite = false, className, la
     x += w;
   }
   far += `V${horizon}Z`;
+  // Tower placement varies with the seed, so no two frames share a skyline.
+  const j = (n: number) => (rnd() - 0.5) * 2 * n;
   const towers: Tower[] = [
-    { x: 520, w: 210, top: 120, cols: 14, rows: 46, warm: T.warm, cool: T.cool, dim: T.haze },
-    { x: 790, w: 150, top: 250, cols: 10, rows: 34, warm: T.warm, cool: T.cool, dim: T.haze },
-    { x: 1080, w: 260, top: 380, cols: 18, rows: 22, warm: T.warm, cool: T.cool, dim: T.haze },
-    { x: 180, w: 190, top: 330, cols: 12, rows: 26, warm: T.warm, cool: T.cool, dim: T.haze },
-  ];
+    { x: 520 + j(90), w: 210 + j(40), top: 120 + j(70), cols: 24, rows: 74 },
+    { x: 790 + j(70), w: 150 + j(30), top: 250 + j(80), cols: 17, rows: 56 },
+    { x: 1080 + j(110), w: 260 + j(50), top: 380 + j(90), cols: 30, rows: 36 },
+    { x: 180 + j(120), w: 190 + j(40), top: 330 + j(90), cols: 21, rows: 42 },
+  ].map((t) => ({ ...t, rows: Math.round((t.rows * (horizon - t.top)) / (horizon - 120)) + 12, warm: T.warm, cool: T.cool, dim: T.haze }));
+  // Thumbnails frame part of the scene, as a photographer would.
+  const zoom = lite ? 1 + rnd() * 0.8 : 1;
+  const vw = W / zoom;
+  const vh = H / zoom;
+  const vx = lite ? rnd() * (W - vw) : 0;
+  const vy = lite ? Math.min(H - vh, 80 + rnd() * (H - vh)) : 0;
   const paths = towers.map((t) => towerPaths(t, horizon, rnd));
   const city = (
     <>
@@ -95,7 +103,7 @@ export function DuskImage({ tone = "dusk", seed = 4, lite = false, className, la
   );
 
   return (
-    <svg className={className} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+    <svg className={className} viewBox={`${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`} preserveAspectRatio="xMidYMid slice" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
       <defs>
         <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={T.sky[0]} />

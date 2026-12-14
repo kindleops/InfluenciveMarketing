@@ -1,88 +1,248 @@
 /* Ascervon UI component page. Division identity: black chrome, optical glass,
-   Archivo condensed for specifications, Plex Mono for code only, spectral edge. */
+   Archivo for display and specifications, Plex Mono for code only, spectral
+   edge. The bar, the modes and the Experience frame are in stage/modes.module.css. */
 .main {
   width: 100%;
   min-width: 0;
-  padding: 0 var(--l-gutter) 96px;
+  padding: 0 0 96px;
+}
+
+.wrap {
+  width: 100%;
   max-width: var(--l-max);
   margin: 0 auto;
+  padding-inline: var(--l-gutter);
+  min-width: 0;
 }
 
-.strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--l-line);
-  font-size: 13px;
-  font-variation-settings: "wdth" 80;
-  letter-spacing: 0.02em;
+.kicker {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 92;
+  letter-spacing: 0.005em;
   color: var(--l-ink-2);
 }
 
-.strip {
-  align-items: center;
-  padding: 10px 0;
-}
-
-.status {
-  margin-left: auto;
+.statement {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(22px, 1.1vw + 15px, 31px);
+  line-height: 1.3;
+  font-weight: 430;
+  font-variation-settings: "wdth" 96;
+  letter-spacing: -0.012em;
   color: var(--l-ink);
-}
-
-.stripActions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.head {
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 60ch);
-  align-items: end;
-  justify-content: space-between;
-  gap: 12px 48px;
-  padding: 18px 0 16px;
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(34px, 3.9vw, 56px);
-  line-height: 0.98;
-  font-weight: 760;
-  font-variation-settings: "wdth" 112;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.lede {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--l-ink-2);
   text-wrap: pretty;
 }
 
-.headFact {
-  font-size: 13px;
-  font-variation-settings: "wdth" 84;
+.sectionTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 650;
+  font-variation-settings: "wdth" 102;
+}
+
+/* Facts, set as a small schedule: label over value, never tiny. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 28px;
+  margin: 0;
+  align-content: start;
+}
+
+.facts > div {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--l-line);
+}
+
+.facts dt {
+  font-size: 15px;
   color: var(--l-ink-2);
+  font-variation-settings: "wdth" 92;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.facts a,
+.quickLabel a {
   text-decoration: underline;
   text-decoration-color: var(--l-line-2);
   text-underline-offset: 4px;
 }
 
-.headFact:hover {
-  color: var(--l-ink);
+.facts a:hover,
+.quickLabel a:hover {
+  text-decoration-color: currentColor;
 }
 
-.demo {
-  margin-top: 0;
+/* Experience mode: under the work. */
+.colophon {
+  padding: 72px 0 8px;
+}
+
+.colophon > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "lead routes"
+    "facts routes";
+  gap: 48px 80px;
+  align-items: start;
+}
+
+.colLead {
+  grid-area: lead;
+}
+
+.colophon .facts {
+  grid-area: facts;
+}
+
+.routes {
+  grid-area: routes;
+  display: grid;
+  border-top: 1px solid var(--l-line-2);
+}
+
+.route {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 20px 48px 20px 0;
+  border-bottom: 1px solid var(--l-line);
+  text-decoration: none;
+}
+
+.route::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0.6;
+  transition:
+    right 220ms var(--l-ease),
+    opacity 220ms var(--l-ease);
+}
+
+.route:hover::after,
+.route:focus-visible::after {
+  right: 2px;
+  opacity: 1;
+}
+
+.routeName {
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 640;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.01em;
+}
+
+.routeMain .routeName {
+  font-size: 24px;
+}
+
+.route:hover .routeName {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.routeWhy {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--l-ink-2);
+}
+
+/* Developer mode: under the stage. */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px 80px;
+  padding: 56px 0 52px;
+  border-bottom: 1px solid var(--l-line);
+  align-items: start;
+}
+
+.quick {
+  margin-top: 32px;
+  max-width: 680px;
+}
+
+.quickLabel {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--l-ink-2);
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 16px 80px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--l-line);
+}
+
+.limitsBody {
+  min-width: 0;
+  color: var(--l-ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.limitsBody ul,
+.limitsBody ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.limitsBody li {
+  position: relative;
+  padding-left: 26px;
+  max-width: 72ch;
+}
+
+.limitsBody li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 12px;
+  height: 1px;
+  background: var(--l-ink-2);
+}
+
+.limitsBody p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.limitsBody b,
+.limitsBody strong {
+  color: var(--l-ink);
+  font-weight: 600;
 }
 
 .docs {
-  margin-top: 64px;
+  margin-top: 48px;
 }
 
 .sheet {
@@ -107,7 +267,7 @@
 .source h2,
 .tutorial h2 {
   margin: 0 0 12px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 650;
   font-variation-settings: "wdth" 100;
 }
@@ -135,7 +295,7 @@
 
 .schedule dt {
   color: var(--l-ink-2);
-  font-variation-settings: "wdth" 80;
+  font-variation-settings: "wdth" 90;
 }
 
 .schedule dd {
@@ -160,12 +320,12 @@
 }
 
 .muted {
-  color: var(--l-ink-3);
-  font-size: 13px;
+  color: var(--l-ink-2);
+  font-size: 14px;
 }
 
 .note {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--l-ink-2);
 }
 
@@ -176,7 +336,7 @@
   background: #060708;
   border: 1px solid var(--l-line);
   font-family: var(--l-code);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: #d4d2cd;
 }
@@ -287,9 +447,47 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .head {
+  .colophon > .wrap {
     grid-template-columns: minmax(0, 1fr);
-    padding: 18px 0 16px;
+    grid-template-areas:
+      "lead"
+      "routes"
+      "facts";
+    gap: 36px;
+  }
+
+  .overview,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .colophon {
+    padding-top: 40px;
+  }
+
+  .overview {
+    padding: 36px 0 36px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+
+  .facts dd {
+    font-size: 16px;
+  }
+
+  .routeName,
+  .routeMain .routeName {
+    font-size: 19px;
+  }
+
+  .docs {
+    margin-top: 32px;
   }
 }
 
@@ -301,9 +499,5 @@
 
   .schedule dd {
     margin-bottom: 10px;
-  }
-
-  .status {
-    margin-left: 0;
   }
 }

@@ -6,7 +6,7 @@ import { DOORS, PlanDrawing, ROOMS, area, type PlanOptions, type Room } from "./
 import { inter } from "./fonts";
 import x from "./experience.module.css";
 
-/* Experience: the command palette inside a product. Northline Plan, a
+/* Experience: the command palette inside a product. Datumvale Plan, a
    fictional drawing tool, open on the ground floor of a fictional library.
    The palette is the shipped component, opened in place (modal={false}) over
    the app window, with its own look through the data-part hooks, icons,
@@ -403,7 +403,7 @@ export function Experience({ still = false }: { still?: boolean }) {
             </svg>
           </span>
           <p className={x.crumbs}>
-            <span className={x.product}>Northline Plan</span>
+            <span className={x.product}>Datumvale Plan</span>
             <span className={x.crumbSep} aria-hidden="true">
               /
             </span>
@@ -565,7 +565,7 @@ export function Experience({ still = false }: { still?: boolean }) {
             if (q !== query) setHandover(true);
             setQuery(q);
           }}
-          label="Northline Plan commands"
+          label="Datumvale Plan commands"
           placeholder="Search rooms, sheets and actions"
           limit={40}
           renderPreview={(cmd) => <Preview kind={cmd ? kinds.get(cmd.id) : undefined} st={st} />}
@@ -576,7 +576,7 @@ export function Experience({ still = false }: { still?: boolean }) {
           }
         />
       </div>
-      <p className={x.caption}>Northline Plan and Harbour Street Library are fictional. Example data: commands change this drawing only.</p>
+      <p className={x.caption}>Datumvale Plan and Harbour Street Library are fictional. Example data: commands change this drawing only.</p>
     </div>
   );
 }

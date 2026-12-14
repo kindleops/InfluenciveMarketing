@@ -32,7 +32,7 @@ export function Tutorial() {
       <pre tabIndex={0}>
         <code>{`<MegaMenu
   label="Main"
-  brand={<Link href="/">Acme</Link>}
+  brand={<Link href="/">Ferrowick</Link>}
   sections={sections}
   linkAs={({ href, ...p }) => <Link href={href} {...p} />}
   utilities={<SearchButton />}

@@ -1,20 +1,21 @@
 "use client";
 
-import { useId, useRef, type KeyboardEvent } from "react";
+import { useId, type KeyboardEvent } from "react";
 import { AgentRunLog, type ApprovalStep } from "@/labs/ui/agent-run-log/AgentRunLog";
 import { useRunReplay } from "@/labs/ui/agent-run-log/run-replay";
-import { ApprovalGate } from "@/labs/ui/approval-gate/ApprovalGate";
 import { useUrlState } from "../../_site/url-state";
 import { PreviewStage, StageAction } from "../../_site/stage/PreviewStage";
 import { installed, literal } from "../../_site/stage/example-file";
 import { useStage } from "../../_site/stage/use-stage";
-import { SCRIPT, SOURCES } from "./script";
+import { FULL_SCRIPT, QUESTION, RUN_TITLE, SOURCES } from "./script";
 import s from "./demo.module.css";
 
-/* Live demonstration: a deterministic replay of a fictional support run.
-   It opens at the approval step with the earlier steps in place; approve or
-   decline to let it finish, or replay it from the start to watch it stream.
-   The approval is the approval gate, passed in through renderApproval. */
+/* Developer mode: the same investigation as the Experience (Larkspur &
+   Vane, fictional; example data), on the configuration stage. It opens at
+   the approval step with the earlier steps in place; approve or decline to
+   let it finish, or replay it from the start to watch it stream. The
+   approval is two plain buttons passed in through renderApproval, exactly
+   as in the downloadable example. The Light toggle sets scheme="light". */
 
 const DEFAULTS = { speed: 1, rm: false };
 type Settings = typeof DEFAULTS;
@@ -52,57 +53,35 @@ function Segmented({ label, options, value, onChange }: { label: string; options
 export function Demo() {
   const stage = useStage();
   const [st, set, resetSettings] = useUrlState(DEFAULTS, accept);
-  const run = useRunReplay(SCRIPT, { speed: st.speed, start: "first-approval" });
-  // Declining removes the buttons: focus moves to the decision that replaces them.
-  const focusDecision = useRef(false);
+  const run = useRunReplay(FULL_SCRIPT, { speed: st.speed, start: "first-approval" });
+  const scheme = stage.env === "light" ? "light" : "dark";
+  // Answering removes the buttons; the log then moves focus to the step heading.
 
   const approval = (step: ApprovalStep) =>
     step.status === "waiting" ? (
-      <div className={s.approval}>
-        <ApprovalGate
-          action="Send refund"
-          headingLevel={4}
-          kicker="Requested by the agent"
-          details={
-            <dl>
-              <dt>Amount</dt>
-              <dd>GBP 48.00</dd>
-              <dt>To</dt>
-              <dd>Original payment method</dd>
-            </dl>
-          }
-          consequence={<p>{step.title}. The run continues once the undo window closes.</p>}
-          undoMs={4000}
-          forceReducedMotion={st.rm}
-          onExpire={() => run.respond(step.id, "approved")}
-        />
-        <button
-          type="button"
-          className={s.decline}
-          onClick={() => {
-            focusDecision.current = true;
-            run.respond(step.id, "declined");
-          }}
-        >
-          Decline and stop the run
-        </button>
+      <div className={s.ask}>
+        <p className={s.askTitle}>{step.title}</p>
+        {step.detail ? <p className={s.askDetail}>{step.detail}</p> : null}
+        <p className={s.askActions}>
+          <button
+            type="button"
+            className={s.approve}
+            onClick={() => run.respond(step.id, "approved")}
+          >
+            Approve
+          </button>
+          <button type="button" className={s.decline} onClick={() => run.respond(step.id, "declined")}>
+            Decline
+          </button>
+        </p>
       </div>
     ) : (
-      <p
-        className={s.decided}
-        tabIndex={-1}
-        ref={(el) => {
-          if (el && focusDecision.current) {
-            focusDecision.current = false;
-            el.focus();
-          }
-        }}
-      >
+      <p className={s.decided}>
         {step.title}: {step.status === "approved" ? "approved by a person." : "declined by a person."}
       </p>
     );
 
-  const jsx = `const run = useRunReplay(SCRIPT, { speed: ${st.speed} });\n\n<AgentRunLog\n  title="Ticket T-2093"\n  steps={run.steps}\n  status={run.status}\n  sources={SOURCES}\n  renderApproval={(step) => <ApprovalGate … onExpire={() => run.respond(step.id, "approved")} />}\n/>`;
+  const jsx = `const run = useRunReplay(SCRIPT, { speed: ${st.speed} });\n\n<AgentRunLog\n  title="${RUN_TITLE}"\n  steps={run.steps}\n  status={run.status}\n  sources={SOURCES}${scheme === "light" ? '\n  scheme="light"' : ""}\n  renderApproval={(step) => /* Approve and Decline buttons */}\n/>`;
 
   const controls = (
     <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Replay controls">
@@ -125,7 +104,7 @@ export function Demo() {
           ? "Reduced motion: no typing effect. A message being written shows “Writing…”, then appears whole."
           : "Messages stream word by word. Screen readers hear whole sentences and finished steps, never single words."}
       </p>
-      <p className={s.hint}>Use the filters to show only some step types, and Pause updates to hold new steps while you read.</p>
+      <p className={s.hint}>Filter the step types, or press Pause updates to hold new steps while you read. Light switches the built-in palette (scheme).</p>
     </form>
   );
 
@@ -136,6 +115,7 @@ export function Demo() {
         label="Agent run log, live preview"
         slug="agent-run-log"
         component="AgentRunLog"
+        themes
         code={jsx}
         controls={controls}
         align="start"
@@ -153,18 +133,18 @@ export function Demo() {
             `import { AgentRunLog, type RunSource } from "${installed("agent-run-log", "AgentRunLog")}";`,
             `import { useRunReplay, type ReplayEvent } from "${installed("agent-run-log", "run-replay")}";`,
           ],
-          before: `/* The scripted run from the Labs page. Example data: the shop, ticket and order are fictional. */\nconst SOURCES: RunSource[] = ${literal(SOURCES)};\n\nconst SCRIPT: ReplayEvent[] = ${literal(SCRIPT)};`,
+          before: `/* The scripted run from the Labs page. Example data: Larkspur & Vane is a fictional company; returns, batches and figures are made up. */\nconst SOURCES: RunSource[] = ${literal(SOURCES)};\n\nconst SCRIPT: ReplayEvent[] = ${literal(FULL_SCRIPT)};`,
           hooks: `const run = useRunReplay(SCRIPT, { speed: ${st.speed} });`,
           jsx: [
             "<AgentRunLog",
-            '  title="Support agent · ticket T-2093"',
+            `  title="${RUN_TITLE}"`,
             "  steps={run.steps}",
             "  status={run.status}",
             "  sources={SOURCES}",
+            ...(scheme === "light" ? ['  scheme="light"'] : []),
             ...(st.rm ? ["  forceReducedMotion"] : []),
             "  renderApproval={(step) =>",
             '    step.status === "waiting" ? (',
-            "      // The Labs page renders the approval gate here (npx shadcn add ./approval-gate.json).",
             '      <p style={{ display: "flex", gap: 8 }}>',
             '        <button type="button" onClick={() => run.respond(step.id, "approved")}>Approve</button>',
             '        <button type="button" onClick={() => run.respond(step.id, "declined")}>Decline</button>',
@@ -177,16 +157,20 @@ export function Demo() {
           ].join("\n"),
         })}
       >
-        <div className={s.stage}>
-          <p className={s.label}>Example data · a scripted, deterministic run. No model, no network, nothing is sent.</p>
+        <div className={s.stage} data-scheme={scheme}>
+          <header className={s.brief}>
+            <p className={s.label}>Example data · Larkspur &amp; Vane, a fictional stoneware maker · a scripted, deterministic run with no model and no network</p>
+            <h2 className={s.q}>{QUESTION}</h2>
+          </header>
           <AgentRunLog
             className={s.log}
-            title="Support agent · ticket T-2093"
+            title={RUN_TITLE}
             steps={run.steps}
             status={run.status}
             sources={SOURCES}
             renderApproval={approval}
-            headingLevel={2}
+            headingLevel={3}
+            scheme={scheme}
             forceReducedMotion={st.rm}
           />
         </div>

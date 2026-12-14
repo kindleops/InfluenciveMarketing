@@ -47,7 +47,7 @@ export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options
     taken.current = escapeTaken;
   });
 
-  const enter = useCallback(async () => {
+  const enter = async () => {
     const el = frame.current;
     if (!el) return;
     let next: FullscreenMode = "overlay";
@@ -61,7 +61,7 @@ export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options
     }
     setMode(next);
     say(`Full-screen view of ${name}. Press Escape or the full-screen button to return to the page.`);
-  }, [frame, name, say]);
+  };
 
   const leave = useCallback(
     (announce = true) => {
@@ -114,6 +114,6 @@ export function useFullscreen({ frame, toggle, say, name, escapeTaken }: Options
   // Leaving the page while in full screen.
   useEffect(() => () => void (document.fullscreenElement && document.exitFullscreen().catch(() => undefined)), []);
 
-  const flip = useCallback(() => (mode === "off" ? void enter() : leave()), [mode, enter, leave]);
+  const flip = () => (mode === "off" ? void enter() : leave());
   return { mode, full: mode !== "off", enter, leave, flip };
 }

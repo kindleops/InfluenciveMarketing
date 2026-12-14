@@ -23,7 +23,7 @@ const accept = (n: Settings): Settings => ({
 });
 
 const SPECS: [string, string][] = [
-  ["Lamp", "Halyard 40"],
+  ["Lamp", "Cleatwell 40"],
   ["Arm reach", "640 mm"],
   ["Head", "Spun aluminium"],
   ["Light", "2700 K, dimmable"],
@@ -35,8 +35,8 @@ const SPECS: [string, string][] = [
 function Unrefined() {
   return (
     <div className={s.plainSheet}>
-      <p className={s.plainMaker}>Halyard Works · fictional maker</p>
-      <p className={s.plainTitle}>Halyard 40 Desk Lamp</p>
+      <p className={s.plainMaker}>Cleatwell Works · fictional maker</p>
+      <p className={s.plainTitle}>Cleatwell 40 Desk Lamp</p>
       <ul className={s.plainList}>
         {SPECS.map(([k, v]) => (
           <li key={k}>
@@ -54,9 +54,9 @@ function Refined() {
   return (
     <div className={s.setSheet}>
       <div className={s.setHead}>
-        <p className={s.setMaker}>Halyard Works · fictional maker</p>
+        <p className={s.setMaker}>Cleatwell Works · fictional maker</p>
         <p className={s.setTitle}>
-          Halyard <span>40</span>
+          Cleatwell <span>40</span>
         </p>
         <p className={s.setSub}>A desk lamp with a long reach and a quiet head.</p>
       </div>

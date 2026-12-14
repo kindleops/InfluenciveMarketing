@@ -89,6 +89,15 @@
   color-scheme: light;
 }
 
+/* The shared chrome paints every Tools page graphite (.shell[data-division]
+   main, specificity 0,2,1). A variant keeps its own ground: the doubled
+   class outranks that rule without editing the shared chrome. */
+.main.booth.booth,
+.main.scope.scope,
+.main.proof.proof {
+  background: var(--t-graphite);
+}
+
 .inner {
   max-width: var(--l-max);
   margin: 0 auto;

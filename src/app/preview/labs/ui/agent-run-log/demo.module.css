@@ -8,41 +8,110 @@
 
 .stage {
   display: grid;
-  gap: 12px;
+  gap: 18px;
+  width: 100%;
+  max-width: 940px;
   min-width: 0;
-  padding: clamp(16px, 3cqi, 32px);
+  margin-inline: auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(14px, 3cqi, 36px);
+}
+
+.brief {
+  display: grid;
+  gap: 8px;
 }
 
 .label {
   margin: 0;
   font-size: 13px;
-  font-variation-settings: "wdth" 80;
+  font-variation-settings: "wdth" 84;
   color: var(--l-ink-2);
+}
+
+.q {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(22px, 3cqi, 30px);
+  line-height: 1.15;
+  font-weight: 560;
+  font-variation-settings: "wdth" 92;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .log {
   --a-spec-font: var(--l-sans);
   --a-mono-font: var(--l-code);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.7);
 }
 
-.approval {
+.stage[data-scheme="light"] .log {
+  box-shadow: 0 24px 60px -36px rgba(22, 24, 26, 0.35);
+}
+
+.ask {
   display: grid;
-  gap: 10px;
+  gap: 6px;
   max-width: 560px;
-  --a-spec-font: var(--l-sans);
-  --a-mono-font: var(--l-code);
+  padding: 14px 16px;
+  border: 1px solid var(--l-line-2);
+  border-left: 3px solid #e2bd57;
+}
+
+.stage[data-scheme="light"] .ask {
+  border-left-color: #8a6400;
+}
+
+.askTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.askDetail {
+  margin: 0;
+  font-size: 14px;
+  color: var(--l-ink-2);
+}
+
+.askActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+.approve,
+.decline {
+  min-height: 42px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.approve {
+  color: var(--l-field, #0b0c0e);
+  background: var(--l-ink);
+  border: 1px solid var(--l-ink);
+}
+
+.stage[data-scheme="light"] .approve {
+  color: #ffffff;
 }
 
 .decline {
-  justify-self: start;
-  min-height: 40px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 14px;
   color: var(--l-ink);
   background: transparent;
   border: 1px solid var(--l-line-2);
-  cursor: pointer;
+}
+
+.approve:focus-visible,
+.decline:focus-visible {
+  outline: 2px solid var(--l-accent-glint);
+  outline-offset: 2px;
 }
 
 .decided {

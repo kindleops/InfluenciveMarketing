@@ -8,7 +8,7 @@ export default function Example() {
     <div style={{ background: "#0d0e11", color: "#eceae6", minHeight: "100vh", padding: "0 24px", fontFamily: "system-ui" }}>
       <MegaMenu
         label="Main"
-        brand={<a href="#" style={{ color: "inherit", fontWeight: 700 }}>Northline</a>}
+        brand={<a href="#" style={{ color: "inherit", fontWeight: 700 }}>Datumvale</a>}
         currentId="products"
         sections={[
           {

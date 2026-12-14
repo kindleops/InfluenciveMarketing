@@ -1,14 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { rovingIndex, usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
-import { exportSource, EXPORT_FILE, installCommands } from "@/labs/composer/export";
-import { Hero } from "@/labs/composer/Hero";
-import { defaultProps, findPart, partsFor, SLOTS, type PropValue, type Props, type SlotId } from "@/labs/composer/registry";
+import { EXPORT_FILE } from "@/labs/composer/export";
+import { Hero, type FontSource } from "@/labs/composer/Hero";
+import { defaultProps, findPart, SLOTS, type PropValue, type Props, type SlotId } from "@/labs/composer/registry";
 import {
-  clampNumber,
-  coerceAccent,
   coerceProp,
   COMPOSER_VERSION,
   decodeComposition,
@@ -20,84 +18,61 @@ import {
   PRESETS,
   resolve,
   sameComposition,
-  sideEffect,
-  TOKEN_SPECS,
   type Composition,
 } from "@/labs/composer/schema";
-import { ACCENTS, deriveTokens, PAIRS, type PairId } from "@/labs/composer/tokens";
-import { PropControl, Range, Segments } from "./controls";
+import { deriveTokens, PAIRS } from "@/labs/composer/tokens";
+import type { GlassResolution } from "@/labs/ui/optical-glass/OpticalGlass";
+import { Segments } from "./controls";
+import { ExportSheet, type Manifest } from "./ExportSheet";
+import { Panel, type Check, type InspectorApi, type TabId } from "./Inspector";
+import { Miniature } from "./Miniature";
 import s from "./composer.module.css";
 
-/* Ascervon Composer, proof of concept: one hero section composed from
-   registry parts, previewed live at three device widths, shared as a link
-   and exported as a React file. */
+/* Ascervon Composer, experimental beta: one hero section composed from a
+   fixed registry of Labs parts, previewed live at real device widths,
+   shared as a link and exported as a React file. Not a website builder. */
 
 const DEVICES = [
   { v: "desktop", label: "Desktop", w: 1280, h: 800 },
   { v: "tablet", label: "Tablet", w: 834, h: 1112 },
   { v: "phone", label: "Phone", w: 390, h: 844 },
 ] as const;
-type Device = (typeof DEVICES)[number]["v"];
+type DeviceId = (typeof DEVICES)[number]["v"];
+type View = DeviceId | "all";
 
-const TABS = [...SLOTS.map((x) => ({ id: x.id as string, label: x.label })), { id: "tokens", label: "Tokens" }];
-type TabId = SlotId | "tokens";
+const TABS: { id: TabId; label: string }[] = [...SLOTS.map((x) => ({ id: x.id as TabId, label: x.label })), { id: "tokens", label: "Colour and type" }];
+const SLOT_OF: Record<string, SlotId> = { section: "background", navigation: "navigation", headline: "headline", glass: "glass" };
 
-const GROUP_TITLE: Record<string, string> = { caustic: "Light", "width-axis": "Axes", optical: "Optics" };
+type History = { past: Composition[]; doc: Composition; future: Composition[] };
 
-function LayoutIcon({ type }: { type: string }) {
-  const blocks: Record<string, [number, number, number, number][]> = {
-    left: [
-      [6, 22, 26, 5],
-      [6, 29, 18, 5],
-      [6, 37, 14, 6],
-    ],
-    centre: [
-      [11, 14, 26, 5],
-      [15, 21, 18, 5],
-      [17, 29, 14, 6],
-    ],
-    split: [
-      [6, 22, 22, 5],
-      [6, 29, 16, 5],
-      [31, 24, 11, 14],
-    ],
-  };
-  return (
-    <svg className={s.icon} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="46" height="46" fill="none" stroke="currentColor" strokeOpacity="0.4" />
-      <line x1="1" y1="9" x2="47" y2="9" stroke="currentColor" strokeOpacity="0.4" />
-      {(blocks[type] ?? []).map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill="currentColor" fillOpacity={i === 2 && type === "split" ? 0.35 : 0.9} />
-      ))}
-    </svg>
-  );
-}
-
-const Swatch = ({ colours }: { colours: string[] }) => (
-  <span className={s.swatch} aria-hidden="true">
-    {colours.map((c) => (
-      <span key={c} style={{ background: c }} />
-    ))}
-  </span>
-);
-
-export function Composer() {
-  const [doc, setDoc] = useState<Composition>(DEFAULT_COMPOSITION);
-  const [device, setDevice] = useState<Device>("desktop");
+export function Composer({ manifest }: { manifest: Manifest }) {
+  const [hist, setHist] = useState<History>({ past: [], doc: DEFAULT_COMPOSITION, future: [] });
+  const doc = hist.doc;
+  const [view, setView] = useState<View>("desktop");
+  const [zoom, setZoom] = useState<"fit" | "actual">("fit");
+  const [tool, setTool] = useState<"select" | "interact">("select");
   const [tab, setTab] = useState<TabId>("background");
   const [stillChoice, setStill] = useState(false);
-  const [showSlots, setShowSlots] = useState(false);
-  const [replay, setReplay] = useState(0);
+  const [guides, setGuides] = useState(false);
+  const [replayKey, setReplay] = useState(0);
+  const [fonts, setFonts] = useState<FontSource>("google");
   const [status, setStatus] = useState("");
-  const [area, setArea] = useState({ w: 1000, h: 700, narrow: false, measured: false });
+  const [notice, setNotice] = useState<string | null>(null);
+  const [glassTier, setGlassTier] = useState<GlassResolution["tier"] | null>(null);
+  const [area, setArea] = useState({ w: 900, h: 640, measured: false });
+  const [shareUrl, setShareUrl] = useState("");
   const loaded = useRef(false);
-  const areaRef = useRef<HTMLElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const exportRef = useRef<HTMLDialogElement>(null);
+  const presentRef = useRef<HTMLDialogElement>(null);
+  const [presenting, setPresenting] = useState(false);
   const memory = useRef(new Map<string, Props>());
   const replayTimer = useRef(0);
+  const coalesce = useRef({ key: "", t: 0 });
   const reduced = usePrefersReducedMotion();
   const still = stillChoice || reduced;
   const tabsId = useId();
-  const colourId = useId();
 
   const announce = useCallback((m: string) => {
     // Re-announce identical messages: clear first, then set on the next frame.
@@ -105,82 +80,97 @@ export function Composer() {
     requestAnimationFrame(() => setStatus(m));
   }, []);
 
+  /* ------------------------------------------------------------ history */
+
+  /** Every change goes through here. Changes with the same key in quick succession (a slider drag, typing) are one undo step. */
+  const commit = useCallback((next: Composition | ((d: Composition) => Composition), key: string) => {
+    const now = performance.now();
+    const merge = key !== "" && coalesce.current.key === key && now - coalesce.current.t < 900;
+    coalesce.current = { key, t: now };
+    setHist((h) => {
+      const d = typeof next === "function" ? next(h.doc) : next;
+      if (sameComposition(d, h.doc)) return h;
+      return { past: merge ? h.past : [...h.past, h.doc].slice(-80), doc: d, future: [] };
+    });
+  }, []);
+
+  /* ------------------------------------------------------------- the URL */
+
   // Read the shared composition once after hydration. The URL is untrusted: schema.ts rebuilds it.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const { doc: shared, notes } = decodeComposition(q.get("c"));
-    const view = q.get("view");
+    const v = q.get("view");
     loaded.current = true;
     /* eslint-disable react-hooks/set-state-in-effect -- adopting the URL once after hydration */
-    setDoc(shared);
-    if (DEVICES.some((d) => d.v === view)) setDevice(view as Device);
+    setHist({ past: [], doc: shared, future: [] });
+    if (v === "all" || DEVICES.some((d) => d.v === v)) setView(v as View);
     // On a phone, open on the phone width: a desktop frame would be a thumbnail.
-    else if (window.matchMedia("(max-width: 600px)").matches) setDevice("phone");
-    if (notes.length) setStatus(notes.join(" "));
+    else if (window.matchMedia("(max-width: 600px)").matches) setView("phone");
+    if (notes.length) {
+      setNotice(notes.join(" "));
+      setStatus(notes.join(" "));
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  const query = useCallback(
-    (d: Composition, v: Device) => {
-      const q = new URLSearchParams();
-      if (!sameComposition(d, DEFAULT_COMPOSITION)) q.set("c", encodeComposition(d));
-      if (v !== "desktop") q.set("view", v);
-      const qs = q.toString();
-      return qs ? `?${qs}` : "";
-    },
-    [],
-  );
+  const query = useCallback((d: Composition, v: View) => {
+    const q = new URLSearchParams();
+    if (!sameComposition(d, DEFAULT_COMPOSITION)) q.set("c", encodeComposition(d));
+    if (v !== "desktop") q.set("view", v);
+    const qs = q.toString();
+    return qs ? `?${qs}` : "";
+  }, []);
 
   // Write the URL once input settles (Safari limits replaceState calls).
   useEffect(() => {
     if (!loaded.current) return;
     const t = window.setTimeout(() => {
-      const search = query(doc, device);
+      const search = query(doc, view);
       if (search !== window.location.search) window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+      setShareUrl(`${window.location.origin}${window.location.pathname}${search}`);
     }, 400);
     return () => window.clearTimeout(t);
-  }, [doc, device, query]);
+  }, [doc, view, query]);
 
-  // Measure the space for the stage.
+  /* ------------------------------------------------------------ geometry */
+
   useEffect(() => {
     const el = areaRef.current;
     if (!el) return;
-    const mq = window.matchMedia("(max-width: 900px)");
     const read = () => {
       const cs = getComputedStyle(el);
       const px = (v: string) => parseFloat(v) || 0;
-      const narrow = mq.matches;
-      setArea({
-        w: el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight),
-        // Narrow screens: the preview stays pinned above the controls, so it may take a little under half the screen.
-        h: narrow ? Math.round(window.innerHeight * 0.4) : el.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom),
-        narrow,
-        measured: true,
-      });
+      setArea({ w: el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight), h: el.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom), measured: true });
     };
     const ro = new ResizeObserver(read);
     ro.observe(el);
-    mq.addEventListener("change", read);
-    window.addEventListener("resize", read);
     read();
-    return () => {
-      ro.disconnect();
-      mq.removeEventListener("change", read);
-      window.removeEventListener("resize", read);
-    };
+    return () => ro.disconnect();
   }, []);
 
   useEffect(() => () => window.clearTimeout(replayTimer.current), []);
 
-  /** Discrete changes animate through a view transition, where the browser has one and motion is welcome. */
+  /* ---------------------------------------------------------- transitions */
+
+  /** Discrete changes move through a view transition, where the browser has one and motion is welcome. The parts are named only while it runs. */
   const transition = useCallback(
     (apply: () => void) => {
-      const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      const d = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
       if (still || typeof d.startViewTransition !== "function") return apply();
-      d.startViewTransition(() => flushSync(apply));
+      const frame = frameRef.current;
+      frame?.setAttribute("data-vt", "");
+      try {
+        d.startViewTransition(() => flushSync(apply)).finished.finally(() => frame?.removeAttribute("data-vt"));
+      } catch {
+        frame?.removeAttribute("data-vt");
+        apply();
+      }
     },
     [still],
   );
+
+  /* ------------------------------------------------------------- changes */
 
   const choosePart = (slot: SlotId, type: string) => {
     const def = findPart(slot, type);
@@ -188,7 +178,7 @@ export function Composer() {
     memory.current.set(`${slot}:${doc.parts[slot].type}`, doc.parts[slot].props);
     const props = memory.current.get(`${slot}:${type}`) ?? defaultProps(def);
     const r = resolve({ ...doc, parts: { ...doc.parts, [slot]: { type, props } } }, slot);
-    transition(() => setDoc(r.doc));
+    transition(() => commit(r.doc, ""));
     announce([`${SLOTS.find((x) => x.id === slot)?.label}: ${def.label}.`, ...r.notes].join(" "));
   };
 
@@ -196,7 +186,10 @@ export function Composer() {
     const spec = findPart(slot, doc.parts[slot].type)?.props[key];
     if (!spec) return;
     const value = coerceProp(spec, raw);
-    setDoc((d) => ({ ...d, parts: { ...d.parts, [slot]: { ...d.parts[slot], props: { ...d.parts[slot].props, [key]: value } } } }));
+    const apply = () => commit((d) => ({ ...d, parts: { ...d.parts, [slot]: { ...d.parts[slot], props: { ...d.parts[slot].props, [key]: value } } } }), `${slot}.${key}`);
+    // Enumerations change the arrangement (size, case, texture): let them move.
+    if (spec.kind === "enum" || spec.kind === "boolean") transition(apply);
+    else apply();
     // Start settings are only visible in motion: replay once the slider settles.
     if (slot === "headline" && (key.startsWith("from") || key === "toWidth" || key === "toWeight") && doc.parts.headline.props.motion === "enter") {
       window.clearTimeout(replayTimer.current);
@@ -204,46 +197,86 @@ export function Composer() {
     }
   };
 
-  const setTokens = (patch: Partial<Composition["tokens"]>) => setDoc((d) => ({ ...d, tokens: { ...d.tokens, ...patch } }));
+  const setProps = (slot: SlotId, patch: Props, label: string) => {
+    const def = findPart(slot, doc.parts[slot].type);
+    if (!def) return;
+    const clean = Object.fromEntries(Object.entries(patch).filter(([k]) => def.props[k]).map(([k, v]) => [k, coerceProp(def.props[k], v)]));
+    transition(() => commit((d) => ({ ...d, parts: { ...d.parts, [slot]: { ...d.parts[slot], props: { ...d.parts[slot].props, ...clean } } } }), ""));
+    announce(label);
+  };
+
+  const setTokens = (patch: Partial<Composition["tokens"]>, key: string) => {
+    const apply = () => commit((d) => ({ ...d, tokens: { ...d.tokens, ...patch } }), `tokens.${key}`);
+    if (key === "pair" || key === "face") transition(apply);
+    else apply();
+  };
 
   const applyPreset = (id: string) => {
     const p = PRESETS.find((x) => x.id === id);
     if (!p) return;
     memory.current.clear();
-    transition(() => setDoc(p.doc));
-    announce(`Started from ${p.label}.`);
+    transition(() => commit(p.doc, ""));
+    announce(`Composition: ${p.label}. Undo returns to the previous one.`);
   };
+
+  const undo = useCallback(() => {
+    coalesce.current = { key: "", t: 0 };
+    transition(() => setHist((h) => (h.past.length ? { past: h.past.slice(0, -1), doc: h.past[h.past.length - 1], future: [h.doc, ...h.future] } : h)));
+    announce("Undone.");
+  }, [transition, announce]);
+
+  const redo = useCallback(() => {
+    coalesce.current = { key: "", t: 0 };
+    transition(() => setHist((h) => (h.future.length ? { past: [...h.past, h.doc], doc: h.future[0], future: h.future.slice(1) } : h)));
+    announce("Redone.");
+  }, [transition, announce]);
 
   const reset = () => {
     memory.current.clear();
     transition(() => {
-      setDoc(DEFAULT_COMPOSITION);
-      setDevice("desktop");
+      commit(DEFAULT_COMPOSITION, "");
+      setView(window.matchMedia("(max-width: 600px)").matches ? "phone" : "desktop");
+      setZoom("fit");
+      setFonts("google");
+      setStill(false);
+      setGuides(false);
     });
-    announce("Reset to the default composition.");
+    setNotice(null);
+    announce("Reset to the starting composition. Undo brings yours back.");
   };
 
-  const chooseDevice = (v: Device) => transition(() => setDevice(v));
+  // Undo and redo from the keyboard, except while typing in a field (which keeps its own undo).
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (document.querySelector("dialog[open]")) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if ((k === "z" && e.shiftKey) || k === "y") {
+        e.preventDefault();
+        redo();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
 
-  // Derived output.
-  const source = useMemo(() => exportSource(doc), [doc]);
-  const install = useMemo(() => installCommands(doc), [doc]);
-  const ground = groundOf(doc);
-  const tokens = deriveTokens(doc.tokens.pair, doc.tokens.accent, doc.tokens.width, ground);
-  const preset = PRESETS.find((p) => sameComposition(p.doc, doc))?.id ?? null;
+  /* -------------------------------------------------------------- output */
 
   const copy = async (text: string, done: string) => {
     try {
       await navigator.clipboard.writeText(text);
       announce(done);
     } catch {
-      announce("The clipboard is not available here. The source is below: select it and copy.");
+      announce("The clipboard is not available here. Select the text and copy it.");
     }
   };
 
-  const shareLink = () => `${window.location.origin}${window.location.pathname}${query(doc, device)}`;
-
-  const download = () => {
+  const download = (source: string) => {
     const url = URL.createObjectURL(new Blob([source], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
@@ -255,23 +288,60 @@ export function Composer() {
     announce(`Saved ${EXPORT_FILE}.`);
   };
 
-  // Links inside the preview would leave the page; the export keeps them.
-  const holdLinks = (e: MouseEvent<HTMLDivElement>) => {
+  const openExport = () => {
+    setShareUrl(`${window.location.origin}${window.location.pathname}${query(doc, view)}`);
+    exportRef.current?.showModal();
+  };
+
+  const openPresent = () => {
+    setPresenting(true);
+    presentRef.current?.showModal();
+  };
+
+  /* -------------------------------------------------------------- canvas */
+
+  // Select: a click on a part selects its slot. Interact: the parts work, but links stay put.
+  const onFrameClick = (e: MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    // Keyboard activation (detail 0) always reaches the part, so the menu stays keyboard-operable in either mode.
+    if (tool === "select" && e.detail > 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      const slot = SLOT_OF[target.closest("[data-slot]")?.getAttribute("data-slot") ?? "section"] ?? "background";
+      setTab(slot);
+      announce(`Selected ${TABS.find((t) => t.id === slot)?.label}.`);
+      return;
+    }
+    const a = target.closest("a[href]");
+    if (!a) return;
+    e.preventDefault();
+    announce(`Links in the preview stay put. In your page this one goes to ${a.getAttribute("href")}.`);
+  };
+
+  const holdLinks = (e: MouseEvent<HTMLElement>) => {
     const a = (e.target as HTMLElement).closest("a[href]");
     if (!a) return;
     e.preventDefault();
     announce(`Links in the preview stay put. In your page this one goes to ${a.getAttribute("href")}.`);
   };
 
-  // Stage geometry.
-  const dev = DEVICES.find((d) => d.v === device)!;
-  const k = Math.min(1, Math.max(0.1, (area.w - 2) / dev.w), Math.max(0.1, (area.h - 2) / dev.h));
+  const devices = view === "all" ? DEVICES : DEVICES.filter((d) => d.v === view);
+  const gap = 40;
+  const labelH = 30;
+  const totalW = devices.reduce((n, d) => n + d.w, 0) + gap * (devices.length - 1);
+  const totalH = Math.max(...devices.map((d) => d.h));
+  const fit = Math.min(1, Math.max(0.08, (area.w - gap * (devices.length - 1) - 2) / (totalW - gap * (devices.length - 1))), Math.max(0.08, (area.h - labelH - 2) / totalH));
+  const k = zoom === "actual" ? 1 : fit;
 
   // Checks, written from the derived tokens and the parts actually mounted.
+  const ground = groundOf(doc);
+  const tokens = deriveTokens(doc.tokens.pair, doc.tokens.accent, doc.tokens.width, ground);
   const g = finalProps("glass", doc.parts.glass);
   const h = finalProps("headline", doc.parts.headline);
   const longest = Math.max(...String(h.text).split(/\s+/).map((w) => Array.from(w).length));
-  const checks: { ok: boolean; text: string }[] = [
+  const bgType = doc.parts.background.type;
+  const texture = bgType !== "caustic" ? String(doc.parts.background.props.texture) : "caustic";
+  const checks: Check[] = [
     { ok: tokens.ratios.ink >= 7, text: `Ink on ground ${tokens.ratios.ink.toFixed(1)}:1` },
     { ok: tokens.ratios.ink2 >= 4.5, text: `Secondary ink ${tokens.ratios.ink2.toFixed(1)}:1` },
   ];
@@ -281,195 +351,191 @@ export function Composer() {
         ? { ok: true, text: `Button label on accent ${tokens.ratios.onAccent.toFixed(1)}:1` }
         : { ok: false, text: `Button label on accent ${tokens.ratios.onAccent.toFixed(1)}:1, below 4.5:1. Choose a lighter or darker accent.` },
     );
-  if (doc.parts.background.type === "caustic") checks.push({ ok: true, text: "One GPU part: paused off screen, one still frame under reduced motion" });
-  else checks.push({ ok: true, text: "No GPU parts: the background is CSS" });
-  if (doc.parts.background.type === "caustic" && doc.parts.background.props.light === "accent")
-    checks.push({ ok: true, text: "Caustic light uses the accent; check the headline over the brightest lines" });
+  if (doc.parts.glass.type === "optical") {
+    if (texture === "none" && doc.parts.layout.type !== "overlap")
+      checks.push({ ok: false, tone: "note", text: "The glass sits on a plain ground, so there is nothing behind it to bend. Add a texture, the caustic field or the Overlap layout." });
+    if (glassTier === "refract") checks.push({ ok: true, text: "This browser draws the glass with refraction." });
+    else if (glassTier === "frost") checks.push({ ok: true, tone: "note", text: "This browser draws the glass frosted. Refraction draws in Chromium-based browsers; the text contrast floor holds in every tier." });
+    else if (glassTier === "solid") checks.push({ ok: true, tone: "note", text: "The glass is drawn solid here (reduced transparency, more contrast or forced colours)." });
+  }
+  checks.push(bgType === "caustic" ? { ok: true, text: "One GPU part: paused off screen, one still frame under reduced motion" } : { ok: true, text: "No GPU parts: the background is CSS" });
   if (longest > 14) checks.push({ ok: false, text: `A ${longest}-letter word may overflow a phone at size ${String(h.size).toUpperCase()}` });
+
+  const preset = PRESETS.find((p) => sameComposition(p.doc, doc))?.id ?? null;
+  const partLine = (id: TabId) => {
+    if (id === "tokens") return `${PAIRS.find((p) => p.id === doc.tokens.pair)?.label}, ${doc.tokens.face === "newsreader" ? "Newsreader" : "Archivo"}`;
+    const def = findPart(id, doc.parts[id].type);
+    if (id === "background" && bgType !== "caustic" && texture !== "none") return `${def?.label}, ${texture}`;
+    return def?.label ?? "";
+  };
 
   const tabKeys = (e: KeyboardEvent<HTMLDivElement>) => {
     const i = TABS.findIndex((t) => t.id === tab);
-    const n = rovingIndex(e.key, i, TABS.length, "horizontal");
+    const n = rovingIndex(e.key, i, TABS.length, "both");
     if (n < 0) return;
     e.preventDefault();
-    setTab(TABS[n].id as TabId);
+    setTab(TABS[n].id);
     document.getElementById(`${tabsId}-tab-${TABS[n].id}`)?.focus();
   };
 
-  const slotPanel = (slot: SlotId) => {
-    const current = doc.parts[slot];
-    const def = findPart(slot, current.type)!;
-    const options = partsFor(slot).map((p) => ({
-      v: p.type,
-      label: p.label,
-      icon: slot === "layout" ? <LayoutIcon type={p.type} /> : undefined,
-    }));
-    const effects = partsFor(slot)
-      .map((p) => (p.type !== current.type ? sideEffect(slot, p.type, doc) : null) && `${p.label}: ${sideEffect(slot, p.type, doc)!.toLowerCase()}.`)
-      .filter(Boolean);
-    const entries = Object.entries(def.props).filter(([key]) => !(slot === "glass" && (key === "label" || key === "href") && !current.props.button));
-    const plain = entries.filter(([, sp]) => sp.kind !== "number");
-    const numbers = entries.filter(([, sp]) => sp.kind === "number");
-    return (
-      <>
-        <Segments
-          label={slot === "layout" ? "Arrangement" : "Part"}
-          options={options}
-          value={current.type}
-          columns={options.length > 3 ? 2 : options.length}
-          onChange={(t) => choosePart(slot, t)}
-          hint={
-            <>
-              {def.summary}
-              {effects.length ? <span className={s.effect}> {effects.join(" ")}</span> : null}
-            </>
-          }
-        />
-        {def.component ? (
-          <p className={s.source}>
-            <span>Component</span>
-            <a href={`/preview/labs/ui/${def.component.slug}`}>{def.component.slug}</a>
-          </p>
-        ) : null}
-        {plain.map(([key, spec]) => (
-          <PropControl key={`${current.type}-${key}`} spec={spec} value={current.props[key]} onChange={(v) => setProp(slot, key, v)} />
-        ))}
-        {numbers.length ? (
-          <fieldset className={s.group}>
-            <legend>{GROUP_TITLE[current.type] ?? "Settings"}</legend>
-            {numbers.map(([key, spec]) => (
-              <PropControl key={`${current.type}-${key}`} spec={spec} value={current.props[key]} onChange={(v) => setProp(slot, key, v)} />
-            ))}
-            {slot === "headline" ? (
-              <button type="button" className={s.secondary} onClick={() => setReplay((n) => n + 1)} disabled={still || current.props.motion !== "enter"}>
-                Replay entry
-              </button>
-            ) : null}
-          </fieldset>
-        ) : null}
-      </>
-    );
-  };
-
-  const tokenPanel = (
-    <>
-      <Segments
-        label="Ink and paper"
-        options={PAIRS.map((p) => ({ v: p.id, label: p.label, icon: <Swatch colours={[p.dark, p.light]} /> }))}
-        value={doc.tokens.pair}
-        columns={2}
-        onChange={(v) => transition(() => setTokens({ pair: v as PairId }))}
-        hint={`The ${ground === "dark" ? "dark" : "light"} colour is the ground, set by the background.`}
-      />
-      <Segments
-        label="Accent"
-        options={ACCENTS.map((a) => ({ v: a.hex, label: a.label, icon: <Swatch colours={[a.hex]} /> }))}
-        value={ACCENTS.some((a) => a.hex === doc.tokens.accent) ? doc.tokens.accent : null}
-        columns={2}
-        onChange={(v) => setTokens({ accent: coerceAccent(v) })}
-      />
-      <div className={s.colour}>
-        <label htmlFor={colourId}>Any accent</label>
-        <input id={colourId} type="color" value={doc.tokens.accent} onChange={(e) => setTokens({ accent: coerceAccent(e.target.value) })} />
-        <output htmlFor={colourId} className={s.value}>
-          {doc.tokens.accent.toUpperCase()}
-        </output>
-      </div>
-      <Range
-        label={TOKEN_SPECS.width.label}
-        min={TOKEN_SPECS.width.min}
-        max={TOKEN_SPECS.width.max}
-        step={TOKEN_SPECS.width.step}
-        hint={TOKEN_SPECS.width.hint}
-        value={doc.tokens.width}
-        onChange={(n) => setTokens({ width: clampNumber(n, TOKEN_SPECS.width) })}
-      />
-      <dl className={s.derived}>
-        <div>
-          <dt>Ground</dt>
-          <dd>
-            <Swatch colours={[tokens.ground]} /> {tokens.ground}
-          </dd>
-        </div>
-        <div>
-          <dt>Ink</dt>
-          <dd>
-            <Swatch colours={[tokens.ink]} /> {tokens.ink}
-          </dd>
-        </div>
-        <div>
-          <dt>Secondary</dt>
-          <dd>
-            <Swatch colours={[tokens.ink2]} /> {tokens.ink2}
-          </dd>
-        </div>
-        <div>
-          <dt>On accent</dt>
-          <dd>
-            <Swatch colours={[tokens.onAccent]} /> {tokens.onAccent}
-          </dd>
-        </div>
-      </dl>
-    </>
-  );
-
-  const panelFor = (id: TabId): ReactNode => (id === "tokens" ? tokenPanel : slotPanel(id));
+  const api: InspectorApi = { doc, tokens, still, choosePart, setProp, setProps, setTokens, replay: () => setReplay((n) => n + 1) };
+  const brand = String(finalProps("navigation", doc.parts.navigation).brand ?? "Northfold");
+  const onGlass = useCallback((r: GlassResolution) => setGlassTier(r.tier), []);
+  const hero = useMemo(() => ({ doc, still: stillChoice, replayKey, fonts }), [doc, stillChoice, replayKey, fonts]);
 
   return (
     <main id="main" className={s.main}>
-      <div className={s.toolbar} role="group" aria-label="Preview settings">
-        <Segments label="Device" options={DEVICES.map((d) => ({ v: d.v, label: d.label, note: String(d.w) }))} value={device} onChange={chooseDevice} />
-        <p className={s.readout} aria-hidden="true">
+      <style>{VT_CSS}</style>
+
+      {/* ------------------------------------------------ title */}
+      <header className={s.head}>
+        <p className={s.badges}>
+          <span className={s.beta}>Experimental beta</span>
           <span>
-            {dev.w} × {dev.h}
+            v{COMPOSER_VERSION} · format v{FORMAT_VERSION}
           </span>
-          <span>scale {k.toFixed(2)}</span>
         </p>
-        <div className={s.toggles}>
-          <label className={s.toggle}>
-            <input type="checkbox" checked={still} disabled={reduced} onChange={(e) => setStill(e.target.checked)} />
-            <span>{reduced ? "Still (your system asks for reduced motion)" : "Still (reduced motion)"}</span>
-          </label>
-          <label className={s.toggle}>
-            <input type="checkbox" checked={showSlots} onChange={(e) => setShowSlots(e.target.checked)} />
-            <span>Show slots</span>
-          </label>
-        </div>
-      </div>
-      <section ref={areaRef} className={s.area} aria-label={`Preview at ${dev.label.toLowerCase()} width, ${dev.w} by ${dev.h}`}>
-        <div className={s.box} data-measured={area.measured ? "" : undefined} style={{ width: dev.w * k, height: dev.h * k }}>
-          {/* Clicks are only intercepted to keep preview links from navigating; every control inside stays keyboard-operable. */}
-          <div
-            className={s.frame}
-            data-device={device}
-            data-slots={showSlots ? "" : undefined}
-            style={{ width: dev.w, height: dev.h, transform: `scale(${k})` }}
-            onClickCapture={holdLinks}
-          >
-            <Hero doc={doc} still={stillChoice} replayKey={replay} minHeight={`${dev.h}px`} navLabel="Composed preview" />
+        <h1 className={s.title}>Composer</h1>
+        <p className={s.lede}>Arrange one hero section from four Labs components, see it at real device widths, and take it away as a React file.</p>
+        <details className={s.about}>
+          <summary>What it is not</summary>
+          <ul>
+            <li>Not a website builder: one section, five slots, no pages, no free placement.</li>
+            <li>No custom code, CSS or markup. Every choice comes from a fixed registry, and links are read by a strict parser.</li>
+            <li>Refraction draws only in Chromium-based browsers; Firefox and Safari show frosted glass.</li>
+            <li>The navigation holds fixed example data. Brands shown are fictional.</li>
+            <li>Nothing is saved except the link you copy. The export was verified with Next.js 16.5 and React 19.3 in a fresh app; other versions are untested.</li>
+          </ul>
+        </details>
+      </header>
+
+      {/* ------------------------------------------------ canvas */}
+      <div className={s.canvas}>
+        <div className={s.toolbar} role="group" aria-label="Canvas tools">
+          <Segments
+            label="Device"
+            options={[...DEVICES.map((d) => ({ v: d.v as View, label: d.label, note: String(d.w) })), { v: "all" as View, label: "All three", note: "side by side" }]}
+            value={view}
+            onChange={(v) => transition(() => setView(v))}
+          />
+          <Segments
+            label="Zoom"
+            options={[
+              { v: "fit", label: "Fit" },
+              { v: "actual", label: "1:1" },
+            ]}
+            value={zoom}
+            onChange={setZoom}
+          />
+          <Segments
+            label="Pointer"
+            options={[
+              { v: "select", label: "Select" },
+              { v: "interact", label: "Interact" },
+            ]}
+            value={tool}
+            onChange={(v) => {
+              setTool(v);
+              announce(v === "select" ? "Select: click a part in the preview to edit it." : "Interact: the parts in the preview respond as they would on your page.");
+            }}
+          />
+          <div className={s.history} role="group" aria-label="History">
+            <button type="button" className={s.tool} onClick={undo} disabled={!hist.past.length} aria-keyshortcuts="Control+Z Meta+Z">
+              Undo
+            </button>
+            <button type="button" className={s.tool} onClick={redo} disabled={!hist.future.length} aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y">
+              Redo
+            </button>
+            <button type="button" className={s.tool} onClick={reset}>
+              Reset
+            </button>
+          </div>
+          <div className={s.toggles}>
+            <label className={s.toggle}>
+              <input type="checkbox" checked={guides} onChange={(e) => setGuides(e.target.checked)} />
+              <span>Guides</span>
+            </label>
+            <label className={s.toggle}>
+              <input type="checkbox" checked={still} disabled={reduced} onChange={(e) => setStill(e.target.checked)} />
+              <span>{reduced ? "Still (system setting)" : "Still"}</span>
+            </label>
           </div>
         </div>
-      </section>
-      <p className={s.caption}>
-        Example data: {String(finalProps("navigation", doc.parts.navigation).brand ?? "Northfold")} is a fictional studio. Links in the preview do not navigate.
-      </p>
 
-      <aside className={s.panel} aria-label="Composer controls">
-        <header className={s.head}>
-          <p className={s.meta}>
-            <span>Playground P2</span>
-            <span>Proof of concept</span>
-            <span>v{COMPOSER_VERSION}</span>
-            <span>Format v{FORMAT_VERSION}</span>
-          </p>
-          <h1 className={s.title}>Composer</h1>
-          <p className={s.lede}>Compose one hero section from Ascervon parts. Every choice comes from a fixed registry and exports as a React file you can install and build.</p>
-        </header>
+        {notice ? (
+          <div className={s.notice} role="note">
+            <p>{notice}</p>
+            <button type="button" className={s.tool} onClick={() => setNotice(null)}>
+              Dismiss
+            </button>
+          </div>
+        ) : null}
 
-        <Segments label="Start from" options={PRESETS.map((p) => ({ v: p.id, label: p.label }))} value={preset} onChange={applyPreset} />
+        <div ref={areaRef} className={s.area} data-zoom={zoom} data-tool={tool}>
+          <div className={s.board} style={{ gap: gap * k }} data-measured={area.measured ? "" : undefined}>
+            {devices.map((d, i) => {
+              const primary = i === 0;
+              const live = view !== "all" || d.v === "desktop";
+              return (
+                <figure key={d.v} className={s.artboard} data-device={d.v}>
+                  <figcaption className={s.artLabel}>
+                    <span>{d.label}</span>
+                    <span>
+                      {d.w} × {d.h}
+                    </span>
+                    <span>scale {k.toFixed(2)}</span>
+                  </figcaption>
+                  <div className={s.box} data-device={d.v} style={{ width: d.w * k, height: d.h * k }}>
+                    {/* Clicks are intercepted only to select parts or keep links from navigating; every control inside stays keyboard-operable. */}
+                    <div
+                      ref={primary ? frameRef : undefined}
+                      className={s.frame}
+                      data-device={d.v}
+                      data-guides={guides ? "" : undefined}
+                      data-tool={tool}
+                      data-selected={tab}
+                      style={{ width: d.w, height: d.h, transform: `scale(${k})`, "--k": k } as CSSProperties}
+                      onClickCapture={onFrameClick}
+                      inert={!live}
+                      aria-label={live ? `Preview at ${d.label.toLowerCase()} width, ${d.w} by ${d.h}` : undefined}
+                      role={live ? "region" : undefined}
+                    >
+                      <Hero {...hero} minHeight={`${d.h}px`} navLabel={`Composed preview, ${d.label.toLowerCase()}`} onGlassResolve={live ? onGlass : undefined} />
+                      {guides ? (
+                        <span className={s.guideLabel} aria-hidden="true">
+                          background · layout · tokens
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+        <p className={s.caption}>
+          Example data: {brand} is fictional. {tool === "select" ? "Click a part to edit it; switch to Interact to try the menu." : "Links in the preview do not navigate."}
+        </p>
+      </div>
 
-        <div className={s.tabs}>
-          <div role="tablist" aria-label="Parts and tokens" className={s.tablist} onKeyDown={tabKeys}>
+      {/* ------------------------------------------------ choices */}
+
+      <div className={s.railBody}>
+        <div className={s.presets}>
+          <Segments
+            label="Start from a composition"
+            variant="list"
+            options={PRESETS.map((p) => ({ v: p.id, label: p.label, note: p.note, icon: <Miniature doc={p.doc} className={s.mini} /> }))}
+            value={preset}
+            onChange={applyPreset}
+          />
+        </div>
+
+        <div className={s.structure}>
+          <span id={`${tabsId}-structure`} className={s.label}>
+            Structure
+          </span>
+          <div role="tablist" aria-labelledby={`${tabsId}-structure`} className={s.tablist} onKeyDown={tabKeys}>
             {TABS.map((t, i) => (
               <button
                 key={t.id}
@@ -480,75 +546,84 @@ export function Composer() {
                 aria-controls={`${tabsId}-panel`}
                 tabIndex={tab === t.id ? 0 : -1}
                 className={s.tab}
-                onClick={() => setTab(t.id as TabId)}
+                onClick={() => setTab(t.id)}
               >
                 <span className={s.tabNo} aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {t.label}
+                <span className={s.tabName}>{t.label}</span>
+                <span className={s.tabPart}>{partLine(t.id)}</span>
               </button>
             ))}
           </div>
-          <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-tab-${tab}`} className={s.tabpanel}>
-            {panelFor(tab)}
-          </div>
         </div>
+      </div>
 
-        <section className={s.exports} aria-labelledby={`${tabsId}-export`}>
-          <h2 id={`${tabsId}-export`} className={s.h2}>
+      {/* ------------------------------------------------ inspector */}
+      <aside className={s.inspector} aria-label="Inspector">
+        <div className={s.actionsBar}>
+          <button type="button" className={s.secondary} onClick={openPresent}>
+            Full screen
+          </button>
+          <button type="button" className={s.primary} onClick={openExport} aria-haspopup="dialog">
             Export
+          </button>
+        </div>
+        <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-tab-${tab}`} className={s.tabpanel}>
+          <h2 className={s.panelTitle}>
+            {TABS.find((t) => t.id === tab)?.label}
+            <span>{partLine(tab)}</span>
           </h2>
-          <div className={s.actions}>
-            <button type="button" className={s.primary} onClick={() => copy(source, "React source copied.")}>
-              Copy React source
-            </button>
-            <button type="button" className={s.secondary} onClick={download}>
-              Download .tsx
-            </button>
-            <button type="button" className={s.secondary} onClick={() => copy(shareLink(), "Share link copied.")}>
-              Copy share link
-            </button>
-            <button type="button" className={s.secondary} onClick={reset}>
-              Reset
-            </button>
-          </div>
-          <p className={s.status} role="status">
-            {status}
-          </p>
-
-          <div className={s.install}>
-            <p>
-              {install.slugs.length === 1 ? "One component" : `${install.slugs.length} components`} to install first. The file imports them from <code>@/components/ascervon/</code>, where
-              the shadcn CLI puts them:
-            </p>
-            <pre tabIndex={0} aria-label="Install commands">
-              <code>{install.remote.join("\n")}</code>
-            </pre>
-            <p className={s.note}>The registry address is planned and not yet published. Until then, download each item file and run <code>npx shadcn@latest add ./&lt;name&gt;.json</code>.</p>
-          </div>
-
-          <ul className={s.checks} aria-label="Checks">
+          <Panel tab={tab} api={api} />
+        </div>
+        <section className={s.checksBox} aria-labelledby={`${tabsId}-checks`}>
+          <h2 id={`${tabsId}-checks`} className={s.h2}>
+            Checks
+          </h2>
+          <ul className={s.checks}>
             {checks.map((c) => (
-              <li key={c.text} data-ok={c.ok ? "" : undefined}>
+              <li key={c.text} data-ok={c.ok ? "" : undefined} data-tone={c.tone}>
                 <span className={s.mark} aria-hidden="true">
-                  {c.ok ? "✓" : "!"}
+                  {c.ok ? "✓" : c.tone === "note" ? "i" : "!"}
                 </span>
-                {c.ok ? "" : <span className={s.sr}>Warning: </span>}
+                {c.ok ? "" : <span className={s.sr}>{c.tone === "note" ? "Note: " : "Warning: "}</span>}
                 {c.text}
               </li>
             ))}
           </ul>
-
-          <details className={s.code}>
-            <summary>
-              {EXPORT_FILE} <span>{source.split("\n").length} lines</span>
-            </summary>
-            <pre tabIndex={0} aria-label={`${EXPORT_FILE} source`}>
-              <code>{source}</code>
-            </pre>
-          </details>
         </section>
+        <p className={s.status} role="status">
+          {status}
+        </p>
       </aside>
+
+      <ExportSheet
+        ref={exportRef}
+        doc={doc}
+        fonts={fonts}
+        setFonts={setFonts}
+        manifest={manifest}
+        shareUrl={shareUrl}
+        copy={copy}
+        download={download}
+        onClose={() => announce("Export closed.")}
+      />
+
+      <dialog ref={presentRef} className={s.present} aria-label="Full-screen preview" onClose={() => setPresenting(false)}>
+        <form method="dialog" className={s.presentBar}>
+          <span>Full-screen preview at this window&apos;s width. Links do not navigate.</span>
+          <button type="submit" className={s.primary}>
+            Close
+          </button>
+        </form>
+        {/* Links inside are held, as on the canvas. */}
+        <div className={s.presentBody} onClickCapture={holdLinks}>
+          {presenting ? <Hero {...hero} minHeight="100svh" navLabel="Composed preview, full screen" /> : null}
+        </div>
+      </dialog>
     </main>
   );
 }
+
+/* View-transition timing for layout changes. Static text, rendered as React text. */
+const VT_CSS = `::view-transition-group(ac-frame),::view-transition-group(ac-copy),::view-transition-group(ac-glass),::view-transition-group(ac-nav){animation-duration:560ms;animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}`;

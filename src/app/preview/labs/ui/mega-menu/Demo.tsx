@@ -141,7 +141,7 @@ export function Demo() {
   const jsx = [
     "<MegaMenu",
     '  label="Main"',
-    '  brand={<a href="/">Northline</a>}',
+    '  brand={<a href="/">Datumvale</a>}',
     "  sections={SECTIONS}",
     '  currentId="platform"',
     ...(st.preview ? ["  renderPreview={(link) => <Plate link={link} />}"] : []),
@@ -207,7 +207,7 @@ export function Demo() {
             label="Example navigation"
             brand={
               <a href="#top" className={s.brand}>
-                Northline
+                Datumvale
               </a>
             }
             sections={SECTIONS}
@@ -221,7 +221,7 @@ export function Demo() {
             }
           />
           <div className={s.page}>
-            <p className={s.kicker}>Northline · fictional company · example data</p>
+            <p className={s.kicker}>Datumvale · fictional company · example data</p>
             <p className={s.hero}>One record for every building you survey, model and hand over.</p>
           </div>
         </div>

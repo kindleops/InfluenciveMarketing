@@ -1,6 +1,7 @@
-/* The gallery: an exhibition hang on a 12-column grid. Plate formats vary
-   (folio, column, wide, half, mid, third, strip) and some plates hang lower
-   (data-offset), so the wall has rhythm instead of rows. */
+/* Plates and walls. A wall is a stack of rows; each row is a 12-column grid
+   and every plate in it spans two of the row's tracks (frame, label) through
+   subgrid, so frames in a row share one height and labels share one line.
+   No hanging offsets, so no voids. */
 
 .srOnly {
   position: absolute;
@@ -12,38 +13,39 @@
 }
 
 .gallery {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+}
+
+.row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: row dense;
-  gap: 64px clamp(16px, 2.2vw, 32px);
-  align-items: start;
+  grid-template-rows: auto auto;
+  column-gap: clamp(16px, 2.2vw, 32px);
 }
 
 .plate {
-  grid-column: span 6;
+  --span: 12;
+  grid-column: span var(--span);
+  grid-row: span 2;
   min-width: 0;
   display: grid;
+  grid-template-rows: subgrid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  row-gap: 18px;
 }
 
-.plate[data-size="folio"] { grid-column: span 8; }
-.plate[data-size="column"] { grid-column: span 4; }
-.plate[data-size="wide"] { grid-column: span 7; }
-.plate[data-size="half"] { grid-column: span 6; }
-.plate[data-size="mid"] { grid-column: span 5; }
-.plate[data-size="third"] { grid-column: span 4; }
-.plate[data-size="strip"] { grid-column: 1 / -1; }
-
-.plate[data-offset] {
-  margin-top: 88px;
+/* A plate outside a row (collections, single plates) keeps its own two rows. */
+.plate:not([data-walled]) {
+  grid-template-rows: auto auto;
 }
 
-/* Each frame is a dark vitrine whatever the division's ground (Brand Studio
-   is paper), so the live previews always sit on the stage they were made for. */
+/* The vitrine: dark whatever the room's ground, so the live previews always
+   sit on the stage they were made for. Brand plates bring their own paper. */
 .frame {
   --l-ink: #eceae6;
-  --l-ink-2: #a4a29c;
+  --l-ink-2: #b0aea8;
   --l-ink-3: #8a8882;
   --l-line: rgba(236, 234, 230, 0.13);
   --l-line-2: rgba(236, 234, 230, 0.24);
@@ -55,23 +57,19 @@
   aspect-ratio: var(--ratio, 16 / 10);
   min-height: 0;
   overflow: hidden;
-  background: #101114;
-  border: 1px solid var(--l-line);
+  background: #0e0f12;
+  box-shadow: 0 0 0 1px var(--frame-edge, rgba(236, 234, 230, 0.1));
   isolation: isolate;
 }
 
-/* A hairline of the spectral ramp marks plates that are live. */
-.frame[data-live]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: var(--l-spectral);
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 3;
+/* On a wall the row decides the height, as a fraction of the wall's width. */
+.plate[data-walled] .frame {
+  aspect-ratio: auto;
+  min-height: calc(100cqi * var(--h));
+}
+
+.frame[data-kind="kit"] {
+  background: #efece6;
 }
 
 .live {
@@ -79,13 +77,13 @@
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  animation: arrive 520ms var(--l-ease) both;
+  animation: arrive 620ms var(--l-ease) both;
 }
 
 @keyframes arrive {
   from {
     opacity: 0;
-    clip-path: inset(0 0 0 12px);
+    clip-path: inset(0 0 0 2%);
   }
   to {
     opacity: 1;
@@ -93,11 +91,50 @@
   }
 }
 
+/* Previews whose size follows their state (a gate that arms, a kit plate):
+   the frame's height is a minimum and the preview sits in its middle. */
+.frame[data-grow] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  overflow: visible;
+}
+
+.frame[data-grow] > .live {
+  position: relative;
+  inset: auto;
+}
+
+.liveMark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px 3px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #eceae6;
+  background: rgba(8, 9, 11, 0.72);
+  pointer-events: none;
+}
+
+.liveMark::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: conic-gradient(#5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b, #5b6cff);
+}
+
 .capture {
   position: absolute;
   inset: 0;
   display: block;
-  cursor: zoom-in;
+  overflow: hidden;
 }
 
 .capture img {
@@ -105,52 +142,51 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 0 0;
-  transition: object-position 600ms var(--l-ease), transform 600ms var(--l-ease);
+  object-position: 50% 30%;
+  transition: transform 900ms var(--l-ease), filter 600ms var(--l-ease);
 }
 
-.capture:hover img {
-  transform: scale(1.12);
+.plate:hover .capture img,
+.plate:focus-within .capture img {
+  transform: scale(1.035);
 }
 
-/* The museum label */
+/* ---------- the label ---------- */
+
 .label {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0 16px;
-  align-items: start;
-  padding-top: 12px;
-  border-top: 1px solid var(--l-line-2);
-}
-
-.code {
-  min-width: 2.6ch;
-  font-size: 26px;
-  line-height: 1;
-  font-weight: 800;
-  font-variation-settings: "wdth" 125;
-  letter-spacing: -0.03em;
-  color: var(--l-ink-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "main fav" "side side";
+  gap: 10px 16px;
+  align-content: start;
 }
 
 .labelMain {
+  grid-area: main;
   min-width: 0;
   display: grid;
-  gap: 3px;
+  gap: 6px;
+}
+
+.labelSide {
+  grid-area: side;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fav {
+  grid-area: fav;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(19px, 1.7vw, 24px);
-  line-height: 1.12;
-  font-weight: 680;
-  font-variation-settings: "wdth" 106;
-  letter-spacing: -0.015em;
-}
-
-.plate[data-size="folio"] .title,
-.plate[data-size="strip"] .title {
-  font-size: clamp(24px, 2.4vw, 34px);
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.08;
+  font-weight: 690;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 .title a {
@@ -165,113 +201,139 @@
 }
 
 .flag {
+  display: inline-block;
   margin-left: 10px;
-  padding: 1px 6px;
-  border: 1px solid var(--l-line-2);
-  font-size: 11px;
+  padding: 1px 7px 2px;
+  border: 1px solid currentColor;
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--l-ink-2);
-  vertical-align: 4px;
+  vertical-align: 3px;
 }
 
-.meta {
+.line {
   margin: 0;
-  font-size: 13px;
-  color: var(--l-ink-2);
-  font-variation-settings: "wdth" 85;
-}
-
-.desc {
-  margin: 6px 0 2px;
-  max-width: 62ch;
-  font-size: 15px;
-  line-height: 1.5;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--l-ink);
   text-wrap: pretty;
 }
 
-.facts {
+.note {
+  margin: 6px 0 0;
+  max-width: 56ch;
+  font-family: var(--l-serif);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--l-ink);
+  text-wrap: pretty;
+}
+
+.meta {
   margin: 0;
-  font-family: var(--l-code);
-  font-size: 11.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 14px;
   color: var(--l-ink-2);
+  font-variant-numeric: tabular-nums;
 }
 
-.hint {
-  margin: 4px 0 0;
-  padding-left: 14px;
+.cue {
+  margin: 0;
+  padding-left: 18px;
   position: relative;
-  font-size: 13px;
-  color: var(--l-ink-2);
-}
-
-.hint::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 7px;
-  height: 1px;
-  background: var(--l-ink-2);
-}
-
-.frame[data-live] ~ .label .hint {
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--l-ink);
 }
 
-@media (max-width: 1100px) {
-  .gallery {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 56px 20px;
-  }
+.cue::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: conic-gradient(#5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b, #5b6cff);
+}
 
-  .plate,
-  .plate[data-size] {
-    grid-column: span 6;
-  }
+/* The lead installation: the label runs across the plate in three parts. */
+.plate[data-feature] .label {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+  grid-template-areas: "main side fav";
+  gap: 12px clamp(20px, 3vw, 48px);
+}
 
-  .plate[data-size="column"],
-  .plate[data-size="mid"],
-  .plate[data-size="third"] {
-    grid-column: span 3;
-  }
+.plate[data-feature] .title {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  font-weight: 740;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.03em;
+}
 
-  .plate[data-offset] {
-    margin-top: 48px;
+.plate[data-feature] .line {
+  font-size: 18px;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .plate[data-feature] .label {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "main fav" "side side";
   }
 }
 
-/* Phones: one plate per row, each at a format that suits a narrow screen. */
 @media (max-width: 700px) {
   .gallery {
+    gap: 52px;
+  }
+
+  .row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    grid-template-rows: none;
+    row-gap: 52px;
   }
 
   .plate,
-  .plate[data-size] {
+  .plate[data-walled] {
     grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    row-gap: 14px;
   }
 
-  .plate[data-offset] {
-    margin-top: 0;
+  .plate[data-walled] .frame {
+    min-height: 0;
+    aspect-ratio: var(--phone-ratio, 4 / 3);
   }
 
-  .plate[data-size="strip"] .frame {
-    aspect-ratio: 4 / 3;
+  .frame[data-grow] {
+    aspect-ratio: auto;
+    min-height: 260px;
   }
 
   .plate[data-size="column"] .frame {
     aspect-ratio: 1 / 1;
   }
 
-  .plate[data-size="folio"] .frame {
-    aspect-ratio: 4 / 3;
+  .plate[data-feature] .label {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "main fav" "side side";
   }
 
-  .code {
-    font-size: 20px;
+  .plate[data-feature] .title {
+    font-size: 30px;
+  }
+
+  .line {
+    font-size: 15.5px;
   }
 }
 
@@ -284,34 +346,20 @@
     transition: none;
   }
 
-  .capture:hover img {
+  .plate:hover .capture img,
+  .plate:focus-within .capture img {
     transform: none;
   }
 }
 
-/* Previews whose size follows their state (a gate that arms, a kit plate):
-   the format is a minimum and the plate grows with its content. */
-.frame[data-grow] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: auto;
-  overflow: visible;
+@media (forced-colors: active) {
+  .liveMark::before,
+  .cue::before {
+    background: CanvasText;
+  }
 }
 
-.frame[data-grow] > .live {
-  position: relative;
-  inset: auto;
-}
-
-.note {
-  margin: 8px 0 2px;
-  max-width: 60ch;
-  font-family: var(--l-serif);
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--l-ink);
-  text-wrap: pretty;
-}
+/* ---------- a poster that has not been captured yet ---------- */
 
 .posterFallback {
   position: absolute;
@@ -319,28 +367,22 @@
   display: grid;
   align-content: end;
   gap: 6px;
-  padding: 20px;
+  padding: clamp(16px, 3vw, 32px);
   background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(236, 234, 230, 0.035) 14px 15px),
+    radial-gradient(120% 90% at 80% 0%, rgba(91, 108, 255, 0.16), transparent 60%),
     #0f1013;
   color: var(--l-ink);
 }
 
-.posterCode {
-  font-size: clamp(48px, 8vw, 120px);
-  line-height: 0.8;
-  font-weight: 860;
-  font-variation-settings: "wdth" 125;
-  letter-spacing: -0.05em;
-  color: var(--l-ink-3);
-}
-
 .posterTitle {
-  font-size: 18px;
-  font-weight: 650;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1;
+  font-weight: 760;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.03em;
 }
 
 .posterNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--l-ink-2);
 }

@@ -14,15 +14,20 @@
   --l-ink-3: #8a8882;
   --l-line: rgba(236, 234, 230, 0.13);
   --l-line-2: rgba(236, 234, 230, 0.24);
+  /* Shared with Phase II: these three keep the same values as --s3-accent,
+     --s3-ease-out and --s3-gutter (src/components/stage3/tokens.css), so they
+     can become aliases at integration. Labs does not import Stage 3 files. */
   --l-accent: #2f5bff;
   --l-accent-glint: #8fa8ff;
   --l-spectral: linear-gradient(90deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b);
 
-  /* Division accents (working values) */
+  /* Division accents (working values). Kept clear of the system's reserved
+     state colours (signal green, vermilion, amber) so a division colour is
+     never read as a status. */
   --l-ui: #c9ccd4;
-  --l-tools: #6fcf9f;
-  --l-brand: #ef7a5c;
-  --l-templates: #e2bd57;
+  --l-tools: #5cc4c8;
+  --l-brand: #d4577f;
+  --l-templates: #b9b0e0;
   --l-play: #b896f2;
   --l-academy: #d9a54a;
 
@@ -43,3 +48,58 @@
 :where(.labs-root) a { color: inherit; }
 :where(.labs-root) code { font-family: var(--l-code); font-size: 0.92em; }
 .labs-root ::selection { background: var(--l-accent); color: #fff; }
+
+/* View transitions (where the browser supports them; never required).
+   Explore's two modes cross-fade, a collection's cover carries into its page,
+   and the Labs header holds still while content changes beneath it. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(labs-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(labs-header) {
+  display: none;
+}
+::view-transition-new(labs-header) {
+  animation: none;
+}
+::view-transition-old(.labs-exit) {
+  animation: 160ms cubic-bezier(0.4, 0, 1, 1) both labs-vt-out;
+}
+::view-transition-new(.labs-enter) {
+  animation: 340ms var(--l-ease, ease-out) 90ms both labs-vt-in;
+}
+::view-transition-group(.labs-cover) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-image-pair(.labs-cover) {
+  animation-name: labs-vt-soften;
+}
+@keyframes labs-vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes labs-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes labs-vt-soften {
+  40% {
+    filter: blur(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

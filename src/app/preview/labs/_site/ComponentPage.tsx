@@ -5,16 +5,22 @@ import measurements from "@/content/labs/measurements.generated.json";
 import { LabsChrome } from "./LabsChrome";
 import { DocTabs } from "./stage/DocTabs";
 import { FavoriteToggle } from "./stage/FavoriteToggle";
+import { ComponentModes, CopyCommand } from "./stage/Modes";
 import { Related } from "./stage/Related";
 import s from "./component-page.module.css";
 
 /* The Ascervon UI component page (docs/labs/09-COMPONENTS.md §1, refined by
-   F-14D-REFINE §03). The work comes first: a compact head, then the demo on
-   the shared preview stage (_site/stage), then the documentation as tabs,
-   then related resources. Every fact comes from the generated registry item,
-   the clean-app verification and the bundle measurements, so the page cannot
-   drift from what the CLI installs. Demo and tutorial are passed in by the
-   route. */
+   F-14D-REFINE §03 and F-15D §3 and §8). Two modes under one slim title bar
+   (_site/stage/Modes.tsx, `mode=experience|developer` in the URL):
+   - Experience: the component in a designed application, full bleed, at
+     least the rest of the first screen, with a real full screen; under it,
+     what it is and the ways into Developer mode.
+   - Developer: the live stage (_site/stage), an overview with the install
+     command, technical limitations, then the documentation as tabs.
+   A page without an Experience is Developer only. Every fact comes from the
+   generated registry item, the clean-app verification and the bundle
+   measurements, so the page cannot drift from what the CLI installs. Demo,
+   Experience, limitations and tutorial are passed in by the route. */
 
 type RegistryFile = { path: string; type: string; target?: string; content: string };
 export type RegistryItem = {
@@ -83,9 +89,15 @@ function propsSource(item: RegistryItem): { name: string; code: string; others: 
 /** Contract for the F-15D lanes (docs/labs/REFINEMENT-LANES-2.md):
  *  - `experience`: the resource in a designed, real application context
  *    (Experience mode). Built by the component lanes in ui/<slug>/Experience.tsx.
+ *    One root element. It is placed in a full-bleed grid cell at least
+ *    `var(--labs-exp-h)` tall (the rest of the first screen; 100dvh in full
+ *    screen) and stretched to it; it may grow taller. The cell is an
+ *    inline-size container named `experience`. Keep the bottom-right 72 by
+ *    72 px of the first screen free: the full-screen button sits there.
+ *    Mounted only in Experience mode. Without it the page is Developer only.
  *  - `demo`: the live configuration stage (Developer mode), unchanged.
- *  - `limitations`: technical limitations, shown in Developer mode.
- *  The page-framework lane owns how the two modes are presented. */
+ *  - `limitations`: technical limitations (a short list), shown in Developer
+ *    mode between the overview and the documentation. */
 export type ComponentPageProps = { item: RegistryItem; demo: ReactNode; tutorial?: ReactNode; experience?: ReactNode; limitations?: ReactNode };
 
 export function ComponentPage({ item, demo, tutorial, experience, limitations }: ComponentPageProps) {
@@ -342,51 +354,123 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
     { id: "source", label: "Source", panel: source },
   ];
 
+  const installCommand = `npx shadcn@latest add ${REGISTRY}/${item.name}.json`;
+  const facts = (
+    <dl className={s.facts}>
+      <div>
+        <dt>Version</dt>
+        <dd>{m.version}</dd>
+      </div>
+      <div>
+        <dt>Licence</dt>
+        <dd>{m.license}</dd>
+      </div>
+      <div>
+        <dt>Measured</dt>
+        <dd>{measured ? <a href="#performance">{kb(measured.js.gzip)} of JavaScript</a> : "Not yet"}</dd>
+      </div>
+      <div>
+        <dt>Packages</dt>
+        <dd>{item.dependencies.length ? item.dependencies.join(", ") : "React only"}</dd>
+      </div>
+      <div>
+        <dt>Family</dt>
+        <dd>{m.family}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>Local preview, not published</dd>
+      </div>
+    </dl>
+  );
+
+  // Experience mode, under the work: what it is, and the ways into Developer mode.
+  const colophon = (
+    <section className={s.colophon} aria-labelledby="about-h">
+      <div className={s.wrap}>
+        <div className={s.colLead}>
+          <h2 id="about-h" className={s.kicker}>
+            {m.family} component, Founding Collection
+          </h2>
+          <p className={s.statement}>{item.description}</p>
+        </div>
+        <nav className={s.routes} aria-label={`${item.title} in Developer mode`}>
+          <a href="#developer" className={`${s.route} ${s.routeMain}`}>
+            <span className={s.routeName}>Configure it live</span>
+            <span className={s.routeWhy}>Every prop on the live stage, with the settings in a link you can share</span>
+          </a>
+          <a href="#install" className={s.route}>
+            <span className={s.routeName}>Install</span>
+            <span className={s.routeWhy}>One command with the shadcn CLI, or the item file</span>
+          </a>
+          <a href="#api" className={s.route}>
+            <span className={s.routeName}>Props and theming</span>
+            <span className={s.routeWhy}>The props type exactly as written in the source</span>
+          </a>
+          <a href="#source" className={s.route}>
+            <span className={s.routeName}>Read the source</span>
+            <span className={s.routeWhy}>Every file the CLI writes, with its checksum</span>
+          </a>
+        </nav>
+        {facts}
+      </div>
+    </section>
+  );
+
+  // Developer mode, under the stage.
+  const developer = (
+    <div className={s.wrap}>
+      <section className={s.overview} aria-labelledby="overview-h">
+        <div className={s.overviewLead}>
+          <h2 id="overview-h" className={s.kicker}>
+            Overview
+          </h2>
+          <p className={s.statement}>{item.description}</p>
+          <div className={s.quick}>
+            <p className={s.quickLabel}>
+              Install with the shadcn CLI. <a href="#install">Other ways</a>
+            </p>
+            <CopyCommand command={installCommand} label="Install command" />
+          </div>
+        </div>
+        {facts}
+      </section>
+
+      {limitations ? (
+        <section className={s.limits} aria-labelledby="limits-h">
+          <h2 id="limits-h" className={s.sectionTitle}>
+            Technical limitations
+          </h2>
+          <div className={s.limitsBody}>{limitations}</div>
+        </section>
+      ) : null}
+
+      <section className={s.docs} aria-label="Documentation">
+        <DocTabs label="Documentation" tabs={tabs} />
+      </section>
+    </div>
+  );
+
   return (
     <LabsChrome division="ui">
       <main className={s.main} id="main">
-        <header className={s.strip}>
-          <span>Ascervon UI</span>
-          <span>
-            {m.code} · {m.family}
-          </span>
-          <span>v{m.version}</span>
-          <span>Licence {m.license}</span>
-          <span>Founding Collection</span>
-          <span className={s.status}>Local preview · not published</span>
-          <span className={s.stripActions}>
-            {measured ? (
-              <a className={s.headFact} href="#performance">
-                {kb(measured.js.gzip)} JS measured
-              </a>
-            ) : null}
-            <FavoriteToggle href={href} title={item.title} />
-          </span>
-        </header>
+        <ComponentModes
+          title={item.title}
+          aside={`v${m.version}`}
+          actions={<FavoriteToggle href={href} title={item.title} compact />}
+          experience={experience}
+          colophon={colophon}
+          demo={demo}
+          developer={developer}
+        />
 
-        <section className={s.head} aria-labelledby="title">
-          <h1 id="title" className={s.title}>
-            {item.title}
-          </h1>
-          <p className={s.lede}>{item.description}</p>
-        </section>
+        <div className={s.wrap}>
+          <Related kind="component" slug={item.name} />
 
-        {experience ? <section aria-label="Experience">{experience}</section> : null}
-
-        <section aria-label="Live demonstration" className={s.demo}>
-          {demo}
-        </section>
-        {limitations ? <section aria-label="Limitations">{limitations}</section> : null}
-
-        <section className={s.docs} aria-label="Documentation">
-          <DocTabs label="Documentation" tabs={tabs} />
-        </section>
-
-        <Related kind="component" slug={item.name} />
-
-        <p className={s.service}>
-          Ascervon builds production interfaces like this for real products. <Link href="/services">See the services</Link>.
-        </p>
+          <p className={s.service}>
+            Ascervon builds production interfaces like this for real products. <Link href="/services">See the services</Link>.
+          </p>
+        </div>
       </main>
     </LabsChrome>
   );

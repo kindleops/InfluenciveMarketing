@@ -24,7 +24,6 @@ import { usePaletteImport } from "@/labs/kits/palette-import";
 import { deltaOk, mix, oklchCss, rgbCss, simulate, type Vision } from "@/labs/kits/halvarre/color";
 import { glyphBoxes, markGroup, MIN, STROKES, svgDoc, wordmarkGroup, WORDMARK_W } from "@/labs/kits/halvarre/marks";
 import {
-  bottleModel,
   cardBack,
   cardFront,
   cartonDielineSvg,
@@ -37,6 +36,8 @@ import {
   LABEL,
   LABEL_ZONES,
   lightStudy,
+  packName,
+  productModel,
   shelfCard,
   socialLink,
   socialPortrait,
@@ -49,6 +50,7 @@ import { byteLength, kitFiles, kitZip } from "@/labs/kits/halvarre/exports";
 import { copyText } from "../../_site/url-state";
 import { useKitConfig } from "./useKitConfig";
 import { Customise } from "./Customise";
+import { Film } from "./Film";
 import { Launch } from "./Launch";
 import s from "./kit.module.css";
 
@@ -249,6 +251,8 @@ export function KitBook() {
         </div>
       </Launch>
 
+      <Film c={c} shelfDrawing={drawings.birch} />
+
       <div className={s.layout}>
         <div className={s.pages}>
           {/* ------------------------------------------------ cover */}
@@ -298,7 +302,7 @@ export function KitBook() {
                 </div>
               </div>
               <figure className={s.coverScene}>
-                <svg viewBox="0 0 320 320" role="img" aria-label={`Light study: a frosted glass bottle of ${prod.name} with a birch cap and its carton, under cold window light`}>
+                <svg viewBox="0 0 320 320" role="img" aria-label={`Light study: ${prod.name} in its ${packName(c).noun}, with its carton, under cold window light`}>
                   <defs>
                     <linearGradient id="cv-wall" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0" stopColor={pal.paper} />
@@ -321,7 +325,7 @@ export function KitBook() {
                     <polygon points="14,270 132,270 108,320 -30,320" fill="#ffffff" opacity="0.32" />
                   </g>
                   <g transform="translate(6 52) scale(1.2)" dangerouslySetInnerHTML={{ __html: cartonModel(c, "cv-carton") }} />
-                  <g transform="translate(150 32) scale(1.25)" dangerouslySetInnerHTML={{ __html: bottleModel(c, "cv-bottle", -0.6) }} />
+                  <g transform="translate(150 32) scale(1.25)" dangerouslySetInnerHTML={{ __html: productModel(c, "cv-bottle", -0.6) }} />
                 </svg>
                 <figcaption>
                   Light study, 10:40. The window light drifts slowly across the table; with reduced motion it rests here. {prod.name} {prod.no}, example data.
@@ -825,11 +829,11 @@ export function KitBook() {
             </header>
             <div className={s.appBottle}>
               <figure className={s.bottleFig}>
-                <svg viewBox="0 0 120 210" role="img" aria-label={`Frosted glass bottle with a birch cap and the ${prod.name} label`}>
-                  <g dangerouslySetInnerHTML={{ __html: bottleModel(c, "app-bottle", -0.55) }} />
+                <svg viewBox="0 0 120 210" role="img" aria-label={`${prod.name} in its ${packName(c).noun}: ${packName(c).spec}`}>
+                  <g dangerouslySetInnerHTML={{ __html: productModel(c, "app-bottle", -0.55) }} />
                 </svg>
                 <figcaption>
-                  <b>Bottle.</b> Frosted glass, 30 to 75 ml, birch cap. Label 40 × 64 mm.
+                  <b>{packName(c).noun.charAt(0).toUpperCase() + packName(c).noun.slice(1)}.</b> {packName(c).spec}
                 </figcaption>
               </figure>
               <figure className={s.dieFig}>
@@ -988,7 +992,7 @@ export function KitBook() {
                         <rect width="200" height="230" fill={pal.frost} />
                         <polygon points="20,0 110,0 70,190 -40,190" fill="#ffffff" opacity="0.55" />
                         <rect y="190" width="200" height="40" fill={pal.board} />
-                        <g transform="translate(40 2) scale(0.98)" dangerouslySetInnerHTML={{ __html: bottleModel(c, "web-bottle", -0.5) }} />
+                        <g transform="translate(40 2) scale(0.98)" dangerouslySetInnerHTML={{ __html: productModel(c, "web-bottle", -0.5) }} />
                       </svg>
                     </div>
                   </div>
