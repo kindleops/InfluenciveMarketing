@@ -27,6 +27,8 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
   const canvas = useRef<HTMLCanvasElement>(null);
   const room = useRef<Room | null>(null);
   const [ready, setReady] = useState(false);
+  // "still": no WebGL (or Save-Data, or a lost context): the poster is the work, the controls go.
+  const [still, setStill] = useState(false);
   const [paused, setPaused] = useState(false);
   const [preset, setPreset] = useState(0);
   const [az, setAz] = useState(-0.06);
@@ -42,10 +44,14 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
     const r = createLightRoom(c, {
       preset: 0,
       onReady: () => setReady(true),
-      onLost: () => setReady(false),
+      onLost: () => {
+        setReady(false);
+        setStill(true);
+      },
       onError: (m) => console.warn(`Light room kept its poster: ${m}`),
     });
     room.current = r;
+    if (!r) setStill(true);
     return () => {
       r?.dispose();
       room.current = null;
@@ -151,10 +157,17 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
           Seven solid glass columns, a window onto the sea, a low sun. Every reflection, refraction and line of light on the floor is ray traced live in your browser.
         </p>
         <p id={hint} className={s.plaqueHint}>
-          <span className={s.onPointer}>Move across the room to steer the sun.</span>
-          <span className={s.onTouch}>Drag sideways to steer the sun.</span>
+          {still ? (
+            "Shown as a still here: the live room needs WebGL."
+          ) : (
+            <>
+              <span className={s.onPointer}>Move across the room to steer the sun.</span>
+              <span className={s.onTouch}>Drag sideways to steer the sun.</span>
+              <span className={s.srOnly}> With the keyboard, Left and Right move the sun along the sea; Up and Down raise and lower it.</span>
+            </>
+          )}
         </p>
-        <div className={s.controls}>
+        <div className={s.controls} hidden={still}>
           <div ref={group} role="radiogroup" aria-labelledby={groupLabel} className={s.presets} onKeyDown={onPresetKey}>
             <span id={groupLabel} className={s.srOnly}>
               Time of day

@@ -30,6 +30,8 @@ import {
   cartonModel,
   ctx as makeCtx,
   frame,
+  JAR_LABEL,
+  jarLabelDielineSvg,
   labelArtwork,
   labelDielineSvg,
   labelGridOverlay,
@@ -838,9 +840,21 @@ export function KitBook() {
                 </figcaption>
               </figure>
               <figure className={s.dieFig}>
-                <Art svg={labelDielineSvg(c)} />
+                <Art svg={prod.id === 2 ? jarLabelDielineSvg(c) : labelDielineSvg(c)} />
                 <figcaption>
-                  <b>Label dieline.</b> Cut, 2 mm bleed, 3 mm safe area. Download as SVG below.
+                  {prod.id === 2 ? (
+                    <>
+                      <b>Jar label, laid flat.</b> {JAR_LABEL.w} × {JAR_LABEL.h} mm: the five zones of the bottle label turned landscape to wrap the jar. Cut, 2 mm bleed, safe area.
+                    </>
+                  ) : prod.id === 3 ? (
+                    <>
+                      <b>Bottle label dieline, for the oil.</b> The tube is printed direct, on the same grid. Cut, 2 mm bleed, 3 mm safe area. Download as SVG below.
+                    </>
+                  ) : (
+                    <>
+                      <b>Label dieline.</b> Cut, 2 mm bleed, 3 mm safe area. Download as SVG below.
+                    </>
+                  )}
                 </figcaption>
               </figure>
             </div>

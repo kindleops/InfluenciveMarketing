@@ -56,7 +56,7 @@ export type ShippedComponent = { slug: string; file: string; exports: string[] }
 export type PartDef = {
   /** Unique within its slot. */
   type: string;
-  /** The slots this part may occupy. In the proof of concept every part has one. */
+  /** The slots this part may occupy. In this beta every part has one. */
   slots: readonly SlotId[];
   label: string;
   /** One line shown under the choice. */

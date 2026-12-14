@@ -10,7 +10,7 @@ import { DIFF, MIGRATIONS, RELEASE } from "./release";
 import s from "./demo.module.css";
 
 /* Developer mode: the same story as the Experience and the gallery plate.
-   Northline (a fictional company) promotes build 4f2a to production and the
+   Datumvale (a fictional company) promotes build 4f2a to production and the
    second person signs it off. Example data; nothing is deployed. The
    callback log shows what your code would receive, and when. The Light
    toggle sets scheme="light". Settings live in the URL (keys mode, undo,
@@ -165,7 +165,7 @@ export function Demo() {
         })}
       >
         <div className={s.stage} data-scheme={scheme}>
-          <p className={s.label}>Example data · Northline is a fictional company. Nothing is deployed.</p>
+          <p className={s.label}>Example data · Datumvale is a fictional company. Nothing is deployed.</p>
           <ol className={s.run} aria-label="Release so far (example data)">
             <li data-done="">
               <span className={s.n}>4f2a</span> Built, tested and smoke-tested on staging

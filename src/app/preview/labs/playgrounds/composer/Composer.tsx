@@ -187,8 +187,8 @@ export function Composer({ manifest }: { manifest: Manifest }) {
     if (!spec) return;
     const value = coerceProp(spec, raw);
     const apply = () => commit((d) => ({ ...d, parts: { ...d.parts, [slot]: { ...d.parts[slot], props: { ...d.parts[slot].props, [key]: value } } } }), `${slot}.${key}`);
-    // Enumerations change the arrangement (size, case, texture): let them move.
-    if (spec.kind === "enum" || spec.kind === "boolean") transition(apply);
+    // Changes that move things (headline size and case, the button) animate; colour and texture simply change.
+    if (key === "size" || key === "case" || key === "button") transition(apply);
     else apply();
     // Start settings are only visible in motion: replay once the slider settles.
     if (slot === "headline" && (key.startsWith("from") || key === "toWidth" || key === "toWeight") && doc.parts.headline.props.motion === "enter") {
@@ -206,9 +206,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   };
 
   const setTokens = (patch: Partial<Composition["tokens"]>, key: string) => {
-    const apply = () => commit((d) => ({ ...d, tokens: { ...d.tokens, ...patch } }), `tokens.${key}`);
-    if (key === "pair" || key === "face") transition(apply);
-    else apply();
+    commit((d) => ({ ...d, tokens: { ...d.tokens, ...patch } }), `tokens.${key}`);
   };
 
   const applyPreset = (id: string) => {

@@ -409,6 +409,10 @@
 
   .example {
     font-size: 12.5px;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+    line-height: 1.25;
   }
 
   .page {
@@ -425,6 +429,14 @@
 
   .margin {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix tbody th {
+    white-space: normal;
+  }
+
+  .matrix td {
+    width: 26px;
   }
 
   .answer > div:first-of-type > p:first-child::first-letter {

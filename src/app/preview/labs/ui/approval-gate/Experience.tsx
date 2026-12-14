@@ -6,7 +6,7 @@ import { CHECKS, COMMITS, DIFF, MIGRATIONS, QUEUE, RELEASE } from "./release";
 import s from "./experience.module.css";
 
 /* Experience mode: the approval gate where it earns its place, as the
-   second sign-off in a release console. Northline is a fictional company and
+   second sign-off in a release console. Datumvale is a fictional company and
    everything on screen is example data; nothing is deployed.
    - The gate drives the whole screen: the pipeline, the sign-off list and the
      audit trail follow its status, so the consequence is visible beyond the

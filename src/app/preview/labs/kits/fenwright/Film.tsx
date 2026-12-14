@@ -81,7 +81,8 @@ export function Film({ tokens: t, wdth, pen }: { tokens: Tokens; wdth: number; p
       <header className={f.head}>
         <p className={f.kicker}>
           <span>Campaign film</span>
-          <span>Four places · scroll to play</span>
+          <span>Four places</span>
+          <span className={f.play}>Scroll to play</span>
           <span>{NOTICE}</span>
         </p>
         <h2 id="ff-title" className={f.title}>

@@ -451,7 +451,8 @@
   }
 
   .bar,
-  .nav {
+  .nav,
+  .play {
     display: none;
   }
 

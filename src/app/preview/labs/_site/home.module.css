@@ -250,6 +250,10 @@
   gap: 10px 14px;
 }
 
+.controls[hidden] {
+  display: none;
+}
+
 .presets {
   display: flex;
   border: 1px solid rgba(243, 239, 232, 0.24);
@@ -728,6 +732,8 @@
 
 .academy a {
   color: var(--l-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--l-line-2);
   text-underline-offset: 4px;
 }
 

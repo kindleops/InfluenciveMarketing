@@ -76,7 +76,7 @@ const LAUNCH: Composition = {
   tokens: { pair: "ink-titanium", accent: "#f2d25c", width: 108, face: "archivo" },
   parts: {
     background: part("background", "obsidian", { texture: "halo" }),
-    navigation: part("navigation", "mega-menu", { brand: "Northline" }),
+    navigation: part("navigation", "mega-menu", { brand: "Datumvale" }),
     headline: part("headline", "width-axis", { text: "Every edge in focus", size: "xl", fromWidth: 62, fromWeight: 100, toWidth: 125, toWeight: 640, leading: 0.86, tracking: -0.045 }),
     glass: part("glass", "optical", {
       line: "Field 4, a fictional instrument, ships in spring. Example launch copy.",

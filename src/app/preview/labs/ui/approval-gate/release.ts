@@ -1,11 +1,11 @@
 /* The approval gate's one story, shared by the Experience and the Developer
-   demo, and the same one the gallery plate tells: Northline (a fictional
+   demo, and the same one the gallery plate tells: Datumvale (a fictional
    company that makes a building-survey platform) is promoting build 4f2a to
    production, and a second person has to sign it off. Every hash, file,
    check, time and role here is example data. Nothing is deployed. */
 
 export const RELEASE = {
-  company: "Northline",
+  company: "Datumvale",
   name: "Release 2026.12.3",
   build: "4f2a",
   previous: "9c1e",
@@ -13,7 +13,7 @@ export const RELEASE = {
   window: "Today, 11:00 to 12:00 UTC",
   rollback: "Build 9c1e stays warm for 30 minutes. Rolling back is one action.",
   consequence:
-    "Northline’s live site is replaced for every visitor, and two database migrations run. The previous build stays one action away for 30 minutes.",
+    "Datumvale’s live site is replaced for every visitor, and two database migrations run. The previous build stays one action away for 30 minutes.",
   pending: "Deploy started. Traffic moves to build 4f2a when the undo window closes.",
   done: "Build 4f2a is live in production. Build 9c1e stays warm for 30 minutes.",
   undone: "Deploy stopped before any traffic moved. Production is still on build 9c1e.",

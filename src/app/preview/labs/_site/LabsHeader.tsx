@@ -17,7 +17,7 @@ import { labsFile } from "@/labs/static-path";
    the generated catalogue, so every new resource appears in navigation and
    search without hand-editing. Every link carries one line at most; the
    preview pane shows the work's poster and the facts, never the same words
-   again. Site search is wired in one place (LabsSearch below), so it can be
+   again. Site search is wired in one place (useLabsSearch below), so it can be
    swapped for the site-wide palette at Phase II integration. */
 
 export type CatalogEntry = (typeof catalog)[number];
@@ -110,9 +110,11 @@ function SearchPreview({ cmd }: { cmd: Command | undefined }) {
 
 /**
  * Labs site search: the trigger, Ctrl K / Cmd K, the commands and the dialog,
- * all here. Pages with their own palette (data-own-palette) keep Ctrl K.
+ * all here. The menu shows its utilities twice (bar and phone sheet), so the
+ * trigger may render twice, but the dialog and the shortcut exist once.
+ * Pages with their own palette (data-own-palette) keep Ctrl K.
  */
-function LabsSearch({ sections }: { sections: MegaSection[] }) {
+function useLabsSearch(sections: MegaSection[]) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   useCommandPaletteShortcut(setOpen, ownsShortcut);
@@ -133,32 +135,34 @@ function LabsSearch({ sections }: { sections: MegaSection[] }) {
     ],
     [sections],
   );
-  return (
-    <>
-      <button type="button" className={s.search} onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <circle cx="7" cy="7" r="4.6" />
-          <path d="M10.4 10.4 14 14" />
-        </svg>
-        <span>Search Labs</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-      <CommandPalette
-        open={open}
-        onOpenChange={setOpen}
-        commands={commands}
-        label="Search Labs"
-        placeholder="Search components, tools, kits and collections"
-        navigate={(h) => router.push(h)}
-        renderPreview={(cmd) => <SearchPreview cmd={cmd} />}
-        className={s.siteSearch}
-      />
-    </>
+  const trigger = (
+    <button type="button" className={s.search} onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="7" cy="7" r="4.6" />
+        <path d="M10.4 10.4 14 14" />
+      </svg>
+      <span>Search Labs</span>
+      <kbd>Ctrl K</kbd>
+    </button>
   );
+  const dialog = (
+    <CommandPalette
+      open={open}
+      onOpenChange={setOpen}
+      commands={commands}
+      label="Search Labs"
+      placeholder="Search components, tools, kits and collections"
+      navigate={(h) => router.push(h)}
+      renderPreview={(cmd) => <SearchPreview cmd={cmd} />}
+      className={s.siteSearch}
+    />
+  );
+  return { trigger, dialog };
 }
 
 export function LabsHeader({ division }: { division: Division }) {
   const sections = useMemo(() => buildSections(ENTRIES), []);
+  const search = useLabsSearch(sections);
   return (
     <header className={s.header} data-labs-chrome="" style={{ viewTransitionName: "labs-header" }}>
       <a className={s.skip} href="#main">
@@ -174,9 +178,10 @@ export function LabsHeader({ division }: { division: Division }) {
         sections={sections}
         currentId={division === "home" ? undefined : division}
         renderPreview={(l) => <Preview link={l} />}
-        utilities={<LabsSearch sections={sections} />}
+        utilities={search.trigger}
         linkAs={linkAs}
       />
+      {search.dialog}
     </header>
   );
 }

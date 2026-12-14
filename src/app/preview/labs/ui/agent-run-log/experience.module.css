@@ -556,6 +556,10 @@
 
   .example {
     font-size: 12px;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+    line-height: 1.25;
   }
 
   .main {

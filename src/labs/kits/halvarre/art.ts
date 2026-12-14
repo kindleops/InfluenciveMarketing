@@ -507,6 +507,29 @@ export function jarLabelArtwork(c: Ctx): string {
   return out.join("");
 }
 
+/** The jar label laid flat, with cut, 2 mm bleed and the safe area, for the page. */
+export function jarLabelDielineSvg(c: Ctx): string {
+  const { w, h } = JAR_LABEL;
+  const bleed = 2;
+  const safe = 2.6;
+  const ox = 18;
+  const oy = 14;
+  const W = w + ox + 30;
+  const H = h + oy + 12;
+  const body =
+    `<g transform="translate(${ox} ${oy})"><rect x="${-bleed}" y="${-bleed}" width="${w + bleed * 2}" height="${h + bleed * 2}" fill="${c.pal.paper}"/>${jarLabelArtwork(c)}` +
+    `<rect x="${-bleed}" y="${-bleed}" width="${w + bleed * 2}" height="${h + bleed * 2}" fill="none" stroke="${DIE.note}" stroke-width="0.15" stroke-dasharray="1 0.8"/>` +
+    `<rect width="${w}" height="${h}" fill="none" stroke="${DIE.cut}" stroke-width="0.25"/>` +
+    `<rect x="${safe}" y="${safe}" width="${w - safe * 2}" height="${h - safe * 2}" fill="none" stroke="${DIE.fold}" stroke-width="0.15" stroke-dasharray="0.4 0.6"/></g>` +
+    dimension(ox, oy - 5, ox + w, oy - 5, `${w} mm`, c.f) +
+    dimension(ox - 5, oy, ox - 5, oy + h, `${h} mm`, c.f, true) +
+    text(ox + w + 4, oy + 2, "Cut", { size: 2, fill: DIE.cut, fam: c.f.sans }) +
+    text(ox + w + 4, oy + 5.2, `Bleed ${bleed} mm`, { size: 2, fill: DIE.note, fam: c.f.sans }) +
+    text(ox + w + 4, oy + 8.4, `Safe ${safe} mm`, { size: 2, fill: DIE.fold, fam: c.f.sans }) +
+    text(ox, H - 3, `${FICTIONAL_LINE} · Example data`, { size: 2, fill: DIE.note, fam: c.f.sans });
+  return svgDoc(W, H, body, { title: `Halvarre jar label, ${w} × ${h} mm, laid flat`, desc: `${FICTIONAL_LINE}. The same five zones as the bottle label, turned landscape.` });
+}
+
 /** A squat frosted jar with a birch lid, for the balm. Coordinates: 0..120 × 0..200. */
 export function jarModel(c: Ctx, id: string, light = -0.55, opts: { label?: boolean } = {}): string {
   const { pal } = c;

@@ -161,7 +161,7 @@ export function Showcase({ kind, ratio = "11 / 24" }: { kind: string; ratio?: st
         );
       })}
       <p className={s.indexLink}>
-        <Link href={`/preview/labs/explore?view=index&kind=${kind}`}>{KIND_PLURAL[kind] ?? "These"} in the index</Link>, with search and related pieces.
+        <Link href={`/preview/labs/explore?view=index&kind=${kind}`}>{KIND_PLURAL[kind] ?? "These"} in the index, with search and related pieces</Link>
       </p>
     </div>
   );

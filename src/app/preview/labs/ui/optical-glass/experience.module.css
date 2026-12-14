@@ -695,3 +695,25 @@
     display: none;
   }
 }
+
+/* Very narrow: the switcher needs the full width, so it rises above the
+   corner kept free for the page's full-screen button. */
+@container (max-width: 400px) {
+  .controls {
+    right: 12px;
+    bottom: 72px;
+  }
+
+  .switcher {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+
+  .story {
+    bottom: 128px;
+  }
+
+  .dock {
+    bottom: 128px;
+  }
+}

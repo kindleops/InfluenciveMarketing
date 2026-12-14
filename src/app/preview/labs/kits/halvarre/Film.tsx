@@ -89,7 +89,8 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
       <header className={f.head}>
         <p className={f.kicker}>
           <span>Campaign film</span>
-          <span>Four shots · scroll to play</span>
+          <span>Four shots</span>
+          <span className={f.play}>Scroll to play</span>
           <span>{FICTIONAL_LINE}</span>
         </p>
         <h2 id="hf-title" className={f.title}>
