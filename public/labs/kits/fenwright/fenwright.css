@@ -1,0 +1,42 @@
+/* Fenwright design tokens v1.0.0 as CSS custom properties.
+   Fictional brand · example by Ascervon Labs. Fenwright is not a real practice; the marks may not be used
+   as the identity of a real business.
+   MIT licence · Copyright (c) 2026 Ascervon.
+   Fonts: Archivo and Newsreader (SIL OFL 1.1), see fonts/OFL.txt. */
+
+:root {
+  --fw-paper: #f3f2ee;
+  --fw-ink: #16181a;
+  --fw-accent: #c8452f;
+  --fw-concrete: #a7a39b;
+  --fw-graphite: #595b5b;
+  --fw-tracing: #e7e6e2;
+  --fw-rule: #c2c2bf;
+  --fw-glass: #d6d4ce;
+  --fw-accent-text: #bf432e;
+  --fw-accent-on-ink: #ce5f4c;
+  --fw-display-wdth: 68;
+  --fw-display-wght: 520;
+  --fw-base: 17px;
+  --fw-size-note: 10.9px;
+  --fw-lh-note: 1.4;
+  --fw-size-small: 13.6px;
+  --fw-lh-small: 1.4;
+  --fw-size-body: 17px;
+  --fw-lh-body: 1.5;
+  --fw-size-lead: 21.3px;
+  --fw-lh-lead: 1.5;
+  --fw-size-h4: 26.6px;
+  --fw-lh-h4: 1.15;
+  --fw-size-h3: 33.2px;
+  --fw-lh-h3: 1.15;
+  --fw-size-h2: 51.9px;
+  --fw-lh-h2: 1.02;
+  --fw-size-h1: 101.3px;
+  --fw-lh-h1: 1.02;
+}
+
+:root {
+  --fw-sans: "Archivo", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --fw-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}

@@ -309,7 +309,8 @@
   align-items: flex-end;
   padding: 2.5mm;
   font-weight: 600;
-  font-size: 11pt;
+  font-size: 18pt;
+  line-height: 1;
   border: 0.3mm solid var(--fw-rule);
   margin-bottom: 2mm;
 }

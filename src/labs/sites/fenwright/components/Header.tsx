@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV } from "../nav";
 import { sitePath, to } from "../paths";
 import { Mark, Wordmark } from "./Wordmark";
@@ -17,9 +17,14 @@ import s from "../site.module.css";
 export function Header() {
   const path = sitePath(usePathname() ?? "/") ?? "/";
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -29,7 +34,7 @@ export function Header() {
         <Mark size={30} className={s.brandMark} />
         <Wordmark height={15} className={s.brandWord} />
       </Link>
-      <button type="button" className={s.menuButton} aria-expanded={open} aria-controls="fw-nav" onClick={() => setOpen((v) => !v)}>
+      <button ref={button} type="button" className={s.menuButton} aria-expanded={open} aria-controls="fw-nav" onClick={() => setOpen((v) => !v)}>
         {open ? "Close" : "Menu"}
       </button>
       <nav id="fw-nav" aria-label="Main" className={s.nav}>

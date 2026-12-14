@@ -1,8 +1,280 @@
 {
-  "date": "2026-12-13T23:06:17.139Z",
+  "date": "2026-12-14T00:00:57.796Z",
   "tsc": "passed",
   "build": "passed",
   "items": {
+    "agent-run-log": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/agent-run-log/AgentRunLog.tsx",
+        "src/components/ascervon/agent-run-log/agent-run-log.module.css",
+        "src/components/ascervon/agent-run-log/run-replay.ts"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "approval-gate": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/approval-gate/ApprovalGate.tsx",
+        "src/components/ascervon/approval-gate/approval-gate.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "caustic-field": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/caustic-field/CausticField.tsx",
+        "src/components/ascervon/caustic-field/caustic-field.module.css",
+        "src/lib/ascervon-gpu.ts"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": true,
+          "notes": []
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": true,
+          "notes": []
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": true,
+          "notes": []
+        }
+      }
+    },
+    "citation-answer": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/citation-answer/CitationAnswer.tsx",
+        "src/components/ascervon/citation-answer/citation-answer.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe color-contrast (serious)",
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe color-contrast (serious)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe color-contrast (serious)",
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe color-contrast (serious)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe color-contrast (serious)",
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe color-contrast (serious)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "command-palette": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/command-palette/CommandPalette.tsx",
+        "src/components/ascervon/command-palette/command-palette.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "mega-menu": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/mega-menu/MegaMenu.tsx",
+        "src/components/ascervon/mega-menu/mega-menu.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "optical-glass": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/optical-glass/OpticalGlass.tsx",
+        "src/components/ascervon/optical-glass/glass-optics.ts",
+        "src/components/ascervon/optical-glass/optical-glass.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
+    "trace-waterfall": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/trace-waterfall/TraceWaterfall.tsx",
+        "src/components/ascervon/trace-waterfall/trace-waterfall.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        }
+      }
+    },
     "width-axis-headline": {
       "install": "ok",
       "idempotent": true,
@@ -22,6 +294,40 @@
           "version": "26.0",
           "ok": true,
           "notes": []
+        }
+      }
+    },
+    "wipe-comparator": {
+      "install": "ok",
+      "idempotent": true,
+      "files": [
+        "src/components/ascervon/wipe-comparator/WipeComparator.tsx",
+        "src/components/ascervon/wipe-comparator/wipe-comparator.module.css"
+      ],
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.88",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
+        },
+        "webkit": {
+          "version": "26.0",
+          "ok": false,
+          "notes": [
+            "desktop: axe page-has-heading-one (moderate)",
+            "reduced: axe page-has-heading-one (moderate)"
+          ]
         }
       }
     }

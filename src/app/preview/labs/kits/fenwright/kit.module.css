@@ -528,9 +528,10 @@
   align-items: flex-end;
   padding: 12px;
   border: 1px solid var(--fw-rule);
-  font-size: 18px;
+  font-size: 24px;
+  line-height: 1;
   font-weight: 600;
-  font-variation-settings: "wdth" 78;
+  font-variation-settings: "wdth" 74;
 }
 
 .swatchMeta {
@@ -649,6 +650,11 @@
   height: 26px;
   font-weight: 600;
   border: 1px solid var(--fw-rule);
+}
+
+.pairBar {
+  width: 22px;
+  height: 6px;
 }
 
 .fail {

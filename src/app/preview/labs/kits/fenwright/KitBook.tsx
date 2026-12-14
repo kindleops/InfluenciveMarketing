@@ -391,9 +391,15 @@ export function KitBook() {
                       return (
                         <tr key={p.fgName + p.bgName}>
                           <th scope="row">
-                            <span className={k.pairChip} style={{ background: p.bg, color: p.fg }}>
-                              Aa
-                            </span>
+                            {p.need >= 4.5 ? (
+                              <span className={k.pairChip} style={{ background: p.bg, color: p.fg }}>
+                                Aa
+                              </span>
+                            ) : (
+                              <span className={k.pairChip} style={{ background: p.bg }} aria-hidden="true">
+                                <span className={k.pairBar} style={{ background: p.fg }} />
+                              </span>
+                            )}
                             {p.fgName} on {p.bgName.toLowerCase()}
                           </th>
                           <td className={k.num}>{p.ratio.toFixed(2)}:1</td>
@@ -750,7 +756,7 @@ export function KitBook() {
                   </div>
                   <div className={k.heroViewport} style={{ height: 760 * heroScale }}>
                     <div className={`${siteStyles.root} ${k.heroSite}`} style={{ ...cssVars(t), transform: `scale(${heroScale})` } as CSSProperties} inert aria-hidden="true">
-                      <Hero idPrefix="kit" />
+                      <Hero idPrefix="kit" titleAs="p" />
                     </div>
                   </div>
                 </div>
@@ -856,7 +862,7 @@ export function KitBook() {
                   </li>
                 </ul>
                 <p className={k.small}>
-                  Default files are also published as static files: <a href="/labs/kits/fenwright/fenwright.tokens.json">tokens.json</a>, <a href="/labs/kits/fenwright/fenwright.css">fenwright.css</a>, <a href="/labs/kits/fenwright/fenwright-lockup-light.svg">lockup.svg</a>.
+                  Default files are also published as static files: <a href="/labs/kits/fenwright/fenwright.tokens.json">tokens.json</a>, <a href="/labs/kits/fenwright/fenwright.css">fenwright.css</a>, <a href="/labs/kits/fenwright/fenwright-lockup-light.svg">lockup.svg</a>, <a href="/labs/kits/fenwright/fenwright-kit.zip">fenwright-kit.zip</a>.
                 </p>
                 <div className={k.licence}>
                   <p className={k.label}>Licence</p>

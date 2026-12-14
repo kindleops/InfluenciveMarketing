@@ -74,7 +74,7 @@ export function contrastPairs(t: Tokens): Pair[] {
     pair("Survey red", t.accent, "Paper", t.paper, "Marks, section lines, new work (graphics)", 3),
     pair("Ink", t.ink, "Tracing", t.tracing, "Text on panels", 4.5),
     pair("Paper", t.paper, "Ink", t.ink, "Reversed text", 4.5),
-    pair("Red on ink", t.accentOnInk, "Ink", t.ink, "Red text on ink", 4.5),
+    pair("Red, reversed", t.accentOnInk, "Ink", t.ink, "Red text on ink", 4.5),
     pair("Concrete", t.concrete, "Paper", t.paper, "Hatching and rules only, never text", 1),
   ];
 }

@@ -130,11 +130,11 @@ const STEPS: { step: number; name: string; use: string }[] = [
 ];
 
 export function deriveTokens(input: TokenInput = defaultInput): Tokens {
-  const darkPaper = luminance(input.paper) < luminance(input.ink);
-  const away = darkPaper ? "#ffffff" : "#000000";
+  // Red text is pushed towards ink until it reads on paper; the reversed red
+  // is pushed towards paper until it reads on ink. Works for dark sheets too.
   const graphite = ensureContrast(mix(input.ink, input.paper, 0.42), input.paper, 6, input.ink);
-  const accentText = ensureContrast(input.accent, input.paper, 4.5, darkPaper ? "#ffffff" : input.ink);
-  const accentOnInk = ensureContrast(input.accent, input.ink, 4.5, darkPaper ? away : input.paper);
+  const accentText = ensureContrast(input.accent, input.paper, 4.5, input.ink);
+  const accentOnInk = ensureContrast(input.accent, input.ink, 4.5, input.paper);
   const scale = STEPS.map(({ step, name, use }) => {
     const px = Math.round(input.baseSize * input.scaleRatio ** step * 10) / 10;
     return {

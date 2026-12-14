@@ -14,16 +14,18 @@ import { to } from "../paths";
 import h from "../home.module.css";
 import site from "../site.module.css";
 
-export function Hero({ idPrefix = "fw" }: { idPrefix?: string }) {
+/** `titleAs="p"` when the hero is shown inside another page (the brand kit). */
+export function Hero({ idPrefix = "fw", titleAs = "h1" }: { idPrefix?: string; titleAs?: "h1" | "p" }) {
+  const Title = titleAs;
   const p1 = PROJECTS[0];
   const b1 = BUILDINGS[p1.slug];
   return (
       <section className={h.hero} aria-labelledby={`${idPrefix}-home-title`}>
         <div className={h.heroText}>
           <p className={site.label}>Fenwright · Architects</p>
-          <h1 id={`${idPrefix}-home-title`} className={`${site.h1} ${h.heroTitle}`}>
+          <Title id={`${idPrefix}-home-title`} className={`${site.h1} ${h.heroTitle}`}>
             Drawn to be built.
-          </h1>
+          </Title>
           <p className={`${site.lead} ${h.heroLead}`}>
             We design houses, rooms for learning and new lives for old buildings, and we draw each one as an instruction to the person who will build it.
           </p>
