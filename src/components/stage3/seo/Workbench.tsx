@@ -35,7 +35,6 @@ function affectedBy(fx: Fx): number[] {
 
 export default function Workbench() {
   const [crawled, setCrawled] = useState(U.length);
-  const [booted, setBooted] = useState(false);
   // Until the visitor picks a URL, the inspector follows the crawler.
   const [picked, setPicked] = useState(false);
   const [view, setView] = useState<View>("architecture");
@@ -81,7 +80,9 @@ export default function Workbench() {
     // then plays once on screen. Until hydration the graph is hidden by CSS
     // (scripting: enabled), so the finished map never flashes first.
     if (!reduced.current) setCrawled(START);
-    setBooted(true);
+    // Hydrated: let CSS show the graph. Set once on the DOM; React never
+    // re-adds it because the prop below does not change.
+    rootRef.current?.removeAttribute("data-boot");
     const el = rootRef.current;
     let started = false;
     let inView = false;
@@ -178,7 +179,7 @@ export default function Workbench() {
   const graphLabel = `Site architecture of ${HOST}: ${Math.min(crawled, U.length)} of 24 URLs fetched, columns by click depth. Use arrow keys to move between URLs, Enter to open the diagnosis.`;
 
   return (
-    <div className={s.app} ref={rootRef} data-view={view} data-boot={booted ? undefined : ""} aria-label="Search audit workspace, example data" role="region">
+    <div className={s.app} ref={rootRef} data-view={view} data-boot="" aria-label="Search audit workspace, example data" role="region">
       {/* Application bar */}
       <div className={s.bar}>
         <div className={s.property}>
