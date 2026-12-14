@@ -28,9 +28,9 @@
 }
 /* Only a device that is genuinely secondary in the beat is dimmed, and never so far that it
    stops being legible. A side carrying a highlight (data-marked) is a subject: full brightness. */
-.phoneHold:not([data-active]), .deskHold:not([data-active]) { filter: brightness(0.78) saturate(0.85); transform: scale(0.975); }
+.phoneHold:not([data-active]), .deskHold:not([data-active]) { filter: brightness(0.9) saturate(0.92); transform: scale(0.975); }
 [data-marked] > .phoneHold:not([data-active]), [data-marked] > .deskHold:not([data-active]) { filter: none; }
-.deskHold[data-idle] { filter: brightness(0.66) saturate(0.75); }
+.deskHold[data-idle] { filter: brightness(0.84) saturate(0.88); }
 .phone { --pw: clamp(210px, 20vw, 300px); }
 .desk { --dw: 100%; width: 100%; }
 
@@ -100,7 +100,7 @@
   .phone { --pw: clamp(150px, 44vw, 300px); }
   .phoneHold { transform-origin: 100% 100%; }
   .deskHold { transform-origin: 0 0; }
-  .phoneHold:not([data-active]) { transform: scale(0.52); filter: brightness(0.62) saturate(0.6); }
+  .phoneHold:not([data-active]) { transform: scale(0.52); filter: brightness(0.82) saturate(0.85); }
   .deskHold:not([data-active]) { transform: scale(0.96); }
   .duet[data-side="member"] .staffSide { z-index: 1; }
   .duet[data-side="staff"] .memberSide { z-index: 2; }

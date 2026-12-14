@@ -9,7 +9,7 @@
 .evidence { margin: 0; }
 .deskWrap { position: relative; padding-bottom: 12%; }
 .desk { --dw: 100%; width: 100%; }
-.desk :global(img) { filter: brightness(0.62) contrast(1.05); }
+.desk :global(img) { filter: brightness(0.86) contrast(1.04); }
 .loupe {
   position: absolute; left: 57%; top: 30%; width: 42%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; z-index: 3;
   background: #050506;

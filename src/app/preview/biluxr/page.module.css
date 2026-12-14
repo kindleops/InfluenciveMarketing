@@ -79,7 +79,7 @@
   --dw: min(54vw, calc((60svh - 112px) * 1.6)); width: var(--dw);
   animation: dolly 1.8s var(--s3-ease-out) both;
 }
-.heroDisplay :global(img) { filter: brightness(0.82); }
+.heroDisplay :global(img) { filter: brightness(0.96); }
 .heroPhone {
   position: absolute !important; right: calc(var(--s3-gutter) + 1.5vw); bottom: 5svh; z-index: 3;
   --pw: min(17vw, 29svh, 300px);
@@ -120,7 +120,7 @@
 
 /* -------------------------------------------------------------- premise */
 .premise {
-  position: relative; padding: clamp(110px, 13vw, 190px) var(--s3-gutter) clamp(72px, 8vw, 120px);
+  position: relative; padding: clamp(84px, 10vw, 148px) var(--s3-gutter) clamp(60px, 6.5vw, 96px);
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
   background: radial-gradient(70% 60% at 20% 30%, rgba(236, 233, 226, 0.045), transparent 70%), var(--bx-ink);
 }
@@ -170,7 +170,7 @@
 @keyframes capIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------ the reels */
-.house, .request, .reading { position: relative; padding: clamp(96px, 11vw, 168px) var(--s3-gutter); }
+.house, .request, .reading { position: relative; padding: clamp(72px, 8.5vw, 128px) var(--s3-gutter); }
 .centerTitle { margin-left: auto; margin-right: auto; text-align: center; max-width: 22ch; }
 .centerLede { margin-left: auto; margin-right: auto; text-align: center; }
 .readingHead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 4.4fr); gap: clamp(36px, 5vw, 96px); align-items: end; margin-bottom: clamp(44px, 5vw, 76px); }
@@ -185,7 +185,7 @@
 
 /* ----------------------------------------------- specification (paper) */
 .spec {
-  position: relative; padding: clamp(96px, 11vw, 168px) var(--s3-gutter);
+  position: relative; padding: clamp(72px, 8.5vw, 128px) var(--s3-gutter);
   background: var(--bx-paper); color: var(--bx-ink-on-paper);
   --bx-line: rgba(13, 13, 14, 0.16);
 }
@@ -226,7 +226,7 @@
 .capBasis { margin: 0; display: flex; gap: 8px; align-items: baseline; font-family: var(--s3-sans); font-size: 12.5px; line-height: 1.45; color: #55534f; }
 
 /* ------------------------------------------------------- end credits */
-.credits { position: relative; padding: clamp(96px, 11vw, 168px) var(--s3-gutter) clamp(64px, 7vw, 110px); }
+.credits { position: relative; padding: clamp(72px, 8.5vw, 128px) var(--s3-gutter) clamp(56px, 6vw, 96px); }
 .roll { text-align: center; }
 .rollTitle {
   margin: clamp(24px, 4vw, 56px) auto 12px; max-width: 18ch;
@@ -245,7 +245,7 @@
 .svc a:hover { background-size: 30% 1px; }
 
 .cta {
-  margin-top: clamp(96px, 12vw, 176px); padding: clamp(72px, 9vw, 140px) 0 clamp(24px, 3vw, 40px);
+  margin-top: clamp(64px, 8vw, 120px); padding: clamp(56px, 6.5vw, 104px) 0 clamp(24px, 3vw, 40px);
   border-top: 1px solid var(--bx-line);
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px;
   background: radial-gradient(46% 52% at 50% 54%, rgba(236, 233, 226, 0.055), transparent 72%);

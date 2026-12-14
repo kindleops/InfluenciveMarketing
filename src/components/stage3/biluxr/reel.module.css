@@ -65,12 +65,12 @@
 .frame:first-child { border-left: 0; }
 .frameImg {
   position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1px;
-  filter: brightness(0.45) contrast(1.05); transition: filter var(--s3-ui) ease;
+  filter: brightness(0.7) contrast(1.04); transition: filter var(--s3-ui) ease;
   box-shadow: 0 0 0 1px rgba(236, 233, 226, 0.08);
 }
 .frameMeta { display: flex; gap: 8px; align-items: baseline; font-family: var(--s3-sans); font-size: 12.5px; font-weight: 600; color: var(--bx-dim); transition: color var(--s3-ui) ease; }
 .frameN { font-variant-numeric: tabular-nums; font-weight: 400; }
-.frame:hover .frameImg { filter: brightness(0.8); }
+.frame:hover .frameImg { filter: brightness(0.92); }
 .frame:hover .frameMeta { color: var(--bx-silver); }
 .frame[aria-selected="true"] .frameImg { filter: none; box-shadow: 0 0 0 1px var(--bx-ivory); }
 .frame[aria-selected="true"] .frameMeta { color: var(--bx-ivory); }
