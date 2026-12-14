@@ -200,6 +200,9 @@ export function HeroB() {
       disposed = true;
       canvas.removeEventListener("webglcontextlost", onLost);
       stop();
+      // The renderer is gone: hand the stage back to the posters.
+      setGl(false);
+      setReady(false);
     };
   }, [reduced, ref]);
 

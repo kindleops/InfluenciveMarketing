@@ -243,7 +243,7 @@ export function Transformation() {
           <Scrubber label="Transformation, from before to after" t={t} total={tl.total} starts={tl.starts} names={NAMES} onSeek={tl.seek} />
           <Transport label="Transformation" i={tl.i} n={BEATS.length} playing={tl.playing} canPlay={tl.canPlay} onToggle={tl.toggle} onReplay={tl.replay} onPrev={tl.prev} onNext={tl.next} beatLabel={NAMES[tl.i]} />
         </div>
-        <Synthetic>Illustrative sequence · a simplified recreation of the client portal built in this codebase, on its fictional demo data (Halden Light Co.)</Synthetic>
+        <Synthetic>Illustrative sequence · a simplified recreation of the kind of client portal we build, on fictional demo data (Halden Light Co.)</Synthetic>
       </div>
     </div>
   );

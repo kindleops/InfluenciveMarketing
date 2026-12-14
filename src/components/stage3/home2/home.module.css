@@ -44,14 +44,19 @@
 .more a:hover::after { transform: translateX(3px); }
 
 /* ---- Stack marquee ------------------------------------------------------ */
-.stack { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 28px; padding: 26px var(--s3-gutter); border-block: 1px solid var(--line); }
+.stack { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 26px var(--s3-gutter); border-block: 1px solid var(--line); }
 .stackLabel { margin: 0; font: 500 12.5px/1 var(--s3-sans); color: var(--mute); white-space: nowrap; }
 .marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee ul { display: flex; gap: 44px; padding: 0 22px; margin: 0; list-style: none; flex: none; animation: marquee 48s linear infinite; }
+.marquee ul { display: flex; gap: 44px; padding: 0 22px; margin: 0; list-style: none; flex: none; animation: marquee 48s linear infinite; animation-play-state: paused; }
+.marquee[data-run] ul { animation-play-state: running; }
+.marquee:hover ul { animation-play-state: paused; }
+.marqueeBtn { font: 500 12.5px/1 var(--s3-sans); color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.marqueeBtn:hover { color: #e9e8e3; border-color: #8a8984; }
+.marqueeBtn:focus-visible { outline: 2px solid var(--s3-accent, #2f5bff); outline-offset: 2px; }
 .marquee li { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: #bdbcb7; white-space: nowrap; }
 .logo { opacity: 0.8; }
 @keyframes marquee { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .marquee ul { animation: none; } .marquee ul[aria-hidden] { display: none; } .marquee { flex-wrap: wrap; mask-image: none; } .marquee ul { flex-wrap: wrap; row-gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .marqueeBtn { display: none; } .marquee ul { animation: none; } .marquee ul[aria-hidden] { display: none; } .marquee { flex-wrap: wrap; mask-image: none; } .marquee ul { flex-wrap: wrap; row-gap: 14px; } }
 
 /* ---- Engineering -------------------------------------------------------- */
 .eng { display: grid; gap: clamp(56px, 7vw, 96px); }

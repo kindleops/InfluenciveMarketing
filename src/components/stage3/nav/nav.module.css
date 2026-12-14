@@ -63,6 +63,9 @@
 .header[data-open] .bar {
   background: var(--n-bar);
   box-shadow: 0 1px 0 var(--n-line);
+  /* Text scrolling under the bar blurs out instead of showing through. */
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
 }
 .header[data-open] .bar {
   background: var(--n-surface);

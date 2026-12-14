@@ -72,7 +72,7 @@ export function Stepper({ label, steps, tl, compact }: { label: string; steps: r
       </p>
       <div className={k.row} role="group" aria-label={`${label}: steps`}>
         {tl.canPlay ? (
-          <button type="button" className={k.btn} onClick={tl.toggle} aria-label={tl.playing ? `Pause ${label}` : `Play ${label}`} aria-pressed={!tl.playing}>
+          <button type="button" className={k.btn} onClick={tl.toggle} aria-label={tl.playing ? `Pause ${label}` : `Play ${label}`}>
             {tl.playing ? (
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
             ) : (

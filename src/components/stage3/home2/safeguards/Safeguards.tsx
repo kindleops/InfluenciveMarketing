@@ -79,7 +79,7 @@ function Demo({ r, on, label, summary, steps, tl, className, children }: { r: Re
 /* ---------------------------------------------------------------- 01 Evals */
 
 const EVAL_STEPS: Steps = [
-  "Version 14 runs against five cases built from real tickets.",
+  "Version 14 runs against five cases written like real tickets.",
   "Case 3 fails: an angry customer got a credit, not a person.",
   "The prompt is corrected and saved as version 15.",
   "An independent retest: fresh run, separate grader, all five cases.",

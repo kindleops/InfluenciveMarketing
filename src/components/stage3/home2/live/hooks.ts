@@ -95,6 +95,7 @@ export function useTimeline(beats: readonly Beat[], o: { active: boolean; reduce
   const go = useCallback((k: number) => {
     const j = (k + beats.length) % beats.length;
     // Stepping lands on the end of a beat so the step is fully shown.
+    started.current = true; // a visitor's choice must survive first activation
     setPos(starts[j] + beats[j].dur - 0.0001);
     setPlaying(false);
   }, [beats, starts]);

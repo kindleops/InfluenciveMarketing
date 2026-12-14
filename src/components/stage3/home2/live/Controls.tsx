@@ -12,7 +12,7 @@ export function Transport({ label, i, n, playing, canPlay, onToggle, onReplay, o
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
       </button>
       {canPlay ? (
-        <button type="button" className={s.tbtn} onClick={onToggle} aria-label={playing ? "Pause" : "Play"} aria-pressed={!playing}>
+        <button type="button" className={s.tbtn} onClick={onToggle} aria-label={playing ? "Pause" : "Play"}>
           {playing ? (
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
           ) : (

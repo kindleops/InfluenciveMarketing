@@ -25,6 +25,7 @@ import { Safeguards } from "./safeguards/Safeguards";
 import { Cadence } from "./Cadence";
 import { Faq } from "./Faq";
 import { HeroSwitch } from "./HeroSwitch";
+import { Marquee } from "./live/Marquee";
 import s from "./home.module.css";
 
 /*
@@ -139,7 +140,7 @@ export function HomeView({ hero }: { hero: HeroVariant }) {
 
         <div className={s.stack}>
           <p className={s.stackLabel}>Built with</p>
-          <div className={s.marquee}>
+          <Marquee className={s.marquee} buttonClassName={s.marqueeBtn}>
             {[0, 1].map((k) => (
               <ul key={k} role="list" aria-label={k ? undefined : "Technologies we build with"} aria-hidden={k ? true : undefined}>
                 {STACK.map(([name, slug]) => (
@@ -150,7 +151,7 @@ export function HomeView({ hero }: { hero: HeroVariant }) {
                 ))}
               </ul>
             ))}
-          </div>
+          </Marquee>
         </div>
 
         <section id="runs" className={s.section} aria-labelledby="runs-title">
@@ -191,7 +192,7 @@ export function HomeView({ hero }: { hero: HeroVariant }) {
 
         <section id="flows" className={s.section} aria-labelledby="flows-title" data-band="cobalt">
           <div className={s.wrap}>
-            <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
+            <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Common tools, illustrative events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
             <FlowsInMotion />
             <p className={s.more}>
               <Link href="/automations">See every example</Link>
