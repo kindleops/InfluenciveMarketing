@@ -9,6 +9,7 @@ their own work.
 | Review | Verdict on arrival | File |
 |---|---|---|
 | Creative | "The individual pieces are strong, but the front door isn't a destination yet." Six must-fix items. | `review-creative.md` |
+| Creative, second pass (after the refinement round) | Labs now reads as a destination; "what still stands between it and a public release is polish, not direction." Five of six earlier must-fix items resolved, one partly. New: one must-fix, eight should-fix, 14 minor. | `review-creative-2.md` |
 | Engineering | No critical issues. Two high, eight medium and 23 low. | `review-engineering.md` |
 | Accessibility | No blockers. Five serious, eight moderate, about 15 minor. | `review-a11y.md` |
 
@@ -85,14 +86,32 @@ their own work.
 
 | Source | Item | Why it is open |
 |---|---|---|
-| Creative | The command palette demo stage is mostly empty until opened | Needs a better resting composition. A palette should not open itself on load. |
+| Creative | The command palette demo, opened, looks the same as the Labs site search | Partly resolved: the resting stage now draws a ranking. The opened dialog needs its own look (second review, S3). |
 | Creative | The three intelligence demos look alike; two share a refund scenario | Needs different scenarios, planned for collection C2 when the intelligence family grows |
-| Creative | Halvarre botanical drawings read as clip-art beside the rest of the book | Needs a drawing pass |
 | Creative | Fenwright Practice page sections share one head-plus-list layout | Composition pass |
-| Accessibility | Brand-kit customisers accept palettes that make the book unreadable. Fenwright warns; Halvarre does not. | Design decision: block, warn or auto-correct |
 | Accessibility | Trace waterfall selected and focused rows look alike in forced colours | Small CSS pass |
 | Accessibility | Citation mark target size | Inline targets are exempt under WCAG 2.5.8. Enlarging them would overlap neighbouring marks. |
 | Engineering | Lows not yet taken:<br>• IME Enter in the command palette<br>• layout cost in the width-axis headline's pointer mode<br>• WebGL resources not released on unmount in two places<br>• edge cases in the run log's JSON display<br>• touch scrolling that can move the wipe divider<br>• duplicate ZIP writers in the two kits | Each is listed with file and line in `review-engineering.md` |
+
+## Second creative review: disposition
+
+Resolved since the first review, confirmed on screen by the second reviewer: the front door
+(M1 to M5), title before the work (S2), division identities (S1, mostly), the Halvarre
+botanical plates (S10) and phone overflow (S12). Kit palettes that made the book
+unreadable are now kept readable with a "Correct the contrast" control in both kits.
+
+| Item | Severity | Disposition |
+|---|---|---|
+| N1 · The glass renders as hard colour bands in the hero and on the gallery tile | Must-fix | **Fixed** (optical glass 0.1.1). On a short or narrow glass the bezel offset sampled past the far side of the backdrop. Offsets are now clamped; dispersion is lowered in the hero and off on the small tile. Clean-app re-verification in three browsers: see doc 15 §4. Real-GPU checks remain a launch task. |
+| N2 · The same gallery is hung on the homepage, Explore and UI | Should-fix | Open. Give each its own job: the homepage a short excerpt, Explore the full hang, UI the family index. |
+| N3 · Large item codes (U35, T8) imply an unseen catalogue | Should-fix | Open. Shrink them or explain the numbering. |
+| N4 · Previews in menus and the index show page chrome | Should-fix | Partly addressed: previews were re-captured from the demo area with the dev indicator hidden. Cropped component posters remain to do. |
+| N5 · The approval gate tells two stories | Should-fix | Open, with the first review's S13 (the three intelligence demos share one scenario). |
+| N6 · Large voids in the gallery hang | Should-fix | Open. |
+| N7 · Brand Studio menu is two paragraphs | Should-fix | Open. One line per kit. |
+| N8 · The component toolbar is cut mid-word on phones | Should-fix | Open. |
+| N9 · Composer's Night desk preset and its glass | Should-fix | Open. The Composer is a proof of concept and is not part of the Founding Collection release unless the founder decides otherwise. |
+| Minor items (14) | Minor | Listed in `review-creative-2.md`; none block a release. |
 
 ## Not proven by these reviews
 
