@@ -7,6 +7,7 @@
  *
  *   node scripts/labs-previews.mjs [--base http://localhost:3000] [--only kind-slug,...]
  */
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -14,7 +15,7 @@ import { join } from "node:path";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const argv = process.argv.slice(2);
 const BASE = argv.includes("--base") ? argv[argv.indexOf("--base") + 1] : "http://localhost:3000";
 const only = argv.includes("--only") ? new Set(argv[argv.indexOf("--only") + 1].split(",")) : null;

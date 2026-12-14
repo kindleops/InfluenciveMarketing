@@ -10,6 +10,7 @@
  * Only an allowlist of files is copied (no item.json, no repo config).
  * Verify by running `npm install && npm run build` in <outDir>.
  */
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -19,7 +20,7 @@ const zipAt = process.argv.indexOf("--zip");
 const zipFile = zipAt > 0 ? process.argv[zipAt + 1] : null;
 if (!slug || !outDir) throw new Error("usage: labs-package-site.mjs <slug> <outDir> [--zip file]");
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src/labs/sites", slug);
 if (!existsSync(join(SRC, "routes.ts"))) throw new Error(`no routes.ts in ${SRC}`);
 const pkgRoot = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));

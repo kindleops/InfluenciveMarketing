@@ -24,11 +24,12 @@
  * Browsers: Chromium from PLAYWRIGHT_CHROMIUM (default /opt/pw-browsers/chromium);
  * Firefox and WebKit from PLAYWRIGHT_EXTRA_BROWSERS (a PLAYWRIGHT_BROWSERS_PATH).
  */
+import { fileURLToPath } from "node:url";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]?.startsWith("--") || all[i + 1] === undefined ? "1" : all[i + 1]]] : acc), []),
 );
@@ -127,7 +128,7 @@ if (report.build === "ok") {
     for (const b of browsers) {
       const env = { ...process.env };
       if (b !== "chromium" && process.env.PLAYWRIGHT_EXTRA_BROWSERS) env.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_EXTRA_BROWSERS;
-      const child = spawnSync(process.execPath, [new URL(import.meta.url).pathname, "--child", b, "--pages", JSON.stringify(pages), "--out", shotDir], { cwd: ROOT, encoding: "utf8", env, maxBuffer: 1 << 26 });
+      const child = spawnSync(process.execPath, [fileURLToPath(import.meta.url), "--child", b, "--pages", JSON.stringify(pages), "--out", shotDir], { cwd: ROOT, encoding: "utf8", env, maxBuffer: 1 << 26 });
       try {
         report.runtime[b] = JSON.parse(child.stdout);
       } catch {

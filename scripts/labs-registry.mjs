@@ -20,12 +20,13 @@
  *   src/content/labs/registry/<slug>.json                     for Labs pages
  *   src/content/labs/catalog.generated.json                   every resource
  */
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src/labs");
 const LIB = join(SRC, "lib");
 const OUT_PUBLIC = join(ROOT, "public/labs/r");

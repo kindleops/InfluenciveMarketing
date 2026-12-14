@@ -58,6 +58,13 @@ function Preview({ link }: { link: MegaLink }) {
   );
 }
 
+/* Declared once at module level, so MegaMenu's links are not remounted on every render. */
+const linkAs = ({ href, children, ...rest }: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void }) => (
+  <Link href={href} {...rest}>
+    {children}
+  </Link>
+);
+
 const ownsShortcut = () => !document.querySelector("[data-own-palette]");
 
 export function LabsHeader({ division }: { division: Division }) {
@@ -81,12 +88,6 @@ export function LabsHeader({ division }: { division: Division }) {
       <span>Search Labs</span>
       <kbd>Ctrl K</kbd>
     </button>
-  );
-
-  const linkAs = ({ href, children, ...rest }: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void }) => (
-    <Link href={href} {...rest}>
-      {children}
-    </Link>
   );
 
   return (
