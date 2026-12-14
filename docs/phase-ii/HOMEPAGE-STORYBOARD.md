@@ -1,4 +1,4 @@
-# Homepage creative storyboard (proposal, awaiting founder selection)
+# Homepage creative storyboard (superseded, see HOMEPAGE-EVOLUTION.md)
 
 Directive: "Homepage Executive Creative Review" (§02–§11).
 
