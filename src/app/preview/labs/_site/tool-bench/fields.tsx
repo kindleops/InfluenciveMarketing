@@ -6,7 +6,7 @@
    valid input while the visitor types. */
 
 import { useId, useState, type CSSProperties } from "react";
-import s from "./tool.module.css";
+import s from "./fields.module.css";
 
 export function NumText({
   value,

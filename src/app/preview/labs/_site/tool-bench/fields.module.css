@@ -1,0 +1,102 @@
+/* Shared field controls for Labs tools (slider, number field). */
+.hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--t-ti-2);
+  font-weight: 400;
+}
+
+.hint code {
+  font-family: var(--l-code);
+  color: var(--t-ti);
+  overflow-wrap: anywhere;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  grid-template-areas: "label label" "range num";
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.sliderLabel {
+  grid-area: label;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--t-ti);
+}
+
+.range {
+  grid-area: range;
+  --track: linear-gradient(90deg, #3a3f44, #8d949b);
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: auto;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 10px;
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.range::-moz-range-track {
+  height: 10px;
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 10px;
+  block-size: 24px;
+  margin-top: -7px;
+  background: var(--t-white);
+  border: 2px solid #0d0f11;
+  box-shadow: 0 0 0 1px var(--t-white);
+}
+
+.range::-moz-range-thumb {
+  inline-size: 6px;
+  block-size: 20px;
+  border-radius: 0;
+  background: var(--t-white);
+  border: 2px solid #0d0f11;
+  box-shadow: 0 0 0 1px var(--t-white);
+}
+
+.numWrap {
+  grid-area: num;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.num {
+  flex: 1 1 0;
+  inline-size: 0;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--t-ti-line-2);
+  background: var(--t-graphite);
+  color: var(--t-white);
+  font-family: var(--l-code);
+  font-size: 13px;
+  text-align: right;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--t-ti-2);
+}
