@@ -1,6 +1,12 @@
-# Ascervon Labs: strategy and architecture
+# Ascervon Labs: strategy, architecture and Founding Collection
 
-Status: **plan for founder review**, 13 Dec 2026. Branch `claude/ascervon-labs`. Nothing is
+Status, 14 Dec 2026:
+
+- the plan was **approved in principle** (F-13D-LABS; decisions in `DECISIONS.md`);
+- the **Founding Collection (C0) is built for local review**;
+- nothing is deployed, published or posted.
+
+**Branch:** `claude/ascervon-labs`. Branch `claude/ascervon-labs`. Nothing is
 deployed, published, posted or purchased. This is a separate workstream from the Phase II
 redesign; it does not edit the Stage 3 flagships or spread their look.
 
@@ -35,40 +41,37 @@ builds that kind of thing for real.
 | A | [Phase II pieces Labs could reuse](A-PHASE-II-REUSE.md) | §12 "identify reusable opportunities" |
 | B | [Tools research, with sources](B-TOOLS-RESEARCH.md) | Evidence for 01, 06, 11 |
 | C | [Component library research, with sources](C-COMPONENT-RESEARCH.md) | Evidence for 01, 07, 09 |
+| D | [Founder decisions D1 to D12 and findings](DECISIONS.md) | F-13D-LABS §01 |
+| 13 | [Distribution plan per release](13-DISTRIBUTION.md) | F-13D-LABS §09 |
+| 14 | [Complete example websites](14-EXAMPLE-WEBSITES.md) | F-13D-LABS §05 |
+| 15 | [Registry and browser verification](15-VERIFICATION.md) | F-13D-LABS §07 |
+| R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
+| · | [Builder brief](BUILDER-BRIEF.md) | Conventions for every lane |
 
-## Proposed release 1
+## The Founding Collection (C0), local preview
+
+Run the site with `STAGE3_PREVIEW=on` and `next dev`, then open `/preview/labs`. These pages
+are local only: they return 404 on any hosted environment and in any production build.
 
 | Division | Items |
 |---|---|
-| Ascervon UI | 27 components (doc 09) |
-| Brand Studio | The studio plus Teskwell, Marrowby, Fenwright, Quillmere, Halvarre (all fictional) |
-| Tools | OKLCH palette, type scale and pairing, easing and spring, optical glass, gradients, batch image compressor, automation ROI, share-ready head |
-| Playgrounds | Optical glass, shader studio, kinetic type, procedural backgrounds |
-| Templates | Project brief, brand guidelines source, Next.js starter, automation workbook, deck source |
+| UI (10 components) | Width-axis headline, optical glass, caustic field, mega-menu, command palette, wipe comparator, approval gate, agent run log, citation answer, trace waterfall |
+| Tools (3) | OKLCH palette, easing and spring editor, share-ready head |
+| Playground (1) | Optical glass |
+| Brand Studio (2 fictional kits) | Fenwright (architecture), Halvarre (skincare) |
+| Templates (1 example website) | Fenwright: a complete site, packaged as a standalone Next.js app (verified to install, typecheck and build) |
 
-## Proof of concept in this branch
+### Scripts
 
-- **Route:** `/preview/labs/ui/width-axis-headline`. It needs `STAGE3_PREVIEW=on` and is
-  never available in production. The existing preview layout marks it noindex.
-- **Component U7:** `src/labs/ui/width-axis-headline/`, MIT licensed, imports nothing but React.
-- **Registry generator:** `scripts/labs-registry.mjs`. Run it with `--check` in CI. It writes
-  `public/labs/r/*.json` (shadcn-compatible) and `src/content/labs/registry/*.json`.
-- **What the page shows:** the full component-page anatomy. That is a live demo with
-  real-time controls, a reduced-motion specimen, install commands, dependencies,
-  accessibility, reduced motion, responsive behaviour, performance, licence, and the source
-  read from the registry item.
-- **Checked in Chromium on 13 Dec 2026:**
-  - no console errors;
-  - layout shift 0 across load and replay;
-  - no horizontal overflow at 390 px;
-  - no running animations under reduced motion;
-  - the screen reader name is the whole line;
-  - the trigger radio group works with the keyboard;
-  - pointer mode widens letters near the pointer.
-- **Not yet checked:**
-  - installing with the shadcn CLI, because nothing is published (phase 1);
-  - Safari and Firefox.
+| Script | What it does |
+|---|---|
+| `scripts/labs-registry.mjs [--check]` | Builds the shadcn-compatible registry and the catalogue. It enforces licence headers and import rules. |
+| `scripts/labs-verify.mjs --app <clean app>` | Installs every item from its local file into a clean Next.js and shadcn app, then runs `tsc`, `next build`, and Chromium, Firefox and WebKit checks |
+| `scripts/labs-package-site.mjs <slug> <out> [--zip f]` | Packages an example website as a standalone app |
+| `scripts/labs-previews.mjs` | Captures the preview images used in navigation and the homepage |
+| `scripts/labs-capture.mjs` | Screenshots and recordings for review |
 
-## Decisions needed
+## Decisions
 
-D1 to D12 in [doc 12](12-ROADMAP.md#decisions-needed-from-the-founder).
+D1 to D12 were decided on 13 Dec 2026 and are recorded in `DECISIONS.md`. Open
+questions for the founder are listed in the review page delivered with this collection.
