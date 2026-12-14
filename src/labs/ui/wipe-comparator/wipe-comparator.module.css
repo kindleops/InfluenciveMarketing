@@ -24,6 +24,15 @@
   touch-action: pan-x;
 }
 
+.root[data-fill] {
+  height: 100%;
+}
+
+.root[data-fill] .frame {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
 .root[data-drag="frame"] .frame {
   cursor: ew-resize;
 }

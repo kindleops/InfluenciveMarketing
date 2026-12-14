@@ -4,11 +4,15 @@
  *
  * Provenance of the techniques (all written here from the published maths):
  * - Refraction: Snell's law in vector form (GLSL's built-in refract), one
- *   ray per colour channel with its own index, for dispersion.
+ *   ray per wavelength, seven from red to violet, each with its own index
+ *   and a smooth share of red, green and blue, so dispersion is a spectrum
+ *   rather than three hard copies.
  * - Surface: a rounded-rectangle signed distance field; inside the bezel the
  *   height follows a profile curve, and its slope tilts the normal.
  * - Reflection: Schlick's approximation of the Fresnel term (1994) over a
- *   soft studio environment; Blinn-Phong specular (1977).
+ *   studio environment: a key softbox on the light's side and a weaker fill
+ *   opposite, so the curved glass carries the rounded window reflections of
+ *   product photography; Blinn-Phong specular (1977).
  * - Frost: a twelve-tap disc on Vogel's golden-angle spiral (1979).
  * - Glass tint: Beer-Lambert absorption along the path through the glass.
  * - Cast light: the glass's shadow on the plate loses light under the bezel,
@@ -81,6 +85,12 @@ float slope(float t) {
   return u / sqrt(max(1e-4, 1.0 - u * u));
 }
 
+// Share of red, green and blue for a wavelength t, 0 at the red end and 1 at violet.
+vec3 spectrum(float t) {
+  vec3 d = (vec3(t) - vec3(0.08, 0.5, 0.92)) / vec3(0.22, 0.2, 0.22);
+  return exp(-d * d);
+}
+
 vec3 tap(vec2 q) { return texture2D(u_tex, q / u_res).rgb; }
 
 vec3 frosted(vec2 q) {
@@ -131,17 +141,28 @@ void main() {
   vec3 N = normalize(vec3(g * sl, 1.0));
   vec3 I = vec3(0.0, 0.0, -1.0);
 
+  // Seven wavelengths, red end to violet end; each channel's weights sum to 1.
   vec3 col = vec3(0.0);
   vec3 path = vec3(0.0);
-  for (int c = 0; c < 3; c++) {
-    float n = u_ior + (float(c) - 1.0) * u_disp;
+  for (int c = 0; c < 7; c++) {
+    float t = float(c) / 6.0;
+    float n = u_ior + (t - 0.5) * 2.0 * u_disp;
+    vec3 w = spectrum(t);
     vec3 r = refract(I, N, 1.0 / max(1.0, n));
     vec2 q = p + r.xy / max(0.05, -r.z) * u_thick;
     vec3 lq = castLight(q);
     vec3 seen = frosted(q) * min(lq, vec3(1.0)) + max(lq - 1.0, 0.0) * warm;
-    if (c == 0) col.r = seen.r; else if (c == 1) col.g = seen.g; else col.b = seen.b;
-    if (c == 1) path = vec3(u_thick / max(0.05, -r.z));
+    col += seen * w;
+    path += w * u_thick / max(0.05, -r.z);
   }
+  // Normalise by the summed weights of each channel.
+  vec3 wsum = vec3(0.0);
+  for (int c = 0; c < 7; c++) {
+    float t = float(c) / 6.0;
+    wsum += spectrum(t);
+  }
+  col /= wsum;
+  path /= wsum;
   // Soda-lime glass absorbs a little red and blue: its thick edges look green.
   col *= exp(-path / u_dpr * vec3(0.0016, 0.0007, 0.0012));
 
@@ -149,8 +170,17 @@ void main() {
   float f0 = pow((u_ior - 1.0) / (u_ior + 1.0), 2.0);
   float fres = f0 + (1.0 - f0) * pow(1.0 - N.z, 5.0);
   vec3 R = reflect(I, N);
+  // The studio, projected onto a plane above the glass: a key softbox towards the light, a fill opposite.
+  vec2 a = R.xy / max(R.z, 0.08);
+  vec2 ax = normalize(u_light + vec2(1e-4));
+  vec2 ay = vec2(-ax.y, ax.x);
+  vec2 k = a - ax * 1.15;
+  float key = smoothstep(0.36, 0.22, abs(dot(k, ax))) * smoothstep(0.78, 0.58, abs(dot(k, ay)));
+  vec2 f = a + ax * 1.5;
+  float fill = smoothstep(0.5, 0.3, abs(dot(f, ax))) * smoothstep(0.9, 0.6, abs(dot(f, ay)));
   float facing = max(dot(normalize(R), L), 0.0);
-  vec3 env = mix(vec3(u_tone > 0.5 ? 0.02 : 0.1), vec3(1.0), pow(facing, 3.0));
+  vec3 base = vec3(u_tone > 0.5 ? 0.02 : 0.12);
+  vec3 env = base + warm * (key * 1.1 + fill * 0.32) + vec3(pow(facing, 6.0) * 0.25);
   col = mix(col, env, clamp(fres, 0.0, 1.0));
   vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
   float nh = max(dot(N, H), 0.0);

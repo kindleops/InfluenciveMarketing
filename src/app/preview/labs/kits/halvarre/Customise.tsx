@@ -38,7 +38,7 @@ function ColourField({ label, role, value, against, need, onChange }: { label: s
       <input id={`${id}-c`} type="color" value={`#${value}`} onChange={(e) => onChange(e.target.value.slice(1))} aria-label={`${label} colour picker`} />
       <div className={s.colourText}>
         <label htmlFor={id}>
-          {label} <span>{role}</span>
+          {label} {label.toLowerCase() !== role ? <span>{role}</span> : null}
         </label>
         <input
           id={id}
@@ -135,11 +135,11 @@ export function Customise({ cfg, set, reset, pal, onZip, onCorrect }: { cfg: Kit
               </label>
             ))}
           </div>
-          <ColourField label="Snow" role="surface" value={cfg.paper} onChange={(v) => set("paper", v)} />
-          <ColourField label="Spruce" role="ink" value={cfg.ink} against={pal.paper} need={7} onChange={(v) => set("ink", v)} />
-          <ColourField label="Lingonberry" role="accent" value={cfg.accent} against={pal.paper} need={4.5} onChange={(v) => set("accent", v)} />
-          <ColourField label="Birch" role="material" value={cfg.board} onChange={(v) => set("board", v)} />
-          <p className={s.hint}>Ratios are against Snow. Lichen, Frost, Polar night and the on-dark colours are derived to keep their own contrast targets.</p>
+          <ColourField label={pal.names.paper} role="surface" value={cfg.paper} onChange={(v) => set("paper", v)} />
+          <ColourField label={pal.names.ink} role="ink" value={cfg.ink} against={pal.paper} need={7} onChange={(v) => set("ink", v)} />
+          <ColourField label={pal.names.accent} role="accent" value={cfg.accent} against={pal.paper} need={4.5} onChange={(v) => set("accent", v)} />
+          <ColourField label={pal.names.board} role="material" value={cfg.board} onChange={(v) => set("board", v)} />
+          <p className={s.hint}>Ratios are against {pal.names.paper === "Surface" ? "the surface" : pal.names.paper}. Lichen, Frost, Polar night and the on-dark colours are derived to keep their own contrast targets.</p>
           {/* Announced politely, as in the Fenwright kit; the book's own text and the fictional labels stay readable whatever is chosen. */}
           <div className={s.checkBox} aria-live="polite">
             {failing.length ? (

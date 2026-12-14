@@ -69,16 +69,22 @@ const linkAs = ({ href, children, ...rest }: { href: string; className?: string;
 export default function MegaLive() {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.6);
+  const [left, setLeft] = useState(0);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setK(Math.min(1, el.clientWidth / W)));
+    // Fills its plate, up to a little over full size on a wide lead plate, and centres in what is left.
+    const ro = new ResizeObserver(() => {
+      const next = Math.min(1.3, el.clientWidth / W);
+      setK(next);
+      setLeft(Math.max(0, (el.clientWidth - W * next) / 2));
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
   return (
     <div ref={box} className={s.megaBox} style={{ height: H * k }}>
-      <div className={s.megaScale} style={{ width: W, height: H, transform: `scale(${k})` }}>
+      <div className={s.megaScale} style={{ width: W, height: H, left, transform: `scale(${k})` }}>
         <div className={s.megaPage} aria-hidden="true">
           <p className={s.megaKicker}>Datumvale · fictional company · example data</p>
           <p className={s.megaHero}>One record for every building you survey.</p>

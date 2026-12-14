@@ -57,6 +57,7 @@ export const COLUMNS: [number, number, number, number][] = [
 const SLOT_Y = [0.3, 3.0];
 const BACK = -9;
 const AZ_MAX = 0.62;
+const MIN_SCALE = 0.3;
 
 export type LightState = { az: number; el: number; preset: number };
 
@@ -108,6 +109,19 @@ const smooth = (a: number, b: number, x: number) => {
   const t = clamp((x - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
 };
+
+function isSoftware(g: GL): boolean {
+  try {
+    let name = String(g.getParameter(g.RENDERER) ?? "");
+    if (/^webkit webgl$/i.test(name)) {
+      const ext = g.getExtension("WEBGL_debug_renderer_info");
+      if (ext) name = String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? "");
+    }
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
 
 /** Returns null when the poster should stay (no WebGL, no highp, Save-Data, compile failure). */
 export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOptions = {}): LightRoom | null {
@@ -168,8 +182,12 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
 
   // Resolution governor.
   const maxDpr = 1.5;
-  let motionScale = 0.62;
-  let slow = false;
+  // A software rasteriser (SwiftShader, llvmpipe) is told apart up front: it
+  // gets the still frame at a lighter scale and draws only for input.
+  const software = isSoftware(g);
+  let motionScale = software ? MIN_SCALE : 0.62;
+  let slow = software;
+  const restScale = software ? 0.72 : 1;
   const gaps: number[] = [];
   let lastTick = 0;
 
@@ -260,13 +278,14 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   const govern = (now: number) => {
     if (lastTick) gaps.push(now - lastTick);
     lastTick = now;
-    if (gaps.length < 20) return;
+    if (gaps.length < 8) return;
     const sorted = [...gaps].sort((x, y) => x - y);
-    const median = sorted[10];
+    const median = sorted[4];
     gaps.length = 0;
-    if (median > 26 && motionScale > 0.36) motionScale = Math.max(0.36, motionScale * 0.8);
+    if (median > 26 && motionScale > MIN_SCALE) motionScale = Math.max(MIN_SCALE, motionScale * (median > 80 ? 0.6 : 0.8));
     else if (median < 18.5 && motionScale < 0.85) motionScale = Math.min(0.85, motionScale * 1.1);
-    if (median > 70 && motionScale <= 0.36) slow = true;
+    // Still slow at the smallest scale: a software renderer. Draw only for input.
+    if (median > 90 && motionScale <= MIN_SCALE) slow = true;
   };
 
   const loop = (now: number) => {
@@ -294,9 +313,9 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
       return;
     }
     lastTick = 0;
-    if (!settled || drawnScale < 1) {
+    if (!settled || drawnScale < restScale) {
       // The light has come to rest: one frame at full resolution and quality, then idle.
-      draw(now, 1, 1);
+      draw(now, restScale, 1);
       settled = true;
     }
   };
@@ -313,7 +332,11 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   });
   io.observe(canvas);
   let resizeTimer = 0;
+  let seen = `${canvas.clientWidth}x${canvas.clientHeight}`;
   const ro = new ResizeObserver(() => {
+    const size = `${canvas.clientWidth}x${canvas.clientHeight}`;
+    if (size === seen) return;
+    seen = size;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       settled = false;
@@ -337,7 +360,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   canvas.addEventListener("webglcontextlost", lost);
 
   // The first frame is the full-quality still, so the poster hands over to an equal image.
-  draw(performance.now(), 1, 1);
+  draw(performance.now(), restScale, 1);
   settled = true;
   if (ambientOn()) wake();
 

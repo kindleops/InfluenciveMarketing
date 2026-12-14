@@ -1,6 +1,7 @@
 /* Mega-menu · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme: --a-ink, --a-ink-2 (secondary text), --a-field (panel), --a-line,
-   --a-accent, --a-font. All have fallbacks. Switches to the phone sheet when
+   --a-accent, --a-font, --a-mega-preview (the preview column) and
+   --a-mega-bleed (how far the panel extends past the bar). All have fallbacks. Switches to the phone sheet when
    the navigation itself is narrower than 900px (container query). */
 
 .root {
@@ -82,8 +83,9 @@
 
 .panel {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(-1 * var(--a-mega-bleed, 0px));
+  right: calc(-1 * var(--a-mega-bleed, 0px));
+  padding: 0 var(--a-mega-bleed, 0px);
   top: 100%;
   z-index: 50;
   background: var(--field);
@@ -102,7 +104,7 @@
 
 .panelInner {
   display: grid;
-  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr) minmax(220px, 1fr);
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr) var(--a-mega-preview, minmax(220px, 1fr));
   gap: 40px;
   padding: 32px 0 36px;
 }

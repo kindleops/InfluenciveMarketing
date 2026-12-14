@@ -500,3 +500,201 @@
   color: var(--fw-accent-on-ink);
   border-color: var(--fw-accent-on-ink);
 }
+
+/* ---------- from the drawing to the street (scroll-driven render) ---------- */
+
+.built {
+  --b1: 0;
+  --b2: 0;
+  --b3: 0;
+  position: relative;
+  height: 340vh;
+  margin: clamp(24px, 4vw, 56px) 0 0;
+  border-top: 1px solid var(--fw-rule);
+}
+
+.builtStage {
+  position: sticky;
+  top: var(--fw-header);
+  height: calc(100vh - var(--fw-header));
+  height: calc(100svh - var(--fw-header));
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+.builtInner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: clamp(14px, 2vh, 24px);
+  align-items: end;
+}
+
+.builtHead {
+  grid-column: 1 / span 8;
+  display: grid;
+  gap: 10px;
+}
+
+.builtFigure {
+  grid-column: 1 / span 9;
+  grid-row: 2;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.builtSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--fw-header) - 220px);
+  border: 1px solid var(--fw-rule);
+  background: var(--fw-paper);
+}
+
+.builtCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fw-size-note);
+  color: var(--fw-graphite);
+}
+
+.builtSteps {
+  grid-column: 10 / -1;
+  grid-row: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  align-self: center;
+}
+
+.builtSteps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--fw-rule);
+  opacity: 0.45;
+  transition: opacity 300ms ease;
+}
+
+.builtSteps li[data-on] {
+  opacity: 1;
+}
+
+.builtSteps li p {
+  grid-column: 2;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fw-graphite);
+}
+
+.builtNo {
+  grid-row: 1 / span 2;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--fw-ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.builtSteps li[data-on] .builtNo {
+  background: var(--fw-ink);
+  color: var(--fw-paper);
+}
+
+.builtTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 78;
+}
+
+.builtTone {
+  opacity: var(--b1);
+}
+
+.builtWindowsLit {
+  opacity: calc(var(--b3) * 0.55);
+}
+
+.builtLight {
+  opacity: var(--b2);
+}
+
+.builtPlace {
+  opacity: var(--b3);
+}
+
+.builtLines {
+  opacity: calc(1 - var(--b1) * 0.35 - var(--b3) * 0.3);
+}
+
+@media (max-width: 860px) {
+  .built {
+    height: 300vh;
+  }
+
+  .builtInner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .builtHead,
+  .builtFigure,
+  .builtSteps {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .builtSvg {
+    max-height: none;
+  }
+
+  /* on phones only the current step is shown, under the drawing */
+  .builtSteps li {
+    display: none;
+    border-top: 0;
+    padding: 0;
+  }
+
+  .builtSteps li[data-on] {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .built {
+    --b1: 1;
+    --b2: 1;
+    --b3: 1;
+    height: auto;
+    padding: clamp(32px, 5vw, 72px) 0;
+  }
+
+  .builtStage {
+    position: static;
+    height: auto;
+  }
+
+  .builtSteps li,
+  .builtSteps li[data-on] {
+    display: grid;
+    opacity: 1;
+  }
+
+  .builtSteps li[data-on] .builtNo {
+    background: none;
+    color: inherit;
+  }
+}

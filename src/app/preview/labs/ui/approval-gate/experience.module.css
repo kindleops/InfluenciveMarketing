@@ -4,31 +4,31 @@
    width axis carries the hierarchy; Plex Mono carries hashes and times. */
 
 .root {
-  --night: #08111d;
-  --panel: #0d1828;
-  --panel-2: #111f33;
-  --ink: #e9eef6;
-  --ink-2: #a3b2c7;
-  --ink-3: #8193ab;
-  --line: rgba(163, 190, 228, 0.14);
-  --line-2: rgba(163, 190, 228, 0.28);
-  --mint: #74ddb0;
-  --amber: #f0c35a;
-  --blue: #86aefc;
-  --rose: #f29a86;
+  --e-night: #08111d;
+  --e-panel: #0d1828;
+  --e-panel-2: #111f33;
+  --e-ink: #e9eef6;
+  --e-ink-2: #a3b2c7;
+  --e-ink-3: #8193ab;
+  --e-line: rgba(163, 190, 228, 0.14);
+  --e-line-2: rgba(163, 190, 228, 0.28);
+  --e-mint: #74ddb0;
+  --e-amber: #f0c35a;
+  --e-blue: #86aefc;
+  --e-rose: #f29a86;
   container-type: inline-size;
   position: relative;
   width: 100%;
   height: 100%;
   min-height: 640px;
-  color: var(--ink);
+  color: var(--e-ink);
   font-family: var(--l-sans);
   font-size: 15px;
   line-height: 1.5;
   background:
     radial-gradient(120% 80% at 78% -10%, rgba(80, 130, 220, 0.16), transparent 60%),
     radial-gradient(60% 50% at 0% 100%, rgba(116, 221, 176, 0.06), transparent 70%),
-    var(--night);
+    var(--e-night);
   overflow: clip;
 }
 
@@ -58,7 +58,7 @@
 
 .muted {
   display: block;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 13.5px;
 }
 
@@ -70,7 +70,7 @@
   gap: 18px;
   min-height: 52px;
   padding: 0 22px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--e-line);
   background: rgba(8, 17, 29, 0.6);
   font-size: 13.5px;
 }
@@ -88,17 +88,17 @@
 .mark {
   width: 20px;
   height: 20px;
-  color: var(--ink);
+  color: var(--e-ink);
 }
 
 .crumbs {
   display: inline-flex;
   gap: 8px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .crumbs span:last-child {
-  color: var(--ink);
+  color: var(--e-ink);
 }
 
 .env {
@@ -109,7 +109,7 @@
   padding: 3px 10px 3px 8px;
   border: 1px solid rgba(240, 195, 90, 0.4);
   border-radius: 999px;
-  color: var(--amber);
+  color: var(--e-amber);
   font-size: 12.5px;
   font-variation-settings: "wdth" 90;
 }
@@ -118,11 +118,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--e-amber);
 }
 
 .example {
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 12.5px;
   font-variation-settings: "wdth" 88;
 }
@@ -140,7 +140,7 @@
   align-content: start;
   gap: 14px;
   padding: 22px 18px;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--e-line);
   background: rgba(13, 24, 40, 0.55);
 }
 
@@ -148,7 +148,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-variation-settings: "wdth" 92;
 }
 
@@ -170,8 +170,8 @@
 }
 
 .queue li[aria-current] {
-  background: var(--panel-2);
-  border-color: var(--line-2);
+  background: var(--e-panel-2);
+  border-color: var(--e-line-2);
 }
 
 .qName {
@@ -182,21 +182,21 @@
 .qBuild {
   font-family: var(--l-code);
   font-size: 12px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .qState {
   grid-column: 1 / -1;
   font-size: 12.5px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .queue li[aria-current] .qState {
-  color: var(--amber);
+  color: var(--e-amber);
 }
 
 .root[data-stage="live"] .queue li[aria-current] .qState {
-  color: var(--mint);
+  color: var(--e-mint);
 }
 
 .railFacts {
@@ -204,12 +204,12 @@
   gap: 2px;
   margin: 8px 0 0;
   padding-top: 14px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--e-line);
   font-size: 13px;
 }
 
 .railFacts dt {
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .railFacts dd {
@@ -230,12 +230,12 @@
 
 .kicker {
   margin: 0 0 6px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 14px;
 }
 
 .kicker .mono {
-  color: var(--ink);
+  color: var(--e-ink);
 }
 
 .title {
@@ -252,15 +252,15 @@
   padding: 8px 14px;
   font: inherit;
   font-size: 14px;
-  color: var(--ink);
+  color: var(--e-ink);
   background: transparent;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--e-line-2);
   border-radius: 6px;
   cursor: pointer;
 }
 
 .ghost:hover {
-  background: var(--panel-2);
+  background: var(--e-panel-2);
 }
 
 /* ---- pipeline ---- */
@@ -289,11 +289,11 @@
   left: 34px;
   right: 6px;
   height: 2px;
-  background: var(--line-2);
+  background: var(--e-line-2);
 }
 
 .pipe li[data-state="done"]:not(:last-child)::after {
-  background: linear-gradient(90deg, var(--mint), rgba(116, 221, 176, 0.5));
+  background: linear-gradient(90deg, var(--e-mint), rgba(116, 221, 176, 0.5));
 }
 
 .node {
@@ -305,9 +305,9 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1.5px solid var(--line-2);
-  background: var(--night);
-  color: var(--ink-2);
+  border: 1.5px solid var(--e-line-2);
+  background: var(--e-night);
+  color: var(--e-ink-2);
   font-family: var(--l-code);
   font-size: 12px;
 }
@@ -319,20 +319,20 @@
 
 .pipe li[data-state="done"] .node {
   color: #062014;
-  background: var(--mint);
-  border-color: var(--mint);
+  background: var(--e-mint);
+  border-color: var(--e-mint);
 }
 
 .pipe li[data-state="current"] .node {
-  color: var(--amber);
-  border-color: var(--amber);
+  color: var(--e-amber);
+  border-color: var(--e-amber);
   box-shadow: 0 0 0 4px rgba(240, 195, 90, 0.14);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
 .root[data-stage="starting"] .pipe li:last-child .node {
-  color: var(--blue);
-  border-color: var(--blue);
+  color: var(--e-blue);
+  border-color: var(--e-blue);
   box-shadow: 0 0 0 4px rgba(134, 174, 252, 0.16);
 }
 
@@ -353,23 +353,23 @@
 
 .pipeNote {
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .pipe li[data-state="current"] .pipeNote {
-  color: var(--amber);
+  color: var(--e-amber);
 }
 
 .root[data-stage="live"] .pipe li:last-child .pipeNote {
-  color: var(--mint);
+  color: var(--e-mint);
 }
 
 .root[data-stage="starting"] .pipe li:last-child .pipeNote {
-  color: var(--blue);
+  color: var(--e-blue);
 }
 
 .root[data-stage="held"] .pipe li:last-child .pipeNote {
-  color: var(--rose);
+  color: var(--e-rose);
 }
 
 /* ---- content grid ---- */
@@ -393,9 +393,9 @@
 .changes {
   grid-area: changes;
   padding: 20px 22px 22px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--e-line);
   border-radius: 10px;
-  background: linear-gradient(180deg, var(--panel), rgba(13, 24, 40, 0.4));
+  background: linear-gradient(180deg, var(--e-panel), rgba(13, 24, 40, 0.4));
 }
 
 .audit {
@@ -406,7 +406,7 @@
   margin: 0 0 4px;
   font-size: 13.5px;
   font-weight: 620;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-variation-settings: "wdth" 96;
 }
 
@@ -414,7 +414,7 @@
   margin: 18px 0 8px;
   font-size: 13.5px;
   font-weight: 620;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-variation-settings: "wdth" 96;
 }
 
@@ -442,28 +442,28 @@
   font-size: 12px;
   font-weight: 650;
   font-variation-settings: "wdth" 90;
-  color: var(--ink-2);
-  border: 1.5px dashed var(--line-2);
+  color: var(--e-ink-2);
+  border: 1.5px dashed var(--e-line-2);
 }
 
 .people li[data-done] .avatar {
   color: #062014;
-  background: var(--mint);
-  border: 1.5px solid var(--mint);
+  background: var(--e-mint);
+  border: 1.5px solid var(--e-mint);
 }
 
 /* The gate itself, set large: a deliberate, physical hold. */
 .gate {
   --a-gate-field: linear-gradient(180deg, #13223a 0, #0d1828 160px);
-  --a-gate-ink: var(--ink);
-  --a-gate-ink-2: var(--ink-2);
-  --a-gate-line: var(--line-2);
+  --a-gate-ink: var(--e-ink);
+  --a-gate-ink-2: var(--e-ink-2);
+  --a-gate-line: var(--e-line-2);
   --a-gate-line-2: rgba(163, 190, 228, 0.42);
-  --a-gate-act: var(--mint);
+  --a-gate-act: var(--e-mint);
   --a-gate-act-ink: #04170e;
   --a-gate-hold-fill: rgba(4, 23, 14, 0.3);
-  --a-gate-wait: var(--amber);
-  --a-gate-ok: var(--mint);
+  --a-gate-wait: var(--e-amber);
+  --a-gate-ok: var(--e-mint);
   --a-gate-wash: rgba(134, 174, 252, 0.07);
   --a-gate-sheen: rgba(200, 220, 255, 0.1);
   --a-gate-focus: #b8ceff;
@@ -501,12 +501,12 @@
 }
 
 .add {
-  color: var(--mint);
+  color: var(--e-mint);
   font-family: var(--l-code);
 }
 
 .del {
-  color: var(--rose);
+  color: var(--e-rose);
   font-family: var(--l-code);
 }
 
@@ -519,11 +519,11 @@
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  background: var(--mint);
+  background: var(--e-mint);
 }
 
 .diffBar i[data-k="del"] {
-  background: var(--rose);
+  background: var(--e-rose);
 }
 
 .commits,
@@ -544,12 +544,12 @@
   grid-template-columns: 70px minmax(0, 1fr);
   gap: 12px;
   padding: 7px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--e-line);
 }
 
 .hash {
   font-size: 12.5px;
-  color: var(--blue);
+  color: var(--e-blue);
   padding-top: 1px;
 }
 
@@ -570,7 +570,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--mint);
+  background: var(--e-mint);
   box-shadow: 0 0 0 3px rgba(116, 221, 176, 0.16);
 }
 
@@ -579,17 +579,17 @@
   grid-template-columns: 76px minmax(0, 1fr);
   gap: 12px;
   padding: 7px 0;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
+  border-top: 1px solid var(--e-line);
+  color: var(--e-ink-2);
 }
 
 .trail li:last-child {
-  color: var(--ink);
+  color: var(--e-ink);
 }
 
 .trail time {
   font-size: 12.5px;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
   padding-top: 1px;
 }
 

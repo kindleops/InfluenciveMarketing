@@ -1,0 +1,533 @@
+/* Mega-menu Experience: the Datumvale home page (fictional), limestone and
+   forest ink, Instrument Serif display, Schibsted Grotesk for the interface. */
+
+.root {
+  --s-bg: #efede6;
+  --s-panel: #f8f7f3;
+  --s-ink: #13201b;
+  --s-ink-2: #56615b;
+  --s-line: rgba(19, 32, 27, 0.12);
+  --s-accent: #cf5326;
+  --s-deep: #11302a;
+  container: dvx / inline-size;
+  width: 100%;
+  height: 100%;
+  min-height: min(860px, max(620px, 88svh));
+  display: flex;
+  flex-direction: column;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--l-grotesk, ui-sans-serif, system-ui, sans-serif);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 3px;
+}
+
+.site {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* A containing block for the phone sheet (position: fixed), so it stays in the site. */
+  transform: translateZ(0);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bar {
+  position: relative;
+  z-index: 30;
+  padding: 0 clamp(16px, 4cqi, 56px);
+  background: color-mix(in srgb, var(--s-bg) 94%, transparent);
+  border-bottom: 1px solid var(--s-line);
+  --a-ink: var(--s-ink);
+  --a-ink-2: var(--s-ink-2);
+  --a-field: var(--s-panel);
+  --a-line: var(--s-line);
+  --a-accent: var(--s-accent);
+  --a-font: var(--l-grotesk, ui-sans-serif, system-ui, sans-serif);
+  --a-mega-preview: minmax(260px, 1.25fr);
+  --a-mega-bleed: clamp(16px, 4cqi, 56px);
+}
+
+.bar > nav > div:first-child {
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--s-ink);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand svg {
+  width: 20px;
+  height: 20px;
+  color: var(--s-accent);
+}
+
+.signin {
+  padding: 8px 10px;
+  color: var(--s-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.signin:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--s-ink);
+  color: var(--s-bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cta:hover {
+  background: #22382f;
+}
+
+.ghost {
+  display: inline-block;
+  padding: 10px 4px;
+  color: var(--s-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+/* The page dims while a panel is open, as on a real site. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(19, 32, 27, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.site:has(nav[data-open]) .scrim {
+  opacity: 1;
+}
+
+/* Hero */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 4cqi, 56px);
+  align-items: center;
+  padding: clamp(28px, 5cqi, 72px) clamp(16px, 4cqi, 56px) clamp(20px, 3cqi, 40px);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--x-serif), Georgia, serif;
+  font-size: clamp(44px, 6.4cqi, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.headline em {
+  color: var(--s-accent);
+}
+
+.lede {
+  max-width: 34ch;
+  margin: 22px 0 28px;
+  font-size: clamp(16px, 1.5cqi, 19px);
+  line-height: 1.5;
+  color: var(--s-ink-2);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.artWrap {
+  position: relative;
+  align-self: stretch;
+  min-height: 320px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 70% 20%, rgba(207, 83, 38, 0.16), transparent 60%),
+    radial-gradient(80% 90% at 20% 100%, #1d4a3f, transparent 70%),
+    var(--s-deep);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.heroArt {
+  position: absolute;
+  inset: 4% 2% 2%;
+  width: 96%;
+  height: 94%;
+}
+
+.plumb {
+  stroke: rgba(232, 239, 233, 0.28);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 4;
+}
+
+.floor {
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.slab {
+  fill: rgba(232, 239, 233, 0.05);
+  stroke: #e8efe9;
+  stroke-width: 1.1;
+}
+
+.slabAcc {
+  fill: rgba(207, 83, 38, 0.16);
+  stroke: #f08a62;
+}
+
+.edge {
+  fill: rgba(232, 239, 233, 0.12);
+  stroke: rgba(232, 239, 233, 0.5);
+  stroke-width: 0.6;
+}
+
+.wallLine {
+  fill: none;
+  stroke: #e8efe9;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.dust {
+  fill: #9fe3c8;
+}
+
+.datum path {
+  fill: none;
+  stroke: var(--s-accent);
+  stroke-width: 1.2;
+}
+
+.datum path + path {
+  fill: var(--s-accent);
+  stroke: none;
+}
+
+.datum text {
+  fill: #f2b39a;
+  font-size: 12px;
+  font-family: var(--l-code, ui-monospace, monospace);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3cqi, 40px);
+  margin: 0;
+  padding: 18px clamp(16px, 4cqi, 56px) 24px;
+  list-style: none;
+  border-top: 1px solid var(--s-line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--s-ink-2);
+}
+
+.strip b {
+  display: block;
+  color: var(--s-ink);
+  font-weight: 600;
+}
+
+.caption {
+  margin: 0;
+  padding: 10px clamp(16px, 4cqi, 56px) 14px;
+  font-size: 12.5px;
+  color: var(--s-ink-2);
+  border-top: 1px solid var(--s-line);
+}
+
+/* The preview pane */
+.pv {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.pvFrame {
+  aspect-ratio: 240 / 150;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
+    #ecebe4;
+  box-shadow: inset 0 0 0 1px var(--s-line);
+  overflow: hidden;
+}
+
+.pvArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pvCap {
+  display: grid;
+  gap: 3px;
+  font-size: 15px;
+}
+
+.pvCap b {
+  font-weight: 650;
+}
+
+.pvCap span {
+  font-size: 13.5px;
+  color: var(--s-ink-2);
+}
+
+/* Drawing manner (global classes inside the drawings) */
+.pvArt :global(.dw-ln) {
+  fill: none;
+  stroke: var(--s-ink);
+  stroke-width: 1.1;
+}
+
+.pvArt :global(.dw-wall) {
+  fill: none;
+  stroke: var(--s-ink);
+  stroke-width: 3;
+}
+
+.pvArt :global(.dw-hair) {
+  fill: none;
+  stroke: rgba(19, 32, 27, 0.45);
+  stroke-width: 0.7;
+}
+
+.pvArt :global(.dw-poche) {
+  fill: var(--s-ink);
+}
+
+.pvArt :global(.dw-paper) {
+  fill: #fbfaf6;
+  stroke: var(--s-ink);
+  stroke-width: 0.9;
+}
+
+.pvArt :global(.dw-wash) {
+  fill: rgba(19, 32, 27, 0.1);
+  stroke: rgba(19, 32, 27, 0.4);
+  stroke-width: 0.6;
+}
+
+.pvArt :global(.dw-wash-acc) {
+  fill: rgba(207, 83, 38, 0.16);
+  stroke: var(--s-accent);
+  stroke-width: 0.8;
+}
+
+.pvArt :global(.dw-acc) {
+  fill: none;
+  stroke: var(--s-accent);
+  stroke-width: 1.4;
+}
+
+.pvArt :global(.dw-ring) {
+  stroke-width: 0.7;
+  opacity: 0.6;
+}
+
+.pvArt :global(.dw-dot) {
+  fill: var(--s-ink);
+}
+
+.pvArt :global(.dw-pin) {
+  fill: var(--s-accent);
+}
+
+.pvArt :global(.dw-pin-done) {
+  fill: #3f7d64;
+}
+
+.pvArt :global(.dw-pin-t) {
+  fill: #fff;
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.pvArt :global(.dw-t),
+.pvArt :global(.dw-td),
+.pvArt :global(.dw-th) {
+  fill: var(--s-ink);
+  font-size: 8.5px;
+}
+
+.pvArt :global(.dw-th) {
+  fill: var(--s-ink-2);
+  font-weight: 600;
+}
+
+.pvArt :global(.dw-td) {
+  font-family: var(--l-code, ui-monospace, monospace);
+  font-size: 7.5px;
+}
+
+.pvArt :global(.dw-done) {
+  fill: var(--s-ink-2);
+  text-decoration: line-through;
+}
+
+.pvArt :global(.dw-acc-t) {
+  fill: var(--s-accent);
+  font-size: 8.5px;
+  font-weight: 650;
+}
+
+.pvArt :global(.dw-check) {
+  fill: #fbfaf6;
+  stroke: var(--s-ink);
+  stroke-width: 0.9;
+}
+
+.pvArt :global(.dw-check-on) {
+  fill: var(--s-ink);
+}
+
+.pvArt :global(.dw-tick) {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+
+.pvArt :global(.dw-box) :global(.dw-top) {
+  fill: #fbfaf6;
+}
+
+.pvArt :global(.dw-box) :global(.dw-left) {
+  fill: #d9d7cf;
+}
+
+.pvArt :global(.dw-box) :global(.dw-right) {
+  fill: #c4c2b9;
+}
+
+.pvArt :global(.dw-box) path {
+  stroke: var(--s-ink);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.pvArt :global(.dw-box-acc) :global(.dw-top) {
+  fill: #f6d6c8;
+}
+
+.pvArt :global(.dw-box-acc) :global(.dw-left) {
+  fill: #e9a88c;
+}
+
+.pvArt :global(.dw-box-acc) :global(.dw-right) {
+  fill: #d98563;
+}
+
+.pvArt :global(.dw-arch) {
+  fill: #fbfaf6;
+  stroke: var(--s-ink);
+  stroke-width: 1.1;
+}
+
+.pvArt :global(.dw-arch-acc) {
+  fill: rgba(207, 83, 38, 0.2);
+  stroke: var(--s-accent);
+}
+
+.pvArt :global(.dw-river) {
+  fill: none;
+  stroke: #9cc3cf;
+  stroke-width: 9;
+}
+
+.pvArt :global(.dw-street) {
+  fill: none;
+  stroke: #fbfaf6;
+  stroke-width: 5;
+}
+
+/* Tablet: the drawing goes under the copy. */
+@container dvx (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artWrap {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Phones: the navigation sheet is the first screen; the site waits beneath it. */
+@container dvx (max-width: 899px) {
+  .bar {
+    --a-mega-bleed: 0px;
+  }
+
+  .bar > nav > div:first-child {
+    min-height: 60px;
+  }
+
+  .bar :global(a[href="#signin"]) {
+    display: none;
+  }
+
+  .pvFrame {
+    border-radius: 14px;
+  }
+
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor {
+    animation: none;
+  }
+
+  .scrim {
+    transition: none;
+  }
+}
+
+.root[data-still] .floor {
+  animation: none;
+}
+
+.root[data-still] .scrim {
+  transition: none;
+}

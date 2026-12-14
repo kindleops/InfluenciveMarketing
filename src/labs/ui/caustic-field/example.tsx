@@ -7,7 +7,7 @@ export default function Example() {
   return (
     <div style={{ fontFamily: "system-ui", display: "grid", gap: 24, padding: 24 }}>
       <section style={{ position: "relative", minHeight: 360, color: "#f2efe8", padding: 32, overflow: "hidden" }}>
-        <CausticField seed={3} />
+        <CausticField seed={3} ripples lightPosition={[0.7, -0.1]} />
         <h1 style={{ position: "relative", margin: 0 }}>Light through water</h1>
       </section>
       <section style={{ position: "relative", minHeight: 200 }}>

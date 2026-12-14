@@ -197,7 +197,24 @@
   min-block-size: 0;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "toolbar" "notice" "table" "caption";
   background: var(--cw-table);
+}
+
+.toolbar {
+  grid-area: toolbar;
+}
+
+.notice {
+  grid-area: notice;
+}
+
+.area {
+  grid-area: table;
+}
+
+.caption {
+  grid-area: caption;
 }
 
 .toolbar {
@@ -1431,12 +1448,55 @@
   }
 
   .head {
-    padding: 18px 16px 14px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 16px 16px 12px;
     border-right: 0;
   }
 
+  .head > :not(.title) {
+    grid-column: 1 / -1;
+  }
+
+  .head > .badges {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: end;
+  }
+
   .title {
-    font-size: 34px;
+    font-size: 32px;
+  }
+
+  .lede {
+    font-size: 14px;
+  }
+
+  /* The composition first: the preview sits straight under the title, the
+     canvas tools follow it. */
+  .area {
+    order: 1;
+  }
+
+  .caption {
+    order: 2;
+  }
+
+  .toolbar {
+    order: 3;
+  }
+
+  .notice {
+    order: 0;
+  }
+
+  .railBody {
+    order: 4;
+  }
+
+  .inspector {
+    order: 5;
   }
 
   .toolbar {
@@ -1504,6 +1564,7 @@
     border-left: 0;
   }
 
+  .railBody :is(button, input, a),
   .inspector :is(button, input, a, summary, pre) {
     scroll-margin-top: calc(61px + min(52svh, 560px) + 12px);
     scroll-margin-bottom: 84px;

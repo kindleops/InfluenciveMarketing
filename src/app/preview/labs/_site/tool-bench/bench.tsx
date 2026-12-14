@@ -56,70 +56,70 @@ export function ToolPage({
   };
   return (
     <>
-    <LabsChrome division="tools">
-      <main id="main" className={`${s.main} ${variant ? s[variant] : ""}`} data-bench={variant ?? "graphite"}>
-        <div className={s.inner}>
-          <header className={s.strip}>
-            <div className={s.titleBlock}>
-              <p className={s.crumb}>
-                <Link href="/preview/labs/tools">Tools</Link>
-                <span aria-hidden="true">/</span>
-                <span>
-                  {info.code} · v{info.version} · {info.license}
-                </span>
-              </p>
-              <h1 className={s.title}>{info.title}</h1>
-            </div>
-            {lede ? <p className={s.lede}>{lede}</p> : null}
-            <div className={s.stripEnd}>
-              <p className={s.local}>
-                <span className={s.localDot} aria-hidden="true" />
-                Runs in this browser. Nothing is uploaded or stored.
-              </p>
-              <ShareLink />
-            </div>
-          </header>
+      <LabsChrome division="tools">
+        <main id="main" className={`${s.main} ${variant ? s[variant] : ""}`} data-bench={variant ?? "graphite"}>
+          <div className={s.inner}>
+            <header className={s.strip}>
+              <div className={s.titleBlock}>
+                <p className={s.crumb}>
+                  <Link href="/preview/labs/tools">Tools</Link>
+                  <span aria-hidden="true">/</span>
+                  <span>
+                    {info.code} · v{info.version} · {info.license}
+                  </span>
+                </p>
+                <h1 className={s.title}>{info.title}</h1>
+              </div>
+              {lede ? <p className={s.lede}>{lede}</p> : null}
+              <div className={s.stripEnd}>
+                <p className={s.local}>
+                  <span className={s.localDot} aria-hidden="true" />
+                  Runs in this browser. Nothing is uploaded or stored.
+                </p>
+                <ShareLink />
+              </div>
+            </header>
 
-          {children}
+            {children}
 
-          {works?.length ? (
-            <nav className={s.works} aria-label="Works with">
-              <p className={s.worksLabel}>Works with</p>
-              <ul className={s.worksList}>
-                {works.map((w) => (
-                  <li key={w.href + w.title}>
-                    <Link href={w.href} className={s.worksLink}>
-                      <span className={s.worksKind}>{w.kind}</span>
-                      <span className={s.worksTitle}>
-                        {w.title}
-                        <span aria-hidden="true" className={s.worksArrow}>
-                          →
+            {works?.length ? (
+              <nav className={s.works} aria-label="Works with">
+                <p className={s.worksLabel}>Works with</p>
+                <ul className={s.worksList}>
+                  {works.map((w) => (
+                    <li key={w.href + w.title}>
+                      <Link href={w.href} className={s.worksLink}>
+                        <span className={s.worksKind}>{w.kind}</span>
+                        <span className={s.worksTitle}>
+                          {w.title}
+                          <span aria-hidden="true" className={s.worksArrow}>
+                            →
+                          </span>
                         </span>
-                      </span>
-                      <span className={s.worksNote}>{w.note}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
+                        <span className={s.worksNote}>{w.note}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
 
-          <div className={s.doc}>
-            <section className={s.docBlock} aria-labelledby="how">
-              <h2 id="how">How it works</h2>
-              {how}
-            </section>
-            <section className={s.docBlock} aria-labelledby="limits">
-              <h2 id="limits">Limitations</h2>
-              {limits}
-            </section>
-            {extra}
-            <p className={s.service}>{service}</p>
+            <div className={s.doc}>
+              <section className={s.docBlock} aria-labelledby="how">
+                <h2 id="how">How it works</h2>
+                {how}
+              </section>
+              <section className={s.docBlock} aria-labelledby="limits">
+                <h2 id="limits">Limitations</h2>
+                {limits}
+              </section>
+              {extra}
+              <p className={s.service}>{service}</p>
+            </div>
           </div>
-        </div>
-      </main>
-    </LabsChrome>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        </main>
+      </LabsChrome>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
 }

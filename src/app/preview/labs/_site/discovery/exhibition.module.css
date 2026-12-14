@@ -5,6 +5,11 @@
 
 .exhibition {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.room > * {
+  min-width: 0;
 }
 
 /* ---------- floor plan ---------- */
@@ -71,7 +76,7 @@
 .room {
   --bg: #060709;
   position: relative;
-  padding: clamp(72px, 9vw, 136px) 0 clamp(88px, 10vw, 152px);
+  padding: clamp(48px, 5.5vw, 80px) 0 clamp(72px, 8vw, 120px);
   background: var(--bg);
   box-shadow: 0 0 0 100vmax var(--bg);
   clip-path: inset(0 -100vmax);
@@ -133,7 +138,7 @@
   column-gap: clamp(16px, 2.2vw, 32px);
   row-gap: 20px;
   align-items: end;
-  margin-bottom: clamp(40px, 5vw, 72px);
+  margin-bottom: clamp(28px, 3.4vw, 48px);
 }
 
 .roomNo {
@@ -147,7 +152,7 @@
 .roomTitle {
   grid-column: 1 / span 7;
   margin: 0;
-  font-size: clamp(56px, 9vw, 148px);
+  font-size: clamp(52px, 7vw, 112px);
   line-height: 0.86;
   font-weight: 800;
   font-variation-settings: "wdth" 118;
@@ -188,7 +193,7 @@
   font-variation-settings: normal;
   font-style: italic;
   letter-spacing: -0.035em;
-  font-size: clamp(80px, 14vw, 236px);
+  font-size: clamp(72px, 10vw, 168px);
   line-height: 0.8;
 }
 
@@ -202,7 +207,7 @@
   font-weight: 760;
   font-variation-settings: "wdth" 62;
   letter-spacing: -0.02em;
-  font-size: clamp(64px, 11vw, 180px);
+  font-size: clamp(56px, 8vw, 128px);
 }
 
 .room[data-room="type"] .roomText,
@@ -230,7 +235,7 @@
   font-weight: 860;
   font-variation-settings: "wdth" 125;
   letter-spacing: -0.055em;
-  font-size: clamp(52px, 7.6vw, 124px);
+  font-size: clamp(48px, 6.4vw, 104px);
 }
 
 /* ---------- the lead installation ---------- */
@@ -252,8 +257,13 @@
   padding-inline: var(--l-gutter);
 }
 
+.lead > article {
+  grid-column: 1 / span var(--span);
+  grid-row: 1 / span 2;
+}
+
 .leadAside {
-  grid-column: span var(--span);
+  grid-column: span var(--span) / -1;
   grid-row: 1;
   align-self: stretch;
   display: grid;

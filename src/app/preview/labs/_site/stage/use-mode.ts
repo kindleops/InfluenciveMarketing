@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { onUrlWrite, replaceQuery } from "../url-state";
 
 /* The page mode of a component page (F-15D §3): Experience or Developer,
@@ -50,11 +50,15 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 /** `enabled` is false on pages without an Experience: they are Developer only and leave the URL alone. */
 export function usePageMode(enabled: boolean) {
   const [mode, setState] = useState<PageMode>("experience");
+  // The mode as last chosen, ahead of the render: the write listener below
+  // runs inside setMode's own write, before React has the new state.
+  const current = useRef<PageMode>("experience");
 
   useBeforePaint(() => {
     if (!enabled) return;
     // Reading the URL once after hydration, before paint.
-    setState(readMode(new URLSearchParams(window.location.search)));
+    current.current = readMode(new URLSearchParams(window.location.search));
+    setState(current.current);
   }, [enabled]);
 
   // Another hook rewrote the query (a demo reset, or a demo that also uses
@@ -62,14 +66,16 @@ export function usePageMode(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     return onUrlWrite(() => {
+      const want = current.current;
       const q = new URLSearchParams(window.location.search);
-      if (readMode(q) !== mode || (mode === "developer" && !q.has("mode"))) writeMode(mode);
+      if (readMode(q) !== want || (want === "developer" && !q.has("mode"))) writeMode(want);
     });
-  }, [enabled, mode]);
+  }, [enabled]);
 
   const setMode = useCallback(
     (next: PageMode) => {
       if (!enabled) return;
+      current.current = next;
       setState(next);
       writeMode(next);
     },

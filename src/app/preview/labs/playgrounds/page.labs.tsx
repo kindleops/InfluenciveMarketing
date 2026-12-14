@@ -1,8 +1,8 @@
 import { LabsChrome } from "../_site/LabsChrome";
-import { DivisionGallery } from "../_site/discovery/DivisionGallery";
+import { Showcase } from "../_site/discovery/Division";
 import s from "../_site/division.module.css";
 
-export const metadata = { title: "Playgrounds" };
+export const metadata = { title: "Playgrounds", description: "Experiments with light, type and code that you can steer, share as a link and export." };
 
 export default function Page() {
   return (
@@ -11,9 +11,9 @@ export default function Page() {
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Playgrounds</p>
           <h1 className={s.title}>Playgrounds</h1>
-          <p className={s.lede}>Experiments with light, type and code that you can steer, share as a link and export.</p>
+          <p className={s.lede}>Experiments with light, type and code that you can steer, share as a link and export. The Composer is a proof of concept and is labelled experimental wherever it appears.</p>
         </header>
-        <DivisionGallery kind="playground" sizes={["folio"]} />
+        <Showcase kind="playground" ratio="13 / 24" />
       </main>
     </LabsChrome>
   );

@@ -3,10 +3,12 @@
  * Home. One governing idea: the practice is shown by its drawings. The hero
  * is an exploded axonometric that settles into place (CSS only; everything
  * is drawn from the first frame, and under reduced motion it is simply at
- * rest), then a section you can move, then three projects composed three
- * different ways. */
+ * rest), then the same project's elevation carried from drawing to street
+ * as you scroll, then a section you can move, then three projects composed
+ * three different ways. */
 
 import Link from "next/link";
+import { Built } from "../components/Built";
 import { Hero } from "../components/Hero";
 import { SectionCut } from "../components/SectionCut";
 import { ESSAY, PRINCIPLES, PROJECTS } from "../content";
@@ -26,6 +28,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <Built building={p1.slug} />
 
       <section className={`${site.wrap} ${h.cutSection}`} aria-labelledby="fw-cut-title">
         <div className={h.cutIntro}>

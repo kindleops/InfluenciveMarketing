@@ -52,6 +52,7 @@ import { useKitConfig } from "./useKitConfig";
 import { Customise } from "./Customise";
 import { Film } from "./Film";
 import { Launch } from "./Launch";
+import { Materials } from "./Materials";
 import s from "./kit.module.css";
 
 /* Halvarre identity book (K5). One client component holds the settings;
@@ -417,10 +418,10 @@ export function KitBook() {
 
             <div className={s.markRow}>
               <figure className={s.nightPlate}>
-                <svg viewBox={`-60 -60 ${wmW + 120} 220`} role="img" aria-label="Wordmark in Snow on Polar night">
+                <svg viewBox={`-60 -60 ${wmW + 120} 220`} role="img" aria-label={`Wordmark in ${pal.names.light} on Polar night`}>
                   <g dangerouslySetInnerHTML={{ __html: wordmarkGroup(0, 0, 100, pal.onNight) }} />
                 </svg>
-                <figcaption>On Polar night. Snow on {pal.night}, {pairs[5].ratio.toFixed(1)}:1.</figcaption>
+                <figcaption>On Polar night. {pal.names.light} on {pal.night}, {pairs[5].ratio.toFixed(1)}:1.</figcaption>
               </figure>
               <figure className={s.markPlate}>
                 <svg viewBox="-10 -10 120 120" role="img" aria-label="The Halvarre mark: a ring with a north tick, a peak above a horizon line and its reflection below">
@@ -528,18 +529,18 @@ export function KitBook() {
             <Folio n="03" id="colour" title="Colour" meta={`${pal.roles.length} colours · WCAG 2 pairs · colour-vision check`}>
               <p>One ink, one paper, one red. Birch is a material more than a colour: it appears as board and wood, rarely as a flat field on screen. Use the colours in roughly these proportions.</p>
             </Folio>
-            <div className={s.proportion} role="img" aria-label="Proportions of use: Snow 12 parts, Birch 4, Spruce 3, Lingonberry 1">
+            <div className={s.proportion} role="img" aria-label={`Proportions of use: ${pal.names.paper} 12 parts, ${pal.names.board} 4, ${pal.names.ink} 3, ${pal.names.accent} 1`}>
               <div style={{ flex: 12, background: pal.paper }}>
-                <span style={{ color: readable(pal.ink, pal.paper, 4.5) }}>Snow · 12</span>
+                <span style={{ color: readable(pal.ink, pal.paper, 4.5) }}>{pal.names.paper} · 12</span>
               </div>
               <div style={{ flex: 4, background: pal.board }}>
-                <span style={{ color: readable(pal.boardInk, pal.board, 4.5) }}>Birch · 4</span>
+                <span style={{ color: readable(pal.boardInk, pal.board, 4.5) }}>{pal.names.board} · 4</span>
               </div>
               <div style={{ flex: 3, background: pal.ink }}>
-                <span style={{ color: readable(pal.paper, pal.ink, 4.5) }}>Spruce · 3</span>
+                <span style={{ color: readable(pal.paper, pal.ink, 4.5) }}>{pal.names.ink} · 3</span>
               </div>
               <div style={{ flex: 1, background: pal.accent }}>
-                <span className={s.srOnly}>Lingonberry · 1</span>
+                <span className={s.srOnly}>{pal.names.accent} · 1</span>
               </div>
             </div>
             <ul className={s.swatches}>
@@ -863,6 +864,15 @@ export function KitBook() {
 
             <header className={s.campHead}>
               <span className={s.campN}>8.2</span>
+              <h3 id="camp-stock" className={s.campTitle}>
+                Stock and finish
+              </h3>
+              <p className={s.campNote}>Board, glass, birch and label paper, close enough to see the fibre. Each is specified with the process that marks it.</p>
+            </header>
+            <Materials c={c} />
+
+            <header className={s.campHead}>
+              <span className={s.campN}>8.3</span>
               <h3 id="camp-paper" className={s.campTitle}>
                 Stationery
               </h3>
@@ -886,7 +896,7 @@ export function KitBook() {
               </figure>
             </div>
             <header className={s.campHead}>
-              <span className={s.campN}>8.3</span>
+              <span className={s.campN}>8.4</span>
               <h3 id="camp-sign" className={s.campTitle}>
                 Signage
               </h3>
@@ -907,7 +917,7 @@ export function KitBook() {
               </figure>
             </div>
             <header className={s.campHead}>
-              <span className={s.campN}>8.4</span>
+              <span className={s.campN}>8.5</span>
               <h3 id="camp-social" className={s.campTitle}>
                 Social
               </h3>
@@ -935,7 +945,7 @@ export function KitBook() {
             </div>
 
             <header className={s.campHead}>
-              <span className={s.campN}>8.5</span>
+              <span className={s.campN}>8.6</span>
               <h3 id="camp-web" className={s.campTitle}>
                 Product page
               </h3>

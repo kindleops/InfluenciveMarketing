@@ -325,7 +325,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
     announce(`Links in the preview stay put. In your page this one goes to ${a.getAttribute("href")}.`);
   };
 
-  const devices = view === "all" ? DEVICES : DEVICES.filter((d) => d.v === view);
+  const devices: (typeof DEVICES)[number][] = view === "all" ? [...DEVICES] : DEVICES.filter((d) => d.v === view);
   const gap = 40;
   const labelH = 30;
   const totalW = devices.reduce((n, d) => n + d.w, 0) + gap * (devices.length - 1);

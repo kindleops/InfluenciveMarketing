@@ -41,7 +41,7 @@ const part = (slot: SlotId, type: string, props: Props = {}): Part => {
  */
 const BROADSHEET: Composition = {
   v: FORMAT_VERSION,
-  tokens: { pair: "graphite-paper", accent: "#e2492b", width: 84, face: "newsreader" },
+  tokens: { pair: "graphite-paper", accent: "#c23a1c", width: 84, face: "newsreader" },
   parts: {
     background: part("background", "paper", { texture: "columns" }),
     navigation: part("navigation", "mega-menu", { brand: "Halden Press" }),
@@ -160,11 +160,11 @@ export const DEFAULT_COMPOSITION: Composition = BROADSHEET;
 const FALLBACK: Composition = POOL;
 
 export const PRESETS: { id: string; label: string; note: string; doc: Composition }[] = [
-  { id: "broadsheet", label: "Broadsheet", note: "Editorial: condensed capitals on a column grid", doc: BROADSHEET },
-  { id: "launch", label: "Launch", note: "A product on a lit ring, flint glass across the type", doc: LAUNCH },
-  { id: "elevation", label: "Elevation", note: "Quiet and wide, a drawn facade in limestone", doc: ELEVATION },
-  { id: "night", label: "Night desk", note: "Ruled umber, an inverted panel, type that follows the pointer", doc: NIGHT_DESK },
-  { id: "pool", label: "Pool", note: "Caustic light in WebGL, bent by the glass", doc: POOL },
+  { id: "broadsheet", label: "Broadsheet", note: "Condensed capitals on a printed column grid", doc: BROADSHEET },
+  { id: "launch", label: "Launch", note: "A lit ring, flint glass across the type", doc: LAUNCH },
+  { id: "elevation", label: "Elevation", note: "Wide and light, a drawn facade", doc: ELEVATION },
+  { id: "night", label: "Night desk", note: "Ruled umber, type that follows the pointer", doc: NIGHT_DESK },
+  { id: "pool", label: "Pool", note: "Caustic light, bent by the glass", doc: POOL },
 ];
 
 /* --------------------------------------------------------------- values */

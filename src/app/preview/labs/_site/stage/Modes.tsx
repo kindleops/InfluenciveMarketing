@@ -56,7 +56,7 @@ export function ComponentModes({ title, aside, actions, experience, colophon, de
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (!id) return;
       const target = document.getElementById(id);
-      if (!target || !devPanel.current?.contains(target)) return;
+      if (!target || !devPanel.current?.contains(target) || !devPanel.current.hidden) return;
       pending.current = id;
       setMode("developer");
     };

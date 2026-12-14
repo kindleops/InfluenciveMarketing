@@ -4,22 +4,22 @@
    narrow Archivo labels; the margin is set like a drawing's title block. */
 
 .root {
-  --paper: #f3f2ee;
-  --sheet: #fbfaf7;
-  --ink: #16181a;
-  --ink-2: #57544d;
-  --ink-3: #6a675f;
-  --rule: rgba(22, 24, 26, 0.14);
-  --rule-2: rgba(22, 24, 26, 0.32);
-  --red: #a8361f;
-  --red-line: rgba(168, 54, 31, 0.45);
-  --red-wash: rgba(168, 54, 31, 0.08);
+  --e-paper: #f3f2ee;
+  --e-sheet: #fbfaf7;
+  --e-ink: #16181a;
+  --e-ink-2: #57544d;
+  --e-ink-3: #6a675f;
+  --e-rule: rgba(22, 24, 26, 0.14);
+  --e-rule-2: rgba(22, 24, 26, 0.32);
+  --e-red: #a8361f;
+  --e-red-line: rgba(168, 54, 31, 0.45);
+  --e-red-wash: rgba(168, 54, 31, 0.08);
   container-type: inline-size;
   width: 100%;
   min-height: 640px;
   height: 100%;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--e-ink);
+  background: var(--e-paper);
   font-family: var(--l-sans);
   color-scheme: light;
 }
@@ -46,7 +46,7 @@
   gap: 24px;
   min-height: 56px;
   padding: 0 clamp(16px, 3cqi, 40px);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--e-ink);
   font-size: 14px;
 }
 
@@ -68,7 +68,7 @@
   font-family: var(--x-instrument), Georgia, serif;
   font-style: italic;
   font-size: 19px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .search {
@@ -79,9 +79,9 @@
   min-width: 0;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--rule-2);
-  background: var(--sheet);
-  color: var(--ink-2);
+  border: 1px solid var(--e-rule-2);
+  background: var(--e-sheet);
+  color: var(--e-ink-2);
   font-variation-settings: "wdth" 84;
 }
 
@@ -102,7 +102,7 @@
   flex: none;
   font-size: 13px;
   font-variation-settings: "wdth" 80;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 /* ---- the page: a long read with a margin ---- */
@@ -126,7 +126,7 @@
   font-size: 13.5px;
   font-variation-settings: "wdth" 80;
   letter-spacing: 0.01em;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .question {
@@ -142,25 +142,25 @@
 .byline {
   margin: 18px 0 30px;
   padding-top: 12px;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--e-ink);
   font-size: 14px;
   font-variation-settings: "wdth" 86;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .answer {
-  --a-cite-ink: var(--ink);
-  --a-cite-ink-2: var(--ink-2);
-  --a-cite-line: var(--rule);
-  --a-cite-mark: var(--red);
-  --a-cite-mark-line: var(--red-line);
-  --a-cite-mark-wash: var(--red-wash);
+  --a-cite-ink: var(--e-ink);
+  --a-cite-ink-2: var(--e-ink-2);
+  --a-cite-line: var(--e-rule);
+  --a-cite-mark: var(--e-red);
+  --a-cite-mark-line: var(--e-red-line);
+  --a-cite-mark-wash: var(--e-red-wash);
   --a-cite-mark-ink: #ffffff;
-  --a-cite-pop: var(--sheet);
-  --a-cite-pop-mark: var(--red);
-  --a-cite-pop-edge: var(--ink);
+  --a-cite-pop: var(--e-sheet);
+  --a-cite-pop-mark: var(--e-red);
+  --a-cite-pop-edge: var(--e-ink);
   --a-cite-pop-shadow: 6px 6px 0 rgba(22, 24, 26, 0.12);
-  --a-cite-focus: var(--red);
+  --a-cite-focus: var(--e-red);
   --a-cite-text-font: var(--l-serif);
   --a-spec-font: var(--l-sans);
   --a-mono-font: var(--l-code);
@@ -173,7 +173,7 @@
 
 .answer > div:first-of-type > p:first-child::first-letter {
   float: left;
-  margin: 0.06em 0.1em 0 0;
+  margin: 0.04em 0.04em 0 -0.02em;
   font-family: var(--x-instrument), Georgia, serif;
   font-size: 3.6em;
   line-height: 0.82;
@@ -189,7 +189,7 @@
 }
 
 .block {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--e-ink);
   padding-top: 12px;
 }
 
@@ -212,7 +212,7 @@
   font-family: var(--l-code);
   font-size: 12px;
   font-weight: 500;
-  color: var(--red);
+  color: var(--e-red);
   text-align: center;
 }
 
@@ -227,18 +227,18 @@
   display: inline-block;
   width: 26px;
   font-family: var(--l-serif);
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .matrix td {
   width: 30px;
   height: 36px;
   text-align: center;
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid var(--e-rule);
 }
 
 .matrix tbody tr {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--e-rule);
 }
 
 .dot {
@@ -246,25 +246,21 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--e-ink);
   vertical-align: middle;
 }
 
 .dot[data-n="2"] {
-  width: 14px;
-  height: 14px;
   box-shadow:
-    0 0 0 2px var(--paper),
-    0 0 0 3.5px var(--ink);
-  width: 10px;
-  height: 10px;
+    0 0 0 2px var(--e-paper),
+    0 0 0 3.5px var(--e-ink);
 }
 
 .note {
   margin: 10px 0 0;
   font-size: 12.5px;
   font-variation-settings: "wdth" 84;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .kinds {
@@ -279,13 +275,13 @@
   gap: 10px;
   align-items: baseline;
   padding: 8px 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--e-rule);
 }
 
 .num {
   font-family: var(--l-code);
   font-size: 12px;
-  color: var(--red);
+  color: var(--e-red);
 }
 
 .kindText {
@@ -302,20 +298,20 @@
 .pub {
   font-family: var(--l-serif);
   font-size: 14.5px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .when {
   font-family: var(--l-code);
   font-size: 12px;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
   white-space: nowrap;
 }
 
 .timeline {
   position: relative;
-  height: 46px;
-  margin: 18px 6px 0;
+  height: 48px;
+  margin: 18px 10px 0;
 }
 
 .axis {
@@ -324,7 +320,7 @@
   right: 0;
   top: 12px;
   height: 1px;
-  background: var(--ink);
+  background: var(--e-ink);
 }
 
 .tick {
@@ -333,39 +329,39 @@
   translate: -50% 0;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--red);
-  color: var(--red);
+  background: var(--e-paper);
+  border: 1px solid var(--e-red);
+  color: var(--e-red);
   font-family: var(--l-code);
   font-size: 10.5px;
 }
 
 .yr {
   position: absolute;
-  top: 28px;
+  top: 30px;
   translate: -50% 0;
   font-family: var(--l-code);
   font-size: 11px;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .yr::before {
   content: "";
   position: absolute;
-  top: -16px;
+  top: -6px;
   left: 50%;
   width: 1px;
-  height: 6px;
-  background: var(--ink);
+  height: 4px;
+  background: var(--e-ink);
 }
 
 .gap {
   padding: 14px 16px 16px;
-  border: 1px solid var(--ink);
-  background: var(--sheet);
+  border: 1px solid var(--e-ink);
+  background: var(--e-sheet);
 }
 
 .gap p {

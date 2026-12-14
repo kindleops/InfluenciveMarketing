@@ -336,7 +336,7 @@ export const SECTION_CSS = `.ac-hero {
 .ac-hero[data-layout="overlap"] .ac-glass {
   position: relative;
   z-index: 1;
-  margin-block-start: calc(var(--ac-head-size) * -0.5);
+  margin-block-start: calc(var(--ac-head-size) * -0.74);
   justify-items: center;
   max-inline-size: 34rem;
 }

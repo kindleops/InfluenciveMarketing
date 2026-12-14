@@ -34,8 +34,25 @@
 }
 
 .run li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 12px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.run li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+}
+
+.run li[data-done]::before {
+  background: currentColor;
 }
 
 .n {
@@ -52,7 +69,13 @@
 .gate {
   --a-spec-font: var(--l-sans);
   --a-mono-font: var(--l-code);
+  --a-gate-confirm-height: 56px;
   max-width: 640px;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.75);
+}
+
+.stage[data-scheme="light"] .gate {
+  box-shadow: 0 24px 60px -36px rgba(22, 24, 26, 0.3);
 }
 
 .mono {

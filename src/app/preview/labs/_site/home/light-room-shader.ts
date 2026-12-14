@@ -217,10 +217,9 @@ void roomHit(vec3 ro, vec3 rd, out float t, out vec3 n) {
   else n = vec3(0.0, 0.0, -sign(rd.z));
 }
 
-/* Walls, ceiling, the window and the rooflight. */
+/* Walls, ceiling and the window. */
 vec3 surface(vec3 p, vec3 rd, vec3 n) {
   if (n.z > 0.5 && p.x > SLOT.x && p.x < SLOT.z && p.y > SLOT.y && p.y < SLOT.w) return windowView(p, rd);
-  if (n.y < -0.5 && p.z < BACK + 0.25) return washCol() * 0.9;
   return concrete(p, n);
 }
 
@@ -399,9 +398,7 @@ void main() {
       col = floorShade(p);
       float polish = 0.8 + 0.2 * vnoise(p.xz * 0.45) - 0.12 * vnoise(p.xz * 6.0 + 7.0);
       float F = fresnel(-rd.y);
-      // Honed, not mirrored: a little roughness, stretched toward the viewer.
-      vec2 jit = vec2(hash(gl_FragCoord.xy * 0.91 + 5.3), hash(gl_FragCoord.xy * 1.13 + 1.7)) - 0.5;
-      vec3 r = reflect(rd, normalize(vec3(jit.x * 0.006, 1.0, jit.y * 0.022)));
+      vec3 r = reflect(rd, vec3(0.0, 1.0, 0.0));
       col += traceLite(p + vec3(0.0, 0.002, 0.0), r) * F * 0.42 * polish;
     } else {
       col = surface(p, rd, nr);

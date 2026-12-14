@@ -15,10 +15,11 @@ import s from "./demo.module.css";
    validated in ./easing.ts). It plays once on arrival so the motion is the
    first thing seen; reduced motion shows the final setting. */
 
-type Trigger = "enter" | "pointer" | "none";
+type Trigger = "enter" | "pointer" | "wave" | "none";
 const TRIGGERS: { v: Trigger; label: string }[] = [
   { v: "enter", label: "Entry" },
   { v: "pointer", label: "Pointer" },
+  { v: "wave", label: "Wave" },
   { v: "none", label: "Static" },
 ];
 const CURVES = [
@@ -266,7 +267,7 @@ export function Demo() {
         <figure className={s.stage}>
           <WidthAxisHeadline {...props} as="p" replayKey={replay} className={s.specimen} key={`${trigger}-${st.text}`} />
           <figcaption className={s.caption}>
-            {trigger === "pointer" ? "Move the pointer across the line." : trigger === "enter" ? "Plays once on arrival, and on Replay." : "Static: the final setting only."}
+            {trigger === "pointer" ? "Move the pointer near the line: letters within reach widen." : trigger === "wave" ? "A swell runs through the line, from the settle setting towards the start and back, inside each letter's box." : trigger === "enter" ? "Plays once on arrival, and on Replay." : "Static: the final setting only."}
             {notice ? (
               <span className={notice.kind === "refused" ? s.error : s.notice}>
                 {notice.text}{" "}

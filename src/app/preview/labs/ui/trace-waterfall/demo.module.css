@@ -7,22 +7,41 @@
 }
 
 .stage {
-  min-width: 0;
   display: grid;
-  gap: 12px;
-  padding: clamp(12px, 2.4cqi, 28px);
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(16px, 3cqi, 36px);
+}
+
+.brief {
+  display: grid;
+  gap: 6px;
 }
 
 .label {
   margin: 0;
   font-size: 13px;
-  font-variation-settings: "wdth" 80;
+  font-variation-settings: "wdth" 84;
   color: var(--l-ink-2);
 }
 
+.lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(17px, 2cqi, 20px);
+  line-height: 1.35;
+  font-variation-settings: "wdth" 92;
+}
+
 .trace {
-  --a-spec-font: var(--l-sans);
+  --a-spec-font: var(--l-grotesk);
   --a-mono-font: var(--l-code);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.75);
+}
+
+.stage[data-scheme="light"] .trace {
+  box-shadow: 0 24px 60px -36px rgba(22, 24, 26, 0.3);
 }
 
 /* Controls */

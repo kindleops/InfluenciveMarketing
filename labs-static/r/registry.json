@@ -120,18 +120,19 @@
       "docs": "https://ascervon.com/labs/ui/caustic-field",
       "meta": {
         "budget": {
-          "jsKbGzipDeclared": 3.5,
+          "jsKbGzipDeclared": 4.5,
           "gpu": true,
           "animationLibrary": "none"
         },
-        "reducedMotion": "One still frame at stillTime (default 4.2 s into the motion), drawn once and never again until a prop changes. The same frame is used when still is set. The canvas appears without a fade.",
-        "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
+        "reducedMotion": "One still frame at stillTime (default 4.2 s into the motion), drawn once and never again until a prop changes. The same frame is used when still is set. Ripples are off. The canvas appears without a fade.",
+        "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Ripples listen on the field's container and change nothing but the picture; no information depends on them. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
         "keyboard": "None: the field is decoration and never receives focus.",
         "responsive": "Fills its nearest positioned ancestor at any size. Wavelength is set in CSS pixels, so the pattern keeps the same physical scale on phones and wide screens; device pixel ratio is capped at 1.5.",
         "browsers": "WebGL 1 with highp fragment precision: current Chromium, Firefox and Safari, desktop and mobile. Where WebGL is unavailable, blocked, or the user agent asks to save data, the CSS poster stays. Checked in Playwright Chromium 158 (SwiftShader WebGL) and WebKit 26 (WebGL drawn); the Playwright Firefox 142 build here has no WebGL, and the poster was shown.",
-        "theming": "Props set the colours (ink, light), because the shader needs them as numbers. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks.",
+        "theming": "Props set the colours (ink, light) and the light pool's centre (lightPosition), because the shader needs them as numbers. ripples lets a touch, click or passing mouse on the container send rings across the water. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks.",
+        "budgetNote": "Raised from 3.5 to 4.5 KB in 0.2.0 for ripples (pointer handling and the ripple uniforms).",
         "code": "U3",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "license": "MIT",
         "collection": "C0",
         "family": "Cinematic",
@@ -234,8 +235,8 @@
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 7380,
-        "sourceSha256": "4458a75c3f1c4f21eee3e2f943d43fa03e5946de39f3ca4a1ccb97c73eefc234"
+        "sourceGzipBytes": 8576,
+        "sourceSha256": "6c16052b37b7d6c8ff266334712e314586b590ef2909673853b2c3a9cfcf457a"
       },
       "files": [
         {
@@ -279,8 +280,8 @@
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 6243,
-        "sourceSha256": "9304f4b3b33ec99ef84434afe81375635056f2f162a7b3ad00a552f5a3ff6233"
+        "sourceGzipBytes": 6676,
+        "sourceSha256": "420496d5ae44cad9014f1cb2286342b12e941312d3e532c4eecffddd3745652b"
       },
       "files": [
         {
@@ -321,10 +322,11 @@
         "accessibility": "Text contrast is enforced, not advised. The tint never drops below the opacity at which the ink meets WCAG 2 AA (4.5:1), or AAA (7:1) when asked, over a pure white and a pure black backdrop: compositing is linear per channel and luminance rises with every channel, so those two cases bound anything that can be behind the glass, blurred, saturated or refracted. An ink that cannot reach the target is replaced by a light or dark ink, and a tint no ink can clear is darkened. A glass with no text content gets no floor. Forced colours, prefers-reduced-transparency and prefers-contrast: more give the opaque tier, and forced colours use system colours. The element is whatever you pass in as; light effects are aria-hidden.",
         "keyboard": "None of its own: the surface is a container, and its children keep their own keyboard behaviour.",
         "responsive": "Any size and shape. The displacement map is redrawn for the element's size after a resize settles (debounced), so refraction stays correct at every width. Padding is at least the bezel, so content never sits on the curved edge.",
-        "browsers": "Refract tier: Chromium-based browsers (Chrome, Edge, Opera, Brave) on desktop and Android, in secure contexts. Frost tier: Firefox 103 and later, Safari and every WebKit browser on iOS (Chrome on iOS included), and Chromium on plain http. Solid tier: browsers without backdrop-filter, and any browser with forced colours, reduced transparency or more contrast requested. Checked in Playwright Chromium 158 (refract drawn), Firefox 142 and WebKit 26 (frost chosen; those Linux test builds do not paint backdrop filters, so frost pixels were not inspected there).",
-        "theming": "Props set the tint, ink and opacity, because the contrast floor is computed from them. CSS: --a-glass-pad (content padding, never below the bezel), --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow), each with a fallback.",
+        "browsers": "Refract tier: Chromium-based browsers (Chrome, Edge, Opera, Brave) on desktop and Android, in secure contexts. Frost tier: Firefox 103 and later, Safari and every WebKit browser on iOS (Chrome on iOS included), and Chromium on plain http; it draws the lit bevel (sheen at least 0.6) so the edge still reads as glass. Solid tier: browsers without backdrop-filter, and any browser with forced colours, reduced transparency or more contrast requested. Checked in Playwright Chromium (refract drawn), Firefox and WebKit (frost chosen; those Linux test builds do not paint backdrop filters, so frost pixels were not inspected there).",
+        "theming": "Props set the tint, ink and opacity, because the contrast floor is computed from them; sheen (0 to 1) lights the bevel. CSS: --a-glass-pad (content padding, never below the bezel), --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow), each with a fallback.",
+        "dispersion": "Since 0.2.0 the backdrop is sampled at five wavelengths with smooth red, green and blue weights, and the curved edge alone is softened by the spread, so the fringe is a continuous spectrum. Earlier versions split three hard channels, which banded over bright detail.",
         "code": "U2",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "license": "MIT",
         "collection": "C0",
         "family": "Cinematic",
@@ -421,18 +423,18 @@
           "animationLibrary": "none"
         },
         "fonts": "Needs a variable font with a wdth axis. Archivo (SIL OFL 1.1) is used in the demo.",
-        "reducedMotion": "Renders the final setting immediately; entry and pointer modes are off; nothing is in flight.",
+        "reducedMotion": "Renders the final setting immediately; entry, wave and pointer modes are off; nothing is in flight.",
         "accessibility": "Screen readers hear the line once, as plain text from a visually hidden span; the animated letters are aria-hidden. Works on headings, paragraphs and any text element. Content is visible without script. Forced colours use system text.",
-        "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry animation causes no layout shift.",
+        "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry and wave cause no layout shift. Pointer mode reflows the line as letters widen, by design, and reads letter positions only at rest (again after a resize, scroll or font load).",
         "browsers": "font-variation-settings transitions: current Chromium, Firefox and Safari. Without variable-font support the line shows in the fallback face, static.",
-        "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor. The entry curve is the easing prop: any CSS easing function, such as cubic-bezier() or linear(), for example one made in the Labs easing editor.",
+        "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor. The entry curve is the easing prop: any CSS easing function, such as cubic-bezier() or linear(), for example one made in the Labs easing editor. Wave: wavePeriod and waveDepth. Pointer: peakWidth, peakWeight and pointerReach.",
         "code": "U7",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "license": "MIT",
         "collection": "C0",
         "family": "Motion",
-        "sourceGzipBytes": 4497,
-        "sourceSha256": "fbd6dd4d7573176305f43c9966ae002ed02c26fac7c583a587b2dc3b2a5cf9cb"
+        "sourceGzipBytes": 5620,
+        "sourceSha256": "ac541308d69a951350734c5ca835462646d2d45f2d8bbeb299b680d4b231348b"
       },
       "files": [
         {

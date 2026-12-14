@@ -20,7 +20,7 @@ export function Tutorial() {
       <h3>3. Undo, then final</h3>
       <p>
         After confirming, a countdown runs with an Undo button. The gate calls <code>onConfirm</code> straight away, <code>onUndo</code> if the person takes it
-        back, and <code>onExpire</code> when the window closes. Do the irreversible work, such as calling the payment provider, in <code>onExpire</code>. With{" "}
+        back, and <code>onExpire</code> when the window closes. Do the irreversible work, such as promoting the build to production, in <code>onExpire</code>. With{" "}
         <code>undoMs={"{0}"}</code> the action is final at once and both callbacks fire together.
       </p>
       <h3>4. Say what changed</h3>

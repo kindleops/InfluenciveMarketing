@@ -50,13 +50,23 @@ export const RATIOS = [
   { v: 1.414, label: "1.414 · augmented fourth" },
 ];
 
-export type Preset = { id: string; name: string; note: string; ink: string; paper: string; accent: string; board: string };
+export type ColourNames = { paper: string; ink: string; accent: string; board: string };
+
+export type Preset = { id: string; name: string; note: string; ink: string; paper: string; accent: string; board: string; names: ColourNames };
 
 export const PRESETS: Preset[] = [
-  { id: "winter", name: "Winter light", note: "The house palette: snow, spruce, lingonberry, birch", ink: "23362f", paper: "f4f4f1", accent: "9e2a3a", board: "d8cdb8" },
-  { id: "polar", name: "Polar night", note: "The dark edition for the winter batch", ink: "e8eae5", paper: "17221e", accent: "e08a93", board: "2c3b35" },
-  { id: "thaw", name: "Thaw", note: "Warmer paper and bark ink for spring", ink: "2e2b25", paper: "f6f2ea", accent: "8c4a1c", board: "e3d5ba" },
+  { id: "winter", name: "Winter light", note: "The house palette: snow, spruce, lingonberry, birch", ink: "23362f", paper: "f4f4f1", accent: "9e2a3a", board: "d8cdb8", names: { paper: "Snow", ink: "Spruce", accent: "Lingonberry", board: "Birch" } },
+  { id: "polar", name: "Polar night", note: "The dark edition for the winter batch", ink: "e8eae5", paper: "17221e", accent: "e08a93", board: "2c3b35", names: { paper: "Night spruce", ink: "Snow", accent: "Rosehip", board: "Bark" } },
+  { id: "thaw", name: "Thaw", note: "Warmer paper and bark ink for spring", ink: "2e2b25", paper: "f6f2ea", accent: "8c4a1c", board: "e3d5ba", names: { paper: "Meltwater", ink: "Peat", accent: "Amber", board: "Birch" } },
 ];
+
+/** What to call the four chosen colours. A preset's colours keep their names;
+    a palette of your own is named by role only, so a label never calls a
+    near-black swatch "Snow". */
+export function colourNames(c: Pick<KitConfig, "paper" | "ink" | "accent" | "board">): ColourNames {
+  const p = PRESETS.find((x) => x.paper === c.paper && x.ink === c.ink && x.accent === c.accent && x.board === c.board);
+  return p ? p.names : { paper: "Surface", ink: "Ink", accent: "Accent", board: "Material" };
+}
 
 const clamp = (n: number, lo: number, hi: number) => (Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo);
 
@@ -94,6 +104,8 @@ export type Palette = {
   onNight: string;
   accentOnNight: string;
   roles: Role[];
+  /** The four chosen colours' names, and the name of the lighter of paper and ink. */
+  names: ColourNames & { light: string };
 };
 
 /** Derives the working palette (roles) from the four core colours. */
@@ -112,30 +124,32 @@ export function derivePalette(c: KitConfig): Palette {
   const night = oklchToHex({ l: Math.min(d.l, 0.235), c: Math.min(d.c, 0.03), h: d.h });
   const onNight = reachContrast(lighter, night, 7, "#ffffff");
   const accentOnNight = reachContrast(accent, night, 4.6, onNight);
+  const nm = colourNames(c);
   const roles: Role[] = [
-    { id: "snow", name: "Snow", hex: paper, role: "Surface", usage: "Paper, labels, screens. The field everything sits in." },
-    { id: "spruce", name: "Spruce", hex: ink, role: "Ink", usage: "Type, wordmark, rules. One ink for nearly everything." },
-    { id: "lingonberry", name: "Lingonberry", hex: accent, role: "Accent", usage: "The ingredient count and one mark per surface. Never a background for text blocks." },
-    { id: "birch", name: "Birch", hex: board, role: "Material", usage: "Carton board, shelf cards, wooden caps. Uncoated, unbleached in feel." },
-    { id: "lichen", name: "Lichen", hex: ink2, role: "Secondary ink", usage: "Captions, ingredient roles, metadata. Derived from Spruce to reach 4.6:1 on Snow." },
+    { id: "snow", name: nm.paper, hex: paper, role: "Surface", usage: "Paper, labels, screens. The field everything sits in." },
+    { id: "spruce", name: nm.ink, hex: ink, role: "Ink", usage: "Type, wordmark, rules. One ink for nearly everything." },
+    { id: "lingonberry", name: nm.accent, hex: accent, role: "Accent", usage: "The ingredient count and one mark per surface. Never a background for text blocks." },
+    { id: "birch", name: nm.board, hex: board, role: "Material", usage: "Carton board, shelf cards, wooden caps. Uncoated, unbleached in feel." },
+    { id: "lichen", name: "Lichen", hex: ink2, role: "Secondary ink", usage: `Captions, ingredient roles, metadata. Derived from ${nm.ink} to reach 4.6:1 on ${nm.paper}.` },
     { id: "frost", name: "Frost", hex: frost, role: "Glass", usage: "The frosted bottle and cold-light studies. Not for type." },
     { id: "night", name: "Polar night", hex: night, role: "Dark surface", usage: "Night edition, dark marks, film titles." },
   ];
-  return { paper, ink, ink2, line, accent, board, boardInk, frost, night, onNight, accentOnNight, roles };
+  return { paper, ink, ink2, line, accent, board, boardInk, frost, night, onNight, accentOnNight, roles, names: { ...nm, light: lighter === paper ? nm.paper : nm.ink } };
 }
 
 export type Pair = { fg: string; bg: string; fgName: string; bgName: string; ratio: number; use: string; need: number };
 
 export function contrastPairs(p: Palette): Pair[] {
+  const N = p.names;
   const pairs: Omit<Pair, "ratio">[] = [
-    { fg: p.ink, bg: p.paper, fgName: "Spruce", bgName: "Snow", use: "Body text, wordmark", need: 7 },
-    { fg: p.ink2, bg: p.paper, fgName: "Lichen", bgName: "Snow", use: "Captions, metadata", need: 4.5 },
-    { fg: p.accent, bg: p.paper, fgName: "Lingonberry", bgName: "Snow", use: "Ingredient count, links", need: 4.5 },
-    { fg: p.ink, bg: p.board, fgName: "Spruce", bgName: "Birch", use: "Carton type", need: 4.5 },
-    { fg: p.accent, bg: p.board, fgName: "Lingonberry", bgName: "Birch", use: "Count on carton (large only)", need: 3 },
-    { fg: p.onNight, bg: p.night, fgName: "Snow", bgName: "Polar night", use: "Dark marks, night edition", need: 7 },
-    { fg: p.accentOnNight, bg: p.night, fgName: "Lingonberry (night)", bgName: "Polar night", use: "Accent on dark", need: 4.5 },
-    { fg: p.ink, bg: p.frost, fgName: "Spruce", bgName: "Frost", use: "Type on frosted glass", need: 4.5 },
+    { fg: p.ink, bg: p.paper, fgName: N.ink, bgName: N.paper, use: "Body text, wordmark", need: 7 },
+    { fg: p.ink2, bg: p.paper, fgName: "Lichen", bgName: N.paper, use: "Captions, metadata", need: 4.5 },
+    { fg: p.accent, bg: p.paper, fgName: N.accent, bgName: N.paper, use: "Ingredient count, links", need: 4.5 },
+    { fg: p.ink, bg: p.board, fgName: N.ink, bgName: N.board, use: "Carton type", need: 4.5 },
+    { fg: p.accent, bg: p.board, fgName: N.accent, bgName: N.board, use: "Count on carton (large only)", need: 3 },
+    { fg: p.onNight, bg: p.night, fgName: N.light, bgName: "Polar night", use: "Dark marks, night edition", need: 7 },
+    { fg: p.accentOnNight, bg: p.night, fgName: `${N.accent} (night)`, bgName: "Polar night", use: "Accent on dark", need: 4.5 },
+    { fg: p.ink, bg: p.frost, fgName: N.ink, bgName: "Frost", use: "Type on frosted glass", need: 4.5 },
   ];
   return pairs.map((x) => ({ ...x, ratio: contrast(x.fg, x.bg) }));
 }

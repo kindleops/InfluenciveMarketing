@@ -20,7 +20,7 @@ export default function Example() {
           Plates
         </a>
       </OpticalGlass>
-      <OpticalGlass tier="frost" tint="#f3f1ec" radius={12}>
+      <OpticalGlass tier="frost" tint="#f3f1ec" radius={12} sheen={0.8}>
         <p style={{ margin: 0 }}>Frost tier, light tint, dark ink chosen for contrast.</p>
       </OpticalGlass>
       <OpticalGlass tier="solid" contrast="AAA">

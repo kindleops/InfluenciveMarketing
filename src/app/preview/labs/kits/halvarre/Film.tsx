@@ -54,10 +54,10 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
       dawnSky: k1.sky1,
       range: range.map((rc, i) => {
         const s = portrait ? 1.85 : 2.6;
-        const cx = portrait ? [640, 800, 960][i] : [600, 880, 1130][i];
+        const cx = portrait ? [640, 800, 960][i] : [720, 975, 1200][i];
         return `<g transform="${px(cx, s)}">${productModel(rc, `hf-r${i}`, -0.5)}</g>`;
       }),
-      card: `<g transform="translate(1250 640) scale(1.7)"><rect x="1.5" y="3" width="148" height="105" fill="${pal.ink}" opacity="0.14" filter="url(#hf-cardsh)"/>${shelfCard(c, shelfDrawing)}</g>`,
+      card: `<g transform="translate(1310 650) scale(1.6)"><rect x="1.5" y="3" width="148" height="105" fill="${pal.ink}" opacity="0.14" filter="url(#hf-cardsh)"/>${shelfCard(c, shelfDrawing)}</g>`,
       faces: {
         front: cartonFront(c),
         back: cartonBack(c),
@@ -154,11 +154,11 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
                   </linearGradient>
                   <linearGradient id="hf-patch" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stopColor="#fff1d6" stopOpacity="0" />
-                    <stop offset="0.22" stopColor="#fff1d6" stopOpacity="0.85" />
-                    <stop offset="1" stopColor="#fff1d6" stopOpacity="0.35" />
+                    <stop offset="0.22" stopColor="#ffe7bd" stopOpacity="0.95" />
+                    <stop offset="1" stopColor="#ffe7bd" stopOpacity="0.5" />
                   </linearGradient>
                   <linearGradient id="hf-long" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor={pal.ink} stopOpacity="0.5" />
+                    <stop offset="0" stopColor={pal.ink} stopOpacity="0.62" />
                     <stop offset="1" stopColor={pal.ink} stopOpacity="0" />
                   </linearGradient>
                   <filter id="hf-blur" x="-20%" y="-200%" width="140%" height="500%">
@@ -174,7 +174,7 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
                 <polygon points="140,110 560,110 1080,1000 380,1000" fill="url(#hf-beam)" className={f.haze} />
                 <g className={f.long}>
                   <polygon points={`${art.rim.x + 20},790 ${art.rim.x1 - 20},790 ${art.rim.x1 + 720},850 ${art.rim.x1 + 520},866`} fill="url(#hf-long)" filter="url(#hf-blur)" />
-                  {prod.id !== 3 ? <ellipse cx={art.rim.x1 + 120} cy={812} rx="70" ry="10" fill="#f6d48c" fillOpacity="0.55" filter="url(#hf-blur)" /> : null}
+                  {prod.id !== 3 ? <ellipse cx={art.rim.x1 + 120} cy={812} rx="70" ry="10" fill="#f6cf7c" fillOpacity="0.8" filter="url(#hf-blur)" /> : null}
                 </g>
                 <g dangerouslySetInnerHTML={html(art.hero2)} />
                 <g className={f.motes} aria-hidden="true">

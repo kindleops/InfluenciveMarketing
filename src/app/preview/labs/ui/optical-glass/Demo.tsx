@@ -30,6 +30,7 @@ const DEFAULTS = {
   thick: 22,
   n: 1.5,
   disp: 0.3,
+  sheen: 0.5,
   blur: 2,
   sat: 1.5,
   tint: "#101215",
@@ -40,6 +41,7 @@ const DEFAULTS = {
   light: -45,
   follow: true,
   still: false,
+  plate: "",
 };
 type Settings = typeof DEFAULTS;
 
@@ -52,6 +54,8 @@ function accept(n: Settings): Settings {
     thick: clamp(n.thick, 0, 64),
     n: clamp(n.n, 1, 2.4),
     disp: clamp(n.disp, 0, 1),
+    sheen: clamp(n.sheen, 0, 1),
+    plate: n.plate === "paper" || n.plate === "obsidian" ? n.plate : "",
     blur: clamp(n.blur, 0, 16),
     sat: clamp(n.sat, 0.5, 2.5),
     tint: hexOr(n.tint, "#101215"),
@@ -164,6 +168,7 @@ export function Demo() {
     thickness: v.thick,
     refraction: v.n,
     dispersion: v.disp,
+    sheen: v.sheen,
     blur: v.blur,
     saturation: v.sat,
     profile: v.profile as OpticalGlassProps["profile"],
@@ -176,7 +181,8 @@ export function Demo() {
     followPointer: v.follow,
     forceReducedMotion: v.still,
   };
-  const plate = stage.env === "light" ? "paper" : "obsidian";
+  // ?plate= (the playground's hand-off) wins over the stage's light environment.
+  const plate = v.plate === "paper" || v.plate === "obsidian" ? v.plate : stage.env === "light" ? "paper" : "obsidian";
   const small = narrow || stage.view === "phone";
   const worst = res ? worstContrast(parseHex(res.tint) ?? [0, 0, 0], parseHex(res.ink) ?? [1, 1, 1], res.opacity) : null;
 
@@ -187,6 +193,7 @@ export function Demo() {
     `  thickness={${v.thick}}`,
     `  refraction={${v.n}}`,
     `  dispersion={${v.disp}}`,
+    `  sheen={${v.sheen}}`,
     `  blur={${v.blur}}`,
     `  saturation={${v.sat}}`,
     `  profile="${v.profile}"`,
@@ -216,7 +223,8 @@ export function Demo() {
         <Range label="Bezel" unit="px" min={2} max={48} value={v.bezel} onChange={(x) => set("bezel", x)} />
         <Range label="Thickness" unit="px" min={0} max={64} value={v.thick} onChange={(x) => set("thick", x)} />
         <Range label="Refraction" min={1} max={2.4} step={0.01} digits={2} value={v.n} onChange={(x) => set("n", x)} hint="Index of refraction. Water 1.33, crown glass about 1.52, diamond 2.42." />
-        <Range label="Dispersion" min={0} max={1} step={0.05} digits={2} value={v.disp} onChange={(x) => set("disp", x)} />
+        <Range label="Dispersion" min={0} max={1} step={0.05} digits={2} value={v.disp} onChange={(x) => set("disp", x)} hint="Five wavelengths, each bent a little further: a smooth spectrum at the edge." />
+        <Range label="Sheen" min={0} max={1} step={0.05} digits={2} value={v.sheen} onChange={(x) => set("sheen", x)} hint="Light and shade on the bevel. Frost always draws at least 0.6." />
         <Range label="Blur" unit="px" min={0} max={16} step={0.5} digits={1} value={v.blur} onChange={(x) => set("blur", x)} />
         <Range label="Saturation" min={0.5} max={2.5} step={0.1} digits={1} value={v.sat} onChange={(x) => set("sat", x)} />
       </fieldset>
@@ -258,7 +266,17 @@ export function Demo() {
           hint="The rim light holds at the light angle. Your system setting does the same."
         />
       </fieldset>
-      <p className={s.panelNote}>The plate follows the stage: Light shows the paper plate, so the ink flips to keep its contrast.</p>
+      <Segments
+        label="Plate"
+        options={[
+          { v: "", label: "Follow stage" },
+          { v: "paper", label: "Paper" },
+          { v: "obsidian", label: "Obsidian" },
+        ]}
+        value={v.plate as "" | "paper" | "obsidian"}
+        onChange={(x) => set("plate", x)}
+      />
+      <p className={s.panelNote}>Paper flips the ink to keep its contrast. Follow stage uses the stage&rsquo;s Light setting.</p>
     </form>
   );
 

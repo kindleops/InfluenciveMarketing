@@ -43,6 +43,7 @@ const REVS = [
   { r: "B", note: "Planning submission", date: "18.08.26" },
   { r: "C", note: "Tender issue", date: "09.11.26" },
 ];
+const fmt = (m: number) => (m * 1000).toLocaleString("en-GB").replace(/,/g, " ");
 const nextRev = (r: string) => String.fromCharCode(r.charCodeAt(0) + 1);
 const levelOf = (s: State): 0 | 1 => (s.sheet === "A-102" ? 1 : 0);
 
@@ -278,7 +279,7 @@ export function Experience({ still = false }: { still?: boolean }) {
     );
     for (const r of ROOMS) {
       add(
-        { id: r.id, label: `${r.name} ${r.no}`, group: "Rooms", hint: `Level ${r.level}`, icon: <Icon d={I.room} />, keywords: [r.use], onSelect: () => act((s) => ({ ...s, sheet: r.level === 0 ? "A-101" : "A-102", selected: r.id, zoom: r.id }), `Selected ${r.name} ${r.no}`) },
+        { id: r.id, label: `${r.name} ${r.no}`, group: "Rooms", hint: `Level ${r.level}`, icon: <Icon d={I.room} />, keywords: [`room ${r.no}`], onSelect: () => act((s) => ({ ...s, sheet: r.level === 0 ? "A-101" : "A-102", selected: r.id, zoom: r.id }), `Selected ${r.name} ${r.no}`) },
         { k: "room", room: r },
       );
     }
@@ -399,7 +400,8 @@ export function Experience({ still = false }: { still?: boolean }) {
         <header className={x.top}>
           <span className={x.mark} aria-hidden="true">
             <svg viewBox="0 0 20 20">
-              <path d="M3 17V3l14 14V3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+              <path d="M10 3.5L3.5 15h13z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M1.5 15h17" stroke="currentColor" strokeWidth="1.8" />
             </svg>
           </span>
           <p className={x.crumbs}>
@@ -515,7 +517,7 @@ export function Experience({ still = false }: { still?: boolean }) {
                 <dd>{area(selRoom)} m²</dd>
                 <dt>Size</dt>
                 <dd>
-                  {selRoom.w * 1000} × {selRoom.h * 1000}
+                  {fmt(selRoom.w)} × {fmt(selRoom.h)}
                 </dd>
                 <dt>Use</dt>
                 <dd>{selRoom.use}</dd>

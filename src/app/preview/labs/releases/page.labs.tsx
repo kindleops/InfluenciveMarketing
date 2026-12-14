@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LabsChrome } from "../_site/LabsChrome";
-import { ENTRIES, KIND_ORDER, KIND_PLURAL, fileCount, licenceOf, type Entry } from "../_site/discovery/catalog";
+import { CODE_NOTE, ENTRIES, KIND_ORDER, KIND_PLURAL, fileCount, licenceOf, lineOf, type Entry } from "../_site/discovery/catalog";
+import { Poster } from "../_site/discovery/Poster";
 import d from "../_site/division.module.css";
 import s from "../_site/discovery/discovery.module.css";
 
@@ -35,15 +36,17 @@ export default function Page() {
     <LabsChrome division="explore">
       <main id="main" className={d.main}>
         <header className={d.head}>
-          <p className={d.kicker}>Releases</p>
+          <p className={d.kicker}>
+            <Link href="/preview/labs/explore">Explore</Link> · Releases
+          </p>
           <h1 className={d.title}>Release notes</h1>
-          <p className={d.lede}>What each collection adds, item by item, written from the catalogue itself. Nothing on this page has been published yet.</p>
+          <p className={d.lede}>What each collection adds, piece by piece, written from the catalogue itself. Nothing on this page has been published yet.</p>
         </header>
 
         <article className={s.release} aria-labelledby="c0">
           <div className={s.releaseHead}>
             <p className={s.releaseCode} aria-hidden="true">
-              C0
+              0.1
             </p>
             <div>
               <h2 id="c0" className={s.releaseTitle}>
@@ -60,7 +63,11 @@ export default function Page() {
                 </div>
                 <div>
                   <dt>Licence</dt>
-                  <dd>Code and tokens MIT; brand-kit artwork under proposed terms, pending review by counsel</dd>
+                  <dd>Code and tokens MIT. Brand-kit artwork under proposed kit terms, pending legal review.</dd>
+                </div>
+                <div>
+                  <dt>Numbering</dt>
+                  <dd>{CODE_NOTE}</dd>
                 </div>
               </dl>
             </div>
@@ -79,21 +86,26 @@ export default function Page() {
                 {g.items.map((e) => {
                   const files = fileCount(e);
                   return (
-                    <li key={e.href}>
-                      <span className={s.noteCode}>{e.code}</span>
-                      <div>
-                        <p className={s.noteHead}>
-                          <span className={s.noteTag}>{e.status === "founding collection" ? "New" : e.status.charAt(0).toUpperCase() + e.status.slice(1)}</span>
+                    <li key={e.href} className={s.noteItem}>
+                      <Link href={e.href} className={s.notePoster} tabIndex={-1} aria-hidden="true">
+                        <Poster entry={e} />
+                      </Link>
+                      <div className={s.noteMain}>
+                        <h4 className={s.noteHead}>
                           <Link href={e.href}>{e.title}</Link>
-                          <code className={s.noteVer}>v{e.version}</code>
-                          {revised(e) ? <span className={s.noteRev}>revised during review</span> : null}
-                          {e.fictional ? <span className={s.noteRev}>fictional</span> : null}
+                        </h4>
+                        <p className={s.noteTags}>
+                          <span className={s.noteTag}>{e.status === "founding collection" ? "New" : e.status.charAt(0).toUpperCase() + e.status.slice(1)}</span>
+                          {revised(e) ? <span className={s.noteRev}>Revised during review</span> : null}
+                          {e.fictional ? <span className={s.noteRev}>Fictional</span> : null}
                         </p>
+                        <p className={s.noteLine}>{lineOf(e)}</p>
                         <p className={s.noteBody}>{e.description}</p>
                         <p className={s.noteFacts}>
-                          {licenceOf(e)}
+                          v{e.version} · {licenceOf(e)}
                           {files ? ` · adds ${files} files` : ""}
                           {e.family ? ` · ${e.family}` : ""}
+                          {e.code ? ` · ${e.code}` : ""}
                         </p>
                       </div>
                     </li>

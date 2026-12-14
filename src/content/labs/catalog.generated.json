@@ -22,7 +22,7 @@
     "href": "/preview/labs/ui/mega-menu",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 6243,
+      "sourceGzipBytes": 6676,
       "files": [
         "components/ascervon/mega-menu/MegaMenu.tsx",
         "components/ascervon/mega-menu/mega-menu.module.css",
@@ -99,7 +99,7 @@
     "category": "Optics and materials",
     "family": "Cinematic",
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -223,7 +223,7 @@
     "category": "Optics and materials",
     "family": "Cinematic",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -268,7 +268,7 @@
     "href": "/preview/labs/ui/command-palette",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7380,
+      "sourceGzipBytes": 8576,
       "files": [
         "components/ascervon/command-palette/CommandPalette.tsx",
         "components/ascervon/command-palette/command-palette.module.css"
@@ -284,7 +284,7 @@
     "category": "Kinetic typography",
     "family": "Motion",
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -297,7 +297,7 @@
     "href": "/preview/labs/ui/width-axis-headline",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 4497,
+      "sourceGzipBytes": 5620,
       "files": [
         "components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
         "components/ascervon/width-axis-headline/width-axis-headline.module.css",

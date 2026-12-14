@@ -29,6 +29,7 @@ const DEFAULTS = {
   disp: 0.12,
   seed: 7,
   still: false,
+  ripples: true,
 };
 type Settings = typeof DEFAULTS;
 
@@ -55,6 +56,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
   const stage = useStage();
   const { value: v, set, merge, reset, link } = useLiveUrlState(DEFAULTS, accept);
   const props = { ink: v.ink, light: v.light, scale: v.scale, speed: v.speed, intensity: v.intensity, focus: v.focus, dispersion: v.disp, seed: v.seed };
+  const live = { ...props, ripples: v.ripples };
   const palette = PALETTES.find((p) => p.ink === v.ink && p.light === v.light)?.v ?? null;
   const kb = (gzipBytes / 1024).toFixed(1);
 
@@ -69,6 +71,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
     `    focus={${v.focus}}`,
     `    dispersion={${v.disp}}`,
     `    seed={${v.seed}}`,
+    ...(v.ripples ? ["    ripples"] : []),
     ...(v.still ? ["    still"] : []),
     "  />",
     "  {/* your content, positioned above it */}",
@@ -100,6 +103,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
         <legend>Seed</legend>
         <Range label="Seed" min={0} max={999} value={v.seed} onChange={(x) => set("seed", x)} />
       </fieldset>
+      <Check label="Ripples" checked={v.ripples} onChange={(x) => set("ripples", x)} hint="A click or touch on the stage sends a ring across the water; a passing mouse sends smaller ones." />
       <Check label="Still frame" checked={v.still} onChange={(x) => set("still", x)} hint="Your reduced-motion setting does this for you." />
     </form>
   );
@@ -130,7 +134,7 @@ export function Demo({ gzipBytes }: { gzipBytes: number }) {
         })}
       >
         <figure className={s.hero}>
-          <CausticField {...props} still={v.still} />
+          <CausticField {...live} still={v.still} />
           <div className={s.scrim} aria-hidden="true" />
           <div className={s.heroText}>
             <p className={s.kicker}>Brinehall Baths · fictional brand · example composition</p>

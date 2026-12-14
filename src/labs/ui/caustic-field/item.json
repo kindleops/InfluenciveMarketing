@@ -4,7 +4,7 @@
   "description": "A procedural WebGL background of light caustics, as on the floor of a pool: waves summed from first principles, light focused by the ray map's Jacobian, with seed, colour and focus controls and a CSS poster first.",
   "category": "Optics and materials",
   "code": "U3",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -17,16 +17,17 @@
   ],
   "meta": {
     "budget": {
-      "jsKbGzipDeclared": 3.5,
+      "jsKbGzipDeclared": 4.5,
       "gpu": true,
       "animationLibrary": "none"
     },
-    "reducedMotion": "One still frame at stillTime (default 4.2 s into the motion), drawn once and never again until a prop changes. The same frame is used when still is set. The canvas appears without a fade.",
-    "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
+    "reducedMotion": "One still frame at stillTime (default 4.2 s into the motion), drawn once and never again until a prop changes. The same frame is used when still is set. Ripples are off. The canvas appears without a fade.",
+    "accessibility": "Decorative: the whole field is aria-hidden and ignores the pointer, so it never takes focus or announces anything. Ripples listen on the field's container and change nothing but the picture; no information depends on them. Text set over it must bring its own contrast; the field's brightest light is the light colour itself, so check your text against that colour. Forced colours hide the canvas and show the system background.",
     "keyboard": "None: the field is decoration and never receives focus.",
     "responsive": "Fills its nearest positioned ancestor at any size. Wavelength is set in CSS pixels, so the pattern keeps the same physical scale on phones and wide screens; device pixel ratio is capped at 1.5.",
     "browsers": "WebGL 1 with highp fragment precision: current Chromium, Firefox and Safari, desktop and mobile. Where WebGL is unavailable, blocked, or the user agent asks to save data, the CSS poster stays. Checked in Playwright Chromium 158 (SwiftShader WebGL) and WebKit 26 (WebGL drawn); the Playwright Firefox 142 build here has no WebGL, and the poster was shown.",
-    "theming": "Props set the colours (ink, light), because the shader needs them as numbers. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks."
+    "theming": "Props set the colours (ink, light) and the light pool's centre (lightPosition), because the shader needs them as numbers. ripples lets a touch, click or passing mouse on the container send rings across the water. CSS: --a-caustic-fade (reveal duration) and --a-caustic-z (stacking), with fallbacks.",
+    "budgetNote": "Raised from 3.5 to 4.5 KB in 0.2.0 for ripples (pointer handling and the ripple uniforms)."
   },
   "collection": "C0",
   "family": "Cinematic",

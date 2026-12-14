@@ -6,13 +6,17 @@ import { useUrlState } from "../../_site/url-state";
 import { PreviewStage, StageAction } from "../../_site/stage/PreviewStage";
 import { installed } from "../../_site/stage/example-file";
 import { useStage } from "../../_site/stage/use-stage";
+import { DIFF, MIGRATIONS, RELEASE } from "./release";
 import s from "./demo.module.css";
 
-/* Live demonstration: an agent run stops before a refund and asks a person.
-   Every name, order and amount is example data. The callback log shows what
-   your code would receive, and when. Settings live in the URL. */
+/* Developer mode: the same story as the Experience and the gallery plate.
+   Northline (a fictional company) promotes build 4f2a to production and the
+   second person signs it off. Example data; nothing is deployed. The
+   callback log shows what your code would receive, and when. The Light
+   toggle sets scheme="light". Settings live in the URL (keys mode, undo,
+   hold, destructive, rm). */
 
-const DEFAULTS = { mode: "hold", undo: 8, hold: 1.2, destructive: true, rm: false };
+const DEFAULTS = { mode: "hold", undo: 8, hold: 1.2, destructive: false, rm: false };
 type Settings = typeof DEFAULTS;
 const UNDO = [0, 5, 8, 20];
 const HOLD = [0.8, 1.2, 2];
@@ -78,7 +82,10 @@ export function Demo() {
   };
 
   const mode = st.mode as "click" | "hold";
-  const jsx = `<ApprovalGate\n  action="Send refund"\n  consequence={<p>…</p>}\n  details={<dl>…</dl>}\n  mode="${mode}"${mode === "hold" ? `\n  holdMs={${st.hold * 1000}}` : ""}\n  undoMs={${st.undo * 1000}}\n  tone="${st.destructive ? "destructive" : "default"}"\n  onConfirm={showPending}\n  onUndo={restore}\n  onExpire={sendRefund}\n/>`;
+  const scheme = stage.env === "light" ? "light" : "dark";
+  const tone = st.destructive ? "destructive" : "default";
+  const confirmLabel = mode === "hold" ? "Hold to deploy" : "Deploy now";
+  const jsx = `<ApprovalGate\n  action="${RELEASE.action}"\n  consequence={<p>…</p>}\n  details={<dl>…</dl>}\n  mode="${mode}"${mode === "hold" ? `\n  holdMs={${st.hold * 1000}}` : ""}\n  undoMs={${st.undo * 1000}}\n  tone="${tone}"${scheme === "light" ? `\n  scheme="light"` : ""}\n  onConfirm={showDeploying}\n  onUndo={keepPrevious}\n  onExpire={promoteBuild}\n/>`;
 
   const controls = (
     <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the approval gate">
@@ -116,6 +123,7 @@ export function Demo() {
         label="Approval gate, live preview"
         slug="approval-gate"
         component="ApprovalGate"
+        themes
         code={jsx}
         controls={controls}
         onReset={() => {
@@ -131,80 +139,81 @@ export function Demo() {
           imports: [`import { ApprovalGate } from "${installed("approval-gate", "ApprovalGate")}";`],
           jsx: [
             "<ApprovalGate",
-            '  kicker="Agent step 07 · needs a person"',
-            '  action="Send refund"',
+            '  kicker="Second sign-off"',
+            `  action="${RELEASE.action}"`,
             "  details={",
             "    <dl>",
-            "      <dt>Amount</dt>",
-            "      <dd>GBP 48.00</dd>",
-            "      <dt>To</dt>",
-            "      <dd>Original payment method, card ending 0005</dd>",
+            "      <dt>Changes</dt>",
+            `      <dd>${DIFF.files} files · ${MIGRATIONS.length} migrations</dd>`,
+            "      <dt>Rollback</dt>",
+            `      <dd>${RELEASE.rollback}</dd>`,
             "    </dl>",
             "  }",
-            "  consequence={<p>GBP 48.00 goes back to the customer&apos;s card. Once the undo window closes, the payment cannot be recalled.</p>}",
-            `  confirmLabel="${mode === "hold" ? "Hold to send refund" : "Send refund"}"`,
+            `  consequence={<p>${RELEASE.consequence.replace("’", "&rsquo;")}</p>}`,
+            `  confirmLabel="${confirmLabel}"`,
             `  mode="${mode}"`,
             ...(mode === "hold" ? [`  holdMs={${st.hold * 1000}}`] : []),
             `  undoMs={${st.undo * 1000}}`,
-            `  tone="${st.destructive ? "destructive" : "default"}"`,
+            `  tone="${tone}"`,
+            ...(scheme === "light" ? ['  scheme="light"'] : []),
             ...(st.rm ? ["  forceReducedMotion"] : []),
-            '  onConfirm={() => console.log("show the refund as pending")}',
-            '  onUndo={() => console.log("nothing was sent; restore the order")}',
-            '  onExpire={() => console.log("now call the payment provider")}',
+            '  onConfirm={() => console.log("show the deploy as starting")}',
+            '  onUndo={() => console.log("nothing moved; production stays on the previous build")}',
+            '  onExpire={() => console.log("now promote the build")}',
             "/>",
           ].join("\n"),
         })}
       >
-        <div className={s.stage}>
-          <p className={s.label}>Example data · a fictional support run, nothing is sent</p>
-          <ol className={s.run} aria-label="Agent run so far (example data)">
-            <li>
-              <span className={s.n}>05</span> Read ticket T-2093: item arrived damaged, photo attached
+        <div className={s.stage} data-scheme={scheme}>
+          <p className={s.label}>Example data · Northline is a fictional company. Nothing is deployed.</p>
+          <ol className={s.run} aria-label="Release so far (example data)">
+            <li data-done="">
+              <span className={s.n}>4f2a</span> Built, tested and smoke-tested on staging
             </li>
-            <li>
-              <span className={s.n}>06</span> Checked refund rule 3.2: damaged items are refunded in full
+            <li data-done="">
+              <span className={s.n}>10:42</span> Release manager approved, first of two
             </li>
             <li className={s.now}>
-              <span className={s.n}>07</span> Needs a person before money moves
+              <span className={s.n}>now</span> The on-call engineer signs off, or does not
             </li>
           </ol>
           <ApprovalGate
             key={`${mode}-${st.undo}-${st.hold}`}
             className={s.gate}
             headingLevel={2}
-            kicker="Agent step 07 · needs a person"
-            action="Send refund"
+            kicker="Second sign-off"
+            action={RELEASE.action}
+            armLabel="Review the deploy"
             details={
               <dl>
-                <dt>Amount</dt>
-                <dd className={s.mono}>GBP 48.00</dd>
-                <dt>To</dt>
-                <dd>Original payment method, card ending 0005</dd>
-                <dt>Order</dt>
-                <dd className={s.mono}>FN-20419</dd>
-                <dt>Proposed by</dt>
-                <dd>Support agent, from ticket T-2093</dd>
+                <dt>Changes</dt>
+                <dd>
+                  {DIFF.files} files · {MIGRATIONS.length} migrations
+                </dd>
+                <dt>Replaces</dt>
+                <dd className={s.mono}>{RELEASE.previous}</dd>
+                <dt>Window</dt>
+                <dd>{RELEASE.window}</dd>
+                <dt>Rollback</dt>
+                <dd>{RELEASE.rollback}</dd>
               </dl>
             }
-            consequence={
-              <p>
-                GBP 48.00 goes back to the customer&apos;s card and the order is marked refunded. Once the undo window closes, the payment cannot be recalled.
-              </p>
-            }
-            confirmLabel={mode === "hold" ? "Hold to send refund" : "Send refund"}
-            pendingText="Refund queued. It has not left yet."
-            doneText="Refund sent. GBP 48.00 is on its way to the card ending 0005."
-            undoneText="Refund cancelled before it left. Nothing was sent."
+            consequence={<p>{RELEASE.consequence}</p>}
+            confirmLabel={confirmLabel}
+            pendingText={RELEASE.pending}
+            doneText={RELEASE.done}
+            undoneText={RELEASE.undone}
             mode={mode}
             holdMs={st.hold * 1000}
             undoMs={st.undo * 1000}
-            tone={st.destructive ? "destructive" : "default"}
+            tone={tone}
+            scheme={scheme}
             forceReducedMotion={st.rm}
             resetKey={reset}
             onStatusChange={setStatus}
-            onConfirm={() => note("onConfirm", "show the refund as pending")}
-            onUndo={() => note("onUndo", "nothing was sent; restore the order")}
-            onExpire={() => note("onExpire", "now call the payment provider")}
+            onConfirm={() => note("onConfirm", "show the deploy as starting")}
+            onUndo={() => note("onUndo", "nothing moved; production stays on 9c1e")}
+            onExpire={() => note("onExpire", "now promote build 4f2a")}
             onCancel={() => note("onCancel", "the person stepped back")}
           />
           <div className={s.callbacks}>
@@ -220,7 +229,7 @@ export function Demo() {
                 ))}
               </ol>
             ) : (
-              <p className={s.muted}>None yet. Review the refund, then confirm, undo or let the window close.</p>
+              <p className={s.muted}>None yet. Review the deploy, then confirm, undo or let the window close.</p>
             )}
           </div>
         </div>

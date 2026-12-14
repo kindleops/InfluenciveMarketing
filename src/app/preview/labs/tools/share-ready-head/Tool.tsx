@@ -379,37 +379,37 @@ export function Tool() {
       <div className={s.layout}>
         <div className={s.results} role="region" aria-label="Previews and checks" tabIndex={0}>
           <div className={s.pinned} data-show={pv}>
-          <div className={s.pvSwitch} role="radiogroup" aria-label="Preview pinned above the form">
-            {(
-              [
-                ["search", "Search result"],
-                ["card", "Link card"],
-              ] as const
-            ).map(([id, label]) => (
-              <label key={id} className={s.pvOpt}>
-                <input type="radio" name={`${tplId}-pv`} checked={pv === id} onChange={() => setPv(id)} />
-                <span>{label}</span>
-              </label>
-            ))}
-          </div>
-          <section className={s.searchBox} aria-labelledby="pv-search">
-            <h2 id="pv-search" className={s.h3}>
-              Search result <span className={s.approx}>generic approximation</span>
-            </h2>
-            <div className={s.serp}>
-              <div className={s.serpSite}>
-                <span className={s.fav} aria-hidden="true">
-                  {(r.site || domain).trim()[0]?.toUpperCase() ?? "·"}
-                </span>
-                <span>
-                  <span className={s.serpName}>{r.site || domain}</span>
-                  <span className={s.serpUrl}>{st.url.replace(/^https?:\/\//, "").replace(/\/$/, "").split("/").join(" › ")}</span>
-                </span>
-              </div>
-              <p className={s.serpTitle}>{r.title || "Untitled page"}</p>
-              <p className={s.serpDesc}>{r.description || "No description: a search engine would choose text from the page."}</p>
+            <div className={s.pvSwitch} role="radiogroup" aria-label="Preview pinned above the form">
+              {(
+                [
+                  ["search", "Search result"],
+                  ["card", "Link card"],
+                ] as const
+              ).map(([id, label]) => (
+                <label key={id} className={s.pvOpt}>
+                  <input type="radio" name={`${tplId}-pv`} checked={pv === id} onChange={() => setPv(id)} />
+                  <span>{label}</span>
+                </label>
+              ))}
             </div>
-          </section>
+            <section className={s.searchBox} aria-labelledby="pv-search">
+              <h2 id="pv-search" className={s.h3}>
+                Search result <span className={s.approx}>generic approximation</span>
+              </h2>
+              <div className={s.serp}>
+                <div className={s.serpSite}>
+                  <span className={s.fav} aria-hidden="true">
+                    {(r.site || domain).trim()[0]?.toUpperCase() ?? "·"}
+                  </span>
+                  <span>
+                    <span className={s.serpName}>{r.site || domain}</span>
+                    <span className={s.serpUrl}>{st.url.replace(/^https?:\/\//, "").replace(/\/$/, "").split("/").join(" › ")}</span>
+                  </span>
+                </div>
+                <p className={s.serpTitle}>{r.title || "Untitled page"}</p>
+                <p className={s.serpDesc}>{r.description || "No description: a search engine would choose text from the page."}</p>
+              </div>
+            </section>
 
             <section aria-labelledby="pv-card" className={s.cardBox}>
               <h2 id="pv-card" className={s.h3}>
@@ -430,7 +430,6 @@ export function Tool() {
           </div>
 
           <div className={s.rest}>
-
             <section aria-labelledby="checks" className={s.checks}>
               <h2 id="checks" className={s.h3}>
                 Checks

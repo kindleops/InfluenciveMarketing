@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { labelArtwork, LABEL, type Ctx } from "@/labs/kits/halvarre/art";
+import { labelArtwork, labelGridOverlay, LABEL, LABEL_ZONES, type Ctx } from "@/labs/kits/halvarre/art";
 import { FICTIONAL_LINE, NUMBER_WORDS } from "@/labs/kits/halvarre/brand";
 import { glyphBoxes, markGeometry, STROKES, wordmarkGroup, wordmarkPaths, WORDMARK_W } from "@/labs/kits/halvarre/marks";
 import l from "./launch.module.css";
@@ -169,14 +169,28 @@ export function Launch({ c, children }: { c: Ctx; children: ReactNode }) {
                 <text x={WX + WORDMARK_W * ws + 16} y={WY + STROKES.crossbar * ws + 4} className={l.t}>
                   bar 47
                 </text>
-                <text x={WX + (boxes[1].x + (boxes[4].x + boxes[4].w)) * ws * 0.5} y={WY + WH + 26} textAnchor="middle" className={l.t}>
+                <text x={WX + (boxes[1].x + (boxes[4].x + boxes[4].w)) * ws * 0.5} y={WY - 14} textAnchor="middle" className={l.t}>
                   peak · reflection · peak
                 </text>
               </g>
             </g>
 
             {/* the label, in daylight */}
-            <Part at={4} step={step} ghost={<rect x={LX} y={LY} width={LABEL.w * LS} height={LABEL.h * LS} className={l.ghostLine} />}>
+            <Part
+              at={4}
+              step={step}
+              ghost={
+                <>
+                  <g transform={`translate(${LX} ${LY}) scale(${LS})`} dangerouslySetInnerHTML={{ __html: labelGridOverlay("currentColor", "currentColor") }} />
+                  <rect x={LX} y={LY} width={LABEL.w * LS} height={LABEL.h * LS} className={l.ghostLine} />
+                  {LABEL_ZONES.map((z) => (
+                    <text key={z.id} x={LX - 12} y={LY + ((z.y0 + z.y1) / 2) * LS + 4} textAnchor="end" className={l.t}>
+                      {z.id} · {z.name.toLowerCase()}
+                    </text>
+                  ))}
+                </>
+              }
+            >
               <g transform={`translate(${LX} ${LY}) scale(${LS})`} dangerouslySetInnerHTML={{ __html: labelArtwork(c) }} />
               <rect x={LX} y={LY} width={LABEL.w * LS} height={LABEL.h * LS} className={l.labelEdge} />
             </Part>

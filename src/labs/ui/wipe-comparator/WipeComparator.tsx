@@ -11,8 +11,9 @@
  * - Pointer drag uses pointer capture, so a drag keeps working when the
  *   pointer leaves the frame. Dragging the frame itself is optional (turn it
  *   off when a side holds interactive content); the grip always drags.
- * - Both layers fill one frame with a fixed aspect ratio. The frame is a size
- *   container, so the wipe is drawn with container units, not measurements.
+ * - Both layers fill one frame with a fixed aspect ratio, or the parent's
+ *   height (fill). The frame is a size container, so the wipe is drawn with
+ *   container units, not measurements.
  * - Reduced motion: the divider jumps to where a key or click puts it. Only
  *   the visitor's own drag moves it continuously.
  */
@@ -47,6 +48,8 @@ export type WipeComparatorProps = {
   dragFrom?: "frame" | "grip";
   /** CSS aspect ratio of the frame, for example "16 / 10". Also settable with --a-wipe-ratio. */
   aspectRatio?: string;
+  /** Fill the parent's height instead of keeping an aspect ratio (give the parent a height). */
+  fill?: boolean;
   /** Accessible name of the comparison. */
   label?: string;
   /** Spoken value. Defaults to "<before> 40, <after> 60, of 100". */
@@ -73,6 +76,7 @@ export function WipeComparator({
   pageStep = 10,
   dragFrom = "frame",
   aspectRatio,
+  fill = false,
   label,
   valueText,
   forceReducedMotion = false,
@@ -166,12 +170,13 @@ export function WipeComparator({
       data-glide={glide && !reduced ? "" : undefined}
       data-active={active ? "" : undefined}
       data-drag={dragFrom}
+      data-fill={fill ? "" : undefined}
     >
       <div ref={frame} className={s.frame} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
         <div className={s.after} role="group" aria-label={afterLabel}>
           {after}
           {showLabels ? (
-            <span className={`${s.tag} ${s.tagEnd}`} aria-hidden="true">
+            <span className={`${s.tag} ${s.tagEnd}`} data-part="tag" aria-hidden="true">
               {afterLabel}
             </span>
           ) : null}
@@ -179,7 +184,7 @@ export function WipeComparator({
         <div className={s.before} id={`${id}-before`} role="group" aria-label={beforeLabel}>
           {before}
           {showLabels ? (
-            <span className={`${s.tag} ${s.tagStart}`} aria-hidden="true">
+            <span className={`${s.tag} ${s.tagStart}`} data-part="tag" aria-hidden="true">
               {beforeLabel}
             </span>
           ) : null}
@@ -189,6 +194,7 @@ export function WipeComparator({
           <div
             ref={grip}
             className={s.grip}
+            data-part="grip"
             role="slider"
             tabIndex={0}
             aria-label={`Divider: ${beforeLabel} on the ${vertical ? "top" : "left"}, ${afterLabel} on the ${vertical ? "bottom" : "right"}`}

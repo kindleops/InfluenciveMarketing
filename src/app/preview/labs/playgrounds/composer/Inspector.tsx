@@ -153,7 +153,7 @@ function SlotPanel({ slot, api }: { slot: SlotId; api: InspectorApi }) {
       return (
         <Segments
           key={key}
-          label="Texture"
+          label="Drawn behind the type"
           variant="tiles"
           columns={3}
           options={(spec.kind === "enum" ? spec.options : []).map((o) => ({ v: o.v, label: o.label, icon: <TextureIcon type={o.v} /> }))}

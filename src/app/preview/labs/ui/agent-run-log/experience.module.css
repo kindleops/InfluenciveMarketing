@@ -4,26 +4,26 @@
    Inter for the interface, Geist Mono for names and values. */
 
 .root {
-  --paper: #f3f1ec;
-  --rail: #ebe8e1;
-  --surface: #ffffff;
-  --ink: #1a1b1e;
-  --ink-2: #5a5852;
-  --ink-3: #6c6a63;
-  --line: rgba(26, 27, 30, 0.11);
-  --line-2: rgba(26, 27, 30, 0.2);
-  --violet: #4b47a3;
-  --violet-wash: rgba(75, 71, 163, 0.08);
-  --clay: #a9482a;
-  --ui: var(--x-inter), ui-sans-serif, system-ui, sans-serif;
-  --code: var(--x-geist-mono), ui-monospace, Menlo, monospace;
+  --e-paper: #f3f1ec;
+  --e-rail: #ebe8e1;
+  --e-surface: #ffffff;
+  --e-ink: #1a1b1e;
+  --e-ink-2: #5a5852;
+  --e-ink-3: #6c6a63;
+  --e-line: rgba(26, 27, 30, 0.11);
+  --e-line-2: rgba(26, 27, 30, 0.2);
+  --e-violet: #4b47a3;
+  --e-violet-wash: rgba(75, 71, 163, 0.08);
+  --e-clay: #a9482a;
+  --e-ui: var(--x-inter), ui-sans-serif, system-ui, sans-serif;
+  --e-code: var(--x-geist-mono), ui-monospace, Menlo, monospace;
   container-type: inline-size;
   width: 100%;
   min-height: 640px;
   height: 100%;
-  color: var(--ink);
-  background: var(--paper);
-  font-family: var(--ui);
+  color: var(--e-ink);
+  background: var(--e-paper);
+  font-family: var(--e-ui);
   font-size: 14.5px;
   line-height: 1.5;
   font-feature-settings: "cv11", "ss01";
@@ -49,8 +49,8 @@
   gap: 20px;
   min-height: 52px;
   padding: 0 20px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  border-bottom: 1px solid var(--e-line);
+  background: var(--e-surface);
 }
 
 .brand {
@@ -68,7 +68,7 @@
   height: 28px;
   border-radius: 50%;
   color: #fff;
-  background: var(--violet);
+  background: var(--e-violet);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -76,13 +76,13 @@
 
 .space {
   padding-left: 10px;
-  border-left: 1px solid var(--line-2);
-  color: var(--ink-2);
+  border-left: 1px solid var(--e-line-2);
+  color: var(--e-ink-2);
   font-weight: 450;
 }
 
 .crumb {
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 13.5px;
   min-width: 0;
   overflow: hidden;
@@ -95,8 +95,8 @@
   flex: none;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--violet-wash);
-  color: var(--violet);
+  background: var(--e-violet-wash);
+  color: var(--e-violet);
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -110,15 +110,15 @@
 
 .rail {
   padding: 20px 14px;
-  border-right: 1px solid var(--line);
-  background: var(--rail);
+  border-right: 1px solid var(--e-line);
+  background: var(--e-rail);
 }
 
 .railHead {
   margin: 0 8px 8px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .list,
@@ -138,20 +138,20 @@
 }
 
 .list li[aria-current] {
-  background: var(--surface);
+  background: var(--e-surface);
   box-shadow:
-    0 0 0 1px var(--line),
+    0 0 0 1px var(--e-line),
     0 1px 2px rgba(26, 27, 30, 0.06);
 }
 
 .note {
   font-size: 12.5px;
   font-weight: 400;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .list li[aria-current] .note {
-  color: var(--violet);
+  color: var(--e-violet);
 }
 
 .records li {
@@ -189,7 +189,7 @@
 .eyebrow {
   margin: 0 0 6px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .question {
@@ -213,12 +213,12 @@
 
 .scope {
   margin: 0;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 13.5px;
 }
 
 .scope b {
-  color: var(--ink);
+  color: var(--e-ink);
   font-weight: 550;
 }
 
@@ -235,8 +235,8 @@
 
 .primary {
   color: #fff;
-  background: var(--violet);
-  border: 1px solid var(--violet);
+  background: var(--e-violet);
+  border: 1px solid var(--e-violet);
   box-shadow: 0 1px 2px rgba(42, 38, 120, 0.3);
 }
 
@@ -245,9 +245,9 @@
 }
 
 .secondary {
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line-2);
+  color: var(--e-ink);
+  background: var(--e-surface);
+  border: 1px solid var(--e-line-2);
 }
 
 .secondary:hover {
@@ -256,7 +256,7 @@
 
 .primary:focus-visible,
 .secondary:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid var(--e-violet);
   outline-offset: 2px;
 }
 
@@ -264,19 +264,19 @@
 
 .log {
   grid-area: log;
-  --a-log-field: var(--surface);
-  --a-log-ink: var(--ink);
-  --a-log-ink-2: var(--ink-2);
-  --a-log-ink-3: var(--ink-3);
-  --a-log-line: var(--line);
-  --a-log-alarm: var(--clay);
+  --a-log-field: var(--e-surface);
+  --a-log-ink: var(--e-ink);
+  --a-log-ink-2: var(--e-ink-2);
+  --a-log-ink-3: var(--e-ink-3);
+  --a-log-line: var(--e-line);
+  --a-log-alarm: var(--e-clay);
   --a-log-wait: #8a6400;
-  --a-log-focus: var(--violet);
-  --a-log-edge: var(--violet);
+  --a-log-focus: var(--e-violet);
+  --a-log-edge: var(--e-violet);
   --a-log-code: #f7f6f2;
   --a-log-redact: #e4e0d6;
-  --a-spec-font: var(--ui);
-  --a-mono-font: var(--code);
+  --a-spec-font: var(--e-ui);
+  --a-mono-font: var(--e-code);
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(26, 27, 30, 0.05);
   overflow: clip;
@@ -296,7 +296,7 @@
   margin: 0;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--violet);
+  color: var(--e-violet);
 }
 
 .askTitle {
@@ -309,7 +309,7 @@
 
 .askDetail {
   margin: 0;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .askActions {
@@ -321,11 +321,11 @@
 
 .decided {
   margin: 0;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .decided b {
-  color: var(--ink);
+  color: var(--e-ink);
   font-weight: 600;
 }
 
@@ -337,9 +337,9 @@
   top: 16px;
   padding: 16px;
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--e-surface);
   box-shadow:
-    0 0 0 1px var(--line),
+    0 0 0 1px var(--e-line),
     0 1px 2px rgba(26, 27, 30, 0.05);
 }
 
@@ -353,10 +353,10 @@
 }
 
 .count {
-  font-family: var(--code);
+  font-family: var(--e-code);
   font-size: 12px;
   font-weight: 450;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
 }
 
 .findings {
@@ -372,7 +372,7 @@
   padding: 11px 12px 11px 16px;
   border-radius: 8px;
   background: #faf9f6;
-  border: 1px solid var(--line);
+  border: 1px solid var(--e-line);
 }
 
 .findings li[data-ready]::before {
@@ -383,7 +383,7 @@
   bottom: 10px;
   width: 3px;
   border-radius: 0 2px 2px 0;
-  background: var(--violet);
+  background: var(--e-violet);
 }
 
 .findings li:not([data-ready]) {
@@ -409,20 +409,20 @@
 
 .fText {
   margin: 2px 0 0;
-  color: var(--ink-2);
+  color: var(--e-ink-2);
   font-size: 13.5px;
 }
 
 .fSrc {
   margin: 6px 0 0;
-  font-family: var(--code);
+  font-family: var(--e-code);
   font-size: 11.5px;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .fWait {
   margin: 0;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
   font-size: 13px;
 }
 
@@ -440,16 +440,16 @@
 .chart figcaption {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--ink-3);
+  color: var(--e-ink-3);
 }
 
 .gridLine {
-  stroke: var(--line);
+  stroke: var(--e-line);
   stroke-width: 1;
 }
 
 .target {
-  stroke: var(--ink);
+  stroke: var(--e-ink);
   stroke-width: 1.5;
   stroke-dasharray: 3 3;
 }
@@ -473,7 +473,7 @@
 }
 
 .dotLow {
-  fill: var(--clay);
+  fill: var(--e-clay);
   stroke: #fff;
   stroke-width: 2;
 }
@@ -481,9 +481,9 @@
 .tick,
 .label,
 .labelLow {
-  font-family: var(--code);
+  font-family: var(--e-code);
   font-size: 9.5px;
-  fill: var(--ink-3);
+  fill: var(--e-ink-3);
 }
 
 .label {
@@ -491,7 +491,7 @@
 }
 
 .labelLow {
-  fill: var(--clay);
+  fill: var(--e-clay);
   font-size: 10.5px;
   font-weight: 600;
 }

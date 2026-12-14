@@ -90,6 +90,9 @@ export function Playground() {
   const boxRef = useRef({ w: 0, h: 0 });
   const driftAt = useRef<{ x: number; y: number } | null>(null);
   const grab = useRef<{ dx: number; dy: number } | null>(null);
+  // Release with inertia: the glass keeps the hand's velocity and slows like a puck on paper.
+  const vel = useRef({ x: 0, y: 0, t: 0 });
+  const glide = useRef(0);
   const [gl, setGl] = useState<"pending" | "ready" | "none">("pending");
   const [fonts, setFonts] = useState<PlateFonts | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -223,10 +226,22 @@ export function Playground() {
     if (drift) setDrift(false);
   };
 
+  const stopGlide = useCallback(() => {
+    if (!glide.current) return;
+    cancelAnimationFrame(glide.current);
+    glide.current = 0;
+    const at = driftAt.current;
+    driftAt.current = null;
+    if (at) merge({ x: Math.round(at.x * 1000), y: Math.round(at.y * 1000) });
+  }, [merge]);
+  useEffect(() => () => cancelAnimationFrame(glide.current), []);
+
   const down = (e: PointerEvent<HTMLDivElement>) => {
     const el = stage.current;
     if (!el || e.button !== 0) return;
+    stopGlide();
     takeOver();
+    vel.current = { x: 0, y: 0, t: e.timeStamp };
     const r = el.getBoundingClientRect();
     const px = e.clientX - r.left;
     const py = e.clientY - r.top;
@@ -242,13 +257,50 @@ export function Playground() {
     const el = stage.current;
     if (!el || !grab.current) return;
     const r = el.getBoundingClientRect();
-    merge({
-      x: Math.round(clamp((e.clientX - r.left - grab.current.dx) / r.width, 0, 1) * 1000),
-      y: Math.round(clamp((e.clientY - r.top - grab.current.dy) / r.height, 0, 1) * 1000),
-    });
+    const x = clamp((e.clientX - r.left - grab.current.dx) / r.width, 0, 1) * 1000;
+    const y = clamp((e.clientY - r.top - grab.current.dy) / r.height, 0, 1) * 1000;
+    const now = e.timeStamp;
+    const dt = Math.max(1, now - vel.current.t);
+    const prev = live.current;
+    vel.current = { x: vel.current.x * 0.6 + ((x - prev.x) / dt) * 0.4, y: vel.current.y * 0.6 + ((y - prev.y) / dt) * 0.4, t: now };
+    merge({ x: Math.round(x), y: Math.round(y) });
   };
   const up = () => {
+    if (!grab.current) return;
     grab.current = null;
+    let { x: vx, y: vy } = vel.current;
+    if (reduced || performance.now() - vel.current.t > 80 || Math.hypot(vx, vy) < 0.05) return;
+    let x = live.current.x;
+    let y = live.current.y;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(32, now - last);
+      last = now;
+      x += vx * dt;
+      y += vy * dt;
+      // A soft cushion at the plate's edge.
+      if (x < 0 || x > 1000) {
+        vx *= -0.35;
+        x = clamp(x, 0, 1000);
+      }
+      if (y < 0 || y > 1000) {
+        vy *= -0.35;
+        y = clamp(y, 0, 1000);
+      }
+      const k = Math.exp(-dt / 260);
+      vx *= k;
+      vy *= k;
+      driftAt.current = { x: x / 1000, y: y / 1000 };
+      draw();
+      if (Math.hypot(vx, vy) < 0.004) {
+        glide.current = 0;
+        driftAt.current = null;
+        merge({ x: Math.round(x), y: Math.round(y) });
+        return;
+      }
+      glide.current = requestAnimationFrame(step);
+    };
+    glide.current = requestAnimationFrame(step);
   };
 
   const keys = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -256,6 +308,7 @@ export function Playground() {
     const d = ({ ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step], Home: [500 - v.x, 500 - v.y] } as Record<string, number[]>)[e.key];
     if (!d) return;
     e.preventDefault();
+    stopGlide();
     takeOver();
     const x = Math.round(clamp(v.x + d[0], 0, 1000));
     const y = Math.round(clamp(v.y + d[1], 0, 1000));

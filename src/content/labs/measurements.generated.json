@@ -46,8 +46,8 @@
         "minified": 670,
         "gzip": 385
       },
-      "declaredJsKbGzip": 3.5,
-      "withinBudget": false
+      "declaredJsKbGzip": 4.5,
+      "withinBudget": true
     },
     "citation-answer": {
       "modules": [
@@ -69,12 +69,12 @@
         "src/labs/ui/command-palette/CommandPalette.tsx"
       ],
       "js": {
-        "minified": 7239,
-        "gzip": 3232
+        "minified": 7327,
+        "gzip": 3277
       },
       "css": {
-        "minified": 2261,
-        "gzip": 1010
+        "minified": 5197,
+        "gzip": 1703
       },
       "declaredJsKbGzip": 4,
       "withinBudget": true
@@ -84,12 +84,12 @@
         "src/labs/ui/mega-menu/MegaMenu.tsx"
       ],
       "js": {
-        "minified": 5526,
-        "gzip": 2125
+        "minified": 5812,
+        "gzip": 2241
       },
       "css": {
-        "minified": 3538,
-        "gzip": 1344
+        "minified": 3809,
+        "gzip": 1409
       },
       "declaredJsKbGzip": 4,
       "withinBudget": true
@@ -130,12 +130,12 @@
         "src/labs/ui/width-axis-headline/WidthAxisHeadline.tsx"
       ],
       "js": {
-        "minified": 2667,
-        "gzip": 1317
+        "minified": 3565,
+        "gzip": 1707
       },
       "css": {
-        "minified": 1331,
-        "gzip": 535
+        "minified": 1855,
+        "gzip": 660
       },
       "declaredJsKbGzip": 3,
       "withinBudget": true

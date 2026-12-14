@@ -26,8 +26,9 @@ export function Tutorial() {
       <h3>3. Let the browser move the pixels</h3>
       <p>
         That image becomes an SVG <code>feImage</code>, and <code>feDisplacementMap</code> moves each backdrop pixel by the amount it encodes. The filter is applied
-        with <code>backdrop-filter: url(#id)</code>. For dispersion the backdrop is displaced three times at slightly different strengths, and red, green and blue
-        are taken from one copy each, so edges fringe with colour the way thick glass does.
+        with <code>backdrop-filter: url(#id)</code>. For dispersion the backdrop is displaced five times, each a little more than the last, as five wavelengths from
+        red to blue would bend. Each copy gives its share of red, green and blue, so the fringe is a continuous spectrum rather than three hard copies.
+        The bezel is also marked in the map&rsquo;s blue channel, and only there is the image softened by the spread, so the flat face stays sharp.
       </p>
 
       <h3>4. Honest tiers</h3>
@@ -56,8 +57,10 @@ export function Tutorial() {
 
       <h3>6. Light</h3>
       <p>
-        A one-pixel rim is lit on the side facing the light and faintly on the opposite side, and an inset glow gathers on the lit edges of the bezel. The light
-        follows the pointer, eased; with reduced motion it holds at <code>lightAngle</code>, which defaults to the top-left light used across Ascervon.
+        A one-pixel rim is lit on the side facing the light and faintly on the opposite side, and an inset glow gathers on the lit edges of the bezel.{" "}
+        <code>sheen</code> lights the bevel itself, bright towards the light and darker opposite, inside the bezel where no content sits. The frost tier,
+        which cannot bend the backdrop, always draws that bevel, so its edge still reads as thick glass. The light follows the pointer, eased; with reduced
+        motion it holds at <code>lightAngle</code>, which defaults to the top-left light used across Ascervon.
       </p>
 
       <h3>Use it</h3>

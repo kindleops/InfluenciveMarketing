@@ -13,7 +13,9 @@ import { axo, elevation, plan, section } from "@/labs/sites/fenwright/drawing/vi
 import { contrast, cssVars, ensureContrast } from "@/labs/sites/fenwright/tokens";
 import { copyText, useUrlState } from "../../_site/url-state";
 import { Customiser } from "./Customiser";
+import { Film } from "./Film";
 import { Launch } from "./Launch";
+import { Materials } from "./Materials";
 import { SiteMiniature } from "./SiteMiniature";
 import k from "./kit.module.css";
 import { labsFile } from "@/labs/static-path";
@@ -229,6 +231,8 @@ export function KitBook() {
           </aside>
         </header>
       </Launch>
+
+      <Film tokens={t} wdth={state.w} pen={state.pen} />
 
       <div className={k.layout}>
         <div className={k.book}>
@@ -837,9 +841,20 @@ export function KitBook() {
               </div>
             </div>
 
-            <div className={k.cGroup} aria-labelledby="camp-packaging">
+            <div className={k.cGroup} aria-labelledby="camp-materials">
               <header className={k.cHead}>
                 <p className={k.label}>8.2</p>
+                <h3 id="camp-materials" className={k.h3}>
+                  Stock and finish
+                </h3>
+                <p className={k.small}>What each piece is made of, close enough to see the fibre. The identity is specified like a building: material, process, fixing.</p>
+              </header>
+              <Materials tokens={t} wdth={W} pen={P} />
+            </div>
+
+            <div className={k.cGroup} aria-labelledby="camp-packaging">
+              <header className={k.cHead}>
+                <p className={k.label}>8.3</p>
                 <h3 id="camp-packaging" className={k.h3}>
                   Packaging: the drawing tube
                 </h3>
@@ -873,7 +888,7 @@ export function KitBook() {
 
             <div className={k.cGroup} aria-labelledby="camp-site">
               <header className={k.cHead}>
-                <p className={k.label}>8.3</p>
+                <p className={k.label}>8.4</p>
                 <h3 id="camp-site" className={k.h3}>
                   Signage on site
                 </h3>
@@ -918,7 +933,7 @@ export function KitBook() {
 
             <div className={k.cGroup} aria-labelledby="camp-social">
               <header className={k.cHead}>
-                <p className={k.label}>8.4</p>
+                <p className={k.label}>8.5</p>
                 <h3 id="camp-social" className={k.h3}>
                   Announcing it
                 </h3>
@@ -975,7 +990,7 @@ export function KitBook() {
 
             <div className={k.cGroup} aria-labelledby="camp-web">
               <header className={k.cHead}>
-                <p className={k.label}>8.5</p>
+                <p className={k.label}>8.6</p>
                 <h3 id="camp-web" className={k.h3}>
                   The website
                 </h3>

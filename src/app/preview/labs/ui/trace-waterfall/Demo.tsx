@@ -6,12 +6,14 @@ import { useUrlState } from "../../_site/url-state";
 import { PreviewStage, StageAction } from "../../_site/stage/PreviewStage";
 import { installed, literal } from "../../_site/stage/example-file";
 import { useStage } from "../../_site/stage/use-stage";
-import { SERVICES, buildTrace } from "./trace";
+import { ROUTE, buildTrace, services } from "./trace";
 import s from "./demo.module.css";
 
-/* Live demonstration with a deterministic example trace: a fictional shop's
-   checkout request. Inject a payment timeout to see an error and its retry.
-   Settings live in the URL. */
+/* Developer mode: the same archive search as the Experience (Halden Press,
+   a fictional publisher; example data). With "fail" a shard times out at
+   800 ms and is retried on a replica; without it, the typical trace. The
+   Light toggle sets scheme="light" and the light service colours. Settings
+   live in the URL (keys fail, layout, rm). */
 
 const DEFAULTS = { fail: true, layout: "auto", rm: false };
 type Settings = typeof DEFAULTS;
@@ -48,12 +50,15 @@ function Segmented({ label, options, value, onChange }: { label: string; options
 export function Demo() {
   const stage = useStage();
   const [st, set, resetSettings] = useUrlState(DEFAULTS, accept);
-  const spans = useMemo(() => buildTrace({ failure: st.fail }), [st.fail]);
-  const [selected, setSelected] = useState<string | null>("pay-1");
+  const spans = useMemo(() => buildTrace(st.fail ? "slow" : "typical"), [st.fail]);
+  const scheme = stage.env === "light" ? "light" : "dark";
+  const svc = useMemo(() => services(scheme), [scheme]);
+  const first = (fail: boolean) => (fail ? "shard-c" : "rerank");
+  const [selected, setSelected] = useState<string | null>(first(st.fail));
   const [replay, setReplay] = useState(0);
   const layout = st.layout as "auto" | "waterfall" | "list";
 
-  const jsx = `<TraceWaterfall\n  title="POST /api/checkout"\n  spans={spans} // { id, parentId, name, service, start, duration, status, attributes }\n  services={{ payments: { label: "payments" } }}\n  selectedId={selected}\n  onSelect={setSelected}${layout === "auto" ? "" : `\n  layout="${layout}"`}\n/>`;
+  const jsx = `<TraceWaterfall\n  title="${ROUTE}"\n  spans={spans} // { id, parentId, name, service, start, duration, status, attributes }\n  services={{ index: { label: "index shards", color: "${svc.index.color}" } }}\n  selectedId={selected}\n  onSelect={setSelected}${layout === "auto" ? "" : `\n  layout="${layout}"`}${scheme === "light" ? `\n  scheme="light"` : ""}\n/>`;
 
   const controls = (
     <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the trace">
@@ -63,10 +68,10 @@ export function Demo() {
           checked={st.fail}
           onChange={(e) => {
             set("fail", e.target.checked);
-            setSelected("pay-1");
+            setSelected(first(e.target.checked));
           }}
         />
-        Inject a payment timeout and retry
+        Time out one shard, then retry it on a replica
       </label>
       <Segmented
         label="Composition"
@@ -97,12 +102,13 @@ export function Demo() {
         label="Trace waterfall, live preview"
         slug="trace-waterfall"
         component="TraceWaterfall"
+        themes
         code={jsx}
         controls={controls}
         align="start"
         onReset={() => {
           resetSettings();
-          setSelected("pay-1");
+          setSelected(first(true));
         }}
         actions={
           <StageAction onClick={() => setReplay((n) => n + 1)} disabled={st.rm}>
@@ -115,33 +121,40 @@ export function Demo() {
           slug: "trace-waterfall",
           component: "TraceWaterfall",
           imports: [`import { useState } from "react";`, `import { TraceWaterfall, type TraceSpan } from "${installed("trace-waterfall", "TraceWaterfall")}";`],
-          before: `/* Example data: a fictional shop's checkout request. Services, timings and attributes are made up. */\nconst SPANS: TraceSpan[] = ${literal(spans)};\n\nconst SERVICES = ${literal(SERVICES)};`,
+          before: `/* Example data: a fictional publisher's archive search. Services, timings and attributes are made up. */\nconst SPANS: TraceSpan[] = ${literal(spans)};\n\nconst SERVICES = ${literal(svc)};`,
           hooks: `const [selected, setSelected] = useState<string | null>(${JSON.stringify(selected)});`,
           jsx: [
             "<TraceWaterfall",
-            '  title="POST /api/checkout"',
+            `  title="${ROUTE}"`,
             "  spans={SPANS}",
             "  services={SERVICES}",
             "  selectedId={selected}",
             "  onSelect={setSelected}",
             ...(layout === "auto" ? [] : [`  layout="${layout}"`]),
+            ...(scheme === "light" ? ['  scheme="light"'] : []),
             ...(st.rm ? ["  forceReducedMotion"] : []),
             "/>",
           ].join("\n"),
         })}
       >
-        <div className={s.stage}>
-          <p className={s.label}>Example data · a fictional checkout request. Services, timings and attributes are made up.</p>
+        <div className={s.stage} data-scheme={scheme}>
+          <header className={s.brief}>
+            <p className={s.label}>Example data · the archive search of Halden Press, a fictional publisher. Services, timings and attributes are made up.</p>
+            <p className={s.lede}>
+              {st.fail ? "One shard did not answer within 800 ms; the request waited, then retried it on a replica." : "A typical request: four shards answer in parallel, then the results are reranked."}
+            </p>
+          </header>
           <TraceWaterfall
             className={s.trace}
-            title="POST /api/checkout"
+            title={ROUTE}
             spans={spans}
-            services={SERVICES}
+            services={svc}
             selectedId={selected}
             onSelect={setSelected}
             layout={layout}
             replayKey={replay}
             headingLevel={2}
+            scheme={scheme}
             forceReducedMotion={st.rm}
           />
         </div>

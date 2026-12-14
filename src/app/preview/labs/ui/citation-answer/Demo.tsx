@@ -9,10 +9,12 @@ import { useStage } from "../../_site/stage/use-stage";
 import { ANSWER, QUESTION, SOURCES } from "./content";
 import s from "./demo.module.css";
 
-/* Live demonstration with fictional sources (example data). Turn the
+/* Developer mode: the same research question as the Experience (Fenwright,
+   a fictional practice; fictional sources, example data). Turn the
    enhancement off to see exactly what a visitor without JavaScript gets:
-   marks are links to the list, and the list links back. Settings live in
-   the URL. */
+   marks are links to the list, and the list links back. The Light toggle
+   switches the stage's color-scheme, which the default scheme follows.
+   Settings live in the URL. */
 
 const DEFAULTS = { enhance: true, marks: "superscript", rm: false };
 type Settings = typeof DEFAULTS;
@@ -50,7 +52,7 @@ export function Demo() {
   const stage = useStage();
   const [st, set, resetSettings] = useUrlState(DEFAULTS, accept);
   const marks = st.marks as "superscript" | "bracket";
-  const jsx = `<CitationAnswer\n  question="How long can a sourdough starter go unfed…"\n  answer={[\n    "Fed just before it goes into the fridge, … [rye]. …",\n  ]}\n  sources={[{ id: "rye", title: "…", publisher: "…", date: "2025-11-02", passage: "…" }]}\n  markStyle="${marks}"${st.enhance ? "" : "\n  enhance={false}"}\n/>`;
+  const jsx = `<CitationAnswer\n  question="Can the Weighhouse’s solid brick walls take insulation…"\n  answer={[\n    "Yes, with care. A solid brick wall stays sound … [bfq] [halden]. …",\n  ]}\n  sources={[{ id: "bfq", title: "…", publisher: "…", date: "2024-05-06", passage: "…" }]}\n  markStyle="${marks}"${st.enhance ? "" : "\n  enhance={false}"}\n/>`;
 
   const controls = (
     <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the citation answer">
@@ -113,7 +115,7 @@ export function Demo() {
         })}
       >
         <article className={s.stage} aria-label="Example answer">
-          <p className={s.label}>Example data · fictional publishers and passages, written for this demo</p>
+          <p className={s.label}>Example data · Fenwright is a fictional practice; every publisher and passage is fictional, written for this demo</p>
           <CitationAnswer
             className={s.answer}
             question={QUESTION}
