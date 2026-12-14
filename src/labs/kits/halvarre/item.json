@@ -1,10 +1,10 @@
 {
   "name": "halvarre",
   "title": "Halvarre",
-  "description": "A complete identity system for a fictional small-batch skincare brand from the north: a drawn wordmark and mark, a contrast-tested palette, Newsreader and wide Archivo, a label grid that lists every ingredient, packaging dielines, printed and digital applications, tokens and printable guidelines. Fictional brand \u00b7 example by Ascervon Labs.",
+  "description": "A complete identity system for a fictional small-batch skincare brand from the north, presented as a launch: one winter morning from polar night to first light, in which the mark, the name and the label come up out of the dark; then the identity book (drawn wordmark and mark, a contrast-tested palette, Newsreader and wide Archivo, a label grid that lists every ingredient, botanical plates) and a launch campaign (packaging dielines, stationery, shelf and shop signage, social posts, a product page), tokens and printable guidelines. Fictional brand · example by Ascervon Labs.",
   "category": "Brand kit",
   "code": "K5",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Kit terms proposed (pending legal review) AND MIT (tokens, CSS)",
   "collection": "C0",
   "family": "Luxury",
@@ -24,8 +24,9 @@
     "industry": "Small-batch skincare (fictional)",
     "idea": "Cold light, few ingredients",
     "fonts": "Newsreader and Archivo, SIL OFL 1.1; not bundled in the download",
-    "exports": "DTCG 2025.10 tokens, CSS custom properties, SVG marks, label and carton dielines as SVG, printable guidelines (HTML, print or save as PDF), ZIP of everything; all generated in the browser",
+    "exports": "DTCG 2025.10 tokens, CSS custom properties, SVG marks, label and carton dielines, SVG launch campaign (letterhead, business cards, shelf card, shopfront and blade sign, social posts), three botanical plates as SVG, printable guidelines (HTML, print or save as PDF), ZIP of everything; all generated in the browser",
     "nameCheck": "General web search only (13 Dec 2026); no trademark or company register search yet",
-    "licenceNote": "Proposed kit terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged kit assets; the marks may not be used as a real business's identity. Tokens and CSS: MIT."
+    "licenceNote": "Proposed kit terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged kit assets; the marks may not be used as a real business's identity. Tokens and CSS: MIT.",
+    "paletteImport": "?import=<role>:<hex>,... (primary, accent, ink, paper, neutral) from the OKLCH palette tool; contrast checked and correctable as in the customiser"
   }
 }

@@ -159,7 +159,7 @@ export const EXPERIMENTS: { href: string; title: string; what: string }[] = [
     what: "The wipe comparator turned on its side, starting near the top.",
   },
   {
-    href: "/preview/labs/ui/approval-gate?mode=click&undo=4&destructive=0",
+    href: "/preview/labs/ui/approval-gate?mode=click&undo=5&destructive=0",
     title: "A quick confirmation",
     what: "The approval gate as a two-press confirmation with a short undo window.",
   },

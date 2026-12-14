@@ -460,6 +460,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .drawing {
+    max-height: 44vh;
+  }
+
   .titleBlock {
     border-left: 0;
     border-top: 1.2px solid var(--fw-ink);
