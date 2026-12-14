@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useLive } from "../live/hooks";
 import { Synthetic } from "../live/Controls";
 import { LiveCtx, useDemo } from "./kit";
@@ -9,16 +9,21 @@ import s from "./teams.module.css";
 
 /*
  * Where it helps: the original departments and their three agents each
- * (from src/components/home/TeamAgents.tsx, content kept). Each agent card
- * carries a small screen showing that agent's own job being done. These
- * are kinds of work we build for, not past projects.
+ * (from src/components/home/TeamAgents.tsx, content kept), presented as
+ * "Roster", an org chart of agent roles. The company's departments are the
+ * top row; the chosen one's line runs down to the person who leads it, and
+ * from them to three agent roles, each with a role ID, a live screen of
+ * its own job, who it answers to and what it may touch. These are kinds of
+ * work we build for, not past projects.
  */
 
 type Job = { title: string; does: string; person: string; systems: string };
 
-const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
+const TEAMS: { id: string; label: string; code: string; lead: string; jobs: Job[] }[] = [
   {
     id: "sales",
+    code: "SAL",
+    lead: "Sales lead",
     label: "Sales",
     jobs: [
       { title: "Inbound qualification", does: "Reads each inquiry, enriches the company, scores fit and books the right rep.", person: "Reps approve anything outside the rules.", systems: "Forms · CRM · Calendar" },
@@ -28,6 +33,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   },
   {
     id: "support",
+    code: "SUP",
+    lead: "Support lead",
     label: "Support",
     jobs: [
       { title: "Triage and routing", does: "Classifies every ticket by intent and urgency and sends it to the right queue.", person: "Agents see why it was routed.", systems: "Help desk · Slack" },
@@ -37,6 +44,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   },
   {
     id: "ops",
+    code: "OPS",
+    lead: "Operations manager",
     label: "Operations",
     jobs: [
       { title: "Document intake", does: "Extracts fields from forms, PDFs and email into your systems, schema-checked.", person: "Low-confidence fields go to review.", systems: "Email · Storage · ERP" },
@@ -46,6 +55,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   },
   {
     id: "finance",
+    code: "FIN",
+    lead: "Financial controller",
     label: "Finance",
     jobs: [
       { title: "Invoice matching", does: "Matches invoices to purchase orders and receipts, and explains each exception.", person: "Payment runs need sign-off.", systems: "Accounting · Email" },
@@ -55,6 +66,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   },
   {
     id: "legal",
+    code: "LEG",
+    lead: "General counsel",
     label: "Legal & compliance",
     jobs: [
       { title: "Contract review", does: "Compares a draft against your playbook and lists deviations, with clause references.", person: "Counsel decides every change.", systems: "Document storage · Email" },
@@ -64,6 +77,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   },
   {
     id: "eng",
+    code: "ENG",
+    lead: "Engineering lead",
     label: "Engineering",
     jobs: [
       { title: "Internal tools", does: "Admin panels and portals that replace spreadsheets and ad-hoc scripts.", person: "Your team owns the code.", systems: "Postgres · APIs · Auth" },
@@ -75,15 +90,24 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
 
 const RUN = [{ id: "run", dur: 7 }];
 
-function AgentCard({ job }: { job: Job }) {
+function AgentCard({ job, id, dept }: { job: Job; id: string; dept: string }) {
   const { ref, tl, on } = useDemo<HTMLElement>(RUN, { hold: 3 });
   const Screen = AGENTS[job.title];
   return (
     <article ref={ref} className={s.job} data-on={on || undefined}>
+      <div className={s.badge}>
+        <span className={s.rid}>{id}</span>
+        <span className={s.duty} data-on={on || undefined}>
+          {on ? "Working" : "On duty"}
+        </span>
+      </div>
       <div className={s.scr} aria-hidden="true">
         <Screen p={tl.p} />
       </div>
-      <h3>{job.title}</h3>
+      <div className={s.role}>
+        <h3>{job.title}</h3>
+        <span className={s.kind}>Agent · {dept}</span>
+      </div>
       <p>{job.does}</p>
       <dl>
         <div>
@@ -92,7 +116,11 @@ function AgentCard({ job }: { job: Job }) {
         </div>
         <div>
           <dt>Touches</dt>
-          <dd>{job.systems}</dd>
+          <dd className={s.access}>
+            {job.systems.split(" · ").map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </dd>
         </div>
       </dl>
     </article>
@@ -106,39 +134,82 @@ export function Teams() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent) => {
     const n = TEAMS.length;
-    const next = e.key === "ArrowRight" ? (cur + 1) % n : e.key === "ArrowLeft" ? (cur - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+    const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+    const back = e.key === "ArrowLeft" || e.key === "ArrowUp";
+    const next = fwd ? (cur + 1) % n : back ? (cur - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
     if (next < 0) return;
     e.preventDefault();
     setCur(next);
     tabs.current[next]?.focus();
   };
   const team = TEAMS[cur];
+  const x = ((cur + 0.5) / TEAMS.length) * 100;
+  const wire = { "--x": `${x}%`, "--l": `${Math.min(x, 50)}%`, "--w": `${Math.abs(x - 50)}%` } as CSSProperties;
   return (
     <LiveCtx.Provider value={live}>
       <div ref={ref} className={s.wrap} data-active={active || undefined}>
-        <div className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
-          {TEAMS.map((t, i) => (
-            <button
-              key={t.id}
-              ref={(el) => {
-                tabs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`h2-team-tab-${t.id}`}
-              aria-selected={i === cur}
-              aria-controls="h2-team-panel"
-              tabIndex={i === cur ? 0 : -1}
-              onClick={() => setCur(i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <div id="h2-team-panel" className={s.panel} role="tabpanel" aria-labelledby={`h2-team-tab-${team.id}`} key={team.id}>
-          {team.jobs.map((j) => (
-            <AgentCard key={j.title} job={j} />
-          ))}
+        <div className={s.org} style={wire}>
+          <div className={s.orgBar} aria-hidden="true">
+            <span className={s.orgName}>
+              <i />
+              Roster
+            </span>
+            <span className={s.orgMeta}>
+              {TEAMS.length} departments · {TEAMS.length * 3} agent roles · every one answers to a person
+            </span>
+          </div>
+          <div className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
+            {TEAMS.map((t, i) => (
+              <button
+                key={t.id}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`h2-team-tab-${t.id}`}
+                aria-selected={i === cur}
+                aria-controls="h2-team-panel"
+                tabIndex={i === cur ? 0 : -1}
+                onClick={() => setCur(i)}
+              >
+                <b>{t.label}</b>
+                <small>3 agents · {t.lead}</small>
+              </button>
+            ))}
+          </div>
+          <div className={s.wires} aria-hidden="true">
+            <span className={s.bus} />
+            <span className={s.busOn} />
+            <span className={s.stubTab} />
+            <span className={s.stubLead} />
+          </div>
+          <div id="h2-team-panel" className={s.panel} role="tabpanel" aria-labelledby={`h2-team-tab-${team.id}`} key={team.id}>
+            <div className={s.lead}>
+              <span className={s.face} aria-hidden="true">
+                {team.lead
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </span>
+              <span>
+                <b>{team.lead}</b>
+                <em>Person in charge · signs off what matters</em>
+              </span>
+            </div>
+            <div className={s.fan} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className={s.roster}>
+              {team.jobs.map((j, k) => (
+                <AgentCard key={j.title} job={j} dept={team.label} id={`AG-${team.code}-0${k + 1}`} />
+              ))}
+            </div>
+          </div>
         </div>
         <Synthetic>Illustrative agents · invented companies and data · kinds of work we build for, not past projects</Synthetic>
       </div>

@@ -1,14 +1,15 @@
 /* Shared stepper, marks and helpers for the tile and safeguard demos. */
 
+/* Themeable through custom properties; the defaults are the dark page. */
 .stepper { display: grid; gap: 8px; min-inline-size: 0; }
-.cap { margin: 0; display: flex; align-items: baseline; gap: 10px; min-block-size: 2.9em; font-size: 14.5px; line-height: 1.45; color: #d9d8d3; }
+.cap { margin: 0; display: flex; align-items: baseline; gap: 10px; min-block-size: 2.9em; font-size: 14.5px; line-height: 1.45; color: var(--kit-cap, #d9d8d3); }
 .stepper[data-compact] .cap { font-size: 14px; }
-.capN { flex: none; font: 500 12px/1 var(--s3-mono); color: var(--s3-accent-glint); font-variant-numeric: tabular-nums; transform: translateY(-1px); }
+.capN { flex: none; font: 500 12px/1 var(--s3-mono); color: var(--kit-accent, var(--s3-accent-glint)); font-variant-numeric: tabular-nums; transform: translateY(-1px); }
 .capT { min-inline-size: 0; text-wrap: pretty; }
 
 .row { display: flex; align-items: center; gap: 4px; margin-inline: -6px; }
-.btn { flex: none; inline-size: 36px; block-size: 36px; display: grid; place-items: center; border-radius: 999px; border: 0; background: transparent; color: #c9c8c3; cursor: pointer; transition: background var(--s3-micro), color var(--s3-micro); }
-.btn:hover { background: rgb(255 255 255 / 0.07); color: #fff; }
+.btn { flex: none; inline-size: 36px; block-size: 36px; display: grid; place-items: center; border-radius: 999px; border: 0; background: transparent; color: var(--kit-btn, #c9c8c3); cursor: pointer; transition: background var(--s3-micro), color var(--s3-micro); }
+.btn:hover { background: var(--kit-hover, rgb(255 255 255 / 0.07)); color: var(--kit-btn-hover, #fff); }
 .btn[hidden] { display: none; }
 .btn svg { inline-size: 15px; block-size: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .btn svg [data-fill] { fill: currentColor; stroke: none; }
@@ -16,10 +17,10 @@
 .segs { flex: 1; min-inline-size: 0; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .segs li { flex: 1; min-inline-size: 0; display: flex; }
 .seg { flex: 1; min-inline-size: 0; block-size: 36px; padding: 0 2px; border: 0; background: transparent; cursor: pointer; display: grid; align-items: center; border-radius: 6px; }
-.track { display: block; block-size: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.1); overflow: hidden; transition: block-size var(--s3-micro), background var(--s3-micro); }
-.fill { display: block; block-size: 100%; inline-size: 100%; background: var(--s3-accent-glint); transform-origin: left; }
-.seg[aria-current] .track { block-size: 4px; background: rgb(143 168 255 / 0.18); }
-.seg:hover .track { background: rgb(255 255 255 / 0.22); }
+.track { display: block; block-size: 3px; border-radius: 3px; background: var(--kit-track, rgb(255 255 255 / 0.1)); overflow: hidden; transition: block-size var(--s3-micro), background var(--s3-micro); }
+.fill { display: block; block-size: 100%; inline-size: 100%; background: var(--kit-accent, var(--s3-accent-glint)); transform-origin: left; }
+.seg[aria-current] .track { block-size: 4px; background: var(--kit-track-now, rgb(143 168 255 / 0.18)); }
+.seg:hover .track { background: var(--kit-track-hover, rgb(255 255 255 / 0.22)); }
 
 .sr { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
