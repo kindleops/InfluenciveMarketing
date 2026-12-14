@@ -301,11 +301,10 @@ function Owners() {
   const floors: ReactNode[] = [];
   for (let i = 0; i < 5; i++) {
     const z = i * 16;
-    floors.push(<Box key={i} x={-10} y={-10} w={70} d={50} h={0.01 + 14} acc={i === 3} />);
-    floors[i] = (
+    floors.push(
       <g key={i} transform={`translate(0 ${-z})`}>
         <Box x={-10} y={-10} w={70} d={50} h={14} acc={i === 3} />
-      </g>
+      </g>,
     );
   }
   const [cx, cy] = iso(60, 15, 3 * 16 + 7);
