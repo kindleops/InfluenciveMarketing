@@ -80,7 +80,15 @@ function propsSource(item: RegistryItem): { name: string; code: string; others: 
   return { name: m[1], code: src.slice(m.index, end + 1), others };
 }
 
-export function ComponentPage({ item, demo, tutorial }: { item: RegistryItem; demo: ReactNode; tutorial?: ReactNode }) {
+/** Contract for the F-15D lanes (docs/labs/REFINEMENT-LANES-2.md):
+ *  - `experience`: the resource in a designed, real application context
+ *    (Experience mode). Built by the component lanes in ui/<slug>/Experience.tsx.
+ *  - `demo`: the live configuration stage (Developer mode), unchanged.
+ *  - `limitations`: technical limitations, shown in Developer mode.
+ *  The page-framework lane owns how the two modes are presented. */
+export type ComponentPageProps = { item: RegistryItem; demo: ReactNode; tutorial?: ReactNode; experience?: ReactNode; limitations?: ReactNode };
+
+export function ComponentPage({ item, demo, tutorial, experience, limitations }: ComponentPageProps) {
   const m = item.meta;
   const shipped = item.files.filter((f) => f.type === "registry:component");
   const libs = item.files.filter((f) => f.type === "registry:lib");
@@ -363,9 +371,12 @@ export function ComponentPage({ item, demo, tutorial }: { item: RegistryItem; de
           <p className={s.lede}>{item.description}</p>
         </section>
 
+        {experience ? <section aria-label="Experience">{experience}</section> : null}
+
         <section aria-label="Live demonstration" className={s.demo}>
           {demo}
         </section>
+        {limitations ? <section aria-label="Limitations">{limitations}</section> : null}
 
         <section className={s.docs} aria-label="Documentation">
           <DocTabs label="Documentation" tabs={tabs} />
