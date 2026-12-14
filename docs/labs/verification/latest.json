@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T00:06:18.768Z",
+  "date": "2026-12-14T00:26:17.908Z",
   "app": "clean",
   "browsers": [
     "chromium",
@@ -9,134 +9,107 @@
   "items": {
     "agent-run-log": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/agent-run-log/AgentRunLog.tsx",
+        "src/components/ascervon/agent-run-log/agent-run-log.module.css",
+        "src/components/ascervon/agent-run-log/run-replay.ts",
+        "src/lib/ascervon-motion.ts"
+      ],
       "idempotent": true,
       "example": true,
       "modified": []
     },
     "approval-gate": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/approval-gate/ApprovalGate.tsx",
+        "src/components/ascervon/approval-gate/approval-gate.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx"
-      ]
+      "modified": []
     },
     "caustic-field": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/caustic-field/CausticField.tsx",
+        "src/components/ascervon/caustic-field/caustic-field.module.css",
+        "src/lib/ascervon-gpu.ts"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx"
-      ]
+      "modified": []
     },
     "citation-answer": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/citation-answer/CitationAnswer.tsx",
+        "src/components/ascervon/citation-answer/citation-answer.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "command-palette": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/command-palette/CommandPalette.tsx",
+        "src/components/ascervon/command-palette/command-palette.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "mega-menu": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/mega-menu/MegaMenu.tsx",
+        "src/components/ascervon/mega-menu/mega-menu.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/app/labs-verify/command-palette/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "optical-glass": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/optical-glass/OpticalGlass.tsx",
+        "src/components/ascervon/optical-glass/glass-optics.ts",
+        "src/components/ascervon/optical-glass/optical-glass.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/app/labs-verify/command-palette/page.tsx",
-        "src/app/labs-verify/mega-menu/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "trace-waterfall": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/trace-waterfall/TraceWaterfall.tsx",
+        "src/components/ascervon/trace-waterfall/trace-waterfall.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/app/labs-verify/command-palette/page.tsx",
-        "src/app/labs-verify/mega-menu/page.tsx",
-        "src/app/labs-verify/optical-glass/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "width-axis-headline": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
+        "src/components/ascervon/width-axis-headline/width-axis-headline.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/app/labs-verify/command-palette/page.tsx",
-        "src/app/labs-verify/mega-menu/page.tsx",
-        "src/app/labs-verify/optical-glass/page.tsx",
-        "src/app/labs-verify/trace-waterfall/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     },
     "wipe-comparator": {
       "install": "ok",
-      "files": [],
+      "files": [
+        "src/components/ascervon/wipe-comparator/WipeComparator.tsx",
+        "src/components/ascervon/wipe-comparator/wipe-comparator.module.css"
+      ],
       "idempotent": true,
       "example": true,
-      "modified": [
-        "src/app/labs-verify/agent-run-log/page.tsx",
-        "src/app/labs-verify/approval-gate/page.tsx",
-        "src/app/labs-verify/caustic-field/page.tsx",
-        "src/app/labs-verify/citation-answer/page.tsx",
-        "src/app/labs-verify/command-palette/page.tsx",
-        "src/app/labs-verify/mega-menu/page.tsx",
-        "src/app/labs-verify/optical-glass/page.tsx",
-        "src/app/labs-verify/trace-waterfall/page.tsx",
-        "src/app/labs-verify/width-axis-headline/page.tsx",
-        "src/components/ascervon/citation-answer/citation-answer.module.css"
-      ]
+      "modified": []
     }
   },
   "tsc": "ok",
