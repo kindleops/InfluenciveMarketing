@@ -4,7 +4,7 @@
    from the same geometry, so the divider can stop anywhere and both halves
    still read as one place:
 
-   - Saltglass Baths, the long pool at noon and after dark (SVG, one-point
+   - Brinehall Baths, the long pool at noon and after dark (SVG, one-point
      perspective from a small 3D model).
    - Harbour Street Library, north front: the survey point cloud and the
      measured elevation drawn from it (canvas and SVG, one shared facade).
@@ -12,7 +12,7 @@
      procedural height field).
 
    All original, drawn in code here: no photographs, no generated images.
-   Saltglass Baths and Harbour Street Library are fictional. */
+   Brinehall Baths and Harbour Street Library are fictional. */
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
@@ -57,7 +57,7 @@ function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) =
 const fill: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" };
 
 /* ------------------------------------------------------------------ */
-/* 1. Saltglass Baths                                                   */
+/* 1. Brinehall Baths                                                   */
 
 type Mode = "day" | "night";
 const F = 820;
@@ -272,14 +272,14 @@ function Baths({ mode }: { mode: Mode }) {
 
 export function BathsNoon() {
   return (
-    <div style={fill} role="img" aria-label="Saltglass Baths, the long pool at noon: sunlight falls through the vault onto turquoise water.">
+    <div style={fill} role="img" aria-label="Brinehall Baths, the long pool at noon: sunlight falls through the vault onto turquoise water.">
       <Baths mode="day" />
     </div>
   );
 }
 export function BathsNight() {
   return (
-    <div style={fill} role="img" aria-label="Saltglass Baths after dark: lamps along both arcades, their light streaked in the water, a moon in the far window.">
+    <div style={fill} role="img" aria-label="Brinehall Baths after dark: lamps along both arcades, their light streaked in the water, a moon in the far window.">
       <Baths mode="night" />
     </div>
   );
@@ -858,7 +858,7 @@ export const SUBJECTS: Subject[] = [
     code: ["BathsNoon", "BathsNight"],
     n: "01",
     title: "Light",
-    place: "Saltglass Baths, the long pool",
+    place: "Brinehall Baths, the long pool",
     line: "Noon through the vault, then the lamps after closing. One room, two lights.",
     before: BathsNoon,
     after: BathsNight,

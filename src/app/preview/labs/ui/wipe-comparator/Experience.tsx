@@ -120,7 +120,7 @@ export function Experience({ still = false }: { still?: boolean }) {
             </span>
           </button>
         ))}
-        <p className={x.note}>Drag the divider, or focus it and use the arrow keys. Drawn in code for this page: Saltglass Baths and the library are fictional.</p>
+        <p className={x.note}>Drag the divider, or focus it and use the arrow keys. Drawn in code for this page: Brinehall Baths and the library are fictional.</p>
       </div>
     </div>
   );
