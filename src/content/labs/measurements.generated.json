@@ -9,12 +9,12 @@
         "src/labs/ui/agent-run-log/run-replay.ts"
       ],
       "js": {
-        "minified": 11585,
-        "gzip": 4661
+        "minified": 11620,
+        "gzip": 4683
       },
       "css": {
-        "minified": 6815,
-        "gzip": 2103
+        "minified": 8137,
+        "gzip": 2381
       },
       "declaredJsKbGzip": 8,
       "withinBudget": true
@@ -24,12 +24,12 @@
         "src/labs/ui/approval-gate/ApprovalGate.tsx"
       ],
       "js": {
-        "minified": 7668,
-        "gzip": 2962
+        "minified": 7702,
+        "gzip": 2977
       },
       "css": {
-        "minified": 4329,
-        "gzip": 1569
+        "minified": 5361,
+        "gzip": 1772
       },
       "declaredJsKbGzip": 4,
       "withinBudget": true
@@ -39,27 +39,27 @@
         "src/labs/ui/caustic-field/CausticField.tsx"
       ],
       "js": {
-        "minified": 6593,
-        "gzip": 3288
+        "minified": 8348,
+        "gzip": 4014
       },
       "css": {
         "minified": 670,
         "gzip": 385
       },
       "declaredJsKbGzip": 3.5,
-      "withinBudget": true
+      "withinBudget": false
     },
     "citation-answer": {
       "modules": [
         "src/labs/ui/citation-answer/CitationAnswer.tsx"
       ],
       "js": {
-        "minified": 6161,
-        "gzip": 2683
+        "minified": 6213,
+        "gzip": 2713
       },
       "css": {
-        "minified": 4670,
-        "gzip": 1590
+        "minified": 5403,
+        "gzip": 1723
       },
       "declaredJsKbGzip": 4,
       "withinBudget": true
@@ -69,8 +69,8 @@
         "src/labs/ui/command-palette/CommandPalette.tsx"
       ],
       "js": {
-        "minified": 4714,
-        "gzip": 2304
+        "minified": 7239,
+        "gzip": 3232
       },
       "css": {
         "minified": 2261,
@@ -100,12 +100,12 @@
         "src/labs/ui/optical-glass/glass-optics.ts"
       ],
       "js": {
-        "minified": 7897,
-        "gzip": 3759
+        "minified": 8508,
+        "gzip": 3960
       },
       "css": {
-        "minified": 2206,
-        "gzip": 815
+        "minified": 2863,
+        "gzip": 932
       },
       "declaredJsKbGzip": 4,
       "withinBudget": true
@@ -115,12 +115,12 @@
         "src/labs/ui/trace-waterfall/TraceWaterfall.tsx"
       ],
       "js": {
-        "minified": 9305,
-        "gzip": 3515
+        "minified": 9444,
+        "gzip": 3593
       },
       "css": {
-        "minified": 7196,
-        "gzip": 2174
+        "minified": 8126,
+        "gzip": 2364
       },
       "declaredJsKbGzip": 9,
       "withinBudget": true

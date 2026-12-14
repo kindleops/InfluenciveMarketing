@@ -1,113 +1,140 @@
-import type { RunSource } from "@/labs/ui/agent-run-log/AgentRunLog";
+import type { RunSource, RunStep } from "@/labs/ui/agent-run-log/AgentRunLog";
 import type { ReplayEvent } from "@/labs/ui/agent-run-log/run-replay";
 
-/* The demo's scripted run. Example data throughout: the shop, ticket,
-   order, policy and people are fictional, and nothing is sent. */
+/* The agent run log's one story, shared by the Experience and the Developer
+   demo. Example data throughout: Larkspur & Vane is a fictional stoneware
+   maker, and the returns, kiln batches, supplier lot and figures are made up
+   for this demo. No model, no network, nothing is sent. The run is a
+   deterministic replay. */
+
+export const RUN_TITLE = "Returns of the Ash Glaze Mug, November";
+export const QUESTION = "Why did returns of the Ash Glaze Mug rise in November, and what should we do about it?";
 
 export const SOURCES: RunSource[] = [
-  { id: "S1", title: "Ticket T-2093", detail: "helpdesk record · example data" },
-  { id: "S2", title: "Refund rules, version 4, rule 3.2", detail: "internal policy · example data" },
-  { id: "S3", title: "Order FN-20419", detail: "order system record · example data" },
+  { id: "S1", title: "Returns ledger, November 2026", detail: "41 returns of the Ash Glaze Mug · example data" },
+  { id: "S2", title: "Kiln log, batches K-115 to K-118", detail: "firing records · example data" },
+  { id: "S3", title: "Studio glaze notes, section 4", detail: "internal handbook · example data" },
+  { id: "S4", title: "Glaze lot G-0453", detail: "supplier delivery record · example data" },
 ];
 
+/** The first steps, already in place when the page opens. */
+export const PRELUDE: RunStep[] = [
+  {
+    id: "plan",
+    type: "plan",
+    title: "Investigate November returns",
+    items: ["Pull the November returns and their reasons", "Compare them with the kiln batch records", "Check the glaze lot each batch used", "Propose an action for a person to approve"],
+  },
+  {
+    id: "t-returns",
+    type: "tool",
+    name: "returns.query",
+    args: { product: "Ash Glaze Mug, 350 ml", month: "2026-11" },
+    result: { returns: 41, october: 12, with_batch_code: 33, contacts: "{{customer emails}}" },
+    status: "ok",
+    durationMs: 214,
+  },
+];
+
+/** What replays after the prelude, up to and past the approval. */
 export const SCRIPT: ReplayEvent[] = [
   {
-    step: {
-      id: "plan",
-      type: "plan",
-      title: "Resolve ticket T-2093",
-      items: ["Read the ticket and the order", "Check the refund rules", "Propose a refund for a person to approve", "Draft the reply"],
-    },
-  },
-  {
-    wait: 500,
-    ms: 180,
+    wait: 700,
+    ms: 380,
     tool: {
-      id: "t-ticket",
+      id: "t-cluster",
       type: "tool",
-      name: "tickets.get",
-      args: { ticket: "T-2093" },
-      result: { subject: "Lamp arrived with a cracked shade", customer: "{{customer name}}", email: "{{email address}}", photos: 1 },
+      name: "reasons.cluster",
+      args: { source: "returns.query", field: "reason" },
+      result: { groups: [{ label: "fine cracks in the glaze", count: 29 }, { label: "chipped rim", count: 7 }, { label: "other", count: 5 }] },
       status: "ok",
-      durationMs: 180,
+      durationMs: 380,
     },
-  },
-  {
-    wait: 300,
-    ms: 240,
-    tool: {
-      id: "t-order",
-      type: "tool",
-      name: "orders.get",
-      args: { order: "FN-20419" },
-      result: { items: [{ sku: "HW-40-GR", price: "48.00" }], paid: "GBP 48.00", delivered: "2026-12-09" },
-      status: "ok",
-      durationMs: 240,
-    },
-  },
-  {
-    wait: 300,
-    stream: "m-facts",
-    text: "The ticket reports a cracked shade, with one photo attached [S1]. The order is one lamp at GBP 48.00, delivered on 9 December [S3]. The customer's details stay redacted in this run: {{customer name}}, {{email address}}.",
   },
   {
     wait: 400,
+    stream: "m-reasons",
+    text: "Returns rose from 12 in October to 41 in November [S1]. Twenty-nine describe fine cracks in the glaze, which the studio notes call crazing [S1] [S3]. Crazing usually follows under-firing or a glaze that shrinks more than the clay body [S3].",
+  },
+  {
+    wait: 500,
     ms: 3000,
     tool: {
-      id: "t-policy-1",
+      id: "t-kiln-1",
       type: "tool",
-      name: "policy.search",
-      args: { query: "item damaged on arrival", collection: "refund-rules" },
+      name: "kiln.batches",
+      args: { product: "ash-glaze-mug", fired_between: ["2026-10-01", "2026-11-15"] },
       status: "error",
       durationMs: 3000,
-      error: "Timed out after 3.0 s. Retrying with the same query.",
+      error: "The kiln log did not answer within 3.0 s. Retrying once.",
       attempt: 1,
-      maxAttempts: 3,
+      maxAttempts: 2,
     },
   },
   {
     wait: 600,
-    ms: 420,
+    ms: 460,
     tool: {
-      id: "t-policy-2",
+      id: "t-kiln-2",
       type: "tool",
-      name: "policy.search",
-      args: { query: "item damaged on arrival", collection: "refund-rules" },
-      result: { matches: [{ rule: "3.2", text: "Items damaged in transit are refunded in full, to the original payment method." }] },
+      name: "kiln.batches",
+      args: { product: "ash-glaze-mug", fired_between: ["2026-10-01", "2026-11-15"] },
+      result: {
+        target_c: 1240,
+        batches: [
+          { id: "K-115", peak_c: 1236 },
+          { id: "K-116", peak_c: 1242 },
+          { id: "K-117", peak_c: 1238 },
+          { id: "K-118", peak_c: 1198, units: 212, unsold: 64 },
+        ],
+      },
       status: "ok",
-      durationMs: 420,
+      durationMs: 460,
       attempt: 2,
-      maxAttempts: 3,
-      retryOf: "t-policy-1",
+      maxAttempts: 2,
+      retryOf: "t-kiln-1",
     },
   },
   {
     wait: 300,
-    stream: "m-rule",
-    text: "Rule 3.2 refunds items damaged in transit in full, to the original payment method [S2]. A refund of GBP 48.00 fits the rule [S2] [S3]. Money is about to move, so a person decides.",
+    ms: 190,
+    tool: {
+      id: "t-lot",
+      type: "tool",
+      name: "lots.lookup",
+      args: { batch: "K-118" },
+      result: { glaze_lot: "G-0453", first_use: true, supplier_contact: "{{supplier contact}}" },
+      status: "ok",
+      durationMs: 190,
+    },
   },
   {
     wait: 400,
-    approval: { id: "a-refund", type: "approval", title: "Send a refund of GBP 48.00 to the original payment method", status: "waiting" },
+    stream: "m-cause",
+    text: "Batch K-118 peaked at 1198 °C against a 1240 °C target; the three batches before it were within 4 °C [S2]. It was also the first batch glazed from lot G-0453 [S4]. Every crazing return that carries a batch code traces to K-118 [S1] [S2]. Holding stock affects customers, so a person decides.",
+  },
+  {
+    wait: 500,
+    approval: { id: "a-hold", type: "approval", title: "Hold the 64 unsold mugs from batch K-118 and pause their listing", detail: "Nothing is thrown away. The mugs stay in the warehouse until a person releases them.", status: "waiting" },
     approved: [
       {
         wait: 300,
-        ms: 610,
+        ms: 520,
         tool: {
-          id: "t-refund",
+          id: "t-hold",
           type: "tool",
-          name: "payments.refund",
-          args: { order: "FN-20419", amount: "48.00", currency: "GBP" },
-          result: { refund: "RF-7731", state: "submitted" },
+          name: "inventory.hold",
+          args: { batch: "K-118", units: 64, reason: "suspected under-firing" },
+          result: { hold: "H-2291", listing: "paused" },
           status: "ok",
-          durationMs: 610,
+          durationMs: 520,
         },
       },
       {
         wait: 300,
         stream: "answer",
         type: "answer",
-        text: "Refund RF-7731 is submitted for GBP 48.00 [S3]. Draft reply for a person to send: “Sorry your lamp arrived damaged. We have refunded GBP 48.00 to your original payment method.” The reply cites rule 3.2 [S2] and the ticket photo [S1].",
+        text: "Hold H-2291 is in place for 64 mugs from batch K-118, and their listing is paused. The likely cause is under-firing: K-118 peaked 42 °C below target [S2], and every traced crazing return came from it [S1]. Next: fire three test tiles from lot G-0453 at the full 1240 °C to separate the kiln from the glaze [S3] [S4]. A draft note to the quality lead is ready to review.",
       },
     ],
     declined: [
@@ -115,8 +142,19 @@ export const SCRIPT: ReplayEvent[] = [
         wait: 300,
         stream: "answer",
         type: "answer",
-        text: "No refund was sent. The ticket goes back to the queue with these findings attached [S1] [S3], and rule 3.2 noted for the person who picks it up [S2].",
+        text: "No stock was held. The findings stay attached to this investigation: batch K-118 under-fired [S2], every traced crazing return came from it [S1], and it was the first batch from glaze lot G-0453 [S4]. The quality lead can reopen the hold at any time.",
       },
     ],
   },
 ];
+
+/** The full script, for the downloadable example and the Developer demo. */
+export const FULL_SCRIPT: ReplayEvent[] = [...PRELUDE.map((step): ReplayEvent => ({ wait: 300, step })), ...SCRIPT];
+
+/** Kiln peaks for the Experience's chart (the same figures as the kiln.batches result). */
+export const KILN = { target: 1240, batches: [
+  { id: "K-115", peak: 1236 },
+  { id: "K-116", peak: 1242 },
+  { id: "K-117", peak: 1238 },
+  { id: "K-118", peak: 1198 },
+] };

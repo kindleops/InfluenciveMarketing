@@ -73,42 +73,248 @@ export function related(e: Entry, limit = 3): Entry[] {
     .map((s) => s.x);
 }
 
+/* ---------- short lines ---------- */
+
+/**
+ * One line per resource, for labels, menus and search, where the full
+ * description would be a paragraph. Each says what the piece does today.
+ * A resource without a line here falls back to its description's first
+ * sentence.
+ */
+const LINES: Record<string, string> = {
+  "/preview/labs/ui/optical-glass": "Glass bars and panels that refract what sits behind them.",
+  "/preview/labs/ui/caustic-field": "The bright net of light on a pool floor, as a background.",
+  "/preview/labs/ui/width-axis-headline": "A headline that resolves through its typeface's width axis.",
+  "/preview/labs/ui/wipe-comparator": "Before and after, divided by a real slider.",
+  "/preview/labs/ui/mega-menu": "Section panels with a preview of the focused link, and a sheet on phones.",
+  "/preview/labs/ui/command-palette": "Search and run commands from the keyboard.",
+  "/preview/labs/ui/approval-gate": "The moment before a consequential action: confirm, then keep an undo.",
+  "/preview/labs/ui/agent-run-log": "Follow an agent's run: plan, tool calls, redactions and retries.",
+  "/preview/labs/ui/citation-answer": "An answer whose every claim points at the passage behind it.",
+  "/preview/labs/ui/trace-waterfall": "The timed spans of a traced request, read with the keyboard.",
+  "/preview/labs/kits/fenwright": "An architecture practice, drawn from its own conventions.",
+  "/preview/labs/kits/halvarre": "Skincare from the north, set in cold light.",
+  "/preview/labs/sites/fenwright": "The Fenwright practice website, built from the kit's tokens.",
+  "/preview/labs/playgrounds/optical-glass": "Drag a lens over type at real indices of refraction.",
+  "/preview/labs/playgrounds/composer": "Arrange a hero from Labs parts and export the code.",
+  "/preview/labs/tools/oklch-palette": "Perceptual colour scales, checked in a contrast matrix.",
+  "/preview/labs/tools/easing-editor": "Curves and springs, with the reduced-motion version beside them.",
+  "/preview/labs/tools/share-ready-head": "Title, description and link cards, previewed before a page goes out.",
+};
+
+export const lineOf = (e: { href: string; description: string }): string => LINES[e.href] ?? e.description.split(/(?<=\.)\s/)[0];
+
+/** Experimental work is labelled as such wherever it is shown. */
+export const isExperimental = (e: { status: string }): boolean => e.status !== "founding collection";
+
+/** Kind, family and version as one quiet line; the planned-catalogue code goes last, never first. */
+export function metaLine(e: Entry): string {
+  const parts = [KIND_LABEL[e.kind] ?? e.kind];
+  if (e.family) parts.push(e.family);
+  parts.push(`v${e.version}`);
+  if (e.code) parts.push(e.code);
+  return parts.join(" · ");
+}
+
+/** Said once, where codes appear in a list: why the numbers have gaps. */
+export const CODE_NOTE = "Each piece keeps its number from the planned catalogue, so the numbers have gaps: this collection is the first part of it.";
+
 /* ---------- the gallery hang ---------- */
 
-/** Plate formats, in a 12-column grid: folio 8, column 4 (tall), wide 7, half 6, mid 5, third 4, strip 12. */
+/** Plate formats, as column spans of a 12-column wall: folio 8, column 4, wide 7, half 6, mid 5, third 4, strip 12. */
 export type PlateSize = "folio" | "column" | "wide" | "half" | "mid" | "third" | "strip";
 
-/** The exhibition order and format of each plate. */
+export const SPAN: Record<PlateSize, number> = { folio: 8, column: 4, wide: 7, half: 6, mid: 5, third: 4, strip: 12 };
+
+/** The default order and format of each plate (favourites and any list without its own composition). */
 export const HANG: { href: string; size: PlateSize; offset?: boolean }[] = [
-  { href: "/preview/labs/ui/optical-glass", size: "folio" },
+  { href: "/preview/labs/playgrounds/optical-glass", size: "folio" },
   { href: "/preview/labs/ui/width-axis-headline", size: "column" },
-  { href: "/preview/labs/ui/wipe-comparator", size: "wide" },
-  { href: "/preview/labs/tools/oklch-palette", size: "mid", offset: true },
-  { href: "/preview/labs/ui/mega-menu", size: "half" },
-  { href: "/preview/labs/ui/approval-gate", size: "half", offset: true },
-  { href: "/preview/labs/ui/caustic-field", size: "strip" },
-  { href: "/preview/labs/kits/halvarre", size: "mid" },
-  { href: "/preview/labs/playgrounds/optical-glass", size: "wide", offset: true },
-  { href: "/preview/labs/ui/command-palette", size: "third" },
-  { href: "/preview/labs/tools/easing-editor", size: "third", offset: true },
-  { href: "/preview/labs/ui/agent-run-log", size: "third" },
-  { href: "/preview/labs/kits/fenwright", size: "wide" },
-  { href: "/preview/labs/ui/citation-answer", size: "mid", offset: true },
+  { href: "/preview/labs/ui/optical-glass", size: "wide" },
+  { href: "/preview/labs/ui/caustic-field", size: "mid" },
+  { href: "/preview/labs/ui/wipe-comparator", size: "half" },
+  { href: "/preview/labs/tools/easing-editor", size: "half" },
+  { href: "/preview/labs/ui/agent-run-log", size: "folio" },
+  { href: "/preview/labs/ui/approval-gate", size: "column" },
+  { href: "/preview/labs/ui/citation-answer", size: "wide" },
+  { href: "/preview/labs/ui/trace-waterfall", size: "mid" },
   { href: "/preview/labs/sites/fenwright", size: "folio" },
-  { href: "/preview/labs/ui/trace-waterfall", size: "column" },
-  { href: "/preview/labs/tools/share-ready-head", size: "strip" },
+  { href: "/preview/labs/kits/fenwright", size: "column" },
+  { href: "/preview/labs/kits/halvarre", size: "strip" },
+  { href: "/preview/labs/ui/mega-menu", size: "strip" },
+  { href: "/preview/labs/ui/command-palette", size: "mid" },
+  { href: "/preview/labs/tools/oklch-palette", size: "wide" },
+  { href: "/preview/labs/tools/share-ready-head", size: "wide" },
+  { href: "/preview/labs/playgrounds/composer", size: "mid" },
 ];
 
 const HANG_INDEX = new Map(HANG.map((h, i) => [h.href, i]));
 
-/** Entries in hang order; anything the hang does not name follows as a mid plate. */
+/** Entries in hang order; anything the hang does not name follows as a half plate. */
 export function hung(entries: Entry[]): { entry: Entry; size: PlateSize; offset: boolean }[] {
   return [...entries]
     .sort((a, b) => (HANG_INDEX.get(a.href) ?? 999) - (HANG_INDEX.get(b.href) ?? 999))
     .map((entry) => {
       const h = HANG[HANG_INDEX.get(entry.href) ?? -1];
-      return { entry, size: h?.size ?? "mid", offset: Boolean(h?.offset) };
+      return { entry, size: h?.size ?? "half", offset: false };
     });
+}
+
+/**
+ * Packs plates into full rows of 12 columns, in order, so the wall has no
+ * voids: when the next plate does not fit, the row closes and its plates
+ * widen in proportion to fill it. A plate alone on its row spans the row.
+ */
+export function packRows<T extends { size: PlateSize }>(items: T[]): (T & { span: number })[][] {
+  const rows: (T & { span: number })[][] = [];
+  let row: (T & { span: number })[] = [];
+  let used = 0;
+  const close = () => {
+    if (!row.length) return;
+    const total = row.reduce((n, x) => n + x.span, 0);
+    let left = 12;
+    row = row.map((x, i) => {
+      const span = i === row.length - 1 ? left : Math.max(3, Math.round((x.span / total) * 12));
+      left -= span;
+      return { ...x, span };
+    });
+    rows.push(row);
+    row = [];
+    used = 0;
+  };
+  for (const it of items) {
+    const span = SPAN[it.size];
+    if (used + span > 12) close();
+    row.push({ ...it, span });
+    used += span;
+    if (used >= 12) close();
+  }
+  close();
+  return rows;
+}
+
+/* ---------- the exhibition ---------- */
+
+/** A place in a room: a resource, or the room's own text set into the wall. */
+export type RoomCell = { href: string; span: number } | { text: "sequence" | "note"; span: number };
+
+export type Room = {
+  id: "light" | "type" | "agents" | "brands" | "product";
+  title: string;
+  /** The curator's line, under the title. */
+  line: string;
+  /** Read this room as a collection (a collection slug), when one matches. */
+  collection?: string;
+  /** The lead installation: shown largest, first, and live on phones too. */
+  lead: { href: string; span: number; ratio: string; aside?: "sequence" | "note" };
+  /** The rest of the room, as rows of 12 columns. `ratio` sets the frame height against the room's width. */
+  rows: { ratio: string; cells: RoomCell[] }[];
+  /** Words set into the wall beside the lead or in a row (no separate panels). */
+  sequence?: { href: string; verb: string }[];
+  note?: string;
+};
+
+export const ROOMS: Room[] = [
+  {
+    id: "light",
+    title: "Light",
+    line: "Three studies of light passing through something: a lens, a bar of glass and the surface of a pool.",
+    collection: "light-and-glass",
+    lead: { href: "/preview/labs/playgrounds/optical-glass", span: 12, ratio: "9 / 21" },
+    rows: [
+      {
+        ratio: "7 / 24",
+        cells: [
+          { href: "/preview/labs/ui/optical-glass", span: 7 },
+          { href: "/preview/labs/ui/caustic-field", span: 5 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "type",
+    title: "Type in motion",
+    line: "Movement that carries information, each piece with a designed still state for anyone who asks for less of it.",
+    collection: "motion-with-purpose",
+    lead: { href: "/preview/labs/ui/width-axis-headline", span: 12, ratio: "5 / 14" },
+    rows: [
+      {
+        ratio: "7 / 24",
+        cells: [
+          { href: "/preview/labs/tools/easing-editor", span: 5 },
+          { href: "/preview/labs/ui/wipe-comparator", span: 7 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "agents",
+    title: "Agents at work",
+    line: "When software acts for someone, the interface shows the work, stops before anything consequential and cites its sources. Example data throughout.",
+    collection: "interfaces-for-ai-agents",
+    lead: { href: "/preview/labs/ui/agent-run-log", span: 8, ratio: "5 / 13", aside: "sequence" },
+    sequence: [
+      { href: "/preview/labs/ui/agent-run-log", verb: "Follow the run" },
+      { href: "/preview/labs/ui/approval-gate", verb: "Stop before it acts" },
+      { href: "/preview/labs/ui/citation-answer", verb: "Check every claim" },
+      { href: "/preview/labs/ui/trace-waterfall", verb: "Read the trace" },
+    ],
+    rows: [
+      {
+        ratio: "8 / 24",
+        cells: [
+          { href: "/preview/labs/ui/approval-gate", span: 5 },
+          { href: "/preview/labs/ui/citation-answer", span: 7 },
+        ],
+      },
+      { ratio: "5 / 18", cells: [{ href: "/preview/labs/ui/trace-waterfall", span: 12 }] },
+    ],
+  },
+  {
+    id: "brands",
+    title: "Two fictional brands",
+    line: "Complete identities for businesses that do not exist, made to the standard of a real engagement.",
+    collection: "brand-launch-fenwright",
+    lead: { href: "/preview/labs/sites/fenwright", span: 8, ratio: "5 / 13", aside: "note" },
+    note: "Fenwright and Halvarre are invented. Each kit is generated from one palette and one set of rules, so changing a colour redraws every application, and each says it is fictional wherever it appears.",
+    rows: [
+      {
+        ratio: "8 / 24",
+        cells: [
+          { href: "/preview/labs/kits/fenwright", span: 5 },
+          { href: "/preview/labs/kits/halvarre", span: 7 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "product",
+    title: "A product's first week",
+    line: "Navigation, search, colour and the page head: the parts a product site needs early, and a workbench to try them together.",
+    collection: "start-a-product",
+    lead: { href: "/preview/labs/ui/mega-menu", span: 12, ratio: "42 / 100" },
+    rows: [
+      {
+        ratio: "7 / 24",
+        cells: [
+          { href: "/preview/labs/ui/command-palette", span: 5 },
+          { href: "/preview/labs/tools/oklch-palette", span: 7 },
+        ],
+      },
+      {
+        ratio: "7 / 24",
+        cells: [
+          { href: "/preview/labs/tools/share-ready-head", span: 7 },
+          { href: "/preview/labs/playgrounds/composer", span: 5 },
+        ],
+      },
+    ],
+  },
+];
+
+/** Every href a room hangs; anything else in the catalogue is hung after the rooms. */
+export function roomHrefs(room: Room): string[] {
+  return [room.lead.href, ...room.rows.flatMap((r) => r.cells.flatMap((c) => ("href" in c ? [c.href] : [])))];
 }
 
 /* ---------- random experiments ---------- */

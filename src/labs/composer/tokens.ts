@@ -16,6 +16,7 @@ export const PAIRS = [
   { id: "graphite-paper", label: "Graphite and paper", dark: "#16181c", light: "#f4f1ea" },
   { id: "ink-titanium", label: "Ink and titanium", dark: "#0c1013", light: "#c9ccd4" },
   { id: "umber-linen", label: "Umber and linen", dark: "#1b1511", light: "#efe5d6" },
+  { id: "basalt-limestone", label: "Basalt and limestone", dark: "#22211f", light: "#e4dfd4" },
 ] as const;
 export type PairId = (typeof PAIRS)[number]["id"];
 
@@ -27,9 +28,17 @@ export const ACCENTS = [
   { hex: "#ef7a5c", label: "Coral" },
   { hex: "#2f5bff", label: "Ascervon blue" },
   { hex: "#eceae6", label: "Bone" },
+  { hex: "#9b5f2e", label: "Bronze" },
 ] as const;
 
 export const HEX = /^#[0-9a-f]{6}$/;
+
+/** Faces for running text (the glass line). Display type is always Archivo, for its width axis. */
+export const FACES = [
+  { id: "archivo", label: "Archivo", note: "Grotesque, follows the type width" },
+  { id: "newsreader", label: "Newsreader", note: "Text serif, for editorial work" },
+] as const;
+export type FaceId = (typeof FACES)[number]["id"];
 
 export function rgbOf(hex: string): [number, number, number] {
   const v = HEX.test(hex) ? parseInt(hex.slice(1), 16) : 0;

@@ -1,7 +1,8 @@
 /* Citation answer · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme with --a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark (mark colour),
    --a-cite-mark-line, --a-cite-mark-wash,
-   --a-cite-pop (preview surface) with --a-cite-pop-ink and --a-cite-pop-ink-2,
+   --a-cite-pop (preview surface) with --a-cite-pop-ink, --a-cite-pop-ink-2,
+   --a-cite-pop-mark, --a-cite-pop-line and --a-cite-pop-shadow,
    --a-cite-mark-ink, --a-cite-focus, --a-cite-text-font (answer and
    passages), --a-spec-font (labels) and --a-mono-font (numbers). */
 
@@ -16,9 +17,19 @@
   --mark-wash: var(--a-cite-mark-wash, light-dark(rgba(122, 90, 16, 0.08), rgba(230, 217, 179, 0.09)));
   --mono: var(--a-mono-font, ui-monospace, Menlo, monospace);
   --spec: var(--a-spec-font, inherit);
+  --focus: var(--a-cite-focus, light-dark(#2f5bff, #8fa8ff));
   container-type: inline-size;
   position: relative;
   color: var(--ink);
+}
+
+/* scheme="dark" or "light": the answer takes that scheme, and so does the preview. */
+.root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+.root[data-scheme="light"] {
+  color-scheme: light;
 }
 
 .question {
@@ -93,7 +104,7 @@
 .root a:focus-visible,
 .popClose:focus-visible,
 .source:focus-visible {
-  outline: 2px solid var(--a-cite-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -103,7 +114,9 @@
   --ink: var(--a-cite-pop-ink, #eceae6);
   --ink-2: var(--a-cite-pop-ink-2, #a8a6a0);
   --markc: var(--a-cite-pop-mark, #e6d9b3);
-  --line: rgba(236, 234, 230, 0.16);
+  --line: var(--a-cite-pop-line, rgba(236, 234, 230, 0.16));
+  --pop-edge: var(--a-cite-pop-edge, rgba(236, 234, 230, 0.26));
+  --pop-shadow: var(--a-cite-pop-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.55));
   position: absolute;
   z-index: 5;
   top: 1.55em;
@@ -118,11 +131,19 @@
   text-align: left;
   color: var(--ink);
   background: var(--a-cite-pop, linear-gradient(180deg, #1b1d22, #111215));
-  border: 1px solid rgba(236, 234, 230, 0.26);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--pop-edge);
+  box-shadow: var(--pop-shadow);
   animation: rise 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.root[data-scheme="light"] .pop {
+  --ink: var(--a-cite-pop-ink, #16181a);
+  --ink-2: var(--a-cite-pop-ink-2, #55534e);
+  --markc: var(--a-cite-pop-mark, #7a5a10);
+  --line: var(--a-cite-pop-line, rgba(22, 24, 26, 0.16));
+  --pop-edge: var(--a-cite-pop-edge, rgba(22, 24, 26, 0.22));
+  --pop-shadow: var(--a-cite-pop-shadow, inset 0 1px 0 #ffffff, 0 14px 40px rgba(22, 24, 26, 0.16));
+  background: var(--a-cite-pop, linear-gradient(180deg, #ffffff, #f8f7f3));
 }
 
 .pop[hidden] {
@@ -324,7 +345,8 @@
 
   /* The preview's surface is a gradient, which forced colours drop: give it
      a solid system surface so it never shows the answer through it. */
-  .pop {
+  .pop,
+  .root[data-scheme] .pop {
     color: CanvasText;
     background: Canvas;
     border-color: CanvasText;

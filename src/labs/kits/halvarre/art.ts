@@ -353,8 +353,11 @@ export function cartonModel(c: Ctx, id: string): string {
     `<linearGradient id="${id}-front" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0.04"/></linearGradient>` +
     `<linearGradient id="${id}-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.2"/><stop offset="1" stop-color="#000000" stop-opacity="0.3"/></linearGradient>` +
     `<radialGradient id="${id}-shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.28"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>` +
+    `<filter id="${id}-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.5" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0.8 0 -0.3"/><feComposite in2="SourceGraphic" operator="in"/></filter>` +
+    `<filter id="${id}-soft" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="2.4"/></filter>` +
     `</defs>` +
     `<ellipse cx="${n((A2[0] + C2[0]) / 2 + 14)}" cy="${n(B2[1] + 1)}" rx="${n(fw * 0.95)}" ry="7" fill="url(#${id}-shadow)"/>` +
+    `<polygon points="${P([A2, B2, C2])}" fill="#000000" fill-opacity="0.3" filter="url(#${id}-soft)"/>` +
     `<polygon points="${P([A, Bp, B2, A2])}" fill="${c.pal.board}"/>` +
     `<g transform="${onto(w, h, A, Bp, A2)}">${cartonFront(c)}</g>` +
     `<polygon points="${P([A, Bp, B2, A2])}" fill="url(#${id}-front)"/>` +
@@ -364,7 +367,54 @@ export function cartonModel(c: Ctx, id: string): string {
     `<polygon points="${P([A, Bp, Cp, Dp])}" fill="${c.pal.board}"/>` +
     `<g transform="${onto(w, d, Dp, Cp, A)}">${cartonTop(c)}</g>` +
     `<polygon points="${P([A, Bp, Cp, Dp])}" fill="#ffffff" fill-opacity="0.22"/>` +
+    `<path d="M${P([A, Bp, B2, A2]).replace(/ /g, "L")}ZM${P([Bp, Cp, C2, B2]).replace(/ /g, "L")}Z" fill="#ffffff" filter="url(#${id}-fibre)" opacity="0.55"/>` +
     `<path d="M${A.map(n).join(" ")}L${Bp.map(n).join(" ")}L${Cp.map(n).join(" ")}M${Bp.map(n).join(" ")}L${B2.map(n).join(" ")}" stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.35" fill="none"/>`
+  );
+}
+
+/** Soft shadow, frost grain and wood grain filters for one modelled object. */
+function objectDefs(id: string): string {
+  return (
+    `<filter id="${id}-soft" x="-60%" y="-400%" width="220%" height="900%"><feGaussianBlur stdDeviation="1.6"/></filter>` +
+    `<filter id="${id}-cast" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="3.2"/></filter>` +
+    `<filter id="${id}-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>` +
+    `<filter id="${id}-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.9 0 0 0 -0.38"/><feComposite in2="SourceGraphic" operator="in"/></filter>` +
+    `<filter id="${id}-wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.7 0 0 -0.22"/><feComposite in2="SourceGraphic" operator="in"/></filter>`
+  );
+}
+
+/** The light falling on an object from the side: a long soft shadow on the
+    table away from the light, a contact shadow and, for glass, the warm patch
+    the liquid throws into its own shadow. */
+function floorLight(c: Ctx, id: string, cx: number, half: number, bottom: number, light: number, caustic: string | null): string {
+  const { pal } = c;
+  const sd = -light;
+  const len = 70 + Math.abs(light) * 60;
+  const far = cx + sd * len;
+  return (
+    `<linearGradient id="${id}-castg" x1="${sd > 0 ? 0 : 1}" y1="0" x2="${sd > 0 ? 1 : 0}" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.34"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0"/></linearGradient>` +
+    `<polygon points="${n(cx - half + 3)},${bottom} ${n(cx + half - 3)},${bottom} ${n(far + half * 0.9)},${n(bottom + 11)} ${n(far - half * 0.9)},${n(bottom + 11)}" fill="url(#${id}-castg)" filter="url(#${id}-cast)"/>` +
+    (caustic ? `<ellipse cx="${n(cx + sd * (half * 0.9 + 14))}" cy="${n(bottom + 5.5)}" rx="${n(half * 0.55)}" ry="2.6" fill="${caustic}" fill-opacity="0.55" filter="url(#${id}-soft)"/>` : "") +
+    `<ellipse cx="${cx}" cy="${n(bottom + 0.6)}" rx="${n(half + 2)}" ry="2.4" fill="${pal.ink}" fill-opacity="0.32" filter="url(#${id}-soft)"/>` +
+    `<ellipse cx="${cx}" cy="${n(bottom + 0.2)}" rx="${n(half - 2)}" ry="0.9" fill="${pal.ink}" fill-opacity="0.35"/>`
+  );
+}
+
+/** A birch-wood cylinder (cap or lid) from y0 to y1, x0 to x1, seen a little from above. */
+function birchCylinder(c: Ctx, id: string, fid: string, x0: number, x1: number, y0: number, y1: number, hl: number, top = 2.4): string {
+  const { pal } = c;
+  const wood = mix(pal.board, "#a4865c", 0.32);
+  const dark = mix(wood, pal.ink, 0.26);
+  const cx = (x0 + x1) / 2;
+  const rx = (x1 - x0) / 2;
+  return (
+    `<linearGradient id="${id}-woodg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset="${n(Math.max(0.08, hl - 0.3))}" stop-color="${wood}"/><stop offset="${n(hl)}" stop-color="${mix(wood, "#ffffff", 0.38)}"/><stop offset="${n(Math.min(0.92, hl + 0.28))}" stop-color="${wood}"/><stop offset="1" stop-color="${dark}"/></linearGradient>` +
+    `<path d="M${n(x0)} ${n(y0)}V${n(y1)}A${n(rx)} ${n(top * 0.8)} 0 0 0 ${n(x1)} ${n(y1)}V${n(y0)}Z" fill="url(#${id}-woodg)"/>` +
+    `<path d="M${n(x0)} ${n(y0)}V${n(y1)}A${n(rx)} ${n(top * 0.8)} 0 0 0 ${n(x1)} ${n(y1)}V${n(y0)}Z" fill="#ffffff" filter="url(#${fid}-wood)" opacity="0.6"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(y0)}" rx="${n(rx)}" ry="${n(top)}" fill="${mix(wood, "#ffffff", 0.3)}"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(y0)}" rx="${n(rx * 0.72)}" ry="${n(top * 0.62)}" fill="none" stroke="${dark}" stroke-opacity="0.25" stroke-width="0.25"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(y0)}" rx="${n(rx * 0.4)}" ry="${n(top * 0.32)}" fill="none" stroke="${dark}" stroke-opacity="0.2" stroke-width="0.22"/>` +
+    `<path d="M${n(x0 + 0.6)} ${n(y1 - 0.4)}A${n(rx - 0.6)} ${n(top * 0.7)} 0 0 0 ${n(x1 - 0.6)} ${n(y1 - 0.4)}" fill="none" stroke="${pal.ink}" stroke-opacity="0.25" stroke-width="0.5"/>`
   );
 }
 
@@ -381,20 +431,15 @@ export function bottleModel(c: Ctx, id: string, light = -0.55, opts: { label?: b
   const hl = 0.5 + light * 0.3;
   const edge = mix(pal.frost, pal.ink, 0.16);
   const glass = mix(pal.frost, "#ffffff", 0.25);
-  const wood = mix(pal.board, "#a4865c", 0.32);
-  const woodDark = mix(wood, pal.ink, 0.22);
   const lw = 48;
   const lh = (lw * LABEL.h) / LABEL.w;
   const ly = 100;
   const lx = cx - lw / 2;
   const scale = lw / LABEL.w;
-  const sd = -light;
   const body = `M${bx} ${top + rad}Q${bx} ${top} ${bx + rad} ${top}H${bx + bw - rad}Q${bx + bw} ${top} ${bx + bw} ${top + rad}V${bottom - 3}Q${bx + bw} ${bottom} ${bx + bw - 3} ${bottom}H${bx + 3}Q${bx} ${bottom} ${bx} ${bottom - 3}Z`;
-  const grain = [-11, -6.5, -1, 4.5, 9, 13]
-    .map((dx, i) => `M${n(cx + dx)} 16C${n(cx + dx + (i % 2 ? 1.2 : -1.2))} 28 ${n(cx + dx + (i % 2 ? -1 : 1))} 40 ${n(cx + dx + 0.4)} 54`)
-    .join("");
   return (
     `<defs>` +
+    objectDefs(id) +
     `<linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="${edge}"/>` +
     `<stop offset="${n(Math.max(0.06, hl - 0.24))}" stop-color="${glass}"/>` +
@@ -402,22 +447,16 @@ export function bottleModel(c: Ctx, id: string, light = -0.55, opts: { label?: b
     `<stop offset="${n(Math.min(0.94, hl + 0.3))}" stop-color="${glass}"/>` +
     `<stop offset="1" stop-color="${edge}"/></linearGradient>` +
     `<linearGradient id="${id}-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0.08"/></linearGradient>` +
-    `<linearGradient id="${id}-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b26c" stop-opacity="0.10"/><stop offset="1" stop-color="#b8873e" stop-opacity="0.22"/></linearGradient>` +
-    `<linearGradient id="${id}-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${woodDark}"/><stop offset="${n(hl)}" stop-color="${mix(wood, "#ffffff", 0.35)}"/><stop offset="1" stop-color="${woodDark}"/></linearGradient>` +
-    `<linearGradient id="${id}-curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.16"/><stop offset="0.22" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="0.78" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0.2"/></linearGradient>` +
-    `<linearGradient id="${id}-cast" x1="${sd > 0 ? 0 : 1}" y1="0" x2="${sd > 0 ? 1 : 0}" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.3"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="${id}-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b26c" stop-opacity="0.10"/><stop offset="1" stop-color="#b8873e" stop-opacity="0.24"/></linearGradient>` +
+    `<linearGradient id="${id}-curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.18"/><stop offset="0.22" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="${n(hl)}" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="0.78" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0.22"/></linearGradient>` +
     `<clipPath id="${id}-clip"><path d="${body}"/></clipPath>` +
     `</defs>` +
-    // long, cold cast shadow on the floor plane, away from the light
-    `<polygon points="${n(bx + 4)},${bottom} ${n(bx + bw - 4)},${bottom} ${n(cx + sd * 95 + 34)},${bottom + 12} ${n(cx + sd * 95 - 34)},${bottom + 12}" fill="url(#${id}-cast)"/>` +
-    `<ellipse cx="${cx}" cy="${bottom}" rx="${bw / 2 + 3}" ry="2.2" fill="${pal.ink}" fill-opacity="0.24"/>` +
+    floorLight(c, id, cx, bw / 2, bottom, light, "#f4d48e") +
     // neck and birch cap
     `<rect x="${cx - 10}" y="${top - 12}" width="20" height="14" fill="${edge}"/>` +
     `<rect x="${cx - 10}" y="${top - 12}" width="20" height="2" fill="#ffffff" fill-opacity="0.5"/>` +
-    `<rect x="${cx - 16}" y="14" width="32" height="40" fill="url(#${id}-wood)"/>` +
-    `<path d="${grain}" stroke="${woodDark}" stroke-opacity="0.55" stroke-width="0.35" fill="none"/>` +
-    `<rect x="${cx - 16}" y="14" width="32" height="1.4" fill="#ffffff" fill-opacity="0.55"/>` +
-    `<rect x="${cx - 16}" y="52.6" width="32" height="1.4" fill="${pal.ink}" fill-opacity="0.18"/>` +
+    `<rect x="${cx - 10}" y="${top - 1}" width="20" height="1.2" fill="${pal.ink}" fill-opacity="0.22"/>` +
+    birchCylinder(c, id + "-cap", id, cx - 16, cx + 16, 15, 53, hl, 1.6) +
     // body: frosted glass, the oil behind it, a thick glass base
     `<path d="${body}" fill="url(#${id}-glass)"/>` +
     `<g clip-path="url(#${id}-clip)">` +
@@ -425,13 +464,162 @@ export function bottleModel(c: Ctx, id: string, light = -0.55, opts: { label?: b
     `<rect x="${bx + 3}" y="${top + 22}" width="${bw - 6}" height="0.7" fill="#ffffff" fill-opacity="0.6"/>` +
     `<rect x="${bx}" y="${bottom - 12}" width="${bw}" height="12" fill="#ffffff" fill-opacity="0.32"/>` +
     `<rect x="${bx}" y="${bottom - 12}" width="${bw}" height="0.6" fill="#ffffff" fill-opacity="0.8"/>` +
-    `<rect x="${n(bx + bw * hl - 2.5)}" y="${top + 6}" width="4" height="${bottom - top - 22}" fill="#ffffff" fill-opacity="0.5"/>` +
-    `<rect x="${n(bx + bw * (1 - hl) * 0.9 + 4)}" y="${top + 14}" width="1.6" height="${bottom - top - 40}" fill="#ffffff" fill-opacity="0.35"/>` +
+    `<rect x="${bx}" y="${top}" width="${bw}" height="${bottom - top}" fill="#ffffff" filter="url(#${id}-grain)" opacity="0.32"/>` +
+    `<rect x="${n(bx + bw * hl - 2.5)}" y="${top + 6}" width="4" height="${bottom - top - 22}" fill="#ffffff" fill-opacity="0.55" filter="url(#${id}-glow)"/>` +
+    `<rect x="${n(bx + bw * (1 - hl) * 0.9 + 4)}" y="${top + 14}" width="1.6" height="${bottom - top - 40}" fill="#ffffff" fill-opacity="0.35" filter="url(#${id}-glow)"/>` +
     `<path d="${body}" fill="url(#${id}-depth)"/>` +
     `</g>` +
     (opts.label === false ? "" : `<g transform="translate(${n(lx)} ${ly}) scale(${n(scale)})">${labelArtwork(c)}</g>` + `<rect x="${n(lx)}" y="${ly}" width="${lw}" height="${n(lh)}" fill="url(#${id}-curve)"/>`) +
     `<path d="${body}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.5"/>`
   );
+}
+
+/* The jar label: the same five zones as the bottle label, turned landscape
+   to wrap a squat jar. A wordmark and product line (A, B) across the top,
+   the count (C) on the left, the ingredients (D) in two columns beside it,
+   the batch line (E) along the foot. 62 × 26 mm. */
+export const JAR_LABEL = { w: 62, h: 26 };
+
+export function jarLabelArtwork(c: Ctx): string {
+  const { w, h } = JAR_LABEL;
+  const { pal, prod } = c;
+  const m = 2.6;
+  const out: string[] = [];
+  out.push(`<rect x="-1" y="-1" width="${w + 2}" height="${h + 2}" fill="${pal.paper}"/>`);
+  out.push(wordmarkGroup(m, 2.6, 2.6, pal.ink));
+  out.push(lab(c, w - m, 4.9, `${prod.no} · ${prod.volume}`, 1.15, pal.ink2, "end"));
+  out.push(hair(m, 6.6, w - m, 6.6, pal.ink, 0.12));
+  out.push(disp(c, m - 0.4, 21.4, String(prod.ingredients.length), 15.5, pal.accent));
+  out.push(disp(c, 14, 10.9, prod.name, c.cfg.disp === "wide" ? 2.6 : 3.1, pal.ink, "start", c.cfg.disp === "wide" ? Math.max(c.cfg.dw, 300) : 400));
+  out.push(lab(c, 14, 13.4, "Ingredients, each one named", 0.95, pal.ink2));
+  const rows = Math.ceil(prod.ingredients.length / 2);
+  prod.ingredients.forEach((ing, i) => {
+    const col = i < rows ? 0 : 1;
+    const r = col ? i - rows : i;
+    const x = col ? 38.5 : 14;
+    const y = 16.2 + r * 1.9;
+    out.push(lab(c, x, y, String(i + 1).padStart(2, "0"), 0.85, pal.ink2));
+    out.push(serif(c, x + 2.6, y, ing.plain.charAt(0).toUpperCase() + ing.plain.slice(1), 1.32, pal.ink));
+  });
+  out.push(hair(m, h - 3.4, w - m, h - 3.4, pal.ink, 0.12));
+  out.push(lab(c, m, h - 1.2, `${prod.batch} · Example data`, 0.85, pal.ink2));
+  out.push(lab(c, w - m, h - 1.2, FICTIONAL_LINE, 0.72, pal.ink2, "end"));
+  return out.join("");
+}
+
+/** A squat frosted jar with a birch lid, for the balm. Coordinates: 0..120 × 0..200. */
+export function jarModel(c: Ctx, id: string, light = -0.55, opts: { label?: boolean } = {}): string {
+  const { pal } = c;
+  const cx = 60;
+  const x0 = 13;
+  const x1 = 107;
+  const top = 128;
+  const bottom = 190;
+  const hl = 0.5 + light * 0.3;
+  const edge = mix(pal.frost, pal.ink, 0.18);
+  const glass = mix(pal.frost, "#ffffff", 0.22);
+  const balm = mix(pal.board, "#f4ead2", 0.55);
+  const body = `M${x0} ${top + 4}Q${x0} ${top} ${x0 + 4} ${top}H${x1 - 4}Q${x1} ${top} ${x1} ${top + 4}V${bottom - 9}Q${x1} ${bottom} ${x1 - 9} ${bottom}H${x0 + 9}Q${x0} ${bottom} ${x0} ${bottom - 9}Z`;
+  const lw = 72;
+  const k = lw / JAR_LABEL.w;
+  const lh = JAR_LABEL.h * k;
+  const lx = cx - lw / 2;
+  const ly = 140;
+  return (
+    `<defs>` +
+    objectDefs(id) +
+    `<linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${edge}"/><stop offset="${n(Math.max(0.05, hl - 0.28))}" stop-color="${glass}"/><stop offset="${n(hl)}" stop-color="#ffffff"/><stop offset="${n(Math.min(0.95, hl + 0.3))}" stop-color="${glass}"/><stop offset="1" stop-color="${edge}"/></linearGradient>` +
+    `<linearGradient id="${id}-balm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix(balm, pal.ink, 0.18)}"/><stop offset="${n(hl)}" stop-color="${mix(balm, "#ffffff", 0.4)}"/><stop offset="1" stop-color="${mix(balm, pal.ink, 0.22)}"/></linearGradient>` +
+    `<linearGradient id="${id}-curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.26"/><stop offset="0.2" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="${n(hl)}" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="0.8" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0.3"/></linearGradient>` +
+    `<clipPath id="${id}-clip"><path d="${body}"/></clipPath>` +
+    `</defs>` +
+    floorLight(c, id, cx, (x1 - x0) / 2, bottom, light, "#f6e6bd") +
+    // glass body: thick walls, the balm inside, a heavy base
+    `<path d="${body}" fill="url(#${id}-glass)"/>` +
+    `<g clip-path="url(#${id}-clip)">` +
+    `<rect x="${x0 + 5}" y="${top + 3}" width="${x1 - x0 - 10}" height="${bottom - top - 17}" rx="3" fill="url(#${id}-balm)" opacity="0.5"/>` +
+    `<rect x="${x0}" y="${bottom - 13}" width="${x1 - x0}" height="13" fill="#ffffff" fill-opacity="0.34"/>` +
+    `<rect x="${x0}" y="${bottom - 13}" width="${x1 - x0}" height="0.6" fill="#ffffff" fill-opacity="0.85"/>` +
+    `<rect x="${x0}" y="${top}" width="${x1 - x0}" height="${bottom - top}" fill="#ffffff" filter="url(#${id}-grain)" opacity="0.32"/>` +
+    `<rect x="${n(x0 + (x1 - x0) * hl - 3)}" y="${top + 4}" width="5" height="${bottom - top - 12}" fill="#ffffff" fill-opacity="0.55" filter="url(#${id}-glow)"/>` +
+    `<rect x="${x0}" y="${top}" width="3" height="${bottom - top}" fill="${pal.ink}" fill-opacity="0.12"/>` +
+    `<rect x="${x1 - 3}" y="${top}" width="3" height="${bottom - top}" fill="${pal.ink}" fill-opacity="0.14"/>` +
+    `</g>` +
+    (opts.label === false ? "" : `<g transform="translate(${n(lx)} ${ly}) scale(${n(k)})">${jarLabelArtwork(c)}</g><rect x="${n(lx)}" y="${ly}" width="${lw}" height="${n(lh)}" fill="url(#${id}-curve)"/>`) +
+    `<path d="${body}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.5"/>` +
+    // the lid sits on the shoulder; a thin shadow line where it meets the glass
+    `<rect x="${x0 + 1}" y="${top - 1.2}" width="${x1 - x0 - 2}" height="2" fill="${pal.ink}" fill-opacity="0.28"/>` +
+    birchCylinder(c, id + "-lid", id, x0 - 0.5, x1 + 0.5, 104, top - 1, hl, 4.2)
+  );
+}
+
+/** A soft laminate tube standing on its birch cap, for the cream. Printed
+    directly: wordmark, name, the count and every ingredient. 0..120 × 0..200. */
+export function tubeModel(c: Ctx, id: string, light = -0.55): string {
+  const { pal, prod } = c;
+  const cx = 60;
+  const hl = 0.5 + light * 0.3;
+  const skin = mix(pal.paper, pal.board, 0.12);
+  const shade = mix(skin, pal.ink, 0.3);
+  const body = `M35 160C33.6 128 30 74 29.4 36H90.6C90 74 86.4 128 85 160Z`;
+  const words = NUMBER_WORDS[prod.ingredients.length];
+  const out: string[] = [];
+  out.push(
+    `<defs>` +
+      objectDefs(id) +
+      `<linearGradient id="${id}-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade}"/><stop offset="${n(Math.max(0.06, hl - 0.3))}" stop-color="${skin}"/><stop offset="${n(hl)}" stop-color="${mix(skin, "#ffffff", 0.6)}"/><stop offset="${n(Math.min(0.94, hl + 0.3))}" stop-color="${skin}"/><stop offset="1" stop-color="${shade}"/></linearGradient>` +
+      `<linearGradient id="${id}-flat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skin}" stop-opacity="0.75"/><stop offset="0.3" stop-color="${skin}" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="${id}-curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${pal.ink}" stop-opacity="0.22"/><stop offset="0.25" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="0.75" stop-color="${pal.ink}" stop-opacity="0"/><stop offset="1" stop-color="${pal.ink}" stop-opacity="0.26"/></linearGradient>` +
+      `<clipPath id="${id}-clip"><path d="${body}"/></clipPath>` +
+      `</defs>`,
+  );
+  out.push(floorLight(c, id, cx, 17, 190, light, null));
+  out.push(birchCylinder(c, id + "-cap", id, 43, 77, 168, 189, hl, 1.8));
+  out.push(`<path d="M38 160H82L78.6 168.6H41.4Z" fill="${mix(skin, pal.ink, 0.12)}"/>`);
+  out.push(`<path d="M38 160H82L78.6 168.6H41.4Z" fill="url(#${id}-curve)"/>`);
+  out.push(`<path d="${body}" fill="url(#${id}-skin)"/>`);
+  out.push(`<path d="${body}" fill="url(#${id}-flat)"/>`);
+  // print, set on the tube's own centre line
+  out.push(`<g clip-path="url(#${id}-clip)">`);
+  out.push(wordmarkGroup(cx - 21, 48, (42 * 100) / WORDMARK_W, pal.ink));
+  out.push(hair(36, 57, 84, 57, pal.ink, 0.25));
+  out.push(disp(c, cx, 67, prod.name, c.cfg.disp === "wide" ? 4.2 : 5.2, pal.ink, "middle", c.cfg.disp === "wide" ? Math.max(c.cfg.dw, 300) : 400));
+  out.push(lab(c, cx, 71.6, `${prod.no} · ${prod.volume}`, 1.5, pal.ink2, "middle"));
+  out.push(disp(c, cx, 101, String(prod.ingredients.length), 28, pal.accent, "middle"));
+  out.push(lab(c, cx, 106.6, `${words} ingredients`, 1.6, pal.ink, "middle"));
+  out.push(lab(c, cx, 109.4, "each one named", 1.6, pal.ink, "middle"));
+  prod.ingredients.forEach((ing, i) => {
+    out.push(serif(c, cx, 116 + i * 3.4, ing.plain.charAt(0).toUpperCase() + ing.plain.slice(1), 2.2, pal.ink, "middle"));
+  });
+  out.push(lab(c, cx, 145.6, `${prod.batch} · Example data`, 1.25, pal.ink2, "middle"));
+  out.push(lab(c, cx, 149, FICTIONAL_LINE, 0.95, pal.ink2, "middle"));
+  out.push(`</g>`);
+  out.push(`<path d="${body}" fill="url(#${id}-curve)"/>`);
+  out.push(`<rect x="${n(29 + 62 * hl - 2)}" y="44" width="3" height="110" fill="#ffffff" fill-opacity="0.35" filter="url(#${id}-glow)"/>`);
+  // the crimp: a flat sealed end with pressed ridges
+  out.push(`<path d="M29 25H91V37H29Z" fill="${mix(skin, pal.ink, 0.06)}"/>`);
+  const ridges: string[] = [];
+  for (let x = 31.5; x < 89; x += 1.6) ridges.push(`M${n(x)} 26.4V35.6`);
+  out.push(`<path d="${ridges.join("")}" stroke="${pal.ink}" stroke-opacity="0.18" stroke-width="0.45"/>`);
+  out.push(`<path d="M29 25H91" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.5"/>`);
+  out.push(`<path d="M29 37H91" stroke="${pal.ink}" stroke-opacity="0.22" stroke-width="0.6"/>`);
+  out.push(lab(c, 88.6, 33.4, prod.batch.replace("Batch ", ""), 1.3, pal.ink2, "end"));
+  return out.join("");
+}
+
+/** The pack each product actually comes in: the oil in a bottle, the balm in
+    a jar, the cream in a tube. Same box and floor line, so they swap in place. */
+export function productModel(c: Ctx, id: string, light = -0.55, opts: { label?: boolean } = {}): string {
+  if (c.prod.id === 2) return jarModel(c, id, light, opts);
+  if (c.prod.id === 3) return tubeModel(c, id, light);
+  return bottleModel(c, id, light, opts);
+}
+
+/** What the product's pack is, in words, for captions and labels. */
+export function packName(c: Ctx): { noun: string; spec: string } {
+  if (c.prod.id === 2) return { noun: "jar", spec: `Frosted glass jar, ${c.prod.volume}, birch lid. Jar label ${JAR_LABEL.w} × ${JAR_LABEL.h} mm, the same five zones turned landscape.` };
+  if (c.prod.id === 3) return { noun: "tube", spec: `Soft laminate tube, ${c.prod.volume}, standing on a birch cap. Printed direct in one ink and the accent.` };
+  return { noun: "bottle", spec: `Frosted glass bottle, ${c.prod.volume}, birch cap. Label ${LABEL.w} × ${LABEL.h} mm.` };
 }
 
 /* ----------------------------------------------------- printed matter */
@@ -515,7 +703,7 @@ export function socialPortrait(c: Ctx, id: string): string {
   return (
     `<rect width="1080" height="1350" fill="${pal.night}"/>` +
     `<rect x="0" y="880" width="1080" height="470" fill="${pal.ink}" fill-opacity="0.18"/>` +
-    `<g transform="translate(330 300) scale(3.4)">${bottleModel(c, id, -0.7)}</g>` +
+    `<g transform="translate(330 300) scale(3.4)">${productModel(c, id, -0.7)}</g>` +
     lab(c, 80, 120, `${prod.batch} · Example data`, 20, pal.accentOnNight) +
     disp(c, 80, 210, "The winter batch.", 72, pal.onNight) +
     serif(c, 80, 1240, "Bottled in the cold months, in small numbers.", 34, pal.onNight) +
@@ -551,7 +739,7 @@ export function lightStudy(c: Ctx, id: string, light: number, tone: "morning" | 
     `<rect width="240" height="200" fill="${wall}"/>` +
     `<rect y="150" width="240" height="50" fill="url(#${id}-floor)"/>` +
     `<polygon points="${windowX},0 ${windowX + 72},0 ${windowX + 72 - light * 70},150 ${windowX - light * 70},150" fill="url(#${id}-beam)"/>` +
-    `<g transform="translate(78 17) scale(0.7)">${bottleModel(c, id, light, { label: true })}</g>`
+    `<g transform="translate(78 17) scale(0.7)">${productModel(c, id, light, { label: true })}</g>`
   );
 }
 

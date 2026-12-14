@@ -1,5 +1,10 @@
 /* Command palette · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
-   Theme: --a-ink, --a-ink-2, --a-field, --a-line, --a-accent, --a-font. */
+   Theme: --a-ink, --a-ink-2, --a-field, --a-line, --a-accent, --a-font,
+   --a-select (active row), --a-scrim (in place), --a-radius and
+   --a-palette-width. Every piece also carries a data-part attribute (box,
+   field, input, close, body, list, selection, group, group-title, option,
+   option-icon, label, mark, hint, shortcut, empty, preview, footer) for
+   styling from outside. */
 
 .dialog {
   --ink: var(--a-ink, #eceae6);
@@ -7,11 +12,14 @@
   --field: var(--a-field, #111316);
   --line: var(--a-line, rgba(236, 234, 230, 0.14));
   --accent: var(--a-accent, #8fa8ff);
-  width: min(680px, calc(100vw - 24px));
+  --select: var(--a-select, rgba(236, 234, 230, 0.07));
+  --radius: var(--a-radius, 0px);
+  width: min(var(--a-palette-width, 680px), calc(100vw - 24px));
   max-height: min(560px, calc(100dvh - 120px));
   margin: max(12vh, 24px) auto auto;
   padding: 0;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--field);
   color: var(--ink);
   font-family: var(--a-font, inherit);
@@ -19,6 +27,7 @@
     0 0 0 1px rgba(0, 0, 0, 0.4),
     0 50px 100px -30px rgba(0, 0, 0, 0.8);
   overflow: hidden;
+  container-type: inline-size;
 }
 
 .dialog[open] {
@@ -36,18 +45,68 @@
   }
 }
 
+/* In place: the dialog is the scrim over its positioned ancestor; the box is the panel. */
+.dialog[data-contained] {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--a-scrim, rgba(5, 6, 8, 0.42));
+  box-shadow: none;
+  container-type: size;
+}
+
+.dialog[data-contained][open] {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  animation: fade 160ms ease-out;
+}
+
+.dialog[data-contained] > .box {
+  width: min(var(--a-palette-width, 680px), calc(100% - 32px));
+  max-height: calc(100% - clamp(12px, 9cqh, 96px) - 16px);
+  margin: clamp(12px, 9cqh, 96px) 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  animation: enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .box {
   display: flex;
   flex-direction: column;
   max-height: inherit;
+  min-height: 0;
 }
 
 .field {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 16px;
+  padding: 0 10px 0 16px;
   border-bottom: 1px solid var(--line);
+}
+
+/* The field is always focused while the palette is open, so the focus mark is
+   drawn inside it (an accent rule), where the dialog edge cannot clip it. */
+.field:focus-within {
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .icon {
@@ -66,6 +125,10 @@
   color: var(--ink);
   font: inherit;
   font-size: 17px;
+}
+
+.field .input:focus,
+.field .input:focus-visible {
   outline: none;
 }
 
@@ -73,19 +136,87 @@
   color: var(--ink-2);
 }
 
-.esc,
-.footer kbd {
+.close {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.5);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+.field .close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.closeWord {
+  display: none;
+}
+
+.footer kbd,
+.keys kbd {
   font: inherit;
   font-size: 11px;
   padding: 2px 6px;
   border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.4);
   color: var(--ink-2);
 }
 
+.body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.box[data-preview] .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--a-palette-preview, 0.8fr));
+}
+
 .list {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   overflow-y: auto;
   padding: 6px 0 8px;
   overscroll-behavior: contain;
+}
+
+.preview {
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+
+/* One selection that glides from row to row. */
+.sel {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: var(--sel-h, 0);
+  transform: translateY(var(--sel-y, 0));
+  background: var(--select);
+  border-left: 2px solid var(--accent);
+  border-radius: calc(var(--radius) * 0.5);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.sel[data-ready] {
+  opacity: 1;
+  transition:
+    transform 120ms cubic-bezier(0.2, 1, 0.2, 1),
+    height 120ms cubic-bezier(0.2, 1, 0.2, 1);
 }
 
 .group + .group {
@@ -101,22 +232,35 @@
 }
 
 .option {
+  position: relative;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: 12px;
   margin: 0 6px;
-  padding: 10px 10px;
+  padding: 10px 10px 10px 12px;
   cursor: pointer;
-  border-left: 2px solid transparent;
 }
 
-.option[aria-selected="true"] {
-  background: rgba(236, 234, 230, 0.07);
-  border-left-color: var(--accent);
+.optIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-2);
+}
+
+.optIcon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.option[aria-selected="true"] .optIcon {
+  color: var(--ink);
 }
 
 .label {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: 15px;
@@ -128,13 +272,20 @@
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .hint {
   flex: none;
   font-size: 12px;
   color: var(--ink-2);
+}
+
+.keys {
+  flex: none;
+  display: inline-flex;
+  gap: 3px;
 }
 
 .empty {
@@ -164,10 +315,32 @@
   margin-right: 4px;
 }
 
+/* Narrow panels drop the preview first. */
+@container (max-width: 620px) {
+  .box[data-preview] .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .box[data-preview] .preview {
+    display: none;
+  }
+}
+
+/* Phones: a full-screen search sheet, field on top, a Cancel button in thumb
+   reach of the keyboard-free hand, taller rows for touch. */
 @media (max-width: 520px) {
-  .dialog {
-    margin-top: 12px;
-    max-height: calc(100dvh - 24px);
+  .dialog:not([data-contained]) {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .dialog:not([data-contained]) .box {
+    height: 100%;
   }
 
   .footer {
@@ -175,14 +348,80 @@
   }
 }
 
+@media (max-width: 520px), (pointer: coarse) {
+  .close {
+    border: 0;
+    padding: 8px 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+
+  .closeKey {
+    display: none;
+  }
+
+  .closeWord {
+    display: inline;
+  }
+
+  .option {
+    min-height: 48px;
+  }
+}
+
+@container (max-width: 520px) {
+  .dialog[data-contained] > .box {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  .dialog[data-contained] .footer {
+    display: none;
+  }
+
+  .dialog[data-contained] .close {
+    border: 0;
+    padding: 8px 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+
+  .dialog[data-contained] .closeKey {
+    display: none;
+  }
+
+  .dialog[data-contained] .closeWord {
+    display: inline;
+  }
+
+  .dialog[data-contained] .option {
+    min-height: 52px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
+  .dialog[open],
+  .dialog[data-contained][open],
+  .dialog[data-contained] > .box {
     animation: none;
+  }
+
+  .sel[data-ready] {
+    transition: none;
   }
 }
 
 @media (forced-colors: active) {
   .option[aria-selected="true"] {
     outline: 2px solid Highlight;
+  }
+
+  .field:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }

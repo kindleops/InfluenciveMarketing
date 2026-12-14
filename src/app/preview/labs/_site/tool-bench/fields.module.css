@@ -1,4 +1,8 @@
-/* Shared field controls for Labs tools (slider, number field). */
+/* MIT licence · Copyright (c) 2026 Ascervon
+   Shared field controls for Labs tools: label and typed value on one line,
+   the range beneath at full width. Neutral sliders fill to the value in the
+   bench's signal colour; colour sliders show their own gradient and a thumb
+   filled with the colour the value makes. */
 .hint {
   margin: 0;
   font-size: 12.5px;
@@ -14,9 +18,9 @@
 
 .slider {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px;
-  grid-template-areas: "label label" "range num";
-  gap: 6px 12px;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  grid-template-areas: "label num" "range range";
+  gap: 2px 12px;
   align-items: center;
 }
 
@@ -24,15 +28,34 @@
   grid-area: label;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 8px;
+  gap: 0 8px;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--t-ti);
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.labelText {
+  font-weight: 500;
+}
+
+.slider[data-scrubbing] .sliderLabel,
+.sliderLabel:hover .labelText {
+  color: var(--t-white);
+}
+
+.slider[data-scrubbing] .num {
+  border-color: var(--t-signal);
 }
 
 .range {
   grid-area: range;
-  --track: linear-gradient(90deg, #3a3f44, #8d949b);
+  --track: linear-gradient(90deg, var(--t-signal) 0 var(--pct, 50%), var(--t-ti-line-2) var(--pct, 50%));
+  --thumb: var(--t-white);
+  --track-h: 4px;
   appearance: none;
   -webkit-appearance: none;
   inline-size: auto;
@@ -43,60 +66,131 @@
   cursor: pointer;
 }
 
+.slider[data-colour] .range {
+  --track-h: 14px;
+}
+
 .range::-webkit-slider-runnable-track {
-  height: 10px;
+  height: var(--track-h);
+  border-radius: 999px;
   background: var(--track);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .range::-moz-range-track {
-  height: 10px;
+  height: var(--track-h);
+  border-radius: 999px;
   background: var(--track);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  inline-size: 10px;
-  block-size: 24px;
-  margin-top: -7px;
-  background: var(--t-white);
-  border: 2px solid #0d0f11;
-  box-shadow: 0 0 0 1px var(--t-white);
+  inline-size: 18px;
+  block-size: 18px;
+  margin-top: calc((var(--track-h) - 18px) / 2);
+  border-radius: 50%;
+  background: var(--thumb);
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s var(--l-ease);
 }
 
 .range::-moz-range-thumb {
-  inline-size: 6px;
-  block-size: 20px;
-  border-radius: 0;
-  background: var(--t-white);
-  border: 2px solid #0d0f11;
-  box-shadow: 0 0 0 1px var(--t-white);
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--thumb);
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.slider[data-colour] .range::-webkit-slider-thumb {
+  inline-size: 22px;
+  block-size: 22px;
+  margin-top: calc((var(--track-h) - 22px) / 2);
+}
+
+.slider[data-colour] .range::-moz-range-thumb {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.range:hover::-webkit-slider-thumb,
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--t-graphite),
+    0 0 0 4px var(--t-focus);
+}
+
+.range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px var(--t-graphite),
+    0 0 0 4px var(--t-focus);
 }
 
 .numWrap {
   grid-area: num;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
+  border: 1px solid var(--t-ti-line-2);
+  border-radius: var(--t-radius);
+  background: var(--t-graphite);
+}
+
+.numWrap:focus-within {
+  border-color: var(--t-white);
+  box-shadow: 0 0 0 2px var(--t-focus);
 }
 
 .num {
   flex: 1 1 0;
   inline-size: 0;
   min-width: 0;
-  min-height: 32px;
+  min-height: 30px;
   padding: 0 8px;
-  border: 1px solid var(--t-ti-line-2);
-  background: var(--t-graphite);
+  border: 0;
+  border-radius: var(--t-radius);
+  background: transparent;
   color: var(--t-white);
   font-family: var(--l-code);
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
+.num:focus {
+  outline: none;
+}
+
 .unit {
+  padding-right: 8px;
   font-size: 12px;
   color: var(--t-ti-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .range::-webkit-slider-thumb {
+    forced-color-adjust: none;
+  }
 }

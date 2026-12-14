@@ -79,7 +79,20 @@ const TEXTURES = [
   { v: "none", label: "None" },
   { v: "rules", label: "Rules" },
   { v: "grid", label: "Grid" },
+  { v: "columns", label: "Columns" },
+  { v: "elevation", label: "Elevation" },
+  { v: "halo", label: "Halo" },
 ] as const;
+
+/** What each texture is for, shown under the choice. */
+export const TEXTURE_NOTES: Record<string, string> = {
+  none: "A flat ground. The glass has nothing to bend here: pair it with a texture or the Overlap layout.",
+  rules: "Fine horizontal rules, like a ledger. The glass bends them at its edge.",
+  grid: "A drafting grid at 60 px.",
+  columns: "A twelve-column page grid with a double rule at the head, as on a printed sheet.",
+  elevation: "A drawn facade: a horizon, bays and a hatched ground line.",
+  halo: "One ring of the accent behind the headline, lit like a product on a stage.",
+};
 
 /* ------------------------------------------------------------------ parts */
 
@@ -233,6 +246,17 @@ export const PARTS: readonly PartDef[] = [
         ],
         default: "l",
       },
+      case: {
+        kind: "enum",
+        label: "Case",
+        options: [
+          { v: "as-typed", label: "As typed" },
+          { v: "upper", label: "Capitals" },
+        ],
+        default: "as-typed",
+      },
+      leading: { kind: "number", label: "Leading", min: 0.78, max: 1.2, step: 0.01, default: 0.9, hint: "Line height as a multiple of the size." },
+      tracking: { kind: "number", label: "Tracking", min: -0.06, max: 0.06, step: 0.005, default: -0.035, unit: "em" },
       motion: {
         kind: "enum",
         label: "Motion",
@@ -251,7 +275,12 @@ export const PARTS: readonly PartDef[] = [
     source: (p) => ({
       imports: [importOf(HEADLINE)],
       jsx: [
-        `<div className="ac-copy" data-size={${lit(p.size as string)}}>`,
+        `<div`,
+        `  className="ac-copy"`,
+        `  data-size={${lit(p.size as string)}}`,
+        `  data-case={${lit(p.case as string)}}`,
+        `  style={{ "--ac-lead": ${num(p.leading as number, 2)}, "--ac-track": ${lit(`${num(p.tracking as number, 3)}em`)} } as CSSProperties}`,
+        `>`,
         "  <WidthAxisHeadline",
         '    as="h1"',
         '    className="ac-head"',
@@ -287,18 +316,45 @@ export const PARTS: readonly PartDef[] = [
       refraction: { kind: "number", label: "Refraction", min: 1, max: 2.4, step: 0.01, default: 1.5, hint: "Index: crown glass is about 1.52." },
       blur: { kind: "number", label: "Frost", min: 0, max: 12, step: 0.5, default: 2, unit: "px" },
       bezel: { kind: "number", label: "Bezel", min: 4, max: 32, step: 1, default: 16, unit: "px" },
+      dispersion: { kind: "number", label: "Dispersion", min: 0, max: 1, step: 0.05, default: 0.3, hint: "Blue bends further than red at the edge." },
+      thickness: { kind: "number", label: "Thickness", min: 8, max: 60, step: 1, default: 22, unit: "px" },
+      radius: { kind: "number", label: "Corner", min: 0, max: 40, step: 1, default: 2, unit: "px" },
+      profile: {
+        kind: "enum",
+        label: "Bezel profile",
+        options: [
+          { v: "convex", label: "Convex" },
+          { v: "squircle", label: "Squircle" },
+          { v: "chamfer", label: "Chamfer" },
+        ],
+        default: "convex",
+      },
+      tone: {
+        kind: "enum",
+        label: "Tone",
+        options: [
+          { v: "ground", label: "Ground" },
+          { v: "ink", label: "Ink" },
+        ],
+        default: "ground",
+        hint: "Ground tints the glass with the ground colour; Ink inverts the panel.",
+      },
     },
     source: (p, { tokens }) => {
+      const inverted = p.tone === "ink";
       const lines = [
         "<OpticalGlass",
         '  className="ac-glass"',
-        `  tint={${hex(tokens.ground)}}`,
-        `  ink={${hex(tokens.ink)}}`,
+        `  tint={${hex(inverted ? tokens.ink : tokens.ground)}}`,
+        `  ink={${hex(inverted ? tokens.ground : tokens.ink)}}`,
         "  opacity={0.22}",
         `  refraction={${num(p.refraction as number, 2)}}`,
         `  blur={${num(p.blur as number, 1)}}`,
         `  bezel={${num(p.bezel as number, 0)}}`,
-        "  radius={2}",
+        `  dispersion={${num(p.dispersion as number, 2)}}`,
+        `  thickness={${num(p.thickness as number, 0)}}`,
+        `  profile={${lit(p.profile as string)}}`,
+        `  radius={${num(p.radius as number, 0)}}`,
         ">",
       ];
       if ((p.line as string).trim()) lines.push(`  <p className="ac-line">{${lit(p.line as string)}}</p>`);
@@ -327,6 +383,31 @@ export const PARTS: readonly PartDef[] = [
     requires: [{ slot: "glass", oneOf: ["optical"], reason: "a split needs the glass panel for its second column" }],
     source: () => ({}),
   },
+  {
+    type: "editorial",
+    slots: ["layout"],
+    label: "Editorial",
+    summary: "Headline across the full measure under the bar, ruled off; the panel takes the last five of twelve columns.",
+    props: {},
+    source: () => ({}),
+  },
+  {
+    type: "overlap",
+    slots: ["layout"],
+    label: "Overlap",
+    summary: "The glass crosses the foot of the headline, so the letters bend through its edge.",
+    props: {},
+    requires: [{ slot: "glass", oneOf: ["optical"], reason: "an overlap needs the glass panel to cross the headline" }],
+    source: () => ({}),
+  },
+];
+
+/** Material starting points for the glass: each sets the optical props at once. */
+export const GLASS_MATERIALS: { id: string; label: string; note: string; props: Props }[] = [
+  { id: "clear", label: "Clear", note: "Thin window glass, a chamfered edge", props: { refraction: 1.52, blur: 0, bezel: 10, dispersion: 0.1, thickness: 14, profile: "chamfer" } },
+  { id: "crown", label: "Crown", note: "The default: a rounded edge, a little frost", props: { refraction: 1.5, blur: 2, bezel: 16, dispersion: 0.3, thickness: 22, profile: "convex" } },
+  { id: "flint", label: "Flint", note: "Dense, high dispersion, a deep squircle edge", props: { refraction: 1.9, blur: 0.5, bezel: 26, dispersion: 0.85, thickness: 44, profile: "squircle" } },
+  { id: "etched", label: "Etched", note: "Acid-etched: heavy frost, a soft edge", props: { refraction: 1.3, blur: 9, bezel: 12, dispersion: 0.15, thickness: 16, profile: "convex" } },
 ];
 
 export function partsFor(slot: SlotId): PartDef[] {

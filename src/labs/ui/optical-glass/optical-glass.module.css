@@ -42,6 +42,36 @@
   }
 }
 
+/* The bevel in light and shade: brighter where it faces the light, darker
+   opposite, as the curved edge reflects a lit room on one side and refracts
+   the dark beyond the glass on the other. Inset shadows stay inside the
+   bezel, beneath the content (z-index -1 inside the isolated root). Off by
+   default (sheen 0); the frost tier, which cannot bend the backdrop, always
+   draws it, so its edge still reads as thick glass. */
+.bevel {
+  --b: var(--og-bezel, 16px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--og-sheen, 0);
+  box-shadow:
+    inset calc(sin(var(--og-light, -45deg)) * var(--b) * -0.32) calc(cos(var(--og-light, -45deg)) * var(--b) * 0.32) calc(var(--b) * 0.55)
+      calc(var(--b) * -0.12) rgb(255 255 255 / 0.34),
+    inset calc(sin(var(--og-light, -45deg)) * var(--b) * 0.3) calc(cos(var(--og-light, -45deg)) * var(--b) * -0.3) calc(var(--b) * 0.6)
+      calc(var(--b) * -0.14) rgb(0 0 0 / 0.3),
+    inset 0 0 calc(var(--b) * 0.18) calc(var(--b) * -0.04) rgb(255 255 255 / 0.1);
+}
+
+.root[data-tier="frost"] .bevel {
+  opacity: max(0.6, var(--og-sheen, 0));
+}
+
+.root[data-tier="solid"] .bevel {
+  opacity: calc(var(--og-sheen, 0) * 0.5);
+}
+
 .defs {
   position: absolute;
   width: 0;
@@ -117,7 +147,8 @@
     backdrop-filter: none;
   }
 
-  .rim {
+  .rim,
+  .bevel {
     display: none;
   }
 }

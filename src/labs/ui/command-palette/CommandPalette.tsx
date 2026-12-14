@@ -4,17 +4,29 @@
  * Command palette · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
  *
  * Search and run commands from the keyboard. Built on the native <dialog>
- * element (showModal: focus is contained, the page behind is inert, Escape
- * closes) and the ARIA combobox pattern: the input owns a listbox and points
+ * element and the ARIA combobox pattern: the input owns a listbox and points
  * at the active option with aria-activedescendant, so focus never leaves the
- * input. Matching is local and instant: a subsequence score that prefers
- * word starts and consecutive letters, with the matched letters marked.
+ * input. Matching is local and instant: an exact run of letters wins, then a
+ * subsequence score that prefers word starts and consecutive letters. Matched
+ * runs are marked.
  *
- * Keyboard: Up and Down move, Home and End jump, Enter runs, Escape closes.
- * The result count is announced politely. Reduced motion: no entry animation.
+ * Two ways to open:
+ * - modal (default): showModal(). Focus is contained, the page behind is
+ *   inert, Escape closes, the browser draws the backdrop.
+ * - in place (modal={false}): show(). The dialog fills its nearest positioned
+ *   ancestor (an app window, a panel), Escape and a press outside the box
+ *   close it, and focus returns to where it was.
+ *
+ * Optional: a preview pane for the active command (renderPreview), icons and
+ * shortcut keycaps per command, a controlled query, and data-part hooks for
+ * styling every piece from outside.
+ *
+ * Keyboard: Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs,
+ * Escape closes. The result count is announced politely. Reduced motion: no
+ * entry movement and no gliding selection.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import s from "./command-palette.module.css";
 
 export type Command = {
@@ -24,8 +36,12 @@ export type Command = {
   group?: string;
   /** Extra words that should match (synonyms, tags). Not displayed. */
   keywords?: string[];
-  /** Secondary text on the right, e.g. a section or a shortcut. */
+  /** Secondary text on the right, e.g. a section. */
   hint?: string;
+  /** Keys shown as keycaps on the right, e.g. ["Ctrl", "D"]. Display only: bind them yourself. */
+  shortcut?: string[];
+  /** A small decorative icon before the label (hidden from assistive technology). */
+  icon?: ReactNode;
   /** Navigate here when chosen (rendered as a link-like option)... */
   href?: string;
   /** ...or run this. */
@@ -45,29 +61,91 @@ export type CommandPaletteProps = {
   empty?: ReactNode;
   /** Maximum results shown. */
   limit?: number;
+  /** true (default): a modal dialog over the page. false: opens in place, filling its nearest positioned ancestor. */
+  modal?: boolean;
+  /** Move focus into the search field when the palette opens (default true). */
+  focusOnOpen?: boolean;
+  /** A pane beside the results describing the active command. Decorative: keep essential facts in the label or hint. */
+  renderPreview?: (command: Command | undefined, query: string) => ReactNode;
+  /** Controlled query. Leave undefined for the palette to keep its own. */
+  query?: string;
+  onQueryChange?: (query: string) => void;
+  /** Class on the dialog element, for a custom look (see the data-part hooks). */
+  className?: string;
 };
 
 type Scored = { cmd: Command; score: number; marks: number[] };
 
-/** Subsequence match with bonuses for word starts and runs. Returns null when not all letters are found. */
+const WORD_BREAK = /[\s\-_/.·:]/;
+
+/** Scores letters found at the given positions: word starts and runs score higher, gaps cost a little. */
+function scorePositions(t: string, positions: number[]): number {
+  let score = 0;
+  let ti = 0;
+  let prev = -2;
+  for (const at of positions) {
+    const wordStart = at === 0 || WORD_BREAK.test(t[at - 1]);
+    score += 1 + (wordStart ? 6 : 0) + (at === prev + 1 ? 4 : 0) - Math.min(at - ti, 6) * 0.2;
+    prev = at;
+    ti = at + 1;
+  }
+  return score;
+}
+
+/**
+ * Matches a query against a label. An unbroken run of the query's letters wins
+ * (best at a word start); otherwise every letter must appear in order, and
+ * letters at word starts are preferred. Returns null when not all letters are
+ * found. `marks` are the matched character indices.
+ */
 export function scoreMatch(query: string, text: string): { score: number; marks: number[] } | null {
   const q = query.toLowerCase().replace(/\s+/g, "");
   if (!q) return { score: 0, marks: [] };
   const t = text.toLowerCase();
-  const marks: number[] = [];
-  let score = 0;
-  let ti = 0;
-  let prev = -2;
-  for (const ch of q) {
-    const at = t.indexOf(ch, ti);
-    if (at < 0) return null;
-    const wordStart = at === 0 || /[\s\-_/.]/.test(t[at - 1]);
-    score += 1 + (wordStart ? 6 : 0) + (at === prev + 1 ? 4 : 0) - Math.min(at - ti, 6) * 0.2;
-    marks.push(at);
-    prev = at;
-    ti = at + 1;
+  const candidates: number[][] = [];
+
+  // 1. Unbroken runs, each occurrence (one at a word start usually wins).
+  for (let at = t.indexOf(q); at >= 0; at = t.indexOf(q, at + 1)) {
+    candidates.push(Array.from(q, (_, i) => at + i));
   }
-  return { score: score - text.length * 0.01, marks };
+
+  // 2. Greedy subsequence, and 3. a subsequence that jumps to word starts.
+  for (const preferStarts of [false, true]) {
+    const marks: number[] = [];
+    let ti = 0;
+    let ok = true;
+    for (let i = 0; i < q.length; i++) {
+      const ch = q[i];
+      let at = t.indexOf(ch, ti);
+      if (at < 0) {
+        ok = false;
+        break;
+      }
+      if (preferStarts && at !== (marks[marks.length - 1] ?? -2) + 1) {
+        for (let k = at; k < t.length; k++) {
+          if (t[k] === ch && (k === 0 || WORD_BREAK.test(t[k - 1]))) {
+            at = k;
+            break;
+          }
+        }
+      }
+      marks.push(at);
+      ti = at + 1;
+    }
+    if (ok) candidates.push(marks);
+  }
+
+  if (!candidates.length) return null;
+  let best = candidates[0];
+  let bestScore = scorePositions(t, best);
+  for (const c of candidates.slice(1)) {
+    const sc = scorePositions(t, c);
+    if (sc > bestScore) {
+      best = c;
+      bestScore = sc;
+    }
+  }
+  return { score: bestScore - text.length * 0.01, marks: best };
 }
 
 function rank(commands: Command[], query: string, limit: number): Scored[] {
@@ -84,31 +162,71 @@ function rank(commands: Command[], query: string, limit: number): Scored[] {
   return out.slice(0, limit);
 }
 
+/** The label with each run of matched letters wrapped in one <mark>. */
 function Marked({ text, marks }: { text: string; marks: number[] }) {
   if (!marks.length) return <>{text}</>;
   const set = new Set(marks);
+  const runs: { hit: boolean; text: string }[] = [];
+  Array.from(text).forEach((ch, i) => {
+    const hit = set.has(i);
+    const last = runs[runs.length - 1];
+    if (last && last.hit === hit) last.text += ch;
+    else runs.push({ hit, text: ch });
+  });
   return (
     <>
-      {Array.from(text).map((ch, i) =>
-        set.has(i) ? (
-          <mark key={i} className={s.mark}>
-            {ch}
+      {runs.map((r, i) =>
+        r.hit ? (
+          <mark key={i} className={s.mark} data-part="mark">
+            {r.text}
           </mark>
         ) : (
-          <span key={i}>{ch}</span>
+          <span key={i}>{r.text}</span>
         ),
       )}
     </>
   );
 }
 
-export function CommandPalette({ commands, open, onOpenChange, label = "Command palette", placeholder = "Search or run a command", navigate, empty, limit = 50 }: CommandPaletteProps) {
+export function CommandPalette({
+  commands,
+  open,
+  onOpenChange,
+  label = "Command palette",
+  placeholder = "Search or run a command",
+  navigate,
+  empty,
+  limit = 50,
+  modal = true,
+  focusOnOpen = true,
+  renderPreview,
+  query: controlledQuery,
+  onQueryChange,
+  className,
+}: CommandPaletteProps) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState("");
+  const returnTo = useRef<HTMLElement | null>(null);
+  const [innerQuery, setInnerQuery] = useState("");
+  const query = controlledQuery ?? innerQuery;
   const [active, setActive] = useState(0);
+  const sel = useRef<HTMLSpanElement>(null);
+  // A new query starts at the top result (derived during render, not in an effect).
+  const [seenQuery, setSeenQuery] = useState(query);
+  if (seenQuery !== query) {
+    setSeenQuery(query);
+    setActive(0);
+  }
+
+  const setQuery = useCallback(
+    (q: string) => {
+      if (controlledQuery === undefined) setInnerQuery(q);
+      onQueryChange?.(q);
+    },
+    [controlledQuery, onQueryChange],
+  );
 
   const results = useMemo(() => rank(commands, query, limit), [commands, query, limit]);
   const grouped = useMemo(() => {
@@ -122,37 +240,56 @@ export function CommandPalette({ commands, open, onOpenChange, label = "Command 
       }
       by.get(g)!.push(r);
     }
-    // Flatten in display order so the active index matches what is seen.
     return order.map((g) => ({ group: g, items: by.get(g)! }));
   }, [results]);
+  // Flattened in display order, so the active index matches what is seen.
   const flat = useMemo(() => grouped.flatMap((g) => g.items), [grouped]);
+  const current = flat[Math.min(active, flat.length - 1)]?.cmd;
 
   // Open and close the native dialog with the prop.
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
     if (open && !d.open) {
-      d.showModal();
-      input.current?.focus();
+      returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      if (modal) d.showModal();
+      else d.show();
+      if (focusOnOpen) input.current?.focus({ preventScroll: !modal });
     }
     if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, modal, focusOnOpen]);
 
-  // Keep the active option in view.
-  useEffect(() => {
-    list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [active]);
+  // The gliding selection: measured from the active option, so it follows groups and scrolling.
+  useLayoutEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`);
+    const bar = sel.current;
+    if (bar && el) {
+      bar.style.setProperty("--sel-y", `${el.offsetTop}px`);
+      bar.style.setProperty("--sel-h", `${el.offsetHeight}px`);
+      bar.dataset.ready = "";
+    }
+    // Scroll the list only (scrollIntoView would also scroll the page around an in-place palette).
+    const box = list.current;
+    if (box && el) {
+      const top = el.offsetTop;
+      const bottom = top + el.offsetHeight;
+      if (top < box.scrollTop) box.scrollTop = top;
+      else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+    }
+  }, [active, flat, open]);
+
+  const close = useCallback(() => onOpenChange(false), [onOpenChange]);
 
   const run = useCallback(
     (cmd: Command | undefined) => {
       if (!cmd) return;
-      onOpenChange(false);
+      close();
       setQuery("");
       setActive(0);
       if (cmd.onSelect) cmd.onSelect();
       else if (cmd.href) (navigate ?? ((h: string) => window.location.assign(h)))(cmd.href);
     },
-    [navigate, onOpenChange],
+    [navigate, close, setQuery],
   );
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -161,27 +298,42 @@ export function CommandPalette({ commands, open, onOpenChange, label = "Command 
     else if (e.key === "ArrowUp") setActive((a) => (n ? (a - 1 + n) % n : 0));
     else if (e.key === "Home" && e.ctrlKey) setActive(0);
     else if (e.key === "End" && e.ctrlKey) setActive(Math.max(0, n - 1));
-    else if (e.key === "Enter") run(flat[active]?.cmd);
+    else if (e.key === "Enter") run(current);
     else return;
     e.preventDefault();
   };
 
   const optionId = (i: number) => `${id}-opt-${i}`;
   let index = -1;
+  const preview = renderPreview ? renderPreview(current, query) : null;
 
   return (
     <dialog
       ref={dialog}
-      className={s.dialog}
+      className={[s.dialog, className].filter(Boolean).join(" ")}
       aria-label={label}
-      onClose={() => onOpenChange(false)}
+      data-contained={modal ? undefined : ""}
+      onClose={() => {
+        if (open) close();
+        // In place there is no browser focus restoration to rely on: put focus back if it was inside.
+        const d = dialog.current;
+        if (!modal && returnTo.current && (!document.activeElement || document.activeElement === document.body || d?.contains(document.activeElement))) {
+          returnTo.current.focus({ preventScroll: true });
+        }
+      }}
+      onKeyDown={(e) => {
+        if (!modal && e.key === "Escape") {
+          e.preventDefault();
+          close();
+        }
+      }}
       onClick={(e) => {
-        // A click on the backdrop (the dialog element itself) closes.
-        if (e.target === dialog.current) onOpenChange(false);
+        // A click on the backdrop (or, in place, the scrim: the dialog element itself) closes.
+        if (e.target === dialog.current) close();
       }}
     >
-      <div className={s.box}>
-        <div className={s.field}>
+      <div className={s.box} data-part="box" data-preview={preview ? "" : undefined}>
+        <div className={s.field} data-part="field">
           <svg className={s.icon} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" />
             <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
@@ -189,64 +341,97 @@ export function CommandPalette({ commands, open, onOpenChange, label = "Command 
           <input
             ref={input}
             className={s.input}
+            data-part="input"
             type="text"
             role="combobox"
             aria-expanded="true"
             aria-controls={`${id}-list`}
             aria-autocomplete="list"
-            aria-activedescendant={flat.length ? optionId(active) : undefined}
+            aria-activedescendant={flat.length ? optionId(Math.min(active, flat.length - 1)) : undefined}
             aria-label={placeholder}
             placeholder={placeholder}
             value={query}
             autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            enterKeyHint="go"
             spellCheck={false}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActive(0);
-            }}
+            onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKey}
           />
-          <kbd className={s.esc}>Esc</kbd>
+          <button type="button" className={s.close} data-part="close" onClick={close}>
+            <span className={s.closeKey}>Esc</span>
+            <span className={s.closeWord}>Cancel</span>
+          </button>
         </div>
 
-        <div ref={list} id={`${id}-list`} role="listbox" aria-label="Results" className={s.list}>
-          {grouped.map((g) => (
-            <div key={g.group || "_"} role="group" aria-label={g.group || "Results"} className={s.group}>
-              {g.group ? (
-                <div className={s.groupTitle} aria-hidden="true">
-                  {g.group}
-                </div>
-              ) : null}
-              {g.items.map((r) => {
-                index += 1;
-                const i = index;
-                return (
-                  <div
-                    key={r.cmd.id}
-                    id={optionId(i)}
-                    role="option"
-                    aria-selected={i === active}
-                    data-index={i}
-                    className={s.option}
-                    onPointerMove={() => i !== active && setActive(i)}
-                    onClick={() => run(r.cmd)}
-                  >
-                    <span className={s.label}>
-                      <Marked text={r.cmd.label} marks={r.marks} />
-                    </span>
-                    {r.cmd.hint ? <span className={s.hint}>{r.cmd.hint}</span> : null}
+        <div className={s.body} data-part="body">
+          <div ref={list} id={`${id}-list`} role="listbox" aria-label="Results" className={s.list} data-part="list">
+            {flat.length ? <span ref={sel} className={s.sel} data-part="selection" aria-hidden="true" /> : null}
+            {grouped.map((g) => (
+              <div key={g.group || "_"} role="group" aria-label={g.group || "Results"} className={s.group} data-part="group">
+                {g.group ? (
+                  <div className={s.groupTitle} data-part="group-title" aria-hidden="true">
+                    {g.group}
                   </div>
-                );
-              })}
+                ) : null}
+                {g.items.map((r) => {
+                  index += 1;
+                  const i = index;
+                  return (
+                    <div
+                      key={r.cmd.id}
+                      id={optionId(i)}
+                      role="option"
+                      aria-selected={i === active}
+                      data-index={i}
+                      data-part="option"
+                      className={s.option}
+                      onPointerMove={() => i !== active && setActive(i)}
+                      onClick={() => run(r.cmd)}
+                    >
+                      {r.cmd.icon ? (
+                        <span className={s.optIcon} data-part="option-icon" aria-hidden="true">
+                          {r.cmd.icon}
+                        </span>
+                      ) : null}
+                      <span className={s.label} data-part="label">
+                        <Marked text={r.cmd.label} marks={r.marks} />
+                      </span>
+                      {r.cmd.hint ? (
+                        <span className={s.hint} data-part="hint">
+                          {r.cmd.hint}
+                        </span>
+                      ) : null}
+                      {r.cmd.shortcut?.length ? (
+                        <span className={s.keys} data-part="shortcut" aria-label={`Shortcut ${r.cmd.shortcut.join(" ")}`}>
+                          {r.cmd.shortcut.map((k, n) => (
+                            <kbd key={n}>{k}</kbd>
+                          ))}
+                        </span>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+            {!flat.length ? (
+              <div className={s.empty} data-part="empty">
+                {empty ?? `Nothing matches “${query}”.`}
+              </div>
+            ) : null}
+          </div>
+          {preview ? (
+            <div className={s.preview} data-part="preview" aria-hidden="true">
+              {preview}
             </div>
-          ))}
-          {!flat.length ? <div className={s.empty}>{empty ?? `Nothing matches “${query}”.`}</div> : null}
+          ) : null}
         </div>
 
         <p className={s.status} role="status" aria-live="polite">
           {query ? `${flat.length} result${flat.length === 1 ? "" : "s"}` : ""}
         </p>
-        <div className={s.footer} aria-hidden="true">
+        <div className={s.footer} data-part="footer" aria-hidden="true">
           <span>
             <kbd>↑</kbd>
             <kbd>↓</kbd> move

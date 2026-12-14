@@ -5,7 +5,7 @@
    and the downloads. Fictional brand · example by Ascervon Labs; products,
    addresses and dates are example data. */
 
-import { bottleModel, cartonModel, disp, lab, serif, text, type Ctx } from "./art";
+import { cartonModel, disp, lab, productModel, serif, text, type Ctx } from "./art";
 import { FICTIONAL_LINE, NUMBER_WORDS } from "./brand";
 import { berrySection, birchBract, birchDrawn, lingonberryDrawn, needleSection, spruceDrawn, type Drawn, type P } from "./botanicals";
 import { mix } from "./color";
@@ -216,7 +216,7 @@ export function shopfront(c: Ctx): string {
   out.push(`<polygon points="380,700 900,700 560,2320 40,2320" fill="#ffffff" fill-opacity="0.32"/>`);
   out.push(`<rect x="200" y="1880" width="1800" height="22" fill="${mix(pal.board, pal.ink, 0.2)}"/>`);
   out.push(`<g transform="translate(330 860) scale(5.1)">${cartonModel(c, "shop-carton")}</g>`);
-  out.push(`<g transform="translate(1100 840) scale(5.2)">${bottleModel(c, "shop-bottle", -0.6)}</g>`);
+  out.push(`<g transform="translate(1100 840) scale(5.2)">${productModel(c, "shop-bottle", -0.6)}</g>`);
   out.push(disp(c, 300, 2060, `${words.charAt(0).toUpperCase() + words.slice(1)} ingredients.`, 118, pal.ink));
   out.push(disp(c, 300, 2180, "Each one named.", 118, pal.ink));
   out.push(lab(c, 300, 2270, `${prod.name} ${prod.no} · ${prod.batch} · example data`, 30, pal.ink));

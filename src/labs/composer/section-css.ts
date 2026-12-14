@@ -11,6 +11,8 @@
 
 export const SECTION_CSS = `.ac-hero {
   --ac-font: var(--ac-archivo, ui-sans-serif, system-ui, sans-serif);
+  --ac-text-font: var(--ac-font);
+  --ac-gutter: clamp(20px, 5cqi, 72px);
   --a-display-font: var(--ac-font);
   --a-font: var(--ac-font);
   --a-ink: var(--ac-ink);
@@ -32,33 +34,116 @@ export const SECTION_CSS = `.ac-hero {
   font-variation-settings: "wdth" var(--ac-wdth, 100);
 }
 
-.ac-hero[data-texture="rules"]::before,
-.ac-hero[data-texture="grid"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(180deg, var(--ac-line) 0 1px, transparent 1px 30px);
-  -webkit-mask-image: linear-gradient(170deg, #000, transparent);
-  mask-image: linear-gradient(170deg, #000, transparent);
+.ac-hero[data-face="newsreader"] {
+  --ac-text-font: var(--ac-serif, "Iowan Old Style", Georgia, serif);
 }
 
-.ac-hero[data-texture="grid"]::before {
+/* Textures: drawn in CSS on solid grounds, so the glass has something to bend. */
+.ac-texture,
+.ac-texture::before,
+.ac-texture::after {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ac-texture {
+  inset: 0;
+  z-index: 0;
+}
+
+.ac-texture::before,
+.ac-texture::after {
+  content: "";
+}
+
+.ac-hero[data-texture="rules"] .ac-texture {
+  background: repeating-linear-gradient(180deg, var(--ac-line) 0 1px, transparent 1px 30px);
+  -webkit-mask-image: linear-gradient(170deg, #000 30%, rgb(0 0 0 / 0.5));
+  mask-image: linear-gradient(170deg, #000 30%, rgb(0 0 0 / 0.5));
+}
+
+.ac-hero[data-texture="grid"] .ac-texture {
   background:
     repeating-linear-gradient(180deg, var(--ac-line) 0 1px, transparent 1px 60px),
     repeating-linear-gradient(90deg, var(--ac-line) 0 1px, transparent 1px 60px);
+  -webkit-mask-image: linear-gradient(170deg, #000 30%, rgb(0 0 0 / 0.5));
+  mask-image: linear-gradient(170deg, #000 30%, rgb(0 0 0 / 0.5));
 }
 
-/* Over the caustic field, a scrim of the ground rises behind the copy and a
-   veil sits behind the navigation, so the brightest lines never run
-   directly under text. */
-.ac-hero[data-background="caustic"] .ac-body {
-  background: linear-gradient(to top, var(--ac-ground) 60px, transparent 540px);
+/* Columns: twelve columns inside the gutters, and a faint 24 px baseline. */
+.ac-hero[data-texture="columns"] .ac-texture {
+  inset: 0 var(--ac-gutter);
+  border-inline: 1px solid var(--ac-line);
+  background: repeating-linear-gradient(90deg, transparent 0 calc((100cqi - 2 * var(--ac-gutter)) / 12 - 1px), var(--ac-line) 0 calc((100cqi - 2 * var(--ac-gutter)) / 12));
 }
 
-.ac-hero[data-background="caustic"][data-layout="centre"] .ac-body {
-  background: radial-gradient(ellipse 860px 480px at center, var(--ac-veil), transparent);
+.ac-hero[data-texture="columns"] .ac-texture::after {
+  inset: 0;
+  opacity: 0.55;
+  background: repeating-linear-gradient(180deg, transparent 0 23px, var(--ac-line) 23px 24px);
+}
+
+/* Elevation: a facade drawn in hairlines, standing on a hatched ground line. */
+.ac-hero[data-texture="elevation"] .ac-texture {
+  background: linear-gradient(var(--ac-ink-2), var(--ac-ink-2)) 0 80% / 100% 1px no-repeat;
+}
+
+.ac-hero[data-texture="elevation"] .ac-texture::before {
+  left: max(52cqi, 200px);
+  right: var(--ac-gutter);
+  top: 24%;
+  bottom: 20%;
+  border: 1px solid var(--ac-ink-2);
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(5cqi - 1px), var(--ac-line) 0 5cqi),
+    repeating-linear-gradient(180deg, transparent 0 calc(9cqi - 1px), var(--ac-line) 0 9cqi);
+}
+
+.ac-hero[data-texture="elevation"] .ac-texture::after {
+  left: 0;
+  right: 0;
+  top: 80%;
+  height: 28px;
+  background: repeating-linear-gradient(-45deg, var(--ac-line) 0 1px, transparent 1px 7px);
+}
+
+/* Halo: one ring of the accent, a bloom inside it and a floor line beneath. */
+.ac-hero[data-texture="halo"] .ac-texture {
+  background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--ac-accent) 18%, transparent), transparent min(40cqi, 520px));
+}
+
+.ac-hero[data-texture="halo"] .ac-texture::before {
+  left: 50%;
+  top: 46%;
+  inline-size: min(66cqi, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--ac-accent), var(--ac-ink) 90deg, var(--ac-accent) 180deg, transparent 230deg, transparent 290deg, var(--ac-accent));
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+.ac-hero[data-texture="halo"] .ac-texture::after {
+  left: 0;
+  right: 0;
+  top: calc(46% + min(33cqi, 380px));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ac-line) 20%, var(--ac-line) 80%, transparent);
+}
+
+/* Over the caustic field, a veil of the ground sits behind the headline and
+   the navigation, so the brightest lines never run directly under text. The
+   glass panel is left over the open field: it brings its own contrast floor,
+   and the light bends through it. */
+.ac-hero[data-background="caustic"] .ac-copy::before {
+  content: "";
+  position: absolute;
+  inset: -22% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(farthest-side, var(--ac-veil) 55%, transparent);
 }
 
 .ac-hero[data-background="caustic"] .ac-nav {
@@ -73,7 +158,7 @@ export const SECTION_CSS = `.ac-hero {
 .ac-nav {
   position: relative;
   z-index: 3;
-  padding: 0 clamp(20px, 5cqi, 72px);
+  padding: 0 var(--ac-gutter);
   border-block-end: 1px solid var(--ac-line);
 }
 
@@ -115,29 +200,35 @@ export const SECTION_CSS = `.ac-hero {
   align-content: end;
   justify-items: start;
   gap: clamp(28px, 4cqi, 56px);
-  padding: clamp(40px, 9cqi, 128px) clamp(20px, 5cqi, 72px) clamp(32px, 6cqi, 88px);
+  padding: clamp(40px, 9cqi, 128px) var(--ac-gutter) clamp(32px, 6cqi, 88px);
 }
 
 .ac-copy {
   --ac-head-k: 1;
+  --ac-head-size: clamp(46px, 10cqi, 164px);
+  position: relative;
   min-inline-size: 0;
 }
 
+.ac-copy[data-size="m"] {
+  --ac-head-size: clamp(38px, 7cqi, 112px);
+}
+
+.ac-copy[data-size="xl"] {
+  --ac-head-size: clamp(52px, 13cqi, 216px);
+}
+
 .ac-head {
-  font-size: calc(clamp(46px, 10cqi, 164px) * var(--ac-head-k));
+  font-size: calc(var(--ac-head-size) * var(--ac-head-k));
   font-weight: 760;
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  line-height: var(--ac-lead, 0.9);
+  letter-spacing: var(--ac-track, -0.035em);
   text-wrap: balance;
   max-inline-size: 11em;
 }
 
-.ac-copy[data-size="m"] .ac-head {
-  font-size: calc(clamp(38px, 7cqi, 112px) * var(--ac-head-k));
-}
-
-.ac-copy[data-size="xl"] .ac-head {
-  font-size: calc(clamp(52px, 13cqi, 216px) * var(--ac-head-k));
+.ac-copy[data-case="upper"] .ac-head {
+  text-transform: uppercase;
 }
 
 .ac-glass {
@@ -149,9 +240,15 @@ export const SECTION_CSS = `.ac-hero {
 
 .ac-line {
   margin: 0;
+  font-family: var(--ac-text-font);
   font-size: 17px;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.ac-hero[data-face="newsreader"] .ac-line {
+  font-size: 19px;
+  line-height: 1.42;
 }
 
 .ac-cta {
@@ -174,8 +271,9 @@ export const SECTION_CSS = `.ac-hero {
   gap: 18px;
 }
 
+/* The ring takes the glass's own text colour, which always contrasts with the panel. */
 .ac-cta:focus-visible {
-  outline: 2px solid var(--ac-ink);
+  outline: 2px solid var(--og-ink, var(--ac-ink));
   outline-offset: 3px;
 }
 
@@ -193,6 +291,56 @@ export const SECTION_CSS = `.ac-hero {
   justify-items: center;
 }
 
+/* Editorial: the headline runs the full measure between a double rule and a
+   hairline; the panel takes the last five of twelve columns. */
+.ac-hero[data-layout="editorial"] .ac-body {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.6cqi, 24px);
+  align-content: space-between;
+  padding-top: clamp(20px, 3cqi, 44px);
+}
+
+.ac-hero[data-layout="editorial"] .ac-copy {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  padding-block: clamp(12px, 1.6cqi, 22px) clamp(18px, 2.4cqi, 34px);
+  border-block-start: 5px double var(--ac-ink);
+  border-block-end: 1px solid var(--ac-ink);
+}
+
+.ac-hero[data-layout="editorial"] .ac-head {
+  max-inline-size: none;
+}
+
+.ac-hero[data-layout="editorial"] .ac-glass {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  max-inline-size: none;
+}
+
+/* Overlap: everything on the centre line; the glass rises over the foot of
+   the headline, so its last line is seen through the panel and bent at the
+   edge. */
+.ac-hero[data-layout="overlap"] .ac-body {
+  align-content: center;
+  justify-items: center;
+  row-gap: 0;
+  text-align: center;
+}
+
+.ac-hero[data-layout="overlap"] .ac-head {
+  margin-inline: auto;
+  max-inline-size: 12em;
+}
+
+.ac-hero[data-layout="overlap"] .ac-glass {
+  position: relative;
+  z-index: 1;
+  margin-block-start: calc(var(--ac-head-size) * -0.5);
+  justify-items: center;
+  max-inline-size: 34rem;
+}
+
 @container (min-width: 880px) {
   .ac-hero[data-layout="split"] .ac-body {
     grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
@@ -207,6 +355,10 @@ export const SECTION_CSS = `.ac-hero {
   .ac-hero[data-layout="split"] .ac-glass {
     justify-self: end;
   }
+
+  .ac-hero[data-layout="editorial"] .ac-glass {
+    grid-column: 8 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,6 +370,10 @@ export const SECTION_CSS = `.ac-hero {
 @media (forced-colors: active) {
   .ac-cta {
     border: 1px solid ButtonText;
+  }
+
+  .ac-texture {
+    display: none;
   }
 }
 `;

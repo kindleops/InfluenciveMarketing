@@ -1,6 +1,12 @@
 /* MIT licence · Copyright (c) 2026 Ascervon
-   Tools division bench: titanium and graphite, Schibsted Grotesk with
-   tabular figures, Plex Mono for values, signal green only for "done". */
+   Tools bench. One token set (--t-*) that every tool stylesheet reads, and
+   three characters that redefine it:
+   - booth: a neutral grey surround with no hue, so colour is judged as it is
+     (the OKLCH palette);
+   - scope: a black timing instrument with one amber signal (the easing
+     editor);
+   - proof: paper and ink, Newsreader headings (the share-ready head).
+   Without a variant the bench keeps the original titanium and graphite. */
 .main {
   --t-graphite: #101214;
   --t-graphite-2: #16191c;
@@ -10,7 +16,13 @@
   --t-ti-line: rgba(195, 200, 205, 0.16);
   --t-ti-line-2: rgba(195, 200, 205, 0.32);
   --t-white: #f2f3f4;
+  --t-on-white: #0d0f11;
+  --t-code-ink: #dfe2e5;
   --t-done: var(--l-tools);
+  --t-signal: var(--t-white);
+  --t-focus: var(--l-accent-glint);
+  --t-radius: 2px;
+  --t-head-font: var(--l-grotesk);
   --t-brushed: linear-gradient(90deg, #6d7379, #d9dde1 64px, #9aa1a7 92px, #e9ecee 131px, #80868c);
   --bench-top: 60px;
   flex: 1;
@@ -20,17 +32,75 @@
   color: var(--t-white);
 }
 
+/* Neutral booth: greys with zero chroma, so the page does not tint the colours on it. */
+.booth {
+  --t-graphite: #1c1c1c;
+  --t-graphite-2: #242424;
+  --t-graphite-3: #2e2e2e;
+  --t-ti: #d0d0d0;
+  --t-ti-2: #a3a3a3;
+  --t-ti-line: rgba(255, 255, 255, 0.11);
+  --t-ti-line-2: rgba(255, 255, 255, 0.26);
+  --t-white: #f4f4f4;
+  --t-on-white: #141414;
+  --t-code-ink: #e2e2e2;
+  --t-done: #7fd6a6;
+  --t-signal: #f4f4f4;
+  --t-radius: 6px;
+  --t-brushed: linear-gradient(90deg, #ff5d5d, #ffb13d 20%, #f3e65a 36%, #5fd38a 52%, #47b6f0 70%, #7a6cff 86%, #e25bd0);
+}
+
+/* Timing instrument: near black, one amber signal for the curve and what moves on it. */
+.scope {
+  --t-graphite: #0a0a0b;
+  --t-graphite-2: #111113;
+  --t-graphite-3: #1a1a1e;
+  --t-ti: #cbcbd0;
+  --t-ti-2: #9c9ca4;
+  --t-ti-line: rgba(220, 220, 228, 0.1);
+  --t-ti-line-2: rgba(220, 220, 228, 0.24);
+  --t-white: #f3f3f5;
+  --t-on-white: #0a0a0b;
+  --t-code-ink: #dadade;
+  --t-done: #7fd6a6;
+  --t-signal: #ffb547;
+  --t-radius: 4px;
+  --t-brushed: linear-gradient(90deg, #ffb547, rgba(255, 181, 71, 0));
+}
+
+/* Proof desk: paper, ink and one proof-mark red; type set in Newsreader for headings. */
+.proof {
+  --t-graphite: #efebe2;
+  --t-graphite-2: #f8f6f0;
+  --t-graphite-3: #e4dfd3;
+  --t-ti: #3b3933;
+  --t-ti-2: #625e55;
+  --t-ti-line: rgba(30, 28, 22, 0.14);
+  --t-ti-line-2: rgba(30, 28, 22, 0.32);
+  --t-white: #1b1a16;
+  --t-on-white: #f8f6f0;
+  --t-code-ink: #26241f;
+  --t-done: #1d6b45;
+  --t-signal: #b3321f;
+  --t-focus: #2440c8;
+  --t-radius: 3px;
+  --t-head-font: var(--l-newsreader), Georgia, serif;
+  --t-brushed: linear-gradient(90deg, #b3321f 0 28px, transparent 28px);
+  color-scheme: light;
+}
+
 .inner {
   max-width: var(--l-max);
   margin: 0 auto;
 }
 
+/* ---------- Title block ---------- */
 .strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-  padding: 16px 0 14px;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 40px;
+  padding: 26px 0 18px;
   border-bottom: 1px solid var(--t-ti-line);
   position: relative;
 }
@@ -41,40 +111,92 @@
   left: 0;
   bottom: -1px;
   inline-size: 168px;
-  height: 1px;
+  height: 2px;
   background: var(--t-brushed);
 }
 
-.title {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.titleBlock {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
 }
 
-.meta {
+.crumb {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 4px 8px;
   margin: 0;
   font-size: 13px;
   color: var(--t-ti-2);
 }
 
-.meta b {
+.crumb a {
+  color: var(--t-ti);
+  text-decoration: none;
   font-weight: 500;
+}
+
+.crumb a:hover {
+  color: var(--t-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--t-head-font);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.proof .title {
+  font-weight: 500;
+  font-size: clamp(30px, 2.9vw, 42px);
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 48;
+}
+
+.lede {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--t-ti);
 }
 
 .stripEnd {
-  margin-left: auto;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--t-ti-2);
+  white-space: nowrap;
+}
+
+.localDot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--t-done);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-done) 22%, transparent);
+}
+
+.shareRow {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Buttons */
+/* ---------- Buttons ---------- */
 .btn,
 .btnQuiet {
   display: inline-flex;
@@ -84,6 +206,7 @@
   min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--t-ti-line-2);
+  border-radius: var(--t-radius);
   background: transparent;
   color: var(--t-white);
   font: inherit;
@@ -91,20 +214,38 @@
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.12s var(--l-ease);
 }
 
 .btn {
   background: var(--t-white);
   border-color: var(--t-white);
-  color: #0d0f11;
+  color: var(--t-on-white);
+  font-weight: 600;
 }
 
 .btn:hover {
-  background: #ffffff;
+  background: color-mix(in srgb, var(--t-white) 88%, var(--t-graphite));
 }
 
 .btnQuiet:hover {
   border-color: var(--t-ti);
+  background: var(--t-graphite-3);
+}
+
+.btn:active,
+.btnQuiet:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.btnQuiet:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
 }
 
 .btn:disabled,
@@ -117,17 +258,20 @@
   font-size: 13px;
   color: var(--t-ti-2);
   min-height: 1.4em;
+  margin: 0;
 }
 
 .status[data-tone="done"] {
   color: var(--t-done);
 }
 
-/* Export panel */
+/* ---------- Export panel: a code viewer with a line gutter ---------- */
 .export {
   border: 1px solid var(--t-ti-line);
+  border-radius: var(--t-radius);
   background: var(--t-graphite-2);
   min-width: 0;
+  overflow: hidden;
 }
 
 .exportHead {
@@ -155,10 +299,20 @@
   cursor: pointer;
 }
 
+.tab:hover {
+  color: var(--t-white);
+}
+
 .tab[aria-selected="true"] {
   color: var(--t-white);
   background: var(--t-graphite-3);
-  box-shadow: inset 0 -2px 0 var(--t-ti);
+  box-shadow: inset 0 -2px 0 var(--t-signal);
+  font-weight: 600;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: -4px;
 }
 
 .exportActions {
@@ -182,18 +336,41 @@
 
 .code {
   margin: 0;
-  padding: 16px;
+  padding: 14px 16px 14px 0;
   max-height: 420px;
   overflow: auto;
   font-family: var(--l-code);
   font-size: 12.5px;
-  line-height: 1.6;
-  color: #dfe2e5;
+  line-height: 1.65;
+  color: var(--t-code-ink);
   white-space: pre;
   tab-size: 2;
+  counter-reset: ln;
 }
 
-/* Documentation below the tool */
+.code:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: -2px;
+}
+
+.line::before {
+  counter-increment: ln;
+  content: counter(ln);
+  display: inline-block;
+  inline-size: 44px;
+  margin-right: 16px;
+  text-align: right;
+  color: var(--t-ti-2);
+  opacity: 0.75;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lineNote {
+  color: var(--t-ti-2);
+}
+
+/* ---------- Documentation below the tool ---------- */
 .doc {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -203,13 +380,29 @@
   border-top: 1px solid var(--t-ti-line);
   font-size: 15.5px;
   line-height: 1.65;
-  color: #d4d7da;
+  color: var(--t-ti);
 }
 
 .doc h2 {
   margin: 0 0 12px;
-  font-size: 18px;
+  font-family: var(--t-head-font);
+  font-size: 20px;
   font-weight: 700;
+  color: var(--t-white);
+}
+
+.proof .doc h2 {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.proof .doc {
+  font-family: var(--l-newsreader), Georgia, serif;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+
+.doc b {
   color: var(--t-white);
 }
 
@@ -236,10 +429,14 @@
   text-underline-offset: 3px;
 }
 
+.doc a:hover {
+  text-decoration-color: currentColor;
+}
+
 .doc code {
   font-family: var(--l-code);
   font-size: 0.86em;
-  color: #e6e8ea;
+  color: var(--t-white);
 }
 
 .docBlock {
@@ -280,14 +477,105 @@
   white-space: nowrap;
 }
 
+/* ---------- "Works with" ---------- */
+.works {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 12px 24px;
+  margin-top: 64px;
+}
+
+.worksLabel {
+  margin: 0;
+  padding-top: 14px;
+  font-family: var(--t-head-font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t-white);
+}
+
+.worksList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worksList li {
+  min-width: 0;
+}
+
+.worksLink {
+  display: grid;
+  gap: 4px;
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--t-ti-line);
+  border-radius: var(--t-radius);
+  color: var(--t-white);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.worksLink:hover {
+  background: var(--t-graphite-2);
+  border-color: var(--t-ti-line-2);
+}
+
+.worksLink:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+
+.worksKind {
+  font-size: 12.5px;
+  color: var(--t-ti-2);
+}
+
+.worksTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.worksArrow {
+  color: var(--t-ti-2);
+  transition: transform 0.2s var(--l-ease);
+}
+
+.worksLink:hover .worksArrow {
+  transform: translateX(3px);
+  color: var(--t-white);
+}
+
+.worksNote {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--t-ti);
+}
+
+@media (max-width: 1080px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lede {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
 @media (max-width: 860px) {
   .doc {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 48px;
-  }
-
-  .stripEnd {
-    margin-left: 0;
   }
 
   .exportHead {
@@ -300,78 +588,52 @@
   }
 }
 
-/* "Works with": the resources this tool hands settings to or takes them from. */
-.works {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 12px 24px;
-  margin-top: 56px;
-}
-
-.worksLabel {
-  margin: 0;
-  padding-top: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--t-ti);
-}
-
-.worksList {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--t-ti-line);
-  border-left: 1px solid var(--t-ti-line);
-}
-
-.worksList li {
-  min-width: 0;
-  border-right: 1px solid var(--t-ti-line);
-  border-bottom: 1px solid var(--t-ti-line);
-}
-
-.worksLink {
-  display: grid;
-  gap: 4px;
-  block-size: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px 14px;
-  color: var(--t-white);
-  text-decoration: none;
-}
-
-.worksLink:hover {
-  background: var(--t-graphite-2);
-}
-
-.worksLink:hover .worksTitle {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--t-ti-2);
-}
-
-.worksKind {
-  font-size: 12px;
-  color: var(--t-ti-2);
-}
-
-.worksTitle {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.worksNote {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--t-ti);
-}
-
 @media (max-width: 640px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0 12px;
+    gap: 6px;
+  }
+
+  /* On a phone the tool comes first; the method is below it. */
+  .lede {
+    display: none;
+  }
+
+  .stripEnd {
+    justify-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .local {
+    white-space: normal;
+    font-size: 12.5px;
+  }
+
   .works {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 40px;
+  }
+
+  .line::before {
+    inline-size: 28px;
+    margin-right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btnQuiet,
+  .worksArrow {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tab[aria-selected="true"] {
+    color: HighlightText;
+    background: Highlight;
   }
 }

@@ -10,7 +10,7 @@ import { fitBezier, maxError, sampleBezier, simplify, simulateSpring, toBezierCs
 import { cssSnippet, dtcgSnippet, waapiSnippet, type Reduced } from "@/labs/tools/easing-editor/snippets";
 import { MOTION_COMPONENTS, easeLink } from "@/labs/tools/easing-editor/handoff";
 import { useUrlState } from "../../_site/url-state";
-import { ExportPanel, useBenchTop } from "../../_site/tool-bench/bench-client";
+import { ExportPanel, Status, useBenchTop, useNote, writeClipboard } from "../../_site/tool-bench/bench-client";
 import b from "../../_site/tool-bench/bench.module.css";
 import { NumText, Slider } from "../../_site/tool-bench/fields";
 import s from "./tool.module.css";
@@ -233,13 +233,8 @@ export function Tool() {
             onHandle={(i, x, y) => (i === 1 ? setMany({ x1: x, y1: y }) : setMany({ x2: x, y2: y }))}
             onDrag={(on) => setFrozen(on ? range : null)}
           />
-          <p className={s.readout}>
-            <code className={s.readCode}>{curve.linear ? `linear() · ${curve.kept.length} points` : curve.easing}</code>
-            <span className={s.readMeta}>
-              {curve.durationMs} ms
-              {curve.spring ? ` · damping ratio ${curve.spring.ratio.toFixed(2)}${curve.spring.peak > 1.001 ? ` · overshoot ${(curve.spring.peak - 1).toFixed(3)}` : " · no overshoot"}` : ""}
-            </span>
-          </p>
+          <Strobe curve={curve} range={range} />
+          <Readout curve={curve} />
         </div>
       </section>
 
@@ -332,7 +327,7 @@ export function Tool() {
                   {PRESETS.filter((p) => p.group === g).map((p) => (
                     <button key={p.id} type="button" className={s.preset} aria-pressed={activePreset?.id === p.id} onClick={() => applyPreset(p)}>
                       <PresetGlyph p={p} />
-                      {p.label}
+                      <span>{p.label}</span>
                     </button>
                   ))}
                 </div>
@@ -396,11 +391,56 @@ function UseIt({ easing, fallback }: { easing: string; fallback?: string }) {
 function PresetGlyph({ p }: { p: Preset }) {
   const pts =
     p.kind === "bezier" ? sampleBezier(p.b, 24) : simulateSpring({ stiffness: p.k, damping: p.c, mass: p.m, velocity: p.v }).points.filter((_, i) => i % 20 === 0);
-  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${(x * 22 + 1).toFixed(1)} ${(19 - y * 14).toFixed(1)}`).join(" ");
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${(x * 40 + 4).toFixed(1)} ${(30 - y * 22).toFixed(1)}`).join(" ");
   return (
-    <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true" className={s.glyph}>
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true" className={s.glyph}>
+      <path d="M4 30H44M4 8H44" className={s.glyphGrid} />
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/* ---------------- Chronophotograph strip ---------------- */
+
+/** Where the moving thing is at thirteen equal steps of time: bunched marks are slow, spread marks fast. It is also the still state under reduced motion. */
+function Strobe({ curve, range }: { curve: Curve; range: [number, number] }) {
+  const [lo, hi] = range;
+  const at = (y: number) => `${(((y - lo) / (hi - lo)) * 100).toFixed(3)}%`;
+  const marks = Array.from({ length: 13 }, (_, i) => interp(curve.points, i / 12));
+  return (
+    <div className={s.strobe} aria-hidden="true">
+      <span className={s.strobeRail} style={{ left: at(0), right: `calc(100% - ${at(1)})` }} />
+      <span className={s.strobeEnd} style={{ left: at(0) }} />
+      <span className={s.strobeEnd} style={{ left: at(1) }} />
+      {marks.map((y, i) => (
+        <span key={i} className={s.strobeMark} style={{ left: at(y), opacity: 0.28 + (0.72 * i) / 12 }} />
+      ))}
+      <span className={s.puck} data-puck="" style={{ left: at(1) }} />
+    </div>
+  );
+}
+
+function Readout({ curve }: { curve: Curve }) {
+  const [note, show] = useNote();
+  return (
+    <div className={s.readout}>
+      <code className={s.readCode}>{curve.linear ? `linear() · ${curve.kept.length} points` : curve.easing}</code>
+      <span className={s.readMeta}>
+        {curve.durationMs} ms
+        {curve.spring ? ` · damping ratio ${curve.spring.ratio.toFixed(2)}${curve.spring.peak > 1.001 ? ` · overshoot ${(curve.spring.peak - 1).toFixed(3)}` : " · no overshoot"}` : ""}
+      </span>
+      <button
+        type="button"
+        className={s.copyBtn}
+        onClick={async () => {
+          const ok = await writeClipboard(curve.easing);
+          show(ok ? "Copied the easing value" : `Clipboard unavailable here. The value is in the CSS tab below.`, ok ? "done" : "info");
+        }}
+      >
+        Copy value
+      </button>
+      <Status note={note} className={s.readStatus} />
+    </div>
   );
 }
 
@@ -438,6 +478,20 @@ function Graph({
   const descId = useId();
 
   const path = curve.points.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(2)} ${Y(y).toFixed(2)}`).join(" ");
+  // Speed (the slope of progress over time), drawn as a low band along the bottom of the plot.
+  const speed = (() => {
+    const pts = curve.points;
+    const vs: number[] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const dx = pts[i + 1][0] - pts[i][0];
+      vs.push(dx > 0 ? Math.abs((pts[i + 1][1] - pts[i][1]) / dx) : 0);
+    }
+    const max = Math.max(1e-6, ...vs);
+    const band = PW * 0.2;
+    const base = PAD + (hi - lo) * PW;
+    const line = vs.map((v, i) => `L${X(pts[i][0]).toFixed(2)} ${(base - (v / max) * band).toFixed(2)}`).join(" ");
+    return `M${X(0)} ${base.toFixed(2)} ${line} L${X(1)} ${base.toFixed(2)} Z`;
+  })();
   const toUnit = (e: RPointerEvent) => {
     const svg = svgRef.current!;
     const pt = svg.createSVGPoint();
@@ -484,7 +538,7 @@ function Graph({
 
   return (
     <div className={s.graphWrap}>
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H.toFixed(1)}`} data-hi={hi} className={s.graph} role="group" aria-label={mode === "bezier" ? "Cubic Bézier curve with two handles" : "Spring curve"} aria-describedby={descId}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${(H + 10).toFixed(1)}`} data-hi={hi} data-lo={lo} className={s.graph} role="group" aria-label={mode === "bezier" ? "Cubic Bézier curve with two handles" : "Spring curve"} aria-describedby={descId}>
         <desc id={descId}>
           Horizontal axis: time from 0 to 1. Vertical axis: progress, from {lo.toFixed(2)} to {hi.toFixed(2)}.
         </desc>
@@ -501,12 +555,23 @@ function Graph({
         <text x={PAD - 8} y={Y(1) + 4} className={s.axis} textAnchor="end">
           1
         </text>
-        <text x={X(1)} y={Y(lo) + 20} className={s.axis} textAnchor="end">
-          time →
-        </text>
+        {[0, 0.25, 0.5, 0.75, 1].map((g) => (
+          <g key={`t${g}`}>
+            <line x1={X(g)} x2={X(g)} y1={Y(lo)} y2={Y(lo) + 5} className={s.gridMain} />
+            <text x={X(g)} y={Y(lo) + 18} className={s.axis} textAnchor={g === 0 ? "start" : g === 1 ? "end" : "middle"}>
+              {Math.round(curve.durationMs * g)}
+              {g === 1 ? " ms" : ""}
+            </text>
+          </g>
+        ))}
         <text x={X(0)} y={Y(hi) - 12} className={s.axis}>
-          progress ↑
+          progress
         </text>
+        <path d={speed} className={s.speed} />
+        <text x={X(1) - 4} y={Y(lo) - 6} className={s.axisSpeed} textAnchor="end">
+          speed
+        </text>
+        <path d={path} className={s.curveGlow} />
         <path d={path} className={s.curve} />
         {curve.linear
           ? curve.kept.map(([x, y], i) => <rect key={i} x={X(x) - 2} y={Y(y) - 2} width="4" height="4" className={s.keptPt} />)
@@ -554,6 +619,15 @@ function Graph({
                   />
                   {/* A second ring shows keyboard focus by shape, not only by colour. */}
                   <circle cx={X(hx)} cy={Y(hy)} r="15" className={s.handleRing} aria-hidden="true" />
+                  <text
+                    x={clamp(X(hx), PAD + 30, W - PAD - 30)}
+                    y={i === 1 || Y(hy) < PAD + 20 ? Y(hy) + 30 : Y(hy) - 18}
+                    textAnchor="middle"
+                    className={s.handleLabel}
+                    aria-hidden="true"
+                  >
+                    {hx.toFixed(2)}, {hy.toFixed(2)}
+                  </text>
                 </g>
               );
             })}
@@ -628,14 +702,22 @@ function Stage({ curve, reducedPref, rm, rmd }: { curve: Curve; reducedPref: boo
       setMessage("This browser cannot play this easing function in the Web Animations API (linear() needs Chrome 113, Firefox 112 or Safari 17.2).");
       return;
     }
+    const puck = document.querySelector<HTMLElement>("[data-puck]");
     if (head) {
-      const hi = Number(head.ownerSVGElement?.getAttribute("data-hi") ?? 1);
+      const svg = head.ownerSVGElement;
+      const hi = Number(svg?.getAttribute("data-hi") ?? 1);
+      const lo = Number(svg?.getAttribute("data-lo") ?? 0);
       const t0 = performance.now();
       const step = (now: number) => {
         const u = Math.min(1, (now - t0) / curve.durationMs);
+        const y = interp(curve.points, u);
         head.setAttribute("cx", String(PAD + u * PW));
-        head.setAttribute("cy", String(PAD + (hi - interp(curve.points, u)) * PW));
+        head.setAttribute("cy", String(PAD + (hi - y) * PW));
         head.style.opacity = u >= 1 ? "0" : "1";
+        if (puck) {
+          puck.style.left = `${(((y - lo) / (hi - lo)) * 100).toFixed(3)}%`;
+          puck.dataset.on = u >= 1 ? "" : "1";
+        }
         if (u < 1) raf.current = requestAnimationFrame(step);
       };
       raf.current = requestAnimationFrame(step);
@@ -676,7 +758,10 @@ function Stage({ curve, reducedPref, rm, rmd }: { curve: Curve; reducedPref: boo
             <input type="checkbox" checked={autoplay} onChange={(e) => setAuto(e.target.checked)} />
             <span>Play on every change</span>
           </label>
-          <button type="button" className={b.btn} onClick={play}>
+          <button type="button" className={s.playBtn} onClick={play}>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2 1.2v9.6L10.4 6z" fill="currentColor" />
+            </svg>
             Play
           </button>
         </div>

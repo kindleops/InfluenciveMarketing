@@ -32,5 +32,6 @@ export function useStage(): StageState {
   };
 }
 
-/** Phone preview width, in CSS pixels. */
+/** Phone preview size, in CSS pixels (an iPhone 14 class viewport). */
 export const PHONE_WIDTH = 390;
+export const PHONE_HEIGHT = 844;

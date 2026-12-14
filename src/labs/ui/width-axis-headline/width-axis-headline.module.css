@@ -1,6 +1,7 @@
 /* Width-axis headline · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme with --a-display-font (a variable font with a wdth axis) and --a-ink.
-   The easing prop sets --ease, the entry curve. */
+   The easing prop sets --ease, the entry curve; wave and pointer settings
+   arrive as --period, --depth, --w-peak and --g-peak. */
 
 .root {
   font-family: var(--a-display-font, inherit);
@@ -67,20 +68,43 @@
   --p: 0;
   font-variation-settings:
     "wdth" calc(var(--w-to) + (var(--w-peak) - var(--w-to)) * var(--p)),
-    "wght" var(--g-to);
+    "wght" calc(var(--g-to) + (var(--g-peak, var(--g-to)) - var(--g-to)) * var(--p));
   transition: font-variation-settings 180ms linear;
+}
+
+/* Wave: each letter swells from its final setting towards the start and
+   back, a stagger behind its neighbour, inside its reserved box. Negative
+   delays start the line mid-swell, so there is no cold start. */
+.root[data-trigger="wave"] .glyph {
+  animation: wave var(--period, 2600ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: calc(var(--i) * var(--stagger) * 3 - var(--period, 2600ms) * 4);
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    font-variation-settings: "wdth" var(--w-to), "wght" var(--g-to);
+  }
+
+  50% {
+    font-variation-settings:
+      "wdth" calc(var(--w-to) + (var(--w-from) - var(--w-to)) * var(--depth, 0.7)),
+      "wght" calc(var(--g-to) + (var(--g-from) - var(--g-to)) * var(--depth, 0.7));
+  }
 }
 
 /* Reduced motion: the final setting, with nothing in flight. */
 .root[data-reduced] .glyph {
   font-variation-settings: "wdth" var(--w-to), "wght" var(--g-to);
   transition: none;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .root .glyph {
     font-variation-settings: "wdth" var(--w-to), "wght" var(--g-to);
     transition: none;
+    animation: none;
   }
 }
 

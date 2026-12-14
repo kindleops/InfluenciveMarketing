@@ -16,7 +16,7 @@ export default function Example() {
   return (
     <div style={{ fontFamily: "system-ui", padding: 24, display: "grid", gap: 24, maxWidth: 760 }}>
       <AgentRunLog headingLevel={2} title="Example run" steps={run.steps} status={run.status} sources={[{ id: "S1", title: "Order A-100", detail: "Example data" }]} />
-      <AgentRunLog headingLevel={2} title="One failed call" steps={fixed} status="failed" forceReducedMotion />
+      <AgentRunLog headingLevel={2} title="One failed call" steps={fixed} status="failed" forceReducedMotion scheme="light" />
     </div>
   );
 }

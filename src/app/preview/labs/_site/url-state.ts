@@ -57,12 +57,32 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
     const search = qs ? `?${qs}` : "";
     // Only touch history when the query actually changes (browsers rate-limit replaceState).
     if (search === window.location.search) return;
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+    replaceQuery(q);
   }, [state, defaults]);
 
   const set = useCallback(<K extends keyof T>(k: K, v: T[K]) => setState((s) => acceptRef.current({ ...s, [k]: v })), []);
   const reset = useCallback(() => setState(defaults), [defaults]);
   return [state, set, reset] as const;
+}
+
+/* Several hooks share one query string (a demo's settings, the stage's
+   view and env, the page's mode). Every write goes through replaceQuery,
+   which tells the others, so a hook whose key another one removed can put
+   it back (the approval gate's demo also uses `mode`). */
+const WRITE = "labs:url-write";
+
+/** Replace the query string, keep path and hash, and tell the other URL hooks. */
+export function replaceQuery(q: URLSearchParams) {
+  const qs = q.toString();
+  const search = qs ? `?${qs}` : "";
+  if (search !== window.location.search) window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+  window.dispatchEvent(new Event(WRITE));
+}
+
+/** Run `fn` after any URL hook writes the query string. Returns the unsubscribe. */
+export function onUrlWrite(fn: () => void): () => void {
+  window.addEventListener(WRITE, fn);
+  return () => window.removeEventListener(WRITE, fn);
 }
 
 /** A "Copy link" button helper. Returns false when the clipboard is unavailable. */

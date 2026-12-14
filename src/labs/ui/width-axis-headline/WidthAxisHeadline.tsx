@@ -13,7 +13,15 @@
  *   the headline is off screen at load (then it plays on entry) or when
  *   `play()` is requested through `replayKey`. Nothing is hidden waiting for
  *   script.
- * - Reduced motion: the final setting, always; pointer mode is off.
+ * - Wave: a slow swell travels through the line, each letter easing from its
+ *   final setting towards the start setting and back, inside its reserved
+ *   box, so the line never reflows. CSS only, no script per frame.
+ * - Pointer: letters near the pointer widen (and, with `peakWeight`, gain
+ *   weight). Distances are measured from where each letter rests, read once
+ *   and again only after a resize, scroll or font load, so moving the
+ *   pointer never forces layout. The pointer is followed across the page
+ *   within `pointerReach` letter-heights, so stacked lines respond together.
+ * - Reduced motion: the final setting, always; pointer and wave are off.
  * - Screen readers hear the line once: the plain text is in a visually
  *   hidden span and the animated letters are `aria-hidden`. (An aria-label
  *   would be ignored, or prohibited, on paragraphs and other text elements.)
@@ -32,8 +40,8 @@ export type WidthAxisHeadlineProps = {
   from?: AxisSetting;
   /** Where the letters settle (and the layout is reserved for). */
   to?: AxisSetting;
-  /** "enter": play once when scrolled into view. "pointer": letters near the pointer widen. "none": static. */
-  trigger?: "enter" | "pointer" | "none";
+  /** "enter": play once when scrolled into view. "pointer": letters near the pointer widen. "wave": a slow swell travels through the line. "none": static. */
+  trigger?: "enter" | "pointer" | "wave" | "none";
   /** Delay between letters, ms. */
   stagger?: number;
   /** Duration per letter, ms. */
@@ -46,6 +54,14 @@ export type WidthAxisHeadlineProps = {
   easing?: string;
   /** Width a letter reaches directly under the pointer (pointer mode). */
   peakWidth?: number;
+  /** Weight a letter reaches directly under the pointer (pointer mode). Defaults to the final weight. */
+  peakWeight?: number;
+  /** How far the pointer reaches, in letter-heights (pointer mode). */
+  pointerReach?: number;
+  /** One full swell, ms (wave mode). */
+  wavePeriod?: number;
+  /** How far each letter travels from the final setting towards the start setting, 0 to 1 (wave mode). */
+  waveDepth?: number;
   /** Change this value to replay the entry animation. */
   replayKey?: number;
   /** Render the reduced-motion state regardless of the visitor's setting (for previews). */
@@ -65,6 +81,10 @@ export function WidthAxisHeadline({
   duration = 900,
   easing = "cubic-bezier(0.16, 1, 0.3, 1)",
   peakWidth = 125,
+  peakWeight,
+  pointerReach = 2.2,
+  wavePeriod = 2600,
+  waveDepth = 0.7,
   replayKey = 0,
   forceReducedMotion = false,
   className,
@@ -118,17 +138,39 @@ export function WidthAxisHeadline({
     const el = ref.current;
     if (!el || trigger !== "pointer" || forceReducedMotion || prefersReduced()) return;
     const glyphs = Array.from(el.querySelectorAll<HTMLElement>("[data-glyph]"));
+    let rest: { x: number; y: number; h: number }[] = [];
+    let box = { l: 0, t: 0, r: 0, b: 0 };
+    let stale = true;
     let raf = 0;
-    let x = 0;
-    let y = 0;
+    let x = -1e5;
+    let y = -1e5;
+    let lit = false;
+    // Where each letter rests, in page coordinates; read only when stale.
+    const measure = () => {
+      const sx = window.scrollX;
+      const sy = window.scrollY;
+      rest = glyphs.map((g) => {
+        const b = g.getBoundingClientRect();
+        return { x: b.left + b.width / 2 + sx, y: b.top + b.height / 2 + sy, h: b.height };
+      });
+      const r = el.getBoundingClientRect();
+      const reach = Math.max(...rest.map((g) => g.h), 1) * pointerReach;
+      box = { l: r.left + sx - reach, t: r.top + sy - reach, r: r.right + sx + reach, b: r.bottom + sy + reach };
+      stale = false;
+    };
     const paint = () => {
       raf = 0;
-      for (const g of glyphs) {
-        const b = g.getBoundingClientRect();
-        const d = Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y);
-        const p = Math.max(0, 1 - d / (b.height * 2.2));
+      if (stale && !lit) measure();
+      const px = x + window.scrollX;
+      const py = y + window.scrollY;
+      const near = px > box.l && px < box.r && py > box.t && py < box.b;
+      if (!near && !lit) return;
+      lit = near;
+      glyphs.forEach((g, i) => {
+        const at = rest[i];
+        const p = near && at ? Math.max(0, 1 - Math.hypot(at.x - px, at.y - py) / (at.h * pointerReach)) : 0;
         g.style.setProperty("--p", (p * p * (3 - 2 * p)).toFixed(3));
-      }
+      });
     };
     const move = (e: PointerEvent) => {
       x = e.clientX;
@@ -136,18 +178,29 @@ export function WidthAxisHeadline({
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const leave = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      for (const g of glyphs) g.style.setProperty("--p", "0");
+      x = -1e5;
+      y = -1e5;
+      if (!raf) raf = requestAnimationFrame(paint);
     };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
+    const dirty = () => {
+      stale = true;
+    };
+    const ro = new ResizeObserver(dirty);
+    ro.observe(el);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", dirty, { passive: true, capture: true });
+    document.fonts?.addEventListener?.("loadingdone", dirty);
     return () => {
       cancelAnimationFrame(raf);
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
+      ro.disconnect();
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", dirty, { capture: true });
+      document.fonts?.removeEventListener?.("loadingdone", dirty);
+      for (const g of glyphs) g.style.removeProperty("--p");
     };
-  }, [trigger, forceReducedMotion, text]);
+  }, [trigger, forceReducedMotion, text, pointerReach]);
 
   const style = {
     "--w-from": from.width,
@@ -155,6 +208,9 @@ export function WidthAxisHeadline({
     "--w-to": to.width,
     "--g-to": to.weight,
     "--w-peak": peakWidth,
+    "--g-peak": peakWeight ?? to.weight,
+    "--period": `${wavePeriod}ms`,
+    "--depth": Math.min(1, Math.max(0, waveDepth)),
     "--stagger": `${stagger}ms`,
     "--dur": `${duration}ms`,
     "--count": count,

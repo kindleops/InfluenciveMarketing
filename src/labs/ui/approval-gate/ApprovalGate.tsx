@@ -45,6 +45,8 @@ export type ApprovalGateProps = {
   /** Undo window after confirming, in ms. 0 makes the action final at once. */
   undoMs?: number;
   tone?: "default" | "destructive";
+  /** Colour scheme of the built-in palette. "dark" (the default) or "light". Every colour can still be set with the --a-gate-* variables. */
+  scheme?: "dark" | "light";
   /** Messages for each outcome. */
   pendingText?: string;
   doneText?: string;
@@ -81,6 +83,7 @@ export function ApprovalGate({
   holdMs = 1200,
   undoMs = 8000,
   tone = "default",
+  scheme = "dark",
   pendingText,
   doneText,
   undoneText,
@@ -371,6 +374,7 @@ export function ApprovalGate({
       aria-labelledby={`${id}-t`}
       data-state={status}
       data-tone={tone}
+      data-scheme={scheme}
       data-reduced={reduced ? "" : undefined}
       onKeyDown={onRootKey}
       style={{ "--undo": `${undoMs}ms` } as CSSProperties}

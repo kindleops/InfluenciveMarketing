@@ -142,7 +142,7 @@ export function Tool() {
                 {seeds.map((x, i) => {
                   const hex = scales[i].swatches[scales[i].seedIndex].hex;
                   return (
-                    <label key={i} className={s.seedRow}>
+                    <label key={i} className={s.seedRow} style={{ "--seed": hex } as CSSProperties}>
                       <input type="radio" name="seed" checked={i === sel} onChange={() => set("sel", i)} />
                       <span className={s.seedChip} style={{ background: toHex(oklchToSrgb(mapToGamut(x, "srgb"))) }} aria-hidden="true" />
                       <span className={s.seedName}>{names[i]}</span>
@@ -234,6 +234,14 @@ function Handoff({ roles }: { roles: RolePick[] }) {
         </h2>
         <p className={s.hint}>Five roles travel in the link. The kit fits them to its own palette and checks contrast as its customiser does.</p>
       </div>
+      <ol className={s.roleStrip} aria-label="The five colours that travel">
+        {roles.map((r) => (
+          <li key={r.role} style={{ background: r.hex, color: ink(r.hex) }}>
+            <span className={s.roleStripName}>{r.role}</span>
+            <span className={s.roleStripHex}>{r.hex}</span>
+          </li>
+        ))}
+      </ol>
       <div className={s.handoff}>
         <table className={s.roleTable}>
           <caption className={b.sr}>How the palette maps to brand kit roles</caption>
@@ -320,7 +328,7 @@ function Scales({ scales, names, selected, onSelect }: { scales: Scale[]; names:
         </div>
       ))}
       <p className={s.legendLine}>
-        <span className={s.markInline}>seed</span> the step pinned to the seed colour · <span className={s.markInline}>P3</span> Display P3 holds more chroma at this step than sRGB · select any step to inspect it
+        <span className={s.markInline}>seed</span> the step pinned to the seed colour · <span className={s.markInline}>P3</span> Display P3 holds more chroma at this step than sRGB · select any step to inspect it · the grey surround has no hue, so it does not tint the scale
       </p>
     </div>
   );
@@ -340,47 +348,164 @@ function Inspector({ scale, name, index }: { scale: Scale; name: string; index: 
       <div className={s.inspSwatch} aria-hidden="true">
         <span style={{ background: w.hex }} />
         <span className={s.inspP3} style={{ "--p3": cssOklch(w.p3), "--hex": w.hex } as CSSProperties} />
+        <i className={s.inspSwTag}>sRGB</i>
+        <i className={s.inspSwTag} data-p3="">
+          P3
+        </i>
       </div>
-      <dl className={s.inspList}>
-        <div>
-          <dt>Token</dt>
-          <dd>
-            --{name}-{w.step}
-          </dd>
-        </div>
-        <div>
-          <dt>OKLCH, sRGB</dt>
-          <dd>
-            <button type="button" className={s.valueBtn} onClick={() => copy("OKLCH", cssOklch(w.srgb))}>
-              {cssOklch(w.srgb)}
-            </button>
-          </dd>
-        </div>
-        <div>
-          <dt>Hex</dt>
-          <dd>
-            <button type="button" className={s.valueBtn} onClick={() => copy("hex", w.hex)}>
-              {w.hex}
-            </button>
-          </dd>
-        </div>
-        <div>
-          <dt>Gamut</dt>
-          <dd>{w.reduced ? `chroma ${w.target.c.toFixed(3)} reduced to ${w.srgb.c.toFixed(3)} for sRGB` : "fits sRGB as asked"}</dd>
-        </div>
-        <div>
-          <dt>Display P3</dt>
-          <dd>{w.p3Wider ? cssOklch(w.p3) : "no wider than sRGB here"}</dd>
-        </div>
-        <div>
-          <dt>Contrast</dt>
-          <dd>
-            {formatRatio(onWhite)}:1 on white, {verdict(onWhite).label} · {formatRatio(onBlack)}:1 on black, {verdict(onBlack).label}
-          </dd>
-        </div>
-      </dl>
-      <Status note={note} className={s.inspStatus} />
+      <div className={s.inspMain}>
+        <p className={s.inspName}>
+          <b>
+            {name} {w.step}
+          </b>
+          {w.isSeed ? <span className={s.markInline}>seed</span> : null}
+          {w.p3Wider ? <span className={s.markInline}>P3</span> : null}
+        </p>
+        <dl className={s.lch} aria-label="OKLCH components after mapping into sRGB">
+          <div>
+            <dt>L</dt>
+            <dd>{w.srgb.l.toFixed(3)}</dd>
+          </div>
+          <div>
+            <dt>C</dt>
+            <dd>{w.srgb.c.toFixed(3)}</dd>
+          </div>
+          <div>
+            <dt>h</dt>
+            <dd>
+              {w.srgb.h.toFixed(1)}
+              <small>deg</small>
+            </dd>
+          </div>
+        </dl>
+        <dl className={s.inspList}>
+          <div>
+            <dt>Token</dt>
+            <dd>
+              --{name}-{w.step}
+            </dd>
+          </div>
+          <div>
+            <dt>OKLCH, sRGB</dt>
+            <dd>
+              <button type="button" className={s.valueBtn} onClick={() => copy("OKLCH", cssOklch(w.srgb))}>
+                {cssOklch(w.srgb)}
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>Hex</dt>
+            <dd>
+              <button type="button" className={s.valueBtn} onClick={() => copy("hex", w.hex)}>
+                {w.hex}
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>Gamut</dt>
+            <dd>{w.reduced ? `chroma ${w.target.c.toFixed(3)} reduced to ${w.srgb.c.toFixed(3)} for sRGB` : "fits sRGB as asked"}</dd>
+          </div>
+          <div>
+            <dt>Display P3</dt>
+            <dd>{w.p3Wider ? cssOklch(w.p3) : "no wider than sRGB here"}</dd>
+          </div>
+          <div>
+            <dt>Contrast</dt>
+            <dd className={s.inspContrast}>
+              <span className={s.onChip} data-ground="white">
+                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true">
+                  Aa
+                </span>
+                {formatRatio(onWhite)}:1 on white, {verdict(onWhite).label}
+              </span>
+              <span className={s.onChip} data-ground="black">
+                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true">
+                  Aa
+                </span>
+                {formatRatio(onBlack)}:1 on black, {verdict(onBlack).label}
+              </span>
+            </dd>
+          </div>
+        </dl>
+        <Status note={note} className={s.inspStatus} />
+      </div>
+      <GamutPlane scale={scale} index={index} name={name} />
     </div>
+  );
+}
+
+/* ---------------- L–C slice: where the scale sits in the gamut ---------------- */
+
+const PLANE_C = 0.37;
+const PW_ = 120;
+const PH_ = 150;
+
+/** Lightness (up) against chroma (right) at one hue, painted with the real sRGB colours; P3-only colours are shown dimmed. */
+function GamutPlane({ scale, index, name }: { scale: Scale; index: number; name: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const hue = +scale.seed.h.toFixed(1);
+  useEffect(() => {
+    const ctx = ref.current?.getContext("2d");
+    if (!ctx) return;
+    const img = ctx.createImageData(PW_, PH_);
+    for (let y = 0; y < PH_; y++) {
+      const l = 1 - (y + 0.5) / PH_;
+      for (let x = 0; x < PW_; x++) {
+        const c = ((x + 0.5) / PW_) * PLANE_C;
+        const lch = { l, c, h: hue };
+        const i = (y * PW_ + x) * 4;
+        if (inGamut(lch, "srgb")) {
+          const [r, g, b2] = oklchToSrgb(lch);
+          img.data[i] = Math.round(r * 255);
+          img.data[i + 1] = Math.round(g * 255);
+          img.data[i + 2] = Math.round(b2 * 255);
+          img.data[i + 3] = 255;
+        } else if (inGamut(lch, "p3")) {
+          const [r, g, b2] = oklchToSrgb(mapToGamut(lch, "srgb"));
+          img.data[i] = Math.round(r * 255);
+          img.data[i + 1] = Math.round(g * 255);
+          img.data[i + 2] = Math.round(b2 * 255);
+          img.data[i + 3] = 92;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [hue]);
+
+  const edge = (g: "srgb" | "p3") =>
+    Array.from({ length: 41 }, (_, i) => {
+      const l = i / 40;
+      return `${i ? "L" : "M"}${((maxChroma(l, hue, g) / PLANE_C) * PW_).toFixed(2)} ${((1 - l) * PH_).toFixed(2)}`;
+    }).join(" ");
+  const X = (c: number) => (Math.min(c, PLANE_C) / PLANE_C) * PW_;
+  const Y = (l: number) => (1 - l) * PH_;
+  const sel = scale.swatches[index];
+  const pulled = scale.swatches.filter((w) => w.reduced).length;
+
+  return (
+    <figure className={s.plane}>
+      <div className={s.planeBox}>
+        <canvas ref={ref} width={PW_} height={PH_} className={s.planeCanvas} aria-hidden="true" />
+        <svg viewBox={`0 0 ${PW_} ${PH_}`} className={s.planeSvg} role="img" aria-label={`Lightness against chroma at hue ${hue} degrees. The ${name} scale's eleven steps are plotted; ${pulled} had their chroma reduced to fit sRGB. The solid line is the edge of sRGB, the dashed line the edge of Display P3.`}>
+          <path d={edge("p3")} className={s.edgeP3} />
+          <path d={edge("srgb")} className={s.edgeSrgb} />
+          <polyline points={scale.swatches.map((w) => `${X(w.srgb.c).toFixed(2)},${Y(w.srgb.l).toFixed(2)}`).join(" ")} className={s.planeLine} />
+          {scale.swatches.map((w) =>
+            w.reduced ? <line key={`r${w.step}`} x1={X(w.target.c)} y1={Y(w.target.l)} x2={X(w.srgb.c)} y2={Y(w.srgb.l)} className={s.pull} /> : null,
+          )}
+          {scale.swatches.map((w) => (w.reduced ? <circle key={`t${w.step}`} cx={X(w.target.c)} cy={Y(w.target.l)} r="2" className={s.target} /> : null))}
+          {scale.swatches.map((w) => (
+            <circle key={w.step} cx={X(w.srgb.c)} cy={Y(w.srgb.l)} r={w === sel ? 5 : 3} className={w === sel ? s.dotOn : s.dot} style={{ fill: w.hex }} />
+          ))}
+        </svg>
+      </div>
+      <figcaption className={s.planeCap}>
+        <span>L against C at h {hue}</span>
+        <span className={s.planeKey}>
+          <i className={s.keySolid} /> sRGB <i className={s.keyDash} /> P3
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -452,7 +577,7 @@ function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRem
             aria-describedby={hexField.invalid ? "seed-hex-error seed-gamut" : "seed-gamut"}
           />
         </label>
-        <label className={s.picker}>
+        <label className={s.picker} style={{ "--seed": hex } as CSSProperties}>
           <span className={b.sr}>Pick a colour (sRGB)</span>
           <input type="color" value={hex} onChange={(e) => fromHex(e.target.value)} />
         </label>
@@ -460,9 +585,9 @@ function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRem
       <p id="seed-hex-error" className={s.fieldError} aria-live="polite">
         {hexField.invalid ? `Not a colour. Enter 3 or 6 hex digits, such as #1965d8. Still using ${hex}.` : ""}
       </p>
-      <Slider label="Lightness, L" value={seed.l} min={0} max={1} step={0.001} digits={4} onChange={(v) => onPatch({ l: v })} track={trackOf(steps((t) => ({ l: t, c: seed.c, h: seed.h })))} />
-      <Slider label="Chroma, C" value={seed.c} min={0} max={0.37} step={0.001} digits={4} onChange={(v) => onPatch({ c: v })} track={trackOf(steps((t) => ({ l: seed.l, c: t * 0.37, h: seed.h })))} />
-      <Slider label="Hue, h" value={seed.h} min={0} max={359.99} step={0.1} digits={2} unit="deg" onChange={(v) => onPatch({ h: v })} track={trackOf(steps((t) => ({ l: seed.l, c: seed.c, h: t * 360 })))} />
+      <Slider label="Lightness, L" value={seed.l} min={0} max={1} step={0.001} digits={4} thumb={hex} onChange={(v) => onPatch({ l: v })} track={trackOf(steps((t) => ({ l: t, c: seed.c, h: seed.h })))} />
+      <Slider label="Chroma, C" value={seed.c} min={0} max={0.37} step={0.001} digits={4} thumb={hex} onChange={(v) => onPatch({ c: v })} track={trackOf(steps((t) => ({ l: seed.l, c: t * 0.37, h: seed.h })))} />
+      <Slider label="Hue, h" value={seed.h} min={0} max={359.99} step={0.1} digits={2} unit="deg" thumb={hex} onChange={(v) => onPatch({ h: v })} track={trackOf(steps((t) => ({ l: seed.l, c: seed.c, h: t * 360 })))} />
       <p id="seed-gamut" className={s.gamut} data-gamut={gamut === "sRGB" ? "in" : "out"}>
         {gamut === "sRGB"
           ? `In sRGB. Largest chroma at this L and h: ${cS.toFixed(3)} in sRGB, ${cP.toFixed(3)} in Display P3.`

@@ -4,7 +4,7 @@
   "description": "A confirmation control for consequential actions: arm, read the stated consequence, confirm by press or hold, then an undo window with a visible countdown before the action becomes final.",
   "category": "Agent interfaces",
   "code": "U16",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -26,7 +26,7 @@
     "keyboard": "Tab to the buttons. Hold Space or Enter to hold-confirm, or press twice. Escape cancels while armed.",
     "responsive": "A single column that wraps its buttons; the confirm button grows to fill the row. Buttons are at least 44 px tall. Checked at 390 px.",
     "browsers": "Pointer events with pointer capture, performance.now and CSS transforms: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
-    "theming": "--a-gate-field, --a-gate-ink, --a-gate-ink-2, --a-gate-line, --a-gate-line-2, --a-gate-act, --a-gate-act-ink, --a-gate-alarm, --a-gate-focus, --a-gate-font, --a-spec-font and --a-mono-font. All have fallbacks."
+    "theming": "--a-gate-field, --a-gate-ink, --a-gate-ink-2, --a-gate-line, --a-gate-line-2, --a-gate-act, --a-gate-act-ink, --a-gate-alarm, --a-gate-alarm-ink, --a-gate-wait, --a-gate-ok, --a-gate-wash, --a-gate-sheen, --a-gate-hold-fill, --a-gate-focus, --a-gate-confirm-height, --a-gate-font, --a-spec-font and --a-mono-font. All have fallbacks. scheme=\"light\" (new in 0.2.0) switches every fallback to a light palette; the default stays dark."
   },
   "collection": "C0",
   "family": "Intelligence",

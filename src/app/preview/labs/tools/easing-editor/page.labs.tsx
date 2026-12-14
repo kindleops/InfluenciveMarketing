@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ToolPage
+      variant="scope"
+      lede="Shape a cubic-bezier() or a spring, watch it move a real interface, and export CSS, Web Animations and DTCG tokens with a reduced-motion alternative for each."
       works={[
         { kind: "Component · kinetic type", title: "Width-axis headline", href: "/preview/labs/ui/width-axis-headline", note: "Use in the width-axis headline opens it with this curve applied." },
         { kind: "Components · motion", title: "Mega-menu, wipe comparator and more", href: "/preview/labs/ui", note: "Seven components move on the Out curve, this editor's default. Swap in yours in one line of CSS." },

@@ -7,14 +7,16 @@
  * stylesheet, tokens and markup as the exported source (./export). Only the
  * parts in the composition are mounted, so an unused GPU background never
  * runs. Preview-only differences: the headline is an h2 (the page already
- * has its h1), the navigation has a distinct landmark name, and `still`
- * forces every part's reduced-motion state.
+ * has its h1), the navigation has a distinct landmark name, `still` forces
+ * every part's reduced-motion state, and `fonts` mirrors the export's font
+ * choice (Labs serves Archivo and Newsreader locally; "system" leaves them
+ * out, as the system-font export does).
  */
 
 import type { CSSProperties } from "react";
 import { CausticField } from "@/labs/ui/caustic-field/CausticField";
 import { MegaMenu, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
-import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
+import { OpticalGlass, type GlassResolution } from "@/labs/ui/optical-glass/OpticalGlass";
 import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
 import { NAV_SECTIONS, SLOTS, type Props, type SlotId } from "./registry";
 import { finalProps, groundOf, type Composition } from "./schema";
@@ -22,6 +24,8 @@ import { SECTION_CSS } from "./section-css";
 import { deriveTokens, tokenVars } from "./tokens";
 
 const SECTIONS = NAV_SECTIONS as unknown as MegaSection[];
+
+export type FontSource = "google" | "system";
 
 export type HeroProps = {
   doc: Composition;
@@ -33,20 +37,38 @@ export type HeroProps = {
   minHeight?: string;
   /** Landmark name for the composed navigation. */
   navLabel?: string;
+  /** Which fonts the export will load; the preview shows the same. */
+  fonts?: FontSource;
+  /** Reports the glass tier this browser draws (refract, frost or solid). */
+  onGlassResolve?: (r: GlassResolution) => void;
 };
 
-export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = "Composed section" }: HeroProps) {
+export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = "Composed section", fonts = "google", onGlassResolve }: HeroProps) {
   const ground = groundOf(doc);
   const tokens = deriveTokens(doc.tokens.pair, doc.tokens.accent, doc.tokens.width, ground);
   const p = Object.fromEntries(SLOTS.map((s) => [s.id, finalProps(s.id, doc.parts[s.id])])) as Record<SlotId, Props>;
   const type = (s: SlotId) => doc.parts[s].type;
-  const style = { ...tokenVars(tokens), "--ac-archivo": "var(--l-archivo)", ...(minHeight ? { "--ac-min-h": minHeight } : {}) } as CSSProperties;
+  const style = {
+    ...tokenVars(tokens),
+    ...(fonts === "google" ? { "--ac-archivo": "var(--l-archivo)", "--ac-serif": "var(--l-newsreader)" } : {}),
+    ...(minHeight ? { "--ac-min-h": minHeight } : {}),
+  } as CSSProperties;
   const texture = type("background") !== "caustic" ? String(p.background.texture ?? "none") : "none";
   const g = p.glass;
   const h = p.headline;
+  const inverted = g.tone === "ink";
 
   return (
-    <section className="ac-hero" data-background={type("background")} data-layout={type("layout")} data-ground={ground} data-texture={texture !== "none" ? texture : undefined} style={style} data-slot="section">
+    <section
+      className="ac-hero"
+      data-background={type("background")}
+      data-layout={type("layout")}
+      data-ground={ground}
+      data-texture={texture !== "none" ? texture : undefined}
+      data-face={doc.tokens.face !== "archivo" ? doc.tokens.face : undefined}
+      style={style}
+      data-slot="section"
+    >
       <style>{SECTION_CSS}</style>
       {type("background") === "caustic" ? (
         <CausticField
@@ -59,6 +81,7 @@ export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = 
           still={still}
         />
       ) : null}
+      {texture !== "none" ? <div className="ac-texture" aria-hidden="true" /> : null}
       {type("navigation") === "mega-menu" ? (
         <header className="ac-nav" data-slot="navigation">
           <MegaMenu
@@ -79,7 +102,13 @@ export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = 
         </header>
       ) : null}
       <div className="ac-body">
-        <div className="ac-copy" data-size={String(h.size)} data-slot="headline">
+        <div
+          className="ac-copy"
+          data-size={String(h.size)}
+          data-case={String(h.case)}
+          data-slot="headline"
+          style={{ "--ac-lead": h.leading as number, "--ac-track": `${h.tracking as number}em` } as CSSProperties}
+        >
           <WidthAxisHeadline
             key={`${h.text}|${h.motion}`}
             as="h2"
@@ -95,14 +124,18 @@ export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = 
         {type("glass") === "optical" ? (
           <OpticalGlass
             className="ac-glass"
-            tint={tokens.ground}
-            ink={tokens.ink}
+            tint={inverted ? tokens.ink : tokens.ground}
+            ink={inverted ? tokens.ground : tokens.ink}
             opacity={0.22}
             refraction={g.refraction as number}
             blur={g.blur as number}
             bezel={g.bezel as number}
-            radius={2}
+            dispersion={g.dispersion as number}
+            thickness={g.thickness as number}
+            profile={g.profile as "convex" | "squircle" | "chamfer"}
+            radius={g.radius as number}
             forceReducedMotion={still}
+            onResolve={onGlassResolve}
             data-slot="glass"
           >
             {String(g.line) ? <p className="ac-line">{String(g.line)}</p> : null}

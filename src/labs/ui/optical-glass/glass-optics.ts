@@ -51,9 +51,12 @@ export type MapSpec = { width: number; height: number; radius: number; bezel: nu
 
 /**
  * Draws the displacement map for an SVG feDisplacementMap: red and green
- * carry the x and y offset, 128 is "no shift". Returns a data: URL and the
- * filter `scale` that decodes it. Only the bezel ring is computed; the face
- * is neutral. Coordinates are CSS pixels, matching the filter's user space.
+ * carry the x and y offset, 128 is "no shift". Blue carries how far into the
+ * bezel a pixel lies (255 at the outer edge, 0 on the flat face); the filter
+ * uses it to soften only the curved edge, where dispersion spreads the image.
+ * Returns a data: URL and the filter `scale` that decodes it. Only the bezel
+ * ring is computed; the face is neutral. Coordinates are CSS pixels, matching
+ * the filter's user space.
  */
 export function displacementMap(spec: MapSpec): { href: string; scale: number } | null {
   const w = Math.max(1, Math.round(spec.width));
@@ -78,7 +81,7 @@ export function displacementMap(spec: MapSpec): { href: string; scale: number } 
   for (let i = 0; i < d.length; i += 4) {
     d[i] = 128;
     d[i + 1] = 128;
-    d[i + 2] = 128;
+    d[i + 2] = 0;
     d[i + 3] = 255;
   }
   const hw = w / 2;
@@ -121,6 +124,7 @@ export function displacementMap(spec: MapSpec): { href: string; scale: number } 
       // Sample from further in: offset points against the outward gradient.
       d[o] = Math.round(255 * (0.5 - (gx * m) / scale));
       d[o + 1] = Math.round(255 * (0.5 - (gy * m) / scale));
+      d[o + 2] = Math.round(255 * Math.pow(1 - inward / bezel, 0.7));
     }
   }
   ctx.putImageData(img, 0, 0);

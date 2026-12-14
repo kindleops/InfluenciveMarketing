@@ -15,7 +15,7 @@ export default function Example() {
     <div style={{ fontFamily: "system-ui", padding: 24, display: "grid", gap: 24 }}>
       <TraceWaterfall headingLevel={2} title="GET /items (example data)" spans={SPANS} defaultSelectedId="c" />
       <div style={{ maxWidth: 380 }}>
-        <TraceWaterfall headingLevel={2} title="Same trace, narrow" spans={SPANS} />
+        <TraceWaterfall headingLevel={2} title="Same trace, narrow" spans={SPANS} scheme="light" />
       </div>
     </div>
   );

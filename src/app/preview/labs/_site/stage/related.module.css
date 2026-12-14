@@ -47,7 +47,7 @@
 }
 
 .meta {
-  font-size: 13px;
+  font-size: 14px;
   font-variation-settings: "wdth" 80;
   color: var(--l-ink-2);
 }
@@ -77,11 +77,11 @@
 
 .fav {
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 30px;
+  min-height: 40px;
   padding: 0 12px 0 10px;
   color: var(--l-ink);
   background: transparent;
@@ -143,5 +143,28 @@
 
   .why {
     padding-bottom: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .favCompact {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .favCompact .favText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .favCompact .favMark {
+    width: 18px;
+    height: 18px;
   }
 }

@@ -6,6 +6,12 @@
  * values, and the shared section stylesheet. String assembly only; the
  * output is never evaluated here. Components import from the paths the
  * shadcn CLI creates (`@/components/ascervon/<slug>/<File>`).
+ *
+ * Fonts: "google" loads Archivo (and Newsreader, when chosen) with
+ * next/font/google, which downloads them once during `next build` and then
+ * serves them from the app itself; the build needs network access to Google
+ * Fonts. "system" loads nothing: the section falls back to the platform's
+ * sans-serif and serif faces, and the build needs no network beyond npm.
  */
 
 import { findPart, shippedComponents, SLOTS, type SourceContext, type SourceImport, type SlotId } from "./registry";
@@ -13,9 +19,12 @@ import { COMPOSER_VERSION, finalProps, groundOf, type Composition } from "./sche
 import { SECTION_CSS } from "./section-css";
 import { indent, lit } from "./emit";
 import { deriveTokens, tokenVars } from "./tokens";
+import type { FontSource } from "./Hero";
 
 export const REGISTRY_URL = "https://ascervon.com/labs/r";
 export const EXPORT_FILE = "ComposedHero.tsx";
+
+export type ExportOptions = { fonts?: FontSource };
 
 export function installCommands(doc: Composition): { remote: string[]; local: string[]; slugs: string[] } {
   const slugs = shippedComponents(doc.parts).map((c) => c.slug);
@@ -26,7 +35,25 @@ export function installCommands(doc: Composition): { remote: string[]; local: st
   };
 }
 
-export function exportSource(doc: Composition): string {
+/** The packages and fonts the exported file itself relies on, beyond the components. */
+export function exportRequirements(doc: Composition, opts: ExportOptions = {}): { label: string; detail: string }[] {
+  const fonts = opts.fonts ?? "google";
+  const out = [
+    { label: "Next.js App Router", detail: fonts === "google" ? "for next/font/google and the client boundary" : "for the client boundary; any React framework that supports \"use client\" works" },
+    { label: "React 19", detail: "the version the export was verified with" },
+    { label: "TypeScript and CSS Modules", detail: "the components ship .tsx files and .module.css styles" },
+  ];
+  if (fonts === "google") {
+    out.push({ label: "Network at build time", detail: `next build downloads Archivo${doc.tokens.face === "newsreader" ? " and Newsreader" : ""} from Google Fonts once, then serves them from your app` });
+  } else {
+    out.push({ label: "No font download", detail: "the section uses the system sans-serif and serif; the width axis only moves if the system face has one" });
+  }
+  return out;
+}
+
+export function exportSource(doc: Composition, opts: ExportOptions = {}): string {
+  const fonts = opts.fonts ?? "google";
+  const serif = doc.tokens.face === "newsreader";
   const ground = groundOf(doc);
   const tokens = deriveTokens(doc.tokens.pair, doc.tokens.accent, doc.tokens.width, ground);
   const all = Object.fromEntries(SLOTS.map((s) => [s.id, { type: doc.parts[s.id].type, props: finalProps(s.id, doc.parts[s.id]) }])) as SourceContext["all"];
@@ -43,17 +70,28 @@ export function exportSource(doc: Composition): string {
   const bg = all.background;
   const texture = bg.type !== "caustic" ? String(bg.props.texture ?? "none") : "none";
 
+  const fontNote =
+    fonts === "google"
+      ? [
+          ` * Fonts: Archivo${serif ? " and Newsreader" : ""} (SIL OFL 1.1) from next/font/google. next build`,
+          " * downloads them once and serves them from your app; the build needs network",
+          " * access to Google Fonts. To build offline, export again with system fonts, or",
+          " * self-host the files with next/font/local and pass the same `variable` names.",
+        ]
+      : [" * Fonts: none are downloaded. The section uses the system sans-serif and serif;", " * Archivo's width axis is only visible where the system face has one."];
+
   const header = [
     '"use client";',
     "",
     "/*",
-    ` * Hero section, composed with Ascervon Composer ${COMPOSER_VERSION} (composition format v${doc.v}).`,
+    ` * Hero section, composed with Ascervon Composer ${COMPOSER_VERSION}, an experimental beta`,
+    ` * (composition format v${doc.v}).`,
     ` * Parts: ${SLOTS.map((s) => `${s.id} ${all[s.id].type}`).join(", ")}.`,
     " *",
     ...(remote.length
       ? [
           " * Install the components first. The shadcn CLI writes them to components/ascervon/",
-          " * and the shared runtime to your lib folder:",
+          " * and the shared runtime to your lib folder. No npm packages beyond React and Next.js:",
           ...remote.map((c) => ` *   ${c}`),
           " * (The registry address is planned. Until it is published, download each item file",
           " * from Labs and install it locally:",
@@ -62,17 +100,29 @@ export function exportSource(doc: Composition): string {
           " *",
         ]
       : []),
-    " * Archivo (SIL OFL 1.1) comes from next/font/google with its width axis.",
-    " * The Ascervon components are MIT licensed. This file is yours to change.",
+    ...fontNote,
+    " * The Ascervon components are MIT licensed. This file is yours to change: review it",
+    " * before you ship it, as you would any generated code.",
     " */",
     "",
   ];
 
-  const importLines = [`import type { CSSProperties } from "react";`, `import { Archivo } from "next/font/google";`];
+  const importLines = [`import type { CSSProperties } from "react";`];
+  if (fonts === "google") importLines.push(`import { ${serif ? "Archivo, Newsreader" : "Archivo"} } from "next/font/google";`);
   for (const i of imports.values()) {
     const names = [...i.names, ...(i.type ?? []).map((t) => `type ${t}`)];
     importLines.push(`import { ${names.join(", ")} } from ${lit(i.from)};`);
   }
+
+  const fontDecls =
+    fonts === "google"
+      ? [
+          'const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--ac-archivo" });',
+          ...(serif ? ['const newsreader = Newsreader({ subsets: ["latin"], display: "swap", variable: "--ac-serif" });'] : []),
+          "",
+        ]
+      : [];
+  const className = fonts === "google" ? (serif ? "{`ac-hero ${archivo.variable} ${newsreader.variable}`}" : "{`ac-hero ${archivo.variable}`}") : '"ac-hero"';
 
   const vars = Object.entries(tokenVars(tokens))
     .map(([k, v]) => `  ${lit(k)}: ${lit(v)},`)
@@ -82,15 +132,17 @@ export function exportSource(doc: Composition): string {
   const section = [
     `<section`,
     `  id="top"`,
-    "  className={`ac-hero ${archivo.variable}`}",
+    `  className=${className}`,
     `  data-background={${lit(bg.type)}}`,
     `  data-layout={${lit(all.layout.type)}}`,
     `  data-ground={${lit(ground)}}`,
     ...(texture !== "none" ? [`  data-texture={${lit(texture)}}`] : []),
+    ...(serif ? [`  data-face={${lit("newsreader")}}`] : []),
     `  style={TOKENS}`,
     ">",
     "  <style>{CSS}</style>",
     ...(jsx("background") ? [indent(jsx("background")!, 2)] : []),
+    ...(texture !== "none" ? ['  <div className="ac-texture" aria-hidden="true" />'] : []),
     ...(jsx("navigation") ? [indent(jsx("navigation")!, 2)] : []),
     '  <div className="ac-body">',
     indent(body, 4),
@@ -102,8 +154,7 @@ export function exportSource(doc: Composition): string {
     ...header,
     ...importLines,
     "",
-    'const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--ac-archivo" });',
-    "",
+    ...fontDecls,
     `/* Tokens, derived by the Composer. WCAG 2 contrast: ink ${tokens.ratios.ink.toFixed(1)}:1, secondary ink ${tokens.ratios.ink2.toFixed(1)}:1, text on accent ${tokens.ratios.onAccent.toFixed(1)}:1. */`,
     `const TOKENS = {\n${vars}\n} as CSSProperties;`,
     "",

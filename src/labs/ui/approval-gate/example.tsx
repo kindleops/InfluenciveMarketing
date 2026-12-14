@@ -14,7 +14,7 @@ export default function Example() {
         mode="hold"
         undoMs={5000}
       />
-      <ApprovalGate headingLevel={2} action="Publish post" consequence={<p>The post becomes public.</p>} undoMs={0} />
+      <ApprovalGate headingLevel={2} scheme="light" action="Publish post" consequence={<p>The post becomes public.</p>} undoMs={0} />
     </div>
   );
 }

@@ -59,10 +59,14 @@ export type TraceWaterfallProps = {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Render the reduced-motion state regardless of the visitor's setting (for previews). */
   forceReducedMotion?: boolean;
+  /** Colour scheme of the built-in palette, service colours included. "dark" (the default) or "light". Every colour can still be set with the --a-trace-* variables and the services prop. */
+  scheme?: "dark" | "light";
   className?: string;
 };
 
 const PALETTE = ["#8fb3c4", "#c8ad7f", "#99c290", "#d0957a", "#cfc46a", "#7fc4b3", "#b9b4aa", "#d6a3a3"];
+/** The same hues, darker, for light surfaces: each keeps at least 3:1 against white. */
+const PALETTE_LIGHT = ["#3f7590", "#8f6a2c", "#4d7f43", "#ad5a3a", "#7d731c", "#2c7f6e", "#6f6a60", "#a34d5c"];
 
 /** Duration as text: "0.4 ms", "42 ms", "1.24 s". */
 export function formatDuration(ms: number) {
@@ -126,6 +130,7 @@ export function TraceWaterfall({
   replayKey = 0,
   headingLevel = 3,
   forceReducedMotion = false,
+  scheme = "dark",
   className,
 }: TraceWaterfallProps) {
   const reduced = usePrefersReducedMotion() || forceReducedMotion;
@@ -147,9 +152,10 @@ export function TraceWaterfall({
   // Service colours, in order of first appearance.
   const colour = useMemo(() => {
     const m = new Map<string, string>();
-    for (const r of rows) if (!m.has(r.service)) m.set(r.service, services[r.service]?.color ?? PALETTE[m.size % PALETTE.length]);
+    const set = scheme === "light" ? PALETTE_LIGHT : PALETTE;
+    for (const r of rows) if (!m.has(r.service)) m.set(r.service, services[r.service]?.color ?? set[m.size % set.length]);
     return m;
-  }, [rows, services]);
+  }, [rows, services, scheme]);
   const label = (svc: string) => services[svc]?.label ?? svc;
 
   // Rows hidden under a collapsed ancestor.
@@ -323,6 +329,7 @@ export function TraceWaterfall({
       className={[s.root, className].filter(Boolean).join(" ")}
       aria-labelledby={`${base}-t`}
       data-layout={layout}
+      data-scheme={scheme}
       data-draw={replayKey > 0 && !reduced ? replayKey % 2 : undefined}
       data-reduced={reduced ? "" : undefined}
     >

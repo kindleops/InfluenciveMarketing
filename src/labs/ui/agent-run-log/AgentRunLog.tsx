@@ -68,6 +68,8 @@ export type AgentRunLogProps = {
   defaultFilter?: StepType[];
   /** Render the reduced-motion state regardless of the visitor's setting (for previews). */
   forceReducedMotion?: boolean;
+  /** Colour scheme of the built-in palette. "dark" (the default) or "light". Every colour can still be set with the --a-log-* variables. */
+  scheme?: "dark" | "light";
   className?: string;
 };
 
@@ -193,6 +195,7 @@ export function AgentRunLog({
   headingLevel = 3,
   defaultFilter,
   forceReducedMotion = false,
+  scheme = "dark",
   className,
 }: AgentRunLogProps) {
   const reduced = usePrefersReducedMotion() || forceReducedMotion;
@@ -284,6 +287,7 @@ export function AgentRunLog({
       className={[s.root, className].filter(Boolean).join(" ")}
       aria-labelledby={`${base}-t`}
       data-reduced={reduced ? "" : undefined}
+      data-scheme={scheme}
       onFocus={(e) => {
         const step = (e.target as Element).closest<HTMLElement>("[data-step]")?.dataset.step;
         lastFocus.current = step ? { el: e.target, step } : null;

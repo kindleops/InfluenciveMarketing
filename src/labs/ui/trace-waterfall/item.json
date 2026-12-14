@@ -4,7 +4,7 @@
   "description": "Request spans on one time axis, with nesting, service colours, errors and retries, and a detail drawer for the selected span. A keyboard tree grid on wide screens; an expanding span list on phones.",
   "category": "Engineering interfaces",
   "code": "U27",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -26,7 +26,7 @@
     "keyboard": "Tab enters the grid once. Up and Down move between rows; Right expands or moves to the first child; Left collapses or moves to the parent; Home and End jump; Enter or Space selects and opens the details; Escape closes them.",
     "responsive": "Responds to its own width with container queries: the drawer moves below the waterfall under 980 px, and under 640 px the waterfall becomes an expanding span list with a full-width time track. Bars are placed in container units, so nothing is measured. Checked at 390 px.",
     "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
-    "theming": "--a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-ink-3, --a-trace-line, --a-trace-alarm, --a-trace-retry, --a-trace-focus, --a-trace-name-w, --a-spec-font and --a-mono-font; service colours through the services prop. All have fallbacks."
+    "theming": "--a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-ink-3, --a-trace-line, --a-trace-alarm, --a-trace-retry, --a-trace-wash, --a-trace-sheen, --a-trace-drawer, --a-trace-track, --a-trace-edge, --a-trace-focus, --a-trace-name-w, --a-spec-font and --a-mono-font; service colours through the services prop. All have fallbacks. scheme=\"light\" (new in 0.2.0) switches every fallback, and the built-in service colours, to a light palette; the default stays dark."
   },
   "collection": "C0",
   "family": "Engineering",

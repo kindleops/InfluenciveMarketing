@@ -1,8 +1,12 @@
 /* Trace waterfall · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
-   Theme with --a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-line,
-   --a-trace-alarm (errors), --a-trace-retry, --a-trace-focus, --a-trace-name-w
-   (name column), --a-spec-font (labels) and --a-mono-font (names and values).
-   Service colours come from the services prop or a built-in set. */
+   Theme with --a-trace-field, --a-trace-ink, --a-trace-ink-2, --a-trace-ink-3,
+   --a-trace-line, --a-trace-alarm (errors), --a-trace-retry, --a-trace-wash (hover
+   and selection tint), --a-trace-sheen (header highlight), --a-trace-drawer
+   (drawer surface), --a-trace-track (phone time track), --a-trace-edge (the
+   selected row's edge), --a-trace-focus, --a-trace-name-w (name column),
+   --a-spec-font (labels) and --a-mono-font (names and values). Service colours
+   come from the services prop or a built-in set. scheme="light" switches the
+   fallbacks, and the built-in service colours, to a light palette. */
 
 .root {
   --ink: var(--a-trace-ink, #eceae6);
@@ -14,13 +18,36 @@
   --mono: var(--a-mono-font, ui-monospace, Menlo, monospace);
   --spec: var(--a-spec-font, inherit);
   --name-w: var(--a-trace-name-w, 300px);
+  --field: var(--a-trace-field, #0b0c0e);
+  --wash: var(--a-trace-wash, rgba(236, 234, 230, 0.05));
+  --sheen: var(--a-trace-sheen, rgba(255, 255, 255, 0.04));
+  --drawer: var(--a-trace-drawer, linear-gradient(180deg, #15171b, #0f1013 220px));
+  --track: var(--a-trace-track, rgba(236, 234, 230, 0.06));
+  --edge: var(--a-trace-edge, linear-gradient(180deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b));
+  --focus: var(--a-trace-focus, #8fa8ff);
   container-type: inline-size;
   box-sizing: border-box;
   color: var(--ink);
-  background: var(--a-trace-field, #0b0c0e);
+  background: var(--field);
   border: 1px solid var(--line);
   font-size: 14px;
   line-height: 1.4;
+}
+
+/* The light palette: only the fallbacks change, so every variable still wins. */
+.root[data-scheme="light"] {
+  --ink: var(--a-trace-ink, #16181a);
+  --ink-2: var(--a-trace-ink-2, #55534e);
+  --ink-3: var(--a-trace-ink-3, #6b6963);
+  --line: var(--a-trace-line, rgba(22, 24, 26, 0.12));
+  --alarm: var(--a-trace-alarm, #b3361b);
+  --retry: var(--a-trace-retry, #8a6400);
+  --field: var(--a-trace-field, #ffffff);
+  --wash: var(--a-trace-wash, rgba(22, 24, 26, 0.045));
+  --sheen: var(--a-trace-sheen, rgba(22, 24, 26, 0.02));
+  --drawer: var(--a-trace-drawer, linear-gradient(180deg, #f8f7f3, #ffffff 220px));
+  --track: var(--a-trace-track, rgba(22, 24, 26, 0.06));
+  --focus: var(--a-trace-focus, #2f5bff);
 }
 
 .root *,
@@ -35,7 +62,7 @@
   gap: 6px 16px;
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+  background: linear-gradient(180deg, var(--sheen), transparent);
 }
 
 .title {
@@ -128,11 +155,11 @@
 }
 
 .grid [role="rowgroup"] + [role="rowgroup"] .row:hover {
-  background: rgba(236, 234, 230, 0.04);
+  background: var(--wash);
 }
 
 .row[aria-selected="true"] {
-  background: rgba(236, 234, 230, 0.08);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 /* The selected row carries the one spectral edge. */
@@ -143,11 +170,11 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b);
+  background: var(--edge);
 }
 
 .row:focus-visible {
-  outline: 2px solid var(--a-trace-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -267,7 +294,7 @@
 }
 
 .bar[data-error] {
-  background: repeating-linear-gradient(135deg, var(--alarm) 0 3px, rgba(240, 113, 79, 0.45) 3px 6px);
+  background: repeating-linear-gradient(135deg, var(--alarm) 0 3px, color-mix(in srgb, var(--alarm) 45%, transparent) 3px 6px);
   box-shadow: 0 0 0 1px var(--alarm);
 }
 
@@ -292,7 +319,7 @@
   min-width: 0;
   padding: 14px 16px 18px;
   border-left: 1px solid var(--line);
-  background: linear-gradient(180deg, #15171b, #0f1013 220px);
+  background: var(--drawer);
 }
 
 .drawerHead {
@@ -398,7 +425,7 @@
 .close:focus-visible,
 .link:focus-visible,
 .itemBtn:focus-visible {
-  outline: 2px solid var(--a-trace-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -430,7 +457,7 @@
 }
 
 .itemBtn[aria-expanded="true"] {
-  background: rgba(236, 234, 230, 0.06);
+  background: var(--wash);
 }
 
 .itemTop {
@@ -465,7 +492,7 @@
   height: 6px;
   margin-top: 2px;
   container-type: inline-size;
-  background: rgba(236, 234, 230, 0.06);
+  background: var(--track);
 }
 
 .track .bar {

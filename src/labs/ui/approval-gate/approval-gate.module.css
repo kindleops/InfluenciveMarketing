@@ -1,29 +1,60 @@
 /* Approval gate · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme with --a-gate-field (surface), --a-gate-ink, --a-gate-ink-2, --a-gate-line,
-   --a-gate-act (confirm colour), --a-gate-alarm (destructive colour), --a-gate-focus,
-   --a-spec-font (labels) and --a-gate-font (text). Every one has a fallback. */
+   --a-gate-line-2, --a-gate-act (confirm colour), --a-gate-act-ink, --a-gate-alarm
+   (destructive colour), --a-gate-alarm-ink, --a-gate-wait (undo window),
+   --a-gate-ok (done), --a-gate-wash (consequence and hover tint), --a-gate-sheen
+   (top highlight), --a-gate-hold-fill, --a-gate-focus, --a-gate-confirm-height,
+   --a-spec-font (labels) and --a-gate-font (text). Every one has a fallback, and
+   scheme="light" switches the fallbacks to a light palette. */
 
 .root {
   --ink: var(--a-gate-ink, #eceae6);
   --ink-2: var(--a-gate-ink-2, #a4a29c);
   --line: var(--a-gate-line, rgba(236, 234, 230, 0.16));
+  --line-2: var(--a-gate-line-2, rgba(236, 234, 230, 0.4));
   --act: var(--a-gate-act, #eceae6);
   --act-ink: var(--a-gate-act-ink, #0b0c0e);
   --alarm: var(--a-gate-alarm, #c63c21);
+  --alarm-ink: var(--a-gate-alarm-ink, #fff);
+  --wait: var(--a-gate-wait, #e2bd57);
+  --ok: var(--a-gate-ok, #6fcf9f);
+  --wash: var(--a-gate-wash, rgba(236, 234, 230, 0.05));
+  --sheen: var(--a-gate-sheen, rgba(255, 255, 255, 0.06));
+  --hold-fill: var(--a-gate-hold-fill, rgba(0, 0, 0, 0.28));
+  --focus: var(--a-gate-focus, #8fa8ff);
+  --field: var(--a-gate-field, linear-gradient(180deg, #16181c 0, #0c0d10 140px));
   position: relative;
   display: grid;
   gap: 14px;
   padding: 18px 20px 20px;
   color: var(--ink);
   font-family: var(--a-gate-font, inherit);
-  background: var(--a-gate-field, linear-gradient(180deg, #16181c 0, #0c0d10 140px));
+  background: var(--field);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 var(--sheen);
+}
+
+/* The light palette: only the fallbacks change, so every variable still wins. */
+.root[data-scheme="light"] {
+  --ink: var(--a-gate-ink, #16181a);
+  --ink-2: var(--a-gate-ink-2, #55534e);
+  --line: var(--a-gate-line, rgba(22, 24, 26, 0.16));
+  --line-2: var(--a-gate-line-2, rgba(22, 24, 26, 0.42));
+  --act: var(--a-gate-act, #16181a);
+  --act-ink: var(--a-gate-act-ink, #ffffff);
+  --alarm: var(--a-gate-alarm, #b3361b);
+  --wait: var(--a-gate-wait, #8a6400);
+  --ok: var(--a-gate-ok, #1d7a4f);
+  --wash: var(--a-gate-wash, rgba(22, 24, 26, 0.05));
+  --sheen: var(--a-gate-sheen, rgba(255, 255, 255, 0.9));
+  --hold-fill: var(--a-gate-hold-fill, rgba(255, 255, 255, 0.3));
+  --focus: var(--a-gate-focus, #2f5bff);
+  --field: var(--a-gate-field, linear-gradient(180deg, #ffffff 0, #f7f6f2 140px));
 }
 
 .root[data-tone="destructive"] {
   --act: var(--alarm);
-  --act-ink: #fff;
+  --act-ink: var(--alarm-ink);
 }
 
 .root[data-tone="destructive"]::before {
@@ -74,13 +105,13 @@
 }
 
 .root[data-state="pending"] .state::before {
-  background: #e2bd57;
-  border-color: #e2bd57;
+  background: var(--wait);
+  border-color: var(--wait);
 }
 
 .root[data-state="done"] .state::before {
-  background: #6fcf9f;
-  border-color: #6fcf9f;
+  background: var(--ok);
+  border-color: var(--ok);
 }
 
 .title {
@@ -117,7 +148,7 @@
 .consequence {
   padding: 12px 14px;
   border-left: 2px solid var(--act);
-  background: rgba(236, 234, 230, 0.04);
+  background: var(--wash);
 }
 
 .root[data-tone="default"] .consequence {
@@ -126,7 +157,7 @@
 
 .consequence:focus-visible,
 .result:focus-visible {
-  outline: 2px solid var(--a-gate-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -182,13 +213,13 @@
 .undo {
   color: var(--ink);
   background: transparent;
-  border: 1px solid var(--a-gate-line-2, rgba(236, 234, 230, 0.4));
+  border: 1px solid var(--line-2);
 }
 
 .arm:hover,
 .cancel:hover,
 .undo:hover {
-  background: rgba(236, 234, 230, 0.07);
+  background: var(--wash);
 }
 
 .arm:disabled {
@@ -198,6 +229,7 @@
 
 .confirm {
   flex: 1 1 220px;
+  min-height: var(--a-gate-confirm-height, 44px);
   color: var(--act-ink);
   background: var(--act);
   border: 1px solid var(--act);
@@ -217,18 +249,14 @@
   inset: 0;
   transform-origin: left center;
   transform: scaleX(var(--hold, 0));
-  background: rgba(0, 0, 0, 0.28);
-}
-
-.root[data-tone="destructive"] .fill {
-  background: rgba(0, 0, 0, 0.32);
+  background: var(--hold-fill);
 }
 
 .arm:focus-visible,
 .confirm:focus-visible,
 .cancel:focus-visible,
 .undo:focus-visible {
-  outline: 2px solid var(--a-gate-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -269,7 +297,7 @@
 .drain {
   display: block;
   height: 2px;
-  background: #e2bd57;
+  background: var(--wait);
   transform-origin: left center;
   animation: drain var(--undo, 8000ms) linear forwards;
 }

@@ -12,15 +12,15 @@
  */
 
 import { PARTS, SLOTS, defaultProps, findPart, partsFor, type PartDef, type PropSpec, type PropValue, type Props, type SlotId } from "./registry";
-import { HEX, PAIRS, type Ground, type PairId } from "./tokens";
+import { FACES, HEX, PAIRS, type FaceId, type Ground, type PairId } from "./tokens";
 
 export const FORMAT_VERSION = 1;
-export const COMPOSER_VERSION = "0.1.0";
+export const COMPOSER_VERSION = "0.2.0";
 
 export type Part = { type: string; props: Props };
 export type Composition = {
   v: typeof FORMAT_VERSION;
-  tokens: { pair: PairId; accent: string; width: number };
+  tokens: { pair: PairId; accent: string; width: number; face: FaceId };
   parts: Record<SlotId, Part>;
 };
 
@@ -34,9 +34,112 @@ const part = (slot: SlotId, type: string, props: Props = {}): Part => {
   return { type, props: { ...defaultProps(def), ...props } };
 };
 
-export const DEFAULT_COMPOSITION: Composition = {
+/*
+ * Starting points. Each is an ordinary composition and passes the same
+ * validation. They are deliberately far apart: a printed sheet, a product
+ * launch, a drawn facade, a late-night shop and the pool of light.
+ */
+const BROADSHEET: Composition = {
   v: FORMAT_VERSION,
-  tokens: { pair: "obsidian-bone", accent: "#f2d25c", width: 100 },
+  tokens: { pair: "graphite-paper", accent: "#e2492b", width: 84, face: "newsreader" },
+  parts: {
+    background: part("background", "paper", { texture: "columns" }),
+    navigation: part("navigation", "mega-menu", { brand: "Halden Press" }),
+    headline: part("headline", "width-axis", {
+      text: "Printed matter, set in daylight",
+      size: "xl",
+      case: "upper",
+      fromWidth: 125,
+      fromWeight: 300,
+      toWidth: 62,
+      toWeight: 860,
+      leading: 0.82,
+      tracking: -0.01,
+    }),
+    glass: part("glass", "optical", {
+      line: "Catalogues, editions and the type that sets them. Halden Press is a fictional publisher.",
+      label: "Read the spring list",
+      href: "#spring",
+      refraction: 1.3,
+      blur: 6,
+      bezel: 10,
+      dispersion: 0.15,
+      thickness: 16,
+      radius: 0,
+    }),
+    layout: part("layout", "editorial"),
+  },
+};
+
+const LAUNCH: Composition = {
+  v: FORMAT_VERSION,
+  tokens: { pair: "ink-titanium", accent: "#f2d25c", width: 108, face: "archivo" },
+  parts: {
+    background: part("background", "obsidian", { texture: "halo" }),
+    navigation: part("navigation", "mega-menu", { brand: "Northline" }),
+    headline: part("headline", "width-axis", { text: "Every edge in focus", size: "xl", fromWidth: 62, fromWeight: 100, toWidth: 125, toWeight: 640, leading: 0.86, tracking: -0.045 }),
+    glass: part("glass", "optical", {
+      line: "Field 4, a fictional instrument, ships in spring. Example launch copy.",
+      label: "Reserve one",
+      href: "#reserve",
+      refraction: 1.9,
+      blur: 0.5,
+      bezel: 26,
+      dispersion: 0.85,
+      thickness: 44,
+      profile: "squircle",
+      radius: 28,
+    }),
+    layout: part("layout", "overlap"),
+  },
+};
+
+const ELEVATION: Composition = {
+  v: FORMAT_VERSION,
+  tokens: { pair: "basalt-limestone", accent: "#9b5f2e", width: 118, face: "archivo" },
+  parts: {
+    background: part("background", "paper", { texture: "elevation" }),
+    navigation: part("navigation", "mega-menu", { brand: "Northfold" }),
+    headline: part("headline", "width-axis", { text: "A room for the long view", size: "m", motion: "none", fromWidth: 125, fromWeight: 200, toWidth: 125, toWeight: 260, leading: 1.02, tracking: 0.01 }),
+    glass: part("glass", "optical", {
+      line: "Northfold is a fictional studio. Four storeys of limestone, one window to the north.",
+      button: false,
+      refraction: 1.52,
+      blur: 0,
+      bezel: 10,
+      dispersion: 0.1,
+      thickness: 14,
+      profile: "chamfer",
+      radius: 0,
+    }),
+    layout: part("layout", "left"),
+  },
+};
+
+const NIGHT_DESK: Composition = {
+  v: FORMAT_VERSION,
+  tokens: { pair: "umber-linen", accent: "#ef7a5c", width: 110, face: "newsreader" },
+  parts: {
+    background: part("background", "obsidian", { texture: "rules" }),
+    navigation: part("navigation", "mega-menu", { brand: "Larkspur & Vane" }),
+    headline: part("headline", "width-axis", { text: "Open late, set wide", size: "l", motion: "pointer", toWidth: 125, toWeight: 680 }),
+    glass: part("glass", "optical", {
+      line: "Larkspur & Vane is a fictional ceramics shop, open until ten on Thursdays.",
+      label: "See Thursday's table",
+      href: "#thursday",
+      tone: "ink",
+      refraction: 1.6,
+      blur: 1,
+      bezel: 18,
+      radius: 6,
+    }),
+    layout: part("layout", "split"),
+  },
+};
+
+const POOL: Composition = {
+  v: FORMAT_VERSION,
+  tokens: { pair: "obsidian-bone", accent: "#f2d25c", width: 100, face: "archivo" },
   parts: {
     background: part("background", "caustic"),
     navigation: part("navigation", "mega-menu"),
@@ -46,39 +149,22 @@ export const DEFAULT_COMPOSITION: Composition = {
   },
 };
 
-/** Starting points. Each is an ordinary composition and passes the same validation. */
-export const PRESETS: { id: string; label: string; doc: Composition }[] = [
-  { id: "pool", label: "Pool", doc: DEFAULT_COMPOSITION },
-  {
-    id: "gallery",
-    label: "Gallery",
-    doc: {
-      v: FORMAT_VERSION,
-      tokens: { pair: "graphite-paper", accent: "#e2492b", width: 92 },
-      parts: {
-        background: part("background", "paper", { texture: "grid" }),
-        navigation: part("navigation", "mega-menu", { brand: "Halden Press" }),
-        headline: part("headline", "width-axis", { text: "Printed in daylight", size: "xl", fromWidth: 125, fromWeight: 300, toWidth: 76, toWeight: 820 }),
-        glass: part("glass", "optical", { line: "Editions, catalogues and the type that sets them. A fictional press.", label: "See the catalogue", href: "#catalogue", blur: 0, refraction: 1.8 }),
-        layout: part("layout", "centre"),
-      },
-    },
-  },
-  {
-    id: "night",
-    label: "Night desk",
-    doc: {
-      v: FORMAT_VERSION,
-      tokens: { pair: "umber-linen", accent: "#ef7a5c", width: 110 },
-      parts: {
-        background: part("background", "obsidian", { texture: "rules" }),
-        navigation: part("navigation", "none"),
-        headline: part("headline", "width-axis", { text: "Open late, set wide", size: "l", motion: "pointer", toWidth: 125, toWeight: 680 }),
-        glass: part("glass", "none"),
-        layout: part("layout", "left"),
-      },
-    },
-  },
+/** The starting composition: shown for a bare link, after Reset, and when a link cannot be read. */
+export const DEFAULT_COMPOSITION: Composition = BROADSHEET;
+
+/**
+ * Field-level fallbacks for the parser: the v1 defaults from version 0.1.0
+ * (the Pool composition). A field a link gets wrong is replaced exactly as it
+ * was in 0.1.0, so changing the starting composition reinterprets no link.
+ */
+const FALLBACK: Composition = POOL;
+
+export const PRESETS: { id: string; label: string; note: string; doc: Composition }[] = [
+  { id: "broadsheet", label: "Broadsheet", note: "Editorial: condensed capitals on a column grid", doc: BROADSHEET },
+  { id: "launch", label: "Launch", note: "A product on a lit ring, flint glass across the type", doc: LAUNCH },
+  { id: "elevation", label: "Elevation", note: "Quiet and wide, a drawn facade in limestone", doc: ELEVATION },
+  { id: "night", label: "Night desk", note: "Ruled umber, an inverted panel, type that follows the pointer", doc: NIGHT_DESK },
+  { id: "pool", label: "Pool", note: "Caustic light in WebGL, bent by the glass", doc: POOL },
 ];
 
 /* --------------------------------------------------------------- values */
@@ -122,7 +208,7 @@ const own = (o: unknown, k: string): unknown => (o && typeof o === "object" && !
 
 function coercePart(slot: SlotId, raw: unknown): Part {
   const type = own(raw, "type");
-  const def = (typeof type === "string" && findPart(slot, type)) || findPart(slot, DEFAULT_COMPOSITION.parts[slot].type)!;
+  const def = (typeof type === "string" && findPart(slot, type)) || findPart(slot, FALLBACK.parts[slot].type)!;
   const rawProps = own(raw, "props");
   const props: Props = {};
   for (const [k, spec] of Object.entries(def.props)) props[k] = coerceProp(spec, own(rawProps, k));
@@ -130,7 +216,7 @@ function coercePart(slot: SlotId, raw: unknown): Part {
 }
 
 export function coerceAccent(raw: unknown): string {
-  return typeof raw === "string" && HEX.test(raw.toLowerCase()) ? raw.toLowerCase() : DEFAULT_COMPOSITION.tokens.accent;
+  return typeof raw === "string" && HEX.test(raw.toLowerCase()) ? raw.toLowerCase() : FALLBACK.tokens.accent;
 }
 
 /** Build a valid composition from anything. Notes say what was replaced. */
@@ -144,9 +230,10 @@ export function parseComposition(raw: unknown): { doc: Composition; notes: strin
   const t = own(raw, "tokens");
   const pair = own(t, "pair");
   const tokens = {
-    pair: (PAIRS.some((p) => p.id === pair) ? pair : DEFAULT_COMPOSITION.tokens.pair) as PairId,
+    pair: (PAIRS.some((p) => p.id === pair) ? pair : FALLBACK.tokens.pair) as PairId,
     accent: coerceAccent(own(t, "accent")),
     width: clampNumber(own(t, "width"), TOKEN_SPECS.width),
+    face: (FACES.some((f) => f.id === own(t, "face")) ? own(t, "face") : "archivo") as FaceId,
   };
   const rawParts = own(raw, "parts");
   const parts = Object.fromEntries(SLOTS.map((s) => [s.id, coercePart(s.id, own(rawParts, s.id))])) as Record<SlotId, Part>;

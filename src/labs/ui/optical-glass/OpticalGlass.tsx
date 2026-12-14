@@ -8,9 +8,13 @@
  *
  * - refract: an SVG filter applied with backdrop-filter. A displacement map
  *   is drawn at runtime from the bezel profile's surface normals (see
- *   ./glass-optics). Dispersion displaces red, green and blue by different
- *   amounts. Blink only: Gecko and WebKit parse the syntax but do not draw it.
- * - frost: backdrop-filter blur and saturation.
+ *   ./glass-optics). Dispersion samples the backdrop at five wavelengths,
+ *   each bent a little further than the last and weighted into red, green
+ *   and blue, so the fringe is a continuous spectrum, not three hard copies;
+ *   the curved edge alone is softened where those samples spread. Blink
+ *   only: Gecko and WebKit parse the syntax but do not draw it.
+ * - frost: backdrop-filter blur and saturation, with the bevel drawn in
+ *   light and shade so the edge still reads as thick glass.
  * - solid: an opaque tint.
  * Forced colours, reduced transparency and a request for more contrast
  * always get solid.
@@ -22,13 +26,23 @@
  * A glass with no text content gets no floor.
  *
  * The specular rim follows the pointer; reduced motion fixes it at
- * `lightAngle`.
+ * `lightAngle`. `sheen` lights the bevel itself: bright where it faces the
+ * light, darker opposite, inside the bezel where no content sits.
  */
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import { displacementMap, glassSupport, parseHex, resolveSubstrate, resolveTier, type Profile, type Support, type Tier } from "./glass-optics";
 import s from "./optical-glass.module.css";
+
+/** Five wavelengths, red end to blue end: [extra bend, red, green, blue]. Each channel's weights sum to 1. */
+const SPECTRUM: [number, number, number, number][] = [
+  [-1, 0.36, 0.06, 0.03],
+  [-0.5, 0.32, 0.22, 0.09],
+  [0, 0.2, 0.44, 0.2],
+  [0.5, 0.09, 0.22, 0.32],
+  [1, 0.03, 0.06, 0.36],
+];
 
 export type GlassResolution = { tier: Tier; ink: string; tint: string; opacity: number; floor: number; target: number };
 
@@ -50,6 +64,8 @@ export type OpticalGlassProps = Omit<HTMLAttributes<HTMLElement>, "children"> & 
   blur?: number;
   /** Backdrop saturation (1 = unchanged). */
   saturation?: number;
+  /** Light and shade on the bevel, 0 to 1. The frost tier always draws at least 0.6, so its edge reads as glass. */
+  sheen?: number;
   /** Shape of the bezel's cross-section. */
   profile?: Profile;
   /** Substrate colour (hex). */
@@ -82,6 +98,7 @@ export function OpticalGlass({
   dispersion = 0.3,
   blur = 2,
   saturation = 1.5,
+  sheen = 0,
   profile = "convex",
   tint = "#101215",
   ink,
@@ -195,19 +212,15 @@ export function OpticalGlass({
     "--og-blur": `${blur}px`,
     "--og-sat": saturation,
     "--og-disp": Math.min(1, Math.max(0, dispersion)),
+    "--og-sheen": Math.min(1, Math.max(0, sheen)),
     "--og-filter": live ? `url(#${id})` : "none",
     ...style,
   } as CSSProperties;
 
-  const channel = (k: number, row: number) => {
-    const m = Array(20).fill(0);
-    m[row * 6] = 1;
-    m[18] = 1;
-    return { scale: live ? live.scale * k : 0, matrix: m.join(" ") };
-  };
-  const spread = Math.min(1, Math.max(0, dispersion)) * 0.5;
-  const channels = [channel(1 - spread, 0), channel(1, 1), channel(1 + spread, 2)];
-
+  // Wavelengths from the red end to the blue end: how much further each bends, and its share of red, green and blue.
+  const spread = Math.min(1, Math.max(0, dispersion)) * 0.3;
+  const samples = spread > 0 ? SPECTRUM : [];
+  const soft = live ? 0.4 + spread * live.scale * 0.18 : 0;
   return (
     <Tag ref={ref} {...rest} className={[s.root, className].filter(Boolean).join(" ")} data-tier={shown} style={vars}>
       {live ? (
@@ -215,16 +228,22 @@ export function OpticalGlass({
           <filter id={id} x="0" y="0" width={size[0]} height={size[1]} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feImage href={live.href} x="0" y="0" width={size[0]} height={size[1]} preserveAspectRatio="none" result="map" />
             <feGaussianBlur in="SourceGraphic" stdDeviation={blur} result="soft" />
-            {spread > 0 ? (
+            {samples.length ? (
               <>
-                {channels.map((c, i) => (
-                  <feDisplacementMap key={`d${i}`} in="soft" in2="map" scale={c.scale} xChannelSelector="R" yChannelSelector="G" result={`d${i}`} />
+                {samples.map(([t], i) => (
+                  <feDisplacementMap key={`d${i}`} in="soft" in2="map" scale={live.scale * (1 + t * spread)} xChannelSelector="R" yChannelSelector="G" result={`d${i}`} />
                 ))}
-                {channels.map((c, i) => (
-                  <feColorMatrix key={`c${i}`} in={`d${i}`} type="matrix" values={c.matrix} result={`c${i}`} />
+                {samples.map(([, r, g, b], i) => (
+                  <feColorMatrix key={`c${i}`} in={`d${i}`} type="matrix" values={`${r} 0 0 0 0 0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0`} result={`c${i}`} />
                 ))}
-                <feComposite in="c0" in2="c1" operator="arithmetic" k2="1" k3="1" result="rg" />
-                <feComposite in="rg" in2="c2" operator="arithmetic" k2="1" k3="1" result="lens" />
+                {samples.slice(1).map((_, i) => (
+                  <feComposite key={`s${i}`} in={i ? `s${i - 1}` : "c0"} in2={`c${i + 1}`} operator="arithmetic" k2="1" k3="1" result={`s${i}`} />
+                ))}
+                <feColorMatrix in="map" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0" result="edge" />
+                <feGaussianBlur in={`s${samples.length - 2}`} stdDeviation={soft} result="spread" />
+                <feComposite in="spread" in2="edge" operator="in" result="rimPart" />
+                <feComposite in={`s${samples.length - 2}`} in2="edge" operator="out" result="facePart" />
+                <feComposite in="rimPart" in2="facePart" operator="arithmetic" k2="1" k3="1" result="lens" />
               </>
             ) : (
               <feDisplacementMap in="soft" in2="map" scale={live.scale} xChannelSelector="R" yChannelSelector="G" result="lens" />
@@ -233,6 +252,7 @@ export function OpticalGlass({
           </filter>
         </svg>
       ) : null}
+      <span className={s.bevel} aria-hidden="true" />
       <span className={s.rim} aria-hidden="true" />
       {children}
     </Tag>

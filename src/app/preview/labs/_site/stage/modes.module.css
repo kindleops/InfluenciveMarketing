@@ -1,0 +1,372 @@
+/* Component page modes: the slim title bar with the mode switch, the
+   full-bleed Experience frame and its full screen. */
+
+.modes {
+  --head: 61px;
+  --bar: 68px;
+  min-width: 0;
+}
+
+/* The bar: title, the switch, the favourite. One line on every width it fits. */
+.bar {
+  padding: 0 var(--l-gutter);
+  border-bottom: 1px solid var(--l-line);
+  background: var(--l-field);
+}
+
+.barInner {
+  max-width: calc(var(--l-max) - 2 * var(--l-gutter));
+  margin: 0 auto;
+  min-height: var(--bar);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 10px 0;
+}
+
+.name {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(19px, 0.55vw + 15px, 24px);
+  line-height: 1.12;
+  font-weight: 720;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.aside {
+  font-size: 15px;
+  color: var(--l-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--l-line-2);
+  background: rgba(236, 234, 230, 0.03);
+}
+
+.mode {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 94;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 15px 0 12px;
+  color: var(--l-ink-2);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition:
+    color 160ms var(--l-ease),
+    background-color 220ms var(--l-ease);
+}
+
+.mode:hover {
+  color: var(--l-ink);
+}
+
+.mode[aria-selected="true"] {
+  color: #0b0c0e;
+  background: var(--l-ink);
+}
+
+.mode:focus-visible {
+  outline-offset: 2px;
+}
+
+.glyph {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Panels: the newly chosen mode settles in (opacity only: a transform would
+   become the containing block of the stage's fixed overlay and sheet). */
+.panel {
+  min-width: 0;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: settle 420ms var(--l-ease);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
+}
+
+.anchor {
+  display: block;
+  scroll-margin-top: calc(var(--head) + var(--bar) + 4px);
+}
+
+.demo {
+  width: 100%;
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: 24px var(--l-gutter) 0;
+}
+
+/* The Experience frame. The slot is one grid cell, at least the rest of the
+   first screen tall (--labs-exp-h), full bleed, and an inline-size container
+   named `experience`: the Experience's root fills it and may grow taller. */
+.experience {
+  --labs-exp-h: max(440px, calc(100svh - var(--head) - var(--bar)));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: #050607;
+  color: var(--l-ink);
+}
+
+.slot {
+  container: experience / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(var(--labs-exp-h), auto);
+  min-width: 0;
+}
+
+.slot > * {
+  min-width: 0;
+}
+
+/* The one control the page lays over the work: bottom right of the first screen. */
+.chrome {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--labs-exp-h);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.full {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: auto;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 92;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px 0 12px;
+  color: #f3f1ec;
+  background: rgba(8, 9, 11, 0.58);
+  border: 1px solid rgba(243, 241, 236, 0.24);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--l-ease),
+    border-color 200ms var(--l-ease);
+}
+
+.full:hover {
+  background: rgba(8, 9, 11, 0.8);
+  border-color: rgba(243, 241, 236, 0.5);
+}
+
+.full:focus-visible {
+  outline: 2px solid #f3f1ec;
+  outline-offset: 2px;
+}
+
+.fullIcon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}
+
+.experience:fullscreen,
+.experience[data-mode="overlay"] {
+  --labs-exp-h: 100dvh;
+  width: 100vw;
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.experience[data-mode="overlay"] {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+
+.experience::backdrop {
+  background: #050607;
+}
+
+/* Install command with Copy. */
+.command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  border: 1px solid var(--l-line-2);
+  background: #060708;
+  min-width: 0;
+}
+
+.commandText {
+  display: block;
+  padding: 12px 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--l-code);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e4e2dd;
+  scrollbar-width: thin;
+}
+
+.copy {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 16px;
+  min-height: 44px;
+  color: var(--l-ink);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--l-line-2);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: rgba(236, 234, 230, 0.06);
+}
+
+.copied {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--l-ink-2);
+  padding: 0 14px;
+}
+
+.copied:empty {
+  display: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .modes {
+    --bar: 60px;
+  }
+
+  .barInner {
+    gap: 8px 12px;
+    padding: 8px 0;
+  }
+
+  .name {
+    flex-basis: 120px;
+  }
+
+  .title {
+    font-size: 17px;
+    font-variation-settings: "wdth" 96;
+  }
+
+  .aside {
+    display: none;
+  }
+
+  .mode {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 0 11px;
+    gap: 7px;
+  }
+
+  .demo {
+    padding-top: 12px;
+    padding-inline: 0;
+  }
+
+  .full {
+    right: 12px;
+    bottom: 12px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .fullLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .glyph {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mode[aria-selected="true"] {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .full {
+    border-color: ButtonText;
+  }
+}

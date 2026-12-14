@@ -69,7 +69,7 @@ export function Status({ note, className }: { note: Note; className?: string }) 
 export function ShareLink() {
   const [note, show] = useNote();
   return (
-    <span className={s.stripEnd}>
+    <span className={s.shareRow}>
       <Status note={note} />
       <button
         type="button"
@@ -157,7 +157,14 @@ export function ExportPanel({ tabs, value, onChange, label }: { tabs: ExportTab[
       </div>
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${current.id}`}>
         <pre className={s.code} tabIndex={0} aria-label={`${current.label} output`}>
-          <code ref={codeRef}>{current.content}</code>
+          <code ref={codeRef}>
+            {(current.content.endsWith("\n") ? current.content.slice(0, -1) : current.content).split("\n").map((line, i) => (
+              <span key={i} className={`${s.line} ${/^\s*(\/\*|\/\/|<!--|\*)/.test(line) ? s.lineNote : ""}`}>
+                {line}
+                {"\n"}
+              </span>
+            ))}
+          </code>
         </pre>
         <div className={s.exportMeta}>
           <span>

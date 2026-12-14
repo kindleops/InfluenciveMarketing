@@ -39,7 +39,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -52,7 +52,7 @@
     "href": "/preview/labs/ui/approval-gate",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 8082,
+      "sourceGzipBytes": 8497,
       "files": [
         "components/ascervon/approval-gate/ApprovalGate.tsx",
         "components/ascervon/approval-gate/approval-gate.module.css",
@@ -113,7 +113,7 @@
     "href": "/preview/labs/ui/optical-glass",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 10357,
+      "sourceGzipBytes": 11298,
       "files": [
         "components/ascervon/optical-glass/OpticalGlass.tsx",
         "components/ascervon/optical-glass/glass-optics.ts",
@@ -131,7 +131,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -145,7 +145,7 @@
     "href": "/preview/labs/ui/agent-run-log",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 11812,
+      "sourceGzipBytes": 12378,
       "files": [
         "components/ascervon/agent-run-log/AgentRunLog.tsx",
         "components/ascervon/agent-run-log/run-replay.ts",
@@ -163,7 +163,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -176,7 +176,7 @@
     "href": "/preview/labs/ui/citation-answer",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7917,
+      "sourceGzipBytes": 8196,
       "files": [
         "components/ascervon/citation-answer/CitationAnswer.tsx",
         "components/ascervon/citation-answer/citation-answer.module.css",
@@ -193,7 +193,7 @@
     "category": "Engineering interfaces",
     "family": "Engineering",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -206,7 +206,7 @@
     "href": "/preview/labs/ui/trace-waterfall",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 9177,
+      "sourceGzipBytes": 9771,
       "files": [
         "components/ascervon/trace-waterfall/TraceWaterfall.tsx",
         "components/ascervon/trace-waterfall/trace-waterfall.module.css",
@@ -237,7 +237,7 @@
     "href": "/preview/labs/ui/caustic-field",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7122,
+      "sourceGzipBytes": 8363,
       "files": [
         "components/ascervon/caustic-field/CausticField.tsx",
         "components/ascervon/caustic-field/caustic-field.module.css",
@@ -268,7 +268,7 @@
     "href": "/preview/labs/ui/command-palette",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 5172,
+      "sourceGzipBytes": 7380,
       "files": [
         "components/ascervon/command-palette/CommandPalette.tsx",
         "components/ascervon/command-palette/command-palette.module.css"

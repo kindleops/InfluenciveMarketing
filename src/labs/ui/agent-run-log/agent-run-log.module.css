@@ -1,7 +1,12 @@
 /* Agent run log · Ascervon UI · MIT licence · Copyright (c) 2026 Ascervon
    Theme with --a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line,
-   --a-log-alarm (failures), --a-log-wait (waiting, running), --a-log-ok,
-   --a-log-focus, --a-spec-font (labels) and --a-mono-font (names, values, code). */
+   --a-log-line-2 (pressed and citation borders), --a-log-alarm (failures),
+   --a-log-wait (waiting, running), --a-log-wait-ink (text on the wait colour),
+   --a-log-ok, --a-log-wash (hover, target and pressed tint), --a-log-sheen (header
+   highlight), --a-log-code (code surface), --a-log-string, --a-log-number,
+   --a-log-literal (code tokens), --a-log-redact (redaction surface), --a-log-edge
+   (the answer's edge), --a-log-focus, --a-spec-font (labels) and --a-mono-font
+   (names, values, code). scheme="light" switches the fallbacks to a light palette. */
 
 .root {
   --ink: var(--a-log-ink, #eceae6);
@@ -11,14 +16,48 @@
   --alarm: var(--a-log-alarm, #f0714f);
   --wait: var(--a-log-wait, #e2bd57);
   --ok: var(--a-log-ok, #6fcf9f);
+  --field: var(--a-log-field, #0b0c0e);
+  --line-2: var(--a-log-line-2, rgba(236, 234, 230, 0.4));
+  --wait-ink: var(--a-log-wait-ink, #0b0c0e);
+  --wash: var(--a-log-wash, rgba(236, 234, 230, 0.07));
+  --sheen: var(--a-log-sheen, rgba(255, 255, 255, 0.04));
+  --code-bg: var(--a-log-code, rgba(0, 0, 0, 0.35));
+  --j-s: var(--a-log-string, #e3d6b4);
+  --j-n: var(--a-log-number, #9fd8c4);
+  --j-l: var(--a-log-literal, #d9b8a4);
+  --redact: var(--a-log-redact, #16181b);
+  --edge: var(--a-log-edge, linear-gradient(180deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b));
+  --focus: var(--a-log-focus, #8fa8ff);
   --mono: var(--a-mono-font, ui-monospace, "SFMono-Regular", Menlo, monospace);
   --spec: var(--a-spec-font, inherit);
   container-type: inline-size;
   color: var(--ink);
-  background: var(--a-log-field, #0b0c0e);
+  background: var(--field);
   border: 1px solid var(--line);
   font-size: 15px;
   line-height: 1.55;
+}
+
+/* The light palette: only the fallbacks change, so every variable still wins. */
+.root[data-scheme="light"] {
+  --ink: var(--a-log-ink, #16181a);
+  --ink-2: var(--a-log-ink-2, #55534e);
+  --ink-3: var(--a-log-ink-3, #6b6963);
+  --line: var(--a-log-line, rgba(22, 24, 26, 0.13));
+  --alarm: var(--a-log-alarm, #b3361b);
+  --wait: var(--a-log-wait, #8a6400);
+  --ok: var(--a-log-ok, #1d7a4f);
+  --field: var(--a-log-field, #ffffff);
+  --line-2: var(--a-log-line-2, rgba(22, 24, 26, 0.38));
+  --wait-ink: var(--a-log-wait-ink, #ffffff);
+  --wash: var(--a-log-wash, rgba(22, 24, 26, 0.05));
+  --sheen: var(--a-log-sheen, rgba(22, 24, 26, 0.025));
+  --code-bg: var(--a-log-code, #f6f5f1);
+  --j-s: var(--a-log-string, #7a4a12);
+  --j-n: var(--a-log-number, #11695a);
+  --j-l: var(--a-log-literal, #8a3b25);
+  --redact: var(--a-log-redact, #ecebe6);
+  --focus: var(--a-log-focus, #2f5bff);
 }
 
 .head {
@@ -27,7 +66,7 @@
   gap: 4px 16px;
   padding: 16px 18px 14px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+  background: linear-gradient(180deg, var(--sheen), transparent);
 }
 
 .title {
@@ -117,8 +156,8 @@
 
 .filter[aria-pressed="true"] {
   color: var(--ink);
-  border-color: rgba(236, 234, 230, 0.45);
-  background: rgba(236, 234, 230, 0.07);
+  border-color: var(--line-2);
+  background: var(--wash);
 }
 
 .filter[aria-pressed="false"] {
@@ -138,7 +177,7 @@
 }
 
 .pause[aria-pressed="true"] {
-  color: #0b0c0e;
+  color: var(--wait-ink);
   background: var(--wait);
   border-color: var(--wait);
 }
@@ -148,7 +187,7 @@
 .root a:focus-visible,
 .title:focus-visible,
 .stepHead:focus-visible {
-  outline: 2px solid var(--a-log-focus, #8fa8ff);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -194,7 +233,7 @@
 }
 
 .step:target {
-  background: rgba(236, 234, 230, 0.05);
+  background: var(--wash);
 }
 
 .stepHead {
@@ -224,7 +263,7 @@
   position: absolute;
   z-index: -1;
   inset: -2px 14px;
-  background: var(--a-log-field, #0b0c0e);
+  background: var(--field);
 }
 
 .kind {
@@ -333,7 +372,7 @@
   top: 4px;
   bottom: 4px;
   width: 2px;
-  background: linear-gradient(180deg, #5b6cff, #49c6e5, #7fe0a0, #f2d25c, #f08a4b, #e2492b);
+  background: var(--edge);
 }
 
 .writing {
@@ -368,7 +407,7 @@
   padding: 6px 10px;
   border-left: 2px solid var(--alarm);
   color: var(--alarm);
-  background: rgba(240, 113, 79, 0.07);
+  background: color-mix(in srgb, var(--alarm) 8%, transparent);
   font-size: 14px;
 }
 
@@ -393,7 +432,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--ink-2);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--code-bg);
   border: 1px solid var(--line);
 }
 
@@ -402,15 +441,15 @@
 }
 
 .code [data-j="s"] {
-  color: #e3d6b4;
+  color: var(--j-s);
 }
 
 .code [data-j="n"] {
-  color: #9fd8c4;
+  color: var(--j-n);
 }
 
 .code [data-j="l"] {
-  color: #d9b8a4;
+  color: var(--j-l);
 }
 
 /* Redacted value: a hatched block that names what was removed. */
@@ -422,8 +461,8 @@
   font-variation-settings: "wdth" 80;
   line-height: 1.45;
   color: var(--ink);
-  background: repeating-linear-gradient(135deg, rgba(236, 234, 230, 0.16) 0 2px, transparent 2px 6px), #16181b;
-  border: 1px solid rgba(236, 234, 230, 0.3);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 16%, transparent) 0 2px, transparent 2px 6px), var(--redact);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
   vertical-align: 1px;
 }
 
@@ -441,12 +480,12 @@
   text-align: center;
   color: var(--ink);
   text-decoration: none;
-  border: 1px solid rgba(236, 234, 230, 0.38);
+  border: 1px solid var(--line-2);
   vertical-align: 1px;
 }
 
 a.cite:hover {
-  background: rgba(236, 234, 230, 0.12);
+  background: var(--wash);
 }
 
 .approval {
@@ -482,7 +521,7 @@ a.cite:hover {
 }
 
 .sources li:target {
-  background: rgba(236, 234, 230, 0.08);
+  background: var(--wash);
 }
 
 .detail {

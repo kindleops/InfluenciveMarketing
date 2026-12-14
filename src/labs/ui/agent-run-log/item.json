@@ -4,7 +4,7 @@
   "description": "A structured, streaming work log for an AI agent run: the plan, tool calls with arguments, results, durations and status, citations, redactions, failures and retries, and approval requests inline. Announces sentences, not tokens.",
   "category": "Agent interfaces",
   "code": "U22",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -29,7 +29,7 @@
     "keyboard": "Tab through the filters, the pause control, citation links and anything rendered in an approval. Screen readers move step by step with the heading key.",
     "responsive": "The log is a container: below 520 px wide the step number column narrows and headings wrap, so the body keeps the width. Code wraps instead of scrolling. Checked at 390 px.",
     "browsers": "Container queries and useSyncExternalStore (React 18 or later): current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
-    "theming": "--a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line, --a-log-alarm, --a-log-wait, --a-log-ok, --a-log-focus, --a-spec-font and --a-mono-font. All have fallbacks."
+    "theming": "--a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line, --a-log-line-2, --a-log-alarm, --a-log-wait, --a-log-wait-ink, --a-log-ok, --a-log-wash, --a-log-sheen, --a-log-code, --a-log-string, --a-log-number, --a-log-literal, --a-log-redact, --a-log-edge, --a-log-focus, --a-spec-font and --a-mono-font. All have fallbacks. scheme=\"light\" (new in 0.2.0) switches every fallback to a light palette; the default stays dark."
   },
   "collection": "C0",
   "family": "Intelligence",

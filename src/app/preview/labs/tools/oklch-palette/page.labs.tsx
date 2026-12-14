@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ToolPage
+      variant="booth"
+      lede="Perceptually even colour scales from your seeds, mapped into sRGB with Display P3 kept, checked against WCAG 2 and exported as CSS, Tailwind and DTCG tokens."
       works={[
         { kind: "Brand kit · fictional", title: "Fenwright", href: "/preview/labs/kits/fenwright", note: "Open in Fenwright sends primary, accent, ink, paper and neutral to its customiser." },
         { kind: "Brand kit · fictional", title: "Halvarre", href: "/preview/labs/kits/halvarre", note: "The same five roles, fitted to Halvarre's labels and contrast rules." },

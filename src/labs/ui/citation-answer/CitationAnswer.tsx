@@ -51,6 +51,8 @@ export type CitationAnswerProps = {
   enhance?: boolean;
   /** Render the reduced-motion state regardless of the visitor's setting (for previews). */
   forceReducedMotion?: boolean;
+  /** Colour scheme. "auto" (the default) follows the page's color-scheme, with a dark preview. "light" or "dark" sets both the answer and its preview. */
+  scheme?: "auto" | "dark" | "light";
   className?: string;
 };
 
@@ -74,6 +76,7 @@ export function CitationAnswer({
   markStyle = "superscript",
   enhance = true,
   forceReducedMotion = false,
+  scheme = "auto",
   className,
 }: CitationAnswerProps) {
   const base = useId().replace(/[^\w-]/g, "");
@@ -262,7 +265,7 @@ export function CitationAnswer({
   };
 
   return (
-    <div ref={root} className={[s.root, className].filter(Boolean).join(" ")} data-enhanced={enhanced ? "" : undefined}>
+    <div ref={root} className={[s.root, className].filter(Boolean).join(" ")} data-enhanced={enhanced ? "" : undefined} data-scheme={scheme === "auto" ? undefined : scheme}>
       {question ? <p className={s.question}>{question}</p> : null}
       <div className={s.answer}>
         {paras.map((parts, pi) => (

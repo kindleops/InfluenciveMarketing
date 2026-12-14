@@ -15,6 +15,7 @@ export function Segments<V extends string>({
   onChange,
   hint,
   columns,
+  variant = "segments",
 }: {
   label: string;
   options: readonly { v: V; label: string; note?: string; icon?: ReactNode }[];
@@ -22,6 +23,8 @@ export function Segments<V extends string>({
   onChange: (v: V) => void;
   hint?: ReactNode;
   columns?: number;
+  /** "tiles": a picture above each label; "list": one row per option, picture at the start. */
+  variant?: "segments" | "tiles" | "list";
 }) {
   const id = useId();
   const current = Math.max(
@@ -45,14 +48,17 @@ export function Segments<V extends string>({
         aria-labelledby={id}
         aria-describedby={hint ? `${id}-hint` : undefined}
         className={s.segments}
-        style={{ gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
+        data-variant={variant}
+        style={{ gridTemplateColumns: variant === "list" ? undefined : `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
         onKeyDown={onKeys}
       >
         {options.map((o, i) => (
           <button key={o.v} type="button" role="radio" aria-checked={o.v === value} tabIndex={i === current ? 0 : -1} className={s.segment} onClick={() => onChange(o.v)}>
             {o.icon ?? null}
-            <span className={s.segLabel}>{o.label}</span>
-            {o.note ? <span className={s.segNote}>{o.note}</span> : null}
+            <span className={s.segText}>
+              <span className={s.segLabel}>{o.label}</span>
+              {o.note ? <span className={s.segNote}>{o.note}</span> : null}
+            </span>
           </button>
         ))}
       </div>
@@ -214,5 +220,51 @@ function PatternField({ label, maxLength, hint, pattern, value, onCommit }: { la
         if (pattern.test(v)) onCommit(v);
       }}
     />
+  );
+}
+
+/** Start and final settings of the headline on Archivo's width and weight axes, drawn to scale. */
+export function AxisPlot({ from, to }: { from: { width: number; weight: number }; to: { width: number; weight: number } }) {
+  const x = (w: number) => 14 + ((w - 62) / (125 - 62)) * 232;
+  const y = (g: number) => 96 - ((g - 100) / 800) * 84;
+  const [x1, y1, x2, y2] = [x(from.width), y(from.weight), x(to.width), y(to.weight)];
+  const same = Math.hypot(x2 - x1, y2 - y1) < 2;
+  return (
+    <figure className={s.plot}>
+      <svg viewBox="0 0 260 112" role="img" aria-label={`From width ${from.width}, weight ${from.weight}, to width ${to.width}, weight ${to.weight}`}>
+        <rect x="14" y="12" width="232" height="84" className={s.plotField} />
+        {[75, 100, 125].map((w) => (
+          <line key={w} x1={x(w)} x2={x(w)} y1="12" y2="96" className={s.plotGrid} />
+        ))}
+        {[300, 500, 700].map((g) => (
+          <line key={g} x1="14" x2="246" y1={y(g)} y2={y(g)} className={s.plotGrid} />
+        ))}
+        {same ? null : <line x1={x1} y1={y1} x2={x2} y2={y2} className={s.plotPath} markerEnd="url(#composer-axis-arrow)" />}
+        <defs>
+          <marker id="composer-axis-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L8 4 L0 8 z" className={s.plotHead} />
+          </marker>
+        </defs>
+        <circle cx={x1} cy={y1} r="4" className={s.plotFrom} />
+        <circle cx={x2} cy={y2} r="4.5" className={s.plotTo} />
+        <text x="14" y="109" className={s.plotText}>
+          width 62
+        </text>
+        <text x="246" y="109" textAnchor="end" className={s.plotText}>
+          125
+        </text>
+        <text x="14" y="8" className={s.plotText}>
+          weight 900
+        </text>
+      </svg>
+      <figcaption className={s.plotCaption}>
+        <span>
+          <i className={s.dotFrom} aria-hidden="true" /> Start {from.width} / {from.weight}
+        </span>
+        <span>
+          <i className={s.dotTo} aria-hidden="true" /> Final {to.width} / {to.weight}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
