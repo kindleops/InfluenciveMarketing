@@ -4,7 +4,8 @@
 .hero {
   --ground: #f3f2ee;
   --ink: #111214;
-  --graphite: #45464a; /* 8.9:1 on the ground */
+  --body: #26272a; /* 14:1 on the ground: running text under the headline */
+  --graphite: #45464a; /* 8.9:1 */
   --mute: #66655f; /* 5.4:1 */
   --rule: rgb(17 18 20 / 0.16);
   --hair: rgb(17 18 20 / 0.09);
@@ -79,7 +80,7 @@
   font-weight: 400;
   font-variation-settings: "opsz" 16;
   font-optical-sizing: none;
-  color: var(--graphite);
+  color: var(--body);
   max-inline-size: 34ch;
   text-wrap: pretty;
   hanging-punctuation: first allow-end;
@@ -121,12 +122,21 @@
   display: flex;
   flex-direction: column;
 }
-.picture {
-  display: block;
+.frame {
+  position: relative;
   flex: 1 1 auto;
   min-block-size: 0;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   background: #e4e2dc;
+}
+/* Every picture fills the frame absolutely, so the image never sizes the
+   spread: the grid sets the frame, and the image covers it. */
+.picture,
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 .img {
   display: block;
@@ -153,13 +163,41 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-.capMono {
-  display: none;
-  margin-inline-start: auto;
-  font: 400 11px/1.4 var(--s3-mono);
-  font-style: normal;
-  letter-spacing: 0.02em;
-  color: var(--mute);
+/* ---- Fig. 1 light layers: Fig. 2 sets data-tier on the section -------------
+   Each layer holds only the added light (a second exposure minus the first),
+   so screen adds it back over the photograph. It sweeps in from the side the
+   light comes from: a soft-edged mask slides across as the layer fades up. */
+.layer {
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0 33%, #000 52% 100%);
+  mask-image: linear-gradient(100deg, transparent 0 33%, #000 52% 100%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  transition:
+    opacity 520ms var(--s3-ease-out),
+    -webkit-mask-position 900ms var(--s3-ease-out),
+    mask-position 900ms var(--s3-ease-out);
+}
+@supports (mix-blend-mode: plus-lighter) {
+  .layer {
+    mix-blend-mode: plus-lighter;
+  }
+}
+.hero[data-tier="build"] .layer[data-id="build"],
+.hero[data-tier="automate"] .layer[data-id="automate"],
+.hero[data-tier="grow"] .layer[data-id="grow"] {
+  opacity: 1;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
 }
 
 /* ---- Fig. 2, the installation ---------------------------------------------- */
@@ -329,7 +367,7 @@
   margin-block-start: 3px;
   font: 400 15px/1.36 var(--serif);
   font-variation-settings: "opsz" 12;
-  color: var(--graphite);
+  color: var(--body);
   max-inline-size: 36ch;
   text-wrap: pretty;
 }
@@ -345,9 +383,6 @@
 
 /* ---- Tablet ---------------------------------------------------------------- */
 @media (min-width: 700px) {
-  .capMono {
-    display: inline;
-  }
   .grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: 24px;
@@ -361,7 +396,7 @@
   .h1 {
     font-size: clamp(52px, 7.6vw, 76px);
   }
-  .picture {
+  .frame {
     aspect-ratio: 16 / 9;
   }
   .img {
@@ -457,7 +492,7 @@
     margin: 0 calc(-1 * var(--s3-gutter)) 0 0;
     min-block-size: 0;
   }
-  .picture {
+  .frame {
     aspect-ratio: auto;
   }
   .img {
@@ -465,5 +500,13 @@
   }
   .photoCap {
     padding-inline: 0 var(--s3-gutter);
+  }
+}
+
+/* ---- Wide spreads (1600px and up): the drawing takes the height the
+   headline leaves, so the page closes above the fold without a dead band. */
+@media (min-width: 1600px) {
+  .plate {
+    --ph: clamp(300px, 43vh, 480px);
   }
 }

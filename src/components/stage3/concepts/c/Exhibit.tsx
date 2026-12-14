@@ -15,7 +15,9 @@ import s from "./conceptC.module.css";
    Poster first: the server renders the still from the same geometry, so the
    first paint is the finished drawing. Motion starts only while the figure
    is on screen, never under reduced motion (focus still reorganises the
-   drawing, instantly), and costs one path recompute per frame at 30 fps. */
+   drawing, instantly), and costs one path recompute per frame at 24 fps.
+   The focused practice is mirrored onto the section as data-tier, which
+   lights that tier in Fig. 1. */
 
 const PRACTICES: { id: PracticeId; n: string; name: string; line: string }[] = [
   { id: "grow", n: "03", name: "Grow", line: "Search, paid media and the conversion work that brings demand in." },
@@ -39,7 +41,12 @@ export function Exhibit() {
 
   useEffect(() => {
     focusRef.current = focus;
-  }, [focus]);
+    // Fig. 1 listens through the section: the chosen tier's light layer sweeps in.
+    const hero = ref.current?.closest<HTMLElement>("[data-concept-c]");
+    if (!hero) return;
+    if (focus) hero.dataset.tier = focus;
+    else delete hero.dataset.tier;
+  }, [focus, ref]);
 
   const apply = useCallback((d: Drawing) => {
     if (!paths.current && svgRef.current) paths.current = new Map([...svgRef.current.querySelectorAll("[data-k]")].map((el) => [el.getAttribute("data-k") ?? "", el]));
