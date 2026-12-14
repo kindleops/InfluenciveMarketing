@@ -10,21 +10,21 @@ const FEATURED = [
     kicker: "Example website · fictional architecture practice",
     title: "Fenwright, drawn to be built",
     text: "A complete practice website built from its brand kit: drawn plates, project schedules, an essay, and the editable source to make it yours.",
-    image: "/labs/previews/fenwright-site.webp",
+    image: "/labs/previews/site-fenwright.webp",
   },
   {
     href: "/preview/labs/playgrounds/optical-glass",
     kicker: "Playground · light and glass",
     title: "Optical glass",
     text: "Bend real typography through a lens you can drag, tune the refraction and dispersion, then export the image or the component settings.",
-    image: "/labs/previews/optical-glass.webp",
+    image: "/labs/previews/playground-optical-glass.webp",
   },
   {
     href: "/preview/labs/tools/oklch-palette",
     kicker: "Tool · colour",
     title: "OKLCH palette",
     text: "Perceptually even colour scales with a full contrast matrix, exported as CSS, Tailwind or design tokens. Nothing uploaded.",
-    image: "/labs/previews/oklch-palette.webp",
+    image: "/labs/previews/tool-oklch-palette.webp",
   },
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import { MegaMenu, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import { useUrlState } from "../../_site/url-state";
 import s from "./demo.module.css";
@@ -53,6 +53,11 @@ function Plate({ label, note }: { label: string; note?: string }) {
 export function Demo() {
   const [st, set] = useUrlState({ width: 1180, paper: false, preview: true }, (n) => ({ ...n, width: Math.min(1400, Math.max(340, n.width)) }));
   const wid = useId();
+  // On a narrow screen with no shared width, start at the screen's width so
+  // the phone sheet is what you see.
+  useEffect(() => {
+    if (window.innerWidth < 900 && !new URLSearchParams(window.location.search).has("width")) set("width", Math.max(340, window.innerWidth - 34));
+  }, [set]);
   return (
     <div className={s.wrap}>
       <div className={s.controls} role="group" aria-label="Demo settings">
@@ -79,6 +84,7 @@ export function Demo() {
             }
             sections={SECTIONS}
             currentId="platform"
+            defaultOpen="platform"
             renderPreview={st.preview ? (l) => <Plate label={l.label} note={l.note} /> : undefined}
             utilities={
               <a href="#start" className={s.cta}>

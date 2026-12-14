@@ -108,7 +108,7 @@ export function decodeSeeds(raw: string): Seed[] | null {
     const nl = Number(l);
     const nc = Number(c);
     const nh = Number(h);
-    if (!name || !(role in ROLES) || ![nl, nc, nh].every(Number.isFinite)) return null;
+    if (!name || !Object.hasOwn(ROLES, role) || ![nl, nc, nh].every(Number.isFinite)) return null;
     out.push({ name: sanitiseName(name), role: role as RoleKey, l: clamp(nl, 0, 1), c: clamp(nc, 0, 0.4), h: norm(nh) });
   }
   return out.length ? out : null;

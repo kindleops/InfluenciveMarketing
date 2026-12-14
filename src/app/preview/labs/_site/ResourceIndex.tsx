@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import catalog from "@/content/labs/catalog.generated.json";
 import { useUrlState } from "./url-state";
-import type { CatalogEntry } from "./LabsHeader";
+import { previewOf, type CatalogEntry } from "./LabsHeader";
 import s from "./index.module.css";
 
 /* Component discovery: the whole catalogue as one typographic index, with
@@ -102,8 +102,11 @@ export function ResourceIndex({ kind: fixedKind, title }: { kind?: string; title
 
         {shown ? (
           <aside className={s.pane} aria-label="Preview">
-            <p className={s.paneCode} aria-hidden="true">
-              {shown.code ?? KIND_LABEL[shown.kind]}
+            {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+            <img className={s.paneImg} src={previewOf(shown)} alt="" width={960} height={600} decoding="async" />
+            <p className={s.paneKicker}>
+              {shown.code ? `${shown.code} · ` : ""}
+              {KIND_LABEL[shown.kind]}
             </p>
             <p className={s.paneTitle}>{shown.title}</p>
             <p className={s.paneDesc}>{shown.description}</p>
@@ -113,7 +116,7 @@ export function ResourceIndex({ kind: fixedKind, title }: { kind?: string; title
               <dt>Version</dt>
               <dd>{shown.version}</dd>
               <dt>Licence</dt>
-              <dd>{shown.kind === "kit" ? "CC BY 4.0 (tokens MIT)" : shown.license}</dd>
+              <dd>{shown.kind === "kit" ? "Proposed kit terms (tokens MIT)" : shown.license}</dd>
               {"registry" in shown && shown.registry ? (
                 <>
                   <dt>Adds</dt>

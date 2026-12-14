@@ -109,11 +109,15 @@ export function ApprovalGate({
   const resultRef = useRef<HTMLParagraphElement>(null);
   const t = useRef({ armedAt: 0, firstPress: 0, holdStart: 0, holdTimer: 0, holdRaf: 0, deadline: 0, undoTimer: 0, tick: 0, warned: false });
   const cb = useRef({ onConfirm, onUndo, onExpire, onCancel, onStatusChange });
+  const statusNow = useRef<GateStatus>("idle");
+  /** The key that confirmed a hold; Undo ignores activation until it is released. */
+  const keyLock = useRef<string | null>(null);
   useEffect(() => {
     cb.current = { onConfirm, onUndo, onExpire, onCancel, onStatusChange };
   });
 
   const setStatus = useCallback((next: GateStatus) => {
+    statusNow.current = next;
     setStatusRaw(next);
     cb.current.onStatusChange?.(next);
   }, []);
@@ -144,7 +148,21 @@ export function ApprovalGate({
     window.clearInterval(x.tick);
   }, []);
 
-  useEffect(() => clearTimers, [clearTimers]);
+  // A confirmed action stays confirmed: if the gate goes away (unmount or a
+  // reset) during the undo window, the action is finalised, not lost.
+  const settlePending = useCallback(() => {
+    if (statusNow.current === "pending") {
+      statusNow.current = "done";
+      cb.current.onExpire?.();
+    }
+  }, []);
+  useEffect(
+    () => () => {
+      clearTimers();
+      settlePending();
+    },
+    [clearTimers, settlePending],
+  );
 
   // Return to the first state when the host asks.
   const firstReset = useRef(true);
@@ -154,9 +172,11 @@ export function ApprovalGate({
       return;
     }
     clearTimers();
+    settlePending();
+    statusNow.current = "idle";
     setStatusRaw("idle");
     setSay("");
-  }, [resetKey, clearTimers]);
+  }, [resetKey, clearTimers, settlePending]);
 
   const finish = useCallback(() => {
     clearTimers();
@@ -298,6 +318,16 @@ export function ApprovalGate({
             e.preventDefault();
             if (e.repeat || status === "holding") return;
             statusBeforeHold.current = status === "again" ? "again" : "armed";
+            // Focus moves to Undo while this key may still be down: lock Undo
+            // until the key is released, so auto-repeat or keyup cannot undo.
+            const key = e.key;
+            keyLock.current = key;
+            const release = (ev: globalThis.KeyboardEvent) => {
+              if (ev.key !== key) return;
+              window.removeEventListener("keyup", release, true);
+              window.setTimeout(() => (keyLock.current = null), 0);
+            };
+            window.addEventListener("keyup", release, true);
             startHold();
           },
           onKeyUp: (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -410,7 +440,21 @@ export function ApprovalGate({
             <p className={s.count}>
               Final in <b>{secs(left)} s</b>
             </p>
-            <button ref={undoBtn} type="button" className={s.undo} onClick={undo}>
+            <button
+              ref={undoBtn}
+              type="button"
+              className={s.undo}
+              onClick={(e) => {
+                if (keyLock.current) {
+                  e.preventDefault();
+                  return;
+                }
+                undo();
+              }}
+              onKeyDown={(e) => {
+                if (keyLock.current && (e.key === "Enter" || e.key === " ")) e.preventDefault();
+              }}
+            >
               Undo
             </button>
           </div>

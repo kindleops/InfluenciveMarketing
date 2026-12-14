@@ -19,22 +19,20 @@ ${FICTIONAL_LINE}
 PROPOSED TERMS, PENDING REVIEW BY COUNSEL. NOT LEGAL ADVICE.
 
 1. Kit artwork, layouts, dielines and guidelines (everything in this archive
-   except tokens/ and css/): Creative Commons Attribution 4.0 International
-   (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/legalcode
-   Credit: "Halvarre kit by Ascervon Labs (fictional brand), CC BY 4.0".
+   except tokens/ and css/): PROPOSED TERMS, PENDING LEGAL REVIEW.
+   You may use and adapt them, including in commercial work, and keep what
+   you make. You may not redistribute or resell the unchanged kit assets, as
+   a kit, template or asset pack. Credit is appreciated:
+   "Halvarre kit by Ascervon Labs (fictional brand)".
 
 2. tokens/ and css/: MIT licence (text below).
 
 3. Not licensed: the Halvarre name, wordmark and mark as the identity of a
-   real business, product or service. CC BY 4.0 does not grant trademark
-   rights (its section 2(b)(2)). Halvarre is fictional; the name has had a
-   general web search only, not a trademark search.
+   real business, product or service. Halvarre is fictional; the name has had
+   a general web search only, not a trademark search.
 
-4. Founder decision D3 (direction approved, wording pending counsel): you may
-   use what you learn from this kit in commercial work; you may not
-   redistribute or resell the kit's creative assets unchanged, as a kit or a
-   template. CC BY 4.0 by itself permits redistribution, so the final wording
-   of this condition is with counsel. Until then, please treat it as a request.
+4. Until the final wording is published, treat the terms in point 1 as the
+   conditions on which the kit is shared.
 
 5. Fonts are not included. Newsreader and Archivo are licensed by their
    authors under the SIL Open Font License 1.1.

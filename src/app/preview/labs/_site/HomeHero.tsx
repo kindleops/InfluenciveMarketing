@@ -1,47 +1,108 @@
 "use client";
 
 import Link from "next/link";
-import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { CausticField } from "@/labs/ui/caustic-field/CausticField";
+import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
 import s from "./home.module.css";
 
-/* The Labs front door: the founder's line set with the Founding Collection's
-   own width-axis headline (move the pointer across it), and the rooms of Labs
-   with real counts from the catalogue. */
+/* The Labs front door is a working stage, not a slogan: the Founding
+   Collection's caustic field lights the room, and a real optical-glass lens
+   (component U2) drifts across the name, refracting the letters beneath it.
+   Drag the lens. Under reduced motion it rests over the name and the
+   caustics hold one still frame. The lens is decorative (aria-hidden): every
+   word on the stage is ordinary text. */
 
-export function HomeHero({ counts }: { counts: { label: string; href: string; n: number; line: string }[] }) {
-  const open = () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+type P = { x: number; y: number };
+
+export function HomeHero() {
+  const stage = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<P>({ x: 0.62, y: 0.5 });
+  const drag = useRef<{ dx: number; dy: number } | null>(null);
+  const held = useRef(false);
+
+  // A slow Lissajous drift across the name; stops while held and under reduced motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (stage.current) io.observe(stage.current);
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (held.current || !visible || document.hidden) return;
+      const t = (now - t0) / 1000;
+      setPos({ x: 0.5 + 0.3 * Math.sin(t * 0.16), y: 0.5 + 0.16 * Math.sin(t * 0.23 + 1.2) });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, []);
+
+  const toLocal = (e: RPointerEvent) => {
+    const r = stage.current!.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  };
+  const down = (e: RPointerEvent<HTMLDivElement>) => {
+    const p = toLocal(e);
+    drag.current = { dx: p.x - pos.x, dy: p.y - pos.y };
+    held.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const move = (e: RPointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const p = toLocal(e);
+    setPos({ x: Math.min(0.95, Math.max(0.05, p.x - drag.current.dx)), y: Math.min(0.92, Math.max(0.08, p.y - drag.current.dy)) });
+  };
+  const up = () => {
+    drag.current = null;
+  };
+
   return (
     <section className={s.hero} aria-labelledby="labs-title">
-      <div className={s.heroField} aria-hidden="true" />
+      <div className={s.heroField} aria-hidden="true">
+        <CausticField ink="#07080a" light="#6d86ff" intensity={0.7} scale={480} speed={0.3} seed={7} className={s.heroCaustic} />
+      </div>
       <div className={s.heroInner}>
-        <p className={s.heroKicker}>Ascervon Labs · free resources for people who build</p>
-        <h1 id="labs-title" className={s.srOnly}>
-          Ascervon Labs: create, explore, build
-        </h1>
-        <div className={s.heroLines} aria-hidden="true">
-          <WidthAxisHeadline as="p" text="Create." trigger="pointer" to={{ width: 118, weight: 800 }} peakWidth={62} className={s.heroLine} />
-          <WidthAxisHeadline as="p" text="Explore." trigger="pointer" to={{ width: 118, weight: 800 }} peakWidth={62} className={s.heroLine} />
-          <WidthAxisHeadline as="p" text="Build." trigger="pointer" to={{ width: 118, weight: 800 }} peakWidth={62} className={s.heroLine} />
+        <p className={s.heroKicker}>Founding Collection · local preview</p>
+        <div ref={stage} className={s.stage}>
+          <h1 id="labs-title" className={s.heroName}>
+            <span>Ascervon</span> <span>Labs</span>
+          </h1>
+          <div
+            className={s.lensHandle}
+            style={{ left: `${pos.x * 100}%`, top: `${pos.y * 100}%` }}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+            onPointerEnter={() => (held.current = true)}
+            onPointerLeave={() => {
+              if (!drag.current) held.current = false;
+            }}
+            aria-hidden="true"
+          >
+            <OpticalGlass className={s.lens} radius={999} bezel={46} refraction={1.52} dispersion={0.6} thickness={56} blur={0} tint="#ffffff" opacity={0.03} profile="convex">
+              {null}
+            </OpticalGlass>
+          </div>
         </div>
-        <div className={s.heroSide}>
+        <div className={s.heroFoot}>
           <p className={s.heroStatement}>
-            Components, brand systems, tools and experiments, made to the standard Ascervon delivers to clients. Free to use, with the source.
+            Original components, brand systems, tools and experiments, made to the standard Ascervon delivers to clients. Free, with the source. Drag the glass:
+            it is one of them.
           </p>
-          <button type="button" className={s.heroSearch} onClick={open}>
-            <span>Search Labs</span>
-            <kbd>Ctrl K</kbd>
-          </button>
-          <ul className={s.rooms}>
-            {counts.map((c) => (
-              <li key={c.href}>
-                <Link href={c.href} className={s.room}>
-                  <span className={s.roomN}>{c.n}</span>
-                  <span className={s.roomLabel}>{c.label}</span>
-                  <span className={s.roomLine}>{c.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Start here" className={s.heroPaths}>
+            <Link href="/preview/labs/ui">Components</Link>
+            <Link href="/preview/labs/tools">Tools</Link>
+            <Link href="/preview/labs/kits">Brand kits</Link>
+            <Link href="/preview/labs/sites/fenwright">Example website</Link>
+            <Link href="/preview/labs/playgrounds/optical-glass">Playground</Link>
+          </nav>
+          <p className={s.heroLine}>Create. Explore. Build.</p>
         </div>
       </div>
     </section>

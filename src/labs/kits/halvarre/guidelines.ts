@@ -79,7 +79,7 @@ export function guidelinesParts(cfg: KitConfig, where: "page" | "file"): { css: 
 
   sheets.push({
     title: "Licence",
-    html: `<h2>Licence and use</h2><ul class="rules"><li><b>Kit artwork and guidelines:</b> CC BY 4.0, credit "Halvarre kit by Ascervon Labs (fictional brand)".</li><li><b>Tokens and CSS:</b> MIT.</li><li><b>Not licensed:</b> the Halvarre name, wordmark or mark as the identity of a real business, product or service.</li><li><b>Allowed:</b> commercial use of what you learn from the kit. <b>Not allowed (proposed, decision D3, pending counsel):</b> redistributing or reselling the unchanged kit assets as a kit or template.</li><li><b>Example data:</b> products, formulas, batch numbers and addresses are fictional. Nothing here is a product or a skincare claim.</li></ul><p class="note">Proposed terms, pending review by counsel. Not legal advice.</p>`,
+    html: `<h2>Licence and use</h2><ul class="rules"><li><b>Kit artwork and guidelines:</b> use and adapt them, including commercially; credit appreciated: "Halvarre kit by Ascervon Labs (fictional brand)".</li><li><b>Tokens and CSS:</b> MIT.</li><li><b>Not licensed:</b> the Halvarre name, wordmark or mark as the identity of a real business, product or service.</li><li><b>Allowed:</b> commercial use of what you learn from the kit. <b>Not allowed:</b> redistributing or reselling the unchanged kit assets as a kit or template.</li><li><b>Example data:</b> products, formulas, batch numbers and addresses are fictional. Nothing here is a product or a skincare claim.</li></ul><p class="note">Proposed terms, pending review by counsel. Not legal advice.</p>`,
   });
 
   const total = sheets.length;

@@ -86,8 +86,8 @@
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 7677,
-        "sourceSha256": "f507c9393757daf4cb1ac1dc5af410e153176440e476c6b98f8df521a8926fe6"
+        "sourceGzipBytes": 8082,
+        "sourceSha256": "d1d013d4c26b464ab9912b1219c7156ca337a493d6cc96f9e388d593ad0a6ddf"
       },
       "files": [
         {
@@ -234,8 +234,8 @@
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 4944,
-        "sourceSha256": "e9ff495c78eb7ced44f5f16048d461b23dc70f58840cb4e5fd553bc914722229"
+        "sourceGzipBytes": 5042,
+        "sourceSha256": "25c01ab9a3fc7ab22216828589e5aece501472e489114a77d315e290a624011a"
       },
       "files": [
         {
@@ -269,18 +269,18 @@
           "animationLibrary": "none"
         },
         "accessibility": "Uses the disclosure pattern, not ARIA menus (those are for application menus): triggers are buttons with aria-expanded and aria-controls, each panel follows its trigger in the DOM so Tab order is natural, and the current section is marked with aria-current. The preview pane is decorative (aria-hidden); every fact in it is also in the link text.",
-        "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens, Escape closes the sheet and returns focus to the Menu button.",
+        "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens the open sheet keeps Tab within itself and its Close button, and Escape closes it and returns focus to the Menu button.",
         "reducedMotion": "Panels, the phone sheet and the chevrons appear and change without movement; nothing else is animated.",
         "responsive": "Switches to a full-height sheet with accordion sections when the navigation itself is narrower than 900px (a container query, so it adapts to its slot, not just the viewport). Utilities are docked at the bottom of the sheet, in thumb reach. The page behind does not scroll while the sheet is open.",
         "browsers": "Container queries, the hidden attribute and dialog-free disclosure: current Chromium, Firefox and Safari.",
         "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass linkAs to render Next.js Link (or your router's link) instead of <a>.",
         "code": "U12",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 5787,
-        "sourceSha256": "4eb5a93ca54acc0133f61d54300ad6582084b08e1f6783c518b7288583024364"
+        "sourceGzipBytes": 6138,
+        "sourceSha256": "1cbe472daa5a955f84df703dbed4127239aaf9e380017cef33ed7a19ee6a4702"
       },
       "files": [
         {

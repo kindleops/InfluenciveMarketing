@@ -13,7 +13,13 @@ export type Widen<T> = { [K in keyof T]: T[K] extends boolean ? boolean : T[K] e
 
 export function useUrlState<D extends Record<string, Primitive>>(initial: D, accept: (next: Widen<D>) => Widen<D> = (n) => n) {
   type T = Widen<D>;
-  const defaults = initial as unknown as T;
+  // Defaults and the validator are captured once, so callers may pass inline
+  // objects without re-running the effects on every render.
+  const [defaults] = useState(() => initial as unknown as T);
+  const acceptRef = useRef(accept);
+  useEffect(() => {
+    acceptRef.current = accept;
+  });
   const [state, setState] = useState<T>(defaults);
   const loaded = useRef(false);
   // The commit that read the URL must not write it back (Strict Mode runs
@@ -23,7 +29,8 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const next = { ...defaults };
-    for (const [k, d] of Object.entries(defaults) as [keyof T & string, Primitive][]) {
+    for (const k of Object.keys(defaults) as (keyof T & string)[]) {
+      const d = defaults[k] as Primitive;
       const raw = q.get(k);
       if (raw === null) continue;
       if (typeof d === "number" && Number.isFinite(Number(raw))) (next as Record<string, Primitive>)[k] = Number(raw);
@@ -32,10 +39,8 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
     }
     loaded.current = true;
     skipWrite.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the URL once after hydration
-    setState(accept(next));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    setState(acceptRef.current(next));
+  }, [defaults]);
 
   useEffect(() => {
     if (!loaded.current) return;
@@ -49,10 +54,13 @@ export function useUrlState<D extends Record<string, Primitive>>(initial: D, acc
       else q.set(k, typeof v === "boolean" ? (v ? "1" : "0") : String(v));
     }
     const qs = q.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+    const search = qs ? `?${qs}` : "";
+    // Only touch history when the query actually changes (browsers rate-limit replaceState).
+    if (search === window.location.search) return;
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
   }, [state, defaults]);
 
-  const set = useCallback(<K extends keyof T>(k: K, v: T[K]) => setState((s) => accept({ ...s, [k]: v })), [accept]);
+  const set = useCallback(<K extends keyof T>(k: K, v: T[K]) => setState((s) => acceptRef.current({ ...s, [k]: v })), []);
   const reset = useCallback(() => setState(defaults), [defaults]);
   return [state, set, reset] as const;
 }

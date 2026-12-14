@@ -44,6 +44,8 @@ export type MegaMenuProps = {
   utilities?: ReactNode;
   /** The section to mark as current (aria-current on its trigger). */
   currentId?: string;
+  /** A section to show open on first render (for demos and landing states). */
+  defaultOpen?: string;
   /** Renders links. Defaults to <a>; pass Next's Link for client navigation. */
   linkAs?: (props: { href: string; className?: string; children: ReactNode; onClick?: () => void; onFocus?: () => void; onMouseEnter?: () => void; "aria-current"?: "page" }) => ReactNode;
 };
@@ -57,9 +59,9 @@ const DefaultLink: NonNullable<MegaMenuProps["linkAs"]> = ({ href, children, ...
   </a>
 );
 
-export function MegaMenu({ label, brand, sections, renderPreview, utilities, currentId, linkAs = DefaultLink }: MegaMenuProps) {
+export function MegaMenu({ label, brand, sections, renderPreview, utilities, currentId, defaultOpen, linkAs = DefaultLink }: MegaMenuProps) {
   const id = useId();
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(defaultOpen ?? null);
   const [focus, setFocus] = useState<{ section: string; link: MegaLink } | null>(null);
   const [sheet, setSheet] = useState(false);
   const [sheetSection, setSheetSection] = useState<string | null>(null);
@@ -99,6 +101,27 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
       if (e.key === "Escape") {
         setSheet(false);
         sheetButton.current?.focus();
+        return;
+      }
+      // Keep Tab inside the open sheet (and its Close button), as for a dialog.
+      if (e.key !== "Tab") return;
+      const sheetEl = document.getElementById(`${id}-sheet`);
+      if (!sheetEl || !sheetButton.current) return;
+      const items = [sheetButton.current, ...sheetEl.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(
+        (el) => el.offsetParent !== null || el === sheetButton.current,
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || !items.includes(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     const prev = document.documentElement.style.overflow;
@@ -108,7 +131,7 @@ export function MegaMenu({ label, brand, sections, renderPreview, utilities, cur
       document.documentElement.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
     };
-  }, [sheet]);
+  }, [sheet, id]);
 
   // Growing past the phone width closes the sheet.
   useEffect(() => {

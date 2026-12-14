@@ -18,9 +18,12 @@ export type CatalogEntry = (typeof catalog)[number];
 const FAMILY_ORDER = ["Cinematic", "Motion", "Functional", "Intelligence", "Engineering"];
 const KIND_LABEL: Record<string, string> = { component: "Component", tool: "Tool", playground: "Playground", kit: "Brand kit", site: "Example website" };
 
+/** Component links stay short (the preview pane shows the work); other links carry one line. */
 function linkOf(e: CatalogEntry): MegaLink {
-  return { label: e.title, href: e.href, note: e.description.split(/(?<=\.)\s/)[0], badge: e.fictional ? "Fictional" : undefined };
+  return { label: e.title, href: e.href, note: e.kind === "component" ? undefined : e.description.split(/(?<=\.)\s/)[0], badge: e.fictional ? "Fictional" : undefined };
 }
+
+export const previewOf = (e: { kind: string; slug: string }) => `/labs/previews/${e.kind}-${e.slug}.webp`;
 
 export function buildSections(entries: CatalogEntry[]): MegaSection[] {
   const of = (k: string) => entries.filter((e) => e.kind === k);
@@ -39,7 +42,8 @@ function Preview({ link }: { link: MegaLink }) {
   if (!e) return null;
   return (
     <div className={s.preview}>
-      <p className={s.previewCode}>{e.code ?? KIND_LABEL[e.kind]}</p>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+      <img className={s.previewImg} src={previewOf(e)} alt="" width={480} height={300} loading="lazy" decoding="async" />
       <p className={s.previewKind}>
         {KIND_LABEL[e.kind]}
         {e.family ? ` · ${e.family}` : ""} · v{e.version}
@@ -54,10 +58,13 @@ function Preview({ link }: { link: MegaLink }) {
   );
 }
 
+const ownsShortcut = () => !document.querySelector("[data-own-palette]");
+
 export function LabsHeader({ division }: { division: Division }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  useCommandPaletteShortcut(setOpen);
+  // Pages with their own palette (data-own-palette) keep Ctrl+K for themselves.
+  useCommandPaletteShortcut(setOpen, ownsShortcut);
   const entries = catalog as CatalogEntry[];
   const sections = useMemo(() => buildSections(entries), [entries]);
   const commands = useMemo<Command[]>(

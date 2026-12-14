@@ -43,6 +43,25 @@ const FORBIDDEN = [
   [/stage3/i, "references Stage 3 code"],
 ];
 
+const IMPORT = /(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|import\s+["']([^"']+)["']/g;
+const BUILTIN = new Set(["react", "react-dom", "react/jsx-runtime"]);
+
+/** Every import must be React, a declared dependency, a shipped sibling or the shared runtime. */
+function checkImports(file, content, siblings, deps) {
+  for (const m of content.matchAll(IMPORT)) {
+    const spec = m[1] ?? m[2] ?? m[3];
+    if (spec.startsWith("@/labs/lib/")) continue;
+    if (spec.startsWith("./")) {
+      const name = spec.slice(2);
+      if (![name, `${name}.ts`, `${name}.tsx`].some((n) => siblings.has(n))) throw new Error(`${file}: imports ${spec}, which its item.json does not ship`);
+      continue;
+    }
+    const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
+    if (BUILTIN.has(spec) || BUILTIN.has(pkg) || deps.has(pkg)) continue;
+    throw new Error(`${file}: imports "${spec}", which is not React or a declared dependency`);
+  }
+}
+
 function shippedSource(file, content) {
   for (const [rx, why] of FORBIDDEN) if (rx.test(content)) throw new Error(`${file}: shipped source ${why} (${rx})`);
   if (!/MIT licence/.test(content)) throw new Error(`${file}: missing the "MIT licence" header`);
@@ -74,8 +93,12 @@ for (const [area, kind] of Object.entries(AREAS)) {
       let gz = 0;
       const files = [];
       const libQueue = [];
+      const siblings = new Set(m.files.map((f) => f.path));
+      const deps = new Set((m.dependencies ?? []).map((d) => (d.startsWith("@") ? d.split("@").slice(0, 2).join("@") : d.split("@")[0])));
       for (const f of m.files) {
-        const { content, libs } = shippedSource(`${dir.name}/${f.path}`, readFileSync(join(base, f.path), "utf8"));
+        const raw = readFileSync(join(base, f.path), "utf8");
+        if (/\.tsx?$/.test(f.path)) checkImports(`${dir.name}/${f.path}`, raw, siblings, deps);
+        const { content, libs } = shippedSource(`${dir.name}/${f.path}`, raw);
         gz += gzipSync(content).length;
         libQueue.push(...libs);
         files.push({ path: `registry/ascervon/ui/${m.name}/${f.path}`, type: "registry:component", target: `components/ascervon/${m.name}/${f.path}`, content });

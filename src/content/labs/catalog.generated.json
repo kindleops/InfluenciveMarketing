@@ -8,7 +8,7 @@
     "category": "Navigation",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -22,7 +22,7 @@
     "href": "/preview/labs/ui/mega-menu",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 5787,
+      "sourceGzipBytes": 6138,
       "files": [
         "components/ascervon/mega-menu/MegaMenu.tsx",
         "components/ascervon/mega-menu/mega-menu.module.css",
@@ -52,7 +52,7 @@
     "href": "/preview/labs/ui/approval-gate",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7677,
+      "sourceGzipBytes": 8082,
       "files": [
         "components/ascervon/approval-gate/ApprovalGate.tsx",
         "components/ascervon/approval-gate/approval-gate.module.css",
@@ -268,7 +268,7 @@
     "href": "/preview/labs/ui/command-palette",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 4944,
+      "sourceGzipBytes": 5042,
       "files": [
         "components/ascervon/command-palette/CommandPalette.tsx",
         "components/ascervon/command-palette/command-palette.module.css"
@@ -314,8 +314,8 @@
     "category": "Brand kit",
     "family": null,
     "collection": "C0",
-    "version": "1.0.0",
-    "license": "CC-BY-4.0 (kit); MIT (tokens and CSS)",
+    "version": "0.1.0",
+    "license": "Proposed brand-asset terms, pending legal review; MIT (tokens and CSS)",
     "status": "founding collection",
     "tags": [
       "brand kit",
@@ -339,7 +339,7 @@
     "family": "Luxury",
     "collection": "C0",
     "version": "0.1.0",
-    "license": "CC-BY-4.0 (kit) AND MIT (tokens, CSS)",
+    "license": "Kit terms proposed (pending legal review) AND MIT (tokens, CSS)",
     "status": "founding collection",
     "tags": [
       "brand kit",
@@ -387,8 +387,8 @@
     "category": "Example website",
     "family": null,
     "collection": "C0",
-    "version": "1.0.0",
-    "license": "MIT (source); CC BY 4.0 (words, drawings and identity)",
+    "version": "0.1.0",
+    "license": "MIT (source code); proposed brand-asset terms, pending legal review (words, drawings, identity)",
     "status": "founding collection",
     "tags": [
       "website",

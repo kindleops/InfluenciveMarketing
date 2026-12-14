@@ -54,8 +54,14 @@ public/labs/r/                             generated registry JSON (static asset
 ```
 
 - `src/labs/` is deliberately outside `src/components/` so the shipped source has no imports
-  from the site (`@/server`, `@/config`, Stage 3). A lint rule (`no-restricted-imports`)
-  enforces this: whatever a visitor installs must build on its own.
+  from the site (`@/server`, `@/config`, Stage 3). The registry build
+  (`scripts/labs-registry.mjs`) enforces this. Every shipped import must be one of:
+  - React;
+  - a package declared in `item.json`;
+  - a sibling file the manifest ships;
+  - the shared `@/labs/lib/ascervon-*` runtime.
+
+  Anything else fails the build, so whatever a visitor installs builds on its own.
 - Pages use `generateStaticParams` over the typed registries, so the build fails if a
   registry entry has no page or a page has no entry.
 - The Labs layout loads the existing self-hosted fonts (`src/components/stage3/fonts.ts` is

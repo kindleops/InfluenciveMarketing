@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CommandPalette, scoreMatch, type Command } from "@/labs/ui/command-palette/CommandPalette";
+import { CommandPalette, scoreMatch, useCommandPaletteShortcut, type Command } from "@/labs/ui/command-palette/CommandPalette";
 import { useUrlState } from "../../_site/url-state";
 import s from "./demo.module.css";
 
@@ -15,6 +15,7 @@ export function Demo() {
   const [open, setOpen] = useState(false);
   const [log, setLog] = useState<string[]>(["Example data: nothing here changes a real project."]);
   const [st, set] = useUrlState({ grouped: true, pages: true, probe: "rev" });
+  useCommandPaletteShortcut(setOpen);
 
   const commands = useMemo<Command[]>(() => {
     const act = (label: string, i: number): Command => ({ id: `a${i}`, label, group: st.grouped ? "Actions" : undefined, hint: i < 3 ? `⌘${i + 1}` : undefined, onSelect: () => setLog((l) => [`Ran “${label}”`, ...l].slice(0, 6)) });
@@ -33,7 +34,7 @@ export function Demo() {
   );
 
   return (
-    <div className={s.wrap}>
+    <div className={s.wrap} data-own-palette="">
       <div className={s.stage}>
         <p className={s.kicker}>Example data · a fictional drawing tool</p>
         <button type="button" className={s.open} onClick={() => setOpen(true)}>

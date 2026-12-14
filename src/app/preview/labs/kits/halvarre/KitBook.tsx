@@ -155,7 +155,7 @@ export function KitBook() {
         <span>Brand Studio</span>
         <span>K5 · Luxury</span>
         <span>v{KIT_VERSION}</span>
-        <span>Kit CC BY 4.0 · tokens MIT</span>
+        <span>Kit terms proposed · tokens MIT</span>
         <span>Founding Collection</span>
         <span className={s.stripFlag}>{FICTIONAL_LINE}</span>
       </p>
@@ -919,13 +919,13 @@ export function KitBook() {
               <h3 className={s.small}>Licence</h3>
               <dl>
                 <dt>Kit artwork, dielines, guidelines</dt>
-                <dd>CC BY 4.0. Credit &ldquo;Halvarre kit by Ascervon Labs (fictional brand)&rdquo;.</dd>
+                <dd>Use and adapt them, including in commercial work. Credit appreciated: &ldquo;Halvarre kit by Ascervon Labs (fictional brand)&rdquo;.</dd>
                 <dt>Tokens and CSS</dt>
                 <dd>MIT. Copyright (c) 2026 Ascervon.</dd>
                 <dt>Allowed</dt>
                 <dd>Commercial use of what you learn here: the method, the grid, the reasoning.</dd>
                 <dt>Not allowed</dt>
-                <dd>Using the Halvarre name, wordmark or mark as the identity of a real business, product or service. Redistributing or reselling the unchanged kit assets as a kit or template (founder decision D3; the wording is with counsel, because CC BY 4.0 alone permits redistribution).</dd>
+                <dd>Using the Halvarre name, wordmark or mark as the identity of a real business, product or service. Redistributing or reselling the unchanged kit assets as a kit, template or asset pack.</dd>
                 <dt>Fonts</dt>
                 <dd>Not included. Newsreader and Archivo are SIL OFL 1.1.</dd>
               </dl>

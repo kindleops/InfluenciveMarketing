@@ -195,14 +195,22 @@ export function Playground() {
     let raf = 0;
     const t0 = performance.now();
     const base = { x: live.current.x / 1000, y: live.current.y / 1000 };
+    // Only draw while the stage is on screen and the tab is visible (about 30 fps is plenty for a drift).
+    let onScreen = true;
+    let last = 0;
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting));
+    if (glCanvas.current) io.observe(glCanvas.current);
     const step = (now: number) => {
+      raf = requestAnimationFrame(step);
+      if (!onScreen || document.hidden || now - last < 31) return;
+      last = now;
       const t = (now - t0) / 1000;
       driftAt.current = { x: clamp(base.x + 0.16 * Math.sin(t * 0.23), 0.06, 0.94), y: clamp(base.y + 0.1 * Math.sin(t * 0.37), 0.06, 0.94) };
       draw();
-      raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       const at = driftAt.current;
       driftAt.current = null;

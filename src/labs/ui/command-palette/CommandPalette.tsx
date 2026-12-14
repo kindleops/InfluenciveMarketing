@@ -263,10 +263,17 @@ export function CommandPalette({ commands, open, onOpenChange, label = "Command 
   );
 }
 
-/** Opens the palette with Cmd+K or Ctrl+K, and with "/" when focus is not in a text field. */
-export function useCommandPaletteShortcut(setOpen: (open: boolean | ((o: boolean) => boolean)) => void) {
+const always = () => true;
+
+/**
+ * Opens the palette with Cmd+K or Ctrl+K, and with "/" when focus is not in a
+ * text field. Pass `when` to stand aside (for example, a site-wide palette
+ * yielding to a page that has its own).
+ */
+export function useCommandPaletteShortcut(setOpen: (open: boolean | ((o: boolean) => boolean)) => void, when: () => boolean = always) {
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!when()) return;
       const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -278,5 +285,5 @@ export function useCommandPaletteShortcut(setOpen: (open: boolean | ((o: boolean
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setOpen]);
+  }, [setOpen, when]);
 }

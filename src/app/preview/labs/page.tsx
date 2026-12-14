@@ -1,6 +1,6 @@
 import Link from "next/link";
 import catalog from "@/content/labs/catalog.generated.json";
-import { DIVISIONS, LabsChrome } from "./_site/LabsChrome";
+import { LabsChrome } from "./_site/LabsChrome";
 import type { CatalogEntry } from "./_site/LabsHeader";
 import { HomeHero } from "./_site/HomeHero";
 import { ResourceIndex } from "./_site/ResourceIndex";
@@ -9,18 +9,13 @@ import s from "./_site/home.module.css";
 
 export const metadata = { title: { absolute: "Ascervon Labs · local preview" } };
 
-const KIND_OF_DIVISION: Record<string, string> = { ui: "component", brand: "kit", tools: "tool", templates: "site", playgrounds: "playground" };
-
 export default function LabsHome() {
   const entries = catalog as CatalogEntry[];
-  const count = (k: string) => entries.filter((e) => e.kind === k).length;
   const founding = entries.filter((e) => e.collection === "C0");
   return (
     <LabsChrome division="home">
       <main id="main">
-        <HomeHero
-          counts={DIVISIONS.filter((d) => KIND_OF_DIVISION[d.id]).map((d) => ({ label: d.label, href: d.href, n: count(KIND_OF_DIVISION[d.id]), line: d.line }))}
-        />
+        <HomeHero />
 
         <div className={s.wrap}>
           <Featured />
@@ -36,18 +31,22 @@ export default function LabsHome() {
                 installed into a clean app and checked in three browser engines before it is listed.
               </p>
             </div>
-            <ol className={s.ledger}>
-              {founding.map((e) => (
-                <li key={e.href}>
-                  <Link href={e.href} className={s.ledgerRow}>
-                    <span className={s.ledgerCode}>{e.code ?? ""}</span>
-                    <span className={s.ledgerTitle}>{e.title}</span>
-                    <span className={s.ledgerKind}>{e.kind === "site" ? "Website" : e.kind === "kit" ? "Brand kit" : e.kind[0].toUpperCase() + e.kind.slice(1)}</span>
-                    <span className={s.ledgerVer}>v{e.version}</span>
-                  </Link>
-                </li>
+            <dl className={s.releaseFacts}>
+              {(["component", "tool", "kit", "site", "playground"] as const).map((k) => (
+                <div key={k}>
+                  <dt>{{ component: "Components", tool: "Tools", kit: "Brand kits", site: "Example website", playground: "Playground" }[k]}</dt>
+                  <dd>
+                    {founding
+                      .filter((e) => e.kind === k)
+                      .map((e) => (
+                        <Link key={e.href} href={e.href}>
+                          {e.title}
+                        </Link>
+                      ))}
+                  </dd>
+                </div>
               ))}
-            </ol>
+            </dl>
           </section>
 
           <ResourceIndex />
@@ -60,15 +59,11 @@ export default function LabsHome() {
               Every resource ships with a tutorial on its own page: how it works, the decisions behind it, and how to use it in your project. A full Academy will
               follow; these come first.
             </p>
-            <ul className={s.tutList}>
-              {entries
-                .filter((e) => e.kind === "component" || e.kind === "tool")
-                .map((e) => (
-                  <li key={e.href}>
-                    <Link href={`${e.href}#tutorial`}>{e.title}</Link>
-                  </li>
-                ))}
-            </ul>
+            <p className={s.lede}>
+              Start with <Link href="/preview/labs/ui/optical-glass#tutorial">how the optical glass bends light</Link>,{" "}
+              <Link href="/preview/labs/tools/oklch-palette">how perceptual colour scales are built</Link> or{" "}
+              <Link href="/preview/labs/ui/command-palette#tutorial">a command palette that lets the browser do the hard parts</Link>.
+            </p>
           </section>
 
           <section className={s.terms} aria-labelledby="terms-title">
@@ -87,7 +82,7 @@ export default function LabsHome() {
               <dt>Honest</dt>
               <dd>Every brand is fictional and labelled so. Example data is labelled. No invented numbers, users or reviews.</dd>
               <dt>Licensed</dt>
-              <dd>Code under MIT. Brand kits under CC BY 4.0, with their tokens under MIT. Each page states its licence.</dd>
+              <dd>Code and tokens under MIT. Brand-kit artwork under proposed terms, pending legal review: use and adapt it, including commercially, but do not resell the unchanged assets. Each page states its terms.</dd>
             </dl>
           </section>
 

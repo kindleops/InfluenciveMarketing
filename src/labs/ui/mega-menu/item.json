@@ -5,18 +5,35 @@
   "category": "Navigation",
   "family": "Functional",
   "code": "U12",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "collection": "C0",
   "status": "founding collection",
-  "tags": ["navigation", "menu", "header", "disclosure", "responsive"],
+  "tags": [
+    "navigation",
+    "menu",
+    "header",
+    "disclosure",
+    "responsive"
+  ],
   "example": "example.tsx",
   "dependencies": [],
-  "files": [{ "path": "MegaMenu.tsx" }, { "path": "mega-menu.module.css" }],
+  "files": [
+    {
+      "path": "MegaMenu.tsx"
+    },
+    {
+      "path": "mega-menu.module.css"
+    }
+  ],
   "meta": {
-    "budget": { "jsKbGzipDeclared": 4, "gpu": false, "animationLibrary": "none" },
+    "budget": {
+      "jsKbGzipDeclared": 4,
+      "gpu": false,
+      "animationLibrary": "none"
+    },
     "accessibility": "Uses the disclosure pattern, not ARIA menus (those are for application menus): triggers are buttons with aria-expanded and aria-controls, each panel follows its trigger in the DOM so Tab order is natural, and the current section is marked with aria-current. The preview pane is decorative (aria-hidden); every fact in it is also in the link text.",
-    "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens, Escape closes the sheet and returns focus to the Menu button.",
+    "keyboard": "Tab moves through triggers and links. Left and Right move between triggers (and switch the open panel). Down opens a panel and moves into its first link. Escape closes and returns focus to the trigger. On narrow screens the open sheet keeps Tab within itself and its Close button, and Escape closes it and returns focus to the Menu button.",
     "reducedMotion": "Panels, the phone sheet and the chevrons appear and change without movement; nothing else is animated.",
     "responsive": "Switches to a full-height sheet with accordion sections when the navigation itself is narrower than 900px (a container query, so it adapts to its slot, not just the viewport). Utilities are docked at the bottom of the sheet, in thumb reach. The page behind does not scroll while the sheet is open.",
     "browsers": "Container queries, the hidden attribute and dialog-free disclosure: current Chromium, Firefox and Safari.",

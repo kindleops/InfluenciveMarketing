@@ -91,6 +91,17 @@
   gap: 6px;
 }
 
+.previewImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 1px solid var(--l-line);
+  margin-bottom: 10px;
+  background: #111316;
+}
+
 .previewCode {
   margin: 0 0 6px;
   font-size: 64px;

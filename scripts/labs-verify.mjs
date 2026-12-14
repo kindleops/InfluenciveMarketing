@@ -52,9 +52,11 @@ mkdirSync(shotDir, { recursive: true });
 const sh = (cmd, a, opts = {}) => execFileSync(cmd, a, { cwd: app, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts });
 const git = (...a) => sh("git", a);
 
-// 0. reset the clean app to its baseline
-git("checkout", "-q", ".");
+// 0. reset the clean app to its baseline commit (index and working tree;
+//    `checkout .` alone would restore from an index a previous run staged)
+git("reset", "-q", "--hard", "HEAD");
 git("clean", "-fdq", "-e", "node_modules", "-e", ".next");
+if (git("status", "--porcelain").trim()) throw new Error("clean app did not reset to its baseline");
 
 const regDir = join(ROOT, "public/labs/r");
 const items = readdirSync(regDir)
@@ -95,6 +97,9 @@ for (const it of items) {
   report.items[it.name].idempotent = changed.length === 0 ? true : changed;
   git("add", "-A");
 }
+
+// Leave the app's index at the baseline; the working tree keeps this run's files for inspection.
+git("reset", "-q");
 
 // 2. compile
 const tsc = spawnSync("npx", ["tsc", "--noEmit"], { cwd: app, encoding: "utf8" });

@@ -12,7 +12,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 const [slug, outDir] = process.argv.slice(2);
 const zipAt = process.argv.indexOf("--zip");
@@ -25,7 +25,15 @@ if (!existsSync(join(SRC, "routes.ts"))) throw new Error(`no routes.ts in ${SRC}
 const pkgRoot = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const item = JSON.parse(readFileSync(join(SRC, "item.json"), "utf8"));
 
-rmSync(outDir, { recursive: true, force: true });
+// Safety: never delete anything that is not a previous package of this script.
+const target = resolve(outDir);
+if (target === "/" || target === resolve(process.env.HOME ?? "/") || ROOT.startsWith(target + "/") || target.startsWith(resolve(ROOT) + "/") || target === resolve(ROOT)) {
+  throw new Error(`refusing to package into ${target}: choose an empty directory outside the repository`);
+}
+if (existsSync(target) && readdirSync(target).length && !existsSync(join(target, ".labs-package"))) {
+  throw new Error(`refusing to overwrite ${target}: it is not empty and was not created by this script`);
+}
+rmSync(target, { recursive: true, force: true });
 mkdirSync(join(outDir, "src/app/[[...slug]]"), { recursive: true });
 
 // 1. The site source (allowlist: code, styles, fonts and their licences, README).
@@ -49,15 +57,20 @@ if (existsSync(pub)) cpSync(pub, join(outDir, "public"), { recursive: true });
 const paths = join(outDir, "src/site/paths.ts");
 writeFileSync(paths, readFileSync(paths, "utf8").replace(/export const BASE_PATH = "[^"]*";/, 'export const BASE_PATH = "";'));
 
-// Any leftover reference to this repository is a packaging error.
-let leftovers = "";
-try {
-  leftovers = execFileSync("grep", ["-rlP", `from ["']@/(?!site/)|stage3|preview/labs`, join(outDir, "src")], { encoding: "utf8" });
-} catch {
-  /* grep exits 1 when nothing matches: the good case */
-}
-const bad = leftovers.split("\n").filter((f) => f && !f.endsWith(".md") && !f.endsWith("paths.ts"));
-if (bad.length) throw new Error(`packaged files still refer to the Labs repository:\n${bad.map((f) => relative(outDir, f)).join("\n")}`);
+// Any leftover reference to this repository is a packaging error (portable JS scan, no grep flavours).
+const bad = [];
+const scan = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const f = join(dir, name);
+    if (statSync(f).isDirectory()) scan(f);
+    else if (/\.(tsx?|css)$/.test(name) && !name.endsWith("paths.ts")) {
+      const text = readFileSync(f, "utf8");
+      if (/from\s+["']@\/(?!site\/)/.test(text) || /stage3|preview\/labs/.test(text)) bad.push(relative(outDir, f));
+    }
+  }
+};
+scan(join(outDir, "src"));
+if (bad.length) throw new Error(`packaged files still refer to the Labs repository:\n${bad.join("\n")}`);
 
 // 3. The app shell.
 const header = `/* ${item.title} · ${item.fictional ? "fictional example website by Ascervon Labs" : "Ascervon Labs"} · MIT licence · Copyright (c) 2026 Ascervon */\n`;
@@ -141,7 +154,8 @@ writeFileSync(
   )}\n`,
 );
 writeFileSync(join(outDir, "next.config.ts"), `import type { NextConfig } from "next";\n\nconst config: NextConfig = { reactStrictMode: true };\n\nexport default config;\n`);
-writeFileSync(join(outDir, ".gitignore"), "node_modules\n.next\nnext-env.d.ts\n");
+writeFileSync(join(outDir, ".gitignore"), "node_modules\n.next\nnext-env.d.ts\n.labs-package\n");
+writeFileSync(join(outDir, ".labs-package"), `${slug}\n`);
 writeFileSync(
   join(outDir, "LICENSE"),
   `MIT License (code)
