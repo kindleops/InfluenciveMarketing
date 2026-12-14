@@ -16,7 +16,7 @@ import g from "./guidelines.module.css";
    fictional notice in its foot, so every page of a saved PDF carries it.
    Reads the same URL settings as the kit page. */
 
-const PAGES = 11;
+const PAGES = 12;
 
 function Sheet({ n, section: name, children, className }: { n: number; section: string; children: ReactNode; className?: string }) {
   return (
@@ -118,7 +118,7 @@ export function Guidelines() {
           </ul>
           <p className={g.label}>Contents</p>
           <ol className={g.toc}>
-            {["Positioning", "Wordmark and mark", "Clear space, sizes, misuse", "Palette", "Contrast and type", "Type scale and grid", "Drawing language", "Voice, card and letterhead", "Sheet, hoarding and social", "Tokens and licence"].map((x, i) => (
+            {["Positioning", "Wordmark and mark", "Clear space, sizes, misuse", "Palette", "Contrast and type", "Type scale and grid", "Drawing language", "Voice, card and letterhead", "Drawing sheet and hoarding", "Social posts", "Tokens and licence"].map((x, i) => (
               <li key={x}>
                 <span>{x}</span>
                 <span>{i + 2}</span>
@@ -362,14 +362,20 @@ export function Guidelines() {
 
         <Sheet n={10} section="08 Applications">
           <TitleBlockSheet wdth={W} pen={P} id="gl-sheet" />
+          <p className={g.small}>Drawing sheet, A3 landscape: the signature application. Title block on the right, revision table, grid zones.</p>
           <Hoarding wdth={W} pen={P} id="gl-hoarding" />
+          <p className={g.small}>Site hoarding panel, 2440 × 1220 mm.</p>
+        </Sheet>
+
+        <Sheet n={11} section="08 Applications">
           <div className={g.two}>
             <SocialSquare wdth={W} pen={P} id="gl-sq" />
             <SocialPortrait wdth={W} pen={P} id="gl-pt" />
           </div>
+          <p className={g.small}>Social posts, 1080 × 1080 and 1080 × 1350 px. The website hero and the email signature are shown live on the kit page.</p>
         </Sheet>
 
-        <Sheet n={11} section="09 Tokens and licence">
+        <Sheet n={12} section="09 Tokens and licence">
           <h2 className={g.h2}>Tokens</h2>
           <p className={g.body}>Design tokens in DTCG 2025.10 JSON and CSS custom properties, derived from four colours and four type settings by the rules in the example website&rsquo;s tokens.ts. Download them from the kit page.</p>
           <table className={g.table}>

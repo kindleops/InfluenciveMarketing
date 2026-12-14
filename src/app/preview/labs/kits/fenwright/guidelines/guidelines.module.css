@@ -245,7 +245,7 @@
 
 .conventions li {
   border: 0.3mm solid var(--fw-rule);
-  padding: 2mm;
+  padding: 1.5mm 2mm;
   display: grid;
   gap: 1mm;
 }
@@ -263,7 +263,7 @@
 .toc li {
   display: flex;
   justify-content: space-between;
-  padding: 1.6mm 0;
+  padding: 1mm 0;
   border-bottom: 0.3mm solid var(--fw-rule);
   font-size: 10pt;
 }
