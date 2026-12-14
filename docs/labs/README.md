@@ -3,10 +3,11 @@
 Status, 14 Dec 2026:
 
 - the plan was **approved in principle** (F-13D-LABS; decisions in `DECISIONS.md`);
-- the **Founding Collection (C0) is built for local review**;
+- the **Founding Collection (C0) is built for local review**, and the creative refinement
+  round (F-14D-REFINE, `DIRECTIVE-REFINEMENT.md`) is done;
 - nothing is deployed, published or posted.
 
-**Branch:** `claude/ascervon-labs`. Branch `claude/ascervon-labs`. Nothing is
+**Branch:** `claude/ascervon-labs`. Nothing is
 deployed, published, posted or purchased. This is a separate workstream from the Phase II
 redesign; it does not edit the Stage 3 flagships or spread their look.
 
@@ -62,6 +63,21 @@ are local only: they return 404 on any hosted environment and in any production 
 | Playground (1) | Optical glass |
 | Brand Studio (2 fictional kits) | Fenwright (architecture), Halvarre (skincare) |
 | Templates (1 example website) | Fenwright: a complete site, packaged as a standalone Next.js app (verified to install, typecheck and build) |
+| Playground, proof of concept | Composer (P2): one hero section composed from a controlled registry, exported as a React file. Not part of C0 unless the founder decides otherwise. |
+
+### Implemented and proposed
+
+| Implemented (local preview, verified) | Proposed, not built |
+|---|---|
+| Homepage with live hero, live gallery excerpt, brand switcher, playground demonstration, tutorials, collections and releases | Public `/labs` route group on ascervon.com and the Stage 3 navigation entry (D4, pending Phase II) |
+| Explore: gallery of working previews, searchable index, five curated collections | Published registry at a public URL (`npx shadcn add https://…`); today items install from local files |
+| Favourites in this browser only, random experiment, release notes | RSS for releases; any email or account features |
+| Component pages: preview stage (phone width, light, full screen, reset, share, downloads), documentation tabs, measured size, related resources | Light environment for the approval gate, agent run log, trace waterfall and wipe comparator |
+| Tools directory with live miniatures and hand-offs (palette to kits, easing to headline, accent to share head) | Kit tokens feeding the Composer; type pairing, gradient and image tools (doc 11) |
+| Fenwright and Halvarre launches, books, campaigns, downloads, contrast correction | Kit licence text (needs counsel; CC BY cannot carry no-resale) and trademark clearance |
+| Composer proof of concept with export that builds in a clean app | Composer with more slots, sections and kit tokens (doc 17, roadmap) |
+| Clean-app install verification in Chromium, Firefox and WebKit (doc 15) | Real-device Safari and real-GPU checks; screen-reader testing |
+| Infrastructure diagnosis with a tested fix (doc 16) | Applying that fix to the site (Phase II owner), staging measurement, privacy-preserving analytics (D6) |
 
 ### Scripts
 

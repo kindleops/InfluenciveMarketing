@@ -121,8 +121,8 @@ const TARGETS = [
     path: "/preview/labs/explore",
     interactions: [
       { name: "gallery-filter", act: async (p) => { await scroll(p, 900); await click(p, "radio", "Tools"); await wait(p, 1200); await click(p, "radio", "Components"); await wait(p, 1200); await click(p, "radio", "Everything"); await wait(p, 600); } },
-      { name: "index-view", act: async (p) => { if (!(await click(p, "radio", "Index")) && !(await click(p, "tab", "Index"))) await click(p, "button", "Index"); await wait(p, 1200); await scroll(p, 1600); } },
-      { name: "collections-view", act: async (p) => { if (!(await click(p, "radio", "Collections")) && !(await click(p, "tab", "Collections"))) await click(p, "button", "Collections"); await wait(p, 1200); await scroll(p, 1600); } },
+      { name: "index-view", act: async (p) => { await click(p, "button", /^Index/); await wait(p, 1200); await scroll(p, 1600); } },
+      { name: "collections-view", act: async (p) => { await click(p, "link", /^Collections Curated/); await wait(p, 1200); await scroll(p, 1600); } },
     ],
   },
   { resource: "collections", path: "/preview/labs/collections", interactions: [{ name: "browse", act: async (p) => scroll(p, 2400) }] },
@@ -131,7 +131,7 @@ const TARGETS = [
     resource: "command-palette-site",
     path: "/preview/labs",
     shots: false,
-    interactions: [{ name: "search-labs", act: async (p) => { await p.keyboard.press("Control+k"); await wait(p, 500); await p.keyboard.type("glass", { delay: 150 }); await wait(p, 700); await p.keyboard.press("ArrowDown"); await wait(p, 500); await p.keyboard.press("Enter"); await wait(p, 2000); } }],
+    interactions: [{ name: "search-labs", act: async (p) => { await p.keyboard.press("Control+k"); await wait(p, 500); await p.keyboard.type("glass", { delay: 150 }); await wait(p, 700); await p.keyboard.press("ArrowDown"); await wait(p, 500); await p.keyboard.press("Enter"); await wait(p, 4500); } }],
   },
   {
     resource: "mega-menu-site",
@@ -146,7 +146,7 @@ const TARGETS = [
   ui("caustic-field", async (p) => { await wait(p, 2500); await sliderKeys(p, 0, rep("ArrowRight", 10)); await wait(p, 1500); }),
   ui("wipe-comparator", async (p) => { await sliderKeys(p, 0, [...rep("ArrowLeft", 14), ...rep("ArrowRight", 28)]); }),
   ui("approval-gate", async (p) => { await scroll(p, 300); await click(p, "button", /Approve/); await wait(p, 2500); await click(p, "button", /Undo/); await wait(p, 1200); }),
-  ui("agent-run-log", async (p) => { await click(p, "button", /Replay|Play|Run/); await wait(p, 4000); }),
+  ui("agent-run-log", async (p) => { await tool(p, /^Replay/); await wait(p, 5000); }),
   ui("citation-answer", async (p) => { await p.keyboard.press("Tab"); for (let i = 0; i < 6; i++) { await p.keyboard.press("Tab"); await wait(p, 300); } await wait(p, 1000); }),
   ui("trace-waterfall", async (p) => { await sweep(p, 520, 300, 1100, 25); await wait(p, 1200); }),
   {
