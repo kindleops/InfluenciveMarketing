@@ -22,7 +22,7 @@ export default function CausticLive() {
     <div className={s.causticStage}>
       <CausticField className={s.causticField} ink="#07090b" light={sf.light} scale={300} speed={0.35} intensity={1} focus={2.4} dispersion={0.12} seed={sf.seed} fps={30} />
       <div className={s.causticCopy} aria-hidden="true">
-        <p className={s.causticKicker}>Saltgate Baths · fictional brand · example composition</p>
+        <p className={s.causticKicker}>Brinehall Baths · fictional brand · example composition</p>
         <p className={s.causticHead}>The pools open at six</p>
       </div>
       <div className={s.liveBar}>

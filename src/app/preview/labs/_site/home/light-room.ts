@@ -38,7 +38,7 @@ export type LightPreset = {
 const deg = Math.PI / 180;
 
 export const PRESETS: LightPreset[] = [
-  { id: "morning", label: "Morning", el: 4.2 * deg, sun: [7.6, 4.8, 2.7], skyLo: [0.56, 0.32, 0.19], skyHi: [0.07, 0.1, 0.22], sea: [0.006, 0.011, 0.018], expo: 0.42 },
+  { id: "morning", label: "Morning", el: 4.2 * deg, sun: [8.4, 4.9, 2.4], skyLo: [0.4, 0.22, 0.13], skyHi: [0.05, 0.075, 0.17], sea: [0.006, 0.011, 0.018], expo: 0.42 },
   { id: "noon", label: "Noon", el: 13 * deg, sun: [6.8, 6.6, 6.2], skyLo: [0.5, 0.58, 0.66], skyHi: [0.08, 0.17, 0.4], sea: [0.006, 0.02, 0.032], expo: 0.38 },
   { id: "dusk", label: "Dusk", el: 2.4 * deg, sun: [6.6, 2.4, 1.5], skyLo: [0.6, 0.24, 0.2], skyHi: [0.03, 0.035, 0.11], sea: [0.004, 0.005, 0.014], expo: 0.5 },
 ];
@@ -161,8 +161,8 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   const start = performance.now();
   const p0 = PRESETS[clamp(opts.preset ?? 0, 0, PRESETS.length - 1)];
   // `target` is where input or drift asks the light to be; `cur` follows it.
-  const target = { az: -0.28, elK: 1, px: 0, preset: PRESETS.indexOf(p0) };
-  const cur = { az: -0.28, elK: 1, px: 0 };
+  const target = { az: -0.06, elK: 1, px: 0, preset: PRESETS.indexOf(p0) };
+  const cur = { az: -0.06, elK: 1, px: 0 };
   const look = { el: p0.el, sun: [...p0.sun], skyLo: [...p0.skyLo], skyHi: [...p0.skyHi], sea: [...p0.sea], expo: p0.expo };
   let lastInput = -1e9;
 
@@ -205,9 +205,9 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     const aspect = w / Math.max(1, h);
     // One camera for wide screens, another for tall ones, blended between.
     const k = smooth(0.62, 1.35, aspect);
-    const cam = [mix(0.2, 0, k) + cur.px * mix(0.35, 0.55, k), mix(0.95, 1.15, k), mix(4.2, 8.2, k)];
-    const tgt = [mix(0.3, 0.1, k), mix(2.05, 1.45, k), -4.2];
-    const fov = mix(0.52, 0.3, k);
+    const cam = [mix(0.2, 0, k) + cur.px * mix(0.35, 0.55, k), mix(0.8, 1.15, k), mix(6.0, 8.2, k)];
+    const tgt = [mix(0.3, 0.1, k), mix(2.5, 1.45, k), -4.2];
+    const fov = mix(0.5, 0.3, k);
     const el = look.el * cur.elK;
     const sun = sunDir(cur.az, el);
     // Centre of the window's projection on the floor: where bounced light comes from.
@@ -241,7 +241,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     const t = (now - start) / 1000;
     if (ambientOn() && now - lastInput > 6000) {
       // A slow drift that starts from the still pose (periods of about 80 and 33 seconds).
-      target.az = -0.28 + 0.3 * Math.sin(t * 0.078) + 0.08 * Math.sin(t * 0.19);
+      target.az = -0.06 + 0.3 * Math.sin(t * 0.078) + 0.08 * Math.sin(t * 0.19);
       target.px = 0.25 * Math.sin(t * 0.05);
     }
     const jump = isStill();

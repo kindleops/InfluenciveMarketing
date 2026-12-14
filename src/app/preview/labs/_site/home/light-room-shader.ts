@@ -43,10 +43,12 @@ uniform vec4 u_col[7];
 #define NC 7
 const float BACK = -9.0;
 const float DEPTH = 0.7;
-const vec4 SLOT = vec4(-8.2, 0.3, 2.6, 3.0);
+const vec4 SLOT = vec4(-7.4, 0.3, 4.6, 3.0);
 const vec3 RMIN = vec3(-11.0, 0.0, -9.0);
 const vec3 RMAX = vec3(11.0, 5.6, 16.0);
 const vec3 IOR = vec3(1.508, 1.522, 1.548);
+/* The floor's spectral fringes use a wider spread than the glass itself, so they read at this scale. */
+const vec3 IORC = vec3(1.47, 1.52, 1.6);
 const float FAR = 1e9;
 
 float hash(vec2 p) {
@@ -76,7 +78,7 @@ vec3 outside(vec3 rd) {
   vec3 c;
   if (rd.y >= 0.0) {
     c = skyGrad(rd.y) + u_skyLo * 0.35 * exp(-rd.y * 30.0);
-    c += u_sunCol * (pow(s, 2400.0) * 26.0 + pow(s, 120.0) * 0.32 + pow(s, 9.0) * 0.07);
+    c += u_sunCol * (pow(s, 2600.0) * 30.0 + pow(s, 420.0) * 0.6 + pow(s, 36.0) * 0.1 + pow(s, 6.0) * 0.035);
   } else {
     float y = -rd.y;
     vec3 r = vec3(rd.x, y, rd.z);
@@ -124,7 +126,7 @@ vec3 colLight(vec3 p) {
       if (under > 0.0) {
         float soft = 0.01 + along * 0.009;
         float sh = 1.0 - smoothstep(r - soft, r + soft, q);
-        vec3 f = r * IOR / (2.0 * (IOR - 1.0));
+        vec3 f = r * IORC / (2.0 * (IORC - 1.0));
         vec3 w = max(r * abs(1.0 - along / f), vec3(0.022 + soft));
         vec3 x = q / w;
         vec3 band = (1.0 - smoothstep(vec3(0.78), vec3(1.0), x)) * (0.7 + 0.75 * x * x * x * x) * min(r / w, vec3(5.0));
@@ -155,9 +157,13 @@ vec3 floorShade(vec3 p) {
     vec4 c = u_col[i];
     ao *= 0.45 + 0.55 * smoothstep(0.0, 0.6, length(p.xz - c.xy) - c.z);
   }
-  vec3 sun = u_sunCol * slotVis(p) * max(u_sun.y, 0.0) * 1.1;
+  vec3 sun = u_sunCol * slotVis(p) * max(u_sun.y, 0.0) * 2.2;
   if (dot(sun, sun) > 0.0) sun *= colLight(p);
   return alb * (sun + fill(p, vec3(0.0, 1.0, 0.0)) * ao);
+}
+
+vec3 washCol() {
+  return mix(u_skyHi * 2.0, vec3(0.4, 0.38, 0.36), 0.5);
 }
 
 vec3 concrete(vec3 p, vec3 n) {
@@ -166,14 +172,26 @@ vec3 concrete(vec3 p, vec3 n) {
   float board = smoothstep(0.0, 0.025, abs(fract(uv.y / 0.42) - 0.5) - 0.475);
   float tex = vnoise(uv * 2.3) * 0.5 + vnoise(uv * 9.0) * 0.25;
   vec3 alb = vec3(0.16, 0.155, 0.15) * (0.75 + 0.5 * tex) * (0.82 + 0.18 * (1.0 - board));
-  return alb * fill(p, n);
+  vec3 e = fill(p, n);
+  // A rooflight runs along the back wall and grazes it with daylight.
+  if (n.z > 0.5) {
+    float below = RMAX.y - p.y;
+    e += washCol() * (0.3 / (1.0 + below * below * 0.5)) * (0.85 + 0.3 * board);
+  }
+  return alb * e;
 }
+
 
 /* The reveal of the window: sill, head and jambs, then the view out. */
 vec3 windowView(vec3 p, vec3 rd) {
   float tOut = (BACK - DEPTH - p.z) / rd.z;
   vec3 q = p + rd * tOut;
-  if (q.x > SLOT.x && q.x < SLOT.z && q.y > SLOT.y && q.y < SLOT.w) return outside(rd);
+  if (q.x > SLOT.x && q.x < SLOT.z && q.y > SLOT.y && q.y < SLOT.w) {
+    // Slender steel mullions, set in the outer face of the wall.
+    float m = abs(fract((q.x - SLOT.x) / 1.5 + 0.5) - 0.5) * 1.5;
+    float frame = 1.0 - smoothstep(0.018, 0.03, m);
+    return mix(outside(rd), (u_skyLo * 0.04 + u_sunCol * 0.004), frame);
+  }
   float t = tOut;
   vec3 n = vec3(0.0);
   if (rd.y < 0.0) { float s = (SLOT.y - p.y) / rd.y; if (s < t) { t = s; n = vec3(0.0, 1.0, 0.0); } }
@@ -199,14 +217,20 @@ void roomHit(vec3 ro, vec3 rd, out float t, out vec3 n) {
   else n = vec3(0.0, 0.0, -sign(rd.z));
 }
 
+/* Walls, ceiling, the window and the rooflight. */
+vec3 surface(vec3 p, vec3 rd, vec3 n) {
+  if (n.z > 0.5 && p.x > SLOT.x && p.x < SLOT.z && p.y > SLOT.y && p.y < SLOT.w) return windowView(p, rd);
+  if (n.y < -0.5 && p.z < BACK + 0.25) return washCol() * 0.9;
+  return concrete(p, n);
+}
+
 /* The room without glass: floor (lit, no reflection), walls, the window. */
 vec3 room(vec3 ro, vec3 rd, out float t) {
   vec3 n;
   roomHit(ro, rd, t, n);
   vec3 p = ro + rd * t;
   if (n.y > 0.5) return floorShade(p);
-  if (n.z > 0.5 && p.x > SLOT.x && p.x < SLOT.z && p.y > SLOT.y && p.y < SLOT.w) return windowView(p, rd);
-  return concrete(p, n);
+  return surface(p, rd, n);
 }
 
 void hitColumns(vec3 ro, vec3 rd, out float best, out vec3 n, out vec4 col) {
@@ -375,12 +399,12 @@ void main() {
       col = floorShade(p);
       float polish = 0.8 + 0.2 * vnoise(p.xz * 0.45) - 0.12 * vnoise(p.xz * 6.0 + 7.0);
       float F = fresnel(-rd.y);
-      vec3 r = reflect(rd, vec3(0.0, 1.0, 0.0));
+      // Honed, not mirrored: a little roughness, stretched toward the viewer.
+      vec2 jit = vec2(hash(gl_FragCoord.xy * 0.91 + 5.3), hash(gl_FragCoord.xy * 1.13 + 1.7)) - 0.5;
+      vec3 r = reflect(rd, normalize(vec3(jit.x * 0.006, 1.0, jit.y * 0.022)));
       col += traceLite(p + vec3(0.0, 0.002, 0.0), r) * F * 0.42 * polish;
-    } else if (nr.z > 0.5 && p.x > SLOT.x && p.x < SLOT.z && p.y > SLOT.y && p.y < SLOT.w) {
-      col = windowView(p, rd);
     } else {
-      col = concrete(p, nr);
+      col = surface(p, rd, nr);
     }
   }
 

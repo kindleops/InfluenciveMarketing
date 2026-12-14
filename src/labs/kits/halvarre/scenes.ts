@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
    Halvarre kit: the rooms the campaign film is set in, drawn as SVG in a
    1600 × 1000 frame. A north window with snow and spruce outside, a wall and
    a birch table. Everything is procedural (seeded, so the same settings
@@ -27,10 +27,10 @@ export function roomColours(c: Ctx, tone: Tone) {
   const { pal } = c;
   const night = tone === "night";
   return {
-    wallTop: night ? mix(pal.night, "#000000", 0.25) : mix(pal.paper, pal.frost, tone === "dawn" ? 0.7 : 0.35),
-    wall: night ? pal.night : pal.paper,
-    tableBack: night ? mix(pal.board, pal.night, 0.78) : mix(pal.board, pal.ink, 0.12),
-    table: night ? mix(pal.board, pal.night, 0.7) : pal.board,
+    wallTop: night ? mix(pal.night, "#000000", 0.25) : tone === "dawn" ? mix(pal.paper, pal.ink, 0.34) : mix(pal.paper, pal.frost, 0.35),
+    wall: night ? pal.night : tone === "dawn" ? mix(pal.paper, pal.ink, 0.2) : pal.paper,
+    tableBack: night ? mix(pal.board, pal.night, 0.78) : mix(pal.board, pal.ink, tone === "dawn" ? 0.32 : 0.12),
+    table: night ? mix(pal.board, pal.night, 0.7) : tone === "dawn" ? mix(pal.board, pal.ink, 0.16) : pal.board,
     sky0: night ? mix(pal.night, "#0c1a2a", 0.5) : tone === "dawn" ? mix("#9fb6c8", pal.paper, 0.35) : mix("#c9d7e0", pal.paper, 0.4),
     sky1: night ? mix(pal.night, "#3a5874", 0.55) : tone === "dawn" ? mix("#f2d9bd", pal.paper, 0.3) : mix("#eef2f3", pal.paper, 0.4),
     snow: night ? mix(pal.night, "#b8c7d2", 0.38) : mix("#ffffff", pal.frost, 0.3),

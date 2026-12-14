@@ -8,7 +8,7 @@ import type { Manifest } from "./ExportSheet";
 
 export const metadata = { title: "Composer (experimental beta)" };
 
-type Item = { name: string; title: string; dependencies?: string[]; files: { path: string; target?: string }[]; meta: { version: string } };
+type Item = { name: string; title: string; dependencies?: string[]; files: { path: string; target?: string }[]; meta: { version: string; license?: string } };
 
 /* The export sheet lists, per component, the version and the files the
    shadcn CLI writes. Read here on the server from the generated registry
@@ -19,6 +19,7 @@ const manifest: Manifest = Object.fromEntries(
     {
       title: i.title,
       version: i.meta.version,
+      license: i.meta.license ?? "MIT",
       dependencies: i.dependencies ?? [],
       files: i.files.map((f) => f.target ?? `lib/${f.path.split("/").pop()}`),
     },

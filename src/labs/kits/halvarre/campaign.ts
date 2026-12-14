@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
    Halvarre kit: the launch campaign pieces that are not on the pack, as SVG
    in millimetres (or plate units): three botanical plates, the letterhead
    and the shopfront with its blade sign. The same builders draw the page

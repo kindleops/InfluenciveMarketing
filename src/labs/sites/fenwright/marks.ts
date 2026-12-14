@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * The Fenwright wordmark and mark, as geometry. Fictional brand · example by
  * Ascervon Labs: these marks may not be used as the identity of a real

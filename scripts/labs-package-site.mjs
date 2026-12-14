@@ -75,14 +75,29 @@ scan(join(outDir, "src"));
 if (bad.length) throw new Error(`packaged files still refer to the Labs repository:\n${bad.join("\n")}`);
 
 // 3. The app shell.
-const header = `/* ${item.title} · ${item.fictional ? "fictional example website by Ascervon Labs" : "Ascervon Labs"} · MIT licence · Copyright (c) 2026 Ascervon */\n`;
+// The brand's own name ("Fenwright"), not the catalogue title ("Fenwright: an architecture practice website").
+const brand = item.brand ?? item.name.charAt(0).toUpperCase() + item.name.slice(1);
+// Site files that hold the brand's assets (marks, words, drawings) say so in their first line.
+const ASSET_HEADER = "Fictional demonstration brand assets. Not licensed under MIT";
+const assetFiles = [];
+const findAssets = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const f = join(dir, name);
+    if (statSync(f).isDirectory()) findAssets(f);
+    else if (/\.(tsx?|css)$/.test(name) && readFileSync(f, "utf8").split("\n", 1)[0].includes(ASSET_HEADER)) assetFiles.push(relative(outDir, f));
+  }
+};
+findAssets(join(outDir, "src/site"));
+assetFiles.sort();
+
+const header = `/* ${brand} · ${item.fictional ? "fictional example website by Ascervon Labs" : "Ascervon Labs"} · MIT licence · Copyright (c) 2026 Ascervon */\n`;
 writeFileSync(
   join(outDir, "src/app/layout.tsx"),
   `${header}import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteLayout } from "@/site/SiteLayout";
 
-export const metadata: Metadata = { title: ${JSON.stringify(item.title)}, robots: { index: false } };
+export const metadata: Metadata = { title: ${JSON.stringify(brand)}, robots: { index: false } };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -134,7 +149,7 @@ writeFileSync(
       version: item.version,
       private: true,
       description: `${item.title}: ${item.description}`,
-      license: "MIT",
+      license: "SEE LICENSE IN LICENSE",
       scripts: { dev: "next dev", build: "next build", start: "next start", typecheck: "next typegen && tsc --noEmit" },
       dependencies: { next: dep("next"), react: dep("react"), "react-dom": dep("react-dom") },
       devDependencies: { typescript: dep("typescript"), "@types/node": dep("@types/node"), "@types/react": dep("@types/react"), "@types/react-dom": dep("@types/react-dom") },
@@ -160,7 +175,13 @@ writeFileSync(join(outDir, ".gitignore"), "node_modules\n.next\nnext-env.d.ts\n.
 writeFileSync(join(outDir, ".labs-package"), `${slug}\n`);
 writeFileSync(
   join(outDir, "LICENSE"),
-  `MIT License (code)
+  `${
+    assetFiles.length
+      ? `The MIT licence below covers the code in this project. It does not cover these files, which hold ${brand}'s fictional demonstration brand assets and say so in their first line: ${assetFiles.join(", ")}. Terms of use for them are proposed and pending legal review.
+
+`
+      : ""
+  }MIT License (code)
 
 Copyright (c) 2026 Ascervon
 
@@ -172,7 +193,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Brand assets
 ------------
-${item.fictional ? `${item.title} is a fictional brand created by Ascervon Labs as an example. Its name, marks and drawings may not be used as the identity of a real business. Terms for the brand assets are proposed and pending legal review (see the kit page).` : ""}
+${item.fictional ? `${brand} is a fictional brand created by Ascervon Labs as an example. Its name, marks and drawings may not be used as the identity of a real business. Terms for the brand assets are proposed and pending legal review (see the kit page).` : ""}
 
 Fonts
 -----

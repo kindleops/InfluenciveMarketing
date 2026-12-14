@@ -7,7 +7,7 @@ import s from "./live.module.css";
 /* U12 in place: the shipped mega-menu at desktop width (1000 px), set as a
    miniature by scaling, so its own container query keeps the panel layout.
    It opens on "Platform" so the panel is visible at once; Left and Right move
-   between sections, Escape closes. Northline is a fictional company and every
+   between sections, Escape closes. Datumvale is a fictional company and every
    link here is example data that goes nowhere. */
 
 const W = 1000;
@@ -80,12 +80,12 @@ export default function MegaLive() {
     <div ref={box} className={s.megaBox} style={{ height: H * k }}>
       <div className={s.megaScale} style={{ width: W, height: H, transform: `scale(${k})` }}>
         <div className={s.megaPage} aria-hidden="true">
-          <p className={s.megaKicker}>Northline · fictional company · example data</p>
+          <p className={s.megaKicker}>Datumvale · fictional company · example data</p>
           <p className={s.megaHero}>One record for every building you survey.</p>
         </div>
         <MegaMenu
-          label="Example navigation (Northline, fictional)"
-          brand={<span className={s.megaBrand}>Northline</span>}
+          label="Example navigation (Datumvale, fictional)"
+          brand={<span className={s.megaBrand}>Datumvale</span>}
           sections={SECTIONS}
           defaultOpen="platform"
           renderPreview={(l) => <Drawing link={l} />}

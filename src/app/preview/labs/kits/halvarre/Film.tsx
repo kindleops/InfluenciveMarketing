@@ -54,10 +54,10 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
       dawnSky: k1.sky1,
       range: range.map((rc, i) => {
         const s = portrait ? 1.85 : 2.6;
-        const cx = portrait ? [640, 800, 960][i] : [470, 790, 1090][i];
+        const cx = portrait ? [640, 800, 960][i] : [600, 880, 1130][i];
         return `<g transform="${px(cx, s)}">${productModel(rc, `hf-r${i}`, -0.5)}</g>`;
       }),
-      card: `<g transform="translate(1230 612) scale(1.9)"><rect x="1.5" y="3" width="148" height="105" fill="${pal.ink}" opacity="0.14" filter="url(#hf-cardsh)"/>${shelfCard(c, shelfDrawing)}</g>`,
+      card: `<g transform="translate(1250 640) scale(1.7)"><rect x="1.5" y="3" width="148" height="105" fill="${pal.ink}" opacity="0.14" filter="url(#hf-cardsh)"/>${shelfCard(c, shelfDrawing)}</g>`,
       faces: {
         front: cartonFront(c),
         back: cartonBack(c),
@@ -110,14 +110,17 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
               <svg viewBox={vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label={shots[0].label}>
                 <defs>
                   <radialGradient id="hf-dark" cx="0.22" cy="0.34" r="0.95">
-                    <stop offset="0" stopColor={pal.night} stopOpacity="0.15" />
-                    <stop offset="0.45" stopColor={pal.night} stopOpacity="0.62" />
+                    <stop offset="0" stopColor={pal.night} stopOpacity="0.2" />
+                    <stop offset="0.3" stopColor={pal.night} stopOpacity="0.66" />
                     <stop offset="1" stopColor={mix(pal.night, "#000000", 0.4)} stopOpacity="0.92" />
                   </radialGradient>
                   <linearGradient id="hf-moon" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#bcd3e6" stopOpacity="0.32" />
+                    <stop offset="0" stopColor="#bcd3e6" stopOpacity="0.16" />
                     <stop offset="1" stopColor="#bcd3e6" stopOpacity="0" />
                   </linearGradient>
+                  <filter id="hf-soft1" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="18" />
+                  </filter>
                   <filter id="hf-rim" x="-200%" y="-10%" width="500%" height="120%">
                     <feGaussianBlur stdDeviation="5" />
                   </filter>
@@ -125,7 +128,7 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
                 <g className={f.cam1}>
                   <g dangerouslySetInnerHTML={html(art.night)} />
                   <rect x={FRAME.window.x0} y={FRAME.window.y0} width={FRAME.window.x1 - FRAME.window.x0} height={FRAME.window.y1 - FRAME.window.y0} fill={art.dawnSky} className={f.dawnSky} />
-                  <polygon points="140,110 560,110 1180,1000 300,1000" fill="url(#hf-moon)" />
+                  <polygon points="140,110 560,110 1180,1000 300,1000" fill="url(#hf-moon)" filter="url(#hf-soft1)" />
                   <g dangerouslySetInnerHTML={html(art.hero1)} />
                   <rect width={FRAME.w} height={FRAME.h} fill="url(#hf-dark)" className={f.dark} />
                   <rect x={art.rim.x + 2} y={art.rim.y + 6} width="10" height={art.rim.h - 14} fill="#d8e6f2" className={f.rim} filter="url(#hf-rim)" />
@@ -146,20 +149,20 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
               <svg viewBox={vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label={shots[1].label}>
                 <defs>
                   <linearGradient id="hf-beam" x1="0" y1="0" x2="0.6" y2="1">
-                    <stop offset="0" stopColor="#fff8ea" stopOpacity="0.5" />
-                    <stop offset="1" stopColor="#fff8ea" stopOpacity="0" />
+                    <stop offset="0" stopColor="#ffe9c4" stopOpacity="0.55" />
+                    <stop offset="1" stopColor="#ffe9c4" stopOpacity="0" />
                   </linearGradient>
                   <linearGradient id="hf-patch" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#fff6e2" stopOpacity="0" />
-                    <stop offset="0.25" stopColor="#fff6e2" stopOpacity="0.55" />
-                    <stop offset="1" stopColor="#fff6e2" stopOpacity="0.2" />
+                    <stop offset="0" stopColor="#fff1d6" stopOpacity="0" />
+                    <stop offset="0.22" stopColor="#fff1d6" stopOpacity="0.85" />
+                    <stop offset="1" stopColor="#fff1d6" stopOpacity="0.35" />
                   </linearGradient>
                   <linearGradient id="hf-long" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor={pal.ink} stopOpacity="0.36" />
+                    <stop offset="0" stopColor={pal.ink} stopOpacity="0.5" />
                     <stop offset="1" stopColor={pal.ink} stopOpacity="0" />
                   </linearGradient>
                   <filter id="hf-blur" x="-20%" y="-200%" width="140%" height="500%">
-                    <feGaussianBlur stdDeviation="7" />
+                    <feGaussianBlur stdDeviation="5" />
                   </filter>
                 </defs>
                 <g dangerouslySetInnerHTML={html(art.dawn)} />

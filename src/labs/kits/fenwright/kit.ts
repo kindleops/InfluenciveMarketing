@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * Fenwright brand kit (K3): customiser state, presets and the text exports
  * (DTCG 2025.10 tokens, CSS custom properties, README and licences).

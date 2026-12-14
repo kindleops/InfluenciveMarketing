@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * Fenwright applications, each one an SVG artefact at its real size in
  * millimetres (or pixels for social posts). Colours and type come from the

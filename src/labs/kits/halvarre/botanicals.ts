@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
    Halvarre kit: botanical drawings, drawn procedurally from a seeded
    generator so every render is identical. Original drawings by Ascervon Labs
    for a fictional brand; no tracing, no photography, no generated images.

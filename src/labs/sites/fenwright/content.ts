@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * Words for the Fenwright example website. Fenwright is a fictional
  * architecture practice and every project here is a fictional, unbuilt

@@ -1,0 +1,589 @@
+/* Caustic field, Experience mode: one fictional spa, three applications.
+   Sizes to its container; container queries set the phone compositions. */
+
+.root {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 560px;
+  overflow: hidden;
+  container-type: size;
+  background: #03120f;
+  color: #eef6f2;
+  font-family: var(--l-sans);
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  animation: arrive 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.root button:focus-visible {
+  outline: 2px solid #e9fff8;
+  outline-offset: 3px;
+}
+
+.mark {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.markName {
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 420;
+  letter-spacing: -0.01em;
+}
+
+.markNote {
+  font-size: 12.5px;
+  font-variation-settings: "wdth" 86;
+  opacity: 0.92;
+}
+
+/* ---------- pool hall ---------- */
+
+.pool {
+  position: absolute;
+  inset: 0;
+}
+
+.poolShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(2 18 16 / 0.72) 0%, rgb(2 18 16 / 0) 22%),
+    linear-gradient(0deg, rgb(2 18 16 / 0.85) 0%, rgb(2 18 16 / 0) 46%);
+}
+
+.poolHead {
+  position: absolute;
+  top: clamp(16px, 3cqi, 36px);
+  left: clamp(16px, 4cqi, 56px);
+  right: clamp(16px, 4cqi, 56px);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.poolNav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  padding-top: 6px;
+}
+
+.poolCopy {
+  position: absolute;
+  left: clamp(16px, 4cqi, 56px);
+  bottom: clamp(92px, 9cqi, 128px);
+  max-inline-size: min(760px, 58cqi);
+  pointer-events: none;
+}
+
+.poolCopy p {
+  margin: 0;
+}
+
+.poolKicker {
+  font-size: 15px;
+  font-variation-settings: "wdth" 90;
+}
+
+.poolHeadline {
+  margin-top: 12px !important;
+  font-family: var(--l-serif);
+  font-size: clamp(44px, 6.6cqi, 104px);
+  font-weight: 340;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.poolHint {
+  margin-top: 20px !important;
+  font-size: 13px;
+  font-variation-settings: "wdth" 86;
+  opacity: 0.9;
+}
+
+.sessions {
+  --a-glass-pad: 22px;
+  position: absolute;
+  right: clamp(16px, 4cqi, 56px);
+  top: 50%;
+  translate: 0 -50%;
+  inline-size: min(340px, 30cqi);
+  font-size: 15px;
+}
+
+.sessionsHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-variation-settings: "wdth" 86;
+}
+
+.sessionsHead span:first-child {
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 20px;
+}
+
+.sessionList {
+  display: grid;
+  margin: 0;
+}
+
+.sessionList div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid currentColor;
+}
+
+.sessionList dt {
+  font-weight: 600;
+}
+
+.sessionList dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-variation-settings: "wdth" 90;
+}
+
+.temp {
+  font-family: var(--l-code);
+  font-size: 13.5px;
+}
+
+/* ---------- product ---------- */
+
+.product {
+  position: absolute;
+  inset: 0;
+  background: #120c06;
+}
+
+.wall {
+  position: absolute;
+  inset: 0 0 38% 0;
+  background:
+    radial-gradient(ellipse 50% 70% at 56% 100%, rgb(243 201 131 / 0.22), rgb(243 201 131 / 0) 70%),
+    linear-gradient(180deg, #0b0703 0%, #2a1c0d 100%);
+}
+
+.floorWrap {
+  position: absolute;
+  inset: 62% 0 0 0;
+  perspective: 700px;
+  perspective-origin: 50% 0%;
+}
+
+.floor {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 0;
+  block-size: 260%;
+  transform-origin: 50% 0;
+  transform: rotateX(68deg);
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 8%);
+  mask: linear-gradient(180deg, transparent 0%, #000 8%);
+}
+
+.dolly {
+  position: absolute;
+  inset: 0;
+  animation: dolly 36s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  transform-origin: 58% 70%;
+}
+
+@keyframes dolly {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06) translateY(-1%);
+  }
+}
+
+.jarStage {
+  position: absolute;
+  left: 58%;
+  bottom: 16%;
+  inline-size: clamp(150px, 19cqi, 290px);
+  translate: -50% 0;
+}
+
+.jar {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.4));
+}
+
+.jarShadow {
+  position: absolute;
+  left: 4%;
+  right: -26%;
+  bottom: -5%;
+  block-size: 16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 30% 40% at 72% 50%, rgb(255 220 150 / 0.55), rgb(255 220 150 / 0) 70%),
+    radial-gradient(ellipse at 40% 50%, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0) 70%);
+  filter: blur(4px);
+}
+
+.jarName {
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 24px;
+  fill: #1a2a28;
+}
+
+.jarLine {
+  font-family: var(--l-sans);
+  font-size: 11px;
+  fill: #1a2a28;
+}
+
+.productCopy {
+  position: absolute;
+  left: clamp(16px, 5cqi, 72px);
+  top: clamp(24px, 6cqi, 88px);
+  max-inline-size: 360px;
+  color: #f6ead6;
+}
+
+.productHeadline {
+  margin: 28px 0 22px;
+  font-family: var(--l-serif);
+  font-size: clamp(38px, 4.6cqi, 68px);
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.productSpec {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(246 234 214 / 0.5);
+  font-size: 15px;
+}
+
+.productSpec dt {
+  color: #d9c7a8;
+}
+
+.productSpec dd {
+  margin: 0;
+}
+
+.productNote {
+  margin: 20px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #d9c7a8;
+}
+
+/* ---------- wayfinding ---------- */
+
+.way {
+  position: absolute;
+  inset: 0;
+}
+
+.wayShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(4 10 11 / 0.55), rgb(4 10 11 / 0) 40%);
+}
+
+.levelPlate,
+.directory {
+  --a-glass-pad: 28px;
+  position: absolute;
+}
+
+.levelPlate {
+  left: clamp(16px, 5cqi, 80px);
+  top: clamp(24px, 6cqi, 88px);
+  inline-size: clamp(200px, 22cqi, 300px);
+}
+
+.levelNum {
+  margin: 0;
+  font-size: clamp(120px, 15cqi, 220px);
+  line-height: 0.8;
+  font-weight: 300;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.04em;
+}
+
+.levelText {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid currentColor;
+  font-size: 20px;
+  font-weight: 650;
+  font-variation-settings: "wdth" 100;
+}
+
+.levelText span {
+  font-size: 13px;
+  font-weight: 400;
+  font-variation-settings: "wdth" 86;
+}
+
+.directory {
+  right: clamp(16px, 5cqi, 80px);
+  top: clamp(24px, 6cqi, 88px);
+  inline-size: min(600px, 50cqi);
+}
+
+.directory ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory li {
+  display: grid;
+  grid-template-columns: clamp(32px, 3.4cqi, 48px) 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 2px solid currentColor;
+}
+
+.directory li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.arrow {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.signName {
+  font-size: clamp(26px, 3cqi, 44px);
+  font-weight: 640;
+  font-variation-settings: "wdth" 76;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.signLevel {
+  font-size: 15px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 86;
+  white-space: nowrap;
+}
+
+.wayNote {
+  position: absolute;
+  left: clamp(16px, 5cqi, 80px);
+  bottom: 84px;
+  margin: 0;
+  font-size: 13px;
+  font-variation-settings: "wdth" 86;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+  position: absolute;
+  z-index: 6;
+  left: 16px;
+  right: 96px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgb(3 10 9 / 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.tabs button,
+.pause {
+  min-block-size: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #eef6f2;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed="true"] {
+  background: #eef6f2;
+  color: #04120f;
+  font-weight: 620;
+}
+
+.pause {
+  background: rgb(3 10 9 / 0.78);
+  border-radius: 6px;
+  min-block-size: 46px;
+}
+
+.root[data-calm] .dolly {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .dolly {
+    animation: none;
+  }
+}
+
+/* ---------- phone compositions ---------- */
+
+@container (max-width: 760px) {
+  .poolNav {
+    display: none;
+  }
+
+  .sessions {
+    top: auto;
+    translate: none;
+    left: 16px;
+    right: 16px;
+    bottom: 76px;
+    inline-size: auto;
+  }
+
+  .poolCopy {
+    top: 104px;
+    bottom: auto;
+    max-inline-size: none;
+    right: 16px;
+  }
+
+  .poolHeadline {
+    font-size: clamp(40px, 11cqi, 64px);
+  }
+
+  .productCopy {
+    right: 16px;
+    max-inline-size: none;
+  }
+
+  .productHeadline {
+    margin: 16px 0 12px;
+    font-size: 36px;
+  }
+
+  .productSpec,
+  .productNote {
+    display: none;
+  }
+
+  .jarStage {
+    left: 52%;
+    bottom: 18%;
+    inline-size: 46cqi;
+  }
+
+  .levelPlate {
+    --a-glass-pad: 18px;
+    left: 16px;
+    top: 16px;
+    inline-size: auto;
+    right: 16px;
+    display: flex;
+    align-items: end;
+    gap: 18px;
+  }
+
+  .levelNum {
+    font-size: 96px;
+  }
+
+  .levelText {
+    margin: 0;
+    border-top: 0;
+    padding-top: 0;
+    font-size: 18px;
+  }
+
+  .directory {
+    --a-glass-pad: 18px;
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 76px;
+    inline-size: auto;
+  }
+
+  .directory li {
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .signName {
+    font-size: 26px;
+  }
+
+  .wayNote {
+    display: none;
+  }
+
+  .controls {
+    left: 12px;
+    right: 76px;
+    bottom: 12px;
+  }
+
+  .tabs button,
+  .pause {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}

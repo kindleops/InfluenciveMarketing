@@ -11,6 +11,8 @@ import oklch from "@/labs/tools/oklch-palette/item.json";
 import easing from "@/labs/tools/easing-editor/item.json";
 import head from "@/labs/tools/share-ready-head/item.json";
 import glass from "@/labs/playgrounds/optical-glass/item.json";
+import { buildScale } from "@/labs/tools/oklch-palette/palette";
+import { sampleBezier } from "@/labs/tools/easing-editor/easing";
 import { LabsChrome } from "../_site/LabsChrome";
 import { MiniPalette } from "./_directory/MiniPalette";
 import { MiniEasing } from "./_directory/MiniEasing";
@@ -23,7 +25,11 @@ export const metadata: Metadata = {
   description: "Browser-only tools from Ascervon Labs: an OKLCH palette builder, an easing and spring editor and a share-ready head generator, each shown working, with what it exports and where its settings go next.",
 };
 
+type Tone = "booth" | "scope" | "proof" | "glass";
+
 type Station = {
+  tone: Tone;
+  short: string;
   code: string;
   title: string;
   href: string;
@@ -38,6 +44,8 @@ type Station = {
 
 const STATIONS: Station[] = [
   {
+    tone: "booth",
+    short: "Colour scales, gamut and contrast",
     code: oklch.code,
     title: oklch.title,
     href: oklch.href,
@@ -59,6 +67,8 @@ const STATIONS: Station[] = [
     ],
   },
   {
+    tone: "scope",
+    short: "Curves, springs and reduced motion",
     code: easing.code,
     title: easing.title,
     href: easing.href,
@@ -78,6 +88,8 @@ const STATIONS: Station[] = [
     ],
   },
   {
+    tone: "proof",
+    short: "Title, social card and JSON-LD",
     code: head.code,
     title: head.title,
     href: head.href,
@@ -98,6 +110,8 @@ const STATIONS: Station[] = [
     ],
   },
   {
+    tone: "glass",
+    short: "Light refracted through glass",
     code: glass.code,
     title: "Optical glass",
     href: glass.href,
@@ -123,6 +137,51 @@ const HANDOFFS: { from: string; to: string; carries: string; form: string }[] = 
   { from: "Every tool", to: "Whoever you send it to", carries: "All of its settings", form: "Copy link to these settings" },
 ];
 
+/* Doorway emblems, drawn from the tools' own code at build time. */
+const EMBLEM_SCALE = buildScale({ name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 }, { light: 0.975, dark: 0.27, endChroma: 0.3, hueShift: 0, pin: true }).swatches.map((w) => w.hex);
+const EMBLEM_CURVE = sampleBezier([0.16, 1, 0.3, 1], 48)
+  .map(([x, y], i) => `${i ? "L" : "M"}${(8 + x * 104).toFixed(1)} ${(62 - y * 50).toFixed(1)}`)
+  .join(" ");
+
+function Emblem({ tone }: { tone: Tone }) {
+  if (tone === "booth")
+    return (
+      <span className={d.emblemStrip} aria-hidden="true">
+        {EMBLEM_SCALE.map((hex) => (
+          <i key={hex} style={{ background: hex }} />
+        ))}
+      </span>
+    );
+  if (tone === "scope")
+    return (
+      <svg viewBox="0 0 120 70" className={d.emblemSvg} aria-hidden="true">
+        <path d="M8 62H112M8 12H112" className={d.emblemGrid} />
+        <path d="M8 62L24 12M112 12L39 12" className={d.emblemArm} />
+        <path d={EMBLEM_CURVE} className={d.emblemCurve} />
+        <circle cx="24" cy="12" r="3.5" className={d.emblemHandle} />
+        <circle cx="39" cy="12" r="3.5" className={d.emblemHandle} />
+      </svg>
+    );
+  if (tone === "proof")
+    return (
+      <span className={d.emblemProof} aria-hidden="true">
+        <b>Ash Glaze Mug</b>
+        <i />
+        <i />
+        <span className={d.emblemRuler} />
+      </span>
+    );
+  return (
+    <svg viewBox="0 0 120 70" className={d.emblemSvg} aria-hidden="true">
+      <path d="M20 46A46 46 0 0 1 100 46Z" className={d.emblemLens} />
+      {[30, 45, 60, 75, 90].map((x) => (
+        <path key={x} d={`M${x} 4V${46 - Math.sqrt(Math.max(0, 40 * 40 - (x - 60) * (x - 60))) * 0.5}L${60 + (x - 60) * 0.55} 62`} className={d.emblemRay} />
+      ))}
+      <path d="M8 62H112" className={d.emblemGrid} />
+    </svg>
+  );
+}
+
 export default function Page() {
   return (
     <LabsChrome division="tools">
@@ -130,7 +189,6 @@ export default function Page() {
         <div className={d.inner}>
           <header className={d.head}>
             <div className={d.headText}>
-              <p className={d.kicker}>Ascervon Tools</p>
               <h1 className={d.title}>Tools</h1>
               <p className={d.lede}>
                 Instruments for colour, motion and the head of a page, plus the optical glass playground. Each one below is working: try it here, then open the full tool with what
@@ -160,30 +218,33 @@ export default function Page() {
               </div>
               <div>
                 <dt>In this collection</dt>
-                <dd>T1, T3, T8, P1</dd>
+                <dd>three tools, one playground</dd>
               </div>
             </dl>
           </header>
 
-          <nav className={d.jump} aria-label="Tools on this page">
-            {STATIONS.map((st) => (
-              <a key={st.code} href={`#${st.code.toLowerCase()}`} className={d.jumpLink}>
-                <span className={d.num}>{st.code}</span> {st.title}
-              </a>
-            ))}
-            <a href="#planned" className={d.jumpLink}>
-              Planned
+          <nav className={d.doors} aria-label="Tools on this page">
+            <ul className={d.doorList}>
+              {STATIONS.map((st) => (
+                <li key={st.code}>
+                  <a href={`#${st.code.toLowerCase()}`} className={d.door} data-tone={st.tone}>
+                    <Emblem tone={st.tone} />
+                    <span className={d.doorTitle}>{st.title}</span>
+                    <span className={d.doorShort}>{st.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="#planned" className={d.doorPlanned}>
+              Planned, not built <span aria-hidden="true">↓</span>
             </a>
           </nav>
 
           <ol className={d.bench}>
             {STATIONS.map((st) => (
-              <li key={st.code} id={st.code.toLowerCase()} className={d.station}>
+              <li key={st.code} id={st.code.toLowerCase()} className={d.station} data-tone={st.tone}>
                 <article className={d.stationGrid} aria-labelledby={`${st.code}-t`}>
                   <div className={d.meta}>
-                    <p className={d.code} aria-hidden="true">
-                      {st.code}
-                    </p>
                     <p className={d.metaLine}>
                       {st.kind} {st.code} · v{st.version} · MIT
                     </p>

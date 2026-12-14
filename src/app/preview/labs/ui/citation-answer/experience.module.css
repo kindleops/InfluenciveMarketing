@@ -1,0 +1,446 @@
+/* Citation answer · Experience: the reading view of Fenwright's library
+   (fictional practice). Architectural paper and drawing ink, with survey red
+   only for the citation marks. Instrument Serif asks, Newsreader answers,
+   narrow Archivo labels; the margin is set like a drawing's title block. */
+
+.root {
+  --paper: #f3f2ee;
+  --sheet: #fbfaf7;
+  --ink: #16181a;
+  --ink-2: #57544d;
+  --ink-3: #6a675f;
+  --rule: rgba(22, 24, 26, 0.14);
+  --rule-2: rgba(22, 24, 26, 0.32);
+  --red: #a8361f;
+  --red-line: rgba(168, 54, 31, 0.45);
+  --red-wash: rgba(168, 54, 31, 0.08);
+  container-type: inline-size;
+  width: 100%;
+  min-height: 640px;
+  height: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--l-sans);
+  color-scheme: light;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---- masthead ---- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 56px;
+  padding: 0 clamp(16px, 3cqi, 40px);
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.word {
+  font-size: 19px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 68;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.room {
+  font-family: var(--x-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 420px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-2);
+  background: var(--sheet);
+  color: var(--ink-2);
+  font-variation-settings: "wdth" 84;
+}
+
+.search svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.search span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.example {
+  margin-left: auto;
+  flex: none;
+  font-size: 13px;
+  font-variation-settings: "wdth" 80;
+  color: var(--ink-2);
+}
+
+/* ---- the page: a long read with a margin ---- */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: clamp(28px, 5cqi, 80px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(28px, 5cqi, 64px) clamp(16px, 4cqi, 56px) clamp(40px, 6cqi, 88px);
+}
+
+.read {
+  min-width: 0;
+  max-width: 760px;
+}
+
+.kicker {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+
+.question {
+  margin: 0;
+  font-family: var(--x-instrument), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.6cqi, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.byline {
+  margin: 18px 0 30px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  font-size: 14px;
+  font-variation-settings: "wdth" 86;
+  color: var(--ink-2);
+}
+
+.answer {
+  --a-cite-ink: var(--ink);
+  --a-cite-ink-2: var(--ink-2);
+  --a-cite-line: var(--rule);
+  --a-cite-mark: var(--red);
+  --a-cite-mark-line: var(--red-line);
+  --a-cite-mark-wash: var(--red-wash);
+  --a-cite-mark-ink: #ffffff;
+  --a-cite-pop: var(--sheet);
+  --a-cite-pop-mark: var(--red);
+  --a-cite-pop-edge: var(--ink);
+  --a-cite-pop-shadow: 6px 6px 0 rgba(22, 24, 26, 0.12);
+  --a-cite-focus: var(--red);
+  --a-cite-text-font: var(--l-serif);
+  --a-spec-font: var(--l-sans);
+  --a-mono-font: var(--l-code);
+}
+
+.answer > div:first-of-type {
+  font-size: clamp(19px, 1.9cqi, 21.5px);
+  line-height: 1.62;
+}
+
+.answer > div:first-of-type > p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-family: var(--x-instrument), Georgia, serif;
+  font-size: 3.6em;
+  line-height: 0.82;
+}
+
+/* ---- margin ---- */
+
+.margin {
+  display: grid;
+  align-content: start;
+  gap: 34px;
+  padding-top: 6px;
+}
+
+.block {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 84;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variation-settings: "wdth" 86;
+}
+
+.matrix thead th {
+  padding: 0 0 8px;
+  font-family: var(--l-code);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  text-align: center;
+}
+
+.matrix tbody th {
+  padding: 9px 8px 9px 0;
+  font-weight: 450;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pn {
+  display: inline-block;
+  width: 26px;
+  font-family: var(--l-serif);
+  color: var(--ink-3);
+}
+
+.matrix td {
+  width: 30px;
+  height: 36px;
+  text-align: center;
+  border-left: 1px solid var(--rule);
+}
+
+.matrix tbody tr {
+  border-top: 1px solid var(--rule);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  vertical-align: middle;
+}
+
+.dot[data-n="2"] {
+  width: 14px;
+  height: 14px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--ink);
+  width: 10px;
+  height: 10px;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-variation-settings: "wdth" 84;
+  color: var(--ink-3);
+}
+
+.kinds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.num {
+  font-family: var(--l-code);
+  font-size: 12px;
+  color: var(--red);
+}
+
+.kindText {
+  display: grid;
+  min-width: 0;
+}
+
+.kind {
+  font-size: 14px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 88;
+}
+
+.pub {
+  font-family: var(--l-serif);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.when {
+  font-family: var(--l-code);
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.timeline {
+  position: relative;
+  height: 46px;
+  margin: 18px 6px 0;
+}
+
+.axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.tick {
+  position: absolute;
+  top: 2px;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: var(--l-code);
+  font-size: 10.5px;
+}
+
+.yr {
+  position: absolute;
+  top: 28px;
+  translate: -50% 0;
+  font-family: var(--l-code);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.yr::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  background: var(--ink);
+}
+
+.gap {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+}
+
+.gap p {
+  margin: 0;
+  font-family: var(--x-newsreader-i), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* ---- narrower: the margin moves under the answer ---- */
+
+@container (max-width: 880px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .read {
+    max-width: none;
+  }
+
+  .margin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .gap {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 560px) {
+  .root {
+    min-height: 0;
+  }
+
+  .bar {
+    gap: 12px;
+    min-height: 52px;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .example {
+    font-size: 12.5px;
+  }
+
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .question {
+    font-size: 34px;
+  }
+
+  .byline {
+    margin-bottom: 22px;
+  }
+
+  .margin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer > div:first-of-type > p:first-child::first-letter {
+    font-size: 3.1em;
+  }
+}
+
+@media (forced-colors: active) {
+  .dot,
+  .tick {
+    forced-color-adjust: none;
+    background: CanvasText;
+    color: Canvas;
+  }
+}

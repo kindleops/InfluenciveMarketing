@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
    Halvarre kit: the label grid, the carton and the printed applications as
    SVG, in millimetres. The same builders draw the page previews and the
    exported files. Fictional brand · example by Ascervon Labs; products and

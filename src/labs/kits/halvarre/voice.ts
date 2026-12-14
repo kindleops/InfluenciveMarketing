@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
    Halvarre kit: voice. Fictional brand · example by Ascervon Labs.
    The brand makes no efficacy or health claims; the voice is built so it
    never needs to. */

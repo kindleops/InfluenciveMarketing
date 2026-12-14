@@ -101,8 +101,9 @@ export function exportSource(doc: Composition, opts: ExportOptions = {}): string
         ]
       : []),
     ...fontNote,
-    " * The Ascervon components are MIT licensed. This file is yours to change: review it",
-    " * before you ship it, as you would any generated code.",
+    " * This generated file is provided under the MIT No Attribution licence (MIT-0). The",
+    " * Ascervon components it imports are MIT licensed. Review it before you ship it, as",
+    " * you would any generated code.",
     " */",
     "",
   ];

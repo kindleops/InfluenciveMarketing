@@ -99,10 +99,10 @@ const ELEVATION: Composition = {
   tokens: { pair: "basalt-limestone", accent: "#9b5f2e", width: 118, face: "archivo" },
   parts: {
     background: part("background", "paper", { texture: "elevation" }),
-    navigation: part("navigation", "mega-menu", { brand: "Northfold" }),
+    navigation: part("navigation", "mega-menu", { brand: "Fallowmere" }),
     headline: part("headline", "width-axis", { text: "A room for the long view", size: "m", motion: "none", fromWidth: 125, fromWeight: 200, toWidth: 125, toWeight: 260, leading: 1.02, tracking: 0.01 }),
     glass: part("glass", "optical", {
-      line: "Northfold is a fictional studio. Four storeys of limestone, one window to the north.",
+      line: "Fallowmere is a fictional studio. Four storeys of limestone, one window to the north.",
       button: false,
       refraction: 1.52,
       blur: 0,

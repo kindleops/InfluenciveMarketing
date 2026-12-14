@@ -120,7 +120,9 @@ functions, and its "See the website with these settings" link passes them to
 
 ## Licences
 
-- Source code: MIT, Copyright (c) 2026 Ascervon (each file's header).
+- Source code: MIT, Copyright (c) 2026 Ascervon (each file's header), except
+  `marks.ts`, `content.ts` and `drawing/examples.ts`, which hold the brand's
+  fictional demonstration assets and are not licensed under MIT.
 - Words, drawings and the Fenwright identity (brand assets): proposed terms,
   pending legal review: use and adapt, including commercially; no
   redistribution or resale of the unchanged assets; not for use as a real

@@ -184,7 +184,7 @@ function SlotPanel({ slot, api }: { slot: SlotId; api: InspectorApi }) {
       />
       {def.component ? (
         <p className={s.source}>
-          Built from <a href={`/preview/labs/ui/${def.component.slug}`}>{def.label}</a>, a Labs component, imported unchanged.
+          Built from <a href={`/preview/labs/ui/${def.component.slug}`}>{def.label}</a>, a Labs component under the MIT licence, imported unchanged.
         </p>
       ) : null}
       {def.type === "optical" ? <Materials api={api} /> : null}

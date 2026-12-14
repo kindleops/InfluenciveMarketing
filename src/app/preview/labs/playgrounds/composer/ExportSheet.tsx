@@ -13,7 +13,7 @@ import s from "./composer.module.css";
    closes, focus returns to the button that opened it). Four steps in the
    order a developer needs them: install, fonts, requirements, the file. */
 
-export type Manifest = Record<string, { title: string; version: string; files: string[]; dependencies: string[] }>;
+export type Manifest = Record<string, { title: string; version: string; license: string; files: string[]; dependencies: string[] }>;
 
 type Props = {
   doc: Composition;
@@ -91,6 +91,7 @@ export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportS
               <tr>
                 <th scope="col">Component</th>
                 <th scope="col">Version</th>
+                <th scope="col">Licence</th>
                 <th scope="col">Files the CLI writes</th>
               </tr>
             </thead>
@@ -106,6 +107,7 @@ export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportS
                       </a>
                     </th>
                     <td>{m?.version ?? "unknown"}</td>
+                    <td>{m?.license ?? "MIT"}</td>
                     <td>
                       {(m?.files ?? []).map((f) => (
                         <code key={f}>{f}</code>
@@ -167,6 +169,9 @@ export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportS
           <h3 id={`${id}-s4`}>
             <span aria-hidden="true">4</span> Add the file
           </h3>
+          <p className={s.stepNote}>
+            The generated file is provided under the MIT No Attribution licence (MIT-0): use it without credit. The components it imports keep their MIT licence.
+          </p>
           <p className={s.stepNote}>
             Save it in your components folder and render <code>&lt;ComposedHero /&gt;</code> at the top of a page. {source.split("\n").length} lines, {(bytes / 1024).toFixed(1)} KB.
           </p>

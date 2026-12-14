@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * The three Fenwright example projects as building models. Fictional and
  * unbuilt: Example data. Dimensions are plausible for the building types so

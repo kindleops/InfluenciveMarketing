@@ -135,7 +135,10 @@ export function MegaMenu({
       const first = items[0];
       const last = items[items.length - 1];
       const active = document.activeElement as HTMLElement | null;
-      if (!active || !items.includes(active)) {
+      // Only keep Tab in the sheet while focus is in the navigation: a sheet opened for a
+      // landing state must not capture Tab from the rest of the page.
+      if (!active || !root.current?.contains(active)) return;
+      if (!items.includes(active)) {
         e.preventDefault();
         first.focus();
       } else if (e.shiftKey && active === first) {

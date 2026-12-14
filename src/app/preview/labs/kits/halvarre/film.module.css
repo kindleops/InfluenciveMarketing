@@ -138,6 +138,7 @@
   display: grid;
   gap: 8px;
   max-width: min(34rem, calc(100% - 2 * var(--l-gutter)));
+  opacity: clamp(0, calc((var(--o, 1) - 0.5) * 2), 1);
 }
 
 .time {
@@ -242,7 +243,7 @@
 /* ---------- shot 2: first light ---------- */
 
 .sunUp {
-  opacity: calc(var(--t) * 0.6);
+  opacity: calc(var(--t) * 0.3);
 }
 
 .patch {
@@ -271,7 +272,7 @@
 /* ---------- shot 3: the carton, turned over in 3D ---------- */
 
 .cartonWrap {
-  --u: min(0.38cqh, 1.25cqw);
+  --u: min(0.46cqh, 1.4cqw);
   --a: calc(-28deg + var(--t) * 236deg);
   position: absolute;
   left: 50%;
@@ -290,7 +291,7 @@
   height: calc(14 * var(--u));
   transform: translateX(-38%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--hf-shadow) 42%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--hf-shadow) 60%, transparent), transparent);
   filter: blur(6px);
 }
 

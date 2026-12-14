@@ -69,7 +69,7 @@ const DEFAULTS = {
   aPub: "2026-11-20",
   aMod: "2026-12-02",
   aImage: `${SITE}/img/kiln.jpg`,
-  sName: "Kiln Log",
+  sName: "Larkspur & Vane firing diary",
   sCat: "UtilitiesApplication",
   sOs: "iOS, Android",
   sPrice: "0",

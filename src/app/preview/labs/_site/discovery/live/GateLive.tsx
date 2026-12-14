@@ -5,7 +5,7 @@ import { ApprovalGate } from "@/labs/ui/approval-gate/ApprovalGate";
 import s from "./live.module.css";
 
 /* U16 in place: the shipped approval gate in hold mode, with example data
-   (a deploy for the fictional Northline app). Run it: arm, hold or press
+   (a deploy for the fictional Datumvale app). Run it: arm, hold or press
    twice, then undo or let the window close. "Start again" resets it. */
 
 export default function GateLive() {
@@ -18,7 +18,7 @@ export default function GateLive() {
         headingLevel={4}
         kicker="Example data · fictional app"
         action="Deploy build 4f2a to production"
-        consequence={<p>Northline&rsquo;s live site is replaced for every visitor. The previous build stays one click away.</p>}
+        consequence={<p>Datumvale&rsquo;s live site is replaced for every visitor. The previous build stays one click away.</p>}
         details={
           <dl className={s.gateDiff}>
             <div>

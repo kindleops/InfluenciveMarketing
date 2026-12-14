@@ -1,4 +1,4 @@
-/* MIT licence · Copyright (c) 2026 Ascervon
+/* Copyright (c) 2026 Ascervon. Fictional demonstration brand assets. Not licensed under MIT; terms of use are proposed and pending legal review. Code in other files is MIT.
  *
  * Drawn specimens for the Fenwright guidelines: the drawing conventions the
  * identity is made from, the construction of the mark and the wordmark,
