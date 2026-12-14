@@ -48,7 +48,8 @@
 }
 
 .kicker span:first-child {
-  color: var(--l-brand);
+  color: var(--l-ink);
+  font-weight: 600;
 }
 
 .title {
@@ -96,8 +97,8 @@
 }
 
 .primary:hover {
-  background: var(--l-brand);
-  border-color: var(--l-brand);
+  background: var(--l-ink-2);
+  border-color: var(--l-ink-2);
 }
 
 .secondary {
@@ -169,6 +170,7 @@
 /* ---------- spreads ---------- */
 
 .spread {
+  border: 1px solid var(--l-line-2);
   background: var(--fw-paper);
   color: var(--fw-ink);
   font-family: var(--fw-sans);
@@ -1141,7 +1143,7 @@
   top: 72px;
   max-height: calc(100vh - 84px);
   overflow: auto;
-  background: var(--l-field-2);
+  background: var(--l-pane, var(--l-field-2));
   border: 1px solid var(--l-line-2);
   color: var(--l-ink);
   font-size: 14px;
@@ -1156,7 +1158,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  background: var(--l-field-2);
+  background: var(--l-pane, var(--l-field-2));
   border-bottom: 1px solid var(--l-line);
 }
 
@@ -1401,7 +1403,7 @@
 .panelActions button:hover,
 .panelActions a:hover {
   border-color: var(--l-ink);
-  background: var(--l-panel);
+  background: var(--l-field);
 }
 
 .status {

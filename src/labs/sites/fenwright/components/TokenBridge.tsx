@@ -65,7 +65,7 @@ export function TokenBridge() {
   if (!active) return null;
   return (
     <p className={s.bridge} role="status">
-      <span>Colours and type from the brand kit&rsquo;s customiser.</span>
+      <span>Colours and type from the brand kit&rsquo;s customiser.</span>{" "}
       <button
         type="button"
         onClick={() => {
