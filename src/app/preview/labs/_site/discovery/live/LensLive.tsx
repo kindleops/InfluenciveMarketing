@@ -35,6 +35,7 @@ export default function LensLive({ src = labsFile("previews/playground-optical-g
         style={{ left: `${p.x}%`, top: `${p.y}%` }}
         radius={999}
         bezel={44}
+        sheen={0.8}
         thickness={52}
         refraction={1.52}
         dispersion={0.15}
