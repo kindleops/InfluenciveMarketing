@@ -11,7 +11,7 @@ export function GuestApp() {
     <div className={s.phone}>
       <div className={s.screen}>
         <div className={s.status} aria-hidden="true">
-          <span>9:41</span>
+          <span data-t="s">9:41</span>
           <span className={s.island} />
           <span className={s.sys}>
             <svg viewBox="0 0 34 12" width="34" height="12">
@@ -25,34 +25,40 @@ export function GuestApp() {
           <svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true">
             <path d="M0 1h18M0 6h12M0 11h18" stroke="currentColor" strokeWidth="1.2" />
           </svg>
-          <span className={s.mark}>Saltmarsh</span>
-          <span className={s.barR}>EN</span>
+          <span className={s.mark} data-t="s">
+            Saltmarsh
+          </span>
+          <span />
         </div>
         <div className={s.hero}>
-          <Image className={s.photo} src="/stage3/concepts/b/long-room.webp" alt="" width={840} height={636} sizes="(max-width: 699px) 342px, 280px" loading="eager" />
-          <span className={s.photoTag}>The Long Room, at seven</span>
+          <Image className={s.photo} src="/stage3/concepts/b/long-room.webp" alt="" width={840} height={636} sizes="(max-width: 699px) 342px, 560px" loading="eager" />
+          <span className={s.photoTag} data-t="s">
+            The Long Room, at seven
+          </span>
         </div>
         <div className={s.body}>
-          <p className={s.eyebrow}>Private dining · The Harbour House</p>
+          <p className={s.eyebrow} data-t="s">Private dining · The Harbour House</p>
           <p className={s.title}>The Long Room</p>
-          <p className={s.sub}>One table for up to forty, under three windows on the harbour.</p>
+          <p className={s.sub} data-t="s">One table for up to forty, under three windows on the harbour.</p>
           <dl className={s.form}>
             <div>
-              <dt>Date</dt>
-              <dd>Saturday 14 March</dd>
+              <dt data-t="s">Date</dt>
+              <dd data-t="s">Saturday 14 March</dd>
             </div>
             <div>
-              <dt>Guests</dt>
-              <dd>40</dd>
+              <dt data-t="s">Guests</dt>
+              <dd data-t="s">40</dd>
             </div>
             <div>
-              <dt>Occasion</dt>
-              <dd>Anniversary dinner</dd>
+              <dt data-t="s">Occasion</dt>
+              <dd data-t="s">Anniversary dinner</dd>
             </div>
           </dl>
           <div className={s.cta}>
-            <span className={s.send}>Send an enquiry</span>
-            <span className={s.sent}>
+            <span className={s.send} data-t="m">
+              Send an enquiry
+            </span>
+            <span className={s.sent} data-t="m">
               <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
                 <path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>

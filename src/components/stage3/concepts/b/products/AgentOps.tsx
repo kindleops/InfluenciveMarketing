@@ -1,18 +1,19 @@
 import s from "./agents.module.css";
 
-/* Product 3: agent operations. Obsidian and cobalt, condensed Archivo with
-   Plex Mono for machine facts. Three agents hand the enquiry along; nothing
-   reaches the guest until a person approves. */
+/* Agent operations: the one obsidian object in the room. Condensed Archivo,
+   Plex Mono for machine facts, cobalt for the agents and amber for the
+   person. Three agents hand the record along; nothing reaches the guest
+   until a person approves. */
 
 const CHAIN = [
-  { k: 1, who: "Intake", t: "0.8 s", line: "Read the enquiry: 40 guests, Saturday 14 March, two vegetarian, one nut allergy." },
-  { k: 2, who: "Availability", t: "1.6 s", line: "The Long Room is free. Twelve sea-view rooms held until Friday." },
-  { k: 3, who: "Proposal", t: "4.2 s", line: "Drafted the proposal from the events pack: menu, wine, room block." },
+  { k: 1, who: "Intake", t: "0.8 s", line: "40 guests, Sat 14 March, one nut allergy" },
+  { k: 2, who: "Availability", t: "1.6 s", line: "Long Room free, twelve rooms held" },
+  { k: 3, who: "Proposal", t: "4.2 s", line: "Menu, wine and room block, drafted" },
 ];
 
 function Check() {
   return (
-    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+    <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true">
       <path d="M2.2 6.3 4.8 8.8 9.8 3.4" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
@@ -27,81 +28,64 @@ export function AgentOps() {
           <i />
           <i />
         </span>
-        <span className={s.name}>Operations</span>
-        <span className={s.run}>Run 4127</span>
-        <span className={s.watch}>Evaluated · logged</span>
+        <span className={s.name} data-t="s">
+          Operations
+        </span>
+        <span className={s.run} data-t="s">
+          Run 4127 · logged
+        </span>
       </header>
-      <div className={s.main}>
-        <ol className={s.chain}>
-          {CHAIN.map((c) => (
-            <li key={c.k} className={s.step} data-k={c.k}>
-              <span className={s.node} aria-hidden="true">
-                <Check />
-              </span>
-              <p className={s.who}>
-                {c.who} <span>agent</span>
-                <span className={s.t}>{c.t}</span>
-              </p>
-              <p className={s.line}>{c.line}</p>
-            </li>
-          ))}
-          <li className={`${s.step} ${s.person}`} data-k={4}>
+      <ol className={s.chain}>
+        {CHAIN.map((c) => (
+          <li key={c.k} className={s.step} data-k={c.k}>
             <span className={s.node} aria-hidden="true">
-              EL
+              <Check />
             </span>
-            <p className={s.who}>
-              Events lead <span>person</span>
+            <p className={s.who} data-t="m">
+              {c.who}
+              <span className={s.t} data-t="s">
+                {c.t}
+              </span>
             </p>
-            <p className={s.line}>
-              <span className={s.wait}>Approval needed before anything reaches the guest.</span>
-              <span className={s.done}>Approved. Sent to the guest at 10:42.</span>
+            <p className={s.line} data-t="s">
+              {c.line}
             </p>
           </li>
-        </ol>
-        <aside className={s.card}>
-          <p className={s.cardK}>For approval</p>
-          <p className={s.cardT}>Anniversary dinner</p>
-          <dl className={s.facts}>
-            <div>
-              <dt>Room</dt>
-              <dd>Long Room</dd>
-            </div>
-            <div>
-              <dt>Date</dt>
-              <dd>Sat 14 Mar, 19:00</dd>
-            </div>
-            <div>
-              <dt>Guests</dt>
-              <dd>40</dd>
-            </div>
-            <div>
-              <dt>Held</dt>
-              <dd>12 rooms</dd>
-            </div>
-          </dl>
-          <ul className={s.checks}>
-            <li>
-              <Check />
-              Matches availability
-            </li>
-            <li>
-              <Check />
-              Allergy on the menu
-            </li>
-            <li>
-              <Check />
-              House tone of voice
-            </li>
-          </ul>
-          <div className={s.act}>
-            <span className={s.approve}>Approve and send</span>
-            <span className={s.approved}>
-              <Check />
-              Approved
-            </span>
-          </div>
-          <span className={s.edit}>Edit the draft</span>
-        </aside>
+        ))}
+        <li className={`${s.step} ${s.person}`} data-k={4}>
+          <span className={s.node} aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14">
+              <circle cx="7" cy="4.6" r="2.6" fill="currentColor" />
+              <path d="M2 13c.4-3 2.4-4.6 5-4.6s4.6 1.6 5 4.6z" fill="currentColor" />
+            </svg>
+          </span>
+          <p className={s.who} data-t="m">
+            Events lead
+          </p>
+          <p className={s.line} data-t="s">
+            <span className={s.wait}>Approves before anything reaches the guest</span>
+            <span className={s.done}>Approved, sent to the guest at 10:42</span>
+          </p>
+        </li>
+      </ol>
+      <div className={s.bar}>
+        <div>
+          <p className={s.barK} data-t="s">
+            For approval
+          </p>
+          <p className={s.barT} data-t="m">
+            Anniversary dinner · 40
+          </p>
+        </div>
+        <span className={s.act}>
+          <span className={s.approve} data-t="m">
+            Approve
+          </span>
+          <span className={s.approved} data-t="m">
+            <Check />
+            Approved
+          </span>
+        </span>
       </div>
     </div>
   );

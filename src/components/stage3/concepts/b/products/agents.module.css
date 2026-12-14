@@ -16,99 +16,84 @@
   background:
     radial-gradient(120% 80% at 0% 0%, rgb(47 91 255 / 0.1), transparent 55%),
     linear-gradient(180deg, #0e1016, var(--bg) 40%);
-  box-shadow: inset 0 0 0 1px rgb(143 168 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 60px 110px -40px rgb(0 0 0 / 0.9), 0 0 80px -30px rgb(47 91 255 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(143 168 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.1);
   display: flex; flex-direction: column;
   font-family: var(--s3-sans);
 }
 
-.top { display: flex; align-items: center; gap: 12px; block-size: 48px; padding-inline: 20px; border-block-end: 1px solid var(--rule); flex: none; }
+.top { display: flex; align-items: center; gap: 12px; block-size: 50px; padding-inline: 22px; border-block-end: 1px solid var(--rule); flex: none; }
 .glyph { display: grid; grid-template-columns: repeat(3, 4px); gap: 2px; align-items: end; }
 .glyph i { display: block; inline-size: 4px; background: var(--glint); border-radius: 1px; }
 .glyph i:nth-child(1) { block-size: 7px; opacity: 0.55; }
 .glyph i:nth-child(2) { block-size: 12px; }
 .glyph i:nth-child(3) { block-size: 9px; opacity: 0.75; }
-.name { font: 600 14px/1 var(--s3-sans); font-variation-settings: "wdth" 80; letter-spacing: 0.06em; text-transform: uppercase; }
-.run { font: 400 12px/1 var(--s3-mono); color: var(--mute); }
-.watch { margin-inline-start: auto; font: 400 11.5px/1 var(--s3-mono); color: var(--dim); }
+.name { font: 600 15px/1 var(--s3-sans); font-variation-settings: "wdth" 80; letter-spacing: 0.06em; text-transform: uppercase; }
+.run { margin-inline-start: auto; font: 400 13px/1 var(--s3-mono); color: var(--dim); }
 
-.main { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 22px; padding: 22px 20px 20px 22px; flex: 1; min-block-size: 0; }
-
-.chain { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
-.step { position: relative; padding: 0 0 18px 40px; opacity: 0.34; transition: opacity 500ms var(--s3-ease-out); }
-.step::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; inline-size: 1px; background: linear-gradient(var(--glint), rgb(143 168 255 / 0.2)); }
+/* The chain. A step still to run is drawn hollow, not faded: every line stays readable. */
+.chain { list-style: none; margin: 0; padding: 20px 22px 0 24px; display: grid; align-content: start; flex: 1; min-block-size: 0; }
+.step { position: relative; padding: 0 0 15px 44px; }
+.step::before { content: ""; position: absolute; left: 14px; top: 32px; bottom: 3px; inline-size: 1px; background: linear-gradient(var(--glint), rgb(143 168 255 / 0.25)); }
 .step:last-child { padding-block-end: 0; }
 .step:last-child::before { display: none; }
 .node {
-  position: absolute; left: 0; top: -3px; inline-size: 27px; block-size: 27px; border-radius: 50%;
+  position: absolute; left: 0; top: -3px; inline-size: 29px; block-size: 29px; border-radius: 50%;
   display: grid; place-items: center; color: #fff;
-  background: radial-gradient(circle at 35% 30%, #6f8dff, var(--cobalt) 55%, var(--deep, #1a33b8));
+  background: radial-gradient(circle at 35% 30%, #6f8dff, var(--cobalt) 55%, #1a33b8);
   box-shadow: 0 0 0 4px rgb(47 91 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.4);
+  transition: background 400ms, box-shadow 400ms, color 400ms;
 }
-.who { margin: 0; display: flex; align-items: baseline; gap: 8px; font: 600 16px/1.2 var(--s3-sans); font-variation-settings: "wdth" 84; letter-spacing: 0.005em; }
-.who > span:first-child { font: 400 12px/1 var(--s3-mono); color: var(--mute); }
-.t { margin-inline-start: auto; font: 400 11.5px/1 var(--s3-mono); color: var(--mute); }
-.line { margin: 6px 0 0; font: 400 13.5px/1.45 var(--s3-sans); color: var(--dim); text-wrap: pretty; display: grid; }
+.who { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 600 18px/1.15 var(--s3-sans); font-variation-settings: "wdth" 84; letter-spacing: 0.005em; }
+.t { margin-inline-start: auto; font: 400 13px/1 var(--s3-mono); color: var(--mute); }
+.line { margin: 5px 0 0; font: 400 14px/1.35 var(--s3-sans); color: var(--dim); display: grid; }
 
-.person .node { background: #2a2418; color: var(--wait); font: 600 10px/1 var(--s3-sans); box-shadow: 0 0 0 1px rgb(240 173 60 / 0.7), 0 0 0 5px rgb(240 173 60 / 0.12); }
+.person .node { background: #2a2418; color: var(--wait); font: 600 13px/1 var(--s3-sans); box-shadow: 0 0 0 1px rgb(240 173 60 / 0.7), 0 0 0 5px rgb(240 173 60 / 0.12); }
 .wait, .done { grid-area: 1 / 1; transition: opacity 400ms; }
 .wait { color: var(--wait); }
 .done { color: var(--ok); opacity: 0; }
 
-.card {
-  align-self: start; display: grid; padding: 16px 16px 14px; border-radius: 10px;
+/* The approval, a bar along the foot of the screen. */
+.bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 14px 14px 14px; padding: 12px 12px 12px 16px; border-radius: 10px;
   background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015)), var(--raise);
-  box-shadow: inset 0 0 0 1px rgb(240 173 60 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(240 173 60 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.08);
   transition: box-shadow 500ms;
 }
-.cardK { margin: 0; font: 500 11.5px/1 var(--s3-mono); color: var(--wait); }
-.cardT { margin: 9px 0 0; font: 600 20px/1.1 var(--s3-sans); font-variation-settings: "wdth" 84; letter-spacing: -0.005em; }
-.facts { margin: 12px 0 0; display: grid; }
-.facts > div { display: flex; justify-content: space-between; padding-block: 6px; border-block-start: 1px solid rgb(255 255 255 / 0.07); }
-.facts dt { font: 400 12.5px/1.2 var(--s3-sans); color: var(--mute); }
-.facts dd { margin: 0; font: 500 12.5px/1.2 var(--s3-sans); }
-.checks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
-.checks li { display: flex; align-items: center; gap: 7px; font: 400 12px/1.2 var(--s3-sans); color: var(--dim); }
-.checks svg { color: var(--ok); flex: none; }
-.act { position: relative; margin-block-start: 14px; block-size: 38px; border-radius: 7px; display: grid; place-items: center; background: var(--cobalt); color: #fff; font: 600 13.5px/1 var(--s3-sans); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 20px -8px rgb(47 91 255 / 0.8); overflow: hidden; transition: background 400ms; }
-.approve, .approved { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; transition: opacity 300ms; }
+.bar p { margin: 0; }
+.barK { font: 500 13px/1 var(--s3-mono); color: var(--wait); }
+.barT { margin-block-start: 6px !important; font: 600 19px/1.1 var(--s3-sans); font-variation-settings: "wdth" 84; white-space: nowrap; }
+.act { position: relative; flex: none; block-size: 44px; padding-inline: 18px; border-radius: 8px; display: grid; place-items: center; background: var(--cobalt); color: #fff; font: 600 18px/1 var(--s3-sans); font-variation-settings: "wdth" 90; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 20px -8px rgb(47 91 255 / 0.8); overflow: hidden; transition: background 400ms; }
+.approve, .approved { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 7px; transition: opacity 300ms; }
 .approved { opacity: 0; }
-.edit { margin-block-start: 10px; justify-self: center; font: 500 12.5px/1 var(--s3-sans); color: var(--dim); }
 
 /* ---- States, from the stage --------------------------------------------- */
-/* The designed still: three agents done, a person about to approve. */
-:global([data-b-step="still"]) .step:not(.person),
-:global([data-b-step="still"]) .person { opacity: 1; }
+/* Before the run (the search, the page, the app): the chain waits, hollow. */
+:global([data-b-step="search"]) .step:not(.person) .node,
+:global([data-b-step="page"]) .step:not(.person) .node,
+:global([data-b-step="guest"]) .step:not(.person) .node,
+:global([data-b-step="desk"]) .step:not(.person) .node { background: var(--bg); color: transparent; box-shadow: inset 0 0 0 1.5px rgb(143 168 255 / 0.55); }
 
 /* After approval. */
-:global([data-b-step="demand"]) .step,
-:global([data-b-step="system"]) .step { opacity: 1; }
-:global([data-b-step="demand"]) .wait,
 :global([data-b-step="system"]) .wait,
-:global([data-b-step="demand"]) .approve,
 :global([data-b-step="system"]) .approve { opacity: 0; }
-:global([data-b-step="demand"]) .done,
 :global([data-b-step="system"]) .done,
-:global([data-b-step="demand"]) .approved,
 :global([data-b-step="system"]) .approved { opacity: 1; }
-:global([data-b-step="demand"]) .person .node,
 :global([data-b-step="system"]) .person .node { color: var(--ok); box-shadow: 0 0 0 1px rgb(76 195 138 / 0.7), 0 0 0 5px rgb(76 195 138 / 0.12); background: #15241d; }
-:global([data-b-step="demand"]) .card,
-:global([data-b-step="system"]) .card { box-shadow: inset 0 0 0 1px rgb(76 195 138 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08); }
-:global([data-b-step="demand"]) .act,
+:global([data-b-step="system"]) .bar { box-shadow: inset 0 0 0 1px rgb(76 195 138 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.08); }
 :global([data-b-step="system"]) .act { background: #1d6b47; }
 
-/* The run, played. */
-:global([data-b-step="agents"]) .step { animation: bRow 600ms both; }
-:global([data-b-step="agents"]) .step[data-k="1"] { animation-delay: 900ms; }
-:global([data-b-step="agents"]) .step[data-k="2"] { animation-delay: 1700ms; }
-:global([data-b-step="agents"]) .step[data-k="3"] { animation-delay: 2500ms; }
-:global([data-b-step="agents"]) .step[data-k="4"] { animation-delay: 3300ms; }
+/* The run, played: each agent lights in turn, then the person approves. */
+:global([data-b-step="agents"]) .step:not(.person) .node { animation: bNode 500ms both; }
+:global([data-b-step="agents"]) .step[data-k="1"] .node { animation-delay: 1100ms; }
+:global([data-b-step="agents"]) .step[data-k="2"] .node { animation-delay: 1900ms; }
+:global([data-b-step="agents"]) .step[data-k="3"] .node { animation-delay: 2700ms; }
 :global([data-b-step="agents"]) .act { animation: bApprove 4000ms 3400ms both; }
-:global([data-b-step="agents"]) .approve { animation: bGone 300ms 4950ms both; }
+:global([data-b-step="agents"]) .approve,
+:global([data-b-step="agents"]) .wait { animation: bGone 300ms 4950ms both; }
 :global([data-b-step="agents"]) .approved,
 :global([data-b-step="agents"]) .done { animation: bCome 400ms 5050ms both; }
-:global([data-b-step="agents"]) .wait { animation: bGone 300ms 4950ms both; }
-@keyframes bRow { from { opacity: 0.34; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes bNode { from { background: var(--bg); color: transparent; box-shadow: inset 0 0 0 1.5px rgb(143 168 255 / 0.55); } }
 @keyframes bGone { from { opacity: 1; } to { opacity: 0; } }
 @keyframes bCome { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bApprove {
@@ -118,14 +103,13 @@
   52%, 100% { transform: none; background: #1d6b47; }
 }
 
-@container bprod (max-width: 520px) {
-  .main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px 16px 16px; }
-  .run { display: none; }
-  .step { padding-block-end: 12px; }
-  .step[data-k="1"], .step[data-k="2"] { display: none; }
-  .facts, .edit { display: none; }
-  .card { padding: 12px 14px; }
-  .cardT { font-size: 18px; margin-block-start: 6px; }
-  .checks { display: none; }
-  .act { margin-block-start: 12px; block-size: 38px; }
+@container bprod (max-width: 400px) {
+  .top { padding-inline: 16px; }
+  .chain { padding: 16px 16px 0 18px; }
+  .step { padding-block-end: 13px; }
+  .step:not(.person) .line { display: none; }
+  .step::before { top: 28px; }
+  .bar { margin: 10px; padding-block: 10px; }
+  .barT { font-size: 17px; }
+  .act { block-size: 40px; padding-inline: 14px; font-size: 16px; }
 }

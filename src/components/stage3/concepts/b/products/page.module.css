@@ -1,0 +1,33 @@
+/* The hotel site: a framed print on the wall. Photograph, a serif headline
+   in ivory, one quiet action. */
+.page {
+  inline-size: 100%; block-size: 100%; overflow: hidden; border-radius: 8px;
+  background: #f4f0e8; color: #221d18; display: flex; flex-direction: column;
+}
+.chrome { flex: none; display: flex; align-items: center; gap: 14px; block-size: 40px; padding-inline: 14px; background: #e9e4da; border-block-end: 1px solid #ddd6c9; }
+.dots { display: flex; gap: 6px; }
+.dots i { inline-size: 10px; block-size: 10px; border-radius: 50%; background: #cfc7b8; }
+.url { flex: 1; text-align: center; font: 400 14px/1 var(--s3-grotesk); color: #5b5249; margin-inline-end: 44px; }
+.hero { position: relative; flex: 1; min-block-size: 0; }
+.photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 58%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 14 10 / 0) 40%, rgb(20 14 10 / 0.78)); }
+.over { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 18px; }
+.over p { margin: 0; }
+.kicker { font: 500 13px/1 var(--s3-grotesk); letter-spacing: 0.14em; text-transform: uppercase; color: #ecd6bd; }
+.h { margin-block-start: 8px !important; font: 400 34px/1.02 var(--font-editorial), var(--s3-serif); color: #fbf6ee; letter-spacing: -0.005em; }
+.foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 20px; }
+.facts { margin: 0; font: 400 15px/1.2 var(--s3-serif); color: #4d443b; }
+.btn {
+  display: inline-flex; align-items: center; block-size: 50px; padding-inline: 20px; border-radius: 25px;
+  background: #221d18; color: #f5f1e9; font: 500 24px/1 var(--s3-grotesk); letter-spacing: -0.01em; white-space: nowrap;
+}
+:global([data-b-step="grow"]) .btn { animation: bEnq 700ms 4300ms both; }
+@keyframes bEnq { 0%, 100% { transform: none; } 45% { transform: scale(0.95); background: #9b5a3c; } }
+
+@media (max-width: 699px) {
+  .url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-inline-end: 0; text-align: start; }
+  .h { font-size: 30px; }
+  .facts { display: none; }
+  .foot { justify-content: flex-end; }
+  .btn { block-size: 42px; font-size: 18px; }
+}

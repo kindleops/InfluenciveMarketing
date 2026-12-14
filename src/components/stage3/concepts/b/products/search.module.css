@@ -1,0 +1,29 @@
+/* Search: cool paper white, one grotesk, a link blue used once. */
+.search {
+  --ink: #1b1c1f;
+  --mute: #5d6066;
+  --link: #2440a8;
+  inline-size: 100%; block-size: 100%; overflow: hidden;
+  border-radius: 14px; background: #fbfbfa; color: var(--ink);
+  font-family: var(--s3-grotesk);
+  padding: 16px 18px 18px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.field {
+  display: flex; align-items: center; gap: 10px; padding: 0 16px; block-size: 46px; border-radius: 23px;
+  background: #fff; box-shadow: 0 0 0 1px #e3e2de, 0 2px 6px rgb(0 0 0 / 0.05);
+  font: 500 18px/1 var(--s3-grotesk); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap;
+}
+.field svg { color: var(--mute); flex: none; }
+.result { display: grid; gap: 6px; padding: 10px 12px 0 14px; border-inline-start: 2px solid transparent; transition: border-color 500ms; }
+.result p { margin: 0; }
+.url { font: 400 13px/1.2 var(--s3-grotesk); color: var(--mute); }
+.title { font: 600 18px/1.2 var(--s3-grotesk); color: var(--link); letter-spacing: -0.01em; }
+.snip { font: 400 14px/1.4 var(--s3-grotesk); color: var(--mute); }
+
+/* The guest picks the hotel's result. */
+:global([data-b-step="still"]) .result,
+:global([data-b-step="system"]) .result,
+:global([data-b-step="grow"]) .result { border-color: var(--link); }
+:global([data-b-step="grow"]) .result { animation: bPick 900ms 900ms both; }
+@keyframes bPick { from { border-color: transparent; background: transparent; } to { border-color: var(--link); background: rgb(36 64 168 / 0.04); } }

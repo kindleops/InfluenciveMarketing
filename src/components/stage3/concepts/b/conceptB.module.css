@@ -1,49 +1,35 @@
-/* Concept B: the operating system. One continuous space in CSS 3D.
-   Wide screens: the copy holds the left, the space fills the hero behind it.
-   Narrower screens: the copy, then a deck of products in depth, one in front. */
+/* Concept B: the operating system. One daylit room in CSS 3D.
+   Wide screens: the copy is set on a graphite partition at the left, the
+   room opens behind it. Narrower screens: the copy, then the products one
+   at a time, in depth, with the record's route beneath them. */
 
 .hero {
-  --ink: #f1efe9;
-  --dim: #b0aea8;
-  --ti: #8d8a84;
+  --ink: #f3efe8;
+  --dim: #c4bdb2;
+  --ti: #a39b90;
   --hdr: 68px;
+  --part: #24211d;
   position: relative; isolation: isolate; overflow: clip;
   min-block-size: max(100svh, 780px);
-  background: #0a0b0e; color: var(--ink);
+  background: #2b2824; color: var(--ink);
   display: grid;
 }
 
-/* The room: graphite, lit from above and behind, with a floor that meets a
-   far wall at a soft horizon. The products throw their own colour low. */
-.env {
-  position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(64% 52% at 80% -8%, rgb(217 218 220 / 0.10), transparent 70%),
-    radial-gradient(26% 16% at 78% 96%, rgb(47 91 255 / 0.12), transparent 72%),
-    radial-gradient(20% 14% at 54% 97%, rgb(255 222 182 / 0.07), transparent 72%),
-    linear-gradient(180deg, transparent 63.6%, rgb(217 218 220 / 0.06) 64%, transparent 64.4%),
-    linear-gradient(180deg, #0b0c0f 0%, #101216 46%, #16181d 64%, #0f1013 66%, #0b0c0e 100%);
-}
-.env::after {
-  content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ------------------------------------------------------------------ space */
-.viewport { position: absolute; inset: 0; z-index: -1; perspective: 1500px; perspective-origin: 64% 46%; }
+/* ------------------------------------------------------------------- room */
+.viewport { position: absolute; inset: 0; z-index: -1; perspective: 1500px; perspective-origin: 65% 46%; overflow: hidden; }
 .rig {
-  position: absolute; left: 64%; top: 46%; inline-size: 0; block-size: 0; transform-style: preserve-3d;
-  transform: rotateX(calc(var(--py, 0) * 1.4deg)) rotateY(calc(var(--px, 0) * -2.2deg));
+  position: absolute; left: 65%; top: 46%; inline-size: 0; block-size: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * 1.2deg)) rotateY(calc(var(--px, 0) * -2deg));
   transition: transform 1400ms var(--s3-ease-out);
 }
-/* The space keeps its proportion to the screen. */
+/* The room keeps its proportion to the screen. */
 @media (min-width: 1000px) and (max-width: 1279px) {
-  .viewport { perspective-origin: 70% 46%; }
-  .rig { left: 70%; scale: 0.72; }
+  .viewport { perspective-origin: 65.5% 46%; }
+  .rig { left: 65.5%; scale: 0.7; }
 }
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .viewport { perspective-origin: 66% 46%; }
-  .rig { left: 66%; scale: 0.88; }
+  .viewport { perspective-origin: 66.5% 46%; }
+  .rig { left: 66.5%; scale: 0.85; }
 }
 @media (min-width: 1600px) { .rig { scale: 1.14; } }
 @media (min-width: 1880px) { .rig { scale: 1.26; } }
@@ -53,38 +39,81 @@
   transition: transform 2000ms var(--s3-ease-move);
 }
 
+/* The back wall: warm graphite plaster, darker where it meets the floor. */
+.wall {
+  position: absolute; left: 0; top: 0; inline-size: 2600px; block-size: 1000px; transform-origin: 0 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 94%, rgb(16 13 10 / 0.5)),
+    radial-gradient(60% 70% at 62% 70%, rgb(255 236 210 / 0.07), transparent 70%),
+    linear-gradient(180deg, #221f1b, #34302a 50%, #4a443c);
+}
+.wallLight {
+  position: absolute; left: 0; top: 0; inline-size: 100px; block-size: 100px; transform-origin: 0 0;
+  background: linear-gradient(90deg, rgb(255 240 214 / 0.06), rgb(255 240 214 / 0.02));
+}
+/* The floor: pale concrete, lit by the windows on the right. */
+.floor { position: absolute; left: 0; top: 0; inline-size: 2600px; transform-origin: 0 0; pointer-events: none; }
+.ground {
+  position: absolute; left: 0; inline-size: 2600px;
+  background:
+    radial-gradient(50% 40% at 70% 40%, rgb(255 246 230 / 0.2), transparent 70%),
+    linear-gradient(180deg, #7d7468, #a59c8e 16%, #bfb6a8 45%, #cfc7ba);
+}
+.floorLight {
+  position: absolute; left: 0; top: 0; inline-size: 100px; block-size: 100px; transform-origin: 0 0;
+  background: linear-gradient(180deg, rgb(255 247 232 / 0.7), rgb(255 247 232 / 0.55) 45%, rgb(255 247 232 / 0.12));
+}
+.shadow {
+  position: absolute; left: 0; top: 0; inline-size: 100px; block-size: 100px; transform-origin: 0 0;
+  background: linear-gradient(180deg, rgb(40 30 20 / 0.62), rgb(40 30 20 / 0.42) 45%, rgb(40 30 20 / 0.1));
+  transition: opacity 600ms;
+}
+.pool {
+  position: absolute; inline-size: 420px; block-size: 240px; margin: -150px 0 0 -210px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 244 224 / 0.5), rgb(255 244 224 / 0));
+  opacity: 0; transition: opacity 1200ms var(--s3-ease-out);
+}
+.pool[data-on] { opacity: 1; }
+/* The route: an inlay in the floor from product to product, lit as far as the record has come. */
+.route { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: round; }
+.route path:first-child { stroke: rgb(52 42 32 / 0.28); stroke-width: 3; }
+.route path:last-child {
+  stroke: #b8693f; stroke-width: 3.5; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1600ms var(--s3-ease-move);
+}
+.route g[data-lit] path:last-child { stroke-dashoffset: 0; }
+.route g[data-run] path:last-child { animation: bDraw 1800ms var(--s3-ease-move) both; }
+@keyframes bDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.station {
+  position: absolute; inline-size: 14px; block-size: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(52 42 32 / 0.35); transition: background 600ms, box-shadow 600ms;
+}
+.station[data-lit] { background: #b0643f; box-shadow: 0 0 0 4px rgb(176 100 63 / 0.16); }
+
+/* ---------------------------------------------------------------- products */
 /* A product is a slab: a face, and four thin edges that show only when they
-   turn toward the camera. Depth and focus darken it with a veil, not a
-   filter, so the slab keeps its volume. */
+   turn toward the camera. The light comes from the right: right edges catch
+   it, left edges fall into shade. */
 .product {
-  --t: 7px; --r: 12px; --edge: #2a2c31; --veil: 0;
+  --t: 7px; --r: 12px; --lit: #e9e4da; --shade: #6d665c; --bar: rgb(40 32 24 / 0.11);
   position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: var(--place) translate(-50%, -50%);
-  transform-style: preserve-3d; transition: opacity 1000ms;
+  transform-style: preserve-3d; transition: opacity 700ms;
 }
-.product[data-id="guest"] { --t: 10px; --r: 50px; --edge: linear-gradient(90deg, #6f6c67, #d9dadc 40%, #8d8a84); }
-.product[data-id="desk"] { --t: 6px; --r: 14px; --edge: linear-gradient(90deg, #b9b8b3, #e9e8e3); }
-.product[data-id="agents"] { --t: 7px; --r: 12px; --edge: linear-gradient(90deg, #1a2140, #2b3a7a); }
-.product[data-id="demand"] { --t: 8px; --r: 6px; --edge: linear-gradient(90deg, #2a2c31, #3b3e44); }
-.product:not([data-focus]) { --veil: 0.46; }
-.hero[data-b-step="still"] .product[data-id="desk"] { --veil: 0.12; }
-.hero[data-b-step="still"] .product[data-id="demand"] { --veil: 0.3; }
-.hero[data-b-step="system"] .product[data-id="desk"] { --veil: 0.12; }
-.hero[data-b-step="system"] .product[data-id="demand"] { --veil: 0.3; }
-.face { position: absolute; inset: 0; container: bprod / size; transform: translateZ(var(--t)); }
-/* The front row stands over a dark mirror: the reflection is the face itself,
-   mirrored about the floor line, so it is placed by the geometry. */
-@media (min-width: 1000px) {
-  .product[data-id="guest"] .face, .product[data-id="agents"] .face {
-    -webkit-box-reflect: below var(--gap) linear-gradient(transparent 62%, rgb(0 0 0 / 0.16));
-  }
-}
-.product[data-id="guest"] { --gap: 62px; }
-.product[data-id="agents"] { --gap: 98px; }
+.product[data-id="search"] { --t: 5px; --r: 14px; }
+.product[data-id="page"] { --t: 10px; --r: 8px; --lit: #d9d1c3; --shade: #3b352e; }
+.product[data-id="guest"] { --t: 10px; --r: 50px; --lit: #e6e6e8; --shade: #5c5a56; }
+.product[data-id="desk"] { --t: 8px; --r: 14px; }
+.product[data-id="agents"] { --t: 9px; --r: 12px; --lit: #3b4256; --shade: #0c0d12; --bar: rgb(200 210 255 / 0.16); }
+.face { position: absolute; inset: 0; container: bprod / size; transform: translateZ(var(--t)); border-radius: var(--r); }
+/* Daylight across the face: a little brighter on the window side. */
 .face::after {
   content: ""; position: absolute; inset: 0; border-radius: var(--r); pointer-events: none;
-  background: #0a0b0e; opacity: var(--veil); transition: opacity 1200ms var(--s3-ease-out);
+  background: linear-gradient(268deg, rgb(255 250 240 / 0.08), rgb(255 250 240 / 0) 45%, rgb(20 14 8 / 0.05));
 }
-.edge { position: absolute; display: block; background: var(--edge); backface-visibility: hidden; }
+/* Hung screens throw a soft shadow down and to the left on the wall. */
+.product[data-hung] .face { box-shadow: -22px 26px 44px -10px rgb(8 6 4 / 0.6), -4px 6px 10px rgb(8 6 4 / 0.3); }
+.edge { position: absolute; display: block; background: var(--shade); backface-visibility: hidden; }
+.edge[data-e="r"], .edge[data-e="t"] { background: var(--lit); box-shadow: 0 0 14px rgb(255 236 206 / 0.35); }
 .edge[data-e="l"], .edge[data-e="r"] { top: var(--r); bottom: var(--r); inline-size: var(--t); }
 .edge[data-e="t"], .edge[data-e="b"] { left: var(--r); right: var(--r); block-size: var(--t); }
 .edge[data-e="l"] { left: 0; transform-origin: 0 50%; transform: rotateY(-90deg); }
@@ -92,74 +121,37 @@
 .edge[data-e="t"] { top: 0; transform-origin: 50% 0; transform: rotateX(90deg); }
 .edge[data-e="b"] { bottom: 0; transform-origin: 50% 100%; transform: rotateX(-90deg); }
 
-/* The floor catches each product's light. */
-.floor {
-  position: absolute; left: 0; top: 0; inline-size: 1500px; block-size: 1200px; transform-origin: 0 0;
-  transform: translate3d(-1600px, 400px, -1740px) rotateX(90deg) scale(2.4);
-  background: radial-gradient(50% 50% at 50% 50%, rgb(26 28 34 / 0.9), rgb(18 19 24 / 0.5) 50%, transparent 72%);
-  pointer-events: none;
+/* Level of detail. Product text is set in bands: data-t="s" (13 to 16px),
+   "m" (18 to 20px), "l" (24px), unmarked (30px and up). A band that would render under
+   12px at the product's distance is drawn as a quiet bar instead. */
+.product[data-lod="mid"] [data-t="s"],
+.product[data-lod="far"] [data-t="s"],
+.product[data-lod="far"] [data-t="m"],
+.product[data-lod="min"] [data-t] {
+  color: transparent !important; border-radius: 3px;
+  background: linear-gradient(transparent 34%, var(--bar) 34% 66%, transparent 66%) 0 0 / 100% 1lh repeat-y;
 }
-.pool { position: absolute; inline-size: 300px; block-size: 220px; margin: -110px 0 0 -150px; border-radius: 50%; }
-.pool[data-id="guest"] { background: radial-gradient(closest-side, rgb(255 226 188 / 0.16), transparent); }
-.pool[data-id="desk"] { background: radial-gradient(closest-side, rgb(240 240 236 / 0.12), transparent); inline-size: 420px; margin-inline-start: -210px; }
-.pool[data-id="agents"] { background: radial-gradient(closest-side, rgb(47 91 255 / 0.22), transparent); }
-.pool[data-id="demand"] { background: radial-gradient(closest-side, rgb(143 168 255 / 0.10), transparent); }
+.product[data-lod="mid"] [data-t="s"] *,
+.product[data-lod="far"] [data-t="s"] *,
+.product[data-lod="far"] [data-t="m"] *,
+.product[data-lod="min"] [data-t] * { color: transparent !important; background: none; }
+.product:not([data-lod="near"]) [data-t="x"] { visibility: hidden; }
 
-/* Threads: the record's path between products, lit as far as it has come. */
-.thread {
-  position: absolute; left: 0; top: 0; block-size: 2px; margin-block-start: -1px; transform-origin: 0 50%;
-  background: linear-gradient(90deg, rgb(143 168 255 / 0), rgb(143 168 255 / 0.75) 8%, rgb(190 205 255 / 0.85) 50%, rgb(143 168 255 / 0.75) 92%, rgb(143 168 255 / 0));
-  box-shadow: 0 0 10px 1px rgb(47 91 255 / 0.35);
-  opacity: 0; transition: opacity 900ms;
-}
-.thread i {
-  position: absolute; left: 0; top: -2px; inline-size: 180px; block-size: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, transparent, rgb(214 224 255 / 0.95) 75%, #fff);
-  box-shadow: 0 0 16px 3px rgb(143 168 255 / 0.7);
-  opacity: 0; transform: translateX(-180px);
-}
-/* A thread lights only while the enquiry travels along it, then lets go:
-   at rest the products are connected by the record they share, not by wires. */
-.hero[data-b-step="desk"] .thread[data-id="guest-desk"],
-.hero[data-b-step="agents"] .thread[data-id="desk-agents"],
-.hero[data-b-step="demand"] .thread[data-id="agents-demand"],
-.hero[data-b-step="system"] .thread[data-id="demand-guest"] { animation: bTrail 2600ms var(--s3-ease-out) both; }
-.hero[data-b-step="desk"] .thread[data-id="guest-desk"] i,
-.hero[data-b-step="agents"] .thread[data-id="desk-agents"] i,
-.hero[data-b-step="demand"] .thread[data-id="agents-demand"] i,
-.hero[data-b-step="system"] .thread[data-id="demand-guest"] i { animation: bPulse 2000ms var(--s3-ease-move) both; }
-@keyframes bTrail { 0% { opacity: 0; } 12%, 70% { opacity: 0.75; } 100% { opacity: 0; } }
-@keyframes bPulse {
-  0% { opacity: 0; transform: translateX(-180px); }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(var(--len)); }
-}
-
-/* The enquiry itself, a small ivory card carried through the system. It
-   flies port to port and docks (fades) into the product that receives it. */
+/* The record itself, a small ivory card carried along the route. */
 .token {
-  position: absolute; left: 0; top: 0; transform: var(--at) var(--face) translateZ(60px) translate(-50%, -50%);
+  position: absolute; left: 0; top: 0; transform: var(--at) var(--face) translate(-50%, -100%);
   transition: transform 2000ms var(--s3-ease-move);
-  display: grid; gap: 5px; padding: 9px 13px 10px; border-radius: 3px; white-space: nowrap;
-  background: linear-gradient(180deg, #fbf8f1, #ebe4d7); color: #221d18;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7) inset, 0 16px 28px -12px rgb(0 0 0 / 0.75), 0 0 46px 6px rgb(255 232 200 / 0.18);
+  padding: 10px 15px 11px; border-radius: 3px; white-space: nowrap;
+  background: linear-gradient(180deg, #fbf8f1, #ece5d8); color: #221d18;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7) inset, 0 22px 30px -14px rgb(30 22 14 / 0.55), 0 2px 4px rgb(30 22 14 / 0.2);
 }
-.tokK { font: 500 9.5px/1 var(--s3-grotesk); letter-spacing: 0.16em; text-transform: uppercase; color: #9b5a3c; }
-.tokV { font: 400 15px/1 var(--s3-serif); }
-.hero[data-b-step="guest"] .token { animation: bTokIn 600ms 2700ms both; }
-.hero[data-b-step="desk"] .token { animation: bDockD 2200ms both; }
-.hero[data-b-step="agents"] .token { animation: bDockA 2200ms both; }
-.hero[data-b-step="demand"] .token { animation: bDockG 2200ms both; }
-.hero[data-b-step="system"] .token { animation: bDockS 2200ms both; }
-@keyframes bTokIn { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
-@keyframes bDockD { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
-@keyframes bDockA { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
-@keyframes bDockG { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
-@keyframes bDockS { 0%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.6; } }
+.tokIn { display: grid; gap: 6px; animation: bTok 600ms both; }
+.tokK { font: 600 18px/1 var(--s3-grotesk); letter-spacing: 0.12em; text-transform: uppercase; color: #9b5a3c; }
+.tokV { font: 400 21px/1 var(--s3-serif); }
+@keyframes bTok { from { opacity: 0; } to { opacity: 1; } }
 
 @media (min-width: 1000px) {
-  .product[data-gone] { opacity: 0; transition-duration: 450ms; }
+  .product[data-gone], .shadow[data-gone] { opacity: 0; transition-duration: 450ms; }
 }
 
 /* Reduced motion: a chosen pillar lands on its finished state at once. */
@@ -170,34 +162,37 @@
 /* ------------------------------------------------------------------- copy */
 .copy {
   position: relative; z-index: 1;
-  inline-size: min(520px, 40vw);
+  inline-size: min(500px, 38vw);
   padding: calc(var(--hdr) + clamp(40px, 9vh, 110px)) 0 clamp(28px, 5vh, 56px) var(--s3-gutter);
   display: flex; flex-direction: column; align-items: flex-start;
   box-sizing: content-box;
 }
-/* Scrims keep the copy and the navigation clear of whatever the camera
-   brings past them. */
+/* The copy is set on a graphite partition standing in front of the room;
+   its edge catches the window light. */
 .copy::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 -14% 0 -40%; pointer-events: none;
-  background: linear-gradient(90deg, rgb(10 11 14 / 0.96) 55%, rgb(10 11 14 / 0.7) 78%, rgb(10 11 14 / 0));
+  content: ""; position: absolute; z-index: -1; inset: 0 -10px 0 -40vw; pointer-events: none;
+  background: linear-gradient(90deg, var(--part) 80%, #2b2722);
+  box-shadow: inset -1px 0 0 rgb(255 240 220 / 0.14), 28px 0 50px -24px rgb(8 6 4 / 0.7);
+  mask-image: linear-gradient(180deg, transparent 40px, #000 120px);
 }
+/* The navigation sits over the wall; keep its ground dark whatever the camera does. */
 .hero::before {
-  content: ""; position: absolute; z-index: 0; inset: 0 0 auto; block-size: 140px; pointer-events: none;
-  background: linear-gradient(180deg, #0a0b0e 40%, rgb(10 11 14 / 0));
+  content: ""; position: absolute; z-index: 0; inset: 0 0 auto; block-size: 120px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(30 27 23 / 0.92) 30%, rgb(30 27 23 / 0));
 }
 .h1 {
   margin: 0; max-inline-size: 13.5em;
   font-family: var(--s3-sans); font-weight: 360; font-variation-settings: "wdth" 94;
-  font-size: clamp(40px, 3.5vw, 58px); line-height: 1.04; letter-spacing: -0.032em;
+  font-size: clamp(40px, 3.4vw, 56px); line-height: 1.05; letter-spacing: -0.016em; word-spacing: 0.02em;
   color: var(--ink); text-wrap: balance;
 }
-.lead { margin: 26px 0 0; max-inline-size: 28rem; font: 400 clamp(16px, 1.12vw, 18px)/1.55 var(--s3-sans); color: var(--dim); text-wrap: pretty; }
-.ctas { margin-block-start: 34px; display: flex; gap: 16px; }
+.lead { margin: 24px 0 0; max-inline-size: 26rem; font: 400 clamp(16px, 1.12vw, 18px)/1.55 var(--s3-sans); color: var(--dim); text-wrap: pretty; }
+.ctas { margin-block-start: 32px; display: flex; gap: 16px; }
 .primary {
   display: inline-flex; align-items: center; gap: 14px; block-size: 52px; padding: 0 22px 0 24px; border-radius: 2px;
-  background: linear-gradient(180deg, #f4f3ef, #d8d6d0);
+  background: linear-gradient(180deg, #f6f2ea, #dcd5c9);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 12px 32px -12px rgb(0 0 0 / 0.9);
-  color: #0d0e11; font: 620 15px/1 var(--s3-sans); font-variation-settings: "wdth" 104; text-decoration: none; white-space: nowrap;
+  color: #15120f; font: 620 15px/1 var(--s3-sans); font-variation-settings: "wdth" 104; text-decoration: none; white-space: nowrap;
 }
 .primary svg { transition: transform var(--s3-ui) var(--s3-ease-out); }
 .primary:hover svg { transform: translateX(3px); }
@@ -209,76 +204,115 @@
   color: var(--ti); text-align: start;
   transition: color var(--s3-ui);
 }
-.pillar:hover { color: #d8d6d0; }
+.pillar:hover { color: #e4ddd2; }
 .pillar[aria-pressed="true"] { color: var(--ink); }
 .pName { font: 560 20px/1 var(--s3-sans); font-variation-settings: "wdth" 120; letter-spacing: 0.035em; text-transform: uppercase; }
 .pLine { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pBar { position: absolute; left: 0; right: 0; bottom: 0; block-size: 1px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
-.pBar::after { content: ""; position: absolute; inset: 0; background: var(--s3-accent-glint); transform: scaleX(0); transform-origin: 0 50%; }
+.pBar { position: absolute; left: 0; right: 0; bottom: 0; block-size: 1px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
+.pBar::after { content: ""; position: absolute; inset: 0; background: #d7895f; transform: scaleX(0); transform-origin: 0 50%; }
 .pillar[aria-pressed="true"] .pBar::after { transform: none; }
 .pillar[data-run] .pBar::after { animation: bRun var(--dur) linear both; }
 @keyframes bRun { from { transform: scaleX(0); } to { transform: none; } }
-.caption { margin: 16px 0 0; min-block-size: 2.9em; max-inline-size: 27rem; font: 400 15px/1.45 var(--s3-sans); color: #c9c7c1; text-wrap: pretty; }
-.fine { margin: 10px 0 0; font: 400 12px/1.4 var(--s3-mono); color: var(--ti); }
+.caption { margin: 16px 0 0; min-block-size: 2.9em; max-inline-size: 26rem; font: 400 15px/1.45 var(--s3-sans); color: #d6cfc4; text-wrap: pretty; }
 
-.hero[data-b-paused] .thread, .hero[data-b-paused] .thread i, .hero[data-b-paused] .token, .hero[data-b-paused] .pBar::after { animation-play-state: paused; }
+/* The disclosure: a gallery label on the floor, beside the products. */
+.fine {
+  position: absolute; z-index: 1; left: calc(min(500px, 38vw) + var(--s3-gutter) + 34px); bottom: 22px; margin: 0; max-inline-size: 30rem;
+  padding: 10px 14px; border-radius: 2px; background: #f4f0e8; color: #3e372f;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 20px -12px rgb(30 22 14 / 0.6);
+  font: 400 13px/1.4 var(--s3-sans);
+}
+
+.track { display: none; }
+
+.hero[data-b-paused] .route path, .hero[data-b-paused] .tokIn, .hero[data-b-paused] .pBar::after { animation-play-state: paused; }
 
 /* ----------------------------------------------------- deck (under 1000px) */
 @media (max-width: 999px) {
   .rig { scale: none; }
-  .hero { display: flex; flex-direction: column; min-block-size: 0; padding: calc(var(--hdr) + 28px) var(--s3-gutter) 28px; }
+  .hero { display: flex; flex-direction: column; min-block-size: 0; padding: calc(var(--hdr) + 28px) var(--s3-gutter) 28px; background: var(--part); }
   .copy { display: contents; }
   .copy::before, .hero::before { display: none; }
   .h1 { order: 1; font-size: clamp(30px, 6vw, 48px); max-inline-size: 16em; }
   .lead { order: 2; margin-block-start: 16px; }
   .ctas { order: 3; margin-block-start: 22px; }
+  /* The deck stands in the same room: graphite wall, pale floor, one horizon. */
   .viewport {
     order: 4; position: relative; inset: auto; z-index: 0; margin-block-start: 26px; margin-inline: calc(var(--s3-gutter) * -1);
     block-size: var(--deckH); perspective: 1100px; perspective-origin: 50% 30%; touch-action: pan-y;
     --deckH: 560px;
+    background:
+      linear-gradient(180deg, transparent 63%, rgb(16 13 10 / 0.45) 63%, transparent 66%),
+      radial-gradient(70% 40% at 55% 82%, rgb(255 248 236 / 0.45), transparent 70%),
+      linear-gradient(180deg, #2e2a25, #3a352f 63%, #a39b8e 63%, #cbc4b7 100%);
   }
-  .pillars { order: 5; margin-block-start: 8px; padding-block-start: 0; }
-  .caption { order: 6; margin-block-start: 8px; }
-  .fine { order: 7; }
+  .track { order: 5; }
+  .pillars { order: 6; margin-block-start: 8px; padding-block-start: 0; }
+  .caption { order: 7; margin-block-start: 8px; }
+  .fine { order: 8; position: static; margin-block-start: 12px; align-self: flex-start; }
   .rig { left: 50%; top: 50%; transform: none; }
   .world { transform: none; }
-  .floor, .thread, .token { display: none; }
+  .wall, .floor, .token { display: none; }
   .product {
     transform: translate3d(var(--dx, 0), var(--dy, 0), var(--dz, 0)) translate(-50%, -50%);
     transition: transform 900ms var(--s3-ease-move), opacity 700ms;
     width: var(--w) !important; height: var(--h) !important;
   }
+  .product[data-id="search"] { --w: min(420px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 210px; }
+  .product[data-id="page"] { --w: min(620px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 420px; }
   .product[data-id="guest"] { --w: 300px; --h: min(620px, calc(var(--deckH) - 40px)); }
   .product[data-id="desk"] { --w: min(720px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 460px; }
-  .product[data-id="agents"] { --w: min(640px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 450px; }
-  .product[data-id="demand"] { --w: min(660px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 430px; }
+  .product[data-id="agents"] { --w: min(560px, calc(100vw - 2 * var(--s3-gutter) - 40px)); --h: 450px; }
+  /* Moving through the system: the card in hand passes the viewer, the next comes forward. */
   .product[data-o="0"] { --dx: 0px; --dy: 12px; --dz: 0px; z-index: 4; }
-  .product[data-o="1"] { --dx: 8%; --dy: -18px; --dz: -180px; z-index: 3; }
-  .product[data-o="2"] { --dx: 14%; --dy: -44px; --dz: -360px; z-index: 2; opacity: 0.55; }
-  .product[data-o="-1"] { --dx: -30%; --dy: 40px; --dz: 160px; z-index: 5; opacity: 0; pointer-events: none; }
-  .product:not([data-o="0"]) { --veil: 0.5; }
-  .product[data-o="0"] { --veil: 0; }
+  .product[data-o="1"] { --dx: 7%; --dy: -20px; --dz: -200px; z-index: 3; }
+  .product[data-o="2"] { --dx: 12%; --dy: -44px; --dz: -400px; z-index: 2; }
+  .product[data-o="3"] { --dx: 16%; --dy: -60px; --dz: -600px; z-index: 1; opacity: 0; }
+  .product[data-o="-1"] { --dx: -12%; --dy: 60px; --dz: 340px; z-index: 5; opacity: 0; pointer-events: none; }
+  .product[data-hung] .face { box-shadow: 0 30px 50px -30px rgb(8 6 4 / 0.8); }
+  .face { box-shadow: 0 30px 50px -30px rgb(8 6 4 / 0.8); }
   .edge { display: none; }
+
+  /* The route, as a rail under the deck: the record moves stop to stop. */
+  .track {
+    --stop: calc((100% - 0px) / 5);
+    position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-block-start: 12px; padding-block-start: 18px;
+    font: 500 13px/1 var(--s3-sans); color: var(--ti); text-align: center;
+  }
+  .trackLine { position: absolute; left: 10%; right: 10%; top: 4px; block-size: 2px; background: rgb(255 255 255 / 0.14); }
+  .trackLine::after {
+    content: ""; position: absolute; inset: 0; background: #d7895f; transform-origin: 0 50%;
+    transform: scaleX(calc(var(--at) / 4)); transition: transform 900ms var(--s3-ease-move);
+  }
+  .trackStop { position: relative; transition: color 600ms; }
+  .trackStop::before { content: ""; position: absolute; left: 50%; top: -18px; inline-size: 8px; block-size: 8px; margin-inline-start: -4px; border-radius: 50%; background: #5d564d; transition: background 600ms; }
+  .trackStop[data-state="past"] { color: #cbc3b7; }
+  .trackStop[data-state="past"]::before { background: #d7895f; }
+  .trackStop[data-state="now"] { color: var(--ink); }
+  .trackDot {
+    position: absolute; top: -2px; left: calc(10% + var(--at) * 20%); inline-size: 14px; block-size: 14px; margin-inline-start: -7px; border-radius: 50%;
+    background: #f6f2ea; box-shadow: 0 0 0 4px rgb(215 137 95 / 0.35); transition: left 900ms var(--s3-ease-move);
+  }
 }
 
 @media (max-width: 699px) {
-  .hero { padding-block-start: calc(var(--hdr) + 16px); padding-block-end: 22px; }
-  .h1 { font-size: clamp(28px, 7.9vw, 34px); line-height: 1.06; font-variation-settings: "wdth" 90; }
-  .lead { font-size: 15px; line-height: 1.5; margin-block-start: 12px; }
-  .viewport { order: 3; --deckH: 372px; margin-block-start: 14px; perspective: 900px; perspective-origin: 50% 20%; }
-  .pillars { order: 4; gap: 0; justify-content: space-between; margin-block-start: 6px; }
-  .ctas { order: 5; margin-block-start: 14px; }
-  .caption { order: 6; margin-block-start: 18px; }
+  .hero { padding-block-start: calc(var(--hdr) + 14px); padding-block-end: 20px; }
+  .h1 { font-size: clamp(28px, 7.9vw, 33px); line-height: 1.07; font-variation-settings: "wdth" 90; letter-spacing: -0.012em; }
+  .lead { font-size: 15px; line-height: 1.45; margin-block-start: 10px; }
+  .ctas { margin-block-start: 14px; }
   .primary { block-size: 48px; }
-  .product[data-id="guest"], .product[data-id="desk"], .product[data-id="agents"], .product[data-id="demand"] { --w: min(342px, calc(100vw - 2 * var(--s3-gutter) - 20px)); --h: calc(var(--deckH) - 34px); }
+  .viewport { --deckH: 330px; margin-block-start: 14px; perspective: 900px; perspective-origin: 50% 20%; }
+  .product[data-id] { --w: min(330px, calc(100vw - 2 * var(--s3-gutter) - 24px)); --h: calc(var(--deckH) - 34px); }
+  .product[data-id="search"] { --h: 200px; }
   .product[data-o="0"] { --dy: 14px; }
-  .product[data-o="1"] { --dx: 5%; --dy: -10px; --dz: -110px; }
-  .product[data-o="2"] { --dx: 9%; --dy: -30px; --dz: -220px; }
-  .product[data-o="1"] { --veil: 0.4; }
+  .product[data-o="1"] { --dx: 5%; --dy: -12px; --dz: -130px; }
+  .product[data-o="2"] { --dx: 9%; --dy: -32px; --dz: -260px; }
+  .track { margin-block-start: 10px; }
+  .pillars { gap: 0; justify-content: space-between; margin-block-start: 4px; }
   .pillar { padding-block: 12px; }
   .pName { font-size: 15px; }
-  .caption { font-size: 14px; min-block-size: 2.9em; }
-  .fine { font-size: 11px; }
+  .caption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; min-block-size: 0; }
+  .fine { margin-block-start: 8px; padding: 8px 12px; }
 }
 
 @media (min-width: 1000px) and (max-width: 1279px) {
