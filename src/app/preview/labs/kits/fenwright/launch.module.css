@@ -533,3 +533,11 @@
     color: HighlightText;
   }
 }
+
+/* Phones: the launch sequence comes straight after the short introduction;
+   the full fictional notice (from the kit page) follows it. */
+@media (max-width: 640px) {
+  .sequence {
+    order: 1;
+  }
+}

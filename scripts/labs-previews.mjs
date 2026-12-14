@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 /*
- * Captures a poster of every Labs catalogue entry from the running local
- * preview into labs-static/previews/<kind>-<slug>.webp (1600 x 1000, 16:10).
+ * Captures posters of every Labs catalogue entry from the running local
+ * preview into labs-static/previews/:
+ *   <kind>-<slug>.webp         desktop, 1600 x 1000 (16:10), from a 1440-wide window
+ *   <kind>-<slug>-phone.webp   phone, 800 x 1000 (4:5), from a 390-wide window, so a
+ *                              phone plate shows the resource's own phone layout
+ *   <kind>-<slug>-tablet.webp  tablet, 900 x 1200 (3:4), from a 768-wide window
+ *                              (websites only, for the device spread on /sites)
  * A poster is the resource alone, cropped to its most telling area: never the
  * page around it, its toolbar, its settings panel or the Labs header. These
  * are captures of Labs' own original work, used by the exhibition, the
  * index, the menus, collections, releases and the division pages.
  *
- *   node scripts/labs-previews.mjs [--base http://localhost:3000] [--only kind-slug,...] [--list]
+ *   node scripts/labs-previews.mjs [--base http://localhost:3000] [--only kind-slug,...] [--formats desktop,phone,tablet] [--list]
  *
  * The dev server must be running (npm run dev). Component pages are being
  * redesigned, so the capture target does not depend on any one layout. On
@@ -50,9 +55,22 @@ const only = argv.includes("--only") ? new Set(argv[argv.indexOf("--only") + 1].
 const listOnly = argv.includes("--list");
 const OUT = join(ROOT, "labs-static/previews");
 const TMP = join(OUT, ".tmp");
-const W = 1440;
-const H = 900;
 const HEADER = 64;
+const formats = argv.includes("--formats") ? new Set(argv[argv.indexOf("--formats") + 1].split(",")) : new Set(["desktop", "phone", "tablet"]);
+
+/** The three poster formats. */
+const FORMATS = [
+  { name: "desktop", suffix: "", W: 1440, H: 900, out: [1600, 1000] },
+  { name: "phone", suffix: "-phone", W: 390, H: 844, out: [800, 1000] },
+  { name: "tablet", suffix: "-tablet", W: 768, H: 1024, out: [900, 1200], kinds: ["site"] },
+];
+
+/** Query strings to capture with, where the default state is hung elsewhere already. */
+const CAPTURE = {
+  // The homepage leads with the default "Light bends here" plate; everywhere
+  // else the playground shows its flint-bar preset on obsidian.
+  "playground-optical-glass": "?tone=obsidian&shape=slab&size=300&bezel=40&n=1.62&thick=64&disp=0.12&spec=0.8&profile=chamfer&text=Flint%20glass%2C%20n%201.62",
+};
 
 /** The selector chain, most specific first. Every entry ends at "main". */
 const RULES = [
@@ -87,7 +105,7 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM || "/opt/pw-browsers/chromium",
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 });
-const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+let page;
 
 async function open(url) {
   for (let t = 0; t < 4; t++) {
@@ -113,59 +131,77 @@ async function target(key) {
   return { rule: "first screen of main", handle: await page.locator("main").elementHandle() };
 }
 
-async function capture(e, key) {
-  await open(BASE + e.href);
+async function capture(e, key, f) {
+  await page.setViewportSize({ width: f.W, height: f.H });
+  await open(BASE + e.href + (CAPTURE[key] ?? ""));
   await page.evaluate(() => (document.documentElement.dataset.labsCapture = "poster"));
   await page.addStyleTag({ content: HIDE });
   // Let entry motion settle and lazy parts mount.
   await page.waitForTimeout(4000);
   const { rule, handle } = await target(key);
   if (listOnly) {
-    console.log(`${key.padEnd(30)} ${rule}`);
+    console.log(`${(key + f.suffix).padEnd(36)} ${rule}`);
     return;
   }
   const focus = (await handle.getAttribute("data-labs-poster")) || "top";
-  // Put the target at the top of the window, under where the Labs header was.
-  await handle.evaluate((el, top) => window.scrollBy(0, el.getBoundingClientRect().top - top), rule === "first screen of main" ? HEADER : 0);
-  await page.waitForTimeout(1200);
-  const b = await handle.boundingBox();
+  const ratio = f.out[0] / f.out[1];
+  const toTop = () => handle.evaluate((el, top) => window.scrollBy(0, el.getBoundingClientRect().top - top), rule === "first screen of main" ? HEADER : 0);
+  await toTop();
+  await page.waitForTimeout(800);
+  let b = await handle.boundingBox();
+  // Wider than the poster: make the window taller so the target can take the poster's proportion.
+  let vh = f.H;
+  for (let i = 0; i < 3 && b.width / Math.min(b.height, vh) > ratio * 1.01; i++) {
+    vh = Math.min(3000, Math.ceil(vh + (b.width / ratio - Math.min(b.height, vh))));
+    await page.setViewportSize({ width: f.W, height: vh });
+    await page.waitForTimeout(1500);
+    await toTop();
+    await page.waitForTimeout(600);
+    b = await handle.boundingBox();
+  }
   const y0 = Math.max(0, b.y);
-  const clip = { x: Math.max(0, b.x), y: y0, width: Math.min(W - Math.max(0, b.x), b.width), height: Math.min(H - y0, b.height) };
-  const png = join(TMP, `${key}.png`);
+  const clip = { x: Math.max(0, b.x), y: y0, width: Math.min(f.W - Math.max(0, b.x), b.width), height: Math.min(vh - y0, b.height) };
+  const png = join(TMP, `${key}${f.suffix}.png`);
   await page.screenshot({ path: png, clip });
-  // Fit to 1600 x 1000: wider boxes keep their left edge, taller ones their top (or both keep the centre).
+  // Fit: a box still wider keeps its left edge, a taller one its top (or both keep the centre).
   execFileSync("python3", [
     "-c",
     `
 from PIL import Image
 im = Image.open(${JSON.stringify(png)}).convert("RGB")
 w, h = im.size
-t = 1600 / 1000
+t = ${f.out[0]} / ${f.out[1]}
 if w / h > t:
     nw = int(h * t); x = (w - nw) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((x, 0, x + nw, h))
 else:
     nh = int(w / t); y = (h - nh) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((0, y, w, y + nh))
-im = im.resize((1600, 1000), Image.LANCZOS)
-im.save(${JSON.stringify(join(OUT, `${key}.webp`))}, "WEBP", quality=76, method=6)
+im = im.resize((${f.out[0]}, ${f.out[1]}), Image.LANCZOS)
+im.save(${JSON.stringify(join(OUT, `${key}${f.suffix}.webp`))}, "WEBP", quality=76, method=6)
 `,
   ]);
-  console.log(`captured ${key.padEnd(30)} ${rule} (${Math.round(clip.width)} x ${Math.round(clip.height)})`);
+  console.log(`captured ${(key + f.suffix).padEnd(36)} ${rule} (${Math.round(clip.width)} x ${Math.round(clip.height)})`);
 }
 
-for (const e of catalog) {
-  const key = `${e.kind}-${e.slug}`;
-  if (only && !only.has(key)) continue;
-  // The dev server may reload a page while it is being captured (other work
-  // recompiling): try each entry up to three times.
-  for (let t = 1; t <= 3; t++) {
-    try {
-      await capture(e, key);
-      break;
-    } catch (err) {
-      if (t === 3) console.log(`FAILED ${key}: ${String(err).split("\n")[0]}`);
-      else await page.waitForTimeout(5000);
+for (const f of FORMATS) {
+  if (!formats.has(f.name)) continue;
+  page = await browser.newPage({ viewport: { width: f.W, height: f.H }, deviceScaleFactor: 2 });
+  for (const e of catalog) {
+    const key = `${e.kind}-${e.slug}`;
+    if (only && !only.has(key)) continue;
+    if (f.kinds && !f.kinds.includes(e.kind)) continue;
+    // The dev server may reload a page while it is being captured (other work
+    // recompiling): try each entry up to three times.
+    for (let t = 1; t <= 3; t++) {
+      try {
+        await capture(e, key, f);
+        break;
+      } catch (err) {
+        if (t === 3) console.log(`FAILED ${key}${f.suffix}: ${String(err).split("\n")[0]}`);
+        else await page.waitForTimeout(5000);
+      }
     }
   }
+  await page.close();
 }
 await browser.close();
 if (!listOnly) rmSync(TMP, { recursive: true, force: true });

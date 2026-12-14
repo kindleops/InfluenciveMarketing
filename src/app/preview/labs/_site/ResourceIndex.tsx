@@ -5,7 +5,7 @@ import { useId, useMemo, useState, type ReactNode } from "react";
 import { collectionsOf } from "@/content/labs/collections";
 import { useUrlState } from "./url-state";
 import { useFavorites } from "./favorites";
-import { ENTRIES, fileCount, licenceOf, lineOf, metaLine, related, type Entry } from "./discovery/catalog";
+import { ENTRIES, displayTitle, fileCount, isExperimental, licenceOf, lineOf, metaLine, related, statusTag, type Entry } from "./discovery/catalog";
 import { relatedTo } from "./stage/relations";
 import { FAMILIES, KINDS, acceptFilters, applyFilters, type FilterState } from "./discovery/filters";
 import { FavoriteToggle } from "./discovery/FavoriteToggle";
@@ -91,7 +91,7 @@ function Pane({ e }: { e: Entry }) {
       <div className={s.paneShot}>
         <Poster key={e.href} entry={e} className={s.paneImg} />
       </div>
-      <p className={s.paneTitle}>{e.title}</p>
+      <p className={s.paneTitle}>{displayTitle(e)}</p>
       <p className={s.paneKicker}>{metaLine(e)}</p>
       <p className={s.paneDesc}>{e.description}</p>
       <dl className={s.paneFacts}>
@@ -146,9 +146,9 @@ export function IndexList({ list, empty }: { list: Entry[]; empty: ReactNode }) 
           <li key={e.href} className={s.item}>
             <Link href={e.href} className={s.row} onMouseEnter={() => setHover(e.href)} onFocus={() => setHover(e.href)}>
               <span className={s.rowTitle}>
-                {e.title}
+                {displayTitle(e)}
                 {e.fictional ? <span className={s.flag}>Fictional</span> : null}
-                {e.status !== "founding collection" ? <span className={s.flag}>Experimental</span> : null}
+                {isExperimental(e) ? <span className={s.flag}>{statusTag(e)}</span> : null}
               </span>
               <span className={s.rowKind}>{metaLine(e)}</span>
               <span className={s.rowDesc}>{lineOf(e)}</span>

@@ -115,7 +115,8 @@ export function room(c: Ctx, id: string, tone: Tone, opts: { window?: boolean } 
     `</defs>` +
     `<rect width="${w}" height="${table}" fill="url(#${id}-wall)"/>` +
     win +
-    `<rect y="${table}" width="${w}" height="${h - table}" fill="url(#${id}-table)"/>` +
+    // the table runs on below the frame, for the taller phone framing
+    `<rect y="${table}" width="${w}" height="${h - table}" fill="url(#${id}-table)"/><rect y="${h}" width="${w}" height="400" fill="${k.table}"/>` +
     `<path d="${grain.join("")}" fill="none" stroke="${k.grain}" stroke-opacity="${tone === "night" ? 0.25 : 0.12}" stroke-width="1.1"/>` +
     `<rect y="${table}" width="${w}" height="3" fill="#ffffff" fill-opacity="${tone === "night" ? 0.05 : 0.4}"/>` +
     `<rect y="${table - 6}" width="${w}" height="6" fill="#000000" fill-opacity="0.08"/>`

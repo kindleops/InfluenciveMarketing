@@ -18,7 +18,7 @@ const XML = '<?xml version="1.0" encoding="UTF-8"?>\n';
 export const LICENSE_TEXT = `Halvarre identity kit (K5), v${KIT_VERSION}
 ${FICTIONAL_LINE}
 
-PROPOSED TERMS, PENDING REVIEW BY COUNSEL. NOT LEGAL ADVICE.
+PROPOSED TERMS, PENDING LEGAL REVIEW. NOT LEGAL ADVICE.
 
 1. Kit artwork, layouts, dielines and guidelines (everything in this archive
    except tokens/ and css/): PROPOSED TERMS, PENDING LEGAL REVIEW.

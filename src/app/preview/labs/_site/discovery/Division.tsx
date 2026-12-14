@@ -1,19 +1,19 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { collectionsOf } from "@/content/labs/collections";
-import { ENTRIES, KIND_PLURAL, fileCount, isExperimental, licenceOf, lineOf, metaLine, related, type Entry } from "./catalog";
+import { ENTRIES, displayTitle, fileCount, licenceOf, lineOf, metaLine, phonePreviewOf, previewOf, tabletPreviewOf, type Entry } from "./catalog";
 import { FavoriteToggle } from "./FavoriteToggle";
 import { Plate } from "./Gallery";
 import { Poster } from "./Poster";
 import s from "./showcase.module.css";
 
-/* Division pages. Each has its own job, so none of them repeats the
-   exhibition on Explore:
-   - UI is the component families: each family a band, its components as
-     posters with one line, the version and the install name, quick to scan.
-   - Brand Studio, Websites and Playgrounds have only a few pieces each, so
-     each piece gets a full showcase: the live piece large, and beside it what
-     it is, what is in it and what it pairs with. */
+/* Division pages. Each has its own job and its own composition, so none
+   repeats the exhibition on Explore or another division:
+   - UI: the component families, each a band, components as posters with one
+     line, the version and the install name, quick to scan.
+   - Brand Studio: the two kits side by side, live, each in its own palette.
+   - Websites: each site at the three widths it was built for.
+   - Playgrounds: each a working stage, full width.
+   Facts are one line, never a table. */
 
 const FAMILY_ORDER = ["Cinematic", "Motion", "Functional", "Intelligence", "Engineering"];
 
@@ -35,7 +35,7 @@ function FamilyItem({ e, lead }: { e: Entry; lead: boolean }) {
       </Link>
       <div className={s.compText}>
         <h3 className={s.compTitle}>
-          <Link href={e.href}>{e.title}</Link>
+          <Link href={e.href}>{displayTitle(e)}</Link>
         </h3>
         <p className={s.compLine}>{lineOf(e)}</p>
         <p className={s.compMeta}>
@@ -91,78 +91,96 @@ export function FamilyIndex() {
   );
 }
 
-/** A few pieces, each shown large and live where it can be, with its facts beside it. */
-export function Showcase({ kind, ratio = "11 / 24" }: { kind: string; ratio?: string }) {
-  const entries = ENTRIES.filter((e) => e.kind === kind);
+/** One line of facts, in place of a table. */
+function Facts({ e }: { e: Entry }) {
+  const cols = collectionsOf(e.href);
   return (
-    <div className={s.showcase}>
-      {entries.map((e, i) => {
-        const cols = collectionsOf(e.href);
-        const pairs = related(e, 2);
-        const files = fileCount(e);
-        return (
-          <section key={e.href} className={s.piece} data-side={i % 2 ? "r" : "l"} aria-label={e.title} style={{ "--i": i } as CSSProperties}>
-            <div className={s.pieceStage}>
-              <Plate entry={e} span={12} ratio={ratio} feature level={2} eager={i === 0} />
-            </div>
-            <aside className={s.pieceAside} aria-label={`About ${e.title}`}>
-              <p className={s.pieceDesc}>{e.description}</p>
-              <dl className={s.pieceFacts}>
-                <div>
-                  <dt>Status</dt>
-                  <dd>{isExperimental(e) ? `Experimental: ${e.status}` : "In the Founding Collection"}</dd>
-                </div>
-                <div>
-                  <dt>Version</dt>
-                  <dd>{metaLine(e)}</dd>
-                </div>
-                <div>
-                  <dt>Licence</dt>
-                  <dd>{licenceOf(e)}</dd>
-                </div>
-                {files ? (
-                  <div>
-                    <dt>Download</dt>
-                    <dd>{files} files</dd>
-                  </div>
-                ) : null}
-                {cols.length ? (
-                  <div>
-                    <dt>Read in</dt>
-                    <dd>
-                      {cols.map((c, j) => (
-                        <span key={c.slug}>
-                          {j ? ", " : ""}
-                          <Link href={`/preview/labs/collections/${c.slug}`}>{c.title}</Link>
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ) : null}
-                {pairs.length ? (
-                  <div>
-                    <dt>Pairs with</dt>
-                    <dd>
-                      {pairs.map((p, j) => (
-                        <span key={p.href}>
-                          {j ? ", " : ""}
-                          <Link href={p.href}>{p.title}</Link>
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
-              <Link href={e.href} className={s.pieceOpen}>
-                Open {e.title}
-              </Link>
-            </aside>
-          </section>
-        );
-      })}
-      <p className={s.indexLink}>
-        <Link href={`/preview/labs/explore?view=index&kind=${kind}`}>{KIND_PLURAL[kind] ?? "These"} in the index, with search and related pieces</Link>
-      </p>
+    <p className={s.facts}>
+      {metaLine(e)} · {licenceOf(e)}
+      {fileCount(e) ? ` · ${fileCount(e)} files` : ""}
+      {cols.length ? (
+        <>
+          {" · read in "}
+          <Link href={`/preview/labs/collections/${cols[0].slug}`}>{cols[0].title}</Link>
+        </>
+      ) : null}
+    </p>
+  );
+}
+
+/** Brand Studio: the kits side by side, each live in its own palette, one line each. */
+export function KitsDiptych() {
+  const kits = ENTRIES.filter((e) => e.kind === "kit");
+  return (
+    <div className={s.diptych}>
+      <div className={s.diptychRow}>
+        {kits.map((e, i) => (
+          <Plate key={e.href} entry={e} span={12 / Math.min(2, kits.length)} ratio="13 / 24" level={2} eager={i === 0} />
+        ))}
+      </div>
+      <div className={s.diptychFacts}>
+        {kits.map((e) => (
+          <Facts key={e.href} e={e} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Websites: each site at the three widths it was built for. */
+export function SiteSpread() {
+  const sites = ENTRIES.filter((e) => e.kind === "site");
+  return (
+    <div className={s.spreads}>
+      {sites.map((e) => (
+        <section key={e.href} className={s.spread} aria-labelledby={`site-${e.slug}`}>
+          <Link href={e.href} className={s.devices} tabIndex={-1} aria-hidden="true">
+            <figure className={s.device} data-device="desktop">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+              <img src={previewOf(e)} alt="" width={1600} height={1000} loading="eager" decoding="async" />
+              <figcaption>1440</figcaption>
+            </figure>
+            <figure className={s.device} data-device="tablet">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+              <img src={tabletPreviewOf(e)} alt="" width={900} height={1200} loading="lazy" decoding="async" />
+              <figcaption>768</figcaption>
+            </figure>
+            <figure className={s.device} data-device="phone">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
+              <img src={phonePreviewOf(e)} alt="" width={800} height={1000} loading="lazy" decoding="async" />
+              <figcaption>390</figcaption>
+            </figure>
+          </Link>
+          <div className={s.spreadText}>
+            <h2 id={`site-${e.slug}`} className={s.spreadTitle}>
+              <Link href={e.href}>{displayTitle(e)}</Link>
+              {e.fictional ? <span className={s.tag}>Fictional</span> : null}
+            </h2>
+            <p className={s.spreadLine}>{lineOf(e)}</p>
+            <Facts e={e} />
+          </div>
+          <div className={s.spreadFav}>
+            <FavoriteToggle href={e.href} title={e.title} />
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Playgrounds: each a working stage, full width, with its facts in one line. */
+export function PlaygroundStages() {
+  const items = ENTRIES.filter((e) => e.kind === "playground");
+  return (
+    <div className={s.stages}>
+      {items.map((e, i) => (
+        <section key={e.href} className={s.stage} aria-label={displayTitle(e)}>
+          <div className={s.stageWall}>
+            <Plate entry={e} span={12} ratio={i === 0 ? "9 / 21" : "8 / 21"} feature level={2} eager={i === 0} />
+          </div>
+          <Facts e={e} />
+        </section>
+      ))}
     </div>
   );
 }

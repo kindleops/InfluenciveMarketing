@@ -398,7 +398,7 @@ export const PARTS: readonly PartDef[] = [
     type: "overlap",
     slots: ["layout"],
     label: "Overlap",
-    summary: "The glass crosses the foot of the headline, so the letters bend through its edge.",
+    summary: "The glass crosses the foot of the headline, so the letters bend through its edge. It covers part of the words by design; no starting composition uses it.",
     props: {},
     requires: [{ slot: "glass", oneOf: ["optical"], reason: "an overlap needs the glass panel to cross the headline" }],
     source: () => ({}),

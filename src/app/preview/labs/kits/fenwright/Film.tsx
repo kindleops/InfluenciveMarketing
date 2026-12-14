@@ -43,7 +43,7 @@ function Pressed({ children }: { children: (ink: string, dx: number, dy: number)
 
 export function Film({ tokens: t, wdth, pen }: { tokens: Tokens; wdth: number; pen: number }) {
   const ref = useRef<HTMLElement>(null);
-  const { active, jump } = useFilm(ref, 4);
+  const { active, jump } = useFilm(ref, 4, "wipe");
 
   const shots: Shot[] = [
     { n: "01", title: "Issued", text: "The A3 sheet on the drawing table: section, title block, revision A. The identity is a drawing before it is anything else.", still: 0.7, label: "The Fenwright drawing sheet for The Weighhouse lying on a drawing table under a lamp, with a scale rule and a red pencil", tone: "dark" },
@@ -83,7 +83,6 @@ export function Film({ tokens: t, wdth, pen }: { tokens: Tokens; wdth: number; p
           <span>Campaign film</span>
           <span>Four places</span>
           <span className={f.play}>Scroll to play</span>
-          <span>{NOTICE}</span>
         </p>
         <h2 id="ff-title" className={f.title}>
           Issued for use
@@ -499,7 +498,10 @@ export function Film({ tokens: t, wdth, pen }: { tokens: Tokens; wdth: number; p
               </button>
             ))}
           </nav>
-          <p className={f.mark}>Example data · {NOTICE}</p>
+          <p className={f.mark}>
+            <span className={f.markLong}>Example data · {NOTICE}</span>
+            <span className={f.markShort}>Fictional brand · example data</span>
+          </p>
         </div>
       </div>
     </section>

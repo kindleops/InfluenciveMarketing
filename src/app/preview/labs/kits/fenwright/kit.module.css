@@ -1800,3 +1800,70 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- phones: the identity in the first screen (F-15D §8) ----------
+   The introduction shrinks to the name, one sentence, two actions and a
+   one-line notice; the launch drawing follows at once. The full fictional
+   notice moves below the launch sequence, and Print sits with the files. */
+
+.ledeMore {
+  display: inline;
+}
+
+.fictionLine {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .intro {
+    display: contents;
+  }
+
+  .introText {
+    gap: 12px;
+    padding: 22px 0 18px;
+  }
+
+  .kicker span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+
+  .ledeMore,
+  .printLink {
+    display: none;
+  }
+
+  .lede {
+    font-size: 16px;
+  }
+
+  .introActions {
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .introActions > * {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .fictionLine {
+    display: block;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--l-ink-2);
+    border-left: 2px solid var(--l-brand);
+    padding-left: 8px;
+  }
+
+  .fiction {
+    order: 2;
+    margin: 28px 0 0;
+  }
+}

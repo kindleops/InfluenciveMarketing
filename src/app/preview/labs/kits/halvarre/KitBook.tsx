@@ -192,7 +192,7 @@ export function KitBook() {
         <span>Brand Studio</span>
         <span>K5 · Luxury</span>
         <span>v{KIT_VERSION}</span>
-        <span>Kit terms proposed · tokens MIT</span>
+        <span>Proposed terms, pending legal review · tokens MIT</span>
         <span>Founding Collection</span>
         <span className={s.stripFlag}>{FICTIONAL_LINE}</span>
       </p>
@@ -240,7 +240,6 @@ export function KitBook() {
           <p className={s.launchKicker}>
             <span>K5 · Brand Studio</span>
             <span>Identity launch · winter edition</span>
-            <span>{FICTIONAL_LINE}</span>
           </p>
           <h1 className={s.launchTitle} ref={titleRef} tabIndex={-1}>
             <svg viewBox={`0 0 ${wmW} 100`} role="img" aria-label="Halvarre">
@@ -1123,7 +1122,7 @@ export function KitBook() {
                 <dt>Fonts</dt>
                 <dd>Not included. Newsreader and Archivo are SIL OFL 1.1.</dd>
               </dl>
-              <p className={s.note}>Proposed terms, pending review by counsel. Halvarre is a fictional brand; its name has had a general web search only. Products, formulas and batch numbers are example data, and nothing here is a skincare claim.</p>
+              <p className={s.note}>Proposed terms, pending legal review. Halvarre is a fictional brand; its name has had a general web search only. Products, formulas and batch numbers are example data, and nothing here is a skincare claim.</p>
             </div>
             <p className={s.service}>
               Want an identity like this made for a real business? <Link href="/services/branding">Branding at Ascervon</Link>.

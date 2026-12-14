@@ -93,17 +93,36 @@
   transform: scaleX(var(--p, 0));
 }
 
+/* Changes are wipes along a section line: the incoming shot is revealed
+   from the left over the outgoing one, which stays whole until covered.
+   --o is the wipe position (0 to 1). */
 .shot {
   --t: var(--still, 0);
+  --w: var(--o, 0);
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: var(--o, 0);
+  opacity: clamp(0, calc(var(--w) * 1000), 1);
+  clip-path: inset(0 calc((1 - var(--w)) * 100%) 0 0);
   pointer-events: none;
 }
 
 .shot:first-of-type {
-  opacity: var(--o, 1);
+  --w: var(--o, 1);
+}
+
+/* the section line that does the cutting, in survey red, only while it moves */
+.shot::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--w) * 100% - 3px);
+  width: 3px;
+  background: var(--ff-red);
+  opacity: clamp(0, calc((1 - var(--w)) * 60), 1);
+  pointer-events: none;
 }
 
 .frame {
@@ -210,7 +229,7 @@
   row-gap: 8px;
   align-items: baseline;
   max-width: min(38rem, calc(100% - 2 * var(--l-gutter)));
-  opacity: clamp(0, calc((var(--o, 1) - 0.5) * 2), 1);
+  opacity: clamp(0, calc((var(--w) - 0.5) * 2), 1);
 }
 
 .num {
@@ -269,6 +288,10 @@
   background: var(--ff-paper);
   color: var(--ff-ink);
   box-shadow: inset 0 -3px 0 var(--ff-red);
+}
+
+.markShort {
+  display: none;
 }
 
 .mark {
@@ -400,7 +423,7 @@
   }
 
   .cap {
-    bottom: 132px;
+    bottom: 76px;
   }
 
   .shot::after {
@@ -424,9 +447,21 @@
     line-height: 1.2;
   }
 
+  /* on phones the notice moves to the top of the stage, short, and the
+     chapter chips own the foot */
   .mark {
-    bottom: 84px;
-    min-height: 32px;
+    top: 12px;
+    bottom: auto;
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .markLong {
+    display: none;
+  }
+
+  .markShort {
+    display: inline;
   }
 }
 
@@ -462,12 +497,14 @@
     position: relative;
     inset: auto;
     opacity: 1;
+    clip-path: none;
     display: grid;
     gap: 12px;
     color: var(--ff-paper);
   }
 
-  .shot::after {
+  .shot::after,
+  .shot::before {
     display: none;
   }
 
@@ -491,6 +528,14 @@
     grid-column: 1 / -1;
     background: none;
     padding: 0;
+  }
+
+  .markLong {
+    display: inline;
+  }
+
+  .markShort {
+    display: none;
   }
 }
 

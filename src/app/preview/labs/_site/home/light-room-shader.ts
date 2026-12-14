@@ -2,7 +2,7 @@
  * Light room · fragment shader · Copyright (c) 2026 Ascervon · MIT licence
  *
  * The Labs front door: a dark concrete room with one long window onto a calm
- * sea, and a stand of solid glass columns on a polished stone floor. Every
+ * sea, and a colonnade of thick-walled glass columns on a polished stone floor. Every
  * pixel is ray traced analytically (no meshes, no library):
  *
  * - columns: ray and capped-cylinder intersection, Fresnel reflection,
@@ -46,9 +46,6 @@ const float DEPTH = 0.7;
 const vec4 SLOT = vec4(-7.4, 0.3, 4.6, 3.0);
 const vec3 RMIN = vec3(-11.0, 0.0, -9.0);
 const vec3 RMAX = vec3(11.0, 5.6, 16.0);
-const vec3 IOR = vec3(1.508, 1.522, 1.548);
-/* The floor's spectral fringes use a wider spread than the glass itself, so they read at this scale. */
-const vec3 IORC = vec3(1.47, 1.52, 1.6);
 const float FAR = 1e9;
 
 float hash(vec2 p) {
@@ -79,6 +76,12 @@ vec3 outside(vec3 rd) {
   if (rd.y >= 0.0) {
     c = skyGrad(rd.y) + u_skyLo * 0.35 * exp(-rd.y * 30.0);
     c += u_sunCol * (pow(s, 2600.0) * 30.0 + pow(s, 420.0) * 0.6 + pow(s, 36.0) * 0.1 + pow(s, 6.0) * 0.035);
+    // Two headlands across the bay, hazed by distance: a shape for the glass to bend.
+    float az = atan(rd.x, -rd.z);
+    float far1 = (0.012 + 0.012 * vnoise(vec2(az * 9.0, 1.0)) + 0.006 * vnoise(vec2(az * 31.0, 4.0))) * smoothstep(-0.62, -0.42, az) * smoothstep(0.02, -0.16, az);
+    float far2 = (0.007 + 0.008 * vnoise(vec2(az * 13.0, 7.0))) * smoothstep(0.16, 0.3, az) * smoothstep(0.75, 0.5, az);
+    if (rd.y < far2) c = mix(c, u_skyLo * 0.62 + u_skyHi * 0.4, 0.75);
+    if (rd.y < far1) c = mix(c, u_skyLo * 0.32 + u_skyHi * 0.45, 0.9);
   } else {
     float y = -rd.y;
     vec3 r = vec3(rd.x, y, rd.z);
@@ -108,8 +111,9 @@ float slotVis(vec3 p) {
   return inRect((p + u_sun * k1).xy, soft) * inRect((p + u_sun * k2).xy, soft);
 }
 
-/* Sunlight passing the columns on its way to p: shadow, and the focused line
-   each cylinder throws, one width per colour. */
+/* Sunlight passing the columns on its way to p: each tube's shadow, lighter
+   where the light crossed only the two thin walls of the core, and the line
+   of light its walls throw beside it. */
 vec3 colLight(vec3 p) {
   vec3 m = vec3(1.0);
   float Ll = max(length(u_sun.xz), 1e-3);
@@ -125,12 +129,18 @@ vec3 colLight(vec3 p) {
       float under = smoothstep(c.w + 0.04, c.w - 0.04, p.y + along * slope);
       if (under > 0.0) {
         float soft = 0.01 + along * 0.009;
+        // Footprint of the tube, and of its hollow core.
         float sh = 1.0 - smoothstep(r - soft, r + soft, q);
-        vec3 f = r * IORC / (2.0 * (IORC - 1.0));
-        vec3 w = max(r * abs(1.0 - along / f), vec3(0.022 + soft));
-        vec3 x = q / w;
-        vec3 band = (1.0 - smoothstep(vec3(0.78), vec3(1.0), x)) * (0.7 + 0.75 * x * x * x * x) * min(r / w, vec3(5.0));
-        vec3 t = (1.0 - sh) + band * vec3(0.78, 0.9, 0.86);
+        float core = 1.0 - smoothstep(r * 0.8 - soft, r * 0.8 + soft, q);
+        float trans = mix(0.14, 0.8, core);
+        // The walls bend their light outwards into a bright line beside the
+        // shadow; the spread grows a little with the index, so the line
+        // carries a soft spectral edge (smooth, never a hairline).
+        vec3 at = r + along * vec3(0.07, 0.085, 0.1);
+        vec3 wl = soft * 2.2 + along * 0.02 + vec3(0.02);
+        vec3 dq = (q - at) / wl;
+        vec3 line = exp(-dq * dq) * min(0.22 * r / wl, vec3(3.0));
+        vec3 t = (1.0 - sh) + sh * trans + line * vec3(0.95, 1.0, 0.98);
         m *= mix(vec3(1.0), t, under);
       }
     }
@@ -176,8 +186,10 @@ vec3 concrete(vec3 p, vec3 n) {
   // A rooflight runs along the back wall and grazes it with daylight.
   if (n.z > 0.5) {
     float below = RMAX.y - p.y;
-    e += washCol() * (0.3 / (1.0 + below * below * 0.5)) * (0.85 + 0.3 * board);
+    e += washCol() * (1.1 / (1.0 + below * below * 0.3)) * (0.85 + 0.3 * board);
   }
+  // The ceiling catches the floor's bright patch and the rooflight's spill.
+  if (n.y < -0.5) e += washCol() * 0.22 * exp((BACK - p.z) * 0.12);
   return alb * e;
 }
 
@@ -283,69 +295,75 @@ vec3 traceLite(vec3 ro, vec3 rd) {
   return c;
 }
 
-void exitColumn(vec3 p, vec3 d, vec4 c, out vec3 q, out vec3 no, out float len) {
+/* Where a ray inside the glass meets a circle of radius r about the column's
+   axis: the near root when near is true, else the far one. FAR when it misses. */
+float circleHit(vec3 p, vec3 d, vec4 c, float r, bool near) {
   vec2 oc = p.xz - c.xy;
   float a = dot(d.xz, d.xz);
+  if (a < 1e-7) return FAR;
   float b = dot(oc, d.xz);
-  float cc = dot(oc, oc) - c.z * c.z;
-  float ts = a > 1e-7 ? (-b + sqrt(max(b * b - a * cc, 0.0))) / a : FAR;
-  float tt = d.y > 1e-5 ? (c.w - p.y) / d.y : FAR;
-  float tb = d.y < -1e-5 ? -p.y / d.y : FAR;
-  float t = min(ts, min(tt, tb));
-  q = p + d * t;
-  len = t;
-  if (t == ts) no = vec3((q.x - c.x) / c.z, 0.0, (q.z - c.y) / c.z);
-  else if (t == tt) no = vec3(0.0, 1.0, 0.0);
-  else no = vec3(0.0, -1.0, 0.0);
+  float disc = b * b - a * (dot(oc, oc) - r * r);
+  if (disc < 0.0) return FAR;
+  float t = near ? (-b - sqrt(disc)) / a : (-b + sqrt(disc)) / a;
+  return t > 1e-4 ? t : FAR;
 }
 
-vec3 leave(vec3 q, vec3 T, vec3 no, float eta) {
-  vec3 o = refract(T, -no, eta);
-  if (dot(o, o) < 0.01) return reflect(T, -no);
-  return o;
+vec3 radial(vec3 q, vec4 c) {
+  return normalize(vec3(q.x - c.x, 0.0, q.z - c.y));
 }
 
+/* A thick-walled glass tube (wall a fifth of the radius): the light crosses
+   glass, the air inside, then glass again. The core passes the window and
+   the sea through almost unbent; the walls bend them hard, and at grazing
+   angles the walls reflect totally, which draws the column's edges.
+   One index (1.52) for the whole path, so no colour splits into hairlines;
+   the colour of the walls comes from absorption in the glass alone. */
 vec3 glass(vec3 p, vec3 rd, vec3 n, vec4 c) {
+  const float N = 1.52;
+  float ri = c.z * 0.8;
   float F = fresnel(dot(-rd, n));
   vec3 refl = traceLite(p + n * 0.003, reflect(rd, n));
-  vec3 T = refract(rd, n, 1.0 / IOR.y);
-  vec3 q;
-  vec3 no;
-  float len;
-  exitColumn(p - n * 0.003, T, c, q, no, len);
-  vec3 through;
-  if (no.y < -0.5) {
-    through = floorShade(q) * 1.4;
-  } else {
-    vec3 T2 = refract(T, -no, IOR.y);
-    if (dot(T2, T2) < 0.01) {
-      vec3 R = reflect(T, -no);
-      vec3 q2;
-      vec3 no2;
-      float len2;
-      exitColumn(q - no * 0.003, R, c, q2, no2, len2);
-      len += len2;
-      T = R;
-      q = q2;
-      no = no2;
-    }
-    if (no.y < -0.5) {
-      through = floorShade(q) * 1.4;
-    } else if (u_q > 0.5) {
-      vec3 o = q + no * 0.004;
-      through = vec3(traceLite(o, leave(q, T, no, IOR.x)).r, traceLite(o, leave(q, T, no, IOR.y)).g, traceLite(o, leave(q, T, no, IOR.z)).b);
+  vec3 d = refract(rd, n, 1.0 / N);
+  vec3 q = p - n * 0.002;
+  float inGlass = 0.0;
+  float keep = 1.0 - F;
+  // Wall one: towards the hollow core, or straight back out if it misses it.
+  float t = circleHit(q, d, c, ri, true);
+  if (t < FAR) {
+    q += d * t;
+    inGlass += t;
+    vec3 m = radial(q, c);
+    vec3 o = refract(d, m, N);
+    if (dot(o, o) < 0.01) {
+      d = reflect(d, m);
     } else {
-      through = traceLite(q + no * 0.004, leave(q, T, no, IOR.y));
+      keep *= 1.0 - fresnel(dot(-d, m));
+      d = o;
+      // Across the air of the core, into the far wall.
+      float t2 = circleHit(q + d * 0.002, d, c, ri, false);
+      q += d * (t2 + 0.002);
+      vec3 m2 = radial(q, c);
+      vec3 o2 = refract(d, -m2, 1.0 / N);
+      keep *= 1.0 - fresnel(dot(d, m2));
+      d = dot(o2, o2) < 0.01 ? reflect(d, -m2) : o2;
     }
   }
-  through *= exp(-vec3(0.2, 0.04, 0.075) * len);
-  vec3 col = mix(through, refl, F);
-  // The polished arris at the top of each column catches the window.
-  if (n.y > 0.5) {
-    float rim = smoothstep(0.86, 0.99, length(p.xz - c.xy) / c.z);
-    col += rim * (u_skyLo * 0.5 + u_sunCol * 0.05);
+  // Out through the outer wall.
+  float t3 = circleHit(q + d * 0.002, d, c, c.z, false);
+  if (t3 >= FAR) t3 = 0.0;
+  q += d * (t3 + 0.002);
+  inGlass += t3;
+  vec3 no = radial(q, c);
+  vec3 out1 = refract(d, -no, N);
+  vec3 through;
+  if (dot(out1, out1) < 0.01) {
+    // Totally reflected at the outer wall: the edge goes dark, catching a little room.
+    through = traceLite(q - no * 0.004, reflect(d, -no)) * 0.35;
+  } else {
+    through = traceLite(q + no * 0.004, out1);
   }
-  return col;
+  through *= exp(-vec3(0.55, 0.12, 0.22) * inGlass) * keep;
+  return through + refl * F;
 }
 
 /* Forward scattering in the beam, sampled along the view ray. */

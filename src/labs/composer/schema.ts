@@ -92,7 +92,8 @@ const LAUNCH: Composition = {
       radius: 28,
       sheen: 0.6,
     }),
-    layout: part("layout", "overlap"),
+    // Centre, not Overlap: the card sits under the headline, never over its words (review 3, R3).
+    layout: part("layout", "centre"),
   },
 };
 
@@ -166,7 +167,7 @@ const FALLBACK: Composition = POOL;
 
 export const PRESETS: { id: string; label: string; note: string; doc: Composition }[] = [
   { id: "broadsheet", label: "Broadsheet", note: "Condensed capitals on a printed column grid", doc: BROADSHEET },
-  { id: "launch", label: "Launch", note: "A lit ring, flint glass across the type", doc: LAUNCH },
+  { id: "launch", label: "Launch", note: "Wide type on a lit ring, flint glass beneath", doc: LAUNCH },
   { id: "elevation", label: "Elevation", note: "Wide and light, a drawn facade", doc: ELEVATION },
   { id: "night", label: "Night desk", note: "Ruled umber, type that follows the pointer", doc: NIGHT_DESK },
   { id: "pool", label: "Pool", note: "Caustic light, bent by the glass", doc: POOL },

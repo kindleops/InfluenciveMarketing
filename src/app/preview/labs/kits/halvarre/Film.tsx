@@ -25,7 +25,8 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
   const ref = useRef<HTMLElement>(null);
   const { active, portrait, jump } = useFilm(ref, 4);
   const { pal, prod } = c;
-  const vb = portrait ? "540 40 520 960" : `0 0 ${FRAME.w} ${FRAME.h}`;
+  // Phones: a taller frame set lower, so the pack stands in the upper half and the caption sits on the table below it.
+  const vb = portrait ? "540 230 520 1040" : `0 0 ${FRAME.w} ${FRAME.h}`;
   const noun = prod.id === 2 ? "jar" : prod.id === 3 ? "tube" : "bottle";
   const liquid = prod.id === 2 ? "the balm" : "the oil";
 
@@ -37,7 +38,7 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
   ];
 
   const art = useMemo(() => {
-    const S = 3;
+    const S = portrait ? 2.6 : 3;
     const base = 790;
     const px = (cx: number, s: number) => `translate(${cx - 60 * s} ${base - 190 * s}) scale(${s})`;
     const range = PRODUCTS.map((p) => makeCtx({ ...c.cfg, prod: p.id }, c.pal, c.f));
@@ -91,7 +92,6 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
           <span>Campaign film</span>
           <span>Four shots</span>
           <span className={f.play}>Scroll to play</span>
-          <span>{FICTIONAL_LINE}</span>
         </p>
         <h2 id="hf-title" className={f.title}>
           One winter morning, on the table
@@ -131,7 +131,7 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
                   <rect x={FRAME.window.x0} y={FRAME.window.y0} width={FRAME.window.x1 - FRAME.window.x0} height={FRAME.window.y1 - FRAME.window.y0} fill={art.dawnSky} className={f.dawnSky} />
                   <polygon points="140,110 560,110 1180,1000 300,1000" fill="url(#hf-moon)" filter="url(#hf-soft1)" />
                   <g dangerouslySetInnerHTML={html(art.hero1)} />
-                  <rect width={FRAME.w} height={FRAME.h} fill="url(#hf-dark)" className={f.dark} />
+                  <rect width={FRAME.w} height={FRAME.h + 400} fill="url(#hf-dark)" className={f.dark} />
                   <rect x={art.rim.x + 2} y={art.rim.y + 6} width="10" height={art.rim.h - 14} fill="#d8e6f2" className={f.rim} filter="url(#hf-rim)" />
                   <rect x={art.rim.x1 - 9} y={art.rim.y + 30} width="4" height={art.rim.h - 60} fill="#d8e6f2" className={f.rimFar} filter="url(#hf-rim)" />
                 </g>
@@ -258,7 +258,10 @@ export function Film({ c, shelfDrawing }: { c: Ctx; shelfDrawing: string }) {
               </button>
             ))}
           </nav>
-          <p className={f.mark}>Example data · {FICTIONAL_LINE}</p>
+          <p className={f.mark}>
+            <span className={f.markLong}>Example data · {FICTIONAL_LINE}</span>
+            <span className={f.markShort}>Fictional brand · example data</span>
+          </p>
         </div>
       </div>
     </section>

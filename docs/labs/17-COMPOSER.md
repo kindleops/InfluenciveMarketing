@@ -258,25 +258,37 @@ foot inside it; the four solid-ground presets light the bevel with Optical glass
 tier the browser draws. Honest limit: on panels that hold text, the contrast floor keeps the
 tint at roughly the opacity at which text stays at 4.5:1, so fine structure behind the glass is
 dimmed; refraction is most visible at the bezel, over the caustic field and in Overlap.
-Disposition: corrected, awaiting independent re-review.
+Disposition: largely resolved in the third creative review, which recommends keeping the
+Composer as an experimental beta.
+
+**Review 3, R3** (text cropped by live previews). Problem: in Launch the glass card covered the
+lower half of "in focus" (Overlap layout). Correction: Launch now uses the Centre layout, so the
+card sits under the headline and the lit ring still passes behind the glass. Overlap stays
+available as a deliberate choice; its description says it covers part of the words, and no
+starting composition uses it. Rule: no starting composition places the glass over a headline
+letter at desktop, tablet or phone width, checked automatically (§10). Disposition: corrected.
+
+**Deferred: starting the Composer from a kit's colours.** Review N9 and review 3 asked for a
+way to start from Fenwright or Halvarre colours. It is not in 0.2.0; it is deferred to the next
+Composer version (§11) and the workspace's "What it is not" note says so.
 
 **Compositions** (all made from the same four components):
 
 | Preset | Ground and texture | Type | Glass | Layout |
 |---|---|---|---|---|
 | Broadsheet (the starting composition) | graphite on paper, twelve columns and a baseline | condensed capitals at XL, Newsreader line | etched, square | editorial |
-| Launch | ink and titanium, a ring of sodium accent | wide Archivo at XL | flint, squircle, 28 px corner | overlap |
+| Launch | ink and titanium, a ring of sodium accent | wide Archivo at XL | flint, squircle, 28 px corner, under the headline | centre |
 | Elevation | basalt on limestone, a drawn facade | wide and light at M, no motion | clear, chamfered, no button | left |
 | Night desk | linen on umber, rules | pointer motion, Newsreader line | clear dark glass, high dispersion | split |
 | Pool | bone on obsidian, caustic field | the 0.1.0 setting | crown | split |
 
 Fictional names used: Halden Press (existing, citation answer), Datumvale (the mega-menu's
 fictional brand, lane L5), Wrenmoor (replaces Northfold, then Fallowmere, lane D2), Larkspur & Vane (existing,
-share-ready head). "Field 4" is a fictional product name in the Launch copy.
+share-ready head). The Launch line names "the Datumvale model 4 survey scanner", a fictional product.
 
 **Limitations, stated in the workspace** ("What it is not"): one section type with five slots,
 no pages, no free placement; no custom code, CSS or markup; refraction only in Chromium-based
-browsers (Firefox and Safari draw frosted glass); fixed example navigation data; nothing saved
+browsers (Firefox and Safari draw frosted glass); fixed example navigation data; no start from a brand kit's colours yet; nothing saved
 except the link; export verified with Next.js 16.5 and React 19.3 only.
 
 **Untested:** real devices (all checks ran in Playwright builds on Linux; Firefox and WebKit
@@ -298,6 +310,7 @@ Width-axis headline and Mega-menu all 0.2.0). Scripts and captures: `scratchpad/
 | Area | What was checked | Result |
 |---|---|---|
 | Component selection | Clicking the headline and the glass on the canvas selects their slots; structure tabs move with arrow keys from the focused tab; part choices apply and announce | Pass in all three engines |
+| Headline never covered | For each of the five presets at desktop, tablet and phone widths, the glass panel's box intersects none of the headline's letter boxes (15 of 15 clear); the same check finds 6 covered letters when Overlap is chosen, so it does detect overlap | Pass |
 | Layout construction | Five presets apply with their layouts; removing the glass under Overlap moves the layout to Left and says why; undo restores both | Pass in all three |
 | Typography | Case and leading controls reach the section (`data-case`, `--ac-lead`); headline text reaches the preview; running-text face switches | Pass in all three |
 | Colour | Pair changes the ground token; contrast checks show no warnings on any preset (Broadsheet's accent was darkened to #c23a1c to clear 4.5:1) | Pass in all three |
@@ -330,9 +343,10 @@ still mode; an export sheet with install, fonts, requirements, the file and the 
 
 These need a founder decision and should wait until the Founding Collection is released:
 
-1. **Tokens from a kit:** accept the OKLCH palette tool's `?import=` format (as the kits do)
-   as a pair and accent, so Fenwright or Halvarre palettes can start a composition (raised in
-   review N9; not built this round).
+1. **Start the Composer from a kit's colours** (deferred to the next Composer version, as
+   review 3 recommends): accept the OKLCH palette tool's `?import=` format, which the kits
+   already read, as a pair and accent, so Fenwright or Halvarre palettes can start a
+   composition. Raised in review N9; stated as not yet possible in the workspace.
 2. **More section types and parts** (feature rows, footer, editorial; spectral edge or silk
    field backgrounds; a glass navigation bar; a motion slot fed by the easing tool).
 3. **Multi-section pages** sharing one token set.

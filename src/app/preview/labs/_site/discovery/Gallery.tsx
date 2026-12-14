@@ -4,7 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
-import { isExperimental, licenceOf, lineOf, metaLine, packRows, previewOf, type Entry, type PlateSize } from "./catalog";
+import { displayTitle, isExperimental, statusTag, licenceOf, lineOf, metaLine, packRows, previewOf, type Entry, type PlateSize } from "./catalog";
 import { FavoriteToggle } from "./FavoriteToggle";
 import { Poster } from "./Poster";
 import { useInView } from "./useInView";
@@ -117,8 +117,11 @@ export function Plate({ entry, size = "half", level = 3, eager = false, note, ra
   const H = level === 2 ? "h2" : "h3";
   const L = live?.load;
   const experimental = isExperimental(entry);
+  // On phones a poster is 4:5 (the phone poster's own proportion); a running preview keeps its own.
+  const phoneRatio = showLive ? (live?.grow ? undefined : (live?.aspect ?? "4 / 5")) : "4 / 5";
   const style = {
     "--ratio": live?.aspect ?? ASPECT[size],
+    ...(phoneRatio ? { "--phone-ratio": phoneRatio } : null),
     ...(ratio ? { "--h": `calc(${ratio})` } : null),
     ...(span ? { "--span": span } : null),
   } as CSSProperties;
@@ -144,9 +147,9 @@ export function Plate({ entry, size = "half", level = 3, eager = false, note, ra
       <div className={s.label}>
         <div className={s.labelMain}>
           <H id={titleId} className={s.title}>
-            <Link href={entry.href}>{entry.title}</Link>
+            <Link href={entry.href}>{displayTitle(entry)}</Link>
             {entry.fictional ? <span className={s.flag}>Fictional</span> : null}
-            {experimental ? <span className={s.flag}>Experimental</span> : null}
+            {experimental ? <span className={s.flag}>{statusTag(entry)}</span> : null}
           </H>
           <p className={s.line}>{lineOf(entry)}</p>
           {note ? <p className={s.note}>{note}</p> : null}

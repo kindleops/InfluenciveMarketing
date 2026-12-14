@@ -28,6 +28,8 @@ export type LightPreset = {
   label: string;
   /** Sun elevation in radians. */
   el: number;
+  /** Where the sun stands along the sea, in radians (0 = straight out of the window). */
+  az: number;
   sun: [number, number, number];
   skyLo: [number, number, number];
   skyHi: [number, number, number];
@@ -38,34 +40,36 @@ export type LightPreset = {
 const deg = Math.PI / 180;
 
 export const PRESETS: LightPreset[] = [
-  { id: "morning", label: "Morning", el: 4.2 * deg, sun: [8.4, 4.9, 2.4], skyLo: [0.4, 0.22, 0.13], skyHi: [0.05, 0.075, 0.17], sea: [0.006, 0.011, 0.018], expo: 0.42 },
-  { id: "noon", label: "Noon", el: 13 * deg, sun: [6.8, 6.6, 6.2], skyLo: [0.5, 0.58, 0.66], skyHi: [0.08, 0.17, 0.4], sea: [0.006, 0.02, 0.032], expo: 0.38 },
-  { id: "dusk", label: "Dusk", el: 2.4 * deg, sun: [6.6, 2.4, 1.5], skyLo: [0.6, 0.24, 0.2], skyHi: [0.03, 0.035, 0.11], sea: [0.004, 0.005, 0.014], expo: 0.5 },
+  { id: "morning", label: "Morning", el: 4.2 * deg, az: -0.06, sun: [8.4, 4.9, 2.4], skyLo: [0.4, 0.22, 0.13], skyHi: [0.05, 0.075, 0.17], sea: [0.006, 0.011, 0.018], expo: 0.42 },
+  { id: "noon", label: "Noon", el: 13 * deg, az: 0.3, sun: [6.8, 6.6, 6.2], skyLo: [0.5, 0.58, 0.66], skyHi: [0.08, 0.17, 0.4], sea: [0.006, 0.02, 0.032], expo: 0.38 },
+  { id: "dusk", label: "Dusk", el: 2.4 * deg, az: -0.34, sun: [6.6, 2.4, 1.5], skyLo: [0.6, 0.24, 0.2], skyHi: [0.03, 0.035, 0.11], sea: [0.004, 0.005, 0.014], expo: 0.5 },
 ];
 
 /** The stand of columns: x, z, radius, height (metres, floor at y = 0). */
 export const COLUMNS: [number, number, number, number][] = [
-  [-2.7, -4.6, 0.26, 2.3],
-  [-1.75, -3.6, 0.42, 3.55],
-  [-0.8, -5.4, 0.22, 1.55],
-  [0.15, -4.1, 0.5, 2.9],
-  [1.25, -5.6, 0.32, 4.2],
-  [2.05, -3.4, 0.24, 1.8],
-  [2.95, -4.9, 0.38, 3.25],
+  [-2.75, -4.7, 0.3, 5.6],
+  [-1.7, -3.5, 0.44, 5.6],
+  [-0.75, -5.5, 0.26, 5.6],
+  [0.25, -4.1, 0.52, 5.6],
+  [1.35, -5.6, 0.34, 5.6],
+  [2.15, -3.4, 0.28, 5.6],
+  [3.05, -4.9, 0.4, 5.6],
 ];
 
 const SLOT_Y = [0.3, 3.0];
 
 /** Framings: tall for portrait screens, wide otherwise. `aspect` is the poster's. */
 const CAMERAS = {
-  wide: { cam: [0, 1.15, 8.2], look: [0.1, 1.45, -4.2], fov: 0.3, parallax: 0.55, aspect: 1600 / 930 },
-  tall: { cam: [0.2, 0.95, 7.2], look: [0.3, 1.0, -4.2], fov: 0.5, parallax: 0.35, aspect: 640 / 1285 },
+  wide: { cam: [0, 1.2, 3.4], look: [0.15, 1.75, -4.5], fov: 0.42, parallax: 0.55, aspect: 1600 / 930 },
+  tall: { cam: [0.2, 1.0, 4.2], look: [0.3, 1.45, -4.5], fov: 0.62, parallax: 0.35, aspect: 640 / 1285 },
 };
 /** Keep in step with the poster's <source media> in HomeHero. */
 export const TALL_QUERY = "(max-aspect-ratio: 4/5)";
 const BACK = -9;
 const AZ_MAX = 0.62;
-const MIN_SCALE = 0.3;
+/** Lowest render scale while the light moves: hardware, and software rasterisers. */
+const MIN_SCALE = 0.5;
+const SOFT_SCALE = 0.42;
 
 export type LightState = { az: number; el: number; preset: number };
 
@@ -196,7 +200,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   // A software rasteriser (SwiftShader, llvmpipe) is told apart up front: it
   // gets the still frame at a lighter scale and draws only for input.
   const software = isSoftware(g);
-  let motionScale = software ? MIN_SCALE : 0.62;
+  let motionScale = software ? SOFT_SCALE : 0.7;
   let slow = software;
   const restScale = opts.restScale ?? (software ? 0.72 : 1);
   const gaps: number[] = [];
@@ -271,10 +275,11 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     const t = (now - start) / 1000;
     if (ambientOn() && now - lastInput > 6000) {
       // A slow drift that starts from the still pose (periods of about 80 and 33 seconds).
-      target.az = -0.06 + 0.3 * Math.sin(t * 0.078) + 0.08 * Math.sin(t * 0.19);
+      target.az = PRESETS[target.preset].az + 0.3 * Math.sin(t * 0.078) + 0.08 * Math.sin(t * 0.19);
       target.px = 0.25 * Math.sin(t * 0.05);
     }
-    const jump = isStill();
+    // Software rasterisers jump straight to the target: fewer coarse frames, then a sharp one.
+    const jump = isStill() || software;
     const a = jump ? 1 : 1 - Math.exp(-dt * 3.2);
     const b = jump ? 1 : 1 - Math.exp(-dt * 2.2);
     cur.az += (target.az - cur.az) * a;
@@ -295,7 +300,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     const median = sorted[4];
     gaps.length = 0;
     if (median > 26 && motionScale > MIN_SCALE) motionScale = Math.max(MIN_SCALE, motionScale * (median > 80 ? 0.6 : 0.8));
-    else if (median < 18.5 && motionScale < 0.85) motionScale = Math.min(0.85, motionScale * 1.1);
+    else if (median < 18.5 && motionScale < 0.9) motionScale = Math.min(0.9, motionScale * 1.1);
     // Still slow at the smallest scale: a software renderer. Draw only for input.
     if (median > 90 && motionScale <= MIN_SCALE) slow = true;
   };
@@ -319,8 +324,13 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     if (moving) {
       govern(now);
       lastDraw = now;
-      draw(now, motionScale, motionScale > 0.5 ? 1 : 0);
+      draw(now, motionScale, motionScale > 0.6 ? 1 : 0);
       settled = false;
+      raf = requestAnimationFrame(loop);
+      return;
+    }
+    if (now - lastInput < 180) {
+      // Input is still arriving: hold the sharp frame until the hand rests.
       raf = requestAnimationFrame(loop);
       return;
     }
@@ -400,6 +410,9 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     },
     setPreset: (i) => {
       target.preset = clamp(i, 0, PRESETS.length - 1);
+      // Each time of day brings its own sun: a new angle across the floor.
+      target.az = PRESETS[target.preset].az;
+      target.elK = 1;
       input();
     },
     setPaused: (p) => {

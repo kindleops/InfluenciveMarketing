@@ -18,6 +18,13 @@ export const KIND_PLURAL: Record<string, string> = { component: "Components", to
 export const KIND_ORDER = ["component", "playground", "kit", "site", "tool"];
 
 export const previewOf = (e: { kind: string; slug: string }) => labsFile(`previews/${e.kind}-${e.slug}.webp`);
+/** The poster taken at phone width (4:5), from the resource's own phone layout. */
+export const phonePreviewOf = (e: { kind: string; slug: string }) => labsFile(`previews/${e.kind}-${e.slug}-phone.webp`);
+/** The poster taken at tablet width (3:4); websites only. */
+export const tabletPreviewOf = (e: { kind: string; slug: string }) => labsFile(`previews/${e.kind}-${e.slug}-tablet.webp`);
+
+/** The title without a parenthetical status ("Composer (proof of concept)" is "Composer"); the status shows as a tag. */
+export const displayTitle = (e: { title: string }): string => e.title.replace(/\s*\([^)]*\)\s*$/, "");
 
 /** Kind, family and category as one metadata line, e.g. "Component · Cinematic · Optics and materials". */
 export function kindLine(e: Entry): string {
@@ -27,14 +34,31 @@ export function kindLine(e: Entry): string {
   return parts.join(" · ");
 }
 
-/** Licence as the pages state it (kit terms are proposed, pending counsel). */
+/** The one phrase for terms that are not yet published, used wherever terms are named. */
+export const PROPOSED = "proposed terms, pending legal review";
+
+/** Licence as every page states it: code and tokens MIT; brand artwork under proposed terms. */
 export function licenceOf(e: Entry): string {
-  return e.kind === "kit" ? "Proposed kit terms · tokens MIT" : e.license;
+  if (e.kind === "kit") return `Tokens MIT · artwork under ${PROPOSED}`;
+  if (e.kind === "site") return `Code MIT · brand assets under ${PROPOSED}`;
+  return e.license;
 }
 
 export function fileCount(e: Entry): number | null {
   const r = (e as { registry?: { files?: string[] } }).registry;
   return r?.files?.length ?? null;
+}
+
+/**
+ * The picture on a collection's cover, where the first piece is shown
+ * elsewhere already (the glass playground's plate leads the homepage).
+ */
+const COVER: Record<string, string> = {
+  "light-and-glass": "/preview/labs/ui/caustic-field",
+};
+
+export function coverOf(c: { slug: string; entries: { entry: Entry }[] }): Entry | undefined {
+  return (COVER[c.slug] && byHref(COVER[c.slug])) || c.entries[0]?.entry;
 }
 
 /** Only collections whose items all still exist, with dead hrefs dropped. */
@@ -106,6 +130,9 @@ export const lineOf = (e: { href: string; description: string }): string => LINE
 
 /** Experimental work is labelled as such wherever it is shown. */
 export const isExperimental = (e: { status: string }): boolean => e.status !== "founding collection";
+
+/** The tag shown beside an experimental piece's title, from its status ("Experimental beta"). */
+export const statusTag = (e: { status: string }): string => e.status.charAt(0).toUpperCase() + e.status.slice(1);
 
 /** Kind, family and version as one quiet line; the planned-catalogue code goes last, never first. */
 export function metaLine(e: Entry): string {
@@ -218,15 +245,15 @@ export const ROOMS: Room[] = [
   {
     id: "light",
     title: "Light",
-    line: "Three studies of light passing through something: a lens, a bar of glass and the surface of a pool.",
+    line: "Three studies of light passing through something: the surface of a pool, a bar of glass and a lens.",
     collection: "light-and-glass",
-    lead: { href: "/preview/labs/playgrounds/optical-glass", span: 12, ratio: "9 / 21" },
+    lead: { href: "/preview/labs/ui/caustic-field", span: 12, ratio: "9 / 21" },
     rows: [
       {
         ratio: "7 / 24",
         cells: [
           { href: "/preview/labs/ui/optical-glass", span: 7 },
-          { href: "/preview/labs/ui/caustic-field", span: 5 },
+          { href: "/preview/labs/playgrounds/optical-glass", span: 5 },
         ],
       },
     ],

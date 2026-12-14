@@ -154,7 +154,7 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
       <aside className={s.plaque} aria-label="About the installation">
         <p className={s.plaqueTitle}>Light room</p>
         <p className={s.plaqueText}>
-          Seven solid glass columns, a window onto the sea, a low sun. Every reflection, refraction and line of light on the floor is ray traced live in your browser.
+          Seven thick-walled glass columns, a window onto the sea, a low sun. Every reflection, refraction and line of light on the floor is ray traced live in your browser.
         </p>
         <p id={hint} className={s.plaqueHint}>
           {still ? (

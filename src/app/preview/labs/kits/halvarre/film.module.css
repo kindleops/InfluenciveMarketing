@@ -199,6 +199,10 @@
   border-color: var(--hf-on-night);
 }
 
+.markShort {
+  display: none;
+}
+
 .mark {
   position: absolute;
   z-index: 3;
@@ -411,7 +415,7 @@
   }
 
   .cap {
-    bottom: 186px;
+    bottom: 128px;
   }
 
   .shot::after {
@@ -441,9 +445,29 @@
     margin: 0;
   }
 
+  /* on phones the notice moves to the top of the stage, short, and the
+     chapter chips own the foot */
   .mark {
-    bottom: 136px;
-    min-height: 32px;
+    top: 12px;
+    bottom: auto;
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .markLong {
+    display: none;
+  }
+
+  .markShort {
+    display: inline;
+  }
+}
+
+/* Phones: the pack stands in the upper half of the frame, so the carton does too. */
+@media (max-aspect-ratio: 4/5) {
+  .cartonWrap {
+    --u: min(0.33cqh, 1.3cqw);
+    bottom: 46%;
   }
 }
 
@@ -510,6 +534,14 @@
     background: none;
     padding: 0;
   }
+
+  .markLong {
+    display: inline;
+  }
+
+  .markShort {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
@@ -517,8 +549,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* close to the phone framing's own proportion, so nothing is cropped */
   .frame {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 9 / 16;
   }
 }
 

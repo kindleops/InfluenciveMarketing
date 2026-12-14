@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LabsChrome } from "../_site/LabsChrome";
-import { CODE_NOTE, ENTRIES, KIND_ORDER, KIND_PLURAL, fileCount, licenceOf, lineOf, type Entry } from "../_site/discovery/catalog";
+import { CODE_NOTE, ENTRIES, KIND_ORDER, KIND_PLURAL, displayTitle, fileCount, licenceOf, lineOf, type Entry } from "../_site/discovery/catalog";
 import { Poster } from "../_site/discovery/Poster";
 import d from "../_site/division.module.css";
 import s from "../_site/discovery/discovery.module.css";
@@ -63,7 +63,7 @@ export default function Page() {
                 </div>
                 <div>
                   <dt>Licence</dt>
-                  <dd>Code and tokens MIT. Brand-kit artwork under proposed kit terms, pending legal review.</dd>
+                  <dd>Code and tokens MIT; brand artwork under proposed terms, pending legal review.</dd>
                 </div>
                 <div>
                   <dt>Numbering</dt>
@@ -92,7 +92,7 @@ export default function Page() {
                       </Link>
                       <div className={s.noteMain}>
                         <h4 className={s.noteHead}>
-                          <Link href={e.href}>{e.title}</Link>
+                          <Link href={e.href}>{displayTitle(e)}</Link>
                         </h4>
                         <p className={s.noteTags}>
                           <span className={s.noteTag}>{e.status === "founding collection" ? "New" : e.status.charAt(0).toUpperCase() + e.status.slice(1)}</span>
@@ -100,7 +100,6 @@ export default function Page() {
                           {e.fictional ? <span className={s.noteRev}>Fictional</span> : null}
                         </p>
                         <p className={s.noteLine}>{lineOf(e)}</p>
-                        <p className={s.noteBody}>{e.description}</p>
                         <p className={s.noteFacts}>
                           v{e.version} · {licenceOf(e)}
                           {files ? ` · adds ${files} files` : ""}

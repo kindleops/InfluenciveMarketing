@@ -293,7 +293,7 @@ ${custom ? "This copy was exported with customised settings from the kit page.\n
                                  social posts (1080 x 1080, 1080 x 1350)
   drawings/                      Four Yards: plan, section, elevation, axonometric (SVG)
   fonts/                         Archivo and Newsreader (woff2) with OFL.txt
-  LICENSE.txt                    Proposed terms for the brand assets; MIT for tokens and CSS
+  LICENSE.txt                    Proposed terms, pending legal review, for the brand assets; MIT for tokens and CSS
 
 Palette
   Paper     ${t.paper}   the sheet

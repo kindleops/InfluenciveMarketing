@@ -404,6 +404,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
             <li>No custom code, CSS or markup. Every choice comes from a fixed registry, and links are read by a strict parser.</li>
             <li>Refraction draws only in Chromium-based browsers; Firefox and Safari show frosted glass.</li>
             <li>The navigation holds fixed example data. Brands shown are fictional.</li>
+            <li>It cannot yet start from a brand kit&apos;s colours; that is planned for the next version.</li>
             <li>Nothing is saved except the link you copy. The export was verified with Next.js 16.5 and React 19.3 in a fresh app; other versions are untested.</li>
           </ul>
         </details>

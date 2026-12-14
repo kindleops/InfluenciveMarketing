@@ -205,13 +205,16 @@ export function KitBook() {
               <span>K3</span>
               <span>Brand Studio · kit</span>
               <span>v{VERSION}</span>
-              <span>Proposed terms · tokens MIT</span>
+              <span>Proposed terms, pending legal review · tokens MIT</span>
               <span>Identity launch · edition 1</span>
             </p>
             <h1 className={k.title} ref={titleRef} tabIndex={-1}>
               Fenwright
             </h1>
-            <p className={k.lede}>A complete identity for a fictional architecture practice, made from the conventions of its own drawings: section lines, north points, title blocks, hatching and dimension strings. Below, the launch drawing is inked one revision at a time; then the guidelines, the campaign and every file.</p>
+            <p className={k.lede}>
+              A complete identity for a fictional architecture practice, made from the conventions of its own drawings<span className={k.ledeMore}>: section lines, north points, title blocks, hatching and dimension strings. Below, the launch drawing is inked one revision at a time; then the guidelines, the campaign and every file</span>.
+            </p>
+            <p className={k.fictionLine}>Fictional brand · example by Ascervon Labs · proposed terms, pending legal review</p>
             <div className={k.introActions}>
               <Link className={k.primary} href={`${SITE}${query}`}>
                 See the website
@@ -219,7 +222,7 @@ export function KitBook() {
               <button type="button" className={k.secondary} onClick={getZip} disabled={busy}>
                 {busy ? "Making the ZIP…" : "Download everything (ZIP)"}
               </button>
-              <Link className={k.secondary} href={printHref}>
+              <Link className={`${k.secondary} ${k.printLink}`} href={printHref}>
                 Print or save as PDF
               </Link>
             </div>

@@ -9,7 +9,7 @@ import { DISCOVER } from "./discover";
 import { CommandPalette, useCommandPaletteShortcut, type Command } from "@/labs/ui/command-palette/CommandPalette";
 import { MegaMenu, type MegaLink, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import type { Division } from "./LabsChrome";
-import { isExperimental, licenceOf, lineOf, metaLine } from "./discovery/catalog";
+import { displayTitle, isExperimental, licenceOf, lineOf, metaLine, statusTag } from "./discovery/catalog";
 import s from "./chrome.module.css";
 import { labsFile } from "@/labs/static-path";
 
@@ -30,10 +30,10 @@ const KIND_GROUP: Record<string, string> = { component: "Components", tool: "Too
 /** Component links stay bare (the pane shows the work); other links carry one line. */
 function linkOf(e: CatalogEntry): MegaLink {
   return {
-    label: e.title,
+    label: displayTitle(e),
     href: e.href,
     note: e.kind === "component" ? undefined : lineOf(e),
-    badge: e.fictional ? "Fictional" : isExperimental(e) ? "Experimental" : undefined,
+    badge: e.fictional ? "Fictional" : isExperimental(e) ? statusTag(e) : undefined,
   };
 }
 
@@ -71,7 +71,7 @@ function Preview({ link }: { link: MegaLink }) {
     <div className={s.preview}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
       <img className={s.previewImg} src={previewOf(e)} alt="" width={800} height={500} loading="lazy" decoding="async" />
-      <p className={s.previewTitle}>{e.title}</p>
+      <p className={s.previewTitle}>{displayTitle(e)}</p>
       {e.kind === "component" ? <p className={s.previewText}>{lineOf(e)}</p> : null}
       <p className={s.previewMeta}>
         {metaLine(e)}
@@ -101,7 +101,7 @@ function SearchPreview({ cmd }: { cmd: Command | undefined }) {
     <div className={s.searchCard}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
       <img src={previewOf(e)} alt="" width={800} height={500} decoding="async" />
-      <p className={s.searchCardTitle}>{e.title}</p>
+      <p className={s.searchCardTitle}>{displayTitle(e)}</p>
       <p className={s.searchCardLine}>{lineOf(e)}</p>
       <p className={s.searchCardMeta}>{metaLine(e)}</p>
     </div>

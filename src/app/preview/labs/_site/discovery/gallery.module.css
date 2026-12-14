@@ -148,6 +148,10 @@
   overflow: hidden;
 }
 
+.picture {
+  display: contents;
+}
+
 .capture img {
   display: block;
   width: 100%;
@@ -158,7 +162,11 @@
 }
 
 .plate:hover .capture img,
-.plate:focus-within .capture img {
+.plate:focus-within .picture {
+  display: contents;
+}
+
+.capture img {
   transform: scale(1.035);
 }
 
@@ -322,16 +330,18 @@
 
   .plate[data-walled] .frame {
     min-height: 0;
-    aspect-ratio: var(--phone-ratio, 4 / 3);
+    aspect-ratio: var(--phone-ratio, 4 / 5);
   }
 
-  .frame[data-grow] {
+  /* A preview whose content sets its height keeps it: nothing spills over the label. */
+  .plate .frame[data-grow],
+  .plate[data-walled] .frame[data-grow] {
     aspect-ratio: auto;
     min-height: 260px;
   }
 
-  .plate[data-size="column"] .frame {
-    aspect-ratio: 1 / 1;
+  .plate:not([data-walled]) .frame {
+    aspect-ratio: var(--phone-ratio, 4 / 5);
   }
 
   .plate[data-feature] .label {
@@ -353,12 +363,20 @@
     animation: none;
   }
 
-  .capture img {
+  .picture {
+  display: contents;
+}
+
+.capture img {
     transition: none;
   }
 
   .plate:hover .capture img,
-  .plate:focus-within .capture img {
+  .plate:focus-within .picture {
+  display: contents;
+}
+
+.capture img {
     transform: none;
   }
 }

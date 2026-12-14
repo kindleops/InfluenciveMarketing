@@ -513,14 +513,17 @@
   border-top: 1px solid var(--fw-rule);
 }
 
+/* The stage is as tall as its content and pins just under the header, so
+   when the sequence ends the next section follows without an empty band. */
 .builtStage {
   position: sticky;
-  top: var(--fw-header);
-  height: calc(100vh - var(--fw-header));
-  height: calc(100svh - var(--fw-header));
+  top: calc(var(--fw-header) + 12px);
+  padding: 12px 0 8px;
   overflow: hidden;
-  display: grid;
-  align-items: center;
+}
+
+.built + .cutSection {
+  padding-top: clamp(40px, 5vw, 80px);
 }
 
 .builtInner {
