@@ -14,7 +14,7 @@ import s from "./composer.module.css";
 
 export type TabId = SlotId | "tokens";
 
-export type Check = { ok: boolean; text: string; tone?: "note" };
+export type Check = { ok: boolean; text: string; tone?: "note"; action?: { label: string; id: "accent" | "fit" } };
 
 export type InspectorApi = {
   doc: Composition;
@@ -25,6 +25,9 @@ export type InspectorApi = {
   setProps: (slot: SlotId, patch: Props, label: string) => void;
   setTokens: (patch: Partial<Composition["tokens"]>, key: string) => void;
   replay: () => void;
+  /** The nearest accent whose button label reaches 4.5:1, when the current one does not. */
+  fixedAccent: string | null;
+  fixAccent: () => void;
 };
 
 function LayoutIcon({ type }: { type: string }) {
@@ -283,6 +286,11 @@ function TokenPanel({ api }: { api: InspectorApi }) {
           <Ratio label="Secondary ink" value={tokens.ratios.ink2} need={4.5} />
           {button ? <Ratio label="Button label on accent" value={tokens.ratios.onAccent} need={4.5} /> : null}
         </dl>
+        {api.fixedAccent ? (
+          <button type="button" className={s.fix} onClick={api.fixAccent}>
+            <Swatch colours={[api.fixedAccent]} /> Use the nearest accessible accent, {api.fixedAccent.toUpperCase()}
+          </button>
+        ) : null}
         <dl className={s.derived}>
           {[
             ["Ground", tokens.ground],

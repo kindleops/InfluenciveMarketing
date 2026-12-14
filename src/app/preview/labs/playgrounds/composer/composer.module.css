@@ -1040,6 +1040,86 @@
   color: var(--cw-sel);
 }
 
+/* A fix offered beside a warning: one click, undoable. */
+.fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-block-size: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b0c0e;
+  background: #f0c08a;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.checks li > span:last-child {
+  display: grid;
+  justify-items: start;
+}
+
+.sheetStatus {
+  margin: -14px 0 0;
+  min-block-size: 1.45em;
+  color: var(--l-ink);
+  font-size: 13px;
+}
+
+.sheetWarn {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-left: 3px solid #f0c08a;
+  background: rgb(240 192 138 / 0.1);
+}
+
+.sheetWarn h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sheetWarn ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.sheetWarn li {
+  display: grid;
+  justify-items: start;
+}
+
+.planned {
+  border: 1px solid var(--l-line);
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.planned summary {
+  cursor: pointer;
+  color: var(--l-ink-2);
+}
+
+.planned pre {
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: #08090a;
+  border: 1px solid var(--l-line);
+  font-family: var(--l-code);
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
 .status {
   margin: 0;
   min-block-size: 1.45em;
@@ -1565,6 +1645,7 @@
     border-left: 0;
   }
 
+  .tabpanel,
   .railBody :is(button, input, a),
   .inspector :is(button, input, a, summary, pre) {
     scroll-margin-top: calc(61px + min(52svh, 560px) + 12px);

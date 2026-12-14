@@ -20,11 +20,12 @@ import {
   sameComposition,
   type Composition,
 } from "@/labs/composer/schema";
-import { deriveTokens, PAIRS } from "@/labs/composer/tokens";
+import { accessibleAccent, deriveTokens, PAIRS } from "@/labs/composer/tokens";
 import type { GlassResolution } from "@/labs/ui/optical-glass/OpticalGlass";
 import { Segments } from "./controls";
 import { ExportSheet, type Manifest } from "./ExportSheet";
 import { Panel, type Check, type InspectorApi, type TabId } from "./Inspector";
+import { HeadlineProbe, type Clipped } from "./HeadlineProbe";
 import { Miniature } from "./Miniature";
 import s from "./composer.module.css";
 
@@ -59,6 +60,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   const [status, setStatus] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [glassTier, setGlassTier] = useState<GlassResolution["tier"] | null>(null);
+  const [clipped, setClipped] = useState<Clipped>([]);
   const [area, setArea] = useState({ w: 900, h: 640, measured: false });
   const [shareUrl, setShareUrl] = useState("");
   const loaded = useRef(false);
@@ -240,7 +242,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
       setGuides(false);
     });
     setNotice(null);
-    announce("Reset to the starting composition. Undo brings yours back.");
+    announce("Reset to the starting composition and view. Undo brings your composition back.");
   };
 
   // Undo and redo from the keyboard, except while typing in a field (which keeps its own undo).
@@ -308,6 +310,8 @@ export function Composer({ manifest }: { manifest: Manifest }) {
       const slot = SLOT_OF[target.closest("[data-slot]")?.getAttribute("data-slot") ?? "section"] ?? "background";
       setTab(slot);
       announce(`Selected ${TABS.find((t) => t.id === slot)?.label}.`);
+      // Phones and tablets: the inspector sits below the pinned preview; bring the chosen panel up.
+      if (window.matchMedia("(max-width: 1023px)").matches) requestAnimationFrame(() => document.getElementById(`${tabsId}-panel`)?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
       return;
     }
     const a = target.closest("a[href]");
@@ -335,10 +339,21 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   const ground = groundOf(doc);
   const tokens = deriveTokens(doc.tokens.pair, doc.tokens.accent, doc.tokens.width, ground);
   const g = finalProps("glass", doc.parts.glass);
-  const h = finalProps("headline", doc.parts.headline);
-  const longest = Math.max(...String(h.text).split(/\s+/).map((w) => Array.from(w).length));
   const bgType = doc.parts.background.type;
   const texture = bgType !== "caustic" ? String(doc.parts.background.props.texture) : "caustic";
+  const fixedAccent = doc.parts.glass.type === "optical" && g.button ? accessibleAccent(doc.tokens.pair, doc.tokens.accent) : null;
+  const fixAccent = () => {
+    if (!fixedAccent) return;
+    commit((d) => ({ ...d, tokens: { ...d.tokens, accent: fixedAccent } }), "");
+    announce(`Accent changed to ${fixedAccent.toUpperCase()}: the button label now reaches 4.5:1. Undo restores your colour.`);
+  };
+  // One step smaller, then narrower: the stylesheet already caps the size for long words, so this is rarely needed.
+  const fitHeadline = () => {
+    const p = doc.parts.headline.props;
+    const patch: Props = p.size === "xl" ? { size: "l" } : p.size === "l" ? { size: "m" } : { toWidth: Math.max(62, Number(p.toWidth) - 15), tracking: Math.max(-0.06, Number(p.tracking) - 0.01) };
+    setProps("headline", patch, "Headline set smaller to fit its column. Undo restores it.");
+  };
+  const runFix = (id: "accent" | "fit") => (id === "accent" ? fixAccent() : fitHeadline());
   const checks: Check[] = [
     { ok: tokens.ratios.ink >= 7, text: `Ink on ground ${tokens.ratios.ink.toFixed(1)}:1` },
     { ok: tokens.ratios.ink2 >= 4.5, text: `Secondary ink ${tokens.ratios.ink2.toFixed(1)}:1` },
@@ -347,7 +362,11 @@ export function Composer({ manifest }: { manifest: Manifest }) {
     checks.push(
       tokens.ratios.onAccent >= 4.5
         ? { ok: true, text: `Button label on accent ${tokens.ratios.onAccent.toFixed(1)}:1` }
-        : { ok: false, text: `Button label on accent ${tokens.ratios.onAccent.toFixed(1)}:1, below 4.5:1. Choose a lighter or darker accent.` },
+        : {
+            ok: false,
+            text: `Button label on accent ${tokens.ratios.onAccent.toFixed(1)}:1, below 4.5:1.`,
+            action: fixedAccent ? { label: `Use the nearest accessible accent, ${fixedAccent.toUpperCase()}`, id: "accent" } : undefined,
+          },
     );
   if (doc.parts.glass.type === "optical") {
     if (texture === "none" && doc.parts.layout.type !== "overlap")
@@ -357,7 +376,15 @@ export function Composer({ manifest }: { manifest: Manifest }) {
     else if (glassTier === "solid") checks.push({ ok: true, tone: "note", text: "The glass is drawn solid here (reduced transparency, more contrast or forced colours)." });
   }
   checks.push(bgType === "caustic" ? { ok: true, text: "One GPU part: paused off screen, one still frame under reduced motion" } : { ok: true, text: "No GPU parts: the background is CSS" });
-  if (longest > 14) checks.push({ ok: false, text: `A ${longest}-letter word may overflow a phone at size ${String(h.size).toUpperCase()}` });
+  if (clipped.length) {
+    const where = clipped.map((c) => c.device);
+    const words = [...new Set(clipped.flatMap((c) => c.words))];
+    checks.push({
+      ok: false,
+      text: `The headline is cut off at ${where.length > 1 ? `${where.slice(0, -1).join(", ")} and ${where[where.length - 1]}` : where[0]} width: "${words[0]}" is wider than its column.`,
+      action: { label: "Fit the headline", id: "fit" },
+    });
+  }
 
   const preset = PRESETS.find((p) => sameComposition(p.doc, doc))?.id ?? null;
   const partLine = (id: TabId) => {
@@ -378,7 +405,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
     document.getElementById(`${tabsId}-tab-${TABS[n].id}`)?.focus();
   };
 
-  const api: InspectorApi = { doc, tokens, still, choosePart, setProp, setProps, setTokens, replay: () => setReplay((n) => n + 1) };
+  const api: InspectorApi = { doc, tokens, still, choosePart, setProp, setProps, setTokens, replay: () => setReplay((n) => n + 1), fixedAccent, fixAccent };
   const brand = String(finalProps("navigation", doc.parts.navigation).brand ?? "Wrenmoor");
   const onGlass = useCallback((r: GlassResolution) => setGlassTier(r.tier), []);
   const hero = useMemo(() => ({ doc, still: stillChoice, replayKey, fonts }), [doc, stillChoice, replayKey, fonts]);
@@ -514,6 +541,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
             })}
           </div>
         </div>
+        <HeadlineProbe doc={doc} fonts={fonts} onMeasure={setClipped} />
         <p className={s.caption}>
           Example data: {brand} is fictional. {tool === "select" ? "Click a part to edit it; switch to Interact to try the menu." : "Links in the preview do not navigate."}
         </p>
@@ -529,6 +557,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
             options={PRESETS.map((p) => ({ v: p.id, label: p.label, note: p.note, icon: <Miniature doc={p.doc} className={s.mini} /> }))}
             value={preset}
             onChange={applyPreset}
+            manual
           />
         </div>
 
@@ -588,7 +617,14 @@ export function Composer({ manifest }: { manifest: Manifest }) {
                   {c.ok ? "✓" : c.tone === "note" ? "i" : "!"}
                 </span>
                 {c.ok ? "" : <span className={s.sr}>{c.tone === "note" ? "Note: " : "Warning: "}</span>}
-                {c.text}
+                <span>
+                  {c.text}
+                  {c.action ? (
+                    <button type="button" className={s.fix} onClick={() => runFix(c.action!.id)}>
+                      {c.action.label}
+                    </button>
+                  ) : null}
+                </span>
               </li>
             ))}
           </ul>
@@ -607,12 +643,19 @@ export function Composer({ manifest }: { manifest: Manifest }) {
         shareUrl={shareUrl}
         copy={copy}
         download={download}
+        status={status}
+        warnings={checks.filter((c) => !c.ok && !c.tone)}
+        runFix={runFix}
         onClose={() => announce("Export closed.")}
       />
 
       <dialog ref={presentRef} className={s.present} aria-label="Full-screen preview" onClose={() => setPresenting(false)}>
         <form method="dialog" className={s.presentBar}>
           <span>Full-screen preview at this window&apos;s width. Links do not navigate.</span>
+          {/* The page behind is inert while this is open, so messages are announced from here. */}
+          <span className={s.sr} role="status">
+            {presenting ? status : ""}
+          </span>
           <button type="submit" className={s.primary}>
             Close
           </button>

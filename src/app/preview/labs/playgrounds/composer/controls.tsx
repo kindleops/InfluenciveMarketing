@@ -16,6 +16,7 @@ export function Segments<V extends string>({
   hint,
   columns,
   variant = "segments",
+  manual = false,
 }: {
   label: string;
   options: readonly { v: V; label: string; note?: string; icon?: ReactNode }[];
@@ -25,17 +26,23 @@ export function Segments<V extends string>({
   columns?: number;
   /** "tiles": a picture above each label; "list": one row per option, picture at the start. */
   variant?: "segments" | "tiles" | "list";
+  /** Arrow keys move focus only; Enter or Space applies. For choices that replace work (the compositions). */
+  manual?: boolean;
 }) {
   const id = useId();
   const current = Math.max(
     0,
     options.findIndex((o) => o.v === value),
   );
+  const [focusIdx, setFocusIdx] = useState<number | null>(null);
+  const stop = manual && focusIdx !== null ? focusIdx : current;
   const onKeys = (e: KeyboardEvent<HTMLDivElement>) => {
-    const n = rovingIndex(e.key, current, options.length);
+    const from = manual ? Math.max(0, Array.from(e.currentTarget.querySelectorAll('[role="radio"]')).indexOf(document.activeElement as Element)) : current;
+    const n = rovingIndex(e.key, from, options.length);
     if (n < 0) return;
     e.preventDefault();
-    onChange(options[n].v);
+    if (manual) setFocusIdx(n);
+    else onChange(options[n].v);
     e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]')[n]?.focus();
   };
   return (
@@ -53,7 +60,7 @@ export function Segments<V extends string>({
         onKeyDown={onKeys}
       >
         {options.map((o, i) => (
-          <button key={o.v} type="button" role="radio" aria-checked={o.v === value} tabIndex={i === current ? 0 : -1} className={s.segment} onClick={() => onChange(o.v)}>
+          <button key={o.v} type="button" role="radio" aria-checked={o.v === value} tabIndex={i === stop ? 0 : -1} className={s.segment} onClick={() => onChange(o.v)} onBlur={manual ? () => setFocusIdx(null) : undefined}>
             {o.icon ?? null}
             <span className={s.segText}>
               <span className={s.segLabel}>{o.label}</span>

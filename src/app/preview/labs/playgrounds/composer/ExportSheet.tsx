@@ -7,6 +7,7 @@ import { findPart, SLOTS } from "@/labs/composer/registry";
 import type { Composition } from "@/labs/composer/schema";
 import { labsFile } from "@/labs/static-path";
 import { Segments } from "./controls";
+import type { Check } from "./Inspector";
 import s from "./composer.module.css";
 
 /* The export sheet: a native modal dialog (focus kept inside, Escape
@@ -24,6 +25,11 @@ type Props = {
   copy: (text: string, done: string) => void;
   download: (source: string) => void;
   onClose: () => void;
+  /** The workspace's current message; announced from here while the sheet is open, since the page behind is inert. */
+  status: string;
+  /** Open warnings, repeated at the top of the sheet with their fixes. */
+  warnings: Check[];
+  runFix: (id: "accent" | "fit") => void;
 };
 
 function Code({ source, label }: { source: string; label: string }) {
@@ -46,7 +52,7 @@ function Code({ source, label }: { source: string; label: string }) {
   );
 }
 
-export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportSheet({ doc, fonts, setFonts, manifest, shareUrl, copy, download, onClose }, ref) {
+export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportSheet({ doc, fonts, setFonts, manifest, shareUrl, copy, download, onClose, status, warnings, runFix }, ref) {
   const id = useId();
   const source = useMemo(() => exportSource(doc, { fonts }), [doc, fonts]);
   const install = useMemo(() => installCommands(doc), [doc]);
@@ -71,6 +77,28 @@ export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportS
             </button>
           </form>
         </header>
+
+        <p className={s.sheetStatus} role="status">
+          {status}
+        </p>
+
+        {warnings.length ? (
+          <section className={s.sheetWarn} aria-label="Before you export">
+            <h3>Before you export</h3>
+            <ul>
+              {warnings.map((w) => (
+                <li key={w.text}>
+                  {w.text}
+                  {w.action ? (
+                    <button type="button" className={s.fix} onClick={() => runFix(w.action!.id)}>
+                      {w.action.label}
+                    </button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <ul className={s.partsList} aria-label="What the file contains">
           {parts.map((p) => (
@@ -121,17 +149,22 @@ export const ExportSheet = forwardRef<HTMLDialogElement, Props>(function ExportS
           <p className={s.stepNote}>
             npm packages: none beyond React and Next.js. Each item declares an empty dependency list{Object.values(manifest).some((m) => m.dependencies.length) ? ", except where listed" : ""}.
           </p>
+          <p className={s.stepNote}>Download the item files above into your project folder, then run:</p>
           <div className={s.cmd}>
             <pre tabIndex={0} aria-label="Install commands">
-              <code>{install.remote.join("\n")}</code>
+              <code>{install.local.join("\n")}</code>
             </pre>
-            <button type="button" className={s.secondary} onClick={() => copy(install.remote.join("\n"), "Install commands copied.")}>
+            <button type="button" className={s.secondary} onClick={() => copy(install.local.join("\n"), "Install commands copied.")}>
               Copy commands
             </button>
           </div>
-          <p className={s.stepNote}>
-            The registry address is planned and not yet published. Until it is, download the item files above and run <code>npx shadcn@latest add ./&lt;name&gt;.json</code> for each.
-          </p>
+          <details className={s.planned}>
+            <summary>Planned: install from the registry address</summary>
+            <p className={s.stepNote}>Not published yet, so these do not work today.</p>
+            <pre tabIndex={0} aria-label="Planned registry commands">
+              <code>{install.remote.join("\n")}</code>
+            </pre>
+          </details>
         </section>
 
         <section className={s.step} aria-labelledby={`${id}-s2`}>

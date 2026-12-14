@@ -268,6 +268,20 @@ available as a deliberate choice; its description says it covers part of the wor
 starting composition uses it. Rule: no starting composition places the glass over a headline
 letter at desktop, tablet or phone width, checked automatically (§10). Disposition: corrected.
 
+**Technical review 3** (passes the Composer as an experimental beta once M1 and M2 are fixed).
+
+| Finding | Problem | Correction | Disposition |
+|---|---|---|---|
+| M1 · long headline words cut off | The headline sized from the container width alone and the section clips, so a long word ("Transformational") lost 147 px each side at desktop, in the preview and the export; the only guard was a letter count that spoke of phones. | The registry writes `--ac-word`, the longest word in em at its final width and weight (calibrated on Archivo with long real words), and the shared stylesheet caps the headline size so that word fits its column (`min()` with `cqi`, a column factor for Split), in the preview and every export. The check is now a measurement: hidden copies of the headline at 1280, 834 and 390 report any word past the section's edges, per device, with a "Fit the headline" fix, repeated in the export sheet. | Fixed |
+| M2 · messages lost behind dialogs | Confirmations went to a status region that is inert while the export sheet or full screen is open. | Each dialog carries its own polite status region with the same message (download, copies, clipboard advice, held links). | Fixed |
+| M3 · failing custom accent | A custom accent could export a 3.7:1 button with only a sidebar warning. | "Use the nearest accessible accent" (the accent mixed towards black or white by the smallest step that clears 4.6:1) in the Checks list, under the contrast table and at the top of the export sheet; the file header says "fails WCAG AA" when it does. Undoable. | Fixed |
+| L9 · unpublished registry commands | The commands shown and copied used the planned registry address. | The local-file commands come first and are what Copy copies; the registry address sits under "Planned", marked as not working today. The file header follows the same order. | Fixed |
+| L10 · phone selection off screen | Tapping a part selected a panel 900 px below. | On phones and tablets the chosen panel scrolls up under the pinned preview. | Fixed |
+| L11 · Reset message | "Undo brings yours back" promised the view too. | "Undo brings your composition back." | Fixed |
+| L12 · "Custom" material on first load | Broadsheet's glass matched no material. | Broadsheet's glass is now exactly Etched. | Fixed |
+| L16 · arrows applied compositions | Browsing the five compositions with arrows replaced the work four times. | Manual activation: arrows move, Enter or Space applies. | Fixed |
+| L13 · silent repair of bad fields; L14 · links encoded against the starting defaults; L15 · fixed `id="top"` and global class names in the export | Not changed in 0.2.0. L14 matters before any further default changes: encode against a frozen table of format-v1 defaults. | Deferred to the next Composer version, recorded here |
+
 **Deferred: starting the Composer from a kit's colours.** Review N9 and review 3 asked for a
 way to start from Fenwright or Halvarre colours. It is not in 0.2.0; it is deferred to the next
 Composer version (§11) and the workspace's "What it is not" note says so.
@@ -310,6 +324,9 @@ Width-axis headline and Mega-menu all 0.2.0). Scripts and captures: `scratchpad/
 | Area | What was checked | Result |
 |---|---|---|
 | Component selection | Clicking the headline and the glass on the canvas selects their slots; structure tabs move with arrow keys from the focused tab; part choices apply and announce | Pass in all three engines |
+| Long headlines (M1) | "Transformational partnerships" and "Rechtsanwaltskanzlei Müller" in Launch, Broadsheet and Night desk: no letter outside the section at desktop, tablet or phone; no warning. A word that cannot fit (39 capital W) is reported as "cut off at desktop, tablet and phone width" with the fix offered | Pass |
+| Messages in dialogs (M2) | With the export sheet open, "Saved ComposedHero.tsx." and "React source copied." are in a status region inside the dialog and in the accessibility tree; in full screen the held-link note is announced from the dialog | Pass |
+| Accent correction (M3) | Launch with accent #2a6f5e: the fix is offered in Checks and in the export sheet; applying it gives #245f51 with the label at 4.5:1 or better, and the warning clears | Pass |
 | Headline never covered | For each of the five presets at desktop, tablet and phone widths, the glass panel's box intersects none of the headline's letter boxes (15 of 15 clear); the same check finds 6 covered letters when Overlap is chosen, so it does detect overlap | Pass |
 | Layout construction | Five presets apply with their layouts; removing the glass under Overlap moves the layout to Left and says why; undo restores both | Pass in all three |
 | Typography | Case and leading controls reach the section (`data-case`, `--ac-lead`); headline text reaches the preview; running-text face switches | Pass in all three |
