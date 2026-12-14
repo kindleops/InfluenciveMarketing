@@ -166,6 +166,7 @@ export const Phone = memo(function Phone() {
   return (
     <div className={s.phone}>
       <div className={s.phScreen}>
+        <i className={s.sheen} />
         <div className={s.phStatus}><span>2:47</span><i className={s.phIsland} /><span className={s.phSig}><i /><i /><i /></span></div>
         <div className={s.blk} style={v({ "--dx": 8, "--dy": -6, "--rv": "var(--hd)" })}>
           <p className={s.phOrg}><span className={s.phMono}>HL</span>Halden Light Co.</p>

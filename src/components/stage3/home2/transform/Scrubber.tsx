@@ -64,7 +64,19 @@ export function Scrubber({ label, t, total, starts, names, onSeek, from = "Befor
             <span key={j} className={s.scrubTick} data-on={t >= st || undefined} style={{ left: `${(st / total) * 100}%` }} />
           ))}
         </span>
-        <span className={s.scrubThumb} aria-hidden="true" style={{ left: `${k * 100}%` }} />
+        {/* Chapter labels: each beat's span of the sequence, the current one lit. */}
+        <span className={s.scrubLabels} aria-hidden="true">
+          {starts.map((st, j) => {
+            const en = j < starts.length - 1 ? starts[j + 1] : total;
+            return (
+              <span key={j} className={s.scrubLabel} data-on={j === step || undefined} data-past={j < step || undefined} style={{ left: `${(st / total) * 100}%`, width: `${((en - st) / total) * 100}%` }}>
+                <b>{String(j + 1).padStart(2, "0")}</b>
+                <span>{names[j]}</span>
+              </span>
+            );
+          })}
+        </span>
+        <span className={s.scrubThumb} aria-hidden="true" style={{ left: `${k * 100}%` }}><i /><i /><i /></span>
       </div>
       <span className={s.scrubEnd}>{to}</span>
     </div>
