@@ -116,8 +116,23 @@
 
 .handle:focus-visible {
   outline: none;
+  fill: var(--t-white);
   stroke: var(--l-accent-glint);
   stroke-width: 4;
+}
+
+/* Focus ring: a separate circle outside the handle, drawn only on keyboard
+   focus, so focus changes the shape as well as the colour. */
+.handleRing {
+  fill: none;
+  stroke: var(--l-accent-glint);
+  stroke-width: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.handle:focus-visible + .handleRing {
+  visibility: visible;
 }
 
 .handle:hover {
@@ -648,4 +663,18 @@
   color: var(--t-ti-2);
 }
 
+/* Forced colours drop the fills and inset bars that mark the chosen option:
+   use the system highlight instead. */
+@media (forced-colors: active) {
+  .mode[aria-checked="true"],
+  .segOpt input:checked + span,
+  .preset[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
 
+  .handleRing {
+    stroke: Highlight;
+  }
+}

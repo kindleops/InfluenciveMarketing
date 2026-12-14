@@ -103,6 +103,8 @@ export function KitBook() {
   const [cfg, set, reset] = useKitConfig();
   const view = useDeferredValue(cfg);
   const [construction, setConstruction] = useState(true);
+  // The cover's window light drifts without end, so it has a pause control (WCAG 2.2.2).
+  const [lightPaused, setLightPaused] = useState(false);
   const [gridOn, setGridOn] = useState(true);
   const [copied, setCopied] = useState("");
 
@@ -227,7 +229,7 @@ export function KitBook() {
                   <rect width="320" height="270" fill="url(#cv-wall)" />
                   <rect y="270" width="320" height="50" fill="url(#cv-floor)" />
                   <path d="M0 270.5H320" stroke={pal.ink} strokeOpacity="0.12" strokeWidth="0.6" />
-                  <g className={s.beam}>
+                  <g className={s.beam} data-paused={lightPaused ? "" : undefined}>
                     <polygon points="128,0 222,0 132,270 14,270" fill="url(#cv-beam)" />
                     <polygon points="14,270 132,270 108,320 -30,320" fill="#ffffff" opacity="0.32" />
                   </g>
@@ -236,6 +238,9 @@ export function KitBook() {
                 </svg>
                 <figcaption>
                   Light study, 10:40. The window light drifts slowly across the table; with reduced motion it rests here. {prod.name} {prod.no}, example data.
+                  <button type="button" className={`${s.btnQuiet} ${s.lightToggle}`} onClick={() => setLightPaused((v) => !v)}>
+                    {lightPaused ? "Play the light" : "Pause the light"}
+                  </button>
                 </figcaption>
               </figure>
             </div>

@@ -614,7 +614,7 @@
 
 /* The contrast table keeps its columns and scrolls inside itself on a phone. */
 .tableScroll {
-  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
 }
 
@@ -1155,6 +1155,8 @@
   top: 72px;
   max-height: calc(100vh - 84px);
   overflow: auto;
+  /* Keep focused controls clear of the sticky panel head. */
+  scroll-padding-top: 64px;
   background: var(--l-pane, var(--l-field-2));
   border: 1px solid var(--l-line-2);
   color: var(--l-ink);
@@ -1435,4 +1437,13 @@
   padding: 10px 14px;
   background: var(--l-ink);
   color: var(--l-field);
+}
+
+/* Forced colours drop the inset ring that marks the chosen preset. */
+@media (forced-colors: active) {
+  .presets button[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
 }

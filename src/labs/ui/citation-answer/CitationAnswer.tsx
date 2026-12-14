@@ -82,6 +82,8 @@ export function CitationAnswer({
   const [open, setOpen] = useState<Open>(null);
   const root = useRef<HTMLDivElement>(null);
   const hover = useRef(0);
+  // A mark that gets focus back after its preview closes must not reopen it.
+  const quiet = useRef<string | null>(null);
   const H = `h${headingLevel}` as "h3";
 
   // Enhance after hydration: the server and the first client render are the plain links.
@@ -115,6 +117,11 @@ export function CitationAnswer({
   const refId = (key: string) => `${base}-ref-${key}`;
   const srcId = (id: string) => `${base}-src-${id}`;
   const popId = (key: string) => `${base}-pop-${key}`;
+  const focusMark = (key: string) => {
+    quiet.current = key;
+    document.getElementById(refId(key))?.focus();
+    quiet.current = null;
+  };
 
   // Keep an open preview inside the answer's width.
   useLayoutEffect(() => {
@@ -144,7 +151,7 @@ export function CitationAnswer({
       // Inside the answer, Escape is ours: a surrounding dialog stays open.
       if (active && root.current?.contains(active)) e.preventDefault();
       setOpen(null);
-      if (active && wrap?.contains(active) && active.id !== refId(open.key)) document.getElementById(refId(open.key))?.focus();
+      if (active && wrap?.contains(active) && active.id !== refId(open.key)) focusMark(open.key);
     };
     const place = () => setOpen((o) => (o ? { ...o } : o));
     document.addEventListener("pointerdown", away);
@@ -217,7 +224,7 @@ export function CitationAnswer({
           aria-controls={popId(key)}
           onClick={() => (isOpen && open?.pinned ? hide(key, true) : show(key, true))}
           onFocus={(e) => {
-            if (e.currentTarget.matches(":focus-visible")) show(key, false);
+            if (quiet.current !== key && e.currentTarget.matches(":focus-visible")) show(key, false);
           }}
         >
           <span className={s.sr}>Source </span>
@@ -243,7 +250,7 @@ export function CitationAnswer({
               className={s.popClose}
               onClick={() => {
                 hide(key, true);
-                document.getElementById(refId(key))?.focus();
+                focusMark(key);
               }}
             >
               Close

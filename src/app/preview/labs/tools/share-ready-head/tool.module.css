@@ -608,3 +608,16 @@ textarea.input {
     padding: 16px 14px 18px;
   }
 }
+
+/* Forced colours drop the fill and inset bar that mark the chosen template. */
+@media (forced-colors: active) {
+  .tpl input:checked + span {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .tpl input:checked + span small {
+    color: HighlightText;
+  }
+}

@@ -334,6 +334,29 @@ select.text {
   font-family: var(--l-code);
 }
 
+/* Invalid hex: marked on the field and explained below it; the seed keeps
+   its last valid colour. Empty (and taking no room) until there is an error. */
+.text[aria-invalid="true"] {
+  border-color: var(--t-white);
+  box-shadow: inset 3px 0 0 var(--t-white);
+}
+
+.fieldError {
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: var(--t-white);
+}
+
+.fieldError:not(:empty) {
+  padding-left: 10px;
+  border-left: 2px solid var(--t-white);
+}
+
+.fieldError:empty {
+  margin: -14px 0 0;
+  height: 0;
+}
+
 .hexRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 52px;
@@ -984,5 +1007,26 @@ select.text {
 
   .fMain {
     margin: 10px;
+  }
+}
+
+/* Forced colours: the swatches are the content, so they keep their own
+   colours; the chosen swatch gets a system-colour ring instead of the
+   box-shadow ring that forced colours remove. */
+@media (forced-colors: active) {
+  .chip,
+  .seedChip,
+  .inspSwatch {
+    forced-color-adjust: none;
+  }
+
+  .chip[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .chip:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
   }
 }

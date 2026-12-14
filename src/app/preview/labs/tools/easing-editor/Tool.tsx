@@ -518,6 +518,8 @@ function Graph({
                     onPointerUp={up}
                     onPointerCancel={up}
                   />
+                  {/* A second ring shows keyboard focus by shape, not only by colour. */}
+                  <circle cx={X(hx)} cy={Y(hy)} r="15" className={s.handleRing} aria-hidden="true" />
                 </g>
               );
             })}

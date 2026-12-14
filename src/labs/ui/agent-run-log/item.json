@@ -4,7 +4,7 @@
   "description": "A structured, streaming work log for an AI agent run: the plan, tool calls with arguments, results, durations and status, citations, redactions, failures and retries, and approval requests inline. Announces sentences, not tokens.",
   "category": "Agent interfaces",
   "code": "U22",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -25,7 +25,7 @@
       "animationLibrary": "none"
     },
     "reducedMotion": "No typing effect: a message that is still being written shows \"Writing…\" and appears whole when complete. The caret and the running mark do not blink. Steps appear complete.",
-    "accessibility": "A labelled section with an ordered list of steps, each with a heading that states number, type, name, status and duration in words. One polite live region announces finished sentences and finished or failed steps, never single tokens; steps present at first render are not announced. Pause updates freezes the view and the announcements. Citations are links to a sources list; redactions are read as \"label, redacted\". Filters are toggle buttons with aria-pressed. Arguments and results wrap, so there are no scroll traps.",
+    "accessibility": "A labelled section with an ordered list of steps, each with a heading that states number, type, name, status and duration in words. One polite live region announces finished sentences and finished or failed steps, never single tokens; steps present at first render are not announced. Pause updates is a toggle button (aria-pressed, constant name) that freezes the view and the announcements. If a re-render removes the control that had focus inside a step (an approval answered or declined), focus moves to that step's heading, which states its new status. Citations are links to a sources list; redactions are read as \"label, redacted\". Filters are toggle buttons with aria-pressed. Arguments and results wrap, so there are no scroll traps.",
     "keyboard": "Tab through the filters, the pause control, citation links and anything rendered in an approval. Screen readers move step by step with the heading key.",
     "responsive": "The log is a container: below 520 px wide the step number column narrows and headings wrap, so the body keeps the width. Code wraps instead of scrolling. Checked at 390 px.",
     "browsers": "Container queries and useSyncExternalStore (React 18 or later): current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",

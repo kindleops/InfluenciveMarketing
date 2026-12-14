@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { DEFAULTS, PRESETS, PRODUCTS, RATIOS, type KitConfig, type Palette } from "@/labs/kits/halvarre/brand";
 import { contrast } from "@/labs/kits/halvarre/color";
 import { copyText } from "../../_site/url-state";
+import { useHexDraft } from "../../_site/hex-draft";
 import s from "./kit.module.css";
 
 /* The Customise panel. Native inputs only; every change is written to the
@@ -17,19 +18,21 @@ function Range({ label, value, min, max, step = 1, unit, onChange, format }: { l
   return (
     <div className={s.range}>
       <label htmlFor={id}>{label}</label>
-      <output htmlFor={id}>
+      {/* The slider speaks its value; the output is visual only, so it is not read twice while dragging. */}
+      <output htmlFor={id} aria-hidden="true">
         {format ? format(value) : value}
         {unit ? ` ${unit}` : ""}
       </output>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} aria-valuetext={`${format ? format(value) : value}${unit ? ` ${unit}` : ""}`} />
     </div>
   );
 }
 
 function ColourField({ label, role, value, against, need, onChange }: { label: string; role: string; value: string; against?: string; need?: number; onChange: (hex: string) => void }) {
   const id = useId();
-  const [draft, setDraft] = useState<string | null>(null);
+  const hex = useHexDraft({ value: `#${value}`, valid: (t) => /^#?[0-9a-f]{6}$/i.test(t), commit: (t) => onChange(t.replace("#", "").toLowerCase()) });
   const ratio = against ? contrast(`#${value}`, against) : null;
+  const describedBy = [hex.invalid ? `${id}-e` : "", ratio !== null ? `${id}-r` : ""].filter(Boolean).join(" ");
   return (
     <div className={s.colour}>
       <input id={`${id}-c`} type="color" value={`#${value}`} onChange={(e) => onChange(e.target.value.slice(1))} aria-label={`${label} colour picker`} />
@@ -44,15 +47,17 @@ function ColourField({ label, role, value, against, need, onChange }: { label: s
           spellCheck={false}
           autoComplete="off"
           maxLength={7}
-          value={draft ?? `#${value}`}
-          onChange={(e) => {
-            setDraft(e.target.value);
-            const m = /^#?([0-9a-f]{6})$/i.exec(e.target.value.trim());
-            if (m) onChange(m[1].toLowerCase());
-          }}
-          onBlur={() => setDraft(null)}
-          aria-describedby={ratio !== null ? `${id}-r` : undefined}
+          value={hex.text}
+          onFocus={hex.onFocus}
+          onChange={(e) => hex.onChange(e.target.value)}
+          onBlur={hex.onBlur}
+          onKeyDown={hex.onKeyDown}
+          aria-invalid={hex.invalid || undefined}
+          aria-describedby={describedBy || undefined}
         />
+        <span id={`${id}-e`} className={s.colourError} aria-live="polite">
+          {hex.invalid ? `Not a colour. Enter 6 hex digits, such as #2f4a3a. Still using #${value}.` : ""}
+        </span>
       </div>
       {ratio !== null ? (
         <span id={`${id}-r`} className={s.colourRatio} data-low={need && ratio < need ? "" : undefined}>

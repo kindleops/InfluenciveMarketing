@@ -22,18 +22,18 @@
           "animationLibrary": "none"
         },
         "reducedMotion": "No typing effect: a message that is still being written shows \"Writing…\" and appears whole when complete. The caret and the running mark do not blink. Steps appear complete.",
-        "accessibility": "A labelled section with an ordered list of steps, each with a heading that states number, type, name, status and duration in words. One polite live region announces finished sentences and finished or failed steps, never single tokens; steps present at first render are not announced. Pause updates freezes the view and the announcements. Citations are links to a sources list; redactions are read as \"label, redacted\". Filters are toggle buttons with aria-pressed. Arguments and results wrap, so there are no scroll traps.",
+        "accessibility": "A labelled section with an ordered list of steps, each with a heading that states number, type, name, status and duration in words. One polite live region announces finished sentences and finished or failed steps, never single tokens; steps present at first render are not announced. Pause updates is a toggle button (aria-pressed, constant name) that freezes the view and the announcements. If a re-render removes the control that had focus inside a step (an approval answered or declined), focus moves to that step's heading, which states its new status. Citations are links to a sources list; redactions are read as \"label, redacted\". Filters are toggle buttons with aria-pressed. Arguments and results wrap, so there are no scroll traps.",
         "keyboard": "Tab through the filters, the pause control, citation links and anything rendered in an approval. Screen readers move step by step with the heading key.",
         "responsive": "The log is a container: below 520 px wide the step number column narrows and headings wrap, so the body keeps the width. Code wraps instead of scrolling. Checked at 390 px.",
         "browsers": "Container queries and useSyncExternalStore (React 18 or later): current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
         "theming": "--a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line, --a-log-alarm, --a-log-wait, --a-log-ok, --a-log-focus, --a-spec-font and --a-mono-font. All have fallbacks.",
         "code": "U22",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 11199,
-        "sourceSha256": "6a2787aa22ff38f91e840bd7326a961cbfb65797aba841deaeda70fc114608a6"
+        "sourceGzipBytes": 11735,
+        "sourceSha256": "2d40d2e29436d127ab1d94a04033277f5908f102b465e4fc39b575296a0e7d78"
       },
       "files": [
         {
@@ -175,18 +175,18 @@
         },
         "fonts": "Any. Set --a-cite-text-font for the answer and passages; the demo uses Newsreader (SIL OFL 1.1).",
         "reducedMotion": "Previews appear in place without their short rise; back-links jump instead of scrolling smoothly. Nothing else moves.",
-        "accessibility": "Without script, marks are links to the sources list and each source links back to every mention. With script, marks are disclosure buttons (aria-expanded, aria-controls) that open a labelled preview on click, tap, Enter, Space, keyboard focus or hover, and stay open while you move into them; Escape closes and returns focus. Back-links move focus to the mention and have full names. Dates use the time element.",
-        "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links; Escape closes it.",
+        "accessibility": "Without script, marks are links to the sources list and each source links back to every mention. With script, marks are disclosure buttons (aria-expanded, aria-controls) that open a labelled preview on click, tap, Enter, Space, keyboard focus or hover, and stay open while you move into them; Escape anywhere in the answer closes the open preview (focus returns to the mark if it was in the preview), and moving focus to another mark or out of the preview closes it, so a preview never covers the focused mark. In forced colours the preview has a solid Canvas surface and the open mark uses Highlight. Back-links move focus to the mention and have full names. Dates use the time element.",
+        "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links, and on to the next mark closes it; Escape closes it from anywhere.",
         "responsive": "The component is a container: previews are clamped to its width and positioned inside it, and the sources list narrows its number column below 520 px. Checked at 390 px.",
         "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
         "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks. Default colours follow the page's color-scheme through light-dark(): dark ink on light pages, light ink on dark ones; the preview keeps its own dark surface and inks.",
         "code": "U24",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 7296,
-        "sourceSha256": "264bace4ac0705cd95fed03a84d998d9d2899dd3d7e8f72b37a1e2e4721c2bcc"
+        "sourceGzipBytes": 7861,
+        "sourceSha256": "5d1ab22bd9da62ad3f867b602d71ca07e1d8461ad3891660bfc8ead02ba79bf2"
       },
       "files": [
         {

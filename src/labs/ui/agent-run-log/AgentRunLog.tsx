@@ -18,10 +18,14 @@
  * - Streaming is announced in whole sentences and finished steps, through one
  *   polite live region, never token by token. Steps already present when the
  *   log mounts are not announced.
- * - "Pause updates" freezes what is shown and announced; new steps are held
- *   and counted until you resume.
+ * - "Pause updates" (a toggle button, aria-pressed; its name stays the same)
+ *   freezes what is shown and announced; new steps are held and counted
+ *   until you press it again.
  * - Reduced motion: no typing effect. A step that is still being written
  *   shows "Writing…" and then appears whole.
+ * - Focus is never dropped: if the control that had focus inside a step is
+ *   removed (an approval answered, say), focus moves to that step's heading,
+ *   which states its new status.
  */
 
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
@@ -201,6 +205,22 @@ export function AgentRunLog({
   const Hs = `h${Math.min(6, headingLevel + 1)}` as "h4";
   const H2 = `h${Math.min(6, headingLevel + 2)}` as "h5";
 
+  // The last focused element inside a step, and that step. When a re-render
+  // removes it (an approval control replaced by its outcome), focus would fall
+  // to the page; send it to the step's heading instead.
+  const lastFocus = useRef<{ el: Element; step: string } | null>(null);
+  useEffect(() => {
+    const f = lastFocus.current;
+    if (!f || f.el.isConnected) return;
+    lastFocus.current = null;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.isConnected) return;
+    const head = document.getElementById(`${base}-head-${f.step}`) ?? document.getElementById(`${base}-t`);
+    if (!head) return;
+    head.tabIndex = -1;
+    head.focus();
+  });
+
   // What has been announced, per step: [status text, characters of text].
   const told = useRef<Map<string, [string, number]> | null>(null);
   useEffect(() => {
@@ -260,7 +280,20 @@ export function AgentRunLog({
   const pending = held ? steps.length - held.length + steps.filter((x, i) => held[i] && x !== held[i]).length : 0;
 
   return (
-    <section className={[s.root, className].filter(Boolean).join(" ")} aria-labelledby={`${base}-t`} data-reduced={reduced ? "" : undefined}>
+    <section
+      className={[s.root, className].filter(Boolean).join(" ")}
+      aria-labelledby={`${base}-t`}
+      data-reduced={reduced ? "" : undefined}
+      onFocus={(e) => {
+        const step = (e.target as Element).closest<HTMLElement>("[data-step]")?.dataset.step;
+        lastFocus.current = step ? { el: e.target, step } : null;
+      }}
+      onBlur={(e) => {
+        // Focus moved on to something else outside the log: nothing to restore.
+        const next = e.relatedTarget as Node | null;
+        if (next && !e.currentTarget.contains(next)) lastFocus.current = null;
+      }}
+    >
       <header className={s.head}>
         <H id={`${base}-t`} className={s.title}>
           {title}
@@ -291,7 +324,7 @@ export function AgentRunLog({
             ))}
           </div>
           <button type="button" className={s.pause} aria-pressed={Boolean(held)} onClick={pause}>
-            {held ? "Resume updates" : "Pause updates"}
+            Pause updates
           </button>
         </div>
         {held ? (
@@ -308,8 +341,8 @@ export function AgentRunLog({
           const tone = st.type === "tool" ? st.status : st.type === "approval" ? st.status : "ok";
           const hideText = reduced && (st.type === "message" || st.type === "answer") && st.streaming;
           return (
-            <li key={st.id} id={`${base}-step-${st.id}`} className={s.step} data-type={st.type} data-tone={tone}>
-              <Hs className={s.stepHead}>
+            <li key={st.id} id={`${base}-step-${st.id}`} className={s.step} data-type={st.type} data-tone={tone} data-step={st.id}>
+              <Hs id={`${base}-head-${st.id}`} className={s.stepHead}>
                 <span className={s.n}>{num(i)}</span>
                 <span className={s.kind}>{KIND[st.type]}</span>
                 {st.type === "tool" ? <span className={s.name}>{st.name}</span> : null}

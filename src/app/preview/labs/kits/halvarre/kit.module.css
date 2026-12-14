@@ -328,10 +328,24 @@
   to { transform: translateX(34px); }
 }
 
+.beam[data-paused] {
+  animation-play-state: paused;
+}
+
+.lightToggle {
+  display: block;
+  margin-top: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .beam {
     animation: none;
     transform: translateX(-12px);
+  }
+
+  /* The light already rests here, so there is nothing to pause. */
+  .lightToggle {
+    display: none;
   }
 }
 
@@ -1599,6 +1613,18 @@ summary.codeHead { cursor: pointer; }
 
 .colourRatio[data-low] { color: #9e1f30; }
 
+.colourText input[aria-invalid="true"] {
+  border-color: #9e1f30;
+  box-shadow: inset 3px 0 0 #9e1f30;
+}
+
+.colourError {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #9e1f30;
+}
+
+
 .hint {
   font-size: 13px;
   line-height: 1.4;
@@ -1826,4 +1852,27 @@ summary.codeHead { cursor: pointer; }
   .donts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .donts li { font-size: 13px; }
   .cards { padding-bottom: 8px; }
+}
+
+/* Forced colours drop the fills that mark the chosen product, radio and check. */
+@media (forced-colors: active) {
+  .products button[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  /* The drawn radio dot and check fill use currentColor, which forced
+     colours drop: use system colours. */
+  .radio input:checked::after {
+    background: CanvasText;
+  }
+
+  .check input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .check input:checked::after {
+    border-color: HighlightText;
+  }
 }

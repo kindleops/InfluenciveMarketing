@@ -29,6 +29,7 @@ import { useUrlState } from "../../_site/url-state";
 import { ExportPanel, Status, useBenchTop, useNote, writeClipboard } from "../../_site/tool-bench/bench-client";
 import b from "../../_site/tool-bench/bench.module.css";
 import { Slider } from "../../_site/tool-bench/fields";
+import { useHexDraft } from "../../_site/hex-draft";
 import s from "./tool.module.css";
 
 /* Opens on Ascervon's own working system colours (ultramarine accent,
@@ -326,7 +327,6 @@ function Inspector({ scale, name, index }: { scale: Scale; name: string; index: 
 function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRemove: boolean; onPatch: (p: Partial<Seed>) => void; onRemove: () => void }) {
   const mapped = mapToGamut(seed, "srgb");
   const hex = toHex(oklchToSrgb(mapped));
-  const [hexText, setHexText] = useState<string | null>(null);
   const [nameText, setNameText] = useState<string | null>(null);
   const gamut = gamutOf(seed);
   const cS = maxChroma(seed.l, seed.h, "srgb");
@@ -336,6 +336,7 @@ function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRem
     if (o) onPatch({ l: +o.l.toFixed(4), c: +o.c.toFixed(4), h: +(o.c < 1e-4 ? seed.h : o.h).toFixed(2) });
   };
   const steps = (f: (t: number) => Oklch) => Array.from({ length: 13 }, (_, i) => f(i / 12));
+  const hexField = useHexDraft({ value: hex, valid: (t) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(t), commit: fromHex });
 
   return (
     <fieldset className={s.group}>
@@ -374,20 +375,19 @@ function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRem
           <input
             className={`${s.text} ${s.mono}`}
             type="text"
-            value={hexText ?? hex}
+            value={hexField.text}
             onFocus={(e) => {
-              setHexText(hex);
+              hexField.onFocus();
               e.currentTarget.select();
             }}
-            onBlur={() => setHexText(null)}
-            onChange={(e) => {
-              setHexText(e.target.value);
-              if (/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(e.target.value.trim())) fromHex(e.target.value);
-            }}
+            onBlur={hexField.onBlur}
+            onChange={(e) => hexField.onChange(e.target.value)}
+            onKeyDown={hexField.onKeyDown}
             maxLength={7}
             autoComplete="off"
             spellCheck={false}
-            aria-describedby="seed-gamut"
+            aria-invalid={hexField.invalid || undefined}
+            aria-describedby={hexField.invalid ? "seed-hex-error seed-gamut" : "seed-gamut"}
           />
         </label>
         <label className={s.picker}>
@@ -395,6 +395,9 @@ function SeedEditor({ seed, canRemove, onPatch, onRemove }: { seed: Seed; canRem
           <input type="color" value={hex} onChange={(e) => fromHex(e.target.value)} />
         </label>
       </div>
+      <p id="seed-hex-error" className={s.fieldError} aria-live="polite">
+        {hexField.invalid ? `Not a colour. Enter 3 or 6 hex digits, such as #1965d8. Still using ${hex}.` : ""}
+      </p>
       <Slider label="Lightness, L" value={seed.l} min={0} max={1} step={0.001} digits={4} onChange={(v) => onPatch({ l: v })} track={trackOf(steps((t) => ({ l: t, c: seed.c, h: seed.h })))} />
       <Slider label="Chroma, C" value={seed.c} min={0} max={0.37} step={0.001} digits={4} onChange={(v) => onPatch({ c: v })} track={trackOf(steps((t) => ({ l: seed.l, c: t * 0.37, h: seed.h })))} />
       <Slider label="Hue, h" value={seed.h} min={0} max={359.99} step={0.1} digits={2} unit="deg" onChange={(v) => onPatch({ h: v })} track={trackOf(steps((t) => ({ l: seed.l, c: seed.c, h: t * 360 })))} />

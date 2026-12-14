@@ -141,3 +141,13 @@
     position: static;
   }
 }
+
+/* Forced colours drop the ink background that marks the chosen segment:
+   use the system highlight instead. */
+@media (forced-colors: active) {
+  .segment[aria-checked="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

@@ -61,8 +61,9 @@ function Range({ label, value, min, max, step = 1, unit, onChange }: { label: st
   return (
     <div className={k.range}>
       <label htmlFor={id}>{label}</label>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
-      <output htmlFor={id}>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} aria-valuetext={`${value}${unit ? ` ${unit}` : ""}`} />
+      {/* The slider speaks its value; the output is visual only, so it is not read twice while dragging. */}
+      <output htmlFor={id} aria-hidden="true">
         {value}
         {unit ? ` ${unit}` : ""}
       </output>

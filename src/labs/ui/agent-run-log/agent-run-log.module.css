@@ -145,7 +145,9 @@
 
 .filter:focus-visible,
 .pause:focus-visible,
-.root a:focus-visible {
+.root a:focus-visible,
+.title:focus-visible,
+.stepHead:focus-visible {
   outline: 2px solid var(--a-log-focus, #8fa8ff);
   outline-offset: 2px;
 }

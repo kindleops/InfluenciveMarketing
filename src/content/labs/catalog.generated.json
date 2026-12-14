@@ -131,7 +131,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -145,7 +145,7 @@
     "href": "/preview/labs/ui/agent-run-log",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 11199,
+      "sourceGzipBytes": 11735,
       "files": [
         "components/ascervon/agent-run-log/AgentRunLog.tsx",
         "components/ascervon/agent-run-log/run-replay.ts",
@@ -163,7 +163,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -176,7 +176,7 @@
     "href": "/preview/labs/ui/citation-answer",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7296,
+      "sourceGzipBytes": 7861,
       "files": [
         "components/ascervon/citation-answer/CitationAnswer.tsx",
         "components/ascervon/citation-answer/citation-answer.module.css",

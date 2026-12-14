@@ -69,7 +69,8 @@ export function SectionCut({ building = "the-weighhouse" }: { building?: string 
             onChange={(e) => setC(Number(e.target.value))}
             aria-valuetext={`${c.toFixed(1)} metres from the south wall`}
           />
-          <output htmlFor={`${id}-range`} className={s.cutValue}>
+          {/* The slider already speaks this value (aria-valuetext); hidden here so it is not read twice while dragging. */}
+          <output htmlFor={`${id}-range`} className={s.cutValue} aria-hidden="true">
             {c.toFixed(1)} m <span>from the south wall</span>
           </output>
         </div>
