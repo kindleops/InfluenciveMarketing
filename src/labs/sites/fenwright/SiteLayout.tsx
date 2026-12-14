@@ -13,7 +13,8 @@ import { archivo, newsreader } from "./fonts";
 import { cssVars, tokens } from "./tokens";
 import s from "./site.module.css";
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+/** `notice` adds to the fictional-marker bar (Labs uses it for the source download). */
+export function SiteLayout({ children, notice }: { children: ReactNode; notice?: ReactNode }) {
   return (
     <div className={`${s.root} ${archivo.variable} ${newsreader.variable}`} style={cssVars(tokens) as CSSProperties} data-fw-root="">
       <a className={s.skip} href="#fw-main">
@@ -21,6 +22,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </a>
       <div className={s.top}>
         <FictionalMarker>
+          {notice}
           <TokenBridge />
         </FictionalMarker>
         <Header />

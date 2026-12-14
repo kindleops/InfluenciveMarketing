@@ -51,7 +51,8 @@ const copyTree = (from, to) => {
 mkdirSync(join(outDir, "src/site"), { recursive: true });
 copyTree(SRC, join(outDir, "src/site"));
 const pub = join(ROOT, "public/labs/sites", slug);
-if (existsSync(pub)) cpSync(pub, join(outDir, "public"), { recursive: true });
+// Public assets, without the packaged download itself.
+if (existsSync(pub)) cpSync(pub, join(outDir, "public"), { recursive: true, filter: (src) => !src.endsWith(".zip") });
 
 // 2. Standalone at "/": the one switch the site exposes.
 const paths = join(outDir, "src/site/paths.ts");
