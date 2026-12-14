@@ -8,7 +8,7 @@
 .line { display: block; }
 
 /* ---- capabilities with a key plan ---- */
-.parts { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); padding: clamp(56px, 6vw, 96px) 0; border-top: 1px solid var(--be-line); }
+.parts { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); padding: clamp(48px, 5vw, 80px) 0; border-top: 1px solid var(--be-line); }
 .partsPlan { position: sticky; top: 40px; align-self: start; }
 .keyplan { display: block; width: 100%; max-width: 520px; margin-top: 36px; }
 .kpLine { fill: none; stroke: rgba(75, 246, 161, 0.5); stroke-width: 1.2; }
@@ -27,7 +27,7 @@
 .partOn { margin: 4px 0 0; font-size: 13px; color: var(--be-ink3); }
 
 /* ---- documents ---- */
-.docs { padding: clamp(56px, 7vw, 110px) 0 clamp(40px, 5vw, 80px); border-top: 1px solid var(--be-line); }
+.docs { padding: clamp(48px, 5.5vw, 88px) 0 clamp(32px, 4vw, 64px); border-top: 1px solid var(--be-line); }
 .docsHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 64px); }
 .docsLead { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--be-ink2); max-width: 54ch; }
 .plate {
@@ -119,7 +119,7 @@
 .rbCode { background: #08090a; border: 1px solid var(--be-line); padding: 10px 0; }
 
 /* ---- engagement ---- */
-.engage { padding: clamp(52px, 6vw, 92px) 0; border-top: 1px solid var(--be-line); }
+.engage { padding: clamp(44px, 5vw, 76px) 0; border-top: 1px solid var(--be-line); }
 .phases { list-style: none; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--be-line2); counter-reset: phase; }
 .phase { padding: 22px 22px 8px 0; position: relative; counter-increment: phase; }
 .phase + .phase { padding-left: 22px; border-left: 1px solid var(--be-line); }
@@ -135,7 +135,7 @@
 .terms dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--be-ink); }
 
 /* ---- fit ---- */
-.fit { padding: clamp(52px, 6vw, 92px) 0; border-top: 1px solid var(--be-line); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); }
+.fit { padding: clamp(44px, 5vw, 76px) 0; border-top: 1px solid var(--be-line); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); }
 .fitGrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); }
 .fitHead { margin: 0 0 12px; font-variation-settings: "wdth" 84; font-weight: 620; font-size: 15px; color: var(--be-ph); }
 .fitNo { color: var(--be-ink2); }
@@ -146,14 +146,14 @@
 .fitListNo li::before { border: 0; border-radius: 0; height: 1.5px; width: 10px; top: 23px; background: var(--be-ink3); }
 
 /* ---- questions ---- */
-.faq { padding: clamp(52px, 6vw, 92px) 0; border-top: 1px solid var(--be-line); }
+.faq { padding: clamp(44px, 5vw, 76px) 0; border-top: 1px solid var(--be-line); }
 .faqList { margin: clamp(28px, 3vw, 48px) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 72px); }
 .faqItem { border-top: 1px solid var(--be-line); padding: 22px 0 26px; }
 .faqItem dt { font-variation-settings: "wdth" 94; font-weight: 580; font-size: 19px; letter-spacing: -0.01em; margin-bottom: 8px; }
 .faqItem dd { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--be-ink2); max-width: 62ch; }
 
 /* ---- close ---- */
-.close { padding: clamp(64px, 9vw, 140px) 0 clamp(36px, 4vw, 56px); border-top: 1px solid var(--be-line); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.close { padding: clamp(56px, 7vw, 112px) 0 clamp(36px, 4vw, 56px); border-top: 1px solid var(--be-line); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; }
 .closeTitle { margin: 0; font-variation-settings: "wdth" 108; font-weight: 380; font-size: clamp(44px, 5.4vw, 96px); line-height: 0.98; letter-spacing: -0.045em; color: #f1f4f2; text-wrap: balance; }
 .closeSide { max-width: 440px; justify-self: end; }
 .closeLead { margin: 0 0 22px; font-size: 16.5px; line-height: 1.6; color: var(--be-ink2); }
@@ -196,3 +196,31 @@
   .migTrack { max-width: 100%; }
   .closeTitle { font-size: clamp(40px, 11vw, 54px); }
 }
+
+/* ---- connected transitions ----
+   Every section rule is the trace carrying on: a phosphor line with a node at
+   its start that draws across as the section arrives, so the documents read as
+   the same request continuing rather than separate sheets. Static rule under
+   reduced motion or without scroll timelines. */
+.parts, .docs, .engage, .fit, .faq, .close { position: relative; }
+.parts::before, .docs::before, .engage::before, .fit::before, .faq::before, .close::before {
+  content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--be-ph) 0, color-mix(in srgb, var(--be-ph) 45%, transparent) 38%, transparent 100%);
+  transform-origin: left center; pointer-events: none;
+}
+.parts::after, .docs::after, .engage::after, .fit::after, .faq::after, .close::after {
+  content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--be-ph); box-shadow: 0 0 0 3px color-mix(in srgb, var(--be-ph) 18%, transparent); pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parts::before, .docs::before, .engage::before, .fit::before, .faq::before, .close::before {
+      animation: beTraceDraw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%;
+    }
+    .parts::after, .docs::after, .engage::after, .fit::after, .faq::after, .close::after {
+      animation: beTraceNode linear both; animation-timeline: view(); animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes beTraceDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes beTraceNode { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }

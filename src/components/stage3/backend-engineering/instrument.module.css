@@ -51,7 +51,7 @@
 .play:hover { background: #fff; }
 .ghost { background: transparent; color: var(--be-ink); border: 1px solid var(--be-line2); }
 .ghost:hover:not(:disabled) { border-color: var(--be-ink2); }
-.ghost:disabled { opacity: 0.35; cursor: default; }
+.ghost:disabled { opacity: 0.6; cursor: default; }
 .send { background: var(--be-ph); color: #04140b; border: 1px solid var(--be-ph); }
 .send:hover { background: #7dffbf; }
 .icoPause, .icoPlay { width: 10px; height: 11px; display: inline-block; }
@@ -91,7 +91,7 @@
 .rowBtn:focus-visible { outline: 2px solid var(--s3-accent-glint); outline-offset: -2px; }
 .rowBtn:hover { background: rgba(222, 236, 226, 0.025); }
 .rowOn { background: linear-gradient(90deg, rgba(75, 246, 161, 0.07), rgba(75, 246, 161, 0) 70%); }
-.asyncMark { font-family: var(--s3-sans); font-size: 11px; color: var(--be-ink3); border: 1px solid var(--be-line2); border-radius: 2px; padding: 0 5px; margin-right: 8px; vertical-align: 1px; }
+.asyncMark { font-family: var(--s3-sans); font-size: 11.5px; color: var(--be-ink3); border: 1px solid var(--be-line2); border-radius: 2px; padding: 0 5px; margin-right: 8px; vertical-align: 1px; }
 .lane { position: relative; height: 100%; margin-right: 150px; }
 .bar { position: absolute; top: 9px; height: 12px; border: 1px solid rgba(75, 246, 161, 0.55); border-radius: 1px; overflow: hidden; }
 .fill { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(75, 246, 161, 0.55), rgba(75, 246, 161, 0.85)); transform-origin: 0 50%; transform: scaleX(clamp(0, calc((var(--t) - var(--s)) / var(--d)), 1)); }
@@ -160,7 +160,7 @@
 .lineFail { background: rgba(255, 85, 51, 0.12); text-decoration: underline wavy rgba(255, 85, 51, 0.9); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .lineFail .cln { color: var(--be-ver); box-shadow: inset -2px 0 0 var(--be-ver); }
 .diagInline { grid-column: 2 / -1; display: block; white-space: normal; margin: 4px 0 6px; padding: 6px 10px; border-left: 2px solid var(--be-ver); background: rgba(255, 85, 51, 0.08); color: #ffb9a8; font-size: 12px; text-decoration: none; }
-.tCom { color: rgba(222, 236, 226, 0.38); font-style: normal; }
+.tCom { color: rgba(222, 236, 226, 0.56); font-style: normal; }
 .tStr { color: #c9e7a7; }
 .tKey { color: #8fd7ff; }
 .tNum { color: #f2c48d; }
@@ -193,17 +193,17 @@
 
 /* ---- database ---- */
 .sql { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px); mask-image: linear-gradient(to bottom, transparent 0, #000 26px); padding-top: 10px; max-height: 330px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(222, 236, 226, 0.15) transparent; display: grid; gap: 8px; padding-bottom: 6px; }
-.stmt { border-left: 2px solid rgba(222, 236, 226, 0.14); padding: 2px 0 2px 10px; opacity: 0.62; transition: opacity var(--s3-ui), border-color var(--s3-ui); }
-.stmt pre { margin: 0; font-family: var(--s3-mono); font-size: 11.5px; line-height: 1.55; white-space: pre; overflow-x: auto; max-inline-size: 100%; color: var(--be-ink2); }
+.stmt { border-left: 2px solid rgba(222, 236, 226, 0.14); padding: 2px 0 2px 10px; opacity: 0.82; transition: opacity var(--s3-ui), border-color var(--s3-ui); }
+.stmt pre { margin: 0; font-family: var(--s3-mono); font-size: 12px; line-height: 1.55; white-space: pre; overflow-x: auto; max-inline-size: 100%; color: var(--be-ink2); }
 .stmtOn { opacity: 1; border-color: var(--be-ph); }
 .stmtFail { border-color: var(--be-ver); }
 .stmtFail pre { color: #ffb9a8; }
-.stmtMeta { font-family: var(--s3-mono); font-size: 11px; color: var(--be-ink3); }
+.stmtMeta { font-family: var(--s3-mono); font-size: 11.5px; color: var(--be-ink2); }
 .tableWrap { border-top: 1px solid var(--be-line); margin-top: 10px; padding-top: 12px; }
 .tName { margin: 0 0 6px; font-family: var(--s3-mono); font-size: 12px; color: var(--be-ink); }
 .tName span { font-family: var(--s3-sans); color: var(--be-ink3); margin-left: 6px; }
 .table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; table-layout: fixed; }
-.table th { text-align: left; font-weight: 500; color: var(--be-ink3); font-family: var(--s3-mono); font-size: 11px; padding: 0 6px 5px 0; border-bottom: 1px solid var(--be-line); }
+.table th { text-align: left; font-weight: 500; color: var(--be-ink3); font-family: var(--s3-mono); font-size: 11.5px; padding: 0 6px 5px 0; border-bottom: 1px solid var(--be-line); }
 .table th:nth-child(1) { width: 26%; }
 .table th:nth-child(3) { width: 17%; }
 .table th:nth-child(4) { width: 22%; }
