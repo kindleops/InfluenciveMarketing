@@ -69,8 +69,8 @@
         "src/labs/ui/command-palette/CommandPalette.tsx"
       ],
       "js": {
-        "minified": 7327,
-        "gzip": 3277
+        "minified": 7328,
+        "gzip": 3279
       },
       "css": {
         "minified": 5197,

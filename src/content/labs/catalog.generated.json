@@ -254,7 +254,7 @@
     "category": "Search",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -268,7 +268,7 @@
     "href": "/preview/labs/ui/command-palette",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 8576,
+      "sourceGzipBytes": 8578,
       "files": [
         "components/ascervon/command-palette/CommandPalette.tsx",
         "components/ascervon/command-palette/command-palette.module.css"

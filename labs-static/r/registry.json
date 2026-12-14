@@ -231,12 +231,12 @@
         "browsers": "The dialog element and ::backdrop are supported in current Chromium, Firefox and Safari.",
         "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent, --a-select, --a-scrim, --a-radius, --a-palette-width, --a-palette-preview and --a-font, each with a fallback. Every piece carries a data-part attribute (box, field, input, close, list, selection, group-title, option, option-icon, label, mark, hint, shortcut, preview, footer) for a custom look through className. Pass navigate to route href commands through your router.",
         "code": "U35",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Functional",
-        "sourceGzipBytes": 8576,
-        "sourceSha256": "6c16052b37b7d6c8ff266334712e314586b590ef2909673853b2c3a9cfcf457a"
+        "sourceGzipBytes": 8578,
+        "sourceSha256": "191c05a0fd56eb85aac9967558567a91870a94a1a9951631e5f72bdb48ada49a"
       },
       "files": [
         {

@@ -352,7 +352,7 @@ export function CommandPalette({
             placeholder={placeholder}
             value={query}
             autoComplete="off"
-            autoCapitalize="off"
+            autoCapitalize="none"
             autoCorrect="off"
             enterKeyHint="go"
             spellCheck={false}
