@@ -375,44 +375,46 @@ export function KitBook() {
             right={
               <>
                 <p className={k.label}>Contrast pairs · WCAG 2</p>
-                <table className={k.pairs}>
-                  <caption className={k.visuallyHidden}>Contrast of each colour pair, live for the current settings</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Pair</th>
-                      <th scope="col">Ratio</th>
-                      <th scope="col">Result</th>
-                      <th scope="col">Use</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pairs.map((p) => {
-                      const ok = p.ratio >= p.need;
-                      return (
-                        <tr key={p.fgName + p.bgName}>
-                          <th scope="row">
-                            {p.need >= 4.5 ? (
-                              <span className={k.pairChip} style={{ background: p.bg, color: p.fg }}>
-                                Aa
-                              </span>
-                            ) : (
-                              <span className={k.pairChip} style={{ background: p.bg }} aria-hidden="true">
-                                <span className={k.pairBar} style={{ background: p.fg }} />
-                              </span>
-                            )}
-                            {p.fgName} on {p.bgName.toLowerCase()}
-                          </th>
-                          <td className={k.num}>{p.ratio.toFixed(2)}:1</td>
-                          <td>
-                            {grade(p.ratio)}
-                            {!ok ? <strong className={k.fail}> · below what this use needs</strong> : null}
-                          </td>
-                          <td>{p.use}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                <div className={k.tableScroll} role="region" aria-label="Contrast pairs, scrolls sideways on small screens" tabIndex={0}>
+                  <table className={k.pairs}>
+                    <caption className={k.visuallyHidden}>Contrast of each colour pair, live for the current settings</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Pair</th>
+                        <th scope="col">Ratio</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Use</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pairs.map((p) => {
+                        const ok = p.ratio >= p.need;
+                        return (
+                          <tr key={p.fgName + p.bgName}>
+                            <th scope="row">
+                              {p.need >= 4.5 ? (
+                                <span className={k.pairChip} style={{ background: p.bg, color: p.fg }}>
+                                  Aa
+                                </span>
+                              ) : (
+                                <span className={k.pairChip} style={{ background: p.bg }} aria-hidden="true">
+                                  <span className={k.pairBar} style={{ background: p.fg }} />
+                                </span>
+                              )}
+                              {p.fgName} on {p.bgName.toLowerCase()}
+                            </th>
+                            <td className={k.num}>{p.ratio.toFixed(2)}:1</td>
+                            <td>
+                              {grade(p.ratio)}
+                              {!ok ? <strong className={k.fail}> · below what this use needs</strong> : null}
+                            </td>
+                            <td>{p.use}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
                 <p className={k.small}>Ratios are computed live from the current settings with the WCAG 2 relative luminance formula. Concrete is never used for text, so it has no text target.</p>
               </>
             }
@@ -689,10 +691,10 @@ export function KitBook() {
                 <figcaption>
                   <span>Business card · front and back · 85 × 55 mm, 3 mm bleed, crop marks</span>
                   <span className={k.appButtons}>
-                    <button type="button" onClick={() => getApp("app-card-front", "business-card-front.svg", "mm")}>
+                    <button type="button" aria-label="Download business card front SVG" onClick={() => getApp("app-card-front", "business-card-front.svg", "mm")}>
                       Front SVG
                     </button>
-                    <button type="button" onClick={() => getApp("app-card-back", "business-card-back.svg", "mm")}>
+                    <button type="button" aria-label="Download business card back SVG" onClick={() => getApp("app-card-back", "business-card-back.svg", "mm")}>
                       Back SVG
                     </button>
                   </span>
@@ -703,7 +705,7 @@ export function KitBook() {
                 <figcaption>
                   <span>Letterhead · A4 · fold marks in red</span>
                   <span className={k.appButtons}>
-                    <button type="button" onClick={() => getApp("app-letterhead", "letterhead-a4.svg", "mm")}>
+                    <button type="button" aria-label="Download letterhead SVG" onClick={() => getApp("app-letterhead", "letterhead-a4.svg", "mm")}>
                       SVG
                     </button>
                   </span>
@@ -714,7 +716,7 @@ export function KitBook() {
                 <figcaption>
                   <span>Signature application · drawing sheet with title block · A3 landscape</span>
                   <span className={k.appButtons}>
-                    <button type="button" onClick={() => getApp("app-title-block", "drawing-sheet-a3.svg", "mm")}>
+                    <button type="button" aria-label="Download drawing sheet SVG" onClick={() => getApp("app-title-block", "drawing-sheet-a3.svg", "mm")}>
                       SVG
                     </button>
                   </span>
@@ -725,7 +727,7 @@ export function KitBook() {
                 <figcaption>
                   <span>Site hoarding · 2440 × 1220 mm panel</span>
                   <span className={k.appButtons}>
-                    <button type="button" onClick={() => getApp("app-hoarding", "site-hoarding.svg", "mm")}>
+                    <button type="button" aria-label="Download site hoarding SVG" onClick={() => getApp("app-hoarding", "site-hoarding.svg", "mm")}>
                       SVG
                     </button>
                   </span>
@@ -739,10 +741,10 @@ export function KitBook() {
                 <figcaption>
                   <span>Social posts · 1080 × 1080 and 1080 × 1350</span>
                   <span className={k.appButtons}>
-                    <button type="button" onClick={() => getApp("app-social-square", "social-square.svg", "px")}>
+                    <button type="button" aria-label="Download social post square SVG" onClick={() => getApp("app-social-square", "social-square.svg", "px")}>
                       Square SVG
                     </button>
-                    <button type="button" onClick={() => getApp("app-social-portrait", "social-portrait.svg", "px")}>
+                    <button type="button" aria-label="Download social post portrait SVG" onClick={() => getApp("app-social-portrait", "social-portrait.svg", "px")}>
                       Portrait SVG
                     </button>
                   </span>

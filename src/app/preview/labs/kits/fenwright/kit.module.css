@@ -235,6 +235,7 @@
 .page {
   padding: clamp(20px, 3.2vw, 52px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   align-content: start;
   min-width: 0;
@@ -289,6 +290,11 @@
   font-size: 16px;
   line-height: 1.55;
   max-width: 36em;
+}
+
+/* File paths have no break points; let them wrap on a phone. */
+.body code {
+  overflow-wrap: anywhere;
 }
 
 .essay {
@@ -604,6 +610,12 @@
   .derivedRole {
     grid-column: 2 / -1;
   }
+}
+
+/* The contrast table keeps its columns and scrolls inside itself on a phone. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .pairs,

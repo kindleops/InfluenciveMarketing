@@ -27,6 +27,7 @@ export function ContactForm() {
   }, []);
   const summaryRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+  const firstRef = useRef<HTMLInputElement>(null);
   const f = (k: Field) => `${id}-${k}`;
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -62,99 +63,106 @@ export function ContactForm() {
     "aria-describedby": [hint ? `${f(k)}-hint` : "", errors[k] ? `${f(k)}-err` : ""].filter(Boolean).join(" ") || undefined,
   });
 
-  if (checked)
-    return (
-      <div ref={doneRef} tabIndex={-1} className={s.formDone} role="status">
-        <p className={s.formDoneLabel}>Checked. Not sent.</p>
-        <p>
-          Thank you, {checked.name}. Your enquiry about {checked.type.toLowerCase()} passed every check, and that is where it stops: Fenwright is a fictional practice, and this example form has no
-          address to send to. Nothing you typed has left this page.
-        </p>
-        <button type="button" className={s.formAgain} onClick={() => setChecked(null)}>
-          Edit the enquiry
-        </button>
-      </div>
-    );
+  // The form stays mounted (hidden) while the result shows, so "Edit the
+  // enquiry" brings back every answer exactly as typed.
+  const edit = () => {
+    setChecked(null);
+    requestAnimationFrame(() => firstRef.current?.focus());
+  };
 
   const errorList = Object.entries(errors) as [Field, string][];
   return (
-    <form className={s.form} noValidate onSubmit={submit} aria-describedby={`${id}-example`}>
-      <p id={`${id}-example`} className={s.formExample}>
-        Example form: it checks what you type and sends nothing.
-      </p>
-      {errorList.length ? (
-        <div ref={summaryRef} tabIndex={-1} className={s.errorSummary} role="alert">
-          <p>Please check {errorList.length === 1 ? "one thing" : `${errorList.length} things`}:</p>
-          <ul>
-            {errorList.map(([k, m]) => (
-              <li key={k}>
-                <a href={`#${f(k)}`}>{m}</a>
-              </li>
-            ))}
-          </ul>
+    <>
+      {checked ? (
+        <div ref={doneRef} tabIndex={-1} className={s.formDone} role="status">
+          <p className={s.formDoneLabel}>Checked. Not sent.</p>
+          <p>
+            Thank you, {checked.name}. Your enquiry about {checked.type.toLowerCase()} passed every check, and that is where it stops: Fenwright is a fictional practice, and this example form has no
+            address to send to. Nothing you typed has left this page.
+          </p>
+          <button type="button" className={s.formAgain} onClick={edit}>
+            Edit the enquiry
+          </button>
         </div>
       ) : null}
-      <div className={s.fieldRow}>
-        <div className={s.field}>
-          <label htmlFor={f("name")}>Your name</label>
-          <input type="text" autoComplete="name" {...a11y("name")} />
-          {err("name")}
-        </div>
-        <div className={s.field}>
-          <label htmlFor={f("email")}>Email</label>
-          <input type="email" autoComplete="email" inputMode="email" {...a11y("email")} />
-          {err("email")}
-        </div>
-      </div>
-      <div className={s.field}>
-        <label htmlFor={f("type")}>The project</label>
-        <select defaultValue="" {...a11y("type")}>
-          <option value="" disabled>
-            Choose one
-          </option>
-          {TYPES.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-        {err("type")}
-      </div>
-      <fieldset className={s.fieldset}>
-        <legend>Where are you now?</legend>
-        <div className={s.radios}>
-          {STAGES.map((t, i) => (
-            <label key={t} className={s.radio}>
-              <input type="radio" name="stage" value={t} defaultChecked={i === 0} />
-              <span>{t}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <div className={s.field}>
-        <label htmlFor={f("site")}>
-          Where is the site? <span className={s.optional}>Optional</span>
-        </label>
-        <input type="text" autoComplete="off" {...a11y("site", true)} />
-        <p id={`${f("site")}-hint`} className={s.fieldHint}>
-          A town or a description is enough.
+      <form className={s.form} noValidate onSubmit={submit} aria-describedby={`${id}-example`} hidden={Boolean(checked)}>
+        <p id={`${id}-example`} className={s.formExample}>
+          Example form: it checks what you type and sends nothing.
         </p>
-      </div>
-      <div className={s.field}>
-        <label htmlFor={f("brief")}>What would you like to change?</label>
-        <textarea rows={6} {...a11y("brief", true)} />
-        <p id={`${f("brief")}-hint`} className={s.fieldHint}>
-          What is there now, what you hope for, and anything that worries you.
-        </p>
-        {err("brief")}
-      </div>
-      <div className={s.formFoot}>
-        <button type="submit" className={s.submit} disabled={!ready}>
-          Check the enquiry
-        </button>
-        <p className={s.fieldHint}>Nothing is sent or stored.</p>
-        <noscript>
-          <p className={s.fieldHint}>This example form needs JavaScript to check your entries. With JavaScript off it is disabled and cannot be submitted.</p>
-        </noscript>
-      </div>
-    </form>
+        {errorList.length ? (
+          <div ref={summaryRef} tabIndex={-1} className={s.errorSummary} role="alert">
+            <p>Please check {errorList.length === 1 ? "one thing" : `${errorList.length} things`}:</p>
+            <ul>
+              {errorList.map(([k, m]) => (
+                <li key={k}>
+                  <a href={`#${f(k)}`}>{m}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className={s.fieldRow}>
+          <div className={s.field}>
+            <label htmlFor={f("name")}>Your name</label>
+            <input ref={firstRef} type="text" autoComplete="name" {...a11y("name")} />
+            {err("name")}
+          </div>
+          <div className={s.field}>
+            <label htmlFor={f("email")}>Email</label>
+            <input type="email" autoComplete="email" inputMode="email" {...a11y("email")} />
+            {err("email")}
+          </div>
+        </div>
+        <div className={s.field}>
+          <label htmlFor={f("type")}>The project</label>
+          <select defaultValue="" {...a11y("type")}>
+            <option value="" disabled>
+              Choose one
+            </option>
+            {TYPES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+          {err("type")}
+        </div>
+        <fieldset className={s.fieldset}>
+          <legend>Where are you now?</legend>
+          <div className={s.radios}>
+            {STAGES.map((t, i) => (
+              <label key={t} className={s.radio}>
+                <input type="radio" name="stage" value={t} defaultChecked={i === 0} />
+                <span>{t}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className={s.field}>
+          <label htmlFor={f("site")}>
+            Where is the site? <span className={s.optional}>Optional</span>
+          </label>
+          <input type="text" autoComplete="off" {...a11y("site", true)} />
+          <p id={`${f("site")}-hint`} className={s.fieldHint}>
+            A town or a description is enough.
+          </p>
+        </div>
+        <div className={s.field}>
+          <label htmlFor={f("brief")}>What would you like to change?</label>
+          <textarea rows={6} {...a11y("brief", true)} />
+          <p id={`${f("brief")}-hint`} className={s.fieldHint}>
+            What is there now, what you hope for, and anything that worries you.
+          </p>
+          {err("brief")}
+        </div>
+        <div className={s.formFoot}>
+          <button type="submit" className={s.submit} disabled={!ready}>
+            Check the enquiry
+          </button>
+          <p className={s.fieldHint}>Nothing is sent or stored.</p>
+          <noscript>
+            <p className={s.fieldHint}>This example form needs JavaScript to check your entries. With JavaScript off it is disabled and cannot be submitted.</p>
+          </noscript>
+        </div>
+      </form>
+    </>
   );
 }

@@ -12,13 +12,16 @@
  * - Then enhanced: each mark becomes a disclosure button that opens a preview
  *   of the passage in place. It opens on click, tap, Enter or Space (and
  *   stays), on keyboard focus and on hover with a fine pointer (until you
- *   leave). Escape closes it and returns focus to the mark. Never hover-only.
+ *   leave). Escape anywhere in the answer closes it (and returns focus to
+ *   the mark if focus was in its preview); moving focus to anything outside
+ *   a mark and its preview closes it too, so a preview never covers the
+ *   next mark you reach. Never hover-only.
  * - Text marks: [id] cites the source with that id, for example [rye].
  *   Sources are numbered in order of first citation.
  * - Reduced motion: previews appear without the short rise.
  */
 
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type MouseEvent } from "react";
 import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import s from "./citation-answer.module.css";
 
@@ -126,16 +129,30 @@ export function CitationAnswer({
   }, [open]);
 
   // Close on a press outside; re-place on resize (phones resize while scrolling).
+  // Escape closes the open preview wherever focus is (WCAG 1.4.13: dismissible
+  // without moving the pointer or focus). If focus was inside that mark or its
+  // preview, it goes back to the mark; otherwise it stays where it is.
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => {
       if (!(e.target as Element).closest?.(`[data-ref="${open.key}"]`)) setOpen(null);
     };
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      const wrap = root.current?.querySelector(`[data-ref="${open.key}"]`);
+      const active = document.activeElement;
+      // Inside the answer, Escape is ours: a surrounding dialog stays open.
+      if (active && root.current?.contains(active)) e.preventDefault();
+      setOpen(null);
+      if (active && wrap?.contains(active) && active.id !== refId(open.key)) document.getElementById(refId(open.key))?.focus();
+    };
     const place = () => setOpen((o) => (o ? { ...o } : o));
     document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
     window.addEventListener("resize", place);
     return () => {
       document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
       window.removeEventListener("resize", place);
     };
   }, [open?.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -169,22 +186,18 @@ export function CitationAnswer({
         </span>
       );
     }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open?.key === key) {
-        e.preventDefault();
-        hide(key, true);
-        document.getElementById(refId(key))?.focus();
-      }
-    };
+    // Focus moving to another element closes even a pinned preview, so it never
+    // covers the next mark. Focus leaving for nothing (a click on the preview's
+    // text, or the window losing focus) only closes an unpinned one.
     const onBlur = (e: FocusEvent) => {
-      if (!e.currentTarget.contains(e.relatedTarget as Node)) hide(key);
+      const next = e.relatedTarget as Node | null;
+      if (!e.currentTarget.contains(next)) hide(key, Boolean(next));
     };
     return (
       <span
         className={s.ref}
         data-style={markStyle}
         data-ref={key}
-        onKeyDown={onKey}
         onBlur={onBlur}
         onMouseEnter={(e) => {
           if (!matchMedia("(hover: hover) and (pointer: fine)").matches || e.buttons) return;

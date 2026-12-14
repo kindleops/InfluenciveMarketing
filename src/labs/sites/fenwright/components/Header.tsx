@@ -3,7 +3,8 @@
  *
  * Site header: the lettered wordmark, four sections, and a menu button on
  * small screens. The current section is marked with the survey red pointer
- * and aria-current. */
+ * and aria-current. The phone menu closes on Escape (focus returns to the
+ * button) and when focus moves out of the header. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,7 +30,16 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   return (
-    <header className={s.header} data-open={open || undefined}>
+    <header
+      className={s.header}
+      data-open={open || undefined}
+      onBlur={(e) => {
+        // The open menu covers the page below it, so close it when focus moves
+        // on past it; nothing focused is ever hidden behind the panel.
+        const next = e.relatedTarget as Node | null;
+        if (open && next && !e.currentTarget.contains(next)) setOpen(false);
+      }}
+    >
       <Link href={to("/")} className={s.brand} aria-label="Fenwright, home" onClick={() => setOpen(false)}>
         <Mark size={30} className={s.brandMark} />
         <Wordmark height={15} className={s.brandWord} />

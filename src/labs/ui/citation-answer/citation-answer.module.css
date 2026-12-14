@@ -317,7 +317,21 @@
     color: LinkText;
   }
 
+  /* The preview's surface is a gradient, which forced colours drop: give it
+     a solid system surface so it never shows the answer through it. */
   .pop {
+    color: CanvasText;
+    background: Canvas;
     border-color: CanvasText;
+  }
+
+  .popFoot a {
+    color: LinkText;
+  }
+
+  .mark[aria-expanded="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
   }
 }

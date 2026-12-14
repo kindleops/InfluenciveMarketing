@@ -4,7 +4,7 @@
   "description": "An answer with a real footnote apparatus: numbered marks, a sources list with publisher, date and the quoted passage, back-links to every mention, and in-place previews. Works as plain HTML before any script runs.",
   "category": "Agent interfaces",
   "code": "U24",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "dependencies": [],
   "files": [
@@ -23,8 +23,8 @@
     },
     "fonts": "Any. Set --a-cite-text-font for the answer and passages; the demo uses Newsreader (SIL OFL 1.1).",
     "reducedMotion": "Previews appear in place without their short rise; back-links jump instead of scrolling smoothly. Nothing else moves.",
-    "accessibility": "Without script, marks are links to the sources list and each source links back to every mention. With script, marks are disclosure buttons (aria-expanded, aria-controls) that open a labelled preview on click, tap, Enter, Space, keyboard focus or hover, and stay open while you move into them; Escape closes and returns focus. Back-links move focus to the mention and have full names. Dates use the time element.",
-    "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links; Escape closes it.",
+    "accessibility": "Without script, marks are links to the sources list and each source links back to every mention. With script, marks are disclosure buttons (aria-expanded, aria-controls) that open a labelled preview on click, tap, Enter, Space, keyboard focus or hover, and stay open while you move into them; Escape anywhere in the answer closes the open preview (focus returns to the mark if it was in the preview), and moving focus to another mark or out of the preview closes it, so a preview never covers the focused mark. In forced colours the preview has a solid Canvas surface and the open mark uses Highlight. Back-links move focus to the mention and have full names. Dates use the time element.",
+    "keyboard": "Tab to a mark to preview it; Enter or Space pins it open or closes it; Tab moves into the preview's links, and on to the next mark closes it; Escape closes it from anywhere.",
     "responsive": "The component is a container: previews are clamped to its width and positioned inside it, and the sources list narrows its number column below 520 px. Checked at 390 px.",
     "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
     "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks. Default colours follow the page's color-scheme through light-dark(): dark ink on light pages, light ink on dark ones; the preview keeps its own dark surface and inks."
