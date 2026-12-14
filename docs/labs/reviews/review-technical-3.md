@@ -307,4 +307,18 @@ format or the export.
 
 ## Production build check
 
-See the line added below once the build in the copy finished.
+I ran a production `next build` of my copy of the repository without `LABS_BUILD`.
+- **Turbopack:** refused to run, because the copy's `node_modules` is a symlink outside the
+  project root. That is a limit of my setup, not of the project.
+- **Webpack (`next build --webpack`):** compiled successfully, then stopped while prerendering
+  the unrelated page `/approach` (an internal Next macro error in webpack mode).
+
+I searched the compiled output in `.next` for:
+- Halvarre, Fenwright and "Ascervon Labs";
+- approval-gate and Composer;
+- labs-static and preview/labs.
+
+None of them appears in any file. `.next/server/app/preview` holds only the Stage 3 routes.
+
+This supports the build-time exclusion. It does not replace the Cloudflare build check in
+doc 15, which I was asked not to run.
