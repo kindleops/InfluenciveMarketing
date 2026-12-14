@@ -18,13 +18,25 @@ import s from "./safeguards.module.css";
 type Steps = readonly string[];
 const beats = (d: number[]) => d.map((dur, k) => ({ id: String(k), dur }));
 
-function Cell({ n, title, text, wide, children }: { n: number; title: string; text: string; wide?: boolean; children: ReactNode }) {
+/* One precision family: a brushed-metal faceplate with an engraved plate,
+   a glass instrument inset. Spans and composition vary per instrument. */
+function Cell({ n, title, text, kind, span: cols, side, spec, children }: { n: number; title: string; text: string; kind: string; span: 5 | 7 | 12; side?: boolean; spec?: [string, string][]; children: ReactNode }) {
   return (
-    <li className={s.cell} data-wide={wide || undefined}>
+    <li className={s.cell} data-span={cols} data-side={side || undefined}>
       <div className={s.text}>
-        <span className={s.num}>{String(n).padStart(2, "0")}</span>
+        <span className={s.plate} aria-hidden="true"><b>SG-{String(n).padStart(2, "0")}</b>{kind}</span>
         <h3>{title}</h3>
         <p>{text}</p>
+        {spec ? (
+          <dl className={s.spec} aria-hidden="true">
+            {spec.map(([k, val]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{val}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </div>
       {children}
     </li>
@@ -38,22 +50,22 @@ export function Safeguards() {
     <LiveCtx.Provider value={live}>
       <div ref={ref} className={s.root} data-active={active || undefined}>
         <ul className={s.bento} role="list">
-          <Cell n={1} wide title="Evaluations before launch" text="Every agent ships with a test set built from your real cases. A change to a prompt, a model or a tool is run against it before it reaches anyone.">
+          <Cell n={1} span={12} side kind="Evaluation table" spec={[["Suite", "support-agent"], ["Cases", "5 per release"], ["Graders", "2, independent"], ["Gate", "every case passes"]]} title="Evaluations before launch" text="Every agent ships with a test set built from your real cases. A change to a prompt, a model or a tool is run against it before it reaches anyone.">
             <Evals />
           </Cell>
-          <Cell n={2} title="Guardrails" text="Inputs and outputs are constrained to a schema. Personal data is redacted before it reaches a model.">
+          <Cell n={2} span={5} kind="Policy lane" title="Guardrails" text="Inputs and outputs are constrained to a schema. Personal data is redacted before it reaches a model.">
             <Guardrails />
           </Cell>
-          <Cell n={3} title="A person where it matters" text="Anything costly, public or irreversible waits for approval, in the tool your team already uses.">
+          <Cell n={3} span={7} kind="Approval queue" title="A person where it matters" text="Anything costly, public or irreversible waits for approval, in the tool your team already uses.">
             <Person />
           </Cell>
-          <Cell n={4} wide title="Grounded in your documents" text="Answers come from your policies, product docs and records, with the passage cited. No source, no answer.">
+          <Cell n={4} span={12} side kind="Cited answer" spec={[["Sources", "policies, docs, records"], ["Relevance bar", "0.60"], ["Below the bar", "declines, hands on"], ["Citation", "every answer"]]} title="Grounded in your documents" text="Answers come from your policies, product docs and records, with the passage cited. No source, no answer.">
             <Grounded />
           </Cell>
-          <Cell n={5} wide title="Every run traced" text="Each step, tool call, prompt and output is logged, so a wrong answer can be traced to its cause in minutes.">
+          <Cell n={5} span={7} kind="Run trace" title="Every run traced" text="Each step, tool call, prompt and output is logged, so a wrong answer can be traced to its cause in minutes.">
             <Traced />
           </Cell>
-          <Cell n={6} title="Cost you can predict" text="Small, fast models handle routing and extraction; larger ones only draft and reason. Every agent has a budget per run and an alert when it drifts.">
+          <Cell n={6} span={5} kind="Cost meter" title="Cost you can predict" text="Small, fast models handle routing and extraction; larger ones only draft and reason. Every agent has a budget per run and an alert when it drifts.">
             <Cost />
           </Cell>
         </ul>
@@ -111,6 +123,10 @@ function Evals() {
   const passed = rows.filter((r) => r === "ok").length;
   const ver = i < 2 ? 14 : i === 2 ? (p > 0.72 ? 15 : 14) : 15;
   const showCase = CASES[cur];
+  // The table keeps both runs side by side: v14 then the independent v15 retest.
+  const v14 = CASES.map((_, k) => (i === 0 ? rows[k] : k === 2 ? "fail" : "ok"));
+  const v15 = CASES.map((_, k) => (i < 3 ? "idle" : i === 3 ? rows[k] : "ok"));
+  const res = (x: string) => (x === "ok" ? <><Mark state="ok" /><span className={s.resT}>pass</span></> : x === "fail" ? <><Mark state="fail" /><span className={s.resT}>fail</span></> : x === "run" ? <><Mark state="run" /><span className={s.resT}>run</span></> : <span className={s.dash}>—</span>);
   const local = c01(runP * 5 - cur);
 
   return (
@@ -126,16 +142,30 @@ function Evals() {
             <b>{passed}/5</b>
           </span>
         </div>
-        <ol>
-          {CASES.map((c, k) => (
-            <li key={c.name} data-s={rows[k]} data-cur={(i === 0 || i === 3) && k === cur && rows[k] === "run" ? "" : undefined}>
-              <Mark state={rows[k] as "ok"} />
-              <span className={s.evName}>{c.name}</span>
-              <span className={s.evWant}>→ {c.want}</span>
-              <span className={s.evRes}>{rows[k] === "ok" ? "pass" : rows[k] === "fail" ? "fail" : rows[k] === "run" ? "…" : ""}</span>
-            </li>
-          ))}
-        </ol>
+        <table className={s.evTable}>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Case</th>
+              <th className={s.inpCol}>Ticket</th>
+              <th className={s.wantCol}>Expected</th>
+              <th data-v="14">v14</th>
+              <th data-v="15">v15</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CASES.map((c, k) => (
+              <tr key={c.name} data-cur={(i === 0 || i === 3) && k === cur && rows[k] === "run" ? "" : undefined} data-s={i < 3 ? v14[k] : v15[k]}>
+                <td className={s.evN}>{k + 1}</td>
+                <td className={s.evName}>{c.name}</td>
+                <td className={`${s.inpCol} ${s.evInp}`}>“{c.inp}”</td>
+                <td className={`${s.wantCol} ${s.evWant}`}>{c.want}</td>
+                <td className={s.evRes} data-s={v14[k]}>{res(v14[k])}</td>
+                <td className={s.evRes} data-s={v15[k]} data-v="15">{res(v15[k])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className={s.evFoot}>
           <span className={s.mono}>{retest ? "run 0413 · fresh seed · grader B" : "run 0412 · grader A"}</span>
         </div>
@@ -362,6 +392,11 @@ function Person() {
           })}
         </ol>
       </div>
+      <div className={s.queue}>
+        <p className={s.qHead}>
+          <span>Queue · support lead</span>
+          <b data-s={approved ? "done" : card > 0 ? "wait" : undefined}>{approved ? "0 waiting" : card > 0 ? "1 waiting" : "0 waiting"}</b>
+        </p>
       <div className={s.pCard} style={{ opacity: 0.18 + 0.82 * card, transform: `translateY(${(1 - card) * 14}px)` }} data-approved={approved || undefined} data-idle={card === 0 || undefined}>
         <p className={s.pChan}>
           <span className={s.hash}>#</span>refund-approvals
@@ -376,6 +411,11 @@ function Person() {
         </div>
         <p className={s.pFoot}>{approved ? "Approved by the support lead · agent resumed" : `Agent paused · waiting 0:${String(waited).padStart(2, "0")}`}</p>
         {i === 3 && p < 0.7 && <span className={s.pointer} style={{ "--t": ptr } as CSSProperties} />}
+      </div>
+        <ul className={s.qDone}>
+          <li><Mark state="ok" /><span>Refund $96.00 · H-20874</span><i>approved 13:12</i></li>
+          <li><Mark state="fail" /><span>Goodwill credit $40.00</span><i>declined 11:47</i></li>
+        </ul>
       </div>
     </Demo>
   );
@@ -425,8 +465,12 @@ function Grounded() {
         {a1 && (
           <div className={s.bub} data-who="a">
             {a1}
+            {a1 ? <sup className={s.ref} style={{ opacity: i > 2 || p > 0.75 ? 1 : 0 }}>1</sup> : null}
             <span className={s.cite} style={{ opacity: i > 2 || p > 0.75 ? 1 : 0 }}>
               <sup>1</sup> returns-policy.pdf · §2.1
+            </span>
+            <span className={s.foot} style={{ opacity: i > 2 || p > 0.75 ? 1 : 0 }}>
+              <b>1</b>“{HITS1[0].text}”
             </span>
           </div>
         )}
@@ -600,6 +644,8 @@ const CSTEPS = [
   { name: "Check", model: "rules + small", cost: 0.0006 },
 ];
 const BUDGET = 0.03;
+const ARC = "M14 80 A66 66 0 0 1 146 80";
+const r1 = (n: number) => Math.round(n * 100) / 100;
 const RUNS = Array.from({ length: 64 }, (_, k) => {
   const base = 0.0201 + 0.0013 * Math.sin(k * 1.7) + 0.0008 * Math.sin(k * 0.63 + 1);
   return Math.round((k < 42 ? base : base + Math.min(0.022, (k - 42) * 0.0013)) * 1e5) / 1e5;
@@ -632,10 +678,22 @@ function Cost() {
         })}
       </ol>
       <div className={s.budget} data-dim={i === 3 || undefined}>
-        <span className={s.bTrack}>
-          {CSTEPS.map((c, k) => (
-            <span key={c.name} data-big={c.model === "large" || undefined} style={{ width: `${Math.round(((c.cost * done(k)) / BUDGET) * 1000) / 10}%` }} />
-          ))}
+        <span className={s.gauge}>
+          <svg viewBox="0 0 160 88" aria-hidden="true">
+            <path d={ARC} className={s.gTrack} pathLength={100} />
+            {Array.from({ length: 11 }, (_, k) => {
+              const a = Math.PI * (1 - k / 10);
+              return <line key={k} x1={r1(80 + 58 * Math.cos(a))} y1={r1(80 - 58 * Math.sin(a))} x2={r1(80 + (k % 5 ? 54 : 50) * Math.cos(a))} y2={r1(80 - (k % 5 ? 54 : 50) * Math.sin(a))} className={s.gTick} />;
+            })}
+            {CSTEPS.map((c, k) => {
+              const at = CSTEPS.slice(0, k).reduce((a2, c2, j) => a2 + (c2.cost * done(j)) / BUDGET, 0) * 100;
+              const len = ((c.cost * done(k)) / BUDGET) * 100;
+              return <path key={c.name} d={ARC} pathLength={100} className={s.gSeg} data-big={c.model === "large" || undefined} strokeDasharray={`${r1(Math.max(0, len - 0.6))} 200`} strokeDashoffset={r1(-at)} />;
+            })}
+            <line x1="80" y1="80" x2={r1(80 + 44 * Math.cos(Math.PI * (1 - spent / BUDGET)))} y2={r1(80 - 44 * Math.sin(Math.PI * (1 - spent / BUDGET)))} className={s.needle} />
+            <circle cx="80" cy="80" r="4.5" className={s.hub} />
+          </svg>
+          <span className={s.gVal}>${spent.toFixed(4)}</span>
         </span>
         <span className={s.bText}>
           <b>${spent.toFixed(4)}</b> of ${BUDGET.toFixed(3)} per run {(i === 2 && p > 0.9) || i > 2 ? <em>within budget</em> : null}
