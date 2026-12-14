@@ -14,7 +14,20 @@ import s from "./experience.module.css";
    (the component's wave trigger). `still`, or the visitor's reduced-motion
    setting, holds the final setting and stops every walk. */
 
-const LINES = ["Narrow to wide,", "light to heavy,", "letter by letter."];
+// The same sentence, broken for a wide poster and for a phone. The middle clause is set in the accent.
+const WIDE = [
+  { t: "Narrow to wide,", accent: false },
+  { t: "light to heavy,", accent: true },
+  { t: "letter by letter.", accent: false },
+];
+const TALL = [
+  { t: "Narrow", accent: false },
+  { t: "to wide,", accent: false },
+  { t: "light to", accent: true },
+  { t: "heavy,", accent: true },
+  { t: "letter by", accent: false },
+  { t: "letter.", accent: false },
+];
 const WALK: [number, number][] = [
   [112, 760],
   [62, 860],
@@ -28,21 +41,22 @@ const G = [100, 900] as const;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /** Font size at which the widest line, at the widest and heaviest setting, still fits. */
-function useFit(box: RefObject<HTMLDivElement | null>, probe: RefObject<HTMLSpanElement | null>) {
-  const [size, setSize] = useState(96);
+function useFit(box: RefObject<HTMLHeadingElement | null>, probe: RefObject<HTMLSpanElement | null>) {
+  const [fit, setFit] = useState({ size: 96, lines: WIDE });
   useEffect(() => {
     const el = box.current;
     const p = probe.current;
     if (!el || !p) return;
     const fit = () => {
-      const widths = LINES.map((l) => {
-        p.textContent = l;
+      const lines = el.clientWidth < 560 ? TALL : WIDE;
+      const widths = lines.map((l) => {
+        p.textContent = l.t;
         return p.getBoundingClientRect().width;
       });
       const widest = Math.max(...widths, 1);
       const byWidth = ((el.clientWidth * 0.97) / widest) * 100;
-      const byHeight = (el.clientHeight / (LINES.length * 0.98)) * 1;
-      setSize(Math.max(28, Math.floor(Math.min(byWidth, byHeight, 240))));
+      const byHeight = el.clientHeight / (lines.length * 0.98);
+      setFit({ size: Math.max(28, Math.floor(Math.min(byWidth, byHeight, 240))), lines });
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -50,7 +64,7 @@ function useFit(box: RefObject<HTMLDivElement | null>, probe: RefObject<HTMLSpan
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
   }, [box, probe]);
-  return size;
+  return fit;
 }
 
 export function Experience({ still = false }: { still?: boolean }) {
@@ -60,9 +74,9 @@ export function Experience({ still = false }: { still?: boolean }) {
   const [driving, setDriving] = useState(false);
   const [walking, setWalking] = useState(true);
   const [replay, setReplay] = useState(0);
-  const box = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLHeadingElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
-  const size = useFit(box, probe);
+  const { size, lines } = useFit(box, probe);
   const wId = useId();
   const gId = useId();
   const dragging = useRef(false);
@@ -132,14 +146,14 @@ export function Experience({ still = false }: { still?: boolean }) {
       </header>
 
       <div className={s.poster} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-driving={driving ? "" : undefined}>
-        <div ref={box} className={s.lines} style={{ fontSize: `${size}px` } as CSSProperties}>
+        <h2 ref={box} className={s.lines} style={{ fontSize: `${size}px` } as CSSProperties}>
           <span ref={probe} className={s.probe} aria-hidden="true" />
-          {LINES.map((l, i) => (
+          {lines.map((l) => (
             <WidthAxisHeadline
-              key={l}
-              as={i === 0 ? "h2" : "p"}
-              text={l}
-              className={s.line}
+              key={l.t}
+              as="span"
+              text={l.t}
+              className={l.accent ? `${s.line} ${s.accent}` : s.line}
               from={{ width: 62, weight: 120 }}
               to={{ width: w, weight: g }}
               stagger={motion.stagger}
@@ -149,7 +163,7 @@ export function Experience({ still = false }: { still?: boolean }) {
               forceReducedMotion={calm}
             />
           ))}
-        </div>
+        </h2>
         <p className={s.hint} aria-hidden="true">
           {calm ? "The final setting, held still" : walking ? "Walking the design space. Drag anywhere to take it" : "Drag anywhere: across for width, up for weight"}
         </p>
@@ -204,12 +218,12 @@ export function Experience({ still = false }: { still?: boolean }) {
           as="p"
           text="Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm 0123456789"
           className={s.wave}
-          from={{ width: 62, weight: 200 }}
-          to={{ width: 110, weight: 640 }}
+          from={{ width: 74, weight: 220 }}
+          to={{ width: 106, weight: 640 }}
           trigger={calm ? "none" : "wave"}
           stagger={22}
-          wavePeriod={3200}
-          waveDepth={0.8}
+          wavePeriod={3400}
+          waveDepth={0.6}
           forceReducedMotion={calm}
         />
       </footer>

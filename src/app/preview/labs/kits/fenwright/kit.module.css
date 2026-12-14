@@ -1193,11 +1193,28 @@
   padding: 6px 16px 16px;
 }
 
+/* Tablets and phones: the customiser is a bar that sits flush under the
+   Labs header (61 px) and opens as a sheet over the book. Spreads keep clear
+   of the bar when reached by a link, and the open sheet is lifted off the
+   page so it never reads as part of the spread beneath it. */
 @media (max-width: 1180px) {
   .panel {
-    top: 60px;
+    top: 61px;
     z-index: 30;
-    max-height: calc(100vh - 72px);
+    max-height: calc(100vh - 61px - 16px);
+    max-height: calc(100svh - 61px - 16px);
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.5);
+  }
+
+  .panel[data-open] {
+    box-shadow:
+      0 24px 60px -20px rgba(0, 0, 0, 0.55),
+      0 0 0 100vmax rgba(0, 0, 0, 0.28);
+  }
+
+  .spread,
+  .cGroup {
+    scroll-margin-top: 136px;
   }
 
   .panelToggle {

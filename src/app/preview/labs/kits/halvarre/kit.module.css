@@ -2176,3 +2176,21 @@ summary.codeHead { cursor: pointer; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones: one line of metadata above the name, not two blocks. The strip
+   keeps the division and the fictional-brand flag; the launch kicker keeps
+   the edition. */
+@media (max-width: 640px) {
+  .strip span:nth-child(n + 3):not(.stripFlag) {
+    display: none;
+  }
+
+  .stripFlag {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .launchKicker span:not(:nth-child(2)) {
+    display: none;
+  }
+}

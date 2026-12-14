@@ -215,7 +215,7 @@ export function drawPlate(canvas: HTMLCanvasElement, spec: PlateSpec) {
   if (!narrow) {
     ctx.font = `17px ${fonts.serif}`;
     const note =
-      "Drag the glass. Every pixel under it reads the plate from where its ray lands after bending at the surface, once for red, once for green, once for blue.";
+      "Drag the glass. Every pixel under it reads the plate from where its ray lands after bending at the surface, seven times, from red to violet.";
     const nl = wrap(ctx, note, Math.min(420, sx - r - 80 - 5 * 46 - m));
     let ny = H - m - 34 - (nl.length - 1) * 24;
     for (const l of nl) {

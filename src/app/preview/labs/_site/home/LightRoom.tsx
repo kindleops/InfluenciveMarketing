@@ -152,7 +152,7 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
         </p>
         <p id={hint} className={s.plaqueHint}>
           <span className={s.onPointer}>Move across the room to steer the sun.</span>
-          <span className={s.onTouch}>Drag sideways across the room to steer the sun.</span>
+          <span className={s.onTouch}>Drag sideways to steer the sun.</span>
         </p>
         <div className={s.controls}>
           <div ref={group} role="radiogroup" aria-labelledby={groupLabel} className={s.presets} onKeyDown={onPresetKey}>

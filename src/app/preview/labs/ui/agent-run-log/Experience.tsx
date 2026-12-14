@@ -173,6 +173,11 @@ export function Experience({ still = false }: { still?: boolean }) {
                 </li>
               ))}
             </ol>
+            {ready < findings.length ? (
+              <p className={s.more}>
+                {findings.length - ready} more to establish as the run continues
+              </p>
+            ) : null}
           </section>
 
           <AgentRunLog

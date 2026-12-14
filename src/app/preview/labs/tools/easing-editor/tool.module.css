@@ -937,6 +937,9 @@
 
 .useBody > a {
   text-decoration: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .useBody .hint {
@@ -951,9 +954,14 @@
   text-decoration-color: var(--t-ti-2);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1240px) {
   .useIt {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .useIt {
     padding: 16px;
   }
 }

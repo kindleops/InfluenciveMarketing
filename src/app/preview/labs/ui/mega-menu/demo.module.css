@@ -42,7 +42,8 @@
 }
 
 .page {
-  padding: clamp(260px, 40cqi, 380px) 0 48px;
+  /* Room for the open panel, which grows as the stage narrows. */
+  padding: clamp(340px, calc(800px - 34cqi), 480px) 0 40px;
   max-width: 720px;
 }
 
@@ -74,16 +75,126 @@
   gap: 12px;
 }
 
-.drawing {
-  width: 100%;
-  height: auto;
-  animation: plate-in 260ms var(--l-ease) both;
+.drawingFrame {
+  aspect-ratio: 240 / 150;
+  border: 1px solid var(--a-line, rgba(236, 234, 230, 0.14));
+  background: color-mix(in srgb, var(--a-ink, #eceae6) 4%, transparent);
 }
 
-@keyframes plate-in {
-  from {
-    opacity: 0;
-  }
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The drawings' manner, on the component's own tokens so both environments work. */
+.drawing :global(.dw-ln),
+.drawing :global(.dw-hair),
+.drawing :global(.dw-wall),
+.drawing :global(.dw-acc),
+.drawing :global(.dw-river),
+.drawing :global(.dw-street) {
+  fill: none;
+}
+
+.drawing :global(.dw-ln) {
+  stroke: var(--a-ink, #eceae6);
+  stroke-width: 1.1;
+}
+
+.drawing :global(.dw-wall) {
+  stroke: var(--a-ink, #eceae6);
+  stroke-width: 3;
+}
+
+.drawing :global(.dw-hair) {
+  stroke: var(--a-ink-2, #a4a29c);
+  stroke-width: 0.7;
+}
+
+.drawing :global(.dw-acc) {
+  stroke: var(--a-accent, #8fa8ff);
+  stroke-width: 1.4;
+}
+
+.drawing :global(.dw-poche),
+.drawing :global(.dw-dot),
+.drawing :global(.dw-check-on) {
+  fill: var(--a-ink, #eceae6);
+}
+
+.drawing :global(.dw-paper),
+.drawing :global(.dw-check),
+.drawing :global(.dw-arch),
+.drawing :global(.dw-box) path {
+  fill: var(--a-field, #0d0e11);
+  stroke: var(--a-ink, #eceae6);
+  stroke-width: 0.9;
+}
+
+.drawing :global(.dw-wash) {
+  fill: color-mix(in srgb, var(--a-ink, #eceae6) 12%, transparent);
+  stroke: var(--a-ink-2, #a4a29c);
+  stroke-width: 0.6;
+}
+
+.drawing :global(.dw-wash-acc),
+.drawing :global(.dw-arch-acc),
+.drawing :global(.dw-box-acc) path {
+  fill: color-mix(in srgb, var(--a-accent, #8fa8ff) 22%, transparent);
+  stroke: var(--a-accent, #8fa8ff);
+}
+
+.drawing :global(.dw-pin),
+.drawing :global(.dw-pin-done) {
+  fill: var(--a-accent, #8fa8ff);
+}
+
+.drawing :global(.dw-pin-t),
+.drawing :global(.dw-tick) {
+  fill: var(--a-field, #0d0e11);
+  stroke: none;
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.drawing :global(.dw-tick) {
+  fill: none;
+  stroke: var(--a-field, #0d0e11);
+  stroke-width: 1.6;
+}
+
+.drawing :global(.dw-t),
+.drawing :global(.dw-td),
+.drawing :global(.dw-th) {
+  fill: var(--a-ink, #eceae6);
+  font-size: 8.5px;
+}
+
+.drawing :global(.dw-td) {
+  font-family: var(--l-code);
+  font-size: 7.5px;
+}
+
+.drawing :global(.dw-done),
+.drawing :global(.dw-th) {
+  fill: var(--a-ink-2, #a4a29c);
+}
+
+.drawing :global(.dw-acc-t) {
+  fill: var(--a-accent, #8fa8ff);
+  font-size: 8.5px;
+  font-weight: 650;
+}
+
+.drawing :global(.dw-river) {
+  stroke: color-mix(in srgb, var(--a-accent, #8fa8ff) 40%, transparent);
+  stroke-width: 9;
+}
+
+.drawing :global(.dw-street) {
+  stroke: color-mix(in srgb, var(--a-ink, #eceae6) 14%, transparent);
+  stroke-width: 5;
 }
 
 .plate figcaption {

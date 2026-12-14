@@ -327,7 +327,7 @@
   }
 
   .stage {
-    top: 56px;
+    top: 61px;
     z-index: 2;
     background: var(--lv-bg);
     padding-bottom: 6px;

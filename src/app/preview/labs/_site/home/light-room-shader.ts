@@ -278,7 +278,7 @@ vec3 traceLite(vec3 ro, vec3 rd) {
     float F = fresnel(dot(-rd, nc));
     float t2;
     vec3 refl = room(p + nc * 0.003, reflect(rd, nc), t2);
-    c = mix(c * vec3(0.74, 0.88, 0.84), refl, F);
+    c = mix(c * vec3(0.8, 0.93, 0.9), refl, F);
   }
   return c;
 }
@@ -338,7 +338,7 @@ vec3 glass(vec3 p, vec3 rd, vec3 n, vec4 c) {
       through = traceLite(q + no * 0.004, leave(q, T, no, IOR.y));
     }
   }
-  through *= exp(-vec3(0.34, 0.075, 0.15) * len);
+  through *= exp(-vec3(0.2, 0.04, 0.075) * len);
   vec3 col = mix(through, refl, F);
   // The polished arris at the top of each column catches the window.
   if (n.y > 0.5) {

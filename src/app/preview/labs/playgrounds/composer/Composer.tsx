@@ -370,7 +370,9 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   };
 
   const tabKeys = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = TABS.findIndex((t) => t.id === tab);
+    // Move from the tab that has focus (normally the selected one).
+    const focused = TABS.findIndex((t) => document.activeElement?.id === `${tabsId}-tab-${t.id}`);
+    const i = focused >= 0 ? focused : TABS.findIndex((t) => t.id === tab);
     const n = rovingIndex(e.key, i, TABS.length, "both");
     if (n < 0) return;
     e.preventDefault();

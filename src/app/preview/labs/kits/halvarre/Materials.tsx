@@ -18,9 +18,9 @@ function press(id: string, stock: string, ink: string | null, art: string, o: { 
   return (
     `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" color-interpolation-filters="sRGB">` +
     `<feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="4" seed="5" result="fibre"/>` +
-    `<feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur"/>` +
-    `<feComposite in="blur" in2="fibre" operator="arithmetic" k2="${-depth}" k3="${noise}" k4="1" result="height"/>` +
-    `<feDiffuseLighting in="height" surfaceScale="5" diffuseConstant="1.6" lighting-color="#ffffff" result="lit"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting>` +
+    `<feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/>` +
+    `<feComposite in="blur" in2="fibre" operator="arithmetic" k2="${-0.5 * depth}" k3="${noise}" k4="${1 - noise}" result="height"/>` +
+    `<feDiffuseLighting in="height" surfaceScale="3.5" diffuseConstant="1.5" lighting-color="#ffffff" result="lit"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting>` +
     `<feFlood flood-color="${stock}" result="stock"/><feBlend in="lit" in2="stock" mode="multiply" result="paper"/>` +
     (ink ? `<feFlood flood-color="${ink}" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in" result="inked"/><feMerge><feMergeNode in="paper"/><feMergeNode in="inked"/></feMerge>` : "") +
     `</filter><g filter="url(#${id})">${art}</g>`

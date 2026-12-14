@@ -265,15 +265,27 @@
 
 @media (max-width: 700px) {
   .exploreHead {
-    padding: 28px 0 20px;
+    padding: 22px 0 14px;
   }
 
   .exploreWhere {
-    margin-bottom: 10px;
+    display: none;
   }
 
   .exploreTitle {
-    font-size: clamp(44px, 13vw, 60px);
+    font-size: clamp(40px, 11.5vw, 56px);
+  }
+
+  .exploreTitleBlock {
+    gap: 10px;
+  }
+
+  .ledeMore {
+    display: none;
+  }
+
+  .modeLinks {
+    display: none;
   }
 
   .modeBar {
@@ -299,7 +311,16 @@
 
   .modeTools {
     width: 100%;
-    padding: 14px 0;
+    padding: 12px 0;
+  }
+
+  .modeSearch label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .modeSearch,

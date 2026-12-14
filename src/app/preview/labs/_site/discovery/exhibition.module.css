@@ -433,8 +433,12 @@
   }
 
   .room {
-    padding: 56px 0 64px;
+    padding: 48px 0 64px;
     scroll-margin-top: 64px;
+  }
+
+  .room:first-of-type {
+    padding-top: 28px;
   }
 
   .roomHead {
@@ -455,7 +459,7 @@
   }
 
   .room[data-room="light"] .roomTitle {
-    font-size: 96px;
+    font-size: 76px;
   }
 
   .roomLine {

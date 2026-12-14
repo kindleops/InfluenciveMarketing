@@ -413,15 +413,11 @@ function Inspector({ scale, name, index }: { scale: Scale; name: string; index: 
             <dt>Contrast</dt>
             <dd className={s.inspContrast}>
               <span className={s.onChip} data-ground="white">
-                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true">
-                  Aa
-                </span>
+                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true" />
                 {formatRatio(onWhite)}:1 on white, {verdict(onWhite).label}
               </span>
               <span className={s.onChip} data-ground="black">
-                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true">
-                  Aa
-                </span>
+                <span className={s.onSample} style={{ color: w.hex }} aria-hidden="true" />
                 {formatRatio(onBlack)}:1 on black, {verdict(onBlack).label}
               </span>
             </dd>

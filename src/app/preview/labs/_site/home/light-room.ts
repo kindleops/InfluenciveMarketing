@@ -55,6 +55,14 @@ export const COLUMNS: [number, number, number, number][] = [
 ];
 
 const SLOT_Y = [0.3, 3.0];
+
+/** Framings: tall for portrait screens, wide otherwise. `aspect` is the poster's. */
+const CAMERAS = {
+  wide: { cam: [0, 1.15, 8.2], look: [0.1, 1.45, -4.2], fov: 0.3, parallax: 0.55, aspect: 1600 / 930 },
+  tall: { cam: [0.2, 0.95, 7.2], look: [0.3, 1.0, -4.2], fov: 0.5, parallax: 0.35, aspect: 640 / 1285 },
+};
+/** Keep in step with the poster's <source media> in HomeHero. */
+export const TALL_QUERY = "(max-aspect-ratio: 4/5)";
 const BACK = -9;
 const AZ_MAX = 0.62;
 const MIN_SCALE = 0.3;
@@ -81,6 +89,8 @@ export type LightRoomOptions = {
   /** Start with this preset. */
   preset?: number;
   paused?: boolean;
+  /** Render scale for still frames (posters are rendered at 1 everywhere). */
+  restScale?: number;
 };
 
 const VERT_1 = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -170,6 +180,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
 
   /* ---------- state ---------- */
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const tall = window.matchMedia(TALL_QUERY);
   const isStill = () => reduced.matches;
   let paused = Boolean(opts.paused);
   const start = performance.now();
@@ -187,7 +198,7 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
   const software = isSoftware(g);
   let motionScale = software ? MIN_SCALE : 0.62;
   let slow = software;
-  const restScale = software ? 0.72 : 1;
+  const restScale = opts.restScale ?? (software ? 0.72 : 1);
   const gaps: number[] = [];
   let lastTick = 0;
 
@@ -221,11 +232,12 @@ export function createLightRoom(canvas: HTMLCanvasElement, opts: LightRoomOption
     const w = canvas.width;
     const h = canvas.height;
     const aspect = w / Math.max(1, h);
-    // One camera for wide screens, another for tall ones, blended between.
-    const k = smooth(0.62, 1.35, aspect);
-    const cam = [mix(0.2, 0, k) + cur.px * mix(0.35, 0.55, k), mix(0.8, 1.15, k), mix(6.0, 8.2, k)];
-    const tgt = [mix(0.3, 0.1, k), mix(2.5, 1.45, k), -4.2];
-    const fov = mix(0.5, 0.3, k);
+    // Two framings, chosen by the same media query as the posters, and both
+    // cropped like object-fit: cover, so the live frame lands exactly on the poster.
+    const c = tall.matches ? CAMERAS.tall : CAMERAS.wide;
+    const cam = [c.cam[0] + cur.px * c.parallax, c.cam[1], c.cam[2]];
+    const tgt = c.look;
+    const fov = aspect > c.aspect ? (c.fov * c.aspect) / aspect : c.fov;
     const el = look.el * cur.elK;
     const sun = sunDir(cur.az, el);
     // Centre of the window's projection on the floor: where bounced light comes from.

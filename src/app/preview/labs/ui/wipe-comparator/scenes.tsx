@@ -291,7 +291,7 @@ export function BathsNight() {
 type Seg = { pts: [number, number][]; depth: number; weight: 0 | 1 | 2 | 3 };
 type Face = { x: number; y: number; w: number; h: number; depth: number; density: number };
 
-const VIEW = { x: -6, y: -3, w: 48, h: 31.5 };
+const VIEW = { x: -13, y: -3, w: 62, h: 31.5 };
 
 function arc(cx: number, cy: number, r: number, from: number, to: number, n = 18): [number, number][] {
   return Array.from({ length: n + 1 }, (_, i) => {
@@ -572,14 +572,20 @@ function fbm(x: number, y: number, o: number) {
   return s;
 }
 const riverY = (X: number) => 6.1 + 1.3 * Math.sin(X * 0.42 + 0.6) + 0.45 * Math.sin(X * 1.1);
+const LAKE_X = 3.4;
+const LAKE_Y = 7.3;
 function height(X: number, Y: number) {
-  let h = 0.42 * fbm(X * 0.35 + 3.1, Y * 0.35 + 1.7, 5);
-  const ridged = 1 - Math.abs(fbm(X * 0.55 + 9, Y * 0.55 + 4, 4) * 2 - 1);
-  h += Math.exp(-((X - 11.5) ** 2 / 16 + (Y - 2.4) ** 2 / 5)) * (0.3 + 0.55 * ridged * ridged);
-  h += 0.3 * Math.exp(-((X - 2.6) ** 2 / 9 + (Y - 1.6) ** 2 / 4)) * (0.5 + ridged);
+  // A little domain warp keeps the ridges from looking like noise.
+  const wx = X + 0.7 * fbm(X * 0.3 + 5, Y * 0.3 + 2, 3);
+  const wy = Y + 0.7 * fbm(X * 0.3 + 1, Y * 0.3 + 7, 3);
+  let h = 0.3 * fbm(wx * 0.5 + 3.1, wy * 0.5 + 1.7, 6);
+  const ridged = 1 - Math.abs(fbm(wx * 0.8 + 9, wy * 0.8 + 4, 6) * 2 - 1);
+  h += Math.exp(-((X - 11.5) ** 2 / 22 + (Y - 2.2) ** 2 / 6)) * (0.22 + 0.62 * ridged * ridged);
+  h += 0.26 * Math.exp(-((X - 2.6) ** 2 / 10 + (Y - 1.4) ** 2 / 4)) * (0.4 + ridged);
+  h += 0.12 * Math.exp(-((X - 14) ** 2 / 6 + (Y - 9.5) ** 2 / 4)) * (0.5 + ridged);
   const d = Y - riverY(X);
-  h -= 0.3 * Math.exp(-(d * d) / 1.5);
-  h -= 0.34 * Math.exp(-((X - 4.2) ** 2 + (Y - 8.3) ** 2 * 1.4) / 2.2);
+  h -= 0.26 * Math.exp(-(d * d) / 2.6);
+  h -= 0.32 * Math.exp(-((X - LAKE_X) ** 2 + (Y - LAKE_Y) ** 2 * 1.5) / 2.2);
   return h;
 }
 
@@ -587,7 +593,7 @@ const REGION = { w: 16, h: 10 };
 type Grid = { gw: number; gh: number; cell: number; n: Float32Array; s: number; ox: number; oy: number; peak: [number, number, number] };
 const gridCache = new Map<string, Grid>();
 function terrain(w: number, h: number): Grid {
-  const cell = w * h > 900000 ? 3 : 2;
+  const cell = w * h > 1400000 ? 3 : 2;
   const key = `${w}x${h}x${cell}`;
   const hit = gridCache.get(key);
   if (hit) return hit;
@@ -620,19 +626,18 @@ const LAKE = 0.13;
 const isLake = (g: Grid, i: number, j: number) => {
   const X = (i * g.cell - g.ox) / g.s;
   const Y = (j * g.cell - g.oy) / g.s;
-  return g.n[j * g.gw + i] < LAKE && (X - 4.2) ** 2 + (Y - 8.3) ** 2 < 7;
+  return g.n[j * g.gw + i] < LAKE && (X - LAKE_X) ** 2 + (Y - LAKE_Y) ** 2 < 7;
 };
-const metres = (n: number) => Math.round(120 + n * 1380);
+const metres = (n: number) => Math.round(120 + n * 1600);
 
 function riverPath(ctx: CanvasRenderingContext2D, g: Grid) {
   ctx.beginPath();
-  for (let X = 16.5; X >= 4.6; X -= 0.08) {
+  for (let X = 16.5; X >= LAKE_X + 0.4; X -= 0.08) {
     const px = g.ox + X * g.s;
     const py = g.oy + riverY(X) * g.s;
     if (X === 16.5) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
   }
-  ctx.quadraticCurveTo(g.ox + 4.4 * g.s, g.oy + 7.2 * g.s, g.ox + 4.3 * g.s, g.oy + 7.8 * g.s);
 }
 
 function drawRelief(ctx: CanvasRenderingContext2D, w: number, h: number) {
@@ -652,8 +657,9 @@ function drawRelief(ctx: CanvasRenderingContext2D, w: number, h: number) {
     for (let i = 0; i < g.gw; i++) {
       const k = j * g.gw + i;
       const n = g.n[k];
-      const dx = (g.n[j * g.gw + Math.min(g.gw - 1, i + 1)] - g.n[j * g.gw + Math.max(0, i - 1)]) * 70;
-      const dy = (g.n[Math.min(g.gh - 1, j + 1) * g.gw + i] - g.n[Math.max(0, j - 1) * g.gw + i]) * 70;
+      const k3 = (2 * g.s) / g.cell;
+      const dx = (g.n[j * g.gw + Math.min(g.gw - 1, i + 1)] - g.n[j * g.gw + Math.max(0, i - 1)]) * k3;
+      const dy = (g.n[Math.min(g.gh - 1, j + 1) * g.gw + i] - g.n[Math.max(0, j - 1) * g.gw + i]) * k3;
       const len = Math.hypot(dx, dy, 1);
       const shade = Math.max(0, (-dx * L[0] - dy * L[1] + L[2]) / len);
       let c: number[];
@@ -686,8 +692,8 @@ function drawRelief(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(tmp, 0, 0, g.gw * g.cell, g.gh * g.cell);
   riverPath(ctx, g);
-  ctx.strokeStyle = "#4d86ad";
-  ctx.lineWidth = Math.max(2, g.s * 0.07);
+  ctx.strokeStyle = "rgba(60, 110, 150, 0.9)";
+  ctx.lineWidth = Math.max(1.6, g.s * 0.035);
   ctx.lineCap = "round";
   ctx.stroke();
   // Haze at the far edge, a soft vignette.
@@ -702,10 +708,23 @@ function drawContours(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const g = terrain(w, h);
   ctx.fillStyle = "#f2eee3";
   ctx.fillRect(0, 0, w, h);
-  // Lake.
-  ctx.fillStyle = "#cfe1e6";
+  // Lake: a mask at grid resolution, smoothed as it is scaled up.
+  const mask = new ImageData(g.gw, g.gh);
   for (let j = 0; j < g.gh; j++)
-    for (let i = 0; i < g.gw; i++) if (isLake(g, i, j)) ctx.fillRect(i * g.cell - g.cell / 2, j * g.cell - g.cell / 2, g.cell + 0.5, g.cell + 0.5);
+    for (let i = 0; i < g.gw; i++)
+      if (isLake(g, i, j)) {
+        const k = (j * g.gw + i) * 4;
+        mask.data[k] = 196;
+        mask.data[k + 1] = 222;
+        mask.data[k + 2] = 230;
+        mask.data[k + 3] = 255;
+      }
+  const mc = document.createElement("canvas");
+  mc.width = g.gw;
+  mc.height = g.gh;
+  mc.getContext("2d")!.putImageData(mask, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(mc, 0, 0, g.gw * g.cell, g.gh * g.cell);
   // Kilometre grid.
   ctx.strokeStyle = "rgba(70, 110, 140, 0.32)";
   ctx.lineWidth = 0.7;
@@ -728,7 +747,7 @@ function drawContours(ctx: CanvasRenderingContext2D, w: number, h: number) {
     if (py > 24 && py < h - 10) ctx.fillText(String(78 - Y), 6, py - 4);
   }
   // Contours by marching squares, every 0.04 of the range; every fifth is an index contour.
-  const step = 0.04;
+  const step = 0.025;
   const labels: { x: number; y: number; a: number; t: string }[] = [];
   const lines: Path2D[] = [new Path2D(), new Path2D()];
   for (let j = 0; j < g.gh - 1; j++)
@@ -749,7 +768,7 @@ function drawContours(ctx: CanvasRenderingContext2D, w: number, h: number) {
         if ((c < lv) !== (d < lv)) pts.push([x0 + C - ((lv - c) / (d - c)) * C, y0 + C]);
         if ((d < lv) !== (a < lv)) pts.push([x0, y0 + C - ((lv - d) / (a - d)) * C]);
         if (pts.length < 2) continue;
-        const idx = Math.round(lv / step) % 5 === 0 ? 1 : 0;
+        const idx = Math.round(lv / step) % 4 === 0 ? 1 : 0;
         lines[idx].moveTo(pts[0][0], pts[0][1]);
         lines[idx].lineTo(pts[1][0], pts[1][1]);
         if (pts.length === 4) {
@@ -778,7 +797,7 @@ function drawContours(ctx: CanvasRenderingContext2D, w: number, h: number) {
   // River and lake shore.
   riverPath(ctx, g);
   ctx.strokeStyle = "#3f7fa6";
-  ctx.lineWidth = Math.max(1.6, g.s * 0.05);
+  ctx.lineWidth = Math.max(1.4, g.s * 0.03);
   ctx.lineCap = "round";
   ctx.stroke();
   // Labels on index contours.
@@ -810,7 +829,8 @@ function drawContours(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.fillText(`${metres(pn)}`, px + 9, py);
   ctx.font = "italic 13px Georgia, serif";
   ctx.fillStyle = "#2f6688";
-  ctx.fillText("Lake Imbery", g.ox + 3.2 * g.s, g.oy + 8.4 * g.s);
+  ctx.textAlign = "center";
+  ctx.fillText("Lake Imbery", g.ox + LAKE_X * g.s, g.oy + (LAKE_Y + 1.5) * g.s);
 }
 
 export function GroundContours() {
@@ -830,11 +850,12 @@ export function GroundRelief() {
   );
 }
 
-export type Subject = { id: string; n: string; title: string; place: string; line: string; before: () => ReactNode; after: () => ReactNode; beforeLabel: string; afterLabel: string };
+export type Subject = { id: string; code: [string, string]; n: string; title: string; place: string; line: string; before: () => ReactNode; after: () => ReactNode; beforeLabel: string; afterLabel: string };
 
 export const SUBJECTS: Subject[] = [
   {
     id: "light",
+    code: ["BathsNoon", "BathsNight"],
     n: "01",
     title: "Light",
     place: "Saltglass Baths, the long pool",
@@ -846,6 +867,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "survey",
+    code: ["FacadeCloud", "FacadeElevation"],
     n: "02",
     title: "Survey",
     place: "Harbour Street Library, north front",
@@ -857,6 +879,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "ground",
+    code: ["GroundContours", "GroundRelief"],
     n: "03",
     title: "Ground",
     place: "Sheet 14, the Imbery valley",

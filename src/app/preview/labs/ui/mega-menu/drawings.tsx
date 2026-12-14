@@ -11,7 +11,7 @@ function Survey() {
   const r = rand(11);
   const dots: ReactNode[] = [];
   // Three planes of a room corner in perspective: back wall, left wall, floor.
-  for (let i = 0; i < 520; i++) {
+  for (let i = 0; i < 900; i++) {
     const plane = r();
     let x: number;
     let y: number;
@@ -39,6 +39,7 @@ function Survey() {
   return (
     <>
       {dots}
+      <path d="M0 0L70 22H190M70 22V98L0 140M70 98H190L240 140" className="dw-hair" strokeDasharray="1 3" />
       <path d="M118 36h44v40h-44z" className="dw-hair" strokeDasharray="2 2" />
       <g className="dw-acc">
         <path d="M168 132l6-22 6 22M174 110v-6" />

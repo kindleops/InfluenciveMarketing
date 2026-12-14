@@ -580,12 +580,12 @@
   column-gap: 12px;
   padding: 14px 0;
   border-top: 1px solid var(--fw-rule);
-  opacity: 0.45;
-  transition: opacity 300ms ease;
+  color: var(--fw-graphite);
+  transition: color 300ms ease;
 }
 
 .builtSteps li[data-on] {
-  opacity: 1;
+  color: var(--fw-ink);
 }
 
 .builtSteps li p {
@@ -600,7 +600,7 @@
   grid-row: 1 / span 2;
   width: 26px;
   height: 26px;
-  border: 1.5px solid var(--fw-ink);
+  border: 1.5px solid currentColor;
   border-radius: 50%;
   display: grid;
   place-items: center;

@@ -420,6 +420,13 @@
   color: var(--e-ink-3);
 }
 
+.more {
+  display: none;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--e-ink-3);
+}
+
 .fWait {
   margin: 0;
   color: var(--e-ink-3);
@@ -572,8 +579,22 @@
     grid-row: auto;
   }
 
+  /* Phones: only what is established; the rest is one line, so the log comes sooner. */
+  .findings li:not([data-ready]) {
+    display: none;
+  }
+
+  .more {
+    display: block;
+  }
+
   .board {
     padding: 14px 12px;
+  }
+
+  .brand {
+    white-space: nowrap;
+    font-size: 14px;
   }
 }
 

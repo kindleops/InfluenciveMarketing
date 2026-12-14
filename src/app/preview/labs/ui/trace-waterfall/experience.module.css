@@ -459,7 +459,8 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .split {
+  .split,
+  .traceHead > .seg {
     grid-column: 1 / -1;
   }
 }
@@ -499,6 +500,10 @@
   .heat {
     margin: 12px 12px 0;
     padding: 12px;
+  }
+
+  .readout {
+    font-size: 11px;
   }
 
   .heatBody {

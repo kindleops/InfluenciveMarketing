@@ -17,8 +17,9 @@
  *        An explicit opt-in. Any page may put this attribute on the element
  *        that should become its poster (for example the error span and drawer
  *        of the trace waterfall, or one cited paragraph and its source card).
- *        The value may name a focus, "top" (default) or "center", for how a
- *        box that is taller than 16:10 is cropped.
+ *        The value may name a focus: "top" (default: a tall box keeps its top
+ *        and a wide box its left edge, where interfaces and headlines start)
+ *        or "center" (keep the middle either way).
  *   2. section[aria-label$=", experience"] > :first-child
  *        The Experience region of a component page (ComponentPage, lane L3):
  *        the resource in its designed application context, without the
@@ -63,7 +64,7 @@ const RULES = [
 /** Pages that are not component pages: where the work is, until they opt in with data-labs-poster. */
 const HINTS = {
   "playground-optical-glass": ["main canvas[aria-label]", "main canvas"],
-  "playground-composer": ['main section[aria-label^="Preview at"]', "main canvas"],
+  "playground-composer": ['main section[aria-label^="Preview at"]', 'main [aria-label*="preview" i]', "main canvas"],
   "kit-fenwright": ["main section", "main svg[role=img]"],
   "kit-halvarre": ["main section", "main svg[role=img]"],
   "site-fenwright": ["main section"],
@@ -112,9 +113,7 @@ async function target(key) {
   return { rule: "first screen of main", handle: await page.locator("main").elementHandle() };
 }
 
-for (const e of catalog) {
-  const key = `${e.kind}-${e.slug}`;
-  if (only && !only.has(key)) continue;
+async function capture(e, key) {
   await open(BASE + e.href);
   await page.evaluate(() => (document.documentElement.dataset.labsCapture = "poster"));
   await page.addStyleTag({ content: HIDE });
@@ -123,7 +122,7 @@ for (const e of catalog) {
   const { rule, handle } = await target(key);
   if (listOnly) {
     console.log(`${key.padEnd(30)} ${rule}`);
-    continue;
+    return;
   }
   const focus = (await handle.getAttribute("data-labs-poster")) || "top";
   // Put the target at the top of the window, under where the Labs header was.
@@ -134,7 +133,7 @@ for (const e of catalog) {
   const clip = { x: Math.max(0, b.x), y: y0, width: Math.min(W - Math.max(0, b.x), b.width), height: Math.min(H - y0, b.height) };
   const png = join(TMP, `${key}.png`);
   await page.screenshot({ path: png, clip });
-  // Fit to 1600 x 1000: wider boxes are cropped about the centre, taller ones from the top (or centre).
+  // Fit to 1600 x 1000: wider boxes keep their left edge, taller ones their top (or both keep the centre).
   execFileSync("python3", [
     "-c",
     `
@@ -143,7 +142,7 @@ im = Image.open(${JSON.stringify(png)}).convert("RGB")
 w, h = im.size
 t = 1600 / 1000
 if w / h > t:
-    nw = int(h * t); x = (w - nw) // 2; im = im.crop((x, 0, x + nw, h))
+    nw = int(h * t); x = (w - nw) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((x, 0, x + nw, h))
 else:
     nh = int(w / t); y = (h - nh) // 2 if ${JSON.stringify(focus)} == "center" else 0; im = im.crop((0, y, w, y + nh))
 im = im.resize((1600, 1000), Image.LANCZOS)
@@ -151,6 +150,22 @@ im.save(${JSON.stringify(join(OUT, `${key}.webp`))}, "WEBP", quality=76, method=
 `,
   ]);
   console.log(`captured ${key.padEnd(30)} ${rule} (${Math.round(clip.width)} x ${Math.round(clip.height)})`);
+}
+
+for (const e of catalog) {
+  const key = `${e.kind}-${e.slug}`;
+  if (only && !only.has(key)) continue;
+  // The dev server may reload a page while it is being captured (other work
+  // recompiling): try each entry up to three times.
+  for (let t = 1; t <= 3; t++) {
+    try {
+      await capture(e, key);
+      break;
+    } catch (err) {
+      if (t === 3) console.log(`FAILED ${key}: ${String(err).split("\n")[0]}`);
+      else await page.waitForTimeout(5000);
+    }
+  }
 }
 await browser.close();
 if (!listOnly) rmSync(TMP, { recursive: true, force: true });

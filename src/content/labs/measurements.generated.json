@@ -145,12 +145,12 @@
         "src/labs/ui/wipe-comparator/WipeComparator.tsx"
       ],
       "js": {
-        "minified": 3327,
-        "gzip": 1594
+        "minified": 3418,
+        "gzip": 1622
       },
       "css": {
-        "minified": 3096,
-        "gzip": 1244
+        "minified": 3169,
+        "gzip": 1264
       },
       "declaredJsKbGzip": 3,
       "withinBudget": true

@@ -288,16 +288,17 @@
   grid-row: 1;
 }
 
-/* A pair: two covers share a band, each with a tall picture. */
+/* A pair: two covers side by side as a diptych, each on its own ground,
+   the same height, between the full-width bands. */
 .cover[data-layout="pair"] {
   grid-column: span 6;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   align-items: start;
-}
-
-.cover[data-layout="pair"] + .cover[data-layout="pair"] {
-  padding-top: clamp(120px, 14vw, 220px);
+  margin: clamp(24px, 3vw, 40px) 0;
+  padding: clamp(24px, 3vw, 44px);
+  box-shadow: none;
+  clip-path: none;
 }
 
 .cover[data-layout="pair"] .coverFrame {
@@ -569,8 +570,10 @@
     grid-column: 1 / -1;
   }
 
-  .cover[data-layout="pair"] + .cover[data-layout="pair"] {
-    padding-top: clamp(56px, 7vw, 112px);
+  .cover[data-layout="pair"] {
+    margin: 0;
+    padding: 48px var(--l-gutter) 56px;
+    margin-inline: calc(-1 * var(--l-gutter));
   }
 
   .cover[data-layout="wide"] .coverText {

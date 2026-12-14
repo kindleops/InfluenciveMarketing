@@ -336,9 +336,17 @@ export const SECTION_CSS = `.ac-hero {
 .ac-hero[data-layout="overlap"] .ac-glass {
   position: relative;
   z-index: 1;
-  margin-block-start: calc(var(--ac-head-size) * -0.74);
+  margin-block-start: calc(clamp(46px, 10cqi, 164px) * -0.42);
   justify-items: center;
   max-inline-size: 34rem;
+}
+
+.ac-hero[data-layout="overlap"] .ac-copy[data-size="m"] + .ac-glass {
+  margin-block-start: calc(clamp(38px, 7cqi, 112px) * -0.42);
+}
+
+.ac-hero[data-layout="overlap"] .ac-copy[data-size="xl"] + .ac-glass {
+  margin-block-start: calc(clamp(52px, 13cqi, 216px) * -0.42);
 }
 
 @container (min-width: 880px) {

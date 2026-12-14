@@ -855,6 +855,7 @@
 
 .source a {
   color: var(--l-ink);
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 

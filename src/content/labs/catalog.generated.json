@@ -4,11 +4,11 @@
     "slug": "mega-menu",
     "code": "U12",
     "title": "Mega-menu",
-    "description": "Premium site navigation: section panels with a statement, typeset link columns and a live preview of the focused link, becoming a full-height accordion sheet on narrow screens.",
+    "description": "Site navigation: section panels with a statement, typeset link columns and a live preview of the focused link, becoming a full-height accordion sheet on narrow screens that can carry the preview too.",
     "category": "Navigation",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -69,7 +69,7 @@
     "category": "Media",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -82,7 +82,7 @@
     "href": "/preview/labs/ui/wipe-comparator",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 5683,
+      "sourceGzipBytes": 5787,
       "files": [
         "components/ascervon/wipe-comparator/WipeComparator.tsx",
         "components/ascervon/wipe-comparator/wipe-comparator.module.css",
@@ -250,11 +250,11 @@
     "slug": "command-palette",
     "code": "U35",
     "title": "Command palette",
-    "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers word starts, grouped results and marked matches.",
+    "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers unbroken runs and word starts, grouped results, a preview pane for the active command, and an in-place mode for app windows.",
     "category": "Search",
     "family": "Functional",
     "collection": "C0",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -363,7 +363,7 @@
     "category": null,
     "family": null,
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [

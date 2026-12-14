@@ -21,9 +21,9 @@ function Press({ id, stock, ink, depth = 1, noise = 0.06, freq = 0.9, children }
     <>
       <filter id={id} filterUnits="userSpaceOnUse" x="0" y="0" width={W} height={H} colorInterpolationFilters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency={freq} numOctaves="4" seed="7" result="fibre" />
-        <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur" />
-        <feComposite in="blur" in2="fibre" operator="arithmetic" k2={-depth} k3={noise} k4="1" result="height" />
-        <feDiffuseLighting in="height" surfaceScale="5" diffuseConstant="1.6" lightingColor="#ffffff" result="lit">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur" />
+        <feComposite in="blur" in2="fibre" operator="arithmetic" k2={-0.5 * depth} k3={noise} k4={1 - noise} result="height" />
+        <feDiffuseLighting in="height" surfaceScale="3.5" diffuseConstant="1.5" lightingColor="#ffffff" result="lit">
           <feDistantLight azimuth="225" elevation="42" />
         </feDiffuseLighting>
         <feFlood floodColor={stock} result="stock" />

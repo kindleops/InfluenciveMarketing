@@ -26,10 +26,10 @@ export function FavoritesView() {
     return (
       <section className={s.zero} aria-labelledby="fav-zero">
         <h2 id="fav-zero" className={s.zeroTitle}>
-          Nothing here yet
+          Nothing marked yet
         </h2>
         <p className={s.zeroText}>
-          Mark anything with its Favourite button, in the <Link href="/preview/labs/explore">gallery</Link>, the{" "}
+          Mark anything with its Favourite button, in the <Link href="/preview/labs/explore">exhibition</Link>, the{" "}
           <Link href="/preview/labs/explore?view=index">index</Link> or a collection, and it appears here. Or start from a collection:
         </p>
         <ul className={s.moreList}>

@@ -144,7 +144,6 @@
   font-family: var(--l-code);
   font-size: 11px;
   letter-spacing: -0.01em;
-  opacity: 0.86;
 }
 
 .chipMarks {
@@ -354,6 +353,11 @@
   font-weight: 700;
   font-size: 15px;
   forced-color-adjust: none;
+}
+
+/* Drawn by CSS on purpose, like the matrix specimens: it shows failing pairs as they look. */
+.onSample::before {
+  content: "Aa";
 }
 
 .onChip[data-ground="white"] .onSample {
@@ -1166,7 +1170,6 @@ select.text {
 .roleStripHex {
   font-family: var(--l-code);
   font-size: 12px;
-  opacity: 0.9;
 }
 
 .handoff {

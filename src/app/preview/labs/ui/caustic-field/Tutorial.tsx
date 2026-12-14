@@ -40,6 +40,16 @@ export function Tutorial() {
         <code>stillTime</code>.
       </p>
 
+      <h3>Ripples</h3>
+      <p>
+        With <code>ripples</code>, a touch or click on the field&rsquo;s container drops a ring into the same water. A ring is a packet of waves travelling
+        outward from a point, so its curvature is written in polar form: the second derivative along the radius, plus the first derivative over the radius
+        across it. For short waves the second derivative is close to minus the wavenumber squared times the height, so the ring needs no extra texture or
+        simulation: it is four more terms in the same Hessian, and the light focuses through it exactly as it does through the ambient waves. A ring spreads,
+        weakens and is gone within about three seconds; at most four are in the water at once. <code>lightPosition</code> moves the pool of light, for example
+        below a wall lit from a pool.
+      </p>
+
       <h3>Use it</h3>
       <ol>
         <li>Install it with the command above.</li>

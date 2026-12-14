@@ -52,12 +52,14 @@
 }
 
 .lines {
+  margin: 0;
+  font-weight: inherit;
   --a-display-font: var(--l-sans);
   --a-ink: var(--ink);
   position: relative;
   min-block-size: 0;
   display: grid;
-  align-content: center;
+  align-content: end;
   overflow: hidden;
 }
 
@@ -70,6 +72,7 @@
 }
 
 .line {
+  display: block;
   font-size: 1em;
   line-height: 0.92;
   letter-spacing: -0.015em;
@@ -77,8 +80,8 @@
   font-weight: normal;
 }
 
-.line:nth-child(3) {
-  color: var(--mark);
+.accent {
+  --a-ink: var(--mark);
 }
 
 .hint {

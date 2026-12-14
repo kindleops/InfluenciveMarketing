@@ -126,6 +126,9 @@
 }
 
 .rowRelated a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
   color: var(--l-ink);
   text-decoration: underline;
   text-decoration-color: var(--l-line-2);

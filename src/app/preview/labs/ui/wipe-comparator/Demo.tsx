@@ -2,17 +2,19 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import { WipeComparator, type WipeOrientation } from "@/labs/ui/wipe-comparator/WipeComparator";
+import { SUBJECTS } from "./scenes";
 import { useUrlState } from "../../_site/url-state";
 import { PreviewStage } from "../../_site/stage/PreviewStage";
 import { installed } from "../../_site/stage/example-file";
 import { useStage } from "../../_site/stage/use-stage";
 import s from "./demo.module.css";
 
-/* Live demonstration. The two sides are original layouts drawn in CSS: the
-   same fictional data plate set twice, once with browser defaults and once
-   with a typographic system. Settings live in the URL. */
+/* Developer mode. The two sides are the Experience's scenes (scenes.tsx):
+   one subject in two states, drawn from the same geometry, so any split
+   reads. Settings live in the URL; o and start are the hand-off keys used by
+   other Labs pages, subject picks the scene. */
 
-const DEFAULTS = { o: "horizontal", start: 46, labels: true, drag: "frame", rm: false };
+const DEFAULTS = { o: "horizontal", start: 50, labels: true, drag: "frame", rm: false, subject: "survey" };
 type Settings = typeof DEFAULTS;
 const accept = (n: Settings): Settings => ({
   o: n.o === "vertical" ? "vertical" : "horizontal",
@@ -20,58 +22,8 @@ const accept = (n: Settings): Settings => ({
   labels: n.labels,
   drag: n.drag === "grip" ? "grip" : "frame",
   rm: n.rm,
+  subject: SUBJECTS.some((x) => x.id === n.subject) ? n.subject : "survey",
 });
-
-const SPECS: [string, string][] = [
-  ["Lamp", "Cleatwell 40"],
-  ["Arm reach", "640 mm"],
-  ["Head", "Spun aluminium"],
-  ["Light", "2700 K, dimmable"],
-  ["Finish", "Graphite, raw brass"],
-];
-
-/* A competent first draft: everything correct, nothing composed. Same
-   content as the refined side, so the comparison is fair. */
-function Unrefined() {
-  return (
-    <div className={s.plainSheet}>
-      <p className={s.plainMaker}>Cleatwell Works · fictional maker</p>
-      <p className={s.plainTitle}>Cleatwell 40 Desk Lamp</p>
-      <ul className={s.plainList}>
-        {SPECS.map(([k, v]) => (
-          <li key={k}>
-            <span>{k}:</span> {v}
-          </li>
-        ))}
-      </ul>
-      <span className={s.plainButton}>View product</span>
-      <p className={s.plainFoot}>Example layout</p>
-    </div>
-  );
-}
-
-function Refined() {
-  return (
-    <div className={s.setSheet}>
-      <div className={s.setHead}>
-        <p className={s.setMaker}>Cleatwell Works · fictional maker</p>
-        <p className={s.setTitle}>
-          Cleatwell <span>40</span>
-        </p>
-        <p className={s.setSub}>A desk lamp with a long reach and a quiet head.</p>
-      </div>
-      <dl className={s.setSpecs}>
-        {SPECS.slice(1).map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className={s.setFoot}>Plate 01 · Example layout</p>
-    </div>
-  );
-}
 
 function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: { v: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   const id = useId();
@@ -108,11 +60,23 @@ export function Demo() {
   const startId = useId();
   const orientation = st.o as WipeOrientation;
   const shown = now ?? st.start;
+  const subject = SUBJECTS.find((x) => x.id === st.subject) ?? SUBJECTS[1];
+  const Before = subject.before;
+  const After = subject.after;
 
-  const jsx = `<WipeComparator\n  before={<Unrefined />}\n  after={<Refined />}\n  beforeLabel="First draft"\n  afterLabel="Typographic system"\n  orientation="${orientation}"\n  defaultValue={${st.start}}${st.labels ? "" : "\n  showLabels={false}"}${st.drag === "grip" ? '\n  dragFrom="grip"' : ""}\n/>`;
+  const jsx = `<WipeComparator\n  before={<${subject.code[0]} />}\n  after={<${subject.code[1]} />}\n  beforeLabel="${subject.beforeLabel}"\n  afterLabel="${subject.afterLabel}"\n  orientation="${orientation}"\n  defaultValue={${st.start}}${st.labels ? "" : "\n  showLabels={false}"}${st.drag === "grip" ? '\n  dragFrom="grip"' : ""}\n/>`;
 
   const controls = (
     <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the comparator">
+      <Segmented
+        label="Subject"
+        value={st.subject}
+        onChange={(v) => {
+          setNow(null);
+          set("subject", v);
+        }}
+        options={SUBJECTS.map((x) => ({ v: x.id, label: x.title }))}
+      />
       <Segmented
         label="Orientation"
         value={orientation}
@@ -188,17 +152,17 @@ export function Demo() {
           imports: [`import type { ReactNode } from "react";`, `import { WipeComparator } from "${installed("wipe-comparator", "WipeComparator")}";`],
           before: [
             "/* Put your two states here: two renders, two photographs, two versions of a layout. */",
-            "const Side = ({ tone, children }: { tone: string; children: ReactNode }) => (",
-            '  <div style={{ background: tone, color: "#f4f1ea", display: "grid", placeItems: "center", font: "600 28px system-ui" }}>{children}</div>',
+            "const Side = ({ tone, ink = \"#f4f1ea\", children }: { tone: string; ink?: string; children: ReactNode }) => (",
+            '  <div style={{ background: tone, color: ink, display: "grid", placeItems: "center", font: "600 28px system-ui" }}>{children}</div>',
             ");",
           ].join("\n"),
           jsx: [
             '<div style={{ maxWidth: 960 }}>',
             "  <WipeComparator",
-            '    before={<Side tone="#3a2f2a">First draft</Side>}',
-            '    after={<Side tone="#1d2a3a">Typographic system</Side>}',
-            '    beforeLabel="First draft"',
-            '    afterLabel="Typographic system"',
+            `    before={<Side tone="#26313a">${subject.beforeLabel}</Side>}`,
+            `    after={<Side tone="#efe9dd" ink="#1d2a35">${subject.afterLabel}</Side>}`,
+            `    beforeLabel="${subject.beforeLabel}"`,
+            `    afterLabel="${subject.afterLabel}"`,
             `    orientation="${orientation}"`,
             `    defaultValue={${st.start}}`,
             ...(st.labels ? [] : ["    showLabels={false}"]),
@@ -211,12 +175,13 @@ export function Demo() {
       >
         <figure className={s.stage}>
           <WipeComparator
-            key={`${orientation}-${st.start}`}
+            key={`${orientation}-${st.start}-${subject.id}`}
             className={s.wipe}
-            before={<Unrefined />}
-            after={<Refined />}
-            beforeLabel="First draft"
-            afterLabel="Typographic system"
+            before={<Before />}
+            after={<After />}
+            beforeLabel={subject.beforeLabel}
+            afterLabel={subject.afterLabel}
+            label={`${subject.place}: ${subject.beforeLabel} and ${subject.afterLabel} compared`}
             orientation={orientation}
             defaultValue={st.start}
             showLabels={st.labels}
@@ -225,7 +190,7 @@ export function Demo() {
             onValueChange={setNow}
           />
           <figcaption className={s.caption}>
-            <span>Example layout: one fictional product plate, set twice in CSS. No photograph, no real product.</span>
+            <span>{subject.place}. Example artwork drawn in code for Labs; the places are fictional.</span>
             <span className={s.readout}>
               Divider <span className={s.value}>{Math.round(shown)}</span> of 100
             </span>

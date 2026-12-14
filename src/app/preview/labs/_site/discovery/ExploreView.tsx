@@ -67,7 +67,8 @@ export function ExploreView() {
                 The Founding <span>Collection</span>
               </h1>
               <p className={s.exploreLede}>
-                {cap(WORDS[total] ?? String(total))} pieces, hung in {WORDS[rooms.length] ?? rooms.length} rooms. Most of them are running: drag, type and press them where they hang, then open any piece for its source.
+                {cap(WORDS[total] ?? String(total))} pieces, hung in {WORDS[rooms.length] ?? rooms.length} rooms.{" "}
+                <span className={s.ledeMore}>Most of them are running: drag, type and press them where they hang, then open any piece for its source.</span>
               </p>
             </div>
           ) : (

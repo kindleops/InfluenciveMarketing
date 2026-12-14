@@ -98,7 +98,7 @@ export function Experience({ still = false }: { still?: boolean }) {
   const bandH = 100 / BANDS.length;
   const readout = hover
     ? `${clockAt(hover[0])} to ${clockAt(hover[0] + 1)} · ${BANDS[hover[1]].label} · ${HEAT[hover[0]][hover[1]]} requests`
-    : `${totalRequests} requests in the hour · point at a cell for its count`;
+    : `${totalRequests} requests in the hour · point at a cell`;
 
   return (
     <div className={`${s.root} ${geistMono.variable}`} data-scheme={scheme}>

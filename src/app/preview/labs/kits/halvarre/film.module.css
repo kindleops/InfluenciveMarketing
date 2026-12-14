@@ -4,7 +4,7 @@
    still value and the shots are laid out as a contact sheet of stills. */
 
 .film {
-  --top: 60px;
+  --top: 61px;
   position: relative;
   background: var(--hf-night);
   color: var(--hf-on-night);
@@ -382,11 +382,23 @@
   transform: translate(calc((0.5 - var(--t)) * 90px), 0);
 }
 
+/* Tablets: the kit's customise bar is fixed along the foot of the screen. */
+@media (max-width: 1180px) and (min-width: 961px) {
+  .nav,
+  .mark {
+    bottom: 68px;
+  }
+
+  .cap {
+    bottom: 128px;
+  }
+}
+
 /* ---------- phones ---------- */
 
 @media (max-width: 960px) {
   .film {
-    --top: 56px;
+    --top: 61px;
   }
 
   .head {
@@ -399,13 +411,20 @@
   }
 
   .cap {
-    bottom: 132px;
+    bottom: 186px;
   }
 
+  .shot::after {
+    width: 100%;
+    height: 62%;
+    background: linear-gradient(to top, color-mix(in srgb, var(--scrim) 96%, transparent) 52%, transparent);
+  }
+
+  /* clear of the kit's customise bar, fixed along the foot of the screen */
   .nav {
     left: var(--l-gutter);
     right: var(--l-gutter);
-    bottom: 16px;
+    bottom: 68px;
     justify-content: stretch;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -423,7 +442,7 @@
   }
 
   .mark {
-    bottom: 84px;
+    bottom: 136px;
     min-height: 32px;
   }
 }
@@ -454,7 +473,8 @@
   }
 
   .shot,
-  .shot:first-of-type {
+  .shot:first-of-type,
+  .shot[data-tone] {
     position: relative;
     inset: auto;
     opacity: 1;

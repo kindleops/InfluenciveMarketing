@@ -4,7 +4,7 @@
    reduced motion the shots are laid out as stills. */
 
 .film {
-  --top: 60px;
+  --top: 61px;
   position: relative;
   margin: 0 calc(-1 * var(--l-gutter)) clamp(40px, 6vw, 88px);
   background: var(--ff-ink);
@@ -387,7 +387,7 @@
 
 @media (max-width: 960px) {
   .film {
-    --top: 56px;
+    --top: 61px;
   }
 
   .head {
@@ -401,6 +401,12 @@
 
   .cap {
     bottom: 132px;
+  }
+
+  .shot::after {
+    width: 100%;
+    height: 62%;
+    background: linear-gradient(to top, color-mix(in srgb, var(--scrim) 96%, transparent) 52%, transparent);
   }
 
   .nav {
@@ -450,7 +456,8 @@
   }
 
   .shot,
-  .shot:first-of-type {
+  .shot:first-of-type,
+  .shot[data-tone] {
     position: relative;
     inset: auto;
     opacity: 1;

@@ -175,6 +175,17 @@ export function Launch({ c, children }: { c: Ctx; children: ReactNode }) {
               </g>
             </g>
 
+            {/* the label grid's five zones, lettered A to E until the label is lit */}
+            {step < 4 ? (
+              <g aria-hidden="true">
+                {LABEL_ZONES.map((z) => (
+                  <text key={z.id} x={LX - 10} y={LY + ((z.y0 + z.y1) / 2) * LS + 4} textAnchor="end" className={l.t}>
+                    {z.id}
+                  </text>
+                ))}
+              </g>
+            ) : null}
+
             {/* the label, in daylight */}
             <Part
               at={4}
@@ -183,11 +194,6 @@ export function Launch({ c, children }: { c: Ctx; children: ReactNode }) {
                 <>
                   <g transform={`translate(${LX} ${LY}) scale(${LS})`} dangerouslySetInnerHTML={{ __html: labelGridOverlay("currentColor", "currentColor") }} />
                   <rect x={LX} y={LY} width={LABEL.w * LS} height={LABEL.h * LS} className={l.ghostLine} />
-                  {LABEL_ZONES.map((z) => (
-                    <text key={z.id} x={LX - 12} y={LY + ((z.y0 + z.y1) / 2) * LS + 4} textAnchor="end" className={l.t}>
-                      {z.id} · {z.name.toLowerCase()}
-                    </text>
-                  ))}
                 </>
               }
             >

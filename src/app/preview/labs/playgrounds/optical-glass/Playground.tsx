@@ -450,7 +450,7 @@ export function Playground() {
           <p className={s.meta}>
             <span>Playground P1</span>
             <span>Founding Collection</span>
-            <span>v0.1.0</span>
+            <span>v0.2.0</span>
             <span>Local preview</span>
           </p>
           <h1 className={s.title}>Optical glass</h1>

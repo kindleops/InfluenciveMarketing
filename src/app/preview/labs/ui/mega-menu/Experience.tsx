@@ -46,11 +46,10 @@ function Floor({ z, walls, k, accent }: { z: number; walls: string[]; k: number;
   );
 }
 
+const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
 function Hero(): ReactNode {
-  const r = (() => {
-    let s = 7;
-    return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  })();
+  const r = seeded(7);
   const dust: ReactNode[] = [];
   for (let i = 0; i < 260; i++) {
     const px = r() * 220;
@@ -58,7 +57,7 @@ function Hero(): ReactNode {
     const edge = r() < 0.6;
     const ex = edge ? (r() < 0.5 ? 0 : 220) : px;
     const ey = edge ? py : r() < 0.5 ? 0 : 140;
-    const [sx, sy] = iso(edge ? ex : px, edge ? py : ey, 210 + r() * 26);
+    const [sx, sy] = iso(edge ? ex : px, edge ? py : ey, 290 + r() * 30);
     dust.push(<circle key={i} cx={sx.toFixed(1)} cy={sy.toFixed(1)} r={(0.6 + r() * 0.9).toFixed(2)} className={x.dust} opacity={(0.25 + r() * 0.6).toFixed(2)} />);
   }
   const corners: [number, number][] = [
@@ -68,13 +67,13 @@ function Hero(): ReactNode {
     [0, 140],
   ];
   return (
-    <svg viewBox="40 20 520 400" className={x.heroArt} aria-hidden="true" focusable="false">
+    <svg viewBox="40 -70 520 520" className={x.heroArt} aria-hidden="true" focusable="false">
       {corners.map(([a, b]) => (
-        <path key={`${a}${b}`} d={`M${P(a, b, 0)}L${P(a, b, 236)}`} className={x.plumb} />
+        <path key={`${a}${b}`} d={`M${P(a, b, 0)}L${P(a, b, 320)}`} className={x.plumb} />
       ))}
       <Floor k={0} z={0} walls={["0,70 90,70", "90,0 90,140", "150,70 220,70", "150,70 150,140"]} />
-      <Floor k={1} z={86} walls={["0,60 220,60", "70,0 70,60", "140,0 140,60", "110,60 110,140"]} accent />
-      <Floor k={2} z={172} walls={["0,80 120,80", "120,0 120,140", "170,0 170,140"]} />
+      <Floor k={1} z={124} walls={["0,60 220,60", "70,0 70,60", "140,0 140,60", "110,60 110,140"]} accent />
+      <Floor k={2} z={248} walls={["0,80 120,80", "120,0 120,140", "170,0 170,140"]} />
       {dust}
       <g className={x.datum}>
         <path d={`M${P(-40, 140, 0)}L${P(260, 140, 0)}`} />

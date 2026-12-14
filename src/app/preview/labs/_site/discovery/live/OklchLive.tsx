@@ -23,7 +23,7 @@ export default function OklchLive() {
     <div className={s.oklchStage}>
       <ol className={s.oklchRamp} aria-label={`Lightness ramp at hue ${h}`}>
         {sw.map((x) => (
-          <li key={x.n} style={{ background: x.css, color: x.l > 0.62 ? "#111" : "#f4f2ee" }}>
+          <li key={x.n} style={{ background: x.css, color: x.l > 0.62 ? "#111" : "#fff" }}>
             <span>{x.n}</span>
             <span className={s.oklchL}>L {x.l.toFixed(2)}</span>
           </li>

@@ -1,11 +1,11 @@
 {
   "name": "command-palette",
   "title": "Command palette",
-  "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers word starts, grouped results and marked matches.",
+  "description": "Search and run commands from the keyboard: a native dialog with the ARIA combobox pattern, instant local matching that prefers unbroken runs and word starts, grouped results, a preview pane for the active command, and an in-place mode for app windows.",
   "category": "Search",
   "family": "Functional",
   "code": "U35",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "license": "MIT",
   "collection": "C0",
   "status": "founding collection",
@@ -32,11 +32,11 @@
       "gpu": false,
       "animationLibrary": "none"
     },
-    "accessibility": "A native <dialog> opened with showModal, so focus stays inside, the page behind is inert and Escape closes. The input is a combobox that owns a listbox and points at the active option with aria-activedescendant, so focus never leaves the text field. Results are grouped with role=group and labelled. The result count is announced politely as you type.",
-    "keyboard": "Cmd+K or Ctrl+K toggles (useCommandPaletteShortcut). A single-key / shortcut is available but off by default (WCAG 2.1.4); enable it with { slash: true } only alongside a way to turn it off. Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs, Escape closes. A click on the backdrop closes.",
-    "reducedMotion": "The dialog appears without its entry movement; nothing else animates.",
-    "responsive": "Full width minus a 12px margin on phones, close to the top so the on-screen keyboard leaves room for results; the keyboard legend is hidden where there is no keyboard to need it.",
+    "accessibility": "Modal by default: a native <dialog> opened with showModal, so focus stays inside, the page behind is inert and Escape closes. In place (modal={false}) it opens with show() over its positioned ancestor; Escape and a press outside close it and focus returns to where it was. The input is a combobox that owns a listbox and points at the active option with aria-activedescendant, so focus never leaves the text field. Its focus mark is drawn inside the field, where the dialog edge cannot clip it. Results are grouped with role=group and labelled. The result count is announced politely. The preview pane and icons are decorative (aria-hidden); shortcut keycaps carry a spoken label.",
+    "keyboard": "Cmd+K or Ctrl+K toggles (useCommandPaletteShortcut). A single-key / shortcut is available but off by default (WCAG 2.1.4); enable it with { slash: true } only alongside a way to turn it off. Up and Down move, Ctrl+Home and Ctrl+End jump, Enter runs, Escape closes. The Esc button (Cancel on touch screens) closes. A click on the backdrop closes.",
+    "reducedMotion": "The dialog appears without its entry movement and the selection moves without gliding; nothing else animates.",
+    "responsive": "On phones the modal palette becomes a full-screen search sheet with a Cancel button and taller rows; in place, the same happens below 520px of its own width (a container query). The preview pane folds away below 620px. The keyboard legend is hidden where there is no keyboard to need it.",
     "browsers": "The dialog element and ::backdrop are supported in current Chromium, Firefox and Safari.",
-    "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent and --a-font, each with a fallback. Pass navigate to route href commands through your router."
+    "theming": "--a-ink, --a-ink-2, --a-field, --a-line, --a-accent, --a-select, --a-scrim, --a-radius, --a-palette-width, --a-palette-preview and --a-font, each with a fallback. Every piece carries a data-part attribute (box, field, input, close, list, selection, group-title, option, option-icon, label, mark, hint, shortcut, preview, footer) for a custom look through className. Pass navigate to route href commands through your router."
   }
 }

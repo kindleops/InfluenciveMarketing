@@ -26,6 +26,9 @@ const CY = GLASS - SAG + R;
 const RAYS = Array.from({ length: 11 }, (_, i) => CX + (i / 10 - 0.5) * 2 * HALF * 0.92);
 const TOP = 14;
 
+/* Rounded so the server and every browser engine print the same SVG attributes (Math.hypot and friends may differ in the last bit). */
+const q = (v: number) => Math.round(v * 1000) / 1000;
+
 /** A ray: where it enters the dome, where it reaches the underside, and where it lands on the type (null when it is reflected back inside). */
 type Ray = { x: number; y: number; bx: number; land: number | null };
 
@@ -44,10 +47,10 @@ function trace(n: number): Ray[] {
     const ty = eta + f * ny;
     const bx = x + tx * ((GLASS - y) / ty);
     // Leaving through the flat underside: n · sin(inside) = sin(outside).
-    const sinOut = (n * tx) / Math.hypot(tx, ty);
-    if (Math.abs(sinOut) >= 1) return { x, y, bx, land: null };
+    const sinOut = (n * tx) / Math.sqrt(tx * tx + ty * ty);
+    if (Math.abs(sinOut) >= 1) return { x: q(x), y: q(y), bx: q(bx), land: null };
     const land = bx + (sinOut / Math.sqrt(1 - sinOut * sinOut)) * (PLATE - GLASS);
-    return { x, y, bx, land };
+    return { x: q(x), y: q(y), bx: q(bx), land: q(land) };
   });
 }
 
