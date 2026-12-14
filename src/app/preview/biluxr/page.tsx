@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { productWork } from "@/content/work/products";
-import type { WorkShot } from "@/content/work";
+import { WORK_KIND, WORK_KIND_ORDER, workOfKind, workName, type WorkShot } from "@/content/work";
+import { needs } from "@/content/intake";
 import { Stage3Nav } from "@/components/stage3/nav";
 import { Stage3Footer } from "@/components/stage3/footer";
 import { Display, Phone } from "@/components/stage3/biluxr/Devices";
@@ -24,6 +25,14 @@ function pick(shots: WorkShot[], name: string) {
   const found = shots.find((x) => x.src.endsWith(`/${name}.webp`));
   if (!found) throw new Error(`Missing Biluxr capture ${name}`);
   return { src: found.src, srcSm: found.srcSm ?? found.src, alt: found.alt, caption: found.caption, redacted: found.redacted };
+}
+
+/* The next project in the catalogue, by the same order the live case study
+   pages use, so the preview hands off exactly where /work/biluxr does. */
+function nextProject() {
+  const order = WORK_KIND_ORDER.flatMap((k) => workOfKind(k));
+  const at = order.findIndex((w) => w.slug === "biluxr");
+  return order[(at + 1) % order.length];
 }
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
@@ -57,6 +66,7 @@ export default function BiluxrPreview() {
   }
   const { shots, status, capabilities, architecture, showcase } = entry;
   const shot = (name: string) => pick(shots, name);
+  const next = nextProject();
 
   const scenes: ReelScene[] = showcase.reel.map((r) => ({
     label: r.label,
@@ -368,6 +378,32 @@ export default function BiluxrPreview() {
               </span>
             </Link>
           </div>
+
+          <nav className={s.enquire} aria-labelledby="enquire-h">
+            <h2 id="enquire-h" className={s.enquireTitle}>
+              What do you need help with?
+            </h2>
+            <ul className={s.needs}>
+              {needs.map((n) => (
+                <li key={n.id}>
+                  <Link href={`/start?need=${n.id}`} className={s.need}>
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {next ? (
+            <Link href={`/work/${next.slug}`} className={s.next}>
+              <span className={s.nextKicker}>Next · {WORK_KIND[next.kind].label}</span>
+              <span className={s.nextName}>{workName(next)}</span>
+              <span className={s.nextMeta}>{next.engagement}</span>
+              <span className={s.nextArrow} aria-hidden>
+                →
+              </span>
+            </Link>
+          ) : null}
         </section>
       </main>
 

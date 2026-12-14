@@ -6,7 +6,7 @@
   --bx-coal: #0b0b0c;
   --bx-ivory: #ece9e2;
   --bx-silver: #a9a69f;
-  --bx-dim: #7b7974;
+  --bx-dim: #8c8983;
   --bx-line: rgba(236, 233, 226, 0.14);
   --bx-brass: #d6b476;
   --bx-paper: #ebe9e3;
@@ -136,7 +136,7 @@
 
 /* ------------------------------------------- interstitial: the dolly */
 .dolly { position: relative; background: var(--bx-ink); }
-.dollyTrack { position: relative; height: 230svh; view-timeline-name: --bx-dolly; }
+.dollyTrack { position: relative; height: 175svh; view-timeline-name: --bx-dolly; }
 .dollySticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .dollyFrame {
   position: relative; margin: 0; width: 100%; height: 100%; overflow: hidden;
@@ -265,6 +265,31 @@
 .arrow { display: inline-block; transition: transform var(--s3-ui) var(--s3-ease-out); }
 .ctaBtn:hover .arrow { transform: translateX(4px); }
 
+/* Enquiry and hand-off to the next case study (founder review: restore). */
+.enquire { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 80px); display: grid; justify-items: center; gap: 22px; text-align: center; }
+.enquireTitle { margin: 0; font-family: var(--s3-sans); font-size: 15px; font-weight: 600; color: var(--bx-silver); }
+.needs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
+.need {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--bx-line); color: var(--bx-ivory) !important; text-decoration: none;
+  font-family: var(--s3-sans); font-size: 15px; font-weight: 500;
+  transition: border-color var(--s3-ui) ease, background var(--s3-ui) ease;
+}
+.need:hover, .need:focus-visible { border-color: var(--bx-ivory); background: rgba(236, 233, 226, 0.06); }
+.next {
+  position: relative; display: grid; gap: 8px; padding: clamp(36px, 4.5vw, 64px) 64px clamp(36px, 4.5vw, 64px) 0;
+  border-top: 1px solid var(--bx-line); color: var(--bx-ivory) !important; text-decoration: none;
+}
+.nextKicker { font-family: var(--s3-sans); font-size: 13px; font-weight: 600; color: var(--bx-dim); }
+.nextName { font-family: var(--s3-serif); font-weight: 300; font-size: clamp(40px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.02em; }
+.nextMeta { font-size: 15px; line-height: 1.5; color: var(--bx-silver); max-width: 60ch; }
+.nextArrow {
+  position: absolute; right: 0; top: 50%; translate: 0 -50%; font-size: clamp(28px, 3vw, 44px);
+  transition: transform var(--s3-ui) var(--s3-ease-out);
+}
+.next:hover .nextArrow, .next:focus-visible .nextArrow { transform: translateX(6px); }
+.next:hover .nextName { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+
 /* =================================================== tablet and phone */
 @media (max-width: 1100px) {
   .heroIntro { grid-column: 1 / span 5; }
@@ -297,7 +322,7 @@
   .premise { display: block; }
   .dollyWide { display: none; }
   .dollyTall { display: block; }
-  .dollyTrack { height: 200svh; }
+  .dollyTrack { height: 155svh; }
   .dollyFrame { width: min(100%, calc(100svh * 1170 / 1992)); height: auto; aspect-ratio: 1170 / 1992; }
   .dollyCap { left: 18px; right: 18px; bottom: 16px; font-size: 12.5px; }
   .premiseLine { font-size: clamp(32px, 8.6vw, 46px); }

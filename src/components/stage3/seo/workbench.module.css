@@ -684,3 +684,8 @@
   .scan { display: none; }
   .node { transition: none; }
 }
+
+/* Phone query list: problems first, the rest behind one control. */
+.qListLead { margin: 10px 14px 4px; font-size: 13px; color: var(--seo-dim, #5c5d61); }
+.qList .qListMore { display: block; margin: 12px 14px 4px; inline-size: calc(100% - 28px); min-block-size: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--seo-line); background: #fff; color: inherit; font: 520 14px/1 var(--s3-sans); text-align: center; cursor: pointer; }
+.qList .qListMore:hover { border-color: currentColor; }

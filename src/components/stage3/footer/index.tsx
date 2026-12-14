@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { NAV, UTILITIES } from "@/components/stage3/nav/data";
+import { FooterFold } from "./FooterFold";
 import s from "./footer.module.css";
 
 export type Stage3FooterProps = { tone?: "dark" | "light" };
@@ -53,20 +54,23 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
         <div className={s.cols}>
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title} className={s.col}>
-              {c.href ? (
-                <Link href={c.href} className={s.colTitle}>
-                  {c.title}
-                </Link>
-              ) : (
-                <p className={s.colTitle}>{c.title}</p>
-              )}
-              <ul role="list">
-                {c.links.map((l) => (
-                  <li key={l.href + l.label}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
+              {/* Open by default (desktop, no script). On phones FooterFold
+                  folds every column so the index is a short list of headings. */}
+              <details open data-fold="">
+                <summary className={s.colTitle}>{c.title}</summary>
+                <ul role="list">
+                  {c.href ? (
+                    <li>
+                      <Link href={c.href}>{c.title} overview</Link>
+                    </li>
+                  ) : null}
+                  {c.links.map((l) => (
+                    <li key={l.href + l.label}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </nav>
           ))}
         </div>
@@ -90,6 +94,7 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
       {/* Decoration only: drawn from data-name by CSS so it is not read as
           low-contrast text (the name is announced in the legal row). */}
       <p className={s.name} aria-hidden="true" data-name={brand.name} />
+      <FooterFold />
     </footer>
   );
 }

@@ -20,9 +20,9 @@
 li[data-tone="ok"] .step { color: #12704d; }
 .trace h3 { margin: 6px 0 16px; font-size: 21px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; font-variation-settings: "wdth" 100; }
 .cap { margin: auto 0 0; padding-top: 16px; font-size: 14px; line-height: 1.55; color: #4a5357; }
-.code { margin: 0; padding: 10px 12px; border-radius: 9px; background: #111618; color: #c9d1ce; font-family: var(--s3-mono); font-size: 10.5px; line-height: 1.55; overflow-x: auto; }
-.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.code span { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code { margin: 0; padding: 10px 12px; border-radius: 9px; background: #111618; color: #c9d1ce; font-family: var(--s3-mono); font-size: 12px; line-height: 1.55; overflow-x: auto; }
+.code code { white-space: pre; }
+.code span { display: block; white-space: pre; }
 .code span[data-add] { color: #a8e6c6; }
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 96px; padding-bottom: 1px; border-bottom: 1px solid #cfccc2; }
 .bars span { flex: 1; background: #b9c4bf; border-radius: 1px 1px 0 0; }

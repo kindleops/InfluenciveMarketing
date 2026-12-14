@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { fmt, INTENTS, ISSUE, MATRIX_PAGES, QUERIES, shortLabel, stateOf, U, type Fx, type IssueId } from "./model";
 import s from "./workbench.module.css";
 
@@ -21,6 +22,10 @@ export function Intelligence({ fx, q, onQ, onFix, onUrl }: { fx: Fx; q: number; 
   const selImp = sel.rows.reduce((n, r) => n + r.imp, 0);
   const splits = QUERIES.filter((x) => x.rows.length > 1).length;
   const missing = QUERIES.filter((x) => x.intended != null && !x.rows.some((r) => r.page === x.intended)).length;
+  // Phones: lead with the queries that have a problem; the rest sit behind one control.
+  const [all, setAll] = useState(false);
+  const flagged = (x: (typeof QUERIES)[number], i: number) => i === q || x.rows.length > 1 || (x.intended != null && !x.rows.some((r) => r.page === x.intended)) || !!x.by?.some((id) => !fx[id]);
+  const hidden = QUERIES.filter((x, i) => !flagged(x, i)).length;
 
   return (
     <div className={s.intel}>
@@ -101,12 +106,13 @@ export function Intelligence({ fx, q, onQ, onFix, onUrl }: { fx: Fx; q: number; 
         </p>
       </div>
 
-      <div className={s.qList} aria-label="Queries by cluster">
-        {clusters.map((c) => (
+      <div className={s.qList} aria-label="Queries by cluster" id="seo-qlist">
+        {!all && <p className={s.qListLead}>Showing the {QUERIES.length - hidden} queries with a problem.</p>}
+        {clusters.filter((c) => all || QUERIES.some((x, i) => x.cluster === c && flagged(x, i))).map((c) => (
           <div key={c}>
             <p className={s.qListCluster}>{c}</p>
             <ul>
-              {QUERIES.map((x, i) => (x.cluster !== c ? null : (
+              {QUERIES.map((x, i) => (x.cluster !== c || (!all && !flagged(x, i)) ? null : (
                 <li key={x.q}>
                   <button type="button" aria-pressed={q === i} onClick={() => onQ(i)}>
                     <span className={s.mqText}>{x.q}</span>
@@ -124,6 +130,11 @@ export function Intelligence({ fx, q, onQ, onFix, onUrl }: { fx: Fx; q: number; 
             </ul>
           </div>
         ))}
+        {hidden > 0 && (
+          <button type="button" className={s.qListMore} aria-expanded={all} aria-controls="seo-qlist" onClick={() => setAll((v) => !v)}>
+            {all ? "Show only queries with a problem" : `Show all ${QUERIES.length} queries`}
+          </button>
+        )}
       </div>
 
       <section className={s.qDetail} aria-live="polite" aria-label="Selected query">
