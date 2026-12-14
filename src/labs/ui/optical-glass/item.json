@@ -4,7 +4,7 @@
   "description": "A glass surface with refraction modelled from a bezel profile, a specular rim and edge dispersion, in honest tiers (refract, frost, solid), with text contrast enforced whatever is behind it.",
   "category": "Optics and materials",
   "code": "U2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "dependencies": [],
   "files": [

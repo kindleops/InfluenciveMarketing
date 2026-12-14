@@ -103,7 +103,7 @@ export function HomeHero() {
             }}
             aria-hidden="true"
           >
-            <OpticalGlass className={s.lens} radius={999} bezel={46} refraction={1.52} dispersion={0.6} thickness={56} blur={0} tint="#ffffff" opacity={0.03} profile="convex">
+            <OpticalGlass className={s.lens} radius={999} bezel={46} refraction={1.52} dispersion={0.15} thickness={56} blur={0} tint="#ffffff" opacity={0.03} profile="convex">
               {null}
             </OpticalGlass>
           </div>

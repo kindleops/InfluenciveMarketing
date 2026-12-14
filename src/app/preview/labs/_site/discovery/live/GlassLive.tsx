@@ -82,9 +82,9 @@ export default function GlassLive() {
         className={s.glassBar}
         style={{ left: `${p.x}%`, top: `${p.y}%` }}
         bezel={20}
-        thickness={34}
+        thickness={22}
         refraction={1.52}
-        dispersion={0.55}
+        dispersion={0}
         blur={0}
         radius={10}
         tint="#101215"

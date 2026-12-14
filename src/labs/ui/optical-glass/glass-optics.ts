@@ -110,7 +110,13 @@ export function displacementMap(spec: MapSpec): { href: string; scale: number } 
       }
       const inward = -dist;
       if (inward < 0 || inward > bezel) continue;
-      const m = lut[Math.round((inward / bezel) * steps)];
+      // Never sample past the far side of the glass: on a short or narrow
+      // piece a steep bezel would otherwise reach outside the backdrop and
+      // read undefined pixels. The extent is measured along the gradient,
+      // and 1.5 leaves room for the widest dispersion channel.
+      const extent = gx !== 0 && gy !== 0 ? Math.min(w, h) : gx !== 0 ? w : h;
+      const room = Math.max(0, extent - inward - 2) / 1.5;
+      const m = Math.min(lut[Math.round((inward / bezel) * steps)], room);
       const o = (y * w + x) * 4;
       // Sample from further in: offset points against the outward gradient.
       d[o] = Math.round(255 * (0.5 - (gx * m) / scale));

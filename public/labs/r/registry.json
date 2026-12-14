@@ -324,12 +324,12 @@
         "browsers": "Refract tier: Chromium-based browsers (Chrome, Edge, Opera, Brave) on desktop and Android, in secure contexts. Frost tier: Firefox 103 and later, Safari and every WebKit browser on iOS (Chrome on iOS included), and Chromium on plain http. Solid tier: browsers without backdrop-filter, and any browser with forced colours, reduced transparency or more contrast requested. Checked in Playwright Chromium 158 (refract drawn), Firefox 142 and WebKit 26 (frost chosen; those Linux test builds do not paint backdrop filters, so frost pixels were not inspected there).",
         "theming": "Props set the tint, ink and opacity, because the contrast floor is computed from them. CSS: --a-glass-pad (content padding, never below the bezel), --a-glass-rim (specular colour) and --a-glass-shadow (drop shadow), each with a fallback.",
         "code": "U2",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Cinematic",
-        "sourceGzipBytes": 10173,
-        "sourceSha256": "26dcc1fb7de9c21baf42231e5c191205147cc80919805ea792a88d9edb58073b"
+        "sourceGzipBytes": 10357,
+        "sourceSha256": "dc981a8920017f759757ada9ea56c4d4d423359b34373d1e20740417281c85ce"
       },
       "files": [
         {

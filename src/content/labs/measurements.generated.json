@@ -100,8 +100,8 @@
         "src/labs/ui/optical-glass/glass-optics.ts"
       ],
       "js": {
-        "minified": 7821,
-        "gzip": 3720
+        "minified": 7897,
+        "gzip": 3759
       },
       "css": {
         "minified": 2206,

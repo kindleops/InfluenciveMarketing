@@ -99,7 +99,7 @@
     "category": "Optics and materials",
     "family": "Cinematic",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -113,7 +113,7 @@
     "href": "/preview/labs/ui/optical-glass",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 10173,
+      "sourceGzipBytes": 10357,
       "files": [
         "components/ascervon/optical-glass/OpticalGlass.tsx",
         "components/ascervon/optical-glass/glass-optics.ts",
