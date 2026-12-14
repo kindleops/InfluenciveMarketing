@@ -20,9 +20,9 @@ assets remain subject to founder visual review (F-16D preamble).
 | 8 | Caustic field (U3) | Stable component | 0.2.0 | Founding Collection, local preview | Needs WebGL 1 with highp; never seen on a real GPU |
 | 9 | Command palette (U35) | Stable component | 0.2.1 | Founding Collection, local preview | Local in-memory matching only; Enter during IME composition still runs a command |
 | 10 | Width-axis headline (U7) | Stable component | 0.3.0 | Founding Collection, local preview | Needs a variable font with a width axis |
-| 11 | OKLCH palette (T1) | Tool | 0.1.0 | Round-two redesign in unreviewed snapshots only | WCAG 2 contrast only, no APCA |
-| 12 | Easing and spring editor (T3) | Tool | 0.1.0 | Round-two redesign in unreviewed snapshots only | Browsers without `linear()` get a Bézier that cannot bounce |
-| 13 | Share-ready head (T8) | Tool | 0.1.0 | Round-two redesign in unreviewed snapshots only | Cannot read a live page; previews are generic approximations |
+| 11 | OKLCH palette (T1) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | WCAG 2 contrast only, no APCA |
+| 12 | Easing and spring editor (T3) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | Browsers without `linear()` get a Bézier that cannot bounce |
+| 13 | Share-ready head (T8) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | Cannot read a live page; previews are generic approximations |
 | 14 | Optical glass playground (P1) | Experiment | 0.2.0 | Founding Collection, local preview | Per-pixel glass needs WebGL; no limitations list on the page |
 | 15 | Composer (P2) | Experimental product capability | 0.2.0, format v1 | Experimental beta; independent review not on record | Not a website builder: one section, five slots |
 | 16 | Fenwright brand kit (K3) | Fictional brand showcase | 0.1.1 | Founding Collection, local preview | Asset terms proposed, pending legal review; phone opens on copy, not the identity |
