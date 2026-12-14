@@ -86,3 +86,61 @@ AI APIs.
 3. A budget alert on the account's Workers usage (a dashboard setting, founder's action).
 4. Every new server-side feature in Labs requires a cost line in this document before it is
    built.
+
+## 7. Measured (14 Dec 2026, F-13D-LABS §08)
+
+### How each Labs route is served
+
+The site was built with `npm run cf:build` (OpenNext 1.20.20, the site's own
+`open-next.config.ts`) and the Worker was run locally with `wrangler dev`. We also read
+the adapter's source (`static-assets-incremental-cache`).
+
+| What | Served by | Billed as |
+|---|---|---|
+| Labs pages (and every site page) | The Worker. Prerendered pages are stored under `cdn-cgi/_next_cache/`, which only the Worker can read. | A Worker request plus its CPU time |
+| `/labs/r/*.json` (registry), `/labs/previews/*`, `/labs/kits/*`, `/labs/sites/*` (downloads), `/_next/static/*` | Workers Static Assets directly; the Worker does not run | Free ("free and unlimited", section 1) |
+| `/preview/labs/*` | The Worker, which returns **404**: the local-only gate holds in a production-like build | A Worker request |
+
+**Finding outside Labs (for the Phase II engineering owner):** in this build, 153 routes
+are dynamic (ƒ) and 6 are static (○). Next.js generated 311 pages at build time, but only 8
+entries reached OpenNext's cache. So ordinary public pages are rendered on every request
+instead of served from the prerender cache. The cause is in the site's foundation, not in
+Labs, and Labs did not change it. Labs routes should be confirmed static when the
+`(labs)` route group is created, so each Labs view costs a cache read rather than a full
+render.
+
+### Request timings (local workerd, warm, six requests each)
+
+| Request | Wall time per request |
+|---|---|
+| `/` (rendered by the Worker) | 22 to 31 ms |
+| `/services` | 33 to 46 ms |
+| `/about` | 15 to 17 ms |
+| `/labs/r/registry.json` (static asset) | 2 to 4 ms |
+| `/labs/previews/*.webp` (static asset) | 2 to 3 ms |
+
+Local wall time is an upper bound on billable CPU time, because it includes I/O and
+start-up work that Cloudflare does not bill as CPU. We use **30 ms CPU per page view** as a
+conservative estimate. We also assume **two Worker requests per view**: the page itself
+plus one navigation or prefetch request. Static files add no cost.
+
+### Scenarios (Labs alone, published list prices from section 1)
+
+Workers Paid includes 10 million requests and 30 million CPU ms a month, shared with the
+rest of the site. Above that: $0.30 per million requests and $0.02 per million CPU ms.
+
+| Labs page views a month (illustrative) | Worker requests | CPU ms | Cost above the included allowance, if Labs used it alone |
+|---|---|---|---|
+| 50,000 | 0.1 M | 1.5 M | $0 |
+| 500,000 | 1 M | 15 M | $0 |
+| 5,000,000 | 10 M | 150 M | about $2.40 (CPU) |
+| 20,000,000 (stress case) | 40 M | 600 M | about $20.40 ($9 requests and $11.40 CPU) |
+
+Registry fetches, preview images and downloads are static and cost nothing at any of these
+volumes. Analytics Engine events stay within its included 10 million data points up to the
+5 M scenario (and its billing is not yet active; section 1).
+
+**Conclusion, now measured rather than assumed:** Labs costs nothing extra up to hundreds
+of thousands of views a month, and a few dollars at millions. Making the Labs routes
+genuinely static (see the finding above) lowers the CPU part further. No new subscription
+or service is needed.
