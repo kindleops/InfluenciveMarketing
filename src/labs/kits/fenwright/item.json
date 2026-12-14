@@ -4,18 +4,34 @@
   "description": "A complete identity system for a fictional architecture practice, made from drawing conventions: lettered wordmark, section-marker mark, palette with WCAG pairs, type, grid, drawing language, voice, applications, DTCG tokens, printable guidelines and a ZIP of every file. Customisable in the browser.",
   "code": "K3",
   "category": "Brand kit",
-  "version": "1.0.0",
-  "license": "CC-BY-4.0 (kit); MIT (tokens and CSS)",
+  "version": "0.1.0",
+  "license": "Proposed brand-asset terms, pending legal review; MIT (tokens and CSS)",
   "collection": "C0",
   "fictional": true,
   "status": "founding collection",
   "href": "/preview/labs/kits/fenwright",
-  "tags": ["brand kit", "identity", "architecture", "design tokens", "DTCG", "fictional"],
+  "tags": [
+    "brand kit",
+    "identity",
+    "architecture",
+    "design tokens",
+    "DTCG",
+    "fictional"
+  ],
   "meta": {
     "notice": "Fictional brand · example by Ascervon Labs. The marks may not be used as the identity of a real business.",
     "nameCheck": "General web search for the exact name only (13 Dec 2026, doc 10 section 4); not a trademark or company-register clearance.",
     "fonts": "Archivo and Newsreader, SIL OFL 1.1, shipped in public/labs/kits/fenwright/fonts with OFL.txt.",
-    "exports": ["DTCG 2025.10 tokens JSON", "CSS custom properties", "SVG marks (light and dark)", "SVG applications", "SVG drawings", "Printable guidelines (print to PDF)", "ZIP (store-only, written in the browser)"],
-    "site": "/preview/labs/sites/fenwright"
+    "exports": [
+      "DTCG 2025.10 tokens JSON",
+      "CSS custom properties",
+      "SVG marks (light and dark)",
+      "SVG applications",
+      "SVG drawings",
+      "Printable guidelines (print to PDF)",
+      "ZIP (store-only, written in the browser)"
+    ],
+    "site": "/preview/labs/sites/fenwright",
+    "terms": "Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business's identity. Code and tokens: MIT."
   }
 }

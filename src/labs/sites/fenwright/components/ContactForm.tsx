@@ -7,7 +7,7 @@
  * summarised in a focused list, so keyboard and screen reader users get
  * the same information as everyone else. */
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import s from "../pages.module.css";
 
 type Field = "name" | "email" | "type" | "site" | "brief";
@@ -18,6 +18,13 @@ export function ContactForm() {
   const id = useId();
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [checked, setChecked] = useState<null | { name: string; type: string }>(null);
+  // The button stays disabled until the script has loaded: without JavaScript
+  // the form cannot submit at all, so nothing typed can end up in a URL.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- enabling the form once hydrated
+    setReady(true);
+  }, []);
   const summaryRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const f = (k: Field) => `${id}-${k}`;
@@ -140,10 +147,13 @@ export function ContactForm() {
         {err("brief")}
       </div>
       <div className={s.formFoot}>
-        <button type="submit" className={s.submit}>
+        <button type="submit" className={s.submit} disabled={!ready}>
           Check the enquiry
         </button>
         <p className={s.fieldHint}>Nothing is sent or stored.</p>
+        <noscript>
+          <p className={s.fieldHint}>This example form needs JavaScript to check your entries. With JavaScript off it is disabled and cannot be submitted.</p>
+        </noscript>
       </div>
     </form>
   );

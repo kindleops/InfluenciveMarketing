@@ -1,11 +1,11 @@
 {
-  "$description": "Fenwright design tokens, v1.0.0. Fictional brand · example by Ascervon Labs: Fenwright is not a real practice and these marks may not be used as the identity of a real business. Tokens: MIT licence, Copyright (c) 2026 Ascervon. Kit artwork: CC BY 4.0.",
+  "$description": "Fenwright design tokens, v0.1.0. Fictional brand · example by Ascervon Labs: Fenwright is not a real practice and these marks may not be used as the identity of a real business. Tokens: MIT licence, Copyright (c) 2026 Ascervon. Brand assets: proposed terms, pending legal review (see LICENSE.txt).",
   "$extensions": {
     "com.ascervon.labs": {
       "kit": "K3",
       "name": "Fenwright",
       "fictional": true,
-      "version": "1.0.0",
+      "version": "0.1.0",
       "archivoWidthAxis": 68,
       "source": "https://ascervon.com/labs"
     }

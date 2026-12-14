@@ -125,7 +125,7 @@ export function Drawing({ view, id, label, palette = cssPalette, className, moti
           className={motion ? s.layer : undefined}
           style={
             g.layer !== undefined
-              ? ({ transform: `translate(0px, ${g.offset ?? 0}px)`, "--from": `${(g.offset ?? 0) - g.layer * explodeFrom}px`, "--to": `${g.offset ?? 0}px`, "--i": g.layer } as CSSProperties)
+              ? ({ transform: `translate(0px, ${g.offset ?? 0}px)`, "--delta": `${-g.layer * explodeFrom}px`, "--to": `${g.offset ?? 0}px`, "--i": g.layer } as CSSProperties)
               : undefined
           }
         >

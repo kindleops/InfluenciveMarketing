@@ -8,7 +8,7 @@ import { Mark, Wordmark } from "../components/Wordmark";
 import { ESSAY } from "../content";
 import { Drawing } from "../drawing/svg";
 import { BUILDINGS } from "../drawing/examples";
-import { section } from "../drawing/views";
+import { plan } from "../drawing/views";
 import { to } from "../paths";
 import p from "../pages.module.css";
 import site from "../site.module.css";
@@ -32,10 +32,10 @@ export default function Essay() {
             <p key={t.slice(0, 24)}>{t}</p>
           ))}
         </div>
-        <figure className={p.essayFigure}>
-          <Drawing view={section(BUILDINGS["the-weighhouse"])} id="fw-essay-fig1" label="Section through The Weighhouse: the existing brick shed is drawn in black and the new gallery, columns and partitions in red" />
+        <figure className={p.essayFigurePlan}>
+          <Drawing view={plan(BUILDINGS["the-weighhouse"], 0, { annotate: false })} id="fw-essay-fig1" label="Ground floor plan of The Weighhouse: the existing brick walls are drawn in black and the new columns, stair, store, WC and doors in red" />
           <figcaption>
-            <span className={p.figNo}>Fig. 1</span> The Weighhouse, section A–A. The old shed is black; the gallery, its columns and the new partitions are red.
+            <span className={p.figNo}>Fig. 1</span> The Weighhouse, workshop floor plan. The old brick walls are black; the new columns, stair, store, WC and doors are red.
           </figcaption>
         </figure>
         <div className={p.essayText}>

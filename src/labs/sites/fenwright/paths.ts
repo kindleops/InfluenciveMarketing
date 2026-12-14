@@ -6,16 +6,19 @@
 
 export const BASE_PATH = "/preview/labs/sites/fenwright";
 
+/* Widened to string so the code below type-checks whatever BASE_PATH is set to. */
+const base: string = BASE_PATH;
+
 /** Prefixes a site path ("/projects") with the base path. */
 export function to(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (!BASE_PATH) return clean;
-  return clean === "/" ? BASE_PATH : `${BASE_PATH}${clean}`;
+  if (!base) return clean;
+  return clean === "/" ? base : `${base}${clean}`;
 }
 
 /** The site path for a full pathname, or null when it is outside the site. */
 export function sitePath(pathname: string): string | null {
-  if (!BASE_PATH) return pathname || "/";
-  if (pathname === BASE_PATH) return "/";
-  return pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : null;
+  if (!base) return pathname || "/";
+  if (pathname === base) return "/";
+  return pathname.startsWith(`${base}/`) ? pathname.slice(base.length) : null;
 }

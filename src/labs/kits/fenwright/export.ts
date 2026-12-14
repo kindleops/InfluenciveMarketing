@@ -35,7 +35,7 @@ export function exportSvg(id: string, t: Tokens, unit: "mm" | "px"): string | nu
   clone.setAttribute("width", `${w}${unit}`);
   clone.setAttribute("height", `${h}${unit}`);
   const xml = new XMLSerializer().serializeToString(clone);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Fenwright · ${NOTICE}. Kit artwork CC BY 4.0; not for use as the identity of a real business. -->\n${resolveVars(xml, t)}\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Fenwright · ${NOTICE}. Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business identity. -->\n${resolveVars(xml, t)}\n`;
 }
 
 export function markFiles(t: Tokens, wdth: number, pen: number): ZipEntry[] {

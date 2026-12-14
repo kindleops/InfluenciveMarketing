@@ -439,15 +439,27 @@ export function elevation(b: Building, opts: { annotate?: boolean } = {}): View 
       } else if ((e.kind === "wall" || (e.kind === "roof" && fc.role === "gable")) && (e.mat === "brick" || e.mat === "board" || e.kind === "roof")) {
         const mat = e.kind === "roof" ? (e.mat ?? "brick") : e.mat;
         if (mat === "brick") {
-          for (let y = by - 3; y > ay + 0.5; y -= 3) {
-            if (fc.pts.length === 3) {
-              const [p0, p1, p2] = pts;
-              const t = (p0[1] - y) / (p0[1] - p2[1]);
-              if (t <= 0 || t >= 1) continue;
-              const l = p0[0] + (p2[0] - p0[0]) * t;
-              const r = p1[0] + (p2[0] - p1[0]) * t;
-              marks.push({ k: "path", d: line([l, y], [r, y]), pen: "hatch" });
-            } else marks.push({ k: "path", d: line([ax, y], [bx, y]), pen: "hatch" });
+          // Stretcher bond: a bed joint every 0.2 m and perpends every
+          // 0.45 m, staggered by half a brick on alternate courses, clipped
+          // to the face (rectangles, or the triangle of a gable).
+          const span = (y: number): [number, number] | null => {
+            if (fc.pts.length !== 3) return [ax, bx];
+            const [p0, p1, p2] = pts;
+            const t = (p0[1] - y) / (p0[1] - p2[1]);
+            if (t < 0 || t > 1) return null;
+            return [p0[0] + (p2[0] - p0[0]) * t, p1[0] + (p2[0] - p1[0]) * t];
+          };
+          let course = 0;
+          for (let y = by; y > ay + 0.5; y -= 2, course++) {
+            const top = y - 2;
+            const lo = span(y);
+            const hi = span(Math.max(top, ay));
+            if (!lo || !hi) continue;
+            if (y < by) marks.push({ k: "path", d: line([lo[0], y], [lo[1], y]), pen: "hatch" });
+            const [l, r] = [Math.max(lo[0], hi[0]), Math.min(lo[1], hi[1])];
+            const parts: string[] = [];
+            for (let x = ax + (course % 2 ? 2.25 : 4.5); x < r - 0.3; x += 4.5) if (x > l + 0.3) parts.push(`M${f(x)} ${f(y)}V${f(Math.max(top, ay))}`);
+            if (parts.length) marks.push({ k: "path", d: parts.join(""), pen: "hatch" });
           }
         } else if (mat === "board") {
           for (let x = ax + 2.5; x < bx - 0.5; x += 2.5) marks.push({ k: "path", d: line([x, ay], [x, by]), pen: "hatch" });

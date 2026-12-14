@@ -44,6 +44,12 @@ export function Guidelines() {
   const pairs = contrastPairs(t);
   const sheets = useRef<HTMLDivElement>(null);
   const lr = BUILDINGS["long-room"];
+  // The settings come from state (not window), so server and client render the
+  // same link at first, and the customised query is kept once it is read.
+  const q = new URLSearchParams();
+  for (const [key, v] of Object.entries(state)) if (v !== DEFAULT_STATE[key as keyof KitState]) q.set(key, String(v));
+  const qs = q.toString();
+  const backHref = `/preview/labs/kits/fenwright${qs ? `?${qs}` : ""}`;
 
   useEffect(() => {
     const el = sheets.current;
@@ -66,7 +72,7 @@ export function Guidelines() {
   return (
     <div className={g.doc} style={style}>
       <div className={g.toolbar}>
-        <Link href={`/preview/labs/kits/fenwright${typeof window !== "undefined" ? window.location.search : ""}`} className={g.back}>
+        <Link href={backHref} className={g.back}>
           Back to the kit
         </Link>
         <p className={g.toolNote}>
@@ -91,7 +97,7 @@ export function Guidelines() {
             </svg>
           </h1>
           <p className={g.coverLine}>Drawn to be built.</p>
-          <p className={g.coverNotice}>{NOTICE}. Fenwright is not a real practice and not client work. Kit CC BY 4.0 · tokens MIT · fonts OFL 1.1.</p>
+          <p className={g.coverNotice}>{NOTICE}. Fenwright is not a real practice and not client work. Brand assets under proposed terms, pending legal review · code and tokens MIT · fonts OFL 1.1.</p>
         </Sheet>
 
         <Sheet n={2} section="01 Positioning">
@@ -392,8 +398,8 @@ export function Guidelines() {
                 ))}
             </tbody>
           </table>
-          <h2 className={g.h2}>Licence</h2>
-          <p className={g.body}>Kit artwork and guidelines: Creative Commons Attribution 4.0 (CC BY 4.0), credit &ldquo;Fenwright kit by Ascervon Labs&rdquo;. Tokens and CSS: MIT, Copyright (c) 2026 Ascervon. Fonts: Archivo and Newsreader, SIL Open Font License 1.1.</p>
+          <h2 className={g.h2}>Terms of use</h2>
+          <p className={g.body}>Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business&rsquo;s identity. Code and tokens: MIT. Fonts: Archivo and Newsreader, SIL Open Font License 1.1.</p>
           <p className={g.body}>
             <strong>{NOTICE}.</strong> Fenwright is not a real practice, not client work and not a case study. The name and marks may not be used as the identity of a real business. The name was checked only by a general web search (13 December 2026), which is not a trademark clearance.
           </p>

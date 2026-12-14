@@ -121,8 +121,9 @@ functions, and its "See the website with these settings" link passes them to
 ## Licences
 
 - Source code: MIT, Copyright (c) 2026 Ascervon (each file's header).
-- Words, drawings and the Fenwright identity: CC BY 4.0, credit "Fenwright by
-  Ascervon Labs". The Fenwright name and marks may not be used as the identity
-  of a real business.
+- Words, drawings and the Fenwright identity (brand assets): proposed terms,
+  pending legal review: use and adapt, including commercially; no
+  redistribution or resale of the unchanged assets; not for use as a real
+  business's identity.
 - Fonts: Archivo and Newsreader, SIL Open Font License 1.1 (`fonts/OFL.txt`),
   included unmodified.

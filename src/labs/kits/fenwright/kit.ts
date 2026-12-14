@@ -9,7 +9,7 @@
 import { contrast, cssText, deriveTokens, hexToRgb, sanitiseInput, type TokenInput, type Tokens } from "@/labs/sites/fenwright/tokens";
 
 export const NOTICE = "Fictional brand · example by Ascervon Labs";
-export const VERSION = "1.0.0";
+export const VERSION = "0.1.0";
 
 /** URL state: short keys, every value a primitive (see _site/url-state.ts). */
 export type KitState = { p: string; i: string; a: string; c: string; w: number; g: number; r: number; b: number; pen: number };
@@ -112,7 +112,7 @@ export function tokensJson(t: Tokens): string {
     };
   }
   const doc = {
-    $description: `Fenwright design tokens, v${VERSION}. ${NOTICE}: Fenwright is not a real practice and these marks may not be used as the identity of a real business. Tokens: MIT licence, Copyright (c) 2026 Ascervon. Kit artwork: CC BY 4.0.`,
+    $description: `Fenwright design tokens, v${VERSION}. ${NOTICE}: Fenwright is not a real practice and these marks may not be used as the identity of a real business. Tokens: MIT licence, Copyright (c) 2026 Ascervon. Brand assets: proposed terms, pending legal review (see LICENSE.txt).`,
     $extensions: {
       "com.ascervon.labs": { kit: "K3", name: "Fenwright", fictional: true, version: VERSION, archivoWidthAxis: t.displayWidth, source: "https://ascervon.com/labs" },
     },
@@ -190,18 +190,20 @@ example of a complete identity system. It is not client work, not a case
 study and not a real business. The name was checked only by a general web
 search (13 December 2026); that is not a trademark clearance.
 
-WHAT YOU MAY DO
-- Study, adapt and reuse the kit as reference material, including in
-  commercial work, under the Creative Commons Attribution 4.0 International
-  licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
-  Credit: "Fenwright kit by Ascervon Labs (ascervon.com/labs), CC BY 4.0".
-- Use the design tokens (fenwright.tokens.json) and CSS (fenwright.css)
-  under the MIT licence (below).
+BRAND ASSETS (marks, drawings, layouts, applications, guidelines)
+Proposed terms, pending legal review:
+- You may use and adapt them, including commercially, for example as a
+  reference for your own identity or drawing system.
+- You may not redistribute or resell the unchanged assets.
+- You may not use the Fenwright name, wordmark or mark as the identity of a
+  real business, product or practice, or present the kit as client work.
+- Keep the fictional notice on copies you share.
+These are not Creative Commons terms. A CC BY licence would allow anyone to
+redistribute and sell unchanged copies, which these terms do not.
 
-WHAT YOU MAY NOT DO
-- Use the Fenwright name, wordmark or mark as the identity of a real
-  business, product or practice, or present the kit as your own client work.
-- Remove the fictional notice from copies of the kit you share.
+CODE AND TOKENS
+The design tokens (fenwright.tokens.json) and CSS (fenwright.css) are under
+the MIT licence (below).
 
 FONTS
 Archivo and Newsreader are licensed under the SIL Open Font License 1.1
@@ -242,7 +244,7 @@ ${custom ? "This copy was exported with customised settings from the kit page.\n
                                  site hoarding (2440 x 1220 mm), social posts (SVG)
   drawings/                      Four Yards: plan, section, elevation, axonometric (SVG)
   fonts/                         Archivo and Newsreader (woff2) with OFL.txt
-  LICENSE.txt                    CC BY 4.0 for the kit, MIT for tokens and CSS
+  LICENSE.txt                    Proposed terms for the brand assets; MIT for tokens and CSS
 
 Palette
   Paper     ${t.paper}   the sheet

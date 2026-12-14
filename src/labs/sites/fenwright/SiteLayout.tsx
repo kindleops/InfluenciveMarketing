@@ -19,13 +19,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <a className={s.skip} href="#fw-main">
         Skip to content
       </a>
-      <Header />
+      <div className={s.top}>
+        <FictionalMarker>
+          <TokenBridge />
+        </FictionalMarker>
+        <Header />
+      </div>
       <main id="fw-main" className={s.main}>
         {children}
       </main>
       <Footer />
-      <FictionalMarker />
-      <TokenBridge />
     </div>
   );
 }

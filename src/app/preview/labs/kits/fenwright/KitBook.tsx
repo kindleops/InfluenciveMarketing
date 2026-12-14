@@ -158,7 +158,7 @@ export function KitBook() {
             <span>K3</span>
             <span>Brand Studio · kit</span>
             <span>v{VERSION}</span>
-            <span>CC BY 4.0 · tokens MIT</span>
+            <span>Proposed terms · tokens MIT</span>
           </p>
           <h1 className={k.title}>Fenwright</h1>
           <p className={k.lede}>A complete identity for an architecture practice, made from the conventions of its own drawings: section lines, north points, title blocks, hatching and dimension strings. Customise it, print the guidelines, download every file.</p>
@@ -177,7 +177,7 @@ export function KitBook() {
         <aside className={k.fiction} aria-label="Fictional brand">
           <p className={k.fictionTitle}>Fictional brand · example by Ascervon Labs</p>
           <p>Fenwright is not a client, not a case study and not a real practice. Ascervon Labs made it to show what a finished identity system contains. The projects are unbuilt examples and the name was checked only by a general web search (13 December 2026), which is not a trademark clearance.</p>
-          <p>Use the kit as reference under CC BY 4.0 and the tokens under MIT. The name and marks may not be used as the identity of a real business.</p>
+          <p>Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business&rsquo;s identity. Code and tokens: MIT.</p>
         </aside>
       </header>
 
@@ -865,8 +865,8 @@ export function KitBook() {
                   Default files are also published as static files: <a href="/labs/kits/fenwright/fenwright.tokens.json">tokens.json</a>, <a href="/labs/kits/fenwright/fenwright.css">fenwright.css</a>, <a href="/labs/kits/fenwright/fenwright-lockup-light.svg">lockup.svg</a>, <a href="/labs/kits/fenwright/fenwright-kit.zip">fenwright-kit.zip</a>.
                 </p>
                 <div className={k.licence}>
-                  <p className={k.label}>Licence</p>
-                  <p>Kit artwork and guidelines: CC BY 4.0, credit &ldquo;Fenwright kit by Ascervon Labs&rdquo;. Tokens and CSS: MIT. Fonts: SIL OFL 1.1, included. The Fenwright name and marks may not be used as the identity of a real business.</p>
+                  <p className={k.label}>Terms of use</p>
+                  <p>Brand assets: proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business&rsquo;s identity. Code and tokens: MIT. Fonts: SIL OFL 1.1, included. The Fenwright name and marks may not be used as the identity of a real business.</p>
                 </div>
                 <div className={k.hidden} aria-hidden="true">
                   <Drawing view={plan(fy, 0)} id="dwg-plan-x" label="" exportId="dwg-plan" />
@@ -883,7 +883,7 @@ export function KitBook() {
               <MarkG x={0} y={0} size={48} />
             </svg>
             <p>{NOTICE}</p>
-            <p className={k.small}>Fenwright identity guidelines, edition 1. Kit CC BY 4.0 · tokens MIT · fonts OFL 1.1.</p>
+            <p className={k.small}>Fenwright identity guidelines, edition 1. Brand assets under proposed terms, pending legal review · code and tokens MIT · fonts OFL 1.1.</p>
             <Link className={k.primary} href={`${SITE}${query}`}>
               See the website
             </Link>

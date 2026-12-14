@@ -806,6 +806,34 @@
   grid-column: 4 / span 6;
 }
 
+.essayFigurePlan {
+  grid-column: 3 / span 8;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: end;
+}
+
+.essayFigurePlan figcaption {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fw-graphite);
+  border-top: 1px solid var(--fw-ink);
+  padding-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .essayFigurePlan {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .essayFigurePlan > svg {
+    justify-self: center;
+    width: min(260px, 72vw);
+  }
+}
+
 .figMarks {
   display: flex;
   align-items: center;
@@ -1068,7 +1096,12 @@
   cursor: pointer;
 }
 
-.submit:hover {
+.submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submit:hover:not(:disabled) {
   background: var(--fw-accent-text);
   border-color: var(--fw-accent-text);
 }

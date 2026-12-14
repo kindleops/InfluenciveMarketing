@@ -70,7 +70,7 @@ export default function Home() {
 
         <article className={h.workTwo} aria-labelledby="fw-w2">
           <Link href={to(`/projects/${p2.slug}`)} className={h.workFigure} aria-hidden="true" tabIndex={-1}>
-            <Drawing view={section(b2)} id="fw-home-s2" label={`${p2.name}, section A–A`} />
+            <Drawing view={axo(b2, { gap: 11 })} id="fw-home-a2" label={`${p2.name}, exploded axonometric: the old brick shed in black and grey, the new gallery, columns, stair and store in red`} />
           </Link>
           <div className={h.workMeta}>
             <p className={site.label}>
@@ -81,7 +81,7 @@ export default function Home() {
             </h3>
             <p className={h.workLine}>{p2.line}</p>
             <p className={h.workFacts}>
-              {grossArea(b2)} m² · Existing in black, new work in red · Section A–A, 1:100
+              {grossArea(b2)} m² · New work in red · Exploded axonometric
             </p>
           </div>
         </article>
@@ -96,11 +96,11 @@ export default function Home() {
             </h3>
             <p className={h.workLine}>{p3.line}</p>
             <p className={h.workFacts}>
-              {grossArea(b3)} m² · {b3.grid.x.length - 1} bays of 3.6 m · Axonometric
+              {grossArea(b3)} m² · {b3.grid.x.length - 1} bays of 3.6 m · Section A–A, 1:100
             </p>
           </div>
           <Link href={to(`/projects/${p3.slug}`)} className={h.workFigure} aria-hidden="true" tabIndex={-1}>
-            <Drawing view={axo(b3, { gap: 9 })} id="fw-home-a3" label={`${p3.name}, axonometric`} />
+            <Drawing view={section(b3)} id="fw-home-s3" label={`${p3.name}, section through the eight bays and the saw-tooth roof`} />
           </Link>
         </article>
       </section>

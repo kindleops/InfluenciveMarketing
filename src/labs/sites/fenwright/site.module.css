@@ -227,10 +227,14 @@
 
 /* ---------- header ---------- */
 
-.header {
+.top {
   position: sticky;
   top: 0;
   z-index: 40;
+}
+
+.header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -519,60 +523,53 @@
 
 /* ---------- the fictional marker and the kit bridge ---------- */
 
-.markerBox {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 60;
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  min-height: 28px;
+  padding: 3px var(--fw-gutter);
+  background: var(--fw-ink);
+  color: var(--fw-paper);
+  font-size: 12px;
+  line-height: 1.2;
+  font-variation-settings: "wdth" 80;
 }
 
 .marker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px 6px 8px;
-  background: var(--fw-paper);
-  color: var(--fw-ink);
-  border: 1px solid var(--fw-ink);
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 520;
-  font-variation-settings: "wdth" 80;
+  min-height: 22px;
+  font-weight: 560;
   letter-spacing: 0.01em;
   text-decoration: none;
 }
 
 .marker:hover {
-  background: var(--fw-ink);
-  color: var(--fw-paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .markerDot {
-  border-left: 8px solid var(--fw-accent);
+  border-left: 8px solid var(--fw-accent-on-ink);
   border-top: 8px solid transparent;
-  width: 0;
-  height: 0;
+}
+
+.noticeNote {
+  color: var(--fw-concrete);
 }
 
 .bridge {
-  position: fixed;
-  right: 12px;
-  bottom: 52px;
-  z-index: 60;
-  max-width: min(360px, calc(100vw - 24px));
+  margin-left: auto;
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 8px 8px 8px 12px;
-  background: var(--fw-ink);
-  color: var(--fw-paper);
-  font-size: 12px;
-  line-height: 1.3;
 }
 
 .bridge button {
   flex: none;
-  min-height: 32px;
+  min-height: 24px;
   padding: 0 10px;
   border: 1px solid var(--fw-paper);
   background: transparent;
@@ -581,7 +578,15 @@
   cursor: pointer;
 }
 
+@media (max-width: 560px) {
+  .noticeNote {
+    display: none;
+  }
 
+  .bridge span {
+    display: none;
+  }
+}
 
 /* ---------- plates (a drawing in its frame, with a title block) ---------- */
 
