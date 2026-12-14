@@ -284,7 +284,7 @@
     "category": "Kinetic typography",
     "family": "Motion",
     "collection": "C0",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -297,7 +297,7 @@
     "href": "/preview/labs/ui/width-axis-headline",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 5871,
+      "sourceGzipBytes": 6548,
       "files": [
         "components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
         "components/ascervon/width-axis-headline/width-axis-headline.module.css",

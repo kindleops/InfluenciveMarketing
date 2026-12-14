@@ -68,6 +68,24 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/**
+ * The nearest accent whose button label (the better of the pair's two
+ * colours) reaches `target`: the accent is mixed towards white and towards
+ * black in small steps and the smaller change wins. Null if it already passes.
+ */
+export function accessibleAccent(pairId: PairId, accent: string, target = 4.6): string | null {
+  const pair = PAIRS.find((p) => p.id === pairId) ?? PAIRS[0];
+  const label = (a: string) => Math.max(contrast(pair.dark, a), contrast(pair.light, a));
+  if (label(accent) >= target) return null;
+  for (let t = 0.02; t <= 1.0001; t += 0.02) {
+    for (const towards of ["#000000", "#ffffff"]) {
+      const c = mix(accent, towards, t);
+      if (label(c) >= target) return c;
+    }
+  }
+  return null;
+}
+
 export type DerivedTokens = {
   ground: string;
   ink: string;

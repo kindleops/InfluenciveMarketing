@@ -22,6 +22,22 @@ export type PropSpec = NumberSpec | EnumSpec | TextSpec | BoolSpec;
 export type PropValue = string | number | boolean;
 export type Props = Record<string, PropValue>;
 
+/* --------------------------------------------------------- headline fit */
+
+/**
+ * The longest word of a headline, in em at its final width and weight.
+ * Calibrated on Archivo with long real words (Transformational,
+ * Rechtsanwaltskanzlei, MÜLLER): about 0.44 em a letter at width 62, 0.84 at
+ * width 125, an eighth more at full weight, plus tracking, with a
+ * small margin. The section stylesheet caps the headline's size so this word
+ * fits its column (`--ac-word`), in the preview and in every export.
+ */
+export function longestWordEm(text: string, width: number, weight: number, tracking: number): number {
+  const letters = Math.max(1, ...text.split(/\s+/).map((w) => Array.from(w).length));
+  const perLetter = (0.44 + ((Math.min(125, Math.max(62, width)) - 62) / 63) * 0.4) * (1 + ((Math.min(900, Math.max(100, weight)) - 200) / 660) * 0.12) + tracking;
+  return Math.round(letters * Math.max(0.3, perLetter) * 1.04 * 100) / 100;
+}
+
 /* ------------------------------------------------------------------ slots */
 
 export const SLOTS = [
@@ -279,7 +295,7 @@ export const PARTS: readonly PartDef[] = [
         `  className="ac-copy"`,
         `  data-size={${lit(p.size as string)}}`,
         `  data-case={${lit(p.case as string)}}`,
-        `  style={{ "--ac-lead": ${num(p.leading as number, 2)}, "--ac-track": ${lit(`${num(p.tracking as number, 3)}em`)} } as CSSProperties}`,
+        `  style={{ "--ac-lead": ${num(p.leading as number, 2)}, "--ac-track": ${lit(`${num(p.tracking as number, 3)}em`)}, "--ac-word": ${num(longestWordEm(p.text as string, p.toWidth as number, p.toWeight as number, p.tracking as number), 2)} } as CSSProperties}`,
         `>`,
         "  <WidthAxisHeadline",
         '    as="h1"',

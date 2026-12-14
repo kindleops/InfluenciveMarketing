@@ -218,13 +218,17 @@ export const SECTION_CSS = `.ac-hero {
   --ac-head-size: clamp(52px, 13cqi, 216px);
 }
 
+/* The size is capped so the longest word (--ac-word, in em, written by the
+   Composer) fits the headline's column: a long word steps the size down
+   instead of running past the section's edges. */
 .ac-head {
-  font-size: calc(var(--ac-head-size) * var(--ac-head-k));
+  font-size: min(calc(var(--ac-head-size) * var(--ac-head-k)), calc((100cqi - 2 * var(--ac-gutter)) * var(--ac-col, 1) / var(--ac-word, 1)));
   font-weight: 760;
   line-height: var(--ac-lead, 0.9);
   letter-spacing: var(--ac-track, -0.035em);
   text-wrap: balance;
-  max-inline-size: 11em;
+  overflow-wrap: anywhere;
+  max-inline-size: max(11em, calc(var(--ac-word, 0) * 1em));
 }
 
 .ac-copy[data-case="upper"] .ac-head {
@@ -358,6 +362,7 @@ export const SECTION_CSS = `.ac-hero {
 
   .ac-hero[data-layout="split"] .ac-copy {
     --ac-head-k: 0.8;
+    --ac-col: 0.6;
   }
 
   .ac-hero[data-layout="split"] .ac-glass {

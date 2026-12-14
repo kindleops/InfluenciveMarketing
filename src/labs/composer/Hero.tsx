@@ -18,7 +18,7 @@ import { CausticField } from "@/labs/ui/caustic-field/CausticField";
 import { MegaMenu, type MegaSection } from "@/labs/ui/mega-menu/MegaMenu";
 import { OpticalGlass, type GlassResolution } from "@/labs/ui/optical-glass/OpticalGlass";
 import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
-import { NAV_SECTIONS, SLOTS, type Props, type SlotId } from "./registry";
+import { longestWordEm, NAV_SECTIONS, SLOTS, type Props, type SlotId } from "./registry";
 import { finalProps, groundOf, type Composition } from "./schema";
 import { SECTION_CSS } from "./section-css";
 import { deriveTokens, tokenVars } from "./tokens";
@@ -107,7 +107,13 @@ export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = 
           data-size={String(h.size)}
           data-case={String(h.case)}
           data-slot="headline"
-          style={{ "--ac-lead": h.leading as number, "--ac-track": `${h.tracking as number}em` } as CSSProperties}
+          style={
+            {
+              "--ac-lead": h.leading as number,
+              "--ac-track": `${h.tracking as number}em`,
+              "--ac-word": longestWordEm(String(h.text), h.toWidth as number, h.toWeight as number, h.tracking as number),
+            } as CSSProperties
+          }
         >
           <WidthAxisHeadline
             key={`${h.text}|${h.motion}`}

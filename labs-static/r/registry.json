@@ -425,16 +425,16 @@
         "fonts": "Needs a variable font with a wdth axis. Archivo (SIL OFL 1.1) is used in the demo.",
         "reducedMotion": "Renders the final setting immediately; entry, wave and pointer modes are off; nothing is in flight.",
         "accessibility": "Screen readers hear the line once, as plain text from a visually hidden span; the animated letters are aria-hidden. Works on headings, paragraphs and any text element. Content is visible without script. Forced colours use system text.",
-        "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry and wave cause no layout shift. Pointer mode reflows the line as letters widen, by design, and reads letter positions only at rest (again after a resize, scroll or font load).",
+        "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry and wave cause no layout shift. Pointer mode reflows the line as letters widen, by design, and reads letter positions only at rest: again after the line or the window resizes or a font loads, and when one read of the line's box at the start of a pointer sequence (or after a scroll) shows it has moved.",
         "browsers": "font-variation-settings transitions: current Chromium, Firefox and Safari. Without variable-font support the line shows in the fallback face, static.",
         "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor. The entry curve is the easing prop: any CSS easing function, such as cubic-bezier() or linear(), for example one made in the Labs easing editor. Wave: wavePeriod and waveDepth. Pointer: peakWidth, peakWeight and pointerReach.",
         "code": "U7",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Motion",
-        "sourceGzipBytes": 5871,
-        "sourceSha256": "bba2cebb80420fbee60e8a6d014d55f5ccd45e8df4402a92d51e64e12d76d9ac"
+        "sourceGzipBytes": 6548,
+        "sourceSha256": "ae0298b2b2d3a80c7ebb8a7485105d1fba559509bce9e0dc457ee731486c41d7"
       },
       "files": [
         {

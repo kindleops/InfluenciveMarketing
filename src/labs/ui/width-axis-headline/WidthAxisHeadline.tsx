@@ -18,8 +18,9 @@
  *   box, so the line never reflows. CSS only, no script per frame.
  * - Pointer: letters near the pointer widen (and, with `peakWeight`, gain
  *   weight). Distances are measured from where each letter rests, read once
- *   and again only after a resize, scroll or font load, so moving the
- *   pointer never forces layout. The pointer is followed across the page
+ *   and again after a resize (of the line or the window), scroll or font
+ *   load, or when one read of the line's box at the start of a pointer
+ *   sequence shows it has moved. Moving the pointer never forces layout. The pointer is followed across the page
  *   within `pointerReach` letter-heights, so stacked lines respond together.
  * - Reduced motion: the final setting, always; pointer and wave are off.
  * - Screen readers hear the line once: the plain text is in a visually
@@ -143,11 +144,17 @@ export function WidthAxisHeadline({
     const glyphs = Array.from(el.querySelectorAll<HTMLElement>("[data-glyph]"));
     let rest: { x: number; y: number; h: number }[] = [];
     let box = { l: 0, t: 0, r: 0, b: 0 };
+    // The root's own box, in page coordinates, when the letters were last read.
+    let root = { l: NaN, t: 0, w: 0, h: 0 };
     let stale = true;
     let raf = 0;
+    let settle = 0;
     let x = -1e5;
     let y = -1e5;
     let lit = false;
+    let lastMove = -1e5;
+    let unlitAt = -1e5;
+    let fresh = true;
     // Where each letter rests, in page coordinates; read only when stale.
     const measure = () => {
       const sx = window.scrollX;
@@ -159,15 +166,53 @@ export function WidthAxisHeadline({
       const r = el.getBoundingClientRect();
       const reach = Math.max(...rest.map((g) => g.h), 1) * pointerReach;
       box = { l: r.left + sx - reach, t: r.top + sy - reach, r: r.right + sx + reach, b: r.bottom + sy + reach };
+      root = { l: r.left + sx, t: r.top + sy, w: r.width, h: r.height };
       stale = false;
+    };
+    // One read at the start of each pointer sequence: has anything moved the line
+    // since it was measured (a layout shift that neither resized it nor scrolled)?
+    const moved = () => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + window.scrollX - root.l) + Math.abs(r.top + window.scrollY - root.t) + Math.abs(r.width - root.w) + Math.abs(r.height - root.h);
+      return !(d < 1);
+    };
+    // Letters are only measured at rest: release any that are lit, then read once they have settled.
+    const release = () => {
+      lit = false;
+      for (const g of glyphs) g.style.setProperty("--p", "0");
+      wait();
+    };
+    // Lit letters take 180 ms to return to rest; measure after that.
+    const wait = () => {
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        settle = 0;
+        stale = true;
+        if (!raf) raf = requestAnimationFrame(paint);
+      }, 220);
     };
     const paint = () => {
       raf = 0;
-      if (stale && !lit) measure();
+      if (settle) return;
+      // Checked only at rest: lit letters reflow the line by design.
+      if (fresh && !lit) {
+        fresh = false;
+        if (!stale && moved()) stale = true;
+      }
+      if (stale && lit) {
+        release();
+        return;
+      }
+      if (stale && performance.now() - unlitAt < 220) {
+        wait();
+        return;
+      }
+      if (stale) measure();
       const px = x + window.scrollX;
       const py = y + window.scrollY;
       const near = px > box.l && px < box.r && py > box.t && py < box.b;
       if (!near && !lit) return;
+      if (lit && !near) unlitAt = performance.now();
       lit = near;
       glyphs.forEach((g, i) => {
         const at = rest[i];
@@ -178,6 +223,8 @@ export function WidthAxisHeadline({
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
+      if (e.timeStamp - lastMove > 150) fresh = true;
+      lastMove = e.timeStamp;
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const leave = () => {
@@ -188,18 +235,31 @@ export function WidthAxisHeadline({
     const dirty = () => {
       stale = true;
     };
-    const ro = new ResizeObserver(dirty);
+    // Scrolling or re-entering the window only asks for the one-read check on the next frame.
+    const check = () => {
+      fresh = true;
+    };
+    // The line's own size changes while letters are lit (they reflow it); only a change at rest means a new layout.
+    const ro = new ResizeObserver(() => {
+      if (!lit) stale = true;
+      else fresh = true;
+    });
     ro.observe(el);
+    window.addEventListener("resize", dirty);
+    document.documentElement.addEventListener("pointerenter", check);
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
-    window.addEventListener("scroll", dirty, { passive: true, capture: true });
+    window.addEventListener("scroll", check, { passive: true, capture: true });
     document.fonts?.addEventListener?.("loadingdone", dirty);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
       ro.disconnect();
+      window.removeEventListener("resize", dirty);
+      document.documentElement.removeEventListener("pointerenter", check);
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
-      window.removeEventListener("scroll", dirty, { capture: true });
+      window.removeEventListener("scroll", check, { capture: true });
       document.fonts?.removeEventListener?.("loadingdone", dirty);
       for (const g of glyphs) g.style.removeProperty("--p");
     };
