@@ -140,7 +140,36 @@ Registry fetches, preview images and downloads are static and cost nothing at an
 volumes. Analytics Engine events stay within its included 10 million data points up to the
 5 M scenario (and its billing is not yet active; section 1).
 
-**Conclusion, now measured rather than assumed:** Labs costs nothing extra up to hundreds
-of thousands of views a month, and a few dollars at millions. Making the Labs routes
-genuinely static (see the finding above) lowers the CPU part further. No new subscription
-or service is needed.
+**Conclusion above superseded by section 7.1.** It rested on an assumed two Worker
+requests per view; the measured count is far higher.
+
+### 7.1 Correction from the infrastructure investigation (doc 16)
+
+Doc 16 counted Worker invocations for real page views in Chromium (local workerd,
+wrangler's local observability). One desktop view of `/` made **55 to 60** invocations,
+and **104 to 111** with scrolling; a phone view made 26 to 92. Only two or three of
+those are the page and its icon. The rest are `<Link>` prefetches from the header,
+mega-menu and footer, and every one of them runs the Worker, static or not.
+
+The cause of the "153 dynamic routes" finding is also now known: one `connection()` call
+in the root `not-found.tsx` (doc 16, F1). Fixing it makes the public pages static, but on
+its own it does not lower CPU for a whole view, because prefetches still run the Worker.
+The lever is prefetching on hover, focus or touch in the site chrome (doc 16, §6 step 5).
+
+Revised estimates. CPU here is the local V8 profiler's busy time, about 1,000 to 1,300 ms
+per view: an upper bound for comparing builds, not Cloudflare's billed CPU. The second
+case assumes intent prefetching brings a view to about 5 invocations at 25 ms each. Both
+are estimates, not measurements of production.
+
+| Labs page views a month (illustrative) | As built today: 60 requests and 1,300 CPU ms per view | With intent prefetch: 5 requests and 125 CPU ms per view |
+|---|---|---|
+| 50,000 | about $0.70 (CPU) | $0 |
+| 500,000 | about $18.40 ($6.00 requests, $12.40 CPU) | about $0.65 (CPU) |
+| 5,000,000 | about $216 ($87 requests, $129 CPU) | about $16.40 ($4.50 requests, $11.90 CPU) |
+
+Revised conclusion: Labs stays cheap at modest volume either way, but the site's
+prefetching, not Labs itself, decides the cost at scale. Production figures should come
+from Workers Metrics on staging once the founder authorises a staging deploy (doc 16,
+§4.4); nothing paid needs enabling to measure. These are site-wide engineering changes for
+the Phase II owner, not Labs changes, and none of them touches preview authorisation,
+authentication, tenant isolation or private-page CSP (doc 16, risk table).

@@ -45,6 +45,8 @@ builds that kind of thing for real.
 | 13 | [Distribution plan per release](13-DISTRIBUTION.md) | F-13D-LABS §09 |
 | 14 | [Complete example websites](14-EXAMPLE-WEBSITES.md) | F-13D-LABS §05 |
 | 15 | [Registry and browser verification](15-VERIFICATION.md) | F-13D-LABS §07 |
+| 16 | [Infrastructure: why routes run the Worker](16-INFRASTRUCTURE.md) | F-14D-REFINE §08 |
+| 17 | [Composer architecture and proof of concept](17-COMPOSER.md) | F-14D-REFINE §04 |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
 | · | [Builder brief](BUILDER-BRIEF.md) | Conventions for every lane |
 
