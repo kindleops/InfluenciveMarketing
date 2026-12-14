@@ -23,9 +23,9 @@ const EXCERPT: { href: string; size: PlateSize; offset?: boolean }[] = [
 ];
 
 const TUTORIALS = [
-  { href: "/preview/labs/ui/optical-glass", title: "How the glass bends light", line: "A displacement map drawn from the bezel's surface normals, and a contrast floor that keeps text on glass readable.", crop: "60% 30%" },
-  { href: "/preview/labs/ui/width-axis-headline", title: "Animate a typeface, not a layout", line: "Hold each letter's final width first, then move the width and weight axes inside it.", crop: "0 0" },
-  { href: "/preview/labs/ui/approval-gate", title: "Arm, read, then confirm", line: "Why the consequence comes before the button, and how hold-to-confirm keeps a two-press alternative.", crop: "40% 20%" },
+  { href: "/preview/labs/ui/optical-glass", title: "How the glass bends light", line: "A displacement map drawn from the bezel's surface normals, and a contrast floor that keeps text on glass readable.", crop: "right top" },
+  { href: "/preview/labs/ui/width-axis-headline", title: "Animate a typeface, not a layout", line: "Hold each letter's final width first, then move the width and weight axes inside it.", crop: "left top" },
+  { href: "/preview/labs/ui/approval-gate", title: "Arm, read, then confirm", line: "Why the consequence comes before the button, and how hold-to-confirm keeps a two-press alternative.", crop: "center top" },
 ];
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];

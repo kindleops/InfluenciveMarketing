@@ -17,7 +17,7 @@ type Material = { v: string; label: string; n: number; bezel: number; thick: num
 const MATERIALS: Material[] = [
   { v: "loupe", label: "Crown glass", n: 1.52, bezel: 70, thick: 70, disp: 0.12, size: 260, query: "", note: "A loupe: the bezel bends the type outwards at the rim." },
   { v: "drop", label: "Water", n: 1.333, bezel: 60, thick: 46, disp: 0.05, size: 200, query: "?size=170&bezel=85&n=1.333&thick=46&disp=0.008&spec=1.3", note: "Water bends light least of the four: the rim barely lifts the letters." },
-  { v: "prism", label: "Flint", n: 1.62, bezel: 40, thick: 64, disp: 0.7, size: 240, query: "?shape=slab&size=300&bezel=40&n=1.62&thick=64&disp=0.12&spec=0.8&profile=chamfer", note: "Flint glass splits colour at the edge: blue bends further than red." },
+  { v: "prism", label: "Flint", n: 1.62, bezel: 40, thick: 64, disp: 0.45, size: 240, query: "?shape=slab&size=300&bezel=40&n=1.62&thick=64&disp=0.12&spec=0.8&profile=chamfer", note: "Flint glass splits colour at the edge: blue bends further than red." },
   { v: "diamond", label: "Diamond", n: 2.42, bezel: 46, thick: 40, disp: 0.55, size: 230, query: "?size=220&bezel=46&n=2.42&thick=40&disp=0.09&spec=1.4", note: "Diamond, index 2.42: the strongest bend, compressed into a narrow rim." },
 ];
 
