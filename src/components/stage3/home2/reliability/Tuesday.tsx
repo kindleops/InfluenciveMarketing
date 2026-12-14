@@ -324,6 +324,34 @@ function Summary() {
   );
 }
 
+/* ---- Charts: real axes over the rolling window --------------------------- */
+const CW = 600;
+const LH = 132, LPAD = 8, LMAX = 5;
+const QH = 132, QMAX = 64;
+const yL = (val: number) => LH - LPAD - (Math.min(LMAX, val) / LMAX) * (LH - LPAD * 2);
+const xTicks = (from: number, sp: number) => {
+  const st = sp <= 36 ? 5 : sp <= 75 ? 10 : 15;
+  const out: number[] = [];
+  for (let t = Math.ceil(from / st - 1e-6) * st; t <= from + sp + 0.001; t += st) out.push(t);
+  return out;
+};
+/** What the chart callout says: what happened, then what the system did. */
+const NOTE: Record<number, [string, string]> = {
+  1: ["Provider A timing out", "Retried twice, failed over to B"],
+  2: ["Malformed order webhook", "Rejected 422, quarantined"],
+  3: ["Write outside its scope", "Denied by policy, handed on"],
+  4: ["Refund $640, limit $250", "Paused for a person"],
+  5: ["Prompt v14 fails 3 evals", "Release held until v15 passes"],
+  6: ["Run 4821 completed", "Checked by a separate verifier"],
+};
+/** Health over the afternoon, for the incident timeline (minutes after 14:00). */
+const BANDS: { a: number; b: number; st: "fail" | "wait" | "person" | "held"; l: string }[] = [
+  { a: 7, b: 11, st: "fail", l: "Degraded" },
+  { a: 11, b: 13.5, st: "wait", l: "Recovering" },
+  { a: 46.6, b: 50, st: "person", l: "Waiting on a person" },
+  { a: 81.3, b: 91, st: "held", l: "v14 held" },
+];
+
 export function Tuesday() {
   const { ref, active, reduced } = useLive<HTMLDivElement>(1.5);
   const tl = useScrub(BEATS, { active, reduced, hold: 4 });
@@ -344,23 +372,28 @@ export function Tuesday() {
   const statusSt = m >= 7 && m < 11 ? "fail" : m >= 11 && m < 13.5 ? "wait" : "ok";
 
   /* Charts roll over the last half hour; the summary zooms out to the whole afternoon. */
-  const W = 240, H = 72;
   const span = i === 7 ? 30 + 90 * smooth(win(p, 0.05, 0.45)) : 30;
   const from = i === 7 ? Math.max(0, 120 - span) : Math.max(0, m - span);
-  const X = (mm: number) => ((mm - from) / span) * W;
+  const X = (mm: number) => ((mm - from) / span) * CW;
+  const P = (mm: number) => pct(Math.max(0, Math.min(1, (mm - from) / span)));
   const curX = X(m);
-  const latD = path(latency, from, span, m, W, H, 5);
+  const latD = path(latency, from, span, m, CW, LH, LMAX, LPAD);
+  const startX = X(Math.floor(from / (span > 60 ? 1 : 0.5)) * (span > 60 ? 1 : 0.5));
   const bw = span / 40;
   const bars = Array.from({ length: 41 }, (_, k) => {
     const mm = Math.floor(from / bw) * bw + k * bw;
     return { x: X(mm), v: mm <= m + 0.001 ? queue(mm) : -1 };
   });
+  const ticks = xTicks(from, span);
   const marks = EVENTS.filter((e) => e.at <= m + 0.001 && e.at >= from - 0.5);
-  const overlay = (sig: Sig) => (
+  const note = ev && ev.at <= m + 0.001 ? NOTE[ev.n] : null;
+  const noteX = ev ? Math.max(0, (ev.at - from) / span) : 0;
+  const acted = ev ? p > 0.62 : false;
+  const overlay = (sig: Sig, flags?: boolean) => (
     <span className={s.marks} aria-hidden="true">
       {marks.map((e) => (
-        <span key={e.n} className={s.mk} data-on={e.beat === i || undefined} data-hit={e.links[sig] && e.links[sig] !== "Unchanged" ? "" : undefined} style={v({ left: pct(Math.max(0, X(e.at)) / W), width: pct((Math.max(SPAN[e.beat], span / 60) / span)) })}>
-          <b>{e.n}</b>
+        <span key={e.n} className={s.mk} data-on={e.beat === i || undefined} data-g={e.glyph} data-hit={e.links[sig] && e.links[sig] !== "Unchanged" ? "" : undefined} style={v({ left: pct(Math.max(0, X(e.at)) / CW), width: pct(Math.max(SPAN[e.beat], span / 60) / span) })}>
+          {flags ? <b>{e.n}</b> : null}
         </span>
       ))}
     </span>
@@ -381,55 +414,134 @@ export function Tuesday() {
 
       <div className={s.console} aria-hidden="true">
         <div className={s.top}>
-          <span className={s.sys}><b>Brindlemoor</b> · support agents</span>
+          <span className={s.brand}><i />Brindlemoor <span>Ops</span></span>
+          <span className={s.crumb}>support agents <i>/</i> <b>overview</b></span>
           <span className={s.env}>production</span>
           <span className={s.verB} data-linked={links.release ? "" : undefined} data-held={held || undefined}>
             prompt {version}{held ? <span className={s.wide}> · v14 held</span> : ""}
           </span>
           <span className={s.status} data-st={statusSt}><i />{status}</span>
-          <span className={s.clock}>Tue {clockText(m)}</span>
+          <span className={s.clock}><small>Tue</small> {clockText(m)}</span>
         </div>
 
-        <div className={s.sigs}>
-          <Panel id="lat" title={<>Reply time<span className={s.wide}>, slowest 1 in 20</span></>} value={`${lat.toFixed(1)} s`} link={links.lat} n={ev?.n}>
-            <span className={s.chartBox}>
-              <svg className={s.chart} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
-                <line x1="0" x2={W} y1={r2(H - 4 - (2 / 5) * (H - 8))} y2={r2(H - 4 - (2 / 5) * (H - 8))} className={s.slo} />
-                {latD ? <path d={`${latD}L${r2(curX)} ${H}L${r2(X(Math.floor(from * 2) / 2))} ${H}Z`} className={s.area} /> : null}
-                {latD ? <path d={latD} className={s.line} data-st={statusSt} /> : null}
-                <line x1={r2(curX)} x2={r2(curX)} y1="0" y2={H} className={s.cursor} />
-              </svg>
-              {overlay("lat")}
-              <span className={s.sloL}>target 2 s</span>
-            </span>
-          </Panel>
-          <Panel id="queue" title="Conversations waiting" value={Math.round(q)} link={links.queue} n={ev?.n}>
-            <span className={s.chartBox}>
-              <svg className={s.chart} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
-                {bars.map((b, k) => (b.v < 0 ? null : (
-                  <rect key={k} x={r2(b.x + 0.6)} width={r2(W / 41 - 1.6)} y={r2(H - 2 - (b.v / 64) * (H - 6))} height={r2((b.v / 64) * (H - 6))} className={s.qbar} data-hot={b.v > 30 || undefined} />
-                )))}
-                <line x1={r2(curX)} x2={r2(curX)} y1="0" y2={H} className={s.cursor} />
-              </svg>
-              {overlay("queue")}
-            </span>
-          </Panel>
-          <Panel id="budget" title="Error budget, this month" value="Most remains" link={links.budget} n={ev?.n}>
-            <div className={s.cells}>
-              {Array.from({ length: BUDGET }, (_, k) => (
-                <i key={k} data-st={k < 5 ? "spent" : k < sp ? "burn" : "ok"} />
-              ))}
-            </div>
-            <span className={s.cellsL}><i data-st="ok" />left <i data-st="spent" />spent earlier <i data-st="burn" />today</span>
-          </Panel>
-          <Panel id="guards" title="Controls" value="" link={links.guards} n={ev?.n}>
-            <ul className={s.guards}>
-              <li data-on={quarantined || undefined}><span>Quarantined</span><b>{quarantined}</b></li>
-              <li data-on={blocked || undefined}><span>Blocked by policy</span><b>{blocked}</b></li>
-              <li data-on={waiting || undefined} data-wait={waiting || undefined}><span>Waiting on a person</span><b>{waiting}</b></li>
-              <li data-on={(i === 6 && verified === "All") || undefined}><span>Runs verified</span><b>{verified}</b></li>
-            </ul>
-          </Panel>
+        <div className={s.obs}>
+          <div className={s.charts}>
+            <Panel id="lat" title={<>Reply time<span className={s.wide}>, slowest 1 in 20</span></>} value={`${lat.toFixed(1)} s`} link={links.lat} n={ev?.n}>
+              <span className={s.plot} data-h="lat">
+                <span className={s.yAx}>
+                  {[0, 1, 2, 3, 4].map((t) => (
+                    <i key={t} data-slo={t === 2 || undefined} style={v({ top: pct(yL(t) / LH) })}>{t === 0 ? "0" : `${t} s`}</i>
+                  ))}
+                </span>
+                <span className={s.area0}>
+                  <svg className={s.chart} viewBox={`0 0 ${CW} ${LH}`} preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="tue-lat-fill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0" stopColor="#8fd3ff" stopOpacity="0.32" />
+                        <stop offset="1" stopColor="#8fd3ff" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    {[0, 1, 2, 3, 4].map((t) => (
+                      <line key={t} x1="0" x2={CW} y1={r2(yL(t))} y2={r2(yL(t))} className={t === 2 ? s.slo : s.gridL} />
+                    ))}
+                    {ticks.map((t) => <line key={`x${t}`} x1={r2(X(t))} x2={r2(X(t))} y1="0" y2={LH} className={s.gridL} />)}
+                    <rect x="0" width={CW} y="0" height={r2(yL(2))} className={s.over} />
+                    {latD ? <path d={`${latD}L${r2(curX)} ${LH}L${r2(startX)} ${LH}Z`} fill="url(#tue-lat-fill)" /> : null}
+                    {latD ? <path d={latD} className={s.line} data-st={statusSt} /> : null}
+                    <line x1={r2(curX)} x2={r2(curX)} y1="0" y2={LH} className={s.cursor} />
+                    {i < 7 ? <circle cx={r2(curX)} cy={r2(yL(lat))} r="3.4" className={s.dot} data-st={statusSt} /> : null}
+                  </svg>
+                  {overlay("lat", true)}
+                  <span className={s.sloL} style={v({ top: pct(yL(2) / LH) })}>target 2 s</span>
+                  {note && i < 7 ? (
+                    <span className={s.note} data-g={ev?.glyph} data-flip={noteX > 0.55 || undefined} style={v({ left: pct(noteX) })}>
+                      <b><Mark n={ev!.n} on />{note[0]}</b>
+                      <span data-on={acted || undefined}><i>→</i>{acted ? note[1] : "Handling…"}</span>
+                    </span>
+                  ) : null}
+                </span>
+              </span>
+              <span className={s.xAx}>
+                {ticks.map((t) => (
+                  <i key={t} style={v({ left: P(t) })} data-edge={(t - from) / span > 0.96 || (t - from) / span < 0.03 || undefined}>{clockText(t)}</i>
+                ))}
+              </span>
+            </Panel>
+            <Panel id="queue" title="Conversations waiting" value={Math.round(q)} link={links.queue} n={ev?.n}>
+              <span className={s.plot} data-h="queue">
+                <span className={s.yAx}>
+                  {[0, 32, 64].map((t) => (
+                    <i key={t} style={v({ top: pct((QH - 2 - (t / QMAX) * (QH - 6)) / QH) })}>{t}</i>
+                  ))}
+                </span>
+                <span className={s.area0}>
+                  <svg className={s.chart} viewBox={`0 0 ${CW} ${QH}`} preserveAspectRatio="none">
+                    {[0, 32, 64].map((t) => (
+                      <line key={t} x1="0" x2={CW} y1={r2(QH - 2 - (t / QMAX) * (QH - 6))} y2={r2(QH - 2 - (t / QMAX) * (QH - 6))} className={s.gridL} />
+                    ))}
+                    {ticks.map((t) => <line key={`x${t}`} x1={r2(X(t))} x2={r2(X(t))} y1="0" y2={QH} className={s.gridL} />)}
+                    {bars.map((b, k) => (b.v < 0 ? null : (
+                      <rect key={k} x={r2(b.x + 1)} width={r2(CW / 41 - 3)} y={r2(QH - 2 - (Math.min(QMAX, b.v) / QMAX) * (QH - 6))} height={r2((Math.min(QMAX, b.v) / QMAX) * (QH - 6))} className={s.qbar} data-hot={b.v > 30 || undefined} />
+                    )))}
+                    <line x1={r2(curX)} x2={r2(curX)} y1="0" y2={QH} className={s.cursor} />
+                  </svg>
+                  {overlay("queue")}
+                </span>
+              </span>
+              <span className={s.xAx}>
+                {ticks.map((t) => (
+                  <i key={t} style={v({ left: P(t) })} data-edge={(t - from) / span > 0.96 || (t - from) / span < 0.03 || undefined}>{clockText(t)}</i>
+                ))}
+              </span>
+            </Panel>
+          </div>
+
+          <div className={s.side}>
+            <Panel id="budget" title="Error budget, this month" value="Most remains" link={links.budget} n={ev?.n}>
+              <div className={s.cells}>
+                {Array.from({ length: BUDGET }, (_, k) => (
+                  <i key={k} data-st={k < 5 ? "spent" : k < sp ? "burn" : "ok"} />
+                ))}
+              </div>
+              <span className={s.cellsL}><i data-st="ok" />left <i data-st="spent" />spent earlier <i data-st="burn" />today</span>
+            </Panel>
+            <Panel id="guards" title="Controls" value="" link={links.guards} n={ev?.n}>
+              <ul className={s.guards}>
+                <li data-on={quarantined || undefined}><span>Quarantined</span><b>{quarantined}</b></li>
+                <li data-on={blocked || undefined}><span>Blocked by policy</span><b>{blocked}</b></li>
+                <li data-on={waiting || undefined} data-wait={waiting || undefined}><span>Waiting on a person</span><b>{waiting}</b></li>
+                <li data-on={(i === 6 && verified === "All") || undefined}><span>Runs verified</span><b>{verified}</b></li>
+              </ul>
+            </Panel>
+          </div>
+        </div>
+
+        <div className={s.inc}>
+          <p className={s.incHead}>
+            <b>Incident timeline</b>
+            <span>14:00 to 16:00</span>
+            <span className={s.incKey}><i data-st="fail" />degraded <i data-st="wait" />recovering <i data-st="person" />a person <i data-st="held" />held</span>
+          </p>
+          <div className={s.incTrack}>
+            {BANDS.map((b) => (
+              <span key={b.l} className={s.band} data-st={b.st} style={v({ left: pct(b.a / 120), width: pct(Math.max(0, Math.min(b.b, m) - b.a) / 120) })} />
+            ))}
+            <span className={s.incDone} style={v({ width: pct(Math.min(120, m) / 120) })} />
+            {EVENTS.map((e) => {
+              const st = e.beat < i ? "past" : e.beat === i ? "now" : "next";
+              return (
+                <span key={e.n} className={s.pin} data-st={st} data-g={e.glyph} style={v({ left: pct(e.at / 120) })}>
+                  <b>{e.n}</b>
+                </span>
+              );
+            })}
+            <span className={s.incHead2} style={v({ left: pct(Math.min(120, m) / 120) })} />
+          </div>
+          <span className={s.incAx}>
+            {[0, 15, 30, 45, 60, 75, 90, 105, 120].map((t) => (
+              <i key={t} style={v({ left: pct(t / 120) })}>{clockText(t)}</i>
+            ))}
+          </span>
         </div>
 
         <div className={s.main}>
@@ -456,6 +568,7 @@ export function Tuesday() {
           </div>
 
           <ol className={s.log} aria-hidden="true">
+            <li className={s.logHead}><b>Event log</b><span>{EVENTS.filter((e) => e.beat <= i).length} of 6</span></li>
             {EVENTS.map((e) => {
               const st = e.beat < i ? "past" : e.beat === i ? "now" : "next";
               return (
@@ -481,9 +594,10 @@ export function Tuesday() {
       <div className={s.bar}>
         <div className={s.jump} role="group" aria-label="Jump to an event">
           {NAMES.map((nm, k) => (
-            <button key={nm} type="button" className={s.jumpB} aria-pressed={k === i} onClick={() => (tl.canPlay ? tl.seek(tl.starts[k] + 0.001, true) : tl.go(k))}>
+            <button key={nm} type="button" className={s.jumpB} aria-pressed={k === i} data-past={k < i || undefined} onClick={() => (tl.canPlay ? tl.seek(tl.starts[k] + 0.001, true) : tl.go(k))}>
               <span className={s.jumpN}>{k === 0 ? "·" : k === 7 ? "✓" : k}</span>
               <span className={s.jumpL}>{nm}</span>
+              <span className={s.jumpT}>{clockText(CLOCK[k])}</span>
             </button>
           ))}
         </div>
