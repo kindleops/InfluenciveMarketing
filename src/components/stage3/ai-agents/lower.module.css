@@ -1017,3 +1017,13 @@
     font-variation-settings: "wdth" 100;
   }
 }
+
+/* Below the workforce: skip layout and paint of sections until they near the
+   viewport. Measured on a production build (4x CPU throttle), most of the
+   reduced-motion main-thread time on this page was layout of the whole long
+   document, not the floor; this keeps first load to what is on screen. */
+.section,
+.close {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
