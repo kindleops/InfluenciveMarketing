@@ -1,24 +1,35 @@
-/* Concept A: the instrument in a gallery.
+/* Concept A: the light router in a gallery.
    The stage covers the hero at the poster's own aspect ratio (object-fit:
-   cover, done with container units), so the poster, the live canvas, the
-   light layers and the pillar labels stay in register at every size. Label
-   anchors are projected from the scene (instrument.ts project()). */
+   cover, done with container units), so the poster, the routed states, the
+   live canvas and the wall captions stay in register at every size. Caption
+   anchors are the panels' corners, projected from the scene
+   (instrument.ts project()). The headline is set on the wall, its first line
+   level with the panels' top edge, like an exhibition title. */
 
 .hero {
   --ink: #f3f2ee;
-  --dim: #b4b2ac;
+  --soft: #d9d7d1;
   --hdr: 68px;
   --ar: 1.7778;
   /* The stage, in the units of whichever container measures it (.frame and
      .pillars both cover the hero): object-fit cover at the poster's ratio. */
   --sh: max(100cqh, 100cqw / var(--ar));
   --sw: calc(var(--sh) * var(--ar));
+  /* panel corners, as fractions of the stage (desktop composition) */
+  --top: 0.378;
+  --bl: 0.4142;
+  --br: 0.4597;
+  --al: 0.5543;
+  --arr: 0.5998;
+  --gl: 0.6943;
+  --gr: 0.7398;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-block-size: max(100svh, 640px);
-  display: grid;
-  align-items: center;
+  /* a size container (with a definite height, which container units need),
+     so the stage maths below resolve against the hero */
+  container-type: size;
+  block-size: max(100svh, 640px);
   background: #0c0d0f;
   color: var(--ink);
   touch-action: pan-y;
@@ -41,35 +52,36 @@
   translate: -50% -50%;
 }
 .poster,
-.light {
+.state {
   position: absolute;
-  inset: 0;
   pointer-events: none;
 }
+.poster {
+  inset: 0;
+  transition: opacity 600ms var(--s3-ease-out);
+}
 .poster img,
-.light img {
+.state img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
-.poster {
-  transition: opacity 600ms var(--s3-ease-out);
-}
-/* A pillar's light: the difference its light makes, added over the poster. */
-.light {
-  mix-blend-mode: screen;
+/* A routed state covers only the region that changes; its edges feather into
+   the poster, which is the same render pixel for pixel outside the change. */
+.state {
+  left: 31.25%;
+  top: 34.222%;
+  inline-size: 58.25%;
+  block-size: 65.778%;
   opacity: 0;
-  transition: opacity 520ms var(--s3-ease-out);
+  transition: opacity 560ms var(--s3-ease-out);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(180deg, transparent, #000 3%, #000 100%);
+  mask-composite: intersect;
 }
-@supports (mix-blend-mode: plus-lighter) {
-  .light {
-    mix-blend-mode: plus-lighter;
-  }
-}
-.hero[data-focus="build"] .light[data-p="build"],
-.hero[data-focus="automate"] .light[data-p="automate"],
-.hero[data-focus="grow"] .light[data-p="grow"] {
+.hero[data-focus="build"] .state[data-p="build"],
+.hero[data-focus="automate"] .state[data-p="automate"],
+.hero[data-focus="grow"] .state[data-p="grow"] {
   opacity: 1;
 }
 .canvas {
@@ -87,70 +99,78 @@
   opacity: 0;
   transition-delay: 700ms;
 }
-.stage[data-ready] .light {
+.stage[data-ready] .state {
   display: none;
 }
 
-/* Keeps the copy legible where the wall is lit, without a visible panel. */
+/* Keeps the wall title legible without a visible panel. */
 .shade {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgb(8 9 11 / 0.62) 0%, rgb(8 9 11 / 0.4) 30%, rgb(8 9 11 / 0) 52%),
-    linear-gradient(180deg, rgb(8 9 11 / 0.5) 0%, rgb(8 9 11 / 0) 18%);
+  background: linear-gradient(90deg, rgb(8 9 11 / 0.5) 0%, rgb(8 9 11 / 0.25) 28%, rgb(8 9 11 / 0) 40%);
 }
 
 /* ------------------------------------------------------------------- copy */
+/* The wall title runs across the top of the wall in two lines. The line of
+   support and the call to action hang below it on the left, level with the
+   panels' top edge, like the first of the wall captions. */
 .copy {
-  position: relative;
+  --left: max(var(--s3-gutter), calc((100cqw - var(--s3-max)) / 2 + var(--s3-gutter)));
+  --panel-top: calc((100cqh - var(--sh)) / 2 + var(--sh) * var(--top));
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  display: grid;
-  justify-items: start;
-  gap: 26px;
-  inline-size: min(48vw, 700px);
-  padding: calc(var(--hdr) + 24px) 0 48px var(--s3-gutter);
-  margin-inline-start: max(0px, calc((100vw - var(--s3-max)) / 2));
-}
-.kicker {
-  margin: 0;
-  font: 500 12.5px/1.2 var(--s3-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #a9a8a3;
+  pointer-events: none;
 }
 .h1 {
+  position: absolute;
+  left: var(--left);
+  right: var(--left);
+  top: max(calc(var(--hdr) + 26px), calc(var(--panel-top) - 3em));
   margin: 0;
   font-family: var(--s3-sans);
-  font-weight: 500;
-  font-variation-settings: "wdth" 118;
-  font-size: clamp(40px, 4.45vw, 78px);
-  line-height: 0.99;
-  letter-spacing: -0.018em;
+  font-weight: 300;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(36px, 4.25cqw, 84px);
+  line-height: 1.04;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
   color: var(--ink);
-  text-wrap: balance;
+  pointer-events: auto;
+}
+.h1 span {
+  display: block;
+}
+.act {
+  position: absolute;
+  left: var(--left);
+  top: max(calc(var(--hdr) + 26px + 2.3 * clamp(36px, 4.25cqw, 84px)), calc(var(--panel-top) - 4px));
+  inline-size: min(30rem, calc((100cqw - var(--sw)) / 2 + var(--sw) * var(--bl) - 56px - var(--left)));
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  pointer-events: auto;
 }
 .lead {
   margin: 0;
-  max-inline-size: 34rem;
-  font: 400 clamp(16px, 1.16vw, 18.5px) / 1.55 var(--s3-sans);
-  color: var(--dim);
+  font: 400 clamp(15px, 1.15cqw, 18px) / 1.5 var(--s3-sans);
+  color: var(--soft);
   text-wrap: pretty;
 }
 .primary {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  block-size: 52px;
-  margin-block-start: 6px;
+  block-size: 50px;
   padding: 0 22px 0 24px;
   border-radius: 2px;
   background: linear-gradient(180deg, #f6f5f1, #dcdad4);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 14px 34px -14px rgb(0 0 0 / 0.9);
   color: #0d0e11;
-  font: 620 15px/1 var(--s3-sans);
-  font-variation-settings: "wdth" 108;
+  font: 600 15px/1 var(--s3-sans);
+  font-variation-settings: "wdth" 110;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -167,8 +187,8 @@
 }
 
 /* ---------------------------------------------------------------- pillars */
-/* Each label sits in one column to the right of the piece, at the height of
-   its part; a hairline runs from the label to the part it names. */
+/* Wall captions: each sits beside its panel, level with the panel's top
+   edge, joined to it by a short hairline. */
 .pillars {
   position: absolute;
   inset: 0;
@@ -182,74 +202,71 @@
   list-style: none;
 }
 .pillar {
-  --lx: 0.775;
+  --x0: 0;
+  --x1: 0;
+  --at: calc((100cqw - var(--sw)) / 2 + var(--sw) * var(--x0) + 18px);
   position: absolute;
-  left: calc((100cqw - var(--sw)) / 2 + var(--sw) * var(--lx));
-  top: calc((100cqh - var(--sh)) / 2 + var(--sh) * var(--ay));
-  inline-size: min(17rem, calc(100cqw - (100cqw - var(--sw)) / 2 - var(--sw) * var(--lx) - var(--s3-gutter)));
-  translate: 0 -22px;
+  left: var(--at);
+  top: calc((100cqh - var(--sh)) / 2 + var(--sh) * var(--top) - 13px);
+  inline-size: min(15.5rem, calc(var(--sw) * (var(--x1) - var(--x0)) - 30px), calc(100cqw - var(--at) - var(--s3-gutter)));
   pointer-events: auto;
 }
 .pillar[data-p="build"] {
-  --ax: 0.71;
-  --ay: 0.792;
+  --x0: var(--br);
+  --x1: var(--al);
 }
 .pillar[data-p="automate"] {
-  --ax: 0.682;
-  --ay: 0.561;
+  --x0: var(--arr);
+  --x1: var(--gl);
 }
 .pillar[data-p="grow"] {
-  --ax: 0.638;
-  --ay: 0.31;
+  --x0: var(--gr);
+  --x1: calc(var(--gr) + 0.16);
 }
 .pillar::before {
   content: "";
   position: absolute;
-  top: 22px;
-  right: calc(100% + 10px);
-  inline-size: calc(var(--sw) * (var(--lx) - var(--ax)) - 10px);
+  top: 13px;
+  right: 100%;
+  inline-size: 16px;
   block-size: 1px;
-  background: linear-gradient(90deg, rgb(143 168 255 / 0.9), rgb(243 242 238 / 0.32) 18%);
-  opacity: 0.55;
-  transform-origin: 100% 50%;
-  transition: opacity var(--s3-ui) var(--s3-ease-out);
-  pointer-events: none;
+  background: rgb(243 242 238 / 0.55);
+  transition: background-color var(--s3-ui) var(--s3-ease-out);
 }
 .pillar[data-on]::before {
-  opacity: 1;
+  background: var(--ink);
 }
 .pLink {
   display: inline-flex;
   align-items: baseline;
-  gap: 12px;
-  min-block-size: 44px;
-  padding-block: 12px;
+  gap: 10px;
+  padding-block: 4px 10px;
+  padding-inline-start: 4px;
   color: var(--ink);
   text-decoration: none;
 }
 .pN {
-  font: 500 12px/1 var(--s3-mono);
-  color: var(--s3-accent-glint);
+  font: 500 12.5px/1 var(--s3-mono);
+  color: #c8c6c0;
 }
 .pName {
-  font: 600 15px/1 var(--s3-sans);
+  font: 500 16px/1 var(--s3-sans);
   font-variation-settings: "wdth" 125;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   border-block-end: 1px solid transparent;
-  padding-block-end: 4px;
+  padding-block-end: 5px;
   transition: border-color var(--s3-ui) var(--s3-ease-out);
 }
 .pillar[data-on] .pName,
 .pLink:hover .pName {
-  border-color: rgb(243 242 238 / 0.5);
+  border-color: rgb(243 242 238 / 0.7);
 }
 .pLine {
   display: block;
-  max-inline-size: 22rem;
-  padding-inline-start: 31px;
-  font: 400 14px/1.45 var(--s3-sans);
-  color: var(--dim);
+  padding-inline-start: 4px;
+  font: 400 15px/1.45 var(--s3-sans);
+  color: var(--soft);
   text-wrap: pretty;
   opacity: 0;
   translate: 0 -4px;
@@ -260,95 +277,122 @@
   translate: 0 0;
 }
 
-/* Narrow desktops and tablets in landscape: the column tightens. */
+/* Narrower landscape screens: the title steps down so its measure still
+   ends before the first panel. */
 @media (max-width: 1180px) and (min-aspect-ratio: 4/5) {
-  .copy {
-    inline-size: min(50vw, 560px);
-  }
-  .pillar {
-    --lx: 0.765;
+  .lead {
+    font-size: 15px;
   }
   .pName {
-    font-size: 13.5px;
-    letter-spacing: 0.07em;
-  }
-  .pLine {
-    font-size: 13px;
-    padding-inline-start: 0;
+    font-size: 14px;
+    letter-spacing: 0.05em;
   }
 }
 
 /* ----------------------------------------------------------------- portrait
-   Phones and tall tablets get their own composition: the copy above, the
-   piece below it, the pillars in a row along the polished floor. */
+   Phones and tall tablets get their own composition: the title and the call
+   to action on the wall above, the installation below, and each caption set
+   directly over its panel with a hairline down to the panel's top edge. */
 @media (max-aspect-ratio: 4/5) {
   .hero {
     --ar: 0.4615;
-    /* Phones fill exactly; taller crops (tablets) are capped so the piece
-       keeps its base, and the stage narrows and feathers into the room. */
+    /* Phones fill exactly; taller crops (tablets) are capped so the plinth
+       stays in frame, and the stage narrows and feathers into the room. */
     --sh: max(100cqh, min(100cqw / var(--ar), 112cqh));
-    align-items: start;
-    min-block-size: max(100svh, 640px);
+    --top: 0.485;
+    --bl: 0.2136;
+    --br: 0.3373;
+    --al: 0.461;
+    --arr: 0.5847;
+    --gl: 0.7084;
+    --gr: 0.8321;
   }
   .stage {
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .state {
+    left: 0%;
+    top: 46.706%;
+    inline-size: 100%;
+    block-size: 53.294%;
+    mask-image: linear-gradient(180deg, transparent, #000 3%, #000 100%);
   }
   .shade {
-    background: linear-gradient(180deg, rgb(8 9 11 / 0.55) 0%, rgb(8 9 11 / 0.3) 30%, rgb(8 9 11 / 0) 46%);
+    background: linear-gradient(180deg, rgb(8 9 11 / 0.4) 0%, rgb(8 9 11 / 0.15) 30%, rgb(8 9 11 / 0) 42%);
   }
   .copy {
-    inline-size: auto;
-    gap: 14px;
-    margin: 0;
-    padding: calc(var(--hdr) + 14px) var(--s3-gutter) 0;
+    inset: auto var(--s3-gutter) auto;
+    top: calc(var(--hdr) + 16px);
+    display: grid;
+    gap: 16px;
   }
-  .kicker {
-    font-size: 11px;
-    letter-spacing: 0.12em;
+  .h1,
+  .act {
+    position: static;
+    inline-size: auto;
   }
   .h1 {
-    font-size: clamp(30px, 8.4vw, 46px);
-    font-variation-settings: "wdth" 112;
-    line-height: 1.02;
+    font-size: clamp(27px, 8.2cqw, 44px);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .h1 span {
+    display: inline;
+  }
+  .act {
+    gap: 16px;
   }
   .lead {
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.45;
   }
   .primary {
     block-size: 48px;
-    margin-block-start: 4px;
   }
+  /* captions: centred over the panel, joined to its top edge */
   .pillar {
-    --lx: 0.725;
-    inline-size: calc(100cqw - (100cqw - var(--sw)) / 2 - var(--sw) * var(--lx) - 8px);
+    --cx: calc((var(--x0) + var(--x1)) / 2);
+    left: calc((100cqw - var(--sw)) / 2 + var(--sw) * var(--cx));
+    top: auto;
+    bottom: calc(100cqh - ((100cqh - var(--sh)) / 2 + var(--sh) * var(--top)) + 12px);
+    inline-size: max-content;
+    translate: -50% 0;
+    text-align: center;
   }
   .pillar[data-p="build"] {
-    --ax: 0.655;
-    --ay: 0.862;
+    --x0: var(--bl);
+    --x1: var(--br);
   }
   .pillar[data-p="automate"] {
-    --ax: 0.655;
-    --ay: 0.735;
+    --x0: var(--al);
+    --x1: var(--arr);
   }
   .pillar[data-p="grow"] {
-    --ax: 0.475;
-    --ay: 0.555;
+    --x0: var(--gl);
+    --x1: var(--gr);
   }
   .pillar::before {
-    right: calc(100% + 6px);
-    inline-size: calc(var(--sw) * (var(--lx) - var(--ax)) - 6px);
+    top: 100%;
+    right: auto;
+    left: 50%;
+    inline-size: 1px;
+    block-size: 12px;
   }
   .pLink {
-    gap: 6px;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 8px 6px 6px;
+    min-inline-size: 44px;
   }
   .pN {
-    font-size: 10.5px;
+    font-size: 11px;
   }
   .pName {
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-variation-settings: "wdth" 112;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    padding-block-end: 3px;
   }
   .pLine {
     position: absolute;
@@ -357,5 +401,13 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/* Short phones: the line of support gives way so the call to action and the
+   captions both clear the panels. */
+@media (max-aspect-ratio: 4/5) and (max-height: 760px) {
+  .lead {
+    display: none;
   }
 }

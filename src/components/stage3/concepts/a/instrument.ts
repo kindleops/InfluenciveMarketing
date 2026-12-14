@@ -1,52 +1,62 @@
-/* Concept A, "Architectural Intelligence": the instrument.
+/* Concept A, "Architectural Intelligence": the light router.
 
-   One machined sculpture in a dark concrete gallery, read bottom to top:
-     BUILD     a turned aluminium chassis: two plates on eight titanium
-               columns, a cobalt channel cut into the lower plate;
-     AUTOMATE  an optical glass sphere on the spine, a lattice of light inside
-               it, held in three nested gimbal rings;
-     GROW      a tapered glass spire rising from the top pivot, ringed by
-               machined collars at widening intervals: a growth curve.
-   One glass spine runs through all three and carries the light between them.
+   An optical installation in a dark concrete gallery. A machined collimator
+   throws one beam of white light into a long titanium frame that holds a row
+   of glass prisms. The beam runs along the row; three routing prisms send it
+   on, across the room, to three honed panels on the wall:
+   BUILD, AUTOMATE and GROW. One input, three outcomes, one engineered
+   structure.
+
+   Every change is physical. Choosing a pillar turns the prisms (the routing
+   prism swings to take the whole beam, the fins either side open or close
+   like louvres), so the light moves to that panel and leaves the others
+   dark. The pointer re-aims the collimator, so the beam, its landing points
+   and the caustics on the floor all shift with it.
 
    The same module draws the offline posters (quality "offline": jittered
-   accumulation, full-resolution reflections) and the live scene (quality
-   "live"), so the live canvas lands on the poster without a jump.
+   accumulation, a little depth of field, full-resolution reflections) and the
+   live scene (quality "live"), so the live canvas lands on the poster without
+   a jump.
 
-   Rendering: physical materials (transmission, IOR, dispersion, anisotropic
-   brushed metal, clearcoat), a procedural studio environment through PMREM,
-   rect-area key and rim lights, a VSM spot shadow, a blurred planar
-   reflection in the polished floor whose blur grows with distance from the
-   floor, threshold bloom that only true light sources reach, ACES tone
-   mapping and a filmic grade. No per-frame allocation. */
+   Rendering: physical glass (transmission, IOR, dispersion, a dichroic
+   thin-film coat on the routing prisms), anisotropic brushed metal, a
+   procedural studio environment through PMREM, rect-area and VSM spot
+   lights, volumetric beams drawn as soft additive shafts with spectral
+   fringes, caustics projected onto the floor from each prism, a blurred
+   planar reflection in the polished floor, threshold bloom that only light
+   sources reach, ACES tone mapping and a filmic grade. No per-frame
+   allocation. */
 
 import * as THREE from "three";
 import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 export type Pillar = "build" | "automate" | "grow";
 export type Composition = "desktop" | "mobile";
 export type Quality = "live" | "offline";
 export type Focus = Record<Pillar, number>;
-/** Pointer in -1..1 on both axes; drives a gentle orbit and the key light. */
+/** Pointer in -1..1 on both axes: re-aims the collimator. */
 export type Look = { x: number; y: number };
 
 type Comp = {
   aspect: number;
   fov: number;
+  /** Camera x and distance from the array line. */
+  x: number;
   dist: number;
   eye: number;
-  /** World height that sits at the vertical centre of the frame. */
+  /** World height that sits at the vertical centre of the frame (lens shift). */
   frameY: number;
-  /** Horizontal lens shift in NDC: positive moves the sculpture right. */
+  /** Horizontal lens shift in NDC. */
   shiftX: number;
-  washX: number;
-  wallZ: number;
+  /** Where the three panels hang along the wall (build, automate, grow). */
+  panelX: [number, number, number];
 };
 
 export const COMPOSITIONS: Record<Composition, Comp> = {
-  desktop: { aspect: 16 / 9, fov: 23, dist: 11.2, eye: 0.92, frameY: 1.64, shiftX: 0.25, washX: 0.05, wallZ: -6.2 },
-  mobile: { aspect: 1080 / 2340, fov: 29, dist: 14.5, eye: 1.0, frameY: 3.12, shiftX: -0.12, washX: 0.0, wallZ: -6.2 },
+  desktop: { aspect: 16 / 9, fov: 30, x: -1.1, dist: 10.5, eye: 2.0, frameY: 2.55, shiftX: 0.0, panelX: [-2.0, 0, 2.0] },
+  mobile: { aspect: 1080 / 2340, fov: 44, x: -0.12, dist: 9.6, eye: 2.2, frameY: 3.15, shiftX: 0.0, panelX: [-1.3, 0, 1.3] },
 };
 
 export type Instrument = {
@@ -61,27 +71,57 @@ export type Instrument = {
   snap(focus: Focus, look?: Look, t?: number): void;
   /** Offline: accumulate `samples` jittered frames, then draw. */
   still(samples: number): void;
-  /** Sculpture-space points to percent of the frame. */
+  /** World points to percent of the frame. */
   project(pts: [number, number, number][]): [number, number][];
   dispose(): void;
 };
 
+// ------------------------------------------------------------------ layout
+export const BEAM_Y = 1.11;
+const ARRAY_Z = 0.4;
+const STEP = 0.55;
+const N_EL = 6;
+const elX = (k: number) => -1.65 + STEP * k;
+export const ROUTE: Record<Pillar, number> = { build: 1, automate: 3, grow: 5 };
+const PILLARS: Pillar[] = ["build", "automate", "grow"];
+export const WALL_Z = -4.2;
+export const PANEL = { w: 0.62, h: 1.95, y0: 1.8, face: WALL_Z + 0.11 };
+const LAND_Y = 2.52;
+const SRC = new THREE.Vector3(-3.6, BEAM_Y, ARRAY_Z);
+const LAMP_S = 1.35;
+const FIN_TRI: [number, number][] = [
+  [0, -0.1732],
+  [0.15, 0.0866],
+  [-0.15, 0.0866],
+];
+const RIGHT_TRI: [number, number][] = [
+  [-0.14, -0.14],
+  [0.14, -0.14],
+  [-0.14, 0.14],
+];
+const PLINTH_GAP = 0.05;
+const DECK_Y0 = 0.46;
+const DECK_Y1 = 0.485;
+const GLASS_Y0 = 0.5;
+const GLASS_Y1 = 1.86;
+const FRAME_X0 = elX(0) - 0.32;
+const FRAME_X1 = elX(N_EL - 1) + 0.32;
+
 // ------------------------------------------------------------------ palette
 const lin = (hex: string) => new THREE.Color(hex); // three converts sRGB hex to linear
-const COBALT = lin("#2f5bff");
-const GLINT = lin("#8fa8ff");
+const WHITE = lin("#fff7ee");
+/* Five spectral bands. They sum to a warm white, so a beam reads white in
+   its core and splits into colour only where dispersion pulls them apart. */
+const SPECTRUM = [lin("#ff2a10"), lin("#ffb000"), lin("#7dff5a"), lin("#18c8ff"), lin("#3a3bff")];
+const SPEC_SUM = SPECTRUM.reduce((a, c) => a.add(c), new THREE.Color(0, 0, 0));
+const SPEC_NORM = SPECTRUM.map((c) => new THREE.Color(c.r / SPEC_SUM.r, c.g / SPEC_SUM.g, c.b / SPEC_SUM.b));
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
-const smooth = (x: number) => {
-  const t = clamp01(x);
-  return t * t * (3 - 2 * t);
-};
 
 // ------------------------------------------------------------------ geometry
-/** A lathe from a closed profile of [r, y] corners. Every corner gets a small
-    chamfer, and each flat gets extra points beside it so the flats stay flat
-    while the edges catch a crisp highlight, as on a machined part. */
+/** A lathe from a closed profile of [r, y] corners, every corner chamfered so
+    the edges catch a crisp highlight, as on a turned part. */
 function machined(corners: [number, number][], bevel: number, segments: number) {
   const pts: THREE.Vector2[] = [];
   const n = corners.length;
@@ -106,89 +146,106 @@ function machined(corners: [number, number][], bevel: number, segments: number) 
   return withTangents(new THREE.LatheGeometry(pts, segments));
 }
 
-/** Explicit tangents (circumferential on a lathe), so anisotropic brushing
-    stays clean at grazing angles; degenerate pole triangles get a default. */
+/** Explicit tangents, so anisotropic brushing stays clean at grazing angles. */
 function withTangents(g: THREE.BufferGeometry) {
+  if (!g.index) g = mergeVertices(g);
   g.computeTangents();
   const t = g.attributes.tangent;
   for (let i = 0; i < t.count; i++) {
-    const x = t.getX(i);
-    if (!Number.isFinite(x) || !Number.isFinite(t.getY(i)) || !Number.isFinite(t.getZ(i))) t.setXYZW(i, 1, 0, 0, 1);
+    if (!Number.isFinite(t.getX(i)) || !Number.isFinite(t.getY(i)) || !Number.isFinite(t.getZ(i))) t.setXYZW(i, 1, 0, 0, 1);
   }
   return g;
 }
-
-/** A band ring (gimbal) around the local z axis. */
-function band(r: number, radial: number, axial: number, segments: number) {
-  const g = machined(
-    [
-      [r - radial / 2, -axial / 2],
-      [r + radial / 2, -axial / 2],
-      [r + radial / 2, axial / 2],
-      [r - radial / 2, axial / 2],
-      [r - radial / 2, -axial / 2 + 0.0001],
-    ],
-    Math.min(radial, axial) * 0.12,
-    segments,
-  );
-  g.rotateX(Math.PI / 2);
+function mergeVertices(g: THREE.BufferGeometry) {
+  const n = g.attributes.position.count;
+  const idx: number[] = [];
+  for (let i = 0; i < n; i++) idx.push(i);
+  g.setIndex(idx);
   return g;
 }
 
-
-/** A thin cylinder between two points. */
-function strut(a: THREE.Vector3, b: THREE.Vector3, r: number, seg = 8) {
-  const d = b.clone().sub(a);
-  const g = new THREE.CylinderGeometry(r, r, d.length(), seg, 1, true);
-  g.translate(0, d.length() / 2, 0);
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
-  g.applyQuaternion(q);
-  g.translate(a.x, a.y, a.z);
-  return g;
+/** A machined bar: a box with a small radius on every edge. */
+function bar(w: number, h: number, d: number, r = 0.006) {
+  return withTangents(new RoundedBoxGeometry(w, h, d, 3, r));
 }
 
-function icoVertices(r: number) {
-  const ico = new THREE.IcosahedronGeometry(r, 0);
-  const p = ico.attributes.position;
-  const out: THREE.Vector3[] = [];
-  for (let i = 0; i < p.count; i++) {
-    const v = new THREE.Vector3().fromBufferAttribute(p, i);
-    if (!out.some((o) => o.distanceToSquared(v) < 1e-6)) out.push(v);
-  }
-  ico.dispose();
-  return out;
+/** A vertical glass prism from a triangle in plan (x, z), bevelled edges. */
+function prism(tri: [number, number][], height: number) {
+  const shape = new THREE.Shape();
+  shape.moveTo(tri[0][0], -tri[0][1]);
+  for (let i = 1; i < tri.length; i++) shape.lineTo(tri[i][0], -tri[i][1]);
+  shape.closePath();
+  const g = new THREE.ExtrudeGeometry(shape, { depth: height - 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.0025, bevelSegments: 2, steps: 1, curveSegments: 1 });
+  g.rotateX(-Math.PI / 2); // extrusion along +y, shape in x/z
+  g.translate(0, 0.003, 0);
+  return g;
 }
 
 // ------------------------------------------------------------------ shaders
 const FS_VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
-/** Light carried in the glass: HDR colour, a steady base, a focus gain and a
-    travelling pulse along the sculpture's height. */
-function lightMaterial(color: THREE.Color, base: number) {
+/* A shaft of light in faintly hazy air: a soft additive cylinder whose
+   brightness falls off towards its silhouette, with slow drifting motes. */
+function beamMaterial(color: THREE.Color, soft: number) {
   return new THREE.ShaderMaterial({
-    uniforms: {
-      uColor: { value: color.clone() },
-      uBase: { value: base },
-      uGain: { value: 0 },
-      uPulseY: { value: -10 },
-      uPulseW: { value: 0.16 },
-      uPulseGain: { value: 0 },
-    },
+    uniforms: { uColor: { value: color.clone() }, uI: { value: 0 }, uLen: { value: 1 }, uT: { value: 0 }, uSoft: { value: soft } },
     vertexShader: /* glsl */ `
-      varying float vY;
+      varying vec3 vW; varying vec3 vN; varying float vL;
       void main(){
         vec4 w = modelMatrix * vec4(position, 1.0);
-        vY = w.y;
+        vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vL = position.y;
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uColor; uniform float uBase; uniform float uGain; uniform float uPulseY; uniform float uPulseW; uniform float uPulseGain;
-      varying float vY;
+      uniform vec3 uColor; uniform float uI; uniform float uLen; uniform float uT; uniform float uSoft;
+      varying vec3 vW; varying vec3 vN; varying float vL;
       void main(){
-        float d = (vY - uPulseY) / uPulseW;
-        float p = exp(-d * d);
-        gl_FragColor = vec4(uColor * (uBase + uGain + p * uPulseGain), 1.0);
+        float c = abs(dot(normalize(vN), normalize(cameraPosition - vW)));
+        float prof = pow(c, uSoft);
+        float s = vL * uLen;
+        float motes = 0.88 + 0.12 * sin(s * 23.0 + uT * 0.7) * sin(s * 7.1 - uT * 0.43);
+        float ends = smoothstep(0.0, 0.04, s) * smoothstep(0.0, 0.02, uLen - s);
+        gl_FragColor = vec4(uColor * uI * prof * motes * ends, 1.0);
       }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+}
+
+/* Light piped along a prism's long edges from where the beam crosses it:
+   brightest at the beam's height, fading up and down the glass. */
+function edgeMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: { uI: { value: 0 }, uY: { value: BEAM_Y } },
+    vertexShader: /* glsl */ `
+      varying vec3 vW; varying vec3 vN;
+      void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      uniform float uI; uniform float uY; varying vec3 vW; varying vec3 vN;
+      void main(){
+        float c = abs(dot(normalize(vN), normalize(cameraPosition - vW)));
+        float d = abs(vW.y - uY);
+        float k = exp(-d / 0.2) + 0.05 * exp(-d / 0.9);
+        gl_FragColor = vec4(vec3(0.9, 1.0, 0.96) * uI * k * pow(c, 1.5), 1.0);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+}
+
+/* A small point of scattered light, where the beam strikes a glass face. */
+function glintMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: WHITE.clone() }, uI: { value: 0 } },
+    vertexShader: /* glsl */ `varying vec3 vN; varying vec3 vW;
+      void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `uniform vec3 uColor; uniform float uI; varying vec3 vN; varying vec3 vW;
+      void main(){ float c = abs(dot(normalize(vN), normalize(cameraPosition - vW))); gl_FragColor = vec4(uColor * uI * pow(c, 3.0), 1.0); }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
   });
 }
 
@@ -245,8 +302,8 @@ const ACCUM_FRAG = /* glsl */ `
   void main(){ gl_FragColor = vec4(texture2D(tMap, vUv).rgb * uScale, 1.0); }`;
 
 /* The grade: ACES (three's fit), then a restrained filmic finish. Grain is
-   seeded by pixel and never by time on the posters, so the lit variants of a
-   poster difference cleanly against the base. */
+   seeded by pixel and never by time on the posters, so the four poster
+   states match pixel for pixel wherever nothing moved. */
 const COMPOSITE_FRAG = /* glsl */ `
   uniform sampler2D tScene; uniform sampler2D tBloom; uniform vec2 uRes;
   uniform float uExposure; uniform float uBloom; uniform float uVig; uniform float uGrain; uniform float uCA; uniform float uSeed; uniform float uSat;
@@ -281,13 +338,53 @@ const COMPOSITE_FRAG = /* glsl */ `
     gl_FragColor = vec4(c, 1.0);
   }`;
 
-/* Value noise shared by the floor and the wall. */
+/* Value noise shared by the floor, the wall and the caustics. */
 const NOISE_GLSL = /* glsl */ `
   float aHash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
   float aNoise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(aHash(i), aHash(i + vec2(1.0, 0.0)), f.x), mix(aHash(i + vec2(0.0, 1.0)), aHash(i + vec2(1.0, 1.0)), f.x), f.y); }
   float aFbm(vec2 p){ float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++){ s += a * aNoise(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
 `;
+
+/* Caustics: where the beam crosses a prism, some light leaks out through the
+   lower faces and falls on the floor either side of the rail as a fan, split
+   into a spectrum and laced with the bright net of a caustic. Each fan turns
+   with its prism (twice the prism's angle, as a reflection does) and drifts
+   with the aim of the collimator. */
+const CAUSTIC_FRAG = /* glsl */ `
+  #define N ${N_EL}
+  uniform float uX[N]; uniform float uAng[N]; uniform float uFlow[N]; uniform vec2 uAim; uniform float uZ; uniform vec3 uSpec[5]; uniform float uGain; uniform float uStart; uniform float uFall;
+  varying vec3 vW;
+  ${NOISE_GLSL}
+  float net(vec2 p){
+    vec2 q = p * vec2(5.0, 2.2);
+    float w = aNoise(q * 0.6) * 2.2 + aNoise(q * 1.7) * 0.6;
+    float a = 1.0 - abs(sin(q.x + w));
+    float b = 1.0 - abs(sin(q.x * 0.71 - w * 1.3 + q.y * 0.4));
+    return 0.4 + pow(a, 6.0) * 0.55 + pow(b, 8.0) * 0.45;
+  }
+  void main(){
+    vec3 col = vec3(0.0);
+    for (int k = 0; k < N; k++){
+      if (uFlow[k] < 0.002) continue;
+      vec2 d = vW.xz - vec2(uX[k], uZ);
+      float a = uAng[k] * 2.0 + uAim.x * 0.5;
+      float cs = cos(a); float sn = sin(a);
+      vec2 lp = vec2(cs * d.x - sn * d.y, sn * d.x + cs * d.y);
+      float along = abs(lp.y) - uStart;
+      if (along <= 0.0) continue;
+      float lobe = lp.y < 0.0 ? 1.0 : 0.55;
+      float spread = 0.018 + along * 0.2;
+      float fall = exp(-along / uFall) * smoothstep(0.0, uFall * 0.13, along);
+      float n = net(vec2(lp.x / spread, along * 3.0 + uAim.y * 0.6) + float(k) * 3.7);
+      for (int c = 0; c < 5; c++){
+        float off = (float(c) - 2.0) * along * 0.055;
+        float x = (lp.x - off) / spread;
+        col += uSpec[c] * exp(-x * x) * fall * lobe * n * uFlow[k];
+      }
+    }
+    gl_FragColor = vec4(col * uGain, 1.0);
+  }`;
 
 // ------------------------------------------------------------------ scene
 export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality: Quality; composition: Composition }): Instrument {
@@ -313,8 +410,8 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
   const mirrorCam = new THREE.PerspectiveCamera();
 
   // ---------------------------------------------------------- environment
-  // A procedural studio: a dark room with an overhead softbox, a tall key
-  // strip on the left, the slit's rim behind and a faint warm floor bounce.
+  // A procedural studio for reflections: an overhead strip, a tall key strip
+  // on the left, a thin fill on the right, a round softbox for the glass.
   const envScene = new THREE.Scene();
   envScene.background = new THREE.Color(0x020203);
   const panel = (w: number, h: number, c: [number, number, number], pos: [number, number, number], look: [number, number, number], round = false) => {
@@ -323,13 +420,18 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     m.lookAt(...look);
     envScene.add(m);
   };
-  panel(4.2, 1.1, [3.2, 3.1, 2.95], [-0.4, 6, 0.9], [0, 0, 0]); // overhead strip softbox
-  panel(1.1, 5, [3.6, 3.5, 3.3], [-5.2, 2.2, 2.6], [0, 1.2, 0]); // key strip, left front
-  panel(0.6, 6, [1.6, 1.62, 1.7], [4.6, 2.6, 1.2], [0, 1.2, 0]); // thin fill strip, right
-  panel(0.28, 8, [5.5, 5.4, 5.2], [0.6, 3, -6.2], [0, 1.2, 0]); // the slit
-  panel(2.8, 2.8, [7, 6.85, 6.6], [-3.2, 4.6, 4.4], [0, 1.3, 0], true); // octabox // window softbox: the glass's highlight
-  panel(10, 10, [0.012, 0.011, 0.01], [0, -0.02, 0], [0, 1, 0]); // floor
-  panel(6, 2.5, [0.05, 0.05, 0.055], [0, 1.4, 7], [0, 1.2, 0]); // faint front wall
+  panel(5.5, 0.9, [3.0, 2.95, 2.85], [0, 6, 1.2], [0, 0, 0]); // overhead strip softbox
+  panel(1.1, 5, [3.4, 3.3, 3.1], [-5.6, 2.2, 3.0], [0, 1.0, 0]); // key strip, left front
+  panel(0.6, 6, [0.9, 0.93, 1.0], [5.2, 2.6, 1.8], [0, 1.0, 0]); // thin fill strip, right
+  panel(2.6, 2.6, [6, 5.9, 5.7], [-3.4, 4.4, 5.0], [0, 1.0, 0], true); // round softbox: the glass's highlight
+  panel(8, 0.5, [1.4, 1.4, 1.45], [0, 2.4, -5.5], [0, 1.0, 0]); // a long low strip behind, edge light on the glass
+  panel(0.5, 4, [2.6, 2.6, 2.6], [-2.6, 2.0, 6.5], [0, 1.0, 0]); // tall strips in front, for the prism faces
+  panel(0.4, 4, [1.8, 1.85, 1.9], [3.0, 2.0, 6.2], [0, 1.0, 0]);
+  panel(0.3, 4, [2.2, 2.2, 2.2], [-6.0, 2.0, -1.0], [0, 1.0, 0]);
+  panel(0.3, 4, [1.0, 1.0, 1.05], [6.0, 2.0, -1.5], [0, 1.0, 0]);
+  panel(12, 12, [0.012, 0.011, 0.01], [0, -0.02, 0], [0, 1, 0]); // floor
+  panel(8, 3, [0.05, 0.05, 0.055], [0, 1.4, 8], [0, 1.2, 0]); // faint front wall
+  panel(9, 0.7, [0.9, 0.88, 0.85], [0, 0.35, 7.5], [0, 0.3, 0]); // a low wide bounce in front: the plinth's face
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envRT = pmrem.fromScene(envScene, 0.006);
   pmrem.dispose();
@@ -343,310 +445,233 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
   scene.environment = envRT.texture;
 
   // ---------------------------------------------------------- materials
-  const SEG = offline ? 256 : 144;
-  const brushed = keep(
-    new THREE.MeshPhysicalMaterial({ color: lin("#d4d5d7"), metalness: 1, roughness: 0.3, anisotropy: 0.75, envMapIntensity: 0.9 }),
-  );
-  const titanium = keep(
-    new THREE.MeshPhysicalMaterial({ color: lin("#a39e96"), metalness: 1, roughness: 0.2, anisotropy: 0.45, envMapIntensity: 0.95 }),
-  );
-  const polished = keep(
-    new THREE.MeshPhysicalMaterial({ color: lin("#e4e5e8"), metalness: 1, roughness: 0.1, anisotropy: 0.35, envMapIntensity: 1.0 }),
-  );
-  const anodized = keep(
-    new THREE.MeshPhysicalMaterial({ color: lin("#121317"), metalness: 0.7, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.18, envMapIntensity: 0.9 }),
-  );
-  const engraved = keep(new THREE.MeshPhysicalMaterial({ color: lin("#0b0b0d"), metalness: 0.5, roughness: 0.6 }));
+  const SEG = offline ? 128 : 64;
+  const brushed = keep(new THREE.MeshPhysicalMaterial({ color: lin("#d2d3d5"), metalness: 1, roughness: 0.32, anisotropy: 0.8, envMapIntensity: 0.95 }));
+  const titanium = keep(new THREE.MeshPhysicalMaterial({ color: lin("#9c978f"), metalness: 1, roughness: 0.26, anisotropy: 0.6, anisotropyRotation: 0, envMapIntensity: 1.0 }));
+  const polished = keep(new THREE.MeshPhysicalMaterial({ color: lin("#e6e7ea"), metalness: 1, roughness: 0.08, envMapIntensity: 1.1 }));
+  const anodized = keep(new THREE.MeshPhysicalMaterial({ color: lin("#141519"), metalness: 0.65, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.9 }));
+  const engraved = keep(new THREE.MeshStandardMaterial({ color: lin("#08080a"), metalness: 0.4, roughness: 0.6 }));
   const glass = keep(
     new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       metalness: 0,
-      roughness: 0,
+      roughness: 0.01,
       transmission: 1,
-      thickness: 0.14,
-      ior: 1.7,
-      clearcoat: 1,
-      clearcoatRoughness: 0,
-      dispersion: 0.08,
-      attenuationColor: lin("#d6deef"),
-      attenuationDistance: 2.4,
+      thickness: 0.11,
+      ior: 1.52,
+      dispersion: 0.35,
+      attenuationColor: lin("#cfe3df"),
+      attenuationDistance: 0.45,
       specularIntensity: 1,
-      envMapIntensity: 2.6,
+      envMapIntensity: 2.2,
     }),
   );
-  const glassSpire = keep(glass.clone());
-  glassSpire.thickness = 0.08;
-  glassSpire.clearcoat = 0;
-  glassSpire.dispersion = 0.2;
-  const glassRod = keep(glass.clone());
-  glassRod.thickness = 0.06;
-  glassRod.clearcoat = 0;
+  glass.depthWrite = false;
+  // The routing prisms carry a dichroic thin-film coat on the hypotenuse:
+  // the only colour in the room that isn't the beam's own.
+  const coated = keep(glass.clone());
+  coated.iridescence = 0.0;
+  coated.envMapIntensity = 1.0;
+  coated.iridescenceIOR = 1.7;
+  coated.iridescenceThicknessRange = [260, 420];
+  coated.thickness = 0.15;
+  coated.depthWrite = false;
 
-  // ---------------------------------------------------------- sculpture
-  const world = new THREE.Group();
-  scene.add(world);
-  const sculpt = new THREE.Group();
-  world.add(sculpt);
-
-  const add = (g: THREE.BufferGeometry, m: THREE.Material, parent: THREE.Object3D = sculpt, shadow = true) => {
+  const root = new THREE.Group();
+  scene.add(root);
+  const add = (g: THREE.BufferGeometry, m: THREE.Material, parent: THREE.Object3D = root, shadow = true) => {
     keep(g);
     const mesh = new THREE.Mesh(g, m);
     mesh.castShadow = shadow;
-    mesh.receiveShadow = false;
+    mesh.receiveShadow = shadow;
     parent.add(mesh);
     return mesh;
   };
 
-  type LightEl = { mat: THREE.ShaderMaterial; part: Pillar | "spine"; gain: number };
-  const lightEls: LightEl[] = [];
-  const addLight = (g: THREE.BufferGeometry, color: THREE.Color, base: number, part: LightEl["part"], gain: number, parent: THREE.Object3D = sculpt) => {
-    const mat = keep(lightMaterial(color, base));
-    lightEls.push({ mat, part, gain });
-    const mesh = add(g, mat, parent, false);
-    return mesh;
-  };
-
-  // ---- BUILD: the chassis
-  const Y_LOW = 0.022;
-  const Y_LOW_TOP = 0.15;
-  const Y_UP = 0.47;
-  const Y_UP_TOP = 0.545;
-  add(new THREE.CylinderGeometry(0.93, 0.93, Y_LOW, 96), anodized); // shadow-gap foot
-  sculpt.children[sculpt.children.length - 1].position.y = Y_LOW / 2;
-  // Lower plate: turned aluminium, a fine groove on the flank, a recessed
-  // cobalt channel in the top face.
-  add(
-    machined(
-      [
-        [0.0, Y_LOW],
-        [1.0, Y_LOW],
-        [1.0, 0.078],
-        [0.994, 0.081],
-        [1.0, 0.084],
-        [1.0, Y_LOW_TOP],
-        [0.84, Y_LOW_TOP],
-        [0.84, Y_LOW_TOP - 0.016],
-        [0.81, Y_LOW_TOP - 0.016],
-        [0.81, Y_LOW_TOP],
-        [0.095, Y_LOW_TOP],
-        [0.095, Y_LOW_TOP - 0.01],
-        [0.0, Y_LOW_TOP - 0.01],
-      ],
-      0.004,
-      SEG,
-    ),
-    brushed,
-  );
-  // the channel's light, at the bottom of the groove
-  addLight(new THREE.RingGeometry(0.814, 0.836, SEG, 1).rotateX(-Math.PI / 2).translate(0, Y_LOW_TOP - 0.012, 0), COBALT, 1.6, "build", 22);
-  // a lens in the centre where the spine begins
-  // index ticks around the top face, every five degrees, longer every thirty
+  // ---------------------------------------------------------- the frame
+  // A long brushed-aluminium plinth that floats on a shadow gap, with a
+  // titanium deck plate on top and an engraved scale at every prism station.
+  // The prisms stand free on polished turntables let into the deck.
+  const frame = new THREE.Group();
+  root.add(frame);
+  const railLen = FRAME_X1 - FRAME_X0;
+  const railCx = (FRAME_X0 + FRAME_X1) / 2;
+  const DEPTH = 0.52;
+  add(bar(railLen - 0.1, PLINTH_GAP, DEPTH - 0.1, 0.004), anodized, frame).position.set(railCx, PLINTH_GAP / 2, ARRAY_Z);
+  add(bar(railLen, DECK_Y0 - PLINTH_GAP, DEPTH, 0.014), brushed, frame).position.set(railCx, (DECK_Y0 + PLINTH_GAP) / 2, ARRAY_Z);
+  add(bar(railLen + 0.02, DECK_Y1 - DECK_Y0, DEPTH + 0.02, 0.006), titanium, frame).position.set(railCx, (DECK_Y0 + DECK_Y1) / 2, ARRAY_Z);
+  // a machined reveal along the plinth's front and back faces
+  for (const dz of [-1, 1]) add(bar(railLen - 0.06, 0.014, 0.01, 0.003), anodized, frame).position.set(railCx, 0.33, ARRAY_Z + dz * (DEPTH / 2 + 0.001));
+  // cap screws along the deck
+  for (let i = 0; i < 8; i++) {
+    const x = FRAME_X0 + 0.07 + ((railLen - 0.14) * i) / 7;
+    for (const dz of [-1, 1]) add(new THREE.CylinderGeometry(0.009, 0.009, 0.004, 20), polished, frame).position.set(x, DECK_Y1 + 0.002, ARRAY_Z + dz * (DEPTH / 2 - 0.035));
+  }
   {
+    // the engraved scale on the deck's front edge: a tick at every station,
+    // a long one at the routers
     const ticks: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 72; i++) {
-      const a = (i / 72) * Math.PI * 2;
-      const long = i % 6 === 0;
-      const len = long ? 0.06 : 0.032;
-      const g = new THREE.BoxGeometry(len, 0.003, 0.0045);
-      g.translate(0.975 - len / 2, Y_LOW_TOP + 0.0004, 0);
-      g.rotateY(a);
-      ticks.push(g);
+    for (let i = 0; i <= (N_EL - 1) * 5; i++) {
+      const x = elX(0) + (STEP / 5) * i;
+      const major = i % 5 === 0;
+      const route = major && Object.values(ROUTE).includes(i / 5);
+      const h = route ? 0.018 : major ? 0.012 : 0.006;
+      const t = new THREE.BoxGeometry(0.0024, h, 0.002);
+      t.translate(x, DECK_Y1 - 0.003 - h / 2, ARRAY_Z + DEPTH / 2 + 0.0105);
+      ticks.push(t);
     }
-    add(mergeGeometries(ticks)!, engraved, sculpt, false);
-    ticks.forEach((g) => g.dispose());
+    const g = mergeGeometries(ticks);
+    ticks.forEach((t) => t.dispose());
+    add(g, engraved, frame, false);
   }
-  // the fluted drum between the plates: seventy-two titanium fins around a
-  // core that carries the light, which shows between the fins
-  {
-    const FINS = 72;
-    const fh = Y_UP - Y_LOW_TOP;
-    const fins: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < FINS; i++) {
-      const g = new THREE.BoxGeometry(0.072, fh - 0.03, 0.011);
-      g.translate(0.632, Y_LOW_TOP + fh / 2, 0);
-      g.rotateY((i / FINS) * Math.PI * 2);
-      fins.push(g);
+
+  // ---------------------------------------------------------- the prisms
+  // Fins are equilateral; the routing prisms are right-angle prisms
+  // (a beam meeting the hypotenuse turns through 90 degrees). Each stands on
+  // turned pivots in the rails and turns about its own axis.
+  const H = GLASS_Y1 - GLASS_Y0;
+  const finGeo = keep(prism(FIN_TRI, H));
+  const rightGeo = keep(prism(RIGHT_TRI, H));
+  const tableGeo = keep(machined([[0, -0.015], [0.205, -0.015], [0.205, -0.004], [0.198, 0], [0, 0]], 0.0015, 96));
+  const notchGeo = keep(new THREE.BoxGeometry(0.004, 0.002, 0.03).translate(0, 0.0002, 0.185));
+  const els: { g: THREE.Group; kind: "fin" | Pillar; angle: number; glow: { value: number }; edge: { value: number }; edgeY: { value: number } }[] = [];
+  const edgeGeos = new Map<string, THREE.BufferGeometry>();
+  const edgeGeo = (tri: [number, number][]) => {
+    const id = tri.join();
+    let g = edgeGeos.get(id);
+    if (!g) {
+      const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
+      const cz = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      const parts = tri.map(([x, z]) => new THREE.CylinderGeometry(0.0024, 0.0024, 1, 6, 1, true).translate(x + (cx - x) * 0.03, 0.5, z + (cz - z) * 0.03));
+      g = keep(mergeGeometries(parts));
+      parts.forEach((q) => q.dispose());
+      edgeGeos.set(id, g);
     }
-    add(mergeGeometries(fins)!, titanium);
-    fins.forEach((g) => g.dispose());
-    // bands top and bottom that hold the fins
-    add(machined([[0.58, Y_LOW_TOP], [0.69, Y_LOW_TOP], [0.69, Y_LOW_TOP + 0.016], [0.58, Y_LOW_TOP + 0.016]], 0.003, SEG), polished);
-    add(machined([[0.58, Y_UP - 0.016], [0.69, Y_UP - 0.016], [0.69, Y_UP], [0.58, Y_UP]], 0.003, SEG), polished);
-    addLight(new THREE.CylinderGeometry(0.594, 0.594, fh, SEG, 1, true).translate(0, Y_LOW_TOP + fh / 2, 0), COBALT, 0.08, "build", 7);
-    const heads: THREE.BufferGeometry[] = [];
-    const sockets: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-      const x = Math.cos(a) * 0.77;
-      const z = Math.sin(a) * 0.77;
-      heads.push(machined([[0, 0], [0.022, 0], [0.022, 0.01], [0, 0.01]], 0.003, 32).translate(x, Y_UP_TOP, z));
-      sockets.push(new THREE.CircleGeometry(0.0105, 6).rotateX(-Math.PI / 2).translate(x, Y_UP_TOP + 0.0105, z));
-    }
-    add(mergeGeometries(heads)!, polished, sculpt, false);
-    add(mergeGeometries(sockets)!, engraved, sculpt, false);
-    [...heads, ...sockets].forEach((g) => g.dispose());
+    return g;
+  };
+  /* Light caught in the glass: where the beam crosses a prism, a little of
+     it is piped along the faces and leaks out at the edges and bevels. */
+  const litGlass = (base: THREE.MeshPhysicalMaterial) => {
+    const m = keep(base.clone());
+    const u = { value: 0 };
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uGlow = u;
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nuniform float uGlow;")
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+          {
+            float fr = 1.0 - abs(dot(normalize(vViewPosition), normal));
+            totalEmissiveRadiance += vec3(1.0, 0.97, 0.93) * uGlow * pow(fr, 5.0) * 1.2;
+          }`,
+        );
+    };
+    m.customProgramCacheKey = () => "a-lit-glass";
+    return { m, u };
+  };
+  for (let k = 0; k < N_EL; k++) {
+    const g = new THREE.Group();
+    g.position.set(elX(k), GLASS_Y0, ARRAY_Z);
+    const kind: "fin" | Pillar = PILLARS.find((p) => ROUTE[p] === k) ?? "fin";
+    const mat = litGlass(kind === "fin" ? glass : coated);
+    const m = new THREE.Mesh(kind === "fin" ? finGeo : rightGeo, mat.m);
+    m.castShadow = false;
+    g.add(m);
+    const table = new THREE.Mesh(tableGeo, titanium);
+    table.receiveShadow = true;
+    g.add(table, new THREE.Mesh(notchGeo, engraved));
+    // light piped to the prism's three long edges
+    const tri = kind === "fin" ? FIN_TRI : RIGHT_TRI;
+    const edgeMat = keep(edgeMaterial());
+    const edges = new THREE.Mesh(edgeGeo(tri), edgeMat);
+    edges.scale.set(1, H, 1);
+    edges.renderOrder = 2;
+    g.add(edges);
+    root.add(g);
+    els.push({ g, kind, angle: 0, glow: mat.u, edge: edgeMat.uniforms.uI, edgeY: edgeMat.uniforms.uY });
   }
-  // upper plate and hub
+
+  // ---------------------------------------------------------- the collimator
+  // A turned aluminium lamp body with black anodised cooling fins, a polished
+  // bezel and a lens, carried in a titanium yoke on a post. The pointer turns
+  // it in the yoke.
+  const lamp = new THREE.Group();
+  lamp.position.set(SRC.x, 0, SRC.z);
+  root.add(lamp);
   add(
     machined(
       [
-        [0.0, Y_UP],
-        [0.84, Y_UP],
-        [0.84, Y_UP_TOP],
-        [0.16, Y_UP_TOP],
-        [0.13, Y_UP_TOP + 0.05],
-        [0.0, Y_UP_TOP + 0.05],
+        [0, 0],
+        [0.3, 0],
+        [0.3, 0.026],
+        [0.21, 0.04],
+        [0.06, 0.05],
+        [0, 0.05],
       ],
-      0.004,
+      0.003,
       SEG,
     ),
     brushed,
+    lamp,
   );
-
-  // ---- the spine
-  const CORE_Y = 1.36;
-  const R_SPHERE = 0.45;
-  const CROWN_Y0 = 2.13;
-  const CROWN_TOP = 3.42;
-  const SPINE_TOP = CROWN_Y0;
-  add(new THREE.CylinderGeometry(0.028, 0.028, SPINE_TOP - Y_LOW_TOP, 48, 1, true).translate(0, (SPINE_TOP + Y_LOW_TOP) / 2, 0), glassRod, sculpt, false);
-  addLight(new THREE.CylinderGeometry(0.0065, 0.0065, SPINE_TOP - Y_LOW_TOP, 12, 1, true).translate(0, (SPINE_TOP + Y_LOW_TOP) / 2, 0), new THREE.Color().lerpColors(COBALT, GLINT, 0.45), 1.9, "spine", 0);
-  // collars where the spine passes the hub, enters and leaves the sphere
-  for (const [y, h] of [
-    [Y_UP_TOP + 0.05, 0.05],
-    [CORE_Y - R_SPHERE - 0.035, 0.035],
-    [CORE_Y + R_SPHERE, 0.035],
-  ] as [number, number][]) {
-    add(machined([[0.0285, 0], [0.05, 0], [0.05, h], [0.0285, h]], 0.004, 64).translate(0, y, 0), polished);
+  add(new THREE.CylinderGeometry(0.042, 0.042, BEAM_Y - 0.3, 40), titanium, lamp).position.y = 0.05 + (BEAM_Y - 0.3) / 2;
+  const head = new THREE.Group();
+  head.position.y = BEAM_Y;
+  head.rotation.y = -Math.PI / 2; // the lamp is built along -z; this points it along +x
+  head.scale.setScalar(LAMP_S);
+  lamp.add(head);
+  // yoke: a crossbar and two cheeks
+  const yoke = new THREE.Group();
+  yoke.position.y = -0.2 + 0.05;
+  head.add(yoke);
+  add(bar(0.3, 0.03, 0.06, 0.006), titanium, yoke).position.set(0, -0.0, 0);
+  for (const sx of [-1, 1]) {
+    add(bar(0.024, 0.2, 0.08, 0.006), titanium, yoke).position.set(sx * 0.138, 0.1, 0);
+    add(new THREE.CylinderGeometry(0.028, 0.028, 0.012, 32).rotateZ(Math.PI / 2), polished, yoke).position.set(sx * 0.155, 0.15, 0);
   }
-
-  // ---- AUTOMATE: the core
-  const core = new THREE.Group();
-  core.position.y = CORE_Y;
-  sculpt.add(core);
-  add(new THREE.SphereGeometry(R_SPHERE, offline ? 160 : 112, offline ? 120 : 80), glass, core, false);
-  const lattice = new THREE.Group();
-  core.add(lattice);
+  const body = new THREE.Group(); // turns in the yoke
+  head.add(body);
   {
-    const verts = icoVertices(0.225);
-    const nodes: THREE.BufferGeometry[] = [];
-    const edges: THREE.BufferGeometry[] = [];
-    const spokes: THREE.BufferGeometry[] = [];
-    for (const v of verts) nodes.push(new THREE.IcosahedronGeometry(0.012, 2).translate(v.x, v.y, v.z));
-    const edgeLen = verts[0].distanceTo(verts.reduce((b, v) => (v !== verts[0] && v.distanceTo(verts[0]) < b.distanceTo(verts[0]) ? v : b), verts[1]));
-    for (let i = 0; i < verts.length; i++)
-      for (let j = i + 1; j < verts.length; j++) if (Math.abs(verts[i].distanceTo(verts[j]) - edgeLen) < 1e-3) edges.push(strut(verts[i], verts[j], 0.0033));
-    for (const v of verts) spokes.push(strut(new THREE.Vector3(), v.clone().multiplyScalar(0.94), 0.002));
-    // the inner node sits on the spine
-    nodes.push(new THREE.IcosahedronGeometry(0.024, 3));
-    addLight(mergeGeometries(nodes)!, GLINT, 5, "automate", 22, lattice);
-    addLight(mergeGeometries(edges)!, COBALT, 1.7, "automate", 12, lattice);
-    addLight(mergeGeometries(spokes)!, COBALT, 0.9, "automate", 6, lattice);
-    [...nodes, ...edges, ...spokes].forEach((g) => g.dispose());
-    lattice.rotation.set(0.32, 0.4, 0.12);
-  }
-  // nested gimbals: g1 turns about the spine, g2 about x inside g1, g3 about z inside g2
-  const R1 = 0.7;
-  const R2 = 0.635;
-  const R3 = 0.57;
-  const g1 = new THREE.Group();
-  const g2 = new THREE.Group();
-  const g3 = new THREE.Group();
-  core.add(g1);
-  g1.add(g2);
-  g2.add(g3);
-  const ringTicks = (r: number, n: number) => {
-    const t: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      const g = new THREE.BoxGeometry(0.004, 0.004, i % 6 === 0 ? 0.04 : 0.02);
-      g.translate(r + 0.0155, 0, 0);
-      g.rotateZ(a);
-      t.push(g);
+    // body profile along its axis (local y), then laid along -z
+    const prof: [number, number][] = [
+      [0, -0.34],
+      [0.06, -0.34],
+      [0.07, -0.325],
+      [0.07, -0.18],
+      [0.1, -0.17],
+      [0.1, 0.2],
+      [0.112, 0.215],
+      [0.112, 0.27],
+      [0.084, 0.278],
+      [0.084, 0.27],
+      [0, 0.27],
+    ];
+    const g = machined(prof, 0.003, SEG);
+    g.rotateX(-Math.PI / 2);
+    add(g, brushed, body);
+    const fins: THREE.BufferGeometry[] = [];
+    for (let i = 0; i < 9; i++) {
+      const f = new THREE.CylinderGeometry(0.094, 0.094, 0.008, SEG);
+      f.rotateX(Math.PI / 2);
+      f.translate(0, 0, 0.3 - i * 0.016 - 0.012);
+      fins.push(f);
     }
-    const m = mergeGeometries(t)!;
-    t.forEach((g) => g.dispose());
-    return m;
-  };
-  // g1: a band in the xy plane (it contains the spine)
-  add(band(R1, 0.03, 0.074, SEG), titanium, g1);
-  add(ringTicks(R1, 72), engraved, g1, false);
-  // g2: a band in the xz plane (contains x, its pivot)
-  {
-    const b = band(R2, 0.027, 0.064, SEG).rotateX(Math.PI / 2);
-    add(b, polished, g2);
-    const t = ringTicks(R2, 60).rotateX(Math.PI / 2);
-    add(t, engraved, g2, false);
+    const fg = mergeGeometries(fins);
+    fins.forEach((f) => f.dispose());
+    add(fg, anodized, body);
+    // the lens
+    const lens = add(new THREE.SphereGeometry(0.2, 48, 16, 0, Math.PI * 2, 0, 0.42), glass, body, false);
+    lens.rotation.x = -Math.PI / 2;
+    lens.position.z = -0.27 + 0.18;
   }
-  // g3: a band in the yz plane (contains z, its pivot)
-  {
-    const b = band(R3, 0.024, 0.054, SEG).rotateY(Math.PI / 2);
-    add(b, brushed, g3);
-  }
-  // pivots: spine to g1 (y), g1 to g2 (x), g2 to g3 (z)
-  {
-    const pin = (len: number, r: number) => machined([[0, 0], [r, 0], [r, len], [0, len]], 0.003, 32);
-    const p1: THREE.BufferGeometry[] = [];
-    for (const s of [1, -1]) {
-      p1.push(pin(0.05, 0.046).rotateZ(s > 0 ? 0 : Math.PI).translate(0, s * (R1 - 0.05 + 0.011), 0));
-    }
-    add(mergeGeometries(p1)!, polished, g1);
-    const p2: THREE.BufferGeometry[] = [];
-    for (const s of [1, -1]) p2.push(pin(R1 - R2 + 0.02, 0.014).rotateZ(-s * Math.PI / 2).translate(s * (R2 - 0.01), 0, 0));
-    add(mergeGeometries(p2)!, polished, g2);
-    const p3: THREE.BufferGeometry[] = [];
-    for (const s of [1, -1]) p3.push(pin(R2 - R3 + 0.02, 0.012).rotateX(s * Math.PI / 2).translate(0, 0, s * (R3 - 0.01)));
-    add(mergeGeometries(p3)!, polished, g3);
-    [...p1, ...p2, ...p3].forEach((g) => g.dispose());
-  }
-  const A1 = 0.62;
-  const A2 = 1.02;
-  const A3 = 0.55;
-
-  // ---- GROW: a tapered spire of optical glass rising from the top pivot,
-  // the cobalt thread running up inside it, ringed by machined collars set
-  // at widening intervals: a growth curve, made physical
-  const crown = new THREE.Group();
-  sculpt.add(crown);
-  const SPIRE_H = CROWN_TOP - CROWN_Y0;
-  const spireR = (y: number) => 0.07 - 0.06 * Math.pow((y - CROWN_Y0) / SPIRE_H, 0.75);
-  {
-    const prof: THREE.Vector2[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const y = CROWN_Y0 + (SPIRE_H * i) / 40;
-      prof.push(new THREE.Vector2(spireR(y), y));
-    }
-    prof.push(new THREE.Vector2(0.0, CROWN_TOP + 0.012));
-    add(new THREE.LatheGeometry(prof, 64), glassSpire, crown, false);
-    const thread: THREE.Vector2[] = [];
-    for (let i = 0; i <= 20; i++) {
-      const y = CROWN_Y0 + (SPIRE_H * 0.985 * i) / 20;
-      thread.push(new THREE.Vector2(spireR(y) * 0.16, y));
-    }
-    addLight(new THREE.LatheGeometry(thread, 12), new THREE.Color().lerpColors(COBALT, GLINT, 0.3), 1.3, "spine", 0, crown);
-  }
-  // the socket on the top pivot
-  add(machined([[0.0, CROWN_Y0 - 0.05], [0.085, CROWN_Y0 - 0.05], [0.085, CROWN_Y0 + 0.012], [0.064, CROWN_Y0 + 0.034], [0.0, CROWN_Y0 + 0.034]], 0.004, 64), polished, crown);
-  const collars: { g: THREE.Group; y0: number; k: number }[] = [];
-  const COLLARS = 7;
-  const collarY = (k: number, open = 0) => CROWN_Y0 + 0.1 + (SPIRE_H - 0.16) * ((Math.pow(1.42 + open * 0.08, k) - 1) / (Math.pow(1.42 + open * 0.08, COLLARS - 1) - 1));
-  for (let k = 0; k < COLLARS; k++) {
-    const y = collarY(k);
-    const r = spireR(y);
-    const g = new THREE.Group();
-    g.position.y = y;
-    crown.add(g);
-    const R = r + 0.022 + 0.004 * (COLLARS - k);
-    add(machined([[r, -0.011], [R, -0.011], [R, 0.011], [r, 0.011]], 0.0025, 64), k % 2 ? titanium : polished, g);
-    addLight(new THREE.TorusGeometry(R - 0.004, 0.0024, 6, 64).rotateX(Math.PI / 2).translate(0, -0.0125, 0), COBALT, 0.5, "grow", 16, g);
-    collars.push({ g, y0: y, k });
-  }
-  const openCrown = (open: number) => {
-    for (const c of collars) c.g.position.y = collarY(c.k, open);
-  };
+  const aperture = new THREE.Mesh(keep(new THREE.CircleGeometry(0.03, 32)), keep(glintMaterial()));
+  aperture.position.z = -0.276;
+  aperture.rotation.y = Math.PI;
+  body.add(aperture);
 
   // ---------------------------------------------------------- the room
-  const wallMat = keep(new THREE.MeshStandardMaterial({ color: lin("#4a4a4c"), roughness: 0.9, metalness: 0, envMapIntensity: 0.15 }));
+  const wallMat = keep(new THREE.MeshStandardMaterial({ color: lin("#4a4a4c"), roughness: 0.9, metalness: 0, envMapIntensity: 0.12 }));
   wallMat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vW;")
@@ -680,13 +705,84 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
       );
   };
   const wall = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 16)), wallMat);
-  wall.position.set(0, 8, comp.wallZ);
-  world.add(wall);
-  // side wall on the left, deep in shadow, for depth
-  const sideWall = new THREE.Mesh(keep(new THREE.PlaneGeometry(30, 16)), wallMat);
-  sideWall.rotation.y = Math.PI / 2;
-  sideWall.position.set(-9, 8, 2);
-  world.add(sideWall);
+  wall.position.set(0, 8, WALL_Z);
+  wall.receiveShadow = true;
+  root.add(wall);
+
+  // ---------------------------------------------------------- the panels
+  // Three honed panels, each in an anodised aluminium tray held off the wall
+  // on four polished stand-offs. The beam lands on the honed face: a bright
+  // core with its spectrum drawn out sideways, scattering into the stone.
+  type PanelT = { g: THREE.Group; u: { uLand: { value: THREE.Vector2 }; uI: { value: number }; uSpread: { value: number } }; light: THREE.PointLight; wash: THREE.SpotLight };
+  const panels = {} as Record<Pillar, PanelT>;
+  const faceGeo = keep(new THREE.PlaneGeometry(PANEL.w, PANEL.h, 1, 1));
+  PILLARS.forEach((p) => {
+    // each panel is a group at x = 0, moved along the wall per composition
+    const x = 0;
+    const pg = new THREE.Group();
+    root.add(pg);
+    const cy = PANEL.y0 + PANEL.h / 2;
+    const tray = add(bar(PANEL.w + 0.03, PANEL.h + 0.03, 0.05, 0.006), anodized, pg);
+    tray.position.set(x, cy, PANEL.face - 0.03);
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1]) {
+        const so = add(new THREE.CylinderGeometry(0.018, 0.018, 0.07, 24).rotateX(Math.PI / 2), polished, pg);
+        so.position.set(x + sx * (PANEL.w / 2 - 0.05), cy + sy * (PANEL.h / 2 - 0.05), WALL_Z + 0.035);
+      }
+    const u = { uLand: { value: new THREE.Vector2(0, LAND_Y - cy) }, uI: { value: 0 }, uSpread: { value: 0.05 } };
+    const mat = keep(new THREE.MeshStandardMaterial({ color: lin("#77746e"), roughness: 0.62, metalness: 0, envMapIntensity: 0.35 }));
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, u, { uSpec: { value: SPEC_NORM } });
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vP;").replace("#include <uv_vertex>", `#include <uv_vertex>\nvP = (uv - 0.5) * vec2(${PANEL.w.toFixed(3)}, ${PANEL.h.toFixed(3)});`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying vec2 vP; uniform vec2 uLand; uniform float uI; uniform float uSpread; uniform vec3 uSpec[5];\n" + NOISE_GLSL)
+        .replace(
+          "#include <color_fragment>",
+          /* glsl */ `#include <color_fragment>
+          // honed limestone: soft mottling and the odd fossil fleck
+          float st = aFbm(vP * 3.0) * 0.6 + aFbm(vP * 18.0) * 0.4;
+          diffuseColor.rgb *= 0.86 + 0.22 * st - 0.08 * step(0.985, aHash(floor(vP * 160.0)));`,
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          /* glsl */ `#include <emissivemap_fragment>
+          {
+            vec2 d = vP - uLand;
+            vec3 spot = vec3(0.0);
+            for (int c = 0; c < 5; c++){
+              float off = (float(c) - 2.0) * uSpread;
+              vec2 q = vec2((d.x - off) / 0.022, d.y / 0.05);
+              spot += uSpec[c] * exp(-dot(q, q));
+            }
+            float r = length(d * vec2(1.0, 0.8));
+            vec3 scatter = vec3(1.0, 0.97, 0.94) * (exp(-r / 0.07) * 1.1 + exp(-r / 0.3) * 0.12);
+            float e = pow(max(uI - 0.01, 0.0), 0.6);
+            totalEmissiveRadiance += e * (spot * 15.0 + scatter * 1.5);
+          }`,
+        );
+    };
+    const face = new THREE.Mesh(faceGeo, mat);
+    face.position.set(x, cy, PANEL.face);
+    face.receiveShadow = true;
+    pg.add(face);
+    const light = new THREE.PointLight(lin("#fff4ea"), 0, 3.2, 2);
+    root.add(light);
+    // a gallery wash grazing the wall above the panel
+    const wash = new THREE.SpotLight(lin("#fff0de"), 5, 0, 0.4, 1, 2);
+    root.add(wash, wash.target);
+    panels[p] = { g: pg, u, light, wash };
+  });
+
+  const placePanels = () => {
+    PILLARS.forEach((p, i) => {
+      const x = comp.panelX[i];
+      const pn = panels[p];
+      pn.g.position.x = x;
+      pn.wash.position.set(x, 6.6, WALL_Z + 2.6);
+      pn.wash.target.position.set(x, 2.1, WALL_Z);
+    });
+  };
+  placePanels();
 
   // floor: polished concrete with saw-cut joints and a blurred planar reflection
   const floorMat = keep(new THREE.MeshStandardMaterial({ color: lin("#101114"), roughness: 0.82, metalness: 0, envMapIntensity: 0.12 }));
@@ -700,7 +796,7 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     uMirView: { value: new THREE.Matrix4() },
     uNear: { value: 0.5 },
     uFar: { value: 60 },
-    uRefl: { value: 1.5 },
+    uRefl: { value: 1.6 },
   };
   floorMat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, reflU);
@@ -730,12 +826,12 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
         {
           vec2 ruv = vRUv.xy / vRUv.w;
           vec2 wob = vec2(aNoise(vW.xz * 7.0), aNoise(vW.xz * 7.0 + 31.0)) - 0.5;
-          ruv += wob * 0.0025;
+          ruv += wob * 0.0022;
           float dd = texture2D(tRD, ruv).x;
           float sceneZ = (uNear * uFar) / ((uFar - uNear) * dd - uFar);
           float dz = max(0.0, vMirZ - sceneZ);
-          float b = clamp(dz / 2.2, 0.0, 1.0);
-          float lv = mix(0.3, 3.0, sqrt(b));
+          float b = clamp(dz / 2.4, 0.0, 1.0);
+          float lv = mix(0.25, 3.0, sqrt(b));
           vec3 r0 = texture2D(tR0, ruv).rgb; vec3 r1 = texture2D(tR1, ruv).rgb; vec3 r2 = texture2D(tR2, ruv).rgb; vec3 r3 = texture2D(tR3, ruv).rgb;
           vec3 refl = lv < 1.0 ? mix(r0, r1, lv) : (lv < 2.0 ? mix(r1, r2, lv - 1.0) : mix(r2, r3, lv - 2.0));
           float cosT = clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);
@@ -750,84 +846,159 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
   scene.add(floorGroup);
   const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(60, 40).rotateX(-Math.PI / 2)), floorMat);
   floor.receiveShadow = true;
-  floor.position.z = 8;
+  floor.position.z = 12;
   floorGroup.add(floor);
-  // contact occlusion where the foot meets the floor
+
+  // caustics on the floor either side of the array
+  const causU = {
+    uX: { value: Array.from({ length: N_EL }, (_, k) => elX(k)) },
+    uAng: { value: new Array<number>(N_EL).fill(0) },
+    uFlow: { value: new Array<number>(N_EL).fill(0) },
+    uAim: { value: new THREE.Vector2() },
+    uZ: { value: ARRAY_Z },
+    uSpec: { value: SPEC_NORM },
+    uGain: { value: 0.8 },
+    uStart: { value: DEPTH / 2 + 0.02 },
+    uFall: { value: 0.6 },
+  };
+  const causMat = keep(
+    new THREE.ShaderMaterial({
+      uniforms: causU,
+      vertexShader: /* glsl */ `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: CAUSTIC_FRAG,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  const caustics = new THREE.Mesh(keep(new THREE.PlaneGeometry(FRAME_X1 - FRAME_X0 + 1.6, 3.6).rotateX(-Math.PI / 2)), causMat);
+  caustics.position.set(railCx, 0.0025, ARRAY_Z);
+  caustics.renderOrder = 1;
+  floorGroup.add(caustics);
+  // and on the deck, around the foot of each prism
+  const deckMat = keep(causMat.clone());
+  deckMat.uniforms = { ...causU, uStart: { value: 0.1 }, uFall: { value: 0.1 }, uGain: { value: 0.7 } };
+  const deckCaus = new THREE.Mesh(keep(new THREE.PlaneGeometry(railLen, DEPTH).rotateX(-Math.PI / 2)), deckMat);
+  deckCaus.position.set(railCx, DECK_Y1 + 0.0008, ARRAY_Z);
+  deckCaus.renderOrder = 1;
+  root.add(deckCaus);
+
+  // contact occlusion under the foot plates and the lamp base
   {
     const c = document.createElement("canvas");
-    c.width = c.height = 256;
+    c.width = c.height = 128;
     const g = c.getContext("2d")!;
-    const img = g.createImageData(256, 256);
-    for (let y = 0; y < 256; y++)
-      for (let x = 0; x < 256; x++) {
-        const r = Math.hypot(x - 127.5, y - 127.5) / 127.5; // 0..1 over radius 1.6
-        const rr = r * 1.6;
-        const a = rr < 0.93 ? 0.95 : 0.95 * Math.exp(-(rr - 0.93) / 0.09) + 0.35 * Math.exp(-(rr - 0.93) / 0.4);
-        const k = (y * 256 + x) * 4;
-        img.data[k] = img.data[k + 1] = img.data[k + 2] = 255;
-        img.data[k + 3] = Math.round(Math.min(1, a) * 255 * (r < 1 ? 1 : 0));
-      }
-    g.putImageData(img, 0, 0);
+    const grd = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+    grd.addColorStop(0, "rgba(255,255,255,0.9)");
+    grd.addColorStop(0.45, "rgba(255,255,255,0.45)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
     const t = keep(new THREE.CanvasTexture(c));
-    const decal = new THREE.Mesh(
-      keep(new THREE.PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2)),
-      keep(new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, depthWrite: false, opacity: 0.8 })),
-    );
-    decal.position.y = 0.0015;
-    floorGroup.add(decal);
+    const m = keep(new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, depthWrite: false, opacity: 0.85 }));
+    const spot = (x: number, z: number, sx: number, sz: number) => {
+      const d = new THREE.Mesh(keep(new THREE.PlaneGeometry(sx, sz).rotateX(-Math.PI / 2)), m);
+      d.position.set(x, 0.0015, z);
+      floorGroup.add(d);
+    };
+    spot(SRC.x, SRC.z, 0.85, 0.85);
+    // under the plinth: a soft-edged rectangle
+    const rc = document.createElement("canvas");
+    rc.width = 256;
+    rc.height = 64;
+    const rg = rc.getContext("2d")!;
+    rg.filter = "blur(7px)";
+    rg.fillStyle = "#fff";
+    rg.fillRect(16, 16, 224, 32);
+    const rt = keep(new THREE.CanvasTexture(rc));
+    const rm = keep(new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: rt, transparent: true, depthWrite: false, opacity: 0.9 }));
+    const under = new THREE.Mesh(keep(new THREE.PlaneGeometry(railLen * 1.14, DEPTH * 1.9).rotateX(-Math.PI / 2)), rm);
+    under.position.set(railCx, 0.0015, ARRAY_Z);
+    floorGroup.add(under);
   }
 
+  // ---------------------------------------------------------- the beams
+  const unitBeam = keep(new THREE.CylinderGeometry(1.35, 1, 1, 14, 1, true).translate(0, 0.5, 0));
+  type Beam = { mesh: THREE.Mesh; mat: THREE.ShaderMaterial; r: number };
+  const beams: Beam[] = [];
+  const mkBeam = (color: THREE.Color, r: number, soft: number) => {
+    const mat = keep(beamMaterial(color, soft));
+    const mesh = new THREE.Mesh(unitBeam, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 2;
+    root.add(mesh);
+    const b = { mesh, mat, r };
+    beams.push(b);
+    return b;
+  };
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  const tmpD = new THREE.Vector3();
+  const setBeam = (b: Beam, a: THREE.Vector3, c: THREE.Vector3, intensity: number, t: number) => {
+    tmpD.subVectors(c, a);
+    const len = Math.max(1e-4, tmpD.length());
+    b.mesh.position.copy(a);
+    b.mesh.quaternion.setFromUnitVectors(yAxis, tmpD.multiplyScalar(1 / len));
+    b.mesh.scale.set(b.r, len, b.r);
+    b.mat.uniforms.uI.value = intensity;
+    b.mat.uniforms.uLen.value = len;
+    b.mat.uniforms.uT.value = t;
+    b.mesh.visible = intensity > 1e-3;
+  };
+  // the incident beam and the three runs along the array: a core and a haze
+  const CORE_R = 0.008;
+  const HAZE_R = 0.032;
+  const inc = { core: mkBeam(WHITE, CORE_R, 1.2), haze: mkBeam(WHITE, HAZE_R, 2.6) };
+  const runs = [0, 1, 2, 3].map(() => ({ core: mkBeam(WHITE, CORE_R, 1.2), haze: mkBeam(WHITE, HAZE_R, 2.6) }));
+  // each branch: five spectral cores that part with distance, and a haze
+  const branches = {} as Record<Pillar, { spec: Beam[]; haze: Beam }>;
+  PILLARS.forEach((p) => {
+    branches[p] = { spec: SPEC_NORM.map((c) => mkBeam(c, CORE_R * 0.9, 1.2)), haze: mkBeam(WHITE, HAZE_R, 2.6) };
+  });
+  // glints where the beam meets a glass face
+  const glintGeo = keep(new THREE.SphereGeometry(1, 16, 12));
+  const glints = Array.from({ length: N_EL }, (_, k) => {
+    const mat = keep(glintMaterial());
+    const m = new THREE.Mesh(glintGeo, mat);
+    m.position.set(elX(k), BEAM_Y, ARRAY_Z);
+    m.scale.setScalar(0.012);
+    m.renderOrder = 3;
+    root.add(m);
+    return mat;
+  });
+
   // ---------------------------------------------------------- lights
-  const key = new THREE.SpotLight(lin("#fff3e6"), 210, 0, 0.24, 1, 2);
-  key.position.set(-2.2, 8.5, 3.2);
-  key.target.position.set(0, 1.1, 0);
+  const key = new THREE.SpotLight(lin("#fff3e6"), 140, 0, 0.42, 0.9, 2);
+  key.position.set(-1.6, 7.6, 4.6);
+  key.target.position.set(-0.2, 0.7, ARRAY_Z);
   key.castShadow = true;
   key.shadow.mapSize.set(offline ? 2048 : 1024, offline ? 2048 : 1024);
   key.shadow.camera.near = 4;
   key.shadow.camera.far = 16;
-  key.shadow.radius = offline ? 14 : 8;
-  key.shadow.blurSamples = offline ? 24 : 12;
+  key.shadow.radius = offline ? 10 : 6;
+  key.shadow.blurSamples = offline ? 20 : 10;
   key.shadow.bias = -0.0004;
-  world.add(key, key.target);
+  root.add(key, key.target);
 
-  const soft = new THREE.RectAreaLight(lin("#fff6ec"), 4.2, 2.4, 3.4);
-  soft.position.set(-4.2, 2.6, 2.6);
-  soft.lookAt(0, 1.3, 0);
-  world.add(soft);
-
-  // two strip lights behind the sculpture, out of frame: edge light on the metal
-  const rimL = new THREE.RectAreaLight(lin("#eef1f8"), 10, 0.5, 4.5);
-  rimL.position.set(-2.9, 3.0, -3.2);
-  rimL.lookAt(0, 1.4, 0);
-  const rimR = new THREE.RectAreaLight(lin("#f4efe8"), 8, 0.5, 4.5);
-  rimR.position.set(3.1, 2.6, -2.8);
-  rimR.lookAt(0, 1.2, 0);
-  world.add(rimL, rimR);
-  // a gallery wash grazing the concrete behind the piece, so the glass has
-  // something to bend
-  const wash = new THREE.SpotLight(lin("#fff1e2"), 560, 0, 0.36, 1, 2);
-  world.add(wash, wash.target);
-
-  const fill = new THREE.RectAreaLight(lin("#c9d2e6"), 1.1, 1.2, 4);
-  fill.position.set(4.4, 2.0, 2.4);
-  fill.lookAt(0, 1.2, 0);
-  world.add(fill);
-
-  // cobalt light that the glass carries, spilling onto the metal around it
-  const pBuild = new THREE.PointLight(COBALT, 0, 2.2, 2);
-  pBuild.position.set(0, Y_UP_TOP + 0.14, 0);
-  const pCore = new THREE.PointLight(COBALT, 0, 2.4, 2);
-  pCore.position.set(0, CORE_Y, 0);
-  const pGrow = new THREE.PointLight(COBALT, 0, 2.6, 2);
-  pGrow.position.set(0, CROWN_Y0 + 0.75, 0);
-  world.add(pBuild, pCore, pGrow);
-
-  const placeRoom = () => {
-    wall.position.z = comp.wallZ;
-    wash.position.set(comp.washX + 0.6, 8.2, comp.wallZ + 6.2);
-    wash.target.position.set(comp.washX, 1.7, comp.wallZ);
-  };
-  placeRoom();
+  const soft = new THREE.RectAreaLight(lin("#fff6ec"), 3.2, 3.2, 2.2);
+  soft.position.set(-4.4, 2.4, 4.0);
+  soft.lookAt(-0.6, 0.9, ARRAY_Z);
+  root.add(soft);
+  const rim = new THREE.RectAreaLight(lin("#eef1f8"), 6, 6, 0.4);
+  rim.position.set(0.2, 2.6, -2.2);
+  rim.lookAt(-0.2, 0.9, ARRAY_Z);
+  root.add(rim);
+  // a low soft light in front, raking the plinth's brushed face
+  const low = new THREE.RectAreaLight(lin("#f6f1ea"), 0.9, 7, 0.5);
+  low.position.set(-0.3, 0.28, ARRAY_Z + 3.6);
+  low.lookAt(-0.3, 0.25, ARRAY_Z);
+  root.add(low);
+  const fill = new THREE.RectAreaLight(lin("#c9d2e6"), 0.9, 1.2, 4);
+  fill.position.set(5.4, 2.0, 3.4);
+  fill.lookAt(0, 1.0, 0);
+  root.add(fill);
+  // light spilling from the lamp's bezel
+  const lampSpill = new THREE.PointLight(lin("#fff4ea"), 0.5, 1.6, 2);
+  root.add(lampSpill);
 
   // ---------------------------------------------------------- targets
   const hdr = { type: THREE.HalfFloatType, depthBuffer: true } as const;
@@ -869,7 +1040,7 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
   const fsm = (frag: string, uniforms: Record<string, THREE.IUniform>, extra: Partial<THREE.ShaderMaterialParameters> = {}) =>
     keep(new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, ...extra }));
   const blurMat = fsm(BLUR_FRAG, { tMap: { value: null }, uDir: { value: new THREE.Vector2() } });
-  const preMat = fsm(PREFILTER_FRAG, { tMap: { value: null }, uTexel: { value: new THREE.Vector2() }, uTh: { value: 4.0 }, uKnee: { value: 1.5 } });
+  const preMat = fsm(PREFILTER_FRAG, { tMap: { value: null }, uTexel: { value: new THREE.Vector2() }, uTh: { value: 3.0 }, uKnee: { value: 1.2 } });
   const downMat = fsm(DOWN_FRAG, { tMap: { value: null }, uTexel: { value: new THREE.Vector2() } });
   const upMat = fsm(UP_FRAG, { tMap: { value: null }, tAdd: { value: null }, uTexel: { value: new THREE.Vector2() } });
   const accMat = fsm(ACCUM_FRAG, { tMap: { value: null }, uScale: { value: 1 } }, { blending: THREE.AdditiveBlending, transparent: true });
@@ -878,14 +1049,14 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     tBloom: { value: null },
     uRes: { value: new THREE.Vector2(1, 1) },
     uExposure: { value: 1.0 },
-    uBloom: { value: 0.16 },
-    uVig: { value: 0.42 },
-    uGrain: { value: 0.022 },
-    uCA: { value: 0.0016 },
+    uBloom: { value: 0.2 },
+    uVig: { value: 0.4 },
+    uGrain: { value: 0.018 },
+    uCA: { value: 0.0012 },
     uSeed: { value: 0 },
-    uSat: { value: 0.92 },
+    uSat: { value: 0.94 },
     uLift: { value: new THREE.Vector3(0.006, 0.007, 0.01) },
-    uWarm: { value: new THREE.Vector3(1.045, 1.0, 0.93) },
+    uWarm: { value: new THREE.Vector3(1.04, 1.0, 0.94) },
   });
   const pass = (m: THREE.Material, target: THREE.WebGLRenderTarget | null) => {
     quad.material = m;
@@ -895,25 +1066,27 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
 
   // ---------------------------------------------------------- camera
   let W = 4;
-  let H = 4;
+  let H_PX = 4;
   const state = {
     t: 0,
-    yaw: 0,
-    lift: 0,
-    keyX: 0,
+    aimX: 0,
+    aimY: 0,
+    par: 0,
     focus: { build: 0, automate: 0, grow: 0 } as Focus,
   };
 
   const tanHalf = () => Math.tan(THREE.MathUtils.degToRad(comp.fov / 2));
   const right = new THREE.Vector3();
   const upv = new THREE.Vector3();
+  const roll = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI);
   const placeCamera = (jx = 0, jy = 0, ax = 0, ay = 0) => {
-    const eye = comp.eye + state.lift;
+    const eye = comp.eye;
     camera.fov = comp.fov;
-    camera.aspect = W / H;
-    camera.position.set(Math.sin(state.yaw) * comp.dist, eye, Math.cos(state.yaw) * comp.dist);
-    camera.lookAt(0, eye, 0);
-    // a lens aperture sample: move the eye, re-aim so the focus plane holds
+    camera.aspect = W / H_PX;
+    // a whisper of parallax with the pointer, so the room has depth
+    const cx = comp.x + state.par * 0.22;
+    camera.position.set(cx, eye, ARRAY_Z + comp.dist);
+    camera.lookAt(cx, eye, ARRAY_Z);
     if (ax || ay) {
       right.set(1, 0, 0).applyQuaternion(camera.quaternion);
       upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
@@ -924,12 +1097,13 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     const e = camera.projectionMatrix.elements;
     const th = tanHalf();
     const sy = -(comp.frameY - eye) / (comp.dist * th);
-    e[8] = -(comp.shiftX + (jx * 2) / W + ax / (comp.dist * th * camera.aspect));
-    e[9] = -(sy + (jy * 2) / H + ay / (comp.dist * th));
+    const sx = comp.shiftX + (state.par * 0.22) / (comp.dist * th * camera.aspect); // keeps the array plane still
+    e[8] = -(sx + (jx * 2) / W + ax / (comp.dist * th * camera.aspect));
+    e[9] = -(sy + (jy * 2) / H_PX + ay / (comp.dist * th));
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     // the mirror camera: below the floor, rolled half a turn, lens shift mirrored in x
     mirrorCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
-    mirrorCam.quaternion.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI));
+    mirrorCam.quaternion.copy(camera.quaternion).multiply(roll);
     mirrorCam.updateMatrixWorld();
     mirrorCam.near = camera.near;
     mirrorCam.far = camera.far;
@@ -942,46 +1116,128 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     reflU.uFar.value = camera.far;
   };
 
-  // ---------------------------------------------------------- animation state
-  let crownOpen = 0;
-  const apply = () => {
+  // ---------------------------------------------------------- routing
+  /* Share of the arriving light each router sends to its panel: at rest the
+     beam is split three ways (a third, then half the rest, then the rest);
+     with a pillar chosen, the routers before it pass everything and its
+     router takes everything. Blended by the eased focus weights. */
+  const share = (f: Focus): Record<Pillar, number> => {
+    const rest = clamp01(1 - f.build - f.automate - f.grow);
+    return {
+      build: rest / 3 + f.build,
+      automate: rest * 0.5 + f.automate,
+      grow: rest + f.grow,
+    };
+  };
+  /* Prism angles. A router at 0 rad meets the beam with its hypotenuse at 45
+     degrees and turns all of it; turned towards PASS it lets the beam by.
+     Fins sit at a gentle tuned spread at rest; with a pillar chosen, those
+     on the beam's way to it open (align with the beam) and those past it
+     close, like louvres. */
+  const PASS = 0.62;
+  const finRest = (k: number) => 0.2 * Math.sin(k * 1.9 + 0.4);
+  const targetAngle = (k: number, f: Focus, r: Record<Pillar, number>) => {
+    const kind = els[k].kind;
+    if (kind !== "fin") return (1 - r[kind]) * PASS;
+    const rest = clamp01(1 - f.build - f.automate - f.grow);
+    let a = finRest(k) * rest;
+    for (const p of PILLARS) a += f[p] * (k < ROUTE[p] ? 0 : 0.95);
+    return a;
+  };
+
+  const A = new THREE.Vector3();
+  const B = new THREE.Vector3();
+  const C = new THREE.Vector3();
+  const L = new THREE.Vector3();
+  const apply = (dt: number, snap: boolean) => {
     const t = state.t;
     const f = state.focus;
-    // gimbals: slow precession, a gentle nutation, an inner spin
-    g1.rotation.y = A1 + t * 0.045;
-    g2.rotation.x = A2 + Math.sin(t * 0.13) * 0.22;
-    g3.rotation.z = A3 + t * 0.07;
-    lattice.rotation.y = 0.4 - t * 0.06;
-    // the collars spread a little when Grow is in focus (live only, so the
-    // posters' light layers difference cleanly)
-    if (!offline && Math.abs(f.grow - crownOpen) > 1e-4) {
-      crownOpen = f.grow;
-      openCrown(crownOpen);
+    const r = share(f);
+    // turn the prisms; the wave runs down the array from the lamp
+    for (let k = 0; k < N_EL; k++) {
+      const el = els[k];
+      const target = targetAngle(k, f, r);
+      el.angle = snap ? target : damp(el.angle, target, 3.4 - k * 0.12, dt);
+      // a router at 0 turns the beam to the wall
+      el.g.rotation.y = el.angle;
     }
-    // the pulse: base, up the spine, through the core, up the crown, then rest
-    const cycle = 8.5;
-    const ph = t <= 0 ? -1 : (t % cycle) / 5.2;
-    const pulseY = ph < 0 || ph > 1 ? -10 : -0.2 + smooth(ph) * 3.4;
-    for (const el of lightEls) {
-      const u = el.mat.uniforms;
-      u.uPulseY.value = pulseY;
-      u.uPulseGain.value = el.part === "spine" ? 26 : el.part === "automate" ? 14 : el.part === "grow" ? 18 : 10;
-      u.uGain.value = el.part === "spine" ? (f.build + f.automate + f.grow) * 2.5 : el.gain * f[el.part];
+    // the light follows the prisms' actual angles, so it moves as they turn
+    const rk = (p: Pillar) => clamp01(1 - els[ROUTE[p]].angle / PASS);
+    const rb = rk("build");
+    const ra = rk("automate");
+    const rg = rk("grow");
+    const flow = [1, 1 - rb, (1 - rb) * (1 - ra), (1 - rb) * (1 - ra) * (1 - rg)];
+    const out: Record<Pillar, number> = { build: rb, automate: flow[1] * ra, grow: flow[2] * rg };
+
+    // the lamp: aimed by the pointer, the beam leaves its lens
+    const yaw = state.aimX * 0.03;
+    const pitch = -state.aimY * 0.018;
+    body.rotation.set(pitch, yaw, 0, "YXZ");
+    // the lamp points along +x (its head is turned a quarter); where the
+    // beam meets the first prism moves with the aim
+    const run = elX(0) - SRC.x;
+    const ez = -Math.tan(yaw) * run;
+    const ey = Math.tan(pitch) * run;
+    const lensR = 0.29 * LAMP_S;
+    A.set(SRC.x + Math.cos(yaw) * lensR, BEAM_Y + Math.sin(pitch) * lensR, SRC.z - Math.sin(yaw) * lensR);
+    B.set(elX(0), BEAM_Y + ey, ARRAY_Z + ez);
+    lampSpill.position.set(A.x + 0.08, A.y, A.z);
+    (aperture.material as THREE.ShaderMaterial).uniforms.uI.value = 60;
+    const I0 = 42;
+    const HAZE_I = 0.16;
+    setBeam(inc.core, A, B, I0, t);
+    setBeam(inc.haze, A, B, HAZE_I, t);
+    // along the array
+    const bz = ARRAY_Z + ez;
+    const stations = [0, ROUTE.build, ROUTE.automate, ROUTE.grow];
+    for (let i = 0; i < 4; i++) {
+      A.set(elX(stations[i]), BEAM_Y + ey, bz);
+      C.set(i === 3 ? FRAME_X1 - 0.07 : elX(stations[i + 1]), BEAM_Y + ey, bz);
+      setBeam(runs[i].core, A, C, I0 * flow[i], t);
+      setBeam(runs[i].haze, A, C, HAZE_I * flow[i], t);
     }
-    const pulseNear = (y: number) => (pulseY < -5 ? 0 : Math.exp(-(((pulseY - y) / 0.35) ** 2)));
-    pBuild.intensity = f.build * 1.2 + pulseNear(0.3) * 0.6;
-    pCore.intensity = 0.2 + f.automate * 3.2 + pulseNear(CORE_Y) * 1.6;
-    pGrow.intensity = 0.15 + f.grow * 1.6 + pulseNear(2.8) * 0.8;
-    // the key light follows the pointer across the front
-    soft.position.set(-4.2 + state.keyX * 2.4, 2.6 + state.lift * 1.5, 2.6 - state.keyX * 0.8);
-    soft.lookAt(0, 1.3, 0);
+    // the branches: each leaves its router and crosses the room to its panel;
+    // the aim moves the landing point (a prism's deviation is sensitive to
+    // the angle the light meets it at)
+    for (const p of PILLARS) {
+      const x = panels[p].g.position.x;
+      const I = out[p];
+      A.set(elX(ROUTE[p]), BEAM_Y + ey, bz);
+      L.set(x + state.aimX * 0.17 - ez * 0.8, LAND_Y - state.aimY * 0.15 + ey * 2, PANEL.face + 0.002);
+      const br = branches[p];
+      const spread = 0.028;
+      br.spec.forEach((b, c) => {
+        C.set(L.x + (c - 2) * spread, L.y, L.z);
+        setBeam(b, A, C, I0 * I, t);
+      });
+      setBeam(br.haze, A, L, HAZE_I * I, t);
+      const pn = panels[p];
+      pn.u.uI.value = I;
+      pn.u.uSpread.value = spread;
+      pn.u.uLand.value.set(L.x - x, L.y - (PANEL.y0 + PANEL.h / 2));
+      pn.light.intensity = Math.pow(I, 0.6) * 1.2;
+      pn.light.position.set(L.x, L.y, PANEL.face + 0.35);
+    }
+    // glints at each glass face the beam crosses
+    for (let k = 0; k < N_EL; k++) {
+      const seg = k <= ROUTE.build ? 0 : k <= ROUTE.automate ? 1 : k <= ROUTE.grow ? 2 : 3;
+      const here = k === 0 ? 1 : flow[seg];
+      const isRouter = els[k].kind !== "fin";
+      glints[k].uniforms.uI.value = (isRouter ? 30 : 9) * here;
+      els[k].glow.value = here * (isRouter ? 1.1 : 0.7);
+      els[k].edge.value = here * (isRouter ? 3.4 : 2.6) + 0.12;
+      els[k].edgeY.value = BEAM_Y + ey;
+      causU.uFlow.value[k] = here * (isRouter ? 1.4 : 0.8);
+      causU.uAng.value[k] = els[k].angle;
+    }
+    causU.uAim.value.set(state.aimX, state.aimY);
   };
 
   // ---------------------------------------------------------- render
   const setLevelSizes = () => {
     const mScale = offline ? 1 : 0.5;
     const mw = Math.max(4, Math.round(W * mScale));
-    const mh = Math.max(4, Math.round(H * mScale));
+    const mh = Math.max(4, Math.round(H_PX * mScale));
     rtMirror.setSize(mw, mh);
     for (let i = 0; i < 3; i++) {
       const d = 2 ** (i + 1);
@@ -990,8 +1246,8 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     }
     for (let i = 0; i < BLOOM_LEVELS; i++) {
       const d = 2 ** (i + 1);
-      rtDown[i].setSize(Math.max(2, Math.round(W / d)), Math.max(2, Math.round(H / d)));
-      rtUp[i].setSize(Math.max(2, Math.round(W / d)), Math.max(2, Math.round(H / d)));
+      rtDown[i].setSize(Math.max(2, Math.round(W / d)), Math.max(2, Math.round(H_PX / d)));
+      rtUp[i].setSize(Math.max(2, Math.round(W / d)), Math.max(2, Math.round(H_PX / d)));
     }
   };
 
@@ -1004,7 +1260,6 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     floorGroup.visible = true;
     let src: THREE.Texture = rtMirror.texture;
     let sw = rtMirror.width;
-    let shh = rtMirror.height;
     for (let i = 0; i < 3; i++) {
       blurMat.uniforms.tMap.value = src;
       blurMat.uniforms.uDir.value.set(1 / sw, 0);
@@ -1014,9 +1269,7 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
       pass(blurMat, rtM[i]);
       src = rtM[i].texture;
       sw = rtM[i].width;
-      shh = rtM[i].height;
     }
-    void shh;
     renderer.setRenderTarget(target);
     renderer.clear();
     renderer.render(scene, camera);
@@ -1024,7 +1277,7 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
 
   const bloomFrom = (tex: THREE.Texture) => {
     preMat.uniforms.tMap.value = tex;
-    preMat.uniforms.uTexel.value.set(1 / W, 1 / H);
+    preMat.uniforms.uTexel.value.set(1 / W, 1 / H_PX);
     pass(preMat, rtDown[0]);
     for (let i = 1; i < BLOOM_LEVELS; i++) {
       downMat.uniforms.tMap.value = rtDown[i - 1].texture;
@@ -1045,15 +1298,14 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
   const composite = (tex: THREE.Texture) => {
     compMat.uniforms.tScene.value = tex;
     compMat.uniforms.tBloom.value = bloomFrom(tex);
-    compMat.uniforms.uRes.value.set(W, H);
-    compMat.uniforms.uGrain.value = offline ? 0.02 : 0.014;
+    compMat.uniforms.uRes.value.set(W, H_PX);
+    compMat.uniforms.uGrain.value = offline ? 0.016 : 0.012;
     pass(compMat, null);
   };
 
   let shadowsDirty = true;
   const draw = () => {
     placeCamera();
-    apply();
     scene.updateMatrixWorld();
     if (shadowsDirty || !offline) {
       renderer.shadowMap.needsUpdate = true;
@@ -1074,9 +1326,9 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     return r;
   };
 
-  const APERTURE = 0.045;
+  // A small aperture: the wall softens a touch, the array stays sharp.
+  const APERTURE = 0.014;
   const still = (samples: number) => {
-    apply();
     scene.updateMatrixWorld();
     renderer.shadowMap.needsUpdate = true;
     renderer.setRenderTarget(rtAccum);
@@ -1084,7 +1336,6 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     renderer.clear();
     accMat.uniforms.uScale.value = 1 / samples;
     for (let s = 0; s < samples; s++) {
-      // jitter for anti-aliasing, and a disc of aperture samples for depth of field
       const ang = HALTON(s + 1, 5) * Math.PI * 2;
       const rad = Math.sqrt(HALTON(s + 1, 7)) * APERTURE;
       placeCamera(HALTON(s + 1, 2) - 0.5, HALTON(s + 1, 3) - 0.5, Math.cos(ang) * rad, Math.sin(ang) * rad);
@@ -1100,11 +1351,11 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
 
   const resize = (w: number, h: number, dpr: number) => {
     W = Math.max(4, Math.round(w * dpr));
-    H = Math.max(4, Math.round(h * dpr));
+    H_PX = Math.max(4, Math.round(h * dpr));
     renderer.setPixelRatio(1);
-    renderer.setSize(W, H, false);
-    rtMain.setSize(W, H);
-    rtAccum.setSize(W, H);
+    renderer.setSize(W, H_PX, false);
+    rtMain.setSize(W, H_PX);
+    rtAccum.setSize(W, H_PX);
     setLevelSizes();
   };
 
@@ -1115,34 +1366,34 @@ export function createInstrument(renderer: THREE.WebGLRenderer, opts: { quality:
     camera,
     setComposition(c) {
       comp = COMPOSITIONS[c];
-      placeRoom();
+      placePanels();
       shadowsDirty = true;
     },
     resize,
     frame(dt, focus, look) {
       const d = Math.min(dt, 0.1);
       state.t += d;
-      state.yaw = damp(state.yaw, look.x * 0.16, 2.2, d);
-      state.lift = damp(state.lift, -look.y * 0.18, 2.2, d);
-      state.keyX = damp(state.keyX, look.x, 1.6, d);
-      for (const k of ["build", "automate", "grow"] as Pillar[]) state.focus[k] = damp(state.focus[k], focus[k], 4.5, d);
+      state.aimX = damp(state.aimX, look.x, 1.8, d);
+      state.aimY = damp(state.aimY, look.y, 1.8, d);
+      state.par = damp(state.par, look.x, 1.2, d);
+      for (const k of PILLARS) state.focus[k] = damp(state.focus[k], focus[k], 3.2, d);
+      apply(d, false);
       draw();
     },
     snap(focus, look = { x: 0, y: 0 }, t = 0) {
       state.t = t;
-      state.yaw = look.x * 0.16;
-      state.lift = -look.y * 0.18;
-      state.keyX = look.x;
+      state.aimX = look.x;
+      state.aimY = look.y;
+      state.par = look.x;
       Object.assign(state.focus, focus);
       placeCamera();
-      apply();
+      apply(0, true);
     },
     still,
     project(pts) {
       placeCamera();
-      sculpt.updateMatrixWorld();
       return pts.map(([x, y, z]) => {
-        proj.set(x, y, z).applyMatrix4(sculpt.matrixWorld).project(camera);
+        proj.set(x, y, z).project(camera);
         return [(proj.x * 0.5 + 0.5) * 100, (0.5 - proj.y * 0.5) * 100];
       });
     },

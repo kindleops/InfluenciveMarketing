@@ -2,28 +2,31 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { brand } from "@/config/brand";
 import { declineSoftware, forceGl, gpuWorthTrying, rendererOptions } from "@/components/stage3/gpu";
 import { useFrame, useLive } from "@/components/stage3/home2/live/hooks";
 import type { Composition, Focus, Instrument, Pillar } from "./instrument";
 import s from "./conceptA.module.css";
 
-/* Concept A, "Architectural Intelligence".
+/* Concept A, "Architectural Intelligence": the light router.
 
-   One commissioned piece in a concrete gallery: a machined instrument whose
-   three parts are the three things the studio does, joined by one glass
-   spine that carries the light between them (see instrument.ts).
+   An optical installation in a dark gallery (see instrument.ts). One beam of
+   white light enters a row of glass prisms on a machined plinth; three
+   routing prisms send it across the room to three honed panels on the wall:
+   Build, Automate, Grow. The headline is set on the wall as the exhibition
+   title; the pillars are the panels' wall captions.
 
-   Poster first: an offline render of the same scene (photographic: jittered
-   accumulation, depth of field, planar reflection) is the server render,
-   the reduced-motion view and the no-WebGL view. Hovering or focusing a
-   pillar lights its part of the sculpture: on the poster path through a
-   pre-rendered light layer (the difference that part's light makes, added
-   over the poster), on the live path in the scene itself. three.js loads
-   after first paint, only on a capable GPU without reduced motion, compiles
-   with compileAsync before the first frame, draws at 30 fps only while the
-   hero is on screen and the tab is visible, adapts its pixel ratio, and is
-   disposed on unmount. */
+   Choosing a pillar (hover, focus or tap) turns the prisms so the whole beam
+   routes to that panel. On the poster path that change is a pre-rendered
+   state of the same scene, cropped to the region that changes and cross-
+   faded over the poster; on the live path the prisms turn in the scene and
+   the pointer re-aims the lamp, moving the beam, its landing points and the
+   caustics.
+
+   Poster first: the offline render is the server render, the reduced-motion
+   view and the no-WebGL view. three.js loads after first paint, only on a
+   capable GPU without reduced motion, compiles with compileAsync before the
+   first frame, draws at 30 fps only while the hero is on screen and the tab
+   is visible, adapts its pixel ratio, and is disposed on unmount. */
 
 const P = "/stage3/concepts/a/";
 const PORTRAIT = "(max-aspect-ratio: 4/5)";
@@ -36,23 +39,33 @@ const PILLARS: { id: Pillar; n: string; name: string; href: string; line: string
 
 const NONE: Focus = { build: 0, automate: 0, grow: 0 };
 
-function Poster({ name, alt }: { name: "base" | Pillar; alt?: string }) {
-  const base = name === "base";
-  const fallback = base ? "jpg" : "webp";
+function Poster() {
   return (
-    <picture className={base ? s.poster : s.light} data-p={base ? undefined : name}>
-      <source media={PORTRAIT} srcSet={`${P}mob-${name}.avif`} type="image/avif" />
-      <source media={PORTRAIT} srcSet={`${P}mob-${name}.${fallback}`} />
-      <source srcSet={base ? `${P}desk-base-1200.avif 1200w, ${P}desk-base.avif 2400w` : `${P}desk-${name}.avif 2400w`} sizes="100vw" type="image/avif" />
+    <picture className={s.poster}>
+      <source media={PORTRAIT} srcSet={`${P}mob-base.avif`} type="image/avif" />
+      <source media={PORTRAIT} srcSet={`${P}mob-base.jpg`} />
+      <source srcSet={`${P}desk-base-1280.avif 1280w, ${P}desk-base-2400.avif 2400w, ${P}desk-base-3200.avif 3200w`} sizes="max(100vw, 177.8vh)" type="image/avif" />
       <img
-        src={`${P}desk-${name}.${fallback}`}
-        alt={alt ?? ""}
-        aria-hidden={alt ? undefined : true}
+        src={`${P}desk-base.jpg`}
+        alt="A dark concrete gallery. A machined lamp throws one beam of white light into a row of glass prisms on an aluminium plinth; three of the prisms send it on across the room, split into three beams that land on three stone panels on the wall."
         width={2400}
         height={1350}
-        fetchPriority={base ? "high" : "low"}
+        fetchPriority="high"
         decoding="async"
       />
+    </picture>
+  );
+}
+
+/* A pillar's state: the same scene with the prisms turned to route the whole
+   beam to that panel, cropped to the region that changes. */
+function State({ p }: { p: Pillar }) {
+  return (
+    <picture className={s.state} data-p={p}>
+      <source media={PORTRAIT} srcSet={`${P}mob-${p}.avif`} type="image/avif" />
+      <source media={PORTRAIT} srcSet={`${P}mob-${p}.webp`} type="image/webp" />
+      <source srcSet={`${P}desk-${p}-1200.avif 746w, ${P}desk-${p}.avif 1398w`} sizes="max(58vw, 103vh)" type="image/avif" />
+      <img src={`${P}desk-${p}.webp`} alt="" aria-hidden="true" fetchPriority="low" decoding="async" />
     </picture>
   );
 }
@@ -65,7 +78,7 @@ export function ConceptA() {
   const focusRef = useRef<Focus>({ ...NONE });
   const look = useRef({ x: 0, y: 0 });
   const [focus, setFocus] = useState<Pillar | null>(null);
-  const [lights, setLights] = useState(false);
+  const [states, setStates] = useState(false);
   const [gl, setGl] = useState(false);
   const [ready, setReady] = useState(false);
   const pace = useRef<((ms: number) => void) | null>(null);
@@ -75,14 +88,14 @@ export function ConceptA() {
     focusRef.current = { build: p === "build" ? 1 : 0, automate: p === "automate" ? 1 : 0, grow: p === "grow" ? 1 : 0 };
   }, []);
 
-  // The light layers are small; fetch them once the poster has painted.
+  // The routed states are fetched once the poster has painted.
   useEffect(() => {
-    const id = window.setTimeout(() => setLights(true), 1200);
+    const id = window.setTimeout(() => setStates(true), 1200);
     return () => window.clearTimeout(id);
   }, []);
 
-  // Pointer: a fine pointer orbits gently and moves the key light; a touch
-  // drag across the stage turns the piece and springs back on release.
+  // Pointer: a fine pointer re-aims the lamp; a touch drag across the stage
+  // swings it and lets it settle back on release.
   useEffect(() => {
     const el = heroRef.current;
     if (!el || reduced) return;
@@ -256,31 +269,26 @@ export function ConceptA() {
     <section ref={heroRef} className={s.hero} aria-labelledby="hero-title" data-focus={focus ?? undefined}>
       <div className={s.frame}>
         <div ref={stageRef} className={s.stage} data-gl={gl || undefined} data-ready={ready || undefined}>
-          <Poster
-            name="base"
-            alt="A machined sculpture in a concrete gallery: a fluted aluminium drum, a clear glass sphere holding a lattice of cobalt light inside three nested gimbal rings, and a glass spire ringed with collars, all joined by one glass spine."
-          />
-          {lights ? (["build", "automate", "grow"] as Pillar[]).map((p) => <Poster key={p} name={p} />) : null}
+          <Poster />
+          {states ? (["build", "automate", "grow"] as Pillar[]).map((p) => <State key={p} p={p} />) : null}
           <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />
         </div>
       </div>
       <div className={s.shade} aria-hidden="true" />
 
       <div className={s.copy}>
-        <p className={s.kicker}>{brand.name} · Design and engineering studio</p>
         <h1 id="hero-title" className={s.h1}>
-          We engineer software, AI automation and growth.
+          <span>We engineer software,</span> <span>AI automation and growth.</span>
         </h1>
-        <p className={s.lead}>
-          One studio designs and builds the web apps your business runs on, puts AI agents to work inside them with people signing off, and brings demand in
-          through search, paid media and conversion.
-        </p>
-        <Link href="/start" className={s.primary}>
-          Start a project
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </Link>
+        <div className={s.act}>
+          <p className={s.lead}>One studio, one system: the software you run on, the agents inside it, the demand that finds it.</p>
+          <Link href="/start" className={s.primary}>
+            Start a project
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </Link>
+        </div>
       </div>
 
       <nav className={s.pillars} aria-label="What we do">
