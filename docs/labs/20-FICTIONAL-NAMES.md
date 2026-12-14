@@ -375,3 +375,6 @@ way.
 - Solid Wall Retrofit Group is renamed **Lathbrook Masonry Circle** in the citation demo.
 - "Field 4, a fictional instrument" now reads "The Datumvale model 4 survey scanner, a fictional product".
 - Fenwright is unchanged: the founder's decision.
+- Wrenmoor was then replaced by **Harrowfield**, the research's second alternative, because the
+  main Ascervon site already uses "Wrenmoor House" as a fictional hotel in its hospitality
+  pages (`src/components/stage3/hospitality/*`), and the Composer's studio should not share it.

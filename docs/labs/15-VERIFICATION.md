@@ -57,7 +57,7 @@ devices remain a launch task.
     browsers);
   - every interaction path (each component's own test notes on its page cover more).
 
-## 4. Results: run of 2026-12-14 17:52 UTC (round two, F-15D and F-16D)
+## 4. Results: run of 2026-12-14 19:09 UTC (round two, F-15D and F-16D)
 
 After the round-two redesign every component changed version (most to 0.2.0, with tokenised
 colours, light schemes and new options, all backward compatible). The harness is unchanged:
@@ -79,7 +79,7 @@ still running.
 | `mega-menu` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
 | `optical-glass` | 0.2.0 | ok | yes | 3 | clean | clean | clean |
 | `trace-waterfall` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
-| `width-axis-headline` | 0.3.0 | ok | yes | 2 | clean | clean | clean |
+| `width-axis-headline` | 0.3.1 | ok | yes | 2 | clean | clean | clean |
 | `wipe-comparator` | 0.2.0 | ok | yes | 2 | clean | clean | clean |
 
 All 30 browser runs are clean. An earlier run the same day found one real defect: the
