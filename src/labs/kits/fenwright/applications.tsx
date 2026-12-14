@@ -458,12 +458,265 @@ export function SocialPortrait({ wdth, pen, id }: AppProps) {
   );
 }
 
+/* ---------- compliments slip, 210 x 99 mm (DL) ---------- */
+
+export function ComplimentSlip({ wdth, pen, id }: AppProps) {
+  const W = 210;
+  const H = 99;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
+      <title id={`${id}-t`}>{`Fenwright compliments slip, 210 by 99 mm: the lockup, "With compliments", three writing rules and the section line in survey red. ${NOTICE}.`}</title>
+      <rect width={W} height={H} style={{ fill: PAPER }} />
+      <MarkG x={18} y={13} size={12} />
+      <WordG x={33} y={16.6} cap={4.4} wdth={wdth} pen={pen} />
+      <T x={W - 18} y={22.4} size={7.2} anchor="end" serif weight={380}>
+        With compliments
+      </T>
+      <path d={`M0 34H${W}`} style={{ stroke: RED, strokeWidth: 0.35, strokeDasharray: "8 1.6 1.2 1.6" }} />
+      <path d={`M${W - 30} 34H${W - 20}L${W - 30} 24Z`} style={{ fill: RED }} />
+      {[50, 60, 70].map((y) => (
+        <path key={y} d={`M18 ${y}H${W - 18}`} style={{ stroke: "var(--fw-concrete)", strokeWidth: 0.2 }} />
+      ))}
+      <path d={`M18 81H${W - 18}`} style={{ stroke: INK, strokeWidth: 0.25 }} />
+      <T x={18} y={87} size={2.5} weight={560} wdth={82}>
+        Fenwright · Architects
+      </T>
+      <T x={18} y={91.4} size={2.5} wdth={84}>
+        studio@fenwright.example
+      </T>
+      <T x={W - 18} y={87} size={2.5} anchor="end" wdth={84} fill="var(--fw-graphite)">
+        {NOTICE}
+      </T>
+      <T x={W - 18} y={91.4} size={2.5} anchor="end" wdth={84} fill="var(--fw-graphite)">
+        Example stationery: no real client, project or person.
+      </T>
+    </svg>
+  );
+}
+
+/* ---------- drawing tube: wrap label, 263 x 110 mm, for an 80 mm tube ---------- */
+
+const TUBE = { d: 80, len: 620, label: { w: 263, h: 110, overlap: 12 } };
+const PANEL = (TUBE.label.w - TUBE.label.overlap) / 4;
+
+function TubeArtwork({ wdth, pen, id }: AppProps) {
+  const { w, h, overlap } = TUBE.label;
+  const b = BUILDINGS["the-weighhouse"];
+  const sheets = [
+    ["FW-02-01", "Section A–A"],
+    ["FW-02-02", "Ground floor plan"],
+    ["FW-02-03", "South elevation"],
+    ["FW-02-04", "Axonometric"],
+  ];
+  return (
+    <g>
+      <rect width={w} height={h} style={{ fill: PAPER }} />
+      {/* panel 1: the mark, which faces you when the tube stands on the desk */}
+      <MarkG x={PANEL / 2 - 20} y={16} size={40} pen={2.4} />
+      <WordG x={PANEL / 2 - wordWidth(4.4, wdth, pen) / 2} y={66} cap={4.4} wdth={wdth} pen={pen} />
+      <T x={PANEL / 2} y={76} size={2.4} anchor="middle" weight={520} wdth={80} tracking={0.08} upper fill="var(--fw-graphite)">
+        Architects
+      </T>
+      {/* panel 2: what is inside */}
+      <T x={PANEL + 6} y={18} size={2.4} weight={560} wdth={80} tracking={0.08} upper fill="var(--fw-graphite)">
+        Drawings enclosed
+      </T>
+      <T x={PANEL + 6} y={30} size={8.4} weight={560} wdth={wdth}>
+        The Weighhouse
+      </T>
+      {sheets.map(([no, title], i) => (
+        <g key={no}>
+          <path d={`M${PANEL + 6} ${38 + i * 9}H${2 * PANEL - 6}`} style={{ stroke: "var(--fw-rule)", strokeWidth: 0.2 }} />
+          <T x={PANEL + 6} y={44 + i * 9} size={2.8} weight={600} wdth={76}>
+            {no}
+          </T>
+          <T x={PANEL + 22} y={44 + i * 9} size={2.8} wdth={84}>
+            {title}
+          </T>
+        </g>
+      ))}
+      <T x={PANEL + 6} y={81} size={2.4} wdth={84} fill="var(--fw-graphite)">
+        Four sheets · A1 · Rev B · 16.11.26
+      </T>
+      {/* panel 3: address */}
+      {[
+        ["To", "A cooperative of furniture makers (fictional)"],
+        ["From", "Fenwright, studio@fenwright.example"],
+        ["Handling", "Roll, do not fold. Keep dry."],
+      ].map(([k, v], i) => (
+        <g key={k}>
+          <T x={2 * PANEL + 6} y={18 + i * 17} size={2.2} weight={560} wdth={80} tracking={0.08} upper fill="var(--fw-graphite)">
+            {k}
+          </T>
+          <T x={2 * PANEL + 6} y={23.6 + i * 17} size={2.7} wdth={82}>
+            {v.length > 30 ? v.slice(0, v.lastIndexOf(" ", 30)) : v}
+          </T>
+          {v.length > 30 ? (
+            <T x={2 * PANEL + 6} y={27.4 + i * 17} size={2.7} wdth={82}>
+              {v.slice(v.lastIndexOf(" ", 30) + 1)}
+            </T>
+          ) : null}
+        </g>
+      ))}
+      {/* panel 4: the building, in elevation */}
+      <DrawingMarks view={elevation(b, { annotate: false })} id={`${id}-el`} x={3 * PANEL + 4} y={12} width={PANEL - 8} height={56} />
+      <T x={3 * PANEL + 6} y={76} size={2.4} wdth={84} fill="var(--fw-graphite)">
+        South elevation · existing in black
+      </T>
+      {/* the section line runs right round the tube */}
+      <path d={`M0 90H${w - overlap}`} style={{ stroke: RED, strokeWidth: 0.5, strokeDasharray: "9 1.8 1.4 1.8" }} />
+      <path d={`M${PANEL / 2 + 14} 90H${PANEL / 2 + 26}L${PANEL / 2 + 14} 78Z`} style={{ fill: RED }} />
+      <T x={6} y={h - 7} size={2.2} wdth={84} fill="var(--fw-graphite)">
+        {NOTICE}
+      </T>
+      <defs>
+        <pattern id={`${id}-glue`} patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(45)">
+          <path d="M0 0V2.4" style={{ stroke: "var(--fw-concrete)", strokeWidth: 0.3 }} />
+        </pattern>
+      </defs>
+      <rect x={w - overlap} y={0} width={overlap} height={h} style={{ fill: `url(#${id}-glue)` }} />
+    </g>
+  );
+}
+
+/** The wrap label laid flat, with crop marks, panel guides and the glue overlap. */
+export function TubeLabel({ wdth, pen, id }: AppProps) {
+  const { w, h, overlap } = TUBE.label;
+  const B = 3;
+  const SL = 9;
+  return (
+    <svg viewBox={`${-B - SL} ${-B - SL - 6} ${w + 2 * (B + SL)} ${h + 2 * (B + SL) + 6}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
+      <title id={`${id}-t`}>{`Fenwright drawing tube wrap label, 263 by 110 mm for an 80 mm tube: the mark, the list of enclosed drawings, the address and an elevation, with a 12 mm glue overlap. ${NOTICE}.`}</title>
+      <rect x={-B - SL} y={-B - SL - 6} width={w + 2 * (B + SL)} height={h + 2 * (B + SL) + 6} style={{ fill: "#ffffff" }} />
+      {cropMarks(w, h, B, SL)}
+      <TubeArtwork wdth={wdth} pen={pen} id={id} />
+      {[1, 2, 3].map((i) => (
+        <path key={i} d={`M${i * PANEL} ${-B - 4}V${-B - 1}M${i * PANEL} ${h + B + 1}V${h + B + 4}`} style={{ stroke: "#000", strokeWidth: 0.15 }} />
+      ))}
+      {["1 Front", "2 Contents", "3 Address", "4 Elevation"].map((n, i) => (
+        <T key={n} x={i * PANEL + PANEL / 2} y={-B - 6} size={2} anchor="middle" fill="#000000" wdth={82}>
+          {`Panel ${n}`}
+        </T>
+      ))}
+      <T x={w - overlap / 2} y={-B - 6} size={2} anchor="middle" fill="#000000" wdth={82}>
+        Glue
+      </T>
+      <T x={-B - SL + 1} y={h + B + SL - 2.4} size={1.9} fill="#000000" wdth={82}>
+        {`Fenwright · drawing tube wrap label · 263 × 110 mm (251 mm circumference + 12 mm overlap), 3 mm bleed · ${NOTICE}`}
+      </T>
+    </svg>
+  );
+}
+
+/** The tube standing on the desk, drawn in elevation: lines close up towards the edges to show the curve. */
+export function TubeElevation({ wdth, pen, id }: AppProps) {
+  const { d, len } = TUBE;
+  const lab = TUBE.label;
+  const cap = 22;
+  const x0 = 40;
+  const y0 = 30;
+  const labelY = y0 + cap + 150;
+  // the label's front panel faces us; show a little of its neighbours
+  const shift = x0 + d / 2 - PANEL / 2;
+  const curve = [0.04, 0.1, 0.2, 0.33].flatMap((f) => [x0 + d * f, x0 + d * (1 - f)]);
+  return (
+    <svg viewBox={`0 0 ${d + 120} ${len + y0 + 60}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
+      <title id={`${id}-t`}>{`Elevation of a Fenwright drawing tube, 80 mm across and 620 mm tall, with its end cap and the wrap label's front panel. ${NOTICE}.`}</title>
+      <rect width={d + 120} height={len + y0 + 60} style={{ fill: PAPER }} />
+      <defs>
+        <clipPath id={`${id}-clip`}>
+          <rect x={x0} y={labelY} width={d} height={lab.h} />
+        </clipPath>
+      </defs>
+      <rect x={x0} y={y0 + cap} width={d} height={len - cap} style={{ fill: PAPER, stroke: INK, strokeWidth: 0.8 }} />
+      <g clipPath={`url(#${id}-clip)`}>
+        <g transform={`translate(${shift} ${labelY})`}>
+          <TubeArtwork wdth={wdth} pen={pen} id={`${id}-art`} />
+        </g>
+      </g>
+      <rect x={x0} y={labelY} width={d} height={lab.h} style={{ fill: "none", stroke: INK, strokeWidth: 0.4 }} />
+      {curve.map((x, i) => (
+        <path key={i} d={`M${x} ${y0 + cap}V${y0 + len}`} style={{ stroke: "var(--fw-concrete)", strokeWidth: 0.35 }} />
+      ))}
+      <rect x={x0 - 3} y={y0} width={d + 6} height={cap} style={{ fill: INK }} />
+      <rect x={x0 - 3} y={y0 + len - 4} width={d + 6} height={8} style={{ fill: INK }} />
+      <path d={`M${x0 - 20} ${y0 + len + 4}H${x0 + d + 20}`} style={{ stroke: INK, strokeWidth: 1.4 }} />
+      {/* dimensions */}
+      <path d={`M${x0} ${y0 - 14}H${x0 + d}M${x0} ${y0 - 18}V${y0 - 10}M${x0 + d} ${y0 - 18}V${y0 - 10}`} style={{ stroke: INK, strokeWidth: 0.4, fill: "none" }} />
+      <T x={x0 + d / 2} y={y0 - 18} size={8} anchor="middle" wdth={80}>
+        ⌀ 80
+      </T>
+      <path d={`M${x0 + d + 22} ${y0}V${y0 + len}M${x0 + d + 18} ${y0}H${x0 + d + 26}M${x0 + d + 18} ${y0 + len}H${x0 + d + 26}`} style={{ stroke: INK, strokeWidth: 0.4, fill: "none" }} />
+      <g transform={`translate(${x0 + d + 34} ${y0 + len / 2}) rotate(-90)`}>
+        <T x={0} y={0} size={8} anchor="middle" wdth={80}>
+          620
+        </T>
+      </g>
+      <path d={`M${x0 - 14} ${labelY + 90}H${x0 + d + 14}`} style={{ stroke: RED, strokeWidth: 0.6, strokeDasharray: "9 2 1.5 2" }} />
+    </svg>
+  );
+}
+
+/* ---------- site board, 1200 x 900 mm ---------- */
+
+export function SiteBoard({ wdth, pen, id }: AppProps) {
+  const W = 1200;
+  const H = 900;
+  const b = BUILDINGS["long-room"];
+  const rows = [
+    ["Architect", "Fenwright (fictional practice)"],
+    ["Client", "The school (fictional)"],
+    ["Contractor", "To be appointed"],
+    ["Work starts", "Spring 2027 · example date"],
+    ["Questions", "studio@fenwright.example"],
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} data-export={id} style={{ display: "block", height: "auto", justifySelf: "stretch" }}>
+      <title id={`${id}-t`}>{`Fenwright site board, 1200 by 900 mm, for Long Room: the project name, its plan, the team and the section marker. ${NOTICE}.`}</title>
+      <rect width={W} height={H} style={{ fill: INK }} />
+      <T x={60} y={92} size={24} weight={560} wdth={80} tracking={0.08} upper fill={PAPER}>
+        Site board · Long Room
+      </T>
+      <T x={60} y={220} size={118} weight={wdth > 80 ? 500 : 540} wdth={wdth} fill={PAPER}>
+        Long Room
+      </T>
+      <T x={60} y={282} size={40} wdth={86} fill={PAPER}>
+        A new library for the school, in eight timber bays.
+      </T>
+      <path d={`M0 340H${W}`} style={{ stroke: RED, strokeWidth: 4, strokeDasharray: "48 10 8 10" }} />
+      <path d={`M${W - 150} 340H${W - 70}L${W - 150} 260Z`} style={{ fill: RED }} />
+      <DrawingMarks view={plan(b, 0, { annotate: false })} id={`${id}-plan`} x={44} y={380} width={560} height={360} palette={{ ink: PAPER, paper: INK, accent: RED, concrete: "var(--fw-graphite)", tone: INK, glass: INK, font: SANS }} />
+      {rows.map(([k, v], i) => (
+        <g key={k}>
+          <path d={`M650 ${398 + i * 70}H${W - 60}`} style={{ stroke: PAPER, strokeWidth: 1, strokeOpacity: 0.5 }} />
+          <T x={650} y={430 + i * 70} size={20} weight={560} wdth={80} tracking={0.08} upper fill={PAPER}>
+            {k}
+          </T>
+          <T x={650} y={458 + i * 70} size={28} wdth={86} fill={PAPER}>
+            {v}
+          </T>
+        </g>
+      ))}
+      <rect x={0} y={770} width={W} height={130} style={{ fill: PAPER }} />
+      <MarkG x={60} y={790} size={90} />
+      <WordG x={172} y={815} cap={40} wdth={wdth} pen={pen} />
+      <T x={W - 60} y={850} size={24} anchor="end" wdth={84}>
+        {NOTICE}
+      </T>
+    </svg>
+  );
+}
+
 export const APPLICATION_FILES: { id: string; file: string; title: string }[] = [
   { id: "app-card-front", file: "applications/business-card-front.svg", title: "Business card, front" },
   { id: "app-card-back", file: "applications/business-card-back.svg", title: "Business card, back" },
   { id: "app-letterhead", file: "applications/letterhead-a4.svg", title: "Letterhead, A4" },
+  { id: "app-compliments", file: "applications/compliments-slip-dl.svg", title: "Compliments slip, 210 × 99 mm" },
+  { id: "app-tube-label", file: "applications/drawing-tube-wrap-label.svg", title: "Drawing tube wrap label, 263 × 110 mm" },
+  { id: "app-tube", file: "applications/drawing-tube-elevation.svg", title: "Drawing tube, elevation" },
   { id: "app-title-block", file: "applications/drawing-sheet-a3.svg", title: "Drawing sheet with title block, A3" },
   { id: "app-hoarding", file: "applications/site-hoarding.svg", title: "Site hoarding, 2440 × 1220 mm" },
+  { id: "app-site-board", file: "applications/site-board.svg", title: "Site board, 1200 × 900 mm" },
   { id: "app-social-square", file: "applications/social-square.svg", title: "Social post, square" },
   { id: "app-social-portrait", file: "applications/social-portrait.svg", title: "Social post, portrait" },
 ];

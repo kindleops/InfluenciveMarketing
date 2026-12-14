@@ -25,8 +25,8 @@ export function Tutorial() {
       </p>
       <h3>It adapts to its slot</h3>
       <p>
-        The switch to the phone sheet happens when the navigation itself is narrower than 900px, using a container query. Drag the stage width in the demo to
-        see it. Give the menu the full width of your header.
+        The switch to the phone sheet happens when the navigation itself is narrower than 900px, using a container query. Press Phone width on the stage to
+        see it, or close the stage&apos;s Controls panel to give it the full width. Give the menu the full width of your header.
       </p>
       <h3>With Next.js</h3>
       <pre tabIndex={0}>

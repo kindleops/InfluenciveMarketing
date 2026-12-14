@@ -172,7 +172,7 @@
 .spread {
   border: 1px solid var(--l-line-2);
   background: var(--fw-paper);
-  color: var(--fw-ink);
+  color: var(--fw-text-ink, var(--fw-ink));
   font-family: var(--fw-sans);
   font-variation-settings: "wdth" 90;
   scroll-margin-top: 72px;
@@ -207,7 +207,7 @@
   text-transform: uppercase;
   font-weight: 540;
   font-variation-settings: "wdth" 82;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .runningHead {
@@ -268,7 +268,7 @@
   text-transform: uppercase;
   font-weight: 560;
   font-variation-settings: "wdth" 82;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .h2 {
@@ -308,7 +308,7 @@
 .small {
   font-size: 13px;
   line-height: 1.45;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .num {
@@ -349,7 +349,7 @@
   text-transform: uppercase;
   font-weight: 560;
   font-variation-settings: "wdth" 82;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .coverWord {
@@ -404,7 +404,7 @@
 .contents a span:first-child,
 .contents a span:last-child {
   font-variant-numeric: tabular-nums;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   font-size: 13px;
 }
 
@@ -445,12 +445,12 @@
 .conventions p {
   font-size: 13px;
   line-height: 1.4;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .conventions strong {
   display: block;
-  color: var(--fw-ink);
+  color: var(--fw-text-ink, var(--fw-ink));
   font-weight: 600;
 }
 
@@ -496,7 +496,7 @@
 }
 
 .minSizes dt {
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .misuse {
@@ -509,7 +509,7 @@
   display: grid;
   gap: 6px;
   font-size: 13px;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .misuse svg {
@@ -554,7 +554,7 @@
 }
 
 .swatchMeta dt {
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .swatchMeta dd {
@@ -565,7 +565,7 @@
 .swatchRole {
   font-size: 13px;
   line-height: 1.4;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 .derived {
@@ -599,7 +599,7 @@
 }
 
 .derivedRole {
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 @media (max-width: 520px) {
@@ -645,7 +645,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 560;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   border-bottom: 1px solid var(--fw-ink);
 }
 
@@ -672,7 +672,7 @@
 }
 
 .fail {
-  color: var(--fw-accent-text);
+  color: var(--fw-text-accent, var(--fw-accent-text));
 }
 
 /* ---------- type ---------- */
@@ -775,7 +775,7 @@
 
 .views figcaption {
   font-size: 12px;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   border-top: 1px solid var(--fw-rule);
   padding-top: 6px;
 }
@@ -850,7 +850,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 560;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
 }
 
 /* ---------- applications ---------- */
@@ -882,7 +882,7 @@
   align-items: center;
   gap: 8px 16px;
   font-size: 13px;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   border-top: 1px solid var(--fw-ink);
   padding-top: 8px;
 }
@@ -899,7 +899,7 @@
   padding: 6px 12px;
   border: 1px solid var(--fw-ink);
   background: transparent;
-  color: var(--fw-ink);
+  color: var(--fw-text-ink, var(--fw-ink));
   font: inherit;
   font-size: 13px;
   font-weight: 560;
@@ -911,7 +911,7 @@
 
 .appButtons button:hover,
 .appButtons a:hover {
-  background: var(--fw-ink);
+  background: var(--fw-text-ink, var(--fw-ink));
   color: var(--fw-paper);
 }
 
@@ -935,7 +935,7 @@
 }
 
 .appSheet {
-  grid-column: 1 / span 7;
+  grid-column: 7 / -1;
 }
 
 .appSheet > svg,
@@ -983,7 +983,7 @@
   padding: 0 10px;
   border-bottom: 1px solid var(--fw-ink);
   font-size: 11px;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   font-family: var(--l-code);
 }
 
@@ -1056,7 +1056,7 @@
   max-height: 420px;
   overflow: auto;
   padding: 16px;
-  background: var(--fw-ink);
+  background: var(--fw-text-ink, var(--fw-ink));
   color: var(--fw-paper);
   font-family: var(--l-code);
   font-size: 12px;
@@ -1079,7 +1079,7 @@
   border: 0;
   border-bottom: 1px solid var(--fw-rule);
   background: transparent;
-  color: var(--fw-ink);
+  color: var(--fw-text-ink, var(--fw-ink));
   font: inherit;
   font-size: 15px;
   font-weight: 560;
@@ -1096,12 +1096,12 @@
 .downloads span {
   font-weight: 420;
   font-size: 12px;
-  color: var(--fw-graphite);
+  color: var(--fw-text-graphite, var(--fw-graphite));
   text-align: right;
 }
 
 .downloads .zipButton {
-  background: var(--fw-ink);
+  background: var(--fw-text-ink, var(--fw-ink));
   color: var(--fw-paper);
   padding: 14px 12px;
 }
@@ -1143,9 +1143,9 @@
 }
 
 .back .primary {
-  background: var(--fw-ink);
+  background: var(--fw-text-ink, var(--fw-ink));
   color: var(--fw-paper);
-  border-color: var(--fw-ink);
+  border-color: var(--fw-text-ink, var(--fw-ink));
 }
 
 /* ---------- customiser ---------- */
@@ -1446,4 +1446,293 @@
     background: Highlight;
     border-color: Highlight;
   }
+}
+
+/* ---------- refinement: notices, import, launch campaign, miniature ---------- */
+
+/* The fictional notices keep a readable ink whatever the customiser chose. */
+.noticeText,
+.coverNotice,
+.back > p:first-of-type,
+.runningFoot .noticeText {
+  color: var(--fw-notice-ink, var(--fw-ink));
+}
+
+.importNotice {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--l-brand);
+  border-left-width: 4px;
+  background: var(--l-pane, var(--l-field-2));
+  color: var(--l-ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.importNotice[data-bad] {
+  border-color: var(--l-line-2);
+}
+
+.importNotice p {
+  margin: 0;
+}
+
+.importTitle {
+  color: var(--l-ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.importNotice button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--l-line-2);
+  background: transparent;
+  color: var(--l-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.importNotice button:hover {
+  border-color: var(--l-ink);
+}
+
+@media (max-width: 560px) {
+  .importNotice {
+    flex-direction: column;
+  }
+}
+
+.minSpec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 28px;
+  padding: 18px;
+  border: 1px solid var(--fw-rule);
+}
+
+.minSpec figure {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.minSpec figcaption {
+  font-size: 12px;
+  color: var(--fw-text-graphite, var(--fw-graphite));
+  font-variant-numeric: tabular-nums;
+}
+
+.cGroup {
+  border-top: 1px solid var(--fw-ink);
+  margin-top: clamp(20px, 3vw, 40px);
+}
+
+.cHead {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: clamp(16px, 2.4vw, 28px) clamp(20px, 3.2vw, 52px) 0;
+}
+
+.cHead .small {
+  max-width: 34em;
+}
+
+.cGroup .apps {
+  padding-top: clamp(16px, 2vw, 28px);
+}
+
+@media (max-width: 820px) {
+  .cHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.appSlip {
+  grid-column: 1 / span 7;
+}
+
+.appSlip > svg,
+.appTubeLabel > svg,
+.appTube > svg,
+.appBoard > svg {
+  box-shadow: 0 0 0 1px var(--fw-rule);
+}
+
+.appTube {
+  grid-column: 1 / span 3;
+}
+
+.appTubeLabel {
+  grid-column: 4 / -1;
+  align-self: center;
+}
+
+.appBoard {
+  grid-column: 1 / span 6;
+}
+
+.appPlan {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.capLeft {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 560;
+  font-variation-settings: "wdth" 82;
+  color: var(--fw-text-graphite, var(--fw-graphite));
+}
+
+.appWeb {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .appSlip,
+  .appTubeLabel,
+  .appBoard,
+  .appPlan,
+  .appSheet {
+    grid-column: 1 / -1;
+  }
+
+  .appTube {
+    grid-column: 1 / -1;
+    max-width: 240px;
+  }
+}
+
+.mini {
+  border: 1px solid var(--fw-ink);
+  display: grid;
+  min-width: 0;
+}
+
+.miniBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--fw-ink);
+}
+
+.miniUrl {
+  font-family: var(--l-code);
+  font-size: 12px;
+  color: var(--fw-text-graphite, var(--fw-graphite));
+}
+
+.miniPages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.miniPages button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--fw-rule);
+  background: var(--fw-paper);
+  color: var(--fw-text-ink, var(--fw-ink));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 520;
+  cursor: pointer;
+}
+
+.miniPages button[aria-pressed="true"] {
+  background: var(--fw-text-ink, var(--fw-ink));
+  border-color: var(--fw-text-ink, var(--fw-ink));
+  color: var(--fw-paper);
+}
+
+.miniViewport {
+  aspect-ratio: 16 / 10;
+  overflow: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  background: var(--fw-paper);
+}
+
+.miniViewport:focus-visible {
+  outline: 2px solid var(--fw-accent-text);
+  outline-offset: -2px;
+}
+
+.miniSite {
+  width: 1280px;
+  min-height: 0 !important;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.miniWait {
+  padding: 24px;
+  font-size: 14px;
+  color: var(--fw-text-graphite, var(--fw-graphite));
+}
+
+.miniFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px;
+  border-top: 1px solid var(--fw-ink);
+  font-size: 13px;
+  color: var(--fw-text-graphite, var(--fw-graphite));
+}
+
+.miniFoot a {
+  color: var(--fw-text-ink, var(--fw-ink));
+  font-weight: 560;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .miniViewport {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (forced-colors: active) {
+  .miniPages button[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.correct {
+  justify-self: start;
+  min-height: 40px;
+  margin: 4px 0 8px;
+  padding: 0 14px;
+  border: 1px solid var(--l-ink);
+  background: var(--l-ink);
+  color: var(--l-pane, var(--l-field));
+  font: inherit;
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
 }

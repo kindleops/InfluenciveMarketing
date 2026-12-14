@@ -1,0 +1,372 @@
+/* Interactive brand preview (homepage) and the kit plates (gallery).
+   Colours come from each kit's own tokens through --b-* and --fw-*. */
+
+.preview {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--l-line-2);
+  background: var(--l-field-2);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px 32px;
+  align-items: end;
+  padding: 20px clamp(16px, 2.5vw, 28px);
+  border-bottom: 1px solid var(--l-line);
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+}
+
+.tab {
+  font: inherit;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 18px 10px 0;
+  margin-right: 18px;
+  color: var(--l-ink-2);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--l-ink);
+  border-bottom-color: var(--l-ink);
+}
+
+.tab:hover {
+  color: var(--l-ink);
+}
+
+.tabName {
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tabName[data-brand="fenwright"] {
+  font-weight: 560;
+  font-variation-settings: "wdth" 68;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tabName[data-brand="halvarre"] {
+  font-family: var(--l-serif);
+  font-weight: 300;
+}
+
+.tabLine {
+  font-size: 12px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 85;
+}
+
+.presets {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.presetsLabel {
+  margin: 0;
+  font-size: 13px;
+  color: var(--l-ink-2);
+}
+
+.presetList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset {
+  font: inherit;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "dots name" "dots note";
+  gap: 0 10px;
+  align-items: center;
+  padding: 7px 12px 7px 8px;
+  min-height: 44px;
+  text-align: left;
+  color: var(--l-ink-2);
+  background: transparent;
+  border: 1px solid var(--l-line);
+  cursor: pointer;
+}
+
+.preset[aria-checked="true"] {
+  color: var(--l-ink);
+  border-color: var(--l-ink);
+}
+
+.preset:hover {
+  color: var(--l-ink);
+}
+
+.dots {
+  grid-area: dots;
+  display: flex;
+}
+
+.dots span {
+  width: 14px;
+  height: 28px;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.35);
+}
+
+.presetName {
+  grid-area: name;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.presetNote {
+  grid-area: note;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  max-width: 26ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.reveal {
+  animation: wipeIn 700ms var(--l-ease) both;
+}
+
+.reveal[data-dir="l"] {
+  animation-name: wipeInL;
+}
+
+@keyframes wipeIn {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes wipeInL {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  padding: clamp(20px, 4vw, 56px);
+  min-height: 520px;
+  background: var(--b-paper);
+  color: var(--b-ink);
+  transition: background-color 420ms var(--l-ease), color 420ms var(--l-ease);
+}
+
+.sheet[data-compact] {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding: clamp(18px, 3vw, 32px);
+  align-content: center;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+
+.lockup {
+  width: min(100%, 420px);
+  height: auto;
+  overflow: visible;
+}
+
+.hvLockup svg {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+}
+
+.fwLine {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 0.98;
+  font-weight: 540;
+  font-variation-settings: "wdth" 68;
+  letter-spacing: -0.01em;
+}
+
+.hvLine {
+  margin: 0;
+  font-family: var(--l-serif);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.02;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+.sheet[data-compact] .fwLine,
+.sheet[data-compact] .hvLine {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.swatches {
+  display: grid;
+  gap: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 420px;
+}
+
+.swatches li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--b-line);
+  font-size: 14px;
+}
+
+.chip {
+  width: 28px;
+  height: 20px;
+  box-shadow: inset 0 0 0 1px var(--b-line);
+}
+
+.swHex {
+  font-family: var(--l-code);
+  font-size: 12px;
+}
+
+.application {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.application svg {
+  width: min(100%, 440px);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.55);
+}
+
+.appCaption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.78;
+  justify-self: center;
+  text-align: center;
+}
+
+.hvApps {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.8fr);
+  gap: 16px;
+  align-items: end;
+}
+
+.hvStudy svg,
+.hvCarton svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.55);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px clamp(16px, 2.5vw, 28px);
+  border-top: 1px solid var(--l-line);
+}
+
+.notice {
+  margin: 0;
+  font-size: 13px;
+  color: var(--l-ink-2);
+  max-width: 70ch;
+}
+
+.open {
+  padding: 10px 14px;
+  background: var(--l-ink);
+  color: var(--l-field);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Gallery kit plate */
+.plate {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--l-field-2);
+}
+
+.plateBar {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--l-line);
+}
+
+.plate .presetNote {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .presetNote {
+    display: none;
+  }
+
+  .hvApps {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.9fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+
+  .sheet {
+    transition: none;
+  }
+}

@@ -4,12 +4,16 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { OpticalGlass, type GlassResolution, type OpticalGlassProps } from "@/labs/ui/optical-glass/OpticalGlass";
 import { glassSupport, parseHex, worstContrast, type Support, type Tier } from "@/labs/ui/optical-glass/glass-optics";
 import { Plate } from "./Plate";
-import { Check, Colour, CopyButton, Range, Segments, clamp, hexOr, oneOf, useLiveUrlState } from "./controls";
+import { PreviewStage } from "../../_site/stage/PreviewStage";
+import { installed } from "../../_site/stage/example-file";
+import { useStage } from "../../_site/stage/use-stage";
+import { Check, Colour, Range, Segments, clamp, hexOr, oneOf, useLiveUrlState } from "./controls";
 import s from "./demo.module.css";
 
-/* Live demonstration: glass panels over an original typographic plate, all
-   three tiers side by side, controls for every prop, settings in the URL,
-   and the current settings printed as JSX. */
+/* Live demonstration on the shared stage: glass panels over an original
+   typographic plate, controls for every prop, settings in the URL, the
+   current settings as JSX, and all three tiers side by side below. The
+   stage's light environment is the paper plate. */
 
 const TIERS = ["auto", "refract", "frost", "solid"] as const;
 const PROFILES = ["convex", "squircle", "chamfer"] as const;
@@ -21,7 +25,6 @@ const TINTS = [
 
 const DEFAULTS = {
   tier: "auto",
-  plate: "obsidian",
   profile: "convex",
   bezel: 16,
   thick: 22,
@@ -44,7 +47,6 @@ function accept(n: Settings): Settings {
   return {
     ...n,
     tier: oneOf(n.tier, TIERS, "auto"),
-    plate: oneOf(n.plate, ["paper", "obsidian"] as const, "obsidian"),
     profile: oneOf(n.profile, PROFILES, "convex"),
     bezel: clamp(n.bezel, 2, 48),
     thick: clamp(n.thick, 0, 64),
@@ -138,6 +140,7 @@ function TierPanel({ requested, glass, plate, support }: { requested: Tier; glas
 }
 
 export function Demo() {
+  const stage = useStage();
   const { value: v, set, reset, link } = useLiveUrlState(DEFAULTS, accept);
   const [support, setSupport] = useState<Support | null>(null);
   const [res, setRes] = useState<GlassResolution | null>(null);
@@ -173,7 +176,8 @@ export function Demo() {
     followPointer: v.follow,
     forceReducedMotion: v.still,
   };
-  const plate = v.plate as "paper" | "obsidian";
+  const plate = stage.env === "light" ? "paper" : "obsidian";
+  const small = narrow || stage.view === "phone";
   const worst = res ? worstContrast(parseHex(res.tint) ?? [0, 0, 0], parseHex(res.ink) ?? [1, 1, 1], res.opacity) : null;
 
   const jsx = [
@@ -198,149 +202,146 @@ export function Demo() {
     "</OpticalGlass>",
   ].join("\n");
 
+  const controls = (
+    <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the glass">
+      <Segments label="Tier" options={TIERS.map((t) => ({ v: t, label: t[0].toUpperCase() + t.slice(1) }))} value={v.tier as (typeof TIERS)[number]} onChange={(t) => set("tier", t)} />
+      <Segments
+        label="Bezel profile"
+        options={PROFILES.map((t) => ({ v: t, label: t[0].toUpperCase() + t.slice(1) }))}
+        value={v.profile as (typeof PROFILES)[number]}
+        onChange={(t) => set("profile", t)}
+      />
+      <fieldset className={s.group}>
+        <legend>Optics</legend>
+        <Range label="Bezel" unit="px" min={2} max={48} value={v.bezel} onChange={(x) => set("bezel", x)} />
+        <Range label="Thickness" unit="px" min={0} max={64} value={v.thick} onChange={(x) => set("thick", x)} />
+        <Range label="Refraction" min={1} max={2.4} step={0.01} digits={2} value={v.n} onChange={(x) => set("n", x)} hint="Index of refraction. Water 1.33, crown glass about 1.52, diamond 2.42." />
+        <Range label="Dispersion" min={0} max={1} step={0.05} digits={2} value={v.disp} onChange={(x) => set("disp", x)} />
+        <Range label="Blur" unit="px" min={0} max={16} step={0.5} digits={1} value={v.blur} onChange={(x) => set("blur", x)} />
+        <Range label="Saturation" min={0.5} max={2.5} step={0.1} digits={1} value={v.sat} onChange={(x) => set("sat", x)} />
+      </fieldset>
+      <fieldset className={s.group}>
+        <legend>Substrate and contrast</legend>
+        <Segments label="Tint" options={TINTS} value={TINTS.find((t) => t.v === v.tint)?.v ?? null} onChange={(t) => set("tint", t)} />
+        <Colour label="Custom tint" value={v.tint} onChange={(x) => set("tint", hexOr(x, v.tint))} />
+        <Check label="Choose the ink for me" checked={!v.ink} onChange={(on) => set("ink", on ? "" : (res?.ink ?? "#f4f2ee"))} />
+        {v.ink ? <Colour label="Ink" value={v.ink} onChange={(x) => set("ink", hexOr(x, v.ink))} /> : null}
+        <Range
+          label="Opacity"
+          min={0}
+          max={1}
+          step={0.01}
+          digits={2}
+          value={v.op}
+          onChange={(x) => set("op", x)}
+          hint="Requested. Below the contrast floor, the floor is used: try 0 and watch it hold."
+        />
+        <Segments
+          label="Contrast target"
+          options={[
+            { v: "AA", label: "AA 4.5:1" },
+            { v: "AAA", label: "AAA 7:1" },
+          ]}
+          value={v.aa as "AA" | "AAA"}
+          onChange={(x) => set("aa", x)}
+        />
+      </fieldset>
+      <fieldset className={s.group}>
+        <legend>Shape and light</legend>
+        <Range label="Radius" unit="px" min={0} max={40} value={v.radius} onChange={(x) => set("radius", x)} />
+        <Range label="Light angle" unit="°" min={-180} max={180} value={v.light} onChange={(x) => set("light", x)} />
+        <Check label="Light follows the pointer" checked={v.follow} onChange={(x) => set("follow", x)} />
+        <Check
+          label="Preview reduced motion"
+          checked={v.still}
+          onChange={(x) => set("still", x)}
+          hint="The rim light holds at the light angle. Your system setting does the same."
+        />
+      </fieldset>
+      <p className={s.panelNote}>The plate follows the stage: Light shows the paper plate, so the ink flips to keep its contrast.</p>
+    </form>
+  );
+
   return (
     <div className={s.demo}>
-      <div className={s.left}>
-        <figure className={s.stage}>
-          <div className={s.stageBox}>
-            <Plate tone={plate} />
-            <OpticalGlass as="nav" aria-label="This page" className={s.nav} {...glass} onResolve={onResolve}>
-              <span className={s.navMark}>Optical glass</span>
-              <span className={s.navLinks}>
-                <a href="#install">Install</a>
-                <a href="#tutorial">Tutorial</a>
-                <a href="#source">Source</a>
-              </span>
-            </OpticalGlass>
-            <OpticalGlass as="article" aria-label="Plano-convex lens, a fictional object" className={s.card} {...glass}>
-              <p className={s.cardKicker}>Fictional object · Example data</p>
-              <p className={s.cardTitle}>Plano-convex lens</p>
-              <dl className={s.spec}>
-                <dt>Focal length</dt>
-                <dd>100 mm</dd>
-                <dt>Diameter</dt>
-                <dd>40 mm</dd>
-                <dt>Glass</dt>
-                <dd>
-                  Crown, n<sub>d</sub> 1.52
-                </dd>
-              </dl>
-            </OpticalGlass>
-            <Lens key={narrow ? "n" : "w"} glass={glass} size={narrow ? 136 : 200} thick={v.thick} start={narrow ? { x: 0.42, y: 0.17 } : { x: 0.3, y: 0.42 }} />
-          </div>
-          <figcaption className={s.readout}>
-            <span>
-              <b>Received</b> {res ? res.tier : "…"}
+      <PreviewStage
+        stage={stage}
+        label="Optical glass, live preview"
+        slug="optical-glass"
+        component="OpticalGlass"
+        themes
+        code={jsx}
+        controls={controls}
+        onReset={reset}
+        link={link}
+        align="stretch"
+        phoneNote="The bezel map is redrawn for each panel's size once a resize settles, so refraction stays true at phone width."
+        example={() => ({
+          title: "Optical glass",
+          slug: "optical-glass",
+          component: "OpticalGlass",
+          imports: [`import { OpticalGlass } from "${installed("optical-glass", "OpticalGlass")}";`],
+          before: `/* Glass needs something behind it: here a striped ${plate} field. Put yours in its place. */\nconst field = "repeating-linear-gradient(90deg, ${plate === "paper" ? "#d9d5cc 0 3px, #f3f1ec 3px 14px" : "#f2efe8 0 3px, #0b0c0e 3px 14px"})";`,
+          jsx: `<div style={{ minHeight: 420, padding: 40, display: "grid", alignContent: "start", background: field }}>\n${jsx.replace("  {children}", '  <p style={{ margin: 0, fontSize: 20 }}>Plano-convex lens · example data</p>').replace(/^/gm, "  ")}\n</div>`,
+        })}
+      >
+        <div className={s.stageBox}>
+          <Plate tone={plate} />
+          <OpticalGlass as="nav" aria-label="This page" className={s.nav} {...glass} onResolve={onResolve}>
+            <span className={s.navMark}>Optical glass</span>
+            <span className={s.navLinks}>
+              <a href="#install">Install</a>
+              <a href="#tutorial">Tutorial</a>
+              <a href="#source">Source</a>
             </span>
-            <span>
-              <b>Ink</b> {res ? res.ink.toUpperCase() : "…"}
-            </span>
-            <span>
-              <b>Tint opacity</b> {res ? res.opacity.toFixed(3) : "…"} <i>requested {v.op.toFixed(2)}, floor {res ? res.floor.toFixed(3) : "…"}</i>
-            </span>
-            <span>
-              <b>Worst case</b> {worst ? `${worst.toFixed(2)}:1` : "…"} <i>over pure white or black, target {v.aa === "AAA" ? "7" : "4.5"}:1</i>
-            </span>
-            <span className={s.lensNote}>
-              The round glass is a full dome (bezel equal to its radius) at twice the thickness. It holds no text, so it has no floor. Drag it, or focus it and use
-              the arrow keys.
-            </span>
-          </figcaption>
-        </figure>
-
-        <section className={s.tiers} aria-labelledby="tiers-h">
-          <p id="tiers-h" className={s.tiersTitle}>
-            The same glass, each tier requested · {support ? `this browser: ${support.engine}` : "checking this browser"}
-          </p>
-          <div className={s.tierRow}>
-            {(["refract", "frost", "solid"] as const).map((t) => (
-              <TierPanel key={t} requested={t} glass={glass} plate={plate} support={support} />
-            ))}
-          </div>
-        </section>
-      </div>
-
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the glass">
-        <Segments label="Tier" options={TIERS.map((t) => ({ v: t, label: t[0].toUpperCase() + t.slice(1) }))} value={v.tier as (typeof TIERS)[number]} onChange={(t) => set("tier", t)} />
-        <Segments
-          label="Bezel profile"
-          options={PROFILES.map((t) => ({ v: t, label: t[0].toUpperCase() + t.slice(1) }))}
-          value={v.profile as (typeof PROFILES)[number]}
-          onChange={(t) => set("profile", t)}
-        />
-        <fieldset className={s.group}>
-          <legend>Optics</legend>
-          <Range label="Bezel" unit="px" min={2} max={48} value={v.bezel} onChange={(x) => set("bezel", x)} />
-          <Range label="Thickness" unit="px" min={0} max={64} value={v.thick} onChange={(x) => set("thick", x)} />
-          <Range label="Refraction" min={1} max={2.4} step={0.01} digits={2} value={v.n} onChange={(x) => set("n", x)} hint="Index of refraction. Water 1.33, crown glass about 1.52, diamond 2.42." />
-          <Range label="Dispersion" min={0} max={1} step={0.05} digits={2} value={v.disp} onChange={(x) => set("disp", x)} />
-          <Range label="Blur" unit="px" min={0} max={16} step={0.5} digits={1} value={v.blur} onChange={(x) => set("blur", x)} />
-          <Range label="Saturation" min={0.5} max={2.5} step={0.1} digits={1} value={v.sat} onChange={(x) => set("sat", x)} />
-        </fieldset>
-        <fieldset className={s.group}>
-          <legend>Substrate and contrast</legend>
-          <Segments label="Tint" options={TINTS} value={TINTS.find((t) => t.v === v.tint)?.v ?? null} onChange={(t) => set("tint", t)} />
-          <Colour label="Custom tint" value={v.tint} onChange={(x) => set("tint", hexOr(x, v.tint))} />
-          <Check label="Choose the ink for me" checked={!v.ink} onChange={(on) => set("ink", on ? "" : (res?.ink ?? "#f4f2ee"))} />
-          {v.ink ? <Colour label="Ink" value={v.ink} onChange={(x) => set("ink", hexOr(x, v.ink))} /> : null}
-          <Range
-            label="Opacity"
-            min={0}
-            max={1}
-            step={0.01}
-            digits={2}
-            value={v.op}
-            onChange={(x) => set("op", x)}
-            hint="Requested. Below the contrast floor, the floor is used: try 0 and watch it hold."
-          />
-          <Segments
-            label="Contrast target"
-            options={[
-              { v: "AA", label: "AA 4.5:1" },
-              { v: "AAA", label: "AAA 7:1" },
-            ]}
-            value={v.aa as "AA" | "AAA"}
-            onChange={(x) => set("aa", x)}
-          />
-        </fieldset>
-        <fieldset className={s.group}>
-          <legend>Shape and light</legend>
-          <Range label="Radius" unit="px" min={0} max={40} value={v.radius} onChange={(x) => set("radius", x)} />
-          <Range label="Light angle" unit="°" min={-180} max={180} value={v.light} onChange={(x) => set("light", x)} />
-          <Check label="Light follows the pointer" checked={v.follow} onChange={(x) => set("follow", x)} />
-          <Check
-            label="Preview reduced motion"
-            checked={v.still}
-            onChange={(x) => set("still", x)}
-            hint="The rim light holds at the light angle. Your system setting does the same."
-          />
-        </fieldset>
-        <Segments
-          label="Plate"
-          options={[
-            { v: "paper", label: "Paper" },
-            { v: "obsidian", label: "Obsidian" },
-          ]}
-          value={plate}
-          onChange={(x) => set("plate", x)}
-        />
-        <div className={s.actions}>
-          <CopyButton label="Copy link to these settings" text={link} />
-          <button type="button" className={s.ghost} onClick={reset}>
-            Reset
-          </button>
+          </OpticalGlass>
+          <OpticalGlass as="article" aria-label="Plano-convex lens, a fictional object" className={s.card} {...glass}>
+            <p className={s.cardKicker}>Fictional object · Example data</p>
+            <p className={s.cardTitle}>Plano-convex lens</p>
+            <dl className={s.spec}>
+              <dt>Focal length</dt>
+              <dd>100 mm</dd>
+              <dt>Diameter</dt>
+              <dd>40 mm</dd>
+              <dt>Glass</dt>
+              <dd>
+                Crown, n<sub>d</sub> 1.52
+              </dd>
+            </dl>
+          </OpticalGlass>
+          <Lens key={small ? "n" : "w"} glass={glass} size={small ? 136 : 200} thick={v.thick} start={small ? { x: 0.42, y: 0.17 } : { x: 0.3, y: 0.42 }} />
         </div>
-      </form>
+      </PreviewStage>
 
-      <div className={s.snippet}>
-        <div className={s.snippetHead}>
-          <p className={s.snippetLabel}>Current settings as code</p>
-          <CopyButton label="Copy JSX" text={() => jsx} className={s.ghost} />
+      <p className={s.readout}>
+        <span>
+          <b>Received</b> {res ? res.tier : "…"}
+        </span>
+        <span>
+          <b>Ink</b> {res ? res.ink.toUpperCase() : "…"}
+        </span>
+        <span>
+          <b>Tint opacity</b> {res ? res.opacity.toFixed(3) : "…"} <i>requested {v.op.toFixed(2)}, floor {res ? res.floor.toFixed(3) : "…"}</i>
+        </span>
+        <span>
+          <b>Worst case</b> {worst ? `${worst.toFixed(2)}:1` : "…"} <i>over pure white or black, target {v.aa === "AAA" ? "7" : "4.5"}:1</i>
+        </span>
+        <span className={s.lensNote}>
+          The round glass is a full dome (bezel equal to its radius) at twice the thickness. It holds no text, so it has no floor. Drag it, or focus it and use the
+          arrow keys.
+        </span>
+      </p>
+
+      <section className={s.tiers} aria-labelledby="tiers-h">
+        <h2 id="tiers-h" className={s.tiersTitle}>
+          The same glass, each tier requested · {support ? `this browser: ${support.engine}` : "checking this browser"}
+        </h2>
+        <div className={s.tierRow}>
+          {(["refract", "frost", "solid"] as const).map((t) => (
+            <TierPanel key={t} requested={t} glass={glass} plate={plate} support={support} />
+          ))}
         </div>
-        <pre className={s.code}>
-          <code>{jsx}</code>
-        </pre>
-      </div>
+      </section>
     </div>
   );
 }

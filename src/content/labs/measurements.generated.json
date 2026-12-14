@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-14",
+  "tool": "esbuild 0.28.2",
+  "method": "Every module the item installs, bundled with esbuild (ESM, minified, target es2020), React, React DOM and the JSX runtime external; CSS Modules written to a separate file. Sizes are gzip level 9 of the minified output, in bytes.",
+  "items": {
+    "agent-run-log": {
+      "modules": [
+        "src/labs/ui/agent-run-log/AgentRunLog.tsx",
+        "src/labs/ui/agent-run-log/run-replay.ts"
+      ],
+      "js": {
+        "minified": 11585,
+        "gzip": 4661
+      },
+      "css": {
+        "minified": 6815,
+        "gzip": 2103
+      },
+      "declaredJsKbGzip": 8,
+      "withinBudget": true
+    },
+    "approval-gate": {
+      "modules": [
+        "src/labs/ui/approval-gate/ApprovalGate.tsx"
+      ],
+      "js": {
+        "minified": 7668,
+        "gzip": 2962
+      },
+      "css": {
+        "minified": 4329,
+        "gzip": 1569
+      },
+      "declaredJsKbGzip": 4,
+      "withinBudget": true
+    },
+    "caustic-field": {
+      "modules": [
+        "src/labs/ui/caustic-field/CausticField.tsx"
+      ],
+      "js": {
+        "minified": 6593,
+        "gzip": 3288
+      },
+      "css": {
+        "minified": 670,
+        "gzip": 385
+      },
+      "declaredJsKbGzip": 3.5,
+      "withinBudget": true
+    },
+    "citation-answer": {
+      "modules": [
+        "src/labs/ui/citation-answer/CitationAnswer.tsx"
+      ],
+      "js": {
+        "minified": 6161,
+        "gzip": 2683
+      },
+      "css": {
+        "minified": 4670,
+        "gzip": 1590
+      },
+      "declaredJsKbGzip": 4,
+      "withinBudget": true
+    },
+    "command-palette": {
+      "modules": [
+        "src/labs/ui/command-palette/CommandPalette.tsx"
+      ],
+      "js": {
+        "minified": 4714,
+        "gzip": 2304
+      },
+      "css": {
+        "minified": 2261,
+        "gzip": 1010
+      },
+      "declaredJsKbGzip": 4,
+      "withinBudget": true
+    },
+    "mega-menu": {
+      "modules": [
+        "src/labs/ui/mega-menu/MegaMenu.tsx"
+      ],
+      "js": {
+        "minified": 5526,
+        "gzip": 2125
+      },
+      "css": {
+        "minified": 3538,
+        "gzip": 1344
+      },
+      "declaredJsKbGzip": 4,
+      "withinBudget": true
+    },
+    "optical-glass": {
+      "modules": [
+        "src/labs/ui/optical-glass/OpticalGlass.tsx",
+        "src/labs/ui/optical-glass/glass-optics.ts"
+      ],
+      "js": {
+        "minified": 7821,
+        "gzip": 3720
+      },
+      "css": {
+        "minified": 2206,
+        "gzip": 815
+      },
+      "declaredJsKbGzip": 4,
+      "withinBudget": true
+    },
+    "trace-waterfall": {
+      "modules": [
+        "src/labs/ui/trace-waterfall/TraceWaterfall.tsx"
+      ],
+      "js": {
+        "minified": 9305,
+        "gzip": 3515
+      },
+      "css": {
+        "minified": 7196,
+        "gzip": 2174
+      },
+      "declaredJsKbGzip": 9,
+      "withinBudget": true
+    },
+    "width-axis-headline": {
+      "modules": [
+        "src/labs/ui/width-axis-headline/WidthAxisHeadline.tsx"
+      ],
+      "js": {
+        "minified": 2667,
+        "gzip": 1317
+      },
+      "css": {
+        "minified": 1331,
+        "gzip": 535
+      },
+      "declaredJsKbGzip": 3,
+      "withinBudget": true
+    },
+    "wipe-comparator": {
+      "modules": [
+        "src/labs/ui/wipe-comparator/WipeComparator.tsx"
+      ],
+      "js": {
+        "minified": 3327,
+        "gzip": 1594
+      },
+      "css": {
+        "minified": 3096,
+        "gzip": 1244
+      },
+      "declaredJsKbGzip": 3,
+      "withinBudget": true
+    }
+  }
+}

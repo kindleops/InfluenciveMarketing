@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { APPLICATION_FILES, BusinessCard, Hoarding, Letterhead, MarkG, SocialPortrait, SocialSquare, TitleBlockSheet, WordG, wordWidth } from "@/labs/kits/fenwright/applications";
+import { APPLICATION_FILES, BusinessCard, ComplimentSlip, Hoarding, Letterhead, MarkG, SiteBoard, SocialPortrait, SocialSquare, TitleBlockSheet, TubeElevation, TubeLabel, WordG, wordWidth } from "@/labs/kits/fenwright/applications";
 import { download, buildZip, exportSvg, markFiles } from "@/labs/kits/fenwright/export";
-import { DEFAULT_STATE, NOTICE, VERSION, acceptState, contrastPairs, grade, isDefault, siteQuery, tokensCss, tokensFrom, tokensJson, type KitState } from "@/labs/kits/fenwright/kit";
+import { DEFAULT_STATE, NOTICE, VERSION, acceptState, contrastPairs, grade, isDefault, mapImport, noticeInk, siteQuery, tokensCss, tokensFrom, tokensJson, type KitState } from "@/labs/kits/fenwright/kit";
+import { usePaletteImport } from "@/labs/kits/palette-import";
 import { ClearSpace, Convention, MarkConstruction, Misuse, WordmarkConstruction } from "@/labs/kits/fenwright/specimens";
-import { Hero } from "@/labs/sites/fenwright/components/Hero";
 import { Drawing } from "@/labs/sites/fenwright/drawing/svg";
 import { BUILDINGS } from "@/labs/sites/fenwright/drawing/examples";
 import { axo, elevation, plan, section } from "@/labs/sites/fenwright/drawing/views";
-import siteStyles from "@/labs/sites/fenwright/site.module.css";
-import { cssVars } from "@/labs/sites/fenwright/tokens";
+import { contrast, cssVars, ensureContrast } from "@/labs/sites/fenwright/tokens";
 import { copyText, useUrlState } from "../../_site/url-state";
 import { Customiser } from "./Customiser";
+import { Launch } from "./Launch";
+import { SiteMiniature } from "./SiteMiniature";
 import k from "./kit.module.css";
 
 /* The Fenwright identity book. Composed as printed spreads (running heads,
@@ -31,7 +32,7 @@ const SHEETS = [
   { id: "grid", title: "Grid" },
   { id: "imagery", title: "Drawing language" },
   { id: "voice", title: "Voice" },
-  { id: "applications", title: "Applications" },
+  { id: "applications", title: "Launch campaign" },
   { id: "tokens", title: "Tokens and files" },
 ];
 
@@ -50,7 +51,7 @@ function Spread({ n, id, title, left, right, wide }: { n: number; id: string; ti
       </div>
       <footer className={k.runningFoot}>
         <span>{String(n * 2).padStart(2, "0")}</span>
-        <span>{NOTICE}</span>
+        <span className={k.noticeText}>{NOTICE}</span>
         <span>{String(n * 2 + 1).padStart(2, "0")}</span>
       </footer>
     </section>
@@ -58,9 +59,11 @@ function Spread({ n, id, title, left, right, wide }: { n: number; id: string; ti
 }
 
 function Swatch({ name, hex, role, text }: { name: string; hex: string; role: string; text: string }) {
+  // The chip's name stays legible even when the chosen pair does not.
+  const label = contrast(text, hex) >= 4.5 ? text : contrast("#000000", hex) >= contrast("#ffffff", hex) ? "#000000" : "#ffffff";
   return (
     <div className={k.swatch}>
-      <div className={k.swatchChip} style={{ background: hex, color: text }}>
+      <div className={k.swatchChip} style={{ background: hex, color: label }}>
         <span>{name}</span>
       </div>
       <dl className={k.swatchMeta}>
@@ -86,18 +89,8 @@ export function KitBook() {
   const pairs = contrastPairs(t);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const heroBox = useRef<HTMLDivElement>(null);
-  const [heroScale, setHeroScale] = useState(0.5);
   const query = siteQuery(state);
   const [printHref, setPrintHref] = useState("/preview/labs/kits/fenwright/guidelines");
-
-  useEffect(() => {
-    const el = heroBox.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setHeroScale(e.contentRect.width / 1280));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
 
   useEffect(() => {
     const q = new URLSearchParams();
@@ -112,13 +105,38 @@ export function KitBook() {
     window.setTimeout(() => setStatus((s) => (s === m ? "" : s)), 4000);
   }, []);
 
+  const [imported, dismissImport] = usePaletteImport((roles) => {
+    const { patch } = mapImport(roles);
+    for (const [key, v] of Object.entries(patch)) set(key as "p" | "i" | "a" | "c", v as string);
+  });
+  const importMapping = imported?.ok ? mapImport(imported.roles).mapping : [];
+  const importFailing = imported?.ok ? pairs.filter((p) => p.ratio < p.need) : [];
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
   const custom = !isDefault(state);
+  const bw = contrast("#000000", t.paper) >= contrast("#ffffff", t.paper) ? "#000000" : "#ffffff";
+  /** Moves Ink (to 7:1) and, if it is too faint for graphics, Survey red (to 3:1) the least distance that makes every pair pass. */
+  const correct = () => {
+    const ink = ensureContrast(t.ink, t.paper, 7.05, bw);
+    set("i", ink.slice(1));
+    if (contrast(t.accent, t.paper) < 3.05) set("a", ensureContrast(t.accent, t.paper, 3.05, ink).slice(1));
+  };
   const bookStyle = {
     ...cssVars(t),
     "--fw-font-archivo": "var(--l-archivo)",
     "--fw-font-newsreader": "var(--l-newsreader)",
     "--fw-sans": "var(--l-archivo), Archivo, 'Arial Narrow', sans-serif",
     "--fw-serif": "var(--l-newsreader), Newsreader, Georgia, serif",
+    // The fictional notices always read, whatever the customiser chose.
+    "--fw-notice-ink": noticeInk(t),
+    // The book's own text (prose, labels, tables, notices) is kept readable
+    // whatever the customiser chose; drawings and specimens keep the chosen
+    // colours exactly, and the contrast check says which pairs fall short.
+    "--fw-text-ink": noticeInk(t),
+    "--fw-text-graphite": ensureContrast(t.graphite, t.paper, 4.6, bw),
+    "--fw-text-accent": ensureContrast(t.accentText, t.paper, 4.6, bw),
+    // Red for small annotation on the launch sheet, with headroom over 4.5:1.
+    "--fw-accent-deep": ensureContrast(t.accent, t.paper, 5.2, bw),
   } as CSSProperties;
 
   const fy = BUILDINGS["four-yards"];
@@ -152,34 +170,64 @@ export function KitBook() {
 
   return (
     <div className={k.kit} style={bookStyle}>
-      <header className={k.intro}>
-        <div className={k.introText}>
-          <p className={k.kicker}>
-            <span>K3</span>
-            <span>Brand Studio · kit</span>
-            <span>v{VERSION}</span>
-            <span>Proposed terms · tokens MIT</span>
-          </p>
-          <h1 className={k.title}>Fenwright</h1>
-          <p className={k.lede}>A complete identity for an architecture practice, made from the conventions of its own drawings: section lines, north points, title blocks, hatching and dimension strings. Customise it, print the guidelines, download every file.</p>
-          <div className={k.introActions}>
-            <Link className={k.primary} href={`${SITE}${query}`}>
-              See the website
-            </Link>
-            <button type="button" className={k.secondary} onClick={getZip} disabled={busy}>
-              {busy ? "Making the ZIP…" : "Download everything (ZIP)"}
-            </button>
-            <Link className={k.secondary} href={printHref}>
-              Print or save as PDF
-            </Link>
+      {imported ? (
+        <div className={k.importNotice} role="status" data-bad={imported.ok ? undefined : ""}>
+          <div>
+            <p className={k.importTitle}>{imported.ok ? "Palette imported from the OKLCH tool" : "Palette not imported"}</p>
+            {imported.ok ? (
+              <p>
+                {importMapping.map((m) => `${m.role} #${m.hex} to ${m.to ?? "nothing (Fenwright takes its one colour from primary)"}`).join(" · ")}.{" "}
+                {importFailing.length ? `${importFailing.length === 1 ? "One pair is" : `${importFailing.length} pairs are`} below the contrast its use needs; the customiser lists them. Derived colours have been adjusted; the notices stay readable.` : "Every pair meets the contrast its use needs."}
+              </p>
+            ) : (
+              <p>{imported.reason} The kit keeps its current palette.</p>
+            )}
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              dismissImport();
+              titleRef.current?.focus();
+            }}
+          >
+            Dismiss
+          </button>
         </div>
-        <aside className={k.fiction} aria-label="Fictional brand">
-          <p className={k.fictionTitle}>Fictional brand · example by Ascervon Labs</p>
-          <p>Fenwright is not a client, not a case study and not a real practice. Ascervon Labs made it to show what a finished identity system contains. The projects are unbuilt examples and the name was checked only by a general web search (13 December 2026), which is not a trademark clearance.</p>
-          <p>Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business&rsquo;s identity. Code and tokens: MIT.</p>
-        </aside>
-      </header>
+      ) : null}
+
+      <Launch tokens={t} wdth={state.w} pen={state.pen}>
+        <header className={k.intro}>
+          <div className={k.introText}>
+            <p className={k.kicker}>
+              <span>K3</span>
+              <span>Brand Studio · kit</span>
+              <span>v{VERSION}</span>
+              <span>Proposed terms · tokens MIT</span>
+              <span>Identity launch · edition 1</span>
+            </p>
+            <h1 className={k.title} ref={titleRef} tabIndex={-1}>
+              Fenwright
+            </h1>
+            <p className={k.lede}>A complete identity for a fictional architecture practice, made from the conventions of its own drawings: section lines, north points, title blocks, hatching and dimension strings. Below, the launch drawing is inked one revision at a time; then the guidelines, the campaign and every file.</p>
+            <div className={k.introActions}>
+              <Link className={k.primary} href={`${SITE}${query}`}>
+                See the website
+              </Link>
+              <button type="button" className={k.secondary} onClick={getZip} disabled={busy}>
+                {busy ? "Making the ZIP…" : "Download everything (ZIP)"}
+              </button>
+              <Link className={k.secondary} href={printHref}>
+                Print or save as PDF
+              </Link>
+            </div>
+          </div>
+          <aside className={k.fiction} aria-label="Fictional brand">
+            <p className={k.fictionTitle}>Fictional brand · example by Ascervon Labs</p>
+            <p>Fenwright is not a client, not a case study and not a real practice. Ascervon Labs made it to show what a finished identity system contains. The projects are unbuilt examples and the name was checked only by a general web search (13 December 2026), which is not a trademark clearance.</p>
+            <p>Proposed terms, pending legal review: use and adapt, including commercially; no redistribution or resale of the unchanged assets; not for use as a real business&rsquo;s identity. Code and tokens: MIT.</p>
+          </aside>
+        </header>
+      </Launch>
 
       <div className={k.layout}>
         <div className={k.book}>
@@ -289,6 +337,28 @@ export function KitBook() {
                 <div className={k.figure}>
                   <ClearSpace wdth={W} pen={P} />
                 </div>
+                <p className={k.label}>Minimum sizes, drawn at size</p>
+                <div className={k.minSpec}>
+                  <figure>
+                    <svg viewBox={`0 0 ${(48 + 10 + wordWidth(20, W, P) + P * 2).toFixed(1)} 48`} style={{ width: 120, height: "auto", display: "block" }} role="img" aria-label="The lockup at its minimum width on screen, 120 pixels">
+                      <MarkG x={0} y={0} size={48} />
+                      <WordG x={58} y={14} cap={20} wdth={W} pen={P} />
+                    </svg>
+                    <figcaption>Lockup · 120 px</figcaption>
+                  </figure>
+                  <figure>
+                    <svg viewBox="0 0 48 48" style={{ width: 20, height: 20, display: "block" }} role="img" aria-label="The mark alone at its minimum size on screen, 20 pixels">
+                      <MarkG x={0} y={0} size={48} />
+                    </svg>
+                    <figcaption>Mark · 20 px</figcaption>
+                  </figure>
+                  <figure>
+                    <svg viewBox="0 0 48 48" style={{ width: 48, height: 48, display: "block" }} role="img" aria-label="The mark at 48 pixels, the size of an app icon or favicon source">
+                      <MarkG x={0} y={0} size={48} />
+                    </svg>
+                    <figcaption>Mark · 48 px</figcaption>
+                  </figure>
+                </div>
                 <dl className={k.minSizes}>
                   <div>
                     <dt>Lockup, minimum</dt>
@@ -393,7 +463,7 @@ export function KitBook() {
                           <tr key={p.fgName + p.bgName}>
                             <th scope="row">
                               {p.need >= 4.5 ? (
-                                <span className={k.pairChip} style={{ background: p.bg, color: p.fg }}>
+                                <span className={k.pairChip} style={{ background: p.bg, color: p.fg }} aria-hidden="true">
                                   Aa
                                 </span>
                               ) : (
@@ -673,138 +743,252 @@ export function KitBook() {
           <section className={`${k.spread} ${k.spreadWide}`} id="applications" aria-labelledby="applications-h">
             <header className={k.runningHead}>
               <span>Fenwright · Identity guidelines</span>
-              <span>08 Applications</span>
+              <span>08 Launch campaign</span>
             </header>
             <div className={k.appsIntro}>
-              <p className={k.label}>08 Applications</p>
+              <p className={k.label}>08 Launch campaign</p>
               <h2 id="applications-h" className={k.h2}>
-                In use
+                Issued for use
               </h2>
-              <p className={k.body}>Each application is drawn at its real size and redraws as you customise. Download any of them as SVG; the ZIP holds all of them.</p>
+              <p className={k.body}>The identity goes out the way a practice issues a drawing set: paper first, then the tube it travels in, the boards on site, the posts that announce it and the website. Each piece is drawn at its real size and redraws as you customise. Download any of them as SVG; the ZIP holds all of them.</p>
             </div>
-            <div className={k.apps}>
-              <figure className={k.appCard}>
-                <div className={k.cardPair}>
-                  <BusinessCard side="front" wdth={W} pen={P} id="app-card-front" />
-                  <BusinessCard side="back" wdth={W} pen={P} id="app-card-back" />
-                </div>
-                <figcaption>
-                  <span>Business card · front and back · 85 × 55 mm, 3 mm bleed, crop marks</span>
-                  <span className={k.appButtons}>
-                    <button type="button" aria-label="Download business card front SVG" onClick={() => getApp("app-card-front", "business-card-front.svg", "mm")}>
-                      Front SVG
-                    </button>
-                    <button type="button" aria-label="Download business card back SVG" onClick={() => getApp("app-card-back", "business-card-back.svg", "mm")}>
-                      Back SVG
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appLetter}>
-                <Letterhead wdth={W} pen={P} id="app-letterhead" />
-                <figcaption>
-                  <span>Letterhead · A4 · fold marks in red</span>
-                  <span className={k.appButtons}>
-                    <button type="button" aria-label="Download letterhead SVG" onClick={() => getApp("app-letterhead", "letterhead-a4.svg", "mm")}>
-                      SVG
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appSheet}>
-                <TitleBlockSheet wdth={W} pen={P} id="app-title-block" />
-                <figcaption>
-                  <span>Signature application · drawing sheet with title block · A3 landscape</span>
-                  <span className={k.appButtons}>
-                    <button type="button" aria-label="Download drawing sheet SVG" onClick={() => getApp("app-title-block", "drawing-sheet-a3.svg", "mm")}>
-                      SVG
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appHoarding}>
-                <Hoarding wdth={W} pen={P} id="app-hoarding" />
-                <figcaption>
-                  <span>Site hoarding · 2440 × 1220 mm panel</span>
-                  <span className={k.appButtons}>
-                    <button type="button" aria-label="Download site hoarding SVG" onClick={() => getApp("app-hoarding", "site-hoarding.svg", "mm")}>
-                      SVG
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appSocial}>
-                <div className={k.socialPair}>
-                  <SocialSquare wdth={W} pen={P} id="app-social-square" />
-                  <SocialPortrait wdth={W} pen={P} id="app-social-portrait" />
-                </div>
-                <figcaption>
-                  <span>Social posts · 1080 × 1080 and 1080 × 1350</span>
-                  <span className={k.appButtons}>
-                    <button type="button" aria-label="Download social post square SVG" onClick={() => getApp("app-social-square", "social-square.svg", "px")}>
-                      Square SVG
-                    </button>
-                    <button type="button" aria-label="Download social post portrait SVG" onClick={() => getApp("app-social-portrait", "social-portrait.svg", "px")}>
-                      Portrait SVG
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appHero}>
-                <div className={k.heroFrame} ref={heroBox}>
-                  <div className={k.heroBar} aria-hidden="true">
-                    <span />
-                    <span>fenwright.example</span>
+
+            <div className={k.cGroup} aria-labelledby="camp-stationery">
+              <header className={k.cHead}>
+                <p className={k.label}>8.1</p>
+                <h3 id="camp-stationery" className={k.h3}>
+                  Stationery
+                </h3>
+                <p className={k.small}>A title block on every sheet of paper: who, what, when, and the section line in red.</p>
+              </header>
+              <div className={k.apps}>
+                <figure className={k.appCard}>
+                  <div className={k.cardPair}>
+                    <BusinessCard side="front" wdth={W} pen={P} id="app-card-front" />
+                    <BusinessCard side="back" wdth={W} pen={P} id="app-card-back" />
                   </div>
-                  <div className={k.heroViewport} style={{ height: 760 * heroScale }}>
-                    <div className={`${siteStyles.root} ${k.heroSite}`} style={{ ...cssVars(t), transform: `scale(${heroScale})` } as CSSProperties} inert aria-hidden="true">
-                      <Hero idPrefix="kit" titleAs="p" />
+                  <figcaption>
+                    <span>Business card · front and back · 85 × 55 mm, 3 mm bleed, crop marks</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download business card front SVG" onClick={() => getApp("app-card-front", "business-card-front.svg", "mm")}>
+                        Front SVG
+                      </button>
+                      <button type="button" aria-label="Download business card back SVG" onClick={() => getApp("app-card-back", "business-card-back.svg", "mm")}>
+                        Back SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appLetter}>
+                  <Letterhead wdth={W} pen={P} id="app-letterhead" />
+                  <figcaption>
+                    <span>Letterhead · A4 · fold marks in red</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download letterhead SVG" onClick={() => getApp("app-letterhead", "letterhead-a4.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appSlip}>
+                  <ComplimentSlip wdth={W} pen={P} id="app-compliments" />
+                  <figcaption>
+                    <span>Compliments slip · 210 × 99 mm · writing rules in concrete</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download compliments slip SVG" onClick={() => getApp("app-compliments", "compliments-slip-dl.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appEmail}>
+                  <div className={k.email}>
+                    <p className={k.emailBody}>Thank you. The survey drawings are attached.</p>
+                    <div className={k.emailSig}>
+                      <svg viewBox="0 0 120 30" aria-hidden="true" style={{ display: "block", width: 160, height: "auto" }}>
+                        <MarkG x={0} y={3} size={24} />
+                        <WordG x={30} y={10} cap={9} wdth={W} pen={P} />
+                      </svg>
+                      <p>
+                        <strong>Project architect</strong>
+                        <br />
+                        studio@fenwright.example
+                        <br />
+                        <span className={k.noticeText}>{NOTICE}</span>
+                      </p>
                     </div>
                   </div>
-                </div>
-                <figcaption>
-                  <span>Website hero · the real component from the example website, driven by these tokens</span>
-                  <span className={k.appButtons}>
-                    <Link href={`${SITE}${query}`}>Open the website</Link>
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className={k.appEmail}>
-                <div className={k.email}>
-                  <p className={k.emailBody}>Thank you. The survey drawings are attached.</p>
-                  <div className={k.emailSig}>
-                    <svg viewBox="0 0 120 30" aria-hidden="true" style={{ display: "block", width: 160, height: "auto" }}>
-                      <MarkG x={0} y={3} size={24} />
-                      <WordG x={30} y={10} cap={9} wdth={W} pen={P} />
-                    </svg>
-                    <p>
-                      <strong>Project architect</strong>
-                      <br />
-                      studio@fenwright.example
-                      <br />
-                      <span className={k.small}>{NOTICE}</span>
-                    </p>
+                  <figcaption>
+                    <span>Email signature</span>
+                    <span className={k.appButtons}>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const html = `<table role="presentation" style="font-family:Archivo,Arial Narrow,sans-serif;color:${t.ink}"><tr><td style="padding:0 12px 0 0;border-right:1px solid ${t.ink}"><strong style="letter-spacing:0.08em">FENWRIGHT</strong><br><span style="color:${t.accentText}">Architects</span></td><td style="padding:0 0 0 12px"><strong>Project architect</strong><br>studio@fenwright.example<br><small>${NOTICE}</small></td></tr></table>`;
+                          say((await copyText(html)) ? "Signature HTML copied." : "Copy failed: your browser blocked the clipboard.");
+                        }}
+                      >
+                        Copy HTML
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className={k.cGroup} aria-labelledby="camp-packaging">
+              <header className={k.cHead}>
+                <p className={k.label}>8.2</p>
+                <h3 id="camp-packaging" className={k.h3}>
+                  Packaging: the drawing tube
+                </h3>
+                <p className={k.small}>Drawings travel rolled. The wrap label lists the sheets inside, and the section line runs right round the tube.</p>
+              </header>
+              <div className={k.apps}>
+                <figure className={k.appTube}>
+                  <TubeElevation wdth={W} pen={P} id="app-tube" />
+                  <figcaption>
+                    <span>Drawing tube · elevation · ⌀ 80 × 620 mm</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download drawing tube elevation SVG" onClick={() => getApp("app-tube", "drawing-tube-elevation.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appTubeLabel}>
+                  <TubeLabel wdth={W} pen={P} id="app-tube-label" />
+                  <figcaption>
+                    <span>Wrap label, flat · 263 × 110 mm · four panels and a 12 mm glue overlap</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download drawing tube wrap label SVG" onClick={() => getApp("app-tube-label", "drawing-tube-wrap-label.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className={k.cGroup} aria-labelledby="camp-site">
+              <header className={k.cHead}>
+                <p className={k.label}>8.3</p>
+                <h3 id="camp-site" className={k.h3}>
+                  Signage on site
+                </h3>
+                <p className={k.small}>Say what is being built, in plain words, at the size of a building. The drawing sheet is the signature application.</p>
+              </header>
+              <div className={k.apps}>
+                <figure className={k.appHoarding}>
+                  <Hoarding wdth={W} pen={P} id="app-hoarding" />
+                  <figcaption>
+                    <span>Site hoarding · 2440 × 1220 mm panel</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download site hoarding SVG" onClick={() => getApp("app-hoarding", "site-hoarding.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appBoard}>
+                  <SiteBoard wdth={W} pen={P} id="app-site-board" />
+                  <figcaption>
+                    <span>Site board · 1200 × 900 mm · the team, the plan and the section marker</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download site board SVG" onClick={() => getApp("app-site-board", "site-board.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure className={k.appSheet}>
+                  <TitleBlockSheet wdth={W} pen={P} id="app-title-block" />
+                  <figcaption>
+                    <span>Signature application · drawing sheet with title block · A3 landscape</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download drawing sheet SVG" onClick={() => getApp("app-title-block", "drawing-sheet-a3.svg", "mm")}>
+                        SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className={k.cGroup} aria-labelledby="camp-social">
+              <header className={k.cHead}>
+                <p className={k.label}>8.4</p>
+                <h3 id="camp-social" className={k.h3}>
+                  Announcing it
+                </h3>
+                <p className={k.small}>Drawings and sentences, never photographs. A short run of posts for the launch week.</p>
+              </header>
+              <div className={k.apps}>
+                <figure className={k.appSocial}>
+                  <div className={k.socialPair}>
+                    <SocialSquare wdth={W} pen={P} id="app-social-square" />
+                    <SocialPortrait wdth={W} pen={P} id="app-social-portrait" />
                   </div>
+                  <figcaption>
+                    <span>Social posts · 1080 × 1080 and 1080 × 1350</span>
+                    <span className={k.appButtons}>
+                      <button type="button" aria-label="Download social post square SVG" onClick={() => getApp("app-social-square", "social-square.svg", "px")}>
+                        Square SVG
+                      </button>
+                      <button type="button" aria-label="Download social post portrait SVG" onClick={() => getApp("app-social-portrait", "social-portrait.svg", "px")}>
+                        Portrait SVG
+                      </button>
+                    </span>
+                  </figcaption>
+                </figure>
+                <div className={k.appPlan}>
+                  <table className={k.sayTable}>
+                    <caption className={k.capLeft}>Launch week · example schedule</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Post</th>
+                        <th scope="col">Says</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        ["1", "Lockup on paper", "A practice that draws before it builds."],
+                        ["2", "Plate 02, square", "Four Yards, ground floor. Every wall measured."],
+                        ["3", "Journal line, portrait", "The red line is also a kind of promise."],
+                        ["4", "Site board", "A reading room is being built here."],
+                        ["5", "Website", "Five pages, one model, every drawing."],
+                      ].map(([d, post, says]) => (
+                        <tr key={d}>
+                          <td className={k.num}>{d}</td>
+                          <td>{post}</td>
+                          <td>{says}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className={k.small}>Example data: a plan for a fictional practice. No accounts, audiences or results are implied.</p>
                 </div>
-                <figcaption>
-                  <span>Email signature</span>
-                  <span className={k.appButtons}>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        const html = `<table role="presentation" style="font-family:Archivo,Arial Narrow,sans-serif;color:${t.ink}"><tr><td style="padding:0 12px 0 0;border-right:1px solid ${t.ink}"><strong style="letter-spacing:0.08em">FENWRIGHT</strong><br><span style="color:${t.accentText}">Architects</span></td><td style="padding:0 0 0 12px"><strong>Project architect</strong><br>studio@fenwright.example<br><small>${NOTICE}</small></td></tr></table>`;
-                        say((await copyText(html)) ? "Signature HTML copied." : "Copy failed: your browser blocked the clipboard.");
-                      }}
-                    >
-                      Copy HTML
-                    </button>
-                  </span>
-                </figcaption>
-              </figure>
+              </div>
+            </div>
+
+            <div className={k.cGroup} aria-labelledby="camp-web">
+              <header className={k.cHead}>
+                <p className={k.label}>8.5</p>
+                <h3 id="camp-web" className={k.h3}>
+                  The website
+                </h3>
+                <p className={k.small}>The real example website, live in miniature and driven by these tokens. Choose a page; open it full size.</p>
+              </header>
+              <div className={k.apps}>
+                <div className={k.appWeb}>
+                  <SiteMiniature tokens={t} site={SITE} query={query} />
+                </div>
+              </div>
             </div>
             <footer className={k.runningFoot}>
               <span>16</span>
-              <span>{NOTICE}</span>
+              <span className={k.noticeText}>{NOTICE}</span>
               <span>17</span>
             </footer>
           </section>
@@ -892,7 +1076,7 @@ export function KitBook() {
           </section>
         </div>
 
-        <Customiser state={state} set={set} reset={reset} tokens={t} pairs={pairs} siteHref={`${SITE}${query}`} onCopied={say} />
+        <Customiser state={state} set={set} reset={reset} tokens={t} pairs={pairs} siteHref={`${SITE}${query}`} onCopied={say} onCorrect={correct} />
       </div>
       <p className={k.status} role="status" aria-live="polite">
         {status}

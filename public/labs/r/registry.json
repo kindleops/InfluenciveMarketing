@@ -28,12 +28,12 @@
         "browsers": "Container queries and useSyncExternalStore (React 18 or later): current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright.",
         "theming": "--a-log-field, --a-log-ink, --a-log-ink-2, --a-log-ink-3, --a-log-line, --a-log-alarm, --a-log-wait, --a-log-ok, --a-log-focus, --a-spec-font and --a-mono-font. All have fallbacks.",
         "code": "U22",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 11735,
-        "sourceSha256": "2d40d2e29436d127ab1d94a04033277f5908f102b465e4fc39b575296a0e7d78"
+        "sourceGzipBytes": 11812,
+        "sourceSha256": "433e99229c5cde4abce6a3fa6e7627d0a4733d60de6f4c87673dc215ac5960b1"
       },
       "files": [
         {
@@ -181,12 +181,12 @@
         "browsers": "Container queries and container units: current Chromium, Firefox and Safari. Checked in Chromium, Firefox and WebKit with Playwright, including with JavaScript disabled.",
         "theming": "--a-cite-ink, --a-cite-ink-2, --a-cite-line, --a-cite-mark, --a-cite-mark-line, --a-cite-mark-wash, --a-cite-pop, --a-cite-focus, --a-cite-text-font, --a-spec-font and --a-mono-font. All have fallbacks. Default colours follow the page's color-scheme through light-dark(): dark ink on light pages, light ink on dark ones; the preview keeps its own dark surface and inks.",
         "code": "U24",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "license": "MIT",
         "collection": "C0",
         "family": "Intelligence",
-        "sourceGzipBytes": 7861,
-        "sourceSha256": "5d1ab22bd9da62ad3f867b602d71ca07e1d8461ad3891660bfc8ead02ba79bf2"
+        "sourceGzipBytes": 7917,
+        "sourceSha256": "43610985f7fbea46eae719d5fb011dace844aed441c3b0f958c557084b9399ac"
       },
       "files": [
         {
@@ -425,14 +425,14 @@
         "accessibility": "Screen readers hear the line once, as plain text from a visually hidden span; the animated letters are aria-hidden. Works on headings, paragraphs and any text element. Content is visible without script. Forced colours use system text.",
         "responsive": "Wraps between words only; letter boxes are reserved at the final setting, so entry animation causes no layout shift.",
         "browsers": "font-variation-settings transitions: current Chromium, Firefox and Safari. Without variable-font support the line shows in the fallback face, static.",
-        "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor.",
+        "theming": "Set --a-display-font to a variable font with a wdth axis and --a-ink for colour. Both fall back to the inherited font and currentColor. The entry curve is the easing prop: any CSS easing function, such as cubic-bezier() or linear(), for example one made in the Labs easing editor.",
         "code": "U7",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "license": "MIT",
         "collection": "C0",
         "family": "Motion",
-        "sourceGzipBytes": 4323,
-        "sourceSha256": "3d4e77bc79500ef4d49dd021448fcde9aba7eeae583c48c48d2860dfa92d4c97"
+        "sourceGzipBytes": 4497,
+        "sourceSha256": "fbd6dd4d7573176305f43c9966ae002ed02c26fac7c583a587b2dc3b2a5cf9cb"
       },
       "files": [
         {

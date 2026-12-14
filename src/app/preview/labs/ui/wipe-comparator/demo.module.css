@@ -1,15 +1,17 @@
 /* Wipe comparator demo. */
 .demo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  grid-template-areas: "stage controls" "snippet controls";
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
 }
 
 .stage {
-  grid-area: stage;
-  margin: 0;
+  margin: 0 auto;
   min-width: 0;
+  width: 100%;
+  max-width: 1080px;
+  padding: clamp(12px, 3cqi, 32px);
 }
 
 .wipe {
@@ -77,7 +79,7 @@
   margin-top: 2cqh;
   padding: 0.5em 1.4em;
   border-radius: 999px;
-  background: #3b82f6;
+  background: #2563eb;
   color: #fff;
   font-weight: 600;
   font-size: 0.9em;
@@ -171,15 +173,8 @@
 
 /* Controls */
 .controls {
-  grid-area: controls;
-  align-self: start;
-  position: sticky;
-  top: 84px;
   display: grid;
   gap: 18px;
-  padding: 20px;
-  border: 1px solid var(--l-line);
-  background: #0e1013;
   font-size: 14px;
 }
 
@@ -250,43 +245,8 @@
   color: var(--l-ink-2);
 }
 
-.snippet {
-  grid-area: snippet;
-  min-width: 0;
-}
-
-.snippetLabel {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--l-ink-2);
-}
-
-.code {
-  margin: 0;
-  padding: 16px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: #060708;
-  border: 1px solid var(--l-line);
-  font-family: var(--l-code);
-  font-size: 13px;
-  line-height: 1.6;
-  color: #d4d2cd;
-}
-
-@media (max-width: 960px) {
-  .demo {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "stage" "controls" "snippet";
-  }
-
-  .controls {
-    position: static;
-  }
-}
-
 /* Phones: a taller plate, and the specification grid in two columns. */
-@media (max-width: 560px) {
+@container stage (max-width: 560px) {
   .wipe {
     --a-wipe-ratio: 3 / 4;
   }

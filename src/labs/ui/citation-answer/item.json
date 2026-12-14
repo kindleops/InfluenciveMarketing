@@ -4,7 +4,7 @@
   "description": "An answer with a real footnote apparatus: numbered marks, a sources list with publisher, date and the quoted passage, back-links to every mention, and in-place previews. Works as plain HTML before any script runs.",
   "category": "Agent interfaces",
   "code": "U24",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "dependencies": [],
   "files": [

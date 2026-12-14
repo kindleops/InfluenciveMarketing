@@ -54,3 +54,27 @@
   font-variation-settings: "wdth" 125;
   letter-spacing: -0.06em;
 }
+
+.section {
+  padding-top: 56px;
+}
+
+.sectionTitle {
+  margin: 0 0 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--l-line-2);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1;
+  font-weight: 760;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: -0.02em;
+}
+
+.kicker a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.lede + .lede {
+  margin-top: 14px;
+}

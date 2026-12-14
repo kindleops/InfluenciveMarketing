@@ -3,6 +3,9 @@
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 import { TraceWaterfall } from "@/labs/ui/trace-waterfall/TraceWaterfall";
 import { useUrlState } from "../../_site/url-state";
+import { PreviewStage, StageAction } from "../../_site/stage/PreviewStage";
+import { installed, literal } from "../../_site/stage/example-file";
+import { useStage } from "../../_site/stage/use-stage";
 import { SERVICES, buildTrace } from "./trace";
 import s from "./demo.module.css";
 
@@ -43,7 +46,8 @@ function Segmented({ label, options, value, onChange }: { label: string; options
 }
 
 export function Demo() {
-  const [st, set] = useUrlState(DEFAULTS, accept);
+  const stage = useStage();
+  const [st, set, resetSettings] = useUrlState(DEFAULTS, accept);
   const spans = useMemo(() => buildTrace({ failure: st.fail }), [st.fail]);
   const [selected, setSelected] = useState<string | null>("pay-1");
   const [replay, setReplay] = useState(0);
@@ -51,66 +55,97 @@ export function Demo() {
 
   const jsx = `<TraceWaterfall\n  title="POST /api/checkout"\n  spans={spans} // { id, parentId, name, service, start, duration, status, attributes }\n  services={{ payments: { label: "payments" } }}\n  selectedId={selected}\n  onSelect={setSelected}${layout === "auto" ? "" : `\n  layout="${layout}"`}\n/>`;
 
+  const controls = (
+    <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the trace">
+      <label className={s.check}>
+        <input
+          type="checkbox"
+          checked={st.fail}
+          onChange={(e) => {
+            set("fail", e.target.checked);
+            setSelected("pay-1");
+          }}
+        />
+        Inject a payment timeout and retry
+      </label>
+      <Segmented
+        label="Composition"
+        value={layout}
+        onChange={(v) => set("layout", v)}
+        options={[
+          { v: "auto", label: "Auto" },
+          { v: "waterfall", label: "Waterfall" },
+          { v: "list", label: "Phone list" },
+        ]}
+      />
+      <label className={s.check}>
+        <input type="checkbox" checked={st.rm} onChange={(e) => set("rm", e.target.checked)} />
+        Preview reduced motion
+      </label>
+      <p className={s.hint}>
+        {st.rm
+          ? "Reduced motion: spans are always complete. Nothing draws in."
+          : "Tab into the waterfall, then use the arrow keys: Up and Down move, Right opens a span's children, Left closes them or goes to the parent. Enter shows the details."}
+      </p>
+    </form>
+  );
+
   return (
     <div className={s.demo}>
-      <div className={s.stage}>
-        <p className={s.label}>Example data · a fictional checkout request. Services, timings and attributes are made up.</p>
-        <TraceWaterfall
-          className={s.trace}
-          title="POST /api/checkout"
-          spans={spans}
-          services={SERVICES}
-          selectedId={selected}
-          onSelect={setSelected}
-          layout={layout}
-          replayKey={replay}
-          headingLevel={2}
-          forceReducedMotion={st.rm}
-        />
-      </div>
-
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the trace">
-        <label className={s.check}>
-          <input
-            type="checkbox"
-            checked={st.fail}
-            onChange={(e) => {
-              set("fail", e.target.checked);
-              setSelected("pay-1");
-            }}
+      <PreviewStage
+        stage={stage}
+        label="Trace waterfall, live preview"
+        slug="trace-waterfall"
+        component="TraceWaterfall"
+        code={jsx}
+        controls={controls}
+        align="start"
+        onReset={() => {
+          resetSettings();
+          setSelected("pay-1");
+        }}
+        actions={
+          <StageAction onClick={() => setReplay((n) => n + 1)} disabled={st.rm}>
+            Draw the spans in
+          </StageAction>
+        }
+        phoneNote="Under 640 px of its own width the waterfall becomes an expanding span list with a full-width time track. Close Controls for the widest waterfall."
+        example={() => ({
+          title: "Trace waterfall",
+          slug: "trace-waterfall",
+          component: "TraceWaterfall",
+          imports: [`import { useState } from "react";`, `import { TraceWaterfall, type TraceSpan } from "${installed("trace-waterfall", "TraceWaterfall")}";`],
+          before: `/* Example data: a fictional shop's checkout request. Services, timings and attributes are made up. */\nconst SPANS: TraceSpan[] = ${literal(spans)};\n\nconst SERVICES = ${literal(SERVICES)};`,
+          hooks: `const [selected, setSelected] = useState<string | null>(${JSON.stringify(selected)});`,
+          jsx: [
+            "<TraceWaterfall",
+            '  title="POST /api/checkout"',
+            "  spans={SPANS}",
+            "  services={SERVICES}",
+            "  selectedId={selected}",
+            "  onSelect={setSelected}",
+            ...(layout === "auto" ? [] : [`  layout="${layout}"`]),
+            ...(st.rm ? ["  forceReducedMotion"] : []),
+            "/>",
+          ].join("\n"),
+        })}
+      >
+        <div className={s.stage}>
+          <p className={s.label}>Example data · a fictional checkout request. Services, timings and attributes are made up.</p>
+          <TraceWaterfall
+            className={s.trace}
+            title="POST /api/checkout"
+            spans={spans}
+            services={SERVICES}
+            selectedId={selected}
+            onSelect={setSelected}
+            layout={layout}
+            replayKey={replay}
+            headingLevel={2}
+            forceReducedMotion={st.rm}
           />
-          Inject a payment timeout and retry
-        </label>
-        <Segmented
-          label="Composition"
-          value={layout}
-          onChange={(v) => set("layout", v)}
-          options={[
-            { v: "auto", label: "Auto" },
-            { v: "waterfall", label: "Waterfall" },
-            { v: "list", label: "Phone list" },
-          ]}
-        />
-        <button type="button" className={s.reset} onClick={() => setReplay((n) => n + 1)} disabled={st.rm}>
-          Draw the spans in
-        </button>
-        <label className={s.check}>
-          <input type="checkbox" checked={st.rm} onChange={(e) => set("rm", e.target.checked)} />
-          Preview reduced motion
-        </label>
-        <p className={s.hint}>
-          {st.rm
-            ? "Reduced motion: spans are always complete. Nothing draws in."
-            : "Tab into the waterfall, then use the arrow keys: Up and Down move, Right opens a span's children, Left closes them or goes to the parent. Enter shows the details."}
-        </p>
-      </form>
-
-      <div className={s.snippet}>
-        <p className={s.snippetLabel}>Current settings as code</p>
-        <pre className={s.code}>
-          <code>{jsx}</code>
-        </pre>
-      </div>
+        </div>
+      </PreviewStage>
     </div>
   );
 }

@@ -20,6 +20,7 @@ type Props = {
   pairs: Pair[];
   siteHref: string;
   onCopied: (msg: string) => void;
+  onCorrect: () => void;
 };
 
 function Colour({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (hex: string) => void }) {
@@ -71,7 +72,7 @@ function Range({ label, value, min, max, step = 1, unit, onChange }: { label: st
   );
 }
 
-export function Customiser({ state, set, reset, tokens, pairs, siteHref, onCopied }: Props) {
+export function Customiser({ state, set, reset, tokens, pairs, siteHref, onCopied, onCorrect }: Props) {
   const [open, setOpen] = useState(false);
   const ratioName = useId();
   const active = PRESETS.find((p) => p.state.p === state.p && p.state.i === state.i && p.state.a === state.a && p.state.c === state.c)?.id;
@@ -140,12 +141,17 @@ export function Customiser({ state, set, reset, tokens, pairs, siteHref, onCopie
         <div className={k.check} aria-live="polite">
           {failing.length ? (
             <p className={k.checkBad}>
-              {failing.length === 1 ? "One pair is" : `${failing.length} pairs are`} below the contrast its use needs: {failing.map((p) => `${p.fgName} on ${p.bgName.toLowerCase()} (${p.ratio.toFixed(2)}:1, ${grade(p.ratio)})`).join("; ")}. Derived colours are adjusted automatically; the base pair may need a change.
+              {failing.length === 1 ? "One pair is" : `${failing.length} pairs are`} below the contrast its use needs: {failing.map((p) => `${p.fgName} on ${p.bgName.toLowerCase()} (${p.ratio.toFixed(2)}:1, ${grade(p.ratio)})`).join("; ")}. Derived colours are adjusted automatically; the base pair may need a change. The guidelines&rsquo; own text and the fictional notices stay readable.
             </p>
           ) : (
             <p className={k.checkOk}>Every pair meets the contrast its use needs.</p>
           )}
         </div>
+        {failing.length ? (
+          <button type="button" className={k.correct} onClick={onCorrect}>
+            Correct the contrast
+          </button>
+        ) : null}
         <div className={k.panelActions}>
           <button
             type="button"

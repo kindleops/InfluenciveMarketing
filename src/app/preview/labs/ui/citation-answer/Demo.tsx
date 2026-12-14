@@ -3,6 +3,9 @@
 import { useId, type KeyboardEvent } from "react";
 import { CitationAnswer } from "@/labs/ui/citation-answer/CitationAnswer";
 import { useUrlState } from "../../_site/url-state";
+import { PreviewStage } from "../../_site/stage/PreviewStage";
+import { installed, literal } from "../../_site/stage/example-file";
+import { useStage } from "../../_site/stage/use-stage";
 import { ANSWER, QUESTION, SOURCES } from "./content";
 import s from "./demo.module.css";
 
@@ -44,57 +47,85 @@ function Segmented({ label, options, value, onChange }: { label: string; options
 }
 
 export function Demo() {
-  const [st, set] = useUrlState(DEFAULTS, accept);
+  const stage = useStage();
+  const [st, set, resetSettings] = useUrlState(DEFAULTS, accept);
   const marks = st.marks as "superscript" | "bracket";
   const jsx = `<CitationAnswer\n  question="How long can a sourdough starter go unfed…"\n  answer={[\n    "Fed just before it goes into the fridge, … [rye]. …",\n  ]}\n  sources={[{ id: "rye", title: "…", publisher: "…", date: "2025-11-02", passage: "…" }]}\n  markStyle="${marks}"${st.enhance ? "" : "\n  enhance={false}"}\n/>`;
 
+  const controls = (
+    <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the citation answer">
+      <Segmented
+        label="Marks"
+        value={marks}
+        onChange={(v) => set("marks", v)}
+        options={[
+          { v: "superscript", label: "Superscript" },
+          { v: "bracket", label: "Bracketed" },
+        ]}
+      />
+      <label className={s.check}>
+        <input type="checkbox" checked={st.enhance} onChange={(e) => set("enhance", e.target.checked)} />
+        Previews (turn off for the no-script version)
+      </label>
+      <label className={s.check}>
+        <input type="checkbox" checked={st.rm} onChange={(e) => set("rm", e.target.checked)} />
+        Preview reduced motion
+      </label>
+      <p className={s.hint}>
+        {st.enhance
+          ? "Select a mark, or Tab to it, to preview the passage in place. Escape closes it. Each source links back to every mention."
+          : "No-script version: each mark is a link to its source, and each source links back to every mention. Nothing else is needed."}
+      </p>
+    </form>
+  );
+
   return (
     <div className={s.demo}>
-      <article className={s.stage} aria-label="Example answer">
-        <p className={s.label}>Example data · fictional publishers and passages, written for this demo</p>
-        <CitationAnswer
-          className={s.answer}
-          question={QUESTION}
-          answer={ANSWER}
-          sources={SOURCES}
-          headingLevel={2}
-          markStyle={marks}
-          enhance={st.enhance}
-          forceReducedMotion={st.rm}
-        />
-      </article>
-
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Customise the citation answer">
-        <Segmented
-          label="Marks"
-          value={marks}
-          onChange={(v) => set("marks", v)}
-          options={[
-            { v: "superscript", label: "Superscript" },
-            { v: "bracket", label: "Bracketed" },
-          ]}
-        />
-        <label className={s.check}>
-          <input type="checkbox" checked={st.enhance} onChange={(e) => set("enhance", e.target.checked)} />
-          Previews (turn off for the no-script version)
-        </label>
-        <label className={s.check}>
-          <input type="checkbox" checked={st.rm} onChange={(e) => set("rm", e.target.checked)} />
-          Preview reduced motion
-        </label>
-        <p className={s.hint}>
-          {st.enhance
-            ? "Select a mark, or Tab to it, to preview the passage in place. Escape closes it. Each source links back to every mention."
-            : "No-script version: each mark is a link to its source, and each source links back to every mention. Nothing else is needed."}
-        </p>
-      </form>
-
-      <div className={s.snippet}>
-        <p className={s.snippetLabel}>Current settings as code</p>
-        <pre className={s.code}>
-          <code>{jsx}</code>
-        </pre>
-      </div>
+      <PreviewStage
+        stage={stage}
+        label="Citation answer, live preview"
+        slug="citation-answer"
+        component="CitationAnswer"
+        themes
+        code={jsx}
+        controls={controls}
+        onReset={resetSettings}
+        align="start"
+        phoneNote="The component is a container: previews are clamped to its width, and the sources list narrows its number column below 520 px."
+        example={() => ({
+          title: "Citation answer",
+          slug: "citation-answer",
+          component: "CitationAnswer",
+          imports: [`import { CitationAnswer, type CitationSource } from "${installed("citation-answer", "CitationAnswer")}";`],
+          before: `/* Example data: fictional publishers and passages. */\nconst QUESTION = ${JSON.stringify(QUESTION)};\n\nconst ANSWER = ${literal(ANSWER)};\n\nconst SOURCES: CitationSource[] = ${literal(SOURCES)};`,
+          jsx: [
+            `<div style={{ colorScheme: "${stage.env}", maxWidth: 760 }}>`,
+            "  <CitationAnswer",
+            "    question={QUESTION}",
+            "    answer={ANSWER}",
+            "    sources={SOURCES}",
+            `    markStyle="${marks}"`,
+            ...(st.enhance ? [] : ["    enhance={false}"]),
+            ...(st.rm ? ["    forceReducedMotion"] : []),
+            "  />",
+            "</div>",
+          ].join("\n"),
+        })}
+      >
+        <article className={s.stage} aria-label="Example answer">
+          <p className={s.label}>Example data · fictional publishers and passages, written for this demo</p>
+          <CitationAnswer
+            className={s.answer}
+            question={QUESTION}
+            answer={ANSWER}
+            sources={SOURCES}
+            headingLevel={2}
+            markStyle={marks}
+            enhance={st.enhance}
+            forceReducedMotion={st.rm}
+          />
+        </article>
+      </PreviewStage>
     </div>
   );
 }

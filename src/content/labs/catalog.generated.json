@@ -131,7 +131,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -145,7 +145,7 @@
     "href": "/preview/labs/ui/agent-run-log",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 11735,
+      "sourceGzipBytes": 11812,
       "files": [
         "components/ascervon/agent-run-log/AgentRunLog.tsx",
         "components/ascervon/agent-run-log/run-replay.ts",
@@ -163,7 +163,7 @@
     "category": "Agent interfaces",
     "family": "Intelligence",
     "collection": "C0",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -176,7 +176,7 @@
     "href": "/preview/labs/ui/citation-answer",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 7861,
+      "sourceGzipBytes": 7917,
       "files": [
         "components/ascervon/citation-answer/CitationAnswer.tsx",
         "components/ascervon/citation-answer/citation-answer.module.css",
@@ -284,7 +284,7 @@
     "category": "Kinetic typography",
     "family": "Motion",
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "MIT",
     "status": "founding collection",
     "tags": [
@@ -297,7 +297,7 @@
     "href": "/preview/labs/ui/width-axis-headline",
     "released": null,
     "registry": {
-      "sourceGzipBytes": 4323,
+      "sourceGzipBytes": 4497,
       "files": [
         "components/ascervon/width-axis-headline/WidthAxisHeadline.tsx",
         "components/ascervon/width-axis-headline/width-axis-headline.module.css",
@@ -376,6 +376,30 @@
     ],
     "fictional": false,
     "href": "/preview/labs/playgrounds/optical-glass",
+    "released": null
+  },
+  {
+    "kind": "playground",
+    "slug": "composer",
+    "code": "P2",
+    "title": "Composer (proof of concept)",
+    "description": "Compose one hero section from registry parts (caustic field or solid ground, mega-menu, width-axis headline, optical glass panel, three layouts and tokens), preview it at desktop, tablet and phone widths, share it as a link and export a React file that installs with the shadcn CLI.",
+    "category": null,
+    "family": null,
+    "collection": "C0",
+    "version": "0.1.0",
+    "license": "MIT",
+    "status": "proof of concept",
+    "tags": [
+      "composer",
+      "hero",
+      "registry",
+      "tokens",
+      "responsive",
+      "export"
+    ],
+    "fictional": false,
+    "href": "/preview/labs/playgrounds/composer",
     "released": null
   },
   {

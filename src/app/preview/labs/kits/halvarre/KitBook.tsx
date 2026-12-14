@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useDeferredValue, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useDeferredValue, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import {
   contrastPairs,
@@ -11,9 +11,16 @@ import {
   KIT_VERSION,
   NUMBER_WORDS,
   PRODUCTS,
+  correctContrast,
+  failingPairs,
+  mapImport,
+  readable,
   shareQuery,
+  textColours,
   typeScale,
 } from "@/labs/kits/halvarre/brand";
+import { botanicalPlate, letterhead, PLATE_H, PLATE_IDS, PLATE_W, plateInfo, SHOP, shopfront } from "@/labs/kits/halvarre/campaign";
+import { usePaletteImport } from "@/labs/kits/palette-import";
 import { deltaOk, mix, oklchCss, rgbCss, simulate, type Vision } from "@/labs/kits/halvarre/color";
 import { glyphBoxes, markGroup, MIN, STROKES, svgDoc, wordmarkGroup, WORDMARK_W } from "@/labs/kits/halvarre/marks";
 import {
@@ -35,13 +42,14 @@ import {
   socialPortrait,
   socialSquare,
 } from "@/labs/kits/halvarre/art";
-import { BOTANICALS, birch, lingonberry, spruce } from "@/labs/kits/halvarre/botanicals";
+import { birch, lingonberry, spruce } from "@/labs/kits/halvarre/botanicals";
 import { VOICE } from "@/labs/kits/halvarre/voice";
 import { tokensCss, tokensJson } from "@/labs/kits/halvarre/tokens";
 import { byteLength, kitFiles, kitZip } from "@/labs/kits/halvarre/exports";
 import { copyText } from "../../_site/url-state";
 import { useKitConfig } from "./useKitConfig";
 import { Customise } from "./Customise";
+import { Launch } from "./Launch";
 import s from "./kit.module.css";
 
 /* Halvarre identity book (K5). One client component holds the settings;
@@ -87,7 +95,7 @@ const CONTENTS = [
   ["05", "grid", "The label grid"],
   ["06", "imagery", "Imagery"],
   ["07", "voice", "Voice"],
-  ["08", "applications", "Applications"],
+  ["08", "applications", "Launch campaign"],
   ["09", "tokens", "Tokens"],
   ["10", "downloads", "Downloads and licence"],
 ] as const;
@@ -119,17 +127,39 @@ export function KitBook() {
   const prod = c.prod;
   const words = NUMBER_WORDS[prod.ingredients.length];
   const Words = words.charAt(0).toUpperCase() + words.slice(1);
-  const drawings = useMemo(() => ({ spruce: spruce({ ink: pal.ink, accent: pal.accent }), birch: birch({ ink: pal.ink, accent: pal.accent }), lingonberry: lingonberry({ ink: pal.ink, accent: pal.accent }) }), [pal]);
+  const drawings = useMemo(() => {
+    const st = { ink: pal.ink, accent: pal.accent, paper: pal.paper };
+    return { spruce: spruce(st), birch: birch(st), lingonberry: lingonberry(st) };
+  }, [pal]);
+  const plates = useMemo(() => PLATE_IDS.map((id) => ({ id, ...plateInfo(id), svg: botanicalPlate(c, id) })), [c]);
+  const txt = useMemo(() => textColours(pal), [pal]);
+  const [phone, setPhone] = useState(false);
+
+  const [imported, dismissImport] = usePaletteImport((roles) => {
+    const { patch } = mapImport(roles);
+    for (const [key, v] of Object.entries(patch)) set(key as "paper" | "ink" | "accent" | "board", v as string);
+  });
+  const livePal = derivePalette(cfg);
+  const importFailing = imported?.ok ? failingPairs(livePal) : [];
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const correct = useCallback(() => {
+    const next = correctContrast(cfg);
+    set("ink", next.ink);
+    set("accent", next.accent);
+    set("board", next.board);
+  }, [cfg, set]);
 
   const zip = useCallback(() => download("halvarre-kit.zip", kitZip(cfg), "application/zip"), [cfg]);
   const guidelinesHref = `/preview/labs/kits/halvarre/guidelines${shareQuery(cfg)}`;
 
   const vars = {
     "--hv-paper": pal.paper,
-    "--hv-ink": pal.ink,
-    "--hv-ink2": pal.ink2,
+    // Book text uses colours kept readable on the chosen paper; the
+    // specimens and artwork below use the palette exactly as chosen.
+    "--hv-ink": txt.ink,
+    "--hv-ink2": txt.ink2,
     "--hv-line": pal.line,
-    "--hv-accent": pal.accent,
+    "--hv-accent": txt.accent,
     "--hv-board": pal.board,
     "--hv-board-ink": pal.boardInk,
     "--hv-frost": pal.frost,
@@ -162,6 +192,63 @@ export function KitBook() {
         <span className={s.stripFlag}>{FICTIONAL_LINE}</span>
       </p>
 
+      {imported ? (
+        <div className={s.importNotice} role="status" data-bad={imported.ok ? undefined : ""}>
+          <div>
+            <p className={s.importTitle}>{imported.ok ? "Palette imported from the OKLCH tool" : "Palette not imported"}</p>
+            {imported.ok ? (
+              <p>
+                {mapImport(imported.roles)
+                  .mapping.map((m) => `${m.role} #${m.hex} to ${m.to ?? "nothing (Halvarre takes its one red from primary)"}`)
+                  .join(" · ")}
+                .{" "}
+                {importFailing.length
+                  ? `${importFailing.length === 1 ? "One pair is" : `${importFailing.length} pairs are`} below the contrast its use needs: ${importFailing.map((x) => `${x.fgName} on ${x.bgName} ${x.ratio.toFixed(1)}:1`).join("; ")}. The book's text and the fictional labels stay readable either way.`
+                  : "Every pair meets the contrast its use needs."}
+              </p>
+            ) : (
+              <p>{imported.reason} The kit keeps its current palette.</p>
+            )}
+          </div>
+          <span className={s.importActions}>
+            {importFailing.length ? (
+              <button type="button" className={s.btn} onClick={correct}>
+                Correct the contrast
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className={s.btnQuiet}
+              onClick={() => {
+                dismissImport();
+                titleRef.current?.focus();
+              }}
+            >
+              Dismiss
+            </button>
+          </span>
+        </div>
+      ) : null}
+
+      <Launch c={c}>
+        <div className={s.launchOpening}>
+          <p className={s.launchKicker}>
+            <span>K5 · Brand Studio</span>
+            <span>Identity launch · winter edition</span>
+            <span>{FICTIONAL_LINE}</span>
+          </p>
+          <h1 className={s.launchTitle} ref={titleRef} tabIndex={-1}>
+            <svg viewBox={`0 0 ${wmW} 100`} role="img" aria-label="Halvarre">
+              <g dangerouslySetInnerHTML={{ __html: wordmarkGroup(0, 0, 100, "currentColor") }} />
+            </svg>
+          </h1>
+          <div className={s.launchLine}>
+            <p className={s.launchIdea}>Cold light, few ingredients.</p>
+            <p className={s.launchLede}>A fictional maker of skincare in small batches, launched over one winter morning. Scroll through five frames, from polar night to first light, as the mark and the label come up out of the dark; the identity book follows.</p>
+          </div>
+        </div>
+      </Launch>
+
       <div className={s.layout}>
         <div className={s.pages}>
           {/* ------------------------------------------------ cover */}
@@ -173,11 +260,11 @@ export function KitBook() {
               <span>Skincare, from the north</span>
               <span>{FICTIONAL_LINE}</span>
             </div>
-            <h1 id="hv-title" className={s.coverWordmark}>
-              <svg viewBox={`0 0 ${wmW} 100`} role="img" aria-label="Halvarre">
+            <h2 id="hv-title" className={s.coverWordmark}>
+              <svg viewBox={`0 0 ${wmW} 100`} role="img" aria-label="Halvarre identity book">
                 <g dangerouslySetInnerHTML={{ __html: wordmarkGroup(0, 0, 100, pal.ink) }} />
               </svg>
-            </h1>
+            </h2>
             <div className={s.coverBody}>
               <div className={s.coverText}>
                 <p className={s.coverIdea}>Cold light, few ingredients.</p>
@@ -439,13 +526,13 @@ export function KitBook() {
             </Folio>
             <div className={s.proportion} role="img" aria-label="Proportions of use: Snow 12 parts, Birch 4, Spruce 3, Lingonberry 1">
               <div style={{ flex: 12, background: pal.paper }}>
-                <span style={{ color: pal.ink }}>Snow · 12</span>
+                <span style={{ color: readable(pal.ink, pal.paper, 4.5) }}>Snow · 12</span>
               </div>
               <div style={{ flex: 4, background: pal.board }}>
-                <span style={{ color: pal.boardInk }}>Birch · 4</span>
+                <span style={{ color: readable(pal.boardInk, pal.board, 4.5) }}>Birch · 4</span>
               </div>
               <div style={{ flex: 3, background: pal.ink }}>
-                <span style={{ color: pal.paper }}>Spruce · 3</span>
+                <span style={{ color: readable(pal.paper, pal.ink, 4.5) }}>Spruce · 3</span>
               </div>
               <div style={{ flex: 1, background: pal.accent }}>
                 <span className={s.srOnly}>Lingonberry · 1</span>
@@ -482,7 +569,8 @@ export function KitBook() {
                   {pairs.map((p) => (
                     <tr key={p.fgName + p.bgName}>
                       <td>
-                        <span className={s.sample} style={{ color: p.fg, background: p.bg }}>
+                        {/* A specimen of the pair as chosen; the row header names it. */}
+                        <span className={s.sample} style={{ color: p.fg, background: p.bg }} aria-hidden="true">
                           Aa 6
                         </span>
                       </td>
@@ -635,16 +723,17 @@ export function KitBook() {
           {/* ------------------------------------------------ 06 imagery */}
           <section className={s.plate} aria-labelledby="imagery">
             <Folio n="06" id="imagery" title="Imagery" meta="Drawn · no photography · no generated images">
-              <p>Halvarre is drawn, never photographed: botanical line drawings of what is in the bottle, and light studies of the objects themselves. Drawings use one hairline weight and the ink; only the lingonberry carries the accent.</p>
+              <p>Halvarre is drawn, never photographed: botanical plates of what is in the bottle, and light studies of the objects themselves. Plates are pen drawings: the stroke swells and tapers, shade is hatched or stippled away from a north window, each part is lettered and keyed. Only the lingonberry carries the accent.</p>
             </Folio>
-            <div className={s.botanicals}>
-              {BOTANICALS.map((b) => (
-                <figure key={b.id}>
-                  <svg viewBox="0 0 200 240" role="img" aria-label={`Line drawing: ${b.name}`}>
-                    <g dangerouslySetInnerHTML={{ __html: drawings[b.id] }} />
-                  </svg>
+            <div className={s.plates}>
+              {plates.map((pl, i) => (
+                <figure key={pl.id} className={i === 0 ? s.plateLead : undefined}>
+                  <Art svg={`<svg viewBox="0 0 ${PLATE_W} ${PLATE_H}" role="img" aria-label="Botanical plate ${pl.no}: ${pl.name}, ${pl.latin}, an original pen drawing with lettered parts and a detail at ten times">${pl.svg}</svg>`} />
                   <figcaption>
-                    <b>{b.name}.</b> {b.note}
+                    <b>
+                      Plate {pl.no}, {pl.name}.
+                    </b>{" "}
+                    {pl.id === "lingonberry" ? "The only drawing that carries the accent: berries in stipple, two leaves turned to show the dotted underside." : pl.id === "birch" ? "Doubly serrate leaves hatched on their shaded half, lenticels, two catkins of overlapping scales." : "Needles as single tapering strokes, never outlined; the ones that face you are drawn short."}
                   </figcaption>
                 </figure>
               ))}
@@ -723,10 +812,17 @@ export function KitBook() {
 
           {/* ------------------------------------------------ 08 applications */}
           <section className={s.plate} aria-labelledby="applications">
-            <Folio n="08" id="applications" title="Applications" meta={`${prod.name} ${prod.no} · Example data`}>
-              <p>Everything below is generated from the current settings by the same code that writes the downloads. Change the palette or the product and the pack, cards, posts and page follow.</p>
+            <Folio n="08" id="applications" title="Launch campaign" meta={`${prod.name} ${prod.no} · Example data`}>
+              <p>The launch, piece by piece: the pack, the paper, the shop, the posts and the product page. Everything is generated from the current settings by the same code that writes the downloads, so change the palette or the product and the whole campaign follows.</p>
             </Folio>
 
+            <header className={s.campHead}>
+              <span className={s.campN}>8.1</span>
+              <h3 id="camp-pack" className={s.campTitle}>
+                Packaging
+              </h3>
+              <p className={s.campNote}>Frosted glass, birch board, one ink and the count. The label grid sets both.</p>
+            </header>
             <div className={s.appBottle}>
               <figure className={s.bottleFig}>
                 <svg viewBox="0 0 120 210" role="img" aria-label={`Frosted glass bottle with a birch cap and the ${prod.name} label`}>
@@ -761,11 +857,18 @@ export function KitBook() {
               </figure>
             </div>
 
+            <header className={s.campHead}>
+              <span className={s.campN}>8.2</span>
+              <h3 id="camp-paper" className={s.campTitle}>
+                Stationery
+              </h3>
+              <p className={s.campNote}>The label grid again, at letter size: index, key, value, and nothing decorative.</p>
+            </header>
             <div className={s.appPrint}>
-              <figure className={s.shelfFig}>
-                <Art svg={frame(148, 105, shelfCard(c, drawings.birch), `Shelf card for ${prod.name}`)} />
+              <figure className={s.letterFig}>
+                <Art svg={frame(210, 297, letterhead(c, drawings.lingonberry), "Letterhead, A4, with an example letter")} />
                 <figcaption>
-                  <b>Shelf card.</b> A6 landscape, folds into a tent. Plain names, so a shopper can read the formula from a metre away.
+                  <b>Letterhead.</b> A4. The footer is the label grid; the drawing is the lingonberry plate at a quarter size.
                 </figcaption>
               </figure>
               <figure className={s.cardsFig}>
@@ -778,7 +881,34 @@ export function KitBook() {
                 </figcaption>
               </figure>
             </div>
-
+            <header className={s.campHead}>
+              <span className={s.campN}>8.3</span>
+              <h3 id="camp-sign" className={s.campTitle}>
+                Signage
+              </h3>
+              <p className={s.campNote}>At the shelf the formula is read from a metre away; on the street, the fascia carries the name and the blade sign carries the mark.</p>
+            </header>
+            <div className={s.appSign}>
+              <figure className={s.shelfFig}>
+                <Art svg={frame(148, 105, shelfCard(c, drawings.birch), `Shelf card for ${prod.name}`)} />
+                <figcaption>
+                  <b>Shelf card.</b> A6 landscape, folds into a tent. Plain names, so a shopper can read the formula from a metre away.
+                </figcaption>
+              </figure>
+              <figure className={s.shopFig}>
+                <Art svg={frame(SHOP.w, SHOP.h, shopfront(c), "Shopfront in elevation: fascia on Polar night, frost-lettered window, door and birch blade sign")} />
+                <figcaption>
+                  <b>Shopfront and blade sign.</b> Elevation at 1:20. Fascia on Polar night; the window lettered in the display face; a 500 mm birch disc hangs at right angles to the wall. Example data: not a real shop.
+                </figcaption>
+              </figure>
+            </div>
+            <header className={s.campHead}>
+              <span className={s.campN}>8.4</span>
+              <h3 id="camp-social" className={s.campTitle}>
+                Social
+              </h3>
+              <p className={s.campNote}>The line and one drawing; batch news at night; the link card on Birch.</p>
+            </header>
             <div className={s.social}>
               <figure>
                 <Art svg={frame(1080, 1080, socialSquare(c, drawings.lingonberry), "Square social post")} />
@@ -800,7 +930,22 @@ export function KitBook() {
               </figure>
             </div>
 
-            <figure className={s.webFig}>
+            <header className={s.campHead}>
+              <span className={s.campN}>8.5</span>
+              <h3 id="camp-web" className={s.campTitle}>
+                Product page
+              </h3>
+              <p className={s.campNote}>Built in HTML and CSS with the kit&apos;s tokens. Switch to the phone frame to see it recompose.</p>
+            </header>
+            <div className={s.webBar} role="group" aria-label="Frame for the product page">
+              <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}>
+                Desktop
+              </button>
+              <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}>
+                Phone, 390 px
+              </button>
+            </div>
+            <figure className={s.webFig} data-phone={phone || undefined}>
               <div className={s.browser} inert>
                 <div className={s.browserBar}>
                   <span>halvarre.example/{prod.name.toLowerCase().replace(/ /g, "-")}</span>
@@ -847,11 +992,27 @@ export function KitBook() {
                       </svg>
                     </div>
                   </div>
+                  <div className={s.siteBand}>
+                    <div>
+                      <p className={s.siteCount}>{prod.ingredients.length}</p>
+                      <p className={s.siteBandText}>ingredients, each one named on the label and on this page, in order of quantity.</p>
+                    </div>
+                    <div>
+                      <p className={s.siteKicker}>{prod.batch} · example data</p>
+                      <p className={s.siteBandText}>Made in a small batch in the cold months. The number is on the base of every bottle.</p>
+                    </div>
+                    <div className={s.siteDrawing}>
+                      <svg viewBox="0 0 200 240" aria-hidden="true">
+                        <g dangerouslySetInnerHTML={{ __html: drawings.lingonberry }} />
+                      </svg>
+                      <p className={s.siteBandText}>Drawn, not photographed.</p>
+                    </div>
+                  </div>
                   <p className={s.siteFoot}>{FICTIONAL_LINE}</p>
                 </div>
               </div>
               <figcaption>
-                <b>Product page hero.</b> Built in HTML and CSS with the kit&apos;s tokens; the frame recomposes for phones. Not a real shop.
+                <b>Product page.</b> Built in HTML and CSS with the kit&apos;s tokens; the layout recomposes in the phone frame. Not a real shop.
               </figcaption>
             </figure>
           </section>
@@ -942,7 +1103,7 @@ export function KitBook() {
           </section>
         </div>
 
-        <Customise cfg={cfg} set={set} reset={reset} pal={derivePalette(cfg)} onZip={zip} />
+        <Customise cfg={cfg} set={set} reset={reset} pal={livePal} onZip={zip} onCorrect={correct} />
       </div>
     </main>
   );

@@ -38,6 +38,12 @@ export type WidthAxisHeadlineProps = {
   stagger?: number;
   /** Duration per letter, ms. */
   duration?: number;
+  /**
+   * Entry curve: any CSS easing function, such as cubic-bezier(…) or
+   * linear(…). Defaults to cubic-bezier(0.16, 1, 0.3, 1). A value the
+   * browser cannot parse makes the entry jump straight to the final setting.
+   */
+  easing?: string;
   /** Width a letter reaches directly under the pointer (pointer mode). */
   peakWidth?: number;
   /** Change this value to replay the entry animation. */
@@ -57,6 +63,7 @@ export function WidthAxisHeadline({
   trigger = "enter",
   stagger = 28,
   duration = 900,
+  easing = "cubic-bezier(0.16, 1, 0.3, 1)",
   peakWidth = 125,
   replayKey = 0,
   forceReducedMotion = false,
@@ -151,6 +158,7 @@ export function WidthAxisHeadline({
     "--stagger": `${stagger}ms`,
     "--dur": `${duration}ms`,
     "--count": count,
+    "--ease": easing,
   } as CSSProperties;
 
   return (

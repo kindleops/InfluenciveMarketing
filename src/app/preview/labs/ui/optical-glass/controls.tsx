@@ -105,10 +105,11 @@ export function Range({
         onChange={(e) => onChange(Number(e.target.value))}
         aria-describedby={hint ? `${id}-hint` : undefined}
       />
-      <output htmlFor={id} className={s.value}>
+      {/* Not an <output>: its implicit status role would repeat every change the slider already announces. */}
+      <span className={s.value} aria-hidden="true">
         {shown}
         {unit ? <span className={s.unit}>{unit}</span> : null}
-      </output>
+      </span>
       {hint ? (
         <span id={`${id}-hint`} className={s.hint}>
           {hint}
@@ -179,9 +180,9 @@ export function Colour({ label, value, onChange }: { label: string; value: strin
     <div className={s.colour}>
       <label htmlFor={id}>{label}</label>
       <input id={id} type="color" value={value} onChange={(e) => onChange(e.target.value)} />
-      <output htmlFor={id} className={s.value}>
+      <span className={s.value} aria-hidden="true">
         {value.toUpperCase()}
-      </output>
+      </span>
     </div>
   );
 }

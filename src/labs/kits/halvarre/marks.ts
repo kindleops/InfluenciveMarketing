@@ -114,6 +114,26 @@ export function wordmarkGroup(x: number, y: number, height: number, fill: string
   return `<g transform="translate(${r(x)} ${r(y)}) scale(${s.toFixed(5)})" fill="${fill}">${(small ? LAID.small : LAID.display).d}</g>`;
 }
 
+/** The mark's parts as paths in its own 100-unit square, for construction
+    drawings: ring (centre 50, 50, radius 45.6, stroke 2.6), north tick
+    (2.6 × 10), peak (50 wide, 28 high, legs 2.6 and 5, flat apex 3.4),
+    horizon (74 × 1.8 at 50) and five ripples (1.8 thick, 5.2 apart). */
+export function markGeometry(): { ring: { cx: number; cy: number; r: number; stroke: number }; tick: string; peak: string; horizon: string; ripples: string[] } {
+  const W = 50;
+  const peakPts = peak(W, 2.6, 5, 3.4, 28).map(([px, py]) => [50 - W / 2 + px, 22 + py] as [number, number]);
+  const ripples = [54.2, 59.4, 64.6, 69.8, 75].map((yy, i) => {
+    const half = (W / 2) * ((78 - yy) / 28) + 1.2;
+    const shift = i % 2 ? 1.4 : -1.4;
+    return rect(50 - half + shift, yy - 0.9, half * 2, 1.8);
+  });
+  return { ring: { cx: 50, cy: 50, r: 45.6, stroke: 2.6 }, tick: "M48.7 0h2.6v10h-2.6z", peak: poly(peakPts), horizon: "M13 49.1h74v1.8H13z", ripples };
+}
+
+/** The wordmark's glyph outlines (display cut), as one path string of positioned glyphs. */
+export function wordmarkPaths(): string {
+  return LAID.display.d;
+}
+
 /** The mark (100 × 100 units): a ring with a north tick; inside, a peak on the
     horizon and its reflection drawn as five ripples that shorten with depth. */
 export function markGroup(x: number, y: number, size: number, ink: string, opts: { accent?: string; ring?: boolean } = {}): string {

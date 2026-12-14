@@ -1,0 +1,745 @@
+/* Composer. A drafting table: the stage holds the composed section at its
+   device width, scaled to fit; the controls sit on a narrow dark sheet.
+   Phones: the stage first, then the sheet. */
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "toolbar panel"
+    "area panel"
+    "caption panel";
+  block-size: calc(100svh - 61px);
+  min-block-size: 640px;
+  background: #050607;
+}
+
+.toolbar {
+  grid-area: toolbar;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 24px;
+  padding: 14px clamp(16px, 2vw, 28px);
+  border-bottom: 1px solid var(--l-line);
+  background: #08090b;
+}
+
+.toolbar > .field {
+  flex: 0 1 330px;
+}
+
+.readout {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 9px;
+  font-family: var(--l-code);
+  font-size: 12px;
+  color: var(--l-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-left: auto;
+  padding-bottom: 8px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 88;
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: var(--l-ink);
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+}
+
+.area {
+  grid-area: area;
+  min-block-size: 0;
+  min-inline-size: 0;
+  background:
+    linear-gradient(90deg, rgb(236 234 230 / 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, rgb(236 234 230 / 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+    #050607;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2vw, 28px);
+  overflow: hidden;
+}
+
+.box {
+  position: relative;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px var(--l-line-2),
+    0 40px 90px -50px rgb(0 0 0 / 0.9);
+  transition:
+    width 420ms var(--l-ease),
+    height 420ms var(--l-ease),
+    opacity 300ms var(--l-ease);
+}
+
+/* The frame's scale is known once the stage is measured (after hydration). */
+.box[data-measured] {
+  opacity: 1;
+}
+
+/* The frame is the device: its transform also makes it the containing block
+   for anything fixed inside (the mega-menu's phone sheet stays in the device). */
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  view-transition-name: ac-frame;
+}
+
+.frame :global(.ac-copy) {
+  view-transition-name: ac-copy;
+}
+
+.frame :global(.ac-glass) {
+  view-transition-name: ac-glass;
+}
+
+.frame :global(.ac-nav) {
+  view-transition-name: ac-nav;
+}
+
+/* Show slots: each part outlined and named, as in a layout diagram. */
+.frame[data-slots] [data-slot] {
+  outline: 1px dashed var(--ac-accent);
+  outline-offset: 4px;
+}
+
+.frame[data-slots] [data-slot]::after {
+  content: attr(data-slot);
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  top: -26px;
+  padding: 2px 6px;
+  font-family: var(--l-code);
+  font-size: 11px;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--ac-on-accent);
+  background: var(--ac-accent);
+  pointer-events: none;
+}
+
+.frame[data-slots] [data-slot="section"] {
+  outline-offset: -6px;
+}
+
+.frame[data-slots] [data-slot="section"]::after {
+  content: "background · layout · tokens";
+  top: auto;
+  bottom: 10px;
+  left: 10px;
+}
+
+.frame[data-slots] :global(.ac-copy),
+.frame[data-slots] :global(.ac-nav) {
+  position: relative;
+}
+
+.frame[data-slots] :global(.ac-nav)::after {
+  top: auto;
+  bottom: 6px;
+  left: auto;
+  right: 6px;
+}
+
+.caption {
+  grid-area: caption;
+  margin: 0;
+  padding: 10px clamp(16px, 2vw, 28px) 12px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  border-top: 1px solid var(--l-line);
+}
+
+/* ---------------------------------------------------------------- panel */
+
+.panel {
+  grid-area: panel;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 22px;
+  padding: 24px 22px 40px;
+  border-left: 1px solid var(--l-line);
+  background: #0b0c0e;
+  font-size: 14px;
+  scrollbar-width: thin;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+}
+
+.meta span:first-child {
+  color: var(--l-play);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(42px, 3.6vw, 54px);
+  line-height: 0.86;
+  font-weight: 880;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  margin: 0;
+  color: var(--l-ink-2);
+  line-height: 1.5;
+}
+
+.h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.02em;
+}
+
+/* Tabs: one numbered strip of slots, the chosen one lit. */
+.tabs {
+  display: grid;
+  gap: 18px;
+}
+
+.tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--l-line);
+  border: 1px solid var(--l-line-2);
+}
+
+.tab {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 9px 10px 10px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  font-variation-settings: "wdth" 92;
+  color: var(--l-ink-2);
+  background: #0b0c0e;
+  border: 0;
+  cursor: pointer;
+  min-inline-size: 0;
+}
+
+.tabNo {
+  font-family: var(--l-code);
+  font-size: 11px;
+  color: var(--l-ink-3);
+}
+
+.tab[aria-selected="true"] {
+  color: #08090b;
+  background: var(--l-ink);
+}
+
+.tab[aria-selected="true"] .tabNo {
+  color: #3b3a37;
+}
+
+.tab:focus-visible {
+  outline-offset: -4px;
+  position: relative;
+}
+
+.tabpanel {
+  display: grid;
+  gap: 18px;
+  min-inline-size: 0;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.label,
+.text label,
+.colour label {
+  color: var(--l-ink-2);
+  font-size: 13px;
+  font-variation-settings: "wdth" 84;
+}
+
+.segments {
+  display: grid;
+  gap: 1px;
+  background: var(--l-line);
+  border: 1px solid var(--l-line-2);
+}
+
+.segment {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-inline-size: 0;
+  min-block-size: 38px;
+  padding: 8px 4px;
+  font: inherit;
+  font-size: 13px;
+  font-variation-settings: "wdth" 90;
+  color: var(--l-ink-2);
+  background: #0b0c0e;
+  border: 0;
+  cursor: pointer;
+}
+
+.segment:hover {
+  color: var(--l-ink);
+}
+
+.segment[aria-checked="true"] {
+  color: #08090b;
+  background: var(--l-ink);
+}
+
+.segment:focus-visible {
+  outline-offset: -4px;
+  position: relative;
+}
+
+.segLabel {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.segNote {
+  font-family: var(--l-code);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.icon {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.swatch {
+  display: inline-flex;
+  vertical-align: -3px;
+  border: 1px solid rgb(127 127 127 / 0.6);
+}
+
+.swatch span {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--l-ink-2);
+}
+
+.effect {
+  color: var(--l-ink);
+}
+
+.error {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #f0a08a;
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.range label {
+  font-variation-settings: "wdth" 88;
+}
+
+.range input {
+  accent-color: var(--l-ink);
+  inline-size: auto;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.range .hint {
+  grid-column: 1 / -1;
+}
+
+.value {
+  font-family: var(--l-code);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unit {
+  margin-left: 3px;
+  color: var(--l-ink-2);
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.text input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-inline-size: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--l-ink);
+  background: #050607;
+  border: 1px solid var(--l-line-2);
+  border-radius: 0;
+}
+
+.text input[aria-invalid="true"] {
+  border-color: #f0a08a;
+}
+
+.text .hint {
+  grid-column: 1 / -1;
+}
+
+.count {
+  grid-row: 1;
+  grid-column: 2;
+  font-family: var(--l-code);
+  font-size: 11px;
+  color: var(--l-ink-3);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.check input {
+  accent-color: var(--l-ink);
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+}
+
+.check .hint {
+  grid-column: 2;
+}
+
+.colour {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 12px;
+}
+
+.colour input {
+  min-inline-size: 0;
+  block-size: 32px;
+  padding: 0 2px;
+  border: 1px solid var(--l-line-2);
+  background: #050607;
+  cursor: pointer;
+}
+
+.group {
+  display: grid;
+  gap: 14px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--l-line);
+}
+
+.group legend {
+  padding: 0 8px 0 0;
+  color: var(--l-ink-2);
+  font-size: 13px;
+  font-variation-settings: "wdth" 80;
+}
+
+.source {
+  margin: -6px 0 0;
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+.source a {
+  font-family: var(--l-code);
+  color: var(--l-ink);
+  text-underline-offset: 3px;
+}
+
+.derived {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--l-line);
+}
+
+.derived dt {
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+.derived dd {
+  margin: 4px 0 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--l-code);
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- export */
+
+.exports {
+  display: grid;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--l-line-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  min-block-size: 40px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--l-line-2);
+  border-radius: 0;
+}
+
+.primary {
+  font-weight: 650;
+  color: #08090b;
+  background: var(--l-ink);
+  border-color: var(--l-ink);
+}
+
+.secondary {
+  color: var(--l-ink);
+  background: transparent;
+  justify-self: start;
+}
+
+.secondary:hover {
+  border-color: var(--l-ink-2);
+}
+
+.secondary:disabled {
+  cursor: default;
+  color: var(--l-ink-3);
+  border-color: var(--l-line);
+}
+
+.status {
+  margin: 0;
+  min-block-size: 1.45em;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--l-ink);
+}
+
+.install {
+  display: grid;
+  gap: 8px;
+}
+
+.install p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+
+.install pre,
+.code pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #060708;
+  border: 1px solid var(--l-line);
+  font-family: var(--l-code);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d4d2cd;
+}
+
+.install .note {
+  font-size: 12px;
+}
+
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--l-ink-2);
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  color: #f0c08a;
+}
+
+.checks li[data-ok] {
+  color: var(--l-ink-2);
+}
+
+.mark {
+  font-family: var(--l-code);
+}
+
+.checks li[data-ok] .mark {
+  color: var(--l-tools);
+}
+
+.code {
+  border: 1px solid var(--l-line);
+}
+
+.code summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: var(--l-code);
+  font-size: 12px;
+}
+
+.code summary span {
+  color: var(--l-ink-2);
+}
+
+.code pre {
+  max-block-size: 60vh;
+  border: 0;
+  border-top: 1px solid var(--l-line);
+}
+
+.sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}
+
+/* Phones and tablets: the stage first at full width, then the sheet. */
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "toolbar" "area" "caption" "panel";
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  /* The preview stays pinned under the Labs header while the controls
+     scroll beneath it, so every change is seen as it is made. */
+  .area {
+    position: sticky;
+    top: 61px;
+    z-index: 5;
+    border-bottom: 1px solid var(--l-line);
+  }
+
+  .panel :is(button, input, a, summary, pre) {
+    scroll-margin-top: calc(61px + 44svh);
+  }
+
+  .toggles {
+    margin-left: 0;
+  }
+
+  .area {
+    padding: 16px;
+  }
+
+  .panel {
+    overflow: visible;
+    padding: 24px 16px 40px;
+    border-left: 0;
+    border-top: 1px solid var(--l-line);
+  }
+}

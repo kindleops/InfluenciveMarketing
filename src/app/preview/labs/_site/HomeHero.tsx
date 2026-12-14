@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { CausticField } from "@/labs/ui/caustic-field/CausticField";
 import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
+import { RandomExperiment } from "./discovery/RandomExperiment";
 import s from "./home.module.css";
 
 /* The Labs front door is a working stage, not a slogan: the Founding
@@ -23,24 +24,34 @@ export function HomeHero() {
   // WCAG 2.2.2: the moving stage can be paused (it starts still under reduced motion).
   const [paused, setPaused] = useState(false);
 
-  // A slow Lissajous drift across the name; stops while held and under reduced motion.
+  // A slow Lissajous drift across the name; stops while held and under reduced
+  // motion. Off screen or in a hidden tab no frame is even scheduled.
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    if (stage.current) io.observe(stage.current);
+    let visible = false;
     const t0 = performance.now();
     const tick = (now: number) => {
+      raf = 0;
+      if (!visible || document.hidden) return;
       raf = requestAnimationFrame(tick);
-      if (held.current || !visible || document.hidden) return;
+      if (held.current) return;
       const t = (now - t0) / 1000;
       setPos({ x: 0.5 + 0.3 * Math.sin(t * 0.16), y: 0.5 + 0.16 * Math.sin(t * 0.23 + 1.2) });
     };
-    raf = requestAnimationFrame(tick);
+    const wake = () => {
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      wake();
+    });
+    if (stage.current) io.observe(stage.current);
+    document.addEventListener("visibilitychange", wake);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      document.removeEventListener("visibilitychange", wake);
     };
   }, [paused]);
 
@@ -103,13 +114,11 @@ export function HomeHero() {
             it is one of them.
           </p>
           <nav aria-label="Start here" className={s.heroPaths}>
-            <Link href="/preview/labs/ui">Components</Link>
-            <Link href="/preview/labs/tools">Tools</Link>
-            <Link href="/preview/labs/kits">Brand kits</Link>
-            <Link href="/preview/labs/sites/fenwright">Example website</Link>
-            <Link href="/preview/labs/playgrounds/optical-glass">Playground</Link>
+            <Link href="/preview/labs/explore">Explore the gallery</Link>
+            <Link href="/preview/labs/collections">Collections</Link>
+            <Link href="/preview/labs/explore?view=index">Index</Link>
+            <RandomExperiment className={s.heroRandom} />
           </nav>
-          <p className={s.heroLine}>Create. Explore. Build.</p>
         </div>
       </div>
     </section>

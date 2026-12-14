@@ -6,10 +6,11 @@
  * live in the example website's tokens.ts, so the kit and the site can never
  * disagree. */
 
-import { contrast, cssText, deriveTokens, hexToRgb, sanitiseInput, type TokenInput, type Tokens } from "@/labs/sites/fenwright/tokens";
+import { contrast, cssText, deriveTokens, ensureContrast, hexToRgb, sanitiseInput, type TokenInput, type Tokens } from "@/labs/sites/fenwright/tokens";
+import type { ImportMapping, ImportedPalette } from "../palette-import";
 
 export const NOTICE = "Fictional brand · example by Ascervon Labs";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 /** URL state: short keys, every value a primitive (see _site/url-state.ts). */
 export type KitState = { p: string; i: string; a: string; c: string; w: number; g: number; r: number; b: number; pen: number };
@@ -59,6 +60,50 @@ export function siteQuery(s: KitState): string {
   if (isDefault(s)) return "";
   const q = new URLSearchParams({ "fw-paper": s.p, "fw-ink": s.i, "fw-accent": s.a, "fw-concrete": s.c, "fw-wdth": String(s.w), "fw-wght": String(s.g), "fw-ratio": String(s.r), "fw-base": String(s.b) });
   return `?${q.toString()}`;
+}
+
+/* ---------- palette import (?import=, see ../palette-import.ts) ----------
+   Fenwright is ink, paper and one colour, so the five roles map like this:
+     paper   -> Paper (p)
+     ink     -> Ink (i)
+     primary -> Survey red (a), the palette's main colour
+     accent  -> Survey red (a), only when no primary is given; with a
+                primary present, accent is not used (one colour only)
+     neutral -> Concrete (c)
+   Graphite, red text and red on ink are then re-derived by tokens.ts, and
+   the customiser's contrast check runs on the result as on any other edit. */
+
+export function mapImport(r: ImportedPalette): { patch: Partial<Pick<KitState, "p" | "i" | "a" | "c">>; mapping: ImportMapping[] } {
+  const patch: Partial<Pick<KitState, "p" | "i" | "a" | "c">> = {};
+  const mapping: ImportMapping[] = [];
+  if (r.paper) {
+    patch.p = r.paper;
+    mapping.push({ role: "paper", hex: r.paper, to: "Paper" });
+  }
+  if (r.ink) {
+    patch.i = r.ink;
+    mapping.push({ role: "ink", hex: r.ink, to: "Ink" });
+  }
+  if (r.primary) {
+    patch.a = r.primary;
+    mapping.push({ role: "primary", hex: r.primary, to: "Survey red" });
+  }
+  if (r.accent) {
+    if (!r.primary) patch.a = r.accent;
+    mapping.push({ role: "accent", hex: r.accent, to: r.primary ? null : "Survey red" });
+  }
+  if (r.neutral) {
+    patch.c = r.neutral;
+    mapping.push({ role: "neutral", hex: r.neutral, to: "Concrete" });
+  }
+  return { patch, mapping };
+}
+
+/** An ink for the fictional notices that always reads on the sheet, whatever the customiser chose. */
+export function noticeInk(t: Tokens): string {
+  if (contrast(t.ink, t.paper) >= 7) return t.ink;
+  const toward = contrast("#000000", t.paper) >= contrast("#ffffff", t.paper) ? "#000000" : "#ffffff";
+  return ensureContrast(t.ink, t.paper, 7, toward);
 }
 
 /* ---------- contrast pairs (WCAG 2) ---------- */
@@ -239,9 +284,13 @@ ${custom ? "This copy was exported with customised settings from the kit page.\n
   tokens/fenwright.tokens.json   Design tokens, DTCG format 2025.10
   tokens/fenwright.css           The same tokens as CSS custom properties
   marks/                         Mark, wordmark and lockup, light and dark (SVG)
-  applications/                  Business card front and back (85 x 55 mm, 3 mm bleed),
-                                 letterhead (A4), drawing sheet with title block (A3),
-                                 site hoarding (2440 x 1220 mm), social posts (SVG)
+  applications/                  The launch campaign, all SVG at real size:
+                                 business card front and back (85 x 55 mm, 3 mm bleed),
+                                 letterhead (A4), compliments slip (210 x 99 mm),
+                                 drawing tube wrap label (263 x 110 mm) and elevation,
+                                 drawing sheet with title block (A3), site hoarding
+                                 (2440 x 1220 mm), site board (1200 x 900 mm),
+                                 social posts (1080 x 1080, 1080 x 1350)
   drawings/                      Four Yards: plan, section, elevation, axonometric (SVG)
   fonts/                         Archivo and Newsreader (woff2) with OFL.txt
   LICENSE.txt                    Proposed terms for the brand assets; MIT for tokens and CSS

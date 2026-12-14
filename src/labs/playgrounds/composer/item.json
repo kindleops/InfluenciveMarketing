@@ -1,0 +1,12 @@
+{
+  "name": "composer",
+  "title": "Composer (proof of concept)",
+  "description": "Compose one hero section from registry parts (caustic field or solid ground, mega-menu, width-axis headline, optical glass panel, three layouts and tokens), preview it at desktop, tablet and phone widths, share it as a link and export a React file that installs with the shadcn CLI.",
+  "code": "P2",
+  "collection": "C0",
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "proof of concept",
+  "tags": ["composer", "hero", "registry", "tokens", "responsive", "export"],
+  "href": "/preview/labs/playgrounds/composer"
+}

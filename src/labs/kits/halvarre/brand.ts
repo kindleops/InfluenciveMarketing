@@ -6,9 +6,10 @@
    formulas and batch numbers below are example data, not real products. */
 
 import { contrast, hexToOklch, mix, normHex, oklchToHex, reachContrast } from "./color";
+import type { ImportMapping, ImportedPalette } from "../palette-import";
 
 export const FICTIONAL_LINE = "Fictional brand · example by Ascervon Labs";
-export const KIT_VERSION = "0.1.0";
+export const KIT_VERSION = "0.1.1";
 export const KIT_NAME = "Halvarre";
 
 /** The flat, URL-safe settings shape (hex values are stored without "#"). */
@@ -241,4 +242,88 @@ export function shareQuery(c: KitConfig): string {
   for (const [k, v] of Object.entries(c)) if (v !== DEFAULTS[k as keyof KitConfig]) q.set(k, String(v));
   const s = q.toString();
   return s ? `?${s}` : "";
+}
+
+/* ------------------------------------------------- readable text, always */
+
+/** Black or white, whichever reads better on `bg`. */
+export function bestOn(bg: string): string {
+  return contrast("#000000", bg) >= contrast("#ffffff", bg) ? "#000000" : "#ffffff";
+}
+
+/** A colour moved just far enough towards black or white to reach `ratio` on `bg`. */
+export function readable(fg: string, bg: string, ratio: number): string {
+  return contrast(fg, bg) >= ratio ? fg : reachContrast(fg, bg, ratio, bestOn(bg));
+}
+
+/** The book's own text colours. Prose, folios, notices and the fictional
+    labels use these, so they stay readable with any palette; the swatches,
+    specimens and artwork keep the colours exactly as chosen. */
+export function textColours(p: Palette): { ink: string; ink2: string; accent: string } {
+  return { ink: readable(p.ink, p.paper, 7), ink2: readable(p.ink2, p.paper, 4.6), accent: readable(p.accent, p.paper, 4.5) };
+}
+
+/* ------------------------------------------------- contrast correction */
+
+/** The pairs a customised palette can break (the rest are derived to pass). */
+export function failingPairs(p: Palette): Pair[] {
+  return contrastPairs(p).filter((x) => x.ratio < x.need);
+}
+
+/** Moves the chosen colours the least distance that makes every pair pass:
+    Spruce towards black or white for 7:1 on Snow; Lingonberry towards Spruce
+    for 4.5:1 on Snow and 3:1 on Birch; Birch towards Snow for 4.5:1 under
+    Spruce. Hue is kept as far as the targets allow. */
+export function correctContrast(cfg: KitConfig): KitConfig {
+  const paper = `#${cfg.paper}`;
+  const ink = readable(`#${cfg.ink}`, paper, 7.05);
+  let board = `#${cfg.board}`;
+  if (contrast(ink, board) < 4.55) board = reachContrast(board, ink, 4.55, paper);
+  if (contrast(ink, board) < 4.55) board = reachContrast(board, ink, 4.55, bestOn(ink));
+  let accent = `#${cfg.accent}`;
+  if (contrast(accent, paper) < 4.55) accent = reachContrast(accent, paper, 4.55, ink);
+  if (contrast(accent, board) < 3.05) accent = reachContrast(accent, board, 3.05, ink);
+  const next = { ...cfg, ink: ink.slice(1), board: board.slice(1), accent: accent.slice(1) };
+  // Frost is derived from paper and ink; if text on it still fails, darken the ink further.
+  const pal = derivePalette(next);
+  if (contrast(pal.ink, pal.frost) < 4.5) next.ink = reachContrast(pal.ink, pal.frost, 4.55, bestOn(pal.frost)).slice(1);
+  return next;
+}
+
+/* ------------------------------------------------- palette import
+   ?import= (see ../palette-import.ts). Halvarre is one ink, one paper, one
+   red and a material, so the five roles map like this:
+     paper   -> Snow (surface)
+     ink     -> Spruce (ink)
+     primary -> Lingonberry (accent), the palette's main colour
+     accent  -> Lingonberry (accent), only when no primary is given; with a
+                primary present, accent is not used (one colour only)
+     neutral -> Birch (material)
+   Lichen, Frost, Polar night and the on-dark colours are re-derived, and the
+   contrast check runs on the result as on any other edit. */
+
+export function mapImport(r: ImportedPalette): { patch: Partial<Pick<KitConfig, "paper" | "ink" | "accent" | "board">>; mapping: ImportMapping[] } {
+  const patch: Partial<Pick<KitConfig, "paper" | "ink" | "accent" | "board">> = {};
+  const mapping: ImportMapping[] = [];
+  if (r.paper) {
+    patch.paper = r.paper;
+    mapping.push({ role: "paper", hex: r.paper, to: "Snow" });
+  }
+  if (r.ink) {
+    patch.ink = r.ink;
+    mapping.push({ role: "ink", hex: r.ink, to: "Spruce" });
+  }
+  if (r.primary) {
+    patch.accent = r.primary;
+    mapping.push({ role: "primary", hex: r.primary, to: "Lingonberry" });
+  }
+  if (r.accent) {
+    if (!r.primary) patch.accent = r.accent;
+    mapping.push({ role: "accent", hex: r.accent, to: r.primary ? null : "Lingonberry" });
+  }
+  if (r.neutral) {
+    patch.board = r.neutral;
+    mapping.push({ role: "neutral", hex: r.neutral, to: "Birch" });
+  }
+  return { patch, mapping };
 }

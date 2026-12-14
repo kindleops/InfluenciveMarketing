@@ -71,6 +71,8 @@ export type DerivedTokens = {
   onAccent: string;
   /** The top-left light on solid grounds, as an rgb() with alpha. */
   glow: string;
+  /** The ground, translucent: a veil behind text over moving light. */
+  veil: string;
   /** Type width (Archivo wdth axis). */
   width: number;
   ratios: { ink: number; ink2: number; onAccent: number };
@@ -80,7 +82,7 @@ export function deriveTokens(pairId: PairId, accent: string, width: number, grou
   const pair = PAIRS.find((p) => p.id === pairId) ?? PAIRS[0];
   const bg = ground === "dark" ? pair.dark : pair.light;
   const ink = ground === "dark" ? pair.light : pair.dark;
-  let ink2 = ink;
+  let ink2: string = ink;
   for (let t = 0.5; t >= 0; t -= 0.02) {
     const c = mix(ink, bg, t);
     if (contrast(c, bg) >= 4.6) {
@@ -89,6 +91,7 @@ export function deriveTokens(pairId: PairId, accent: string, width: number, grou
     }
   }
   const [ir, ig, ib] = rgbOf(ink);
+  const [gr, gg, gb] = rgbOf(bg);
   const onAccent = contrast(pair.dark, accent) >= contrast(pair.light, accent) ? pair.dark : pair.light;
   return {
     ground: bg,
@@ -97,7 +100,8 @@ export function deriveTokens(pairId: PairId, accent: string, width: number, grou
     line: `rgb(${ir} ${ig} ${ib} / ${ground === "dark" ? 0.16 : 0.2})`,
     accent,
     onAccent,
-    glow: `rgb(${ir} ${ig} ${ib} / ${ground === "dark" ? 0.07 : 0.0})`,
+    glow: `rgb(${ir} ${ig} ${ib} / ${ground === "dark" ? 0.07 : 0})`,
+    veil: `rgb(${gr} ${gg} ${gb} / 0.78)`,
     width,
     ratios: { ink: contrast(ink, bg), ink2: contrast(ink2, bg), onAccent: contrast(onAccent, accent) },
   };
@@ -113,6 +117,7 @@ export function tokenVars(t: DerivedTokens): Record<string, string> {
     "--ac-accent": t.accent,
     "--ac-on-accent": t.onAccent,
     "--ac-glow": t.glow,
+    "--ac-veil": t.veil,
     "--ac-wdth": String(t.width),
   };
 }

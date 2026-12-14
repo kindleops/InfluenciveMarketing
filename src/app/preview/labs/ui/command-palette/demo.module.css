@@ -1,14 +1,29 @@
+/* Command palette demo, on the shared preview stage. */
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+[data-env="light"] .wrap,
+.wrap [data-env="light"] {
+  --a-ink: #16181a;
+  --a-ink-2: #55534e;
+  --a-field: #fbfaf7;
+  --a-line: rgba(22, 24, 26, 0.16);
+  --a-accent: #2140d8;
 }
 
 .stage {
-  border: 1px solid var(--l-line);
-  background: #08090b;
-  padding: clamp(24px, 5vw, 64px);
-  min-height: 420px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5cqi, 64px);
+  align-items: start;
+  padding: clamp(20px, 5cqi, 64px);
+}
+
+.left {
+  min-width: 0;
 }
 
 .kicker {
@@ -22,29 +37,30 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  width: min(560px, 100%);
-  padding: 16px 18px;
+  width: 100%;
+  padding: 18px 20px;
   border: 1px solid var(--l-line-2);
-  background: #111316;
-  color: var(--l-ink-2);
+  background: transparent;
+  color: var(--l-ink);
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
   cursor: pointer;
 }
 
 .open:hover {
-  color: var(--l-ink);
+  border-color: var(--l-ink-2);
 }
 
 .open kbd {
   font: inherit;
   font-size: 12px;
   padding: 2px 6px;
-  border: 1px solid var(--l-line);
+  border: 1px solid var(--l-line-2);
+  color: var(--l-ink-2);
 }
 
 .log {
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -58,23 +74,123 @@
   color: var(--l-ink);
 }
 
-.side {
+/* The ranking, drawn */
+.rank {
+  margin: 0;
+  min-width: 0;
+  border-top: 1px solid var(--l-line-2);
+}
+
+.rankHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 0 14px;
+  font-size: 13px;
+  font-variation-settings: "wdth" 84;
+  color: var(--l-ink-2);
+}
+
+.query {
+  font-family: var(--l-code);
+  font-weight: 500;
+  color: var(--l-ink);
+  margin-left: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 0 0 6px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--l-ink-2);
+  border-bottom: 1px solid var(--l-line);
+}
+
+.table th:last-child {
+  text-align: right;
+}
+
+.table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--l-line);
+  vertical-align: baseline;
+}
+
+.cmd {
+  font-size: clamp(18px, 2.6cqi, 26px);
+  font-variation-settings: "wdth" 96;
+  color: var(--l-ink-2);
+}
+
+.hit {
+  color: var(--l-ink);
+  font-weight: 760;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.groupName {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+.score {
+  width: 34cqi;
+  max-width: 220px;
+  text-align: right;
+  font-family: var(--l-code);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--k) * 14cqi);
+  max-width: 140px;
+  height: 6px;
+  margin-right: 10px;
+  background: var(--l-ink);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Controls */
+.controls {
   display: grid;
   gap: 20px;
-  align-content: start;
   font-size: 14px;
 }
 
 .group {
-  border: 1px solid var(--l-line);
-  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--l-line);
+  padding: 12px 0 0;
   margin: 0;
   display: grid;
   gap: 10px;
 }
 
 .group legend {
-  padding: 0 6px;
+  padding: 0 8px 0 0;
   color: var(--l-ink-2);
 }
 
@@ -83,52 +199,33 @@
   gap: 8px;
 }
 
-.probe {
+.probeField {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
-.probe input {
+.probeField input {
   font: inherit;
+  font-family: var(--l-code);
   padding: 10px 12px;
   background: #08090b;
   color: var(--l-ink);
   border: 1px solid var(--l-line);
 }
 
-.probe table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.probe th,
-.probe td {
-  text-align: left;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--l-line);
-}
-
-.probe th {
-  font-weight: 500;
-  color: var(--l-ink-2);
-  font-size: 12px;
-}
-
-.probe td:last-child,
-.probe th:last-child {
-  text-align: right;
-  font-family: var(--l-code);
-  font-variant-numeric: tabular-nums;
-}
-
 .note {
   margin: 0;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--l-ink-2);
 }
 
-@media (max-width: 900px) {
-  .wrap {
+@container stage (max-width: 760px) {
+  .stage {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bar {
+    width: calc(var(--k) * 22cqi);
   }
 }

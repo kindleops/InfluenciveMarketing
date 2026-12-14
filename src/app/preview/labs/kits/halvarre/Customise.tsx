@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { DEFAULTS, PRESETS, PRODUCTS, RATIOS, type KitConfig, type Palette } from "@/labs/kits/halvarre/brand";
+import { DEFAULTS, failingPairs, grade, PRESETS, PRODUCTS, RATIOS, type KitConfig, type Palette } from "@/labs/kits/halvarre/brand";
 import { contrast } from "@/labs/kits/halvarre/color";
 import { copyText } from "../../_site/url-state";
 import { useHexDraft } from "../../_site/hex-draft";
@@ -68,12 +68,13 @@ function ColourField({ label, role, value, against, need, onChange }: { label: s
   );
 }
 
-export function Customise({ cfg, set, reset, pal, onZip }: { cfg: KitConfig; set: Set; reset: () => void; pal: Palette; onZip: () => void }) {
+export function Customise({ cfg, set, reset, pal, onZip, onCorrect }: { cfg: KitConfig; set: Set; reset: () => void; pal: Palette; onZip: () => void; onCorrect: () => void }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState("");
   const preset = PRESETS.find((p) => p.ink === cfg.ink && p.paper === cfg.paper && p.accent === cfg.accent && p.board === cfg.board);
   const changed = (Object.keys(DEFAULTS) as (keyof KitConfig)[]).filter((k) => cfg[k] !== DEFAULTS[k]).length;
   const sheetId = useId();
+  const failing = failingPairs(pal);
 
   const applyPreset = (id: string) => {
     const p = PRESETS.find((x) => x.id === id);
@@ -139,6 +140,21 @@ export function Customise({ cfg, set, reset, pal, onZip }: { cfg: KitConfig; set
           <ColourField label="Lingonberry" role="accent" value={cfg.accent} against={pal.paper} need={4.5} onChange={(v) => set("accent", v)} />
           <ColourField label="Birch" role="material" value={cfg.board} onChange={(v) => set("board", v)} />
           <p className={s.hint}>Ratios are against Snow. Lichen, Frost, Polar night and the on-dark colours are derived to keep their own contrast targets.</p>
+          {/* Announced politely, as in the Fenwright kit; the book's own text and the fictional labels stay readable whatever is chosen. */}
+          <div className={s.checkBox} aria-live="polite">
+            {failing.length ? (
+              <p className={s.checkBad}>
+                {failing.length === 1 ? "One pair is" : `${failing.length} pairs are`} below the contrast its use needs: {failing.map((x) => `${x.fgName} on ${x.bgName} (${x.ratio.toFixed(2)}:1, ${grade(x.ratio)}, needs ${x.need}:1)`).join("; ")}. The specimens show your colours as chosen; the book&apos;s text is kept readable.
+              </p>
+            ) : (
+              <p className={s.checkOk}>Every pair meets the contrast its use needs.</p>
+            )}
+          </div>
+          {failing.length ? (
+            <button type="button" className={s.btn} onClick={onCorrect}>
+              Correct the contrast
+            </button>
+          ) : null}
         </fieldset>
 
         <fieldset className={s.group}>
