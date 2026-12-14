@@ -123,7 +123,7 @@ const GROUPS: Record<string, { title: string; keys: string[]; note?: string }[]>
   ],
   optical: [
     { title: "Content", keys: ["line", "button", "label", "href"] },
-    { title: "Optics", keys: ["refraction", "dispersion", "thickness", "blur", "bezel", "profile", "radius"] },
+    { title: "Optics", keys: ["refraction", "dispersion", "thickness", "blur", "bezel", "sheen", "profile", "radius"] },
     { title: "Tone", keys: ["tone"] },
   ],
 };

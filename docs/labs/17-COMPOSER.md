@@ -43,7 +43,7 @@ A **slot** is a position in the section. There are five:
 | `background` | no | `caustic` (Caustic field, WebGL), `obsidian` (dark ground), `paper` (light ground). Solid grounds take a **texture**: none, rules, grid, columns (a twelve-column page with a baseline), elevation (a facade drawn in hairlines on a hatched ground line), halo (one ring of the accent with a bloom). Textures are CSS in the shared stylesheet. |
 | `navigation` | yes | `mega-menu` (fixed example data), `none` |
 | `headline` | no | `width-axis` (Width-axis headline): text, size, case, leading, tracking, motion, start and final axis settings |
-| `glass` | yes | `optical` (Optical glass): line, button, label, link; refraction, dispersion, thickness, frost, bezel, profile, corner, tone; four material starting points (clear, crown, flint, etched) |
+| `glass` | yes | `optical` (Optical glass): line, button, label, link; refraction, dispersion, thickness, frost, bezel, sheen, profile, corner, tone; four material starting points (clear, crown, flint, etched). `sheen` (Optical glass 0.2.0) lights the bevel itself and is written into the export only when it is above 0, so files without it also build against 0.1.x |
 | `layout` | no | `left`, `centre`, `split`, `editorial` (headline across the measure between a double rule and a hairline, the panel on the last five of twelve columns), `overlap` (the glass rises over the foot of the headline so the letters bend through its edge) |
 
 Tokens (colour pair, accent, type width, running-text face) sit beside the slots.
@@ -84,14 +84,14 @@ dark ground cannot be chosen.
   starting composition with a note.
 - **0.2.0 stays on format v1.** Every new prop and token has a default equal to what 0.1.0
   rendered (case as typed, leading 0.9, tracking -0.035em, dispersion 0.3, thickness 22,
-  corner 2, convex profile, ground tone, Archivo running text), so a 0.1.0 link decodes to the
+  corner 2, convex profile, ground tone, sheen 0, Archivo running text), so a 0.1.0 link decodes to the
   same section. Field-level fallbacks in the parser are pinned to the 0.1.0 defaults (the Pool
   composition), so changing the starting composition reinterprets no link. One deliberate
   exception: the default brand of the navigation changed from "Northfold" to "Fallowmere"
   (lane D2: a registered company uses the old name), so a 0.1.0 link that kept the default
   brand now shows Fallowmere.
 - Only props that differ from the part's defaults are written. The five presets encode to
-  970 (Broadsheet), 900 (Launch), 868 (Elevation), 812 (Night desk) and 335 (Pool) characters.
+  987 (Broadsheet), 916 (Launch), 886 (Elevation), 854 (Night desk) and 335 (Pool) characters.
 - **In the URL:** `?c=<base64url of the JSON>`, plus `&view=tablet|phone|all`, which is view
   state and not part of the document.
 
@@ -254,7 +254,7 @@ over a scrim of the ground colour or a plain ground, so there was nothing behind
 Correction: Night desk now has its navigation, a serif line and a button over ruled umber; the
 caustic scrim was moved behind the headline only, so the glass sits over open light; solid
 grounds gained textures that run under the glass, and the Overlap layout puts the headline's
-foot inside it; the Checks list warns when the glass is placed on a plain ground and says which
+foot inside it; the four solid-ground presets light the bevel with Optical glass 0.2.0's `sheen`; the Checks list warns when the glass is placed on a plain ground and says which
 tier the browser draws. Honest limit: on panels that hold text, the contrast floor keeps the
 tint at roughly the opacity at which text stays at 4.5:1, so fine structure behind the glass is
 dimmed; refraction is most visible at the bezel, over the caustic field and in Overlap.
@@ -289,9 +289,11 @@ beta. Do not list it outside Playgrounds until that review passes.
 
 ## 10. Verification (14 Dec 2026)
 
-Run against an isolated `next dev` on a copy of the branch (the shared server's SSR bundle for
-this route had stopped rebuilding during the round), Playwright Chromium with SwiftShader
-WebGL, Firefox and WebKit. Scripts and captures: `scratchpad/r2-L7/`.
+Final run against the shared dev server after its restart with a clean cache (earlier runs
+used an isolated `next dev` on a copy of the branch, because the shared server's SSR bundle
+for this route had stopped rebuilding), Playwright Chromium with SwiftShader WebGL, Firefox
+and WebKit, with the components at their current versions (Optical glass, Caustic field,
+Width-axis headline and Mega-menu all 0.2.0). Scripts and captures: `scratchpad/r2-L7/`.
 
 | Area | What was checked | Result |
 |---|---|---|

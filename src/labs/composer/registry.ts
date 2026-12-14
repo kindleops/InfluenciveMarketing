@@ -319,6 +319,7 @@ export const PARTS: readonly PartDef[] = [
       dispersion: { kind: "number", label: "Dispersion", min: 0, max: 1, step: 0.05, default: 0.3, hint: "Blue bends further than red at the edge." },
       thickness: { kind: "number", label: "Thickness", min: 8, max: 60, step: 1, default: 22, unit: "px" },
       radius: { kind: "number", label: "Corner", min: 0, max: 40, step: 1, default: 2, unit: "px" },
+      sheen: { kind: "number", label: "Sheen", min: 0, max: 1, step: 0.05, default: 0, hint: "Lights the bevel itself, so the glass reads on a flat ground. Needs Optical glass 0.2.0." },
       profile: {
         kind: "enum",
         label: "Bezel profile",
@@ -355,6 +356,8 @@ export const PARTS: readonly PartDef[] = [
         `  thickness={${num(p.thickness as number, 0)}}`,
         `  profile={${lit(p.profile as string)}}`,
         `  radius={${num(p.radius as number, 0)}}`,
+        // Only written when used, so files without it also build against Optical glass 0.1.x.
+        ...((p.sheen as number) > 0 ? [`  sheen={${num(p.sheen as number, 2)}}`] : []),
         ">",
       ];
       if ((p.line as string).trim()) lines.push(`  <p className="ac-line">{${lit(p.line as string)}}</p>`);

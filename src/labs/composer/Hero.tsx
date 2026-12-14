@@ -134,6 +134,7 @@ export function Hero({ doc, still = false, replayKey = 0, minHeight, navLabel = 
             thickness={g.thickness as number}
             profile={g.profile as "convex" | "squircle" | "chamfer"}
             radius={g.radius as number}
+            sheen={g.sheen as number}
             forceReducedMotion={still}
             onResolve={onGlassResolve}
             data-slot="glass"
