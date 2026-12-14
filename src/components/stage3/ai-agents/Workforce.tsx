@@ -440,6 +440,18 @@ export default function Workforce({ intro, lead }: { intro: ReactNode; lead: Rea
           <div className={s.introBody}>{lead}</div>
         </div>
         <Stage scene={sceneState} labels={labels} tools={stageTools} objective={objId} reduced={reduced} onPick={pickAgent}>
+          <ul className={s.key} aria-label="Reading the floor">
+              <li>
+                <b>Agent</b> one role, its state beneath
+              </li>
+              <li>
+                <code>tool</code> what it may call
+              </li>
+              <li data-tone="run">working</li>
+              <li data-tone="ok">done</li>
+              <li data-tone="warn">waiting on a person</li>
+              <li data-tone="err">denied</li>
+          </ul>
           <p className={s.simTag}>Simulated · example data · nothing is sent</p>
         </Stage>
 

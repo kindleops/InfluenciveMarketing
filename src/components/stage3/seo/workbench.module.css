@@ -212,7 +212,7 @@
   padding-top: 8px; font-size: 11.5px; color: var(--seo-muted);
 }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legNote { color: var(--seo-faint); }
+.legNote { color: var(--seo-muted); }
 .legend .overlays { margin-left: auto; }
 .legEq { width: 18px; height: 2px; background: var(--seo-green); opacity: 0.6; border-radius: 1px; }
 .legCanon { width: 18px; border-top: 1.5px dotted var(--seo-amber); }
