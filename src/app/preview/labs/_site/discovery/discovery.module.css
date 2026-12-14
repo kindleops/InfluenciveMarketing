@@ -312,9 +312,13 @@
 .readingItem {
   display: grid;
   min-width: 0;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 104px minmax(0, 1fr);
   gap: 16px;
-  max-width: 1120px;
+  max-width: 1160px;
+}
+
+.readingItem > :last-child {
+  grid-column: 2;
 }
 
 .readingItem[data-side="r"] {
@@ -323,6 +327,7 @@
 
 .readingNo {
   margin: 0;
+  white-space: nowrap;
   font-size: clamp(36px, 4vw, 56px);
   line-height: 0.9;
   font-weight: 800;
@@ -602,6 +607,10 @@
 
   .readingItem {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .readingItem > :last-child {
+    grid-column: 1;
   }
 }
 
