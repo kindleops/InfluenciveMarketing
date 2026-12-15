@@ -93,7 +93,16 @@ export function RevealObserver() {
   // breathing type) through [data-offscreen], and SVG SMIL (travelling
   // packets), which ignores CSS and would otherwise invalidate layout every
   // frame — so an idle page costs nothing for what can't be seen.
+  //
+  // The approved homepage ([data-s3-home], "/") is left out, exactly as it
+  // runs at /preview/home: its demos, and the CSS loops inside them, already
+  // run only while visible (stage3/home2/live/scheduler.ts and [data-active]
+  // in its stylesheets). On its very large DOM, the first pass
+  // here marks about 15 scenes off screen at once, which restyles nearly the
+  // whole page during load (about 0.7 to 1 s of main thread on a throttled
+  // phone) and saves nothing measurable after load.
   useEffect(() => {
+    if (document.querySelector("[data-s3-home]")) return;
     const scenes = document.querySelectorAll<HTMLElement>(
       "main section:not(section section), footer, [data-pause-offscreen]",
     );
