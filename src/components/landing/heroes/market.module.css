@@ -116,12 +116,15 @@
 /* ---- The lead story ---------------------------------------------------- */
 .story {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 5rem);
   align-items: end;
+  /* The headline is sized against this row (cqi below). */
+  container-type: inline-size;
 }
-/* The lead story is set in the editorial voice: Newsreader roman, one
-   tone, read as one sentence (no italic accent line). */
+/* The lead story is set in the editorial voice, Newsreader roman. The
+   second line takes the city's own ink, the colour of the report's rules and
+   labels above it: no italic, the colour carries the second voice. */
 .title {
   margin: 0;
   font-family: var(--pg-text), var(--font-text);
@@ -132,6 +135,19 @@
   letter-spacing: -0.026em;
   color: #f2f2f4;
   text-wrap: balance;
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  color: rgb(var(--ink));
+}
+/* Beside the lead, each of the two lines holds on one line: the longest
+   line in any city is about 15.8em, so the size is capped to the column. */
+@media (min-width: 1100px) {
+  .title {
+    font-size: min(clamp(2.1rem, 1rem + 2.7vw, 3.9rem), 3.6cqi);
+  }
 }
 .side {
   display: grid;

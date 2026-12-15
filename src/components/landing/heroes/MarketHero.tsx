@@ -100,7 +100,7 @@ export function MarketHero({
 
         <div className={s.story}>
           <h1 id="page-title" className={s.title}>
-            {title[0]} {title[1]}
+            <span>{title[0]}</span> <span>{title[1]}</span>
           </h1>
           <div className={s.side}>
             <p className={s.lead}>{lead}</p>
