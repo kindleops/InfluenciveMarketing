@@ -1,5 +1,5 @@
 diff --git a/src/components/stage3/footer/index.tsx b/src/components/stage3/footer/index.tsx
-index bebede0..9b27ada 100644
+index ba96210..00fc157 100644
 --- a/src/components/stage3/footer/index.tsx
 +++ b/src/components/stage3/footer/index.tsx
 @@ -4,6 +4,7 @@
@@ -10,7 +10,7 @@ index bebede0..9b27ada 100644
  import { brand } from "@/config/brand";
  import { NAV, UTILITIES } from "@/components/stage3/nav/data";
  import { FooterFold } from "./FooterFold";
-@@ -38,16 +39,16 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+@@ -45,16 +46,16 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
                </Link>
              </li>
              <li>
@@ -31,8 +31,14 @@ index bebede0..9b27ada 100644
              </li>
            </ul>
          </div>
-@@ -61,12 +62,12 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+@@ -68,17 +69,17 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
                  <ul role="list">
+                   {c.index ? (
+                     <li>
+-                      <Link href={c.index.href}>{c.index.label}</Link>
++                      <IntentLink href={c.index.href}>{c.index.label}</IntentLink>
+                     </li>
+                   ) : null}
                    {c.href ? (
                      <li>
 -                      <Link href={c.href}>{c.title} overview</Link>
@@ -46,7 +52,7 @@ index bebede0..9b27ada 100644
                      </li>
                    ))}
                  </ul>
-@@ -81,10 +82,10 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
+@@ -93,10 +94,10 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
          </p>
          <ul role="list">
            <li>
@@ -60,7 +66,7 @@ index bebede0..9b27ada 100644
            <li>
              <a href="#">Back to top</a>
 diff --git a/src/components/stage3/nav/NavClient.tsx b/src/components/stage3/nav/NavClient.tsx
-index 21a6ab5..f42e42e 100644
+index 75586d3..c42c827 100644
 --- a/src/components/stage3/nav/NavClient.tsx
 +++ b/src/components/stage3/nav/NavClient.tsx
 @@ -1,6 +1,7 @@
@@ -68,22 +74,22 @@ index 21a6ab5..f42e42e 100644
  
  import Link from "next/link";
 +import { IntentLink } from "@/components/ui/IntentLink";
- import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+ import { usePathname } from "next/navigation";
+ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
  import { brand } from "@/config/brand";
- import { CURRENT_MAP, LAUNCHES, NAV, UTILITIES, type NavSection } from "./data";
-@@ -235,9 +236,9 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -276,9 +277,9 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
          Skip to content
        </a>
        <nav ref={navRef} className={s.bar} aria-label="Primary" onPointerLeave={(e) => e.pointerType === "mouse" && open >= 0 && scheduleClose()} onPointerEnter={() => clearTimeout(closeTimer.current)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && open >= 0 && setOpen(-1)}>
--        <Link href="/preview/home" className={s.wordmark} aria-current={current === "home" ? "page" : undefined}>
-+        <IntentLink href="/preview/home" className={s.wordmark} aria-current={current === "home" ? "page" : undefined}>
+-        <Link href="/" className={s.wordmark} aria-current={isHome ? "page" : undefined}>
++        <IntentLink href="/" className={s.wordmark} aria-current={isHome ? "page" : undefined}>
            {brand.name}
 -        </Link>
 +        </IntentLink>
  
          <ul className={s.items} role="list">
            {NAV.map((sec, i) => {
-@@ -268,24 +269,24 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -309,24 +310,24 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
                      <div className={s.statement}>
                        <p className={s.statementLabel}>{sec.label}</p>
                        <p className={s.statementText}>{sec.statement}</p>
@@ -113,7 +119,7 @@ index 21a6ab5..f42e42e 100644
                                    href={l.href}
                                    className={s.link}
                                    aria-current={isCurrentLink(l.href) ? "page" : undefined}
-@@ -295,7 +296,7 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -336,7 +337,7 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
                                  >
                                    <span className={s.linkLabel}>{l.label}</span>
                                    {l.note && <span className={s.linkNote}>{l.note}</span>}
@@ -122,12 +128,12 @@ index 21a6ab5..f42e42e 100644
                                </li>
                              ))}
                            </ul>
-@@ -311,13 +312,13 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
-         </ul>
- 
-         <div className={s.utils}>
--          <Link href={UTILITIES.intelligence.href} className={s.intel}>
-+          <IntentLink href={UTILITIES.intelligence.href} className={s.intel}>
+@@ -357,13 +358,13 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
+               <SearchIcon />
+             </button>
+           )}
+-          <Link href={UTILITIES.intelligence.href} className={s.intel} aria-haspopup={site ? "dialog" : undefined} onClick={(e) => onIntelligence(e)}>
++          <IntentLink href={UTILITIES.intelligence.href} className={s.intel} aria-haspopup={site ? "dialog" : undefined} onClick={(e) => onIntelligence(e)}>
              <span className={s.orb} aria-hidden="true" />
              {UTILITIES.intelligence.label}
 -          </Link>
@@ -140,19 +146,19 @@ index 21a6ab5..f42e42e 100644
            <Link href={UTILITIES.start.href} className={s.start}>
              {UTILITIES.start.label}
            </Link>
-@@ -332,9 +333,9 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -383,9 +384,9 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
  
-       <div id={`${uid}-sheet`} ref={sheetRef} className={s.sheet} hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu">
+       <div id={`${uid}-sheet`} ref={sheetRef} className={s.sheet} hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent="">
          <div className={s.sheetTop}>
--          <Link href="/preview/home" className={s.wordmark} onClick={() => setSheet(false)}>
-+          <IntentLink href="/preview/home" className={s.wordmark} onClick={() => setSheet(false)}>
+-          <Link href="/" className={s.wordmark} onClick={() => setSheet(false)}>
++          <IntentLink href="/" className={s.wordmark} onClick={() => setSheet(false)}>
              {brand.name}
 -          </Link>
 +          </IntentLink>
-           <button
-             type="button"
-             className={s.closeBtn}
-@@ -361,19 +362,19 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+           {/* Search stays reachable with the sheet open, where it sat on the
+               bar. Focus moves to Menu first, so the palette returns it there. */}
+           {site && (
+@@ -428,19 +429,19 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
                      {sec.groups.map((g) => (
                        <div key={g.title} className={s.accGroup}>
                          {g.href ? (
@@ -176,7 +182,7 @@ index 21a6ab5..f42e42e 100644
                              </li>
                            ))}
                          </ul>
-@@ -387,19 +388,19 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -454,19 +455,19 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
            <section className={s.rail} aria-label="Our own products">
              <p className={s.railHead}>
                <span>Our own products</span>
@@ -200,12 +206,17 @@ index 21a6ab5..f42e42e 100644
                  </li>
                ))}
              </ul>
-@@ -407,13 +408,13 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+@@ -474,7 +475,7 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
          </div>
          <div className={s.dock}>
            <div className={s.dockRow}>
--            <Link href={UTILITIES.intelligence.href} className={s.dockIntel} onClick={() => setSheet(false)}>
-+            <IntentLink href={UTILITIES.intelligence.href} className={s.dockIntel} onClick={() => setSheet(false)}>
+-            <Link
++            <IntentLink
+               href={UTILITIES.intelligence.href}
+               className={s.dockIntel}
+               aria-haspopup={site ? "dialog" : undefined}
+@@ -485,10 +486,10 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
+             >
                <span className={s.orb} aria-hidden="true" />
                Ask Intelligence
 -            </Link>

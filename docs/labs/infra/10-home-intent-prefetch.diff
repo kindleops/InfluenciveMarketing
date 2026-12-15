@@ -1,0 +1,98 @@
+diff --git a/src/components/stage3/home2/HomeView.tsx b/src/components/stage3/home2/HomeView.tsx
+index 5f25997..957f093 100644
+--- a/src/components/stage3/home2/HomeView.tsx
++++ b/src/components/stage3/home2/HomeView.tsx
+@@ -1,4 +1,4 @@
+-import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { brand } from "@/config/brand";
+ import { published } from "@/seo/registry";
+ import { JsonLd } from "@/components/seo/blocks";
+@@ -200,7 +200,7 @@ export function HomeView({ hero, shell = "own" }: { hero: HeroVariant; shell?: "
+           <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Common tools, illustrative events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
+           <FlowsInMotion />
+           <p className={s.more}>
+-            <Link href="/automations">See every example</Link>
++            <IntentLink href="/automations">See every example</IntentLink>
+           </p>
+         </div>
+       </section>
+@@ -268,18 +268,18 @@ export function HomeView({ hero, shell = "own" }: { hero: HeroVariant; shell?: "
+             <ul className={s.questions} role="list">
+               {questions.map((a) => (
+                 <li key={a.slug}>
+-                  <Link href={`/answers/${a.slug}`}>
++                  <IntentLink href={`/answers/${a.slug}`}>
+                     <span className={s.qTopic}>{a.topic}</span>
+                     <span className={s.qText}>{a.question}</span>
+                     <svg viewBox="0 0 16 16" aria-hidden="true">
+                       <path d="M3 8h10M9 4l4 4-4 4" />
+                     </svg>
+-                  </Link>
++                  </IntentLink>
+                 </li>
+               ))}
+             </ul>
+             <p className={s.more}>
+-              <Link href="/answers">All answers</Link>
++              <IntentLink href="/answers">All answers</IntentLink>
+             </p>
+           </div>
+         </section>
+diff --git a/src/components/stage3/home2/Ways.tsx b/src/components/stage3/home2/Ways.tsx
+index 2d2f201..372b4b4 100644
+--- a/src/components/stage3/home2/Ways.tsx
++++ b/src/components/stage3/home2/Ways.tsx
+@@ -1,6 +1,7 @@
+ "use client";
+ 
+ import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { useId, useState } from "react";
+ import s from "./home.module.css";
+ 
+@@ -55,13 +56,15 @@ export function Ways({ ways }: { ways: Way[] }) {
+         {ways.map((w) => {
+           const primary = w.href === "/start";
+           const href = primary && need ? `/start?need=${need}&from=home` : w.href;
++          // The brief keeps viewport prefetch (the primary call to action); the other ways prefetch on intent.
++          const Anchor = primary ? Link : IntentLink;
+           return (
+             <li key={w.href}>
+-              <Link href={href} className={s.way} data-primary={primary && need ? "" : undefined}>
++              <Anchor href={href} className={s.way} data-primary={primary && need ? "" : undefined}>
+                 <span className={s.wayK}>{w.k}</span>
+                 <span className={s.wayT}>{w.title}</span>
+                 <span className={s.wayD}>{w.text}</span>
+-              </Link>
++              </Anchor>
+             </li>
+           );
+         })}
+diff --git a/src/components/stage3/home2/tiles/Pillars.tsx b/src/components/stage3/home2/tiles/Pillars.tsx
+index 61aa105..27e729d 100644
+--- a/src/components/stage3/home2/tiles/Pillars.tsx
++++ b/src/components/stage3/home2/tiles/Pillars.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import Link from "next/link";
++import { IntentLink } from "@/components/ui/IntentLink";
+ import { useMemo, type CSSProperties, type ReactNode } from "react";
+ import { PILLARS } from "@/content/pillars";
+ import { useLive, ease, span } from "../live/hooks";
+@@ -49,12 +49,12 @@ export function Pillars() {
+                     <li key={c.name}>{c.name}</li>
+                   ))}
+                 </ul>
+-                <Link href={`/${p.id}`} className={s.explore}>
++                <IntentLink href={`/${p.id}`} className={s.explore}>
+                   Explore {p.name}
+                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                     <path d="M1 7h11.2M7.6 2.2 12.4 7l-4.8 4.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                   </svg>
+-                </Link>
++                </IntentLink>
+               </div>
+             </li>
+           ))}

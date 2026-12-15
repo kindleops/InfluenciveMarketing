@@ -1,62 +1,3 @@
-diff --git a/src/app/(site)/page.tsx b/src/app/(site)/page.tsx
-index 22069c0..bf192fb 100644
---- a/src/app/(site)/page.tsx
-+++ b/src/app/(site)/page.tsx
-@@ -1,4 +1,4 @@
--import Link from "next/link";
-+import { IntentLink } from "@/components/ui/IntentLink";
- import type { CSSProperties } from "react";
- import { IntelligenceEngine } from "@/components/home/IntelligenceEngine";
- import { PillarsMoment } from "@/components/home/PillarsMoment";
-@@ -128,11 +128,11 @@ export default function Home() {
-         <div className={s.heroGrid} aria-hidden="true" />
-         <div className={s.heroBeam} aria-hidden="true" />
-         <div className={`container ${s.heroInner}`}>
--          <Link href="/answers/what-is-an-ai-agent" className={s.pill} data-reveal="fade">
-+          <IntentLink href="/answers/what-is-an-ai-agent" className={s.pill} data-reveal="fade">
-             <span className={s.pillTag}>AI agents</span>
-             What makes one production-ready
-             <Arrow />
--          </Link>
-+          </IntentLink>
-           <h1 id="hero-title" className={s.h1} data-reveal="up">
-             AI that does the work.
-             <span>Software that holds it together.</span>
-@@ -225,9 +225,9 @@ export default function Home() {
-             <FlowTheater flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
-           </div>
-           <p className={s.more}>
--            <Link href="/automations">
-+            <IntentLink href="/automations">
-               See every example <Arrow />
--            </Link>
-+            </IntentLink>
-           </p>
-         </div>
-       </section>
-@@ -303,18 +303,18 @@ export default function Home() {
-             <ul className={s.questions} role="list" data-stagger="">
-               {questions.map((a) => (
-                 <li key={a.slug}>
--                  <Link href={`/answers/${a.slug}`}>
-+                  <IntentLink href={`/answers/${a.slug}`}>
-                     <span className={s.qTopic}>{a.topic}</span>
-                     <span className={s.qText}>{a.question}</span>
-                     <Arrow />
--                  </Link>
-+                  </IntentLink>
-                 </li>
-               ))}
-             </ul>
-             <p className={s.more}>
--              <Link href="/answers">
-+              <IntentLink href="/answers">
-                 All answers <Arrow />
--              </Link>
-+              </IntentLink>
-             </p>
-           </div>
-         </section>
 diff --git a/src/app/(site)/research/page.tsx b/src/app/(site)/research/page.tsx
 index e3ea5cf..722a256 100644
 --- a/src/app/(site)/research/page.tsx
@@ -301,7 +242,7 @@ index 70b2f60..78afb51 100644
        ))}
      </ol>
 diff --git a/src/components/landing/HeroCrumbs.tsx b/src/components/landing/HeroCrumbs.tsx
-index 96773b6..2627d43 100644
+index c109ffb..5376b21 100644
 --- a/src/components/landing/HeroCrumbs.tsx
 +++ b/src/components/landing/HeroCrumbs.tsx
 @@ -1,4 +1,4 @@
@@ -310,8 +251,8 @@ index 96773b6..2627d43 100644
  import s from "./landing.module.css";
  
  /**
-@@ -11,10 +11,10 @@ export function HeroCrumbs({ crumbs, className }: { crumbs: { name: string; path
-     <nav aria-label="Breadcrumb" className={className ? `${s.crumbsNav} ${className}` : s.crumbsNav}>
+@@ -12,10 +12,10 @@ export function HeroCrumbs({ crumbs, className }: { crumbs: { name: string; path
+     <nav aria-label="Breadcrumb" className={className ? `${s.crumbsNav} ${className}` : s.crumbsNav} data-hero-path={crumbs.at(-1)?.path}>
        <ol className={s.crumbs}>
          <li>
 -          <Link href="/">Home</Link>
@@ -324,17 +265,17 @@ index 96773b6..2627d43 100644
        </ol>
      </nav>
 diff --git a/src/components/landing/Landing.tsx b/src/components/landing/Landing.tsx
-index e98ea1a..90e4b56 100644
+index c3c2afe..8be26ab 100644
 --- a/src/components/landing/Landing.tsx
 +++ b/src/components/landing/Landing.tsx
-@@ -1,4 +1,4 @@
--import Link from "next/link";
+@@ -1,4 +1,5 @@
+ import Link from "next/link";
 +import { IntentLink } from "@/components/ui/IntentLink";
- import type { CSSProperties, ReactNode } from "react";
+ import { Children, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
  import type { Faq, Item } from "@/content/commercial/types";
  import { faqLd } from "@/seo/jsonld";
-@@ -68,10 +68,10 @@ export function LandingHero({
-         <nav aria-label="Breadcrumb" className={s.crumbsNav}>
+@@ -91,10 +92,10 @@ export function LandingHero({
+         <nav aria-label="Breadcrumb" className={s.crumbsNav} data-hero-path={crumbs.at(-1)?.path}>
            <ol className={s.crumbs}>
              <li>
 -              <Link href="/">Home</Link>
@@ -346,7 +287,7 @@ index e98ea1a..90e4b56 100644
              ))}
            </ol>
          </nav>
-@@ -257,9 +257,9 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
+@@ -201,9 +202,9 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
      >
        <div className={s.model}>
          <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark — the full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
@@ -358,56 +299,75 @@ index e98ea1a..90e4b56 100644
        </div>
      </Chapter>
    );
-@@ -273,7 +273,7 @@ export function QuestionsChapter({ items, title = ["Questions buyers", "ask firs
-       <ul className={s.qGrid} role="list">
-         {items.slice(0, 6).map((q, i) => (
-           <li key={q.slug} data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>
--            <Link href={`/answers/${q.slug}`} className={`glass ${s.qCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="5">
-+            <IntentLink href={`/answers/${q.slug}`} className={`glass ${s.qCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="5">
-               <span className={s.qMark} aria-hidden="true">
-                 Q
+@@ -221,20 +222,20 @@ export function QuestionsChapter({ items, title = ["Questions buyers", "ask firs
+       <ul className={s.links} role="list">
+         {items.slice(0, 6).map((q) => (
+           <li key={q.slug}>
+-            <Link href={`/answers/${q.slug}`} className={s.linkRow}>
++            <IntentLink href={`/answers/${q.slug}`} className={s.linkRow}>
+               <span className={s.linkMain}>
+                 <span className={s.linkTitle}>{q.question}</span>
+                 <span className={s.linkText}>{q.shortAnswer.split(/(?<=[.!?])\s/)[0]}</span>
                </span>
-@@ -282,7 +282,7 @@ export function QuestionsChapter({ items, title = ["Questions buyers", "ask firs
-               <span className={s.relGo}>
-                 Read the answer <Arrow />
-               </span>
+               <Arrow />
 -            </Link>
 +            </IntentLink>
            </li>
          ))}
        </ul>
-@@ -521,7 +521,7 @@ export function RoleMap({ items }: { items: { name: string; role: string; href?:
-       {items.map((c, i) => (
-         <li key={c.name} data-reveal="up" style={{ "--reveal-delay": `${(i % 4) * 60}ms` } as CSSProperties}>
-           <span className={s.roleIdx}>{String(i + 1).padStart(2, "0")}</span>
+       <p className={s.linksMore}>
+-        <Link href="/answers">
++        <IntentLink href="/answers">
+           All answers <Arrow />
+-        </Link>
++        </IntentLink>
+       </p>
+     </Chapter>
+   );
+@@ -626,7 +627,7 @@ export function RoleMap({ items }: { items: { name: string; role: string; href?:
+           <span className={s.roleIdx} aria-hidden="true">
+             {String.fromCharCode(65 + (i % 26))}
+           </span>
 -          <h3 className={s.roleName}>{c.href ? <Link href={c.href}>{c.name} →</Link> : c.name}</h3>
 +          <h3 className={s.roleName}>{c.href ? <IntentLink href={c.href}>{c.name} →</IntentLink> : c.name}</h3>
            <p className={s.roleText}>{c.role}</p>
          </li>
        ))}
-@@ -692,14 +692,14 @@ export function RelatedRail({ entries, title = ["Explore", "the system."] }: { e
-       <ul className={s.rail2} role="list" aria-label="Related pages">
-         {entries.map((e, i) => (
-           <li key={e.path} data-reveal="up" style={{ "--reveal-delay": `${(i % 4) * 60}ms` } as CSSProperties}>
--            <Link href={e.path} className={`glass ${s.relCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-+            <IntentLink href={e.path} className={`glass ${s.relCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-               <span className={s.relKind}>{KIND_LABEL[e.kind]}</span>
-               <span className={s.relTitle}>{e.title}</span>
-               <span className={s.relText}>{e.summary}</span>
-               <span className={s.relGo}>
-                 Open <Arrow />
-               </span>
--            </Link>
-+            </IntentLink>
-           </li>
-         ))}
-       </ul>
-@@ -715,10 +715,10 @@ export function PillLinks({ label, items }: { label: string; items: Link2[] }) {
+@@ -764,9 +765,9 @@ export function Convert({ title, text, primary, secondary, stepAside }: { title:
+   const keep = secondary && secondary.href.startsWith("/") && !CLOSE_ROUTES.includes(secondary.href) ? secondary : null;
+   const link = keep && (
+     <p className={`container ${s.aside}`}>
+-      <Link href={keep.href}>
++      <IntentLink href={keep.href}>
+         {keep.label} <Arrow />
+-      </Link>
++      </IntentLink>
+     </p>
+   );
+   if (stepAside) return link || null;
+@@ -818,14 +819,14 @@ export function RelatedRail({ entries }: { entries: Entry[]; title?: [string, st
+         <ul className={s.links} role="list" aria-label="Related pages">
+           {entries.map((e) => (
+             <li key={e.path}>
+-              <Link href={e.path} className={s.linkRow}>
++              <IntentLink href={e.path} className={s.linkRow}>
+                 <span className={s.linkKind}>{KIND_LABEL[e.kind]}</span>
+                 <span className={s.linkMain}>
+                   <span className={s.linkTitle}>{e.title}</span>
+                   <span className={s.linkText}>{e.summary}</span>
+                 </span>
+                 <Arrow />
+-              </Link>
++              </IntentLink>
+             </li>
+           ))}
+         </ul>
+@@ -843,10 +844,10 @@ export function PillLinks({ label, items }: { label: string; items: Link2[] }) {
        <ul className={s.pills} role="list">
          {items.map((it) => (
            <li key={it.href}>
--            <Link href={it.href} className={`glass ${s.pill}`} data-level="1" data-liquid="" data-interactive="true">
-+            <IntentLink href={it.href} className={`glass ${s.pill}`} data-level="1" data-liquid="" data-interactive="true">
+-            <Link href={it.href} className={s.pill}>
++            <IntentLink href={it.href} className={s.pill}>
                {it.label}
                <Arrow />
 -            </Link>
@@ -492,7 +452,7 @@ index 64a37cf..d9de07f 100644
                  ))}
                </ol>
 diff --git a/src/components/seo/blocks.tsx b/src/components/seo/blocks.tsx
-index 133cf0f..dc176b2 100644
+index 1dd426e..55b5d07 100644
 --- a/src/components/seo/blocks.tsx
 +++ b/src/components/seo/blocks.tsx
 @@ -1,4 +1,4 @@
@@ -501,24 +461,24 @@ index 133cf0f..dc176b2 100644
  import type { CSSProperties, ReactNode } from "react";
  import type { Faq, Item } from "@/content/commercial/types";
  import { faqLd, ld } from "@/seo/jsonld";
-@@ -245,14 +245,14 @@ export function Cards({ entries, label }: { entries: Entry[]; label: string }) {
+@@ -250,14 +250,14 @@ export function Cards({ entries, label }: { entries: Entry[]; label: string }) {
      <ul className={s.related} role="list" aria-label={label}>
        {entries.map((e) => (
          <li key={e.path}>
--          <Link href={e.path} className={`glass ${s.card}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-+          <IntentLink href={e.path} className={`glass ${s.card}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
+-          <Link href={e.path} className={s.card}>
++          <IntentLink href={e.path} className={s.card}>
              <span className={s.cardKind}>{KIND_LABEL[e.kind]}</span>
-             <span className={s.cardTitle}>{e.title}</span>
-             <span className={s.cardText}>{e.summary}</span>
-             <span className={s.cardGo}>
-               Read <Arrow />
+             <span className={s.cardMain}>
+               <span className={s.cardTitle}>{e.title}</span>
+               <span className={s.cardText}>{e.summary}</span>
              </span>
+             <Arrow />
 -          </Link>
 +          </IntentLink>
          </li>
        ))}
      </ul>
-@@ -274,10 +274,10 @@ export function Pills({ items }: { items: { href: string; label: string }[] }) {
+@@ -279,10 +279,10 @@ export function Pills({ items }: { items: { href: string; label: string }[] }) {
      <ul className={s.pills} role="list">
        {items.map((it) => (
          <li key={it.href}>

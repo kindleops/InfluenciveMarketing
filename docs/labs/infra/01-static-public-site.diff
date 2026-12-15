@@ -15,13 +15,14 @@ index 0000000..7ff596b
 +  notFound();
 +}
 diff --git a/src/app/not-found.tsx b/src/app/not-found.tsx
-index 9622f08..1e7cca7 100644
+index 500634e..1873f42 100644
 --- a/src/app/not-found.tsx
 +++ b/src/app/not-found.tsx
-@@ -1,18 +1,20 @@
+@@ -1,24 +1,26 @@
+ import type { Metadata } from "next";
 -import { connection } from "next/server";
  import { SiteChrome } from "@/components/layout/SiteChrome";
- import { NotFoundBody } from "@/components/layout/NotFoundBody";
+ import { NOT_FOUND_TITLE, NotFoundBody } from "@/components/layout/NotFoundBody";
  
  /**
 - * Unmatched URLs and notFound() outside the (site) group (e.g. /p/[token]):
@@ -41,7 +42,12 @@ index 9622f08..1e7cca7 100644
 + * notFound(), so their 404 renders inside the segment's per-request layout
 + * and Next.js stamps the proxy's CSP nonce on its scripts (SITE-AUDIT row 2).
 + * A new private prefix needs its own catch-all.
+  *
+  * Its own title (the layout's template adds the company name); without it
+  * the 404 inherited the homepage's title. Next.js adds noindex to any 404.
   */
+ export const metadata: Metadata = { title: NOT_FOUND_TITLE };
+ 
 -export default async function NotFound() {
 -  await connection();
 +export default function NotFound() {

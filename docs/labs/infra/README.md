@@ -10,7 +10,18 @@ infrastructure). Measurements and reasoning are in
 Each file is a `git diff` from the repository root. Apply with `git apply <file>` and
 review with `git apply --stat <file>`.
 
-## Order and dependencies
+## Current state (15 Dec 2026, Phase II Wave 0)
+
+The patch files in this folder were refreshed against Phase II's final Wave 0
+(`claude/festive-cerf-uiau60` at **`8ee4138`**, code tip `1e18ff2`): 01, 06 and 07 were
+rebuilt on the Wave 0 files, **10 is new**, and **05 is dropped** (the files it edits no
+longer render). 02, 03, 04, 08 and 09 are unchanged. Order: **01, 02, 03, 04, 06, 09, 10**,
+then **07** and **08** at the merge. Results are in "Re-checked against Phase II Wave 0
+8ee4138" below. Phase II applies them after its Wave 1 merges and re-verifies them against
+that tip itself; Wave 1 is expected to touch 03, 08 and possibly 06 and 10. The sections
+after that one record the earlier checks as they were run.
+
+## Order and dependencies (as first prepared, 14 Dec)
 
 The Phase II branch merges first, then Labs (relayed sequence). Patches 01 to 06 and 09
 apply cleanly, alone or together, to both this branch (`claude/ascervon-labs`, checked
@@ -24,14 +35,52 @@ to the merge of the two branches. These were rechecked on 15 Dec against Phase I
 | 02 | `02-public-build-guard.diff` | `export const dynamic = "error"` on the `(site)` layout: a request API in public code fails the build instead of silently making the site dynamic again. | 01 (with the old not-found it fails the build, by design) | Low |
 | 03 | `03-closed-slug-families.diff` | `dynamicParams = false` on the 13 SSG families that lacked it (as `/work/[slug]` already has). Unknown slugs become cached 404s instead of on-demand renders that log a cache-write error. | 01 (no effect without it) | Low. Sitemap parity checked: every sitemap URL is prerendered and every family's count matches (215 URLs). |
 | 04 | `04-intent-link-component.diff` | New `src/components/ui/IntentLink.tsx`: a `next/link` that prefetches on pointer hover (65 ms dwell for a mouse), keyboard focus (`:focus-visible` only) and `touchstart`; once per destination per client-cache lifetime (5 minutes); no prefetch on sight. | none | Low (unused until 05, 06 or 07) |
-| 05 | `05-site-chrome-intent-prefetch.diff` | Header, services menu, mobile menu and footer use `IntentLink`. The header "Start a Project" button keeps viewport prefetch (primary call to action). | 04 | Low: links, labels, classes and handlers unchanged. |
+| 05 | `05-site-chrome-intent-prefetch.diff` | **Dropped 15 Dec (Wave 0):** Wave 0's `SiteChrome` renders the Stage 3 navigation and footer, so `SiteHeader` and `SiteFooter` no longer render; 07 covers the live chrome. Kept for the record. Header, services menu, mobile menu and footer use `IntentLink`. The header "Start a Project" button keeps viewport prefetch (primary call to action). | 04 | Low: links, labels, classes and handlers unchanged. |
 | 06 | `06-content-lists-intent-prefetch.diff` | The same for the high-volume in-page link lists (16 files): SEO landing pages (`Landing.tsx`, `HeroCrumbs.tsx`), related-links cards (`seo/blocks.tsx`), answers index, hero and chat, services, industries and work heroes, case-study previews, insights and research heroes and lists, home page links. Buttons (calls to action) keep viewport prefetch. | 04 | Low. Takes a desktop view from 16.5 / 35.9 invocations (idle / scrolled, after 01–05) to 7.9 / 9.2. |
 | 07 | `07-stage3-chrome-intent-prefetch.diff` | Stage 3 navigation (`NavClient.tsx`: panels, phone sheet, utilities) and footer use `IntentLink`, except the "Start" links. For the case where Stage 3 chrome replaces the live chrome at merge. Applies to `d5ea8ed`. `FooterFold.tsx` needs no change (folded `<details>` content is not prefetched). Measured on `/preview/home`: desktop scrolled 128 → 26 RSC requests, opening a panel 42 → 12, phone sheet 16 → 6. | 04 | Low. `tsc` and `eslint` pass on the Phase II tree with 04 and 07. |
 | 08 | `08-optional-exclude-stage3-previews.diff` | **Optional.** Stage 3 prototype pages renamed `page.preview.tsx`; `next.config.ts` adds `preview.tsx` to `pageExtensions` only in `next dev` or when `STAGE3_PREVIEW=on` at build time, mirroring the Labs `labs.tsx` approach. Production builds then contain no Stage 3 preview routes or chunks. Refreshed 15 Dec to include `/preview/home/concept/[v]` (see the re-check below). The preview layout is unchanged (it is also the parent of `/preview/labs`). Applies to the merge of Phase II and Labs. | none | Low. Verified on the merge: without the flag the build lists no `/preview` page and `/preview`, `/preview/home`, `/preview/seo` return 404; with `STAGE3_PREVIEW=on` at build and runtime all preview routes build and return 200 (nine on 14 Dec; ten with the refreshed file on 15 Dec, the tenth being `/preview/home/concept/[v]`); with it at build only, the runtime gate still returns 404. Review deployments must set `STAGE3_PREVIEW=on` in the **build** environment as well as at runtime. |
+| 10 | `10-home-intent-prefetch.diff` | **New 15 Dec (Wave 0).** The approved homepage at `/` (`HomeView`): "See every example", the answers list and "All answers" in `HomeView.tsx`, "Explore" in `tiles/Pillars.tsx`, and every way in `Ways.tsx` except the `/start` brief (`const Anchor = primary ? Link : IntentLink`) use `IntentLink`. `HeroSwitch.tsx` (preview only) and `hero/Ctas.tsx` (the `/start` call to action) are unchanged. | 04 | Low. Stage 3 files: Phase II reviews and applies. |
 | 09 | `09-images-unoptimized.diff` | `images.unoptimized: true`. The Worker has no `IMAGES` binding, so `/_next/image` ran the Worker once per image only to pass the original file through. Unoptimized, `<Image>` points at the static file: no Worker, same bytes. | none | Low. Remove the line if the Cloudflare Images binding is ever added. |
 
 Recommended order: **01, 02, 03** first, then **04, 05**,
 then **06** and **09**. **07** and **08** at the Phase II merge.
+
+## Re-checked against Phase II Wave 0 8ee4138 (15 Dec 2026)
+
+Run in throwaway worktrees under the session scratchpad. Nothing was applied to any
+branch, nothing was deployed, no Cloudflare API was called and there was no login. Refs:
+Phase II **`8ee4138`**; Labs **`c9c8938`**; trial merge = `8ee4138` with
+`git merge --no-commit --no-ff` of `c9c8938`. **No conflicts.**
+
+| # | Before refresh | Now | What changed in Wave 0 | Change to the patch |
+|---|---|---|---|---|
+| 01 | fails (`src/app/not-found.tsx`) | ok | The root not-found gained `metadata = { title: NOT_FOUND_TITLE }` | Refreshed: keeps the title, drops `connection()`. The five catch-alls are unchanged; `/p/[token]/[...missing]` now renders Wave 0's `p/[token]/not-found.tsx`. |
+| 02 | ok | ok | none | none |
+| 03 | ok | ok | none in the slug families | none. All 14 public SSG families have `dynamicParams = false` with 03. |
+| 04 | ok | ok | none | none |
+| 05 | applies | **dropped** | `SiteChrome` renders `Stage3Nav` and `Stage3Footer` | none: `SiteHeader` and `SiteFooter` no longer render |
+| 06 | fails (`(site)/page.tsx`, `HeroCrumbs.tsx`, `Landing.tsx`, `seo/blocks.tsx`) | ok | The old homepage page was replaced; the lower-page components were rewritten | Refreshed, 15 files: the homepage hunk is gone (see 10); `Landing.tsx`, `HeroCrumbs.tsx` and `seo/blocks.tsx` rebuilt, including the new "Keep reading" link and `linkRow` lists. The `Spec` call to action (`cta`, to `/start`) stays a plain `Link`. |
+| 07 | fails (`stage3/footer/index.tsx`) | ok | Nav and footer reworked (wordmark to `/`, site mode, a footer index link, Intelligence opens in place) | Refreshed: 21 links use `IntentLink`; the 3 links to `UTILITIES.start.href` stay plain. `onClick` and `aria-haspopup` pass through. |
+| 08 | fails on Phase II alone (expected) | ok on the merge | none in the preview routes | none. Still renames all 10 preview pages. |
+| 09 | ok | ok | none | none |
+| 10 | n/a | ok | `/` now renders `HomeView` | New (above). |
+
+| Check | Result |
+|---|---|
+| `tsc --noEmit` | Exit 0 on `8ee4138` + 01, 02, 03, 04, 06, 07, 09, 10, and on the merge + 01 to 10 without 05 (after `LABS_BUILD=on next typegen`) |
+| `eslint` on every changed file | 0 errors; the 2 warnings are the existing `Chat.tsx` set-state-in-effect ones |
+| Build A: `cf:build` on `8ee4138` with the patches | Exit 0, 286 pages. Prerender manifest: **223 routes**, 14 dynamic patterns. `/` is static (`○`). The only `ƒ` rows are under `/workspace`, `/portal`, `/account`, `/p`, `/sign-in`, `/api` and `/preview`, plus `/robots.txt` |
+| Build B: `cf:build` on the merge with all patches, `STAGE3_PREVIEW` and `LABS_BUILD` unset | Exit 0, 272 pages, **223 routes**, **no `/preview` route** |
+| Labs strings in build B | `preview/labs`, `labs-static`, `Halvarre`, `Fenholm`, `Fenwright`, `Light room`, `Ascervon Labs`, `approval-gate`, `caustic`: **0 files** in `.open-next` and in `.next` outside `.next/cache` |
+| Labs URLs under local workerd (build B) | **167 of 167 return 404**: every Labs page, the Fenwright redirects, `/preview/labs/files/*`, `/labs/*` and a traversal attempt |
+| Public pages | `/`, `/services`, `/services/seo`, `/about`, `/work`, `/answers`, `/start`, `/alternatives`, `/privacy`: 200 |
+| Unknown slugs (03) | `/services/not-a-service`, `/answers/not-an-answer`, `/services/seo/not-an-industry`, `/alternatives/nope`: 404 with `x-nextjs-cache: HIT` |
+| Private 404s (01) | `/workspace/does-not-exist`, `/p/abc/def`, `/portal/does-not-exist`, `/account/does-not-exist`, `/workspace/login/nope/deeper`, `/p/not-a-real-token`: 404; nonce CSP with `'strict-dynamic'` and no `'unsafe-inline'`; all 10 script tags carry the nonce; a fresh nonce on each request; `X-Robots-Tag: noindex, nofollow, noarchive` and meta `noindex`. In Chromium all of them hydrate, as do `/p`, `/does-not-exist` and `/`, with no CSP error; the only console line is the document's own 404 |
+| Bare `/p` and `/account` | Not covered by the proxy matcher, so they get the static public CSP and a 404, as before these patches. Phase II may add them to the matcher as a separate change |
+| Prefetch on `/` (build B, Chromium, 07 and 10) | Desktop 1440 and phone 390, idle and scrolled to the end: the only route prefetched is `/start` (4 requests). Hovering the footer's Privacy link prefetches `/privacy` once. No unpatched baseline was built this time; the 14 Dec figures are in doc 16 |
+
+Not re-run: build C (`STAGE3_PREVIEW=on`; 08 and the preview routes are unchanged),
+page-view invocation counts, navigation timings.
 
 ## Re-checked against Phase II d1214a1 (15 Dec 2026)
 
