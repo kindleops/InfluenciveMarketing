@@ -15,8 +15,8 @@ review with `git apply --stat <file>`.
 The Phase II branch merges first, then Labs (relayed sequence). Patches 01 to 06 and 09
 apply cleanly, alone or together, to both this branch (`claude/ascervon-labs`, checked
 at `6bba061`) and the Phase II branch (`claude/exciting-planck-3g6req` at `d5ea8ed`): they
-touch only files that are identical on both. 07 applies to `d5ea8ed` after 04. 08 applies
-to the merge of the two branches.
+touch only files that are identical on both, except 09, whose `next.config.ts` context (the `images` line) is the same on both. 07 applies to `d5ea8ed` after 04. 08 applies
+to the merge of the two branches. These were rechecked on 15 Dec against Phase II `d1214a1` and Labs `614660b` (and `5b9874f`, docs only): see "Re-checked against Phase II d1214a1" below.
 
 | # | File | What it does | Depends on | Risk |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ to the merge of the two branches.
 | 05 | `05-site-chrome-intent-prefetch.diff` | Header, services menu, mobile menu and footer use `IntentLink`. The header "Start a Project" button keeps viewport prefetch (primary call to action). | 04 | Low: links, labels, classes and handlers unchanged. |
 | 06 | `06-content-lists-intent-prefetch.diff` | The same for the high-volume in-page link lists (16 files): SEO landing pages (`Landing.tsx`, `HeroCrumbs.tsx`), related-links cards (`seo/blocks.tsx`), answers index, hero and chat, services, industries and work heroes, case-study previews, insights and research heroes and lists, home page links. Buttons (calls to action) keep viewport prefetch. | 04 | Low. Takes a desktop view from 16.5 / 35.9 invocations (idle / scrolled, after 01–05) to 7.9 / 9.2. |
 | 07 | `07-stage3-chrome-intent-prefetch.diff` | Stage 3 navigation (`NavClient.tsx`: panels, phone sheet, utilities) and footer use `IntentLink`, except the "Start" links. For the case where Stage 3 chrome replaces the live chrome at merge. Applies to `d5ea8ed`. `FooterFold.tsx` needs no change (folded `<details>` content is not prefetched). Measured on `/preview/home`: desktop scrolled 128 → 26 RSC requests, opening a panel 42 → 12, phone sheet 16 → 6. | 04 | Low. `tsc` and `eslint` pass on the Phase II tree with 04 and 07. |
-| 08 | `08-optional-exclude-stage3-previews.diff` | **Optional.** Stage 3 prototype pages renamed `page.preview.tsx`; `next.config.ts` adds `preview.tsx` to `pageExtensions` only in `next dev` or when `STAGE3_PREVIEW=on` at build time, mirroring the Labs `labs.tsx` approach. Production builds then contain no Stage 3 preview routes or chunks. Refreshed 15 Dec to include `/preview/home/concept/[v]` (see the re-check below). The preview layout is unchanged (it is also the parent of `/preview/labs`). Applies to the merge of Phase II and Labs. | none | Low. Verified on the merge: without the flag the build lists no `/preview` page and `/preview`, `/preview/home`, `/preview/seo` return 404; with `STAGE3_PREVIEW=on` at build and runtime all nine preview routes build and return 200; with it at build only, the runtime gate still returns 404. Review deployments must set `STAGE3_PREVIEW=on` in the **build** environment as well as at runtime. |
+| 08 | `08-optional-exclude-stage3-previews.diff` | **Optional.** Stage 3 prototype pages renamed `page.preview.tsx`; `next.config.ts` adds `preview.tsx` to `pageExtensions` only in `next dev` or when `STAGE3_PREVIEW=on` at build time, mirroring the Labs `labs.tsx` approach. Production builds then contain no Stage 3 preview routes or chunks. Refreshed 15 Dec to include `/preview/home/concept/[v]` (see the re-check below). The preview layout is unchanged (it is also the parent of `/preview/labs`). Applies to the merge of Phase II and Labs. | none | Low. Verified on the merge: without the flag the build lists no `/preview` page and `/preview`, `/preview/home`, `/preview/seo` return 404; with `STAGE3_PREVIEW=on` at build and runtime all preview routes build and return 200 (nine on 14 Dec; ten with the refreshed file on 15 Dec, the tenth being `/preview/home/concept/[v]`); with it at build only, the runtime gate still returns 404. Review deployments must set `STAGE3_PREVIEW=on` in the **build** environment as well as at runtime. |
 | 09 | `09-images-unoptimized.diff` | `images.unoptimized: true`. The Worker has no `IMAGES` binding, so `/_next/image` ran the Worker once per image only to pass the original file through. Unoptimized, `<Image>` points at the static file: no Worker, same bytes. | none | Low. Remove the line if the Cloudflare Images binding is ever added. |
 
 Recommended order: **01, 02, 03** first, then **04, 05**,
@@ -61,7 +61,7 @@ refreshed 08) also pass.
 | 05 | ok | ok | ok | typecheck, eslint | Pass. eslint: 0 errors; one warning (`SiteHeader.tsx:59`, set-state-in-effect) is present unpatched too. |
 | 06 | ok | ok | ok | typecheck, eslint | Pass. eslint: 0 errors; two warnings (`Chat.tsx:27`, `:202`) are present unpatched too. |
 | 07 | ok | **fails** (expected) | ok | typecheck, eslint, build B | Pass on Phase II and the merge. The Labs branch has the older Stage 3 footer from `a3002fd`, so 07 is for Phase II or the merge only, as before. |
-| 08 | **fails** (expected) | **fails** (expected) | old file applies but is **incomplete**; **refreshed** file ok | Builds B and C, workerd, `next start` | **Refreshed.** Phase II added `/preview/home/concept/[v]` after `d5ea8ed`; the old file left it as a route in production builds. The file in this folder now renames it too (11 renames instead of 10; the `next.config.ts` hunk is unchanged; git's informational similarity lines are left out, which `git apply` does not need, and the renamed files stay byte-identical). On Phase II alone it fails at `next.config.ts` (needs the Labs `labsRoutes` lines); on Labs alone the Stage 3 pages are absent. |
+| 08 | **fails** (expected) | **fails** (expected) | old file applies but is **incomplete**; **refreshed** file ok | Builds B and C, workerd, `next start` | **Refreshed.** Phase II added `/preview/home/concept/[v]` after `d5ea8ed`; the old file left it as a route in production builds. The file in this folder now renames it too (10 renames instead of 9; the `next.config.ts` hunk is unchanged; git's informational similarity lines are left out, which `git apply` does not need, and the renamed files stay byte-identical). On Phase II alone it fails at `next.config.ts` (needs the Labs `labsRoutes` lines); on Labs alone the Stage 3 pages are absent. |
 | 09 | ok | ok | ok | Build A, workerd | Pass. `/work` images point at static files; no `/_next/image` reference in the page. |
 
 **Dependencies (confirmed).** 01→02, 01→03, 04→05, 04→06, 04→07 and "08 on the merge"
@@ -78,7 +78,7 @@ a patch edits. The 27 commits are homepage work in `src/components/stage3/home2`
 
 | Check | Finding |
 |---|---|
-| New private prefixes (01) | None. Top-level `src/app` segments are unchanged: `(site)`, `account`, `api`, `p`, `portal`, `preview`, `sign-in`, `workspace`, plus the three file routes. |
+| New private prefixes (01) | None. Top-level `src/app` segments are unchanged: `(site)`, `account`, `api`, `p`, `portal`, `preview`, `sign-in`, `workspace`, plus two route-handler folders (`llms.txt`, `search-index.json`) and the metadata files (`robots.ts`, `sitemap.ts`, icons, Open Graph image). |
 | New SSG families without `dynamicParams = false` (03) | None in the public tree. The new `/preview/home/concept/[v]` has `generateStaticParams` and calls `notFound()` for unknown ids; it is a gated preview route, excluded by the refreshed 08. |
 | New link lists (06) | None in the live site. The Stage 3 homepage under review adds in-page lists that 06 and 07 do not cover: the answers list and "All answers" in `home2/HomeView.tsx`, `home2/Ways.tsx` and `home2/tiles/Pillars.tsx` (plus single "Start" links in the concepts). If that homepage replaces the live one, those lists want the same `IntentLink` change. Not prepared here: Stage 3 files are the Phase II owner's. |
 | Stage 3 navigation (07) | No change to `nav/` or `footer/` since `d5ea8ed`. |
@@ -110,7 +110,7 @@ reported 0 errors (40 files on Phase II, 52 on the merge).
   `/preview/labs/files/...` URLs (all 63 files in `labs-static/` and one traversal
   attempt), and 65 `/labs/...` URLs (the same 63 files, `/labs`, a component path).
   `/`, `/services`, `/services/seo`, `/about`, `/work`, `/answers`, `/start` returned 200.
-- **Stage 3 previews.** Build B under workerd: `/preview` and all nine preview pages,
+- **Stage 3 previews.** Build B under workerd: `/preview` and the nine pages beneath it (ten preview pages in all),
   including `/preview/home/concept/a`, return 404. Build C under `next start`: with
   `STAGE3_PREVIEW=on` at runtime all of them return 200 (concepts a, b, c included);
   without it at runtime they return 404, so the runtime gate still holds when the build

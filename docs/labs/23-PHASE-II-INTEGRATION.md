@@ -305,7 +305,7 @@ not add Worker requests on view (doc 16 F4).
 |---|---|---|---|
 | 1 | On the Labs branch: path helper (P7), token aliases (P8), remove duplicate chrome behind a flag so the preview still works | Labs lead | Typecheck, lint, axe, browsers |
 | 2 | Phase II merges to main | Phase II owner | Founder decisions on Phase II |
-| 3 | Labs branch rebased on main; any conflict in a shared file is resolved by the Phase II owner, not by Labs | Labs lead, Phase II owner | Clean build without Labs (production build contains no Labs code) |
+| 3 | Main merged into the Labs branch (a merge, never a rebase: no history rewrite; see §10.1); any conflict in a shared file is resolved by the Phase II owner, not by Labs | Labs lead, Phase II owner | Clean build without Labs (production build contains no Labs code) |
 | 4 | D1's infrastructure patches applied and measured (P5) | Phase II owner | Before-and-after request counts |
 | 5 | Founder approves the release list (P1) and licences (P3) | Founder | Written approval |
 | 6 | Route move: approved resources into the public route group at `/labs`, staged by the release manifest (P6); approved files to their public home | Labs lead, D1 patch | Production-equivalent build: only approved names present; unapproved paths 404; Worker requests per view measured |
@@ -362,9 +362,10 @@ but both branches keep moving:
 4. `src/app/preview/`: if Phase II adds preview pages before applying 08, rename each to
    `page.preview.tsx` in the same change (08 was refreshed once already for
    `/preview/home/concept/[v]`).
-5. Step 3 of the sequence above says "rebased"; a **merge** (as in this trial) gives the
-   same tree without rewriting the Labs branch's published history, which the standing
-   rules forbid. Recommended: merge, not rebase.
+5. Step 3 of the sequence above is a **merge**, not a rebase: a rebase would rewrite the
+   Labs branch's published history, which the standing rules forbid. When there are no
+   conflicts, merging main into Labs gives the same tree as this trial, which merged Labs
+   into Phase II.
 
 ## 11. Route move and redirect policy
 
