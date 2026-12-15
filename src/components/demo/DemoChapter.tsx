@@ -7,24 +7,19 @@ import s from "./chapter.module.css";
 
 /**
  * The "see the work" chapter on a service page: server-rendered explanation,
- * the interactive demonstration, what to try, and the next step.
+ * the interactive demonstration with one quiet line on where to begin (the
+ * first entry of the registry's `try` list; the controls carry the rest), and
+ * the next step.
  */
 export function DemoChapter({ id, start, anchor = "demo", service }: { id: DemoId; start: { label: string; href: string }; anchor?: string; service?: string }) {
   const c = DEMOS[id];
   return (
     <Chapter id={anchor} eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
       <div className={s.stage}>
+        <p className={s.cue} data-demo-cue="">{c.try[0]}</p>
         <ServiceDemo id={id} />
       </div>
       <div className={s.after}>
-        <div>
-          <h3 className={s.h}>Try it</h3>
-          <ul className={s.try}>
-            {c.try.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
         <div className={s.next}>
           <p>Every value in the demonstration is an example; nothing in it is connected to a live system or a client.</p>
           <div className={s.links}>
