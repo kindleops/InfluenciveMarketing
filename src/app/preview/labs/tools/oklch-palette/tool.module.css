@@ -1508,6 +1508,24 @@ select.text {
   }
 }
 
+/* Narrow phones: each scale's name goes above its chips, so the 11 chips
+   keep at least 24 by 24 CSS px (WCAG 2.2 SC 2.5.8); beside the name they
+   were 18 px wide at 320. */
+@media (max-width: 380px) {
+  .stepHead,
+  .scaleRow {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+
+  .stepHead > span:first-child {
+    display: none;
+  }
+
+  .scaleName {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chip,
   .matrix td,
