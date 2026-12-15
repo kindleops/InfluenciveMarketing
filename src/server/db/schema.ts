@@ -1,13 +1,17 @@
 /**
  * Schema migrations. Append only: never edit a shipped migration, add a new
- * one. Every statement is valid in both SQLite and Postgres.
+ * one. `sql` is valid in both SQLite and Postgres; a migration that cannot be
+ * portable carries `sqlite` and `postgres` instead, and a SQLite table
+ * rebuild sets `sqliteForeignKeysOff` (see `migrate` in ./index.ts).
  *
  * One source of truth per concept:
  *   companies      a prospect becomes a client by status, never by copying
  *   activities     the single timeline and audit trail for every record
  *   events         the outbox every automation runs from
  */
-export const MIGRATIONS: { id: string; sql: string }[] = [
+export type Migration = { id: string; sql?: string; sqlite?: string; postgres?: string; sqliteForeignKeysOff?: boolean };
+
+export const MIGRATIONS: Migration[] = [
   {
     id: "0001_operating_system",
     sql: `
