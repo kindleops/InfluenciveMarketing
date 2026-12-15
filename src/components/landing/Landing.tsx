@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { cache, type CSSProperties, type ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
-import { SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
+import { HEAD_FACE, SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
 import { Button, Arrow } from "@/components/ui/Button";
 import { LightField } from "@/components/ui/LightField";
 import { JsonLd } from "@/components/seo/blocks";
@@ -535,15 +535,16 @@ export function Verdict({ label, text }: { label: string; text: string }) {
 /**
  * The page's one close, in the homepage's "ways in" voice: a statement, the
  * first intake question as chips (the choice is carried into /start), and
- * three routes in. ProjectCTA renders it with the shared statement; Convert
- * renders it with the page's own line.
+ * three routes in. ProjectCTA renders it with the shared line; Convert
+ * renders it with the page's own line. One tone: the page's two-tone
+ * statement, if it has one, is its hero.
  */
 export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
-    <section className={c.close} data-close={kind} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
+    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
       <div className="container">
-        <h2 id={id} className={c.title}>
-          {title[0]} <span>{title[1]}</span>
+        <h2 id={id} className={`t-statement ${c.title}`}>
+          {title[0]} {title[1]}
         </h2>
         {text && <p className={c.text}>{text}</p>}
         <div className={c.body}>
@@ -554,26 +555,43 @@ export function CloseSection({ id, title, text, kind, need }: { id: string; titl
   );
 }
 
+/** Per request: whether the page ends with the shared close (ProjectCTA). */
+const sharedClose = cache(() => ({ present: false }));
+
+/** Called by ProjectCTA as it renders, so a page's own Convert steps aside. */
+export function markSharedClose() {
+  sharedClose().present = true;
+}
+
 /**
  * A page's own closing line. When the page also ends with the shared close
- * (ProjectCTA) this one is not shown, so a page never stacks two; on the
+ * (ProjectCTA) it is not rendered at all, so a page never ships two; on the
  * pages that have no other close it is the close.
+ *
+ * ProjectCTA always sits later in a page than Convert. So Convert takes the
+ * request's flag while it renders, then waits one turn of the event loop:
+ * by then the rest of the page has rendered and ProjectCTA, if the page has
+ * one, has set it.
  */
-export function Convert({ title, text, primary, secondary }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone }) {
+export async function Convert({ title, text, primary, secondary }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone }) {
+  const close = sharedClose();
+  await new Promise((done) => setTimeout(done, 0));
   const need = new URL(primary.href, "https://x.invalid").searchParams.get("need");
   // A secondary that is a page of its own (not an anchor, not one of the
-  // close's routes) stays visible as a plain link, so no link is lost when
-  // this close steps aside.
+  // close's routes) stays as a plain link, so no link is lost when this
+  // close steps aside.
   const keep = secondary && secondary.href.startsWith("/") && !CLOSE_ROUTES.includes(secondary.href) ? secondary : null;
+  const link = keep && (
+    <p className={`container ${s.aside}`}>
+      <Link href={keep.href}>
+        {keep.label} <Arrow />
+      </Link>
+    </p>
+  );
+  if (close.present) return link || null;
   return (
     <>
-      {keep && (
-        <p className={`container ${s.aside}`}>
-          <Link href={keep.href}>
-            {keep.label} <Arrow />
-          </Link>
-        </p>
-      )}
+      {link}
       <CloseSection id="convert-title" kind="convert" title={title} text={text} need={(NEED_IDS as readonly string[]).includes(need ?? "") ? (need as NeedId) : undefined} />
     </>
   );
