@@ -65,6 +65,17 @@
   color: var(--h-brass-l);
 }
 .kicker span { color: var(--h-ivory); margin-right: 12px; padding-right: 12px; border-right: 1px solid rgba(207, 174, 118, 0.5); }
+/* The live page's breadcrumb trail, set as the kicker: brass small caps,
+   the current page in ivory. */
+.crumbs { margin: 0 0 22px; font: 600 12px/1 var(--s3-sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+.crumbs li { display: flex; align-items: center; }
+.crumbs li + li::before { content: ""; width: 1px; height: 12px; margin: 0 12px; background: rgba(207, 174, 118, 0.5); }
+.crumbs a { color: var(--h-brass-l); text-decoration: none; padding: 14px 0; margin: -14px 0; }
+.crumbs a:hover { color: var(--h-ivory); }
+.crumbs [aria-current] { color: var(--h-ivory); }
+/* The lower page (the site's shared close) carries the house's brass. */
+:global(main):has(.hero) { --hero-accent: 207 174 118; }
 .title {
   margin: 0;
   max-width: 9.6em;
@@ -197,7 +208,7 @@
 }
 @media (max-width: 760px) {
   .title { font-size: clamp(44px, 12.4vw, 58px); line-height: 0.97; letter-spacing: -0.028em; max-width: 8em; }
-  .kicker { font-size: 11px; margin-bottom: 16px; }
+  .kicker, .crumbs { font-size: 11px; margin-bottom: 16px; }
   .lead { font-size: 15.5px; }
   .primary, .secondary { font-size: 13.5px; }
   .tickLine { font-size: 16px; }
