@@ -72,6 +72,7 @@ public. Proposed in doc 26, not built.)
 | 32 | [Licence inventory and manifest check](32-LICENCE-INVENTORY.md) | F-17D E8 |
 | 33 | [Repository visibility: making the repository private (founder action)](33-REPOSITORY-VISIBILITY.md) | F-17D §01 (repository) |
 | 34 | [AGNTEI Digital Products department (proposed)](34-AGNTEI-DIGITAL-PRODUCTS.md) | F-17D follow-up, 15 Dec |
+| 35 | [Founder device checklist (real hardware)](35-FOUNDER-DEVICE-CHECKLIST.md) | F-17D, device testing |
 | 36 | [Prioritised commercial implementation roadmap (proposed)](36-COMMERCIAL-ROADMAP.md) | F-17D follow-up, 15 Dec |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
 | H | [Handoff: start here](HANDOFF.md) | Account switch, 15 Dec |
