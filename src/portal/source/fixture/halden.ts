@@ -641,7 +641,7 @@ export function buildHalden(now: number): World {
       priority: "high",
       impact: "high",
       summary: "The dates for early access, the public launch and the final shipping cutoff for Winter Light.",
-      why: "Early-access emails, paid audiences and warehouse staffing all hang off these dates. Confirming them unlocks the rest of the launch plan.",
+      why: "Early-access emails, paid audiences and warehouse staffing all hang off these dates. Once they are confirmed, the rest of the launch plan can move.",
       changes: ["Early access moved one day earlier so it doesn’t land on a Friday.", "Final shipping date aligned with the carrier’s published cutoff."],
       preparedById: "t-avery",
       requestedAt: h(-30),

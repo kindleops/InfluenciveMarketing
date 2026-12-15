@@ -123,7 +123,7 @@ export default async function ServiceLanding({ params }: Props) {
         </Chapter>
       )}
 
-      <Chapter id="process" eyebrow="How we run it" title={["A sequence,", "not a checklist."]}>
+      <Chapter id="process" eyebrow="How we run it" title={["One sequence,", "every step owned."]}>
         <Process items={p.approach} />
       </Chapter>
 
