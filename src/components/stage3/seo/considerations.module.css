@@ -13,8 +13,9 @@
 .art { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
 
 /* Where the mechanism shows up in the example: a link to its register row. */
-.list p.refs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 4px; font-size: 13px; line-height: 1.3; }
-.refs > span { color: #7f8a87; }
+.list p.refs { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 0 18px; margin-top: 4px; font-size: 13px; line-height: 1.3; }
+.refs > span { grid-row: 1; color: #7f8a87; }
+.refs > a { grid-column: 2; }
 .refs a {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
   color: #eef1ef; text-decoration: underline; text-decoration-color: rgba(95, 199, 154, 0.55); text-underline-offset: 4px;
@@ -47,7 +48,9 @@
 
 @media (max-width: 699px) {
   .list li { grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
-  .list p.refs { grid-column: 1 / -1; }
+  .list p.refs { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+  .refs > span { margin-bottom: -6px; }
+  .refs > a { grid-column: 1; }
   .idx { grid-row: 1; }
   .list h3 { font-size: 18px; }
   .list p { grid-column: 1 / -1; }

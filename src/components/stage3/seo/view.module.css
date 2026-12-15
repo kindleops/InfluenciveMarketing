@@ -12,6 +12,21 @@
   overflow-x: clip;
 }
 
+/* ---- Site shell ----
+   In the site chrome the nav is dark-toned and transparent until the page
+   scrolls, so its light text would sit on paper. A black band the height of
+   the bar (68 px, 60 px below 1180 px, as in the nav's stylesheet) sits
+   behind it: the bar reads as black chrome at rest, exactly as it does once
+   it condenses. If the shell gains a light tone for paper pages, remove
+   this rule. The preview has its own light nav and no band. */
+.page[data-shell="site"] {
+  --nav-h: 68px;
+  background: linear-gradient(#08090b 0 var(--nav-h), var(--paper) var(--nav-h));
+}
+@media (max-width: 1179px) {
+  .page[data-shell="site"] { --nav-h: 60px; }
+}
+
 /* ---- Hero ---- */
 .hero {
   display: grid;
@@ -22,6 +37,13 @@
   margin: 0 auto;
   padding: 104px var(--s3-gutter) 32px;
 }
+.page[data-shell="site"] .hero { padding-top: 92px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; list-style: none; margin: 0 0 22px; padding: 0; font-size: 13.5px; color: var(--muted); }
+.crumbs li { display: inline-flex; align-items: center; gap: 8px; }
+.crumbs li + li::before { content: "/"; color: #b4b0a5; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 500; }
 .kicker { margin: 0 0 18px; font-size: 14px; font-weight: 500; color: var(--green); font-variation-settings: "wdth" 100; }
 .h1 {
   margin: 0;
@@ -119,12 +141,40 @@
 .fitCols div:first-child li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .fitCols div:last-child li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 1.5px; background: var(--muted); }
 
+/* By industry: the service-by-industry pages, one ruled line. */
+.byIndustry { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 2fr); gap: 12px 48px; align-items: baseline; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+.byIndustry h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.byIndustry ul { display: flex; flex-wrap: wrap; gap: 0 28px; list-style: none; margin: 0; padding: 0; }
+.byIndustry a {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 15.5px; color: var(--ink);
+  text-decoration: underline; text-decoration-color: #c4c0b4; text-underline-offset: 4px; transition: text-decoration-color var(--s3-micro);
+}
+.byIndustry a:hover { text-decoration-color: var(--ink); }
+
 /* ---- FAQ ---- */
 .faq { max-width: var(--s3-max); margin: 0 auto; padding: 96px var(--s3-gutter) 40px; }
 .faqList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin: 40px 0 0; }
 .faqList > div { padding: 22px 0 26px; border-top: 1px solid var(--line); }
 .faqList dt { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; font-variation-settings: "wdth" 98; }
 .faqList dd { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); max-width: 620px; }
+
+/* The longer answers, one ruled link each, after the short ones. */
+.answers { margin-top: 56px; }
+.answers h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.answers ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; list-style: none; margin: 0; padding: 0; }
+.answers li { border-top: 1px solid var(--line); }
+.answers li a { display: grid; gap: 4px; padding: 16px 28px 18px 0; position: relative; color: var(--ink); text-decoration: none; }
+.answers li a::after { content: "\2192"; position: absolute; right: 2px; top: 16px; color: var(--green); transition: transform var(--s3-micro); }
+.answers li a:hover::after { transform: translateX(3px); }
+.answers li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.answers b { font-size: 16.5px; font-weight: 600; letter-spacing: -0.005em; font-variation-settings: "wdth" 98; }
+.answers span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.allAnswers { margin: 18px 0 0; }
+.allAnswers a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
+
+/* The site shell ends with "Keep reading" and the shared close, so the
+   paper body gets its own bottom margin. */
+.page[data-shell="site"] .faq { padding-bottom: 112px; }
 
 /* ---- Close ---- */
 .close {
@@ -172,6 +222,9 @@
   .wont li { font-size: 17px; padding-left: 36px; }
   .fitCols { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .faqList { grid-template-columns: minmax(0, 1fr); }
+  .answers ul { grid-template-columns: minmax(0, 1fr); }
+  .byIndustry { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .page[data-shell="site"] .faq { padding-bottom: 72px; }
   .faqList dt { font-size: 17px; }
   .close { padding: 56px 18px 72px; margin-top: 48px; }
   .closeH { font-size: clamp(34px, 9.6vw, 46px); font-variation-settings: "wdth" 96; }

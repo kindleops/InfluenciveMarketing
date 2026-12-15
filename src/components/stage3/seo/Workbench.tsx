@@ -226,7 +226,10 @@ export default function Workbench() {
         </div>
       )}
 
-      <div className={s.stage}>
+      {/* The panes scroll on their own. In the site chrome, the smooth-scroll
+          layer (Lenis) would otherwise take the wheel and move the page;
+          data-lenis-prevent hands it back to the browser here. */}
+      <div className={s.stage} data-lenis-prevent="">
         {(view === "architecture" || view === "remediation") && (
           <div className={s.canvas}>
             <ArchitectureGraph g={g} fx={live} crawled={crawled} sel={sel} onSelect={select} onOpen={openDiagnosis} lens={lens} overlays={overlays} checking={checking} changed={changed} label={graphLabel} />
