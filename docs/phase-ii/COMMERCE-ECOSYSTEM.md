@@ -154,3 +154,25 @@ for unsubscribe. It touches no public pages and can ship with the services launc
 4. R2 for private delivery on the existing Cloudflare account.
 5. The order of brands after Phase 1 (proposed: Labs premium and Studio kits first, because the
    assets exist; Academy last).
+
+## 7. Alignment with the Labs documents (15 Dec)
+
+Labs aligned its commercial documents to this plan on `claude/ascervon-labs` (doc 25 §13,
+and the roadmap in doc 36, which fits Labs steps LS0 to LS5 inside phases 0 to 4 here). It is
+one design: the shared platform code is built here; Labs proposes and supplies the Labs
+surfaces. Positions on the nine remaining Labs proposals (doc 25 §13.2):
+
+| # | Labs proposal | Position here |
+|---|---|---|
+| 1 | One consent purpose per brand under `marketing`, no ecosystem-wide stream | Accept. Store it as a `scope` on the consent row (purpose `marketing`, scope = brand), so one ledger serves every brand |
+| 2 | Double opt-in, a hash of the wording shown, capture method and evidence | Accept for phase 0. It costs little and is the evidence a regulator asks for |
+| 3 | Three locks before any marketing send, and a separate sending subdomain | Accept the locks: an environment switch, a policy action that is never automatic, and a founder decision. Name them after the `marketing` purpose. The subdomain is a DNS change, so it waits for founder approval |
+| 4 | Suppression scope and bounce rules | Accept. Hard bounces and complaints suppress across every brand; an unsubscribe suppresses its own scope |
+| 5 | A `registration` entitlement source, entitlement and download events, version range, seat assignment | Accept the source and the event tables in phase 2; version range and seats when the first licence needs them |
+| 6 | A registration is not a lead | Accept. A purchase creates a CRM contact; a registration does not (Labs CE13) |
+| 7 | Turnstile on signup, with its one CSP exception | Defer to phase 2. It changes CSP and adds a third-party script, so it needs a security review and founder approval |
+| 8 | Self-serve export and deletion for customer accounts | Accept in principle, for accounts that hold no business records. Retention for business records stays as it is; counsel to confirm |
+| 9 | Registered-tier downloads arrive with accounts (phase 2), not in phase 1 | Accept. Phase 1 stays optional capture and attribution only |
+
+The founder decisions raised by Labs (CE1 to CE19, doc 31 §10) overlap with §6 here.
+CE1 is §6 item 1; CE10 is §6 item 4; CE12 is §6 item 2. Settle them together.
