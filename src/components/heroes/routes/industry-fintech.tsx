@@ -40,9 +40,10 @@ function marked(text: string, on: number | null, hover: (n: number | null) => vo
         {n.phrase}
       </span>,
       text.slice(end, end + punct),
-      <sup key={`m${n.n}`} className={s.mark} data-mark={n.n} aria-hidden="true" onMouseEnter={() => hover(n.n)} onMouseLeave={() => hover(null)}>
-        {n.n}
-      </sup>,
+      // The digit is drawn by CSS from data-mark, so the heading's text (what
+      // search engines, copy and paste and reader views take) stays the plain
+      // sentence; aria-hidden keeps it out of the accessible name too.
+      <sup key={`m${n.n}`} className={s.mark} data-mark={n.n} aria-hidden="true" onMouseEnter={() => hover(n.n)} onMouseLeave={() => hover(null)} />,
     );
     pos = end + punct;
   }
