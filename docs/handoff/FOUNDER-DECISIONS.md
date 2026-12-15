@@ -10,6 +10,9 @@ Attribution key:
 - **F-14D-P2A**: founder message, 14 Dec 2026, "Phase II: Stage 3 Creative Approval, Service
   Expansion & Comprehensive Implementation".
 - **F-14D-HOME**: founder message, 14 Dec 2026, "Critical Homepage Creative Direction Revision".
+- **F-14D-ECR**: founder message, 14 Dec 2026, "Homepage Executive Creative Review".
+- **F-14D-CORR**: founder message, 14 Dec 2026, "PHASE II CREATIVE DIRECTION CORRECTION" (governing; verbatim in PHASE-II-DIRECTIVE §G).
+- **F-15D-FOUND**: founder message, 15 Dec 2026, a recording of `/preview/home` (Hero A), captioned "Now the newest one you built before. This one".
 - **F-13D-LABS**: founder message, 13 Dec 2026, "Ascervon Labs" (worked on branch `claude/ascervon-labs`).
 
 Values (prices, margins) are deliberately omitted here: the repository is public. They live
@@ -76,10 +79,22 @@ Recorded from the founder's written messages. Nothing here was clicked in a stud
 | Lint | Founder asked to resolve "four warnings". Correction: the baseline has **217** warnings; four were the auto-fixable unused directives (now removed). The rest are mostly React Compiler hook rules and are tracked for a planned pass. | F-14D-P2A §11 |
 | Boundaries | No production deployment, DNS changes, additional Cloudflare accounts, subscriptions, paid APIs, public publication, unapproved pricing, customer communications, real transactions or publication of confidential assets. | F-14D-P2A §12 |
 
+## Homepage direction (F-14D-ECR, F-14D-CORR, F-15D-FOUND)
+
+| Decision | Detail | Source |
+|---|---|---|
+| Three hero concepts | Built and reviewed (A, B, C). **Not adopted**: "the original homepage remains the stronger creative and technological direction". Kept privately for future use. | F-14D-ECR, F-14D-CORR §01 |
+| Homepage storyboard (nine chapters) | **Superseded**. The section merges and reordering are rejected; the craft notes still apply. | F-14D-CORR |
+| Governing rule | "EVOLUTION, NOT REPLACEMENT." Preserve the structure, the hero, live interfaces, glass, depth and motion. Make each example interface a distinct product. Reject any change that is less impressive than the original. Keep a restoration path. | F-14D-CORR §01 to §06 |
+| Foundation to evolve | `/preview/home` with Hero A, as built before the concepts. The live `/` is not it. | F-15D-FOUND |
+| Homepage evolution | **Done, awaiting founder review** (CURRENT-STATE; `docs/phase-ii/HOMEPAGE-EVOLUTION.md`). Restoration baseline `d9c89b6`. | F-14D-CORR |
+| §05: every other page | **Not started.** Waiting on the founder's answer: proceed now, or review the homepage first. | F-14D-CORR §05 |
+
 ## Pending or awaiting the founder
 - The old-account Creative Audit Studio archive (not received in this session).
-- Choice among the three homepage hero alternatives (to be built).
-- Twelve Ascervon Labs decisions (D1 to D12, on the Labs review page).
+- Homepage evolution review, and the go-ahead for §05 (every other page).
+- One confidential item, covered in the private handoff note and not in this repository.
+- Ascervon Labs decisions still open: see "Open founder decisions" in `docs/labs/HANDOFF.md` on `claude/ascervon-labs`.
 - Final typography (after rendered comparison).
 - Final palette and logo (Lumen identity engagement).
 - Named people for `/about`.

@@ -15,6 +15,26 @@ the exported sources** (desk sources are in the private ZIP).
 | Security desk | https://claude.ai/artifact/K9ASqCn3o5xJRe1186zvKF | Credential incidents C1–C6 (open) | **Not exported, by design.** Security details stay there. The founder should export it from the old account or share it. |
 | Portfolio studio | https://claude.ai/artifact/Muj6NPEjpQDXjLHq1mh9JG | Portfolio asset approvals | Export it from the old account |
 
+## A2. claude.ai artifacts owned by the SECOND account (the 14 and 15 Dec sessions; switching away from it on 15 Dec)
+
+Section A applies here too. The new account cannot open or write to these pages unless the
+founder shares them from this account first (Share menu), or republishes them from sources.
+Every link opens only for its owner.
+
+| Artifact | URL | Holds |
+|---|---|---|
+| Labs refinement review | https://claude.ai/artifact/NU1cTU4q3WhWEemnZh6yyd | The Labs session's review page: Labs decisions and evidence |
+| Stage 3 flagship review | https://claude.ai/artifact/VfxP9xjeNfi464HQSUm1MT | Founder review gallery of the six flagships at a3002fd |
+| Ascervon Labs plan | https://claude.ai/artifact/GfNx4C6cLKuCkLeFrLwr3v | The Labs plan |
+| Ascervon brand identity studio | https://claude.ai/artifact/37ea33bMDNv7K9rgXkDBD3 | Identity workstream (Lumen) |
+| Ascervon brand identity guidelines (Doc) | https://claude.ai/artifact/YB2oEmDFRVsHfj5M6n5Py4 | Identity workstream |
+| Naming studio, and Master brand naming reports I to III (Docs) | https://claude.ai/artifact/FGEVF8bcqkMLbfvLd1xq1P, …/9KLyrhewQ26vw9q67WrFDk, …/6LyAPj7hJvbXD9V9y1XRJG, …/Rj5b8SVSyHKz3K1aiBp2Ab | Naming history |
+| AGNTEI design system blueprint (Doc) | https://claude.ai/artifact/U73DfRBPA4mV4B4EqVjLFs | AGNTEI product |
+
+The homepage-evolution evidence went to the founder as MP4 files in the conversation, not
+as artifacts: `home-before-after-final.mp4`, `home-final-full.mp4` and the per-section
+side-by-sides. Keep those files. The container that made them is discarded.
+
 ## B. Downloadable archives (delivered as files in the previous conversation)
 
 | File | Contents |

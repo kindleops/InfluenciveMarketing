@@ -1,4 +1,25 @@
-# Agent work status (at handoff)
+# Agent work status
+
+## At the 15 Dec handoff (second account)
+**No agents and no processes are running.** Agents cannot move between accounts.
+
+| Who | State | Where |
+|---|---|---|
+| Homepage section builders (tiles, headings and Ways, runs, engineering, Flows in Motion, route fork, Tuesday, safeguards, transformation, hero) | **Completed and committed** (7995a62 to c5454f9) | `src/components/stage3/home2/*` |
+| Independent homepage reviewer (original against refined, production builds) | **Completed**; all six regressions fixed | `docs/phase-ii/HOMEPAGE-EVOLUTION.md` "Independent review" |
+| **Ascervon Labs session** (a separate Claude Code session, `session_01JbcsBhLBpPjKhYxy3NvD88`, under the second account) | Wrote its own handoff on 15 Dec: **`docs/labs/HANDOFF.md`** on `claude/ascervon-labs` (614660b). Code head at handoff: dd950b8 | Branch `claude/ascervon-labs`. Integration document #23. It renamed its demo studio "Wrenmoor" to "Harrowfield". Infrastructure patches 01 to 09 are in `docs/labs/infra/` on that branch. |
+
+**Labs after the switch.** The new account cannot message the old Labs session. To continue
+Labs:
+1. Start a new session on `claude/ascervon-labs`.
+2. Have it read `docs/labs/HANDOFF.md` on that branch first.
+3. Coordinate through the branches: Labs never writes to this branch, and this branch never
+   writes to Labs.
+
+The Labs work must not enter `main` or the public registry until the founder approves
+publication and licensing (F-14D-P2A §09).
+
+## Historical: at the 13 Dec handoff (first account)
 
 **No agents are running.** All six Stage 3 builders were stopped early, while still mostly
 reading context, so that the remaining quota could go to the handoff. Agents cannot transfer

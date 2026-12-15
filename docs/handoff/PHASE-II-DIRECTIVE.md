@@ -218,3 +218,221 @@ ZIPs by category (01–12) with a manifest, for independent external review. **D
 The recordings are the Stage 1 recordings at 1440×900 desktop and 390×844 mobile. They are
 not 1080p; re-recording at 1920×1080 was not possible before the migration and is listed in
 NEXT-ACTIONS.
+
+## E. 14 Dec 2026: "Stage 3 Creative Approval, Service Expansion & Comprehensive Implementation" (F-14D-P2A) and "Critical Homepage Creative Direction Revision" (F-14D-HOME)
+These are recorded in FOUNDER-DECISIONS ("Stage 3 review outcome").
+- **Approved:** Phase II overall.
+- **Homepage:** reversed in part. Restore the original homepage foundation and add three
+  new hero alternatives.
+- **Also covered:**
+  - performance engineering of the 3D scenes;
+  - service and industry expansion (`docs/phase-ii/SERVICE-ARCHITECTURE.md`);
+  - Labs coordination;
+  - restoring the Creative Audit Studio;
+  - §12 boundaries (quoted verbatim in START-HERE).
+- **Done:** 6d8d9ca and the commits before it.
+
+## F. 14 Dec 2026: "Homepage Executive Creative Review" (14 sections)
+It asked for:
+- three distinct hero concepts: A Architectural Intelligence, B Operating System,
+  C Editorial Technology Institution;
+- a homepage storyboard;
+- pacing;
+- BUILD, AUTOMATE and GROW reconstructed;
+- distinct example interfaces;
+- recordings and independent review.
+
+**Done:**
+- the concepts: 9505499, 9ed130e, 72a16ed, d9c89b6;
+- the storyboard: fbfc65f.
+
+**Then superseded by G.** The concepts stay privately at `/preview/home/concept/{a,b,c}`
+and `/preview/home/hero/{b,c}`.
+
+The founder's "Ascervon Labs: Founder Creative Review" (same day) was passed verbatim to
+the Labs session, which reports it was already implemented on `claude/ascervon-labs`.
+
+## G. 14 Dec 2026: "PHASE II CREATIVE DIRECTION CORRECTION" (governing; verbatim)
+> ASCERVON — PHASE II CREATIVE DIRECTION CORRECTION
+>
+> After reviewing the newly proposed homepage heroes, I have determined that the original homepage remains the stronger creative and technological direction.
+>
+> The new concepts do not communicate the same level of advanced engineering, live movement, interactive sophistication and cinematic intelligence as the original implementation.
+>
+> We are therefore changing the Phase II creative directive from broad reinvention to exceptional refinement.
+>
+> 01 — Preserve the original homepage
+>
+> Retain the original homepage as the authoritative creative foundation.
+>
+> Preserve its:
+>
+> * Overall structure and section sequence.
+> * Original hero concept.
+> * Cinematic atmosphere.
+> * Live animated interfaces.
+> * Interactive demonstrations.
+> * Optical glass treatments.
+> * Technological sophistication.
+> * Spatial depth.
+> * Existing motion systems.
+> * BUILD, AUTOMATE and GROW architecture.
+> * Engineering and intelligence experiences.
+> * Overall brand personality.
+>
+> Do not replace the original hero with any of the newly proposed concepts.
+>
+> Preserve the alternative concepts privately for potential future applications.
+>
+> 02 — Elevate rather than replace
+>
+> The objective is to make the existing homepage substantially more refined, sophisticated, expensive-looking and visually compelling.
+>
+> Improve the existing experience through:
+>
+> * Exceptional typography.
+> * More convincing material rendering.
+> * Refined optical glass.
+> * Sophisticated lighting and reflections.
+> * Greater dimensional depth.
+> * Improved interface compositions.
+> * More realistic software demonstrations.
+> * Better visual hierarchy.
+> * More intentional spacing.
+> * Smoother transitions.
+> * Superior motion choreography.
+> * Greater attention to fine details.
+> * Improved interactive feedback.
+>
+> Every improvement should build upon the existing creative foundation.
+>
+> Do not simplify sophisticated experiences merely to achieve a cleaner aesthetic.
+>
+> 03 — Individual software interface redesign
+>
+> The primary weakness remains the repetitive appearance of the example software interfaces.
+>
+> Preserve their functionality, movement and integration into the homepage.
+>
+> However, redesign their individual visual identities so that they feel like distinct, exceptionally engineered commercial software products.
+>
+> Each interface should have its own:
+>
+> * Information architecture.
+> * Typography.
+> * Visual hierarchy.
+> * Layout.
+> * Controls.
+> * Data presentation.
+> * Interaction model.
+> * Design personality.
+>
+> They should communicate our ability to engineer completely custom software rather than variations of a common dashboard template.
+>
+> 04 — Preserve technological sophistication
+>
+> The original homepage feels advanced because it contains actual movement, synchronized interfaces, interactive systems and live demonstrations.
+>
+> These characteristics are essential to Ascervon’s identity.
+>
+> Do not replace them with:
+>
+> * Static architectural imagery.
+> * Generic metallic sculptures.
+> * Oversized typography with minimal functionality.
+> * Conventional editorial agency layouts.
+> * Simplified decorative animations.
+> * Visually attractive but technologically unimpressive compositions.
+>
+> The goal is to combine extraordinary creative design with extraordinary technical sophistication.
+>
+> We should not have to sacrifice either.
+>
+> 05 — Refine the entire website using this philosophy
+>
+> Apply the same evolutionary approach to every existing page.
+>
+> Evaluate each section individually.
+>
+> Where an experience is already strong, preserve and refine it.
+>
+> Where an interface looks generic, redesign that interface.
+>
+> Where typography is weak, improve it.
+>
+> Where motion feels ordinary, refine it.
+>
+> Where material rendering is unconvincing, elevate it.
+>
+> Where a composition is genuinely unsuccessful, reconstruct it.
+>
+> Do not automatically replace entire pages simply because we are entering Phase II.
+>
+> 06 — Creative regression protection
+>
+> Compare every substantial refinement against the original implementation.
+>
+> Ensure that we are not losing:
+>
+> * Interactive functionality.
+> * Cinematic quality.
+> * Technological sophistication.
+> * Visual depth.
+> * Originality.
+> * Motion.
+> * Brand character.
+>
+> Capture before-and-after recordings.
+>
+> If a proposed improvement is less impressive than the original, reject it.
+>
+> Preserve the original implementation in version control and maintain a clear restoration path.
+>
+> FINAL DIRECTIVE
+>
+> We already have a strong and sophisticated website.
+>
+> We are not starting over.
+>
+> We are perfecting what we have built.
+>
+> Make it more expensive.
+>
+> Make it more refined.
+>
+> Make it more immersive.
+>
+> Make the software interfaces substantially more distinctive.
+>
+> Make the materials more convincing.
+>
+> Make the typography exceptional.
+>
+> Make the movement more sophisticated.
+>
+> Preserve the technological identity that makes Ascervon special.
+>
+> Phase II is now an exercise in exceptional craftsmanship, not unnecessary reinvention.
+>
+> EVOLUTION, NOT REPLACEMENT.
+>
+> ASCERVON
+>
+> BUILD. AUTOMATE. GROW.
+>
+> Proceed using the original homepage as the authoritative creative foundation.
+
+**Status:**
+- **Homepage:** done (CURRENT-STATE, and `docs/phase-ii/HOMEPAGE-EVOLUTION.md`).
+- **§05, every other page:** not started. It awaits the founder's answer to "proceed, or
+  review the homepage first?".
+
+## H. 15 Dec 2026: founder confirmations
+- The founder uploaded a recording of `/preview/home` with Hero A, captioned "Now the
+  newest one you built before. This one". This confirmed that the foundation to evolve is
+  `/preview/home` with Hero A, and the original live `/` is not it.
+- "I need a hand off as we need to switch Claude accounts and can't lose context at all":
+  this document set.
+- An earlier request, "Remove the demo header so looks cleaner", was ambiguous: it was not
+  clear which header was meant. It was never actioned and was superseded by G. Ask the
+  founder if it still applies.

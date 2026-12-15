@@ -1,51 +1,117 @@
-# Current state (13 Dec 2026, end of previous session)
+# Current state (15 Dec 2026, end of the second account's session)
 
 ## Repository
-- Repo: `kindleops/InfluenciveMarketing` (PUBLIC). Branch: `claude/website-elite-redesign-ser92e`.
-- Stack: Next.js 16.4 App Router (Turbopack), React 19, TypeScript; deployed (when authorised)
-  through OpenNext on Cloudflare Workers (`npm run cf:build`). Never Vercel.
-- Databases: SQLite locally (`DATABASE_URL=file:.data/<name>.sqlite`), Postgres for
-  production-like tests. 9 migrations.
+- Repo: `kindleops/InfluenciveMarketing` (PUBLIC).
+- Working branch: `claude/exciting-planck-3g6req`. The tip before this handoff commit is
+  `110bb43`.
+- Other remote branches:
+  - `main`: untouched; never merge into it.
+  - `claude/website-elite-redesign-ser92e`: the previous account's branch, fast-forwarded to
+    a3002fd on 14 Dec. This branch continues from it.
+  - `claude/handoff-original-3acd93e`: the original handoff commit, preserved.
+  - `claude/ascervon-labs`: the Labs initiative, owned by a separate session.
+- Stack:
+  - Next.js 16.4.6 App Router (Turbopack), React 19, TypeScript, CSS Modules.
+  - Deployment, when authorised, goes through OpenNext on Cloudflare Workers
+    (`npm run cf:build`). Never Vercel.
+  - **Read `node_modules/next/dist/docs/` before writing Next code** (AGENTS.md).
+- Databases: SQLite locally and Postgres for production-like tests (TECHNICAL-RUNBOOK).
 
-## Recent commits (newest first)
-| Commit | What |
+## Work completed (newest first)
+
+### Homepage evolution (14 to 15 Dec): the current focus
+The founder's "Creative Direction Correction" (PHASE-II-DIRECTIVE §F) made the original
+homepage the authoritative foundation. The founder confirmed the foundation is `/preview/home`
+with Hero A (§G). Each section was then refined, reviewed independently against the original,
+fixed, and measured.
+
+**Restoration baseline: `d9c89b6`.** To restore any part:
+`git checkout d9c89b6 -- src/components/stage3/home2/<path>`.
+
+| Section | First pass | Review fixes | Result, briefly |
+|---|---|---|---|
+| Headings, chapters, need picker (`Ways.tsx`) | 7995a62 | 6fa8253 | Chapter counter, two-voice headlines with the heavy titanium second voice kept, scroll reveal. "Ways to start" picks a need and opens `/start?need=<id>&from=home` with that need preselected |
+| Pillars, teams, integrations (`tiles/`) | eed45b8 | 27102c2, 110bb43 | Three Teams cards in three distinct forms (console, paper, thread). Pillars in one aligned row of three columns |
+| Illustrative runs (`runs/`) | 199416e | c5454f9 | An operations console. Eleven labelled, timed stages; the stage panel shows cited sources while drafting; wider map labels |
+| Engineering demos (`eng/`) | 0725d0a | de57f7d | Hotel front-desk app, the back end restored to **five live panes** (terminal, Postgres, events, logs, source) on a tilted plan, and a CI timing chart. Memoised; animations run on the compositor |
+| Flows in Motion (`flows/FlowsInMotion.tsx`, `apps.tsx`) | ede15b1 | cfcbcbe | Separate client products. Chips lead with the real tool; windows are named "X · <role> on <Tool>". Rendering cost fixed |
+| Route fork (`flows/RouteFork.tsx`) | 23681c3 | d57154e | A visual workflow builder. Labels wrap, node headers are tinted by type, rulers |
+| Tuesday (`reliability/`) | 828d45a | | An observability product |
+| Safeguards (`safeguards/`) | f66f297 | e062d7f | One family of six instruments. Trace rows no longer overlap |
+| Transformation (`transform/`) | 7dae072 | e062d7f | Anodised faceplate; the portal title is no longer clipped |
+| Hero A (`hero/`) | d444bfe | 602914b | A diorama in real glass with three distinct panes. The heavy metallic line 2 is kept (weight 650, width 86) with the glint. Pane text is at least 11.2px. Two columns from 1440px; 1280 to 1439px stack at scale 1.0 (`hero/heroA-fit.ts`) |
+| Documentation | fa09afd | | `docs/phase-ii/HOMEPAGE-EVOLUTION.md`: what landed, the review and the performance table |
+
+**Independent review.** Reviewers compared production builds of `d9c89b6` with the refined
+page. They found six regressions, all fixed:
+- the back end had collapsed its panes into tabs;
+- Flows in Motion paired invented names with real logos;
+- the light second headline line lost punch;
+- the Teams cards shared one template, and one card was empty;
+- the hero pane text was too small;
+- the run stages lost their labels.
+
+Minor items were also fixed. Details are in HOMEPAGE-EVOLUTION.md.
+
+**Performance.** Measured on a production build, at 4× CPU throttling, for 8 s per section.
+Flows in Motion and Engineering were well above the original after the first pass; both are
+now at or below it. The numbers are in HOMEPAGE-EVOLUTION.md.
+
+### Earlier in this session (14 Dec)
+- **Three hero concepts** (A Architectural Intelligence, B Operating System, C Editorial
+  Technology Institution), each with two review rounds:
+  - 9505499, 9ed130e, 72a16ed, d9c89b6;
+  - storyboard fbfc65f, superseded by 0b76f5d.
+- **Homepage revision**, 6d8d9ca: restored the pre-Stage-3 foundation, added three heroes and
+  living demos.
+- **Flagship refinements:**
+  - 3D poster first, with no scene under reduced motion (f01b131);
+  - back end (39b9635);
+  - SEO (271dc05, 7c6e706);
+  - AI agents (df2ac52, 036fca1);
+  - Biluxr (e6f2e2f);
+  - hospitality Room 304 (2a447d7);
+  - homepage review fixes (d5ea8ed).
+- **Service architecture reconciliation** (0eb7b16): `docs/phase-ii/SERVICE-ARCHITECTURE.md`.
+  It is a proposal for founder review.
+- **Founder decisions** from the Stage 3 review applied (3c94c01).
+- Four unused eslint-disable directives removed (82dd7e8).
+
+### 13 Dec (previous account, then this one)
+- Stage 1 audit, direction v1, the route plan and research. See `docs/creative-phase-ii/`.
+- All seven immediate correctness fixes:
+  - d2925f8;
+  - 395a2f4 (service FAQ cards, truncation, misleading charts);
+  - 898d0f4 (one portal fixture model).
+- The **six Stage 3 flagships**, built, reviewed and fixed: 22ae2f3, b909389, 96200c6,
+  dbc04f4, 5b45d94, caebce2, followed by review-fix commits through a3002fd.
+
+## Verification
+
+**Last full regression, on c5454f9 (15 Dec):**
+
+| Check | Result |
 |---|---|
-| (handoff) | `docs/handoff/` + tooling + CREATIVE-RESEARCH.md |
-| d2925f8 | Correctness fixes: answer pages static (CLS 0 measured, was up to 0.457 on phones); scroll-reveal hidden states disabled (content visible at load); partial Stage 3 builder files (back-end, Biluxr; not routed) |
-| 71f478d | Stage 3 foundation: gated `/preview` routes, OFL fonts (Archivo, Schibsted Grotesk, IBM Plex Mono), shared tokens, three.js 0.181.2 |
-| 27a5f36 | Audit: motion findings |
-| 000f419 | AUDIT.md + ROUTE-PLAN.md |
-| a78a2a8 | CREATIVE-DIRECTION.md (v1) + PRODUCT-WORLDS.md |
-| ab8f344 | Last pre-Phase-II commit (decision catalogue, 48 keys) |
+| tsc | clean |
+| eslint | 0 errors, 213 warnings (baseline) |
+| Domain tests | 26/26 on SQLite and on Postgres |
+| e2e | 209 passed / 1 skipped / 1 failed, on both SQLite and Postgres |
 
-Last full verification (on 432bd25, before Phase II): tsc OK, eslint 0 errors, domain tests
-26/26 (SQLite + Postgres), build OK, e2e 210 passed / 1 skipped / 0 failed on both DBs,
-cf:build OK. **Since then only tsc + eslint on changed files were run.** A full regression
-(build, domain tests incl. the updated env-guard test, e2e) has NOT been run on d2925f8.
+- The single e2e failure was `e2e/brand-consistency.spec.ts` ("no hardcoded company name").
+  A code comment in `tiles/Pillars.tsx` caused it, and 110bb43 fixed it. That spec was rerun
+  and passed. **The full e2e suite has not been rerun since 110bb43.** It is expected to be
+  green; rerun it first.
+- Production checks of `/preview/home` at 1280 and 1440px: no horizontal overflow, no
+  truncated run labels, no console errors.
 
-## Phase II status
-| Stage | Status |
-|---|---|
-| Stage 1 browser audit (270 routes, 538 captures, 56 recordings, 8 independent pods, 116 scorecards, mean 53.7/100) | **Done** — `docs/creative-phase-ii/AUDIT.md` |
-| Stage 2 direction v1 + product worlds + route plan + Creative Audit Studio | **Done**, then **amended by founder 13 Dec** (see PHASE-II-DIRECTIVE §B) |
-| Direction v2 doc incorporating the amendments | **Not written** (founder's amendments are recorded verbatim-in-substance in PHASE-II-DIRECTIVE.md and the studio) |
-| Stage 3 six flagships | **Authorised. Foundation built. Builders were started and STOPPED early** for the account migration. Only partial files exist (see AGENT-WORK-STATUS) |
-| Immediate correctness fixes (7 approved) | **2 of 7 done** (answer CLS + animated Q&A; hidden-until-scroll). 5 remaining |
-| Service architecture reconciliation (37 services vs expansion) | **Not started** |
-| Studio: founder directions recorded with attribution | **Done** (18 decisions + 18 audit entries, exported) |
-| Studio: persistence hardening + Stage 3 review area | **Not done** |
+## Evidence delivered to the founder (as files in the conversation, not in the repo)
+- `home-before-after-final.mp4`: original and refined, side by side.
+- `home-final-full.mp4`: a full pass over the refined page.
+- Per-section side-by-sides: tiles, runs, engineering, Flows in Motion, route fork,
+  production, hero.
 
-## Immediate fixes: detail
-| Fix | Status |
-|---|---|
-| Answer-page layout shift | Done (`src/components/answers/Chat.tsx`: AnswerChat static, FAQ answers static). Measured CLS 0 on 3 answer pages desktop + phone (dev server) |
-| Animated question/answer rendering | Done for answer pages and FAQs. `/answers` hub `AskDemo` still animates (not flagged as defect) |
-| Content hidden until scroll | Done (`src/styles/motion.css`: hidden states only under `html.reveal-motion`, never set). Remaining by design: `/capabilities` pinned scroll story (`ConnectedSystem`), slated for rebuild |
-| Incorrect service FAQs | TODO — pods found off-topic FAQ/answer cards (e.g. dentist Q on healthcare, ChatGPT Q on branding, financial-advisor Qs on email). Find the FAQ/related-answer selection logic per service/industry |
-| Broken text truncation | TODO — related cards show "…" then more text (pods 1,5,7). `-webkit-line-clamp` usages listed via `grep -rn line-clamp src` |
-| Inconsistent portal demo figures | TODO — same fictional campaign differs across Analytics/Campaigns/Overview; approvals 6 vs 8; December copy mentions October. Fixtures under portal data (PORTAL_DATA=fixtures) |
-| Misleading decorative charts | TODO — pre-footer rising chart ("next version of your company") on many pages, `/grow` hockey-stick, `/capabilities` KPI tiles, Growth Engine dashboard, Reivesti "+132%" chart, CRO hero doubling |
+The container's scratch folder, with recordings, worktrees and logs, is lost when the session
+ends. Recreate any evidence with `docs/handoff/tooling/homepage/` (TECHNICAL-RUNBOOK §4b).
 
 ## Running processes at handoff
-None intentionally left running (dev server on :3600 and audit server on :3500 were stopped;
-all subagents stopped). Postgres service is down.
+None. All dev and production servers and all subagents are stopped. Postgres is stopped.

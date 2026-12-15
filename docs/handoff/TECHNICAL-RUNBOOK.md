@@ -53,6 +53,36 @@ npm run env:manifest                                           # regenerates doc
 Headless WebGL: launch Chromium with
 `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
 
+## 4b. Homepage recording and performance (`docs/handoff/tooling/homepage/`)
+Measure every homepage change against the original, `d9c89b6`, on **production builds**.
+Dev builds mislead about performance.
+
+1. Make one worktree for the original and one for HEAD:
+   `git worktree add /tmp/orig d9c89b6`.
+   In each, run `npm ci` (or symlink `node_modules`), then:
+   ```bash
+   DATABASE_URL=file:$PWD/.data/dev.sqlite PORTAL_DATA=fixtures STAGE3_PREVIEW=on MFA_ENFORCEMENT=off npm run build
+   DATABASE_URL=file:$PWD/.data/dev.sqlite PORTAL_DATA=fixtures STAGE3_PREVIEW=on MFA_ENFORCEMENT=off npx next start -p 3602   # 3603 for the other
+   ```
+2. Use the scripts against those servers. Run them from the repo so `require('playwright')`
+   resolves.
+
+| Script | Use |
+|---|---|
+| `record.cjs` | `OUT=<dir> BASE=http://localhost:3602 node record.cjs [job]`. Records 1440×900 desktop and 390×844 phone videos (`.webm`); `home-desktop-full` is the full-page pass. |
+| `perfsec.cjs` | `node perfsec.cjs http://localhost:3602`. Per section: 4× CPU, 8 s dwell, reports long-task `sum-over-50ms/max-ms`. Run it on both servers. Single runs are noisy, so run it two or three times. |
+| `perf.cjs` | `node perf.cjs <base> [rm]`. Long tasks over a whole-page scroll; `rm` means reduced motion. |
+| `verify.cjs` | `OUT=<dir> BASE=<base> node verify.cjs`. At 1280 and 1440 px: horizontal overflow, truncated labels in the runs map, console errors, and screenshots. |
+
+3. Convert videos for the founder, then build side-by-sides with `hstack`:
+   ```bash
+   ffmpeg -i in.webm -c:v libx264 -crf 24 -preset veryfast -pix_fmt yuv420p -movflags +faststart out.mp4
+   ffmpeg -i before.mp4 -i after.mp4 -filter_complex hstack out.mp4
+   ```
+   Label each side "Original (d9c89b6)" and "Refined" with `drawtext`.
+4. Reject any change that is less impressive than the original, or that costs measurably
+   more main-thread time.
+
 ## 5. Infrastructure (plan only; nothing provisioned or deployed)
 - **Cloudflare:** the existing paid account. Workers `ascervon-staging` and
   `ascervon-production` (`wrangler.jsonc`), Hyperdrive configs `ascervon-*-db`, per-Worker
@@ -78,6 +108,7 @@ Headless WebGL: launch Chromium with
   per demo).
 - Decisions catalogue: `src/server/commercial/decisions.ts`. Margin policy:
   `src/server/commercial/margin.ts`.
+- Homepage refinement: `src/components/stage3/home2/` (`HomeView.tsx` is the section order; the live primitives are in `live/`). Intake carry-in: `src/content/intake.ts` (`sanitizeCarryIn`, `?need=` and `?from=`) and `src/app/(site)/start/`.
 - Stage 3:
   - `src/app/preview/`;
   - `src/components/stage3/` (fonts, tokens, nav and footer placeholders);
