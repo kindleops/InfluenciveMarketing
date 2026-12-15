@@ -49,8 +49,10 @@
 }
 .clause + .clause {
   padding-left: 1em;
-  /* Roman: the italic accent line is retired. */
+  /* The second clause, the signed agreement, in the page's one signature
+     blue: colour, not italic, carries the second voice. */
   font-style: normal;
+  color: var(--blue-text);
 }
 .num {
   font-family: var(--font-mono);

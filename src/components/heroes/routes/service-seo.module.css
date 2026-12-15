@@ -459,7 +459,10 @@
   }
   .title {
     order: 2;
-    font-size: clamp(2rem, 8.6vw, 2.6rem);
+    /* Sized to the longer second line (about 11.9em in its weight), so on
+       a phone each line holds on one line, two lines in all, and the crawl
+       sheet starts high. Below about 340px the lines balance instead. */
+    font-size: clamp(1.6rem, 7.3vw, 2.6rem);
     line-height: 1.02;
   }
   .offset {

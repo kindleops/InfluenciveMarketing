@@ -56,11 +56,14 @@
 .mid {
   color: rgb(236 232 225 / 0.8);
 }
+/* The line that lands: the display serif in roman, in solid ink. The face
+   carries it against the sans clauses; no gradient fill, no italic. */
 .lit {
-  background: linear-gradient(100deg, #f6f3ee 0%, #e9d6b0 60%, #dcc08f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #f6f3ee;
 }
 
 .principles {

@@ -67,8 +67,11 @@
   display: block;
 }
 .title > span + span {
-  /* Roman: the italic accent line is retired. */
+  /* The second sentence, the one the register signs off, set in a firmer
+     cut of the same roman: weight, not italic, carries the second voice. */
   font-style: normal;
+  font-weight: 430;
+  letter-spacing: -0.04em;
 }
 .word {
   background-image: linear-gradient(var(--cobalt), var(--cobalt));

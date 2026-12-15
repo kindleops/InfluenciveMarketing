@@ -52,9 +52,12 @@
 .title > span {
   display: block;
 }
+/* The difference, set in from the left in a heavy cut of the same roman:
+   weight and the indent, not italic, carry the second voice. */
 .title > span + span {
-  font-style: italic;
   padding-left: 0.62em;
+  font-weight: 520;
+  letter-spacing: -0.036em;
 }
 .side {
   display: grid;

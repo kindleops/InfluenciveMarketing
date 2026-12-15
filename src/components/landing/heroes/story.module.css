@@ -43,10 +43,22 @@
   max-width: 22ch;
   text-wrap: balance;
 }
-/* One voice, read as one sentence: the italic, indented accent line that
-   stood here is retired. */
-.title {
-  color: #e9edf2;
+/* Two lines, cold to warm, like the reel below: the problem in slate, the
+   answer set in from the left in a lighter cut of the same roman, in the
+   amber the sequence ends on. (Roman, not italic: the italic accent line is
+   retired; weight, temperature and the indent carry the second voice.) */
+.l1,
+.l2 {
+  display: block;
+}
+.l1 {
+  color: #dfe6ee;
+}
+.l2 {
+  padding-left: clamp(1.5rem, 6vw, 7rem);
+  font-weight: 240;
+  letter-spacing: -0.04em;
+  color: #f6dfba;
 }
 
 /* ---- The reel --------------------------------------------------------- */
@@ -195,6 +207,9 @@ ul.list li::before {
   .card::before {
     animation: st-lit 10s var(--ease-out) calc(1.1s + var(--i) / var(--n) * 7.6s) infinite;
   }
+  .l2 {
+    animation: st-warm 1.6s var(--ease-out) 0.2s both;
+  }
 }
 @keyframes st-play {
   0% {
@@ -213,6 +228,13 @@ ul.list li::before {
   100% {
     opacity: 0;
     transform: translateX(0);
+  }
+}
+/* The answer line warms from the slate of the first: legible throughout. */
+@keyframes st-warm {
+  from {
+    color: #dfe6ee;
+    opacity: 0.55;
   }
 }
 @keyframes st-lit {
@@ -268,5 +290,8 @@ ul.list li::before {
 @media (max-width: 599px) {
   .title {
     font-size: clamp(2.3rem, 1rem + 7vw, 3rem);
+  }
+  .l2 {
+    padding-left: 1.25rem;
   }
 }

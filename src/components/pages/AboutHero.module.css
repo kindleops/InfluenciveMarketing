@@ -66,9 +66,20 @@
 .title span {
   display: block;
 }
+/* The company in the serif; the machine in the engineered sans (Archivo,
+   the homepage's face, exposed by HEAD_FACE), hairline and a little
+   condensed, set in under the first line. Face and weight, not italic,
+   carry the second voice. A little smaller than the serif, whose x-height
+   is lower. */
 .title span + span {
-  font-style: italic;
-  padding-left: 0.62em;
+  margin-top: 0.08em;
+  padding-left: 0.76em;
+  font-family: var(--s3-archivo, var(--font-sans));
+  font-weight: 250;
+  font-variation-settings: "wdth" 92;
+  font-size: 0.82em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
 /* The line under the statement: drawn once, then still. */

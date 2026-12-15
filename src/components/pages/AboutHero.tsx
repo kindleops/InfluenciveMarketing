@@ -1,5 +1,6 @@
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
+import { HEAD_FACE } from "@/components/ui/Typography";
 import { SERIFS } from "./fonts";
 import s from "./AboutHero.module.css";
 
@@ -33,7 +34,7 @@ export function AboutHero({
             {name} · Colophon
           </span>
         </div>
-        <h1 id="page-title" className={s.title}>
+        <h1 id="page-title" className={`${s.title} ${HEAD_FACE}`}>
           <span>{title[0]}</span> <span>{title[1]}</span>
         </h1>
         <div className={s.line} aria-hidden="true" />

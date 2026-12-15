@@ -266,11 +266,13 @@
 }
 .title em {
   font-family: var(--font-newsreader);
-  /* Roman: the italic accent line is retired. */
+  /* Serif roman against the sans, in the plat's survey blue (the colour of
+     the lot being watched): face and colour, not italic, carry the second
+     voice. */
   font-style: normal;
   font-weight: 380;
   letter-spacing: -0.02em;
-  color: #cfe0ff;
+  color: #9fd8ff;
 }
 .rowLead {
   display: grid;

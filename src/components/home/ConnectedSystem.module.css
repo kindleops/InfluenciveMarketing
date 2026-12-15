@@ -99,15 +99,14 @@
   font-weight: var(--weight-display);
   color: var(--text-primary);
 }
+/* The second half in a roman display serif against the sans, in solid ink:
+   the face carries it (no gradient fill, no italic). */
 .actTitle em {
   font-family: var(--font-serif);
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, #dfe6ff, #9fb5ff 50%, #e9d6b0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.06em;
+  color: var(--text-primary);
 }
 .actBody {
   font-size: var(--fs-lead);
