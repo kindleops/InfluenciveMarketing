@@ -6,12 +6,14 @@ import { sha256 } from "@/server/auth/password";
 import { hit, limited } from "@/server/ratelimit";
 import { record } from "@/server/activity";
 import { SYSTEM } from "@/server/auth/users";
-import { authenticateCustomer, confirmEmailToken, normaliseEmail, requestEmailChange, resendVerification, signUp, TooManyAttempts, updateProfile } from "@/server/customers";
-import { clientIp, endSession, requireCustomer, startSession } from "@/server/next/auth";
+import { ipBucket } from "@/server/auth/client-ip";
+import { authenticateCustomer, confirmEmailToken, normaliseEmail, publicMessage, requestEmailChange, RESEND_MESSAGE, resendVerification, signUp, updateProfile } from "@/server/customers";
+import { clientIp, currentActor, endSession, requireCustomer, sessionToken, startSession } from "@/server/next/auth";
 import type { AccountState } from "@/components/account/AccountForm";
 
 const UNAVAILABLE = { error: "Accounts are unavailable on this deployment." };
-const failed = (e: unknown): AccountState => ({ error: e instanceof TooManyAttempts || e instanceof Error ? e.message : "That didn't work. Try again." });
+/** Only messages written for people reach the browser; anything else is logged and replaced (publicMessage). */
+const failed = (e: unknown): AccountState => ({ error: publicMessage(e) });
 
 /** Self-signup. The answer is the same whether or not the address already has an account. */
 export async function customerSignUp(_: AccountState, form: FormData): Promise<AccountState> {
@@ -62,9 +64,12 @@ export async function customerSignOut() {
 export async function confirmEmailLink(_: AccountState, form: FormData): Promise<AccountState> {
   const db = await getDb();
   if (!db) return UNAVAILABLE;
-  const ip = (await clientIp()) ?? "unknown";
-  if (!(await hit(db, `email-link:ip:${sha256(ip)}`, 30, 3600))) return { error: "Too many attempts. Try again later." };
-  const r = await confirmEmailToken(db, form.get("token"));
+  // Per-IP throttle only when the IP is known (never one shared bucket for everyone).
+  const ip = await clientIp();
+  const bucket = ipBucket(ip);
+  if (bucket && !(await hit(db, `email-link:ip:${sha256(bucket)}`, 30, 3600))) return { error: "Too many attempts. Try again later." };
+  // An email change needs the signed-in session of the same account.
+  const r = await confirmEmailToken(db, form.get("token"), { actor: await currentActor(), raw: await sessionToken() });
   if (!r.ok) return { error: r.error };
   return { message: r.purpose === "verify_email" ? "Email address confirmed. You can sign in and use your account." : `Your account now uses ${r.email}. Sign in with that address from now on.` };
 }
@@ -74,9 +79,11 @@ export async function resendVerificationAction(): Promise<AccountState> {
   const db = await getDb();
   if (!db) return UNAVAILABLE;
   try {
-    return await resendVerification(db, me, { ip: await clientIp() });
+    // Only the uniform message goes back to the browser, never what happened.
+    return { message: (await resendVerification(db, me, { ip: await clientIp() })).message };
   } catch (e) {
-    return failed(e);
+    console.error("[account] resend verification", e);
+    return { message: RESEND_MESSAGE };
   }
 }
 

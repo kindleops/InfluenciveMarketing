@@ -122,7 +122,7 @@ module.exports = async function customersTest(url) {
   assert.equal(await count("SELECT COUNT(*) AS n FROM email_tokens WHERE user_id = ? AND purpose = 'verify_email' AND consumed_at IS NULL", [ada.id]), 1, "the earlier token was invalidated");
   const raw2 = await c.issueEmailToken(db, ada.id, "verify_email", "ada@customers-test.invalid");
   assert.equal((await c.confirmEmailToken(db, raw1)).ok, false, "a superseded token no longer works");
-  assert.deepEqual(await c.peekEmailToken(db, raw2), { purpose: "verify_email", email: "ada@customers-test.invalid" });
+  assert.deepEqual(await c.peekEmailToken(db, raw2), { purpose: "verify_email", email: "ada@customers-test.invalid", userId: ada.id });
   await db.run("UPDATE email_tokens SET expires_at = ? WHERE token_hash = ?", [new Date(Date.now() - 1000).toISOString(), sha256(raw2)]);
   assert.equal(await c.peekEmailToken(db, raw2), null);
   assert.equal((await c.confirmEmailToken(db, raw2)).ok, false, "an expired token no longer works");
@@ -155,8 +155,9 @@ module.exports = async function customersTest(url) {
   const boActor = await users.actorFromSession(db, await users.createSession(db, bo.id));
   assert.equal(boActor.verified, false, "unverified customers may sign in, flagged");
   assert.throws(() => c.assertVerified(boActor), /Confirm your email/);
-  for (let i = 0; i < 3; i++) assert.match((await c.resendVerification(db, boActor)).message, /new link/);
-  await assert.rejects(c.resendVerification(db, boActor), /Too many/);
+  for (let i = 0; i < 3; i++) assert.equal((await c.resendVerification(db, boActor)).internal, "sent");
+  const over = await c.resendVerification(db, boActor);
+  assert.deepEqual([over.message, over.internal], [c.RESEND_MESSAGE, "limited"], "the same answer when limited");
 
   // Profile: name only.
   await assert.rejects(c.updateProfile(db, actor, { name: "" }), /name/);
@@ -177,12 +178,17 @@ module.exports = async function customersTest(url) {
   await db.run("DELETE FROM rate_limits WHERE key = ?", [`email-token:verify_email:${ada.id}`]);
   const oldVerify = await c.issueEmailToken(db, ada.id, "verify_email", "ada@customers-test.invalid");
   assert.ok(oldVerify);
-  const changed = await c.confirmEmailToken(db, changeRaw);
+  const otherSession = await users.createSession(db, ada.id);
+  assert.equal((await c.confirmEmailToken(db, changeRaw)).error, c.SIGN_IN_TO_CHANGE, "signed out, an email change does not complete");
+  assert.equal((await c.confirmEmailToken(db, changeRaw, { actor: boActor })).error, c.SIGN_IN_TO_CHANGE, "nor in another account's session");
+  const changed = await c.confirmEmailToken(db, changeRaw, { actor, raw: s });
   assert.deepEqual(changed, { ok: true, purpose: "change_email", email: "ada.new@customers-test.invalid" });
   const moved = await db.get("SELECT email, email_verified_at, kind FROM users WHERE id = ?", [ada.id]);
   assert.deepEqual([moved.email, Boolean(moved.email_verified_at), moved.kind], ["ada.new@customers-test.invalid", true, "customer"]);
   assert.equal((await c.confirmEmailToken(db, oldVerify)).ok, false, "a verification link for the old address dies");
   assert.match((await lastMail("ada@customers-test.invalid")).subject, /was changed/);
+  assert.ok(await users.actorFromSession(db, s), "the session that confirmed stays");
+  assert.equal(await users.actorFromSession(db, otherSession), null, "other sessions end when the address changes");
 
   // In a development deployment the recorded copy keeps the link (nothing is sent there).
   process.env.ALLOW_DEV_SEED = "1";

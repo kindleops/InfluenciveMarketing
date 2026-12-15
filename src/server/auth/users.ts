@@ -57,8 +57,15 @@ export async function createUser(
 }
 
 /** Sets the password and ends every existing session for the user. */
+/**
+ * New password (change, reset or invitation). Ends every session and every
+ * live email link (verification, email change) for the user: a link issued
+ * before the password changed must not outlive it.
+ */
 export async function setPassword(db: Db, userId: string, password: string) {
-  await db.run("UPDATE users SET password_hash = ?, status = 'active', password_changed_at = ? WHERE id = ?", [await hashPassword(password), now(), userId]);
+  const t = now();
+  await db.run("UPDATE users SET password_hash = ?, status = 'active', password_changed_at = ? WHERE id = ?", [await hashPassword(password), t, userId]);
+  await db.run("UPDATE email_tokens SET consumed_at = ? WHERE user_id = ? AND consumed_at IS NULL", [t, userId]);
   await revokeSessions(db, userId);
 }
 

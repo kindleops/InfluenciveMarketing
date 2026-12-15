@@ -9,6 +9,7 @@ import { mfaRequiredFor } from "../auth/mfa";
 import type { StaffCapability } from "../auth/roles";
 import { Forbidden, staffCan } from "../auth/roles";
 import { insecureCookies } from "../env-guard";
+import { ipFromHeaders } from "../auth/client-ip";
 
 export const SESSION_COOKIE = "asx_session";
 export const COMPANY_COOKIE = "asx_company";
@@ -70,9 +71,9 @@ export async function requireCustomer(opts: { verified?: boolean } = {}): Promis
   return a;
 }
 
+/** The visitor's IP, or null when no trustworthy header carries one (see src/server/auth/client-ip.ts). */
 export async function clientIp() {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
+  return ipFromHeaders(await headers());
 }
 
 export async function startSession(userId: string) {

@@ -68,7 +68,7 @@ test("signed out, /account pages redirect and their metadata reveals nothing", a
   expect(r.headers()["x-robots-tag"]).toContain("noindex");
 });
 
-test("a customer signs up, confirms the email, signs in, sees the overview and signs out", async ({ page }) => {
+test("a customer signs up, confirms the email, signs in, sees the overview and signs out", async ({ page, browser }) => {
   const first = await signUp(page, EMAIL);
 
   const body = await lastMailBody(EMAIL);
@@ -97,6 +97,22 @@ test("a customer signs up, confirms the email, signs in, sees the overview and s
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
 
+  // An email-change link does nothing outside the account's own signed-in session.
+  const moved = `moved-${EMAIL}`;
+  await page.getByLabel("New email address").fill(moved);
+  await page.getByLabel("Current password").fill(PASSWORD);
+  await page.getByRole("button", { name: "Send confirmation link" }).click();
+  await expect(page.getByRole("status").last()).toContainText("confirmation link is on its way");
+  const change = (await lastMailBody(moved)).match(/\/account\/verify\/[A-Za-z0-9_-]{40,}/)?.[0];
+  expect(change, "email-change link in the recorded email").toBeTruthy();
+  const outside = await browser.newContext();
+  const stranger = await outside.newPage();
+  await stranger.goto(change!);
+  await expect(stranger.getByRole("main").getByRole("alert")).toContainText("Sign in to the account this link belongs to");
+  await expect(stranger.getByRole("button", { name: "Confirm email address" })).toHaveCount(0);
+  await expect(stranger.getByText(moved)).toHaveCount(0);
+  await outside.close();
+
   // Email preferences: marketing is off, subscribing is still confirmed from the inbox.
   await page.getByRole("link", { name: "Email preferences", exact: true }).first().click();
   await expect(page).toHaveURL(/\/account\/email$/);
@@ -123,7 +139,7 @@ test("a customer signs up, confirms the email, signs in, sees the overview and s
   // The same address again: the same answer, and the recorded email says the account exists.
   const again = await signUp(page, EMAIL);
   expect(again).toBe(first);
-  expect(await lastMailBody(EMAIL)).toContain("You already have one");
+  expect(await lastMailBody(EMAIL)).toContain("You already have an account here");
 });
 
 test("a studio session is not a customer session", async ({ page }) => {

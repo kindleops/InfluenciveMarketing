@@ -8,12 +8,25 @@
  * - Signup answers the same way whether or not the email already has an
  *   account. A new address gets a verification link; an existing one gets
  *   a "you already have an account" email instead. Work is comparable on
- *   both paths (the password is always hashed).
- * - Rate limits per address (IP hash) and per email, in the database.
+ *   both paths (see signUp for what is equalised and what is not).
+ * - Rate limits per visitor (IPv4 address or IPv6 /64) and per network
+ *   (IPv4 /24, IPv6 /48), only when the IP is known (src/server/auth/client-ip.ts),
+ *   and per email (keyed on rateKeyEmail, so +tags and Gmail dots don't
+ *   multiply the allowance). A site-wide hourly volume of signup mail is an
+ *   alert for the studio, never a stop: a limit everyone shares would let
+ *   anyone silence verification mail for every visitor.
+ * - Mail to an address nobody has confirmed (signup, email change, "already
+ *   registered") never carries the name typed into the form, so the form
+ *   can't be used to put someone else's words in front of a stranger.
  * - Tokens (verification, email change): 32 random bytes, stored only as
  *   SHA-256 in email_tokens, single use (consumed_at, conditional update),
  *   expiring, one live token per user and purpose (issuing invalidates the
- *   previous one), issuing rate limited.
+ *   previous one), issuing rate limited. A password change or reset ends
+ *   every live token (auth/users.setPassword); using one ends the user's
+ *   others. An email-change link only works in a signed-in session of the
+ *   same account, and the change ends the account's other sessions and
+ *   password-reset links and tells the old address.
+ * - IP and user-agent evidence is an HMAC (auth/evidence.ts), not a plain hash.
  * - Email goes only through comms.sendEmail (policy, provider switch, test
  *   companies never emailed). With no provider configured it is recorded,
  *   not sent; the link token is withheld from the recorded copy outside
@@ -30,13 +43,15 @@
 import type { Db } from "./db";
 import { id, now } from "./db";
 import type { Actor, UserRow } from "./auth/users";
-import { findUserByEmail, SYSTEM } from "./auth/users";
+import { findUserByEmail, revokeSessions, SYSTEM } from "./auth/users";
 import { hashPassword, passwordProblem, sha256, token, verifyPassword } from "./auth/password";
 import { siteOrigin } from "./auth/recovery";
+import { evidenceHash } from "./auth/evidence";
+import { cleanIp, ipBucket, ipNetwork } from "./auth/client-ip";
 import { Forbidden } from "./auth/roles";
 import { hit } from "./ratelimit";
 import { record } from "./activity";
-import { sendEmail } from "./comms";
+import { notifyStaff, sendEmail } from "./comms";
 import { brand } from "../config/brand";
 
 export type Customer = Extract<Actor, { kind: "customer" }>;
@@ -49,20 +64,37 @@ const TOKEN_TTL_MS: Record<TokenPurpose, number> = { verify_email: VERIFY_HOURS 
 /** Rate limits: [max, window seconds]. */
 export const LIMITS = {
   signupPerIp: [10, 3600],
+  signupPerNetwork: [40, 3600],
   signupPerEmail: [3, 3600],
   tokenPerUser: [5, 3600],
   resendPerUser: [3, 3600],
   emailChangePerUser: [5, 3600],
   profilePerUser: [30, 3600],
+  /** Site-wide signup mail per hour above which the studio is alerted (sending continues). */
+  signupMailAlertPerHour: [300, 3600],
 } as const;
 
 export const SIGNUP_MESSAGE = `Check your inbox. If this address can be registered, we've sent a link to confirm it; it works for ${VERIFY_HOURS} hours. If you already have an account, the email explains how to sign in instead.`;
 export const EMAIL_CHANGE_MESSAGE = `If that address can be used, a confirmation link is on its way to it. It works for ${CHANGE_EMAIL_MINUTES} minutes; your current address stays until you follow it.`;
 
-export class TooManyAttempts extends Error {
+/** An error whose message is written for the person using the form, so it may be shown to them. */
+export class UserFacingError extends Error {}
+
+export class TooManyAttempts extends UserFacingError {
   constructor() {
     super("Too many attempts. Wait a while and try again.");
   }
+}
+
+/**
+ * What an account action may show for an error: the message of a
+ * UserFacingError or Forbidden (fixed texts written for people), otherwise a
+ * fixed sentence, with the real error logged on the server only.
+ */
+export function publicMessage(e: unknown, fallback = "That didn't work. Try again."): string {
+  if (e instanceof UserFacingError || e instanceof Forbidden) return e.message;
+  console.error("[account]", e);
+  return fallback;
 }
 
 /* ---- Input hygiene ------------------------------------------------------------ */
@@ -79,11 +111,48 @@ export function normaliseEmail(raw: unknown): string | null {
   return e;
 }
 
-/** A display name: 1 to 120 characters, single-spaced, no control characters. */
+/**
+ * Rate-limit key for an address (never stored as the address): lower case,
+ * no +tag, and for Gmail no dots, so variants of one mailbox share a limit.
+ */
+export function rateKeyEmail(email: string): string {
+  const [local0, domain0 = ""] = email.trim().toLowerCase().split("@");
+  const domain = domain0 === "googlemail.com" ? "gmail.com" : domain0;
+  let local = local0.split("+")[0];
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return `${local}@${domain}`;
+}
+
+/**
+ * Characters that look like a full stop but aren't one: punctuation, but
+ * also modifier letters and combining marks, which the letter rule alone
+ * would let in. Checked after NFKC, so a dot mark that composes with its
+ * letter into an ordinary accented letter (as in Vietnamese or Yoruba names)
+ * is allowed; a stand-alone one is not.
+ */
+const DOT_LOOKALIKES = /[\u00b7\u02d0\u02d1\u02d9\u0307\u0323\u0358\u0387\u05c5\u06d4\u0701\u0702\u1427\u16eb\u2022\u2024\u2027\u2219\u22c5\u2e31\u2e33\u30fb\ua4f8\ufe52\uff0e\uff61\u{1d16d}]/u;
+
+/**
+ * A display name: 1 to 120 characters, NFKC-normalised and single-spaced.
+ * Letters, combining marks, spaces and . ' \u2019 - only: no digits and nothing
+ * from the Unicode punctuation or symbol categories beyond those four, and
+ * none of the dot lookalikes. Anything shaped like a link is refused: "://",
+ * "www.", a digit-dot run, or a dot directly followed by 2 to 24 letters at
+ * the end of a word, whatever comes before the dot ("x.co", "paypal .com").
+ * One exception: St, Ste, Mt or Ft, a dot, then a capitalised word and
+ * another word ("St.John Smith"). "J. Smith", "J.R. Smith" and "Dr. Who"
+ * pass, and so does "paypal. com" (a space after the dot reads as an
+ * abbreviation). Defence in depth only: mixed-script names may still pass,
+ * and nothing here is shown as a link.
+ */
 export function cleanName(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const n = raw.normalize("NFKC").replace(/\s+/g, " ").trim();
-  if (!n || n.length > 120 || CONTROL.test(n) || /[<>]/.test(n)) return null;
+  if (!n || n.length > 120 || CONTROL.test(n)) return null;
+  if (!/^[\p{L}\p{M} .'\u2019-]+$/u.test(n) || DOT_LOOKALIKES.test(n)) return null;
+  if (!/\p{L}/u.test(n)) return null;
+  const checked = n.replace(/(?<![\p{L}\p{M}])(St|Ste|Mt|Ft)\.(?=\p{Lu}\p{Ll}+ [\p{L}])/gu, "$1 ");
+  if (/:\/\/|www\.|\d\.\d/i.test(checked) || /\.[\p{L}\p{M}]{2,24}(?![\p{L}\p{M}])/u.test(checked)) return null;
   return n;
 }
 
@@ -137,17 +206,17 @@ export function cleanSignupDetail(raw: unknown): Record<string, string> | null {
 
 type TokenRow = { id: string; user_id: string; purpose: TokenPurpose; email: string; expires_at: string; consumed_at: string | null; user_email: string; status: string; kind: string };
 
-/**
- * A new single-use token for a user and purpose. Invalidates the previous
- * live one. Null when the user has asked for too many in the last hour.
- */
-export async function issueEmailToken(db: Db, userId: string, purpose: TokenPurpose, email: string, meta: { ipHash?: string | null } = {}): Promise<string | null> {
+type Issued = { raw: string; at: string; replaced: string[] };
+
+/** Issue a token and say which live ones it replaced, and when (for putting them back). */
+async function issueToken(db: Db, userId: string, purpose: TokenPurpose, email: string, meta: { ipHash?: string | null }): Promise<Issued | null> {
   const [max, windowS] = LIMITS.tokenPerUser;
   if (!(await hit(db, `email-token:${purpose}:${userId}`, max, windowS))) return null;
   const raw = token(32);
   const t = now();
-  await db.tx(async (tx) => {
-    await tx.run("UPDATE email_tokens SET consumed_at = ? WHERE user_id = ? AND purpose = ? AND consumed_at IS NULL", [t, userId, purpose]);
+  const replaced = await db.tx(async (tx) => {
+    const live = await tx.all<{ id: string }>("SELECT id FROM email_tokens WHERE user_id = ? AND purpose = ? AND consumed_at IS NULL", [userId, purpose]);
+    for (const r of live) await tx.run("UPDATE email_tokens SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL", [t, r.id]);
     await tx.run("INSERT INTO email_tokens (id, user_id, purpose, token_hash, email, created_at, expires_at, ip_hash) VALUES (?,?,?,?,?,?,?,?)", [
       id("etk"),
       userId,
@@ -158,14 +227,23 @@ export async function issueEmailToken(db: Db, userId: string, purpose: TokenPurp
       new Date(Date.now() + TOKEN_TTL_MS[purpose]).toISOString(),
       meta.ipHash ?? null,
     ]);
+    return live.map((r) => r.id);
   });
-  return raw;
+  return { raw, at: t, replaced };
+}
+
+/**
+ * A new single-use token for a user and purpose. Invalidates the previous
+ * live one. Null when the user has asked for too many in the last hour.
+ */
+export async function issueEmailToken(db: Db, userId: string, purpose: TokenPurpose, email: string, meta: { ipHash?: string | null } = {}): Promise<string | null> {
+  return (await issueToken(db, userId, purpose, email, meta))?.raw ?? null;
 }
 
 /** The live token behind a raw value, without consuming it (for pages that show a confirm button). */
-export async function peekEmailToken(db: Db, raw: string): Promise<{ purpose: TokenPurpose; email: string } | null> {
+export async function peekEmailToken(db: Db, raw: string): Promise<{ purpose: TokenPurpose; email: string; userId: string } | null> {
   const r = await liveToken(db, raw);
-  return r ? { purpose: r.purpose, email: r.email } : null;
+  return r ? { purpose: r.purpose, email: r.email, userId: r.user_id } : null;
 }
 
 async function liveToken(db: Db, raw: unknown): Promise<TokenRow | null> {
@@ -192,9 +270,23 @@ async function mail(db: Db, to: string, companyId: string | null, subject: strin
 
 const accountLink = (path: string) => `${siteOrigin()}${path}`;
 
-async function sendVerification(db: Db, u: { id: string; name: string; email: string }, companyId: string | null, raw: string) {
+/**
+ * Count signup mail site-wide. Past the hourly threshold the studio is told
+ * once an hour (an activity row and a staff notification); mail keeps going.
+ */
+async function noteSignupMail(db: Db) {
+  if (await hit(db, "signup-mail:site", ...LIMITS.signupMailAlertPerHour)) return;
+  if (!(await hit(db, "signup-mail:site:alerted", 1, LIMITS.signupMailAlertPerHour[1]))) return;
+  const summary = `More than ${LIMITS.signupMailAlertPerHour[0]} signup emails in the last hour. Sending continues; check the sign-up activity for a flood.`;
+  await record(db, SYSTEM, { kind: "customer.signup_volume", summary });
+  await notifyStaff(db, ["founder", "executive", "operator"], { kind: "customer.signup_volume", title: "Unusual number of sign-ups", body: summary });
+}
+
+/** To an address nobody has confirmed yet, so no name from the form. */
+async function sendVerification(db: Db, u: { id: string; email: string }, companyId: string | null, raw: string) {
   const link = accountLink(`/account/verify/${raw}`);
-  return mail(db, u.email, companyId, `Confirm your email for ${brand.name}`, `Hi ${u.name},\n\nConfirm this address to finish setting up your ${brand.name} account:\n${link}\n\nThe link works for ${VERIFY_HOURS} hours, once. If you didn't create an account, ignore this email and nothing happens.`, [raw]);
+  await noteSignupMail(db);
+  return mail(db, u.email, companyId, `Confirm your email for ${brand.name}`, `Hi,\n\nConfirm this address to finish setting up your ${brand.name} account:\n${link}\n\nThe link works for ${VERIFY_HOURS} hours, once. If you didn't create an account, ignore this email and nothing happens.`, [raw]);
 }
 
 /* ---- Signup ----------------------------------------------------------------------- */
@@ -216,18 +308,41 @@ export async function signUp(db: Db, input: SignupInput): Promise<SignupResult &
   const problem = passwordProblem(password);
   if (problem) return { ok: false, error: problem };
 
-  const ipHash = sha256(input.ip || "unknown");
-  const ipOk = await hit(db, `signup:ip:${ipHash}`, ...LIMITS.signupPerIp);
-  const emailOk = await hit(db, `signup:email:${sha256(email)}`, ...LIMITS.signupPerEmail);
+  // No known IP: no per-IP or per-network limit (a shared bucket would let one
+  // visitor lock out every signup); the per-email limit remains.
+  const ip = cleanIp(input.ip);
+  const bucket = ipBucket(ip);
+  const network = ipNetwork(ip);
+  const ipOk =
+    (bucket ? await hit(db, `signup:ip:${sha256(bucket)}`, ...LIMITS.signupPerIp) : true) &&
+    (network ? await hit(db, `signup:net:${sha256(network)}`, ...LIMITS.signupPerNetwork) : true);
+  // A request refused for its IP never counts against the address it names.
   if (!ipOk) return { ok: false, error: new TooManyAttempts().message, internal: "limited" };
+  const emailOk = await hit(db, `signup:email:${sha256(rateKeyEmail(email))}`, ...LIMITS.signupPerEmail);
   // Over the per-email limit the answer stays the same, but nothing is sent.
   if (!emailOk) return { ok: true, message: SIGNUP_MESSAGE, internal: "limited" };
+  const ipHash = evidenceHash(ip);
 
-  // Always hash: the existing-account path must cost about the same.
+  /*
+   * Both paths do comparable work so the response time says little about
+   * whether the address is registered: the password is always hashed (the
+   * dominant cost), both take a rate-limit write, a write transaction on
+   * email_tokens, an activity row and one email. What remains: the new
+   * path's transaction inserts three more rows (user, organisation,
+   * membership), a difference of a few milliseconds that network jitter
+   * mostly hides; the per-IP and per-email limits bound how often anyone
+   * can sample it.
+   */
   const passwordHash = await hashPassword(password);
   const existing = await findUserByEmail(db, email);
   if (existing) {
-    await alreadyRegistered(db, existing);
+    await hit(db, `email-token:verify_email:${existing.id}:signup`, ...LIMITS.tokenPerUser);
+    await db.tx(async (tx) => {
+      await tx.run("UPDATE email_tokens SET consumed_at = consumed_at WHERE user_id = ? AND purpose = 'verify_email' AND consumed_at IS NULL", [existing.id]);
+    });
+    await record(db, SYSTEM, { kind: "customer.signup_repeated", summary: "Signup with an address that already has an account; nothing created.", entity: { kind: "user", id: existing.id } });
+    await noteSignupMail(db);
+    await alreadyRegistered(db, existing, "signup");
     return { ok: true, message: SIGNUP_MESSAGE, internal: "exists" };
   }
 
@@ -257,7 +372,7 @@ export async function signUp(db: Db, input: SignupInput): Promise<SignupResult &
   }
   await record(db, SYSTEM, { kind: "customer.signed_up", summary: `Self-serve account created (${source}).`, companyId, entity: { kind: "user", id: userId }, detail: { source, attribution: detail } });
   const raw = await issueEmailToken(db, userId, "verify_email", email, { ipHash });
-  if (raw) await sendVerification(db, { id: userId, name, email }, companyId, raw);
+  if (raw) await sendVerification(db, { id: userId, email }, companyId, raw);
   return { ok: true, message: SIGNUP_MESSAGE, internal: "created" };
 }
 
@@ -266,15 +381,17 @@ const isReservedEmail = (email: string) => {
   return /\.(invalid|test|example|localhost)$/.test(d) || /^(.+\.)?example\.(com|net|org)$/.test(d);
 };
 
-async function alreadyRegistered(db: Db, u: UserRow) {
+/** The address already has an account. No name: it may never have been confirmed. */
+async function alreadyRegistered(db: Db, u: UserRow, why: "signup" | "email_change") {
   if (u.status !== "active" && u.status !== "invited") return;
   const where = u.kind === "customer" ? accountLink("/account/sign-in") : u.kind === "client" ? accountLink("/sign-in") : accountLink("/workspace/login");
+  const what = why === "signup" ? `tried to create a new ${brand.name} account with this address` : `tried to move another ${brand.name} account to this address`;
   await mail(
     db,
     u.email,
     null,
     `You already have a ${brand.name} account`,
-    `Hi ${u.name},\n\nSomeone (probably you) tried to create a new ${brand.name} account with this address. You already have one, so nothing was created.\n\nSign in here: ${where}\nForgot your password? ${accountLink("/account/forgot")}\n\nIf this wasn't you, you can ignore this email.`,
+    `Hi,\n\nSomeone (probably you) ${what}. You already have an account here, so nothing was changed.\n\nSign in here: ${where}\nForgot your password? ${accountLink("/account/forgot")}\n\nIf this wasn't you, you can ignore this email.`,
   );
 }
 
@@ -292,39 +409,98 @@ export async function authenticateCustomer(db: Db, emailRaw: unknown, password: 
 
 /* ---- Verification ---------------------------------------------------------------- */
 
-/** Follow a link from an email: verify the address, or confirm an email change. */
-export async function confirmEmailToken(db: Db, raw: unknown): Promise<{ ok: true; purpose: TokenPurpose; email: string } | { ok: false; error: string }> {
+export const SIGN_IN_TO_CHANGE = "Sign in to the account this link belongs to, then open the link again.";
+
+/**
+ * Follow a link from an email: verify the address, or confirm an email
+ * change. An email change only completes in a signed-in session of the same
+ * account (`session`): a link parked by whoever asked for it is useless once
+ * that session has ended, for example after a password reset.
+ */
+export async function confirmEmailToken(
+  db: Db,
+  raw: unknown,
+  session: { actor: Actor | null; raw?: string | null } = { actor: null },
+): Promise<{ ok: true; purpose: TokenPurpose; email: string } | { ok: false; error: string }> {
   const r = await liveToken(db, raw);
   const dead = { ok: false as const, error: "This link has expired or was already used." };
-  if (!r || !(await consume(db, r.id))) return dead;
+  if (!r) return dead;
+  const a = session.actor;
+  if (r.purpose === "change_email" && (!a || a.kind !== "customer" || a.id !== r.user_id)) return { ok: false, error: SIGN_IN_TO_CHANGE };
+  if (!(await consume(db, r.id))) return dead;
+  const t = now();
+  // Using one link ends the user's other live links (a parked email-change link included).
+  await db.run("UPDATE email_tokens SET consumed_at = ? WHERE user_id = ? AND consumed_at IS NULL", [t, r.user_id]);
   if (r.purpose === "verify_email") {
-    await db.run("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ? AND email = ?", [now(), r.user_id, r.email]);
+    await db.run("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ? AND email = ?", [t, r.user_id, r.email]);
     await record(db, SYSTEM, { kind: "customer.email_verified", summary: "Customer email address verified.", entity: { kind: "user", id: r.user_id } });
     return { ok: true, purpose: r.purpose, email: r.email };
   }
   // change_email: the new address must still be free.
   try {
-    const changed = await db.run("UPDATE users SET email = ?, email_verified_at = ? WHERE id = ? AND kind = 'customer'", [r.email, now(), r.user_id]);
+    const changed = await db.run("UPDATE users SET email = ?, email_verified_at = ? WHERE id = ? AND kind = 'customer' AND email = ?", [r.email, t, r.user_id, r.user_email]);
     if (changed.changes !== 1) return dead;
   } catch {
     return { ok: false, error: "That address is already in use, so it couldn't be moved to this account." };
   }
-  await db.run("UPDATE email_tokens SET consumed_at = ? WHERE user_id = ? AND purpose = 'verify_email' AND consumed_at IS NULL", [now(), r.user_id]);
-  await record(db, SYSTEM, { kind: "customer.email_changed", summary: "Customer email address changed and verified.", entity: { kind: "user", id: r.user_id } });
-  await mail(db, r.user_email, null, `Your ${brand.name} email address was changed`, `Hi,\n\nThe email address on your ${brand.name} account was changed from this address to another one. If you didn't do this, reset your password at ${accountLink("/account/forgot")} and contact us.`);
+  // Other sessions and any password-reset link sent to the old address end here.
+  await revokeSessions(db, r.user_id, session.raw ?? null);
+  await db.run("UPDATE password_resets SET used_at = ? WHERE user_id = ? AND used_at IS NULL", [t, r.user_id]);
+  await record(db, SYSTEM, { kind: "customer.email_changed", summary: "Customer email address changed and verified; other sessions ended.", entity: { kind: "user", id: r.user_id } });
+  await mail(db, r.user_email, null, `Your ${brand.name} email address was changed`, `Hi,\n\nThe email address on your ${brand.name} account was changed from this address to another one, and every other session on the account was signed out. If you didn't do this, contact us and reply to this email.`);
   return { ok: true, purpose: r.purpose, email: r.email };
 }
 
-/** A fresh verification link for a signed-in, unverified customer. */
-export async function resendVerification(db: Db, actor: Customer, meta: { ip?: string | null } = {}): Promise<{ message: string }> {
+export const RESEND_MESSAGE = `If a new link can be sent, it is on its way to your inbox. It works for ${VERIFY_HOURS} hours, once, and replaces the earlier link; if nothing arrives, the earlier link still works.`;
+
+/**
+ * A fresh verification link for a signed-in, unverified customer. One answer
+ * for every outcome (sent, limited, not sent, or an internal error, which is
+ * logged and never shown): it never claims a link went out. The live link
+ * is only replaced when the new one actually left (or was recorded in a
+ * deployment that records instead of sending). If the email was blocked or
+ * failed, the earlier link is put back, but only if nothing else touched it
+ * meanwhile: not a newer link, not a password change, not a use.
+ */
+export async function resendVerification(db: Db, actor: Customer, meta: { ip?: string | null } = {}): Promise<{ message: string; internal?: "sent" | "limited" | "not_sent" | "error" }> {
   assertCustomer(actor);
   if (actor.verified) return { message: "Your email address is already confirmed." };
-  const [max, w] = LIMITS.resendPerUser;
-  if (!(await hit(db, `verify-resend:${actor.id}`, max, w))) throw new TooManyAttempts();
-  const raw = await issueEmailToken(db, actor.id, "verify_email", actor.email, { ipHash: meta.ip ? sha256(meta.ip) : null });
-  if (!raw) throw new TooManyAttempts();
-  await sendVerification(db, actor, actor.companyId, raw);
-  return { message: `A new link is on its way to ${actor.email}. It works for ${VERIFY_HOURS} hours; earlier links no longer work.` };
+  try {
+    const [max, w] = LIMITS.resendPerUser;
+    if (!(await hit(db, `verify-resend:${actor.id}`, max, w))) return { message: RESEND_MESSAGE, internal: "limited" };
+    const started = now();
+    const issued = await issueToken(db, actor.id, "verify_email", actor.email, { ipHash: evidenceHash(cleanIp(meta.ip)) });
+    if (!issued) return { message: RESEND_MESSAGE, internal: "limited" };
+    const r = await sendVerification(db, actor, actor.companyId, issued.raw);
+    if (r.status === "blocked" || r.status === "failed" || r.status === "drafted") {
+      await putBack(db, actor.id, issued, started);
+      return { message: RESEND_MESSAGE, internal: "not_sent" };
+    }
+    return { message: RESEND_MESSAGE, internal: "sent" };
+  } catch (e) {
+    console.error("[account] resend verification", e);
+    return { message: RESEND_MESSAGE, internal: "error" };
+  }
+}
+
+/** Undo an issue whose email never left, if the state is still exactly what the issue left. */
+async function putBack(db: Db, userId: string, issued: Issued, started: string) {
+  try {
+    await db.tx(async (tx) => {
+      const t = now();
+      // Our own link: only if it is still live (a newer link or a use already ended it otherwise).
+      const mine = await tx.run("UPDATE email_tokens SET consumed_at = ? WHERE token_hash = ? AND consumed_at IS NULL", [t, sha256(issued.raw)]);
+      if (mine.changes !== 1) return;
+      const pw = await tx.get<{ password_changed_at: string | null }>("SELECT password_changed_at FROM users WHERE id = ?", [userId]);
+      if (pw?.password_changed_at && pw.password_changed_at >= started) return;
+      for (const prev of issued.replaced) {
+        await tx.run("UPDATE email_tokens SET consumed_at = NULL WHERE id = ? AND consumed_at = ? AND expires_at > ?", [prev, issued.at, t]);
+      }
+    });
+  } catch (e) {
+    // A newer link exists (the one-live-link index): leave things as they are.
+    console.error("[account] verification link not restored", e);
+  }
 }
 
 /* ---- Profile ---------------------------------------------------------------------- */
@@ -353,7 +529,7 @@ export async function customerProfile(db: Db, actor: Customer) {
 export async function updateProfile(db: Db, actor: Customer, input: { name: unknown }) {
   assertCustomer(actor);
   const name = cleanName(input.name);
-  if (!name) throw new Error("Enter your name (up to 120 characters).");
+  if (!name) throw new UserFacingError("Enter your name (up to 120 characters).");
   const [max, w] = LIMITS.profilePerUser;
   if (!(await hit(db, `profile:${actor.id}`, max, w))) throw new TooManyAttempts();
   await db.run("UPDATE users SET name = ? WHERE id = ? AND kind = 'customer'", [name, actor.id]);
@@ -362,24 +538,28 @@ export async function updateProfile(db: Db, actor: Customer, input: { name: unkn
   return { name };
 }
 
-/** Ask to move the account to a new address. Same answer whether or not the address is taken. */
+/**
+ * Ask to move the account to a new address. Same answer, and the same
+ * notice to the current address, whether or not the new one is taken.
+ */
 export async function requestEmailChange(db: Db, actor: Customer, input: { email: unknown; password: unknown; ip?: string | null }): Promise<{ message: string }> {
   assertCustomer(actor);
   const next = normaliseEmail(input.email);
-  if (!next) throw new Error("Enter a valid email address.");
-  if (next === actor.email) throw new Error("That is already your address.");
+  if (!next) throw new UserFacingError("Enter a valid email address.");
+  if (next === actor.email) throw new UserFacingError("That is already your address.");
   const [max, w] = LIMITS.emailChangePerUser;
   if (!(await hit(db, `email-change:${actor.id}`, max, w))) throw new TooManyAttempts();
   const row = await db.get<{ password_hash: string | null }>("SELECT password_hash FROM users WHERE id = ?", [actor.id]);
-  if (!(await verifyPassword(typeof input.password === "string" ? input.password.slice(0, 200) : "", row?.password_hash))) throw new Error("Your current password didn't match.");
+  if (!(await verifyPassword(typeof input.password === "string" ? input.password.slice(0, 200) : "", row?.password_hash))) throw new UserFacingError("Your current password didn't match.");
+  // The current address hears about every request, before anything depends on the new address.
+  await mail(db, actor.email, actor.companyId, `An email change was requested on your ${brand.name} account`, `Hi,\n\nSomeone signed in to your account asked to move it to a new email address. Nothing changes until the new address is confirmed from a signed-in session. If this wasn't you, reset your password at ${accountLink("/account/forgot")}; that also cancels the request.`);
   const taken = await findUserByEmail(db, next);
   if (taken) {
-    await alreadyRegistered(db, taken);
+    await alreadyRegistered(db, taken, "email_change");
     return { message: EMAIL_CHANGE_MESSAGE };
   }
-  const raw = await issueEmailToken(db, actor.id, "change_email", next, { ipHash: input.ip ? sha256(input.ip) : null });
+  const raw = await issueEmailToken(db, actor.id, "change_email", next, { ipHash: evidenceHash(cleanIp(input.ip)) });
   if (!raw) throw new TooManyAttempts();
-  await mail(db, next, actor.companyId, `Confirm your new email for ${brand.name}`, `Hi ${actor.name},\n\nConfirm this as the new address for your ${brand.name} account:\n${accountLink(`/account/verify/${raw}`)}\n\nThe link works for ${CHANGE_EMAIL_MINUTES} minutes, once. If you didn't ask for this, ignore this email.`, [raw]);
-  await mail(db, actor.email, actor.companyId, `An email change was requested on your ${brand.name} account`, `Hi ${actor.name},\n\nSomeone signed in to your account asked to move it to a new email address. Nothing changes until the new address is confirmed. If this wasn't you, reset your password at ${accountLink("/account/forgot")}.`);
+  await mail(db, next, actor.companyId, `Confirm your new email for ${brand.name}`, `Hi,\n\nConfirm this as the new address for your ${brand.name} account:\n${accountLink(`/account/verify/${raw}`)}\n\nOpen the link in a browser where you are signed in to the account. It works for ${CHANGE_EMAIL_MINUTES} minutes, once. If you didn't ask for this, ignore this email.`, [raw]);
   return { message: EMAIL_CHANGE_MESSAGE };
 }

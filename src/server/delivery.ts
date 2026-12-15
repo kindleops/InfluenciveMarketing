@@ -131,12 +131,25 @@ const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, ""
  *     already sent (a communication row exists for it, whatever its status);
  *   - an open invitation with no communication row means a crash between the
  *     insert and the send: its raw token is gone, so it is revoked and a
- *     fresh one is issued and sent.
+ *     fresh one is issued and sent;
+ *   - an address that belongs to a customer or studio account can't join the
+ *     portal: no invitation, and the studio is told once (activity and
+ *     notification), as inviteClientUser tells the operator.
+ * Exported for tests.
  */
-async function ensureInvitation(db: Db, i: { companyId: string; companyName: string; projectId: string; email: string; name: string; isTest: boolean }) {
+export async function ensureInvitation(db: Db, i: { companyId: string; companyName: string; projectId: string; email: string; name: string; isTest: boolean }) {
   const email = i.email.trim().toLowerCase();
   const joined = await db.get("SELECT 1 AS x FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.company_id = ? AND u.email = ?", [i.companyId, email]);
   if (joined) return;
+  const holder = await findUserByEmail(db, email);
+  if (holder && holder.kind !== "client") {
+    const told = await db.get("SELECT 1 AS x FROM activities WHERE kind = 'invitation.skipped' AND project_id = ?", [i.projectId]);
+    if (told) return;
+    const why = holder.kind === "customer" ? CUSTOMER_ADDRESS : STUDIO_ADDRESS;
+    await record(db, SYSTEM, { kind: "invitation.skipped", summary: `No portal invitation for ${email}: ${why}`, companyId: i.companyId, projectId: i.projectId });
+    await notifyStaff(db, ["founder", "executive", "operator"], { kind: "invitation.skipped", title: `Portal invitation not sent: ${i.companyName}`, body: `${email}: ${why}`, href: `/workspace/projects/${i.projectId}` });
+    return;
+  }
   const open = await db.get<{ id: string; created_at: string }>(
     "SELECT id, created_at FROM invitations WHERE company_id = ? AND email = ? AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ? ORDER BY created_at DESC LIMIT 1",
     [i.companyId, email, now()],
@@ -162,8 +175,12 @@ export async function inviteClientUser(db: Db, actor: Actor, companyId: string, 
   assertStaff(actor, "client.invite");
   const c = await db.get<{ status: string; name: string; is_test: number | string }>("SELECT status, name, is_test FROM companies WHERE id = ?", [companyId]);
   if (c?.status !== "client") throw new Error("Only client organizations can have portal users.");
-  const raw = token();
   const address = email.trim().toLowerCase();
+  // Tell the operator now, not the invitee later: these addresses can't accept a portal invitation.
+  const existing = await findUserByEmail(db, address);
+  if (existing?.kind === "customer") throw new Error(CUSTOMER_ADDRESS);
+  if (existing?.kind === "staff") throw new Error(STUDIO_ADDRESS);
+  const raw = token();
   await db.run("INSERT INTO invitations (id, company_id, email, name, role, created_by, created_at, expires_at, token_hash) VALUES (?,?,?,?,?,?,?,?,?)", [sha256(raw), companyId, address, name.trim(), role, actor.id, now(), new Date(Date.now() + 14 * 864e5).toISOString(), sha256(raw)]);
   const r = await sendTemplate(db, actor, { template: "client_invitation", data: { name: name.trim() || address, companyName: c.name, url: `${siteUrl()}/portal/invite/${raw}`, expiresDays: 14 }, to: address, companyId, isTest: Number(c.is_test) > 0 });
   await record(db, actor, { kind: "invitation.created", summary: `Invitation issued to ${address} (${role}). Link shown to the operator; email ${r.status} (${r.reason}).`, companyId, detail: { status: r.status } });
@@ -183,6 +200,9 @@ export async function invitationByToken(db: Db, raw: string) {
   return { ...inv, companyName: company?.name ?? "" };
 }
 
+const CUSTOMER_ADDRESS = "This address belongs to a customer account (signed up on the site). A customer account and a client portal account are kept separate, so it can't be invited to the portal. Invite a different address.";
+const STUDIO_ADDRESS = "This address belongs to a studio account and can't join a client portal.";
+
 /** Accept an invitation: create (or reuse) the client user and the membership. */
 export async function acceptInvitation(db: Db, raw: string, input: { name: string; password: string }) {
   const inv = await invitationByToken(db, raw);
@@ -191,7 +211,8 @@ export async function acceptInvitation(db: Db, raw: string, input: { name: strin
   if (problem) throw new Error(problem);
   return db.tx(async (tx) => {
     let user = await findUserByEmail(tx, inv.email);
-    if (user && user.kind !== "client") throw new Error("This email belongs to a studio account and can't join a client portal.");
+    if (user?.kind === "customer") throw new Error("This email already has a customer account on the site, which is kept separate from the client portal. Ask the person who invited you to use a different address.");
+    if (user && user.kind !== "client") throw new Error(STUDIO_ADDRESS);
     let userId = user?.id;
     if (!userId) userId = await createUser(tx, { email: inv.email, name: input.name.trim() || inv.name || inv.email, kind: "client", password: input.password });
     else await setPassword(tx, userId, input.password);
@@ -337,6 +358,8 @@ export async function postMessage(db: Db, actor: Actor, threadId: string, body: 
 }
 
 export async function startThread(db: Db, actor: Actor, companyId: string, subject: string, body: string, projectId?: string | null, ref?: { kind: string; id: string; label: string }) {
+  // Only the studio and the client's own people start threads; nothing is written for anyone else.
+  if (actor.kind !== "client" && actor.kind !== "staff") throw new Forbidden();
   if (actor.kind === "client" && companyId !== actor.companyId) throw new Forbidden();
   // Check the right to post before anything is written.
   if (actor.kind === "client" && !clientCan(actor.role, "comment")) throw new Forbidden();

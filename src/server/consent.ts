@@ -6,7 +6,13 @@
  * - Double opt-in: a request is 'pending' until the person follows the
  *   confirmation link; only then is it 'granted' (confirmed_at).
  * - Every row keeps the wording's version and SHA-256, the method, the
- *   source and evidence as hashes only (IP, user agent).
+ *   source and evidence as keyed hashes only (IP, user agent; HMAC from
+ *   auth/evidence.ts; rows written earlier keep plain SHA-256 values).
+ * - Consents and suppressions are keyed to the address that gave them, not
+ *   to an account: an unsubscribe or a bounce must still hold after the
+ *   account changes its email or is deleted (user_id is set null then), and
+ *   consent given for one address never carries over to another. An account
+ *   that moves to a new address starts with no marketing consent there.
  * - Withdrawal is immediate, works signed out from a link (and by RFC 8058
  *   one-click POST from the List-Unsubscribe header), and adds an
  *   'unsubscribe' suppression for that scope. Hard bounces and complaints
@@ -40,7 +46,9 @@ import { testOnly } from "./env-guard";
 import { hit } from "./ratelimit";
 import { record } from "./activity";
 import { sendEmail } from "./comms";
-import { normaliseEmail, assertVerified } from "./customers";
+import { normaliseEmail, assertVerified, rateKeyEmail, UserFacingError } from "./customers";
+import { evidenceHash } from "./auth/evidence";
+import { cleanIp, ipBucket } from "./auth/client-ip";
 import { brand } from "../config/brand";
 
 export const SCOPES = ["labs", "studio", "intelligence", "marketplace", "academy", "consulting"] as const;
@@ -173,8 +181,11 @@ export async function requestConsent(db: Db, r: ConsentRequest): Promise<{ ok: t
   if (!email) return { ok: false, error: "Enter a valid email address." };
   if (!isScope(r.scope)) return { ok: false, error: "Unknown subscription." };
   const scope = r.scope;
-  const ipOk = await hit(db, `consent:ip:${sha256(r.ip || "unknown")}`, ...LIMITS.requestPerIp);
-  const emailOk = await hit(db, `consent:email:${sha256(email)}`, ...LIMITS.requestPerEmail);
+  const ip = cleanIp(r.ip);
+  // Per-IP only when the IP is known; the per-address limit always applies.
+  const bucket = ipBucket(ip);
+  const ipOk = bucket ? await hit(db, `consent:ip:${sha256(bucket)}`, ...LIMITS.requestPerIp) : true;
+  const emailOk = await hit(db, `consent:email:${sha256(rateKeyEmail(email))}`, ...LIMITS.requestPerEmail);
   if (!ipOk) return { ok: false, error: "Too many attempts. Try again later." };
   if (!emailOk) return { ok: true, message: REQUEST_MESSAGE, internal: "limited" };
   const blocked = (await suppressionsFor(db, email)).some((s) => s.scope === "all" && s.reason !== "unsubscribe" && s.reason !== "manual");
@@ -183,7 +194,7 @@ export async function requestConsent(db: Db, r: ConsentRequest): Promise<{ ok: t
   if (cur?.status === "granted") return { ok: true, message: REQUEST_MESSAGE, internal: "already" };
   const t = now();
   const consentId = id("cns");
-  const evidence = { ipHash: r.ip ? sha256(r.ip) : null, userAgentHash: r.userAgent ? sha256(r.userAgent.slice(0, 300)) : null };
+  const evidence = { ipHash: evidenceHash(ip), userAgentHash: evidenceHash(r.userAgent ? r.userAgent.slice(0, 300) : null) };
   await db.tx(async (tx) => {
     // A newer request replaces an unconfirmed one: only the latest pending link works.
     await tx.run("UPDATE consents SET status = 'withdrawn', withdrawn_at = ?, withdrawn_via = 'superseded' WHERE email = ? AND purpose = 'marketing' AND scope = ? AND status = 'pending'", [t, email, scope]);
@@ -251,7 +262,7 @@ async function withdraw(db: Db, email: string, scope: Scope, via: string) {
 export type Preference = { scope: Scope; label: string; wording: string; status: ConsentStatus | "none"; suppressed: SuppressionReason | null; since: string | null };
 
 export async function preferences(db: Db, actor: Actor): Promise<Preference[]> {
-  if (actor.kind !== "customer") throw new Error("Email preferences are for customer accounts.");
+  if (actor.kind !== "customer") throw new UserFacingError("Email preferences are for customer accounts.");
   const sup = await suppressionsFor(db, actor.email);
   const out: Preference[] = [];
   for (const scope of SCOPES) {
@@ -269,8 +280,8 @@ export async function requestFromAccount(db: Db, actor: Actor, scope: unknown, m
 }
 
 export async function withdrawFromAccount(db: Db, actor: Actor, scope: unknown) {
-  if (actor.kind !== "customer") throw new Error("Email preferences are for customer accounts.");
-  if (!isScope(scope)) throw new Error("Unknown subscription.");
+  if (actor.kind !== "customer") throw new UserFacingError("Email preferences are for customer accounts.");
+  if (!isScope(scope)) throw new UserFacingError("Unknown subscription.");
   await withdraw(db, actor.email, scope, "account");
 }
 

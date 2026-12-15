@@ -50,7 +50,8 @@ async function run(url, comms) {
   assert.equal(row1.method, "form");
   assert.equal(row1.source, "page:/labs");
   assert.ok(!row1.evidence.includes("203.0.113.9") && !row1.evidence.includes("Agent/1"), "evidence holds hashes only");
-  assert.equal(C.consentEvidence(row1).ipHash, S("auth/password").sha256("203.0.113.9"));
+  assert.equal(C.consentEvidence(row1).ipHash, S("auth/evidence").evidenceHash("203.0.113.9"), "a keyed hash (HMAC), not plain SHA-256");
+  assert.notEqual(C.consentEvidence(row1).ipHash, S("auth/password").sha256("203.0.113.9"));
   const m1 = await mail("reader@consent-test.invalid");
   assert.equal(m1.purpose, "transactional", "the confirmation is a reply to a request, not marketing");
   assert.notEqual(m1.status, "sent");

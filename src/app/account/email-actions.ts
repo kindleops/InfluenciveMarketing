@@ -5,8 +5,10 @@ import { revalidatePath } from "next/cache";
 import { getDb } from "@/server/db";
 import { sha256 } from "@/server/auth/password";
 import { hit } from "@/server/ratelimit";
+import { ipBucket } from "@/server/auth/client-ip";
 import { confirmConsent, requestFromAccount, SCOPE_LABEL, withdrawByToken, withdrawFromAccount } from "@/server/consent";
 import { clientIp, requireCustomer } from "@/server/next/auth";
+import { publicMessage } from "@/server/customers";
 import type { AccountState } from "@/components/account/AccountForm";
 
 const UNAVAILABLE = { error: "Email preferences are unavailable on this deployment." };
@@ -21,7 +23,7 @@ export async function subscribeAction(_: AccountState, form: FormData): Promise<
     revalidatePath("/account/email");
     return r.ok ? { message: r.message } : { error: r.error };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "That didn't work." };
+    return { error: publicMessage(e) };
   }
 }
 
@@ -34,7 +36,7 @@ export async function unsubscribeAction(_: AccountState, form: FormData): Promis
     revalidatePath("/account/email");
     return { message: "Unsubscribed. Nothing more will be sent for this." };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "That didn't work." };
+    return { error: publicMessage(e) };
   }
 }
 
@@ -42,7 +44,9 @@ export async function unsubscribeAction(_: AccountState, form: FormData): Promis
 export async function confirmConsentAction(_: AccountState, form: FormData): Promise<AccountState> {
   const db = await getDb();
   if (!db) return UNAVAILABLE;
-  if (!(await hit(db, `consent-link:ip:${sha256((await clientIp()) ?? "unknown")}`, 30, 3600))) return { error: "Too many attempts. Try again later." };
+  const ip = await clientIp();
+  const bucket = ipBucket(ip);
+  if (bucket && !(await hit(db, `consent-link:ip:${sha256(bucket)}`, 30, 3600))) return { error: "Too many attempts. Try again later." };
   const r = await confirmConsent(db, form.get("token"));
   return r.ok ? { message: `Confirmed: you're subscribed to ${SCOPE_LABEL[r.scope]}. Every email has an unsubscribe link.` } : { error: r.error };
 }

@@ -55,7 +55,8 @@ export async function requestPasswordReset(db: Db, email: string, meta: { ipHash
     purpose: "transactional",
     to: user.email,
     subject: "Reset your password",
-    body: `Hi ${user.name},\n\nUse this link within ${RESET_MINUTES} minutes to choose a new password:\n${link}\n\nIf you didn't ask for this, ignore this email — your password stays the same.`,
+    // A customer address nobody has confirmed gets no name (it was typed into a public form).
+    body: `Hi${user.kind === "customer" && !user.email_verified_at ? "" : ` ${user.name}`},\n\nUse this link within ${RESET_MINUTES} minutes to choose a new password:\n${link}\n\nIf you didn't ask for this, ignore this email — your password stays the same.`,
     // The recorded copy never holds the live token (comms.withholdSecrets).
     secrets: [raw],
   });
@@ -91,7 +92,7 @@ export async function resetPassword(db: Db, raw: string, password: string): Prom
   const claimed = await db.run("UPDATE password_resets SET used_at = ? WHERE id = ? AND used_at IS NULL", [now(), r.id]);
   if (claimed.changes !== 1) throw new Error("This reset link has expired or was already used. Request a new one.");
   await db.run("UPDATE password_resets SET used_at = ? WHERE user_id = ? AND used_at IS NULL", [now(), r.user_id]);
-  await setPassword(db, r.user_id, password); // also ends every session
+  await setPassword(db, r.user_id, password); // also ends every session and every live email link (email_tokens)
   await record(db, SYSTEM, { kind: "security.password_reset", summary: `Password reset completed for ${r.email}; all sessions ended.`, entity: { kind: "user", id: r.user_id } });
   return { email: r.email };
 }
