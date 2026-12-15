@@ -157,7 +157,8 @@
 /* Site search: a quiet square in the utilities, the same hover as its
    neighbours; ⌘K / Ctrl K opens the same palette. */
 .search,
-.searchPhone {
+.searchPhone,
+.searchSheet {
   appearance: none;
   display: inline-grid;
   place-items: center;
@@ -172,12 +173,20 @@
   transition: color var(--s3-micro), background var(--s3-micro);
 }
 .search:hover,
-.searchPhone:hover {
+.searchPhone:hover,
+.searchSheet:hover {
   color: var(--n-ink);
   background: var(--n-hover);
 }
 .searchPhone {
   display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  color: var(--n-ink);
+}
+/* The same control inside the open phone sheet, beside Close. */
+.searchSheet {
   width: 44px;
   height: 44px;
   margin-left: auto;
