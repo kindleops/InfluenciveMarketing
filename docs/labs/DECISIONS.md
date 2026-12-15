@@ -49,3 +49,27 @@ of those still needs explicit, separate authorisation.
   not redistribution or resale of the unchanged assets. Tokens and code can stay MIT. Until
   counsel decides, kit pages and their `LICENSE.txt` show the terms as **proposed**, and say
   plainly that CC BY alone does not prevent resale.
+
+## F-17D: founder decisions and commercial direction (15 Dec 2026)
+
+Recorded from the founder's message of 15 Dec 2026, kept word for word in
+`DIRECTIVE-F17.md`. Claude entered these records; the founder did not enter them directly.
+F-17D does **not** authorise deploys, DNS changes, purchases, publication of unapproved
+assets, payments, outbound communications or history rewrites.
+
+| # | Decision | Status | Conditions recorded | Where it is applied |
+|---|---|---|---|---|
+| E1 | Branch | **Decided** | Work only on `claude/ascervon-labs`. Never push to `claude/affectionate-faraday-yp9d1y` (the branch the new session was created with). Keep the existing history. | HANDOFF §1 |
+| E2 | Private-surface security fix | **Approved, coordinated** | Obtain it from the Phase II owner, review it, verify it independently and commit it; do not duplicate it if it is already applied elsewhere. | HANDOFF §7 |
+| E3 | History cleanup of `6bba061` | **No rewrite** | No history rewrite or force-push now. Assess the real exposure and recommend a remediation. | HANDOFF §7 |
+| E4 | Fictional brand name | **Fenholm preferred** | Only if preliminary name and visual-similarity research supports it. No trademark-clearance claim. | doc 20 |
+| E5 | Composer | **Approved** | In the Founding Collection as an explicitly experimental beta | doc 17 |
+| E6 | Infrastructure patches 01 to 09 | **Approved in direction** | Coordinate with the Phase II owner, review dependencies, verify each change independently. Use the existing paid Cloudflare account; no duplicate subscriptions or unneeded infrastructure. | `infra/README.md`, doc 16 |
+| E7 | Navigation (replaces the open part of D4) | **Approved** | Labs sits under Research for the initial integration. Keep the option of a more prominent destination later. | doc 23 |
+| E8 | Licensing | **Prepare for counsel** | Prepare the counsel brief; document licence requirements for all code, fonts, illustrations, brand assets and downloads. | `COUNSEL-BRIEF.md`, doc 32 |
+| E9 | Repository visibility | **Private intended** | Prepare the founder action; assess what depends on visibility. | doc 33 |
+| E10 | Device testing | **Approved** | Run all available compatibility testing; a short checklist for hardware the sessions cannot reach. | doc 15 |
+| E11 | Preserve the Founding Collection | **Standing rule** | No broad redesign or catalogue expansion. Keep all resources, both modes, kits, tools, demos and Composer. Finish the remaining polish, including the homepage's dark upper frame and edge artefacts, in line with Phase II's evolutionary direction. | HANDOFF §3 |
+| E12 | Commercial direction | **Direction set; proposals only** | Labs becomes an acquisition and digital-commerce engine inside one Ascervon ecosystem (Consulting, Labs, Studio, Intelligence, Marketplace, Academy) with shared identity, customer profiles, entitlements, billing and CRM. Pricing is proposed privately and is not approved or published. | docs 25 to 31 |
+| E13 | Email registration | **Changes F-13D-LABS §03** | Email registration is now intended for valuable downloads, exports, complete personalised reports and saved resources. Previews, demos, documentation and explanations stay public and indexable. Transactional and promotional messages are separate; no undisclosed enrolment; outbound communications stay off. | doc 26 |
+| E14 | Sequencing | **Decided** | Founding Collection and its Phase II integration first, then shared commercial infrastructure. The initial Ascervon launch is not delayed for the ecosystem. Phase II integrates first, then Labs through a reviewed integration, with production exclusion of unapproved Labs code kept. | docs 23, 31 |
