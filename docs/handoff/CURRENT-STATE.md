@@ -88,7 +88,20 @@ now at or below it. The numbers are in HOMEPAGE-EVOLUTION.md.
 
 ## Verification
 
-**Last full regression, on c5454f9 (15 Dec):**
+**Latest full regression, on d1214a1 (15 Dec, third account, fresh container): all green.**
+
+| Check | Result |
+|---|---|
+| tsc | clean (after `npm run build` generates `next-env.d.ts`) |
+| eslint | 0 errors, 214 warnings: the app baseline of 213, plus one in the handoff tooling script `docs/handoff/tooling/homepage/perfsec.cjs` |
+| Domain tests | 26/26 on SQLite and on Postgres |
+| Production build | ok, `.next/COMMIT` = d1214a1 |
+| e2e | 210 passed / 1 skipped / 0 failed, on both SQLite and Postgres |
+
+This confirms the 110bb43 comment fix. Not rerun: `npm run cf:build` and `npm run env:manifest`
+(no code changed since c5454f9). Two container snags are recorded in TECHNICAL-RUNBOOK §3.
+
+**Previous full regression, on c5454f9 (15 Dec):**
 
 | Check | Result |
 |---|---|

@@ -10,6 +10,9 @@
    The last full run was on c5454f9. Since then only a code comment (110bb43) and docs have
    changed.
 
+   **Done 15 Dec on d1214a1 (third account): all green, as expected.** See CURRENT-STATE
+   "Verification".
+
 ## 1. Open question to the founder (asked, not yet answered)
 > Proceed with §05 (apply the same evolution approach to every other page), or review the
 > refined homepage first?
