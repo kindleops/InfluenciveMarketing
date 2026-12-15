@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cache, type CSSProperties, type ReactNode } from "react";
+import { Children, cache, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
@@ -24,10 +24,26 @@ const CLOSE_ROUTES = ["/start", "/architect", "/intelligence"];
  * question that they're in the right place, answer it, and make the next
  * step obvious — and it has to do that as well as the homepage does. So
  * the prose is broken into modules a visitor can read at a glance (and
- * crawlers can still read in full), every module sits on liquid glass over
- * moving light, and a conversion path is never more than a screen away.
- * Server components; the only client code is the section dock.
+ * crawlers can still read in full), and a conversion path is never more
+ * than a screen away.
+ *
+ * The lower page is an editorial system, not one table repeated: each kind
+ * of section is set in a form taken from what its content is (a register of
+ * problems, a spec sheet of what's included, a schedule for a sequence, an
+ * index of channels, a reporting sheet, a terms sheet), so no two adjacent
+ * sections share a layout. A Chapter knows its kind from its id and hands
+ * the form to the block inside it, so pages keep writing <Bento> and
+ * <Process> and get the right form. Server components; the only client code
+ * is the section dock and the interactive checks.
  */
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** A detail split into sentences. A full stop only ends one after a
+    lowercase letter, digit or closing quote, so "U.S." stays whole. */
+function sentences(text: string) {
+  return text.split(/(?<=[a-z0-9)”"’][.!?])\s+(?=[A-Z“"‘])/);
+}
 
 type Tone = "blue" | "gold" | "violet" | "teal";
 type Link2 = { label: string; href: string };
@@ -133,8 +149,10 @@ export function LandingHero({
 export { HeroCrumbs } from "./HeroCrumbs";
 
 /**
- * What this work is judged on, as a ruled list. (The live-trace instrument
- * with empty bars that stood here is retired; the measures are the content.)
+ * What this work is judged on, as a reporting sheet: a double rule, a head
+ * line, one numbered line per measure. Figures are never shown; the
+ * measures are the content. (The live-trace instrument with empty bars that
+ * stood here is retired.)
  */
 export function SignalPanel({ label, aside, items, chip }: { label: string; aside?: string; items: string[]; chip?: [string, string] }) {
   return (
@@ -146,7 +164,7 @@ export function SignalPanel({ label, aside, items, chip }: { label: string; asid
       <ol className={s.measuresList} role="list">
         {items.map((it, i) => (
           <li key={it}>
-            <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true">L{pad(i + 1)}</span>
             {it}
           </li>
         ))}
@@ -224,6 +242,28 @@ export function QuestionsChapter({ items, title = ["Questions buyers", "ask firs
 
 /* ---- Chapters ------------------------------------------------------------ */
 
+/**
+ * What each kind of chapter is, by its id: the form its <Bento> takes, the
+ * reference letter a register uses and the line over a spec sheet. A kind
+ * not listed here gets a spec sheet.
+ */
+type BentoForm = "register" | "spec" | "notes" | "ledger";
+const KIND: Record<string, { form: BentoForm; ref?: string; caption?: string }> = {
+  challenges: { form: "register", ref: "P" },
+  risks: { form: "register", ref: "R" },
+  pitfalls: { form: "register", ref: "M" },
+  included: { form: "spec", caption: "Scope of work" },
+  what: { form: "spec", caption: "Capabilities" },
+  priorities: { form: "spec", caption: "In priority order" },
+  landscape: { form: "notes" },
+  measures: { form: "ledger" },
+};
+/** Chapters whose head sits beside the content on wide screens. */
+const ASIDE_HEAD = new Set(["measures"]);
+/** Reader-service chapters (answers, questions, onward links): a step down
+    in scale, so the page's own sections lead. */
+const MINOR_HEAD = new Set(["questions", "faq", "further"]);
+
 export function Chapter({
   id,
   eyebrow,
@@ -233,7 +273,7 @@ export function Chapter({
   light = false,
   raised = false,
   flush = false,
-  voice = "section",
+  voice,
   children,
 }: {
   id: string;
@@ -241,32 +281,57 @@ export function Chapter({
   /** Written as two parts for the old two-tone line; read as one sentence. */
   title: [ReactNode, ReactNode];
   lead?: ReactNode;
+  /** The chapter's light. The first toned chapter (or hero) names the page's accent. */
   tone?: Tone;
-  /** A quiet light field behind the chapter, for glass to show. */
+  /** A quiet band of the page's accent at the chapter's head. */
   light?: boolean;
   raised?: boolean;
   /** Sits straight under a compact tool hero: less space above. */
   flush?: boolean;
-  /** Section voice by default; "editorial" for the editorial families. */
+  /** Section voice by default; editorial where the chapter is the page's
+      argument (a <Statement> or a <Verdict>). */
   voice?: Exclude<Voice, "statement">;
   children: ReactNode;
 }) {
+  const kind = KIND[id];
+  const argument = Children.toArray(children).some((child) => isValidElement(child) && (child.type === Statement || child.type === Verdict));
+  // Hand the kind's form to the blocks that have one.
+  const body = Children.map(children, (child) => {
+    if (!isValidElement(child)) return child;
+    if (child.type === Bento) {
+      const el = child as ReactElement<BentoProps>;
+      return el.props.form ? el : cloneElement(el, { form: kind?.form ?? "spec", refLetter: kind?.ref, caption: kind?.caption });
+    }
+    return child;
+  });
+  const v = voice ?? (argument ? "editorial" : "section");
+  const head = ASIDE_HEAD.has(id) ? "aside" : MINOR_HEAD.has(id) ? "minor" : undefined;
   return (
-    <section id={id} className={s.chapter} data-raised={raised || undefined} data-flush={flush || undefined} aria-labelledby={`${id}-title`}>
-      {light && <LightField tone={tone} intensity="low" />}
+    <section
+      id={id}
+      className={`${s.chapter} ${HEAD_FACE}`}
+      data-kind={kind?.form ?? (argument ? "argument" : undefined)}
+      data-head={head}
+      data-voice={v}
+      data-lp-tone={tone}
+      data-band={light || undefined}
+      data-raised={raised || undefined}
+      data-flush={flush || undefined}
+      aria-labelledby={`${id}-title`}
+    >
       <div className={`container ${s.chapterFrame}`}>
         <header className={s.chapterHead}>
           <p className={s.label} data-reveal="fade">
             {eyebrow}
           </p>
-          <SplitText as="h2" id={`${id}-title`} mode="lines" className={`t-display-3 ${VOICE_CLASS[voice]} ${s.h2}`} lines={joinLines([title[0], title[1]])} />
+          <SplitText as="h2" id={`${id}-title`} mode="lines" className={`${VOICE_CLASS[v]} ${s.h2}`} lines={joinLines([title[0], title[1]])} />
           {lead && (
             <p className={s.chapterLead} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
               {lead}
             </p>
           )}
         </header>
-        {children}
+        <div className={s.chapterBody}>{body}</div>
       </div>
     </section>
   );
@@ -291,64 +356,184 @@ export function Statement({ body }: { body: string[] }) {
   );
 }
 
+type BentoProps = {
+  items: Item[];
+  /** Set by the Chapter from its kind; a page may also name it. */
+  form?: BentoForm;
+  /** A register's reference letter ("P" gives P-01, P-02 …). */
+  refLetter?: string;
+  /** The line over a spec sheet. */
+  caption?: string;
+};
+
 /**
- * Everything included, as a ruled, numbered list: one row per item, read
- * top to bottom on every screen (the glass icon-card grid, whose dense
- * packing read 01, 03 / 02, 04, is retired).
+ * A set of titled items, in the form its chapter's kind calls for (the
+ * glass icon-card grid that stood here is retired):
+ * - register: problems, risks and mistakes, each with a reference, its
+ *   title and first sentence, and the rest of the detail as a note beside;
+ * - spec: what's included, as a ruled sheet of numbered parts;
+ * - notes: field notes in two columns, the title run into the text;
+ * - ledger: what is reported, line by line with what each line shows.
  */
-export function Bento({ items }: { items: Item[] }) {
+export function Bento({ items, form = "spec", refLetter = "N", caption }: BentoProps) {
+  if (form === "register") return <Register items={items} refLetter={refLetter} />;
+  if (form === "notes") return <Notes items={items} />;
+  if (form === "ledger") return <Ledger items={items} />;
+  return <SpecSheet items={items} caption={caption} />;
+}
+
+function Register({ items, refLetter }: { items: Item[]; refLetter: string }) {
   return (
-    <ol className={s.index} role="list">
+    <ol className={s.register} role="list">
+      {items.map((it, i) => {
+        const [first, ...rest] = sentences(it.detail);
+        return (
+          <li key={it.title} className={s.regRow}>
+            <span className={s.regRef} aria-hidden="true">
+              {refLetter}-{pad(i + 1)}
+            </span>
+            <div className={s.regMain}>
+              <h3 className={s.regTitle}>{it.title}</h3>
+              <p className={s.regLead}>{first}</p>
+            </div>
+            {rest.length > 0 && <p className={s.regNote}>{rest.join(" ")}</p>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function SpecSheet({ items, caption = "Scope of work" }: { items: Item[]; caption?: string }) {
+  return (
+    <div className={s.sheet}>
+      <p className={s.sheetHead} aria-hidden="true">
+        <span>{caption}</span>
+        <span>
+          {pad(items.length)} {items.length === 1 ? "part" : "parts"}
+        </span>
+      </p>
+      <ol className={s.sheetGrid} role="list" data-count={items.length}>
+        {items.map((it, i) => (
+          <li key={it.title} className={s.sheetCell}>
+            <span className={s.sheetNo} aria-hidden="true">
+              {pad(i + 1)}
+            </span>
+            <h3 className={s.sheetTitle}>{it.title}</h3>
+            <p className={s.sheetText}>{it.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Notes({ items }: { items: Item[] }) {
+  return (
+    <ol className={s.notes} role="list">
       {items.map((it, i) => (
-        <li key={it.title} className={s.indexRow}>
-          <span className={s.indexNo} aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
+        <li key={it.title} className={s.note}>
+          <span className={s.noteNo} aria-hidden="true">
+            {pad(i + 1)}
           </span>
-          <h3 className={s.indexTitle}>{it.title}</h3>
-          <p className={s.indexText}>{it.detail}</p>
+          <h3 className={s.noteTitle}>{/[.!?]$/.test(it.title) ? it.title : `${it.title}.`}</h3> <p className={s.noteText}>{it.detail}</p>
         </li>
       ))}
     </ol>
   );
 }
 
-/**
- * A sequence as a plain schedule table: step, stage, what happens. When
- * every stage is written "When: what" (e.g. "Weeks 1–3: Measurement"), the
- * timing gets its own column. On phones each row stacks.
- */
-export function Process({ items }: { items: Item[] }) {
-  const rows = items.map((it) => {
-    const m = it.title.match(/^([^:]{1,32}):\s+(.+)$/);
-    return { title: it.title, when: m?.[1], stage: m ? m[2] : it.title, detail: it.detail };
-  });
-  const timed = rows.every((r) => r.when);
+function Ledger({ items }: { items: Item[] }) {
   return (
-    <div className={s.seqWrap}>
-      <table className={s.seq}>
-        <caption className="sr-only">The sequence, step by step</caption>
+    <div className={s.ledger}>
+      <table className={s.ledgerTable}>
+        <caption className="sr-only">What each reported line shows</caption>
         <thead>
           <tr>
-            <th scope="col">Step</th>
-            {timed && <th scope="col">When</th>}
-            <th scope="col">Stage</th>
-            <th scope="col">What happens</th>
+            <th scope="col">Line</th>
+            <th scope="col">Measure</th>
+            <th scope="col">What it shows</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={r.title}>
-              <td className={s.seqNo}>{String(i + 1).padStart(2, "0")}</td>
-              {timed && <td className={s.seqWhen}>{r.when}</td>}
-              <th scope="row" className={s.seqStage}>
-                {r.stage}
+          {items.map((it, i) => (
+            <tr key={it.title}>
+              <td className={s.ledgerNo}>L{pad(i + 1)}</td>
+              <th scope="row" className={s.ledgerName}>
+                {it.title}
               </th>
-              <td className={s.seqText}>{r.detail}</td>
+              <td className={s.ledgerText}>{it.detail}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * A sequence, in one of two forms. When every stage is dated ("Weeks 1–3:
+ * Measurement …"), a schedule: each stage beside a bar on a week axis, so
+ * overlaps read at a glance. Otherwise an ordered run of stages left to
+ * right under one rule that ends in an arrowhead (top to bottom on
+ * phones). (The glowing stepper that stood here is retired.)
+ */
+export function Process({ items }: { items: Item[] }) {
+  const rows = items.map((it) => {
+    const m = it.title.match(/^([^:]{1,32}):\s+(.+)$/);
+    const range = m?.[1].match(/^Weeks?\s+(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?$/);
+    const from = range ? Number(range[1]) : NaN;
+    const to = range ? Number(range[2] ?? range[1]) : NaN;
+    return { key: it.title, when: m?.[1], stage: m ? m[2] : it.title, detail: it.detail, from, to };
+  });
+  const dated = rows.length > 1 && rows.every((r) => r.from >= 1 && r.to >= r.from);
+  if (dated) {
+    const weeks = Math.max(...rows.map((r) => r.to));
+    return (
+      <div className={s.gantt} style={{ "--weeks": weeks } as CSSProperties}>
+        <div className={s.ganttAxis} aria-hidden="true">
+          <span className={s.ganttAxisLabel}>Week</span>
+          <span className={s.ganttScale}>
+            {Array.from({ length: weeks }, (_, w) => (
+              <span key={w}>{w + 1}</span>
+            ))}
+          </span>
+        </div>
+        <ol className={s.ganttRows} role="list">
+          {rows.map((r, i) => (
+            <li key={r.key} className={s.ganttRow} style={{ "--from": r.from, "--to": r.to } as CSSProperties}>
+              <div className={s.ganttCopy}>
+                <p className={s.ganttWhen}>
+                  <span aria-hidden="true">{pad(i + 1)}</span>
+                  {r.when}
+                </p>
+                <h3 className={s.ganttStage}>{r.stage}</h3>
+                <p className={s.ganttText}>{r.detail}</p>
+              </div>
+              <div className={s.ganttTrack} aria-hidden="true">
+                <span className={s.ganttBar} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  return (
+    <ol className={s.sequence} role="list" style={{ "--steps": Math.min(rows.length, 5) } as CSSProperties}>
+      {rows.map((r, i) => (
+        <li key={r.key} className={s.sequenceStep}>
+          <span className={s.sequenceNo} aria-hidden="true">
+            {pad(i + 1)}
+          </span>
+          <h3 className={s.sequenceName}>
+            {r.when && <span className={s.sequenceWhen}>{r.when}</span>}
+            {r.stage}
+          </h3>
+          <p className={s.sequenceText}>{r.detail}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -404,15 +589,22 @@ export function Checks({ items }: { items: string[] }) {
   );
 }
 
-/** Terms of the engagement as a ruled line, with the next step as a link
-    (the page's one close is at the foot of the page). */
+/** The engagement's terms as a terms sheet: numbered clauses, each a label
+    over its value, then the next step as a link (the page's one close is
+    at its foot). */
 export function Spec({ items, cta }: { items: { label: string; value: ReactNode }[]; cta: Link2 }) {
   return (
-    <div className={s.spec}>
-      <dl className={s.specList}>
-        {items.map((f) => (
+    <div className={s.terms}>
+      <p className={s.termsHead} aria-hidden="true">
+        Terms
+      </p>
+      <dl className={s.termsList}>
+        {items.map((f, i) => (
           <div key={f.label}>
-            <dt>{f.label}</dt>
+            <dt>
+              <span aria-hidden="true">§{i + 1}</span>
+              {f.label}
+            </dt>
             <dd>{f.value}</dd>
           </div>
         ))}
@@ -424,13 +616,16 @@ export function Spec({ items, cta }: { items: { label: string; value: ReactNode 
   );
 }
 
-/** Channel → role, as a map rather than a list. Names can link onward. */
+/** Channels and the role each plays, as a compact lettered index read
+    across the page. Names can link onward. */
 export function RoleMap({ items }: { items: { name: string; role: string; href?: string }[] }) {
   return (
     <ul className={s.roles} role="list">
       {items.map((c, i) => (
         <li key={c.name}>
-          <span className={s.roleIdx}>{String(i + 1).padStart(2, "0")}</span>
+          <span className={s.roleIdx} aria-hidden="true">
+            {String.fromCharCode(65 + (i % 26))}
+          </span>
           <h3 className={s.roleName}>{c.href ? <Link href={c.href}>{c.name} →</Link> : c.name}</h3>
           <p className={s.roleText}>{c.role}</p>
         </li>
@@ -629,7 +824,7 @@ export function FaqList({ faqs, title = ["What people ask", "before they start."
 export function RelatedRail({ entries }: { entries: Entry[]; title?: [string, string] }) {
   if (!entries.length) return null;
   return (
-    <section id="related" className={s.keep} aria-labelledby="related-title">
+    <section id="related" className={`${s.keep} ${HEAD_FACE}`} aria-labelledby="related-title">
       <div className="container">
         <h2 id="related-title" className={`t-head ${s.keepTitle}`}>
           Keep reading
