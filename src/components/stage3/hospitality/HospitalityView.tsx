@@ -19,8 +19,11 @@ import s from "./view.module.css";
  * reading", services and markets for the industry); the site's shared close
  * follows the view there, so the view's own closing image carries no button.
  *
- * Wrenmoor House, its guests and its staff are fictional, and every figure,
- * time and name is example data.
+ * Claims: nothing here asserts a law, a regulation, a platform rule or a
+ * statistic. Where the rules matter (price display, rate clauses in
+ * distribution contracts, consent for guest data), the copy says what a
+ * property should check with its own counsel. Wrenmoor House, its guests and
+ * its staff are fictional, and every figure, time and name is example data.
  */
 
 const P = "/stage3/hospitality/";
@@ -126,7 +129,7 @@ export function HospitalityView({ crumbs, faqs, faqSchema = false, onward, close
                 Agencies bring guests a property could not reach alone, and they keep the relationship. The house often has no consented email, no record of what the guest liked and no easy way to ask them back. The arrival time sits in an inbox, the allergy note in the restaurant system and the room preference in someone&apos;s memory, so the second stay starts from nothing.
               </p>
               <p>
-                Growing direct share is less about fighting the agencies than making the direct path the better one: a fast booking engine with total prices, something only direct guests receive, replies the same evening, and a team that remembers. The rules have tightened too. In the United States, the Federal Trade Commission&apos;s rule on unfair or deceptive fees, in force since May 2025, requires hotels to show the total price wherever a price is advertised. In Europe, rate parity clauses have been restricted by national competition authorities and, for the largest platforms, by EU law. Preference notes such as dietary or accessibility needs deserve stricter care than a mailing list. We plan inside those limits from the first week.
+                Growing direct share is less about fighting the agencies than making the direct path the better one: a fast booking engine with total prices, something only direct guests receive, replies the same evening, and a team that remembers. The rules around it differ by country and change: how a total price and mandatory fees must be shown, what a distribution contract may say about the rates a house offers on its own site, and what consent a guest&apos;s email and preference notes need. A property settles those with its own counsel, for the places it sells to, before a booking flow or a campaign is built. Dietary, medical and accessibility notes deserve stricter care than a mailing list in any case. We plan around those answers from the first week.
               </p>
             </div>
           </div>
