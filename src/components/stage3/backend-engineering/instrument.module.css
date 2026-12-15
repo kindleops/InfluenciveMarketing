@@ -140,7 +140,21 @@
 .slLog { margin: 0; font-family: var(--s3-mono); font-size: 11.5px; color: var(--be-ink2); word-break: break-word; }
 .diag { margin: 0; font-family: var(--s3-mono); font-size: 12px; color: var(--be-ver); border-left: 2px solid var(--be-ver); padding-left: 8px; }
 
-/* ---- source ---- */
+/* ---- call stack ---- */
+.frames { height: 560px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(222, 236, 226, 0.15) transparent; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 8px 4px 0 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
+/* Executed lines wrap inside their frame, so the timing column stays in view. */
+.frames .code { overflow-x: visible; }
+.frames .code code { min-width: 0; }
+.frames .cl { grid-template-columns: 3.1em minmax(0, 1fr) auto; white-space: pre-wrap; }
+.frames .clt { overflow-wrap: anywhere; }
+
+.frame { min-width: 0; border-left: 1px solid var(--be-line2); padding: 2px 0 4px 12px; transition: border-color var(--s3-micro); }
+.frameOn { border-left-color: var(--be-ph); }
+.frameFail { border-left-color: var(--be-ver); }
+.frameHead { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 12.5px; color: var(--be-ink3); }
+.frameName { font-variation-settings: "wdth" 80; font-weight: 600; font-size: 14px; color: var(--be-ink); }
+.frameMs { margin-left: auto; color: rgba(75, 246, 161, 0.8); }
+.frameFail .frameMs { color: var(--be-ver); }
 .mid { display: grid; grid-template-columns: minmax(0, 5.6fr) minmax(0, 3.5fr) minmax(0, 3.6fr); gap: 1px; background: var(--be-line); }
 .stack { margin: -4px 0 10px; font-family: var(--s3-mono); font-size: 12px; color: var(--be-ink3); display: flex; flex-wrap: wrap; gap: 4px; }
 .stackOn { color: var(--be-ph); }

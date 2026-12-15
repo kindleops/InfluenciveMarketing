@@ -424,80 +424,96 @@ function SpanList() {
   );
 }
 
-/* ---- source ----------------------------------------------------------------- */
-
-function focusSpan(run: Run, t: number): Span {
-  const a = activeSpan(run, t);
-  if (a.file) return a;
-  let best = run.spans[0];
-  for (const sp of run.spans) if (sp.start <= t && sp.file) best = sp;
-  return best;
-}
+/* ---- call stack ----------------------------------------------------------------
+ * The source, read as a debugger's call stack rather than an editor: one frame
+ * per span that ran code, nested as the trace nests them, each showing only the
+ * lines that executed, with their timings, the line running now and the line
+ * that failed. (The homepage's back-end section shows the same kind of service
+ * as a file tree and an open file; this page shows where the request went.)
+ */
 
 const lineCache = new Map<FileId, string[]>();
 const linesOf = (f: FileId) => lineCache.get(f) ?? lineCache.set(f, FILES[f].code.split("\n")).get(f)!;
 
-/** One source line; memoised so a step of the clock re-renders only the lines that changed. */
-const CodeLine = memo(function CodeLine({ file, n, ran, cur, timing, fail }: { file: FileId; n: number; ran: boolean; cur: boolean; timing?: string; fail?: string }) {
+/** One executed line; memoised so a step of the clock re-renders only the lines that changed. */
+const StackLine = memo(function StackLine({ file, n, indent, cur, timing, fail }: { file: FileId; n: number; indent: number; cur: boolean; timing?: string; fail?: string }) {
   return (
-    <span className={`${s.cl} ${ran ? s.ran : ""} ${cur ? s.cur : ""} ${fail ? s.lineFail : ""}`}>
+    <span className={`${s.cl} ${s.ran} ${cur ? s.cur : ""} ${fail ? s.lineFail : ""}`}>
       <span className={s.cln} data-n={n} aria-hidden="true" />
-      <span className={s.clt}>{hl(linesOf(file)[n - 1] ?? "", "ts")}</span>
-      {ran && timing ? <span className={s.timing}>{timing}</span> : null}
+      <span className={s.clt} style={indent ? { paddingLeft: `${indent}ch` } : undefined}>
+        {hl(linesOf(file)[n - 1]?.trim() ?? "", "ts")}
+      </span>
+      {timing ? <span className={s.timing}>{timing}</span> : null}
       {fail && <span className={s.diagInline}>{fail}</span>}
     </span>
   );
 });
 
-function Source() {
+function Stack() {
   const [panel, on] = useShown<HTMLElement>();
   const run = useTrace((x) => x.run, on);
   const t = useStepT(M_SOURCE, on);
-  const sp = focusSpan(run, t);
-  const file: FileId = sp.file ?? "edge";
-  const code = FILES[file].code.split("\n");
-  const executed = new Map<number, string>();
-  for (const x of run.spans) {
-    if (x.file !== file || x.start > t || !x.lines) continue;
-    const n = x.lines.length;
-    x.lines.forEach((l, i) => {
-      if (t >= x.start + (x.dur * i) / n) executed.set(l, x.timing?.[l] ?? "");
-    });
-  }
-  const running = t >= sp.start && t < sp.start + sp.dur;
-  const cur = sp.lines && running ? sp.lines[Math.min(sp.lines.length - 1, Math.floor(((t - sp.start) / sp.dur) * sp.lines.length))] : -1;
-  const failed = sp.error && t >= sp.start + sp.dur * 0.5 ? sp.error : undefined;
-  const ranges = sp.lines?.length ? `lines ${Math.min(...sp.lines)}–${Math.max(...sp.lines)}` : "";
-  const stack = (["edge", "auth", "route", "worker"] as FileId[]).filter((f) => run.spans.some((x) => x.file === f && x.start <= t));
+  const frames = run.spans.filter((x) => x.file && x.lines?.length && x.start <= t);
+  const scroller = useAutoscroll(frames.length + run.requestId);
+  const top = frames[frames.length - 1];
+  const files = [...new Set(frames.map((x) => x.file!))];
   return (
     <Panel
       ref={panel}
-      title="Source"
+      title="Call stack"
       id="be-source"
       className={s.source}
       meta={
         <>
-          <span className={s.mono}>{FILES[file].name}</span>
-          <span>{ranges}</span>
+          <span>{frames.length} {frames.length === 1 ? "frame" : "frames"} with code</span>
+          {top && <span className={s.mono}>now in {FILES[top.file!].name}</span>}
         </>
       }
     >
       <p className={s.stack} aria-label="Files this request has run through">
-        {stack.map((f, i) => (
-          <span key={f} className={f === file ? s.stackOn : undefined}>
+        {files.map((f, i) => (
+          <span key={f} className={top?.file === f ? s.stackOn : undefined}>
             {i > 0 && <span className={s.stackSep}>→</span>}
             {FILES[f].name}
           </span>
         ))}
       </p>
-      <pre className={s.code} tabIndex={0} aria-label={`${FILES[file].name}, the lines that ran are marked`}>
-        <code>
-          {code.map((_, i) => {
-            const n = i + 1;
-            return <CodeLine key={`${file}-${n}`} file={file} n={n} ran={executed.has(n)} cur={n === cur} timing={executed.get(n)} fail={failed?.line === n ? failed.text : undefined} />;
-          })}
-        </code>
-      </pre>
+      <div className={s.frames} ref={scroller} role="group" tabIndex={0} aria-label="Code each span ran, in order; the lines that executed only">
+        {frames.length === 0 && <p className={s.dim}>The edge has not handed the request to any code yet.</p>}
+        {frames.map((sp) => {
+          // A frame shows its own lines: where it was entered, then whatever
+          // its child spans (the statements inside a transaction) did not run.
+          const inner = new Set(run.spans.filter((c) => c.depth === sp.depth + 1 && c.file === sp.file && c.start >= sp.start && c.start < sp.start + sp.dur).flatMap((c) => c.lines ?? []));
+          const own = sp.lines!.filter((l, i) => i === 0 || !inner.has(l));
+          const n = sp.lines!.length;
+          const running = t >= sp.start && t < sp.start + sp.dur;
+          const done = sp.lines!.filter((l, i) => own.includes(l) && t >= sp.start + (sp.dur * i) / n);
+          const cur = running ? sp.lines![Math.min(n - 1, Math.floor(((t - sp.start) / sp.dur) * n))] : -1;
+          const failed = sp.error && t >= sp.start + sp.dur * 0.5 ? sp.error : undefined;
+          const src = linesOf(sp.file!);
+          const base = Math.min(...sp.lines!.map((m) => src[m - 1] ?? "").filter((l) => l.trim()).map((l) => l.search(/\S/)));
+          return (
+            <div key={sp.id} className={`${s.frame} ${running ? s.frameOn : ""} ${sp.status === "fail" ? s.frameFail : ""}`} style={{ marginLeft: `${Math.min(sp.depth, 2) * 14}px` }}>
+              <p className={s.frameHead}>
+                <span className={s.frameName}>{sp.name}</span>
+                <span className={s.mono}>
+                  {FILES[sp.file!].name}:{Math.min(...sp.lines!)}
+                  {n > 1 ? `–${Math.max(...sp.lines!)}` : ""}
+                </span>
+                <span className={`${s.mono} ${s.frameMs}`}>{running ? "running" : ms(sp.dur)}</span>
+              </p>
+              <pre className={s.code}>
+                <code>
+                  {done.map((l) => {
+                    const raw = src[l - 1] ?? "";
+                    return <StackLine key={l} file={sp.file!} n={l} indent={Math.max(0, raw.search(/\S|$/) - base)} cur={l === cur} timing={sp.timing?.[l]} fail={failed?.line === l ? failed.text : undefined} />;
+                  })}
+                </code>
+              </pre>
+            </div>
+          );
+        })}
+      </div>
     </Panel>
   );
 }
@@ -859,7 +875,7 @@ export function Instrument() {
       <Waterfall />
       <SpanList />
       <div className={s.mid}>
-        <Source />
+        <Stack />
         <Exchange />
         <Database />
       </div>

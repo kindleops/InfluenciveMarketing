@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { CHAIN, FILES, activeSpan, fmtSim, fmtWait, keyframes, BACKOFF_S, type Keyframe, type NodeId, type Run } from "./model";
 import { LEFT_FACE, add, along, box, iso, pts, type Pt } from "./iso";
+import { MARK_OF } from "./parts";
 import { setText, useFrame, useShown, useStepT, useTrace } from "./TraceProvider";
 import type { Engine } from "./engine";
 import s from "./drawing.module.css";
@@ -336,6 +337,7 @@ function Labels({ L, run, t, st, on }: { L: Layout; run: Run; t: number; st: Rec
         const y = below ? foot[1] + 30 : g[1] - 16;
         return (
           <g key={n} className={`${s.label} ${s["l_" + st[n]]}`} style={{ ["--i" as string]: i }}>
+            <Mark L={L} n={n} x={x} y={y} below={below} />
             <text x={x} y={y} textAnchor={below ? "middle" : "start"} className={s.lName}>
               {P.name}
             </text>
@@ -353,6 +355,28 @@ function Labels({ L, run, t, st, on }: { L: Layout; run: Run; t: number; st: Rec
           </g>
         );
       })}
+    </g>
+  );
+}
+
+/**
+ * The letter of the work that builds this part (see parts.ts), set in a ring
+ * just before the part's name. Label widths are estimated from the name's
+ * length (the face is condensed and nearly even), which is close enough for
+ * a fixed gap. Decorative: the list below the documents names the parts.
+ */
+function Mark({ L, n, x, y, below }: { L: Layout; n: NodeId; x: number; y: number; below: boolean }) {
+  const wide = L.id === "wide";
+  const half = PARTS[n].name.length * (wide ? 4.05 : 3.6);
+  const r = wide ? 9 : 8;
+  const cx = below ? x - half - r - 7 : x - r - 7;
+  const cy = y - (wide ? 6 : 5);
+  return (
+    <g className={s.mark} aria-hidden="true">
+      <circle cx={cx} cy={cy} r={r} />
+      <text x={cx} y={cy + (wide ? 4 : 3.6)} textAnchor="middle">
+        {MARK_OF[n]}
+      </text>
     </g>
   );
 }

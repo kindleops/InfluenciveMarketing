@@ -1,5 +1,29 @@
 .main { position: relative; font-family: var(--s3-sans); color: var(--be-ink); }
 
+/* Back-end engineering world: obsidian field, phosphor green for live and
+   healthy states, vermilion only for failures. Set on the flagship itself so
+   it carries into the site shell as well as the preview. */
+.world {
+  --be-bg: #08090a;
+  --be-ink: #e6ebe7;
+  --be-ink2: rgba(222, 236, 226, 0.74);
+  --be-ink3: rgba(222, 236, 226, 0.6); /* 5.5:1 or better on every panel ground */
+  --be-line: rgba(222, 236, 226, 0.085);
+  --be-line2: rgba(222, 236, 226, 0.18);
+  --be-ph: #4bf6a1;
+  --be-ver: #ff5533;
+  background: var(--be-bg);
+  overflow-x: clip;
+}
+
+/* Breadcrumb trail (site shell only), quiet, above the kicker. */
+.crumbs { margin: 0 0 22px; font-size: 13.5px; color: var(--be-ink3); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.crumbs li + li::before { content: "/"; margin: 0 10px; color: rgba(222, 236, 226, 0.3); }
+.crumbs a { color: var(--be-ink2); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
+.crumbs a:hover { color: var(--be-ph); }
+.crumbs [aria-current] { color: var(--be-ink); }
+
 /* ---- hero: the drawing is the hero; type sits in its open corners ---- */
 .hero {
   position: relative;
@@ -44,6 +68,11 @@
 .heroDrawing {
   position: relative; z-index: 1;
   max-width: 1780px; margin: clamp(-270px, -15.5vw, -150px) auto 0;
+}
+/* The breadcrumb line pushes the headline down; the drawing moves down with
+   it, so the handler block clears the headline's last line. */
+@media (min-width: 1100px) {
+  .withCrumbs .heroDrawing { margin-top: calc(clamp(-270px, -15.5vw, -150px) + 52px); }
 }
 @media (min-width: 1100px) and (max-width: 1840px) {
   .heroDrawing { margin-left: calc(-0.4 * var(--s3-gutter)); margin-right: calc(-0.4 * var(--s3-gutter)); }
