@@ -72,6 +72,16 @@
   justify-items: center;
   text-align: center;
   gap: 1.15rem;
+  /* The headline is sized against this column (cqi below). */
+  container-type: inline-size;
+}
+/* Beside the plates, the decision column also takes the two gutters (the
+   plates' text sits at their outer edges), so a three-word first line such
+   as "Some problems need" holds together instead of leaving one word alone. */
+@media (min-width: 1000px) {
+  .center {
+    margin-inline: calc(-1 * clamp(1.5rem, 3vw, 3.5rem));
+  }
 }
 .eyebrow {
   display: inline-flex;
@@ -92,32 +102,38 @@
   background: linear-gradient(270deg, rgb(var(--amber) / 0.9), transparent);
 }
 .title {
+  --fs: clamp(2.5rem, 1.1rem + 3.7vw, 5.1rem);
   margin: 0;
-  max-width: 16ch;
+  /* Wide enough for a three-word first line (about 8.8em in this weight);
+     the size is capped at 11cqi so that line always fits the column. With
+     text-wrap: balance, longer lines break into even pairs. */
+  max-width: 19ch;
   font-family: var(--font-sans);
   font-weight: 650;
-  font-size: clamp(2.5rem, 1.1rem + 3.7vw, 5.1rem);
+  font-size: min(var(--fs), 11cqi);
   line-height: 0.98;
   letter-spacing: -0.048em;
   text-wrap: balance;
-  /* background-clip paints only inside the box: room for the last line's
-     descenders (they were cut flat), with the layout unchanged. */
+  /* Room for the last line's descenders (g, p, y hang below the box at this
+     leading), with the layout unchanged. */
   padding-bottom: 0.16em;
   margin-bottom: -0.16em;
-  /* The headline takes both lights: cobalt at its left edge, amber at its right. */
-  background: linear-gradient(90deg, #c6d4ff, #f6f7fa 38%, #f8f6f2 62%, #f4d6ae);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Solid ink: the lights stay in the room, not in the type (the gradient
+     text fill is retired). */
+  color: #f4f5f7;
 }
 .lineA,
 .lineB {
   display: block;
+  text-wrap: balance;
 }
-/* One voice: the question the choice turns on is a second sentence, not a
-   quieter hairline line. (Sans, not serif: it is preloaded, so the centred
-   lines never rewrap when a late face arrives.) */
+/* The second line in a hairline weight of the same face and ink: the
+   question the choice turns on, said more quietly. Weight, not colour.
+   (Sans, not serif: it is preloaded, so the centred lines never rewrap
+   when a late face arrives.) */
 .lineB {
+  font-weight: 250;
+  letter-spacing: -0.045em;
   margin-top: 0.06em;
 }
 .lead {
@@ -352,7 +368,7 @@
 }
 @media (max-width: 599px) {
   .title {
-    font-size: clamp(2.15rem, 1rem + 6vw, 2.8rem);
+    --fs: clamp(2.15rem, 1rem + 6vw, 2.8rem);
   }
   .criteria {
     gap: 0.5rem 1.1rem;
