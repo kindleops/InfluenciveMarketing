@@ -14,7 +14,7 @@ commercial terms. Every table and file named below was read on `claude/ascervon-
 Companion documents: [26 Accounts and email](26-ACCOUNTS-AND-EMAIL.md) ·
 [27 Free and premium](27-FREE-AND-PREMIUM.md) · [28 Recurring revenue](28-RECURRING-REVENUE.md) ·
 [29 Resource pages](29-RESOURCE-PAGES.md) · [30 AGNTEI operations](30-AGNTEI-OPERATIONS.md) ·
-[31 Implementation plan](31-IMPLEMENTATION-PLAN.md). Docs 27 to 29 are written by another
+[31 Implementation plan](31-IMPLEMENTATION-PLAN.md) · [34 AGNTEI Digital Products](34-AGNTEI-DIGITAL-PRODUCTS.md). Docs 27 to 29 are written by another
 lane in parallel; the links assume those filenames.
 
 ## 1. The decision in one paragraph
@@ -29,6 +29,10 @@ the Phase III to Phase X work already built (CRM, portal, proposals, agreements,
 Stripe hosted invoices, the policy engine, the communications ledger, the founder decision
 register) and adds only what self-serve digital commerce needs and the services business
 does not have: public customer accounts, entitlements, orders and consent records.
+
+These shared services form **one commerce core of ten capabilities**, one module each, in
+the founder's priority order (founder update of 15 Dec 2026). Section 5.1 maps each to the
+existing system it extends.
 
 ## 2. The six brands, as they exist today
 
@@ -144,6 +148,32 @@ triggers in section 9.
 | Policy and authority | `src/server/policy.ts`, `src/server/commercial/authority.ts`, the founder decision register | None: a brand cannot widen authority |
 | Analytics | Aggregate, cookieless (D6) | Per-brand reports |
 | Design | Shared Stage 3 tokens (doc 23 §3) | Each brand's identity within the Ascervon family |
+
+### 5.1 The shared commerce core: ten capabilities
+
+One module per capability, reused by all six brands. No brand gets its own copy, and no
+module duplicates a system that already exists: where one exists, the module extends it.
+Proposed home: `src/server/commerce/<module>.ts`, except the CRM, which stays in
+`src/server/crm.ts`. The order is the founder's priority order.
+
+| # | Capability | Module | Existing system it extends | New work |
+|---|---|---|---|---|
+| 1 | Unified customer accounts | `commerce/accounts` | Auth: session and token patterns in `src/server/auth/users.ts` and `password.ts`, cookies in `src/server/next/auth.ts`; links to `users` (portal) and `contacts` (CRM) | `customers`, `customer_sessions`, identity linking (section 6) |
+| 2 | Email registration | `commerce/registration` | Hashed one-time tokens and enumeration-safe responses (`src/server/auth/recovery.ts`, `password_resets`); transactional email (`src/server/comms.ts`, `src/server/email/*`); `src/server/ratelimit.ts`; intake spam guards (`src/content/intake.ts`) | `customer_verifications`, code and link flow, Turnstile (doc 26 §3) |
+| 3 | CRM | The workspace CRM itself, `src/server/crm.ts` | `companies`, `contacts`, `opportunities`, `activities`, qualification, `/api/inquiry` | A "Labs resource" source, customer-to-contact link, contact panel, customer list view. No second CRM (section 10) |
+| 4 | Consent management | `commerce/consent` | The communications ledger and its delivery states (`communications`, `applyDeliveryEvent`); the append-only pattern of `founder_decision_events`; the privacy notice | `consent_records`, wording versions, `email_suppressions`, preference centre (doc 26 §6, §10) |
+| 5 | Product catalogue | `commerce/catalogue` | Labs catalogue generation (`scripts/labs-registry.mjs`, `src/content/labs/catalog.generated.json`); the services catalogue (`services` table, `src/server/catalog.ts`, the register), referenced and never copied | `catalogue_items`: key, access tier, licence, private file location, price reference (section 8) |
+| 6 | Digital checkout | `commerce/checkout` | `src/server/payments/stripe.ts`, `/api/webhooks/stripe`, `webhook_events`; B2B invoices in `src/server/billing.ts` stay as they are | `orders`, `order_lines`, hosted checkout session, tax per CE12 (section 9) |
+| 7 | Resource entitlements | `commerce/entitlements` | Per-request access re-checks in `src/server/files.ts`; `agreements` as the engagement source; append-only event pattern | `entitlements`, `entitlement_events`, one access check for every brand (section 7) |
+| 8 | Automated delivery | `commerce/delivery` | `StorageDriver.signedUrl` (`src/server/storage/index.ts`), `downloadHeaders` in `src/server/files.ts`, the 303 pattern in `src/app/api/files/[id]/route.ts`; the event outbox (`src/server/events.ts`, `src/server/handlers.ts`) for fulfilment after a verified webhook; transactional templates | R2 driver, download route, fulfilment handler, `download_events` (doc 26 §5) |
+| 9 | Subscriptions | `commerce/subscriptions` | Cadence and revision conventions of `billing_plans`; the Stripe webhook; the portal billing page | Subscription records as an entitlement source, self-serve cancellation (doc [28](28-RECURRING-REVENUE.md)) |
+| 10 | Commercial licensing | `commerce/licensing` | Doc 18's licensing architecture, `COUNSEL-BRIEF.md`, the licence fields in Labs `item.json` and the registry's licence checks; `agreements` for team and enterprise terms | `licences` (key, version, text hash, counsel-approved status), licence acceptance records at checkout, the licence fixed on each entitlement |
+
+**Where a dependency bends the order.** Priority decides what is built and launched first;
+two dependencies pull work forward. Entitlements (7) and delivery (8) are needed as soon as
+registration (2) gates a free download, so their free-registration slice ships with 1 to 5.
+Licensing (10) must have counsel-approved text before checkout (6) takes a first payment, so
+its acceptance record ships with 6. Doc 31 §1.1 gives the build order.
 
 ## 6. Identity and customer profile
 
@@ -357,4 +387,4 @@ The founder confirms these changes in CE1 before any gate is built.
 | CE14 | Separate customer sign-in or one door with the portal | Separate doors until linking is built |
 | CE18 | Who builds the shared platform code (`src/server/*`, migrations) | The Phase II (platform) owner, with Labs supplying the Labs surfaces |
 
-The full list, with the decisions from docs 26, 30 and 31, is in doc 31 §10.
+The full list, with the decisions from docs 26, 30, 31 and 34, is in doc 31 §10.

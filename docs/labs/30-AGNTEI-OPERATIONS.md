@@ -11,6 +11,10 @@ promotion, demotion), `docs/phase-x/AGNTEI-PHASE-1.md` (draft-only phase),
 `docs/phase-viii/AGNTEI-COMMERCIAL.md`, and docs [25](25-COMMERCIAL-ECOSYSTEM.md),
 [26](26-ACCOUNTS-AND-EMAIL.md) and [31](31-IMPLEMENTATION-PLAN.md).
 
+This document evaluates each function on its own. Doc
+[34](34-AGNTEI-DIGITAL-PRODUCTS.md) proposes how the same agents are organised as a Digital
+Products department, with its cadence, metrics and handoffs.
+
 ## 1. Where AGNTEI stands today
 
 | Fact | Source |

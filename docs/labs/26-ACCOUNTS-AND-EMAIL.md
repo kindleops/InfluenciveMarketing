@@ -28,6 +28,22 @@ CRM) · [27 Free and premium](27-FREE-AND-PREMIUM.md) · [29 Resource pages](29-
   out through signed URLs that expire within minutes (section 5).
 - **Three locks on every stream**, all off today (section 13).
 
+### 1.1 Which commerce-core modules this document designs
+
+This document is the detailed design of five of the ten shared commerce-core capabilities
+in doc 25 §5.1. Each is one module, used by every brand; none is Labs-only.
+
+| Core capability (doc 25 §5.1) | Module | Designed here |
+|---|---|---|
+| 1 Unified customer accounts | `commerce/accounts` | §3 (sessions), §4 (account and library), §11 (export and deletion). Teams and organisations: doc 25 §6.2 |
+| 2 Email registration | `commerce/registration` | §2 (gate rules), §3 (verified email), §12 (abuse) |
+| 3 CRM | `src/server/crm.ts` (extended) | §9 |
+| 4 Consent management | `commerce/consent` | §6 (consent records), §7 (streams), §8 (segmentation), §10 (suppression), §13 (switches) |
+| 8 Automated delivery | `commerce/delivery` | §5 (signed-URL downloads) |
+
+Catalogue, checkout, entitlements, subscriptions and licensing are specified in doc 25
+§7 to §9 and built in doc 31 Phases 2, 3 and 5.
+
 ## 2. Registration gate rules
 
 ### 2.1 The rule
