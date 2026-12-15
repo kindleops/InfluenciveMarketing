@@ -92,8 +92,10 @@
 .h1 em {
   display: block;
   text-align: right;
-  /* Roman: the italic accent line is retired. */
+  /* Set right, in the proof's vermilion, like a correction in the margin:
+     colour and placement, not italic, carry the second voice. */
   font-style: normal;
+  color: var(--verm);
 }
 
 /* ---- The spread ------------------------------------------------------- */

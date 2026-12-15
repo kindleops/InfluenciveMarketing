@@ -50,10 +50,12 @@
 .h1 em {
   display: block;
   font-family: var(--font-newsreader);
-  /* Roman: the italic accent line is retired. */
+  /* Serif roman against the hairline sans, in the violet of the lit layer
+     below: face and colour, not italic, carry the second voice. */
   font-style: normal;
   font-weight: 330;
   letter-spacing: -0.025em;
+  color: var(--uv);
 }
 .lead {
   margin: 0.9rem auto 0;
