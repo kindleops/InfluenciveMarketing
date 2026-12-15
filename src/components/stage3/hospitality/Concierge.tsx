@@ -33,6 +33,8 @@ function opening() {
   return { messages: OPENING.messages, arrangements: [draft(last.text, "Fri 08:41"), ...OPENING.arrangements] };
 }
 
+/* The thread and the desk scroll on their own: data-lenis-prevent lets the
+   wheel reach them under the site's smooth scrolling. */
 export function Concierge() {
   const [state, setState] = useState(opening);
   const [tick, setTick] = useState(1);
@@ -89,7 +91,7 @@ export function Concierge() {
             <li>quiet room, high floor</li>
           </ul>
         </header>
-        <ol className={s.messages} ref={threadRef} tabIndex={0} aria-label="Conversation">
+        <ol className={s.messages} ref={threadRef} tabIndex={0} aria-label="Conversation" data-lenis-prevent="">
           {state.messages.map((m, i) => (
             <li key={i} className={s.msg} data-from={m.from}>
               <p>{m.text}</p>
@@ -130,7 +132,7 @@ export function Concierge() {
         <p className={s.sr} aria-live="polite">
           {announce}
         </p>
-        <ol className={s.list}>
+        <ol className={s.list} data-lenis-prevent="">
           {state.arrangements.map((a) => (
             <li key={a.id} className={s.arr} data-status={a.status} data-kind={a.kind}>
               <div className={s.arrTop}>

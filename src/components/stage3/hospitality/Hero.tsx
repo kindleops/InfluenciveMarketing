@@ -26,7 +26,11 @@ function Frame({ name, alt, light }: { name: "dusk" | "g1" | "g2" | "g3"; alt?: 
   );
 }
 
-export function Hero() {
+export type Crumb = { name: string; path: string };
+
+/** `crumbs` (the live page) puts the breadcrumb trail where the kicker sits;
+    the kicker's "Hospitality & luxury" is the trail's last step. */
+export function Hero({ crumbs }: { crumbs?: Crumb[] }) {
   return (
     <section className={s.hero} aria-labelledby="hosp-title">
       <div className={s.stage}>
@@ -39,9 +43,22 @@ export function Hero() {
 
       <div className={s.copy}>
         <div className={s.top}>
-          <p className={s.kicker}>
-            <span>{brand.name}</span> Hospitality &amp; luxury
-          </p>
+          {crumbs ? (
+            <nav aria-label="Breadcrumb" className={s.crumbs}>
+              <ol>
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                {crumbs.map((c, i) => (
+                  <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.path}>{c.name}</Link>}</li>
+                ))}
+              </ol>
+            </nav>
+          ) : (
+            <p className={s.kicker}>
+              <span>{brand.name}</span> Hospitality &amp; luxury
+            </p>
+          )}
           <h1 id="hosp-title" className={s.title}>
             The stay begins long before arrival.
           </h1>
