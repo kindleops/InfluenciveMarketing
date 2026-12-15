@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { migratePath } from "./legacy";
 
 /* Local favourites (F-14D-REFINE §07). Per device, no account, nothing sent.
    Contract (docs/labs/REFINEMENT-LANES.md): localStorage key
@@ -10,7 +11,9 @@ import { useSyncExternalStore } from "react";
 
    The API is built for useSyncExternalStore: `subscribe` and `getFavorites`
    return a stable, frozen array until the stored value changes, and other
-   tabs are followed through the storage event. */
+   tabs are followed through the storage event. Hrefs saved before the
+   15 Dec rename of the fictional practice are rewritten to the new paths
+   when read (./legacy.ts), and the stored value is updated once. */
 
 export const FAVORITES_KEY = "ascervon-labs:favorites";
 
@@ -28,7 +31,7 @@ function parse(raw: string | null): readonly string[] {
   try {
     const v: unknown = JSON.parse(raw);
     if (!Array.isArray(v)) return EMPTY;
-    const clean = [...new Set(v.filter((x): x is string => typeof x === "string" && HREF.test(x)))].slice(0, MAX);
+    const clean = [...new Set(v.filter((x): x is string => typeof x === "string").map(migratePath).filter((x) => HREF.test(x)))].slice(0, MAX);
     return Object.freeze(clean);
   } catch {
     return EMPTY;
@@ -44,7 +47,21 @@ export function getFavorites(): readonly string[] {
   } catch {
     return cache.list;
   }
-  if (raw !== cache.raw) cache = { raw, list: parse(raw) };
+  if (raw !== cache.raw) {
+    const list = parse(raw);
+    cache = { raw, list };
+    // Old hrefs were rewritten by parse: store the migrated list so the rewrite happens once.
+    const migrated = JSON.stringify(list);
+    if (raw && raw !== migrated && list.length) {
+      try {
+        const before: unknown = JSON.parse(raw);
+        if (Array.isArray(before) && before.some((x) => typeof x === "string" && migratePath(x) !== x)) {
+          window.localStorage.setItem(FAVORITES_KEY, migrated);
+          cache = { raw: migrated, list };
+        }
+      } catch {}
+    }
+  }
   return cache.list;
 }
 

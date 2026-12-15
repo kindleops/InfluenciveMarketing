@@ -4,7 +4,7 @@
   "description": "Perceptually even colour scales in OKLCH from one or more seeds, gamut-mapped to sRGB with Display P3 marked, checked in a full WCAG 2 contrast matrix, previewed on an interface and exported as CSS, Tailwind v4 or DTCG 2025.10 tokens.",
   "code": "T1",
   "collection": "C0",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "status": "founding collection",
   "tags": ["colour", "oklch", "contrast", "wcag", "design tokens", "tailwind"],

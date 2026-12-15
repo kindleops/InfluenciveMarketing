@@ -170,7 +170,7 @@ line each resource already carries (doc 04 §8).
 | AI agent development | Agent run log, approval gate | Released |
 | Custom AI & LLM apps | Citation answer | Released |
 | Branding | Brand Studio (fictional kits, labelled as such) | Released, and names cleared (lane D2) |
-| Web design | Fenwright example website | Released |
+| Web design | Fenholm example website | Released |
 | SEO | Share-ready head tool | Released |
 | Interactive digital experiences (proposed Creative capability) | Optical glass playground | Only once that service is published and verified |
 
@@ -295,7 +295,7 @@ not add Worker requests on view (doc 16 F4).
 | P4 | Phase II merges to the main branch first | Phase II owner | Not scheduled |
 | P5 | **D1's infrastructure patches** applied and measured by the Phase II owner: static public tree (the `not-found.tsx` `connection()` fix with private catch-alls), the `dynamic = "error"` guard, `dynamicParams = false` on SSG families, intent prefetching in the chrome (doc 16 §6) | Lane D1 prepares, Phase II owner applies | Prepared, not applied; re-checked on Phase II `d1214a1` on 15 Dec (section 10.1) |
 | P6 | **Per-resource asset exclusion.** Today `LABS_BUILD=on` includes every Labs route. Before any partial release it is replaced, or wrapped, by an approved-release manifest and a prebuild step that stages only approved route folders and approved files from `labs-static/`. `labsFile()` changes to the public path in one place. Verified by the doc 15 grep for every unapproved name and by direct requests. | Lane D1 patch, Phase II owner for `next.config.ts` | Proposed |
-| P7 | **Path helper.** About 220 lines containing `/preview/labs` across 53 files under `src/` and `scripts/` (counted 14 Dec 2026, while other lanes were editing), the catalogue `href`s generated in `scripts/labs-registry.mjs`, and the Fenwright `BASE_PATH` are replaced by one helper, with no change in behaviour. Then the route move changes one constant. | Labs lead | Not started |
+| P7 | **Path helper.** About 220 lines containing `/preview/labs` across 53 files under `src/` and `scripts/` (counted 14 Dec 2026, while other lanes were editing), the catalogue `href`s generated in `scripts/labs-registry.mjs`, and the Fenholm `BASE_PATH` are replaced by one helper, with no change in behaviour. Then the route move changes one constant. | Labs lead | Not started |
 | P8 | Token aliasing (section 3) and shared font loaders | Labs lead, with the Phase II owner | Not started |
 | P9 | Founder decides whether the public repository is made private (doc 15) | Founder | Open |
 

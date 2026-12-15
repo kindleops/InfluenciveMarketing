@@ -19,7 +19,7 @@ read; rerun section 9 before any release.
 - **Seven OFL font families** are in `src/fonts`, and Labs now uses all seven: four for the
   Labs site (Archivo, Newsreader, Schibsted Grotesk, IBM Plex Mono) and Inter, Instrument Serif
   and Geist Mono in the Experience modes of five component pages (updated after the round-two
-  Experience work). The Fenwright kit and site ZIPs bundle Archivo and
+  Experience work). The Fenholm kit and site ZIPs bundle Archivo and
   Newsreader with `OFL.txt`. **IBM Plex Mono declares the Reserved Font Name "Plex"** (see
   section 4).
 - **No vendored or adapted third-party code** was found. Published methods and constants are
@@ -86,7 +86,7 @@ Composer export only, `next/font/google`.
 | react | 19.3.0 | MIT | All Labs pages and downloads |
 | react-dom | 19.3.0 | MIT | All Labs pages |
 | scheduler | 0.28.0 | MIT | Dependency of react-dom |
-| next | 16.4.6 | MIT | All Labs pages; the Fenwright site package |
+| next | 16.4.6 | MIT | All Labs pages; the Fenholm site package |
 | @next/env | 16.4.6 | MIT | Dependency of next |
 | @swc/helpers | 0.5.23 | Apache-2.0 | Dependency of next; compiler helpers can be inlined into client bundles |
 | styled-jsx | 5.1.6 | MIT | Dependency of next; not used by Labs code |
@@ -102,8 +102,8 @@ server tooling. Which of them reach a Labs page's client bundle has not been mea
 | Download | Third-party content | Licence files included |
 |---|---|---|
 | Registry items (`/labs/r/*.json`) | None | MIT header in each file |
-| Fenwright kit ZIP (`labs-static/kits/fenwright/fenwright-kit.zip`) | Archivo and Newsreader WOFF2 | `fonts/OFL.txt` and `LICENSE.txt` |
-| Fenwright site ZIP (`labs-static/sites/fenwright/fenwright-site.zip`) | Archivo and Newsreader WOFF2; declares next `^16.4.6`, react and react-dom `^19.3.0`, TypeScript and type packages as dependencies | `src/site/fonts/OFL.txt` and an MIT `LICENSE` |
+| Fenholm kit ZIP (`labs-static/kits/fenholm/fenholm-kit.zip`) | Archivo and Newsreader WOFF2 | `fonts/OFL.txt` and `LICENSE.txt` |
+| Fenholm site ZIP (`labs-static/sites/fenholm/fenholm-site.zip`) | Archivo and Newsreader WOFF2; declares next `^16.4.6`, react and react-dom `^19.3.0`, TypeScript and type packages as dependencies | `src/site/fonts/OFL.txt` and an MIT `LICENSE` |
 | Halvarre kit ZIP (built in the browser) | None; fonts are named but not bundled | `LICENSE.txt` names Newsreader and Archivo as OFL |
 | Composer export (one React file) | Imports Archivo through `next/font/google`, which downloads it from Google Fonts at the user's build | Header comment names Archivo as OFL |
 | Tool exports (palette CSS, tokens, easing snippets, head tags, PNG social cards) | None | Generated text |
@@ -115,8 +115,8 @@ with fontTools); Reserved Font Names are from the upstream licence texts listed 
 
 | Family | Files | Copyright (embedded) | Licence | Reserved Font Name | Used by |
 |---|---|---|---|---|---|
-| Archivo | `archivo-latin-var.woff2` (width and weight axes) | The Archivo Project Authors (Omnibus-Type), 2020 | OFL 1.1 | None declared | Labs interface and display type; Fenwright kit and site; width-axis headline demo; Composer (via Google Fonts) |
-| Newsreader | `newsreader-latin-var.woff2`, `newsreader-latin-var-italic.woff2` | The Newsreader Project Authors (Production Type), 2020 | OFL 1.1 | None declared | Labs editorial type; Fenwright and Halvarre; citation answer demo |
+| Archivo | `archivo-latin-var.woff2` (width and weight axes) | The Archivo Project Authors (Omnibus-Type), 2020 | OFL 1.1 | None declared | Labs interface and display type; Fenholm kit and site; width-axis headline demo; Composer (via Google Fonts) |
+| Newsreader | `newsreader-latin-var.woff2`, `newsreader-latin-var-italic.woff2` | The Newsreader Project Authors (Production Type), 2020 | OFL 1.1 | None declared | Labs editorial type; Fenholm and Halvarre; citation answer demo |
 | Schibsted Grotesk | `schibsted-grotesk-latin-var.woff2` | The Schibsted-Grotesk Project Authors, 2023 | OFL 1.1 | None declared | Labs tools division |
 | IBM Plex Mono | `ibm-plex-mono-latin-400-normal.woff2`, `ibm-plex-mono-latin-500-normal.woff2` | IBM Corp., 2017 | OFL 1.1 | **"Plex"** | Labs code and values |
 | Inter | `inter-latin-var.woff2`, `inter-latin-var-italic.woff2` | The Inter Project Authors, 2016 | OFL 1.1 | None declared | Site root layout; agent run log and command palette Experiences |
@@ -127,10 +127,10 @@ Notes:
 - Labs loads its four site families with `next/font/local` from
   `src/app/preview/labs/_site/fonts.ts`; five component pages load their Experience type from
   their own `fonts.ts` (agent run log, citation answer, command palette, mega-menu, trace
-  waterfall), all from `src/fonts`. The Fenwright site loads Archivo and Newsreader from its own
+  waterfall), all from `src/fonts`. The Fenholm site loads Archivo and Newsreader from its own
   `fonts/` folder. None of these Experience fonts is part of a registry item.
-- The Archivo and Newsreader files in `src/fonts`, `src/labs/sites/fenwright/fonts` and
-  `labs-static/kits/fenwright/fonts` are byte-identical (same SHA-256).
+- The Archivo and Newsreader files in `src/fonts`, `src/labs/sites/fenholm/fonts` and
+  `labs-static/kits/fenholm/fonts` are byte-identical (same SHA-256).
 - `src/fonts/LICENSES.md` records the files as Latin subsets from the Fontsource packages. Those
   packages are not installed now (except Instrument Serif), so the exact upstream versions are
   not recorded (gap G3).
@@ -157,7 +157,7 @@ Methods and constants that are cited, implemented by Ascervon:
 | `src/labs/kits/halvarre/color.ts` | Colour-vision deficiency simulation matrices | Machado, Oliveira and Fernandes (2009), numeric matrices from the paper |
 | `src/labs/tools/easing-editor/easing.ts` | cubic-bezier and `linear()` definitions; Ramer–Douglas–Peucker simplification | W3C CSS Easing Levels 1 and 2; a published algorithm |
 | `src/labs/ui/caustic-field/CausticField.tsx` | Deep-water dispersion, caustic brightness from the ray map's Jacobian, interleaved gradient noise | Classical optics (Berry and Nye); J. Jimenez (2014); written from first principles, "no shader code is borrowed" |
-| `src/labs/kits/halvarre/zip.ts`, `src/labs/kits/fenwright/zip.ts` | Store-only ZIP writer | PKWARE APPNOTE format description |
+| `src/labs/kits/halvarre/zip.ts`, `src/labs/kits/fenholm/zip.ts` | Store-only ZIP writer | PKWARE APPNOTE format description |
 | `src/labs/tools/share-ready-head/head.ts` | Structured data and Open Graph field rules | schema.org, Google Search Central documentation, the Open Graph protocol |
 
 Whether the cited numeric constants (for example the 2009 CVD matrices) carry any rights is
@@ -166,13 +166,13 @@ counsel question C10; the working view is that they are facts from published pap
 ## 6. Images, artwork and example data
 
 - `labs-static/previews/*.webp` (18 files) are captures of Labs resources made with Playwright.
-- `labs-static/kits/fenwright/*.svg` and `labs-static/sites/fenwright/mark.svg` are Ascervon's
+- `labs-static/kits/fenholm/*.svg` and `labs-static/sites/fenholm/mark.svg` are Ascervon's
   drawings. All other artwork is generated in code.
 - No stock photography, icon sets, third-party illustrations, video or 3D models were found in
   Labs paths.
 - Demo data is fictional and labelled. Example addresses use the reserved `.example` domain
   ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)): `larkspur-vane.example`,
-  `fenwright.example`, `halvarre.example`, `trace.example`, `site.example`.
+  `fenholm.example`, `halvarre.example`, `trace.example`, `site.example`.
 
 ## 7. Development and verification tooling (not shipped)
 

@@ -16,7 +16,7 @@ export default function Page() {
       variant="booth"
       lede="Perceptually even colour scales from your seeds, mapped into sRGB with Display P3 kept, checked against WCAG 2 and exported as CSS, Tailwind and DTCG tokens."
       works={[
-        { kind: "Brand kit · fictional", title: "Fenwright", href: "/preview/labs/kits/fenwright", note: "Open in Fenwright sends primary, accent, ink, paper and neutral to its customiser." },
+        { kind: "Brand kit · fictional", title: "Fenholm", href: "/preview/labs/kits/fenholm", note: "Open in Fenholm sends primary, accent, ink, paper and neutral to its customiser." },
         { kind: "Brand kit · fictional", title: "Halvarre", href: "/preview/labs/kits/halvarre", note: "The same five roles, fitted to Halvarre's labels and contrast rules." },
         { kind: "Tool", title: "Share-ready head", href: "/preview/labs/tools/share-ready-head", note: "Your primary as the accent of the 1200 × 630 social card." },
         { kind: "Tools", title: "All tools", href: "/preview/labs/tools", note: "What each tool exports and how they connect." },

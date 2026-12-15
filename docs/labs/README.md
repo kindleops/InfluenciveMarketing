@@ -87,8 +87,8 @@ are local only: they return 404 on any hosted environment and in any production 
 | UI (10 components) | Width-axis headline, optical glass, caustic field, mega-menu, command palette, wipe comparator, approval gate, agent run log, citation answer, trace waterfall |
 | Tools (3) | OKLCH palette, easing and spring editor, share-ready head |
 | Playground (1) | Optical glass |
-| Brand Studio (2 fictional kits) | Fenwright (architecture), Halvarre (skincare) |
-| Templates (1 example website) | Fenwright: a complete site, packaged as a standalone Next.js app (verified to install, typecheck and build) |
+| Brand Studio (2 fictional kits) | Fenholm (architecture), Halvarre (skincare) |
+| Templates (1 example website) | Fenholm: a complete site, packaged as a standalone Next.js app (verified to install, typecheck and build) |
 | Playground, proof of concept | Composer (P2): one hero section composed from a controlled registry, exported as a React file. Not part of C0 unless the founder decides otherwise. |
 
 ### Implemented and proposed
@@ -100,7 +100,7 @@ are local only: they return 404 on any hosted environment and in any production 
 | Favourites in this browser only, random experiment, release notes | RSS for releases; any email or account features |
 | Component pages: preview stage (phone width, light, full screen, reset, share, downloads), documentation tabs, measured size, related resources | Light environment for the approval gate, agent run log, trace waterfall and wipe comparator |
 | Tools directory with live miniatures and hand-offs (palette to kits, easing to headline, accent to share head) | Kit tokens feeding the Composer; type pairing, gradient and image tools (doc 11) |
-| Fenwright and Halvarre launches, books, campaigns, downloads, contrast correction | Kit licence text (needs counsel; CC BY cannot carry no-resale) and trademark clearance |
+| Fenholm and Halvarre launches, books, campaigns, downloads, contrast correction | Kit licence text (needs counsel; CC BY cannot carry no-resale) and trademark clearance |
 | Composer proof of concept with export that builds in a clean app | Composer with more slots, sections and kit tokens (doc 17, roadmap) |
 | Clean-app install verification in Chromium, Firefox and WebKit (doc 15) | Real-device Safari and real-GPU checks; screen-reader testing |
 | Infrastructure diagnosis with a tested fix (doc 16) | Applying that fix to the site (Phase II owner), staging measurement, privacy-preserving analytics (D6) |

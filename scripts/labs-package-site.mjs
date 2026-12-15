@@ -75,7 +75,7 @@ scan(join(outDir, "src"));
 if (bad.length) throw new Error(`packaged files still refer to the Labs repository:\n${bad.join("\n")}`);
 
 // 3. The app shell.
-// The brand's own name ("Fenwright"), not the catalogue title ("Fenwright: an architecture practice website").
+// The brand's own name ("Fenholm"), not the catalogue title ("Fenholm: an architecture practice website").
 const brand = item.brand ?? item.name.charAt(0).toUpperCase() + item.name.slice(1);
 // Site files that hold the brand's assets (marks, words, drawings) say so in their first line.
 const ASSET_HEADER = "Fictional demonstration brand assets. Not licensed under MIT";

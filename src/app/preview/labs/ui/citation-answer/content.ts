@@ -1,7 +1,7 @@
 import type { CitationSource } from "@/labs/ui/citation-answer/CitationAnswer";
 
 /* The citation answer's one story, shared by the Experience and the
-   Developer demo. Example data: Fenwright is a fictional architecture
+   Developer demo. Example data: Fenholm is a fictional architecture
    practice and the Weighhouse one of its fictional, unbuilt projects. Every
    publisher, title, date and passage below is fictional and written for this
    demo; none is quoted from a real publication. */
@@ -37,7 +37,7 @@ export const SOURCES: CitationSource[] = [
   {
     id: "survey",
     title: "The Weighhouse, condition survey",
-    publisher: "Fenwright site record (fictional practice)",
+    publisher: "Fenholm site record (fictional practice)",
     date: "2025-09-18",
     locator: "sheet 4",
     passage: "North wall, canal side: damp readings to 1.8 m above floor level. Cement pointing cracked and eroded. Outlet of the east gutter blocked.",
@@ -45,7 +45,7 @@ export const SOURCES: CitationSource[] = [
   {
     id: "journal",
     title: "Lime, brick and patience",
-    publisher: "Fenwright Journal (fictional practice)",
+    publisher: "Fenholm Journal (fictional practice)",
     date: "2026-01-12",
     passage: "We let a repointed wall stand through one winter before lining it. In that time the wall tells you whether the repairs worked.",
   },

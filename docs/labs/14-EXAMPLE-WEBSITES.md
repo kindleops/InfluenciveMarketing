@@ -1,6 +1,6 @@
 # 14 · Complete example websites
 
-Status: strategy (F-13D-LABS §05). The first site, **Fenwright** (fictional architecture
+Status: strategy (F-13D-LABS §05). The first site, **Fenholm** (fictional architecture
 practice), is built in the Founding Collection.
 
 ## 1. What an example website is
@@ -35,7 +35,7 @@ and no internal or commercial Ascervon software is used or exposed.
 
 | # | Site | Kit | World | Collection |
 |---|---|---|---|---|
-| W1 | **Fenwright**: architecture practice | K3 | Engineering and editorial | C0 |
+| W1 | **Fenholm**: architecture practice | K3 | Engineering and editorial | C0 |
 | W2 | Halvarre: small-batch skincare (product pages, cart preview) | K5 | Luxury | C6 |
 | W3 | An AI and technology product (fictional) | new kit | Intelligence | later |
 | W4 | A hospitality property (fictional) | new kit | Luxury | later, after the hospitality flagship is reviewed, to avoid echoing an unapproved direction |

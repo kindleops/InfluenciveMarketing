@@ -80,7 +80,7 @@ attract snippets.
 | Experience and Developer modes | `?mode=experience` or `?mode=developer` on the same page; canonical to the bare page. |
 | Collections and explore filters | Filters are client state or query parameters on `/labs/explore`; canonical to the bare page. Only the five curated collections have their own paths. |
 | Markdown twins and registry JSON | `rel="canonical"` header to the HTML page (twins); registry JSON is not a page (section 9). |
-| Example website routes | The Fenwright site's inner pages are part of one resource. Canonical to the site's root page in Labs, or `noindex, follow` on inner routes; the founder picks one (section 11). |
+| Example website routes | The Fenholm site's inner pages are part of one resource. Canonical to the site's root page in Labs, or `noindex, follow` on inner routes; the founder picks one (section 11). |
 | Host | Production host only (`brand.url`). Preview hosts are already noindex. |
 
 ## 6. Sitemap integration
@@ -211,7 +211,7 @@ want it.
 |---|---|---|
 | Component | The tool or playground that produces its parameters | Optical glass ↔ optical glass playground; width-axis headline ↔ easing editor |
 | Tool | The component or kit that consumes its output | OKLCH palette → kits (`?import=`); share-ready head → any page's head |
-| Kit | Its example website and the components its hero uses | Fenwright kit ↔ Fenwright site |
+| Kit | Its example website and the components its hero uses | Fenholm kit ↔ Fenholm site |
 | Resource | Release note that introduced it, and its tutorial | |
 | Release note | Every resource in it | |
 | Resource | **One** matching service page, published and verified (SERVICE-ARCHITECTURE §10) | Trace waterfall → Back-end; agent run log → AI agents |

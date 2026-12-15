@@ -2,17 +2,17 @@
 
 import type { CSSProperties } from "react";
 import { WipeComparator } from "@/labs/ui/wipe-comparator/WipeComparator";
-import { Hoarding } from "@/labs/kits/fenwright/applications";
-import { DEFAULT_STATE, PRESETS, tokensFrom } from "@/labs/kits/fenwright/kit";
-import { cssVars } from "@/labs/sites/fenwright/tokens";
+import { Hoarding } from "@/labs/kits/fenholm/applications";
+import { DEFAULT_STATE, PRESETS, tokensFrom } from "@/labs/kits/fenholm/kit";
+import { cssVars } from "@/labs/sites/fenholm/tokens";
 import s from "./live.module.css";
 
-/* U17 in place, comparing two credible states of one artefact: the Fenwright
+/* U17 in place, comparing two credible states of one artefact: the Fenholm
    site hoarding (from the brand kit K3) in the kit's Survey palette (the
    identity as drawn, for print) and its Night sheet palette (ink as the
    ground, for screens and signs). Fictional brand. */
 
-const FONTS = { "--fw-sans": "var(--l-archivo), Archivo, 'Arial Narrow', sans-serif", "--fw-serif": "var(--l-newsreader), Newsreader, Georgia, serif" };
+const FONTS = { "--fh-sans": "var(--l-archivo), Archivo, 'Arial Narrow', sans-serif", "--fh-serif": "var(--l-newsreader), Newsreader, Georgia, serif" };
 
 function varsFor(id: string): CSSProperties {
   const preset = PRESETS.find((p) => p.id === id) ?? PRESETS[0];
@@ -28,7 +28,7 @@ export default function WipeLive() {
       <WipeComparator
         className={s.wipe}
         aspectRatio="2 / 1"
-        label="Compare the Fenwright hoarding on paper and on a night sheet"
+        label="Compare the Fenholm hoarding on paper and on a night sheet"
         beforeLabel="Survey"
         afterLabel="Night sheet"
         defaultValue={52}

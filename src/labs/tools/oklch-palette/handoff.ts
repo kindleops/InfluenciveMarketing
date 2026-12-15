@@ -33,9 +33,9 @@ export type RolePick = {
   rule: string;
 };
 
-export type Kit = "fenwright" | "halvarre";
+export type Kit = "fenholm" | "halvarre";
 export const KITS: { id: Kit; title: string; href: string }[] = [
-  { id: "fenwright", title: "Fenwright", href: "/preview/labs/kits/fenwright" },
+  { id: "fenholm", title: "Fenholm", href: "/preview/labs/kits/fenholm" },
   { id: "halvarre", title: "Halvarre", href: "/preview/labs/kits/halvarre" },
 ];
 

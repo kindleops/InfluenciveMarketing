@@ -29,7 +29,7 @@ collection and grows with each later one.
 
 | Collection | Contents | Depends on | Estimate |
 |---|---|---|---|
-| **C0 · Founding Collection** | The Labs homepage and catalogue; 10 components; 2 brand kits (Fenwright, Halvarre); 3 tools; 1 playground; 1 complete example website (Fenwright) | Nothing outside Labs | 4 to 6 weeks of focused work (this branch starts it) |
+| **C0 · Founding Collection** | The Labs homepage and catalogue; 10 components; 2 brand kits (Fenholm, Halvarre); 3 tools; 1 playground; 1 complete example website (Fenholm) | Nothing outside Labs | 4 to 6 weeks of focused work (this branch starts it) |
 | **C1 · Glass and light** | Refraction lens, black chrome type, spectral edge, liquid glass generator (T4), procedural backgrounds playground | GPU runtime from C0 | 2 to 3 weeks |
 | **C2 · Intelligence** | Orchestration graph, eval ledger, tool execution, workflow builder, redaction field, operational intelligence panel | Run log and trace from C0 | 3 weeks |
 | **C3 · Application essentials** | Advanced table, filtering system, date range and scheduling, file upload, complex forms, search interface | Command palette from C0 | 3 to 4 weeks |

@@ -1,0 +1,703 @@
+/* MIT licence · Copyright (c) 2026 Ascervon
+ *
+ * Fenholm home. Desktop is a twelve-column sheet; at phone widths each
+ * section is recomposed (headline first, drawings bleed to the edge, the
+ * section tool puts its control above the drawing it moves). */
+
+/* ---------- hero ---------- */
+
+.hero {
+  max-width: var(--fh-max);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 64px) var(--fh-gutter) clamp(40px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  min-height: min(calc(100svh - var(--fh-header)), 920px);
+}
+
+.heroText {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  align-self: end;
+  display: grid;
+  gap: 22px;
+  padding-bottom: 6px;
+}
+
+.heroTitle {
+  margin-top: 4px;
+  max-width: 6.2em;
+}
+
+.heroLead {
+  max-width: 25em;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 8px;
+}
+
+.heroFigure {
+  grid-column: 6 / -1;
+  grid-row: 1;
+  align-self: center;
+  display: grid;
+  gap: 14px;
+  padding-top: clamp(40px, 6vw, 96px);
+}
+
+.heroDrawing {
+  padding: 0 0 0 clamp(0px, 2vw, 32px);
+}
+
+.heroCaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fh-ink);
+  font-size: 14px;
+  font-variation-settings: "wdth" 82;
+  color: var(--fh-graphite);
+}
+
+.heroCaption strong {
+  color: var(--fh-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 28px;
+    row-gap: 8px;
+  }
+
+  .heroText,
+  .heroFigure {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .heroTitle {
+    font-size: clamp(54px, 15.5vw, 96px);
+  }
+
+  .heroFigure {
+    padding-top: 36px;
+    margin: 0 calc(-0.5 * var(--fh-gutter));
+  }
+
+  .heroDrawing {
+    padding: 0;
+  }
+
+  .heroCaption {
+    margin: 0 calc(0.5 * var(--fh-gutter));
+    flex-direction: column;
+  }
+}
+
+/* ---------- move the cut ---------- */
+
+.cutSection {
+  padding-top: clamp(72px, 9vw, 150px);
+}
+
+.cutIntro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 14px;
+  align-items: end;
+}
+
+.cutIntro > :first-child {
+  grid-column: 1 / -1;
+}
+
+.cutIntro > h2 {
+  grid-column: 1 / span 5;
+}
+
+.cutIntro > :last-child {
+  grid-column: 7 / -1;
+}
+
+.cut {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1.5px solid var(--fh-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(20px, 3.4vw, 56px);
+}
+
+.cutPlan {
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.cutSide {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.cutControl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--fh-ink);
+}
+
+.cutLabel {
+  font-weight: 560;
+  font-variation-settings: "wdth" 80;
+  font-size: 15px;
+}
+
+.cutControl input[type="range"] {
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--fh-accent-text);
+}
+
+.cutValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-variation-settings: "wdth" 80;
+  white-space: nowrap;
+}
+
+.cutValue span {
+  font-weight: 420;
+  color: var(--fh-graphite);
+}
+
+.cutDrawing {
+  padding: 8px 0 0;
+}
+
+.cutText {
+  font-size: 15px;
+  color: var(--fh-graphite);
+  max-width: 44em;
+}
+
+.cutNew {
+  color: var(--fh-accent-text);
+  font-weight: 560;
+}
+
+@media (max-width: 860px) {
+  .cutIntro > h2,
+  .cutIntro > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cut {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cutSide {
+    order: -1;
+  }
+
+  .cutControl {
+    grid-template-columns: minmax(0, 1fr) auto;
+    position: sticky;
+    top: calc(var(--fh-header) + 8px);
+    z-index: 5;
+    background: var(--fh-paper);
+  }
+
+  .cutControl input[type="range"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cutPlan {
+    width: min(300px, 78vw);
+    justify-self: center;
+    touch-action: pan-y;
+  }
+}
+
+/* ---------- three projects ---------- */
+
+.work {
+  padding-top: clamp(96px, 11vw, 180px);
+}
+
+.workHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--fh-ink);
+}
+
+.workOne,
+.workTwo,
+.workThree {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+  padding: clamp(40px, 5vw, 72px) 0;
+  border-bottom: 1px solid var(--fh-rule);
+}
+
+.workFigure {
+  display: block;
+  color: inherit;
+}
+
+.workMeta {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.workMeta h3 a {
+  text-decoration: none;
+}
+
+.workMeta h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--fh-accent);
+}
+
+.workLine {
+  font-family: var(--fh-serif);
+  font-variation-settings: normal;
+  font-size: 20px;
+  line-height: 1.45;
+  max-width: 26em;
+}
+
+.workFacts {
+  font-size: 14px;
+  color: var(--fh-graphite);
+  font-variation-settings: "wdth" 82;
+}
+
+.workOne .workFigure {
+  grid-column: 1 / -1;
+  padding: 0 clamp(0px, 4vw, 64px);
+}
+
+.workOne .workMeta {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+  column-gap: 24px;
+  align-items: baseline;
+  padding-top: 18px;
+  border-top: 1px solid var(--fh-ink);
+}
+
+.workTwo .workFigure {
+  grid-column: 1 / span 7;
+}
+
+.workTwo .workMeta {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+
+.workThree .workMeta {
+  grid-column: 1 / span 4;
+  padding-top: 20px;
+}
+
+.workThree .workFigure {
+  grid-column: 5 / -1;
+}
+
+@media (max-width: 860px) {
+  .workOne .workMeta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workOne .workFigure,
+  .workTwo .workFigure,
+  .workThree .workFigure,
+  .workTwo .workMeta,
+  .workThree .workMeta {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .workThree .workFigure {
+    order: -1;
+  }
+}
+
+/* ---------- general notes ---------- */
+
+.notes {
+  padding-top: clamp(96px, 11vw, 180px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 36px;
+}
+
+.notesHead {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+}
+
+.notesList {
+  grid-column: 6 / -1;
+}
+
+.notesList li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 6px;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--fh-ink);
+}
+
+.notesList li:last-child {
+  border-bottom: 1px solid var(--fh-ink);
+}
+
+.notesList p {
+  grid-column: 2;
+  color: var(--fh-graphite);
+  max-width: 36em;
+}
+
+.noteNo {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--fh-ink);
+  border-radius: 50px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 80;
+}
+
+.noteTitle {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: var(--fh-display-wght);
+  font-variation-settings: "wdth" var(--fh-display-wdth);
+}
+
+@media (max-width: 860px) {
+  .notesHead,
+  .notesList {
+    grid-column: 1 / -1;
+  }
+
+  .notesList li {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+}
+
+/* ---------- journal band ---------- */
+
+.journal {
+  margin-top: clamp(96px, 11vw, 180px);
+  background: var(--fh-ink);
+  color: var(--fh-paper);
+  padding: clamp(64px, 8vw, 128px) 0 clamp(56px, 7vw, 104px);
+}
+
+.journal + * {
+  margin-top: 0;
+}
+
+.journalInner {
+  display: grid;
+  justify-items: start;
+}
+
+.journalLabel {
+  font-size: var(--fh-size-note);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 540;
+  font-variation-settings: "wdth" 82;
+  color: var(--fh-concrete);
+}
+
+.journalTitle {
+  margin-top: 20px;
+  font-family: var(--fh-serif);
+  font-variation-settings: normal;
+  font-weight: 380;
+  font-size: clamp(56px, 9vw, 150px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.journalTitle a {
+  text-decoration: none;
+}
+
+.journalDek {
+  margin-top: 22px;
+  font-family: var(--fh-serif);
+  font-variation-settings: normal;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.45;
+  max-width: 30em;
+}
+
+.redLine {
+  justify-self: stretch;
+  position: relative;
+  height: 1.5px;
+  margin: clamp(40px, 5vw, 64px) 0 28px;
+  background: var(--fh-accent);
+}
+
+.redLine span {
+  position: absolute;
+  right: 0;
+  bottom: 1.5px;
+  border-right: 16px solid var(--fh-accent);
+  border-top: 16px solid transparent;
+}
+
+.journalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 82;
+  text-decoration: none;
+  border-bottom: 1px solid var(--fh-paper);
+}
+
+.journalLink:hover {
+  color: var(--fh-accent-on-ink);
+  border-color: var(--fh-accent-on-ink);
+}
+
+/* ---------- from the drawing to the street (scroll-driven render) ---------- */
+
+.built {
+  --b1: 0;
+  --b2: 0;
+  --b3: 0;
+  position: relative;
+  height: 340vh;
+  margin: clamp(24px, 4vw, 56px) 0 0;
+  border-top: 1px solid var(--fh-rule);
+}
+
+/* The stage is as tall as its content and pins just under the header, so
+   when the sequence ends the next section follows without an empty band. */
+.builtStage {
+  position: sticky;
+  top: calc(var(--fh-header) + 12px);
+  padding: 12px 0 8px;
+  overflow: hidden;
+}
+
+.built + .cutSection {
+  padding-top: clamp(40px, 5vw, 80px);
+}
+
+.builtInner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: clamp(14px, 2vh, 24px);
+  align-items: end;
+}
+
+.builtHead {
+  grid-column: 1 / span 8;
+  display: grid;
+  gap: 10px;
+}
+
+.builtFigure {
+  grid-column: 1 / span 9;
+  grid-row: 2;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.builtSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--fh-header) - 220px);
+  border: 1px solid var(--fh-rule);
+  background: var(--fh-paper);
+}
+
+.builtCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fh-size-note);
+  color: var(--fh-graphite);
+}
+
+.builtSteps {
+  grid-column: 10 / -1;
+  grid-row: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  align-self: center;
+}
+
+.builtSteps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--fh-rule);
+  color: var(--fh-graphite);
+  transition: color 300ms ease;
+}
+
+.builtSteps li[data-on] {
+  color: var(--fh-ink);
+}
+
+.builtSteps li p {
+  grid-column: 2;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fh-graphite);
+}
+
+.builtNo {
+  grid-row: 1 / span 2;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.builtSteps li[data-on] .builtNo {
+  background: var(--fh-ink);
+  color: var(--fh-paper);
+}
+
+.builtTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 560;
+  font-variation-settings: "wdth" 78;
+}
+
+.builtTone {
+  opacity: var(--b1);
+}
+
+.builtWindowsLit {
+  opacity: calc(var(--b3) * 0.55);
+}
+
+.builtLight {
+  opacity: var(--b2);
+}
+
+.builtPlace {
+  opacity: var(--b3);
+}
+
+.builtLines {
+  opacity: calc(1 - var(--b1) * 0.35 - var(--b3) * 0.3);
+}
+
+@media (max-width: 860px) {
+  .built {
+    height: 300vh;
+  }
+
+  .builtInner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .builtHead,
+  .builtFigure,
+  .builtSteps {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .builtSvg {
+    max-height: none;
+  }
+
+  /* on phones only the current step is shown, under the drawing */
+  .builtSteps li {
+    display: none;
+    border-top: 0;
+    padding: 0;
+  }
+
+  .builtSteps li[data-on] {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .built {
+    --b1: 1;
+    --b2: 1;
+    --b3: 1;
+    height: auto;
+    padding: clamp(32px, 5vw, 72px) 0;
+  }
+
+  .builtStage {
+    position: static;
+    height: auto;
+  }
+
+  .builtSteps li,
+  .builtSteps li[data-on] {
+    display: grid;
+    opacity: 1;
+  }
+
+  .builtSteps li[data-on] .builtNo {
+    background: none;
+    color: inherit;
+  }
+}

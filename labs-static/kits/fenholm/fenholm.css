@@ -1,0 +1,42 @@
+/* Fenholm design tokens v0.2.0 as CSS custom properties.
+   Fictional brand · example by Ascervon Labs. Fenholm is not a real practice; the marks may not be used
+   as the identity of a real business.
+   MIT licence · Copyright (c) 2026 Ascervon.
+   Fonts: Archivo and Newsreader (SIL OFL 1.1), see fonts/OFL.txt. */
+
+:root {
+  --fh-paper: #f3f2ee;
+  --fh-ink: #16181a;
+  --fh-accent: #c8452f;
+  --fh-concrete: #a7a39b;
+  --fh-graphite: #595b5b;
+  --fh-tracing: #e7e6e2;
+  --fh-rule: #c2c2bf;
+  --fh-glass: #d6d4ce;
+  --fh-accent-text: #bf432e;
+  --fh-accent-on-ink: #ce5f4c;
+  --fh-display-wdth: 68;
+  --fh-display-wght: 520;
+  --fh-base: 17px;
+  --fh-size-note: 10.9px;
+  --fh-lh-note: 1.4;
+  --fh-size-small: 13.6px;
+  --fh-lh-small: 1.4;
+  --fh-size-body: 17px;
+  --fh-lh-body: 1.5;
+  --fh-size-lead: 21.3px;
+  --fh-lh-lead: 1.5;
+  --fh-size-h4: 26.6px;
+  --fh-lh-h4: 1.15;
+  --fh-size-h3: 33.2px;
+  --fh-lh-h3: 1.15;
+  --fh-size-h2: 51.9px;
+  --fh-lh-h2: 1.02;
+  --fh-size-h1: 101.3px;
+  --fh-lh-h1: 1.02;
+}
+
+:root {
+  --fh-sans: "Archivo", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --fh-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}

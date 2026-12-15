@@ -93,7 +93,7 @@ readers. WebKit stands in for Safari; SwiftShader stands in for a GPU.
 
 ## 5. Other verification
 
-**The Fenwright example website, packaged** (`scripts/labs-package-site.mjs`):
+**The Fenholm example website, packaged** (`scripts/labs-package-site.mjs`):
 - `npm install`, `next typegen && tsc --noEmit` and `next build` (Turbopack) all pass;
 - 11 static pages;
 - the ZIP holds 50 files (plus 9 directory entries), with no `.env*`, `node_modules`, `.next` or manifests.
@@ -117,7 +117,7 @@ readers. WebKit stands in for Safari; SwiftShader stands in for a GPU.
   code. Production builds type-check with `tsconfig.build.json`, which leaves out the dev
   server's route types.
 - Checked against a production-equivalent build (`npm run cf:build`, local workerd): the
-  words Halvarre, Fenwright, Northfold, Lingonberry, "Ascervon Labs", "approval-gate",
+  words Halvarre, Fenwright (the kit's name then; renamed Fenholm on 15 Dec), Northfold, Lingonberry, "Ascervon Labs", "approval-gate",
   "caustic" and "labs-static" appear in **no** file under `.open-next/assets` or
   `.open-next/server-functions` (before the change they were in 11 to 14 public client
   chunks). Direct requests to every former `/labs/...` file, `/preview/labs/...` page and

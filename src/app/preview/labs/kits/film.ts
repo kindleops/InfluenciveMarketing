@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type RefObject } from "react";
 
-/* Scroll-driven films for the brand launches (Fenwright, Halvarre).
+/* Scroll-driven films for the brand launches (Fenholm, Halvarre).
 
    A film is a tall section with a sticky stage ([data-stage]) holding its
    shots ([data-shot], in order). As the section scrolls past, each shot gets

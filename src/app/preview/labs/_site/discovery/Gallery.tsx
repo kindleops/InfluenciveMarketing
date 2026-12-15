@@ -45,7 +45,7 @@ const PaletteLive = dynamic(() => import("./live/PaletteLive"), { ssr: false, lo
 const OklchLive = dynamic(() => import("./live/OklchLive"), { ssr: false, loading: () => null });
 const EasingLive = dynamic(() => import("./live/EasingLive"), { ssr: false, loading: () => null });
 const LensLive = dynamic(() => import("./live/LensLive"), { ssr: false, loading: () => null });
-const FenwrightPlate = dynamic(() => import("./live/FenwrightPlate"), { ssr: false, loading: () => null });
+const FenholmPlate = dynamic(() => import("./live/FenholmPlate"), { ssr: false, loading: () => null });
 const HalvarrePlate = dynamic(() => import("./live/HalvarrePlate"), { ssr: false, loading: () => null });
 
 const LIVE: Record<string, Live> = {
@@ -59,7 +59,7 @@ const LIVE: Record<string, Live> = {
   "/preview/labs/tools/oklch-palette": { load: OklchLive, grow: true, cue: "Turn the hue of one OKLCH ramp." },
   "/preview/labs/tools/easing-editor": { load: EasingLive, grow: true, cue: "Play the default curve." },
   "/preview/labs/playgrounds/optical-glass": { load: LensLive, aspect: "16 / 10", cue: "Drag the lens across the plate, or focus it and use the arrow keys." },
-  "/preview/labs/kits/fenwright": { load: FenwrightPlate, grow: true, cue: "The kit's own mark and wordmark, in each palette preset." },
+  "/preview/labs/kits/fenholm": { load: FenholmPlate, grow: true, cue: "The kit's own mark and wordmark, in each palette preset." },
   "/preview/labs/kits/halvarre": { load: HalvarrePlate, grow: true, cue: "The kit's own lockup, in each palette preset." },
 };
 

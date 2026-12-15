@@ -15,7 +15,7 @@ running only as a local preview:
 
 - ten React components that users install by copying source into their own project (the shadcn
   registry model);
-- two fictional brand identity kits, **Fenwright** (an architecture practice) and **Halvarre**
+- two fictional brand identity kits, **Fenholm** (an architecture practice) and **Halvarre**
   (small-batch skincare), each downloadable as a ZIP of marks, artwork, tokens and guidelines;
 - one complete example website for the fictional practice, downloadable as a Next.js project;
 - three browser tools and a material playground, which export snippets, tokens and images;
@@ -45,7 +45,7 @@ Section 3 asks the questions behind them.
 | D-6 | Structure of a future commercial component licence | Per seat or per project; unlimited end products; no redistribution as a library, kit or template; paid code in separate files with its own header. Five licence scopes are proposed for paid items: personal, commercial, team, agency and enterprise ([doc 28 §2.1](28-RECURRING-REVENUE.md)); paid kits and templates use the template variant of D-1 in the same scopes | C7, C8, C11, C18 |
 | D-7 | Whether to keep MIT alone or offer MIT OR Apache-2.0 | Keep MIT unless you see patent exposure in the shipped techniques | C3, C7b |
 | D-8 | Handling of IBM Plex Mono (Reserved Font Name "Plex") | Your view on C9, then keep, switch to unmodified upstream files, or replace the family | C9, C9b, C9c, C11 |
-| D-9 | Which fictional names to rename | Earlier flagged names have been renamed (Fallowmere to Harrowfield, Solid Wall Retrofit Group to Lathbrook Masonry Circle, "Field 4" removed). Fenholm is preferred over Fenwright if preliminary research supports it; no clearance is claimed for any name | C13, C14, C16 |
+| D-9 | Which fictional names to rename | Earlier flagged names have been renamed (Fallowmere to Harrowfield, Solid Wall Retrofit Group to Lathbrook Masonry Circle, "Field 4" removed). The architecture practice was renamed Fenholm on 15 Dec, after preliminary name and visual-similarity research (doc 20 section 6); no clearance is claimed for any name | C13, C14, C16 |
 | D-10 | Legal entity name for copyright lines | Pending; "Copyright (c) 2026 Ascervon" is a placeholder | Section C |
 
 ## 3. Questions
@@ -120,7 +120,7 @@ every asset file a visitor can download singly.
 Mono, Inter, Instrument Serif, Geist Mono). Only IBM Plex Mono declares a Reserved Font Name,
 "Plex". Labs serves Latin-subset WOFF2 files whose internal name is still "IBM Plex Mono"; the
 OFL FAQ treats subsetting (2.6) and conversion to WOFF (2.2) as modification, and the OFL bars a
-Reserved Font Name on modified versions without the holder's permission. The two Fenwright ZIPs
+Reserved Font Name on modified versions without the holder's permission. The two Fenholm ZIPs
 bundle Archivo and Newsreader with the full `OFL.txt`; the served webfonts in `src/fonts` have a
 licence summary beside them, not the full text.
 
@@ -133,24 +133,29 @@ licence summary beside them, not the full text.
 - **C11.** If a kit were ever sold, does bundling OFL fonts with it need any change (OFL FAQ 1.22
   allows sale only as part of a software bundle)?
 
-### E. Fictional names: Fenwright or Fenholm, and Halvarre
+### E. Fictional names: Fenholm and Halvarre
 
-**Context.** Every fictional brand is labelled fictional wherever it appears. Doc 20 records a
-general web search only, not a trademark, company-register or figurative-mark search. **No
+**Context.** Every fictional brand is labelled fictional wherever it appears. Doc 20 records
+preliminary web research only, not a trademark, company-register or figurative-mark search. **No
 clearance is claimed for any name.**
 
-- **Fenwright** (fictional UK architecture practice): rated medium risk because it sounds the
-  same as **Fenn Wright LLP**, UK chartered surveyors and property consultants, in an adjacent
-  field. The founder prefers **Fenholm** if preliminary name and visual-similarity research
-  supports it; that research and any rename are being prepared now and are not decided.
+- **Fenholm** (fictional UK architecture practice): renamed on 15 Dec from a name that sounded
+  the same as a UK chartered surveying firm, under the founder's directive to prefer Fenholm if
+  preliminary name and visual-similarity research supported it. That research (doc 20 section 6)
+  found no exact match; the nearest are **Fenholme Limited** (a UK company; a third-party copy of
+  its record lists property letting, and the register entry seen through a search engine shows a
+  proposal to strike it off; no website or trading brand was found), **Holme Fen** (a nature
+  reserve, and a company of that name) and architecture practices named Holm abroad. Rated low to
+  medium. Visual similarity is undecided: no logo of these businesses could be viewed.
 - **Halvarre** (fictional skincare brand): rated low risk; no exact match found.
 - Other names in use (Datumvale, Harrowfield, Halden Press, Lathbrook Masonry Circle and the
   rest) are listed with their ratings in doc 20.
 
 Questions:
 
-- **C13.** Is "Fenwright" too close to Fenn Wright LLP to use, given identical pronunciation and
-  adjacent services? If Fenholm replaces it, what search would you want before it is used?
+- **C13.** Is Fenholm far enough from Fenholme Limited, Holme Fen and the Holm-named
+  architecture practices in doc 20 section 6, and what search would you want before it is used
+  publicly?
 - **C14.** For names kept (including Halvarre), which registers, classes and territories should a
   professional search cover, given worldwide visibility and UK-flavoured fictional businesses?
   Should it include figurative marks (our marks are drawn from geometry, but no comparison has
@@ -243,7 +248,7 @@ proposals; none is built or switched on. We draw no legal conclusion here.
 | C1, C2, C15, C20 | Final kit and asset licence text; how assets are separated from MIT code | Licence text replaces "proposed" in kit ZIPs, kit pages and the site package; asset headers settled; brand copy moved out of MIT-headed files; a terms line added to single-file downloads (L3, L5, L12) |
 | C3, C7b, D-10 | MIT notice form and copyright holder | One-line change to every MIT header and the package `LICENSE`, made by script |
 | C9, C9b, C9c, C11 | Keep, replace or rebuild IBM Plex Mono; font notice wording | Font files and notices replaced before any publication (L1, L2, L6) |
-| C13, C14, C16 | Fenwright or Fenholm; which names go to a professional search | Rename lands across kit, site, ZIPs and the manifest; search commissioned; nothing is used publicly before it |
+| C13, C14, C16 | Whether Fenholm stands; which names go to a professional search | Search commissioned; nothing is used publicly before it |
 | C5, C6, C19, C4 | Licence lines for Composer, tool and example exports | MIT-0 lines added to exports (L4); Composer per-part licence labels |
 | C7, C8, C18 | Structure of the commercial licence | Docs 27 and 28 finalised; counsel drafts the commercial licence; no sale before |
 | C2, C17 | Which downloads sit behind registration (E13) and how the licence is presented there | Doc 26 finalised; registration and consent flows built only after the founder approves them; outbound communications stay off |
@@ -260,10 +265,10 @@ All paths are in `docs/labs/` unless stated.
 4. `32-LICENCE-INVENTORY.md` and `licences.manifest.json`: every file, its licence and status,
    counts by asset class, and the gaps found.
 5. `20-FICTIONAL-NAMES.md`: preliminary name research (no clearance claimed), with the Fenholm
-   research when it is ready.
+   research in section 6.
 6. `DECISIONS.md`: decisions D2, D3, D5, D6, E4, E8, E9, E12 and E13, and the CC BY finding.
-7. The licence texts as shipped: `LICENSE.txt` in `labs-static/kits/fenwright/fenwright-kit.zip`,
-   `LICENSE` in `labs-static/sites/fenwright/fenwright-site.zip`, and the Halvarre kit's
+7. The licence texts as shipped: `LICENSE.txt` in `labs-static/kits/fenholm/fenholm-kit.zip`,
+   `LICENSE` in `labs-static/sites/fenholm/fenholm-site.zip`, and the Halvarre kit's
    `LICENSE.txt` (`LICENSE_TEXT` in `src/labs/kits/halvarre/exports.ts`).
 8. A sample Composer export (download one from the Composer page, or see `17-COMPOSER.md`).
 9. [`21-COMMERCIAL.md`](21-COMMERCIAL.md), [`26-ACCOUNTS-AND-EMAIL.md`](26-ACCOUNTS-AND-EMAIL.md),

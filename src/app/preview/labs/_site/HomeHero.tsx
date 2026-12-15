@@ -19,7 +19,7 @@ const ROUTES = [
 const PIECES = [
   { href: "/preview/labs/playgrounds/optical-glass", label: "Optical glass playground" },
   { href: "/preview/labs/kits/halvarre", label: "Halvarre", note: "fictional brand" },
-  { href: "/preview/labs/kits/fenwright", label: "Fenwright", note: "fictional brand" },
+  { href: "/preview/labs/kits/fenholm", label: "Fenholm", note: "fictional brand" },
 ];
 
 export function HomeHero() {

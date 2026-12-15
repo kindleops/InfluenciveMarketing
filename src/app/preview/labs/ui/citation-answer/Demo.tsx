@@ -9,7 +9,7 @@ import { useStage } from "../../_site/stage/use-stage";
 import { ANSWER, QUESTION, SOURCES } from "./content";
 import s from "./demo.module.css";
 
-/* Developer mode: the same research question as the Experience (Fenwright,
+/* Developer mode: the same research question as the Experience (Fenholm,
    a fictional practice; fictional sources, example data). Turn the
    enhancement off to see exactly what a visitor without JavaScript gets:
    marks are links to the list, and the list links back. The Light toggle
@@ -115,7 +115,7 @@ export function Demo() {
         })}
       >
         <article className={s.stage} aria-label="Example answer">
-          <p className={s.label}>Example data · Fenwright is a fictional practice; every publisher and passage is fictional, written for this demo</p>
+          <p className={s.label}>Example data · Fenholm is a fictional practice; every publisher and passage is fictional, written for this demo</p>
           <CitationAnswer
             className={s.answer}
             question={QUESTION}

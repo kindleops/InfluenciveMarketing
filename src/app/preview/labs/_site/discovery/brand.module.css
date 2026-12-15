@@ -1,5 +1,5 @@
 /* Interactive brand preview (homepage) and the kit plates (gallery).
-   Colours come from each kit's own tokens through --b-* and --fw-*. */
+   Colours come from each kit's own tokens through --b-* and --fh-*. */
 
 .preview {
   display: grid;
@@ -51,7 +51,7 @@
   letter-spacing: -0.02em;
 }
 
-.tabName[data-brand="fenwright"] {
+.tabName[data-brand="fenholm"] {
   font-weight: 560;
   font-variation-settings: "wdth" 68;
   text-transform: uppercase;
@@ -207,7 +207,7 @@
   height: auto;
 }
 
-.fwLine {
+.fhLine {
   margin: 0;
   font-size: clamp(30px, 3.6vw, 52px);
   line-height: 0.98;
@@ -225,7 +225,7 @@
   letter-spacing: -0.015em;
 }
 
-.sheet[data-compact] .fwLine,
+.sheet[data-compact] .fhLine,
 .sheet[data-compact] .hvLine {
   font-size: clamp(24px, 2.4vw, 34px);
 }

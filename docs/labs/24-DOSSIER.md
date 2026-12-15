@@ -20,14 +20,14 @@ assets remain subject to founder visual review (F-16D preamble).
 | 8 | Caustic field (U3) | Stable component | 0.2.0 | Founding Collection, local preview | Needs WebGL 1 with highp; never seen on a real GPU |
 | 9 | Command palette (U35) | Stable component | 0.2.1 | Founding Collection, local preview | Local in-memory matching only; Enter during IME composition still runs a command |
 | 10 | Width-axis headline (U7) | Stable component | 0.3.0 | Founding Collection, local preview | Needs a variable font with a width axis |
-| 11 | OKLCH palette (T1) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | WCAG 2 contrast only, no APCA |
+| 11 | OKLCH palette (T1) | Tool | 0.3.0 (kit name in the hand-off, 15 Dec) | Local preview; redesign reviewed in a7862c7 | WCAG 2 contrast only, no APCA |
 | 12 | Easing and spring editor (T3) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | Browsers without `linear()` get a Bézier that cannot bounce |
 | 13 | Share-ready head (T8) | Tool | 0.2.0 | Local preview; redesign reviewed in a7862c7 | Cannot read a live page; previews are generic approximations |
 | 14 | Optical glass playground (P1) | Experiment | 0.2.0 | Founding Collection, local preview | Per-pixel glass needs WebGL; no limitations list on the page |
 | 15 | Composer (P2) | Experimental product capability | 0.2.0, format v1 | Experimental beta; independent review not on record | Not a website builder: one section, five slots |
-| 16 | Fenwright brand kit (K3) | Fictional brand showcase | 0.1.1 | Founding Collection, local preview | Asset terms proposed, pending legal review; phone opens on copy, not the identity |
+| 16 | Fenholm brand kit (K3) | Fictional brand showcase | 0.2.0 (renamed 15 Dec) | Founding Collection, local preview | Asset terms proposed, pending legal review; phone opens on copy, not the identity |
 | 17 | Halvarre brand kit (K5) | Fictional brand showcase | 0.1.1 | Founding Collection, local preview | Fonts not in the download; live type in dielines needs them installed |
-| 18 | Fenwright example website (W1) | Fictional brand showcase | 0.1.0 | Founding Collection, local preview | Contact form is an example only; brand assets under proposed terms |
+| 18 | Fenholm example website (W1) | Fictional brand showcase | 0.2.0 (renamed 15 Dec) | Founding Collection, local preview | Contact form is an example only; brand assets under proposed terms |
 | 19 | Labs homepage | Supporting experience | none | Local preview | Ray-traced WebGL room never seen on a real GPU or phone |
 | 20 | Explore (exhibition and index) | Supporting experience | none | Local preview | The playground plate leads Explore, Collections and the homepage routes |
 | 21 | Collections | Supporting experience | none | Local preview | Phone cover crops the lead plate on both sides |
@@ -97,8 +97,8 @@ From doc 18 (a proposal for counsel; nothing published, no claim of enforceabili
   **proposed terms, pending legal review**. Kit tokens and CSS: MIT. Fonts: SIL OFL 1.1.
 - Since doc 18 §2 was written, the asset source files were split by file (option 1 of doc 18
   §6.3): `marks.ts`, `art.ts`, `botanicals.ts`, `campaign.ts`, `scenes.ts`, `voice.ts`
-  (Halvarre), `kit.ts` (Fenwright kit), and `marks.ts`, `content.ts`,
-  `drawing/examples.ts` (Fenwright site) now open with "Fictional demonstration brand assets.
+  (Halvarre), `kit.ts` (Fenholm kit), and `marks.ts`, `content.ts`,
+  `drawing/examples.ts` (Fenholm site) now open with "Fictional demonstration brand assets.
   Not licensed under MIT". Doc 18 §2 item 3 still describes the earlier state.
 
 ### 1.5 Capture archive inventory (F-15D §11)
@@ -124,8 +124,8 @@ UTC, before the round-two lanes landed) holds **25 recording folders** (48 recor
 | 1 to 10, components | `ui-<slug>` (screenshots and recordings) |
 | 11 to 13, tools | `tool-<slug>` |
 | 14, 15, playgrounds | `playground-optical-glass`, `playground-composer` |
-| 16, 17, kits | `kit-fenwright`, `kit-halvarre` |
-| 18, website | `site-fenwright` |
+| 16, 17, kits | `kit-fenholm`, `kit-halvarre` |
+| 18, website | `site-fenholm` |
 | 19 Homepage, 20 Explore, 21 Collections, 23 Releases | `home`, `explore`, `collections`, `releases` |
 | 22 Favourites | **none** (not captured separately then) |
 | 24 Site search | `command-palette-site` (recording only, by design) |
@@ -307,7 +307,7 @@ Common to all ten:
 
 - **Purpose and originality:** an answer with a real footnote apparatus: numbered marks, a
   sources list with publisher, date and quoted passage, back-links, in-place previews, and plain
-  HTML before any script runs. The Experience is a Fenwright Library research answer on
+  HTML before any script runs. The Experience is a Fenholm Library research answer on
   insulating solid brick, with a margin matrix of which paragraph cites which source.
 - **Visual quality:** the most editorial of the intelligence pieces: condensed serif headline,
   drop cap, measured text, a citation matrix and a sources column. Strong information design.
@@ -608,7 +608,7 @@ Common to the three: every brand is fictional and labelled so on the page and in
 the names have had a general web search only, which is not a trademark clearance (doc 20 has the
 research). No real people, clients or buildings.
 
-### 16 · Fenwright brand kit (K3) · fictional brand showcase · 0.1.1
+### 16 · Fenholm brand kit (K3) · fictional brand showcase · 0.2.0
 
 - **Purpose and originality:** a complete identity for a fictional architecture practice made
   from drawing conventions (section lines, north points, title blocks, hatching), presented as a
@@ -616,7 +616,7 @@ research). No real people, clients or buildings.
   (stationery, drawing-tube packaging, site signage, social posts, a live miniature of the
   website), DTCG tokens, printable guidelines and a ZIP. One of the three F-15D benchmarks.
   Accepts a palette from the OKLCH tool.
-- **Visual quality:** the condensed Fenwright title, the honest fictional-brand panel and the
+- **Visual quality:** the condensed Fenholm title, the honest fictional-brand panel and the
   construction sheet with its title block and revision table set a high bar. Distinctive, not
   generic Ascervon styling.
 - **Functional quality:** customisation in the browser, contrast correction, palette import,
@@ -630,9 +630,10 @@ research). No real people, clients or buildings.
 - **Mobile:** at 390 the first screen is the title, a paragraph, three buttons and the fictional
   notice. **The identity itself is not in the first screen**, which F-15D §8 asks for.
 - **Documentation:** the guidelines are the documentation (on the page and at
-  `/kits/fenwright/guidelines`), plus `README.txt` in the ZIP. No separate limitations list.
-- **Download integrity:** `labs-static/kits/fenwright/fenwright-kit.zip`, 1,403,804 bytes,
-  SHA-256 `846af7f5…02341c`. `unzip -t`: **no errors**. 29 files: `README.txt`, `LICENSE.txt`;
+  `/kits/fenholm/guidelines`), plus `README.txt` in the ZIP. No separate limitations list.
+- **Download integrity:** `labs-static/kits/fenholm/fenholm-kit.zip`, regenerated after the
+  15 Dec rename from the page's "Download everything" button: 1,401,945 bytes, SHA-256
+  `c9674655…242cab94`. `unzip -t`: **no errors**. 29 files: `README.txt`, `LICENSE.txt`;
   `tokens/` (tokens JSON, CSS); `marks/` (mark, wordmark, lockup, light and dark: six SVG);
   `applications/` (business card front and back, A4 letterhead, compliments slip, drawing-tube
   wrap label and elevation, A3 drawing sheet, site hoarding, site board, square and portrait
@@ -689,9 +690,9 @@ research). No real people, clients or buildings.
 - **Known limitations:** fonts not in the download; asset terms unsettled; product facts, formulas
   and batch numbers are example data and not skincare claims (the page says so).
 
-### 18 · Fenwright example website (W1) · fictional brand showcase · 0.1.0
+### 18 · Fenholm example website (W1) · fictional brand showcase · 0.2.0
 
-- **Purpose and originality:** a complete example site for the Fenwright practice: home with an
+- **Purpose and originality:** a complete example site for the Fenholm practice: home with an
   assembling axonometric and a movable section, projects register, three project pages with drawn
   plates and schedules, practice, a journal essay and an example contact form. Every drawing is
   generated from one building model in SVG.
@@ -711,21 +712,22 @@ research). No real people, clients or buildings.
   is in the first screen, below the copy.
 - **Documentation:** `README.md` in the package (tokens, fonts, content, adding a page; component
   inventory).
-- **Download integrity:** `labs-static/sites/fenwright/fenwright-site.zip`, 454,245 bytes, SHA-256
-  `d9806966…3fb4ee`. `unzip -t`: **no errors**. 59 entries, of which **50 files** and 9 directories:
-  root `README.md`, `LICENSE`, `package.json`, `tsconfig.json`, `next.config.ts`, `.gitignore`,
-  `.labs-package`; `public/mark.svg`; `src/app/layout.tsx` and `src/app/[[...slug]]/page.ts`;
+- **Download integrity:** `labs-static/sites/fenholm/fenholm-site.zip`, repackaged after the 15 Dec
+  rename: 454,364 bytes, SHA-256 `8ba17b99…1a45b6fa` (the package passes `next typegen` and
+  `tsc --noEmit`; `npm install` and `next build` were not re-run on it). `unzip -t`: **no errors**. 58 entries, of which **49 files** and 9 directories:
+  root `README.md`, `LICENSE`, `package.json`, `tsconfig.json`, `next.config.ts`, `.gitignore`;
+  `public/mark.svg`; `src/app/layout.tsx` and `src/app/[[...slug]]/page.ts`;
   `src/site/` with `SiteLayout.tsx`, `content.ts`, `marks.ts`, `tokens.ts`, `routes.ts`, `nav.ts`,
   `paths.ts`, `fonts.ts`, `README.md`, three CSS modules, eleven components, seven pages, five drawing
   modules with their stylesheet, and `fonts/` (three woff2 and `OFL.txt`). No `.env`, `node_modules` or `.next`. I compared
-  the 40 files under `src/site/` with `src/labs/sites/fenwright/`: identical except `paths.ts`, where
+  the 40 files under `src/site/` with `src/labs/sites/fenholm/`: identical except `paths.ts`, where
   `BASE_PATH` is set to `""` for standalone use, as intended. The ZIP is dated 13:45; lane L9's log
   shows `npm install` and `next build` (exit 0) on that package at 13:46. Doc 15 §5 still says "58
   files", an older count.
 - **Licence:** `LICENSE` puts the code under MIT and names the three asset files
   (`content.ts`, `drawing/examples.ts`, `marks.ts`) as outside it, under proposed terms pending
   legal review; fonts OFL. The doc 18 §8 finding about the brand name in `LICENSE` is fixed. The
-  `package.json` description still begins with the full item title ("Fenwright: an architecture
+  `package.json` description still begins with the full item title ("Fenholm: an architecture
   practice website: A complete…").
 - **Known limitations:** example contact form only; brand assets under unsettled terms; Practice
   page layout repetition open.
@@ -781,7 +783,7 @@ records 62 functional tests passing.
 ### 21 · Collections · supporting experience
 
 - **Purpose and originality:** five curated reading orders (Light and glass, Interfaces for AI
-  agents, Brand launch: Fenwright, Motion with purpose, Start a product), each with an editorial
+  agents, Brand launch: Fenholm, Motion with purpose, Start a product), each with an editorial
   cover and a stated reason for every piece. Individual collection pages at
   `/collections/<slug>`.
 - **Visual quality:** serif display title, a large cover plate, numbered contents. Calm and

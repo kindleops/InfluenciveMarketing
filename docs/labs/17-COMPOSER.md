@@ -283,7 +283,7 @@ letter at desktop, tablet or phone width, checked automatically (§10). Disposit
 | L13 · silent repair of bad fields; L14 · links encoded against the starting defaults; L15 · fixed `id="top"` and global class names in the export | Not changed in 0.2.0. L14 matters before any further default changes: encode against a frozen table of format-v1 defaults. | Deferred to the next Composer version, recorded here |
 
 **Deferred: starting the Composer from a kit's colours.** Review N9 and review 3 asked for a
-way to start from Fenwright or Halvarre colours. It is not in 0.2.0; it is deferred to the next
+way to start from Fenholm or Halvarre colours. It is not in 0.2.0; it is deferred to the next
 Composer version (§11) and the workspace's "What it is not" note says so.
 
 **Compositions** (all made from the same four components):
@@ -362,7 +362,7 @@ These need a founder decision and should wait until the Founding Collection is r
 
 1. **Start the Composer from a kit's colours** (deferred to the next Composer version, as
    review 3 recommends): accept the OKLCH palette tool's `?import=` format, which the kits
-   already read, as a pair and accent, so Fenwright or Halvarre palettes can start a
+   already read, as a pair and accent, so Fenholm or Halvarre palettes can start a
    composition. Raised in review N9; stated as not yet possible in the workspace.
 2. **More section types and parts** (feature rows, footer, editorial; spectral edge or silk
    field backgrounds; a glass navigation bar; a motion slot fed by the easing tool).

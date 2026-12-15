@@ -1,5 +1,7 @@
 # Ascervon Labs: handoff (15 Dec 2026)
 
+> **Note (15 Dec 2026):** Fenwright was renamed Fenholm on 15 Dec (doc 20 section 6). Older records (reviews, directives, refinement lanes, decisions and dated checks) keep the old name.
+
 Read this first. It is written for whoever picks Labs up next, with no other context. This repository is public, so it holds nothing confidential. The one private item, a security finding, was handed to the founder and the Phase II owner outside the repository; see "Open founder decisions".
 
 ## 1. What Labs is, and where it lives
@@ -104,11 +106,11 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 - **Other areas:**
   - tools in `src/labs/tools/`;
   - kits in `src/labs/kits/`;
-  - the site in `src/labs/sites/fenwright/` (packaged by `scripts/labs-package-site.mjs`);
+  - the site in `src/labs/sites/fenholm/` (packaged by `scripts/labs-package-site.mjs`);
   - the Composer in `src/labs/composer/`;
   - the Labs site chrome in `src/app/preview/labs/_site/`.
 - **Stable URL keys:**
-  - kits: Fenwright `p`, `i`, `a`, `c`; Halvarre `ink`, `paper`, `accent`, `board`; both `import`;
+  - kits: Fenholm `p`, `i`, `a`, `c`; Halvarre `ink`, `paper`, `accent`, `board`; both `import`;
   - width-axis headline: `ease`;
   - optical glass: `plate`, `tint`, `n`, `thick`, `bezel`, `disp`;
   - caustic field: `light`, `ink`, `scale`, `speed`, `focus`, `disp`, `seed`;
@@ -123,7 +125,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | `scripts/labs-verify.mjs --app <clean app>` | Installs every registry item from local files into a clean Next.js and shadcn app, runs `tsc`, `next build`, and Chromium, Firefox and WebKit checks (axe, console, overflow, running animations). Writes `docs/labs/verification/latest.json`. |
 | `scripts/labs-capture.mjs --out <dir> [--only a,b]` | Screenshots (1440 and 390 at double density, 768) and recordings by resource and interaction; both modes for components. |
 | `scripts/labs-previews.mjs` | Regenerates the posters in `labs-static/previews` (desktop, phone, tablet). It needs the dev server and takes about 20 minutes. |
-| `scripts/labs-package-site.mjs fenwright <out> --zip <file>` | Packages the example website as a standalone app. |
+| `scripts/labs-package-site.mjs fenholm <out> --zip <file>` | Packages the example website as a standalone app. |
 
 **Recreate the clean app.** It is not in the repository.
 
@@ -153,7 +155,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | Homepage "Light room" | Ray-traced WebGL installation. Its must-fix is fixed; the dark upper frame and edge artefacts still need the founder's eye and a real-GPU check. | `_site/home/` |
 | Explore, collections, favourites, releases, search, navigation, footer | Exhibition of five rooms plus an index, reviewed | `_site/discovery/`, `explore/`, `collections/` |
 | Tools (0.2.0) | Redesigned, self-tests pass | `tools/`, `src/labs/tools` |
-| Fenwright and Halvarre kits, Fenwright site | Films, material close-ups, ZIPs regenerated, asset files not under MIT | `kits/`, `src/labs/kits`, `src/labs/sites` |
+| Fenholm and Halvarre kits, Fenholm site | Films, material close-ups, ZIPs regenerated, asset files not under MIT | `kits/`, `src/labs/kits`, `src/labs/sites` |
 | Composer 0.2.0 | Experimental beta; technical review conditions met | `src/labs/composer`, doc 17 |
 | Asset protection | Implemented and verified | doc 15 §5 |
 | Infrastructure | Patches 01 to 09 proposed, not applied, measured in a copy | doc 16, `infra/` |
@@ -165,7 +167,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 
 1. **A private-surface security fix.** It was found during the infrastructure work and reported privately to the founder and the Phase II owner. Its details are deliberately not in this repository. The founder decides whether to commit it now or hold it for a remediation workstream.
 2. **History cleanup.** Should one sentence describing that issue be scrubbed from the history of commit `6bba061`, by force-pushing this branch? It was removed from the files but remains in history.
-3. **Fenwright name.** Fenwright or Fenholm: the name research rates Fenwright medium risk (doc 20).
+3. **Fictional practice name.** Decided 15 Dec: Fenholm, after preliminary name and visual-similarity research (doc 20 section 6). Not a clearance; the professional search is still open (`COUNSEL-BRIEF.md` C13).
 4. **Composer.** Include it in the Founding Collection as an experimental beta? Recommended: yes.
 5. **Infrastructure patches.** The Phase II owner applies them; recommended order in `infra/README.md`.
 6. **D4 navigation placement.** The Phase II owner allows no new top-level item; recommended: a Labs group under Research (doc 23).

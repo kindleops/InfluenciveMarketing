@@ -66,7 +66,7 @@ const FORMATS = [
 ];
 
 /** Pages captured where they sit at the top of the page (their own sticky header would cover a scrolled target). */
-const NATURAL = new Set(["site-fenwright"]);
+const NATURAL = new Set(["site-fenholm"]);
 
 /** Query strings to capture with, where the default state is hung elsewhere already. */
 const CAPTURE = {
@@ -86,9 +86,9 @@ const RULES = [
 const HINTS = {
   "playground-optical-glass": ["main canvas[aria-label]", "main canvas"],
   "playground-composer": ['main section[aria-label^="Preview at"]', 'main [aria-label*="preview" i]', "main canvas"],
-  "kit-fenwright": ["main section", "main svg[role=img]"],
+  "kit-fenholm": ["main section", "main svg[role=img]"],
   "kit-halvarre": ["main section", "main svg[role=img]"],
-  "site-fenwright": ["main section"],
+  "site-fenholm": ["main section"],
   "tool-oklch-palette": ['main section[aria-label="Scales"]', "main section[aria-label]"],
   "tool-easing-editor": ['main section[aria-label="Curve"]', "main section[aria-label]"],
   "tool-share-ready-head": ['main [aria-label="Previews and checks"]', "main section[aria-label]"],

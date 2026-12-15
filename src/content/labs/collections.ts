@@ -82,21 +82,21 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    slug: "brand-launch-fenwright",
-    title: "Brand launch: Fenwright",
+    slug: "brand-launch-fenholm",
+    title: "Brand launch: Fenholm",
     line: "A fictional architecture practice, from drawing conventions to a working website.",
     tone: "drawing",
     intro: [
-      "Fenwright is a fictional practice, made to show a complete launch. Its identity comes from the conventions of its own drawings: section lines, north points, and a red that marks new work.",
+      "Fenholm is a fictional practice, made to show a complete launch. Its identity comes from the conventions of its own drawings: section lines, north points, and a red that marks new work.",
       "Read in this order to see one set of rules become a brand, then a website, then the pages people share. Every artefact carries its fictional label.",
     ],
     items: [
       {
-        href: "/preview/labs/kits/fenwright",
+        href: "/preview/labs/kits/fenholm",
         note: "The identity: the mark, a lettered wordmark on the width axis, palette and type. Customise it and download the editable kit.",
       },
       {
-        href: "/preview/labs/sites/fenwright",
+        href: "/preview/labs/sites/fenholm",
         note: "The practice website built from the kit's tokens: drawn plates, project schedules and an essay. Its source imports nothing from Labs, so it can be taken whole.",
       },
       {

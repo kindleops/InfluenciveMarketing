@@ -17,7 +17,7 @@ export default function Page() {
       lede="Write a page's title, description, Open Graph tags and JSON-LD in one place, see them as a search result and a link card, and draw the 1200 × 630 social card in the browser."
       works={[
         { kind: "Tool", title: "OKLCH palette", href: "/preview/labs/tools/oklch-palette", note: "Sends its primary colour here as the social card accent." },
-        { kind: "Website · fictional", title: "Fenwright", href: "/preview/labs/sites/fenwright", note: "Every route of the example site carries a title and description: the head this tool writes." },
+        { kind: "Website · fictional", title: "Fenholm", href: "/preview/labs/sites/fenholm", note: "Every route of the example site carries a title and description: the head this tool writes." },
         { kind: "Tools", title: "All tools", href: "/preview/labs/tools", note: "What each tool exports and how they connect." },
       ]}
       info={{ code: item.code, title: item.title, version: item.version, license: item.license, description: item.description, href: item.href }}

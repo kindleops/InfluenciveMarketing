@@ -140,7 +140,7 @@ export function Customise({ cfg, set, reset, pal, onZip, onCorrect }: { cfg: Kit
           <ColourField label={pal.names.accent} role="accent" value={cfg.accent} against={pal.paper} need={4.5} onChange={(v) => set("accent", v)} />
           <ColourField label={pal.names.board} role="material" value={cfg.board} onChange={(v) => set("board", v)} />
           <p className={s.hint}>Ratios are against {pal.names.paper === "Surface" ? "the surface" : pal.names.paper}. Lichen, Frost, Polar night and the on-dark colours are derived to keep their own contrast targets.</p>
-          {/* Announced politely, as in the Fenwright kit; the book's own text and the fictional labels stay readable whatever is chosen. */}
+          {/* Announced politely, as in the Fenholm kit; the book's own text and the fictional labels stay readable whatever is chosen. */}
           <div className={s.checkBox} aria-live="polite">
             {failing.length ? (
               <p className={s.checkBad}>

@@ -100,7 +100,7 @@ reported 0 errors (40 files on Phase II, 52 on the merge).
 ### Exclusion and runtime checks
 
 - **Labs strings, build B.** `ascervon-labs`, `labs-static`, `Light room`, `/preview/labs`,
-  and also `Ascervon Labs`, `Halvarre`, `Fenwright`, `approval-gate`, `caustic`: **0 files**
+  and also `Ascervon Labs`, `Halvarre`, `Fenwright` (the kit's name then; renamed Fenholm on 15 Dec), `approval-gate`, `caustic`: **0 files**
   in `.open-next`. In `.next` the only hit is `.next/cache/.tsbuildinfo`, TypeScript's
   incremental cache written by the build's type-check: `tsconfig.build.json` includes
   `**/*.tsx`, so it lists the Labs source file names. It is a build cache, not part of the

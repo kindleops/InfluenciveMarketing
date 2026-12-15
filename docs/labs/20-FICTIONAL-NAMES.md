@@ -1,5 +1,7 @@
 # 20 · Fictional names: preliminary similarity research
 
+> **Note (15 Dec 2026):** Fenwright was renamed Fenholm on 15 Dec (section 6). Older records (reviews, directives, refinement lanes, decisions and dated checks) keep the old name; sections 2.2, 3.1 and 4 below keep it because they are the research on that name.
+
 Status: **preliminary research, not trademark clearance** (F-16D §8). It records what a general
 web search found on 14 Dec 2026 for every fictional brand, company, place and product name used
 in Labs examples, and recommends keeping or renaming each one. It makes no clearance claim of
@@ -47,7 +49,7 @@ renamed: that remains a founder decision.
 
 | Name | Used for (fictional) | Where | Risk | Recommendation |
 |---|---|---|---|---|
-| Fenwright (also "Fenwright Journal", "Fenwright site record") | Architecture practice (kit K3, site W1); its journal and survey record as citation sources | kits, site, citation `content.ts` | **Medium** | Founder decision. Research recommends a rename before public use; preferred Fenholm. The journal and record names follow that decision. |
+| Fenholm (also "Fenholm Journal", "Fenholm site record"); formerly Fenwright | Architecture practice (kit K3, site W1); its journal and survey record as citation sources | `src/labs/kits/fenholm`, `src/labs/sites/fenholm`, citation `content.ts` | Low to medium | Renamed 15 Dec (section 6). Keep pending the professional search, which should include Fenholme Limited and Holme Fen. Fenwright itself stays rated medium. |
 | Halvarre | Small-batch skincare (kit K5) | `src/labs/kits/halvarre`, kit page | Low | Keep |
 | Halvarre colour names (Night spruce, Rosehip, Meltwater, Peat and the rest) | Palette names in the kit | `src/labs/kits/halvarre/brand.ts` | Low | Keep |
 | Datumvale, Datumvale Plan | Building-records company; its drawing app and survey-to-handover platform | mega-menu, command palette, approval gate, discovery cards, Composer "Launch" preset, mega-menu example | Low to medium | Keep pending the professional search; note Datvale (below) |
@@ -110,7 +112,7 @@ fictional practice appears to be in. The round-two citation demo makes the overl
 quotes a Fenwright "condition survey", which is the kind of document a building surveyor
 produces. The clothing marks are a different field.
 
-**Risk: medium.** **Status: not renamed; founder decision.** The research recommendation is
+**Risk: medium.** **Status: renamed Fenholm on 15 Dec 2026 (section 6).** Recorded below as it stood on 14 Dec. The research recommendation is
 unchanged: rename before public use. The identity does not depend on the name; the lettered
 wordmark and lockups would be redrawn, and the slug would change. Alternatives, each given a
 first search:
@@ -351,7 +353,7 @@ This lane writes documents only. If the founder accepts the open recommendations
 
 | Name | Owning lane | Files |
 |---|---|---|
-| Fenwright (founder decision) | L9, and L4 for the citation sources | `src/labs/kits/fenwright/**`, `src/labs/sites/fenwright/**`, `labs-static/kits/fenwright/**`, `labs-static/sites/fenwright/**`, kit and site pages, slugs, registry and catalogue entries, doc 10; `ui/citation-answer/content.ts` |
+| Fenwright (done 15 Dec: renamed Fenholm, section 6) | L9, and L4 for the citation sources | `src/labs/kits/fenwright/**`, `src/labs/sites/fenwright/**`, `labs-static/kits/fenwright/**`, `labs-static/sites/fenwright/**`, kit and site pages, slugs, registry and catalogue entries, doc 10; `ui/citation-answer/content.ts` |
 | Fallowmere | L7 | `src/labs/composer/registry.ts`, `schema.ts`, `src/app/preview/labs/playgrounds/composer/Composer.tsx`, `docs/labs/17-COMPOSER.md` |
 | Field 4 | L7 | `src/labs/composer/schema.ts` |
 | Solid Wall Retrofit Group | L4 | `src/app/preview/labs/ui/citation-answer/content.ts` (and its `[swrg]` key if renamed) |
@@ -374,10 +376,17 @@ way.
 - Fallowmere is renamed **Wrenmoor** in the Composer (default brand, Elevation preset, export).
 - Solid Wall Retrofit Group is renamed **Lathbrook Masonry Circle** in the citation demo.
 - "Field 4, a fictional instrument" now reads "The Datumvale model 4 survey scanner, a fictional product".
-- Fenwright is unchanged: the founder's decision.
+- Fenwright is unchanged: the founder's decision (until 15 Dec; see the last item).
 - Wrenmoor was then replaced by **Harrowfield**, the research's second alternative, because the
   main Ascervon site already uses "Wrenmoor House" as a fictional hotel in its hospitality
   pages (`src/components/stage3/hospitality/*`), and the Composer's studio should not share it.
+- Fenwright was renamed **Fenholm** on 15 Dec, after the research in section 6: kit, site, slugs and
+  paths, registry and catalogue, marks (the lettered wordmark redrawn; the mark unchanged), ZIPs,
+  posters, the citation sources ("Fenholm Journal", "Fenholm site record"), and the token
+  prefix (`--fw-*` became `--fh-*`). Old kit, site (subpages included) and collection paths
+  redirect to the new ones with their query string, the site's old `fw-*` customiser keys
+  becoming `fh-*` (`src/app/preview/labs/_site/legacy.ts`); the site also still reads `fw-*`
+  keys directly; favourites saved under the old paths are rewritten when read.
 
 ## 6. Revision 3 (15 Dec 2026): Fenholm against Fenwright
 

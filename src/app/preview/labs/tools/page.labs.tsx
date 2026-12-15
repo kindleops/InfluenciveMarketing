@@ -61,7 +61,7 @@ const STATIONS: Station[] = [
       { file: "Contrast matrix", what: "every step against every step, AA and AAA marked" },
     ],
     links: [
-      { title: "Fenwright brand kit", href: "/preview/labs/kits/fenwright", what: "primary, accent, ink, paper and neutral" },
+      { title: "Fenholm brand kit", href: "/preview/labs/kits/fenholm", what: "primary, accent, ink, paper and neutral" },
       { title: "Halvarre brand kit", href: "/preview/labs/kits/halvarre", what: "the same five roles" },
       { title: "Share-ready head", href: head.href, what: "primary as the social card accent" },
     ],
@@ -106,7 +106,7 @@ const STATIONS: Station[] = [
     ],
     links: [
       { title: "OKLCH palette", href: oklch.href, what: "sends its primary here as the card accent" },
-      { title: "Fenwright example website", href: "/preview/labs/sites/fenwright", what: "every route carries the title and description this tool checks" },
+      { title: "Fenholm example website", href: "/preview/labs/sites/fenholm", what: "every route carries the title and description this tool checks" },
     ],
   },
   {
@@ -130,7 +130,7 @@ const STATIONS: Station[] = [
 ];
 
 const HANDOFFS: { from: string; to: string; carries: string; form: string }[] = [
-  { from: "OKLCH palette", to: "Fenwright and Halvarre brand kits", carries: "Five roles: primary, accent, ink, paper, neutral", form: "?import=primary:#…,accent:#…,ink:#…,paper:#…,neutral:#…" },
+  { from: "OKLCH palette", to: "Fenholm and Halvarre brand kits", carries: "Five roles: primary, accent, ink, paper, neutral", form: "?import=primary:#…,accent:#…,ink:#…,paper:#…,neutral:#…" },
   { from: "OKLCH palette", to: "Share-ready head", carries: "The primary colour, as the social card accent", form: "?accent=#…" },
   { from: "Easing editor", to: "Width-axis headline", carries: "The CSS easing, cubic-bezier() or linear()", form: "?ease=cubic-bezier(…)" },
   { from: "Optical glass playground", to: "Optical glass component", carries: "Profile, bezel, thickness, index, dispersion, frost, radius, light, plate", form: "?profile=…&bezel=…&n=…" },

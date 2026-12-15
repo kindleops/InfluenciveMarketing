@@ -1,7 +1,7 @@
 # 10 · Brand Studio and the initial branding kit collection
 
 Revised for F-13D-LABS §06: browser-only, no paid generative AI, deterministic wordmark and
-geometric experiments. Founding Collection kits: **Fenwright (K3)** and **Halvarre (K5)**.
+geometric experiments. Founding Collection kits: **Fenholm (K3)** and **Halvarre (K5)**.
 The interactive studio is collection C6.
 
 Status: proposal. Every brand below is **fictional**, made by Ascervon Labs as an example.
@@ -56,7 +56,7 @@ DTCG tokens, CSS variables; a guidelines PDF built from template M2; a ZIP of al
 |---|---|---|---|---|---|---|---|
 | K1 | **Teskwell** | Grid-scale battery storage hardware | "Stored daylight": the identity is a charge curve; the mark is a cell drawn as a stacked bar that fills with state | Graphite `#1b1d1f`, cell white `#f2f1ec`, charge amber `#f2a516`, grid blue `#2c5d8f` | Archivo (expanded for display), IBM Plex Mono for specifications | An equipment nameplate and a site hoarding panel | Engineering |
 | K2 | **Marrowby** | Neighbourhood bakery and café group | "Baked this morning": hand-set timetables of what comes out of the oven when | Crust `#7a3e1d`, flour `#f6efe2`, rye `#3b2a20`, sour cherry `#b3263a` | Newsreader (display optical size), Schibsted Grotesk | Bread bags, a daily oven board, a loyalty card | Editorial, Commercial |
-| K3 | **Fenwright** | Architecture practice | "Drawn to be built": an identity made from the practice's drawing conventions (section lines, north points, title blocks) | Architectural white `#f3f2ee`, drawing ink `#16181a`, survey red `#c8452f`, concrete `#a7a39b` | Archivo (narrow widths), Newsreader for essays | A drawing title block, a project board, a site sign | Engineering, Editorial |
+| K3 | **Fenholm** | Architecture practice | "Drawn to be built": an identity made from the practice's drawing conventions (section lines, north points, title blocks) | Architectural white `#f3f2ee`, drawing ink `#16181a`, survey red `#c8452f`, concrete `#a7a39b` | Archivo (narrow widths), Newsreader for essays | A drawing title block, a project board, a site sign | Engineering, Editorial |
 | K4 | **Quillmere** | Treasury software for small finance teams | "Every figure has a source": numbers set in tabular type, each with a footnote mark leading to its origin | Ledger navy `#14213d`, paper `#faf8f3`, reconcile green `#2f7d5b`, variance vermilion `#d64a2b` | Schibsted Grotesk with tabular figures, IBM Plex Mono for amounts | A product dashboard hero, a monthly statement, an onboarding email | Commercial |
 | K5 | **Halvarre** | Small-batch skincare from the north | "Cold light, few ingredients": a restrained apothecary system with a label grid that lists every ingredient | Snow `#f4f4f1`, spruce `#23362f`, lingonberry `#9e2a3a`, birch `#d8cdb8` | Newsreader (text and display), Archivo (light, wide) for labels | A bottle label and carton, a shelf card, a product page | Luxury, Creative |
 
@@ -102,7 +102,7 @@ and company registers before publication.
 |---|---|
 | Teskwell | No result for the exact name; only differently spelled names |
 | Marrowby | No result for the exact name; nearby place names (Garrowby, Moorby, Harrowby) |
-| Fenwright | No firm of that name found; differently named architecture firms only |
+| Fenholm | Searched 15 Dec (doc 20 section 6): no exact match; nearest Fenholme Limited (UK property letting) and Holm-named architecture practices abroad |
 | Quillmere | No result for the exact name; game characters with different names |
 | Halvarre | No result for the exact name; Nordic given names and a game character with different spellings |
 

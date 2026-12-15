@@ -7,7 +7,7 @@ import { instrument, newsreaderItalic } from "./fonts";
 import s from "./experience.module.css";
 
 /* Experience mode: the citation answer as the reading view of a practice
-   library. Fenwright is a fictional architecture practice; the question,
+   library. Fenholm is a fictional architecture practice; the question,
    sources and passages are example data written for this page.
    - The answer is the shipped component, set as a long read. The margin is
      information design computed from the same data: which paragraph rests on
@@ -46,7 +46,7 @@ export function Experience({ still = false }: { still?: boolean }) {
     <div className={`${s.root} ${instrument.variable} ${newsreaderItalic.variable}`}>
       <header className={s.bar}>
         <span className={s.brand}>
-          <span className={s.word}>Fenwright</span>
+          <span className={s.word}>Fenholm</span>
           <span className={s.room}>Library</span>
         </span>
         <span className={s.search} aria-hidden="true">

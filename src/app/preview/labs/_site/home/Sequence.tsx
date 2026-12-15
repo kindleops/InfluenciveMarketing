@@ -34,8 +34,8 @@ const STOPS: Stop[] = [
     crop: "center top",
   },
   {
-    href: "/preview/labs/sites/fenwright",
-    title: "Fenwright",
+    href: "/preview/labs/sites/fenholm",
+    title: "Fenholm",
     note: "An architecture practice with a complete website, its elevations and plans drawn in code. Take the source and make it yours.",
     act: "Visit the site",
     crop: "center 30%",

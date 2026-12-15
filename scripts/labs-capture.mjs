@@ -177,7 +177,7 @@ const TARGETS = [
     path: "/preview/labs/tools/oklch-palette",
     interactions: [
       { name: "build-scale", act: async (p) => { await sliderKeys(p, 0, rep("ArrowRight", 20)); await sliderKeys(p, 1, rep("ArrowRight", 10)); await scroll(p, 1600); } },
-      { name: "hand-off-to-kit", act: async (p) => { await scroll(p, 2600); await click(p, "link", /Fenwright/); await wait(p, 3500); } },
+      { name: "hand-off-to-kit", act: async (p) => { await scroll(p, 2600); await click(p, "link", /Fenholm/); await wait(p, 3500); } },
     ],
   },
   {
@@ -204,11 +204,11 @@ const TARGETS = [
     ],
   },
   {
-    resource: "kit-fenwright",
-    path: "/preview/labs/kits/fenwright",
+    resource: "kit-fenholm",
+    path: "/preview/labs/kits/fenholm",
     interactions: [
       { name: "launch-sequence", act: async (p) => { await scroll(p, 5200, 100, 110); } },
-      { name: "imported-palette", path: "/preview/labs/kits/fenwright?import=primary:%231f6feb,accent:%23e3a008,ink:%23101418,paper:%23f6f4ef,neutral:%238a8f98", act: async (p) => { await wait(p, 1500); await scroll(p, 3000); } },
+      { name: "imported-palette", path: "/preview/labs/kits/fenholm?import=primary:%231f6feb,accent:%23e3a008,ink:%23101418,paper:%23f6f4ef,neutral:%238a8f98", act: async (p) => { await wait(p, 1500); await scroll(p, 3000); } },
       { name: "phone-launch", viewport: PHONE, act: async (p) => { await scroll(p, 5000, 140, 100); } },
     ],
   },
@@ -222,8 +222,8 @@ const TARGETS = [
     ],
   },
   {
-    resource: "site-fenwright",
-    path: "/preview/labs/sites/fenwright",
+    resource: "site-fenholm",
+    path: "/preview/labs/sites/fenholm",
     interactions: [
       { name: "browse-pages", act: async (p) => { await scroll(p, 2400); for (const n of ["Projects", "Practice", "Journal"]) { await click(p, "link", n); await wait(p, 1800); await scroll(p, 1200); } } },
       { name: "phone", viewport: PHONE, act: async (p) => { await scroll(p, 3200, 140, 90); } },

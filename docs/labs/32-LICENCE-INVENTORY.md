@@ -33,9 +33,9 @@ after. `header` asks the check to confirm the file's first-lines header (MIT or 
 `zips`; a member that is a copy of a repository file points to that file (`map`) and inherits its
 entry. Downloads built only in the browser are listed under `generated`.
 
-**Fenwright or Fenholm.** The rename is a founder decision being prepared in parallel. Every
-Fenwright entry is keyed on a path containing `fenwright`; after a rename, replace the slug
-throughout the manifest. The check then fails on any file no rule covers and on any rule that no
+**Fenholm.** The architecture practice was renamed Fenholm on 15 Dec (doc 20 section 6), and
+every entry for it is now keyed on a path containing `fenholm`; after any further rename, replace
+the slug throughout the manifest. The check then fails on any file no rule covers and on any rule that no
 longer matches a file, so nothing is left behind silently.
 
 ## 2. Counts
@@ -81,9 +81,9 @@ MIT header (25 files) counts as MIT.
 |---|---|
 | Registry items | 35 |
 | Single static downloads | 25 |
-| Fenwright kit ZIP | 12 |
+| Fenholm kit ZIP | 12 |
 | Single kit files downloaded from the kit pages | 2 |
-| Fenwright site ZIP | 41 |
+| Fenholm site ZIP | 41 |
 | Labs pages (served, not offered for download) | 391 |
 | Repository only | 31 |
 
@@ -91,8 +91,8 @@ MIT header (25 files) counts as MIT.
 
 | Archive | Members | By class and licence |
 |---|---|---|
-| Fenwright kit ZIP (`labs-static/kits/fenwright/fenwright-kit.zip`) | 29 | 17 brand assets and 4 illustrations (proposed kit terms); 3 fonts (OFL 1.1); 2 licence texts; 1 README (proposed kit terms); 1 CSS (MIT); 1 token file (MIT) |
-| Fenwright site ZIP (`labs-static/sites/fenwright/fenwright-site.zip`) | 49 | 38 code (MIT); 3 brand assets and 1 illustration (proposed kit terms); 3 fonts (OFL 1.1); 2 READMEs (MIT); 2 licence texts |
+| Fenholm kit ZIP (`labs-static/kits/fenholm/fenholm-kit.zip`) | 29 | 17 brand assets and 4 illustrations (proposed kit terms); 3 fonts (OFL 1.1); 2 licence texts; 1 README (proposed kit terms); 1 CSS (MIT); 1 token file (MIT) |
+| Fenholm site ZIP (`labs-static/sites/fenholm/fenholm-site.zip`) | 49 | 38 code (MIT); 3 brand assets and 1 illustration (proposed kit terms); 3 fonts (OFL 1.1); 2 READMEs (MIT); 2 licence texts |
 | Halvarre kit ZIP (built in the browser; the check builds it with the default settings) | 25 | 16 brand assets, 3 illustrations, 2 documents and 1 settings file (proposed kit terms); 1 CSS (MIT); 1 token file (MIT); 1 licence text |
 
 ### 2.4 Downloads built in the browser and not stored
@@ -109,14 +109,14 @@ MIT header (25 files) counts as MIT.
 
 - **Code.** Component, runtime, tool, kit-builder, site and Composer source is MIT (D2, approved),
   with the header `MIT licence · Copyright (c) 2026 Ascervon`. Registry items embed it verbatim.
-  The open exception is the Fenwright site's page and component code: MIT-headed, but several
+  The open exception is the Fenholm site's page and component code: MIT-headed, but several
   of those files hold brand copy (L12).
   Labs page code is compiled into pages and not offered as source; without a header it stays
   all rights reserved. The copyright line names "Ascervon" as a placeholder until the legal entity
   name is decided.
 - **Fonts.** Seven OFL 1.1 families, all third party: Archivo, Newsreader, Schibsted Grotesk,
   IBM Plex Mono, Inter, Instrument Serif and Geist Mono (holders and sources in the manifest).
-  Only IBM Plex Mono declares a Reserved Font Name ("Plex"). The Fenwright kit and site ZIPs
+  Only IBM Plex Mono declares a Reserved Font Name ("Plex"). The Fenholm kit and site ZIPs
   bundle Archivo and Newsreader with `OFL.txt` beside them. The Halvarre kit bundles no fonts.
 - **Illustrations and brand assets.** All are original: marks drawn from geometry, procedural
   botanical plates and rooms, drawings generated from one building model, campaign applications.
@@ -136,21 +136,21 @@ MIT header (25 files) counts as MIT.
 
 | # | Gap | State | Next step |
 |---|---|---|---|
-| L0 | The site ZIP's `LICENSE` excluded from MIT only the source files with the brand-asset header, so `public/mark.svg` (the Fenwright mark) read as MIT; the ZIP also shipped the packaging script's internal `.labs-package` marker | **Fixed** in `3c5bae8`: the packaging script names every `public/` file in the carve-out and leaves the marker out; the ZIP was regenerated with the repository's script | None |
+| L0 | The site ZIP's `LICENSE` excluded from MIT only the source files with the brand-asset header, so `public/mark.svg` (the Fenholm mark) read as MIT; the ZIP also shipped the packaging script's internal `.labs-package` marker | **Fixed** in `3c5bae8`: the packaging script names every `public/` file in the carve-out and leaves the marker out; the ZIP was regenerated with the repository's script | None |
 | L1 | IBM Plex Mono: subset WOFF2 files still named "IBM Plex Mono" under a Reserved Font Name | Open | Counsel C9; options: unmodified upstream files, or another family |
 | L2 | `src/fonts` holds a licence summary, not the full OFL text, beside the served webfonts | Open | Counsel C9b: whether embedded metadata meets OFL condition 2 for webfonts |
-| L3 | Single-file downloads (the six static Fenwright mark SVGs, single kit files from the kit pages) carry the fictional notice but no licence statement; only the ZIPs include `LICENSE.txt` | Proposed fix | Add a one-line terms comment to the mark builders, as the Fenwright application SVGs already have, once counsel settles the wording |
+| L3 | Single-file downloads (the six static Fenholm mark SVGs, single kit files from the kit pages) carry the fictional notice but no licence statement; only the ZIPs include `LICENSE.txt` | Proposed fix | Add a one-line terms comment to the mark builders, as the Fenholm application SVGs already have, once counsel settles the wording |
 | L4 | Tool exports, the component example file and the playground PNG state no licence | Proposed fix | Add an MIT-0 line to code exports after counsel (C19) |
 | L5 | Halvarre `brand.ts` (palette names, products, the fictional line) and `guidelines.ts` (writes the guidelines the kit licence covers) carry the MIT header | Open | Counsel chooses among doc 18 §6.3 options; the kit lane changes headers |
-| L6 | The kit `OFL.txt` and Fenwright kit `LICENSE.txt` call the Archivo and Newsreader subsets "unmodified"; the OFL FAQ treats subsetting as modification | Open | No Reserved Font Name is involved; counsel to confirm the wording (C9c). Changing it needs the kit ZIP rebuilt in the browser |
+| L6 | The kit `OFL.txt` and Fenholm kit `LICENSE.txt` call the Archivo and Newsreader subsets "unmodified"; the OFL FAQ treats subsetting as modification | Open | No Reserved Font Name is involved; counsel to confirm the wording (C9c). Changing it needs the kit ZIP rebuilt in the browser |
 | L7 | `src/fonts/LICENSES.md` names Vercel as Geist Mono's copyright holder; the font's embedded name table says "The Geist Project Authors" | Found | Correct the summary when the fonts are next touched (shared with the site) |
 | L8 | The ten component `example.tsx` files have no licence header | Not distributed today | Add the MIT header before any is distributed |
-| L9 | The Fenwright kit `LICENSE.txt` lists brand-asset categories but not `README.txt` | Minor | Name it when the kit text is next revised |
+| L9 | The Fenholm kit `LICENSE.txt` lists brand-asset categories but not `README.txt` | Minor | Name it when the kit text is next revised |
 | L10 | Doc 18 is out of date in two places: §1 says the Composer export states no licence for the file (the header now states MIT-0), and §8 says `marks.ts` and `content.ts` carry MIT headers (they carry the brand-asset header, and the package `LICENSE` names them) | Doc out of date | Counsel brief reflects the current state; doc 18 can be corrected with the next licensing edit |
 | L11 | The repository is public, so un-headed page code and the brand-asset source files are readable by anyone | Founder action in progress (private visibility, E9, doc 33) | Counsel C21 |
-| L12 | The Fenwright site's page and component files under the MIT header (19 files: `SiteLayout.tsx`, `components/*.tsx`, `pages/*.tsx`) include several that hold literal brand copy, for example the footer line "Drawn to be built" and the practice, contact and projects text. Under the headers as they stand, that copy reads as MIT, while the same kind of text in `content.ts` is under the proposed kit terms | Open (entry `fenwright-site-pages`) | Counsel C20; if the split by file is kept, the site lane moves the copy into `content.ts`, which also changes the site ZIP |
+| L12 | The Fenholm site's page and component files under the MIT header (19 files: `SiteLayout.tsx`, `components/*.tsx`, `pages/*.tsx`) include several that hold literal brand copy, for example the footer line "Drawn to be built" and the practice, contact and projects text. Under the headers as they stand, that copy reads as MIT, while the same kind of text in `content.ts` is under the proposed kit terms | Open (entry `fenholm-site-pages`) | Counsel C20; if the split by file is kept, the site lane moves the copy into `content.ts`, which also changes the site ZIP |
 
-The Fenwright kit ZIP is built in the browser, so changing anything in it needs the dev server
+The Fenholm kit ZIP is built in the browser, so changing anything in it needs the dev server
 and a fresh download from the kit page. It has its `LICENSE.txt` and `fonts/OFL.txt`; no notice
 file is missing, so it was not regenerated.
 
@@ -160,7 +160,7 @@ These are the counsel questions the manifest points to. The full list, with cont
 `COUNSEL-BRIEF.md`: kit licence terms (C1, C2), separating assets from MIT code (C20), MIT
 notices in compiled bundles (C3), IBM Plex Mono and webfont notices (C9), fictional names
 (C13 to C15), Composer and tool exports (C5, C6, C19), commercial tiers (C7, C8, C18),
-registration-gated downloads and consent records (C2, C17), the Fenwright site's brand copy in
+registration-gated downloads and consent records (C2, C17), the Fenholm site's brand copy in
 MIT-headed files (C20, L12), and the public repository (C21).
 
 ## 6. How the check runs
@@ -193,4 +193,4 @@ its source usually means the ZIP needs regenerating.
 
 When it fails: add or correct the entry in `licences.manifest.json` (a new file type, a new kit or
 resource, a rename), or fix the file or ZIP. Regenerate the site ZIP with
-`node scripts/labs-package-site.mjs fenwright <empty folder outside the repository> --zip labs-static/sites/fenwright/fenwright-site.zip`.
+`node scripts/labs-package-site.mjs fenholm <empty folder outside the repository> --zip labs-static/sites/fenholm/fenholm-site.zip`.

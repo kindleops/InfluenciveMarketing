@@ -278,7 +278,7 @@ function Handoff({ roles }: { roles: RolePick[] }) {
             Primary as a social card accent
           </a>
           <p className={s.hint}>
-            Change a seed&apos;s role above to change what travels: the Accent role, for instance, picks the accent. Fenwright and Halvarre are fictional brands; the link
+            Change a seed&apos;s role above to change what travels: the Accent role, for instance, picks the accent. Fenholm and Halvarre are fictional brands; the link
             only carries colours.
           </p>
         </div>

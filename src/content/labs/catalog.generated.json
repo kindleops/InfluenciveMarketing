@@ -307,14 +307,14 @@
   },
   {
     "kind": "kit",
-    "slug": "fenwright",
+    "slug": "fenholm",
     "code": "K3",
-    "title": "Fenwright brand kit",
+    "title": "Fenholm brand kit",
     "description": "A complete identity system for a fictional architecture practice, made from drawing conventions and presented as a launch: a construction sheet inked one revision at a time, then the guidelines (lettered wordmark, section-marker mark with its geometry, palette with WCAG pairs, type, grid, drawing language, voice), a launch campaign (stationery, drawing-tube packaging, site signage, social posts and a live miniature of the example website), DTCG tokens, printable guidelines and a ZIP of every file. Customisable in the browser; accepts a palette from the OKLCH tool.",
     "category": "Brand kit",
     "family": null,
     "collection": "C0",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "Proposed brand-asset terms, pending legal review; MIT (tokens and CSS)",
     "status": "founding collection",
     "tags": [
@@ -326,7 +326,7 @@
       "fictional"
     ],
     "fictional": true,
-    "href": "/preview/labs/kits/fenwright",
+    "href": "/preview/labs/kits/fenholm",
     "released": null
   },
   {
@@ -405,14 +405,14 @@
   },
   {
     "kind": "site",
-    "slug": "fenwright",
+    "slug": "fenholm",
     "code": "W1",
-    "title": "Fenwright: an architecture practice website",
+    "title": "Fenholm: an architecture practice website",
     "description": "A complete example website for a fictional architecture practice: home with an assembling axonometric and a movable section, projects register, three project pages with drawn plates and schedules, practice, journal essay and an example contact form. Every drawing is generated from one building model in SVG.",
     "category": "Example website",
     "family": null,
     "collection": "C0",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT (source code); proposed brand-asset terms, pending legal review (words, drawings, identity)",
     "status": "founding collection",
     "tags": [
@@ -424,7 +424,7 @@
       "next.js"
     ],
     "fictional": true,
-    "href": "/preview/labs/sites/fenwright",
+    "href": "/preview/labs/sites/fenholm",
     "released": null
   },
   {
@@ -436,7 +436,7 @@
     "category": null,
     "family": null,
     "collection": "C0",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "MIT",
     "status": "founding collection",
     "tags": [

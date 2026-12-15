@@ -130,7 +130,7 @@ recommendation.
 
 ### 3.3 Complete website templates
 
-- **What:** today, free *example websites* for fictional brands (Fenwright, doc 14), with
+- **What:** today, free *example websites* for fictional brands (Fenholm, doc 14), with
   MIT code and kit assets under the kit licence. A premium template would be a larger,
   production-oriented site (more page types, a content model, a CMS adapter, a deployment
   guide), clearly a different product.
@@ -175,7 +175,7 @@ recommendation.
 
 ### 3.5 Brand identity kits
 
-- **What:** today, free fictional kits (Fenwright, Halvarre) as reference material.
+- **What:** today, free fictional kits (Fenholm, Halvarre) as reference material.
 - **Value of the free kits:** a complete demonstration of how an identity system holds
   together, with tokens developers can use (doc 10 §2).
 - **Why selling identities would not be honest:** a kit's marks belong to a fictional
