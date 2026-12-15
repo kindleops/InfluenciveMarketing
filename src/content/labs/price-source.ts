@@ -1,0 +1,41 @@
+/* Ascervon Labs: where a product page gets a price from.
+
+   This public repository holds no prices (HANDOFF §3; F-18D §6: prices stay
+   configurable and unpublished). priceFor() is the one place a page asks for
+   one, and here it always answers null: the pages then say that pricing is to
+   be announced. The commerce module (Phase II's catalogue, with amounts in the
+   database only) replaces this implementation and supplies test-mode prices
+   for the test checkout; it never writes an amount into this file.
+
+   The page code must handle null everywhere. */
+
+import type { EditionId } from "./products";
+
+export type Price = {
+  /** Integer amount in the currency's minor unit. */
+  amountMinor: number;
+  /** ISO 4217 code. */
+  currency: string;
+  /** "test" while payments are in test mode; live prices need the founder's decision (act.stripe_live). */
+  mode: "test" | "live";
+  /** One-time, or the renewal interval for a subscription. */
+  interval: "once" | "year" | "month";
+  /** How long updates are included, in months, if the price includes them. */
+  updatesMonths?: number;
+};
+
+/** The price of one edition of one product, or null when none is set. Null in this repository. */
+export function priceFor(slug: string, edition: EditionId): Price | null {
+  void slug;
+  void edition;
+  return null;
+}
+
+/** The words a page shows for a price: honest about null and about test mode. */
+export function priceWords(price: Price | null): { figure: string | null; note: string } {
+  if (!price) return { figure: null, note: "Pricing to be announced. Prices are set before release and shown here before anyone can buy." };
+  const fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: price.currency });
+  const figure = fmt.format(price.amountMinor / 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2));
+  const per = price.interval === "once" ? "one-time" : `per ${price.interval}`;
+  return { figure, note: price.mode === "test" ? `Test price, ${per}: not an offer, nothing can be charged` : per };
+}
