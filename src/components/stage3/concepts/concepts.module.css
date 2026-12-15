@@ -1,6 +1,0 @@
-/* Private review control only. */
-.switch { position: fixed; inset: auto 16px 16px auto; z-index: 70; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(13 14 17 / 0.86); border: 1px solid rgb(255 255 255 / 0.14); backdrop-filter: blur(10px); }
-.switchL { padding-inline: 10px 6px; font: 500 12px/1 var(--s3-mono); color: #8a8984; }
-.switch a { inline-size: 36px; block-size: 36px; display: grid; place-items: center; border-radius: 999px; color: #bdbcb7; text-decoration: none; font: 600 13px/1 var(--s3-sans); }
-.switch a:hover { color: #fff; background: rgb(255 255 255 / 0.06); }
-.switch a[aria-current="page"] { color: #fff; background: var(--s3-accent); }

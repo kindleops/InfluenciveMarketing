@@ -30,8 +30,12 @@ export type HistoryItem = { requestId: string; label: string; status: number; ms
 const SHORT_RUN_REAL = 3400;
 /** How long a finished run stays on screen before the next one, while the page plays on its own. */
 const HOLD_MS = 3600;
-/** Time the opening drawing takes to construct itself before packets move. */
-export const CONSTRUCT_MS = 1500;
+/**
+ * Pause before the clock starts. The drawing is complete from the first
+ * paint (it no longer builds itself), so the packet moves almost at once;
+ * this only lets the first frame settle.
+ */
+export const START_MS = 400;
 /** Where the page opens: the first run, mid-transaction. */
 const OPEN_AT = 22.6;
 

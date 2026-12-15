@@ -56,7 +56,7 @@ npm run env:manifest                                           # regenerates doc
 ## 4. Browser capture tooling (`docs/handoff/tooling/`)
 | File | Purpose |
 |---|---|
-| `routes.json` | 290 routes (family, tier, auth), updated 15 Dec: the 270 audited on 13 Dec, less one bogus entry, plus 8 workspace routes and the 13 `/preview` pages. `{opp}`, `{co}`, `{ct}`, `{pro}`, `{agr}`, `{prj}` and `{aud}` are record IDs: replace them with IDs from the database being captured (a lifecycle e2e run creates one of each). |
+| `routes.json` | 286 routes (family, tier, auth), updated 15 Dec: the 270 audited on 13 Dec, less one bogus entry, plus 8 workspace routes and the 13 `/preview` pages, less the four previews retired in Wave 1 (`/preview/home-stage3`, `/preview/home/concept/{a,b,c}`; restore from 8ee4138). `{opp}`, `{co}`, `{ct}`, `{pro}`, `{agr}`, `{prj}` and `{aud}` are record IDs: replace them with IDs from the database being captured (a lifecycle e2e run creates one of each). |
 | `slice.py` | Cuts `*.full.jpg` captures into readable segments (`python3 -I slice.py <shots> <segments>`). |
 | `frames.cjs` | Viewport frames down a page too tall for one screenshot, such as `/preview/home` on a phone (`node frames.cjs <base> <route> <outDir> <slug>`). |
 | `capture.cjs` | Desktop 1440×900 at DPR 1 and phone 390×844 at DPR 2. Captures first-viewport and full-page JPEGs and `results.json` (status, LCP, CLS, JS, overflow and template-pattern counts). Signed-in routes need a `staff-state.json` storage state from a local staff login. Set `CHROMIUM=/opt/pw-browsers/chromium` when the pinned Playwright's browser is missing. |

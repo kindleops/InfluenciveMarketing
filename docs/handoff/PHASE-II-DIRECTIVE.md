@@ -246,8 +246,9 @@ It asked for:
 - the concepts: 9505499, 9ed130e, 72a16ed, d9c89b6;
 - the storyboard: fbfc65f.
 
-**Then superseded by G.** The concepts stay privately at `/preview/home/concept/{a,b,c}`
-and `/preview/home/hero/{b,c}`.
+**Then superseded by G.** The concepts stayed privately at `/preview/home/concept/{a,b,c}`
+and `/preview/home/hero/{b,c}`. The three concepts were retired from the build in Wave 1
+(15 Dec) and are kept in git history (restore from 8ee4138).
 
 The founder's "Ascervon Labs: Founder Creative Review" (same day) was passed verbatim to
 the Labs session, which reports it was already implemented on `claude/ascervon-labs`.

@@ -63,6 +63,10 @@
 .l_fail .lName { fill: #ffb4a3; }
 .l_fail .lMetric { fill: var(--be-ver); }
 .l_skip { opacity: 0.45; }
+.mark circle { fill: #08090a; stroke: rgba(75, 246, 161, 0.7); stroke-width: 1.1; }
+.mark text { font-family: var(--s3-sans); font-variation-settings: "wdth" 80; font-weight: 640; font-size: 11.5px; fill: var(--be-ph); }
+.column .mark text { font-size: 10.5px; }
+.l_skip .mark { opacity: 0.7; }
 .waitText { font-family: var(--s3-mono); font-size: 13px; fill: var(--be-ph); }
 
 /* Packet */
@@ -80,22 +84,9 @@
 .trail circle { fill: var(--be-ph); }
 .trail[data-fail="1"] circle { fill: var(--be-ver); }
 
-/* Construction: the model assembles itself on first paint (CSS only, so it
-   also runs without JavaScript; the end state is the resting state). */
-@media (prefers-reduced-motion: no-preference) {
-  .lattice { animation: be-fade 900ms var(--s3-ease-out) both; }
-  .boundary { stroke-dasharray: 1; animation: be-draw 1100ms var(--s3-ease-move) 150ms both, be-dash 0s linear 1300ms forwards; }
-  .block { animation: be-rise 640ms var(--s3-ease-out) both; animation-delay: calc(240ms + var(--i) * 75ms); }
-  .block polygon { stroke-dasharray: 1; animation: be-draw 700ms var(--s3-ease-move) both; animation-delay: calc(200ms + var(--i) * 75ms); }
-  .conduits .pipe { stroke-dasharray: 1; animation: be-draw 520ms var(--s3-ease-move) both; animation-delay: calc(820ms + var(--i) * 60ms); }
-  .conduits .pipeSkip { animation: none; stroke-dasharray: 0.015 0.025; }
-  .label { animation: be-fade 500ms var(--s3-ease-out) both; animation-delay: calc(1000ms + var(--i) * 40ms); }
-  .groundText { animation: be-fade 600ms var(--s3-ease-out) 1100ms both; }
-}
-@keyframes be-fade { from { opacity: 0; } }
-@keyframes be-rise { from { opacity: 0; transform: translateY(-18px); } }
-@keyframes be-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes be-dash { to { stroke-dasharray: 0.0024 0.002; } }
+/* The whole model is drawn from the first paint: no part of it fades,
+   rises or draws in. Only the request moves (the packet, its trail and the
+   node states it changes), so every frame shows the full path. */
 
 /* Live caption in the open interior of the chevron */
 .caption { position: absolute; left: 50%; top: 66%; transform: translateX(-50%); text-align: center; color: #e8ece9; width: min(36%, 520px); pointer-events: none; }
