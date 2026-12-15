@@ -8,7 +8,14 @@ import { Button, Arrow } from "@/components/ui/Button";
 import { LightField } from "@/components/ui/LightField";
 import { JsonLd } from "@/components/seo/blocks";
 import { Figure } from "@/components/editorial/Figure";
+import { needs as NEEDS, type NeedId } from "@/content/intake";
+import { CloseWays } from "./Close";
 import s from "./landing.module.css";
+import c from "./close.module.css";
+
+const NEED_IDS = NEEDS.map((n) => n.id);
+/** The routes the close always offers (see Close.tsx). */
+const CLOSE_ROUTES = ["/start", "/architect", "/intelligence"];
 
 /*
  * The landing kit: the parts every commercial search page is built from.
@@ -154,29 +161,13 @@ export function SignalPanel({ label, aside, items, chip }: { label: string; asid
 }
 
 /**
- * A kinetic band of the page's own vocabulary — the work, the places, the
- * channels — in large outlined type, drifting. Decorative: everything in it
- * is on the page in readable form.
+ * The marquee (a drifting band of the page's own words in outlined type) is
+ * retired. Kept as a no-op so pages that still place it render nothing;
+ * everything it repeated is on the page in readable form.
  */
-export function Marquee({ items, tone = "blue" }: { items: string[]; tone?: Tone }) {
-  if (items.length < 3) return null;
-  const row = [...items, ...items];
-  return (
-    <div className={s.marquee} data-tone={tone} data-pause-offscreen="" aria-hidden="true">
-      <div className={s.marqueeTrack} style={{ "--n": items.length } as CSSProperties}>
-        {[0, 1].map((k) => (
-          <span key={k} className={s.marqueeRow}>
-            {row.map((t, i) => (
-              <span key={`${k}-${i}`} className={s.marqueeItem} data-alt={i % 2 ? "" : undefined}>
-                {t}
-                <i />
-              </span>
-            ))}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+export function Marquee(props: { items: string[]; tone?: Tone }) {
+  void props;
+  return null;
 }
 
 /** The paid search model, for pages where buyers are weighing ad spend. */
@@ -200,27 +191,33 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
   );
 }
 
-/** Questions people ask about this page's subject, each answered on its own page. */
+/**
+ * Questions people ask about this page's subject, each answered on its own
+ * page: a ruled two-column list of links (the approved homepage's answers
+ * list), not a wall of glass cards.
+ */
 export function QuestionsChapter({ items, title = ["Questions buyers", "ask first."] }: { items: { question: string; slug: string; shortAnswer: string }[]; title?: [string, string] }) {
   if (!items.length) return null;
   return (
-    <Chapter id="questions" eyebrow="Answers" title={title} light tone="teal">
-      <ul className={s.qGrid} role="list">
-        {items.slice(0, 6).map((q, i) => (
-          <li key={q.slug} data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>
-            <Link href={`/answers/${q.slug}`} className={`glass ${s.qCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="5">
-              <span className={s.qMark} aria-hidden="true">
-                Q
+    <Chapter id="questions" eyebrow="Answers" title={title}>
+      <ul className={s.links} role="list">
+        {items.slice(0, 6).map((q) => (
+          <li key={q.slug}>
+            <Link href={`/answers/${q.slug}`} className={s.linkRow}>
+              <span className={s.linkMain}>
+                <span className={s.linkTitle}>{q.question}</span>
+                <span className={s.linkText}>{q.shortAnswer.split(/(?<=[.!?])\s/)[0]}</span>
               </span>
-              <span className={s.qTitle}>{q.question}</span>
-              <span className={s.qText}>{q.shortAnswer.split(/(?<=[.!?])\s/)[0]}</span>
-              <span className={s.relGo}>
-                Read the answer <Arrow />
-              </span>
+              <Arrow />
             </Link>
           </li>
         ))}
       </ul>
+      <p className={s.linksMore}>
+        <Link href="/answers">
+          All answers <Arrow />
+        </Link>
+      </p>
     </Chapter>
   );
 }
@@ -535,55 +532,63 @@ export function Verdict({ label, text }: { label: string; text: string }) {
   );
 }
 
-/** A mid-page conversion path: what happens next, and the door to it. */
-export function Convert({ title, text, primary, secondary, tone = "blue" }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone }) {
+/**
+ * The page's one close, in the homepage's "ways in" voice: a statement, the
+ * first intake question as chips (the choice is carried into /start), and
+ * three routes in. ProjectCTA renders it with the shared statement; Convert
+ * renders it with the page's own line.
+ */
+export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
-    <section className={s.convert} aria-labelledby="convert-title">
+    <section className={c.close} data-close={kind} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
       <div className="container">
-        <div className={`glass ${s.convertCard}`} data-level="3" data-liquid="" data-reveal="scale">
-          <LightField tone={tone} />
-          <div className={s.convertCopy}>
-            <h2 id="convert-title" className={`t-head ${s.convertTitle}`}>
-              {title[0]} {title[1]}
-            </h2>
-            <p className={s.convertText}>{text}</p>
-          </div>
-          <ol className={s.next} role="list" aria-label="What happens next">
-            <li>
-              <b>01</b>Tell us about the business — about three minutes.
-            </li>
-            <li>
-              <b>02</b>A senior person reads it and replies with a first view.
-            </li>
-            <li>
-              <b>03</b>If it’s a fit, a scoped proposal with fixed terms.
-            </li>
-          </ol>
-          <div className={s.convertCtas}>
-            <Button href={primary.href} arrow magnetic>
-              {primary.label}
-            </Button>
-            {secondary && (
-              <Button href={secondary.href} variant="ghost">
-                {secondary.label}
-              </Button>
-            )}
-          </div>
+        <h2 id={id} className={c.title}>
+          {title[0]} <span>{title[1]}</span>
+        </h2>
+        {text && <p className={c.text}>{text}</p>}
+        <div className={c.body}>
+          <CloseWays need={need} />
         </div>
       </div>
     </section>
   );
 }
 
-/** Questions buyers ask, answered in place — and marked up as an FAQ. */
+/**
+ * A page's own closing line. When the page also ends with the shared close
+ * (ProjectCTA) this one is not shown, so a page never stacks two; on the
+ * pages that have no other close it is the close.
+ */
+export function Convert({ title, text, primary, secondary }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone }) {
+  const need = new URL(primary.href, "https://x.invalid").searchParams.get("need");
+  // A secondary that is a page of its own (not an anchor, not one of the
+  // close's routes) stays visible as a plain link, so no link is lost when
+  // this close steps aside.
+  const keep = secondary && secondary.href.startsWith("/") && !CLOSE_ROUTES.includes(secondary.href) ? secondary : null;
+  return (
+    <>
+      {keep && (
+        <p className={`container ${s.aside}`}>
+          <Link href={keep.href}>
+            {keep.label} <Arrow />
+          </Link>
+        </p>
+      )}
+      <CloseSection id="convert-title" kind="convert" title={title} text={text} need={(NEED_IDS as readonly string[]).includes(need ?? "") ? (need as NeedId) : undefined} />
+    </>
+  );
+}
+
+/** Questions buyers ask, answered in place, as one flat list, and marked up
+    as an FAQ. */
 export function FaqList({ faqs, title = ["What people ask", "before they start."], schema = true }: { faqs: Faq[]; title?: [string, string]; schema?: boolean }) {
   return (
     <Chapter id="faq" eyebrow="Questions" title={title}>
       {schema && <JsonLd data={faqLd(faqs)} />}
       <ul className={s.faqs} role="list">
-        {faqs.map((f, i) => (
-          <li key={f.q} data-reveal="up" style={{ "--reveal-delay": `${i * 50}ms` } as CSSProperties}>
-            <details className={`glass ${s.faq}`} data-level="2" data-liquid="">
+        {faqs.map((f) => (
+          <li key={f.q}>
+            <details className={s.faq}>
               <summary>
                 <span>{f.q}</span>
                 <i aria-hidden="true" />
@@ -597,29 +602,40 @@ export function FaqList({ faqs, title = ["What people ask", "before they start."
   );
 }
 
-/** Where to go next: the rest of the system, one card per page. */
-export function RelatedRail({ entries, title = ["Explore", "the system."] }: { entries: Entry[]; title?: [string, string] }) {
+/**
+ * Where to go next: a compact "Keep reading" list, one ruled line per page
+ * (the /insights model), in place of the related-card wall. Every link the
+ * wall carried is here. The heading is always "Keep reading"; `title` is
+ * accepted for older callers and not shown.
+ */
+export function RelatedRail({ entries }: { entries: Entry[]; title?: [string, string] }) {
   if (!entries.length) return null;
   return (
-    <Chapter id="related" eyebrow="Related" title={title} light tone="violet" raised>
-      <ul className={s.rail2} role="list" aria-label="Related pages">
-        {entries.map((e, i) => (
-          <li key={e.path} data-reveal="up" style={{ "--reveal-delay": `${(i % 4) * 60}ms` } as CSSProperties}>
-            <Link href={e.path} className={`glass ${s.relCard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-              <span className={s.relKind}>{KIND_LABEL[e.kind]}</span>
-              <span className={s.relTitle}>{e.title}</span>
-              <span className={s.relText}>{e.summary}</span>
-              <span className={s.relGo}>
-                Open <Arrow />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Chapter>
+    <section id="related" className={s.keep} aria-labelledby="related-title">
+      <div className="container">
+        <h2 id="related-title" className={`t-head ${s.keepTitle}`}>
+          Keep reading
+        </h2>
+        <ul className={s.links} role="list" aria-label="Related pages">
+          {entries.map((e) => (
+            <li key={e.path}>
+              <Link href={e.path} className={s.linkRow}>
+                <span className={s.linkKind}>{KIND_LABEL[e.kind]}</span>
+                <span className={s.linkMain}>
+                  <span className={s.linkTitle}>{e.title}</span>
+                  <span className={s.linkText}>{e.summary}</span>
+                </span>
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
+/** A short run of related links under a plain label (was glass pills). */
 export function PillLinks({ label, items }: { label: string; items: Link2[] }) {
   if (!items.length) return null;
   return (
@@ -628,7 +644,7 @@ export function PillLinks({ label, items }: { label: string; items: Link2[] }) {
       <ul className={s.pills} role="list">
         {items.map((it) => (
           <li key={it.href}>
-            <Link href={it.href} className={`glass ${s.pill}`} data-level="1" data-liquid="" data-interactive="true">
+            <Link href={it.href} className={s.pill}>
               {it.label}
               <Arrow />
             </Link>

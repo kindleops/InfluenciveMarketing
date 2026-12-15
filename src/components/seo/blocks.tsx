@@ -240,18 +240,23 @@ function Arrow() {
   );
 }
 
+/**
+ * A compact index of pages: one ruled line each (kind, title, its one line
+ * of context), two columns on wide screens. Replaces the glass card wall;
+ * every link and summary is kept.
+ */
 export function Cards({ entries, label }: { entries: Entry[]; label: string }) {
   return (
     <ul className={s.related} role="list" aria-label={label}>
       {entries.map((e) => (
         <li key={e.path}>
-          <Link href={e.path} className={`glass ${s.card}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
+          <Link href={e.path} className={s.card}>
             <span className={s.cardKind}>{KIND_LABEL[e.kind]}</span>
-            <span className={s.cardTitle}>{e.title}</span>
-            <span className={s.cardText}>{e.summary}</span>
-            <span className={s.cardGo}>
-              Read <Arrow />
+            <span className={s.cardMain}>
+              <span className={s.cardTitle}>{e.title}</span>
+              <span className={s.cardText}>{e.summary}</span>
             </span>
+            <Arrow />
           </Link>
         </li>
       ))}

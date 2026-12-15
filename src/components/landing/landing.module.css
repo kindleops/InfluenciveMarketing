@@ -849,99 +849,18 @@
   color: var(--text-primary);
 }
 
-/* ---- Convert ------------------------------------------------------------- */
-.convert {
-  position: relative;
-  padding-block: clamp(2rem, 1rem + 3vw, 4rem);
-}
-.convertCard {
-  --g-radius: 34px;
-  display: grid;
-  gap: var(--space-6);
-  padding: clamp(1.75rem, 1rem + 3vw, 3.75rem);
-  overflow: hidden;
-}
-.convertCard > :global(.light-field) {
-  z-index: -2;
-  border-radius: inherit;
-}
-.convertCard > :global(.light-field) > i:nth-child(1) {
-  --x: 88%;
-  --y: 20%;
-  --a: 0.5;
-  --s: 50vmax;
-}
-.convertCard > :global(.light-field) > i:nth-child(2) {
-  --x: 12%;
-  --y: 110%;
-  --a: 0.4;
-}
-@media (min-width: 1000px) {
-  .convertCard {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: end;
-    column-gap: var(--space-8);
-  }
-  .convertCtas {
-    grid-column: 1 / -1;
-  }
-}
-.convertCopy {
-  display: grid;
-  gap: var(--space-4);
-}
-.convertTitle {
-  font-size: var(--fs-display-3);
-  line-height: 1.02;
-  letter-spacing: var(--tracking-heading);
-  font-weight: var(--weight-display);
-  max-width: 16ch;
-}
-.convertText {
-  max-width: 46ch;
-  color: var(--text-secondary);
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-}
-.next {
-  display: grid;
-  gap: 0;
-  list-style: none;
-  padding: 0;
-}
-.next li {
-  display: grid;
-  grid-template-columns: 2.4rem 1fr;
-  gap: var(--space-3);
-  padding: 0.9rem 0;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  color: var(--text-primary);
-  font-size: var(--fs-small);
-  line-height: 1.5;
-}
-.next b {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: var(--fs-micro);
-  color: var(--text-muted);
-  padding-top: 0.2rem;
-}
-.convertCtas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* ---- FAQ ----------------------------------------------------------------- */
+/* ---- FAQ: one flat, ruled list (the homepage's hairline FAQ) ------------- */
 .faqs {
-  display: grid;
-  gap: 10px;
-  list-style: none;
+  max-width: 60rem;
+  margin: 0;
   padding: 0;
-  max-width: 64rem;
+  list-style: none;
+  border-top: 1px solid var(--border-default);
+}
+.faqs > li {
+  border-bottom: 1px solid var(--border-subtle);
 }
 .faq {
-  --g-radius: 20px;
   interpolate-size: allow-keywords;
 }
 .faq summary {
@@ -949,58 +868,53 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-5);
-  padding: 1.2rem 1.4rem;
+  min-height: 64px;
+  padding: 1rem 0;
   cursor: pointer;
   list-style: none;
-  font-size: var(--fs-title);
+  font-size: clamp(1.06rem, 0.98rem + 0.3vw, 1.25rem);
   line-height: 1.3;
-  letter-spacing: -0.015em;
-  font-weight: 480;
+  letter-spacing: -0.012em;
+  font-weight: 520;
+  color: var(--text-primary);
 }
 .faq summary::-webkit-details-marker {
   display: none;
 }
+.faq summary:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 4px;
+}
 .faq summary i {
   position: relative;
   flex: none;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
-  transition: transform var(--m-interaction-dur) var(--m-interaction-ease), background var(--m-micro-dur);
+  width: 14px;
+  height: 14px;
 }
 .faq summary i::before,
 .faq summary i::after {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 10px;
+  left: 0;
+  right: 0;
+  top: 6px;
   height: 1.5px;
-  border-radius: 2px;
   background: currentColor;
-  translate: -50% -50%;
 }
 .faq summary i::after {
   rotate: 90deg;
   transition: rotate var(--m-interaction-dur) var(--m-interaction-ease);
 }
-.faq[open] summary i {
-  background: rgb(255 255 255 / 0.08);
-}
 .faq[open] summary i::after {
   rotate: 0deg;
 }
-.faq summary:hover i {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
-}
 .faq p {
-  padding: 0 1.4rem 1.35rem;
-  max-width: 66ch;
+  padding: 0 0 1.4rem;
+  max-width: 72ch;
   color: var(--text-secondary);
   line-height: 1.65;
 }
-/* Liquid disclosure: the answer's height flows open (where supported). */
+/* The answer's height flows open (where supported). */
 .faq::details-content {
   block-size: 0;
   overflow: clip;
@@ -1012,91 +926,153 @@
   block-size: auto;
 }
 
-/* ---- Related rail -------------------------------------------------------- */
-.rail2 {
+/* ---- Link lists: "Keep reading" and the answers list ---------------------- */
+.keep {
+  padding-block: clamp(4rem, 2.5rem + 4vw, 6.5rem);
+  border-top: 1px solid var(--border-subtle);
+}
+.keepTitle {
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-heading);
+}
+.links {
   display: grid;
-  gap: 14px;
-  list-style: none;
+  margin: 0;
   padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-default);
 }
-@media (min-width: 700px) {
-  .rail2 {
+@media (min-width: 1000px) {
+  .links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
   }
 }
-@media (min-width: 1100px) {
-  .rail2 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.links > li {
+  border-bottom: 1px solid var(--border-subtle);
 }
-.relCard {
-  --g-radius: 22px;
+.linkRow {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0.6rem;
-  height: 100%;
-  min-height: 15rem;
-  padding: 1.4rem 1.4rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  min-height: 44px;
+  padding: 1rem 0 1.05rem;
+  color: var(--text-primary);
 }
-.relKind {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.linkRow:has(.linkKind) {
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+}
+.linkRow > svg {
+  align-self: center;
+  color: var(--text-muted);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    color var(--dur-ui);
+}
+.linkRow:hover > svg {
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+.linkRow:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+}
+.linkKind {
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
-.relTitle {
-  font-size: var(--fs-title);
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  font-weight: 520;
+.linkMain {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
 }
-.relText {
-  /* Sits in a 1fr grid row: without align-self it stretches past its three
-     clamped lines and shows the text after the ellipsis. */
-  align-self: start;
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--text-secondary);
+.linkTitle {
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+}
+.linkRow:hover .linkTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+.linkText {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.relGo {
+@media (max-width: 599px) {
+  .linkRow:has(.linkKind) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .linkKind {
+    grid-column: 1 / -1;
+  }
+}
+.linksMore {
+  margin-top: var(--space-5);
+}
+.linksMore a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.4rem;
-  font-size: var(--fs-small);
+  min-height: 44px;
+  font-weight: 520;
   color: var(--text-primary);
-}
-.relGo svg {
-  transition: transform var(--m-interaction-dur) var(--m-interaction-ease);
-}
-.relCard:hover .relGo svg {
-  transform: translateX(4px);
+  border-bottom: 1px solid var(--border-strong);
 }
 
-/* ---- Pills --------------------------------------------------------------- */
+/* A page's own onward link, kept when its mid-page close steps aside. */
+.aside {
+  padding-block: var(--space-6);
+}
+.aside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 520;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* ---- Pills: a short run of links under a label ---------------------------- */
 .pillBlock {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
 }
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
+  gap: 0 1.75rem;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 .pill {
-  --g-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.62rem 1rem;
+  gap: 0.45rem;
+  min-height: 44px;
   font-size: var(--fs-small);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.3em;
+}
+.pill svg {
+  color: var(--text-muted);
+}
+.pill:hover {
+  text-decoration-color: currentColor;
 }
 
 /* ---- Section dock -------------------------------------------------------- */
@@ -1197,77 +1173,9 @@
     min-width: 0;
   }
 }
-/* ---- Marquee --------------------------------------------------------------- */
-.marquee {
-  position: relative;
-  overflow: hidden;
-  padding-block: clamp(1.5rem, 1rem + 2vw, 3rem);
-  border-block: 1px solid var(--border-hairline);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marqueeTrack {
-  display: flex;
-  width: max-content;
-  animation: marquee calc(var(--n) * 6s) linear infinite;
-}
-.marquee:hover .marqueeTrack {
-  animation-play-state: paused;
-}
-.marqueeRow {
-  display: flex;
-  flex: none;
-}
-.marqueeItem {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-  padding-right: clamp(1.5rem, 1rem + 2vw, 3rem);
-  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 6.4rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-weight: 460;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(244 245 247 / 0.22);
-}
-.marqueeItem[data-alt] {
-  -webkit-text-stroke: 0;
-  background: linear-gradient(100deg, var(--light) 0%, var(--spectral-silver) 45%, rgb(var(--light-blue)) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.marquee[data-tone="gold"] .marqueeItem[data-alt] {
-  background-image: linear-gradient(100deg, var(--light) 0%, rgb(var(--light-gold)) 100%);
-}
-.marquee[data-tone="violet"] .marqueeItem[data-alt] {
-  background-image: linear-gradient(100deg, var(--light) 0%, rgb(var(--light-violet)) 100%);
-}
-.marquee[data-tone="teal"] .marqueeItem[data-alt] {
-  background-image: linear-gradient(100deg, var(--light) 0%, rgb(var(--light-teal)) 100%);
-}
-.marqueeItem i {
-  width: 0.28em;
-  height: 0.28em;
-  border-radius: 50%;
-  background: rgb(var(--light-blue));
-  box-shadow: 0 0 18px rgb(var(--light-blue));
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---- Split chapter headings sit on the lit baseline ---------------------- */
 .h2 :global(.split-line) {
   padding-bottom: 0.12em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    animation: none;
-  }
 }
 
 /* ---- Model chapter ----------------------------------------------------------- */
@@ -1353,52 +1261,3 @@
   color: var(--text-primary);
 }
 
-/* ---- Questions ------------------------------------------------------------- */
-.qGrid {
-  display: grid;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-}
-@media (min-width: 760px) {
-  .qGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1150px) {
-  .qGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.qCard {
-  --g-radius: 22px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.6rem 0.9rem;
-  height: 100%;
-  padding: 1.4rem;
-}
-.qMark {
-  grid-row: span 3;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  font-family: var(--font-text);
-  font-style: italic;
-  color: rgb(var(--light-teal));
-  box-shadow: inset 0 0 0 1px rgb(var(--light-teal) / 0.45), 0 0 18px -4px rgb(var(--light-teal) / 0.7);
-}
-.qTitle {
-  font-size: var(--fs-title);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 520;
-}
-.qText {
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
