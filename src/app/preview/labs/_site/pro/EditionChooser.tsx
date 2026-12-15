@@ -32,7 +32,7 @@ export function EditionChooser({ options, checkoutBase, contactHref = "/start" }
                 <span>{o.edition.seats}</span>
                 <span>{o.scope.name}</span>
               </span>
-              <span className={s.editionPrice}>{o.price.figure ?? "Price not set"}</span>
+              <span className={s.editionPrice}>{o.price.label}</span>
             </label>
           ))}
         </div>

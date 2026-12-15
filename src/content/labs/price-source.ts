@@ -31,11 +31,19 @@ export function priceFor(slug: string, edition: EditionId): Price | null {
   return null;
 }
 
+export type PriceWords = {
+  /** The formatted amount, or null when no price is set. */
+  figure: string | null;
+  /** What to show in a price slot: the figure, or the words for a missing price. */
+  label: string;
+  note: string;
+};
+
 /** The words a page shows for a price: honest about null and about test mode. */
-export function priceWords(price: Price | null): { figure: string | null; note: string } {
-  if (!price) return { figure: null, note: "Pricing to be announced. Prices are set before release and shown here before anyone can buy." };
+export function priceWords(price: Price | null): PriceWords {
+  if (!price) return { figure: null, label: "To be announced", note: "Pricing to be announced. Prices are set before release and shown here before anyone can buy." };
   const fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: price.currency });
   const figure = fmt.format(price.amountMinor / 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2));
   const per = price.interval === "once" ? "one-time" : `per ${price.interval}`;
-  return { figure, note: price.mode === "test" ? `Test price, ${per}: not an offer, nothing can be charged` : per };
+  return { figure, label: figure, note: price.mode === "test" ? `Test price, ${per}: not an offer, nothing can be charged` : per };
 }

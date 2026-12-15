@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { EditionId, LicenceScope } from "@/content/labs/products";
+import type { PriceWords } from "@/content/labs/price-source";
 import { checkoutAdapter } from "./checkout-adapter";
 import { LicenceCard } from "./LicenceCard";
 import s from "./pro.module.css";
@@ -22,7 +23,7 @@ export type ReviewOrder = {
   seats: string;
   version: string;
   updates: string;
-  price: { figure: string | null; note: string };
+  price: PriceWords;
   scope: LicenceScope;
   alternatives: LicenceScope[];
 };
@@ -94,7 +95,7 @@ export function CheckoutReview({ order }: { order: ReviewOrder }) {
           <div className={s.orderTotal}>
             <dt>Price</dt>
             <dd>
-              {order.price.figure ?? "To be announced"}
+              {order.price.label}
               <span>{order.price.note}</span>
             </dd>
           </div>

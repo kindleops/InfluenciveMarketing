@@ -3,7 +3,7 @@ import Link from "next/link";
 import { KIND_NAME, LICENCE_STATUS, PRODUCTS, type Product } from "@/content/labs/products";
 import { LabsChrome } from "../LabsChrome";
 import { displayTitle, KIND_LABEL, licenceOf, previewOf } from "../discovery/catalog";
-import { checkoutHref, editionOptions, NUMERALS, PRO, productHref, resolveRefs } from "./data";
+import { checkoutHref, editionOptions, NUMERALS, PRO, priceSummary, productHref, resolveRefs } from "./data";
 import { EditionChooser } from "./EditionChooser";
 import { RegisterPrompt } from "./RegisterPrompt";
 import s from "./pro.module.css";
@@ -57,7 +57,7 @@ export function ProductPage({ product: p, showcase }: { product: Product; showca
             </div>
             <div>
               <dt>Price</dt>
-              <dd>To be announced</dd>
+              <dd>{priceSummary(options)}</dd>
             </div>
           </dl>
         </header>

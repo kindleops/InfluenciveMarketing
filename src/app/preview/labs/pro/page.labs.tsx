@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, MEMBERSHIP, PRODUCTS } from "@/content/labs/products";
 import { LabsChrome } from "../_site/LabsChrome";
-import { NUMERALS, productHref } from "../_site/pro/data";
+import { checkoutHref, NUMERALS, productHref, sellingState } from "../_site/pro/data";
 import { Plate } from "../_site/pro/Plates";
 import s from "../_site/pro/pro.module.css";
 
@@ -47,7 +47,7 @@ export default function Page() {
             Labs <span>Pro</span>
           </h1>
           <p className={s.indexLede}>Larger work, built from the free collection. Five products are in development: each takes something Labs gives away and finishes it for production use.</p>
-          <p className={s.indexHonest}>Nothing here is on sale. No prices are set, the licences are with counsel, and checkout is not connected.</p>
+          <p className={s.indexHonest}>{sellingState().line}</p>
         </header>
 
         <ol className={s.products}>
@@ -141,7 +141,7 @@ export default function Page() {
             ))}
           </ol>
           <p className={s.howLinks}>
-            Designs, with nothing connected: <Link href={`/preview/labs/pro/checkout?product=${PRODUCTS[0].slug}&edition=team`}>the order review</Link> and <Link href="/preview/labs/library">the library, with example data</Link>.
+            Designs, with nothing connected: <Link href={checkoutHref(PRODUCTS[0].slug, "team")}>the order review</Link> and <Link href="/preview/labs/library">the library, with example data</Link>.
           </p>
         </section>
       </main>
