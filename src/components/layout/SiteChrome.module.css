@@ -1,5 +1,0 @@
-/* The approved homepage (data-s3-home, "/") is composed without the film
-   grain; every other page keeps it. */
-:global(body:has([data-s3-home])) .grain {
-  display: none;
-}
