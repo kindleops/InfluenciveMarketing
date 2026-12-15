@@ -162,11 +162,7 @@
 }
 
 .plate:hover .capture img,
-.plate:focus-within .picture {
-  display: contents;
-}
-
-.capture img {
+.plate:focus-within .capture img {
   transform: scale(1.035);
 }
 
@@ -363,20 +359,12 @@
     animation: none;
   }
 
-  .picture {
-  display: contents;
-}
-
-.capture img {
+  .capture img {
     transition: none;
   }
 
   .plate:hover .capture img,
-  .plate:focus-within .picture {
-  display: contents;
-}
-
-.capture img {
+  .plate:focus-within .capture img {
     transform: none;
   }
 }
