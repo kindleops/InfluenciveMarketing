@@ -469,7 +469,8 @@ export type DownloadResult =
  * nothing.
  */
 export async function openForDownload(db: Db, actor: Actor | null, fileId: string, opts: { acknowledgeQuarantine?: boolean } = {}): Promise<DownloadResult> {
-  if (!actor || actor.kind === "system") return { kind: "not_found" };
+  // Customers' files are entitlement-gated product assets (commerce delivery), never project files.
+  if (!actor || actor.kind === "system" || actor.kind === "customer") return { kind: "not_found" };
   if (!/^fil_[A-Za-z0-9_-]{8,64}$/.test(fileId)) return { kind: "not_found" };
   const row = await db.get<JoinedRow>(`${SELECT_JOINED} WHERE f.id = ?`, [fileId]);
   if (!row || row.status === "deleted") return { kind: "not_found" };

@@ -27,7 +27,7 @@ export async function searchWorkspace(db: Db, actor: Actor, raw: string): Promis
 
   if (crm) {
     for (const r of await db.all<{ id: string; name: string; domain: string | null; status: string; is_test: number | string }>(
-      `SELECT id, name, domain, status, is_test FROM companies WHERE lower(name) LIKE ? OR lower(COALESCE(domain, '')) LIKE ? ORDER BY updated_at DESC LIMIT ${PER_KIND}`,
+      `SELECT id, name, domain, status, is_test FROM companies WHERE origin = 'crm' AND (lower(name) LIKE ? OR lower(COALESCE(domain, '')) LIKE ?) ORDER BY updated_at DESC LIMIT ${PER_KIND}`,
       [like, like],
     ))
       hits.push({ kind: "company", id: r.id, label: r.name, hint: [r.status, r.domain].filter(Boolean).join(" · "), href: `/workspace/companies/${r.id}`, test: Number(r.is_test) > 0 });

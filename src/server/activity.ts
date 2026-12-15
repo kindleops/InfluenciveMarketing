@@ -22,7 +22,9 @@ export type ActivityInput = {
 export type ActivityActor = Actor | { kind: "workforce" | "client"; id: string | null; name: string };
 
 export async function record(db: Db, actor: ActivityActor, a: ActivityInput) {
-  const actorKind = actor.kind === "staff" ? "user" : actor.kind;
+  // activities.actor_kind has no 'customer' (0001's CHECK): a customer's own
+  // actions are recorded as the system acting for them, with their id.
+  const actorKind = actor.kind === "staff" ? "user" : actor.kind === "customer" ? "system" : actor.kind;
   await db.run(
     "INSERT INTO activities (id, at, actor_kind, actor_id, actor_label, kind, summary, detail, company_id, opportunity_id, project_id, entity_kind, entity_id, visibility, correlation_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
     [

@@ -1020,4 +1020,89 @@ CREATE INDEX IF NOT EXISTS founder_decision_events_key ON founder_decision_event
 CREATE UNIQUE INDEX IF NOT EXISTS founder_decision_events_ref ON founder_decision_events(ref) WHERE ref IS NOT NULL;
 `,
   },
+  {
+    id: "0010_customer_identity",
+    // Phase II commerce design §3.1, Labs doc 40 §1: a third kind of user,
+    // `customer`, who signs up alone and owns a self-serve organisation of one.
+    // users.kind's CHECK is widened: SQLite rebuilds the table (twelve-step
+    // procedure, foreign keys off for this migration only, foreign_key_check
+    // before commit); Postgres swaps the constraint. users has no explicit
+    // indexes: its primary key and UNIQUE(email) are recreated with the table.
+    // companies.origin keeps self-serve organisations out of CRM lists and
+    // counts. email_tokens holds verification and email-change tokens as
+    // SHA-256 hashes only, single use (consumed_at), one live token per user
+    // and purpose (partial unique index).
+    sqliteForeignKeysOff: true,
+    sqlite: `
+CREATE TABLE users_new (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('staff','client','customer')),
+  staff_role TEXT CHECK (staff_role IS NULL OR staff_role IN ('founder','executive','operator','sales','engineer','designer')),
+  password_hash TEXT,
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','invited','disabled')),
+  created_at TEXT NOT NULL,
+  last_login_at TEXT,
+  mfa_secret TEXT,
+  mfa_enabled_at TEXT,
+  mfa_recovery TEXT,
+  password_changed_at TEXT,
+  email_verified_at TEXT,
+  signup_source TEXT,
+  signup_detail TEXT
+);
+INSERT INTO users_new (id, email, name, kind, staff_role, password_hash, status, created_at, last_login_at, mfa_secret, mfa_enabled_at, mfa_recovery, password_changed_at)
+  SELECT id, email, name, kind, staff_role, password_hash, status, created_at, last_login_at, mfa_secret, mfa_enabled_at, mfa_recovery, password_changed_at FROM users;
+DROP TABLE users;
+ALTER TABLE users_new RENAME TO users;
+
+ALTER TABLE companies ADD COLUMN origin TEXT NOT NULL DEFAULT 'crm' CHECK (origin IN ('crm','self_serve'));
+
+CREATE TABLE IF NOT EXISTS email_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  purpose TEXT NOT NULL CHECK (purpose IN ('verify_email','change_email')),
+  token_hash TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  consumed_at TEXT,
+  ip_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS email_tokens_user ON email_tokens(user_id, purpose);
+CREATE UNIQUE INDEX IF NOT EXISTS email_tokens_live ON email_tokens(user_id, purpose) WHERE consumed_at IS NULL;
+`,
+    postgres: `
+DO $$
+DECLARE r record;
+BEGIN
+  -- The constraint is users_kind_check when created by 0001; drop whatever
+  -- CHECK constrains kind, whatever its name, so the wider one is the only one.
+  FOR r IN SELECT conname FROM pg_constraint WHERE conrelid = 'users'::regclass AND contype = 'c' AND pg_get_constraintdef(oid) ~ '\\mkind\\M' LOOP
+    EXECUTE format('ALTER TABLE users DROP CONSTRAINT %I', r.conname);
+  END LOOP;
+END $$;
+ALTER TABLE users ADD CONSTRAINT users_kind_check CHECK (kind IN ('staff','client','customer'));
+ALTER TABLE users ADD COLUMN email_verified_at TEXT;
+ALTER TABLE users ADD COLUMN signup_source TEXT;
+ALTER TABLE users ADD COLUMN signup_detail TEXT;
+
+ALTER TABLE companies ADD COLUMN origin TEXT NOT NULL DEFAULT 'crm' CHECK (origin IN ('crm','self_serve'));
+
+CREATE TABLE IF NOT EXISTS email_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  purpose TEXT NOT NULL CHECK (purpose IN ('verify_email','change_email')),
+  token_hash TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  consumed_at TEXT,
+  ip_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS email_tokens_user ON email_tokens(user_id, purpose);
+CREATE UNIQUE INDEX IF NOT EXISTS email_tokens_live ON email_tokens(user_id, purpose) WHERE consumed_at IS NULL;
+`,
+  },
 ];

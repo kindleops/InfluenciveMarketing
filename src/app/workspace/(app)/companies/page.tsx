@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireDb } from "@/server/db";
-import type { Param } from "@/server/db/driver";
+import { listCompanies } from "@/server/crm";
 import { requireStaff } from "@/server/next/auth";
 import { companySizes, labelOf } from "@/content/intake";
 import { Empty, PageHead, PButton, Status } from "@/components/portal/ui";
 import { Card, Pill, Table } from "@/components/workspace/ui";
 import { Field, Select } from "@/components/workspace/forms";
 import { ago } from "@/components/workspace/format";
-import { likeParam, num, one } from "@/components/workspace/crm/server";
+import { num, one } from "@/components/workspace/crm/server";
 import { COMPANY_TONE, words } from "@/components/workspace/crm/tones";
 import s from "@/components/workspace/crm/crm.module.css";
 
@@ -17,21 +17,8 @@ export const metadata: Metadata = { title: "Companies" };
 const STATUSES = ["prospect", "client", "former", "disqualified"] as const;
 const LIMIT = 200;
 
-type Row = {
-  id: string;
-  name: string;
-  domain: string | null;
-  industry: string | null;
-  size_band: string | null;
-  status: string;
-  is_test: number | string;
-  updated_at: string;
-  open_opps: number | string;
-  contacts: number | string;
-};
-
 export default async function Companies({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireStaff("crm.read");
+  const actor = await requireStaff("crm.read");
   const db = await requireDb();
   const sp = await searchParams;
   const q = one(sp.q).trim().slice(0, 100);
@@ -39,30 +26,8 @@ export default async function Companies({ searchParams }: { searchParams: Promis
   const status = (STATUSES as readonly string[]).includes(statusP) ? statusP : "";
   const hideTest = one(sp.test) === "hide";
 
-  const where: string[] = [];
-  const params: Param[] = [];
-  if (q) {
-    const like = likeParam(q);
-    where.push("(lower(c.name) LIKE ? ESCAPE '\\' OR lower(c.domain) LIKE ? ESCAPE '\\')");
-    params.push(like, like);
-  }
-  if (status) (where.push("c.status = ?"), params.push(status));
-  if (hideTest) where.push("c.is_test = 0");
-  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
-
-  const [rows, total] = await Promise.all([
-    db.all<Row>(
-      `SELECT c.id, c.name, c.domain, c.industry, c.size_band, c.status, c.is_test, c.updated_at,
-              (SELECT COUNT(*) FROM opportunities o WHERE o.company_id = c.id AND o.stage NOT IN ('won','lost')) AS open_opps,
-              (SELECT COUNT(*) FROM contacts ct WHERE ct.company_id = c.id) AS contacts
-       FROM companies c ${whereSql}
-       ORDER BY c.updated_at DESC
-       LIMIT ${LIMIT}`,
-      params,
-    ),
-    db.get<{ n: number | string }>(`SELECT COUNT(*) AS n FROM companies c ${whereSql}`, params),
-  ]);
-  const count = num(total?.n) ?? 0;
+  // CRM organisations only (origin 'crm'): self-serve buyers are not prospects.
+  const { rows, total: count } = await listCompanies(db, actor, { q, status, hideTest, limit: LIMIT });
   const filtered = Boolean(q || status || hideTest);
 
   return (

@@ -7,13 +7,14 @@ export type UserRow = {
   id: string;
   email: string;
   name: string;
-  kind: "staff" | "client";
+  kind: "staff" | "client" | "customer";
   staff_role: StaffRole | null;
   status: "active" | "invited" | "disabled";
   password_hash: string | null;
   created_at: string;
   last_login_at: string | null;
   mfa_enabled_at?: string | null;
+  email_verified_at?: string | null;
 };
 
 export type Membership = { company_id: string; company_name: string; role: ClientRole; title: string | null };
@@ -21,6 +22,12 @@ export type Membership = { company_id: string; company_name: string; role: Clien
 export type Actor =
   | { kind: "staff"; id: string; name: string; email: string; role: StaffRole; mfa?: boolean }
   | { kind: "client"; id: string; name: string; email: string; companyId: string; role: ClientRole; memberships: Membership[] }
+  /**
+   * A self-serve buyer (src/server/customers.ts): one self-serve organisation,
+   * no access to the workspace or the client portal. `verified` is false until
+   * the email address is confirmed.
+   */
+  | { kind: "customer"; id: string; name: string; email: string; companyId: string; verified: boolean }
   | { kind: "system"; id: null; name: string };
 
 export const SYSTEM: Actor = { kind: "system", id: null, name: "System" };
@@ -128,6 +135,15 @@ export async function memberships(db: Db, userId: string): Promise<Membership[]>
   );
 }
 
+/** The self-serve organisation a customer owns (origin 'self_serve'), or null. */
+export async function customerCompany(db: Db, userId: string) {
+  const r = await db.get<{ company_id: string }>(
+    "SELECT m.company_id FROM memberships m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND c.origin = 'self_serve' ORDER BY m.created_at, m.company_id LIMIT 1",
+    [userId],
+  );
+  return r?.company_id ?? null;
+}
+
 /** Resolve a session token to an actor. `companyId` picks among a client's memberships. */
 export async function actorFromSession(db: Db, raw: string | undefined, companyId?: string | null): Promise<Actor | null> {
   if (!raw || raw.length > 100) return null;
@@ -140,6 +156,12 @@ export async function actorFromSession(db: Db, raw: string | undefined, companyI
   if (row.mfa_enabled_at && !row.mfa_at) return null;
   if (Date.now() - Date.parse(row.last_seen_at) > 5 * 60_000) await db.run("UPDATE sessions SET last_seen_at = ? WHERE id = ?", [now(), row.sid]);
   if (row.kind === "staff") return { kind: "staff", id: row.id, name: row.name, email: row.email, role: row.staff_role ?? "operator", mfa: Boolean(row.mfa_enabled_at) };
+  if (row.kind === "customer") {
+    const companyId = await customerCompany(db, row.id);
+    if (!companyId) return null;
+    return { kind: "customer", id: row.id, name: row.name, email: row.email, companyId, verified: Boolean(row.email_verified_at) };
+  }
+  if (row.kind !== "client") return null;
   const ms = await memberships(db, row.id);
   const m = ms.find((x) => x.company_id === companyId) ?? ms[0];
   if (!m) return null;

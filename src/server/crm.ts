@@ -22,6 +22,61 @@ export function assertStaff(actor: Actor, cap: StaffCapability): asserts actor i
 
 /* ---- Rows ------------------------------------------------------------------ */
 
+/**
+ * CRM lists and counts show only CRM organisations (origin 'crm'). A
+ * self-serve buyer's organisation (origin 'self_serve', migration 0010) is
+ * not a prospect and never appears in the pipeline or workspace counts.
+ */
+export const CRM_ORIGIN = "c.origin = 'crm'";
+
+export const COMPANY_STATUSES = ["prospect", "client", "former", "disqualified"] as const;
+
+export type CompanyListRow = {
+  id: string;
+  name: string;
+  domain: string | null;
+  industry: string | null;
+  size_band: string | null;
+  status: string;
+  is_test: number | string;
+  updated_at: string;
+  open_opps: number | string;
+  contacts: number | string;
+};
+
+/** The workspace companies list (most recently updated first) and its total. */
+export async function listCompanies(db: Db, actor: Actor, f: { q?: string; status?: string; hideTest?: boolean; limit?: number } = {}) {
+  assertStaff(actor, "crm.read");
+  const where: string[] = [CRM_ORIGIN];
+  const params: Param[] = [];
+  const q = (f.q ?? "").trim().slice(0, 100);
+  if (q) {
+    const like = likeOf(q);
+    where.push("(lower(c.name) LIKE ? ESCAPE '\\' OR lower(c.domain) LIKE ? ESCAPE '\\')");
+    params.push(like, like);
+  }
+  if (f.status && (COMPANY_STATUSES as readonly string[]).includes(f.status)) {
+    where.push("c.status = ?");
+    params.push(f.status);
+  }
+  if (f.hideTest) where.push("c.is_test = 0");
+  const whereSql = `WHERE ${where.join(" AND ")}`;
+  const limit = Math.max(1, Math.min(f.limit ?? 200, 1000));
+  const [rows, total] = await Promise.all([
+    db.all<CompanyListRow>(
+      `SELECT c.id, c.name, c.domain, c.industry, c.size_band, c.status, c.is_test, c.updated_at,
+              (SELECT COUNT(*) FROM opportunities o WHERE o.company_id = c.id AND o.stage NOT IN ('won','lost')) AS open_opps,
+              (SELECT COUNT(*) FROM contacts ct WHERE ct.company_id = c.id) AS contacts
+       FROM companies c ${whereSql}
+       ORDER BY c.updated_at DESC
+       LIMIT ${limit}`,
+      params,
+    ),
+    db.get<{ n: number | string }>(`SELECT COUNT(*) AS n FROM companies c ${whereSql}`, params),
+  ]);
+  return { rows, total: Number(total?.n ?? 0) };
+}
+
 export type CompanyRow = {
   id: string;
   name: string;
@@ -181,8 +236,9 @@ export async function ingestInquiry(db: Db, input: InquiryInput, meta: { ipHash?
     }
 
     const domain = domainOf(input.website, email);
-    let company = domain ? await tx.get<CompanyRow>("SELECT * FROM companies WHERE domain = ?", [domain]) : undefined;
-    if (!company) company = await tx.get<CompanyRow>("SELECT * FROM companies WHERE lower(name) = ?", [input.company.trim().toLowerCase()]);
+    // Only CRM organisations: a self-serve buyer's organisation is never matched to an inquiry.
+    let company = domain ? await tx.get<CompanyRow>("SELECT * FROM companies WHERE domain = ? AND origin = 'crm'", [domain]) : undefined;
+    if (!company) company = await tx.get<CompanyRow>("SELECT * FROM companies WHERE lower(name) = ? AND origin = 'crm'", [input.company.trim().toLowerCase()]);
     let companyId = company?.id;
     if (!companyId) {
       companyId = id("co");
@@ -891,8 +947,8 @@ export async function createProspect(db: Db, actor: Actor, p: ProspectInput): Pr
   const t = now();
   return db.tx(async (tx) => {
     const domain = domainOf(website, email);
-    let co = domain ? await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE domain = ?", [domain]) : undefined;
-    if (!co) co = await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE lower(name) = ?", [company.toLowerCase()]);
+    let co = domain ? await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE domain = ? AND origin = 'crm'", [domain]) : undefined;
+    if (!co) co = await tx.get<{ id: string; is_test: number }>("SELECT id, is_test FROM companies WHERE lower(name) = ? AND origin = 'crm'", [company.toLowerCase()]);
     let companyId = co?.id;
     if (companyId) {
       const open = await tx.get<{ id: string; ref: string }>("SELECT id, ref FROM opportunities WHERE company_id = ? AND stage NOT IN ('won','lost') ORDER BY created_at DESC", [companyId]);
