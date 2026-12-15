@@ -112,11 +112,15 @@ function model(visitors, scenario, o = {}) {
   return { s, views, newReg, purchases, regStock, active, signedInViews, downloads, requests, cpuMs, logGb, emails, tickets, dbStatements, dbRows, dbGbYear, r2Gb, cost, customerAi, supportHours };
 }
 
-/** Email: free plan while the busiest day stays under the daily limit and the month under the monthly one; then the paid step. */
+/**
+ * Email, priced like the Cloudflare lines: as if the shared free plan were already used by the platform's own
+ * transactional mail. Any Labs email then needs the paid plan, whose whole monthly fee is charged to Labs (an upper
+ * bound), with overage on Labs' volume above the plan's included emails. The thresholds table shows where Labs alone
+ * would leave the free plan (the lower bound).
+ */
 function emailCost(emails) {
   const e = V.email;
-  const peakDay = (emails / 30) * v(U.emailPeakDayFactor);
-  if (emails <= v(e.freeMonthly) && peakDay <= v(e.freeDaily)) return 0;
+  if (emails <= 0) return 0;
   return v(e.proMonthly) + (Math.max(0, emails - v(e.proIncluded)) / 1000) * v(e.proPerThousandOver);
 }
 
@@ -168,7 +172,7 @@ blocks.volumes = (() => {
       const m = model(t, n);
       rows.push([int(t), cap(n), int(m.views), int(m.requests), qty(m.newReg), int(m.regStock), qty(m.purchases), int(m.emails), qty(m.tickets), int(m.downloads), int(m.dbStatements), qty(m.dbGbYear * 1000)]);
     }
-  return table(["Monthly visitors", "Scenario", "Page views", "Worker requests", "New registered users", "Registered after 12 months", "Paying customers", "Emails", "Support tickets", "Downloads", "Database statements", "Database growth a year, MB"], rows);
+  return table(["Monthly visitors", "Scenario", "Page views", "Worker requests", "New registered users a month", "Registered after 12 months (stock)", "Paying customers a month", "Emails", "Support tickets", "Downloads", "Database statements", "Database growth a year, MB"], rows);
 })();
 
 blocks.cash = (() => {
@@ -188,7 +192,7 @@ blocks.thresholds = (() => {
     ["Worker requests: 10 million included", (m) => (v(V.workers.requestsIncludedMillions) * 1e6) / m.requests],
     ["Worker CPU: 30 million ms included", (m) => (v(V.workers.cpuIncludedMillionMs) * 1e6) / m.cpuMs],
     ["Logs: 50 GB ingestion included", (m) => v(V.observability.ingestIncludedGb) / m.logGb],
-    ["Email: free plan (daily limit at the peak-day factor, or the monthly limit)", (m) => Math.min(v(V.email.freeMonthly) / m.emails, (v(V.email.freeDaily) * 30) / v(U.emailPeakDayFactor) / m.emails)],
+    ["Email: free plan, if Labs had it alone (daily limit at the peak-day factor, or the monthly limit)", (m) => Math.min(v(V.email.freeMonthly) / m.emails, (v(V.email.freeDaily) * 30) / v(U.emailPeakDayFactor) / m.emails)],
     ["R2 reads: 10 million included", (m) => (v(V.r2.classBFreeMillions) * 1e6) / m.downloads],
   ];
   return table(["Free allowance (shared with the rest of the account)", "Low", "Medium", "High"], rows.map(([label, f]) => [label, ...SC.map((n) => visitorsAt(f(per(n))))]));
@@ -304,9 +308,10 @@ blocks.sensitivity = (() => {
     ["Support at the high ratios (tickets, minutes, tokens), everything else medium", { scenario: { ticketsPerPurchase: I.scenarios.high.ticketsPerPurchase, ticketsPerThousandActive: I.scenarios.high.ticketsPerThousandActive, humanMinutesPerTicket: I.scenarios.high.humanMinutesPerTicket, supportDraftTokens: I.scenarios.high.supportDraftTokens } }],
   ];
   const tiers = [10000, 100000, 1000000];
-  const rows = variants.map(([label, o]) => [label, ...tiers.map((t) => { const m = model(t, "medium", o); return `${usd(m.cost.total)}; ${hours(m.supportHours)}`; })]);
-  rows.push(["Customer-facing AI switched on (added to the baseline cash)", ...tiers.map((t) => { const m = model(t, "medium"); return `${usd(m.cost.total + m.customerAi)}; ${hours(m.supportHours)}`; })]);
-  return table(["Change (one at a time)", ...tiers.map((t) => `${int(t)} visitors: cash a month; support hours`)], rows);
+  const hosting = (m) => m.cost.requests + m.cost.cpu + m.cost.logs;
+  const rows = variants.map(([label, o]) => [label, ...tiers.map((t) => { const m = model(t, "medium", o); return `${usd(m.cost.total)} (hosting ${usd(hosting(m))}); ${hours(m.supportHours)}`; })]);
+  rows.push(["Customer-facing AI switched on (added to the baseline cash)", ...tiers.map((t) => { const m = model(t, "medium"); return `${usd(m.cost.total + m.customerAi)} (hosting ${usd(hosting(m))}); ${hours(m.supportHours)}`; })]);
+  return table(["Change (one at a time)", ...tiers.map((t) => `${int(t)} visitors: total incremental cash a month (hosting: Worker requests, CPU and logs); support hours`)], rows);
 })();
 
 // ---------- doc blocks ----------
@@ -331,6 +336,8 @@ function privateTables(file) {
   const P = JSON.parse(readFileSync(file, "utf8"));
   const pay = V.payments;
   const refund = P.refundShare;
+  // The earlier model's flat delivery cost per order (inputs file), used only to reproduce that model's contribution.
+  const EARLIER_DELIVERY = v(U.earlierModelDeliveryPerOrder);
   const hourly = P.previousHourlyCost;
   const intl = v(pay.internationalShare);
   const feeA = (price, recurring) => price * (v(pay.stripeCardRate) + intl * v(pay.stripeInternationalRate) + v(pay.stripeTaxRate) + (recurring ? v(pay.stripeBillingRate) : 0)) + v(pay.stripeCardFixed);
@@ -367,7 +374,7 @@ function privateTables(file) {
       const net = price * (1 - refund);
       const a = feeA(price, recurring);
       const oldHours = t.previousSupportHours ?? null;
-      const oldContribution = oldHours == null ? null : net - a - 0.05 - oldHours * hourly;
+      const oldContribution = oldHours == null ? null : net - a - EARLIER_DELIVERY - oldHours * hourly;
       const tickets = t.ticketsPerSale ?? 0;
       const newCashA = net - a - deliveryCash - tickets * ticketCash;
       const newCashB = net - feeB(price) - deliveryCash - tickets * ticketCash;
@@ -419,8 +426,13 @@ function privateTables(file) {
 }
 
 // ---------- main ----------
-if (argAfter("--private")) {
-  console.log(privateTables(argAfter("--private")));
+if (has("--private")) {
+  const file = argAfter("--private");
+  if (!file || file.startsWith("--")) {
+    console.error("--private needs the path of a private JSON file: node scripts/labs-cost-model.mjs --private <file>");
+    process.exit(2);
+  }
+  console.log(privateTables(file));
 } else if (has("--check") || has("--write")) {
   const doc = readFileSync(DOC, "utf8");
   const next = render(doc);

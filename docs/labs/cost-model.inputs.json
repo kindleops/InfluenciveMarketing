@@ -22,7 +22,7 @@
       "storagePerGbMonth": { "value": 0.1, "unit": "USD per GB-month above that", "source": "https://developers.cloudflare.com/observability/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" }
     },
     "r2": {
-      "storagePerGbMonth": { "value": 0.0185, "unit": "USD per GB-month, Standard", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1, read on the page)", "status": "to re-confirm: search results seen on 2026-12-15 showed 0.015 (doc 28 §4); the higher figure is used" },
+      "storagePerGbMonth": { "value": 0.0185, "unit": "USD per GB-month, Standard", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1, read on the page)", "status": "upper bound. The current list price is believed to be 0.015 (search results seen on 2026-12-15, doc 28 §4); to be re-read on the page" },
       "storageFreeGbMonth": { "value": 10, "unit": "GB-month a month, per account", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1)", "status": "to re-confirm" },
       "classAPerMillion": { "value": 4.5, "unit": "USD per million writes and lists", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
       "classAFreeMillions": { "value": 1, "unit": "million a month", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
@@ -102,6 +102,7 @@
     "dbBytesPerRow": { "value": 500, "basis": "estimate including indexes" },
     "r2VersionsKept": { "value": 3, "basis": "estimate: three released versions of each product file kept for buyers on older versions" },
     "r2ClassAPerMonth": { "value": 200, "basis": "estimate: uploads and lists for releases" },
+    "earlierModelDeliveryPerOrder": { "value": 0.05, "basis": "the earlier model's flat delivery cost per order in USD (registry requests, storage, receipts); used only by --private to reproduce that model beside the new one" },
     "measuredDownloadBytes": { "value": "fenholm-kit.zip 1,401,945 bytes; fenholm-site.zip 454,364 bytes", "basis": "measured in `labs-static/` on 2026-12-15. Bytes cost nothing to serve (no egress charge); only stored GB is billed" }
   },
 

@@ -18,13 +18,13 @@ Every table between the generated-block markers is produced by
 disagree, so the tables cannot drift. Text outside the tables quotes a few of their figures as
 they stood on 15 Dec.
 
-## 1. Five ledgers, never added together
+## 1. Five ledgers, each cost counted once
 
 | Ledger | What it counts | How it appears here |
 |---|---|---|
 | **1. Incremental cash** | New money that leaves the bank because Labs exists and sells | Dollars a month, by visitor tier and scenario (section 6) |
 | **2. Existing subscriptions and shared infrastructure** | What is already paid for, or planned for the whole platform | Listed with evidence (section 4); counted in ledger 1 only where Labs pushes usage past an allowance |
-| **3. AI inference** | Tokens for production, documentation, QA, maintenance, support drafting and any customer-facing AI | Cash only when it is metered beyond the existing Claude plan; shown both ways (section 8) |
+| **3. AI inference** | Tokens for production, documentation, QA, maintenance, support drafting and any customer-facing AI | Cash only when it is metered beyond the existing Claude plan. Metered AI is counted once, inside ledger 1 (support drafting is a column of the cash table); section 8 shows it again for reference, never as a second charge |
 | **4. Opportunity cost** | Founder and human time: direction, review, approval | **Hours only.** Never converted to money in this document and never added to cash (section 9) |
 | **5. Transaction fees** | Card processing, tax calculation or merchant of record | Rates only (section 10); amounts depend on prices, so they are in the private file |
 
@@ -32,13 +32,14 @@ What the model says, in short (figures from the tables, medium scenario, as of 1
 
 1. **At zero sales Labs costs about $0 a month in cash**, provided internal AI work stays inside
    the existing Claude plan and the platform database exists for the rest of Ascervon anyway.
-   The upper bound, with every product's maintenance metered at API list prices, is about $139
-   a month (section 11).
+   With every product's maintenance metered at API list prices instead, it is about $28 a month
+   in the medium scenario and about $139 in the high one (section 11).
 2. **Hosting stays small.** With the infrastructure patches applied (doc 16), Worker requests,
-   CPU and logs cost tens of dollars a month even at 1,000,000 visitors, priced at the marginal
-   rate as if the shared allowances were already used up. The first real step is **email**:
-   the free plan's 100-a-day limit is reached at about 29,000 monthly visitors (medium), and the
-   next plan is a fixed monthly step (section 7).
+   CPU and logs cost about $27 a month at 1,000,000 visitors, priced at the marginal rate as if
+   the shared allowances were already used up. The biggest fixed line is **email**: priced the
+   same way, Labs carries the whole $20 paid-plan step from its first message. If Labs had the
+   free plan to itself, its 100-a-day limit would be reached at about 29,000 monthly visitors
+   (section 7).
 3. **The large cash items are optional, and each is a switch the founder holds:** a
    customer-facing AI feature (thousands of dollars a month at the top tier if left uncapped,
    though the platform's budget setting caps it), and moving internal agent work from the
@@ -48,7 +49,8 @@ What the model says, in short (figures from the tables, medium scenario, as of 1
    high one. Human direction and review for the five first products is estimated at 95 to
    315 hours in total, against 480 to 820 hours under the earlier all-human estimates for four
    of them (the design-system package had none).
-5. **Per sale, transaction fees are the largest cash cost** at every test price (private file).
+5. **Per sale, transaction fees are the largest cash cost**: the fixed card fee alone exceeds the
+   delivery and AI support cash of a sale (sections 6 and 10).
 
 ## 2. Method
 
@@ -64,8 +66,19 @@ equals the cohort conversion once traffic is steady).
 **Marginal rates (an upper bound).** The Cloudflare account and its included allowances are
 shared with the founder's other businesses (`wrangler.jsonc` header), and their usage is not
 recorded here. Every metered Cloudflare line is therefore priced at its marginal rate, as if the
-allowances were already used by other traffic. The lower bound is $0 for each line until the
-thresholds in section 7.
+allowances were already used by other traffic. **Email follows the same convention:** the free
+plan is assumed to be used by the platform's own transactional mail, so any Labs email needs the
+paid plan and its whole monthly fee is charged to Labs, with overage on Labs' volume above the
+plan's included emails. The lower bound is $0 for each line until the thresholds in section 7.
+
+**Page views and signed-in views.** Monthly page views already include the views of signed-in
+users. A signed-in view adds CPU (a rendered private page) and database statements, but no
+extra Worker requests.
+
+**Downloads.** Doc 06 treated downloads as free static assets. This model deliberately routes
+every registered-tier and premium download through the Worker and R2, because premium delivery
+is entitlement-checked on the server (doc 37 §3). That adds a Worker request and an R2 read per
+download, which is conservative.
 
 **AI inference, two modes.** Internal work (production, documentation, QA, maintenance) is
 done in agent sessions. If those run inside the existing Claude plan, they add **no cash** until
@@ -119,7 +132,7 @@ page on 15 Dec.
 | Workers Logs: ingestPerGb | 0.25 (USD per GB above that) | [developers.cloudflare.com/observability/pricing](https://developers.cloudflare.com/observability/pricing/) | 2026-12-14 (doc 06 §7.3) | to re-confirm |
 | Workers Logs: storageIncludedGbMonth | 10 (GB-month a billing cycle) | [developers.cloudflare.com/observability/pricing](https://developers.cloudflare.com/observability/pricing/) | 2026-12-14 (doc 06 §7.3) | to re-confirm |
 | Workers Logs: storagePerGbMonth | 0.1 (USD per GB-month above that) | [developers.cloudflare.com/observability/pricing](https://developers.cloudflare.com/observability/pricing/) | 2026-12-14 (doc 06 §7.3) | to re-confirm |
-| Cloudflare R2: storagePerGbMonth | 0.0185 (USD per GB-month, Standard) | [developers.cloudflare.com/r2/pricing](https://developers.cloudflare.com/r2/pricing/) | 2026-12-13 (doc 06 §1, read on the page) | to re-confirm: search results seen on 2026-12-15 showed 0.015 (doc 28 §4); the higher figure is used |
+| Cloudflare R2: storagePerGbMonth | 0.0185 (USD per GB-month, Standard) | [developers.cloudflare.com/r2/pricing](https://developers.cloudflare.com/r2/pricing/) | 2026-12-13 (doc 06 §1, read on the page) | upper bound. The current list price is believed to be 0.015 (search results seen on 2026-12-15, doc 28 §4); to be re-read on the page |
 | Cloudflare R2: storageFreeGbMonth | 10 (GB-month a month, per account) | [developers.cloudflare.com/r2/pricing](https://developers.cloudflare.com/r2/pricing/) | 2026-12-13 (doc 06 §1) | to re-confirm |
 | Cloudflare R2: classAPerMillion | 4.5 (USD per million writes and lists) | [developers.cloudflare.com/r2/pricing](https://developers.cloudflare.com/r2/pricing/) | 2026-12-15, search results only (doc 28 §4) | to confirm on the page |
 | Cloudflare R2: classAFreeMillions | 1 (million a month) | [developers.cloudflare.com/r2/pricing](https://developers.cloudflare.com/r2/pricing/) | 2026-12-15, search results only (doc 28 §4) | to confirm on the page |
@@ -174,6 +187,7 @@ local profiler estimate, likely an upper bound, not billed CPU. Everything else 
 | dbBytesPerRow | 500 | estimate including indexes |
 | r2VersionsKept | 3 | estimate: three released versions of each product file kept for buyers on older versions |
 | r2ClassAPerMonth | 200 | estimate: uploads and lists for releases |
+| earlierModelDeliveryPerOrder | 0.05 | the earlier model's flat delivery cost per order in USD (registry requests, storage, receipts); used only by --private to reproduce that model beside the new one |
 | measuredDownloadBytes | fenholm-kit.zip 1,401,945 bytes; fenholm-site.zip 454,364 bytes | measured in `labs-static/` on 2026-12-15. Bytes cost nothing to serve (no egress charge); only stored GB is billed |
 <!-- cost-model:usage:end -->
 
@@ -226,7 +240,7 @@ plan, and that is shared with the consulting platform's own transactional email.
 ## 5. Monthly volumes
 
 <!-- cost-model:volumes:begin (generated by scripts/labs-cost-model.mjs; do not edit by hand) -->
-| Monthly visitors | Scenario | Page views | Worker requests | New registered users | Registered after 12 months | Paying customers | Emails | Support tickets | Downloads | Database statements | Database growth a year, MB |
+| Monthly visitors | Scenario | Page views | Worker requests | New registered users a month | Registered after 12 months (stock) | Paying customers a month | Emails | Support tickets | Downloads | Database statements | Database growth a year, MB |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 100 | Low | 150 | 1,801 | 0.50 | 6 | under 0.01 | 1 | under 0.01 | 1 | 9 | 0.04 |
 | 100 | Medium | 250 | 3,003 | 1.5 | 18 | 0.04 | 3 | 0.03 | 3 | 144 | 0.13 |
@@ -261,15 +275,15 @@ what a customer-facing AI feature would cost if the founder switched one on.
 <!-- cost-model:cash:begin (generated by scripts/labs-cost-model.mjs; do not edit by hand) -->
 | Monthly visitors | Scenario | Worker requests | Worker CPU | Logs | Email | R2 (if approved) | Database | Support drafting (AI) | **Incremental cash a month** | Customer-facing AI, if switched on (not in the total) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 100 | Low | under $0.01 | under $0.01 | under $0.01 | $0 | $0.15 | $0 | under $0.01 | **$0.15** | under $0.01 |
-| 100 | Medium | under $0.01 | under $0.01 | under $0.01 | $0 | $0.15 | $0 | under $0.01 | **$0.15** | $0.22 |
-| 100 | High | under $0.01 | under $0.01 | under $0.01 | $0 | $0.15 | $0 | $0.01 | **$0.17** | $3.37 |
-| 1,000 | Low | under $0.01 | under $0.01 | under $0.01 | $0 | $0.15 | $0 | under $0.01 | **$0.16** | $0.07 |
-| 1,000 | Medium | under $0.01 | under $0.01 | under $0.01 | $0 | $0.15 | $0 | under $0.01 | **$0.18** | $2.16 |
-| 1,000 | High | $0.01 | $0.02 | $0.02 | $0 | $0.15 | $0 | $0.12 | **$0.32** | $33.70 |
-| 10,000 | Low | $0.05 | $0.06 | $0.02 | $0 | $0.15 | $0 | under $0.01 | **$0.29** | $0.66 |
-| 10,000 | Medium | $0.09 | $0.10 | $0.08 | $0 | $0.15 | $0 | $0.08 | **$0.50** | $21.60 |
-| 10,000 | High | $0.14 | $0.16 | $0.20 | $0 | $0.15 | $0 | $1.23 | **$1.89** | $337 |
+| 100 | Low | under $0.01 | under $0.01 | under $0.01 | $20.00 | $0.15 | $0 | under $0.01 | **$20.15** | under $0.01 |
+| 100 | Medium | under $0.01 | under $0.01 | under $0.01 | $20.00 | $0.15 | $0 | under $0.01 | **$20.15** | $0.22 |
+| 100 | High | under $0.01 | under $0.01 | under $0.01 | $20.00 | $0.15 | $0 | $0.01 | **$20.17** | $3.37 |
+| 1,000 | Low | under $0.01 | under $0.01 | under $0.01 | $20.00 | $0.15 | $0 | under $0.01 | **$20.16** | $0.07 |
+| 1,000 | Medium | under $0.01 | under $0.01 | under $0.01 | $20.00 | $0.15 | $0 | under $0.01 | **$20.18** | $2.16 |
+| 1,000 | High | $0.01 | $0.02 | $0.02 | $20.00 | $0.15 | $0 | $0.12 | **$20.32** | $33.70 |
+| 10,000 | Low | $0.05 | $0.06 | $0.02 | $20.00 | $0.15 | $0 | under $0.01 | **$20.29** | $0.66 |
+| 10,000 | Medium | $0.09 | $0.10 | $0.08 | $20.00 | $0.15 | $0 | $0.08 | **$20.50** | $21.60 |
+| 10,000 | High | $0.14 | $0.16 | $0.20 | $20.00 | $0.15 | $0 | $1.23 | **$21.89** | $337 |
 | 100,000 | Low | $0.54 | $0.58 | $0.25 | $20.00 | $0.15 | $0 | $0.03 | **$21.54** | $6.60 |
 | 100,000 | Medium | $0.90 | $0.97 | $0.83 | $20.00 | $0.15 | $0 | $0.78 | **$23.63** | $216 |
 | 100,000 | High | $1.44 | $1.61 | $1.99 | $20.00 | $0.15 | $0 | $12.33 | **$37.52** | $3,370 |
@@ -281,11 +295,13 @@ what a customer-facing AI feature would cost if the founder switched one on.
 Reading the table:
 
 - **R2** shows a few cents in every row because the product files are priced at the marginal
-  storage rate. Inside the free allowance it is $0, and no bucket exists until the founder
-  approves one (CE10). Downloads cost nothing to serve: R2 and the Worker charge no egress.
-- **Email** jumps to the paid plan once Labs (with the platform's other transactional email)
-  passes the free plan's daily limit. A send-rate guard or a queue that spreads verification
-  mail would only delay it; the step is small either way.
+  storage rate, using the higher of two readings ($0.0185 per GB-month); the current list price
+  is believed to be $0.015 and is to be re-read. Inside the free allowance it is $0, and no
+  bucket exists until the founder approves one (CE10). Downloads cost nothing to serve: R2 and
+  the Worker charge no egress.
+- **Email** is $20 in every row with any email, because the free plan is treated as used by the
+  platform's own mail (section 2). If Labs had the free plan to itself, email would be $0 up to
+  the thresholds in section 7. Either way the step is small.
 - **Customer-facing AI** is the only line that can reach thousands of dollars. The platform
   already records every metered call in its `ai_runs` ledger and stops starting calls past a
   monthly budget (`src/server/ai/budget.ts`, `AI_MONTHLY_BUDGET_USD`), so the cash is capped by
@@ -294,7 +310,8 @@ Reading the table:
 ## 7. When the free allowances run out
 
 Monthly visitors at which Labs alone would use up each included allowance, if the rest of the
-account used none of it. Below these, the matching line in section 6 is $0 in practice.
+account (or, for email, the platform's own mail) used none of it. Below these, the matching line
+would be $0 rather than the upper bound shown in section 6.
 
 <!-- cost-model:thresholds:begin (generated by scripts/labs-cost-model.mjs; do not edit by hand) -->
 | Free allowance (shared with the rest of the account) | Low | Medium | High |
@@ -302,7 +319,7 @@ account used none of it. Below these, the matching line in section 6 is $0 in pr
 | Worker requests: 10 million included | 555,389 visitors | 332,963 visitors | 207,736 visitors |
 | Worker CPU: 30 million ms included | 103,941 visitors | 61,737 visitors | 37,378 visitors |
 | Logs: 50 GB ingestion included | 5,553,889 visitors | 1,664,815 visitors | 692,454 visitors |
-| Email: free plan (daily limit at the peak-day factor, or the monthly limit) | 96,154 visitors | 29,112 visitors | 11,820 visitors |
+| Email: free plan, if Labs had it alone (daily limit at the peak-day factor, or the monthly limit) | 96,154 visitors | 29,112 visitors | 11,820 visitors |
 | R2 reads: 10 million included | over 10 million visitors | over 10 million visitors | over 10 million visitors |
 <!-- cost-model:thresholds:end -->
 
@@ -444,14 +461,14 @@ section 8.3 if the work is metered rather than inside the existing plan.
 Each row changes one input at the medium scenario; cash a month and support approval hours.
 
 <!-- cost-model:sensitivity:begin (generated by scripts/labs-cost-model.mjs; do not edit by hand) -->
-| Change (one at a time) | 10,000 visitors: cash a month; support hours | 100,000 visitors: cash a month; support hours | 1,000,000 visitors: cash a month; support hours |
+| Change (one at a time) | 10,000 visitors: total incremental cash a month (hosting: Worker requests, CPU and logs); support hours | 100,000 visitors: total incremental cash a month (hosting: Worker requests, CPU and logs); support hours | 1,000,000 visitors: total incremental cash a month (hosting: Worker requests, CPU and logs); support hours |
 |---|---|---|---|
-| Baseline (medium) | $0.50; 0.4 h | $23.63; 3.9 h | $54.92; 39.4 h |
-| Infrastructure patches not applied (68 requests and about 20 ms each per view) | $1.88; 0.4 h | $37.52; 3.9 h | $194; 39.4 h |
-| Log sampling at 0.1 of invocations | $0.42; 0.4 h | $22.88; 3.9 h | $47.49; 39.4 h |
-| Registration at the high ratio (0.03), everything else medium | $0.57; 0.8 h | $24.42; 7.9 h | $79.67; 78.8 h |
-| Support at the high ratios (tickets, minutes, tokens), everything else medium | $0.75; 1.4 h | $26.19; 13.9 h | $80.61; 139 h |
-| Customer-facing AI switched on (added to the baseline cash) | $22.10; 0.4 h | $240; 3.9 h | $2,215; 39.4 h |
+| Baseline (medium) | $20.50 (hosting $0.27); 0.4 h | $23.63 (hosting $2.70); 3.9 h | $54.92 (hosting $26.99); 39.4 h |
+| Infrastructure patches not applied (68 requests and about 20 ms each per view) | $21.88 (hosting $1.66); 0.4 h | $37.52 (hosting $16.59); 3.9 h | $194 (hosting $166); 39.4 h |
+| Log sampling at 0.1 of invocations | $20.42 (hosting $0.20); 0.4 h | $22.88 (hosting $1.96); 3.9 h | $47.49 (hosting $19.55); 39.4 h |
+| Registration at the high ratio (0.03), everything else medium | $20.57 (hosting $0.27); 0.8 h | $24.42 (hosting $2.71); 7.9 h | $79.67 (hosting $27.13); 78.8 h |
+| Support at the high ratios (tickets, minutes, tokens), everything else medium | $20.75 (hosting $0.27); 1.4 h | $26.19 (hosting $2.70); 13.9 h | $80.61 (hosting $26.99); 139 h |
+| Customer-facing AI switched on (added to the baseline cash) | $42.10 (hosting $0.27); 0.4 h | $240 (hosting $2.70); 3.9 h | $2,215 (hosting $26.99); 39.4 h |
 <!-- cost-model:sensitivity:end -->
 
 In order of effect:
@@ -464,7 +481,8 @@ In order of effect:
    maintaining products adds no cash; metered, the five products cost hundreds to a few
    thousand dollars to build and tens to over a hundred dollars a month to maintain.
 4. **The infrastructure patches.** Without them every view costs 68 Worker requests instead of
-   12, and the hosting lines at 1,000,000 visitors rise from about $55 to about $194 a month.
+   12. At 1,000,000 visitors the hosting lines (requests, CPU and logs) rise from about $27 to
+   about $166 a month, and total incremental cash from about $55 to about $194.
 5. **Registration rate.** More registrants mean more email, more active accounts and more
    support; it is the ratio that moves volume most.
 6. **Logs.** Sampling at 0.1 cuts the log line by nine tenths; worth setting once staging shows
