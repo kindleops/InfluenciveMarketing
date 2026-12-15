@@ -75,6 +75,7 @@ public. Proposed in doc 26, not built.)
 | 35 | [Founder device checklist (real hardware)](35-FOUNDER-DEVICE-CHECKLIST.md) | F-17D, device testing |
 | 36 | [Prioritised commercial implementation roadmap (proposed)](36-COMMERCIAL-ROADMAP.md) | F-17D follow-up, 15 Dec |
 | 37 | [Implementation-gap audit against F-18D](37-GAP-AUDIT.md) | F-18D §11, 15 Dec |
+| 38 | [Cost model: incremental cash, existing subscriptions, AI inference and opportunity hours (estimate)](38-COST-MODEL.md) | F-18D §2 |
 | 39 | [Founder pricing and licensing decision register](39-DECISION-REGISTER.md) | F-18D §11, 15 Dec |
 | 40 | [Commerce foundation: schema proposal for Phase II review](40-COMMERCE-SCHEMA.md) | F-18D §3 to §5, 15 Dec |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
@@ -116,6 +117,7 @@ are local only: they return 404 on any hosted environment and in any production 
 |---|---|
 | `scripts/labs-registry.mjs [--check]` | Builds the shadcn-compatible registry and the catalogue. It enforces licence headers and import rules. |
 | `scripts/labs-licences.mjs [--check\|--summary]` | Checks that every shipped file, ZIP member and export has a licence entry in `licences.manifest.json` and its notice files (doc 32) |
+| `scripts/labs-cost-model.mjs [--check\|--write\|--private <file>]` | Generates the cost tables in doc 38 from `cost-model.inputs.json`; `--check` fails if the document is stale; `--private` prints test-price sensitivity to the terminal only |
 | `scripts/labs-verify.mjs --app <clean app>` | Installs every item from its local file into a clean Next.js and shadcn app, then runs `tsc`, `next build`, and Chromium, Firefox and WebKit checks |
 | `scripts/labs-package-site.mjs <slug> <out> [--zip f]` | Packages an example website as a standalone app |
 | `scripts/labs-previews.mjs` | Captures the preview images used in navigation and the homepage |

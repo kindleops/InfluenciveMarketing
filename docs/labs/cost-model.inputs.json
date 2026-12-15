@@ -1,0 +1,243 @@
+{
+  "about": "Inputs for scripts/labs-cost-model.mjs and doc 38. Vendor list prices carry their source and the date they were read. Every usage figure is labelled measured (with its source) or estimate. No Ascervon prices, margins or commercial terms belong in this file: test prices live in a private file outside the repository.",
+  "updated": "2026-12-15",
+  "tiers": [100, 1000, 10000, 100000, 1000000],
+  "scenarioNames": ["low", "medium", "high"],
+
+  "vendors": {
+    "workers": {
+      "planMonthly": { "value": 5, "unit": "USD a month, account minimum", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "already paid; shared with the founder's other businesses" },
+      "requestsIncludedMillions": { "value": 10, "unit": "million requests a month, per account", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm: the page was blocked from this session on 2026-12-15" },
+      "requestPerMillion": { "value": 0.3, "unit": "USD per additional million requests", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "cpuIncludedMillionMs": { "value": 30, "unit": "million CPU ms a month, per account", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "cpuPerMillionMs": { "value": 0.02, "unit": "USD per additional million CPU ms", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "staticAssets": { "value": 0, "unit": "USD; \"free and unlimited\"", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "egress": { "value": 0, "unit": "USD; no data transfer charge", "source": "https://developers.cloudflare.com/workers/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "hyperdrive": { "value": 0, "unit": "USD; queries unlimited on Workers Paid", "source": "https://developers.cloudflare.com/hyperdrive/platform/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" }
+    },
+    "observability": {
+      "ingestIncludedGb": { "value": 50, "unit": "GB a billing cycle", "source": "https://developers.cloudflare.com/observability/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm; the page says it takes effect on 1 Dec 2026" },
+      "ingestPerGb": { "value": 0.25, "unit": "USD per GB above that", "source": "https://developers.cloudflare.com/observability/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "storageIncludedGbMonth": { "value": 10, "unit": "GB-month a billing cycle", "source": "https://developers.cloudflare.com/observability/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" },
+      "storagePerGbMonth": { "value": 0.1, "unit": "USD per GB-month above that", "source": "https://developers.cloudflare.com/observability/pricing/", "read": "2026-12-14 (doc 06 §7.3)", "status": "to re-confirm" }
+    },
+    "r2": {
+      "storagePerGbMonth": { "value": 0.0185, "unit": "USD per GB-month, Standard", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1, read on the page)", "status": "to re-confirm: search results seen on 2026-12-15 showed 0.015 (doc 28 §4); the higher figure is used" },
+      "storageFreeGbMonth": { "value": 10, "unit": "GB-month a month, per account", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1)", "status": "to re-confirm" },
+      "classAPerMillion": { "value": 4.5, "unit": "USD per million writes and lists", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
+      "classAFreeMillions": { "value": 1, "unit": "million a month", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
+      "classBPerMillion": { "value": 0.36, "unit": "USD per million reads", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
+      "classBFreeMillions": { "value": 10, "unit": "million a month", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page" },
+      "egress": { "value": 0, "unit": "USD; \"no charges for egress\"", "source": "https://developers.cloudflare.com/r2/pricing/", "read": "2026-12-13 (doc 06 §1)", "status": "to re-confirm" }
+    },
+    "email": {
+      "freeMonthly": { "value": 3000, "unit": "emails a month on the free plan", "source": "https://resend.com/pricing", "read": "2026-12-15, search results only (doc 28 §4); also docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md §4.3", "status": "to confirm on the page" },
+      "freeDaily": { "value": 100, "unit": "emails a day on the free plan", "source": "https://resend.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "proMonthly": { "value": 20, "unit": "USD a month for 50,000 emails", "source": "https://resend.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "proIncluded": { "value": 50000, "unit": "emails a month on Pro", "source": "https://resend.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "proPerThousandOver": { "value": 0.9, "unit": "USD per 1,000 above that", "source": "https://resend.com/pricing", "read": "2026-12-15, search results only; higher tiers disagreed between sources", "status": "to confirm on the page" }
+    },
+    "anthropic": {
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-15, read on the page from this session",
+      "status": "published list prices, first-party API, USD per million tokens; prompts up to 100,000 tokens for the small tier",
+      "tiers": {
+        "large": { "label": "Largest general tier", "input": 4, "output": 20, "cacheWrite5m": 5, "cacheRead": 0.2 },
+        "mid": { "label": "Middle tier", "input": 2, "output": 10, "cacheWrite5m": 2.5, "cacheRead": 0.1 },
+        "small": { "label": "Small, fast tier", "input": 0.1, "output": 0.5, "cacheWrite5m": 0.125, "cacheRead": 0.01 }
+      },
+      "batchFactor": { "value": 0.5, "unit": "multiplier on input and output for the Batch API", "status": "read on the same page, 2026-12-15" }
+    },
+    "payments": {
+      "stripeCardRate": { "value": 0.029, "unit": "of the charge, US domestic card", "source": "https://stripe.com/pricing", "read": "2026-12-15, search results only (doc 28 §4)", "status": "to confirm on the page; blocked from this session" },
+      "stripeCardFixed": { "value": 0.3, "unit": "USD per successful charge", "source": "https://stripe.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "stripeInternationalRate": { "value": 0.015, "unit": "of the charge, added for international cards", "source": "https://stripe.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "stripeConversionRate": { "value": 0.01, "unit": "of the charge, added when currency is converted", "source": "https://stripe.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "stripeBillingRate": { "value": 0.007, "unit": "of recurring billing volume (pay as you go)", "source": "https://stripe.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "stripeTaxRate": { "value": 0.005, "unit": "of transaction volume where registered to collect", "source": "https://support.stripe.com/questions/understanding-stripe-tax-pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "stripeManagedPaymentsRate": { "value": 0.035, "unit": "of the charge, on top of standard processing (Stripe as merchant of record)", "source": "https://stripe.com/managed-payments/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "paddleRate": { "value": 0.05, "unit": "of the charge (Paddle as merchant of record)", "source": "https://www.paddle.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page; small-transaction terms differ between Paddle's own pages" },
+      "paddleFixed": { "value": 0.5, "unit": "USD per checkout transaction", "source": "https://www.paddle.com/pricing", "read": "2026-12-15, search results only", "status": "to confirm on the page" },
+      "internationalShare": { "value": 0.5, "unit": "share of buyers on international cards (estimate; no data)", "source": "estimate carried from the earlier model", "read": "n/a", "status": "estimate" }
+    },
+    "database": {
+      "plannedComputeMonthly": { "value": 9.81, "unit": "USD a month, Micro compute at 0.01344 an hour, one new project in an existing Pro organisation", "source": "docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md §2 (vendor pages read 2026-12-12 and 13)", "read": "2026-12-13", "status": "planned for the whole platform; not provisioned" },
+      "ipv4AddOnMonthly": { "value": 4, "unit": "USD a month, only if the free pooler path fails", "source": "docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md §2.4", "read": "2026-12-13", "status": "conditional" },
+      "includedDiskGb": { "value": null, "unit": "GB of disk included with the planned compute", "source": "not recorded in the repository", "read": "n/a", "status": "input to confirm on the host's own page" },
+      "connectionLimit": { "value": null, "unit": "direct connections allowed by the planned compute size", "source": "not recorded in the repository", "read": "n/a", "status": "input to confirm; Hyperdrive pools connections in front of it" }
+    }
+  },
+
+  "existing": [
+    { "item": "Cloudflare Workers Paid", "evidence": "`wrangler.jsonc` header; F-13D-infra (`spend.workers_paid` approved: existing subscription)", "status": "Paid today, shared with the founder's other businesses", "monthly": "$5 account minimum", "labs": "$0 for the plan. Usage above the shared allowances is metered (cash table)" },
+    { "item": "Workers Static Assets, bandwidth, Hyperdrive", "evidence": "doc 06 §7.3", "status": "Included in Workers Paid", "monthly": "$0", "labs": "$0" },
+    { "item": "Workers Logs and traces", "evidence": "`observability.enabled: true` in `wrangler.jsonc`", "status": "Included up to the allowances", "monthly": "$0 inside them", "labs": "Metered above them (cash table)" },
+    { "item": "Postgres host (through Hyperdrive)", "evidence": "`src/server/db/index.ts`; docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md §2", "status": "Planned for the whole platform: a new Micro project in an existing Pro organisation. Not provisioned", "monthly": "about $9.81 (plus about $4 only if IPv4 is needed)", "labs": "$0 once the platform database exists. Labs would bring it forward only if it launched first" },
+    { "item": "Transactional email (Resend)", "evidence": "`src/server/comms.ts`; `.env.example` (`OUTBOUND_EMAIL=off`); FOUNDER-DECISIONS (email: plan only)", "status": "Code exists; account planned on the free plan; sending off", "monthly": "$0 on the free plan", "labs": "$0 until shared volume passes the free limits, then the Pro step (cash table)" },
+    { "item": "Google Workspace", "evidence": "docs/phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md §4", "status": "Existing organisation; one Ascervon licence planned for the business, not for Labs", "monthly": "one licence at the existing edition", "labs": "$0: Labs adds no licence. Support can start in an existing mailbox" },
+    { "item": "GitHub", "evidence": "This repository; a private repository for premium source is the founder's action (DIRECTIVE-F18)", "status": "In use. The plan is not recorded in the repository", "monthly": "input to confirm", "labs": "Assumed $0 if the current plan allows the private repository and its collaborators. To confirm" },
+    { "item": "Claude plan used for agent sessions", "evidence": "Labs is built in agent sessions; the repository does not record which plan pays for them", "status": "In use. Plan and its limits not recorded", "monthly": "input to confirm", "labs": "$0 inside the plan's limits. Work beyond them is metered at API list prices (AI tables)" },
+    { "item": "Anthropic API key for platform features", "evidence": "`src/server/ai/*`; staging runs `AI_PROVIDER=test`; `.env.example` `AI_MONTHLY_BUDGET_USD=50` (a default, not a decision)", "status": "Code and a spend ledger exist (`ai_runs`); whether a key is held is not recorded", "monthly": "metered, capped by the budget setting", "labs": "Only if a customer-facing AI feature is switched on (cash table, separate column)" },
+    { "item": "Stripe", "evidence": "`src/server/payments/stripe.ts`, test mode by default, live keys refused unless `PAYMENTS_LIVE=on`", "status": "Adapter exists; nothing live", "monthly": "$0 (no monthly fee on standard pricing)", "labs": "Per-transaction fees only (fees table; amounts in the private file)" },
+    { "item": "R2 object storage", "evidence": "doc 37 §3 item 4; founder decision CE10", "status": "Not enabled. Needs founder approval", "monthly": "$0 inside the free allowance", "labs": "Shown in the cash table as if approved" },
+    { "item": "Help desk", "evidence": "doc 28 §4 (Help Scout free plan, seen 2026-12-15)", "status": "None", "monthly": "$0 (free plan, or an existing mailbox)", "labs": "$0" }
+  ],
+
+  "usage": {
+    "workerRequestsPerView": { "value": 12, "basis": "measured planning figure with infrastructure patches 01 to 06, 09, 10 (doc 06 §7.2: 8.4 measured plus about 4 intent prefetches)" },
+    "workerRequestsPerViewUnpatched": { "value": 68, "basis": "measured planning figure today, without the patches (doc 06 §7.2)" },
+    "cpuMsPerRequest": { "value": 16, "basis": "local estimate, likely an upper bound (doc 06 §7.2: about 190 ms for 12 requests)" },
+    "cpuMsPerRequestUnpatched": { "value": 20, "basis": "local estimate (doc 06 §7.2: about 1,370 ms for 68 requests)" },
+    "extraCpuMsPerSignedInView": { "value": 30, "basis": "estimate: a rendered private page cost 21 to 42 ms locally (doc 16 §4.4 and round 1)" },
+    "requestsPerPurchase": { "value": 6, "basis": "estimate: product page action, checkout redirect, webhook, success page, licence page, receipt link" },
+    "logStorageShareOfIngest": { "value": 0.25, "basis": "doc 06 §7.4: 7-day retention averages a quarter of a month's ingestion" },
+    "monthsOfRegistrations": { "value": 12, "basis": "registered users held after 12 months at the same traffic, with no account deletions (assumption for the stock of accounts)" },
+    "emailsPerNewRegistered": { "value": 2, "basis": "verification and one welcome message on the transactional stream; marketing sending is off (doc 26)" },
+    "emailsPerPurchase": { "value": 2, "basis": "receipt and licence or download notice" },
+    "emailPeakDayFactor": { "value": 3, "basis": "estimate: the busiest day sends three times the daily average, so the 100-a-day free limit binds before the monthly one" },
+    "dbRowsPerNewRegistered": { "value": 10, "basis": "estimate: user, organisation, membership, consent record, verification token, session, interests and saved items" },
+    "dbRowsPerPurchase": { "value": 8, "basis": "estimate: order, line, payment event, webhook ledger row, entitlement, licence certificate, invoice, outbox event" },
+    "dbRowsPerDownload": { "value": 1, "basis": "one download event" },
+    "dbRowsPerSignedInView": { "value": 0.2, "basis": "estimate: session refresh and saved-item changes" },
+    "dbBytesPerRow": { "value": 500, "basis": "estimate including indexes" },
+    "r2VersionsKept": { "value": 3, "basis": "estimate: three released versions of each product file kept for buyers on older versions" },
+    "r2ClassAPerMonth": { "value": 200, "basis": "estimate: uploads and lists for releases" },
+    "measuredDownloadBytes": { "value": "fenholm-kit.zip 1,401,945 bytes; fenholm-site.zip 454,364 bytes", "basis": "measured in `labs-static/` on 2026-12-15. Bytes cost nothing to serve (no egress charge); only stored GB is billed" }
+  },
+
+  "scenarios": {
+    "low": {
+      "pageViewsPerVisitor": 1.5,
+      "logKbPerInvocation": 0.5,
+      "visitorToRegistered": 0.005,
+      "registeredToPaying": 0.01,
+      "activeShareOfRegistered": 0.1,
+      "signedInViewsPerActive": 3,
+      "dbStatementsPerSignedInView": 5,
+      "downloadsPerNewRegistered": 1,
+      "downloadsPerPurchase": 2,
+      "emailsPerActiveRegistered": 0.05,
+      "ticketsPerPurchase": 0.2,
+      "ticketsPerThousandActive": 2,
+      "humanMinutesPerTicket": 4,
+      "supportDraftTokens": { "input": 4000, "output": 600 },
+      "supportTriageTokens": { "input": 1500, "output": 150 },
+      "customerAiUsesPerActive": 1,
+      "customerAiTokens": { "input": 3000, "output": 500 },
+      "sessionTokensMillions": { "freshInput": 0.05, "cacheWrite": 0.2, "cacheRead": 5, "output": 0.1 }
+    },
+    "medium": {
+      "pageViewsPerVisitor": 2.5,
+      "logKbPerInvocation": 1.0,
+      "visitorToRegistered": 0.015,
+      "registeredToPaying": 0.025,
+      "activeShareOfRegistered": 0.2,
+      "signedInViewsPerActive": 5,
+      "dbStatementsPerSignedInView": 8,
+      "downloadsPerNewRegistered": 2,
+      "downloadsPerPurchase": 3,
+      "emailsPerActiveRegistered": 0.1,
+      "ticketsPerPurchase": 0.5,
+      "ticketsPerThousandActive": 3,
+      "humanMinutesPerTicket": 8,
+      "supportDraftTokens": { "input": 8000, "output": 1000 },
+      "supportTriageTokens": { "input": 2000, "output": 200 },
+      "customerAiUsesPerActive": 3,
+      "customerAiTokens": { "input": 6000, "output": 800 },
+      "sessionTokensMillions": { "freshInput": 0.1, "cacheWrite": 0.4, "cacheRead": 10, "output": 0.2 }
+    },
+    "high": {
+      "pageViewsPerVisitor": 4,
+      "logKbPerInvocation": 1.5,
+      "visitorToRegistered": 0.03,
+      "registeredToPaying": 0.05,
+      "activeShareOfRegistered": 0.3,
+      "signedInViewsPerActive": 10,
+      "dbStatementsPerSignedInView": 12,
+      "downloadsPerNewRegistered": 4,
+      "downloadsPerPurchase": 6,
+      "emailsPerActiveRegistered": 0.2,
+      "ticketsPerPurchase": 1.0,
+      "ticketsPerThousandActive": 5,
+      "humanMinutesPerTicket": 15,
+      "supportDraftTokens": { "input": 20000, "output": 2000 },
+      "supportTriageTokens": { "input": 3000, "output": 300 },
+      "customerAiUsesPerActive": 8,
+      "customerAiTokens": { "input": 12000, "output": 1500 },
+      "sessionTokensMillions": { "freshInput": 0.2, "cacheWrite": 1.0, "cacheRead": 25, "output": 0.5 }
+    }
+  },
+
+  "aiRoles": {
+    "production": { "tier": "large", "why": "engineering and design of the product itself; errors are expensive to find later" },
+    "documentation": { "tier": "mid", "why": "documentation drafted from the built product and checked by a person" },
+    "qa": { "tier": "large", "why": "independent review: a different session from the one that built the work" },
+    "maintenance": { "tier": "mid", "why": "dependency, framework and browser updates; a security fix would use the largest tier, which the high range allows for" },
+    "supportDraft": { "tier": "mid", "why": "a reply drafted from the documentation for a person to approve" },
+    "supportTriage": { "tier": "small", "why": "routing and classification of incoming requests" },
+    "customerFacing": { "tier": "mid", "why": "any customer-facing assistant (an Intelligence-style feature); off unless the founder switches it on" }
+  },
+
+  "products": [
+    {
+      "slug": "founding-collection-pro",
+      "name": "Founding Collection Pro",
+      "earlierHours": "200 to 280 h (doc 27 §5)",
+      "productionSessions": { "low": 30, "medium": 50, "high": 80 },
+      "documentationSessions": { "low": 4, "medium": 6, "high": 10 },
+      "qaSessions": { "low": 4, "medium": 8, "high": 12 },
+      "humanHours": { "low": 25, "medium": 45, "high": 80 },
+      "maintenanceSessionsPerYear": { "low": 12, "medium": 24, "high": 48 },
+      "maintenanceHumanHoursPerYear": { "low": 8, "medium": 16, "high": 32 },
+      "fileGb": 0.05
+    },
+    {
+      "slug": "brand-identity-production-kits",
+      "name": "Brand identity production kits (two kits and the brand system template)",
+      "earlierHours": "120 to 240 h (doc 27 §5: 60 to 120 h per kit)",
+      "productionSessions": { "low": 20, "medium": 35, "high": 60 },
+      "documentationSessions": { "low": 3, "medium": 5, "high": 8 },
+      "qaSessions": { "low": 3, "medium": 6, "high": 10 },
+      "humanHours": { "low": 25, "medium": 45, "high": 80 },
+      "maintenanceSessionsPerYear": { "low": 4, "medium": 8, "high": 16 },
+      "maintenanceHumanHoursPerYear": { "low": 4, "medium": 8, "high": 16 },
+      "fileGb": 2.0
+    },
+    {
+      "slug": "website-template",
+      "name": "Production website template",
+      "earlierHours": "100 to 180 h (doc 27 §5)",
+      "productionSessions": { "low": 20, "medium": 35, "high": 55 },
+      "documentationSessions": { "low": 3, "medium": 5, "high": 8 },
+      "qaSessions": { "low": 3, "medium": 6, "high": 10 },
+      "humanHours": { "low": 15, "medium": 30, "high": 50 },
+      "maintenanceSessionsPerYear": { "low": 12, "medium": 24, "high": 48 },
+      "maintenanceHumanHoursPerYear": { "low": 8, "medium": 16, "high": 32 },
+      "fileGb": 0.1
+    },
+    {
+      "slug": "motion-interaction-collection",
+      "name": "Motion and interaction collection",
+      "earlierHours": "60 to 120 h for the motion library (doc 27 §5, U7)",
+      "productionSessions": { "low": 15, "medium": 30, "high": 50 },
+      "documentationSessions": { "low": 3, "medium": 4, "high": 6 },
+      "qaSessions": { "low": 3, "medium": 6, "high": 10 },
+      "humanHours": { "low": 15, "medium": 30, "high": 55 },
+      "maintenanceSessionsPerYear": { "low": 6, "medium": 12, "high": 24 },
+      "maintenanceHumanHoursPerYear": { "low": 6, "medium": 12, "high": 24 },
+      "fileGb": 0.3
+    },
+    {
+      "slug": "design-system-package",
+      "name": "Design-system package",
+      "earlierHours": "no earlier estimate",
+      "productionSessions": { "low": 15, "medium": 30, "high": 50 },
+      "documentationSessions": { "low": 4, "medium": 6, "high": 10 },
+      "qaSessions": { "low": 3, "medium": 6, "high": 10 },
+      "humanHours": { "low": 15, "medium": 30, "high": 50 },
+      "maintenanceSessionsPerYear": { "low": 6, "medium": 12, "high": 24 },
+      "maintenanceHumanHoursPerYear": { "low": 6, "medium": 12, "high": 24 },
+      "fileGb": 0.2
+    }
+  ]
+}
