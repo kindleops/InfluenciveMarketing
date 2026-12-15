@@ -53,6 +53,13 @@
   }
 }
 
+/* At 0.46 an A4 page is 365 px wide, wider than a 320 px phone. */
+@media screen and (max-width: 400px) {
+  .wrap :global(.page) {
+    zoom: 0.36;
+  }
+}
+
 @media print {
   .wrap {
     background: #fff;
