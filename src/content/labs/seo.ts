@@ -198,6 +198,23 @@ export const LABS_SEO: Record<string, LabsSeoCopy> = {
     description: "Halvarre's identity book set for paper: mark, palette, type and label rules on printable pages. A fictional skincare brand, by Ascervon Labs.",
   },
 
+  /* ---------- Labs Pro (in development; product pages take their copy from LABS_PRO_COPY) ---------- */
+  "/pro": {
+    title: "Labs Pro: larger work, in development",
+    crumb: "Pro",
+    description: "Five products in development, each built from the free Ascervon Labs collection. Nothing is on sale yet, and every free piece stays free.",
+  },
+  "/pro/checkout": {
+    title: "Order review (design only)",
+    crumb: "Order review",
+    description: "The Labs Pro order review design: the order, the licence to accept and one action. Checkout is not connected and nothing is on sale.",
+  },
+  "/library": {
+    title: "Library (example data)",
+    crumb: "Library",
+    description: "The Labs library design: purchased products, versions, downloads and licence certificates, shown with example data only.",
+  },
+
   /* ---------- example website (fictional) ---------- */
   "/sites/fenholm": {
     title: "Fenholm example website (fictional)",
@@ -217,6 +234,18 @@ export const LABS_COLLECTION_COPY: Record<string, string> = {
   "brand-launch-fenholm": "Fenholm, a fictional architecture practice, taken from drawing conventions to a working website, with the colour and meta tools used on the way.",
   "motion-with-purpose": "Movement that explains something: a variable-width headline, an easing editor, a hold-to-confirm gate and a wipe slider, each with a still state.",
   "start-a-product": "Navigation, search, colour and share metadata for a product site's first week: a mega-menu, a command palette, a palette builder and a meta tag editor.",
+};
+
+/**
+ * Search descriptions for the Labs Pro product pages, by product slug (70 to
+ * 160 characters). Titles come from the product data (src/content/labs/products.ts).
+ */
+export const LABS_PRO_COPY: Record<string, string> = {
+  "founding-collection-pro": "In development for Labs Pro: marketing sections and an agent console composed from the ten free Labs components, which stay free.",
+  "brand-identity-production-kits": "In development for Labs Pro: print-ready editions of the fictional Fenholm and Halvarre kits, and a mark-free brand system template.",
+  "website-template": "In development for Labs Pro: the Fenholm site engine as a production website template, with neutral content and a CMS adapter.",
+  "motion-interaction-collection": "In development for Labs Pro: choreographed type sequences, glass and caustic material presets and scroll motion, each with a still state.",
+  "design-system-package": "In development for Labs Pro: W3C design tokens, type and spacing scales, OKLCH palettes, component primitives and documentation.",
 };
 
 /**

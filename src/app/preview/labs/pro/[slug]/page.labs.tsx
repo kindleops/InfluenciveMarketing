@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { KIND_NAME, PRODUCTS, productBySlug, type ProductKind } from "@/content/labs/products";
+import { PRODUCTS, productBySlug, type ProductKind } from "@/content/labs/products";
+import { LabsJsonLd } from "../../_site/LabsSeo";
+import { labsMetadata } from "../../_site/seo";
 import { ProductPage } from "../../_site/pro/ProductPage";
 import { ComponentsShowcase } from "../../_site/pro/showcase/ComponentsShowcase";
 import { DesignSystemShowcase } from "../../_site/pro/showcase/DesignSystemShowcase";
@@ -28,11 +30,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = productBySlug((await params).slug);
-  return p ? { title: `${p.name}${p.workingTitle ? " (working title)" : ""} · Labs Pro`, description: `${KIND_NAME[p.kind]}, in development. ${p.summary}` } : {};
+  return p ? labsMetadata(`/pro/${p.slug}`) : {};
 }
 
 export default async function Page({ params }: Props) {
   const p = productBySlug((await params).slug);
   if (!p) notFound();
-  return <ProductPage product={p} showcase={SHOWCASE[p.kind]()} />;
+  return (
+    <>
+      <ProductPage product={p} showcase={SHOWCASE[p.kind]()} />
+      <LabsJsonLd path={`/pro/${p.slug}`} />
+    </>
+  );
 }

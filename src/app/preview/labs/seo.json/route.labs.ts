@@ -8,9 +8,9 @@
  * public route base (/labs), and returns what every page's metadata,
  * structured data and links would be there, so the check can confirm that
  * changing the base alone resolves every page and leaves no /preview URL.
- * &released= picks which resources count as released: "catalogue" (the
- * release dates, the default), "all", or "some" (every other one, to test a
- * partial release).
+ * &released= picks which resources and Labs Pro products count as released:
+ * "catalogue" (the release dates, and products with status "active"; the
+ * default), "all", or "some" (every other one, to test a partial release).
  *
  * Route handlers do not run layouts, so this repeats both Labs gates, as the
  * files route does: the Stage 3 preview switch, and a development server with
@@ -25,7 +25,9 @@ import { routes } from "@/labs/sites/fenholm/routes";
 import { stage3Preview } from "@/server/env-guard";
 import { hostedEnv } from "@/server/platform";
 import { FENHOLM_PAGES } from "../_site/seo-fenholm";
-import { FENHOLM_REL, LABS, LABS_PUBLIC_BASE, LABS_ROUTE_BASE, PREVIEW_TITLE_MARK, UNDER_PREVIEW, createLabsSeo, entryRel, type Entry } from "../_site/seo";
+import { PRODUCTS, type Product } from "@/content/labs/products";
+import { PRO as PRO_PATH } from "../_site/pro/data";
+import { FENHOLM_REL, LABS, LABS_PUBLIC_BASE, LABS_ROUTE_BASE, PREVIEW_TITLE_MARK, PRO_REL, UNDER_PREVIEW, createLabsSeo, entryRel, type Entry } from "../_site/seo";
 
 const json = (body: unknown) =>
   new Response(JSON.stringify(body, null, 2), {
@@ -39,6 +41,7 @@ function consistency(): string[] {
     if (e.href !== LABS.route(entryRel(e))) out.push(`catalogue entry ${e.kind}:${e.slug} has href ${e.href}, expected ${LABS.route(entryRel(e))}`);
   const hrefs = new Set((catalog as Entry[]).map((e) => e.href));
   for (const c of COLLECTIONS) for (const i of c.items) if (!hrefs.has(i.href)) out.push(`collection ${c.slug} lists ${i.href}, which is not in the catalogue`);
+  if (PRO_PATH !== LABS.route(PRO_REL)) out.push(`src/app/preview/labs/_site/pro/data.ts PRO is ${PRO_PATH}, expected ${LABS.route(PRO_REL)}`);
   if (FENHOLM_BASE_PATH !== LABS.route(FENHOLM_REL)) out.push(`src/labs/sites/fenholm/paths.ts BASE_PATH is ${FENHOLM_BASE_PATH}, expected ${LABS.route(FENHOLM_REL)}`);
   const rels = new Set(FENHOLM_PAGES.map((p) => p.rel));
   for (const k of Object.keys((lastmodFile as { pages: Record<string, unknown> }).pages))
@@ -47,6 +50,10 @@ function consistency(): string[] {
 }
 
 const mustLink = (rel: string) => {
+  const p = LABS.page(rel, FENHOLM_PAGES);
+  // Labs Pro: the index links to every product, and each product back to the index.
+  if (p.kind === "pro") return LABS.pages.filter((x) => x.kind === "product").map((x) => x.path);
+  if (p.kind === "product") return [LABS.route(PRO_REL)];
   const l = LABS.links(rel);
   return [...l.related.map((e) => e.href), ...l.collections.map((c) => c.href), ...(l.index ? [l.index.href] : []), ...(l.service ? [l.service.href] : [])];
 };
@@ -70,6 +77,7 @@ function preview() {
       publicPath: LABS.publicPath(p.rel),
       canonicalPath: LABS.publicPath(p.canonical),
       indexable: p.indexable,
+      nofollow: Boolean(p.nofollow),
       ready: p.ready,
       index: p.index,
       sources: p.sources,
@@ -80,23 +88,24 @@ function preview() {
   };
 }
 
-const RELEASED: Record<string, (e: Entry) => boolean> = {
-  catalogue: (e) => Boolean(e.released),
-  all: () => true,
-  some: (e) => ((catalog as Entry[]).indexOf(e) & 1) === 0,
+/** Which resources and Labs Pro products count as released in each release-mode build. */
+const RELEASED: Record<string, { released: (e: Entry) => boolean; proReleased: (p: Product) => boolean }> = {
+  catalogue: { released: (e) => Boolean(e.released), proReleased: (p) => p.status === "active" },
+  all: { released: () => true, proReleased: () => true },
+  some: { released: (e) => ((catalog as Entry[]).indexOf(e) & 1) === 0, proReleased: (p) => (PRODUCTS.indexOf(p) & 1) === 0 },
 };
 
 function release(which: string) {
-  const released = RELEASED[which];
-  if (!released) return { error: `unknown released=${which}; use ${Object.keys(RELEASED).join(", ")}` };
-  const seo = createLabsSeo({ routeBase: LABS_PUBLIC_BASE, released });
+  const rule = RELEASED[which];
+  if (!rule) return { error: `unknown released=${which}; use ${Object.keys(RELEASED).join(", ")}` };
+  const seo = createLabsSeo({ routeBase: LABS_PUBLIC_BASE, ...rule });
   const pages = [...seo.pages, ...seo.sitePages(routes)];
   return {
     routeBase: seo.routeBase,
     released: which,
     partial: seo.partial,
     pages: pages.map((p) => {
-      const out: Record<string, unknown> = { rel: p.rel, path: p.path, kind: p.kind, publicPath: seo.publicPath(p.rel), indexable: p.indexable, live: seo.releasedPage(p) };
+      const out: Record<string, unknown> = { rel: p.rel, path: p.path, kind: p.kind, publicPath: seo.publicPath(p.rel), indexable: p.indexable, nofollow: Boolean(p.nofollow), live: seo.releasedPage(p) };
       try {
         out.metadata = seo.metadata(p.rel, pages);
         out.jsonLd = seo.jsonLd(p.rel, pages);

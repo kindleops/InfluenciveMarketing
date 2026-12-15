@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { KIND_NAME, LICENCE_SCOPES, PRODUCTS, STATUS_NAME, checkoutEditions, editionOf, productBySlug } from "@/content/labs/products";
 import { priceFor, priceWords } from "@/content/labs/price-source";
 import { LabsChrome } from "../../_site/LabsChrome";
+import { LabsJsonLd } from "../../_site/LabsSeo";
+import { labsMetadata } from "../../_site/seo";
 import { CheckoutReview } from "../../_site/pro/CheckoutReview";
 import { checkoutHref, PRO, productHref } from "../../_site/pro/data";
 import s from "../../_site/pro/pro.module.css";
 
-export const metadata: Metadata = { title: "Review your order · Labs Pro", description: "The order review design for Labs Pro: the order, the licence to accept, one action. Checkout is not connected." };
+/* noindex, nofollow at every stage: a transactional page (the SEO helper's "private" kind). */
+export const metadata = labsMetadata("/pro/checkout");
 
 /* The checkout review (design only). Reads ?product= and ?edition= and shows
    the order and the licence to accept, with one action that, with no
@@ -31,6 +33,7 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <LabsChrome division="pro" footer="compact">
+      <LabsJsonLd path="/pro/checkout" />
       <main id="main" className={s.page}>
         <header className={s.reviewTop}>
           <p className={s.where}>

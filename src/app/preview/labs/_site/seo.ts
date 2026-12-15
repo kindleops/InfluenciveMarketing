@@ -37,7 +37,8 @@ import type { Metadata, MetadataRoute } from "next";
 import catalog from "@/content/labs/catalog.generated.json";
 import lastmodFile from "@/content/labs/lastmod.generated.json";
 import { COLLECTIONS } from "@/content/labs/collections";
-import { LABS_COLLECTION_COPY, LABS_SEO, LABS_SERVICE } from "@/content/labs/seo";
+import { KIND_NAME, PRODUCTS, type Product } from "@/content/labs/products";
+import { LABS_COLLECTION_COPY, LABS_PRO_COPY, LABS_SEO, LABS_SERVICE } from "@/content/labs/seo";
 import { brand } from "@/config/brand";
 import { LABS_ROUTE_BASE, labsFileAt } from "@/labs/static-path";
 import { breadcrumbLd, collectionLd, organization } from "@/seo/jsonld";
@@ -57,6 +58,8 @@ export const TITLE_SUFFIX = ` · ${brand.name} Labs`;
 export const PREVIEW_TITLE_MARK = " (local preview)";
 /** The example website, relative to the Labs base. */
 export const FENHOLM_REL = "/sites/fenholm";
+/** Labs Pro, relative to the Labs base. */
+export const PRO_REL = "/pro";
 
 const isPreviewBase = (base: string) => base.startsWith("/preview/");
 /** A path relative to the Labs base, under a given base: "/" is the base itself. */
@@ -75,7 +78,24 @@ const BY_REL = new Map(ENTRIES.map((e) => [entryRel(e), e]));
 const BY_HREF = new Map(ENTRIES.map((e) => [e.href, e]));
 const itemEntries = (items: { href: string }[]) => items.flatMap((i) => BY_HREF.get(i.href) ?? []);
 
-export type PageKind = "home" | "discovery" | "index" | "collection" | "component" | "tool" | "playground" | "kit" | "site" | "site-page" | "print" | "personal";
+export type PageKind =
+  | "home"
+  | "discovery"
+  | "index"
+  | "collection"
+  | "component"
+  | "tool"
+  | "playground"
+  | "kit"
+  | "site"
+  | "site-page"
+  | "print"
+  | "personal"
+  /** The Labs Pro index and its product pages. */
+  | "pro"
+  | "product"
+  /** Checkout and library: transactional or example-data pages, noindex, nofollow at every stage. */
+  | "private";
 
 export type LabsPage = {
   /** Path relative to the Labs base; the key everything else is found by. */
@@ -102,6 +122,10 @@ export type LabsPage = {
   entry?: Entry;
   /** The resource a print version or an example-site page belongs to. */
   parent?: Entry;
+  /** The Labs Pro product, for product pages. */
+  product?: Product;
+  /** Search engines may not follow its links either (checkout, library). */
+  nofollow?: boolean;
   /** Catalogue kind an index page lists. */
   lists?: string;
   /** Collection slug, for collection pages. */
@@ -120,6 +144,8 @@ export type LabsLinks = {
 };
 
 const PREVIEW_ROBOTS = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
+/** Checkout and library, after release as before it. */
+const PRIVATE_ROBOTS = { index: false, follow: false, googleBot: { index: false, follow: false } };
 const MIT = "https://opensource.org/license/mit";
 const website = { "@type": "WebSite", "@id": `${SITE}/#website`, name: brand.name, url: SITE };
 const lastmod = (lastmodFile as { pages: Record<string, string | null> }).pages;
@@ -139,6 +165,13 @@ export type LabsSeoOptions = {
   /** Which resources count as released. Default: those with a release date in the catalogue. */
   released?: (e: Entry) => boolean;
   /**
+   * Which Labs Pro products count as released. Default: those whose catalogue
+   * status is "active" (on sale). Every product is "preview" today, so the Pro
+   * pages stay out of the sitemap and send noindex at a public base until the
+   * founder releases them.
+   */
+  proReleased?: (p: Product) => boolean;
+  /**
    * Lists and links name only released resources, and hubs only once
    * something they list is released. Default: on for a public base, off while
    * under /preview (where every resource is shown).
@@ -147,7 +180,7 @@ export type LabsSeoOptions = {
 };
 
 /** The helper for one route base. The pages use the instance for LABS_ROUTE_BASE (exported below). */
-export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released), partial = !isPreviewBase(routeBase) }: LabsSeoOptions) {
+export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released), proReleased = (p) => p.status === "active", partial = !isPreviewBase(routeBase) }: LabsSeoOptions) {
   const underPreview = isPreviewBase(routeBase);
   const route = (rel: string) => under(routeBase, rel);
   const publicPath = (rel: string) => under(LABS_PUBLIC_BASE, rel);
@@ -171,6 +204,7 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
     site: (s) => [app(`/sites/${s}`), `src/labs/sites/${s}`, CATALOGUE],
   };
   const pageFile = (rel: string) => `${app(rel)}/page.labs.tsx`;
+  const PRO_DATA = "src/content/labs/products.ts";
 
   /* ---------- the page table ---------- */
 
@@ -205,6 +239,10 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
       return { ...base, kind: "print", indexable: false, parent: kit, image: kit ? posterOf(kit) : undefined, sources: [app(rel), ...(kit ? KIND_SOURCES.kit(kit.slug) : [])] };
     }
     if (rel === "/collections/favourites") return { ...base, kind: "personal", indexable: false, image: homePoster, sources: [pageFile(rel)] };
+    if (rel === PRO_REL) return { ...base, kind: "pro", index: true, image: homePoster, sources: [pageFile(rel), PRO_DATA, app("/_site/pro")] };
+    // Checkout is transactional and the library shows example data: never indexed, never followed, at any stage.
+    if (rel === `${PRO_REL}/checkout`) return { ...base, kind: "private", indexable: false, nofollow: true, image: homePoster, sources: [pageFile(rel), PRO_DATA, app("/_site/pro")] };
+    if (rel === "/library") return { ...base, kind: "private", indexable: false, nofollow: true, image: homePoster, sources: [pageFile(rel), "src/content/labs/library.fixture.ts", app("/_site/pro")] };
     const dir = rel.slice(1);
     const lists = Object.keys(KIND_DIR).find((k) => KIND_DIR[k] === dir);
     if (lists) return { ...base, kind: "index", index: true, lists, image: homePoster, sources: [pageFile(rel), CATALOGUE] };
@@ -277,11 +315,37 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
       });
   }
 
+  /** One page per Labs Pro product, from the product data (src/content/labs/products.ts). */
+  function productPages(): LabsPage[] {
+    return PRODUCTS.map((pr) => {
+      const rel = `${PRO_REL}/${pr.slug}`;
+      const name = `${pr.name}${pr.workingTitle ? " (working title)" : ""}`;
+      const title = `${name} · Labs Pro`;
+      return {
+        rel,
+        path: route(rel),
+        kind: "product" as const,
+        title,
+        fullTitle: full(title),
+        description: LABS_PRO_COPY[pr.slug] ?? `${KIND_NAME[pr.kind]}, in development for Labs Pro. ${pr.summary}`,
+        crumb: name,
+        canonical: rel,
+        indexable: true,
+        ready: true,
+        index: false,
+        product: pr,
+        image: homePoster,
+        sources: [PRO_DATA, app(`${PRO_REL}/[slug]`), app("/_site/pro")],
+      };
+    });
+  }
+
   /** Every Labs page except the example website's inner routes (sitePages), in reading order. Redirects, files and route handlers are not pages. */
   const pages: LabsPage[] = (() => {
     const list = Object.keys(LABS_SEO).map(staticPage);
     const at = list.findIndex((p) => p.rel === "/collections");
     list.splice(at + 1, 0, ...collectionPages());
+    list.splice(list.findIndex((p) => p.rel === PRO_REL) + 1, 0, ...productPages());
     return list;
   })();
 
@@ -305,6 +369,8 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
   const collectionEntries = (slug: string) => itemEntries(COLLECTIONS.find((c) => c.slug === slug)?.items ?? []);
   /** Whether a page exists once the released resources are published. */
   function releasedPage(p: LabsPage): boolean {
+    if (p.product) return proReleased(p.product);
+    if (p.kind === "pro" || p.kind === "private") return PRODUCTS.some(proReleased);
     if (p.entry) return released(p.entry);
     if (p.parent) return released(p.parent);
     if (p.lists) return anyReleased(ENTRIES.filter((e) => e.kind === p.lists));
@@ -322,12 +388,14 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
     const p = page(rel, table);
     const canonical = publicPath(p.canonical);
     // The site's helper sets canonical, Open Graph and Twitter from one call (and noindex, follow for pages that are not indexable); Labs adds the image and the preview's robots rule.
-    const base = pageMetadata({ title: p.fullTitle, description: p.description, path: canonical, noindex: !p.indexable });
+    // At a public base, a Pro page the founder has not released stays out of the index too (resources that are not released are not built).
+    const unreleasedPro = (p.kind === "pro" || p.kind === "product") && !releasedPage(p);
+    const base = pageMetadata({ title: p.fullTitle, description: p.description, path: canonical, noindex: !p.indexable || unreleasedPro });
     const images = p.image ? [{ url: p.image.url, width: p.image.width, height: p.image.height, alt: "" }] : undefined;
     return {
       ...base,
       title: { absolute: p.fullTitle + (underPreview ? PREVIEW_TITLE_MARK : "") },
-      robots: underPreview ? PREVIEW_ROBOTS : base.robots,
+      robots: underPreview ? PREVIEW_ROBOTS : p.nofollow ? PRIVATE_ROBOTS : base.robots,
       openGraph: { ...base.openGraph, images },
       twitter: { ...base.twitter, images: images?.map((i) => i.url) },
     };
@@ -354,6 +422,7 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
     if (p.kind === "home") return Object.values(KIND_DIR).flatMap((dir) => (live(page(`/${dir}`)) ? [{ name: page(`/${dir}`).crumb, path: publicPath(`/${dir}`) }] : []));
     if (p.lists) return ENTRIES.filter((e) => e.kind === p.lists && shown(e)).map(item);
     if (p.collection) return collectionEntries(p.collection).filter(shown).map(item);
+    if (p.kind === "pro") return pages.filter((x) => x.kind === "product" && live(x)).map((x) => ({ name: x.crumb, path: publicPath(x.rel) }));
     if (p.rel === "/collections") return pages.filter((x) => x.kind === "collection" && live(x)).map((x) => ({ name: x.crumb, path: publicPath(x.rel) }));
     return ENTRIES.filter((e) => e.collection === "C0" && shown(e)).map(item);
   }
@@ -422,10 +491,31 @@ export function createLabsSeo({ routeBase, released = (e) => Boolean(e.released)
           hasPart: { "@type": "SoftwareSourceCode", name: "Fenholm website source", programmingLanguage: "TypeScript", runtimePlatform: "Next.js", license: MIT },
         });
         break;
+      case "product": {
+        // In development and not on sale: a plain CreativeWork, never a Product with offers, prices, ratings or reviews (doc 22 §7).
+        const pr = p.product!;
+        const basedOn = pr.builtFrom.flatMap((r) => BY_REL.get(entryRel(r)) ?? []).filter(shown);
+        nodes.push({
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: p.crumb,
+          description: p.description,
+          url,
+          genre: KIND_NAME[pr.kind],
+          creativeWorkStatus: "In development",
+          author: organization,
+          publisher: organization,
+          ...(dateModified ? { dateModified } : {}),
+          ...(basedOn.length ? { isBasedOn: basedOn.map((e) => ({ "@type": "CreativeWork", name: displayTitle(e), url: publicUrl(entryRel(e)) })) } : {}),
+          isPartOf: { "@type": "CollectionPage", name: "Labs Pro", url: publicUrl(PRO_REL) },
+        });
+        break;
+      }
       case "home":
       case "index":
       case "collection":
       case "discovery":
+      case "pro":
         if (p.rel === "/releases" || p.index || p.kind === "home") {
           nodes.push({ ...collectionLd({ name: p.title, description: p.description, path: publicPath(p.rel), items: itemsOf(p) }), isPartOf: website });
           break;

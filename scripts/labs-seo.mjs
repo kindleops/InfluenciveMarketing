@@ -341,7 +341,7 @@ async function check() {
   const maxDepth = Math.max(...pages.map((p) => depth.get(p.path) ?? 99));
   const listed = pages.filter((p) => p.indexable).length;
   console.log(
-    `${pages.length} pages checked: ${listed} indexable, ${pages.length - listed} not (personal, print versions, the example site's inner pages); ${m.sitemap.atRelease.length} in the sitemap at a full release (indexable and ready).`,
+    `${pages.length} pages checked: ${listed} indexable, ${pages.length - listed} not (favourites, print versions, checkout, library, the example site's inner pages); ${m.sitemap.atRelease.length} in the sitemap at a full release (indexable and ready).`,
   );
   console.log(`Crawl from ${home}: deepest manifest page at ${maxDepth} click(s); ${depth.size} Labs URLs found.`);
   console.log(`Closest pair of descriptions: ${closest.sim.toFixed(2)} (${closest.a} and ${closest.b}); near duplicate at ${NEAR_DUPLICATE}.`);
@@ -395,9 +395,14 @@ async function releaseChecks(m, errors) {
       if (md.alternates?.canonical !== p.publicPath) errors.push(`${where}: canonical ${md.alternates?.canonical}, expected ${p.publicPath}`);
       if (md.openGraph?.url !== md.alternates?.canonical) errors.push(`${where}: og:url ${md.openGraph?.url} differs from the canonical`);
       if (/\(local preview\)/.test(md.title?.absolute ?? "")) errors.push(`${where}: title still carries the preview mark`);
+      // Indexable and published: no robots rule. Checkout and library: noindex, nofollow. Everything else: noindex, follow.
       const robots = JSON.stringify(md.robots ?? null);
-      if (p.indexable && md.robots) errors.push(`${where}: indexable but sends robots ${robots}`);
-      if (!p.indexable && !(md.robots?.index === false && md.robots?.follow === true)) errors.push(`${where}: not indexable, so expected noindex, follow; got ${robots}`);
+      const listedPage = p.indexable && (p.live || !["pro", "product"].includes(p.kind));
+      if (p.nofollow) {
+        if (!(md.robots?.index === false && md.robots?.follow === false)) errors.push(`${where}: expected noindex, nofollow at every stage; got ${robots}`);
+      } else if (listedPage) {
+        if (md.robots) errors.push(`${where}: indexable but sends robots ${robots}`);
+      } else if (!(md.robots?.index === false && md.robots?.follow === true)) errors.push(`${where}: expected noindex, follow; got ${robots}`);
       for (const img of [...(md.openGraph?.images ?? []).map((i) => i.url), ...(md.twitter?.images ?? [])]) {
         const path = pathOf(img, where, "social image", errors);
         if (path && !path.startsWith(`${publicBase}/files/`) && !path.startsWith("/_next/")) errors.push(`${where}: social image ${img} is outside ${publicBase}/files and the build's static files`);
@@ -409,7 +414,22 @@ async function releaseChecks(m, errors) {
       const l = p.links;
       for (const x of [...l.related, ...l.collections, ...(l.index ? [l.index] : [])]) mustBeLive(where, "link", routeToPublic(x.href));
     }
+    const neverListed = new Set(r.pages.filter((p) => p.nofollow || !p.indexable).map((p) => p.publicPath));
+    for (const p of r.pages)
+      if (!p.error && p.live)
+        walk(p.jsonLd, {
+          object: (o) => {
+            // Checkout, library and other unindexable pages never appear in an ItemList.
+            // ItemList entries carry url; breadcrumb entries carry item and may end at the page itself.
+            if (o["@type"] === "ListItem" && typeof o.url === "string") {
+              const path = pathOf(o.url, `${tag} ${p.publicPath}`, "ItemList entry", errors);
+              if (path && neverListed.has(path)) errors.push(`${tag} ${p.publicPath}: ItemList names ${path}, which is never listed`);
+            }
+          },
+        });
     for (const u of r.sitemap) {
+      const sp = pathOf(u.url, `${tag} sitemap`, "URL", errors);
+      if (sp && neverListed.has(sp)) errors.push(`${tag}: sitemap lists ${sp}, which is never listed`);
       if (PREVIEW_PATH.test(u.url)) errors.push(`${tag}: sitemap URL ${u.url} is a preview URL`);
       mustBeLive(`${tag} sitemap`, "URL", u.url);
     }

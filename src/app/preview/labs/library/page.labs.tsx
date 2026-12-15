@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { EDITION_DEFAULTS, KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, productBySlug } from "@/content/labs/products";
 import { LIBRARY_EXAMPLE } from "@/content/labs/library.fixture";
 import { LabsChrome } from "../_site/LabsChrome";
+import { LabsJsonLd } from "../_site/LabsSeo";
+import { labsMetadata } from "../_site/seo";
 import { NotConnected } from "../_site/pro/NotConnected";
 import { PRO, productHref } from "../_site/pro/data";
 import s from "../_site/pro/pro.module.css";
 
-export const metadata: Metadata = { title: "Library (example data)", description: "The Labs library design: purchased products, versions, downloads and licence certificates, shown with example data." };
+/* noindex, nofollow at every stage: example data only (the SEO helper's "private" kind). */
+export const metadata = labsMetadata("/library");
 
 /* The library (design only): what an account holds once it has bought
    something. Rendered from a typed fixture that is example data throughout;
@@ -20,6 +22,7 @@ export default function Page() {
   const lib = LIBRARY_EXAMPLE;
   return (
     <LabsChrome division="pro">
+      <LabsJsonLd path="/library" />
       <main id="main" className={s.page}>
         <header className={s.libTop}>
           <p className={s.where}>

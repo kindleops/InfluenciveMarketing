@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, MEMBERSHIP, PRODUCTS, STATUS_NAME } from "@/content/labs/products";
 import { LabsChrome } from "../_site/LabsChrome";
+import { LabsJsonLd } from "../_site/LabsSeo";
+import { labsMetadata } from "../_site/seo";
 import { checkoutHref, NUMERALS, productHref, sellingState } from "../_site/pro/data";
 import { Plate } from "../_site/pro/Plates";
 import s from "../_site/pro/pro.module.css";
 
-export const metadata: Metadata = {
-  title: "Labs Pro",
-  description: "Five products in development, each built from the free Ascervon Labs collection: a component collection, brand identity production kits, a website template, a motion library and a design-system package. Nothing is on sale yet.",
-};
+export const metadata = labsMetadata("/pro");
 
 /* Labs Pro: the commercial side of Labs (F-18D §5 to §8). Named "Pro", not
    "store": it is the premium layer of Labs (and the planned membership's
@@ -37,6 +35,7 @@ export default async function Page() {
   const selling = await sellingState();
   return (
     <LabsChrome division="pro">
+      <LabsJsonLd path="/pro" />
       <main id="main" className={s.page}>
         <header className={s.indexHead}>
           <p className={s.where}>
