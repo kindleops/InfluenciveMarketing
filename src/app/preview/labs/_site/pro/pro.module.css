@@ -578,6 +578,12 @@
   padding-top: 8px;
 }
 
+.chosenLive {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
 .priceNote {
   margin: 0;
   font-family: var(--l-serif);
@@ -2004,4 +2010,13 @@
 
 .page p a:not([class]):hover {
   text-decoration-color: currentColor;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

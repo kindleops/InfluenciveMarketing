@@ -867,7 +867,8 @@
 
 @keyframes scroll-widen {
   from {
-    opacity: 0.25;
+    /* the resting line stays readable: at least 4.5:1 on the field */
+    opacity: 0.66;
     font-variation-settings: "wdth" 62;
     font-weight: 600;
   }
@@ -1234,11 +1235,16 @@
     gap: 1px;
   }
   .swatch {
-    block-size: 36px;
-    padding: 2px;
+    block-size: 40px;
+    padding: 3px;
   }
+  /* phones: readable labels on every other step (50, 200 ... 800, 950);
+     each swatch still names itself to assistive technology */
   .swatchStep {
-    font-size: 8.5px;
+    font-size: 11px;
+  }
+  .rampSteps > :nth-child(even):not(:last-child) .swatchStep {
+    visibility: hidden;
   }
   .tokenRow {
     grid-template-columns: 1fr;

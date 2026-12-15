@@ -69,8 +69,8 @@ export default function Page() {
                   {p.workingTitle ? <span className={s.working}>Working title</span> : null}
                 </h2>
                 <p className={s.productSummary}>{p.summary}</p>
-                <Link href={productHref(p.slug)} className={s.productAct} aria-label={`See ${p.name}`}>
-                  See what it adds
+                <Link href={productHref(p.slug)} className={s.productAct}>
+                  See what it adds<span className={s.srOnly}> in {p.name}</span>
                 </Link>
               </div>
             </li>

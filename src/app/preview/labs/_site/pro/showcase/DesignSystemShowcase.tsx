@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { contrastRatio, cssOklch, formatRatio, verdict } from "@/labs/tools/oklch-palette/color";
 import { buildScale, exportDtcg, type Seed } from "@/labs/tools/oklch-palette/palette";
 import { useNote, writeClipboard } from "../../tool-bench/bench-client";
@@ -65,6 +65,27 @@ export function DesignSystemShowcase() {
   const paper = neutral.swatches[0].hex;
   const ratio = contrastRatio(primary.swatches[6].hex, paper);
 
+  /* The ramps are one grid with a single tab stop: arrow keys move between
+     swatches (left and right along a ramp, up and down across ramps), Home
+     and End jump to a ramp's ends, Enter or Space copies. */
+  const [cell, setCell] = useState<[number, number]>([0, 6]);
+  const cells = useRef(new Map<string, HTMLButtonElement>());
+  const moveTo = (r: number, c: number) => {
+    const rr = Math.max(0, Math.min(scales.length - 1, r));
+    const cc = Math.max(0, Math.min(scales[rr].swatches.length - 1, c));
+    setCell([rr, cc]);
+    cells.current.get(`${rr}:${cc}`)?.focus();
+  };
+  const onGridKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const [r, c] = cell;
+    const last = scales[r].swatches.length - 1;
+    const to: Record<string, [number, number]> = { ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], Home: [r, 0], End: [r, last] };
+    const next = to[e.key];
+    if (!next) return;
+    e.preventDefault();
+    moveTo(next[0], next[1]);
+  };
+
   const copy = async (value: string, label: string) => {
     if (await writeClipboard(value)) show(`Copied ${label}: ${value.length > 60 ? `${value.slice(0, 57)}...` : value}`);
     else show("Clipboard unavailable here. Select the value and press Ctrl+C or Cmd+C.", "info");
@@ -115,21 +136,35 @@ export function DesignSystemShowcase() {
 
         <div className={s.tokenMain}>
           {group === "colour" ? (
-            <div className={s.ramps}>
-              {scales.map((sc) => (
-                <div key={sc.seed.name} className={s.ramp}>
-                  <p className={s.rampName}>{sc.seed.name}</p>
-                  <ul className={s.rampSteps}>
-                    {sc.swatches.map((w) => (
-                      <li key={w.step}>
-                        <button type="button" className={s.swatch} style={{ background: w.hex }} onClick={() => copy(cssOklch(w.srgb), `${sc.seed.name} ${w.step}`)} aria-label={`Copy ${sc.seed.name} ${w.step}, ${cssOklch(w.srgb)}`}>
-                          <span className={s.swatchStep} style={{ color: w.srgb.l > 0.6 ? "#111" : "#fff" }}>
+            <div className={s.ramps} role="grid" aria-label="Colour ramps. Arrow keys move between swatches; Enter copies one." onKeyDown={onGridKey}>
+              {scales.map((sc, r) => (
+                <div key={sc.seed.name} className={s.ramp} role="row">
+                  <p className={s.rampName} role="rowheader">
+                    {sc.seed.name}
+                  </p>
+                  <div className={s.rampSteps}>
+                    {sc.swatches.map((w, c) => (
+                      <div key={w.step} role="gridcell">
+                        <button
+                          type="button"
+                          ref={(el) => {
+                            if (el) cells.current.set(`${r}:${c}`, el);
+                            else cells.current.delete(`${r}:${c}`);
+                          }}
+                          tabIndex={cell[0] === r && cell[1] === c ? 0 : -1}
+                          className={s.swatch}
+                          style={{ background: w.hex }}
+                          onFocus={() => setCell([r, c])}
+                          onClick={() => copy(cssOklch(w.srgb), `${sc.seed.name} ${w.step}`)}
+                          aria-label={`Copy ${sc.seed.name} ${w.step}, ${cssOklch(w.srgb)}`}
+                        >
+                          <span className={s.swatchStep} style={{ color: w.srgb.l > 0.6 ? "#111" : "#fff" }} aria-hidden="true">
                             {w.step}
                           </span>
                         </button>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>

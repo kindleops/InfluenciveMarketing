@@ -38,19 +38,21 @@ export function EditionChooser({ options, checkoutBase, contactHref = "/start" }
         </div>
       </fieldset>
 
-      <div className={s.chosen} aria-live="polite">
+      <div className={s.chosen}>
         <LicenceCard scope={current.scope} alternatives={current.alternatives} id="chosen-licence" />
         <div className={s.chosenAct}>
-          <p className={s.priceNote}>{current.price.note}</p>
-          {current.edition.byAgreement ? (
-            <p className={s.actLine}>
-              Enterprise terms are agreed in writing. <Link href={contactHref}>Start a conversation</Link>.
-            </p>
-          ) : (
-            <Link href={`${checkoutBase}&edition=${current.edition.id}`} className={s.primary}>
-              Review the order
-            </Link>
-          )}
+          <div className={s.chosenLive} aria-live="polite">
+            <p className={s.priceNote}>{current.price.note}</p>
+            {current.edition.byAgreement ? (
+              <p className={s.actLine}>
+                Enterprise terms are agreed in writing. <Link href={contactHref}>Start a conversation</Link>.
+              </p>
+            ) : (
+              <Link href={`${checkoutBase}&edition=${current.edition.id}`} className={s.primary}>
+                Review the order
+              </Link>
+            )}
+          </div>
           <p className={s.actSmall}>The review shows the order and the licence to accept. Checkout is not connected in this preview, so nothing can be bought.</p>
         </div>
       </div>
