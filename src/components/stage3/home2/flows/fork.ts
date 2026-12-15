@@ -54,8 +54,8 @@ export type Layout = {
 export const WIDE: Layout = {
   w: 1000,
   h: 560,
-  nw: 184,
-  nh: 96,
+  nw: 196,
+  nh: 104,
   at: { req: [108, 112], enrich: [108, 290], classify: [356, 290], review: [612, 112], deal: [860, 112], draft: [612, 468], send: [860, 468], handoff: [860, 290] },
   ports: { req: { out: "b" }, enrich: { in: "t", out: "r" }, classify: { in: "l", out: "r" }, review: { in: "l", out: "r" }, deal: { in: "l", out: "b" }, draft: { in: "l", out: "r" }, send: { in: "l" }, handoff: { in: "t" } },
   route: {
@@ -69,7 +69,7 @@ export const WIDE: Layout = {
   },
   loops: {
     enrich: { c: [[164, 326], [164, 410], [198, 410], [198, 326]], at: [214, 396], anchor: "start" },
-    deal: { c: [[930, 90], [994, 90], [994, 134], [930, 134]], at: [976, 178], anchor: "middle" },
+    deal: { c: [[940, 92], [996, 92], [996, 136], [940, 136]], at: [976, 200], anchor: "middle" },
   },
   forkLabels: [[484, 200, "high value", "high"], [484, 380, "routine", "routine"]],
   fork: [484, 290],

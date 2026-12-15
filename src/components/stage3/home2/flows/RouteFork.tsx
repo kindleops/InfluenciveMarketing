@@ -316,6 +316,23 @@ const Minimap = memo(function Minimap({ sig }: { sig: string }) {
   );
 });
 
+/** Drafting rulers along the canvas, in canvas units. The selected step's extent is marked on both, and glides as the selection moves. */
+const Ruler = memo(function Ruler({ axis, at }: { axis: "x" | "y"; at: number }) {
+  const len = axis === "x" ? WIDE.w : WIDE.h;
+  const half = (axis === "x" ? WIDE.nw : WIDE.nh) / 2;
+  const marks = Array.from({ length: Math.floor((len - 1) / 100) + 1 }, (_, k) => k * 100);
+  return (
+    <div className={r.ruler} data-axis={axis} aria-hidden="true">
+      {marks.map((m) => (
+        <span key={m} className={r.rMark} style={{ "--at": `${(m / len) * 100}%` } as CSSProperties}>
+          {m}
+        </span>
+      ))}
+      <i className={r.rSel} style={{ "--a": `${((at - half) / len) * 100}%`, "--b": `${((half * 2) / len) * 100}%` } as CSSProperties} />
+    </div>
+  );
+});
+
 const NodeCard = memo(function NodeCard({ n, st, note, sel, landing, pin, pout, tag }: { n: GNode; st: NState; note: string; sel: boolean; landing: boolean; pin?: string; pout?: string; tag: string }) {
   const w = WIDE.at[n.id];
   const t = TALL.at[n.id];
@@ -696,6 +713,10 @@ function Board({ run, active, reduced, onAdvance, scenarios }: { run: Run; activ
       </p>
 
       <div className={r.stage}>
+        <div className={r.board}>
+        <span className={r.corner} aria-hidden="true" />
+        <Ruler axis="x" at={WIDE.at[sel][0]} />
+        <Ruler axis="y" at={WIDE.at[sel][1]} />
         <div className={r.canvas} aria-hidden="true">
           {phone !== true && <Graph k="w" fo={fo} run={run} />}
           {phone !== false && <Graph k="t" fo={fo} run={run} />}
@@ -733,6 +754,7 @@ function Board({ run, active, reduced, onAdvance, scenarios }: { run: Run; activ
             {run.outcome}
           </p>
         </div>
+        </div>
         <Rail run={run} sel={sel} st={selState} note={selNote} step={firstSel + 1} inJ={inJ} outJ={outJ} />
       </div>
 
@@ -747,7 +769,7 @@ function Board({ run, active, reduced, onAdvance, scenarios }: { run: Run; activ
         </span>
         <ol className={r.beats}>
           {run.beats.map((b, k) => (
-            <li key={b.id} style={{ flexGrow: b.dur }}>
+            <li key={b.id}>
               <button type="button" className={r.beat} data-at={k === i || undefined} data-tone={b.loop ? "warn" : b.route ? "route" : undefined} onClick={() => tl.go(k)} aria-label={`Step ${k + 1}: ${b.label}`} aria-current={k === i ? "step" : undefined}>
                 <span className={r.beatBar}>
                   <i style={{ transform: `scaleX(${k < i ? 1 : k === i ? p : 0})` }} />
