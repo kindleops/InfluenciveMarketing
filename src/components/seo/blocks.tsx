@@ -50,7 +50,7 @@ export function ProseSection({ kicker, heading, body, id, tone = "dark" }: { kic
           <p className={s.kicker} data-reveal="fade">
             {kicker}
           </p>
-          <h2 id={id} className={`${s.h2} t-lit`} data-reveal="up">
+          <h2 id={id} className={`${s.h2} t-head`} data-reveal="up">
             {heading}
           </h2>
         </div>
@@ -65,7 +65,7 @@ export function ProseSection({ kicker, heading, body, id, tone = "dark" }: { kic
 }
 
 export function Heading({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: [ReactNode, ReactNode]; lead?: ReactNode }) {
-  return <SectionHeading id={id} eyebrow={eyebrow} layout="split" size="2" title={[title[0], <em key="a" className="t-accent">{title[1]}</em>]} lead={lead} />;
+  return <SectionHeading id={id} eyebrow={eyebrow} layout="split" size="2" title={[title[0], title[1]]} lead={lead} />;
 }
 
 export function ItemGrid({ items, numbered = true }: { items: Item[]; numbered?: boolean }) {
@@ -213,7 +213,7 @@ export function Faqs({ faqs, id = "faq-title", tone = "dark" }: { faqs: Faq[]; i
       <div className={s.split}>
         <div className={s.splitHead}>
           <p className={s.kicker}>Questions</p>
-          <h2 id={id} className={`${s.h2} t-lit`}>
+          <h2 id={id} className={`${s.h2} t-head`}>
             What people ask before they start.
           </h2>
         </div>

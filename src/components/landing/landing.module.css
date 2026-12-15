@@ -550,8 +550,32 @@
   text-transform: uppercase;
   color: var(--text-muted);
 }
+/* The chapter label: a tabular index, a hairline, then the label in the
+   accent tint (the approved homepage's chapter head). Numbers follow
+   document order, so a chapter a page leaves out leaves no gap. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--brand-bright);
+  counter-increment: lp-chapter;
+}
+.label::before {
+  content: counter(lp-chapter, decimal-leading-zero);
+  padding-inline-end: 0.75rem;
+  border-inline-end: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
 .h2 {
-  max-width: 20ch;
+  max-width: 22ch;
 }
 .chapterLead {
   max-width: 56ch;

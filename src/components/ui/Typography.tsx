@@ -122,6 +122,40 @@ export function SplitText({
 }
 
 /* ---------------------------------------------------------------------------
+   Headline voices (see base.css): "section" (the default) is one tone and
+   reads as one sentence; "statement" keeps the two-voice line for a page's
+   main statement; "editorial" is the Newsreader roman of the editorial
+   families.
+--------------------------------------------------------------------------- */
+export type Voice = "section" | "statement" | "editorial";
+
+export const VOICE_CLASS: Record<Voice, string> = {
+  section: "t-head",
+  statement: "t-lit",
+  editorial: "t-editorial",
+};
+
+/**
+ * Joins a heading that was split into parts only for the two-tone effect
+ * back into one line, so it reads (and wraps) as one sentence. Empty parts
+ * are dropped.
+ */
+export function joinLines(lines: ReactNode[]): ReactNode[] {
+  const parts = lines.filter((l) => l !== "" && l != null && l !== false);
+  if (parts.length < 2) return parts;
+  return [
+    <Fragment key="joined">
+      {parts.map((p, i) => (
+        <Fragment key={i}>
+          {i > 0 ? " " : null}
+          {p}
+        </Fragment>
+      ))}
+    </Fragment>,
+  ];
+}
+
+/* ---------------------------------------------------------------------------
    SectionHeading — eyebrow, display title, optional lead.
    layout="split" puts the lead in a second column, bottom-aligned.
 --------------------------------------------------------------------------- */
@@ -136,6 +170,7 @@ export function SectionHeading({
   as = "h2",
   className,
   id,
+  voice = "section",
 }: {
   eyebrow?: ReactNode;
   index?: string;
@@ -147,7 +182,10 @@ export function SectionHeading({
   as?: ElementType;
   className?: string;
   id?: string;
+  /** Section headings are one tone by default; see Voice. */
+  voice?: Voice;
 }) {
+  const lines = voice === "statement" ? title : joinLines(title);
   return (
     <header className={[styles.heading, className].filter(Boolean).join(" ")}>
       {eyebrow && (
@@ -157,7 +195,7 @@ export function SectionHeading({
       )}
       <div className={[styles.headingBody, styles[layout]].join(" ")}>
         <div className={styles.headingMain}>
-          <SplitText as={as} id={id} lines={title} className={`t-display-${size} t-lit`} />
+          <SplitText as={as} id={id} lines={lines} className={`t-display-${size} ${VOICE_CLASS[voice]}`} />
         </div>
         {lead && (
           <p className={`t-lead ${styles.lead}`} data-reveal="up" style={{ "--reveal-delay": "180ms" } as CSSProperties}>

@@ -20,7 +20,7 @@ export function StoryHero({ crumbs, eyebrow, title, lead, primary, secondary, fr
         <HeroCrumbs crumbs={crumbs} className={s.crumbs} />
         <p className={s.eyebrow}>{eyebrow}</p>
         <h1 id="page-title" className={s.title}>
-          <span>{title[0]}</span> <em>{title[1]}</em>
+          {title[0]} {title[1]}
         </h1>
 
         <div className={s.reel} role="region" aria-label="The story, from problem to outcome" tabIndex={0}>

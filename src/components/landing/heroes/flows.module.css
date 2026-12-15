@@ -34,10 +34,7 @@
   letter-spacing: -0.045em;
   color: #f3f1fa;
 }
-.title span + span {
-  font-weight: 300;
-  color: #bcaaff;
-}
+
 .side {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

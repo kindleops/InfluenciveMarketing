@@ -36,17 +36,7 @@
   letter-spacing: -0.04em;
   color: #f5f4f1;
 }
-.title span {
-  display: block;
-}
-.title span + span {
-  margin-top: 0.2em;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 0.6em;
-  letter-spacing: -0.02em;
-  color: var(--amber);
-}
+/* One voice, read as one sentence (the mono subline is retired). */
 .side {
   display: grid;
   gap: 0.9rem;

@@ -419,8 +419,7 @@
   padding: clamp(1.6rem, 1rem + 2vw, 3rem);
 }
 .verdictText {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-text);
   font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
   line-height: 1.35;
   color: var(--text-primary);

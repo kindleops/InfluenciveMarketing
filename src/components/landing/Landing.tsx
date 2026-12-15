@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
-import { SplitText } from "@/components/ui/Typography";
+import { SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
 import { Button, Arrow } from "@/components/ui/Button";
 import { LightField } from "@/components/ui/LightField";
 import { JsonLd } from "@/components/seo/blocks";
@@ -301,10 +301,12 @@ export function Chapter({
   light = false,
   raised = false,
   flush = false,
+  voice = "section",
   children,
 }: {
   id: string;
   eyebrow: string;
+  /** Written as two parts for the old two-tone line; read as one sentence. */
   title: [ReactNode, ReactNode];
   lead?: ReactNode;
   tone?: Tone;
@@ -313,6 +315,8 @@ export function Chapter({
   raised?: boolean;
   /** Sits straight under a compact tool hero: less space above. */
   flush?: boolean;
+  /** Section voice by default; "editorial" for the editorial families. */
+  voice?: Exclude<Voice, "statement">;
   children: ReactNode;
 }) {
   return (
@@ -320,16 +324,10 @@ export function Chapter({
       {light && <LightField tone={tone} intensity="low" />}
       <div className={`container ${s.chapterFrame}`}>
         <header className={s.chapterHead}>
-          <p className={s.eyebrow} data-reveal="fade">
+          <p className={s.label} data-reveal="fade">
             {eyebrow}
           </p>
-          <SplitText
-            as="h2"
-            id={`${id}-title`}
-            mode="lines"
-            className={`t-display-3 t-lit ${s.h2}`}
-            lines={title[1] ? [title[0], <em key="a" className="t-accent">{title[1]}</em>] : [title[0]]}
-          />
+          <SplitText as="h2" id={`${id}-title`} mode="lines" className={`t-display-3 ${VOICE_CLASS[voice]} ${s.h2}`} lines={joinLines([title[0], title[1]])} />
           {lead && (
             <p className={s.chapterLead} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
               {lead}
@@ -630,8 +628,8 @@ export function Convert({ title, text, primary, secondary, tone = "blue" }: { ti
         <div className={`glass ${s.convertCard}`} data-level="3" data-liquid="" data-reveal="scale">
           <LightField tone={tone} />
           <div className={s.convertCopy}>
-            <h2 id="convert-title" className={`t-lit ${s.convertTitle}`}>
-              {title[0]} <em className="t-accent">{title[1]}</em>
+            <h2 id="convert-title" className={`t-head ${s.convertTitle}`}>
+              {title[0]} {title[1]}
             </h2>
             <p className={s.convertText}>{text}</p>
           </div>
