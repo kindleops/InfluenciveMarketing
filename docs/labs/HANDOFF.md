@@ -124,7 +124,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 |---|---|
 | `scripts/labs-verify.mjs --app <clean app>` | Installs every registry item from local files into a clean Next.js and shadcn app, runs `tsc`, `next build`, and Chromium, Firefox and WebKit checks (axe, console, overflow, running animations). Writes `docs/labs/verification/latest.json`. |
 | `scripts/labs-capture.mjs --out <dir> [--only a,b]` | Screenshots (1440 and 390 at double density, 768) and recordings by resource and interaction; both modes for components. |
-| `scripts/labs-previews.mjs` | Regenerates the posters in `labs-static/previews` (desktop, phone, tablet). It needs the dev server and takes about 20 minutes. |
+| `scripts/labs-previews.mjs` | Regenerates the posters in `labs-static/previews` (desktop, phone, tablet). It needs the dev server and takes about 20 minutes. `--only home` renders only the homepage's two Light room posters, from the live room (under a minute). |
 | `scripts/labs-package-site.mjs fenholm <out> --zip <file>` | Packages the example website as a standalone app. |
 
 **Recreate the clean app.** It is not in the repository.
@@ -152,7 +152,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | Area | State | Where |
 |---|---|---|
 | 10 components (most 0.2.x, headline 0.3.1, palette 0.2.1) | Experience and Developer modes, real product applications, verified in three browsers | `src/labs/ui`, `src/app/preview/labs/ui` |
-| Homepage "Light room" | Ray-traced WebGL installation. Its must-fix is fixed; the dark upper frame and edge artefacts still need the founder's eye and a real-GPU check. | `_site/home/` |
+| Homepage "Light room" | Ray-traced WebGL installation. Its must-fix is fixed. Polished on 15 Dec: a rooflight now lights the upper frame, and the edge artefacts (aliased mullions seen through the glass) are filtered; posters re-rendered (`labs-previews.mjs --only home`). Verified on SwiftShader only: a real-GPU check is still on the founder checklist. | `_site/home/` |
 | Explore, collections, favourites, releases, search, navigation, footer | Exhibition of five rooms plus an index, reviewed | `_site/discovery/`, `explore/`, `collections/` |
 | Tools (0.2.0) | Redesigned, self-tests pass | `tools/`, `src/labs/tools` |
 | Fenholm and Halvarre kits, Fenholm site | Films, material close-ups, ZIPs regenerated, asset files not under MIT | `kits/`, `src/labs/kits`, `src/labs/sites` |

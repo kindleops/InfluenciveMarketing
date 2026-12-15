@@ -126,9 +126,26 @@ unreadable are now kept readable with a "Correct the contrast" control in both k
 **Creative review 3** (`review-creative-3.md`): N2 to N9, S4 and S13 resolved or close. New
 must-fix R1 (home hero glass read as chrome with colour lines) was fixed by lane L1: tube
 columns with one index, visible refraction of the window, sea and headlands, no hairlines,
-floor-to-ceiling columns, re-rendered posters. Remaining for the founder's eye: the upper
-frame is mostly dark and small edge artefacts show under software rendering; a real-GPU check
-is still required. Should-fix R2 to R8 were fixed by lanes L2, L7 and L9 (whole-word posters,
+floor-to-ceiling columns, re-rendered posters. The two items then left for the founder's eye
+were polished on 15 Dec (`_site/home/`, posters re-rendered with
+`node scripts/labs-previews.mjs --only home`):
+- **Upper frame mostly dark.** Cause: the rooflight along the back wall gave the wall and
+  ceiling almost no light, so above the window the frame was black wall. Now the rooflight is
+  a visible slot of daylight at the top of the back wall; its light falls down the wall
+  (board marks catch it) and lights the ceiling back, following the sky overhead (cooler and
+  stronger at noon, dimmer at dusk). The columns refract it up to the ceiling, so their full
+  height reads. A soft shade behind the heading keeps its text at 4.5:1 or better in all three
+  times of day.
+- **Edge artefacts.** Cause: aliasing, not a numerical fault. Near their walls the tubes squeeze
+  a wide view into one pixel, so the thin mullions and the window's edges behind them were
+  sampled as broken dashes (in the shipped posters too). Every ray now carries a pixel cone;
+  through a column its angle comes from a ray differential, and mullions, the window and
+  rooflight edges, formwork joints, the headlands and the sun's disc are filtered to it. The
+  tube's exit roots are also clamped so grazing rays cannot escape to infinity.
+- Kept: one index, visible refraction of window, sea and headlands, no hairlines,
+  floor-to-ceiling columns, pause control, reduced-motion still, idle at zero frames.
+  Software-rendering cost of a still frame is unchanged; a coarse moving frame costs a little
+  more. Checked only on SwiftShader: a real-GPU check stays on the founder checklist. Should-fix R2 to R8 were fixed by lanes L2, L7 and L9 (whole-word posters,
 phone posters from phone layouts, "Light bends here" limited to two places, three distinct
 division layouts, opaque bars, Fenwright film holds each scene, Halvarre phone caption below
 the product, Composer Launch no longer covers the headline).
