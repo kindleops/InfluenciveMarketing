@@ -231,7 +231,7 @@
 .dot[data-sync] { background: color-mix(in srgb, rgb(127 227 176) calc(var(--sy) * 100%), rgb(226 200 150)); transform: scale(calc((0.2 + 0.8 * var(--rv)) * (1 + 0.35 * var(--sy)))); box-shadow: 0 0 0 calc(var(--u) * 3 * var(--sy)) rgb(127 227 176 / 0.25); }
 
 .dkCols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: calc(var(--u) * 12); }
-.aRow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: calc(var(--u) * 7) calc(var(--u) * 66) calc(var(--u) * 7) 0; opacity: var(--rv); transform: translateY(calc((1 - var(--rv)) * var(--u) * 10)); }
+.aRow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: calc(var(--u) * 7) 0; opacity: var(--rv); transform: translateY(calc((1 - var(--rv)) * var(--u) * 10)); }
 .aRow + .aRow { border-top: 1px solid rgb(244 245 247 / 0.07); }
 .aRow, .wRow { border-radius: calc(var(--u) * 6); background: rgb(143 168 255 / calc(var(--rv, 1) * (1 - var(--rv, 1)) * 0.5)); }
 .phCard { box-shadow: 0 0 0 1px rgb(143 168 255 / calc(var(--rv, 1) * (1 - var(--rv, 1)) * 2.8)); }
@@ -240,8 +240,9 @@
 .aSwapA { opacity: calc(1 - var(--sy)); }
 .aSwapB { opacity: var(--sy); }
 .aT { display: flex; align-items: center; gap: calc(var(--u) * 7); font-size: calc(var(--u) * 13); font-weight: 560; letter-spacing: -0.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aWhy { margin-right: calc(var(--u) * 64) !important; }
 .aWhy, .aMeta { margin-left: calc(var(--u) * 14) !important; margin-top: calc(var(--u) * 3) !important; font-size: calc(var(--u) * 12); letter-spacing: -0.01em; color: #8b8d94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.aBtn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); padding: calc(var(--u) * 5) calc(var(--u) * 11); border-radius: calc(var(--u) * 7); background: linear-gradient(180deg, rgb(255 255 255 / calc(0.96 * var(--r))), rgb(226 228 232 / calc(0.92 * var(--r)))); border: 1px solid rgb(244 245 247 / 0.28); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) rgb(0 0 0 / calc(0.5 * var(--r))), inset 0 -1px 0 rgb(0 0 0 / calc(0.12 * var(--r))); color: color-mix(in srgb, #0b0c0e calc(var(--r) * 100%), #d6d7db); font-size: calc(var(--u) * 12); font-weight: 650; }
+.aBtn { position: absolute; right: 0; bottom: calc(var(--u) * 6); padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: calc(var(--u) * 7); background: linear-gradient(180deg, rgb(255 255 255 / calc(0.96 * var(--r))), rgb(226 228 232 / calc(0.92 * var(--r)))); border: 1px solid rgb(244 245 247 / 0.28); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) rgb(0 0 0 / calc(0.5 * var(--r))), inset 0 -1px 0 rgb(0 0 0 / calc(0.12 * var(--r))); color: color-mix(in srgb, #0b0c0e calc(var(--r) * 100%), #d6d7db); font-size: calc(var(--u) * 12); font-weight: 650; }
 .aBtnSync { opacity: calc(1 - var(--sy)); }
 .wRow { padding: calc(var(--u) * 8) 0; opacity: var(--rv); transform: translateY(calc((1 - var(--rv)) * var(--u) * 10)); }
 .wRow + .wRow { border-top: 1px solid rgb(244 245 247 / 0.07); }

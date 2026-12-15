@@ -587,10 +587,10 @@ function Traced() {
             {i === 3 && (
               <ul className={s.docs}>
                 <li data-bad="">
-                  returns-policy-2023.pdf <i>archived</i> <b>0.88</b>
+                  <span>returns-policy-2023.pdf</span> <i>archived</i> <b>0.88</b>
                 </li>
                 <li>
-                  returns-policy.pdf <i>current</i> <b>0.86</b>
+                  <span>returns-policy.pdf</span> <i>current</i> <b>0.86</b>
                 </li>
               </ul>
             )}
