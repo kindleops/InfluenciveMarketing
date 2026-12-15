@@ -13,7 +13,7 @@ import { FLOWS, HOME_FLOWS } from "@/content/flows";
 import { StreamFaqs } from "@/components/answers/Chat";
 import { JsonLd } from "@/components/seo/blocks";
 import { faqLd } from "@/seo/jsonld";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { HomeClose } from "@/components/home/HomeClose";
 import { Button, Arrow } from "@/components/ui/Button";
 import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -329,7 +329,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectCTA />
+      <HomeClose />
     </>
   );
 }
