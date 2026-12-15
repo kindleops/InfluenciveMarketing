@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { brand } from "@/config/brand";
 import { IntakeFlow, type IntakeService } from "@/components/intake/IntakeFlow";
 import { AmbientGlow } from "@/components/ui/Surface";
+import { HEAD_FACE } from "@/components/ui/Typography";
 import { needs } from "@/content/intake";
 import { PILLARS } from "@/content/pillars";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -34,8 +35,11 @@ export default function StartPage() {
             <span aria-hidden="true" />
             Start a project
           </p>
-          <h1 id="start-title" className={`t-display-2 t-lit ${styles.title}`}>
-            Let’s build what <em className="t-accent">does the work.</em>
+          {/* The statement voice (t-statement, Archivo) in solid ink: no lit
+              fill and no grey second tone; the second line is carried by
+              weight. */}
+          <h1 id="start-title" className={`t-display-2 t-statement ${HEAD_FACE} ${styles.title}`}>
+            Let’s build what <em>does the work.</em>
           </h1>
           <p className={styles.lead}>
             Six short questions, plus optional detail.{" "}

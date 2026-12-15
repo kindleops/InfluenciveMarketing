@@ -24,7 +24,7 @@ export function PointOfView() {
           lines={[
             <span key="0" className={styles.dim}>{manifesto[0]}</span>,
             <span key="1" className={styles.mid}>{manifesto[1]}</span>,
-            <em key="2" className={`t-serif ${styles.lit}`}>{manifesto[2]}</em>,
+            <em key="2" className={styles.lit}>{manifesto[2]}</em>,
           ]}
         />
       </ScrollScene>

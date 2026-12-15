@@ -15,15 +15,12 @@
   align-content: start;
 }
 .word {
+  /* Roman display serif in solid ink (no gradient fill, no italic). */
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: clamp(3rem, 2rem + 3vw, 5.5rem);
   line-height: 0.95;
   letter-spacing: -0.02em;
-  background: linear-gradient(180deg, var(--light), rgb(236 232 225 / 0.45));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-primary);
   padding-bottom: 0.1em;
 }
 .natureLine {
