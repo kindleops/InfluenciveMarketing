@@ -43,6 +43,13 @@ async function settle(page: Page) {
   );
 }
 
+/** The homepage has hydrated and its hero is playing: the Pause control only
+ *  exists once the client has taken over (it is absent from the server HTML
+ *  and under reduced motion). Clicks before hydration are not handled. */
+async function homeLive(page: Page) {
+  await expect(page.getByRole("group", { name: "The working system controls" }).getByRole("button", { name: "Pause", exact: true })).toBeVisible({ timeout: 20_000 });
+}
+
 async function routes(page: Page) {
   const res = await page.request.get("/sitemap.xml");
   expect(res.ok()).toBeTruthy();
@@ -77,127 +84,143 @@ test.describe("home page", () => {
     });
   }
 
-  test("the pillars switch between Build, Automate and Grow", async ({ page }) => {
+  /* The homepage is the approved Stage 3 homepage (src/components/stage3/home2).
+     These tests protect the same things the previous homepage's did: the
+     pillars, the run that moves on its own and can be taken over, the
+     workflow that changes route with its input, the team switcher, the flows
+     theatre and the close, plus the site navigation around them. */
+  test("the three pillars each show a working demo and lead to their page", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    const tabs = page.getByRole("tablist", { name: "Pillars" });
-    await tabs.scrollIntoViewIfNeeded();
-    await expect(tabs.getByRole("tab", { name: /Automate/ })).toHaveAttribute("aria-selected", "true");
-    await tabs.getByRole("tab", { name: /Build/ }).click();
-    await expect(tabs.getByRole("tab", { name: /Build/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#pillar-panel")).toContainText("Web applications");
-    await page.keyboard.press("ArrowDown");
-    await expect(tabs.getByRole("tab", { name: /Automate/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#pillar-panel").getByRole("link", { name: /Explore Automate/ })).toHaveAttribute("href", "/automate");
+    const pillars = page.locator("section[aria-labelledby='build-title']");
+    await pillars.scrollIntoViewIfNeeded();
+    for (const [name, href] of [["Build", "/build"], ["Automate", "/automate"], ["Grow", "/grow"]]) {
+      await expect(pillars.getByRole("group", { name: `${name} demo: steps` })).toBeVisible();
+      await expect(pillars.getByRole("list", { name: `${name} capabilities` })).toBeVisible();
+      await expect(pillars.getByRole("link", { name: `Explore ${name}` })).toHaveAttribute("href", href);
+    }
+    await pillars.getByRole("button", { name: /Replay Build demo/ }).click();
   });
 
-  test("the intelligence engine runs its stages and the workflow switches routes", async ({ page }) => {
+  test("the hero run plays its stages and the workflow switches routes", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Hero: the run moves through its stages on its own…
-    const stages = page.getByRole("list", { name: "Stages of the run" });
-    await expect(stages.getByRole("button", { name: "Interpret" })).toHaveAttribute("aria-current", "step", { timeout: 15_000 });
-    // …and a visitor can jump to any stage, which pauses it there.
-    await stages.getByRole("button", { name: "Permissions" }).click();
-    const engine = page.getByRole("group", { name: /Example run/ });
-    await expect(engine.getByText("email.send")).toBeVisible();
-    await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
+    // Hero: the run starts from the objective and moves on its own…
+    const hero = page.getByRole("group", { name: "The working system controls" });
+    await expect(hero).toContainText("Objective set", { timeout: 15_000 });
+    await expect(hero).not.toContainText("Objective set", { timeout: 15_000 });
+    // …and a visitor can step through it, which pauses it.
+    await hero.getByRole("button", { name: "Next step" }).click();
+    await expect(hero.getByRole("button", { name: "Play", exact: true })).toBeVisible();
 
-    // Automation: choosing the request changes which route is lit.
-    const flow = page.getByRole("radiogroup", { name: "Run the workflow with" });
-    await flow.scrollIntoViewIfNeeded();
-    const steps = page.locator("section[aria-labelledby='flow-title'] ol li[data-on]");
-    await expect(steps.filter({ hasText: "Owner reviews" })).toHaveCount(1);
-    await flow.getByRole("radio", { name: "Routine question" }).click();
-    await expect(flow.getByRole("radio", { name: "Routine question" })).toHaveAttribute("aria-checked", "true");
-    await expect(steps.filter({ hasText: "Draft answer" })).toHaveCount(1);
-    await expect(steps.filter({ hasText: "Owner reviews" })).toHaveCount(0);
+    // Automation: choosing the request changes the route the run takes.
+    const input = page.getByRole("radiogroup", { name: "Incoming request" });
+    await input.scrollIntoViewIfNeeded();
+    const timeline = page.getByRole("group", { name: "Run timeline" });
+    await expect(timeline.getByRole("button", { name: "Step 4: Route: high value" })).toBeVisible();
+    await input.getByRole("radio", { name: "Routine question" }).click();
+    await expect(input.getByRole("radio", { name: "Routine question" })).toHaveAttribute("aria-checked", "true");
+    await expect(timeline.getByRole("button", { name: "Step 4: Route: routine" })).toBeVisible();
+    await expect(timeline.getByRole("button", { name: "Step 5: Owner reviews in chat" })).toHaveCount(0);
 
-    // Finale: the closing question follows the headline directly. The
-    // rising-chart illustration that used to settle here was removed (Phase II
-    // immediate fixes: decorative charts read as invented results).
-    const cta = page.locator("section[aria-labelledby='cta-title']");
-    await cta.scrollIntoViewIfNeeded();
-    await expect(cta.getByText("What do you need help with?")).toBeVisible();
-    await expect(cta.getByRole("link", { name: "Start a Project" })).toBeVisible();
+    // Close: three ways in, each a real route.
+    const close = page.locator("section[aria-labelledby='ways-title']");
+    await close.scrollIntoViewIfNeeded();
+    for (const href of ["/start", "/architect", "/intelligence"]) await expect(close.locator(`a[href="${href}"]`)).toBeVisible();
   });
 
   test("the team switcher responds to pointer and keyboard", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
+    await homeLive(page);
     const list = page.getByRole("tablist", { name: "Teams" });
     await list.scrollIntoViewIfNeeded();
     const tabs = list.getByRole("tab");
     await expect(tabs).toHaveCount(6);
+    const panel = page.locator("section[aria-labelledby='teams-title']").getByRole("tabpanel");
+    const first = await panel.innerText();
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Triage and routing");
+    await expect(panel).not.toHaveText(first);
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(2)).toBeFocused();
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Document intake");
+    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("End");
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
   });
 
-  test("the automation theater plays, switches flows and pauses", async ({ page }) => {
+  test("the flows theatre plays, switches flows and pauses", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
-    await theater.scrollIntoViewIfNeeded();
-    const log = theater.locator("[class*='log'] ol li");
-    // The run advances on its own: the log fills as events land.
-    await expect.poll(() => log.count(), { timeout: 15_000 }).toBeGreaterThan(2);
-    // Choosing a flow restarts the scene on that flow.
-    const scenes = theater.getByRole("group", { name: "Automation examples" });
-    await scenes.getByRole("button", { name: /Ticket to resolution/ }).click();
-    await expect(scenes.getByRole("button", { name: /Ticket to resolution/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(theater.locator("[class*='flowTitle']")).toHaveText("Ticket to resolution");
+    await homeLive(page);
+    const theatre = page.getByRole("region", { name: /Flows in motion/ });
+    await theatre.scrollIntoViewIfNeeded();
+    const controls = theatre.getByRole("group", { name: "Flow controls" });
+    // Choosing a flow restarts the scene on that flow, from its first event…
+    const flows = theatre.getByRole("radiogroup", { name: "Choose a flow" });
+    await flows.getByRole("radio", { name: /Ticket to resolution/ }).click();
+    await expect(flows.getByRole("radio", { name: /Ticket to resolution/ })).toHaveAttribute("aria-checked", "true");
+    await expect(controls).toContainText("Zendesk");
+    // …and the run advances on its own.
+    await expect(controls).toContainText(/^\s*0[2-7]/, { timeout: 15_000 });
     // Pause holds the frame.
-    await theater.getByRole("button", { name: "Pause the examples" }).click();
-    const held = await log.count();
+    await controls.getByRole("button", { name: "Pause", exact: true }).click();
+    const held = await controls.innerText();
     await page.waitForTimeout(2500);
-    expect(await log.count()).toBe(held);
-    await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
+    expect(await controls.innerText()).toBe(held);
+    await expect(controls.getByRole("button", { name: "Play", exact: true })).toBeVisible();
   });
 
-  test("the services menu opens from the header", async ({ page }) => {
+  test("the capabilities menu opens from the nav", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await nav.getByRole("link", { name: "Services", exact: true }).hover();
+    const trigger = nav.getByRole("button", { name: "Capabilities" });
+    await trigger.hover();
     const ai = nav.getByRole("link", { name: /AI agent development/ });
     await expect(ai).toBeVisible();
-    await page.mouse.move(700, 800);
+    await page.mouse.move(700, 850);
     await expect(ai).toBeHidden();
-    // Keyboard reaches the same links.
-    await nav.getByRole("link", { name: "Services", exact: true }).focus();
+    // Keyboard reaches the same links: ArrowDown opens the panel at its first
+    // link, then Tab walks the Build pillar and its services.
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.getByRole("link", { name: /All services/ })).toBeFocused();
     await page.keyboard.press("Tab");
-    // The first stop is the Build pillar, then its services.
-    await expect(nav.getByRole("link", { name: /^Build/ })).toBeFocused();
-    await expect(nav.getByRole("link", { name: /^Build/ })).toHaveAttribute("href", "/build");
+    await expect(nav.getByRole("link", { name: "Build", exact: true })).toBeFocused();
+    await expect(nav.getByRole("link", { name: "Build", exact: true })).toHaveAttribute("href", "/build");
     await page.keyboard.press("Tab");
-    await expect(nav.getByRole("link", { name: /Web app development/ }).first()).toBeFocused();
+    await expect(nav.getByRole("link", { name: /Web app development/ })).toBeFocused();
+    // Escape closes it and returns focus to the trigger.
+    await page.keyboard.press("Escape");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toBeFocused();
   });
 
-  test("pointer light releases when the pointer leaves", async ({ page }) => {
+  test("site search opens from the nav and with Ctrl K", async ({ page }) => {
     await skipIntro(page);
-    await page.goto("/", { waitUntil: "networkidle" });
-    const nav = page.getByRole("navigation", { name: "Primary" });
-    const highlight = nav.locator("li[aria-hidden='true']");
-    await nav.getByRole("link", { name: "Services", exact: true }).hover();
-    await expect(highlight).toHaveAttribute("data-on");
-    await page.mouse.move(700, 600);
-    await expect(highlight).not.toHaveAttribute("data-on");
+    await page.goto("/services/seo", { waitUntil: "networkidle" });
+    const field = page.getByRole("combobox", { name: /Search pages/ });
+    await page.getByRole("banner").getByRole("button", { name: "Search the site" }).click();
+    await expect(field).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(field).toBeHidden();
+    await page.keyboard.press("Control+k");
+    await expect(field).toBeFocused();
+    // The nav marks the section the page belongs to.
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Capabilities" })).toHaveAttribute("data-current", "true");
   });
 
   test("keyboard: skip link and visible focus", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     await page.keyboard.press("Tab");
-    const skip = page.locator(".skip-link");
+    const skip = page.getByRole("link", { name: "Skip to content" });
     await expect(skip).toBeFocused();
+    await expect(skip).toHaveAttribute("href", "#main");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     const outline = await page.evaluate(() => {
@@ -213,9 +236,11 @@ test.describe("home page", () => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     await traverse(page, 900);
-    // Rest on a static scene, away from the WebGL surfaces.
+    // Rest on a static scene, away from the WebGL surfaces. On the approved
+    // homepage "How we work" (ship-title) is itself a living demo, so the
+    // static scene is the Answers index.
     await page.evaluate(() => {
-      const el = document.querySelector("section[aria-labelledby='ship-title']") as HTMLElement;
+      const el = document.querySelector("section[aria-labelledby='q-title']") as HTMLElement;
       window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 200);
     });
     await page.waitForTimeout(1500);
@@ -255,12 +280,13 @@ test.describe("reduced motion", () => {
     expect(heroOpacity).toBeGreaterThan(0.95);
     await traverse(page);
 
-    // The intelligence engine shows the finished run, not an empty frame.
-    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
-    await expect(page.getByRole("group", { name: /Example run/ }).getByText("Call booked", { exact: true })).toBeVisible();
+    // The hero shows the finished run, not an empty frame, with no autoplay.
+    const hero = page.getByRole("group", { name: "The working system controls" });
+    await expect(hero).toContainText("Outcome verified");
+    await expect(hero.getByRole("button", { name: "Pause" })).toHaveCount(0);
 
-    // The automation theater shows a whole flow, still.
-    await expect(page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first()).toHaveAttribute("data-still");
+    // The flows theatre shows a whole flow, still.
+    await expect(page.getByRole("region", { name: /Flows in motion/ }).getByRole("group", { name: "Flow controls" })).toContainText("Run complete");
 
     // Nothing overflows sideways once motion is removed.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -336,6 +362,21 @@ test.describe("routes and links", () => {
       expect(problems, path).toEqual([]);
       page.removeAllListeners("console");
       page.removeAllListeners("pageerror");
+    }
+  });
+
+  test("404s keep their status, the site nav and footer, and their own title", async ({ page }) => {
+    await skipIntro(page);
+    // An unmatched URL (root not-found) and an unknown slug inside the site (notFound()).
+    for (const path of ["/this-page-does-not-exist", "/services/not-a-service"]) {
+      const res = await page.goto(path, { waitUntil: "networkidle" });
+      expect(res?.status(), path).toBe(404);
+      await expect(page.locator("main h1"), path).toContainText("This page is not part of");
+      await expect(page.getByRole("navigation", { name: "Primary" }), path).toBeVisible();
+      await expect(page.getByRole("contentinfo"), path).toHaveCount(1);
+      // Checked after hydration: the title must not fall back to the homepage's.
+      await expect(page, path).toHaveTitle(/^Page not found/);
+      expect(await page.locator("head title").count(), path).toBeGreaterThan(0);
     }
   });
 

@@ -279,3 +279,43 @@ export const UTILITIES = {
   signIn: { label: "Sign in", href: "/sign-in" },
   start: { label: "Start a project", href: "/start" },
 };
+
+/* On the live site the nav is rendered once by the site chrome, so it marks
+   the section from the URL instead of a flagship prop. Section roots and the
+   pages listed under each section; anything else (legal pages, /alternatives)
+   stays unmarked. /capabilities is listed under Work and Company; it is
+   marked as Company, the index of disciplines. */
+const SECTION_ROOTS: [string, NavSection["id"]][] = [
+  ["/services", "capabilities"],
+  ["/build", "capabilities"],
+  ["/automate", "capabilities"],
+  ["/grow", "capabilities"],
+  ["/automations", "capabilities"],
+  ["/solutions", "solutions"],
+  ["/managed-services", "solutions"],
+  ["/use-cases", "solutions"],
+  ["/compare", "solutions"],
+  ["/industries", "industries"],
+  ["/locations", "industries"],
+  ["/work", "work"],
+  ["/research", "research"],
+  ["/insights", "research"],
+  ["/answers", "research"],
+  ["/guides", "research"],
+  ["/playbooks", "research"],
+  ["/about", "company"],
+  ["/approach", "company"],
+  ["/capabilities", "company"],
+  ["/intelligence", "company"],
+  ["/architect", "company"],
+  ["/start", "company"],
+];
+
+/** The section (and exact link, when the page is listed) a live URL belongs to. */
+export function currentForPath(pathname: string): { section: NavSection["id"] | null; href?: string } | undefined {
+  const root = SECTION_ROOTS.find(([p]) => pathname === p || pathname.startsWith(`${p}/`));
+  if (!root) return undefined;
+  const section = NAV.find((n) => n.id === root[1]);
+  const listed = section?.groups.some((g) => g.href === pathname || g.links.some((l) => l.href === pathname));
+  return { section: root[1], href: listed ? pathname : undefined };
+}
