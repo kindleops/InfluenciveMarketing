@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { SERIFS } from "@/components/pages/fonts";
 import { HeroCrumbs } from "../Landing";
 import type { HeroLinks } from "./types";
 import s from "./pair.module.css";
@@ -6,7 +7,7 @@ import s from "./pair.module.css";
 /*
  * Service × industry: a pairing. The headline is built from two plates
  * joined at a seam: the service on a cool titanium plate, read from the left;
- * the industry on a warm plate, read from the right. A stitched joint closes
+ * the industry on a warm plate in a roman display serif, read from the right. A stitched joint closes
  * between them, and what the pairing is measured on sits under the join.
  */
 
@@ -29,7 +30,7 @@ export function PairHero({
   measures: string[];
 }) {
   return (
-    <section className={s.hero} data-tone={tone} aria-labelledby="page-title">
+    <section className={s.hero} data-tone={tone} aria-labelledby="page-title" style={SERIFS}>
       <div className={`container ${s.frame}`}>
         <HeroCrumbs crumbs={crumbs} className={s.crumbs} />
         <p className={s.tagService}>

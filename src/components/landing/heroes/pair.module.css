@@ -1,7 +1,8 @@
 /* Service × industry: two plates joined at a stitched seam. The service on
    cool titanium in the discipline's own colour, read from the left; the
-   industry on a warm plate, read from the right. One voice across both
-   plates (the serif-italic industry line is retired). */
+   industry on a warm plate in a roman display serif, read from the right.
+   Sans against serif is the pairing itself (the italic is retired; the
+   face, not the slant, carries the second voice). */
 .hero {
   --tone: 130 158 255;
   --warm: 243 222 190;
@@ -98,11 +99,13 @@
 .plateB {
   padding-top: calc(var(--seam-gap) / 2 + 0.1em);
   text-align: right;
-  font-family: var(--font-sans);
-  font-weight: 750;
-  font-size: clamp(2.6rem, 0.8rem + 5.2vw, 6.8rem);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  /* Instrument Serif, preloaded for this hero (SERIFS), so the plate never
+     re-flows when the site's lazy copy would arrive. */
+  font-family: var(--pg-display), var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 1rem + 6vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   color: rgb(var(--warm));
 }
 /* The seam: two stitched rows, one in each plate's colour, meshing. */
