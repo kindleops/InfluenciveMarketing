@@ -13,7 +13,12 @@
    **Done 15 Dec on d1214a1 (third account): all green, as expected.** See CURRENT-STATE
    "Verification".
 
-## 1. Open question to the founder (asked, not yet answered)
+## 1. Open question to the founder: **answered 15 Dec (F-15D-APPROVE)**
+The homepage is approved and §05 proceeds across every page. Progress is tracked in
+`docs/phase-ii/SITE-AUDIT.md` (audit) and CURRENT-STATE. The original question is kept below
+for the record.
+
+> (Original question)
 > Proceed with §05 (apply the same evolution approach to every other page), or review the
 > refined homepage first?
 
@@ -32,7 +37,7 @@ Do not start §05 until the founder answers. If they approve:
 - Start with the five flagships under `/preview/*`, then follow `docs/creative-phase-ii/ROUTE-PLAN.md`.
 
 ## 2. Waiting on the founder (do not guess)
-- **Confidential item** (see the private note): one decision on timing.
+- **Confidential item:** resolved. The founder approved committing it; it was independently reviewed and committed as c549b66 with regression coverage.
 - **Creative Audit Studio archive.** The old-account studio export has never reached the
   sessions. The founder asked for the studio to be restored from it. Do not invent historical
   approvals.

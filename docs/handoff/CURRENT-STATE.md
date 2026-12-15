@@ -19,6 +19,15 @@
 
 ## Work completed (newest first)
 
+### 15 Dec, third account: approval and the site-wide programme
+- Directive F-15D-APPROVE recorded (PHASE-II-DIRECTIVE §I, FOUNDER-DECISIONS): homepage
+  approved; §05 across every page; commerce planning workstream.
+- c549b66: workspace record pages check access before page metadata; lifecycle step 6b and
+  the domain test `tests/domain/private-metadata.cjs` guard it. Independently reviewed.
+- 4add544: `docs/phase-ii/COMMERCE-ECOSYSTEM.md` (proposed architecture and phases).
+- Site audit in progress: every route captured at 1440 and 390 on a production build of
+  a5fa288, reviewed by family against the approved homepage (`docs/phase-ii/SITE-AUDIT.md`).
+
 ### Homepage evolution (14 to 15 Dec): the current focus
 The founder's "Creative Direction Correction" (PHASE-II-DIRECTIVE §F) made the original
 homepage the authoritative foundation. The founder confirmed the foundation is `/preview/home`

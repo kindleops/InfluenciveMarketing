@@ -94,7 +94,7 @@ async function one(browser, item, view, deep, storage) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : undefined);
   const staff = fs.existsSync(path.join(OUT, '..', 'staff-state.json')) ? path.join(OUT, '..', 'staff-state.json') : null;
   const results = []; let i = 0;
   const work = async () => {

@@ -56,8 +56,10 @@ npm run env:manifest                                           # regenerates doc
 ## 4. Browser capture tooling (`docs/handoff/tooling/`)
 | File | Purpose |
 |---|---|
-| `routes.json` | 270 audited routes (family, tier, auth) |
-| `capture.cjs` | Desktop 1440×900 at DPR 1 and phone 390×844 at DPR 2. Captures first-viewport and full-page JPEGs and `results.json` (status, LCP, CLS, JS, overflow and template-pattern counts). Signed-in routes need a `staff-state.json` storage state from a local staff login. |
+| `routes.json` | 290 routes (family, tier, auth), updated 15 Dec: the 270 audited on 13 Dec, less one bogus entry, plus 8 workspace routes and the 13 `/preview` pages. `{opp}`, `{co}`, `{ct}`, `{pro}`, `{agr}`, `{prj}` and `{aud}` are record IDs: replace them with IDs from the database being captured (a lifecycle e2e run creates one of each). |
+| `slice.py` | Cuts `*.full.jpg` captures into readable segments (`python3 -I slice.py <shots> <segments>`). |
+| `frames.cjs` | Viewport frames down a page too tall for one screenshot, such as `/preview/home` on a phone (`node frames.cjs <base> <route> <outDir> <slug>`). |
+| `capture.cjs` | Desktop 1440×900 at DPR 1 and phone 390×844 at DPR 2. Captures first-viewport and full-page JPEGs and `results.json` (status, LCP, CLS, JS, overflow and template-pattern counts). Signed-in routes need a `staff-state.json` storage state from a local staff login. Set `CHROMIUM=/opt/pw-browsers/chromium` when the pinned Playwright's browser is missing. |
 | `record.cjs`, `record-list.json` | Screen recordings of 33 flagship experiences: scroll, then operate the demo controls. For 1080p, change the viewport and `recordVideo` size. |
 | `segment2.py` | ffmpeg slicing of full pages into 1350 px segments (PIL was broken in the old environment) |
 | `pack.py` | Builds the categorised review archive with `MANIFEST.json` and timestamped contact sheets |
