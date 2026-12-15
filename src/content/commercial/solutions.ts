@@ -12,7 +12,7 @@ export const solutionPages: SolutionPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Website Redesign",
-      title: ["A new site should do more.", "Not just look newer."],
+      title: ["A new site should do more", "than look newer."],
       lead:
         "Most redesigns change the surface and keep the problems. We start from what the site needs to do — for buyers, for search and for the team that runs it — and design from there, with the migration planned long before launch day.",
     },
@@ -112,7 +112,7 @@ export const solutionPages: SolutionPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Rebrand",
-      title: ["Change what people understand.", "Not just what they see."],
+      title: ["Change what people understand,", "as well as what they see."],
       lead:
         "A rebrand works when it resolves a real mismatch between what the company has become and how it's perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
     },
@@ -519,7 +519,7 @@ export const solutionPages: SolutionPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Go-to-Market Strategy",
-      title: ["A plan your teams can run.", "Not a deck that sits in a drive."],
+      title: ["A plan your teams can run", "from the first week."],
       lead:
         "Launching a product, entering a market or moving into a new segment forces decisions about who to sell to, what to say, how to price and which channels to use. We help you make those decisions with evidence, then turn them into a plan marketing and sales can execute.",
     },

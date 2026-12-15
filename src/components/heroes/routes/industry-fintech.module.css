@@ -79,6 +79,9 @@
 .word[data-on] {
   background-size: 100% 1px;
 }
+.mark::before {
+  content: attr(data-mark);
+}
 .mark {
   margin-left: 0.04em;
   font-family: var(--font-mono);

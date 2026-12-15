@@ -12,8 +12,8 @@ export function PointOfView() {
       <AmbientGlow color="gold" size={1200} x="30%" y="100%" intensity={0.08} />
 
       <Eyebrow index="08">Point of view</Eyebrow>
-      {/* Each clause resolves out of the atmosphere in turn as the reader
-          arrives — strategy, then design, then the line that lands. */}
+      {/* Every clause is legible at load; as the reader arrives each one
+          brightens in turn — strategy, then design, then the line that lands. */}
       <ScrollScene name="--pov" offset={["start 0.9", "end 0.62"]} className={styles.scene}>
         <span className={styles.spine} aria-hidden="true" />
         <SplitText

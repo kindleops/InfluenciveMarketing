@@ -758,7 +758,7 @@ export const aiDevAnswers: AnswerPage[] = [
       {
         heading: "What's free and what's paid in n8n?",
         body: [
-          "n8n runs the same product across every option. What changes is who hosts it and which features a license key unlocks. Plans change, so check n8n's pricing page for the current details.",
+          "n8n runs the same product across every option. What changes is who hosts it and which features a license key turns on. Plans change, so check n8n's pricing page for the current details.",
         ],
         table: {
           caption: "n8n's editions and plans",

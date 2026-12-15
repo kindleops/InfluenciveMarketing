@@ -625,7 +625,7 @@ export const useCasePages: UseCasePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Use case",
-      title: ["Your team, extended.", "Not replaced."],
+      title: ["More capacity for the team", "you already have."],
       lead:
         "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don't have — working in their tools, to their priorities, and leaving capability behind.",
     },

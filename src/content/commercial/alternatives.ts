@@ -130,7 +130,7 @@ export const alternativePages: AlternativePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Alternatives",
-      title: ["Not every problem", "needs another agency."],
+      title: ["Some problems need", "something other than an agency."],
       lead:
         "Frustration with an agency usually comes from something specific — seniority, speed, reporting or fragmentation. Each points to a different alternative. We're one of them, and not always the right one.",
     },

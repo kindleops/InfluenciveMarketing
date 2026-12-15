@@ -84,19 +84,33 @@
 .stages {
   display: grid;
 }
+/* Every stage is at full contrast at all times. The stage crossing the
+   centre of the viewport is marked, not the others dimmed: its rule draws
+   in light from the left and its index lights up. */
 .stage {
+  position: relative;
   display: grid;
   gap: var(--space-4);
   padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
   border-top: 1px solid var(--border-hairline);
-  opacity: 0.5;
-  transition: opacity var(--m-interaction-dur) var(--m-interaction-ease);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--light), rgb(255 255 255 / 0));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 800ms var(--ease-out);
 }
 .stage:last-child {
   border-bottom: 1px solid var(--border-hairline);
 }
-.stage[data-active] {
-  opacity: 1;
+.stage[data-active]::before {
+  transform: scaleX(1);
 }
 .stageHead {
   display: flex;
@@ -106,6 +120,10 @@
 .stageIdx {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
+  color: var(--text-muted);
+  transition: color var(--m-interaction-dur) var(--m-interaction-ease);
+}
+.stage[data-active] .stageIdx {
   color: var(--light);
 }
 .stageTitle {
@@ -141,7 +159,17 @@
   box-shadow: inset 0 0 0 1px var(--border-default);
 }
 @media (max-width: 999px) {
-  .stage {
-    opacity: 1;
+  /* No pinned counter on small screens, so no current-stage marking. */
+  .stage::before {
+    display: none;
+  }
+  .stageIdx {
+    color: var(--light);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .stageIdx {
+    transition: none;
   }
 }

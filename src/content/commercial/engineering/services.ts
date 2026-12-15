@@ -611,7 +611,7 @@ export const engineeringServices: ServicePage[] = [
     updated: "2026-10-21",
     hero: {
       eyebrow: "Web App Development",
-      title: ["Software your team can own.", "Not just software that ships."],
+      title: ["Software your team can own.", "Long after it ships."],
       lead:
         "We design and build web applications end to end: SaaS products, MVPs, customer portals and the internal tools a business runs on. A small senior team works in TypeScript across the stack, ships in short increments you can use, and leaves behind a codebase, tests and documentation your own engineers can pick up without us.",
     },

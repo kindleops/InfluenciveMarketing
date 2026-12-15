@@ -22,7 +22,7 @@ export const denver: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "Denver · Colorado",
-    title: ["A Front Range market,", "not a mountain postcard."],
+    title: ["A Front Range market,", "as the people who work here see it."],
     lead:
       "Denver companies sell to a well-educated, fast-growing region and, more and more, to the rest of the country. We work with them on the positioning, search and paid media that make a high-ticket offer easy to choose — and on the Colorado privacy rules that shape how it's measured.",
   },

@@ -54,6 +54,10 @@
 .main,
 .side {
   display: grid;
+  /* One track that may shrink below its content's widest line. Without it
+     the side rail's track grew to the version table's min-content and pushed
+     the page 1px wider than the viewport at 1440. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   min-width: 0;
 }
@@ -174,6 +178,11 @@
   min-width: 8rem;
   font-size: 0.8125rem;
   color: var(--text-secondary);
+}
+/* In the narrow side rail the note column wraps instead, so the version
+   table fits its card. */
+.side .note {
+  min-width: 0;
 }
 .when {
   display: block;

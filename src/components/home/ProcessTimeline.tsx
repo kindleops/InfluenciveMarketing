@@ -8,23 +8,38 @@ import styles from "./ProcessTimeline.module.css";
 /**
  * Process — "How do you operate?"
  * A pinned stage counter tracks the stage crossing the centre of the
- * viewport; stages brighten as they become current.
+ * viewport; that stage's rule lights up. Every stage stays at full contrast.
  */
 export function ProcessTimeline({ showHeading = true }: { showHeading?: boolean }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    // The current stage is the last one whose top has crossed the centre of
+    // the viewport (the first stage before any has). It is recomputed from
+    // every stage's position on scroll, so the counter stays right after a
+    // jump too (an anchor link, the Home key, "back to top").
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const mid = window.innerHeight / 2;
+      let next = 0;
+      refs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= mid) next = i;
+      });
+      setActive(next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const stage = process[active];

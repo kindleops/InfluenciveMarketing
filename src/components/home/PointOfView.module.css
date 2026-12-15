@@ -5,15 +5,17 @@
   max-width: 16ch;
 }
 
-/* ---- The sequence: clauses resolve in turn ---------------------------- */
+/* ---- The sequence: clauses brighten in turn ---------------------------
+   Every clause is readable at first paint, at any scroll position and
+   without script. Scroll only adds the last step of brightness, clause by
+   clause, so the line still lands as the reader arrives. */
 .scene {
   --pov: 1;
   position: relative;
 }
 .scene :global(.split-line) {
   --r: clamp(0, calc((var(--pov) - var(--at)) / 0.28), 1);
-  opacity: calc(0.16 + var(--r) * 0.84);
-  filter: blur(calc((1 - var(--r)) * 7px));
+  opacity: calc(0.72 + var(--r) * 0.28);
 }
 .scene :global(.split-line):nth-of-type(1) {
   --at: 0;
@@ -23,10 +25,6 @@
 }
 .scene :global(.split-line):nth-of-type(3) {
   --at: 0.48;
-}
-/* Once every clause has resolved, the filter is dropped entirely. */
-.scene[style*="--pov: 1"] :global(.split-line) {
-  filter: none;
 }
 /* A spine of light draws down beside the clauses as they resolve. */
 .spine {
@@ -44,11 +42,19 @@
     left: calc(var(--gutter) * -0.55);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .scene :global(.split-line) {
+    opacity: 1;
+  }
+  .spine {
+    transform: none;
+  }
+}
 .dim {
-  color: rgb(236 232 225 / 0.42);
+  color: rgb(236 232 225 / 0.62);
 }
 .mid {
-  color: rgb(236 232 225 / 0.64);
+  color: rgb(236 232 225 / 0.8);
 }
 .lit {
   background: linear-gradient(100deg, #f6f3ee 0%, #e9d6b0 60%, #dcc08f 100%);

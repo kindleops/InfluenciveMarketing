@@ -53,7 +53,9 @@
   background: linear-gradient(90deg, var(--lime), rgb(201 243 106 / 0)) bottom left / 100% 1px no-repeat;
 }
 .title em::before {
-  content: "// ";
+  /* Decoration only: the empty alternative keeps "//" out of the heading's
+     accessible name. */
+  content: "// " / "";
   color: var(--lime);
 }
 .side {
