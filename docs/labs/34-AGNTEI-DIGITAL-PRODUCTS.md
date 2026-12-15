@@ -234,3 +234,59 @@ pass rate, a model or prompt change, cost above twice the certified median, a co
 | CE16 | The narrowing rules of doc 30 §2, applied to the whole department | Confirm |
 
 The consolidated list is in doc 31 §10.
+
+## 9. F-18D: the nine named responsibilities and the integration architecture (15 Dec 2026)
+
+F-18D §10 names nine responsibilities and asks for the integration architecture, with no agent
+publishing, pricing or bypassing review, no duplicate of AGNTEI and no autonomous spend. The
+department above already covers most of them; this section maps the nine onto it and adds the
+pipeline that connects them to the commerce foundation (doc 40). Nothing here connects an
+agent or changes an authority level.
+
+### 9.1 The nine responsibilities
+
+| F-18D responsibility | Function above | Agent and capability | Output (always a draft) | Accepted by |
+|---|---|---|---|---|
+| Market research | 4.1 | A2, `strategy` | Product opportunity brief (L8) | Digital products lead |
+| Creative direction | 4.2, split out | A6, `design` | Direction board: references from Ascervon's own work, type, motion, the category's purposeful difference (F-18D §8) | Founder |
+| Product design | 4.2 and 4.3 | A6 with A5, `design` | Screens, component specifications, edition contents | Lead; founder for a new product |
+| Engineering | 4.3 | A5, `engineering` | Branches in the private product repository, never merged by an agent | Lead; merge by a person |
+| Documentation | 4.3 and 4.5 | A5 drafts, A7 edits, `engineering`, `growth` | Product docs, changelog, compatibility tables | Lead |
+| Independent QA | 4.4 | A8, `quality` (never the author's agent) | QA report: tests, accessibility, devices, licence file presence | Lead |
+| Licensing verification | new, inside 4.4 | A8, `quality` | `node scripts/labs-licences.mjs --check` output, third-party inventory diff, a checklist against counsel's terms | Lead; counsel for anything new |
+| Commercial analysis | 4.8 | A10 (manual queue) with A1, `executive` | Cost and contribution sheet from `scripts/labs-cost-model.mjs` (doc 38); no price proposals in public files | Founder |
+| Product maintenance | 4.3 and 4.4 | A5 and A8 | Update branches for dependency and browser changes; a fix never withheld from the free item it came from (doc 27 §5) | Lead |
+
+### 9.2 The release pipeline, with its gates
+
+Each stage ends at a gate a person passes; no stage starts the next by itself.
+
+| Stage | Gate (who) | Enforced by |
+|---|---|---|
+| 1. Opportunity brief | Lead accepts the brief | Assignment completes as a draft (`workforce.ts`) |
+| 2. Product brief: scope, editions, what the free tier keeps | Founder approves the product | A `founder_decisions` row |
+| 3. Design and creative direction | Founder accepts the direction | Review queue |
+| 4. Engineering in the private repository | A person reviews and merges | Repository permissions; agents hold no merge right |
+| 5. Documentation and catalogue rows (status `draft`) | Lead accepts | Catalogue status field; only staff tools move it |
+| 6. Independent QA and licence verification | Lead accepts the reports; counsel for new terms | The three `--check` scripts, test suites, QA report |
+| 7. Commercial analysis | Founder sets the price on the private desk | `product_prices.status = approved` only through a founder decision |
+| 8. Release | Founder approves release; a person runs it | `act.*` release gate; catalogue status `active` set by staff tools only |
+| 9. Maintenance | Lead schedules; same gates 4 to 6 per update | Version rows in `product_versions` |
+
+### 9.3 Integration without duplicating AGNTEI
+
+- **Work arrives through the existing workforce boundary.** Labs tasks are ordinary
+  assignments with the existing capabilities; when AGNTEI phase 1 starts, the pull queue
+  (`AGNTEI_PULL_CAPABILITIES`, signed claims) delivers them. Ascervon still never calls
+  AGNTEI, and results return as drafts.
+- **No new agent roster, queue or scheduler** is built in Labs. The department is a label over
+  existing agents (section 1).
+- **No autonomous spend.** Inference an agent runs inside Ascervon goes through the existing AI
+  budget (`src/server/ai/budget.ts`: reservations against a founder-set monthly budget, settled
+  on completion); anything outside it is AGNTEI's own metered spend under its own limits. No
+  agent holds a purchase, subscription or advertising grant.
+- **No agent writes commerce data.** Prices, entitlements, consents, suppressions, catalogue
+  status and orders are written only by staff tools or verified webhooks (doc 40 §3, tests 1
+  to 3). An agent proposes catalogue text as a draft that a person applies.
+- **Visibility.** The founder sees every stage in the existing workspace views (assignments,
+  founder decisions, review queue); nothing new is needed until the volume justifies it.
