@@ -1,0 +1,35 @@
+/* The "Also in Labs Pro" line on free resource pages: quiet, one line. */
+
+.also {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--l-ink-3);
+}
+
+.label {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 88;
+}
+
+.also a {
+  color: var(--l-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--l-line-2);
+  text-underline-offset: 4px;
+}
+
+.also a:hover {
+  color: var(--l-ink);
+}
+
+/* at the foot of a page with no slot of its own (the kit books) */
+.pageEnd {
+  max-width: var(--l-max);
+  margin: 0 auto;
+  padding: 28px var(--l-gutter) 56px;
+  border-top: 1px solid var(--l-line);
+}

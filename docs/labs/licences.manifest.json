@@ -103,7 +103,9 @@
     { "id": "labs-home-posters", "paths": ["src/app/preview/labs/_site/home/*.webp"], "class": "photo/film", "licence": "NOT-LICENSED", "notices": [], "bundles": ["labs-pages"], "status": "proposed", "note": "Rendered stills of the homepage installation, shown before WebGL starts." },
 
     { "$section": "src/content/labs: generated data for Labs pages", "id": "content-registry-copies", "paths": ["src/content/labs/registry/*.json"], "class": "code", "licence": "MIT", "notices": ["Identical to labs-static/r/<item>.json"], "bundles": ["labs-pages"], "status": "settled", "mustContain": ["MIT licence"] },
-    { "id": "content-data", "paths": ["src/content/labs/*.json", "src/content/labs/*.ts"], "class": "data", "licence": "FROM-HEADER", "header": "from-header", "notices": [], "bundles": ["labs-pages"], "status": "settled" }
+    { "id": "content-data", "paths": ["src/content/labs/*.json", "src/content/labs/*.ts"], "class": "data", "licence": "FROM-HEADER", "header": "from-header", "notices": [], "bundles": ["labs-pages"], "status": "settled" },
+
+    { "$section": "Labs Pro: the commercial pages (F-18D)", "id": "labs-pro-pages", "paths": ["src/app/preview/labs/_site/pro/**/*.{ts,tsx,css}", "src/app/preview/labs/pro/**/*.{ts,tsx}", "src/app/preview/labs/library/**/*.{ts,tsx}", "src/content/labs/products.ts", "src/content/labs/price-source.ts", "src/content/labs/library.fixture.ts"], "class": "code", "licence": "PROPRIETARY-NOT-DISTRIBUTED", "notices": [], "bundles": ["labs-pages"], "status": "settled", "note": "Store pages, catalogue and checkout and library designs. Public product metadata only: no prices (priceFor returns null), no premium source, no real commerce. The library fixture is labelled Example data. Not offered as source." }
   ],
 
   "zips": {

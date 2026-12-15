@@ -1,0 +1,250 @@
+/* The five index plates. Each is a 16:10 field holding its own composition;
+   pictures are captures of the free work. Hover moves the layers a few
+   pixels apart, nothing more; reduced motion keeps them still. */
+
+.wrap {
+  container-type: inline-size;
+}
+
+.plate {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #070809;
+  border: 1px solid var(--l-line);
+}
+
+.plate img {
+  display: block;
+  block-size: auto;
+}
+
+.count {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  font-size: 13px;
+  color: var(--l-ink-2);
+  font-variation-settings: "wdth" 88;
+}
+
+/* I · components: three captures, overlapping like plates on a table */
+.plate[data-plate="components"] {
+  background: radial-gradient(120cqi 80cqi at 0 0, #1a1d22, #07080a);
+}
+
+.c1,
+.c2,
+.c3 {
+  position: absolute;
+  inline-size: 58cqi;
+  border: 1px solid var(--l-line-2);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  transition: transform 900ms var(--l-ease);
+}
+
+.c1 {
+  left: 5cqi;
+  top: 6cqi;
+}
+
+.c2 {
+  left: 24cqi;
+  top: 16cqi;
+}
+
+.c3 {
+  left: 38cqi;
+  top: 27cqi;
+}
+
+/* II · kits: two kit books, open on the table */
+.plate[data-plate="kits"] {
+  background: #d9d5cc;
+  perspective: 1400px;
+}
+
+.plate[data-plate="kits"] .count {
+  color: #3d3b36;
+}
+
+.book {
+  position: absolute;
+  inset: 9cqi 7cqi 12cqi;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+}
+
+.leafL,
+.leafR {
+  inline-size: 43cqi;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.6);
+  transition: transform 900ms var(--l-ease);
+}
+
+.leafL {
+  transform-origin: right center;
+  transform: rotateY(8deg);
+  object-position: left top;
+}
+
+.leafR {
+  transform-origin: left center;
+  transform: rotateY(-8deg);
+  object-position: left top;
+}
+
+/* III · template: the site at three widths, to scale, hung from one line;
+   the single wrapped row is centred in the plate */
+.plate[data-plate="template"] {
+  background: #0d0e10;
+}
+
+.widths {
+  position: absolute;
+  inset: 0 5cqi;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: center;
+  column-gap: 2.5cqi;
+}
+
+.w {
+  flex: calc(var(--px) * 1) 1 0;
+  min-width: 0;
+  display: grid;
+  gap: 1.2cqi;
+}
+
+.w img {
+  inline-size: 100cqi;
+  max-inline-size: none;
+  border: 1px solid var(--l-line-2);
+  transition: transform 900ms var(--l-ease);
+}
+
+.w {
+  container-type: inline-size;
+}
+
+.wDim {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-family: var(--l-code);
+  font-size: 11px;
+  color: var(--l-ink-2);
+  border-left: 1px solid var(--l-ink-3);
+  border-right: 1px solid var(--l-ink-3);
+  line-height: 1;
+  padding-bottom: 4px;
+}
+
+.wDim::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid var(--l-ink-3);
+}
+
+/* IV · motion: the free headline, swelling once */
+.plate[data-plate="motion"] {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(90cqi 70cqi at 20cqi 10cqi, #1d1a24, #08080a);
+}
+
+.wave {
+  display: block;
+  padding: 0 4cqi;
+  font-size: 8.4cqi;
+  line-height: 1;
+  color: var(--l-ink);
+  white-space: nowrap;
+}
+
+/* V · design system: five ramps from the palette tool */
+.plate[data-plate="system"] {
+  background: #0b0c0e;
+}
+
+.ramps {
+  position: absolute;
+  inset: 7cqi 6cqi 12cqi;
+  display: grid;
+  gap: 1cqi;
+}
+
+.ramp {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 1px;
+}
+
+.ramp span {
+  display: block;
+  transition: transform 700ms var(--l-ease);
+}
+
+.ramp:nth-child(2) span {
+  transition-delay: 40ms;
+}
+
+.ramp:nth-child(3) span {
+  transition-delay: 80ms;
+}
+
+.ramp:nth-child(4) span {
+  transition-delay: 120ms;
+}
+
+.ramp:nth-child(5) span {
+  transition-delay: 160ms;
+}
+
+.token {
+  position: absolute;
+  left: 6cqi;
+  bottom: 4cqi;
+  font-size: 12px;
+  color: var(--l-ink-2);
+}
+
+/* Hover: the layers part slightly */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wrap:hover .c1 {
+    transform: translate(-6px, -6px);
+  }
+  .wrap:hover .c3 {
+    transform: translate(6px, 6px);
+  }
+  .wrap:hover .leafL {
+    transform: rotateY(14deg);
+  }
+  .wrap:hover .leafR {
+    transform: rotateY(-14deg);
+  }
+  .wrap:hover .w img {
+    transform: translateY(-4px);
+  }
+  .wrap:hover .ramp span {
+    transform: scaleY(1.08);
+  }
+}
+
+@media (max-width: 640px) {
+  .count {
+    left: 12px;
+    bottom: 10px;
+    font-size: 12px;
+  }
+  .wDim {
+    font-size: 9px;
+  }
+}

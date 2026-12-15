@@ -11,7 +11,7 @@ import s from "./chrome.module.css";
    Workspaces (the Composer, a playground) can ask for the compact footer,
    one line that does not compete with the work. */
 
-export type Division = "home" | "explore" | "ui" | "tools" | "brand" | "templates" | "playgrounds" | "academy";
+export type Division = "home" | "explore" | "ui" | "tools" | "brand" | "templates" | "playgrounds" | "academy" | "pro";
 
 export const DIVISIONS: { id: Exclude<Division, "home">; label: string; href: string; line: string }[] = [
   { id: "ui", label: "UI", href: "/preview/labs/ui", line: "Components by family, with source" },
