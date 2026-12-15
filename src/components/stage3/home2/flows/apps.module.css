@@ -64,7 +64,7 @@
 .status[data-state="error"] { color: var(--badT); }
 .status[data-state="person"] { color: var(--warnT); }
 .status[data-state="done"] { color: var(--okT); }
-.status[data-state="live"] i, .status[data-state="person"] i { animation: blink 1.2s ease-in-out infinite; }
+[data-active] .status[data-state="live"] i, [data-active] .status[data-state="person"] i { animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: 0.35; } }
 
 /* ---- Intake dock: the hand-off, docked ---- */
