@@ -22,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = get((await params).slug);
-  return c ? labsMetadata(`/preview/labs/collections/${c.slug}`) : {};
+  return c ? labsMetadata(`/collections/${c.slug}`) : {};
 }
 
 /* One collection, read in order: the cover and introduction, then each
@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
   const lead = coverOf(c);
   return (
     <LabsChrome division="explore">
-      <LabsJsonLd path={`/preview/labs/collections/${c.slug}`} />
+      <LabsJsonLd path={`/collections/${c.slug}`} />
       <main id="main" className={d.main} data-flush="">
         <header className={`${s.colHead} ${s.toned}`} data-tone={c.tone}>
           <p className={s.where}>

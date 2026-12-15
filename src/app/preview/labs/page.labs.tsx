@@ -4,7 +4,7 @@ import { Sequence } from "./_site/home/Sequence";
 import { labsMetadata } from "./_site/seo";
 import { LabsJsonLd } from "./_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs");
+export const metadata = labsMetadata("/");
 
 /* The Labs front door (F-15D §2, review N2): an optical installation as the
    first screen, with the name and a few ways in; then a short curated route
@@ -14,7 +14,7 @@ export const metadata = labsMetadata("/preview/labs");
 export default function LabsHome() {
   return (
     <LabsChrome division="home">
-      <LabsJsonLd path="/preview/labs" />
+      <LabsJsonLd path="/" />
       <main id="main">
         <HomeHero />
         <Sequence />

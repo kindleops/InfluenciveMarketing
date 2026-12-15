@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { LabsChrome } from "../LabsChrome";
 import { LabsJsonLd, ResourceLinks } from "../LabsSeo";
+import { labsRelOf } from "../seo";
 import { ShareLink } from "./bench-client";
 import s from "./bench.module.css";
 
@@ -41,6 +42,8 @@ export function ToolPage({
   variant?: BenchVariant;
   lede?: ReactNode;
 }) {
+  // The catalogue href, as a path relative to the Labs base (the SEO helper's key).
+  const rel = labsRelOf(info.href) ?? info.href;
   return (
     <>
       <LabsChrome division="tools">
@@ -101,12 +104,12 @@ export function ToolPage({
                 {limits}
               </section>
               {extra}
-              <ResourceLinks path={info.href} className={s.service} serviceNode={service} />
+              <ResourceLinks path={rel} className={s.service} serviceNode={service} />
             </div>
           </div>
         </main>
       </LabsChrome>
-      <LabsJsonLd path={info.href} />
+      <LabsJsonLd path={rel} />
     </>
   );
 }

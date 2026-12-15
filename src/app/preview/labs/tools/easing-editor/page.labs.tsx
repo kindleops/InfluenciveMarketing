@@ -5,7 +5,7 @@ import { ToolPage } from "../../_site/tool-bench/bench";
 import { Tool } from "./Tool";
 import { labsMetadata } from "../../_site/seo";
 
-export const metadata = labsMetadata("/preview/labs/tools/easing-editor");
+export const metadata = labsMetadata("/tools/easing-editor");
 
 export default function Page() {
   return (

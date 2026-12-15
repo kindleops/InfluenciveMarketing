@@ -7,7 +7,7 @@ import s from "../_site/discovery/discovery.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/releases");
+export const metadata = labsMetadata("/releases");
 
 /* Release notes, generated from the catalogue. Collection C0 has not been
    released: it is a local preview until the founder authorises a release
@@ -36,7 +36,7 @@ export default function Page() {
 
   return (
     <LabsChrome division="explore">
-      <LabsJsonLd path="/preview/labs/releases" />
+      <LabsJsonLd path="/releases" />
       <main id="main" className={d.main}>
         <header className={d.head}>
           <p className={d.kicker}>

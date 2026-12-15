@@ -5,18 +5,18 @@ import { KitBook } from "./KitBook";
 import { labsMetadata } from "../../_site/seo";
 import { LabsJsonLd, ResourceLinks } from "../../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/kits/fenholm");
+export const metadata = labsMetadata("/kits/fenholm");
 
 export default function Page() {
   return (
     <LabsChrome division="brand">
-      <LabsJsonLd path="/preview/labs/kits/fenholm" />
+      <LabsJsonLd path="/kits/fenholm" />
       <main id="main">
         <KitBook />
         <div className={also.pageEnd}>
           <AlsoInPro kind="kit" slug="fenholm" />
         </div>
-        <ResourceLinks path="/preview/labs/kits/fenholm" />
+        <ResourceLinks path="/kits/fenholm" />
       </main>
     </LabsChrome>
   );

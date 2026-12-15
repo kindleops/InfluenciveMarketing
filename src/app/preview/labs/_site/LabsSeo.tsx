@@ -6,11 +6,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ld } from "@/seo/jsonld";
-import { KIND_LABEL, displayTitle } from "./discovery/catalog";
+import { KIND_LABEL } from "./discovery/catalog";
 import { labsJsonLd, labsLinks, type LabsPage } from "./seo";
 import s from "./resource-links.module.css";
 
-/** The page's JSON-LD, one script per node (BreadcrumbList first). */
+/** The page's JSON-LD, one script per node (BreadcrumbList first). `path` is relative to the Labs base. */
 export function LabsJsonLd({ path, pages }: { path: string; pages?: LabsPage[] }) {
   return (
     <>
@@ -45,6 +45,7 @@ export function ResourceLinks({
   serviceLead = "Ascervon builds work like this for real products",
   serviceNode,
 }: {
+  /** The resource's path relative to the Labs base. */
   path: string;
   /** Classes from the page's own service line; without them, the default frame. */
   className?: string;
@@ -67,7 +68,7 @@ export function ResourceLinks({
           {list(
             rel.map((e) => (
               <>
-                <Link href={e.href}>{displayTitle(e)}</Link> <span className={s.kind}>({(KIND_LABEL[e.kind] ?? e.kind).toLowerCase()})</span>
+                <Link href={e.href}>{e.title}</Link> <span className={s.kind}>({(KIND_LABEL[e.kind] ?? e.kind).toLowerCase()})</span>
               </>
             )),
           )}

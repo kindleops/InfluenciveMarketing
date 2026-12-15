@@ -21,7 +21,7 @@ import d from "./_directory/directory.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/tools");
+export const metadata = labsMetadata("/tools");
 
 type Tone = "booth" | "scope" | "proof" | "glass";
 
@@ -183,7 +183,7 @@ function Emblem({ tone }: { tone: Tone }) {
 export default function Page() {
   return (
     <LabsChrome division="tools">
-      <LabsJsonLd path="/preview/labs/tools" />
+      <LabsJsonLd path="/tools" />
       <main id="main" className={d.main}>
         <div className={d.inner}>
           <header className={d.head}>

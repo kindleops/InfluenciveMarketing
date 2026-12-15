@@ -9,7 +9,7 @@ import s from "../_site/discovery/collections.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/collections");
+export const metadata = labsMetadata("/collections");
 
 /* Collections as editorial covers: each collection is a band in its own
    register (glass, agents, drawing, motion, product), its lead piece as the
@@ -37,7 +37,7 @@ export default function Page() {
   const cols = liveCollections();
   return (
     <LabsChrome division="explore">
-      <LabsJsonLd path="/preview/labs/collections" />
+      <LabsJsonLd path="/collections" />
       <main id="main" className={d.main} data-flush="">
         <header className={s.head}>
           <p className={s.where}>

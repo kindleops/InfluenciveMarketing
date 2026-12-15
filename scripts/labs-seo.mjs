@@ -12,12 +12,22 @@
  *       (60 characters or fewer, as it will read at /labs), a unique
  *       description (70 to 160 characters), a canonical URL on the future
  *       /labs path, one h1, BreadcrumbList JSON-LD that parses, every JSON-LD
- *       block parses, robots noindex while under /preview, and no two
- *       descriptions that are near duplicates. Then a crawl from the Labs
- *       home following links in the server HTML: every manifest page must be
+ *       block parses, robots noindex while under /preview, no forbidden
+ *       property at any depth of the JSON-LD, and no two descriptions that
+ *       are near duplicates. A page marked ready with too little text fails;
+ *       one marked not ready is a warning. Then a crawl from the Labs home
+ *       following links in the server HTML: every manifest page must be
  *       reachable in at most three clicks, and every Labs page the crawl
- *       finds must be in the manifest (no orphans, no unlisted pages).
- *       Exit 1 on any failure.
+ *       finds must be in the manifest (no orphans, no unlisted pages). Then
+ *       the release checks below. Exit 1 on any failure.
+ *   node scripts/labs-seo.mjs --release [--base URL]
+ *       Release mode on its own: the manifest route builds the SEO helper a
+ *       second time with the route base flipped to the public one (/labs),
+ *       with the catalogue's release dates, with every resource released and
+ *       with every other one released. Every page must resolve; no
+ *       metadata, structured data, link or sitemap URL may contain /preview;
+ *       robots and canonicals must be the release ones; and no page that a
+ *       partial release publishes may link to one it does not.
  *   node scripts/labs-seo.mjs --images  [--base URL]
  *       Preview images in Chromium at desktop (1440 by 900) and phone (390 by
  *       844). Fails when an <img> has no width and height, when the largest
@@ -39,12 +49,14 @@
  *       manifest, the date of the last git commit touching its source paths.
  *       The sitemap proposal reads it (src/app/preview/labs/_site/seo.ts).
  *
- * The manifest of pages comes from the gated route /preview/labs/seo.json
+ * The manifest of pages comes from the gated route <LABS_ROUTE_BASE>/seo.json
  * (src/app/preview/labs/seo.json/route.labs.ts), which reads the same table
  * the pages use for their metadata.
  *
- * --base defaults to http://127.0.0.1:3102. No dependencies beyond the
- * repository's Playwright (for --images and --lcp).
+ * --base defaults to http://127.0.0.1:3000, the dev server in HANDOFF §1.
+ * The manifest is found under LABS_ROUTE_BASE, read from
+ * src/labs/static-path.ts. No dependencies beyond the repository's
+ * Playwright (for --images and --lcp).
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -57,8 +69,11 @@ const opt = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const BASE = opt("--base", "http://127.0.0.1:3102").replace(/\/$/, "");
-const mode = ["--check", "--images", "--lcp", "--lastmod"].find((m) => args.includes(m)) ?? "--check";
+const BASE = opt("--base", "http://127.0.0.1:3000").replace(/\/$/, "");
+const mode = ["--check", "--release", "--images", "--lcp", "--lastmod"].find((m) => args.includes(m)) ?? "--check";
+/** The one route-base constant, read from its source so this script never repeats it. */
+const ROUTE_BASE = /export const LABS_ROUTE_BASE = "([^"]+)"/.exec(readFileSync(join(ROOT, "src/labs/static-path.ts"), "utf8"))?.[1];
+if (!ROUTE_BASE) throw new Error("LABS_ROUTE_BASE not found in src/labs/static-path.ts");
 
 /* ---------- shared ---------- */
 
@@ -67,10 +82,48 @@ async function get(path) {
   return { status: res.status, location: res.headers.get("location"), text: res.status === 200 ? await res.text() : "" };
 }
 
-async function manifest() {
-  const r = await get("/preview/labs/seo.json");
-  if (r.status !== 200) throw new Error(`GET /preview/labs/seo.json returned ${r.status}. Is the Labs dev server running at ${BASE}?`);
+async function manifest(query = "") {
+  const url = `${ROUTE_BASE}/seo.json${query}`;
+  const r = await get(url);
+  if (r.status !== 200) throw new Error(`GET ${url} returned ${r.status}. Is the Labs dev server running at ${BASE}?`);
   return JSON.parse(r.text);
+}
+
+/** A URL's path, or null (with the reason in `errors`) when it does not parse. */
+function pathOf(url, where, what, errors) {
+  try {
+    return new URL(url, BASE).pathname;
+  } catch {
+    errors.push(`${where}: ${what} "${url}" is not a valid URL`);
+    return null;
+  }
+}
+
+/** True when a string names a /preview path (not merely a word such as "previews"). */
+const PREVIEW_PATH = /\/preview(?=[/?#]|$)/;
+
+/** Every object and every string inside a JSON value, at any depth. */
+function walk(value, visit, at = "") {
+  if (Array.isArray(value)) value.forEach((v, i) => walk(v, visit, `${at}[${i}]`));
+  else if (value && typeof value === "object") {
+    visit.object?.(value, at);
+    for (const [k, v] of Object.entries(value)) walk(v, visit, at ? `${at}.${k}` : k);
+  } else if (typeof value === "string") visit.string?.(value, at);
+}
+
+/** Properties no Labs structured data may carry, at any depth (doc 22 §7): no ratings, reviews, offers or prices. */
+const BANNED_LD = ["aggregateRating", "review", "reviews", "offers", "price", "priceSpecification"];
+function ldProblems(node) {
+  const out = [];
+  walk(node, {
+    object: (o, at) => {
+      for (const k of BANNED_LD) if (k in o) out.push(`carries ${k}${at ? ` at ${at}` : ""}`);
+    },
+    string: (s, at) => {
+      if (PREVIEW_PATH.test(s)) out.push(`has a /preview URL at ${at || "the top"}: ${s}`);
+    },
+  });
+  return out;
 }
 
 const decode = (s) =>
@@ -82,27 +135,40 @@ const decode = (s) =>
     .replace(/&rsquo;/g, "’")
     .replace(/&amp;/g, "&");
 
-function attr(tag, name) {
-  const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag);
-  return m ? decode(m[1]) : null;
+/**
+ * A small tag reader: every start tag of one name, with its attributes in any
+ * order, quoted with double quotes, single quotes or not at all. Attribute
+ * names are lower-cased and values decoded. Enough for the head and links of
+ * server HTML; not a full HTML parser.
+ */
+const TAG = (name) => new RegExp(`<${name}\\b((?:[^>"']|"[^"]*"|'[^']*')*)>`, "gi");
+const ATTR = /([^\s"'=<>\/`]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+function attrsOf(source) {
+  const out = new Map();
+  for (const m of source.matchAll(ATTR)) {
+    const key = m[1].toLowerCase();
+    if (!out.has(key)) out.set(key, decode(m[2] ?? m[3] ?? m[4] ?? ""));
+  }
+  return out;
 }
+const tags = (html, name) => [...html.matchAll(TAG(name))].map((m) => ({ attrs: attrsOf(m[1]), end: m.index + m[0].length }));
 
 /** The parts of a page's HTML a crawler reads for these checks. */
 function readHtml(html) {
-  const head = html.slice(0, html.indexOf("</head>") > 0 ? html.indexOf("</head>") : html.length);
-  const title = decode(/<title>([^<]*)<\/title>/.exec(head)?.[1] ?? "");
-  const metas = [...head.matchAll(/<meta\s[^>]*>/g)].map((m) => m[0]);
-  const meta = (key, val) => {
-    const tag = metas.find((t) => attr(t, key) === val);
-    return tag ? attr(tag, "content") : null;
-  };
-  const canonical = [...head.matchAll(/<link\s[^>]*>/g)].map((m) => m[0]).find((t) => attr(t, "rel") === "canonical");
-  // Script bodies are skipped when counting headings and links.
-  const body = html.replace(/<script\b[\s\S]*?<\/script>/g, "");
-  const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const main = /<main\b[\s\S]*<\/main>/.exec(body)?.[0] ?? "";
-  const words = decode(main.replace(/<style\b[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ")).split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length;
-  const links = [...body.matchAll(/<a\s[^>]*href="([^"]*)"[^>]*>/g)].map((m) => decode(m[1]));
+  const headEnd = html.search(/<\/head\s*>/i);
+  const head = headEnd > 0 ? html.slice(0, headEnd) : html;
+  const title = decode(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(head)?.[1]?.trim() ?? "");
+  const metas = tags(head, "meta").map((t) => t.attrs);
+  const meta = (key, val) => metas.find((a) => (a.get(key) ?? "").toLowerCase() === val)?.get("content") ?? null;
+  const canonical = tags(head, "link").find((t) => (t.attrs.get("rel") ?? "").toLowerCase().split(/\s+/).includes("canonical"));
+  // JSON-LD bodies, whatever the order and quoting of the script's attributes.
+  const ld = [];
+  for (const m of html.matchAll(/<script\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/script\s*>/gi)) if ((attrsOf(m[1]).get("type") ?? "").toLowerCase() === "application/ld+json") ld.push(m[2]);
+  // Script and style bodies are skipped when counting headings, words and links.
+  const body = html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ");
+  const main = /<main\b[\s\S]*<\/main\s*>/i.exec(body)?.[0] ?? "";
+  const words = decode(main.replace(/<[^>]+>/g, " ")).split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length;
+  const links = tags(body, "a").flatMap((t) => (t.attrs.has("href") ? [t.attrs.get("href")] : []));
   return {
     title,
     description: meta("name", "description"),
@@ -110,10 +176,13 @@ function readHtml(html) {
     ogTitle: meta("property", "og:title"),
     ogUrl: meta("property", "og:url"),
     ogImage: meta("property", "og:image"),
+    twitterImage: meta("name", "twitter:image"),
     twitterCard: meta("name", "twitter:card"),
-    canonical: canonical ? attr(canonical, "href") : null,
+    canonical: canonical ? (canonical.attrs.get("href") ?? null) : null,
+    /** Every meta content and link href in the head, for the no-/preview rule once the base is public. */
+    headValues: [...metas.map((a) => a.get("content") ?? ""), ...tags(head, "link").map((t) => t.attrs.get("href") ?? "")],
     words,
-    h1: (body.match(/<h1[\s>]/g) ?? []).length,
+    h1: tags(body, "h1").length,
     ld,
     links,
   };
@@ -147,6 +216,7 @@ async function check() {
   const descriptions = [];
   const serviceLinks = new Set();
   const PREVIEW_MARK = m.previewTitleMark; // " (local preview)", stripped to read the title as it will be at /labs
+  for (const c of m.consistency) errors.push(`route base: ${c}`);
 
   for (const p of pages) {
     const r = await get(p.path);
@@ -168,14 +238,17 @@ async function check() {
     descriptions.push({ where, d });
     if (!h.canonical) errors.push(`${where}: no canonical link`);
     else {
-      const path = new URL(h.canonical).pathname;
-      if (path.startsWith("/preview")) errors.push(`${where}: canonical ${h.canonical} is a preview path`);
-      if (path !== p.canonicalPath) errors.push(`${where}: canonical path ${path}, expected ${p.canonicalPath}`);
+      const path = pathOf(h.canonical, where, "canonical", errors);
+      if (path?.startsWith("/preview")) errors.push(`${where}: canonical ${h.canonical} is a preview path`);
+      if (path && path !== p.canonicalPath) errors.push(`${where}: canonical path ${path}, expected ${p.canonicalPath}`);
     }
     if (h.ogUrl !== h.canonical) errors.push(`${where}: og:url ${h.ogUrl} differs from the canonical ${h.canonical}`);
     if (!h.ogTitle) errors.push(`${where}: no og:title`);
     if (!h.twitterCard) errors.push(`${where}: no twitter:card`);
-    if (p.path.startsWith("/preview/") && !/noindex/.test(h.robots ?? "")) errors.push(`${where}: under /preview without robots noindex (robots: ${h.robots})`);
+    if (!h.ogImage || !h.twitterImage) errors.push(`${where}: no og:image or twitter:image`);
+    // Served from a public base, no meta tag may point into /preview (release mode checks the same before the move).
+    if (!m.routeBase.startsWith("/preview/")) for (const v of h.headValues) if (PREVIEW_PATH.test(v)) errors.push(`${where}: a head tag points into /preview: ${v}`);
+    if (p.path.startsWith("/preview/") && !/noindex/i.test(h.robots ?? "")) errors.push(`${where}: under /preview without robots noindex (robots: ${h.robots})`);
     if (h.h1 !== 1) errors.push(`${where}: ${h.h1} h1 elements (exactly one expected)`);
     const parsed = [];
     for (const raw of h.ld) {
@@ -192,13 +265,15 @@ async function check() {
       const items = crumbs.itemListElement ?? [];
       if (!items.length || items.some((it, i) => it.position !== i + 1 || !it.name || !it.item)) errors.push(`${where}: BreadcrumbList items malformed`);
       const last = items[items.length - 1]?.item;
-      if (last && new URL(last).pathname !== p.publicPath) errors.push(`${where}: last breadcrumb ${last} is not the page's public path ${p.publicPath}`);
+      const lastPath = last ? pathOf(last, where, "last breadcrumb", errors) : null;
+      if (lastPath && lastPath !== p.publicPath) errors.push(`${where}: last breadcrumb ${last} is not the page's public path ${p.publicPath}`);
     }
-    for (const n of nodes) {
-      for (const banned of ["aggregateRating", "review", "offers"]) if (n[banned]) errors.push(`${where}: JSON-LD ${n["@type"]} carries ${banned}`);
-      if (JSON.stringify(n).includes("/preview/")) errors.push(`${where}: JSON-LD ${n["@type"]} contains a /preview URL`);
+    for (const n of nodes) for (const problem of ldProblems(n)) errors.push(`${where}: JSON-LD ${n["@type"]} ${problem}`);
+    if (h.words < m.thinWords && p.indexable) {
+      const thin = `${where}: thin, ${h.words} words of text in <main> (below ${m.thinWords})`;
+      if (p.ready) errors.push(`${thin}, but marked ready; write more, or set ready: false in src/content/labs/seo.ts`);
+      else warnings.push(`${thin}; marked not ready, so kept out of the sitemap until it has a real paragraph`);
     }
-    if (h.words < m.thinWords && p.indexable) warnings.push(`${where}: thin, ${h.words} words of text in <main> (below ${m.thinWords}); needs more explanation before release`);
     const hrefs = new Set(h.links.map((x) => (x.startsWith(BASE) ? x.slice(BASE.length) : x).split(/[?#]/)[0]));
     for (const must of p.mustLink) if (!hrefs.has(must)) errors.push(`${where}: does not link to ${must}`);
     for (const svc of [...hrefs].filter((x) => x.startsWith("/services/"))) serviceLinks.add(svc);
@@ -226,10 +301,11 @@ async function check() {
   }
 
   // Crawl from the home page, following <a href> in the server HTML.
-  const isLabsPage = (href) => href.startsWith("/preview/labs") && !href.startsWith("/preview/labs/files/") && !href.includes("#");
+  const home = m.routeBase;
+  const isLabsPage = (href) => (href === home || href.startsWith(`${home}/`) || href.startsWith(`${home}?`)) && !href.startsWith(`${home}/files/`) && !href.includes("#");
   const norm = (href) => href.split("?")[0].replace(/\/$/, "") || "/";
-  const depth = new Map([["/preview/labs", 0]]);
-  const queue = ["/preview/labs"];
+  const depth = new Map([[home, 0]]);
+  const queue = [home];
   const htmlOf = new Map([...seen].map(([k, v]) => [k, v]));
   while (queue.length) {
     const at = queue.shift();
@@ -254,7 +330,7 @@ async function check() {
   }
   const inManifest = new Set(pages.map((p) => p.path));
   for (const p of pages) {
-    if (!depth.has(p.path)) errors.push(`${p.path}: not reachable from /preview/labs in three clicks (orphan)`);
+    if (!depth.has(p.path)) errors.push(`${p.path}: not reachable from ${home} in three clicks (orphan)`);
   }
   for (const [path] of depth) {
     if (inManifest.has(path) || m.notPages.some((x) => path === x || path.startsWith(x + "/"))) continue;
@@ -264,9 +340,12 @@ async function check() {
 
   const maxDepth = Math.max(...pages.map((p) => depth.get(p.path) ?? 99));
   const listed = pages.filter((p) => p.indexable).length;
-  console.log(`${pages.length} pages checked: ${listed} indexable and in the sitemap at release, ${pages.length - listed} kept out of it (personal, print versions, the example site's inner pages).`);
-  console.log(`Crawl from /preview/labs: deepest manifest page at ${maxDepth} click(s); ${depth.size} Labs URLs found.`);
+  console.log(
+    `${pages.length} pages checked: ${listed} indexable, ${pages.length - listed} not (personal, print versions, the example site's inner pages); ${m.sitemap.atRelease.length} in the sitemap at a full release (indexable and ready).`,
+  );
+  console.log(`Crawl from ${home}: deepest manifest page at ${maxDepth} click(s); ${depth.size} Labs URLs found.`);
   console.log(`Closest pair of descriptions: ${closest.sim.toFixed(2)} (${closest.a} and ${closest.b}); near duplicate at ${NEAR_DUPLICATE}.`);
+  await releaseChecks(m, errors);
   for (const w of warnings) console.log(`warning: ${w}`);
   if (errors.length) {
     for (const e of errors) console.error(`error: ${e}`);
@@ -274,6 +353,80 @@ async function check() {
     process.exit(1);
   }
   console.log("SEO check passed.");
+}
+
+/* ---------- release mode ---------- */
+
+/**
+ * The helper built for the public base, in the dev server's process (the
+ * manifest route's ?mode=release): with the catalogue's release dates, with
+ * everything released, and with every other resource released.
+ */
+async function releaseChecks(m, errors) {
+  const publicBase = m.publicBase;
+  const inLabs = (path) => path === publicBase || path.startsWith(`${publicBase}/`);
+  for (const which of ["catalogue", "all", "some"]) {
+    const r = await manifest(`?mode=release&released=${which}`);
+    const tag = `release (${which})`;
+    if (r.error) {
+      errors.push(`${tag}: ${r.error}`);
+      continue;
+    }
+    if (r.routeBase !== publicBase) errors.push(`${tag}: built for ${r.routeBase}, expected ${publicBase}`);
+    const live = new Set(r.pages.filter((p) => p.live).map((p) => p.publicPath));
+    const routeToPublic = (href) => (href === r.routeBase || href.startsWith(`${r.routeBase}/`) ? publicBase + href.slice(r.routeBase.length) : href);
+    /** A Labs page path a released page refers to must be released too (files are not pages). */
+    const mustBeLive = (where, what, url) => {
+      const path = pathOf(url, where, what, errors);
+      if (!path || !inLabs(path) || path.startsWith(`${publicBase}/files/`)) return;
+      if (!live.has(path.replace(/\/$/, "") || "/")) errors.push(`${where}: ${what} ${url} is not published in this release`);
+    };
+    let resolved = 0;
+    for (const p of r.pages) {
+      const where = `${tag} ${p.publicPath}`;
+      if (p.error) {
+        errors.push(`${where}: does not resolve: ${p.error}`);
+        continue;
+      }
+      resolved++;
+      const md = p.metadata;
+      for (const [part, value] of [["metadata", md], ["JSON-LD", p.jsonLd], ["links", p.links]])
+        walk(value, { string: (s, at) => PREVIEW_PATH.test(s) && errors.push(`${where}: ${part} ${at} has a /preview URL: ${s}`) });
+      if (md.alternates?.canonical !== p.publicPath) errors.push(`${where}: canonical ${md.alternates?.canonical}, expected ${p.publicPath}`);
+      if (md.openGraph?.url !== md.alternates?.canonical) errors.push(`${where}: og:url ${md.openGraph?.url} differs from the canonical`);
+      if (/\(local preview\)/.test(md.title?.absolute ?? "")) errors.push(`${where}: title still carries the preview mark`);
+      const robots = JSON.stringify(md.robots ?? null);
+      if (p.indexable && md.robots) errors.push(`${where}: indexable but sends robots ${robots}`);
+      if (!p.indexable && !(md.robots?.index === false && md.robots?.follow === true)) errors.push(`${where}: not indexable, so expected noindex, follow; got ${robots}`);
+      for (const img of [...(md.openGraph?.images ?? []).map((i) => i.url), ...(md.twitter?.images ?? [])]) {
+        const path = pathOf(img, where, "social image", errors);
+        if (path && !path.startsWith(`${publicBase}/files/`) && !path.startsWith("/_next/")) errors.push(`${where}: social image ${img} is outside ${publicBase}/files and the build's static files`);
+      }
+      for (const n of p.jsonLd) for (const problem of ldProblems(n)) errors.push(`${where}: JSON-LD ${n["@type"]} ${problem}`);
+      if (!p.live) continue;
+      // A published page may refer only to published pages: ItemLists, breadcrumbs, related, collection and index links.
+      walk(p.jsonLd, { string: (s, at) => /^(https?:)?\//.test(s) && mustBeLive(where, `JSON-LD ${at}`, s) });
+      const l = p.links;
+      for (const x of [...l.related, ...l.collections, ...(l.index ? [l.index] : [])]) mustBeLive(where, "link", routeToPublic(x.href));
+    }
+    for (const u of r.sitemap) {
+      if (PREVIEW_PATH.test(u.url)) errors.push(`${tag}: sitemap URL ${u.url} is a preview URL`);
+      mustBeLive(`${tag} sitemap`, "URL", u.url);
+    }
+    console.log(`Release mode (${which}, base ${r.routeBase}): ${resolved} of ${r.pages.length} pages resolve, ${live.size} published, sitemap ${r.sitemap.length} URL(s).`);
+  }
+}
+
+async function releaseOnly() {
+  const m = await manifest();
+  const errors = [];
+  await releaseChecks(m, errors);
+  if (errors.length) {
+    for (const e of errors) console.error(`error: ${e}`);
+    console.error(`${errors.length} error(s).`);
+    process.exit(1);
+  }
+  console.log("Release check passed.");
 }
 
 /* ---------- browser helpers ---------- */
@@ -376,7 +529,7 @@ async function images() {
 
 /* ---------- --lcp ---------- */
 
-const LCP_PATHS = ["/preview/labs", "/preview/labs/explore", "/preview/labs/ui", "/preview/labs/ui/optical-glass", "/preview/labs/kits/fenholm"];
+const LCP_PATHS = ["", "/explore", "/ui", "/ui/optical-glass", "/kits/fenholm"].map((rel) => ROUTE_BASE + rel);
 
 async function lcp() {
   const paths = opt("--paths", null)?.split(",") ?? LCP_PATHS;
@@ -426,18 +579,18 @@ async function lastmod() {
   const out = {};
   for (const p of m.pages) {
     const sources = p.sources.filter(Boolean);
-    const log = execFileSync("git", ["log", "-1", "--date=short", "--", ...sources], { cwd: ROOT, encoding: "utf8" });
-    out[p.path] = /^Date:\s+(\S+)/m.exec(log)?.[1] ?? null;
+    // No sources, no date: `git log --` with no paths would date the whole repository.
+    const log = sources.length ? execFileSync("git", ["log", "-1", "--date=short", "--", ...sources], { cwd: ROOT, encoding: "utf8" }) : "";
+    out[p.rel] = /^Date:\s+(\S+)/m.exec(log)?.[1] ?? null;
   }
   const file = join(ROOT, "src/content/labs/lastmod.generated.json");
   const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
-  const text = JSON.stringify({ $comment: "Generated by node scripts/labs-seo.mjs --lastmod: the date of the last git commit touching each Labs page's sources. Read by the sitemap proposal (src/app/preview/labs/_site/seo.ts).", pages: sorted }, null, 2) + "\n";
+  const text = JSON.stringify({ $comment: "Generated by node scripts/labs-seo.mjs --lastmod: the date of the last git commit touching each Labs page's sources, by path relative to the Labs base. Read by the sitemap proposal (src/app/preview/labs/_site/seo.ts).", pages: sorted }, null, 2) + "\n";
   writeFileSync(file, text);
   console.log(`Wrote ${Object.keys(sorted).length} dates to src/content/labs/lastmod.generated.json`);
-  void readFileSync;
 }
 
-const run = { "--check": check, "--images": images, "--lcp": lcp, "--lastmod": lastmod }[mode];
+const run = { "--check": check, "--release": releaseOnly, "--images": images, "--lcp": lcp, "--lastmod": lastmod }[mode];
 run().catch((e) => {
   console.error(e);
   process.exit(1);

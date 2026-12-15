@@ -5,7 +5,7 @@ import { ToolPage } from "../../_site/tool-bench/bench";
 import { Tool } from "./Tool";
 import { labsMetadata } from "../../_site/seo";
 
-export const metadata = labsMetadata("/preview/labs/tools/share-ready-head");
+export const metadata = labsMetadata("/tools/share-ready-head");
 
 export default function Page() {
   return (

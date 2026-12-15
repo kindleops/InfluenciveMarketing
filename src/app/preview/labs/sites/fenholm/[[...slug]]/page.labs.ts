@@ -3,15 +3,15 @@ import { Fragment, createElement } from "react";
 import { notFound } from "next/navigation";
 import { findRoute, routes } from "@/labs/sites/fenholm/routes";
 import { LabsJsonLd, ResourceLinks } from "../../../_site/LabsSeo";
-import { labsMetadata } from "../../../_site/seo";
+import { FENHOLM_REL, labsMetadata } from "../../../_site/seo";
 import { FENHOLM_PAGES } from "../../../_site/seo-fenholm";
 
 /* Renders any Fenholm route from the site's own route table. Metadata and
    structured data come from the Labs SEO helper; the site's home, which is
    the W1 resource page, ends with where the resource belongs in Labs. */
 
-const SITE = "/preview/labs/sites/fenholm";
-const labsPath = (path: string) => (path === "/" ? SITE : SITE + path);
+/** A site route's path relative to the Labs base, the key of the SEO page table. */
+const labsPath = (path: string) => (path === "/" ? FENHOLM_REL : FENHOLM_REL + path);
 
 type Props = { params: Promise<{ slug?: string[] }> };
 

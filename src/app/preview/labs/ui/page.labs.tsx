@@ -5,14 +5,14 @@ import s from "../_site/division.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/ui");
+export const metadata = labsMetadata("/ui");
 
 /* UI: the components by family. The exhibition hangs them live on Explore;
    here they are a fast family index with posters, versions and links. */
 export default function Page() {
   return (
     <LabsChrome division="ui">
-      <LabsJsonLd path="/preview/labs/ui" />
+      <LabsJsonLd path="/ui" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon UI</p>

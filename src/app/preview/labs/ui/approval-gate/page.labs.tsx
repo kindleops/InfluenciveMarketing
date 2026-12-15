@@ -5,7 +5,7 @@ import { Experience } from "./Experience";
 import { Tutorial } from "./Tutorial";
 import { labsMetadata } from "../../_site/seo";
 
-export const metadata = labsMetadata("/preview/labs/ui/approval-gate");
+export const metadata = labsMetadata("/ui/approval-gate");
 
 const limitations = (
   <ul>

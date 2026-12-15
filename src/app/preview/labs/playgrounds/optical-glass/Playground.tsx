@@ -393,7 +393,8 @@ export function Playground() {
   const [hx, hy, hr] = halfSize(v.shape as Shape, v.size * k);
 
   return (
-    <main id="main" className={s.main}>
+    // The page wraps this in its main element, with where the playground belongs in Labs after it.
+    <div className={s.main}>
       <div
         ref={stage}
         className={s.stage}
@@ -548,6 +549,6 @@ export function Playground() {
           </p>
         </details>
       </aside>
-    </main>
+    </div>
   );
 }

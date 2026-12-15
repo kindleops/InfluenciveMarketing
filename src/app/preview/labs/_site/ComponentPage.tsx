@@ -3,6 +3,7 @@ import verification from "@/content/labs/verification.generated.json";
 import measurements from "@/content/labs/measurements.generated.json";
 import { LabsChrome } from "./LabsChrome";
 import { LabsJsonLd, ResourceLinks } from "./LabsSeo";
+import { labsRoute } from "./seo";
 import { DocTabs } from "./stage/DocTabs";
 import { FavoriteToggle } from "./stage/FavoriteToggle";
 import { ComponentModes, CopyCommand } from "./stage/Modes";
@@ -109,7 +110,8 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
   const measured = MEASURED.items[item.name];
   const api = propsSource(item);
   const declared = m.budget?.jsKbGzipDeclared;
-  const href = `/preview/labs/ui/${item.name}`;
+  const rel = `/ui/${item.name}`;
+  const href = labsRoute(rel);
 
   const install = (
     <div className={s.sheet}>
@@ -457,7 +459,7 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
 
   return (
     <LabsChrome division="ui">
-      <LabsJsonLd path={href} />
+      <LabsJsonLd path={rel} />
       <main className={s.main} id="main">
         <ComponentModes
           title={item.title}
@@ -474,7 +476,7 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
 
           <AlsoInPro kind="component" slug={item.name} className={s.alsoPro} />
 
-          <ResourceLinks path={href} className={s.service} related={false} serviceLead="Ascervon builds production interfaces like this for real products" />
+          <ResourceLinks path={rel} className={s.service} related={false} serviceLead="Ascervon builds production interfaces like this for real products" />
         </div>
       </main>
     </LabsChrome>

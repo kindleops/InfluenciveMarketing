@@ -5,7 +5,7 @@ import { Experience } from "./Experience";
 import { Tutorial } from "./Tutorial";
 import { labsMetadata } from "../../_site/seo";
 
-export const metadata = labsMetadata("/preview/labs/ui/caustic-field");
+export const metadata = labsMetadata("/ui/caustic-field");
 
 const limitations = (
   <ul>

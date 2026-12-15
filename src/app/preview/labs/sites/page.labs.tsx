@@ -6,12 +6,12 @@ import s from "../_site/division.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/sites");
+export const metadata = labsMetadata("/sites");
 
 export default function Page() {
   return (
     <LabsChrome division="templates">
-      <LabsJsonLd path="/preview/labs/sites" />
+      <LabsJsonLd path="/sites" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Websites</p>

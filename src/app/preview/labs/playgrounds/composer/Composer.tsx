@@ -411,7 +411,8 @@ export function Composer({ manifest }: { manifest: Manifest }) {
   const hero = useMemo(() => ({ doc, still: stillChoice, replayKey, fonts }), [doc, stillChoice, replayKey, fonts]);
 
   return (
-    <main id="main" className={s.main}>
+    // The page wraps this in its main element, with where the playground belongs in Labs after it.
+    <div className={s.main}>
       <style>{VT_CSS}</style>
 
       {/* ------------------------------------------------ title */}
@@ -665,7 +666,7 @@ export function Composer({ manifest }: { manifest: Manifest }) {
           {presenting ? <Hero {...hero} minHeight="100svh" navLabel="Composed preview, full screen" /> : null}
         </div>
       </dialog>
-    </main>
+    </div>
   );
 }
 

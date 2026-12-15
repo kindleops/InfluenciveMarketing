@@ -4,12 +4,12 @@ import s from "../_site/division.module.css";
 import { labsMetadata } from "../_site/seo";
 import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/playgrounds");
+export const metadata = labsMetadata("/playgrounds");
 
 export default function Page() {
   return (
     <LabsChrome division="playgrounds">
-      <LabsJsonLd path="/preview/labs/playgrounds" />
+      <LabsJsonLd path="/playgrounds" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Playgrounds</p>

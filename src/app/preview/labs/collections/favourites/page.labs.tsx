@@ -5,12 +5,12 @@ import d from "../../_site/division.module.css";
 import { labsMetadata } from "../../_site/seo";
 import { LabsJsonLd } from "../../_site/LabsSeo";
 
-export const metadata = labsMetadata("/preview/labs/collections/favourites");
+export const metadata = labsMetadata("/collections/favourites");
 
 export default function Page() {
   return (
     <LabsChrome division="explore">
-      <LabsJsonLd path="/preview/labs/collections/favourites" />
+      <LabsJsonLd path="/collections/favourites" />
       <main id="main" className={d.main}>
         <header className={d.head}>
           <p className={d.kicker}>

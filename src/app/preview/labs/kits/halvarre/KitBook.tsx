@@ -112,7 +112,8 @@ const VISIONS: { id: Vision | "normal"; name: string }[] = [
   { id: "tritanopia", name: "Tritanopia" },
 ];
 
-export function KitBook() {
+/** `after`: server-rendered lines at the end of the page's main element (where the kit belongs in Labs). */
+export function KitBook({ after }: { after?: ReactNode } = {}) {
   const [cfg, set, reset] = useKitConfig();
   const view = useDeferredValue(cfg);
   const [construction, setConstruction] = useState(true);
@@ -1132,6 +1133,7 @@ export function KitBook() {
 
         <Customise cfg={cfg} set={set} reset={reset} pal={livePal} onZip={zip} onCorrect={correct} />
       </div>
+      {after}
     </main>
   );
 }
