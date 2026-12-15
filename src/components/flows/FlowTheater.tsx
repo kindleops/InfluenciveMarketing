@@ -52,7 +52,10 @@ function stamp(base: number, offset: number) {
 
 /**
  * `compact` is the homepage's shorter stage: the same theater without the run
- * log, on a lower stage. It defaults to off, so every other page is unchanged.
+ * log, on a lower stage. Each screen appears in its finished state (no cursor,
+ * no typing), a step takes about half a second, and the chosen flow plays once
+ * and rests on its result instead of cycling through every flow.
+ * It defaults to off, so every other page is unchanged.
  */
 export function FlowTheater({ flows, label = "Automation examples", compact = false }: { flows: Flow[]; label?: string; compact?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
@@ -66,6 +69,8 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const flow = flows[f];
   const n = flow.steps.length;
   const done = step >= n;
+  const resting = compact && done && !still;
+  const running = playing && !resting;
 
   useEffect(() => {
     if (reduced()) return;
@@ -80,11 +85,22 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
 
   // The clock: advance a step, hold on people and on the finish, then move on.
   useEffect(() => {
-    if (still || !playing || !visible) return;
+    // Compact rests on a finished flow until one is chosen or replayed.
+    if (still || !playing || !visible || (compact && step >= n)) return;
     const current = flow.steps[Math.min(step, n - 1)];
     const sc = SCREENS[flow.id]?.[step - 1];
     const base = current.kind === "human" ? HUMAN_MS : STEP_MS;
-    const wait = step >= n ? END_MS : step === 0 ? 700 : Math.max(base, sc ? scriptMs(sc) : 0);
+    const wait = compact
+      ? step === 0
+        ? 300
+        : current.kind === "human"
+          ? 800
+          : 520
+      : step >= n
+        ? END_MS
+        : step === 0
+          ? 700
+          : Math.max(base, sc ? scriptMs(sc) : 0);
     const t = setTimeout(() => {
       if (step >= n) {
         setF((x) => (x + 1) % flows.length);
@@ -92,14 +108,15 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
       } else setStep(step + 1);
     }, wait);
     return () => clearTimeout(t);
-  }, [step, playing, visible, still, flow, n, flows.length]);
+  }, [step, playing, visible, still, flow, n, flows.length, compact]);
 
   const choose = useCallback(
     (i: number) => {
       setF(i);
       setStep(still ? flows[i].steps.length : 0);
+      if (compact) setPlaying(true);
     },
-    [still, flows],
+    [still, flows, compact],
   );
 
   // Another part of the page can ask for a flow by id (the library's "Watch it run").
@@ -165,8 +182,15 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           ))}
         </div>
         {!still && (
-          <button type="button" className={s.play} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the examples" : "Play the examples"}>
-            {playing ? (
+          <button type="button" className={s.play} onClick={() => {
+              if (resting) {
+                setStep(0);
+                setPlaying(true);
+              } else setPlaying((p) => !p);
+            }}
+            aria-label={running ? "Pause the examples" : "Play the examples"}
+          >
+            {running ? (
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
                 <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
@@ -212,7 +236,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           )}
           {screens[shownIdx] && (
             <div className={s.layer} data-role="in" key={`in-${curKey}`}>
-              <Director screen={screens[shownIdx]} still={still || !playing}>
+              <Director screen={screens[shownIdx]} still={still || !playing || compact}>
                 <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} />
               </Director>
             </div>

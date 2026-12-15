@@ -14,6 +14,7 @@ import { StreamFaqs } from "@/components/answers/Chat";
 import { JsonLd } from "@/components/seo/blocks";
 import { faqLd } from "@/seo/jsonld";
 import { HomeClose } from "@/components/home/HomeClose";
+import { PauseOffscreen } from "@/components/home/PauseOffscreen";
 import { Button, Arrow } from "@/components/ui/Button";
 import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -330,6 +331,7 @@ export default function Home() {
       </section>
 
       <HomeClose />
+      <PauseOffscreen />
     </>
   );
 }

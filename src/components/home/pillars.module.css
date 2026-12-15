@@ -21,7 +21,7 @@
   inset: -10% 0 auto;
   height: 80%;
   background: radial-gradient(45% 50% at 30% 40%, rgb(var(--tone) / 0.13), transparent 70%);
-  transition: background 900ms var(--ease-out);
+  transition: background 320ms var(--ease-out);
   pointer-events: none;
 }
 
@@ -81,9 +81,9 @@
   color: var(--text-secondary);
   opacity: 0;
   transition:
-    max-height 500ms var(--ease-out),
-    opacity 400ms var(--ease-out),
-    margin 500ms var(--ease-out);
+    max-height 220ms var(--ease-out),
+    opacity 220ms var(--ease-out),
+    margin 220ms var(--ease-out);
 }
 .tab[aria-selected="true"] {
   color: var(--text-primary);
@@ -104,7 +104,7 @@
 .panel {
   display: grid;
   gap: 1.25rem;
-  animation: panel-in 600ms var(--ease-out) both;
+  animation: panel-in 240ms var(--ease-out) both;
 }
 @keyframes panel-in {
   from {
@@ -146,8 +146,8 @@
   gap: 0.3rem;
   padding: 0.8rem 1.25rem 0.85rem 0;
   border-bottom: 1px solid var(--border-subtle);
-  animation: panel-in 500ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 50ms + 80ms);
+  animation: panel-in 240ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 20ms);
 }
 .caps b {
   font-size: 0.98rem;
@@ -338,7 +338,7 @@
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 100;
-  animation: draw 1600ms var(--ease-out) both;
+  animation: draw 700ms var(--ease-out) both;
   filter: drop-shadow(0 0 6px rgb(127 224 255 / 0.6));
 }
 .curveFill {

@@ -139,8 +139,8 @@
   transform-origin: bottom;
 }
 :global(html.js) [data-inview] .bars i {
-  animation: rise 800ms var(--ease-out) both;
-  animation-delay: calc(var(--j) * 50ms + var(--i, 0) * 120ms);
+  animation: rise 320ms var(--ease-out) both;
+  animation-delay: calc(var(--j) * 20ms + var(--i, 0) * 40ms);
 }
 @keyframes rise {
   from {
@@ -300,8 +300,8 @@
   background: #6fdcaa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m4 7.2 2 2 4-4.4' fill='none' stroke='%230d0e11' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat;
 }
 :global(html.js) .pipe[data-inview] .tick {
-  animation: tick-in 500ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 220ms + 200ms);
+  animation: tick-in 240ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 60ms);
 }
 @keyframes tick-in {
   from {

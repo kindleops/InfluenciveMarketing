@@ -714,8 +714,8 @@
   opacity: calc(1 - var(--i) * 0.15);
 }
 :global(html.js) [data-inview] .trace span {
-  animation: bar-in 700ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 140ms + 200ms);
+  animation: bar-in 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
   transform-origin: left;
 }
 @keyframes bar-in {
@@ -989,4 +989,18 @@
     max-width: 100%;
     font-size: 0.75rem;
   }
+}
+
+/* ---- Speed ---------------------------------------------------------------
+   The hero arrives in under half a second (the site default is a full one),
+   and looping motion stops while its section is off screen
+   (PauseOffscreen sets data-offscreen). */
+:global(html.js) .hero[data-above] [data-reveal] {
+  animation-duration: 420ms;
+}
+.hero[data-offscreen] .marquee ul,
+.section[data-offscreen] *,
+.section[data-offscreen] *::before,
+.section[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }

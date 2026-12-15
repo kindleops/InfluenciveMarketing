@@ -708,7 +708,7 @@
 
 /* ---- Compact (the homepage): a lower stage, no run log ------------------- */
 .theater[data-compact]:not([data-still]) .stage {
-  height: 572px;
+  height: 552px;
 }
 .theater[data-compact] .headline {
   top: 12px;
@@ -719,16 +719,15 @@
   letter-spacing: -0.02em;
 }
 .theater[data-compact] .flowSummary {
-  max-width: 70ch;
-  font-size: 0.88rem;
+  display: none;
 }
 .theater[data-compact]:not([data-still]) .screens {
-  top: 70px;
+  top: 52px;
   scale: 0.86;
   transform-origin: 50% 0;
 }
 .theater[data-compact]:not([data-still]) .track {
-  top: 388px;
+  top: 370px;
 }
 .theater[data-compact] .result {
   bottom: 14px;
@@ -751,4 +750,27 @@
   .theater[data-compact]:not([data-still]) .track {
     top: 362px;
   }
+}
+
+/* Compact moves at interface speed: the camera, the screens and the story bar. */
+.theater[data-compact] .track {
+  transition-duration: 420ms;
+  animation-duration: 320ms;
+}
+.theater[data-compact] .layer[data-role="in"] {
+  animation-duration: 360ms;
+}
+.theater[data-compact] .layer[data-role="out"] {
+  animation-duration: 240ms;
+}
+.theater[data-compact] .sceneBar i {
+  transition-duration: 420ms;
+}
+.theater[data-compact] .flowTitle,
+.theater[data-compact] .flowSummary {
+  animation-duration: 280ms;
+  animation-delay: 0ms;
+}
+.theater[data-compact] .result {
+  transition-duration: 280ms;
 }
