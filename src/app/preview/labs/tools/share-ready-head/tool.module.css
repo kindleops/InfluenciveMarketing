@@ -913,6 +913,7 @@ textarea.input {
 @media (forced-colors: active) {
   .tpl input:checked + span,
   .pvOpt input:checked + span {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
     border-color: Highlight;

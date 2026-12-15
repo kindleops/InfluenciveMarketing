@@ -551,6 +551,7 @@
 
 @media (forced-colors: active) {
   .nav button[aria-current="step"] {
+    forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }

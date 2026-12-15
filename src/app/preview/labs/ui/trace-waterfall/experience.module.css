@@ -558,6 +558,7 @@
   }
 
   .segGroup button[aria-checked="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
   }

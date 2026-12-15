@@ -180,6 +180,7 @@
    use the system highlight instead. */
 @media (forced-colors: active) {
   .segment[aria-checked="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
     border-color: Highlight;

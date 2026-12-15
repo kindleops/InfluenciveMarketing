@@ -2099,6 +2099,7 @@ summary.codeHead { cursor: pointer; }
 
 @media (forced-colors: active) {
   .webBar button[aria-pressed="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
   }
@@ -2122,6 +2123,7 @@ summary.codeHead { cursor: pointer; }
 /* Forced colours drop the fills that mark the chosen product, radio and check. */
 @media (forced-colors: active) {
   .products button[aria-pressed="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
   }

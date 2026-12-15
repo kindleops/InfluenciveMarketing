@@ -895,6 +895,7 @@
   .mode[aria-checked="true"],
   .segOpt input:checked + span,
   .preset[aria-pressed="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
     border-color: Highlight;

@@ -529,6 +529,7 @@
 
 @media (forced-colors: active) {
   .rail button[aria-current="step"] {
+    forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }

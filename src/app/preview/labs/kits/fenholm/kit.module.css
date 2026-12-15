@@ -1459,6 +1459,7 @@
 /* Forced colours drop the inset ring that marks the chosen preset. */
 @media (forced-colors: active) {
   .presets button[aria-pressed="true"] {
+    forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
     border-color: Highlight;
@@ -1735,6 +1736,7 @@
 
 @media (forced-colors: active) {
   .miniPages button[aria-pressed="true"] {
+    forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }
