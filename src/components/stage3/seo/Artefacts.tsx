@@ -30,7 +30,7 @@ export function IssueRegister() {
             {ORDER.map((id) => {
               const i = ISSUE[id];
               return (
-                <tr key={id}>
+                <tr key={id} id={i.code.toLowerCase()}>
                   <td data-label="ID"><code>{i.code}</code></td>
                   <th scope="row"><span data-sev={i.severity} className={s.sev} />{i.title}<span className={s.why}>{i.why}</span></th>
                   <td className={s.n} data-label="URLs">{i.urls.length}</td>
@@ -117,7 +117,7 @@ export function Verification() {
 
 export function QueryMap() {
   return (
-    <Sheet file="query-to-url-map.csv" kind="For editors · one owner per intent">
+    <Sheet file="query-to-url-map.csv" kind="For editors · example data">
       <div className={s.scroll}>
         <table className={`${s.table} ${s.stack}`}>
           <thead><tr><th scope="col">Query</th><th scope="col">Intent</th><th scope="col">Should be answered by</th><th scope="col">Answered by today</th><th scope="col" className={s.n}>Impressions</th></tr></thead>
@@ -133,7 +133,7 @@ export function QueryMap() {
                   <td data-label="Answered by today">
                     {today.map((t) => <code key={t} className={s.path} data-ok={ok || q.intended == null ? "" : undefined}>{t}</code>)}
                   </td>
-                  <td className={s.n} data-label="Impressions">{fmt(q.rows.reduce((n, r) => n + r.imp, 0))}</td>
+                  <td className={s.n} data-label="Impressions (example)">{fmt(q.rows.reduce((n, r) => n + r.imp, 0))}</td>
                 </tr>
               );
             })}

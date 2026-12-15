@@ -449,14 +449,14 @@ export function schemaOf(k: number, fx: Fx): { type: string | null; where: "raw"
   const x = U[k];
   if (!isHtml(k, fx)) return { type: null, where: null, props: [], verdict: "No document to mark up.", tone: "idle" };
   if (x.t === "location" && k !== 2) {
-    if (fx.schema) return { type: "LocalBusiness", where: "raw", props: [["name", true], ["address", true], ["telephone", true], ["url", true], ["parentOrganization", false]], verdict: "Valid LocalBusiness. Eligible for local rich results; not a promise of them.", tone: "ok" };
+    if (fx.schema) return { type: "LocalBusiness", where: "raw", props: [["name", true], ["address", true], ["telephone", true], ["url", true], ["parentOrganization", false]], verdict: "Valid LocalBusiness. The branch details are now machine-readable; whether a search engine shows them is its decision.", tone: "ok" };
     return { type: "WebPage", where: "raw", props: [["name", true], ["address", false], ["telephone", false], ["url", false]], verdict: "Only WebPage. The page describes a branch but says nothing a search engine can read as one.", tone: "warn" };
   }
   if (x.t === "blog" && k !== 3) {
     if (fx.schema) return { type: "Article", where: "raw", props: [["headline", true], ["author", true], ["datePublished", true], ["dateModified", true]], verdict: "Valid Article markup in the server response.", tone: "ok" };
     return { type: null, where: null, props: [["headline", false], ["author", false], ["datePublished", false]], verdict: "No Article markup on a dated guide.", tone: "warn" };
   }
-  if (x.t === "product" && k !== 4) return { type: "SoftwareApplication", where: "rendered", props: [["name", true], ["applicationCategory", true], ["operatingSystem", true]], verdict: "Present only after JavaScript runs. Read on the rendering pass, later than the HTML.", tone: "warn" };
+  if (x.t === "product" && k !== 4) return { type: "SoftwareApplication", where: "rendered", props: [["name", true], ["applicationCategory", true], ["operatingSystem", true]], verdict: "Present only after JavaScript runs, so a crawler reads it only if and when it renders the page.", tone: "warn" };
   if (k === 0) return { type: "Organization", where: "raw", props: [["name", true], ["url", true], ["logo", true], ["sameAs", true]], verdict: "Organization markup in the server response.", tone: "ok" };
   return { type: null, where: null, props: [], verdict: "No markup expected for this template.", tone: "idle" };
 }

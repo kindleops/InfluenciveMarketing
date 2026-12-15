@@ -240,6 +240,9 @@
 .side { position: relative; min-height: 0; overflow-y: auto; border-left: 1px solid var(--seo-line); background: #fff; }
 .sheetClose, .scrim { display: none; }
 
+.inspStack { display: grid; }
+.inspLayer { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.inspLayer[data-on] { visibility: visible; }
 .insp { display: grid; gap: 0; }
 .inspHead { padding: 16px 18px 14px; border-bottom: 1px solid var(--seo-line-2); }
 .inspKicker { margin: 0 0 4px; font-size: 11.5px; color: var(--seo-muted); }
@@ -530,8 +533,12 @@
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 7px 16px; border-top: 1px solid var(--seo-line); background: #fbfbf8; min-width: 0;
 }
-.log { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; min-width: 0; overflow: hidden; }
-.log li { white-space: nowrap; }
+.log { display: flex; flex: 1 1 auto; gap: 18px; list-style: none; margin: 0; padding: 0; min-width: 0; overflow: hidden; }
+.log li { flex: 0 0 calc((100% - 54px) / 4); min-width: 0; white-space: nowrap; }
+.log li code { display: block; overflow: hidden; text-overflow: ellipsis; }
+.log li code:has(.logMs) { display: flex; gap: 0.6ch; }
+.logPath { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.log .logMs { flex: none; margin-left: auto; }
 /* The trail: the latest fetch in colour, earlier ones in the muted ink
    (still readable at AA) rather than faded by opacity. */
 .log li:nth-child(n + 2) code,
@@ -681,6 +688,7 @@
   .qListBar span[data-intended] { background: var(--seo-green); }
 
   .status { padding: 7px 12px; }
+  .log li { flex-basis: 100%; }
   .log li:not(:first-child) { display: none; }
   .crawler { display: none; }
 }

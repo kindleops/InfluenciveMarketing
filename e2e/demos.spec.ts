@@ -16,7 +16,8 @@ const PAGES: Record<string, number> = {
   "/services/frontend-development": 1,
   "/services/ai-agent-development": 1,
   "/services/workflow-automation": 1,
-  "/services/seo": 2,
+  // /services/seo is the SEO flagship now; its audit workspace has no demo
+  // shell and is held to the same contract in seo-flagship.spec.ts.
   "/services/ai-automation": 1,
   "/services/web-app-development": 2,
   "/services/marketing-analytics": 1,
