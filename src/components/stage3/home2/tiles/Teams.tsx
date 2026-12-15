@@ -90,37 +90,114 @@ const TEAMS: { id: string; label: string; code: string; lead: string; jobs: Job[
 
 const RUN = [{ id: "run", dur: 7 }];
 
-function AgentCard({ job, id, dept }: { job: Job; id: string; dept: string }) {
+/*
+ * Three card forms, so the three roles in a department never share a
+ * template: a console (screen first, a spec table), a paper file (serif
+ * dossier, the screen mounted as a plate with margin notes) and a thread
+ * (an agent's message: who it is, its live work, what it waits for).
+ */
+type Form = "console" | "paper" | "thread";
+const FORMS: Form[] = ["console", "paper", "thread"];
+
+function AgentCard({ job, id, dept, form }: { job: Job; id: string; dept: string; form: Form }) {
   const { ref, tl, on } = useDemo<HTMLElement>(RUN, { hold: 3 });
   const Screen = AGENTS[job.title];
+  // Off screen or paused by the page scheduler, a card shows its finished
+  // work, never a half-started frame.
+  const p = on ? tl.p : 1;
+  const duty = (
+    <span className={s.duty} data-on={on || undefined}>
+      {on ? "Working" : "On duty"}
+    </span>
+  );
+  const screen = (
+    <div className={s.scr} aria-hidden="true">
+      <Screen p={p} />
+    </div>
+  );
+  const access = (
+    <dd className={s.access}>
+      {job.systems.split(" · ").map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </dd>
+  );
+  if (form === "paper") {
+    return (
+      <article ref={ref} className={s.job} data-form="paper" data-on={on || undefined}>
+        <div className={s.file}>
+          <span className={s.stamp}>{id}</span>
+          {duty}
+        </div>
+        <div className={s.role}>
+          <span className={s.kind}>Agent · {dept}</span>
+          <h3>{job.title}</h3>
+        </div>
+        <p>{job.does}</p>
+        <figure className={s.plate}>
+          {screen}
+          <figcaption>Fig. {id.slice(-1)} · the work, live</figcaption>
+        </figure>
+        <dl>
+          <div>
+            <dt>Person in the loop</dt>
+            <dd>{job.person}</dd>
+          </div>
+          <div>
+            <dt>Touches</dt>
+            {access}
+          </div>
+        </dl>
+      </article>
+    );
+  }
+  if (form === "thread") {
+    return (
+      <article ref={ref} className={s.job} data-form="thread" data-on={on || undefined}>
+        <div className={s.from}>
+          <span className={s.glyph} aria-hidden="true" />
+          <span className={s.fromName}>
+            <b>{id}</b>
+            <em>Agent · {dept}</em>
+          </span>
+          {duty}
+        </div>
+        <h3>{job.title}</h3>
+        {screen}
+        <p className={s.say}>{job.does}</p>
+        <dl>
+          <div className={s.waits}>
+            <dt>Waits for</dt>
+            <dd>{job.person}</dd>
+          </div>
+          <div>
+            <dt>Touches</dt>
+            {access}
+          </div>
+        </dl>
+      </article>
+    );
+  }
   return (
-    <article ref={ref} className={s.job} data-on={on || undefined}>
+    <article ref={ref} className={s.job} data-form="console" data-on={on || undefined}>
       <div className={s.badge}>
         <span className={s.rid}>{id}</span>
-        <span className={s.duty} data-on={on || undefined}>
-          {on ? "Working" : "On duty"}
-        </span>
+        {duty}
       </div>
-      <div className={s.scr} aria-hidden="true">
-        <Screen p={tl.p} />
-      </div>
+      {screen}
       <div className={s.role}>
         <h3>{job.title}</h3>
         <span className={s.kind}>Agent · {dept}</span>
       </div>
       <p>{job.does}</p>
-      <dl>
+      <dl className={s.spec}>
         <div>
           <dt>Person in the loop</dt>
           <dd>{job.person}</dd>
         </div>
         <div>
           <dt>Touches</dt>
-          <dd className={s.access}>
-            {job.systems.split(" · ").map((x) => (
-              <span key={x}>{x}</span>
-            ))}
-          </dd>
+          {access}
         </div>
       </dl>
     </article>
@@ -206,7 +283,7 @@ export function Teams() {
             </div>
             <div className={s.roster}>
               {team.jobs.map((j, k) => (
-                <AgentCard key={j.title} job={j} dept={team.label} id={`AG-${team.code}-0${k + 1}`} />
+                <AgentCard key={j.title} job={j} dept={team.label} form={FORMS[k]} id={`AG-${team.code}-0${k + 1}`} />
               ))}
             </div>
           </div>

@@ -106,6 +106,10 @@ const ROWS = [
   ["RQ-2041", "Brindlemoor", "Today", "Pending"],
   ["RQ-2040", "Varnholt", "Fri 14", "In review"],
   ["RQ-2038", "Lumen Freight", "Mon 10", "Approved"],
+  ["RQ-2037", "Ostrava Tile", "Tue 11", "Approved"],
+  ["RQ-2035", "Quillon Depot", "Wed 12", "In review"],
+  ["RQ-2033", "Marrow Quay", "Thu 13", "Approved"],
+  ["RQ-2031", "Pellam Works", "Fri 14", "Pending"],
 ];
 const NAV = ["Overview", "Requests", "Clients", "Invoices", "Files"];
 
@@ -246,7 +250,7 @@ function BuildDemo() {
                   <b>Status</b>
                 </span>
                 {ROWS.map((r, k) => {
-                  const m = i > 2 ? 1 : i === 2 ? ease(span(p, 0.2 + k * 0.14, 0.45 + k * 0.14)) : 0;
+                  const m = i > 2 ? 1 : i === 2 ? ease(span(p, 0.12 + k * 0.085, 0.36 + k * 0.085)) : 0;
                   const status = k === 0 && approved ? "Approved" : r[3];
                   return (
                     <span key={r[0]} className={s.tr} data-flash={(k === 0 && approved && i === 3) || undefined} style={{ opacity: m, transform: `translateY(${(1 - m) * 8}px)` }}>
@@ -263,6 +267,10 @@ function BuildDemo() {
                     </span>
                   );
                 })}
+                <span className={s.tfoot} style={{ opacity: i >= 2 ? 1 : 0 }}>
+                  <span>{count(18)} open</span>
+                  <b>Synced from Postgres</b>
+                </span>
               </div>
             </div>
             {i >= 3 && (
@@ -563,7 +571,54 @@ function GrowDemo() {
         {i === 2 && <Serp p={p} />}
         {i === 3 && <Brand p={p} />}
       </div>
+      <DemandChart i={i} p={p} />
     </Frame>
+  );
+}
+
+/* Twelve weeks of the opportunity query, persistent under every phase:
+   history first, lit once demand is read, then the page goes live and its
+   projected path and first citation appear. Synthetic index values. */
+const WEEKS = [22, 24, 23, 27, 30, 29, 34, 38, 41, 45, 52, 58];
+function DemandChart({ i, p }: { i: number; p: number }) {
+  const n = WEEKS.length;
+  const X = (k: number) => (k / (n - 1)) * 88;
+  const Y = (v: number) => 100 - (v / 70) * 100;
+  const drawn = i === 1 ? ease(span(p, 0.05, 0.6)) : 1;
+  const upto = Math.max(1, Math.round(drawn * (n - 1)));
+  const pts = WEEKS.slice(0, upto + 1).map((v, k) => [X(k), Y(v)] as const);
+  const live = i > 2 || (i === 2 && p > 0.55);
+  const proj = i > 2 ? 1 : i === 2 ? ease(span(p, 0.55, 0.9)) : 0;
+  const last = pts[pts.length - 1];
+  return (
+    <div className={s.chart} data-hot={i >= 1 || undefined}>
+      <div className={s.chHead}>
+        <span>field service scheduling · demand index, 12 weeks</span>
+        <b>
+          {WEEKS[upto]}
+          <small>from {WEEKS[0]}</small>
+        </b>
+      </div>
+      <div className={s.chBox}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          {[25, 50, 75].map((y) => (
+            <line key={y} x1="0" x2="100" y1={y} y2={y} className={s.chGrid} vectorEffect="non-scaling-stroke" />
+          ))}
+          <path className={s.chArea} d={`M0 100 ${pts.map(([x, y]) => `L${x} ${y}`).join(" ")} L${last[0]} 100 Z`} />
+          <polyline className={s.chLine} points={pts.map(([x, y]) => `${x},${y}`).join(" ")} vectorEffect="non-scaling-stroke" />
+          {proj > 0 ? <line className={s.chProj} x1="88" y1={Y(58)} x2={88 + 12 * proj} y2={Y(58 + 9 * proj)} vectorEffect="non-scaling-stroke" /> : null}
+        </svg>
+        <span className={s.chMark} style={{ left: "88%", opacity: live ? 1 : 0 }}>
+          <span>page live</span>
+        </span>
+        <span className={s.chDot} style={{ left: `${last[0]}%`, top: `${last[1]}%` }} />
+      </div>
+      <div className={s.chAxis}>
+        <span>wk 1</span>
+        <span>{live ? "cited by name" : i >= 1 ? "rising · no page" : "history"}</span>
+        <span>now</span>
+      </div>
+    </div>
   );
 }
 

@@ -1,23 +1,21 @@
-/* Build · Automate · Grow: a composed triptych of three different products.
-   Build (light client portal, Schibsted) and Grow (ink console, Newsreader
-   numerals) share the left column at different heights and layouts; Automate
-   (espresso inbox triage, Archivo condensed) runs the full height on the right. */
+/* Build · Automate · Grow: a triptych of three different products, one row
+   on wide screens. Columns of different widths (Build widest), one shared
+   height, and a common line for the head, the stage and the stepper, so the
+   three read as one composed set; each keeps its own ground, type and layout.
+   Build: light client portal (Schibsted). Automate: espresso inbox triage
+   (Archivo condensed). Grow: ink-green demand console (Newsreader numerals). */
 
 .root { display: grid; gap: 18px; }
 .tiles {
   list-style: none; margin: 0; padding: 0; display: grid; gap: 18px;
-  grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.08fr) minmax(0, 1fr); align-items: stretch;
 }
 .tile {
   position: relative; min-inline-size: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px 28px 24px;
   border-radius: 24px; container-type: inline-size;
 }
-.tile[data-p="build"] { grid-column: 1 / 8; grid-row: 1; }
-.tile[data-p="automate"] { grid-column: 8 / 13; grid-row: 1 / 3; }
-.tile[data-p="grow"] { grid-column: 1 / 8; grid-row: 2; }
-@media (max-width: 1180px) {
-  .tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; max-inline-size: 780px; }
-  .tile[data-p] { grid-column: 1; grid-row: auto; }
+@media (max-width: 1199px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); max-inline-size: 780px; }
 }
 @media (max-width: 560px) { .tile { padding: 20px 16px 16px; gap: 16px; border-radius: 20px; } }
 
@@ -141,6 +139,8 @@
 .stats i[data-a] { background: #c97a00; }
 .stats i[data-g] { background: #13874f; }
 .table { display: grid; gap: 0; min-block-size: 122px; align-content: start; }
+.tfoot { display: flex; justify-content: space-between; gap: 8px; padding: 8px 6px 0; font-size: 12px; color: #545a67; white-space: nowrap; overflow: hidden; }
+.tfoot b { font-weight: 500; color: #13774b; }
 .th, .tr { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46px auto auto; gap: 8px; align-items: center; padding: 0 6px; }
 .th { block-size: 22px; font-size: 12px; color: #6b7080; border-block-end: 1px solid var(--line); transition: opacity 240ms; }
 .th i, .th em, .th u, .th b { font-style: normal; font-weight: 400; text-decoration: none; }
@@ -173,8 +173,7 @@
 }
 @container (max-width: 560px) {
   .build { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .code { margin: 0 18px 0 0; grid-template-rows: auto auto auto; }
-  .types { display: none; }
+  .code { margin: 0 18px 0 0; grid-template-rows: auto auto minmax(0, 1fr) auto; }
   .browser { margin: -4px 0 0 14px; }
   .app { grid-template-columns: 34px minmax(0, 1fr); }
   .side { align-items: center; padding: 10px 0; }
@@ -210,7 +209,7 @@
   box-shadow: inset 0 0 0 1px rgb(255 236 210 / 0.08), inset 0 1px 0 rgb(255 236 210 / 0.06);
   color: var(--bone);
 }
-@media (max-width: 1180px) { .tile[data-p="automate"] .stage { block-size: 700px; } }
+@media (max-width: 1199px) { .tile[data-p="automate"] .stage { block-size: 700px; } }
 @media (max-width: 560px) {
   .tile[data-p="automate"] .stage { block-size: 930px; }
   .auto .reply p { min-block-size: 5.7em; }
@@ -349,12 +348,13 @@
   background: linear-gradient(rgb(143 214 189 / 0.035) 1px, transparent 1px) 0 0 / 100% 22px, #08100e;
   box-shadow: inset 0 0 0 1px rgb(143 214 189 / 0.12), inset 0 1px 0 rgb(236 232 220 / 0.05);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (min-width: 1200px) {
   .tile[data-p="grow"] { display: flex; }
+  .tile[data-p="grow"] .about { align-self: stretch; }
 }
 @media (max-width: 560px) { .tile[data-p="grow"] .stage { block-size: 470px; } }
 
-.grow { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; }
+.grow { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
 .gBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block-end: 8px; border-block-end: 1px solid var(--line); }
 .gMark { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--s3-serif); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
 .gMark em { font: 400 12px/1 var(--s3-mono); font-style: normal; color: var(--mut); }
@@ -464,3 +464,40 @@
   .tile[data-p="build"] .stage { block-size: 540px; padding: 12px; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) { .types { display: none; } }
+@media (max-width: 1199px) { .table .tr:nth-child(n + 7) { display: none; } }
+
+/* ---- The triptych line (wide screens) ----------------------------------
+   Equal head and about bands, so the three stages and steppers share one
+   top and one baseline; the stages take whatever height the row has. */
+.chart { display: none; }
+@media (min-width: 1200px) {
+  .tile .head { min-block-size: 128px; align-content: start; }
+  .tile[data-p="grow"] .word { font-size: 60px; }
+  .tile[data-p="grow"] .promise { font-size: 19px; }
+  .grow { grid-template-rows: auto auto minmax(0, 1.3fr) minmax(170px, 1fr); }
+  .tile .demoArea { flex: 1; }
+  .tile .about { min-block-size: 318px; }
+  .tiles .tile[data-p] .stage { block-size: 100%; min-block-size: 640px; }
+  .tiles .tile[data-p="automate"] .stage { min-block-size: 820px; }
+  .chart { display: grid; }
+}
+
+/* Grow's demand chart: twelve weeks of the opportunity query. */
+.chart { grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding-block-start: 10px; border-block-start: 1px solid var(--line); min-block-size: 150px; }
+.chHead { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+.chHead span { font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chHead b { white-space: nowrap; font-family: var(--s3-serif); font-weight: 400; font-size: 26px; line-height: 1; color: #f3efe3; font-variant-numeric: lining-nums tabular-nums; }
+.chHead b small { font-family: var(--s3-sans); font-size: 12px; color: var(--mut); margin-inline-start: 4px; }
+.chBox { position: relative; min-block-size: 70px; }
+.chBox svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.chGrid { stroke: rgb(236 232 220 / 0.08); stroke-width: 1; }
+.chArea { fill: rgb(143 214 189 / 0.12); transition: opacity 300ms; }
+.chLine { fill: none; stroke: #6f8c82; stroke-width: 1.5; stroke-linejoin: round; transition: stroke 300ms; }
+.chart[data-hot] .chLine { stroke: var(--cel); }
+.chProj { fill: none; stroke: var(--cel); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.chMark { position: absolute; inset-block: 0; inline-size: 1px; background: rgb(236 232 220 / 0.5); transition: opacity 300ms; }
+.chMark span { position: absolute; inset-block-start: -2px; inset-inline-end: 6px; font-size: 12px; color: #f3efe3; white-space: nowrap; padding: 2px 6px; border-radius: 4px; background: #13211d; }
+.chDot { position: absolute; inline-size: 8px; block-size: 8px; border-radius: 50%; background: #f3efe3; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgb(143 214 189 / 0.3); }
+.chAxis { display: flex; justify-content: space-between; font: 400 12px/1 var(--s3-mono); color: var(--mut); }

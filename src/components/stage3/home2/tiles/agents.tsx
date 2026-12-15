@@ -15,114 +15,128 @@ type P = { p: number };
 const w = (p: number, a: number, b: number) => ease(span(p, a, b));
 const fade = (t: number): CSSProperties => ({ opacity: t, transform: `translateY(${(1 - t) * 5}px)` });
 
-function Field({ k, v, t }: { k: string; v: string; t: number }) {
-  return (
-    <span className={s.field}>
-      <em>{k}</em>
-      <b>{typed(v, t) || " "}</b>
-    </span>
-  );
-}
-
 /* ---- Sales --------------------------------------------------------------- */
 
+/* A qualification scorecard: four weighted criteria score the inquiry. */
+const CRIT = [
+  ["Industry fit", "logistics", 24],
+  ["Team size", "240 drivers", 20],
+  ["Need", "dispatch portal", 22],
+  ["Timing", "pilot in Q2", 16],
+] as const;
 function Inbound({ p }: P) {
-  const score = Math.round(82 * w(p, 0.45, 0.75));
-  const booked = w(p, 0.8, 0.95);
+  const ts = CRIT.map((_, k) => w(p, 0.04 + k * 0.12, 0.16 + k * 0.12));
+  const total = Math.round(CRIT.reduce((acc, c, k) => acc + c[2] * ts[k], 0));
+  const verdict = w(p, 0.6, 0.7);
+  const booked = w(p, 0.78, 0.9);
   return (
-    <div className={s.inbound}>
-      <div className={s.form}>
-        <span className={s.formH}>Inquiry · web form</span>
-        <Field k="Company" v="Halden Logistics" t={span(p, 0, 0.12)} />
-        <Field k="Team size" v="240" t={span(p, 0.1, 0.16)} />
-        <Field k="Need" v="Dispatch portal" t={span(p, 0.16, 0.28)} />
+    <div className={s.sc}>
+      <div className={s.scHead}>
+        <b>Halden Logistics</b>
+        <em>web form · 09:41</em>
       </div>
-      <div className={s.scoreBox}>
-        <svg viewBox="0 0 40 40" className={s.ring}>
-          <circle cx="20" cy="20" r="16" />
-          <circle cx="20" cy="20" r="16" pathLength={100} strokeDasharray={`${score} 100`} data-fill="" />
-        </svg>
-        <span className={s.scoreN}>{score}</span>
-        <span className={s.scoreL}>{score > 70 ? "fit · high" : "scoring"}</span>
-      </div>
-      <div className={s.enrich}>
-        {["logistics", "EU and UK", "CRM: none"].map((c, k) => (
-          <span key={c} className={s.chip} style={fade(w(p, 0.28 + k * 0.06, 0.38 + k * 0.06))}>
-            {c}
-          </span>
+      <ul className={s.crit}>
+        {CRIT.map(([name, note, v], k) => (
+          <li key={name} data-on={ts[k] > 0.05 || undefined}>
+            <span>
+              {name}
+              <small>{note}</small>
+            </span>
+            <i>
+              <u style={{ transform: `scaleX(${(v / 25) * ts[k]})` }} />
+            </i>
+            <b>{ts[k] > 0.05 ? Math.round(v * ts[k]) : "·"}</b>
+          </li>
         ))}
+      </ul>
+      <div className={s.scFoot}>
+        <span className={s.total}>
+          <b>{total || "–"}</b>
+          <em>/ 100</em>
+        </span>
+        <span className={s.verdict} style={{ opacity: 0.25 + 0.75 * verdict }}>
+          {verdict > 0.5 ? "High fit · enterprise rep" : "scoring…"}
+        </span>
       </div>
       <div className={s.booked} style={fade(booked)}>
-        <Mark state="ok" /> Booked with the enterprise rep · Thu 10:30
+        <Mark state="ok" /> Booked · Thu 10:30
       </div>
     </div>
   );
 }
 
+/* A research brief: a document written from numbered sources. */
+const BRIEF = [
+  ["Company", "240-driver regional carrier across the EU and UK.", 1],
+  ["Recent", "Opened a second depot this autumn; hiring dispatchers.", 3],
+  ["Ask about", "How dispatch runs today, and who owns the budget.", 2],
+] as const;
 function Research({ p }: P) {
-  const src = ["halden.example", "annual filing", "news · 2 items"];
-  const sections = [
-    ["Company", 0.36, [86, 64]],
-    ["Recent", 0.56, [92, 48]],
-    ["Ask about", 0.74, [78, 58]],
-  ] as const;
+  const src = ["Company site", "Annual filing", "News · 2 items"];
+  const ts = BRIEF.map((_, k) => span(p, -0.12 + k * 0.27, 0.16 + k * 0.27));
+  const cited = (n: number) => BRIEF.some(([, , r], k) => r === n && ts[k] > 0.6);
   return (
-    <div className={s.research}>
-      <ul className={s.sources}>
-        {src.map((x, k) => {
-          const t = w(p, k * 0.12, k * 0.12 + 0.14);
-          return (
-            <li key={x} data-on={t > 0.5 || undefined}>
-              <sup>{k + 1}</sup>
-              {x}
-              <i style={{ transform: `scaleX(${t})` }} />
-            </li>
-          );
-        })}
-      </ul>
-      <div className={s.page}>
-        <span className={s.pageH}>Brief · Halden Logistics</span>
-        {sections.map(([h, a, lines], k) => (
-          <div key={h} className={s.sect} style={{ opacity: c01((p - a) * 8) }}>
-            <em>
-              {h}
-              <sup>{k + 1}</sup>
-            </em>
-            {lines.map((len, j) => (
-              <i key={j} style={{ width: `${len}%`, transform: `scaleX(${w(p, a + j * 0.05, a + 0.1 + j * 0.05)})` }} />
-            ))}
-          </div>
+    <div className={s.bd}>
+      <div className={s.doc}>
+        <span className={s.docH}>Brief · Halden Logistics</span>
+        <span className={s.docSub}>for Thu 10:30 · one page</span>
+        {BRIEF.map(([h, text, r], k) => (
+          <p key={h} style={{ opacity: ts[k] > 0 ? 1 : 0.35 }}>
+            <em>{h}</em> {typed(text, ts[k]) || "…"}
+            {ts[k] >= 1 ? <sup>{r}</sup> : null}
+          </p>
         ))}
-        <span className={s.draft} style={fade(w(p, 0.9, 1))}>
+        <span className={s.draft} style={fade(w(p, 0.88, 1))}>
           Draft · the rep edits it
         </span>
       </div>
+      <ol className={s.refs}>
+        {src.map((x, k) => (
+          <li key={x} data-on={cited(k + 1) || undefined}>
+            <sup>{k + 1}</sup>
+            <span>{x}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
+/* A drafted recap email, with the rep's tracked edit. */
 function FollowUp({ p }: P) {
-  const notes = ["wants a pilot in Q2", "needs single sign-on", "ops owns the budget"];
-  const mail = "Thanks for today. As agreed: a Q2 pilot, single sign-on confirmed first, and a budget review with ops next week.";
+  const body = "Thanks for today. As agreed: a Q2 pilot, single sign-on confirmed first, and a budget review with ops ";
+  const t = span(p, -0.18, 0.56);
+  const del = w(p, 0.62, 0.7);
+  const ins = span(p, 0.7, 0.84);
   return (
-    <div className={s.follow}>
-      <div className={s.notes}>
-        <span className={s.formH}>Call notes</span>
-        {notes.map((n, k) => (
-          <span key={n} data-hl={p > 0.3 + k * 0.18 && p < 0.48 + k * 0.18 ? "" : undefined}>
-            – {n}
-          </span>
-        ))}
+    <div className={s.ml}>
+      <div className={s.mlHead}>
+        <span>
+          <em>To</em> ops@halden.example
+        </span>
+        <span>
+          <em>Subject</em> Recap · Q2 pilot
+        </span>
       </div>
-      <div className={s.mail}>
-        <span className={s.formH}>Recap draft · your tone</span>
-        <p>
-          {typed(mail, span(p, 0.25, 0.85))}
-          {p < 0.86 && p > 0.2 ? <span className={s.caret} /> : null}
-        </p>
-        <span className={s.sendRow} style={{ opacity: c01((p - 0.86) * 8) }}>
-          <span className={s.sendBtn}>Send</span>
-          <span className={s.waitTag}>waits for the rep</span>
+      <p className={s.mlBody}>
+        {typed(body, t)}
+        {t >= 1 ? (
+          <>
+            <del data-on={del > 0.5 || undefined}>
+              next week
+            </del>
+            {ins > 0 ? <ins>{typed(" on Tuesday", ins)}</ins> : null}.
+          </>
+        ) : (
+          <span className={s.caret} />
+        )}
+      </p>
+      <div className={s.mlFoot}>
+        <span className={s.edit} style={{ opacity: ins > 0 ? 1 : 0 }}>
+          1 tracked edit · rep
+        </span>
+        <span className={s.sendBtn} data-ready={p > 0.88 || undefined}>
+          {p > 0.88 ? "Ready · the rep sends" : "Send · waits for the rep"}
         </span>
       </div>
     </div>
@@ -209,7 +223,7 @@ function Context({ p }: P) {
       </div>
       <div className={s.panels}>
         {panels.map((x, k) => {
-          const t = w(p, 0.1 + k * 0.22, 0.32 + k * 0.22);
+          const t = w(p, k * 0.12, 0.14 + k * 0.12);
           return (
             <div key={x.h} className={s.pnl} style={{ opacity: t, transform: `translateX(${(1 - t) * 18}px)` }}>
               <em>{x.h}</em>
@@ -353,7 +367,7 @@ function Invoice({ p }: P) {
     <div className={s.invoice}>
       <div className={s.docs3}>
         {docs.map((d, k) => (
-          <div key={d.h} className={s.doc3} style={fade(w(p, k * 0.07, 0.15 + k * 0.07))}>
+          <div key={d.h} className={s.doc3} style={fade(w(p, k * 0.03, 0.06 + k * 0.03))}>
             <em>{d.h}</em>
             <span data-row="amt" data-m={m1 > 0.9 && k < 2 ? "" : undefined}>
               {d.amt}
@@ -534,7 +548,7 @@ function Evidence({ p }: P) {
       <div className={s.folder}>
         <span className={s.formH}>Q3 audit · manifest.json</span>
         {files.map(([n, h], k) => (
-          <span key={n} className={s.mf} style={{ opacity: p > 0.26 + k * 0.16 ? 1 : 0.12 }}>
+          <span key={n} className={s.mf} style={{ opacity: p > 0.26 + k * 0.16 ? 1 : 0.4 }}>
             <b>{n}</b>
             <i>sha {h}…</i>
           </span>
