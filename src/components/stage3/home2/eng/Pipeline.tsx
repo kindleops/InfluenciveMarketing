@@ -1,8 +1,9 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 import { useLive, useTimeline, ease, span } from "../live/hooks";
-import { Transport, Synthetic } from "../live/Controls";
+import { Synthetic } from "../live/Controls";
+import { TransportM } from "./controls";
 import s from "./pipe.module.css";
 
 /*
@@ -139,6 +140,44 @@ const fmt = (t: number) => {
 const secs = (x: number) => `${x.toFixed(1)} s`;
 const X = (t: number) => `${(Math.max(0, Math.min(AXIS, t)) / AXIS) * 100}%`;
 
+/* ---- Static markup, built once ------------------------------------------- */
+
+const CAPTION = (
+  <figcaption className={s.sr}>
+    <span id="pipe-name">Checks every change goes through</span>
+    <span id="pipe-sum">A pull request runs lint, typecheck, unit tests, evals, accessibility, performance budgets, a preview build and a person&apos;s review, drawn on a time axis in seconds. In this illustration the accessibility check fails on an unnamed icon button, a fix is pushed, the checks run again with unchanged steps reused from cache, a reviewer approves, and the change is ready to merge.</span>
+  </figcaption>
+);
+
+const PR = (
+  <div className={s.pr}>
+    <span className={s.prN}>PR 418</span>
+    <b className={s.title}>Quick assign from the arrivals list</b>
+    <span className={s.branch}>
+      feat/quick-assign <i>→</i> main · 3 files · +41 −6
+    </span>
+  </div>
+);
+
+const AXIS_ROW = (
+  <div className={s.axisRow}>
+    <span className={s.colH}>Check</span>
+    <span className={s.axis}>
+      {[0, 30, 60, 90, 120, 150].map((v) => (
+        <i key={v} style={{ left: X(v) }}>
+          {v === 150 ? "150 s" : v}
+        </i>
+      ))}
+    </span>
+    <span className={s.colH} data-r="">
+      Time
+    </span>
+    <span className={s.colH}>Result</span>
+  </div>
+);
+
+const DISCLOSURE = <Synthetic>Illustrative pipeline · fictional change and timings · nothing is deployed</Synthetic>;
+
 export function Pipeline() {
   const { ref, active, reduced } = useLive<HTMLElement>(1);
   const tl = useTimeline(BEATS, { active, reduced, hold: 3 });
@@ -167,19 +206,10 @@ export function Pipeline() {
 
   return (
     <figure ref={ref} className={s.root} data-active={active || undefined} aria-labelledby="pipe-name" aria-describedby="pipe-sum">
-      <figcaption className={s.sr}>
-        <span id="pipe-name">Checks every change goes through</span>
-        <span id="pipe-sum">A pull request runs lint, typecheck, unit tests, evals, accessibility, performance budgets, a preview build and a person&apos;s review, drawn on a time axis in seconds. In this illustration the accessibility check fails on an unnamed icon button, a fix is pushed, the checks run again with unchanged steps reused from cache, a reviewer approves, and the change is ready to merge.</span>
-      </figcaption>
+      {CAPTION}
       <div className={s.card} aria-hidden="true" data-ready={ready || undefined}>
         <div className={s.head}>
-          <div className={s.pr}>
-            <span className={s.prN}>PR 418</span>
-            <b className={s.title}>Quick assign from the arrivals list</b>
-            <span className={s.branch}>
-              feat/quick-assign <i>→</i> main · 3 files · +41 −6
-            </span>
-          </div>
+          {PR}
           <div className={s.commits}>
             <span className={s.sha} data-old={fixed || undefined}>
               a41c9e2
@@ -202,47 +232,13 @@ export function Pipeline() {
         </div>
 
         <div className={s.chart} style={{ "--phk": Math.min(1, t / AXIS) } as CSSProperties} data-run={run}>
-          <div className={s.axisRow}>
-            <span className={s.colH}>Check</span>
-            <span className={s.axis}>
-              {[0, 30, 60, 90, 120, 150].map((v) => (
-                <i key={v} style={{ left: X(v) }}>
-                  {v === 150 ? "150 s" : v}
-                </i>
-              ))}
-            </span>
-            <span className={s.colH} data-r="">
-              Time
-            </span>
-            <span className={s.colH}>Result</span>
-          </div>
+          {AXIS_ROW}
           <ol className={s.rows}>
             {CHECKS.map((c, k) => {
               const b = bar(k);
               const g = ghost && k < 5 ? RUN1[k] : null;
               const dur = b ? (k === 7 ? (st[7] === "ok" ? "6 min" : `${Math.round(review * 6)} min`) : secs(b.b - b.a)) : "–";
-              return (
-                <li key={c.k} className={s.row} data-s={st[k]}>
-                  <span className={s.name}>
-                    <Glyph s={st[k]} />
-                    <span>{c.k}</span>
-                  </span>
-                  <span className={s.track}>
-                    {g ? <span className={s.ghost} data-fail={k === 4 || undefined} style={{ left: X(g[0]), width: X(g[1] - g[0]) }} /> : null}
-                    {b ? (
-                      <span className={s.bar} data-s={b.s} style={{ left: X(b.a), width: `max(3px, ${X(b.b - b.a)})` }}>
-                        {k === 7 && st[7] === "ok" ? <span className={s.brk} /> : null}
-                      </span>
-                    ) : null}
-                    {k === 4 && st[4] === "fail" ? <span className={s.failMark} style={{ left: X(RUN1[4][1]) }} /> : null}
-                  </span>
-                  <span className={s.dur}>
-                    {dur}
-                    {st[k] === "cached" ? <small>cached</small> : null}
-                  </span>
-                  <span className={s.res}>{st[k] === "ok" || st[k] === "cached" ? c.ok : st[k] === "fail" ? "1 violation" : st[k] === "run" ? "running" : st[k] === "wait" ? "awaiting a person" : "queued"}</span>
-                </li>
-              );
+              return <RowM key={c.k} k={k} st={st[k]} a={b ? b.a : -1} b={b ? b.b : -1} bs={b ? b.s : null} ghost={g !== null} dur={dur} fail4={k === 4 && st[4] === "fail"} />;
             })}
           </ol>
           <span className={s.playhead} data-on={(i > 0 && i < 10) || undefined} data-rw={rewind > 0 || undefined}>
@@ -265,12 +261,40 @@ export function Pipeline() {
         </div>
       </div>
       <div className={s.foot}>
-        <Transport label="Change pipeline" i={i} n={BEATS.length} playing={tl.playing} canPlay={tl.canPlay} onToggle={tl.toggle} onReplay={tl.replay} onPrev={tl.prev} onNext={tl.next} beatLabel={BEATS[i].label} />
-        <Synthetic>Illustrative pipeline · fictional change and timings · nothing is deployed</Synthetic>
+        <TransportM label="Change pipeline" i={i} n={BEATS.length} playing={tl.playing} canPlay={tl.canPlay} onToggle={tl.toggle} onReplay={tl.replay} onPrev={tl.prev} onNext={tl.next} beatLabel={BEATS[i].label} />
+        {DISCLOSURE}
       </div>
     </figure>
   );
 }
+
+/** One check's row. Memoised: per frame only the running row and its bar change. */
+const RowM = memo(function Row({ k, st, a, b, bs, ghost, dur, fail4 }: { k: number; st: CS; a: number; b: number; bs: CS | null; ghost: boolean; dur: string; fail4: boolean }) {
+  const c = CHECKS[k];
+  const g = ghost ? RUN1[k] : null;
+  return (
+    <li className={s.row} data-s={st}>
+      <span className={s.name}>
+        <Glyph s={st} />
+        <span>{c.k}</span>
+      </span>
+      <span className={s.track}>
+        {g ? <span className={s.ghost} data-fail={k === 4 || undefined} style={{ left: X(g[0]), width: X(g[1] - g[0]) }} /> : null}
+        {bs ? (
+          <span className={s.bar} data-s={bs} style={{ left: X(a), width: `max(3px, ${X(b - a)})` }}>
+            {k === 7 && st === "ok" ? <span className={s.brk} /> : null}
+          </span>
+        ) : null}
+        {fail4 ? <span className={s.failMark} style={{ left: X(RUN1[4][1]) }} /> : null}
+      </span>
+      <span className={s.dur}>
+        {dur}
+        {st === "cached" ? <small>cached</small> : null}
+      </span>
+      <span className={s.res}>{st === "ok" || st === "cached" ? c.ok : st === "fail" ? "1 violation" : st === "run" ? "running" : st === "wait" ? "awaiting a person" : "queued"}</span>
+    </li>
+  );
+});
 
 function Glyph({ s: st }: { s: CS }) {
   return (

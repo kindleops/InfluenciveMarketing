@@ -1,8 +1,9 @@
 "use client";
 
-import { memo, useMemo, useRef, useState, type RefObject } from "react";
+import { createContext, memo, useContext, useMemo, useRef, useState, type RefObject } from "react";
 import { useLive, useTimeline, useFrame, ease, span } from "../live/hooks";
-import { Transport, Scenarios, Synthetic } from "../live/Controls";
+import { Synthetic } from "../live/Controls";
+import { ScenariosM, TransportM } from "./controls";
 import { CodeLines, plan, still, typed, type Plan, type View } from "./code";
 import { useFit } from "./fit";
 import { RoomArt } from "./art";
@@ -201,62 +202,24 @@ export function FrontEndBuild() {
 
   return (
     <figure ref={ref} className={s.root} data-active={active || undefined} aria-labelledby="fe-name" aria-describedby="fe-sum">
-      <figcaption className={s.sr}>
-        <span id="fe-name">Front-end build, played step by step</span>
-        <span id="fe-sum">
-          An editor and a live preview side by side. It opens on the finished app, the front desk for a fictional group of country house hotels, showing today&apos;s arrivals, a selected stay with its room and the car sent to meet the train. The build then rewinds and is written again in eight edits: the component is written, its parts assemble, design tokens style it, the layout splits into a list and a stay panel, arrivals load behind skeletons, sending a car starts working, a container query fixes the phone layout, and a live booking feed arrives in both the desktop and phone previews at once. Each line of code is linked to the component it produces. Use the controls to step through.
-        </span>
-      </figcaption>
+      {CAPTION}
 
       <div className={s.top}>
-        <ol className={s.steps} aria-label="Build steps">
-          {STEPS.map((x, k) => (
-            <li key={x.id}>
-              <button type="button" className={s.step} onClick={() => tl.go(k)} aria-current={k === i ? "step" : undefined} data-done={k < i || undefined} data-first={k === 0 || undefined} aria-label={`Step ${k + 1}: ${x.label}`}>
-                <span className={s.stepBar} aria-hidden="true">
-                  <i style={{ transform: `scaleX(${k < i ? 1 : k === i ? p : 0})` }} />
-                </span>
-                <span className={s.stepN}>{String(k + 1).padStart(2, "0")}</span>
-                <span className={s.stepL}>{x.short}</span>
-              </button>
-            </li>
-          ))}
+        <ol className={s.steps} aria-label="Build steps" style={{ ["--sp" as string]: p }}>
+          <StepItems i={i} go={tl.go} />
         </ol>
         <div className={s.token}>
           <span className={s.tokenL} id="fe-token">
             Surface token
           </span>
-          <Scenarios label="Surface token" value={theme} options={[{ id: "paper", label: "Paper" }, { id: "obsidian", label: "Obsidian" }]} onChange={setTheme} />
+          <ScenariosM label="Surface token" value={theme} options={THEMES} onChange={setTheme} />
         </div>
       </div>
 
       <div className={s.body} ref={bodyRef}>
         {/* Editor */}
         <div className={s.editor} aria-hidden="true" data-rewind={ui.rewind > 0 || undefined}>
-          <div className={s.tabs}>
-            {TAB_ORDER.map((f) => (
-              <span key={f} className={s.tab} data-on={f === step.file || undefined}>
-                <i data-lang={FILES[f].lang} />
-                {FILES[f].name}
-                {f === step.file && typing ? <b className={s.dirty} /> : null}
-              </span>
-            ))}
-          </div>
-          <div className={s.crumbs}>
-            <span>src</span>
-            <i>/</i>
-            <span>desk</span>
-            <i>/</i>
-            <b>{FILES[step.file].name}</b>
-            {lk ? (
-              <span className={s.linkTag}>
-                <svg viewBox="0 0 12 12">
-                  <path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4l1.2-1.2M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" />
-                </svg>
-                {labelFor(lk.comp)}
-              </span>
-            ) : null}
-          </div>
+          <EditorHead file={step.file} typing={typing} comp={lk?.comp ?? null} />
           <div className={s.code}>
             <CodeLines lines={view.lines} lang={FILES[step.file].lang} caretLine={view.caretLine} className={s.codeLines} />
           </div>
@@ -290,25 +253,136 @@ export function FrontEndBuild() {
           </div>
         </div>
 
+        <Previews ui={ui} vp={i > 0 && mounted < 5 ? `${mounted} of 5 mounted` : "1280 px"} deskRef={deskRef} />
+
+        <svg className={s.wire} aria-hidden="true" style={{ opacity: wire ? 1 : 0 }}>
+          {WIRE}
+        </svg>
+      </div>
+
+      <div className={s.foot}>
+        <TransportM label="Front-end build" i={i} n={STEPS.length} playing={tl.playing} canPlay={tl.canPlay} onToggle={tl.toggle} onReplay={tl.replay} onPrev={tl.prev} onNext={tl.next} beatLabel={step.label} />
+        {DISCLOSURE}
+      </div>
+    </figure>
+  );
+}
+
+function labelFor(c: Comp) {
+  if (c === "Theme") return "every surface";
+  if (c === "Send") return "<Button onClick>";
+  if (c === "Phone") return "phone layout";
+  if (c === "Feed") return "new booking row";
+  return `<${c} />`;
+}
+
+/* ---- Static markup, built once ------------------------------------------- */
+
+const DISCLOSURE = <Synthetic>Illustrative build · fictional company and data · not a live system</Synthetic>;
+
+const THEMES: { id: Theme; label: string }[] = [
+  { id: "paper", label: "Paper" },
+  { id: "obsidian", label: "Obsidian" },
+];
+
+const CAPTION = (
+  <figcaption className={s.sr}>
+    <span id="fe-name">Front-end build, played step by step</span>
+    <span id="fe-sum">
+      An editor and a live preview side by side. It opens on the finished app, the front desk for a fictional group of country house hotels, showing today&apos;s arrivals, a selected stay with its room and the car sent to meet the train. The build then rewinds and is written again in eight edits: the component is written, its parts assemble, design tokens style it, the layout splits into a list and a stay panel, arrivals load behind skeletons, sending a car starts working, a container query fixes the phone layout, and a live booking feed arrives in both the desktop and phone previews at once. Each line of code is linked to the component it produces. Use the controls to step through.
+    </span>
+  </figcaption>
+);
+
+const CHROME = (
+  <>
+    <span className={s.dots}>
+      <i />
+      <i />
+      <i />
+    </span>
+    <span className={s.url}>
+      <svg viewBox="0 0 12 12">
+        <path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" />
+      </svg>
+      localhost:3000/arrivals
+    </span>
+  </>
+);
+
+const PHONE_TOP = (
+  <>
+    <span className={s.island} />
+    <div className={s.statusBar}>
+      <span>09:12</span>
+      <span className={s.sig}>
+        <i />
+        <i />
+        <i />
+      </span>
+    </div>
+  </>
+);
+
+const WIRE = (
+  <>
+    <path data-w="glow" />
+    <path data-w="line" />
+    <circle data-w="a" r="3.5" />
+    <circle data-w="b" r="4.5" />
+  </>
+);
+
+/** Tabs and breadcrumbs: they change with the file, the dirty dot and the linked component. */
+const EditorHead = memo(function EditorHead({ file, typing, comp }: { file: Step["file"]; typing: boolean; comp: Comp | null }) {
+  return (
+    <>
+      <div className={s.tabs}>
+        {TAB_ORDER.map((f) => (
+          <span key={f} className={s.tab} data-on={f === file || undefined}>
+            <i data-lang={FILES[f].lang} />
+            {FILES[f].name}
+            {f === file && typing ? <b className={s.dirty} /> : null}
+          </span>
+        ))}
+      </div>
+      <div className={s.crumbs}>
+        <span>src</span>
+        <i>/</i>
+        <span>desk</span>
+        <i>/</i>
+        <b>{FILES[file].name}</b>
+        {comp ? (
+          <span className={s.linkTag}>
+            <svg viewBox="0 0 12 12">
+              <path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4l1.2-1.2M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" />
+            </svg>
+            {labelFor(comp)}
+          </span>
+        ) : null}
+      </div>
+    </>
+  );
+});
+
+/**
+ * The two previews. They re-render only when something they draw has changed,
+ * so the frames spent typing in the editor skip them entirely.
+ */
+const Previews = memo(
+  function Previews({ ui, vp, deskRef }: { ui: Ui; vp: string; deskRef: RefObject<HTMLDivElement | null> }) {
+    return (
+      <CarCtx.Provider value={ui.car}>
         {/* Desktop preview */}
         <div className={s.desk} ref={deskRef} aria-hidden="true">
           <div className={s.deskFrame} data-theme={ui.theme}>
             <div className={s.chrome}>
-              <span className={s.dots}>
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className={s.url}>
-                <svg viewBox="0 0 12 12">
-                  <path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M3 5.5h6v4.5H3z" />
-                </svg>
-                localhost:3000/arrivals
-              </span>
-              <span className={s.vp}>{i > 0 && mounted < 5 ? `${mounted} of 5 mounted` : "1280 px"}</span>
+              {CHROME}
+              <span className={s.vp}>{vp}</span>
             </div>
             <div className={s.screen} data-link={ui.link === "Theme" || undefined}>
               <DesktopAppM ui={ui} />
+              <CursorM c={ui.cursor} />
               <span className={s.hmrRing} style={{ opacity: ui.hmr }} />
             </div>
           </div>
@@ -318,18 +392,11 @@ export function FrontEndBuild() {
         <div className={s.phoneWrap} aria-hidden="true">
           <div className={s.phone}>
             <div className={s.phoneScreen} data-link={ui.link === "Phone" || undefined} data-dark={(ui.theme === "obsidian" && ui.styled) || undefined}>
-              <span className={s.island} />
-              <div className={s.statusBar}>
-                <span>09:12</span>
-                <span className={s.sig}>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              </div>
+              {PHONE_TOP}
               <div className={s.phoneView} data-on={!ui.responsive || undefined}>
                 <div className={s.squeezed}>
                   <DesktopAppM ui={ui} mirror />
+                  {ui.responsive ? null : <CursorM c={ui.cursor} />}
                 </div>
                 {ui.shell && ui.rewind === 0 ? <span className={s.overflow}>Overflows at 390 px</span> : null}
               </div>
@@ -344,30 +411,34 @@ export function FrontEndBuild() {
             {ui.live > 0.5 ? "Same feed, both viewports" : "390 px"}
           </span>
         </div>
+      </CarCtx.Provider>
+    );
+  },
+  (a, b) => a.vp === b.vp && a.deskRef === b.deskRef && sameFrame(a.ui, b.ui),
+);
 
-        <svg className={s.wire} aria-hidden="true" style={{ opacity: wire ? 1 : 0 }}>
-          <path data-w="glow" />
-          <path data-w="line" />
-          <circle data-w="a" r="3.5" />
-          <circle data-w="b" r="4.5" />
-        </svg>
-      </div>
-
-      <div className={s.foot}>
-        <Transport label="Front-end build" i={i} n={STEPS.length} playing={tl.playing} canPlay={tl.canPlay} onToggle={tl.toggle} onReplay={tl.replay} onPrev={tl.prev} onNext={tl.next} beatLabel={step.label} />
-        <Synthetic>Illustrative build · fictional company and data · not a live system</Synthetic>
-      </div>
-    </figure>
-  );
+/** Everything the previews draw, the pointer and the HMR flash included. */
+function sameFrame(a: Ui, b: Ui) {
+  if (!sameUi(a, b) || a.car !== b.car || a.hmr !== b.hmr || a.rewind > 0 !== b.rewind > 0) return false;
+  const x = a.cursor;
+  const y = b.cursor;
+  return x === y || (!!x && !!y && x.x === y.x && x.y === y.y && x.o === y.o && x.down === y.down);
 }
 
-function labelFor(c: Comp) {
-  if (c === "Theme") return "every surface";
-  if (c === "Send") return "<Button onClick>";
-  if (c === "Phone") return "phone layout";
-  if (c === "Feed") return "new booking row";
-  return `<${c} />`;
-}
+/** The step buttons. They change only with the beat; the running bar reads --sp from the list. */
+const StepItems = memo(function StepItems({ i, go }: { i: number; go: (k: number) => void }) {
+  return STEPS.map((x, k) => (
+    <li key={x.id}>
+      <button type="button" className={s.step} onClick={() => go(k)} aria-current={k === i ? "step" : undefined} data-done={k < i || undefined} data-first={k === 0 || undefined} aria-label={`Step ${k + 1}: ${x.label}`}>
+        <span className={s.stepBar} aria-hidden="true">
+          <i style={{ transform: k < i ? "scaleX(1)" : k === i ? "scaleX(var(--sp))" : "scaleX(0)" }} />
+        </span>
+        <span className={s.stepN}>{String(k + 1).padStart(2, "0")}</span>
+        <span className={s.stepL}>{x.short}</span>
+      </button>
+    </li>
+  ));
+});
 
 /**
  * Draws a wire from the linked line of code to the component it produces.
@@ -375,14 +446,22 @@ function labelFor(c: Comp) {
  * to the SVG, so following a moving component costs no React render.
  */
 function useLinkWire(body: RefObject<HTMLDivElement | null>, on: boolean, link: Comp | null) {
-  useFrame(on, () => {
+  // The last geometry written, so frames where nothing moved write nothing.
+  const last = useRef("");
+  // The dashes march in this same frame callback (0.9 s per 9 px pattern x2),
+  // so the wire never asks for frames of its own.
+  const t = useRef(0);
+  useFrame(on, (dt) => {
     const el = body.current;
     if (!el) return;
+    const svg = el.querySelector<SVGSVGElement>(`.${s.wire}`);
+    if (!svg) return;
+    t.current = (t.current + dt) % 0.9;
+    svg.querySelector('[data-w="line"]')?.setAttribute("stroke-dashoffset", (-18 * (t.current / 0.9)).toFixed(2));
     const line = el.querySelector<HTMLElement>("[data-linkline]");
     const target = link === "Phone" ? el.querySelector<HTMLElement>(`.${s.phoneScreen}`) : el.querySelector<HTMLElement>(`.${s.desk} [data-link]`);
     const ed = el.querySelector<HTMLElement>(`.${s.editor}`);
-    const svg = el.querySelector<SVGSVGElement>(`.${s.wire}`);
-    if (!line || !target || !ed || !svg) return;
+    if (!line || !target || !ed) return;
     const b = el.getBoundingClientRect();
     const lr = line.getBoundingClientRect();
     const er = ed.getBoundingClientRect();
@@ -405,6 +484,9 @@ function useLinkWire(body: RefObject<HTMLDivElement | null>, on: boolean, link: 
       const my = (ay + by) / 2;
       d = `M${ax} ${ay} C${ax} ${my} ${bx} ${my} ${bx} ${by}`;
     }
+    const key = `${b.width}x${b.height}|${d}`;
+    if (key === last.current) return;
+    last.current = key;
     svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
     svg.querySelectorAll("path").forEach((pth) => pth.setAttribute("d", d));
     svg.querySelector('[data-w="a"]')?.setAttribute("cx", String(ax));
@@ -422,20 +504,18 @@ function useLinkWire(body: RefObject<HTMLDivElement | null>, on: boolean, link: 
  * of a beat are typing in the editor, where the preview holds still, so the
  * two previews skip those frames entirely.
  */
-function sameUi(a: Ui, b: Ui) {
+function sameUi(a: Ui, b: Ui, link = true) {
   for (const k of Object.keys(a) as (keyof Ui)[]) {
-    if (k === "hmr") continue;
-    if (k === "cursor") {
-      const x = a.cursor;
-      const y = b.cursor;
-      if (x === y) continue;
-      if (!x || !y || x.x !== y.x || x.y !== y.y || x.o !== y.o || x.down !== y.down) return false;
-      continue;
-    }
+    // The pointer is drawn by <Cursor>; the app only cares whether it is pressing the button.
+    // The rewind and the HMR flash are drawn by the editor and the frame, not by the app.
+    // The car's progress is read from CarCtx by the few leaves that draw it.
+    if (k === "hmr" || k === "cursor" || k === "rewind" || k === "car" || (k === "link" && !link)) continue;
     if (a[k] !== b[k]) return false;
   }
-  return true;
+  return pressed(a) === pressed(b);
 }
+
+const pressed = (ui: Ui) => (ui.cursor?.down ?? 0) > 0.3 && ui.cursor !== null && ui.cursor.y > 300;
 
 function Pill({ stay }: { stay: Stay }) {
   return (
@@ -445,11 +525,10 @@ function Pill({ stay }: { stay: Stay }) {
   );
 }
 
-function staysFor(ui: Ui): Stay[] {
-  return STAYS.map((j, k) => (k === 0 && ui.sent ? { ...j, status: "enroute" as const, car: "2" } : j));
-}
+const STAYS_SENT: Stay[] = STAYS.map((j, k) => (k === 0 ? { ...j, status: "enroute" as const, car: "2" } : j));
+const staysFor = (ui: Ui): Stay[] => (ui.sent ? STAYS_SENT : STAYS);
 
-function Thumb({ stay, ui, big }: { stay: Stay; ui: Ui; big?: boolean }) {
+function Thumb({ stay, ui, big }: { stay: Stay; ui: { styled: boolean }; big?: boolean }) {
   return (
     <span className={big ? s.hero : s.thumb}>
       {ui.styled ? <RoomArt art={stay.art} className={s.art} /> : <span className={s.ph} />}
@@ -557,7 +636,7 @@ function DesktopApp({ ui, mirror }: { ui: Ui; mirror?: boolean }) {
                 {ui.data === "loaded" ? (
                   <>
                     <div className={s.row} data-new="" data-link={L("Feed")} style={{ opacity: ui.live, transform: `translateY(${(1 - ui.live) * -12}px)` }}>
-                      <StayRow stay={LIVE_STAY} ui={ui} fresh />
+                      <StayRow stay={LIVE_STAY} styled={ui.styled} fresh />
                     </div>
                     {stays.map((j, k) => (
                       <div
@@ -567,7 +646,7 @@ function DesktopApp({ ui, mirror }: { ui: Ui; mirror?: boolean }) {
                         data-flash={(k === 0 && ui.sent && !ui.live) || undefined}
                         style={{ opacity: k < ui.rows ? 1 : 0, transform: `translateY(${ui.live * 48 + (k < ui.rows ? 0 : 8)}px)` }}
                       >
-                        <StayRow stay={j} ui={ui} />
+                        <StayRow stay={j} styled={ui.styled} />
                       </div>
                     ))}
                   </>
@@ -599,19 +678,26 @@ function DesktopApp({ ui, mirror }: { ui: Ui; mirror?: boolean }) {
           <b>Undo</b>
         </div>
       ) : null}
-      {ui.cursor ? (
-        <span className={s.cursor} style={{ transform: `translate(${ui.cursor.x}px, ${ui.cursor.y}px)`, opacity: ui.cursor.o }}>
-          <span className={s.ripple} style={{ opacity: ui.cursor.down, transform: `scale(${0.4 + ui.cursor.down * 0.8})` }} />
-          <svg viewBox="0 0 20 20" style={{ transform: `scale(${1 - ui.cursor.down * 0.12})` }}>
-            <path d="M3 2.5v13.2l3.6-3.3 2.4 5.3 2.3-1-2.4-5.2h5z" />
-          </svg>
-        </span>
-      ) : null}
     </div>
   );
 }
 
-function StayRow({ stay, ui, fresh }: { stay: Stay; ui: Ui; fresh?: boolean }) {
+/** The pointer over the app. Its own component, so moving it re-renders nothing else. */
+function Cursor({ c }: { c: Ui["cursor"] }) {
+  if (!c) return null;
+  return (
+    <span className={s.cursor} style={{ transform: `translate(${c.x}px, ${c.y}px)`, opacity: c.o }}>
+      <span className={s.ripple} style={{ opacity: c.down, transform: `scale(${0.4 + c.down * 0.8})` }} />
+      <svg viewBox="0 0 20 20" style={{ transform: `scale(${1 - c.down * 0.12})` }}>
+        <path d="M3 2.5v13.2l3.6-3.3 2.4 5.3 2.3-1-2.4-5.2h5z" />
+      </svg>
+    </span>
+  );
+}
+
+/** One arrival. Memoised on what it shows, so a moving car or a fading row re-renders none of them. */
+const StayRow = memo(function StayRow({ stay, styled, fresh }: { stay: Stay; styled: boolean; fresh?: boolean }) {
+  const ui = { styled };
   return (
     <>
       <span className={`${s.time} ${s.cTime}`}>{stay.at}</span>
@@ -637,15 +723,12 @@ function StayRow({ stay, ui, fresh }: { stay: Stay; ui: Ui; fresh?: boolean }) {
       </span>
     </>
   );
-}
+});
 
 function Detail({ ui, link }: { ui: Ui; link?: true }) {
   const stay = staysFor(ui)[0];
   // Car 2 drives from the garage at the house to Kelso station, in map coordinates.
   const route = "M196 22 L160 22 L160 44 L104 44 L104 62 L22 62";
-  const pts: [number, number][] = [[196, 22], [160, 22], [160, 44], [104, 44], [104, 62], [22, 62]];
-  const at = alongPts(pts, ui.car);
-  const eta = Math.max(4, Math.round(14 - ui.car * 13));
   return (
     <div className={s.det}>
       <div className={s.detHero}>
@@ -677,26 +760,21 @@ function Detail({ ui, link }: { ui: Ui; link?: true }) {
           <circle className={s.siteRing} cx="22" cy="62" r="9" />
           <circle className={s.site} cx="22" cy="62" r="4" />
           <rect className={s.house} x="190" y="16" width="12" height="12" rx="2" />
-          <g transform={`translate(${at[0]} ${at[1]})`}>
-            <circle className={s.crewDot} r="7" />
-            <text className={s.crewTxt} y="3.4">
-              2
-            </text>
-          </g>
+          <CarDot />
         </svg>
-        <span className={s.eta}>{ui.sent ? `${eta} min to Kelso` : "Kelso station"}</span>
+        <span className={s.eta}>{ui.sent ? <Eta>{(m) => `${m} min to Kelso`}</Eta> : "Kelso station"}</span>
       </div>
       <div className={s.cars}>
         <div data-on="">
           <b>Car 2</b>
-          <small>Estate · {ui.sent ? `${eta} min` : "14 min"}</small>
+          <small>Estate · {ui.sent ? <Eta>{(m) => `${m} min`}</Eta> : "14 min"}</small>
         </div>
         <div>
           <b>Car 4</b>
           <small>Saloon · 23 min</small>
         </div>
       </div>
-      <span className={s.assign} data-c="Send" data-on="" data-link={link} data-done={ui.sent || undefined} data-press={(ui.cursor?.down ?? 0) > 0.3 && ui.cursor !== null && ui.cursor.y > 300 ? "" : undefined}>
+      <span className={s.assign} data-c="Send" data-on="" data-link={link} data-done={ui.sent || undefined} data-press={pressed(ui) ? "" : undefined}>
         {ui.sent ? (
           <>
             <svg viewBox="0 0 12 12">
@@ -710,6 +788,28 @@ function Detail({ ui, link }: { ui: Ui; link?: true }) {
       </span>
     </div>
   );
+}
+
+/** The car's progress along its route, 0..1. Provided by <Previews>, read only by the leaves that draw it. */
+const CarCtx = createContext(0);
+// Car 2 drives from the garage at the house to Kelso station, in map coordinates.
+const ROUTE_PTS: [number, number][] = [[196, 22], [160, 22], [160, 44], [104, 44], [104, 62], [22, 62]];
+
+function CarDot() {
+  const at = alongPts(ROUTE_PTS, useContext(CarCtx));
+  return (
+    <g transform={`translate(${at[0]} ${at[1]})`}>
+      <circle className={s.crewDot} r="7" />
+      <text className={s.crewTxt} y="3.4">
+        2
+      </text>
+    </g>
+  );
+}
+
+/** Minutes to the station, as text. */
+function Eta({ children }: { children: (m: number) => string }) {
+  return <>{children(Math.max(4, Math.round(14 - useContext(CarCtx) * 13)))}</>;
 }
 
 function alongPts(pts: [number, number][], k: number): [number, number] {
@@ -729,7 +829,6 @@ function PhoneApp({ ui }: { ui: Ui }) {
   const stays = staysFor(ui);
   const next = stays[0];
   const list = (ui.live > 0 ? [LIVE_STAY, ...stays.slice(1)] : stays.slice(1)).slice(0, 4);
-  const eta = Math.max(4, Math.round(14 - ui.car * 13));
   return (
     <div className={s.papp} data-theme={ui.theme} data-wire={!ui.styled || undefined}>
       <div className={s.pHead}>
@@ -749,7 +848,7 @@ function PhoneApp({ ui }: { ui: Ui }) {
         <span className={s.pNextTag}>Next · {next.at}</span>
         <span className={s.pNextCap}>
           <b>{next.room}</b>
-          <span>{ui.sent ? `Car 2 · ${eta} min to Kelso` : `${next.guest} · needs a car`}</span>
+          <span>{ui.sent ? <Eta>{(m) => `Car 2 · ${m} min to Kelso`}</Eta> : `${next.guest} · needs a car`}</span>
         </span>
       </div>
       <div className={s.pCards}>
@@ -783,8 +882,10 @@ function PhoneApp({ ui }: { ui: Ui }) {
   );
 }
 
-const DesktopAppM = memo(DesktopApp, (a, b) => a.mirror === b.mirror && sameUi(a.ui, b.ui));
-const PhoneAppM = memo(PhoneApp, (a, b) => sameUi(a.ui, b.ui));
+// The phone shows one of two views; the hidden one holds its last frame instead of re-rendering.
+const DesktopAppM = memo(DesktopApp, (a, b) => a.mirror === b.mirror && ((a.mirror && a.ui.responsive && b.ui.responsive) || sameUi(a.ui, b.ui, !a.mirror)));
+const PhoneAppM = memo(PhoneApp, (a, b) => (!a.ui.responsive && !b.ui.responsive) || sameUi(a.ui, b.ui, false));
+const CursorM = memo(Cursor, (a, b) => a.c === b.c || (!!a.c && !!b.c && a.c.x === b.c.x && a.c.y === b.c.y && a.c.o === b.c.o && a.c.down === b.c.down));
 
 function RailIcon({ k }: { k: string }) {
   const d: Record<string, string> = {

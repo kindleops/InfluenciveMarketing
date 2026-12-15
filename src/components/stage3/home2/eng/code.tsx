@@ -9,7 +9,7 @@
  * function of its timeline. `Line` paints one line with syntax colour, an
  * optional caret and an optional selection.
  */
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import s from "./code.module.css";
 
 export type Lang = "tsx" | "sql" | "css" | "json" | "text";
@@ -273,21 +273,41 @@ export function Paint({ v, lang }: { v: View; lang: Lang }) {
   return <>{out}</>;
 }
 
+const sameView = (a: View, b: View) =>
+  a === b ||
+  (a.text === b.text && a.caret === b.caret && a.flash === b.flash && a.mark === b.mark && a.sel?.[0] === b.sel?.[0] && a.sel?.[1] === b.sel?.[1]);
+
+/** One gutter line. Memoised: while typing, only the line being typed re-renders. */
+const Line = memo(
+  function Line({ v, lang, n, cur }: { v: View; lang: Lang; n: number; cur: boolean }) {
+    return (
+      <div className={s.line} data-cur={cur || undefined} data-flash={v.flash || undefined} data-mark={v.mark} data-linkline={v.mark === "link" || undefined}>
+        <span className={s.ln} aria-hidden="true">
+          {n}
+        </span>
+        <span className={s.lt}>
+          <Paint v={v} lang={lang} />
+          {v.text.length === 0 && v.caret === undefined ? "​" : null}
+        </span>
+      </div>
+    );
+  },
+  (a, b) => a.lang === b.lang && a.n === b.n && a.cur === b.cur && sameView(a.v, b.v),
+);
+
+type LinesProps = { lines: View[]; lang: Lang; caretLine?: number; className?: string };
+
 /** A block of lines with a gutter. `follow` keeps the caret line in view on short panels. */
-export function CodeLines({ lines, lang, caretLine = -1, className }: { lines: View[]; lang: Lang; caretLine?: number; className?: string }) {
-  return (
-    <div className={`${s.lines} ${className ?? ""}`} style={{ ["--cl" as string]: Math.max(0, caretLine), ["--n" as string]: lines.length }}>
-      {lines.map((l, i) => (
-        <div key={i} className={s.line} data-cur={i === caretLine || undefined} data-flash={l.flash || undefined} data-mark={l.mark} data-linkline={l.mark === "link" || undefined}>
-          <span className={s.ln} aria-hidden="true">
-            {i + 1}
-          </span>
-          <span className={s.lt}>
-            <Paint v={l} lang={lang} />
-            {l.text.length === 0 && l.caret === undefined ? "​" : null}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
+export const CodeLines = memo(
+  function CodeLines({ lines, lang, caretLine = -1, className }: LinesProps) {
+    return (
+      <div className={`${s.lines} ${className ?? ""}`} style={{ ["--cl" as string]: Math.max(0, caretLine), ["--n" as string]: lines.length }}>
+        {lines.map((l, i) => (
+          <Line key={i} v={l} lang={lang} n={i + 1} cur={i === caretLine} />
+        ))}
+      </div>
+    );
+  },
+  (a: LinesProps, b: LinesProps) =>
+    a.lang === b.lang && a.caretLine === b.caretLine && a.className === b.className && a.lines.length === b.lines.length && a.lines.every((l, i) => sameView(l, b.lines[i])),
+);

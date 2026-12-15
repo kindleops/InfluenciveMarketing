@@ -75,11 +75,9 @@
 /* ---- The wire from a line of code to the component it makes ---- */
 .wire { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; overflow: visible; z-index: 7; transition: opacity 260ms var(--s3-ease-out); }
 .wire [data-w="glow"] { fill: none; stroke: rgb(47 91 255 / 0.22); stroke-width: 7; stroke-linecap: round; }
-.wire [data-w="line"] { fill: none; stroke: #8fa8ff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 5 4; animation: march 900ms linear infinite; animation-play-state: paused; }
-[data-active] .wire [data-w="line"] { animation-play-state: running; }
+.wire [data-w="line"] { fill: none; stroke: #8fa8ff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 5 4; }
 .wire [data-w="a"] { fill: #8fa8ff; }
 .wire [data-w="b"] { fill: #fff; stroke: #2f5bff; stroke-width: 2; }
-@keyframes march { to { stroke-dashoffset: -18; } }
 
 /* ---- Desktop frame ---- */
 .desk { position: relative; inline-size: 100%; aspect-ratio: 600 / 432; min-inline-size: 0; --k: 0.88; }
@@ -137,13 +135,13 @@
 /* Components: planned (a dimmed slot), mounted, or linked to their line of code */
 .app [data-c] { position: relative; }
 .app [data-c] > * { transition: opacity 460ms var(--s3-ease-out), transform 520ms var(--s3-ease-out), filter 460ms; }
-.app [data-c]:not([data-on]) > * { opacity: 0.14; transform: translateY(6px) scale(0.99); filter: saturate(0); }
-.app [data-c]:not([data-on]) { outline: 1px dashed rgb(47 91 255 / 0.5); outline-offset: -4px; background-color: rgb(47 91 255 / 0.025); }
+.app [data-c]:not([data-on]) > * { opacity: 0.42; transform: translateY(6px) scale(0.99); filter: saturate(0); }
+.app [data-c]:not([data-on]) { outline: 1.5px dashed rgb(47 91 255 / 0.78); outline-offset: -4px; background-color: rgb(47 91 255 / 0.06); }
 .app[data-wire] [data-c] { outline: 1px dashed rgb(47 91 255 / 0.55); outline-offset: -3px; }
 .app[data-wire] [data-c]::after, .app [data-c]:not([data-on])::after, .app [data-c][data-link]::after {
   content: attr(data-c); position: absolute; inset: 5px auto auto 5px; padding: 3px 6px; border-radius: 4px; background: #2f5bff; color: #fff; font: 500 12px/1 var(--font-geist-mono), var(--s3-mono); z-index: 3; pointer-events: none; white-space: nowrap;
 }
-.app [data-c]:not([data-on])::after { background: rgb(47 91 255 / 0.12); color: #2440b8; box-shadow: inset 0 0 0 1px rgb(47 91 255 / 0.35); }
+.app [data-c]:not([data-on])::after { background: #e3e9ff; color: #1d36a3; box-shadow: inset 0 0 0 1px rgb(47 91 255 / 0.6); }
 .app [data-link] { outline: 2px solid #4a6dff !important; outline-offset: -2px !important; box-shadow: inset 0 0 0 999px rgb(47 91 255 / 0.05); z-index: 2; }
 .app .assign[data-link]::after { inset: -22px auto auto 0; }
 .app .appTop[data-link]::after, .app .appTop:not([data-on])::after { inset: 8px 8px auto auto; }
@@ -179,9 +177,13 @@
 .app[data-theme="obsidian"] .newBtn { color: #1b1208; }
 .app[data-wire] .newBtn { background: none; color: var(--ink); border: 1px solid var(--line2); box-shadow: none; }
 .liveChip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px 4px 6px; border-radius: 99px; background: var(--sageS); color: var(--sageT); font: 600 12px/1 var(--sansF); letter-spacing: 0; }
-.liveChip i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--s3-signal); animation: pulse 1.6s ease-out infinite; animation-play-state: paused; }
-[data-active] .liveChip i { animation-play-state: running; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(34 163 106 / 0.6); } 100% { box-shadow: 0 0 0 7px rgb(34 163 106 / 0); } }
+.liveChip i { position: relative; inline-size: 6px; block-size: 6px; }
+/* The pulse is a ring that grows and fades: transform and opacity only, so it runs on the compositor. */
+.liveChip i::before, .liveChip i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.liveChip i::before { background: rgb(34 163 106 / 0.6); animation: pulse 1.6s ease-out infinite; animation-play-state: paused; }
+.liveChip i::after { background: var(--s3-signal); }
+[data-active] .liveChip i::before { animation-play-state: running; }
+@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3.3333); opacity: 0; } }
 
 .board { display: grid; grid-template-columns: minmax(0, 1fr) 0px; min-block-size: 0; border-block-start: 1px solid var(--line); transition: grid-template-columns 680ms var(--s3-ease-out); }
 .app[data-split] .board { grid-template-columns: 280px minmax(0, 1fr); }
@@ -227,10 +229,12 @@
 .pill[data-s="ready"] { background: var(--sageS); color: var(--sageT); }
 .app[data-wire] .pill, .papp[data-wire] .pill { border: 1px solid var(--line2); background: none; }
 .row[data-skel] { border-color: transparent; }
-.sk { display: block; block-size: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--skel) 30%, var(--skel2) 50%, var(--skel) 70%); background-size: 300% 100%; animation: shimmer 1.2s linear infinite; animation-play-state: paused; }
-[data-active] .sk { animation-play-state: running; }
+/* The shimmer slides a strip three times the width (the old 300% background) by transform, so it runs on the compositor. */
+.sk { position: relative; overflow: hidden; display: block; block-size: 9px; border-radius: 5px; background: var(--skel); }
+.sk::after { content: ""; position: absolute; inset-block: 0; left: 0; inline-size: 300%; background: linear-gradient(90deg, var(--skel) 30%, var(--skel2) 50%, var(--skel) 70%); transform: translateX(-66.6667%); animation: shimmer 1.2s linear infinite; animation-play-state: paused; }
+[data-active] .sk::after { animation-play-state: running; }
 .sk2 { display: grid; gap: 7px; }
-@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes shimmer { from { transform: translateX(-66.6667%); } to { transform: translateX(0); } }
 
 .detail { min-inline-size: 0; overflow: hidden; border-inline-start: 1px solid var(--line); background: var(--bg); transition: background 600ms; }
 .app[data-wire] .detail { margin: 6px 6px 6px 0; }

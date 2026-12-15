@@ -59,17 +59,21 @@
 .glyph[data-s="fail"] { color: var(--fail); }
 .glyph[data-s="wait"] { color: var(--wait); }
 .glyph[data-s="run"] { color: var(--run); }
-.glyph[data-s="run"] circle { stroke-dasharray: 10 32; animation: spin 0.9s linear infinite; animation-play-state: paused; transform-origin: 8px 8px; }
-[data-active] .glyph[data-s="run"] circle { animation-play-state: running; }
+/* The spinner turns the whole glyph (it holds only the arc while running): an HTML-level transform runs on the compositor. */
+.glyph[data-s="run"] { animation: spin 0.9s linear infinite; animation-play-state: paused; }
+.glyph[data-s="run"] circle { stroke-dasharray: 10 32; }
+[data-active] .glyph[data-s="run"] { animation-play-state: running; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* The track: tick grid every 10 s, bars on the run's clock */
 .track { position: relative; block-size: 100%; background: repeating-linear-gradient(90deg, var(--hair) 0 1px, transparent 1px calc(100% / 15)); background-size: 100% 100%; }
 .bar { position: absolute; inset-block: 9px; border-radius: 2px; background: var(--ink); transition: background 300ms; }
 .bar[data-s="run"] { background: linear-gradient(90deg, var(--run), #5a78ff); box-shadow: 0 0 0 1px rgb(38 72 224 / 0.2), 0 4px 10px -4px rgb(38 72 224 / 0.6); }
-.bar[data-s="run"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); background-size: 40px 100%; animation: sheen 0.9s linear infinite; animation-play-state: paused; }
+/* The sheen slides by transform over a strip 180px wider than the bar, clipped by it: the same pattern as moving the background, on the compositor. */
+.bar[data-s="run"] { overflow: hidden; }
+.bar[data-s="run"]::after { content: ""; position: absolute; inset-block: 0; left: -180px; inline-size: calc(100% + 180px); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); background-size: 40px 100%; background-position: 140px 0; animation: sheen 0.9s linear infinite; animation-play-state: paused; }
 [data-active] .bar[data-s="run"]::after { animation-play-state: running; }
-@keyframes sheen { from { background-position: -40px 0; } to { background-position: 140px 0; } }
+@keyframes sheen { from { transform: translateX(0); } to { transform: translateX(180px); } }
 .bar[data-s="ok"] { background: var(--ink); }
 .bar[data-s="cached"] { background: repeating-linear-gradient(135deg, #8a92a0 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px #8a92a0; }
 .bar[data-s="fail"] { background: var(--fail); }
