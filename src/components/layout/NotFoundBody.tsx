@@ -2,6 +2,9 @@ import { Button } from "@/components/ui/Button";
 import { AmbientGlow } from "@/components/ui/Surface";
 import styles from "@/app/not-found.module.css";
 
+/** The 404's own title, for both not-found files (the layout appends the company name). */
+export const NOT_FOUND_TITLE = "Page not found";
+
 /** The 404 content. Wrapped in SiteChrome by app/not-found.tsx; app/(site)/not-found.tsx gets the chrome from its layout. */
 export function NotFoundBody() {
   return (

@@ -365,6 +365,21 @@ test.describe("routes and links", () => {
     }
   });
 
+  test("404s keep their status, the site nav and footer, and their own title", async ({ page }) => {
+    await skipIntro(page);
+    // An unmatched URL (root not-found) and an unknown slug inside the site (notFound()).
+    for (const path of ["/this-page-does-not-exist", "/services/not-a-service"]) {
+      const res = await page.goto(path, { waitUntil: "networkidle" });
+      expect(res?.status(), path).toBe(404);
+      await expect(page.locator("main h1"), path).toContainText("This page is not part of");
+      await expect(page.getByRole("navigation", { name: "Primary" }), path).toBeVisible();
+      await expect(page.getByRole("contentinfo"), path).toHaveCount(1);
+      // Checked after hydration: the title must not fall back to the homepage's.
+      await expect(page, path).toHaveTitle(/^Page not found/);
+      expect(await page.locator("head title").count(), path).toBeGreaterThan(0);
+    }
+  });
+
   test("no broken internal links on the home page", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
