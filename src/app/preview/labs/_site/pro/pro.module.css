@@ -329,13 +329,26 @@
 }
 
 .builtImg {
+  position: relative;
   display: block;
+  overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: #060708 center / cover no-repeat;
+  container-type: inline-size;
+  background: #060708;
   border-bottom: 1px solid var(--l-line);
   margin-bottom: 10px;
   transition: filter 400ms var(--l-ease);
   filter: saturate(0.85);
+}
+
+/* The discovery poster (the phone capture under 700px), cropped to the
+   thumbnail from the top so the resource's title stays in view. */
+.builtImg img {
+  display: block;
+  inline-size: 100cqi;
+  block-size: 62.5cqi;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .builtLink:hover .builtImg {

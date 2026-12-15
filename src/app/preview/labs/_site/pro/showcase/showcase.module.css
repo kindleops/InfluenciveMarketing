@@ -937,23 +937,15 @@
   color: var(--l-ink-2);
 }
 
-.secondary {
+/* The Pro .secondary button (pro.module.css), placed at the start of its
+   grid cell, with a disabled state for the still switch. */
+.secondaryAt {
   justify-self: start;
-  min-block-size: 44px;
-  padding: 10px 18px;
-  border: 1px solid var(--l-line-2);
+}
+
+.secondaryAt:disabled {
+  border-color: var(--l-line-2);
   background: transparent;
-  color: var(--l-ink);
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.secondary:hover:not(:disabled) {
-  border-color: var(--l-ink);
-}
-
-.secondary:disabled {
   color: var(--l-ink-3);
   cursor: default;
 }

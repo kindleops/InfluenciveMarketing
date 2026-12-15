@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { contrastRatio, cssOklch, formatRatio, hexToOklch, inGamut, mapToGamut, maxChroma, oklchToSrgb, toHex, verdict, type Oklch } from "@/labs/tools/oklch-palette/color";
 import {
+  ASCERVON_SEEDS,
   ROLES,
   STEPS,
   buildScale,
@@ -35,13 +36,7 @@ import s from "./tool.module.css";
 
 /* Opens on Ascervon's own working system colours (ultramarine accent,
    warm titanium neutral, signal green, amber, vermilion), not a generic set. */
-const EXAMPLE: Seed[] = [
-  { name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 },
-  { name: "titanium", role: "n", l: 0.6202, c: 0.0108, h: 75.4 },
-  { name: "signal", role: "s", l: 0.6197, c: 0.1386, h: 158.6 },
-  { name: "amber", role: "w", l: 0.7887, c: 0.1478, h: 74.8 },
-  { name: "vermilion", role: "d", l: 0.6146, c: 0.1952, h: 35.2 },
-];
+const EXAMPLE: Seed[] = ASCERVON_SEEDS;
 
 const DEFAULTS = {
   seeds: encodeSeeds(EXAMPLE),

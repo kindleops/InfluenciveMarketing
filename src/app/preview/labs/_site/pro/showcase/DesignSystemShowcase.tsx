@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { contrastRatio, cssOklch, formatRatio, verdict } from "@/labs/tools/oklch-palette/color";
-import { buildScale, exportDtcg, type Seed } from "@/labs/tools/oklch-palette/palette";
+import { ASCERVON_SEEDS, ASCERVON_SETTINGS, buildScale, exportDtcg } from "@/labs/tools/oklch-palette/palette";
 import { useNote, writeClipboard } from "../../tool-bench/bench-client";
+import p from "../pro.module.css";
 import s from "./showcase.module.css";
 
 /* The design-system package, shown with what exists today: tokens computed
@@ -14,14 +15,8 @@ import s from "./showcase.module.css";
    whole set as W3C design tokens. The scales are examples of the format;
    the package's own values are set before release. */
 
-const SEEDS: Seed[] = [
-  { name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 },
-  { name: "titanium", role: "n", l: 0.6202, c: 0.0108, h: 75.4 },
-  { name: "signal", role: "s", l: 0.6197, c: 0.1386, h: 158.6 },
-  { name: "amber", role: "w", l: 0.7887, c: 0.1478, h: 74.8 },
-  { name: "vermilion", role: "d", l: 0.6146, c: 0.1952, h: 35.2 },
-];
-const SETTINGS = { light: 0.975, dark: 0.27, endChroma: 0.3, hueShift: 0, pin: true };
+const SEEDS = ASCERVON_SEEDS;
+const SETTINGS = ASCERVON_SETTINGS;
 
 const BASE = 16;
 const RATIO = 1.25;
@@ -227,7 +222,7 @@ export function DesignSystemShowcase() {
       <div className={s.export}>
         <div className={s.exportHead}>
           <h3 className={s.subTitle}>The whole set, as W3C design tokens</h3>
-          <button type="button" className={s.secondary} onClick={() => copy(json, "the tokens JSON")}>
+          <button type="button" className={`${p.secondary} ${s.secondaryAt}`} onClick={() => copy(json, "the tokens JSON")}>
             Copy the tokens
           </button>
         </div>

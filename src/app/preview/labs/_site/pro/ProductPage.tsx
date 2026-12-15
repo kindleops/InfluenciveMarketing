@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { KIND_NAME, LICENCE_STATUS, PRODUCTS, STATUS_NAME, type Product } from "@/content/labs/products";
 import { LabsChrome } from "../LabsChrome";
-import { displayTitle, KIND_LABEL, licenceOf, previewOf } from "../discovery/catalog";
+import { displayTitle, KIND_LABEL, licenceOf } from "../discovery/catalog";
+import { Poster } from "../discovery/Poster";
 import { checkoutHref, editionOptions, NUMERALS, PRO, priceSummary, productHref, resolveRefs } from "./data";
 import { EditionChooser } from "./EditionChooser";
 import { RegisterPrompt } from "./RegisterPrompt";
@@ -100,7 +101,9 @@ export async function ProductPage({ product: p, showcase }: { product: Product; 
               {built.map((e) => (
                 <li key={e.href}>
                   <Link href={e.href} className={s.builtLink}>
-                    <span className={s.builtImg} style={{ backgroundImage: `url(${previewOf(e)})` }} aria-hidden="true" />
+                    <span className={s.builtImg} aria-hidden="true">
+                      <Poster entry={e} />
+                    </span>
                     <span className={s.builtMeta}>
                       {KIND_LABEL[e.kind]} · v{e.version} · {licenceOf(e)}
                       {e.fictional ? " · Fictional brand" : ""}

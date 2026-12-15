@@ -11,7 +11,7 @@ import oklch from "@/labs/tools/oklch-palette/item.json";
 import easing from "@/labs/tools/easing-editor/item.json";
 import head from "@/labs/tools/share-ready-head/item.json";
 import glass from "@/labs/playgrounds/optical-glass/item.json";
-import { buildScale } from "@/labs/tools/oklch-palette/palette";
+import { ASCERVON_SEEDS, ASCERVON_SETTINGS, buildScale } from "@/labs/tools/oklch-palette/palette";
 import { sampleBezier } from "@/labs/tools/easing-editor/easing";
 import { LabsChrome } from "../_site/LabsChrome";
 import { MiniPalette } from "./_directory/MiniPalette";
@@ -138,7 +138,7 @@ const HANDOFFS: { from: string; to: string; carries: string; form: string }[] = 
 ];
 
 /* Doorway emblems, drawn from the tools' own code at build time. */
-const EMBLEM_SCALE = buildScale({ name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 }, { light: 0.975, dark: 0.27, endChroma: 0.3, hueShift: 0, pin: true }).swatches.map((w) => w.hex);
+const EMBLEM_SCALE = buildScale(ASCERVON_SEEDS[0], ASCERVON_SETTINGS).swatches.map((w) => w.hex);
 const EMBLEM_CURVE = sampleBezier([0.16, 1, 0.3, 1], 48)
   .map(([x, y], i) => `${i ? "L" : "M"}${(8 + x * 104).toFixed(1)} ${(62 - y * 50).toFixed(1)}`)
   .join(" ");

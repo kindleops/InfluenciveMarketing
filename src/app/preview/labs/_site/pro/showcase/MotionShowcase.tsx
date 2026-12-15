@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/labs/lib/ascervon-motion";
 import { CausticField } from "@/labs/ui/caustic-field/CausticField";
 import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
 import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
 import { BuiltFrom, ui } from "./BuiltFrom";
+import p from "../pro.module.css";
 import s from "./showcase.module.css";
 
 /* The motion and interaction collection, shown with what exists today:
@@ -28,20 +30,8 @@ const TIERS = [
   { id: "low", name: "Low", line: "Solid glass, one still frame of light", glass: "solid" as const, fps: 30, still: true },
 ];
 
-function useReducedMotion() {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduce(m.matches);
-    on();
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return reduce;
-}
-
 export function MotionShowcase() {
-  const system = useReducedMotion();
+  const system = usePrefersReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const still = choice ?? system;
   const [take, setTake] = useState(0);
@@ -92,7 +82,7 @@ export function MotionShowcase() {
               </div>
             ))}
           </div>
-          <button type="button" className={s.secondary} onClick={() => setTake((x) => x + 1)} disabled={still}>
+          <button type="button" className={`${p.secondary} ${s.secondaryAt}`} onClick={() => setTake((x) => x + 1)} disabled={still}>
             {take === 0 ? "Play the sequence" : "Play it again"}
           </button>
           {still ? <p className={s.motionNote}>In the still state each line is set at its final width and weight, and nothing plays.</p> : null}
