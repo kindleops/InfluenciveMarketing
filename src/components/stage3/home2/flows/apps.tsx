@@ -16,14 +16,14 @@ import a from "./apps.module.css";
  * hand-off from the previous product, so the still state is simply lp = 1.
  */
 
-export function Mark({ sys, size = 16 }: { sys: Sys; size?: number }) {
+export const Mark = memo(function Mark({ sys, size = 16 }: { sys: Sys; size?: number }) {
   if (sys.logo) return <BrandLogo slug={sys.logo} size={size} className={a.logo} />;
   return (
     <span className={a.mono} data-ai={sys.mono === "AI" || undefined} style={{ "--s": `${size + 4}px` } as CSSProperties}>
       {sys.mono}
     </span>
   );
-}
+});
 
 /* ---- Products --------------------------------------------------------------- */
 
@@ -76,12 +76,46 @@ export function productOf(sc: Screen): Pid {
 
 /* ---- Small parts ------------------------------------------------------------- */
 
-const on = (lp: number, x: number) => lp >= x;
-/** Text that types itself between lp a and b. */
-function typed(text: string, lp: number, x0: number, x1: number) {
-  if (lp >= x1) return text;
-  if (lp <= x0) return "";
-  return text.slice(0, Math.ceil(((lp - x0) / (x1 - x0)) * text.length));
+/*
+ * Render tracking. A window's output changes with `lp` only where it compares
+ * lp with a threshold (`on`) or inside a continuous range (`typed`, the retry
+ * bar). While a window renders, the thresholds and ranges it actually
+ * consulted are recorded; the memo then skips any lp tick that crosses none
+ * of them, which yields exactly the same output without the render.
+ */
+type Marks = { t: number[]; r: [number, number][] };
+const MARKS = new WeakMap<Step, Marks>();
+
+/** Threshold helpers bound to one render's record. */
+function tracker(m: Marks) {
+  const on = (lp: number, x: number) => {
+    m.t.push(x);
+    return lp >= x;
+  };
+  /** A value that changes continuously while lp is in [x0, x1]. */
+  const ranged = (x0: number, x1: number) => {
+    m.r.push([x0, x1]);
+  };
+  /** Text that types itself between lp a and b. */
+  const typed = (text: string, lp: number, x0: number, x1: number) => {
+    ranged(x0, x1);
+    if (lp >= x1) return text;
+    if (lp <= x0) return "";
+    return text.slice(0, Math.ceil(((lp - x0) / (x1 - x0)) * text.length));
+  };
+  /** lp is quantised to 1/40, so "started" is lp at or above a hair over zero. */
+  const started = (lp: number) => on(lp, 1e-6);
+  return { on, ranged, typed, started };
+}
+type Tracker = ReturnType<typeof tracker>;
+function changed(m: Marks | undefined, a0: number, b0: number) {
+  if (!m) return true;
+  if (a0 === b0) return false;
+  const lo = Math.min(a0, b0);
+  const hi = Math.max(a0, b0);
+  for (const x of m.t) if (lo < x !== hi < x) return true;
+  for (const [x0, x1] of m.r) if (hi >= x0 && lo <= x1) return true;
+  return false;
 }
 function Pill({ tone = "muted", children }: { tone?: Tone; children: ReactNode }) {
   return (
@@ -100,6 +134,11 @@ type Ctx = {
   lp: number;
   state: WinState;
   status: string;
+  /** The hand-off has docked (lp has started or the payload reached the port). */
+  landed: boolean;
+  /** A handled error's outcome is showing. */
+  fixed: boolean;
+  k: Tracker;
   echo?: string;
   from?: string;
   ar: number;
@@ -115,7 +154,10 @@ function Plate({ c, children }: { c: Ctx; children?: ReactNode }) {
       </span>
       <span className={a.pname}>
         <b>{p.name}</b>
-        <small>{p.host}</small>
+        <small>
+          <span className={a.role}>{c.step.sys.mono === "AI" ? `${p.what} for the agent` : `${p.what} on ${c.step.sys.name}`}</span>
+          <span className={a.host}>{p.host}</span>
+        </small>
       </span>
       {children}
       <span className={a.status} data-state={c.state}>
@@ -128,18 +170,21 @@ function Plate({ c, children }: { c: Ctx; children?: ReactNode }) {
 
 /** The real service this product talks to: a connector capsule, never its UI. */
 function Endpoint({ c }: { c: Ctx }) {
+  return <EndpointPill step={c.step} />;
+}
+const EndpointPill = memo(function EndpointPill({ step }: { step: Step }) {
   return (
     <span className={a.endpoint}>
-      <Mark sys={c.step.sys} size={13} />
-      <b>{c.step.sys.name}</b>
-      <code>{c.step.action}</code>
+      <Mark sys={step.sys} size={13} />
+      <b>{step.sys.name}</b>
+      <code>{step.action}</code>
     </span>
   );
-}
+});
 
 /** Where the hand-off lands: incoming while the event is on the rail, received once it docks. */
 function Dock({ c }: { c: Ctx }) {
-  const landed = c.lp > 0 || c.ar >= 1;
+  const landed = c.landed;
   const incoming = !landed && c.ar > 0;
   const src = c.from ?? c.step.sys.name;
   return (
@@ -153,7 +198,7 @@ function Dock({ c }: { c: Ctx }) {
 /** The connector row: endpoint, a handled error's outcome, and any write-back from a later step. */
 function Foot({ c }: { c: Ctx }) {
   const err = c.step.error;
-  const fixed = !!err && c.lp >= 0.58;
+  const fixed = !!err && c.fixed;
   return (
     <div className={a.footRow}>
       <Endpoint c={c} />
@@ -180,8 +225,10 @@ const QUEUE: Record<string, [string, string, string][]> = {
   "#1187": [["#1188", "Lea Brandt", "Unfulfilled"], ["#1186", "Tom Ruiz", "Delivered"]],
 };
 
-function Product({ c }: { c: Ctx }) {
+/** The product body. Called as a plain function so its lp thresholds are recorded by the window's render. */
+function product(c: Ctx) {
   const { sc, lp } = c;
+  const { on, typed, started } = c.k;
   switch (sc.t) {
     /* Packhouse: an orders console. Ivory, Schibsted + Plex Mono, queue rail beside the order. */
     case "order": {
@@ -320,7 +367,7 @@ function Product({ c }: { c: Ctx }) {
           <div className={`${a.body} ${a.cv}`}>
             <p className={a.cvTask}>{sc.task}</p>
             <p className={a.cvInput}>
-              <span className={a.caret} data-on={(lp > 0 && lp < 0.22) || undefined}>
+              <span className={a.caret} data-on={(started(lp) && !on(lp, 0.22)) || undefined}>
                 {typed(sc.input, lp, 0.02, 0.2)}
               </span>
             </p>
@@ -982,7 +1029,25 @@ function Product({ c }: { c: Ctx }) {
   }
 }
 
-/** One application window. Memoised on its discrete state: the camera moves every frame, the window only when its own step does. */
+type WinProps = {
+  step: Step;
+  lp: number;
+  state: WinState;
+  echo?: string;
+  /** The product the hand-off comes from (undefined for the trigger). */
+  from?: string;
+  /** Arrival of the hand-off: 0 none, between 0 and 1 incoming, 1 docked. The continuous value is the slot's `--ar`. */
+  ar?: number;
+  /** This product is handing off to the next one right now. */
+  out?: boolean;
+};
+
+/** Re-render only when a discrete prop changes or lp crosses a threshold this window consulted. */
+function same(p: WinProps, n: WinProps) {
+  return p.step === n.step && p.state === n.state && p.echo === n.echo && p.from === n.from && p.ar === n.ar && p.out === n.out && !changed(MARKS.get(n.step), p.lp, n.lp);
+}
+
+/** One application window. Memoised on its discrete state: the camera moves every frame, the window only when its own content does. */
 export const AppWindow = memo(function AppWindow({
   step,
   lp,
@@ -991,38 +1056,35 @@ export const AppWindow = memo(function AppWindow({
   from,
   ar = 0,
   out,
-}: {
-  step: Step;
-  lp: number;
-  state: WinState;
-  echo?: string;
-  /** The product the hand-off comes from (undefined for the trigger). */
-  from?: string;
-  /** Arrival of the hand-off, 0..1, while the payload is on the rail. */
-  ar?: number;
-  /** This product is handing off to the next one right now. */
-  out?: boolean;
-}) {
+}: WinProps) {
   const sc = step.screen;
   const pid = productOf(sc);
   const err = step.error;
-  const errOn = !!err && lp >= 0.26 && lp < 0.58;
   const status =
     state === "idle" ? (ar > 0 ? "Incoming" : "Waiting") : state === "done" ? "Done" : state === "error" ? "Retrying" : state === "person" ? "Awaiting a person" : step.kind === "ai" ? "Deciding" : "Working";
-  const c: Ctx = { sc, step, pid, lp, state, status, echo, from, ar };
+  const marks: Marks = { t: [], r: [] };
+  const k = tracker(marks);
+  const { on, started, ranged } = k;
+  const isOn = started(lp);
+  const landing = isOn && !on(lp, 0.25);
+  const errOn = !!err && on(lp, 0.26) && !on(lp, 0.58);
+  const fixed = !!err && on(lp, 0.58);
+  if (err) ranged(0.26, 0.58);
+  const c: Ctx = { sc, step, pid, lp, state, status, echo, from, ar, landed: isOn || ar >= 1, fixed, k };
+  const body = product(c);
+  MARKS.set(step, marks);
   return (
     <div
       className={a.win}
       data-p={pid}
       data-state={state}
       data-kind={step.kind}
-      data-ar={lp > 0 || ar >= 1 ? (lp < 0.25 ? "landing" : undefined) : ar > 0 ? "incoming" : undefined}
+      data-ar={isOn ? (landing ? "landing" : undefined) : ar >= 1 ? "landing" : ar > 0 ? "incoming" : undefined}
       data-out={out || undefined}
-      style={{ "--ar": ar } as CSSProperties}
     >
       <i className={a.inlet} aria-hidden="true" />
       <i className={a.outlet} aria-hidden="true" />
-      <Product c={c} />
+      {body}
       {err && (
         <div className={a.err} data-on={errOn || undefined}>
           <i data-tone="bad" />
@@ -1032,4 +1094,4 @@ export const AppWindow = memo(function AppWindow({
       )}
     </div>
   );
-});
+}, same);

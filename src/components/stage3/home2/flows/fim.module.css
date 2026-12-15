@@ -58,6 +58,9 @@
   opacity: calc(var(--fade) + (1 - var(--fade)) * var(--oo));
   backface-visibility: hidden;
 }
+/* Two or more stops round the drum a window is outside the stage at every breakpoint, even with the
+   camera pulled back, so it skips style, layout and paint until it turns back into view. */
+.slot[data-far] { content-visibility: hidden; }
 .slot::after {
   content: ""; position: absolute; inset-inline: 8%; inset-block-end: -46px; block-size: 36px; pointer-events: none;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent); opacity: calc(1 - var(--oo));
@@ -130,7 +133,9 @@
 }
 
 /* ---- Step strip ---------------------------------------------------------- */
-.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+/* Chips size to their labels and share the spare width, so "Google Calendar" or "Person · Sign-off" is never cut. */
+.strip { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.strip > li { flex: 1 1 auto; min-inline-size: 0; }
 .stepBtn {
   position: relative; inline-size: 100%; min-block-size: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-align: start;
   border: 0; border-radius: 12px; cursor: pointer; color: var(--ink); background: rgb(255 255 255 / 0.03); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
@@ -223,7 +228,7 @@
   .token code { inset-block-end: 34px; font-size: 12px; padding: 7px 10px; }
   .token small { inset-block-end: 66px; }
   .floor { display: none; }
-  .strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .stepBtn { min-block-size: 44px; padding: 0; justify-content: center; }
   .stepText, .stepDot { display: none; }
   .stepBtn[data-end] .stepText { display: grid; }

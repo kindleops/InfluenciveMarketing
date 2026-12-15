@@ -8,8 +8,10 @@
   --bg: #121317; --fg: #ecebe6; --sub: #a9a8a2; --line: rgb(255 255 255 / 0.1); --acc: var(--s3-accent);
   --ok: #22a36a; --bad: #e2492b; --warn: #f0ad3c; --info: #8fa8ff;
   --okT: #7fe0b0; --badT: #f5a08e; --warnT: #f6cb7f; --infoT: #c3d0ff;
-  --ar: 0;
-  position: relative; inline-size: 100%; block-size: 100%; container-type: inline-size;
+  /* Insulate the product from the camera's per-frame variables: they are set on ancestors every frame,
+     and redeclaring them here stops that change from restyling every element inside the window. */
+  --c: 0; --o: 0; --pull: 0; --d: 0; --fade: 1; --oo: 0; --og: 0; --col: 0; --row: 0;
+  position: relative; inline-size: 100%; block-size: 100%;
   display: grid; grid-template: "plate" auto "dock" auto "body" minmax(0, 1fr) "foot" auto / minmax(0, 1fr);
   border-radius: 14px; color: var(--fg); background: var(--bg); font-family: var(--f1);
   box-shadow:
@@ -52,7 +54,10 @@
 .glyph { flex: none; display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 7px; font: 700 12px/1 var(--f1); color: var(--bg); background: var(--fg); letter-spacing: -0.02em; }
 .pname { display: grid; min-inline-size: 0; flex: 1; line-height: 1.15; }
 .pname b { font-size: 14px; font-weight: 650; white-space: nowrap; }
-.pname small { font: 400 12px/1.2 var(--f2); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Orders console on Shopify · packhouse.halden.example": the client's system, named with the tool it is built on. The host wraps out of sight when the window is too narrow for both, so neither is cut mid-word. */
+.pname small { font: 400 12px/1.2 var(--f2); color: var(--sub); white-space: nowrap; display: flex; flex-wrap: wrap; column-gap: 0.45em; block-size: 1lh; overflow: hidden; }
+.pname small .role { min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
+.pname small .host::before { content: "· "; }
 .status { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--f1); color: var(--sub); white-space: nowrap; flex: none; }
 .status i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; }
 .status[data-state="live"] { color: var(--infoT); }
@@ -649,8 +654,10 @@
 .errBar { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 2px; background: rgb(226 73 43 / 0.25); }
 .errBar::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p)); background: var(--bad); }
 
-/* ---- Narrow windows (tablet and phone): side columns fold away ---- */
-@container (max-width: 460px) {
+/* ---- Narrow windows: side columns fold away. The stage fixes window widths per breakpoint
+   (430px under 1180px, at most 340px under 720px), so media queries stand in for container
+   queries, which cost a style-and-layout pass inside every window on each change. ---- */
+@media (max-width: 1180px) {
   .ph { grid-template-columns: minmax(0, 1fr); }
   .phQueue { display: none; }
   .tr { grid-template-columns: minmax(0, 1fr) 128px; gap: 10px; }
@@ -679,7 +686,7 @@
   .abProps { gap: 4px 14px; }
   .ab { gap: 6px; }
 }
-@container (max-width: 380px) {
+@media (max-width: 720px) {
   .tr { grid-template-columns: minmax(0, 1fr); }
   .trSide { grid-auto-flow: column; align-items: center; }
   .trTicks, .trRisk { display: none; }

@@ -109,7 +109,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
   const k = Math.min(i, n - 1);
   const retries = steps.filter((s) => s.error).length;
   const people = steps.filter((s) => s.kind === "human").length;
-  const beatLabel = done ? "Run complete" : `${pn(cur)} · ${cur.says}`;
+  const beatLabel = done ? "Run complete" : `${cur.sys.name} · ${cur.says}`;
   // The hand-off: the payload's arrival at the next product's intake, 0..1.
   const arrive = (j: number) => (j > 0 && j === i && !done ? q(span(p, 0.16, 0.46)) : 0);
 
@@ -126,7 +126,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
         <ol>
           {steps.map((s, j) => (
             <li key={j}>
-              {pn(s)} (via {s.sys.name}), {KIND[s.kind].toLowerCase()}: {s.says}.{s.error ? ` ${s.error.what}; ${s.error.fix.toLowerCase()}.` : ""} Lands: {s.lands}.
+              {s.sys.name}, shown in {pn(s)}, {KIND[s.kind].toLowerCase()}: {s.says}.{s.error ? ` ${s.error.what}; ${s.error.fix.toLowerCase()}.` : ""} Lands: {s.lands}.
             </li>
           ))}
         </ol>
@@ -158,7 +158,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
               </span>
               <b>{cur.says}</b>
               <span className={f.readS}>
-                {pn(cur)} · <Mark sys={cur.sys} size={14} /> {cur.sys.name} <code>{cur.action}</code>
+                <Mark sys={cur.sys} size={14} /> {cur.sys.name} <code>{cur.action}</code>
               </span>
             </>
           )}
@@ -178,12 +178,13 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
                   className={f.slot}
                   data-state={st}
                   data-front={Math.abs(d) < 0.5 || undefined}
-                  style={{ "--d": String(d), "--col": String((j % cols) - (cols - 1) / 2), "--row": String(Math.floor(j / cols) - 0.5), "--fade": String(fade) } as CSSProperties}
+                  data-far={(Math.abs(d) >= 2 && o <= 0) || undefined}
+                  style={{ "--d": String(d), "--col": String((j % cols) - (cols - 1) / 2), "--row": String(Math.floor(j / cols) - 0.5), "--fade": String(fade), "--ar": String(arrive(j)) } as CSSProperties}
                 >
-                  <AppWindow step={s} lp={lp} state={st} echo={echoes[j]} from={j > 0 ? pn(steps[j - 1]) : undefined} ar={arrive(j)} out={(i === j + 1 && tokenOn) || undefined} />
+                  <AppWindow step={s} lp={lp} state={st} echo={echoes[j]} from={j > 0 ? steps[j - 1].sys.name : undefined} ar={arrive(j) >= 1 ? 1 : arrive(j) > 0 ? 0.5 : 0} out={(i === j + 1 && tokenOn) || undefined} />
                   <span className={f.stamp}>
                     <i />
-                    <b>{pn(s)}</b>
+                    <b>{s.sys.name}</b>
                     {s.lands}
                   </span>
                 </div>
@@ -196,7 +197,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
               <span className={f.token} style={{ "--g": String(i - 1 - c), "--u": String(u) } as CSSProperties}>
                 <i />
                 <small>
-                  {pn(steps[i - 1])} <span aria-hidden="true">→</span> {pn(steps[i])}
+                  {steps[i - 1].sys.name} <span aria-hidden="true">→</span> {steps[i].sys.name}
                 </small>
                 <code>{steps[i].payload}</code>
               </span>
@@ -211,15 +212,13 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
           const was = (s.error && lps[j] >= 0.58) || undefined;
           return (
             <li key={j}>
-              <button type="button" className={f.stepBtn} data-state={st} data-cur={(j === i && !done) || undefined} aria-current={j === i && !done ? "step" : undefined} onClick={() => tl.go(j)} aria-label={`Step ${j + 1}: ${pn(s)} via ${s.sys.name}, ${s.says}`}>
+              <button type="button" className={f.stepBtn} data-state={st} data-cur={(j === i && !done) || undefined} aria-current={j === i && !done ? "step" : undefined} onClick={() => tl.go(j)} aria-label={`Step ${j + 1}: ${s.sys.name}, ${s.says}, shown in ${pn(s)}`}>
                 <span className={f.stepIcon}>
                   <Mark sys={s.sys} size={16} />
                 </span>
                 <span className={f.stepText}>
-                  <b>{pn(s)}</b>
-                  <small>
-                    {s.sys.name} · {KIND[s.kind]}
-                  </small>
+                  <b>{s.sys.name}</b>
+                  <small>{KIND[s.kind]}</small>
                 </span>
                 <i className={f.stepDot} data-recovered={was} />
               </button>
@@ -274,7 +273,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
             {steps.map((s, j) => (
               <li key={j} data-on={lps[j] >= 1 || undefined}>
                 <Mark sys={s.sys} size={14} />
-                <b>{pn(s)}</b>
+                <b>{s.sys.name}</b>
                 <span>{lps[j] >= 1 ? s.lands : "…"}</span>
               </li>
             ))}
@@ -286,7 +285,7 @@ function Theater({ flow, active, reduced, onAdvance }: { flow: Flow; active: boo
           <i aria-hidden="true" />
           {flow.person}
         </p>
-        <Synthetic>Illustrative run · synthetic data · fictional client products on .example domains, not screenshots or a live system</Synthetic>
+        <Synthetic>Illustrative run · synthetic data · each window is a fictional client system built on that tool (.example domains), not a screenshot or a live system</Synthetic>
       </div>
     </div>
   );
