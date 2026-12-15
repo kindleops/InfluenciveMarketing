@@ -12,7 +12,7 @@ public repository. They are in a private proposal held outside it. What is here:
 structure of each model, its entitlements, the cost drivers by name, and vendor list prices
 published by the vendors themselves.
 
-Licence scopes follow [`COUNSEL-BRIEF.md`](COUNSEL-BRIEF.md) (section 2.1). Builds on
+Licence scopes follow §2.1 below and [`COUNSEL-BRIEF.md`](COUNSEL-BRIEF.md) (proposal D-6, question C7). Builds on
 [doc 21](21-COMMERCIAL.md) (§3.9 already evaluates memberships; its gates G1 to G8
 in §5 still apply to everything here), [doc 06](06-OPERATING-COSTS.md) (hosting costs),
 [doc 18](18-LICENSING.md) (licences) and [doc 27](27-FREE-AND-PREMIUM.md) (what is free and
