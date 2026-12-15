@@ -7,28 +7,19 @@
   border-block: 1px solid var(--border-hairline);
 }
 
-/* The scene is tall; the stage is pinned while the story plays. */
+/* Three acts in the page, readable at load; the diagram stays in view
+   beside them (sticky, not pinned) and plays as they are read. */
 .scene {
   position: relative;
-  height: 320vh;
-}
-.sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  padding-block: var(--section-y);
 }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
   gap: var(--space-8);
 }
 
-/* ---- Copy: three acts, crossfading in place ---------------------------- */
+/* ---- Copy: three acts, each with its own page of the story ------------- */
 .copy {
   position: relative;
 }
@@ -49,24 +40,46 @@
   display: grid;
 }
 .act {
-  grid-area: 1 / 1;
+  position: relative;
   display: grid;
   gap: var(--space-5);
+  align-content: center;
+  min-height: 62vh;
+  min-height: 62svh;
+  padding-block: var(--space-7);
+  padding-left: var(--space-6);
+}
+.act:first-child {
   align-content: start;
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 900ms var(--ease-out),
-    filter 700ms var(--ease-out);
+  min-height: 52vh;
+  min-height: 52svh;
 }
-.act[data-state="next"] {
-  opacity: 0;
-  transform: translate3d(0, 36px, 0);
-  filter: blur(6px);
+/* The act being read is marked by a rule of light; the others stay at
+   full contrast. */
+.act::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-7);
+  bottom: var(--space-7);
+  width: 1px;
+  background: var(--border-subtle);
 }
-.act[data-state="past"] {
-  opacity: 0;
-  transform: translate3d(0, -36px, 0);
-  filter: blur(6px);
+.act::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-7);
+  bottom: var(--space-7);
+  width: 1px;
+  background: linear-gradient(180deg, var(--light), rgb(159 181 255 / 0.4));
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.25);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 800ms var(--ease-out);
+}
+.act[data-state="on"]::after {
+  transform: scaleY(1);
 }
 .actLabel {
   font-family: var(--font-mono);
@@ -74,6 +87,10 @@
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-faint);
+  transition: color 500ms var(--ease-soft);
+}
+.act[data-state="on"] .actLabel {
+  color: var(--text-secondary);
 }
 .actTitle {
   font-size: clamp(2.2rem, 1rem + 3vw, 4.1rem);
@@ -98,10 +115,21 @@
   color: var(--text-secondary);
   max-width: 34ch;
 }
+
+/* ---- The stage: diagram and act meter, held in view -------------------- */
+.stageCol {
+  position: relative;
+}
+.stage {
+  position: sticky;
+  top: max(calc(var(--header-h) + 1rem), calc(50vh - min(340px, 41vh)));
+  display: grid;
+  justify-items: end;
+  gap: var(--space-5);
+}
 .progress {
   display: flex;
   gap: 6px;
-  margin-top: var(--space-8);
   list-style: none;
   padding: 0;
 }
@@ -121,9 +149,7 @@
 .diagramWrap {
   position: relative;
   aspect-ratio: 1;
-  width: 100%;
-  max-width: 680px;
-  justify-self: end;
+  width: min(100%, 680px, 76vh);
 }
 .diagram {
   width: 100%;
@@ -233,23 +259,56 @@
   fill: rgb(236 232 225 / calc(0.3 + var(--lit) * 0.7));
 }
 
-/* ---- Tablet / mobile: stack; keep the pin but compose vertically ------- */
+/* ---- Tablet / mobile: the diagram holds at the top, the acts read past
+   beneath it ------------------------------------------------------------- */
 @media (max-width: 999px) {
-  .scene {
-    height: 300vh;
-  }
   .layout {
     grid-template-columns: 1fr;
-    gap: var(--space-5);
-    align-content: center;
-    height: 100%;
-    padding-block: calc(var(--header-h) + 0.5rem) var(--space-5);
+    gap: 0;
   }
-  .sticky {
-    align-items: stretch;
+  .stageCol {
+    order: -1;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+    /* Opaque so the acts pass cleanly beneath; the lower edge fades. */
+    background: var(--color-void);
+    padding-block: var(--space-3) var(--space-4);
+  }
+  /* Covers the header's band too, so nothing reads through above the
+     stage when the header slides away on scroll. */
+  .stageCol::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--header-h);
+    background: var(--color-void);
+    pointer-events: none;
+  }
+  .stageCol::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: var(--space-7);
+    background: linear-gradient(180deg, var(--color-void), rgb(4 5 6 / 0));
+    pointer-events: none;
+  }
+  .stage {
+    position: static;
+    justify-items: center;
+    gap: var(--space-3);
   }
   .eyebrow {
-    margin-bottom: var(--space-4);
+    margin-block: var(--space-6) 0;
+  }
+  .act,
+  .act:first-child {
+    min-height: 46svh;
+    align-content: center;
   }
   .actTitle {
     font-size: clamp(2rem, 1.2rem + 4vw, 3rem);
@@ -257,38 +316,18 @@
   .actBody {
     font-size: var(--fs-small);
   }
-  .progress {
-    margin-top: var(--space-4);
-  }
   .diagramWrap {
-    justify-self: center;
-    width: min(400px, 76vw, 44svh);
+    width: min(360px, 70vw, 34svh);
   }
   .label {
     font-size: 19px;
   }
 }
 
-/* Reduced motion: no pin, no scrub — the finished system, presented still. */
-.scene[data-reduced] {
-  height: auto;
-}
-.scene[data-reduced] .sticky {
-  position: relative;
-  height: auto;
-  padding-block: var(--section-y);
-}
-.scene[data-reduced] .act {
-  position: relative;
-}
-.scene[data-reduced] .act[data-state] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-.scene[data-reduced] .acts {
-  gap: var(--space-7);
-}
-.scene[data-reduced] .act {
-  grid-area: auto;
+/* Reduced motion: no scrub — the finished system, presented still, with
+   every act marked. Transitions off. */
+.scene[data-reduced] .act::after,
+.scene[data-reduced] .actLabel,
+.scene[data-reduced] .progress li {
+  transition: none;
 }
