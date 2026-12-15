@@ -705,3 +705,50 @@
     animation: none;
   }
 }
+
+/* ---- Compact (the homepage): a lower stage, no run log ------------------- */
+.theater[data-compact]:not([data-still]) .stage {
+  height: 572px;
+}
+.theater[data-compact] .headline {
+  top: 12px;
+  gap: 2px;
+}
+.theater[data-compact] .flowTitle {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+.theater[data-compact] .flowSummary {
+  max-width: 70ch;
+  font-size: 0.88rem;
+}
+.theater[data-compact]:not([data-still]) .screens {
+  top: 70px;
+  scale: 0.86;
+  transform-origin: 50% 0;
+}
+.theater[data-compact]:not([data-still]) .track {
+  top: 388px;
+}
+.theater[data-compact] .result {
+  bottom: 14px;
+}
+.theater[data-compact][data-still] .stage {
+  padding: 84px 0 70px;
+}
+.theater[data-compact][data-still] .screens {
+  margin-bottom: 28px;
+}
+@media (max-width: 720px) {
+  .theater[data-compact]:not([data-still]) .stage {
+    height: 520px;
+  }
+  .theater[data-compact]:not([data-still]) .screens {
+    top: 48px;
+    scale: 1;
+    height: 300px;
+  }
+  .theater[data-compact]:not([data-still]) .track {
+    top: 362px;
+  }
+}

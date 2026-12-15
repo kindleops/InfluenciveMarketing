@@ -5,7 +5,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  gap: clamp(1.75rem, 1rem + 3vw, 4rem);
   align-items: start;
 }
 .moment[data-pillar="build"] {
@@ -27,12 +27,12 @@
 
 .index {
   display: grid;
-  gap: 1.5rem;
+  gap: 1rem;
   position: sticky;
   top: calc(var(--header-h) + 2rem);
 }
 .art {
-  width: min(100%, 340px);
+  width: min(100%, 250px);
 }
 .tabs {
   display: grid;
@@ -42,7 +42,7 @@
   grid-template-columns: 2.4rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: 0.5rem;
-  padding: 1rem 0;
+  padding: 0.8rem 0;
   border: 0;
   border-top: 1px solid var(--border-subtle);
   background: none;
@@ -66,7 +66,7 @@
   color: var(--text-faint);
 }
 .tabWord {
-  font-size: clamp(2.2rem, 1.4rem + 2.8vw, 4rem);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   font-weight: var(--weight-display);
   line-height: 1;
   letter-spacing: var(--tracking-display);
@@ -103,7 +103,7 @@
 /* ---- Panel --------------------------------------------------------------- */
 .panel {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.25rem;
   animation: panel-in 600ms var(--ease-out) both;
 }
 @keyframes panel-in {
@@ -115,7 +115,7 @@
 }
 .scene {
   position: relative;
-  height: 180px;
+  height: 148px;
   overflow: hidden;
   border-radius: 18px;
   background: #0b0c0f;
@@ -127,7 +127,7 @@
 .plain {
   margin: 0;
   max-width: 40rem;
-  font-size: var(--fs-lead);
+  font-size: clamp(1.03rem, 0.99rem + 0.2vw, 1.15rem);
   line-height: 1.5;
   color: var(--text-secondary);
   text-wrap: pretty;
@@ -144,7 +144,7 @@
 .caps li {
   display: grid;
   gap: 0.3rem;
-  padding: 1rem 1.25rem 1.1rem 0;
+  padding: 0.8rem 1.25rem 0.85rem 0;
   border-bottom: 1px solid var(--border-subtle);
   animation: panel-in 500ms var(--ease-out) both;
   animation-delay: calc(var(--i) * 50ms + 80ms);

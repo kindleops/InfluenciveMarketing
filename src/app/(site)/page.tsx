@@ -222,7 +222,7 @@ export default function Home() {
         <div className="container">
           <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
-            <FlowTheater flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
+            <FlowTheater compact flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
           </div>
           <p className={s.more}>
             <Link href="/automations">

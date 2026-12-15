@@ -50,7 +50,11 @@ function stamp(base: number, offset: number) {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}:${String(d.getUTCSeconds()).padStart(2, "0")}.${String(d.getUTCMilliseconds()).padStart(3, "0")}`;
 }
 
-export function FlowTheater({ flows, label = "Automation examples" }: { flows: Flow[]; label?: string }) {
+/**
+ * `compact` is the homepage's shorter stage: the same theater without the run
+ * log, on a lower stage. It defaults to off, so every other page is unchanged.
+ */
+export function FlowTheater({ flows, label = "Automation examples", compact = false }: { flows: Flow[]; label?: string; compact?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const [f, setF] = useState(0);
@@ -143,7 +147,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-compact={compact || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -255,7 +259,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
       </div>
 
       {/* The log: what the system recorded. */}
-      <div className={s.log} aria-hidden="true">
+      {!compact && <div className={s.log} aria-hidden="true">
         <div className={s.logHead}>
           <span>Run log</span>
           <span>Illustrative · every value is an example</span>
@@ -273,7 +277,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
             </li>
           ))}
         </ol>
-      </div>
+      </div>}
 
       <p className={s.person}>
         <i aria-hidden="true" />
