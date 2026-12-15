@@ -665,6 +665,12 @@ function Database() {
                 <td className={s.mono}>{r.created.slice(0, 8)}</td>
               </tr>
             ))}
+            {/* Pad to five rows so the panel keeps its height when the new row lands. */}
+            {Array.from({ length: Math.max(0, 5 - table.length) }, (_, i) => (
+              <tr key={`pad-${i}`} aria-hidden="true">
+                <td colSpan={4}>&nbsp;</td>
+              </tr>
+            ))}
           </tbody>
         </table>
         <p className={s.tName}>
@@ -827,7 +833,7 @@ function Verification() {
         </div>
         <div>
           <p className={s.vHead}>Pinned as a regression test</p>
-          <pre className={`${s.testCode} ${done ? s.testDone : ""}`}>
+          <pre className={`${s.testCode} ${done ? s.testDone : ""}`} tabIndex={0} aria-label="Regression test for this scenario">
             {test.split("\n").map((l, i) => (
               <span key={i} className={s.jl}>
                 {hl(l, "ts")}

@@ -234,7 +234,8 @@ test.describe("service demonstrations · accessibility", () => {
       const demo = page.locator("[data-demo]").first();
       await demo.scrollIntoViewIfNeeded();
       await page.waitForTimeout(800);
-      await demo.getByRole("button", { name: /^(Pause|Play|Play again)$/ }).first().click().catch(() => undefined);
+      // The back-end instrument names its toggle "Pause the simulation"; a bounded timeout keeps a missing toggle from eating the test.
+      await demo.getByRole("button", { name: /^(Pause|Play|Play again)( the simulation)?$/ }).first().click({ timeout: 3000 }).catch(() => undefined);
       await page.addScriptTag({ path: AXE_PATH });
       const result = await page.evaluate(async () => {
         const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe;
