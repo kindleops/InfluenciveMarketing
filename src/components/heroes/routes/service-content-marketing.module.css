@@ -65,7 +65,8 @@
 }
 .title em {
   padding-left: 12%;
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   color: var(--red);
 }
 

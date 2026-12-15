@@ -50,7 +50,8 @@
 .h1 em {
   display: block;
   font-family: var(--font-newsreader);
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   font-weight: 330;
   letter-spacing: -0.025em;
 }

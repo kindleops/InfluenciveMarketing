@@ -81,6 +81,8 @@
 .title span,
 .title em {
   display: block;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
 }
 .title em {
   font-weight: 300;

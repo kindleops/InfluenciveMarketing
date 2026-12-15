@@ -58,7 +58,8 @@
 .l2 {
   display: block;
   font-family: var(--font-serif);
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.02em;
   font-size: clamp(2.55rem, 1rem + 3.4vw, 3.85rem);

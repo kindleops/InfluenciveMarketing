@@ -67,7 +67,8 @@
   display: block;
 }
 .title > span + span {
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
 }
 .word {
   background-image: linear-gradient(var(--cobalt), var(--cobalt));

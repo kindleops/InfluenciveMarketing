@@ -139,6 +139,8 @@
 .title span,
 .title em {
   display: block;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
 }
 .title em {
   margin-top: 0.08em;

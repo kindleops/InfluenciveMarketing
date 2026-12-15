@@ -257,7 +257,8 @@
   display: block;
 }
 .title em {
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   color: #7f3622;
 }
 
