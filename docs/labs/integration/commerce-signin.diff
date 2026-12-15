@@ -1,0 +1,21 @@
+Proposed patch (Labs commerce part 1), not applied: src/app/workspace is shared code.
+A customer account that signs in at /workspace/login or /sign-in today gets a session and is sent
+to /portal, where the portal guard turns it away. This sends customers to /account instead.
+Apply with: git apply docs/labs/integration/commerce-signin.diff
+
+diff --git a/src/app/workspace/auth-actions.ts b/src/app/workspace/auth-actions.ts
+index c6b3a58..0947c34 100644
+--- a/src/app/workspace/auth-actions.ts
++++ b/src/app/workspace/auth-actions.ts
+@@ -29,6 +29,11 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
+     await hit(db, emailKey, 8, 900);
+     return { error: "That email and password don't match an active account." };
+   }
++  // Customer accounts (Labs commerce) have their own area and sign-in; never the portal.
++  if (user.kind === "customer") {
++    await startSession(user.id);
++    redirect("/account");
++  }
+   await startSession(user.id);
+   const who = user.kind === "staff" ? ({ kind: "staff", id: user.id, name: user.name, email: user.email, role: user.staff_role ?? "operator" } as const) : ({ kind: "client", id: user.id, name: user.name } as const);
+   await record(db, who, { kind: "auth.signed_in", summary: `${user.name} signed in.`, entity: { kind: "user", id: user.id } });

@@ -1,0 +1,27 @@
+Proposed patch (Labs commerce part 1), for after the Phase II branch (c549b66) is merged.
+tests/domain/private-metadata.cjs scans src/app/account but only accepts requireStaff, requirePortal
+or requireClient as the access check. The customer pages under /account check with requireCustomer,
+so without this patch the test fails on them. Verified: patched, every /account generateMetadata passes;
+unpatched, it fails on them.
+Apply after the merge with: git apply docs/labs/integration/commerce-private-metadata.diff
+
+diff --git a/tests/domain/private-metadata.cjs b/tests/domain/private-metadata.cjs
+index df1b4de..a33a492 100644
+--- a/tests/domain/private-metadata.cjs
++++ b/tests/domain/private-metadata.cjs
+@@ -1,13 +1,13 @@
+ /* Page metadata on private surfaces runs apart from the layout's access check, so every
+  * generateMetadata under the workspace, the portal and the account area must make its own
+- * check (requireStaff / requirePortal / requireClient) before it reads any data. */
++ * check (requireStaff / requirePortal / requireClient / requireCustomer) before it reads any data. */
+ const assert = require("assert/strict");
+ const { readdirSync, readFileSync } = require("fs");
+ const { join, relative, resolve } = require("path");
+ 
+ const root = resolve(__dirname, "..", "..");
+ const AREAS = ["src/app/workspace", "src/app/portal", "src/app/account"];
+-const CHECK = /await\s+require(Staff|Portal|Client)\s*\(/;
++const CHECK = /await\s+require(Staff|Portal|Client|Customer)\s*\(/;
+ const DATA = /\b(requireDb|getDb)\s*\(|\bdb\.|\bsource\.|\bfetch\s*\(/;
+ 
+ function files(dir) {
