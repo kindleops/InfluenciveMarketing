@@ -465,6 +465,11 @@
   color: var(--l-ink-2);
 }
 
+/* Room held for the spreads until they are built. */
+.spreadsWait {
+  min-block-size: clamp(480px, 60vw, 1000px);
+}
+
 /* ---------- template ---------- */
 
 .widthPick,

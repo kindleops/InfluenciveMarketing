@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BusinessCard, Hoarding, Letterhead, TitleBlockSheet } from "@/labs/kits/fenholm/applications";
 import { DEFAULT_STATE, NOTICE } from "@/labs/kits/fenholm/kit";
 import { cardBack, cardFront, cartonDielineSvg, ctx as makeCtx, frame } from "@/labs/kits/halvarre/art";
@@ -136,6 +136,27 @@ function HalvarreReel() {
   return <HalvarreFilm c={c} shelfDrawing={shelf} />;
 }
 
+/* The spreads are drawn by the kits' builders on the main thread; they are
+   built only once their place nears the viewport, so the film above them
+   gets the first frames to itself. */
+function WhenNear({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return near ? <>{children}</> : <div ref={ref} className={s.spreadsWait} aria-hidden="true" />;
+}
+
 export function KitsShowcase() {
   const [kit, setKit] = useState<(typeof KITS)[number]["id"]>("fenholm");
   const current = KITS.find((k) => k.id === kit) ?? KITS[0];
@@ -170,7 +191,7 @@ export function KitsShowcase() {
         <h3 className={s.subTitle}>Application spreads</h3>
         <p className={s.subLede}>What the production edition prepares for a printer: stationery, signage and, for Halvarre, packaging. Shown here as the kits draw them today.</p>
       </div>
-      {kit === "fenholm" ? <FenholmSpreads /> : <HalvarreSpreads />}
+      <WhenNear>{kit === "fenholm" ? <FenholmSpreads /> : <HalvarreSpreads />}</WhenNear>
     </section>
   );
 }

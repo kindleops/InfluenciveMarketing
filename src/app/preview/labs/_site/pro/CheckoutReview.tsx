@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import type { EditionId, LicenceScope } from "@/content/labs/products";
 import type { PriceWords } from "@/content/labs/price-source";
 import { checkoutAdapter } from "./checkout-adapter";
@@ -32,7 +32,8 @@ export type ReviewOrder = {
 /* Shown, never sent: the server decides which terms version was shown. */
 const TERMS = "Not drafted yet. Counsel is drafting it, and it is shown in full before any purchase.";
 
-export function CheckoutReview({ order }: { order: ReviewOrder }) {
+/** `change` is the server-rendered list of other editions, set at the foot of the order card. */
+export function CheckoutReview({ order, change }: { order: ReviewOrder; change?: ReactNode }) {
   const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState("");
   const [said, setSaid] = useState("");
@@ -103,6 +104,7 @@ export function CheckoutReview({ order }: { order: ReviewOrder }) {
           </div>
         </dl>
         <p className={s.orderSmall}>Tax, where it applies, is shown by the payment page before you pay. Nothing is charged until you confirm there.</p>
+        {change}
       </section>
 
       <section className={s.accept} aria-labelledby="accept-h">

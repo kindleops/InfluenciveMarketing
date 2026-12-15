@@ -58,34 +58,34 @@ export default async function Page({ searchParams }: Props) {
             </p>
           </section>
         ) : p && edition && price ? (
-          <>
-            <CheckoutReview
-              order={{
-                product: p.slug,
-                productName: p.name + (p.workingTitle ? " (working title)" : ""),
-                kind: `${KIND_NAME[p.kind]} · ${STATUS_NAME[p.status].toLowerCase()}`,
-                edition: edition.key,
-                editionName: edition.name,
-                editionScope: edition.scope,
-                seats: edition.seats ?? "Not set",
-                version: "No version released yet",
-                updates: "For a stated period, set before release",
-                price,
-                scope: LICENCE_SCOPES[edition.licence_scope],
-                alternatives: (edition.alternatives ?? []).map((a) => LICENCE_SCOPES[a]),
-              }}
-            />
-            <nav className={s.otherEditions} aria-label="Other editions">
-              <span>Change the edition:</span>
-              {checkoutEditions(p)
-                .filter((e) => e.key !== edition.key)
-                .map((e) => (
-                  <Link key={e.key} href={checkoutHref(p.slug, e.key)}>
-                    {e.name}
-                  </Link>
-                ))}
-            </nav>
-          </>
+          <CheckoutReview
+            order={{
+              product: p.slug,
+              productName: p.name + (p.workingTitle ? " (working title)" : ""),
+              kind: `${KIND_NAME[p.kind]} · ${STATUS_NAME[p.status].toLowerCase()}`,
+              edition: edition.key,
+              editionName: edition.name,
+              editionScope: edition.scope,
+              seats: edition.seats ?? "Not set",
+              version: "No version released yet",
+              updates: "For a stated period, set before release",
+              price,
+              scope: LICENCE_SCOPES[edition.licence_scope],
+              alternatives: (edition.alternatives ?? []).map((a) => LICENCE_SCOPES[a]),
+            }}
+            change={
+              <nav className={s.otherEditions} aria-label="Other editions">
+                <span>Change the edition:</span>
+                {checkoutEditions(p)
+                  .filter((e) => e.key !== edition.key)
+                  .map((e) => (
+                    <Link key={e.key} href={checkoutHref(p.slug, e.key)}>
+                      {e.name}
+                    </Link>
+                  ))}
+              </nav>
+            }
+          />
         ) : (
           <section className={s.pick} aria-labelledby="pick-h">
             <h2 id="pick-h" className={s.sectionTitle}>

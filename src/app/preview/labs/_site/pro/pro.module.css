@@ -987,9 +987,19 @@
 .promptSaid,
 .reviewSaid {
   margin: 0;
-  min-block-size: 1.5em;
   font-size: 14.5px;
   color: var(--l-ink);
+}
+
+/* The status line stays in the page for the live region, but takes no room
+   until it has something to say: the line after it closes up over its empty
+   grid row. */
+.accept > .orderSmall {
+  margin-top: 0;
+}
+
+.reviewSaid:empty + .orderSmall {
+  margin-top: -16px;
 }
 
 /* ---------- page foot ---------- */
@@ -1417,8 +1427,8 @@
 
 .reviewTitle {
   margin: 18px 0 0;
-  font-size: clamp(42px, 6.4vw, 96px);
-  line-height: 0.95;
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1;
   font-weight: 300;
   font-variation-settings: "wdth" 112;
   letter-spacing: -0.035em;
@@ -1573,6 +1583,18 @@
 
 .otherEditions a {
   color: var(--l-ink);
+}
+
+.order .otherEditions {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(26, 25, 22, 0.18);
+  font-size: 14.5px;
+  color: #4a4842;
+}
+
+.order .otherEditions a {
+  color: var(--pro-paper-ink);
 }
 
 .agreeText {
