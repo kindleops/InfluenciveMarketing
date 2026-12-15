@@ -18,7 +18,8 @@ Read with docs [25](25-COMMERCIAL-ECOSYSTEM.md) (the commerce core),
 
 - **A grouping of existing agents** from the WORKFORCE §4 roster (A1 to A10), working on
   Ascervon's digital products: one-time products and subscriptions sold through the shared
-  commerce core (doc 25 §5.1), across Labs first and other brands as they launch products
+  commerce core (doc 25 §5.1; the platform is the Phase II owner's commerce design, doc 25
+  §13), across Labs first and other brands as they launch products
   (CE28).
 - **Owned by a named person**, the digital products lead, who accepts or rejects every
   output and answers to the founder (CE27). The department cannot run without that person.

@@ -30,6 +30,12 @@ From the Phase II owner (relayed by the lead, 14 Dec 2026):
 5. **Merge timing:** nothing is scheduled; it is gated on founder decisions. **Phase II
    merges first, then Labs.**
 
+> **Note (15 Dec 2026):** the Phase II work now continues on `claude/festive-cerf-uiau60`,
+> based on `claude/exciting-planck-3g6req` at `d1214a1`; its commerce plan,
+> `docs/phase-ii/COMMERCE-ECOSYSTEM.md`, is there (doc 25 §13). This is pending confirmation
+> from the Phase II owner. References to `claude/exciting-planck-3g6req` in this folder are
+> left as written.
+
 From the lanes rules: Labs does not edit `src/components/stage3/`, `src/app/(site)/**`,
 `src/app/layout.tsx`, `src/app/not-found.tsx`, `src/proxy.ts`, `next.config.ts`,
 `package.json`, `wrangler.jsonc` or `open-next.config.ts`.

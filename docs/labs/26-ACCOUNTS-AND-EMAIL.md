@@ -8,6 +8,13 @@ No email of any kind is sent because of this document, and no switch is turned o
 This is a design, not legal advice. Where a law is named, it is named as something counsel
 must confirm; no conclusion is drawn here.
 
+**Reconciled (15 Dec 2026)** with the Phase II owner's commerce plan,
+`docs/phase-ii/COMMERCE-ECOSYSTEM.md` on `claude/festive-cerf-uiau60` (read at `923eaf3`),
+cited as "COMMERCE-ECOSYSTEM §n". Accounts follow its one `users` table with the kind
+`customer` (doc 25 §6). Consent and suppression build on its phase 0 ledgers, which ship with
+the services launch; this document does not define a second schema. What Labs adds is marked
+"Labs addition, for the Phase II owner's review" (summary in doc 25 §13).
+
 Read with: [25 Commercial ecosystem](25-COMMERCIAL-ECOSYSTEM.md) (identity, entitlements,
 CRM) · [27 Free and premium](27-FREE-AND-PREMIUM.md) · [29 Resource pages](29-RESOURCE-PAGES.md) ·
 [31 Implementation plan](31-IMPLEMENTATION-PLAN.md) (when each part is built).
@@ -19,30 +26,47 @@ CRM) · [27 Free and premium](27-FREE-AND-PREMIUM.md) · [29 Resource pages](29-
 - **A verified email is asked for only at the moment of obtaining something the server
   delivers:** a packaged download, a complete personalised report, or a saved resource kept
   across devices (section 2).
-- **Passwordless sign-in:** a one-time code and a link in the same email (section 3).
-- **Registration is not marketing consent.** Marketing has its own unticked choice, per
-  brand stream, confirmed by double opt-in (sections 3 and 6).
+- **One identity:** a user of kind `customer` in an organisation, with email verification,
+  password and the existing MFA rules (COMMERCE-ECOSYSTEM §3.1). Passwordless sign-in by a
+  one-time code is an open option for the founder (CE5), not a second identity (section 3).
+- **Registration is not marketing consent.** Marketing has its own unticked choice, recorded
+  in Phase II's `consents` ledger. Labs additions: one choice per brand stream, confirmed by
+  double opt-in (sections 3 and 6).
 - **Two streams, two sending subdomains, two suppression scopes:** transactional and
-  promotional never share an identity (section 7).
+  promotional (Phase II's `marketing` purpose) never share an identity (section 7; the second
+  subdomain is a Labs addition).
 - **Gated files are never public static files.** They live in a private bucket and are handed
   out through signed URLs that expire within minutes (section 5).
-- **Three locks on every stream**, all off today (section 13).
+- **Three locks on every stream**, all off today (section 13; a Labs addition).
 
 ### 1.1 Which commerce-core modules this document designs
 
-This document is the detailed design of five of the ten shared commerce-core capabilities
+This document is the Labs-side design of five of the ten shared commerce-core capabilities
 in doc 25 §5.1. Each is one module, used by every brand; none is Labs-only.
 
 | Core capability (doc 25 §5.1) | Module | Designed here |
 |---|---|---|
-| 1 Unified customer accounts | `commerce/accounts` | §3 (sessions), §4 (account and library), §11 (export and deletion). Teams and organisations: doc 25 §6.2 |
+| 1 Unified customer accounts | `commerce/accounts` | §3 (sessions), §4 (account and library), §11 (export and deletion). Organisations and seats: doc 25 §6 and §7 |
 | 2 Email registration | `commerce/registration` | §2 (gate rules), §3 (verified email), §12 (abuse) |
 | 3 CRM | `src/server/crm.ts` (extended) | §9 |
-| 4 Consent management | `commerce/consent` | §6 (consent records), §7 (streams), §8 (segmentation), §10 (suppression), §13 (switches) |
+| 4 Consent management | `commerce/consent` (on Phase II's phase 0 ledgers) | §6 (consent records), §7 (streams), §8 (segmentation), §10 (suppression), §13 (switches) |
 | 8 Automated delivery | `commerce/delivery` | §5 (signed-URL downloads) |
 
 Catalogue, checkout, entitlements, subscriptions and licensing are specified in doc 25
-§7 to §9 and built in doc 31 Phases 2, 3 and 5.
+§7 to §9 (following COMMERCE-ECOSYSTEM §3.2 to §3.5) and built in doc 31 steps LS2, LS3 and LS5.
+
+### 1.2 The gate reading: Labs and Phase II agree, pending the founder
+
+COMMERCE-ECOSYSTEM §6 item 1 proposes the same narrow reading as section 2 below: Labs' free
+code stays ungated (it is MIT and distributed through a registry), and email capture applies
+only to a separate class of downloadable documents and kits, stating what will be sent. The
+founder's F-17D §05, recorded as E13 in `DECISIONS.md`, asks for registration on valuable
+downloads, exports, complete personalised reports and saved resources. Both plans read E13
+narrowly, as section 2.1 sets out: what the server delivers or keeps is gated, and what the
+browser already holds is not. **This reading is pending the founder's confirmation (CE1).**
+One nuance goes with it: Phase II makes capture optional where possible, while the table in
+section 2.2 asks for a verified email for packaged downloads, complete reports and saved
+items, as E13 asks.
 
 ## 2. Registration gate rules
 
@@ -98,7 +122,7 @@ by type, so the two documents agree: source, registry installs, browser exports 
 stay open; packaged free downloads, complete reports and saved items need a verified email.
 What remains open for the founder in CE1 is confirming the narrow reading itself, and whether
 packaged files that the distribution repository (D5) would also carry are gated in Labs at all
-(doc 27 §4).
+(doc 27 §4). COMMERCE-ECOSYSTEM §6 item 1 proposes the same reading (section 1.2).
 
 ## 3. Verified email flow
 
@@ -112,7 +136,9 @@ packaged files that the distribution repository (D5) would also carry are gated 
 4  Transactional email: a 6-digit code and a link (needs the transactional stream ON)
 5  Visitor types the code, or opens the link, which shows a "Confirm" button (a POST),
    so mail scanners that prefetch links cannot use it up
-6  Account created or found; email_verified_at set; session cookie issued;
+6  A user of kind `customer` and its workspace of one are created, or the account is found
+   (COMMERCE-ECOSYSTEM §3.1); email_verified_at set; the person sets a password under the
+   existing rules (unless CE5 chooses passwordless); session issued;
    the pending action completes: the item enters the library and the download starts
 7  If a marketing box was ticked: consent recorded as "pending confirmation";
    a separate confirmation (section 6) is needed. Verifying the account never confirms marketing.
@@ -121,9 +147,11 @@ packaged files that the distribution repository (D5) would also carry are gated 
 | Choice | Proposal | Why |
 |---|---|---|
 | Code or link | Both in one email; the code is the primary path | Works when the email is read on another device; link scanners cannot consume it |
-| Passwords | None for customer accounts (CE5) | No password database to breach for public accounts; staff and portal users keep passwords and MFA (`src/server/auth/*`) |
+| Passwords | The existing password and MFA rules (COMMERCE-ECOSYSTEM §3.1). Passwordless sign-in for kind `customer` is an open option for the founder (CE5) | One identity and one set of rules (`src/server/auth/*`); passwordless would remove stored passwords for public accounts, and if chosen it is a sign-in method on the same `users` table, not a fork |
 | Token storage | Hashes only, as `password_resets` and `src/server/auth/recovery.ts` already do | A database read never yields a usable code |
-| Session | Separate cookie from `asx_session` (`src/server/next/auth.ts`), `__Host-` prefix, HttpOnly, Secure, SameSite=Lax; length a founder setting (30 days proposed) | Customer and staff sessions never mix |
+| Session | The existing hashed sessions and cookie (`src/server/next/auth.ts`); a customer session carries no staff or client capability; length a founder setting | One identity (doc 25 §6.1) |
+| Who can sign up | Kind `customer` only; no self-service path to staff or client roles; staff and clients stay invitation-only | The safety requirements of doc 25 §6.1 |
+| Rate limits | Separate buckets for signup, customer sign-in and verification, apart from staff and client sign-in | Abuse of the public door cannot lock out staff or clients |
 | Email change | Verify the new address; notify the old one | Takeover protection |
 | Enumeration | Identical responses and timing for known and unknown addresses | As `requestPasswordReset` does |
 
@@ -135,7 +163,7 @@ with the Phase II owner (CE14).
 
 | Page | Holds |
 |---|---|
-| Library | Every entitlement: resource, version, licence, source (free registration, purchase, subscription, team seat, engagement), date, checksum, download button, "update available" note |
+| Library | Every entitlement of the person's organisation: product, edition, version, licence, source (registration, order, subscription, staff grant or engagement; a seat where the organisation is a team), date, checksum, download button, "update available" note |
 | Saved | Saved tool configurations (validated by the existing config codec's allowlist, capped per account) and synced favourites, imported from localStorage only when the person asks |
 | Preferences | Declared interests; each brand stream's marketing status with its date; transactional notices explained (they cannot be switched off while the account exists) |
 | Your data | Export (JSON) and delete (section 11) |
@@ -144,14 +172,14 @@ with the Phase II owner (CE14).
 
 ```
 GET /account/library/<resource-key>/download
-  → customer session                 (401 without one)
-  → entitlement check in the ledger  (404 if none: no hint that the file exists)
+  → signed-in session                (401 without one)
+  → entitlement check for the person's organisation  (404 if none: no hint that the file exists)
   → rate limit per account           (src/server/ratelimit.ts hit())
   → download_events row
   → 303 to a signed URL, expiry at most 300 seconds, Content-Disposition: attachment
 ```
 
-- **Storage:** a private R2 bucket for resource files, separate from the proposed
+- **Storage** (the same design as COMMERCE-ECOSYSTEM §3.6)**:** a private R2 bucket for resource files, separate from the proposed
   `ascervon-db-backups` bucket (Phase X plan §3.2), with no public access, no `r2.dev` URL and
   no custom domain. Creating it is a founder activation (`act.enable_r2` exists for backups;
   CE10).
@@ -170,26 +198,29 @@ GET /account/library/<resource-key>/download
 
 ## 6. Consent records
 
-Append-only. The current state per person and purpose is the latest event. Nothing in code
-updates or deletes a row, as with `founder_decision_events` (`0009`).
+The ledger is Phase II's: `consents(person, purpose, wording version, source, granted_at,
+withdrawn_at)`, one ledger for every brand, built in Phase II phase 0 with the services
+launch (COMMERCE-ECOSYSTEM §3.7, §4 and §5). This section does not define a second schema.
+The table below shows each field Labs relies on, and whether Phase II's ledger already has
+it or Labs proposes it as an addition, for the Phase II owner's review.
 
-| Column | Meaning |
-|---|---|
-| `id` | Primary key |
-| `customer_id` | The account, when there is one |
-| `email_hash` | SHA-256 of the normalised address, so a withdrawal can be honoured before or after an account exists |
-| `purpose` | What the consent is for, one per stream: `promo:labs`, `promo:academy`, `promo:marketplace`, and so on. No ecosystem-wide catch-all (CE17) |
-| `action` | `requested`, `confirmed`, `withdrawn` |
-| `wording_key`, `wording_version` | Which text was shown. Wording lives in a versioned content file in the repository (public text) |
-| `wording_hash` | SHA-256 of the exact text shown, so later edits cannot change what was agreed to |
-| `captured_at` | Server time |
-| `source` | The page and control, for example `/labs/kits/halvarre#download` |
-| `method` | `unticked_checkbox`, `double_opt_in_confirm`, `preference_centre`, `one_click_unsubscribe`, `staff_on_request`, `account_deletion` |
-| `evidence` | JSON: verification id, confirmation token id, request id, IP hash, user-agent family. No raw IP address |
-| `actor` | `self`, or the staff user who recorded a request made to them |
-| `locale` | Language of the wording shown |
+| Field | Meaning | In Phase II's ledger, or Labs addition |
+|---|---|---|
+| `id` | Primary key | Phase II |
+| `person` | The user, when there is one | Phase II |
+| `email_hash` | SHA-256 of the normalised address, so a withdrawal can be honoured before or after an account exists | Labs addition |
+| `purpose` | What the consent is for. Phase II has `marketing`; Labs proposes one sub-purpose per brand stream under it, for example `marketing:labs`, `marketing:academy`, `marketing:marketplace`. No ecosystem-wide catch-all (CE17) | Phase II; per-brand values a Labs addition |
+| `action` | `requested`, `confirmed`, `withdrawn`, recorded as append-only events (as `founder_decision_events`, `0009`), so the current state per person and purpose is the latest event | Labs addition (Phase II records `granted_at` and `withdrawn_at`; `requested` is the double opt-in's pending state) |
+| `wording_key`, `wording_version` | Which text was shown. Wording lives in a versioned content file in the repository (public text) | Phase II (wording version) |
+| `wording_hash` | SHA-256 of the exact text shown, so later edits cannot change what was agreed to | Labs addition |
+| `captured_at` | Server time | Phase II (`granted_at`, `withdrawn_at`) |
+| `source` | The page and control, for example `/labs/kits/halvarre#download` | Phase II |
+| `method` | `unticked_checkbox`, `double_opt_in_confirm`, `preference_centre`, `one_click_unsubscribe`, `staff_on_request`, `account_deletion` | Labs addition |
+| `evidence` | JSON: verification id, confirmation token id, request id, IP hash, user-agent family. No raw IP address | Labs addition |
+| `actor` | `self`, or the staff user who recorded a request made to them | Labs addition |
+| `locale` | Language of the wording shown | Labs addition |
 
-**Double opt-in, for marketing only.** A ticked box creates `requested`. The person then
+**Double opt-in, for marketing only** (Labs addition, for review). A ticked box creates `requested`. The person then
 confirms with a separate, clearly labelled action ("Yes, send me Labs release notes",
 example wording) in a confirmation message or in their signed-in preferences. Only
 `confirmed` allows promotional mail. Account verification, purchases and downloads never
@@ -204,10 +235,10 @@ welcome series) runs only if the opt-in text disclosed it at the point of consen
 |---|---|---|
 | Examples | Verification codes, "your download is ready" link, receipts, licence and account notices, security notices, a reply to the person's own request | Release notes, newsletters, lifecycle messages, product announcements, offers |
 | Legal basis (counsel confirms) | Needed to provide what the person asked for | Consent per stream |
-| Sending subdomain | `send.ascervon.com` (Phase X plan §4.3) | A second subdomain, for example `news.ascervon.com` (name proposed; DNS is a founder action) |
+| Sending subdomain | `send.ascervon.com` (Phase X plan §4.3) | A second subdomain, for example `news.ascervon.com` (Labs addition; name proposed; DNS is a founder action) |
 | Provider identity | The existing Resend domain and sending-only key | A separate domain and a separate sending-only key; whether a separate provider account is also needed is to be checked (not verified) |
-| `communications.purpose` | `transactional`, plus a new `resource_delivery` | A new `promotional` |
-| Policy action (`src/server/policy.ts`) | `communication.transactional`, `auto` today | A new `communication.promotional`, default `deny` (section 13) |
+| `communications.purpose` | `transactional` | Phase II's new `marketing` (COMMERCE-ECOSYSTEM §3.7) |
+| Policy action (`src/server/policy.ts`) | `communication.transactional`, `auto` today | A new `communication.promotional`, default `deny` (section 13; Labs addition, name open) |
 | Suppression | Hard bounces and complaints only | Unsubscribes, complaints, hard bounces, manual |
 | Content rule | No promotional content inside a transactional message: no cross-sell blocks in receipts or codes | Identifies the sender, states why the person receives it, one-click unsubscribe |
 
@@ -248,8 +279,8 @@ addresses. Agents see definitions and counts only (doc 30).
 
 | Customer event | Workspace effect | Existing code |
 |---|---|---|
-| Registers, verifies, downloads, saves | None in the CRM; aggregate counts in the private monthly report | — |
-| Submits an inquiry (signed in, or from a Labs page) | Company, contact and opportunity through the existing path; `customers.contact_id` set; source **"Labs resource"** with the resource key in `source_detail` | `/api/inquiry`, `ingestInquiry` and `sourceOf` in `src/server/crm.ts` (one new branch for `context.from = "labs"`) |
+| Registers, verifies, downloads, saves | None in the CRM pipeline: the workspace of one that signup creates is not a lead (doc 25 §10; Labs requirement, for review); aggregate counts in the private monthly report | — |
+| Submits an inquiry (signed in, or from a Labs page) | Company, contact and opportunity through the existing path; the user linked to the contact; source **"Labs resource"** with the resource key in `source_detail` | `/api/inquiry`, `ingestInquiry` and `sourceOf` in `src/server/crm.ts` (one new branch for `context.from = "labs"`) |
 | Signed-in inquiry form | Name and email prefilled; the person still submits | `src/content/intake.ts` context fields |
 | Purchase | Contact created or matched by verified email; order on its timeline; staff notified | `notifyStaff` in `src/server/comms.ts`; `activities` (CE13) |
 | Contact page | A read-only panel: linked customer, library summary, stream consents with dates | `src/app/workspace/(app)/contacts` |
@@ -260,19 +291,27 @@ no bulk export) is the only new workspace page.
 
 ## 10. Unsubscribe and suppression
 
-- Every promotional message carries a visible unsubscribe link that works without signing in
-  (a signed, single-purpose token), plus `List-Unsubscribe` with an HTTPS URL and
-  `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058).
-- A person can leave one stream or all. The withdrawal is recorded at once as a consent event
-  and a suppression row; counsel confirms any legal deadline (section 7, question 4).
-- **Suppression table** (`email_suppressions`): `email_hash`, `scope` (`all`, `promotional`,
-  `promotional:<brand>`), `reason` (`unsubscribe`, `complaint`, `hard_bounce`, `manual`,
-  `deletion`), `source`, `created_at`. Checked inside `sendEmail` (`src/server/comms.ts`)
-  before any provider call, so no code path can skip it.
-- **Provider events feed it.** `receiveResendWebhook` and `applyDeliveryEvent` already map
-  `email.bounced` and `email.complained` to delivery states. Proposed additions: a complaint
-  suppresses all promotional streams; a hard bounce suppresses everything to that address
-  until the person re-verifies it.
+**What Phase II phase 0 already provides** (COMMERCE-ECOSYSTEM §3.7 and §5), and this
+document relies on: the `suppressions(email, reason, at)` list; the `marketing` purpose,
+which requires a current consent and no suppression; an unsubscribe route with a signed
+token; `List-Unsubscribe` header support in the Resend adapter; and hard bounces and
+complaints blocking further sends. It ships with the services launch.
+
+**Labs additions, for the Phase II owner's review:**
+
+- The unsubscribe link works without signing in, and the headers include
+  `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058) beside the HTTPS
+  `List-Unsubscribe` URL.
+- A person can leave one brand stream or all. The withdrawal is recorded at once as a consent
+  event and a suppression row; counsel confirms any legal deadline (section 7, question 4).
+- **Suppression fields** added to Phase II's list: `email_hash` (the address kept as a hash),
+  `scope` (`all`, `marketing`, `marketing:<brand>`), reasons `manual` and `deletion` beside
+  `unsubscribe`, `complaint` and `hard_bounce`, and `source`. Checked inside `sendEmail`
+  (`src/server/comms.ts`) before any provider call, so no code path can skip it.
+- **Provider events.** `receiveResendWebhook` and `applyDeliveryEvent` already map
+  `email.bounced` and `email.complained` to delivery states, and Phase II phase 0 makes them
+  block sends. Proposed scope rules: a complaint suppresses every marketing stream; a hard
+  bounce suppresses everything to that address until the person re-verifies it.
 - Re-subscribing needs a new double opt-in. Suppressions survive account deletion as hashes,
   so a deleted person is not mailed again (counsel to confirm).
 
@@ -318,11 +357,17 @@ measured yet.
 **CSP:** Turnstile loads a script and a frame from Cloudflare. The site's CSP in
 `next.config.ts` has `frame-src 'none'`, so the registration routes need a scoped exception,
 applied by the Phase II owner (CE11). The exact directives are to be verified against
-Cloudflare's documentation when built.
+Cloudflare's documentation when built. Turnstile is a Labs addition, for the Phase II
+owner's review; it is the only CSP change Labs asks for. Checkout needs none, because Stripe
+hosted Checkout is a redirect (COMMERCE-ECOSYSTEM §3.4).
 
 ## 13. Outbound: OFF
 
-Every stream needs three independent locks. **All are off today, and this plan turns none on.**
+Phase II gates marketing mail on the founder's outbound email activation (COMMERCE-ECOSYSTEM
+§4, phase 1). Labs proposes, as an addition for the Phase II owner's review, that every
+stream needs three independent locks. **All are off today, and this plan turns none on.**
+The new key and switch names below are proposals; they may be named after Phase II's
+`marketing` purpose.
 
 | Lock | Transactional (customer flows) | Promotional |
 |---|---|---|
@@ -336,24 +381,29 @@ Consequences:
   registered-tier items cannot be delivered. Gates ship only after the founder enables
   transactional email for customer flows (CE6). Until then, whether registered-tier items are
   unavailable or temporarily public is CE19 (recommended: unavailable, labelled "coming").
-- **Promotional email stays off** through Phases 0 to 3 of doc 31. Phase 4 builds it with the
-  switch off, and the founder enables it separately after counsel's review.
-- A customer-accounts switch (`CUSTOMER_ACCOUNTS`, new, default off) hides every registration
+- **Promotional email stays off.** Doc 31 step LS4 builds the Labs additions inside Phase II
+  phase 1, on top of Phase II's phase 0 ledgers, with the switch off; the founder enables it
+  separately after counsel's review.
+- A customer-accounts switch (`CUSTOMER_ACCOUNTS`, new, default off; Labs addition) hides every registration
   surface, so the platform can ship dark and be tested on staging with test records
   (`is_test`), which never receive real email (existing rule in `src/server/comms.ts`).
 
 ## 14. Proposed schema additions
 
-One append-only migration per phase in `src/server/db/schema.ts`, numbered after `0009` and
-coordinated with the platform owner, valid on SQLite and Postgres as the file requires.
-Every table carries `is_test`.
+The base tables are Phase II's and are built by its owner (CE18): the kind `customer` on
+`users`, organisations through the existing company scoping, `consents`, `suppressions`,
+`products`, `editions`, `prices`, `entitlements`, orders and subscriptions
+(COMMERCE-ECOSYSTEM §3). The table below lists only what Labs adds on top, for the Phase II
+owner's review, by Phase II phase. Each addition goes into that owner's migrations in
+`src/server/db/schema.ts`, valid on SQLite and Postgres as the file requires, and carries
+`is_test`.
 
-| Phase (doc 31) | Tables |
+| Phase II phase (doc 31 step) | Labs additions |
 |---|---|
-| 2 | `customers`, `customer_sessions`, `customer_verifications`, `customer_interests`, `consent_records`, `email_suppressions`, `catalogue_items`, `entitlements`, `entitlement_events`, `download_events`, `saved_items` |
-| 3 | `orders`, `order_lines` |
-| 4 | `segments`, `campaigns` (drafts, approvals, send records) |
-| 5 | `customer_teams`, `team_members`, subscription fields |
+| 0 (with Phase II's own work) | Consent fields of section 6 (`email_hash`, `action` events, `wording_hash`, `method`, `evidence`, `actor`, `locale`); suppression fields of section 10 (`email_hash`, `scope`, `source`) |
+| 1 (LS4) | `segments`, `campaigns` (drafts, approvals, send records) |
+| 2 (LS2, LS3) | `customer_interests`; origin fields on the user; `entitlement_events`; `download_events`; `saved_items`; file location and checksum per product version |
+| 3 (LS5) | Seat assignment within an organisation's entitlement |
 
 ## 15. What is reused
 
@@ -375,13 +425,13 @@ Every table carries `is_test`.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| CE1 | The narrow reading of §05 and the gate table in section 2.2 (doc 27 §4 applies the same reading) | Gate only packaged downloads, complete reports and saved items; and decide whether the distribution repository carries packaged sites |
-| CE5 | Passwordless customer accounts | Yes |
-| CE6 | Enable transactional email for customer flows (extend `act.outbound_email`) | Only when Phase 2 is ready on staging |
+| CE1 | The narrow reading of §05 (E13) and the gate table in section 2.2 (doc 27 §4 and COMMERCE-ECOSYSTEM §6 item 1 apply the same reading; section 1.2) | Gate only packaged downloads, complete reports and saved items; and decide whether the distribution repository carries packaged sites |
+| CE5 | Passwordless sign-in for kind `customer`, as an option on the one `users` table (the plan is Phase II's password and MFA rules) | The founder's choice; either way there is one identity |
+| CE6 | Enable transactional email for customer flows (extend `act.outbound_email`) | Only when step LS2 is ready on staging |
 | CE7 | The promotional subdomain and provider identity; activation key `act.promotional_email` | Separate subdomain; stays off until counsel has reviewed |
 | CE8 | Amend D6 so first-party library events may segment consenting subscribers | Founder's choice; declared interests alone work without it |
 | CE9 | Retention periods and any inactivity rule | With counsel |
 | CE10 | A private R2 bucket for resource files | Yes, in the existing account |
 | CE11 | Turnstile and its scoped CSP exception | Yes, applied by the Phase II owner |
-| CE17 | Interest topics and one promotional stream per brand | Yes, no ecosystem-wide stream |
+| CE17 | Interest topics and one promotional stream per brand (per-brand purposes under Phase II's `marketing`) | Yes, no ecosystem-wide stream |
 | CE19 | What registered-tier items show while accounts are off | Unavailable, labelled "coming" |

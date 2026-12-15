@@ -159,7 +159,7 @@ fixed in the free item, never held back for a paid one.
 
 **Gaps common to every row** (not repeated below): a counsel-drafted commercial licence
 (`COUNSEL-BRIEF.md` D-6, questions C7 and C8); checkout, entitlements and delivery on the
-shared platform (doc 25 §7 and §9, doc 31 Phase 3); premium source kept outside every public
+shared platform (doc 25 §7 and §9, doc 31 step LS3); premium source kept outside every public
 repository (doc 21 G4; founder decision E9 intends a private repository); a written support
 and refund policy (G6); premium documentation and verification to the doc 15 standard; prices
 set privately (G7). Effort figures are **estimates** in person-hours for the Labs work only,
@@ -187,8 +187,8 @@ excluding the platform work in doc 31 and counsel's time.
 
 ## 6. Fastest path to launch: five offers
 
-Each path below assumes the platform work in doc 31 (Phase 2 for accounts and gated
-downloads, Phase 3 for purchases, Phase 5 for subscriptions). This document does not design
+Each path below assumes the platform work in doc 31 (step LS2 for accounts and gated
+downloads, LS3 for purchases, LS5 for subscriptions, inside Phase II's commerce phases). This document does not design
 that infrastructure. "Weeks" are **estimates** of elapsed Labs work for one person, beside the
 platform work, and assume founder decisions arrive when needed. Doc 21's gates G1 and G2
 (free collections public and maintained for a set period; measured signals) also apply
@@ -196,10 +196,10 @@ before any paid offer; their thresholds are the founder's (doc 21 §7 item 6).
 
 | Offer | Fastest honest form | Built from | Critical path | Labs effort (estimate) | Position |
 |---|---|---|---|---|---|
-| **Premium components** | One composed collection from the ten existing components, one-time licence with an update period | Section 5, "the ten together" | Counsel D-6; doc 31 Phase 3; private registry (optional at first: a packaged download can be the first delivery) | 6 to 8 weeks | **First** |
-| **Website templates** | The Fenholm site as a production template | W1 | Professional name search (C13); licence split (D-2, D-3); Phase 3 | 3 to 5 weeks | Second |
+| **Premium components** | One composed collection from the ten existing components, one-time licence with an update period | Section 5, "the ten together" | Counsel D-6; doc 31 step LS3; private registry (optional at first: a packaged download can be the first delivery) | 6 to 8 weeks | **First** |
+| **Website templates** | The Fenholm site as a production template | W1 | Professional name search (C13); licence split (D-2, D-3); doc 31 step LS3 | 3 to 5 weeks | Second |
 | **Branding kits** | Production editions of the two kits, then the mark-free brand system template | K3, K5 | Asset licence D-1 is the blocker; name decision; C11 for bundled fonts | 3 to 6 weeks | Third, gated by counsel |
-| **Labs Pro** | Before subscription billing exists: a one-time **all-access pass with a year of releases and updates**, sold on Phase 3's purchase path; it becomes the Labs Pro subscription when Phase 5 exists (doc 28 §3.1) | All premium items above | At least two premium products and a funded release cadence (doc 21 §3.9); Phase 5 for true recurrence | 1 to 2 weeks beyond the products | Fourth |
+| **Labs Pro** | Before subscription billing exists: a one-time **all-access pass with a year of releases and updates**, sold on step LS3's purchase path; it becomes the Labs Pro subscription when step LS5 exists (doc 28 §3.1) | All premium items above | At least two premium products and a funded release cadence (doc 21 §3.9); step LS5 for true recurrence | 1 to 2 weeks beyond the products | Fourth |
 | **Software starter kits** | A fresh starter that implements proven patterns, never an extraction (below) | Patterns in `src/server/` | Named maintainer; security review per release; doc 21 §3.6 | 4 to 8 weeks per starter, plus review | Last |
 
 **What existing code could become a starter kit (checked, 15 Dec 2026).** Read only, in

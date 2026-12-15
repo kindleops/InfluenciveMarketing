@@ -136,7 +136,7 @@ proposes for Labs work; the founder can set it lower.
 | Boundary | Draft only; no mass-generated pages, no doorway pages (doc 22 §14); one resource, one page |
 | Ceiling | Level 0, D1 |
 | Evidence before any step | Task type L4 certified; drafts pass the site's near-duplicate and content-honesty gates |
-| Dependencies | Labs published (doc 31 Phase 0); search connector verified for Ascervon (today it was written for another business, WORKFORCE §1) |
+| Dependencies | Labs published (doc 31 step LS0); search connector verified for Ascervon (today it was written for another business, WORKFORCE §1) |
 
 ### 3.7 Segmentation
 
@@ -148,7 +148,7 @@ proposes for Labs work; the founder can set it lower.
 | Boundary | Definitions and counts only; never member lists, addresses or individual histories (`sensitive_data`) |
 | Ceiling | Level 0 |
 | Evidence before any step | None proposed: this function stays draft-only |
-| Dependencies | Doc 31 Phase 4; CE8 |
+| Dependencies | Doc 31 step LS4; CE8 |
 
 ### 3.8 Lifecycle marketing
 
@@ -160,7 +160,7 @@ proposes for Labs work; the founder can set it lower.
 | Boundary | Draft only. Sending is `external_communication`, a hard limit, and the promotional policy action cannot be set to `auto` (doc 26 §13) |
 | Ceiling | Level 0, permanently |
 | Evidence before any step | Not applicable: no autonomy step is proposed |
-| Dependencies | Doc 31 Phase 4; counsel's review (doc 26 §7) |
+| Dependencies | Doc 31 step LS4; counsel's review (doc 26 §7) |
 
 ### 3.9 Support
 
@@ -172,7 +172,7 @@ proposes for Labs work; the founder can set it lower.
 | Boundary | Draft only; packets redacted (WORKFORCE §8.5); refunds are `financial_transaction` |
 | Ceiling | Level 0. This evaluation proposes no sending authority for Labs support: a person sends every reply. The existing framework's level-1 inbound grant (WORKFORCE §6 phase 4: verified conversation-quality evaluation, a channel grant, monitoring of every conversation, founder decision per channel) is not proposed here and would be a separate founder decision outside this plan |
 | Evidence before any step | Task type L7 certified (drafts only) |
-| Dependencies | A support channel and policy (doc 21 G6); doc 31 Phase 3 |
+| Dependencies | A support channel and policy (doc 21 G6); doc 31 step LS3 |
 
 ### 3.10 Product improvement
 
@@ -196,7 +196,7 @@ proposes for Labs work; the founder can set it lower.
 | Boundary | Read-only aggregates; never customer rows, never price or margin values (WORKFORCE §9 gives agents no amounts) |
 | Ceiling | Level 0, permanently (WORKFORCE §6 "Never: A10 beyond read-only reports") |
 | Evidence before any step | Task type L6 certified (figures reproduced from the queries) |
-| Dependencies | Doc 31 Phases 1 to 3 produce the data |
+| Dependencies | Doc 31 steps LS1 to LS3 produce the data |
 
 ## 4. Proposed Labs task types for certification
 
@@ -221,7 +221,7 @@ Added to AUTONOMY-PATHWAY §2's list, with the same record-keeping. None is cert
 | 2 | A5 resource patches (3.1), catalogue drafts (3.5), A6 captures (3.2) | L1, L3 at D1 |
 | 3 | A7 organic content drafts (3.6); A10 report drafts (3.11) | Labs published; L4, L6 |
 | 4 | A9 and A3 support drafts (3.9); A1 synthesis (3.10) | A support channel exists; L7 |
-| 5 | A7 segment and lifecycle drafts (3.7, 3.8) | Doc 31 Phase 4 built, with the promotional switch still off |
+| 5 | A7 segment and lifecycle drafts (3.7, 3.8) | Doc 31 step LS4 built, with the promotional switch still off |
 
 No step moves an agent above draft, propose or D1, and no step involves publishing, sending
 or spending. Every step is a founder decision recorded in the decision register.

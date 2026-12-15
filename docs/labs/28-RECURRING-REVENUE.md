@@ -118,11 +118,11 @@ published vendor prices for each driver are in section 4.
 - **Risks:** if releases slow, members pay for nothing new and the plan becomes the thing doc
   21 §3.9 warns about. The sampled component libraries mostly sell one-time "lifetime"
   access (section 5), which sets buyer expectations. Subscription billing, dunning and
-  sales tax on digital subscriptions across jurisdictions add work (doc 31 Phase 5).
+  sales tax on digital subscriptions across jurisdictions add work (doc 31 step LS5).
 - **Verdict: later, with a fast honest bridge.** The subscription waits until at least two
   premium products exist and a release cadence is funded (doc 21 §3.9). Before subscription
   billing exists, the same value can be sold once as an **all-access pass with a year of
-  releases and updates** on the purchase path (doc 31 Phase 3); renewing it is Labs Pro
+  releases and updates** on the purchase path (doc 31 step LS3); renewing it is Labs Pro
   (doc 27 §6).
 
 **Labs Pro entitlement design (structure; prices are private).**
@@ -132,7 +132,7 @@ published vendor prices for each driver are in section 4.
 | Premium catalogue | Every premium item (collections, templates, production kit editions, documents, motion and material libraries, starters if any), current and released during membership | Listed on one public page with each item's release date |
 | New releases | Every premium release during membership, on the day it is released to buyers | "Early access" applies only to premium items, never to free ones (doc 21 §3.9) |
 | Updates | Updates to every premium item while subscribed | Release notes show what each period delivered |
-| Licence | Commercial scope (section 2.1) for one named person; Team and Agency variants per seat (3.6, 3.7) | Licence text shown and accepted before payment (doc 31 Phase 3) |
+| Licence | Commercial scope (section 2.1) for one named person; Team and Agency variants per seat (3.6, 3.7) | Licence text shown and accepted before payment (doc 31 step LS3) |
 | After cancelling | Everything downloaded while subscribed stays licensed, at the version received | Section 1, rule 1 |
 | Delivery | Private registry token and library downloads (doc 25 §7, doc 26 §5) | Checked on the server at each access (doc 25 §7 rule 1) |
 | Composer Pro | Included, if the founder approves it (3.3) | Composer itself stays free and complete |
@@ -234,7 +234,7 @@ to pricing for existing members when list prices change.
 - **Cost drivers:** as 3.1, plus seat administration, invoices and purchase orders.
 - **Support:** a shared queue; billing questions (seat changes, invoices).
 - **Risks:** seat counting for copied code is hard to verify; the account platform must support
-  organisations (doc 26).
+  organisations, which the Phase II design gives every buyer (doc 25 §6 and §7).
 - **Verdict: later**, with Labs Pro. The team *licence* for one-time items comes with 3.5.
 
 ### 3.7 Agency memberships
@@ -380,12 +380,12 @@ Observations (from this sample only, not findings about the market):
 
 | # | Model | Kind | Verdict | Condition |
 |---|---|---|---|---|
-| 3.1 | Labs Pro membership | Subscription | **Later**, with an all-access pass as the bridge | Two or more premium products; cadence funded; doc 31 Phase 5 |
+| 3.1 | Labs Pro membership | Subscription | **Later**, with an all-access pass as the bridge | Two or more premium products; cadence funded; doc 31 step LS5 |
 | 3.2 | Premium component subscriptions | Subscription | **Not recommended** | Fold into Labs Pro |
 | 3.3 | Composer Pro | Part of Labs Pro | **Later, conditional** | Doc 17 ruling reversed; review passed; measured return use; C5, C6 |
 | 3.4 | Advanced creative tools | Inside Labs Pro (running cost) | **Later** | Free tools public and measured; doc 06 cost line first |
 | 3.5 | Commercial resource licensing | Licence, one-time | **Recommend, first** | G3, G5, G6 (doc 21 §5) |
-| 3.6 | Team memberships | Subscription per seat | **Later** (team licence comes with 3.5) | With Labs Pro; organisations in doc 26 |
+| 3.6 | Team memberships | Subscription per seat | **Later** (team licence comes with 3.5) | With Labs Pro; organisations and seats in doc 25 §6 and §7 |
 | 3.7 | Agency memberships | Subscription per seat | **Later** (agency licence comes with 3.5) | With Labs Pro; counsel on client handover |
 | 3.8 | Enterprise licensing | Licence for a term | **Later, on request** | Through Consulting; counsel |
 | 3.9 | Continuous resource updates | One-time plus optional renewal | **Recommend** | With the first premium product |
