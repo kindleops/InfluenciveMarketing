@@ -151,7 +151,10 @@
 }
 @keyframes tick { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .tickT { font-family: var(--s3-mono); font-size: 13px; color: var(--h-brass-l); flex: none; }
-.tickCtl { display: flex; gap: 2px; }
+.tickCtl { display: flex; gap: 10px; }
+/* 34px to the eye, 44px to the finger. */
+.tickCtl button { position: relative; }
+.tickCtl button::after { content: ""; position: absolute; inset: -5px; }
 .tickCtl button {
   width: 34px;
   height: 34px;

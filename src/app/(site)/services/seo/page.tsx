@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DemoChapter } from "@/components/demo/DemoChapter";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { RelatedRail } from "@/components/landing/Landing";
 import { JsonLd } from "@/components/seo/blocks";
 import { archivo, plexMono, schibsted } from "@/components/stage3/fonts";
 import { SeoView } from "@/components/stage3/seo/SeoView";
 import "@/components/stage3/tokens.css";
+import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
@@ -22,7 +24,8 @@ import { pageMetadata } from "@/seo/site";
  * Kept from the template, from the same registry entry: title, description
  * and canonical; the Service, BreadcrumbList and FAQPage JSON-LD; the
  * breadcrumbs; the FAQs and the answers; the industry pages; /start?need=;
- * "Keep reading"; and the shared close. The template's own Convert stepped
+ * "Keep reading"; the second demonstration, answer readiness (#demo-aeo,
+ * linked from the services index and the capabilities data); and the shared close. The template's own Convert stepped
  * aside there (its only secondary was #faq), so it is not rendered here.
  *
  * Restore the template for this URL by deleting this folder.
@@ -53,6 +56,7 @@ export default function SeoServicePage() {
       <div className={`s3-root ${archivo.variable} ${schibsted.variable} ${plexMono.variable}`}>
         <SeoView page={p} shell="site" />
       </div>
+      <DemoChapter id="aeo" anchor="demo-aeo" start={{ label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[p.discipline]}` }} service={p.name} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
       <ProjectCTA />
     </>
