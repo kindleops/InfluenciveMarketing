@@ -1,21 +1,8 @@
 /* Technical considerations, each with a small drawing of the mechanism. */
 
+import { ISSUE, type IssueId } from "./model";
 import s from "./considerations.module.css";
 
-function Rendering() {
-  return (
-    <svg viewBox="0 0 160 72" aria-hidden="true">
-      <rect x="4" y="8" width="66" height="56" rx="4" className={s.box} />
-      <rect x="90" y="8" width="66" height="56" rx="4" className={s.box} />
-      {[18, 28, 38].map((y) => <line key={y} x1="12" x2="60" y1={y} y2={y} className={s.ln} />)}
-      {[18, 28, 38].map((y) => <line key={y} x1="98" x2="146" y1={y} y2={y} className={s.ln} />)}
-      <line x1="12" x2="44" y1="50" y2="50" className={s.gap} />
-      <line x1="98" x2="146" y1="48" y2="48" className={s.hi} />
-      <line x1="98" x2="132" y1="56" y2="56" className={s.hi} />
-      <path d="M72 36 h14 m-4 -4 l4 4 l-4 4" className={s.ln} />
-    </svg>
-  );
-}
 function Chain() {
   return (
     <svg viewBox="0 0 160 72" aria-hidden="true">
@@ -36,18 +23,6 @@ function Depth() {
       {[10, 22, 50, 62].map((y) => <circle key={y} cx="93" cy={y} r="3" className={s.okDot} />)}
       <circle cx="140" cy="36" r="4" className={s.orphan} />
       <text x="140" y="56" className={s.t}>no path</text>
-    </svg>
-  );
-}
-function Facets() {
-  return (
-    <svg viewBox="0 0 160 72" aria-hidden="true">
-      <rect x="6" y="28" width="30" height="16" rx="3" className={s.okBox} />
-      {Array.from({ length: 24 }, (_, k) => {
-        const x = 56 + (k % 8) * 12, y = 10 + Math.floor(k / 8) * 20;
-        return <rect key={k} x={x} y={y} width="8" height="12" rx="2" className={k % 9 === 0 ? s.okBox : s.ghost} />;
-      })}
-      <path d="M36 36 C46 36 46 16 54 16 M36 36 H54 M36 36 C46 36 46 56 54 56" className={s.ln} />
     </svg>
   );
 }
@@ -88,62 +63,42 @@ function Vitals() {
     </svg>
   );
 }
-function Logs() {
-  return (
-    <svg viewBox="0 0 160 72" aria-hidden="true">
-      {[12, 24, 36, 48, 60].map((y, k) => (
-        <g key={y}>
-          <text x="8" y={y + 3} className={s.code}>{["GET /", "GET /?sort=price", "GET /?sort=price&p=2", "GET /services/", "GET /?sort=name"][k]}</text>
-          {k % 2 === 1 || k === 4 ? <line x1="118" x2="152" y1={y} y2={y} className={s.warn} /> : <line x1="118" x2="140" y1={y} y2={y} className={s.okLn} />}
-        </g>
-      ))}
-    </svg>
-  );
-}
-function Migration() {
-  return (
-    <svg viewBox="0 0 160 72" aria-hidden="true">
-      {[14, 30, 46, 62].map((y) => <rect key={y} x="8" y={y - 6} width="42" height="11" rx="2" className={s.box} />)}
-      {[14, 30, 46, 62].map((y) => <rect key={y} x="110" y={y - 6} width="42" height="11" rx="2" className={s.okBox} />)}
-      {[14, 30, 46, 62].map((y, k) => <path key={y} d={`M50 ${y} C80 ${y} 80 ${[30, 14, 62, 46][k]} 110 ${[30, 14, 62, 46][k]}`} className={s.ln} />)}
-    </svg>
-  );
-}
-function Answers() {
-  return (
-    <svg viewBox="0 0 160 72" aria-hidden="true">
-      <rect x="8" y="12" width="64" height="48" rx="4" className={s.box} />
-      <line x1="16" x2="62" y1="24" y2="24" className={s.hi} />
-      <line x1="16" x2="52" y1="34" y2="34" className={s.ln} />
-      <line x1="16" x2="58" y1="44" y2="44" className={s.ln} />
-      <path d="M76 36 h20" className={s.dash} />
-      <circle cx="122" cy="36" r="22" className={s.ghostRing} />
-      <text x="122" y="40" className={s.t}>?</text>
-    </svg>
-  );
-}
 
-const ITEMS: { t: string; d: string; art: () => React.ReactElement }[] = [
-  { t: "Rendering", d: "Links and markup that arrive only after JavaScript are found on a later rendering pass, if at all. We compare server HTML with the rendered DOM on every template and move what matters into the first response.", art: Rendering },
-  { t: "Canonicals and redirects", d: "A canonical has to name a 200, self-referencing URL. Chains and loops spend crawl requests and blur which address should rank. Every hop is mapped and removed where it can be.", art: Chain },
-  { t: "Internal linking and depth", d: "Equity follows links. Pages more than three clicks from home, or reachable only from the sitemap, are read as less important. Hubs and related links are designed, not left to the CMS.", art: Depth },
-  { t: "Faceted navigation and parameters", d: "Filters and sort orders can turn one category into thousands of URLs. We decide which combinations deserve indexing and close the rest with links, canonicals and robots rules, in that order.", art: Facets },
-  { t: "Templates at scale", d: "Location, integration and comparison pages need something no other page says. Quality gates in the build stop near-duplicates from shipping, which is how York ended up folded into Leeds.", art: Templates },
-  { t: "Structured data", d: "Valid markup makes a page eligible for rich results. It does not secure them, and we report it that way. Markup goes in the server response, generated from the same data as the page.", art: Schema },
-  { t: "Core Web Vitals by template", d: "Field data at p75 (three visits in four are faster), read per template, and fixed where the template is built. One change to the service hero moves six URLs at once.", art: Vitals },
-  { t: "Server logs and crawl budget", d: "Logs show what crawlers actually request, not what a tool simulates. On large sites that is where wasted crawl on parameters and old URLs shows up.", art: Logs },
-  { t: "Migrations", d: "A redirect map for every URL that earns links or traffic, parity checks on titles, canonicals and markup, and crawls before and after launch, so a replatform keeps what the old site earned.", art: Migration },
-  { t: "AI answers", d: "We make entities and answers easy to extract and cite: one name, one address, facts in the markup. Nobody controls what an external AI system says, and no one should promise otherwise.", art: Answers },
+/* Only the mechanisms the example crawl actually exhibits, each linked to its
+   row (or rows) in the issue register above. Rendering, faceted navigation,
+   server logs, migrations and AI answers are still part of every audit (see
+   the FAQ and the method), but this example does not show them, so the band
+   does not list them; their entries and drawings are in git history. */
+const ITEMS: { t: string; d: string; art: () => React.ReactElement; refs: IssueId[] }[] = [
+  { t: "Canonicals and redirects", d: "A canonical should name a URL that answers 200 and is the version you want indexed; on most pages that is the page itself. Chains and loops spend crawl requests and send mixed signals about which address is preferred. Every hop is mapped and removed where it can be.", art: Chain, refs: ["canonical", "broken"] },
+  { t: "Internal linking and depth", d: "Equity follows links. A page reachable only from the sitemap has no click path and receives almost none of it, as the orphan service page in this example shows. Hubs and related links are designed, not left to the CMS.", art: Depth, refs: ["orphan"] },
+  { t: "Core Web Vitals by template", d: "Field data at p75 (three page loads in four are at least this fast), read per template, and fixed where the template is built. In this example one change to the service hero moves six URLs at once.", art: Vitals, refs: ["lcp"] },
+  { t: "Templates at scale", d: "Location, integration and comparison pages need something no other page says. Without a quality gate in the build, near-duplicates ship: in this example, that is how York ended up folded into Leeds.", art: Templates, refs: ["thin"] },
+  { t: "Structured data", d: "Valid markup makes a page eligible for rich results. It does not secure them, and we report it that way. Markup goes in the server response, generated from the same data as the page.", art: Schema, refs: ["schema"] },
 ];
+
+/** The register row a finding lives in: issue-register.csv gives each row this id. */
+export const registerRowId = (code: string) => code.toLowerCase();
 
 export function Considerations() {
   return (
     <ol className={s.list}>
-      {ITEMS.map(({ t, d, art: Art }, k) => (
+      {ITEMS.map(({ t, d, art: Art, refs }, k) => (
         <li key={t}>
           <span className={s.idx}>{String(k + 1).padStart(2, "0")}</span>
           <h3>{t}</h3>
           <p>{d}</p>
+          <p className={s.refs}>
+            <span>In the example crawl</span>
+            {refs.map((id) => {
+              const i = ISSUE[id];
+              return (
+                <a key={id} href={`#${registerRowId(i.code)}`}>
+                  <b>{i.code}</b> {i.title} · {i.urls.length} URL{i.urls.length > 1 ? "s" : ""}
+                </a>
+              );
+            })}
+          </p>
           <div className={s.art}><Art /></div>
         </li>
       ))}

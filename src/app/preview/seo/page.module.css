@@ -87,7 +87,8 @@
 /* ---- Technical considerations: graphite band ---- */
 .tech { padding: 112px var(--s3-gutter) 120px; background: #12181a; color: #eef1ef; }
 .tech > * { max-width: calc(var(--s3-max) - 2 * var(--s3-gutter)); margin-left: auto; margin-right: auto; }
-.techHead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 64px; align-items: end; margin-bottom: 56px; }
+.techBody { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 32px 72px; align-items: start; }
+.techHead { display: grid; gap: 24px; position: sticky; top: 120px; }
 .tech .secLead { color: #a9b3b0; }
 
 /* ---- Method ---- */
@@ -138,7 +139,9 @@
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 104px; }
   .productMeta { grid-template-columns: minmax(0, 1fr); }
   .viewKey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .secHead, .techHead { grid-template-columns: minmax(0, 1fr); }
+  .secHead { grid-template-columns: minmax(0, 1fr); }
+  .techBody { grid-template-columns: minmax(0, 1fr); }
+  .techHead { position: static; margin-bottom: 24px; }
   .table > figure:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }
   .fitGrid { grid-template-columns: minmax(0, 1fr); }
   .close { grid-template-columns: minmax(0, 1fr); }

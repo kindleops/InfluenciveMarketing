@@ -30,7 +30,7 @@ export function IssueRegister() {
             {ORDER.map((id) => {
               const i = ISSUE[id];
               return (
-                <tr key={id}>
+                <tr key={id} id={i.code.toLowerCase()}>
                   <td data-label="ID"><code>{i.code}</code></td>
                   <th scope="row"><span data-sev={i.severity} className={s.sev} />{i.title}<span className={s.why}>{i.why}</span></th>
                   <td className={s.n} data-label="URLs">{i.urls.length}</td>

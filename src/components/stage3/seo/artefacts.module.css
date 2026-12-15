@@ -68,7 +68,13 @@ td .path:not([data-ok]) { color: #965a09; }
 .vafter { position: absolute; top: -3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid #12704d; background: #fff; }
 .vval { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
 
+/* A register row reached from "Where search problems actually live". */
+.table tbody tr[id] { scroll-margin-top: 104px; }
+.table tbody tr:target { background: #ecf4ef; box-shadow: inset 3px 0 0 #12704d; }
+.table tbody tr:target > :first-child { padding-left: 10px; }
+
 @media (max-width: 699px) {
+  .stack tr:target { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .stack, .stack tbody { display: block; }
   .stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 0; border-bottom: 1px solid #efede7; }

@@ -116,11 +116,13 @@ export default function SeoFlagship() {
         </section>
 
         <section className={s.tech} aria-labelledby="tech-h">
-          <div className={s.techHead}>
-            <h2 id="tech-h" className={s.h2}>Where search problems actually live.</h2>
-            <p className={s.secLead}>Ten mechanisms we check on every engagement. Most ranking problems are one of these, upstream of any single page.</p>
+          <div className={s.techBody}>
+            <div className={s.techHead}>
+              <h2 id="tech-h" className={s.h2}>Where search problems actually live.</h2>
+              <p className={s.secLead}>The mechanisms behind the six findings in the example crawl. Each sits upstream of any single page, and each links to its row in the issue register.</p>
+            </div>
+            <Considerations />
           </div>
-          <Considerations />
         </section>
 
         <section className={s.method} aria-labelledby="method-h">
