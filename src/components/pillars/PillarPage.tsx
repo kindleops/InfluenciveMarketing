@@ -165,7 +165,7 @@ export function PillarPage({ id }: { id: PillarId }) {
         </div>
       </Chapter>
 
-      <Convert
+      <Convert stepAside
         tone={tone}
         title={[`Start with ${p.name}.`, "Or start with the problem."]}
         text={`Tell us what is slowing the business down. If ${p.name} is the right place to begin, we’ll say so, and if another pillar comes first, we’ll say that too.`}

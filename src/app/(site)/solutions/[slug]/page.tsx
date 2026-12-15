@@ -60,7 +60,7 @@ export default async function SolutionLanding({ params }: Props) {
       <Chapter id="deliverables" eyebrow="What you get" title={["Deliverables and", "what we track."]} light tone="blue" raised>
         <Duo a={{ title: "Deliverables", items: p.deliverables }} b={{ title: "Measures", items: p.measures }} />
       </Chapter>
-      <Convert title={["Start with", "a first read."]} text="Tell us what’s in the way. You’ll hear back from someone senior with a view on where to start — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside title={["Start with", "a first read."]} text="Tell us what’s in the way. You’ll hear back from someone senior with a view on where to start — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
       <ProjectCTA />

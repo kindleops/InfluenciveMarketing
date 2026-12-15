@@ -104,7 +104,7 @@ export default async function MarketLanding({ params }: Props) {
         </Chapter>
       )}
 
-      <Convert tone={tone} title={["Growing in", `${p.city.split(/[–,]/)[0]}?`]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view — on your hours." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside tone={tone} title={["Growing in", `${p.city.split(/[–,]/)[0]}?`]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view — on your hours." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated({ ...p.related, services: p.services }, path).slice(0, 8)} />
       <ProjectCTA />

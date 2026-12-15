@@ -63,7 +63,7 @@ export default async function UseCaseLanding({ params }: Props) {
       <Chapter id="checklist" eyebrow="Checklist" title={["Before, during", "and after."]} light tone="blue" raised>
         <TickList items={p.checklist} storageKey={`use-case:${p.slug}`} label="done" />
       </Chapter>
-      <Convert tone="teal" title={["In the middle", "of this now?"]} text="Tell us where things stand. Someone senior will read it and reply with what they’d do first." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside tone="teal" title={["In the middle", "of this now?"]} text="Tell us where things stand. Someone senior will read it and reply with what they’d do first." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
       <ProjectCTA />

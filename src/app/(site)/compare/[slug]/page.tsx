@@ -57,7 +57,7 @@ export default async function ComparePage({ params }: Props) {
         <Verdict label="Our view" text={p.verdict} />
       </Chapter>
       {p.slug === "seo-vs-ppc" && <ModelChapter tone="violet" />}
-      <Convert tone="violet" title={["Still weighing", "it up?"]} text="Tell us about the business and what you’re deciding between. We’ll give you our honest read — including when the answer isn’t us." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside tone="violet" title={["Still weighing", "it up?"]} text="Tell us about the business and what you’re deciding between. We’ll give you our honest read — including when the answer isn’t us." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />
       <ProjectCTA />

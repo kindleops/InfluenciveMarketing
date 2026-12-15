@@ -148,7 +148,7 @@ export default async function ServiceLanding({ params }: Props) {
 
       {MODEL_SERVICES.has(p.slug) && <ModelChapter tone={tone} />}
 
-      <Convert
+      <Convert stepAside
         tone={tone}
         title={["Ready when", "you are."]}
         text="Tell us where things stand and what needs to change. You’ll hear back from someone senior — not a sales sequence."

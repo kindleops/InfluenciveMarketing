@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Children, cache, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
@@ -750,27 +750,13 @@ export function CloseSection({ id, title, text, kind, need }: { id: string; titl
   );
 }
 
-/** Per request: whether the page ends with the shared close (ProjectCTA). */
-const sharedClose = cache(() => ({ present: false }));
-
-/** Called by ProjectCTA as it renders, so a page's own Convert steps aside. */
-export function markSharedClose() {
-  sharedClose().present = true;
-}
-
 /**
- * A page's own closing line. When the page also ends with the shared close
- * (ProjectCTA) it is not rendered at all, so a page never ships two; on the
- * pages that have no other close it is the close.
- *
- * ProjectCTA always sits later in a page than Convert. So Convert takes the
- * request's flag while it renders, then waits one turn of the event loop:
- * by then the rest of the page has rendered and ProjectCTA, if the page has
- * one, has set it.
+ * A page's own closing line. On the pages that have no other close it is the
+ * close. A page that also ends with the shared close (ProjectCTA) passes
+ * `stepAside`, so it never ships two: only this close's onward link, if it is
+ * a page of its own, is kept.
  */
-export async function Convert({ title, text, primary, secondary }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone }) {
-  const close = sharedClose();
-  await new Promise((done) => setTimeout(done, 0));
+export function Convert({ title, text, primary, secondary, stepAside }: { title: [string, string]; text: string; primary: Link2; secondary?: Link2; tone?: Tone; stepAside?: boolean }) {
   const need = new URL(primary.href, "https://x.invalid").searchParams.get("need");
   // A secondary that is a page of its own (not an anchor, not one of the
   // close's routes) stays as a plain link, so no link is lost when this
@@ -783,7 +769,7 @@ export async function Convert({ title, text, primary, secondary }: { title: [str
       </Link>
     </p>
   );
-  if (close.present) return link || null;
+  if (stepAside) return link || null;
   return (
     <>
       {link}

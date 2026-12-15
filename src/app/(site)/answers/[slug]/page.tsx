@@ -180,7 +180,7 @@ export default async function AnswerPage({ params }: Props) {
         </section>
       )}
 
-      <Convert title={["Want the answer", "for your business?"]} text="Tell us where you are and what you’re weighing. A senior strategist replies with a first view — specific to your numbers, not a template." primary={{ label: "Start a conversation", href: "/start" }} secondary={{ label: "All answers", href: "/answers" }} />
+      <Convert stepAside title={["Want the answer", "for your business?"]} text="Tell us where you are and what you’re weighing. A senior strategist replies with a first view — specific to your numbers, not a template." primary={{ label: "Start a conversation", href: "/start" }} secondary={{ label: "All answers", href: "/answers" }} />
       <RelatedRail entries={resolveRelated({ ...p.related, answers: undefined }, path)} title={["Go", "deeper."]} />
       <ProjectCTA />
     </>

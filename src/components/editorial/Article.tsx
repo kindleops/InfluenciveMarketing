@@ -285,7 +285,7 @@ export function Article({
         </div>
       </article>
 
-      <Convert
+      <Convert stepAside
         title={["Want this applied", "to your numbers?"]}
         text="Tell us where you are and what you’re trying to change. We’ll tell you what we’d do first — with the reasoning."
         primary={{ label: "Start a conversation", href: "/start" }}

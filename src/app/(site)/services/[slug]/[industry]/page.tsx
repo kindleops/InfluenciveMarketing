@@ -85,7 +85,7 @@ export default async function ComboLanding({ params }: Props) {
         />
       </Chapter>
 
-      <Convert tone={tone} title={["Ready when", "you are."]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside tone={tone} title={["Ready when", "you are."]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <FaqList faqs={c.faqs} />
       <RelatedRail entries={related.slice(0, 8)} />
       <ProjectCTA />
