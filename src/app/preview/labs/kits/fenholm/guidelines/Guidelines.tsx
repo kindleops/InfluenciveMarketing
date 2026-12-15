@@ -55,7 +55,10 @@ export function Guidelines() {
     const el = sheets.current;
     if (!el) return;
     const fit = () => {
-      const z = Math.min(1, (window.innerWidth - 32) / 794);
+      // clientWidth, not innerWidth: on phones the layout viewport grows to
+      // fit content that overflows, so innerWidth would include the unzoomed
+      // sheet and the zoom would never bring it inside the screen.
+      const z = Math.min(1, (document.documentElement.clientWidth - 32) / 794);
       el.style.setProperty("zoom", String(z));
     };
     fit();
