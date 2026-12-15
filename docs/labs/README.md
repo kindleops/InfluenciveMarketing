@@ -61,6 +61,7 @@ builds that kind of thing for real.
 | 23 | [Phase II integration plan](23-PHASE-II-INTEGRATION.md) | F-16D §11 |
 | 24 | [Founding Collection dossier, 25 resources](24-DOSSIER.md) | F-16D §06 |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
+| H | [Handoff: start here](HANDOFF.md) | Account switch, 15 Dec |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
 | · | [Builder brief](BUILDER-BRIEF.md) | Conventions for every lane |
 
