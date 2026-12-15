@@ -61,7 +61,7 @@ export function RegisterPrompt({ holds = ["Your favourites, on every device", "D
         <p className={s.promptSmall}>Everything on Labs stays usable without an account: previews, demonstrations, documentation and source.</p>
       </div>
       <div className={s.promptForm}>
-        <p className={s.promptSoon}>Accounts open soon.</p>
+        <p className={s.promptSoon}>Accounts are not open yet.</p>
         <p className={s.promptSmall}>There is nothing to sign up for yet, and nothing is collected here.</p>
         <div className={s.promptActs}>
           <button type="button" className={s.textBtn} onClick={dismiss}>

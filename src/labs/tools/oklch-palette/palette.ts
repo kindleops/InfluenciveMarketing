@@ -34,14 +34,14 @@ export type ScaleSettings = { light: number; dark: number; endChroma: number; hu
  * neutral, signal green, amber, vermilion) and the scale settings they are
  * shown with. The tool opens on these, and other Labs pages draw from the
  * same list. */
-export const ASCERVON_SEEDS: Seed[] = [
+export const ASCERVON_SEEDS: readonly Readonly<Seed>[] = Object.freeze(([
   { name: "ultramarine", role: "p", l: 0.5302, c: 0.2378, h: 266.2 },
   { name: "titanium", role: "n", l: 0.6202, c: 0.0108, h: 75.4 },
   { name: "signal", role: "s", l: 0.6197, c: 0.1386, h: 158.6 },
   { name: "amber", role: "w", l: 0.7887, c: 0.1478, h: 74.8 },
   { name: "vermilion", role: "d", l: 0.6146, c: 0.1952, h: 35.2 },
-];
-export const ASCERVON_SETTINGS: ScaleSettings = { light: 0.975, dark: 0.27, endChroma: 0.3, hueShift: 0, pin: true };
+] as Seed[]).map((x) => Object.freeze(x)));
+export const ASCERVON_SETTINGS: Readonly<ScaleSettings> = Object.freeze({ light: 0.975, dark: 0.27, endChroma: 0.3, hueShift: 0, pin: true });
 
 export type Swatch = {
   step: Step;

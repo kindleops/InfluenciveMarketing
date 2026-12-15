@@ -36,7 +36,7 @@ import s from "./tool.module.css";
 
 /* Opens on Ascervon's own working system colours (ultramarine accent,
    warm titanium neutral, signal green, amber, vermilion), not a generic set. */
-const EXAMPLE: Seed[] = ASCERVON_SEEDS;
+const EXAMPLE: Seed[] = ASCERVON_SEEDS.map((x) => ({ ...x }));
 
 const DEFAULTS = {
   seeds: encodeSeeds(EXAMPLE),

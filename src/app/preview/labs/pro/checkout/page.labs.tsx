@@ -40,7 +40,7 @@ export default async function Page({ searchParams }: Props) {
             <span aria-hidden="true">/</span>
             <span>Review</span>
           </p>
-          <h1 className={s.reviewTitle}>Review your order</h1>
+          <h1 className={s.reviewTitle}>{p && byAgreement ? "Arrange an enterprise licence" : "Review your order"}</h1>
           <p className={s.notConnected}>
             <span className={s.dot} aria-hidden="true" data-tone="off" />
             Design preview. Test checkout not connected: nothing can be bought, and nothing you do here is sent anywhere.
