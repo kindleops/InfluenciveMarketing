@@ -19,7 +19,7 @@ export function useStageFit(stage: RefObject<HTMLElement | null>, span: number, 
       }
       const usable = el.clientWidth * 0.96; // the stage's edge fade takes 2% a side
       // stacked layouts never grow past natural size, so the room keeps its height
-      const cap = matchMedia("(max-width: 1279px)").matches ? 1 : max;
+      const cap = matchMedia("(max-width: 1439px)").matches ? 1 : max;
       el.style.setProperty("--k", Math.max(0.5, Math.min(cap, usable / span)).toFixed(3));
     };
     fit();

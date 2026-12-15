@@ -33,37 +33,25 @@
 }
 
 /* ------------------------------------------------------------ headline
-   One family, two voices. The first line is set tight and dense, the
-   second in a lighter, slightly wider cut in machined titanium. */
+   The original setting: dense and monumental, the second line in
+   titanium (metal, not grey paint). A slow specular band crosses the
+   metal while the hero is live. */
 .h1 {
   grid-column: 1 / -1;
   margin: 0;
   font-family: var(--s3-sans);
-  font-size: clamp(40px, 7vw, 120px);
-  line-height: 0.92;
-  font-kerning: normal;
-  font-feature-settings: "kern" 1, "liga" 1;
-  text-rendering: optimizeLegibility;
-  color: #f5f4f0;
+  font-weight: 650;
+  font-variation-settings: "wdth" 86;
+  font-size: clamp(40px, 7.1vw, 122px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #f4f3ef;
 }
 .l1, .l2 { display: block; }
-.l1 {
-  font-weight: 640;
-  font-variation-settings: "wdth" 84;
-  letter-spacing: -0.043em;
-  margin-inline-start: -0.03em; /* optical: the A's diagonal hangs into the margin */
-}
 .l2 {
-  font-weight: 320;
-  font-variation-settings: "wdth" 96;
-  letter-spacing: -0.034em;
-  margin-inline-start: -0.02em;
-  padding-block-end: 0.06em;
-  /* the hero's titanium, lifted for the lighter cut so it still carries,
-     with a slow specular band that crosses it while the hero lives */
   background:
-    linear-gradient(100deg, transparent 38%, rgb(255 255 255 / 0.55) 46%, transparent 54%) no-repeat,
-    linear-gradient(178deg, #a3a09a 0%, #e2e0da 36%, #96938e 52%, #74726d 76%, #a29f98 100%);
+    linear-gradient(100deg, transparent 40%, rgb(255 255 255 / 0.42) 47%, transparent 54%) no-repeat,
+    linear-gradient(178deg, #8e8b85 0%, #c9c7c1 38%, #6d6a65 52%, #4a4845 78%, #7e7b75 100%);
   background-size: 240% 100%, 100% 100%;
   background-position: 130% 0, 0 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -110,7 +98,7 @@
 .beats li[data-st="now"] span { color: #ecebe6; }
 .storyRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .storyRow > [role="group"] { background: none; border: 0; padding: 0; margin-inline-start: -8px; }
-.storyRow > [role="group"] > span { padding-inline-start: 8px; }
+.storyRow > [role="group"] > span { padding-inline-start: 8px; white-space: nowrap; }
 .syn { font-family: var(--s3-sans); font-size: 12px; letter-spacing: 0.005em; color: #8f8d87; }
 
 /* ------------------------------------------------------------- the room */
@@ -150,13 +138,13 @@
 /* small, clamped moves: every pane stays fully inside the stage */
 /* set on the camera itself (not inherited variables), so a shot change
    restyles one element rather than the whole room */
-.cam[data-shot="build"] { transform: translate3d(30px, 0, 18px) rotateY(3.5deg); }
+.cam[data-shot="build"] { transform: translate3d(22px, 0, 18px) rotateY(3deg); }
 .cam[data-shot="automate"] { transform: translate3d(0, -4px, 18px) rotateY(0deg); }
-.cam[data-shot="grow"] { transform: translate3d(-30px, 0, 18px) rotateY(-3.5deg); }
+.cam[data-shot="grow"] { transform: translate3d(-22px, 0, 18px) rotateY(-3deg); }
 .rig {
   position: absolute; inset: 0;
   transform-style: preserve-3d;
-  transform: scale(var(--k)) rotateX(calc(7deg - var(--py, 0) * 2.4deg)) rotateY(calc(var(--px, 0) * 3deg));
+  transform: scale(var(--k)) rotateX(calc(7deg - var(--py, 0) * 2.4deg)) rotateY(calc(var(--px, 0) * 2deg));
   transition: transform 1200ms var(--s3-ease-out);
 }
 
@@ -574,12 +562,12 @@
 .gRead > span { display: grid; gap: 3px; }
 .gRead em { font: italic 400 15px/1.1 var(--font-newsreader), Georgia, serif; color: var(--ivory); }
 .gRead span span { font: 500 12px/1.2 var(--s3-grotesk); color: var(--brass); font-variant-numeric: tabular-nums; }
-.chart { inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: visible; }
+.chart { inline-size: 100%; block-size: auto; align-self: center; overflow: visible; }
 .gGrid { stroke: rgb(201 180 143 / 0.16); stroke-width: 1; stroke-dasharray: 1 3; }
 .gBase { stroke: rgb(201 180 143 / 0.45); stroke-width: 1; }
-.gTick, .gWk { font: 400 12px var(--font-newsreader), Georgia, serif; fill: #bba886; font-variant-numeric: lining-nums tabular-nums; }
+.gTick, .gWk { font: 400 13px var(--font-newsreader), Georgia, serif; fill: #bba886; font-variant-numeric: lining-nums tabular-nums; }
 .liveLine { stroke: rgb(201 180 143 / 0.6); stroke-width: 1; }
-.liveText { font: italic 400 12px var(--font-newsreader), Georgia, serif; fill: var(--brass); }
+.liveText { font: italic 400 13px var(--font-newsreader), Georgia, serif; fill: var(--brass); }
 .gLine { fill: none; stroke: #9fb4ff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 5px rgb(47 91 255 / 0.85)); }
 .gHalo { fill: rgb(143 168 255 / 0.25); }
 .gHeadDot { fill: #fff; filter: drop-shadow(0 0 5px #4a72ff); }
@@ -661,10 +649,12 @@
 @media (max-width: 1360px) {
   .world { --k: 0.84; }
 }
-@media (max-width: 1439px) {
-  .inner { grid-template-columns: minmax(280px, 336px) minmax(0, 1fr); }
+/* two columns only where the room can stand at full size; the copy column
+   gives way first, so pane type never renders below 11px */
+@media (max-width: 1599px) {
+  .inner { grid-template-columns: 316px minmax(0, 1fr); }
 }
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   .inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
   .copy { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
   .world { grid-column: 1; grid-row: 3; min-block-size: 560px; margin-block-start: 4px; margin-inline: calc(var(--s3-gutter) * -1); --k: 0.95; }
@@ -677,9 +667,7 @@
    the edges of the room, so the diorama is still read as three. */
 @media (max-width: 760px) {
   .inner { padding-block-start: calc(var(--hdr) + 18px); padding-block-end: 16px; }
-  .h1 { font-size: clamp(36px, 10.8vw, 58px); line-height: 0.96; }
-  .l1 { font-variation-settings: "wdth" 80; }
-  .l2 { font-weight: 330; font-variation-settings: "wdth" 92; }
+  .h1 { font-size: clamp(36px, 10.6vw, 56px); line-height: 0.95; font-variation-settings: "wdth" 80; }
   .copy { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block-start: 18px; }
   .copy .ctas { gap: 10px 20px; }
   .world {
