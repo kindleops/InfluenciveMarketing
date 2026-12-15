@@ -239,36 +239,55 @@ production sitemap: every Labs page is still a local preview, excluded from prod
 | SEO helper | `src/app/preview/labs/_site/seo.ts` | The page table (43 pages), metadata, breadcrumbs, structured data, internal links and the sitemap proposal, from the catalogue, the collections, the search copy, the Fenholm route table and the site's services register |
 | Fenholm pages | `src/app/preview/labs/_site/seo-fenholm.ts` | The page table plus the example website's eight inner routes, from the site's route table. Separate because that table imports the site's page components: when the helper imported it, every Labs page loaded the Fenholm site's client code (found by the A/B measurement in section 11.8, fixed before it was committed) |
 | Page parts | `src/app/preview/labs/_site/LabsSeo.tsx` | `LabsJsonLd` (one script per node) and `ResourceLinks` (where a resource belongs) |
-| Manifest | `src/app/preview/labs/seo.json/route.labs.ts` | The page table and both sitemap lists as JSON, behind the same two gates as the files route |
+| Manifest | `src/app/preview/labs/seo.json/route.labs.ts` | The page table and both sitemap lists as JSON, behind the same two gates as the files route; with `?mode=release`, the same helper built for the public base (section 11.2) |
 | Git dates | `src/content/labs/lastmod.generated.json` | The last commit touching each page's sources; written by `node scripts/labs-seo.mjs --lastmod` |
-| Checks | `scripts/labs-seo.mjs` | `--check` (content quality and crawl), `--images`, `--lcp`, `--lastmod`; section 11.6 |
+| Checks | `scripts/labs-seo.mjs` | `--check` (content quality, crawl and release mode), `--release`, `--images`, `--lcp`, `--lastmod`; section 11.6 |
 
-Every Labs page now takes its metadata from `labsMetadata(path)`; the two shared page frames
+Every Labs page now takes its metadata from `labsMetadata(path)`, with its path relative to
+the Labs base (`"/"`, `"/ui/optical-glass"`); the two shared page frames
 (`ComponentPage`, the tools bench) emit the structured data and links for their pages, and the
 other pages place `LabsJsonLd` and, for resources, `ResourceLinks` themselves.
 
 ### 11.2 Metadata
 
-- **One base-path constant.** `LABS_ROUTE_BASE` is where routes are today (`/preview/labs`);
-  `LABS_PUBLIC_BASE` is where they go (`/labs`). Canonical URLs, `og:url`, breadcrumbs,
-  structured data and the sitemap use the public path already, so the route move (doc 23 P7)
-  changes one constant.
+- **One route-base constant for search.** `LABS_ROUTE_BASE` in `src/labs/static-path.ts` is
+  where routes are today (`/preview/labs`); `LABS_PUBLIC_BASE` in `_site/seo.ts` is where they
+  go (`/labs`). Pages call the helper with paths relative to the Labs base, and the search copy
+  (`src/content/labs/seo.ts`) and the git dates (`lastmod.generated.json`) are keyed the same
+  way. Everything the helper produces is computed from the route base: route paths, canonical
+  and `og:url` (always on the public base), breadcrumbs, structured data, related, collection
+  and index links, the sitemap, the social image URLs (`labsFileAt()`, the same function
+  `labsFile()` uses) and the repository paths that date each page. `createLabsSeo()` builds
+  the helper for any base; the manifest route builds it a second time for `/labs` in the same
+  process, and `--check` confirms that every page resolves there and that no URL in its
+  metadata, structured data, links or sitemap names `/preview` (section 11.6).
+- **What the constant does not move.** Other Labs code and data name routes directly, as they
+  did before this work: the catalogue's `href`s (from each `item.json` and
+  `scripts/labs-registry.mjs`), the collections' item links, the Fenholm site's own
+  `BASE_PATH` (kept so the site can be packaged standalone), and links written into page
+  text and navigation. The route move (doc 23 P7) changes those with the routes. The helper
+  never reads the base from them (it keys resources by kind and slug), and `--check` fails if
+  any of them disagrees with `LABS_ROUTE_BASE`, so a half-done move is caught.
 - **Titles** are the page's title plus " · Ascervon Labs", 60 characters at most as a search
   engine would read them. In the preview the browser tab adds " (local preview)", which the
   check strips. Descriptions are 70 to 160 characters, unique, and say "fictional" for every
   fictional brand.
 - **Robots.** While routes are under `/preview`, every page sends `noindex, nofollow, nocache`
   (and the same for Googlebot): a preview deployment can leak nothing into an index. After the
-  move, indexable pages carry no robots rule; the favourites page and the Fenholm site's inner
-  routes send `noindex, follow`. This is a courtesy signal: the build exclusion stays the real
+  move, indexable pages carry no robots rule; the favourites page, the printable guidelines
+  and the Fenholm site's inner routes send `noindex, follow`. This is a courtesy signal: the build exclusion stays the real
   protection (doc 22 §9).
-- **Canonicals.** Each page's own public URL, except the two printable guideline pages, which
-  are print versions of their kits and point to the kit. Query-parameter states (modes, shared
-  configurations) share the bare page's canonical, as doc 22 §5 requires.
+- **Canonicals.** Each page's own public URL. The two printable guideline pages are print
+  versions of their kits: after the move they send `noindex, follow` and keep their own
+  canonical, so the two signals agree (a canonical to the kit beside `noindex` would send
+  mixed ones); the kit page is the one to find, and it links to them. Query-parameter states
+  (modes, shared configurations) share the bare page's canonical, as doc 22 §5 requires.
 - **Open Graph and Twitter** come from the site's `pageMetadata()` (reused, not edited), with
   the resource's own poster as the image (1600 by 1000 WebP, from `labs-static/previews`) and
   the homepage poster for hubs. The 1200 by 630 social images doc 22 §8 plans do not exist yet.
-  The poster URLs go through `labsFile()`, so they move with the files at release.
+  The poster URLs come from `labsFileAt(base, path)` with the helper's route base, so built
+  for `/labs` they are `/labs/files/previews/...`; the release check fails on any social image
+  outside the public base's files or the build's static files.
 
 ### 11.3 Structured data
 
@@ -276,14 +295,15 @@ other pages place `LabsJsonLd` and, for resources, `ResourceLinks` themselves.
 |---|---|---|
 | Every page | BreadcrumbList | Ascervon, Labs, the index, the page; built with the site's `breadcrumbLd()` |
 | Component (10) | SoftwareSourceCode | TypeScript, React, the MIT licence URL, version, `dateModified` from git, `isAccessibleForFree`, the site's organisation as author and publisher. `codeRepository` is omitted until a public distribution repository exists (D5) |
-| Tool (3), playground (2) | WebApplication | Category, "Any, in a web browser", WebGL for the playgrounds, MIT. The tools bench used to emit `offers` with a price of 0; that node is gone, since no price is stated on the page |
+| Tool (3), playground (2) | WebApplication | Category, "Any, in a web browser", WebGL for the playgrounds, MIT. The tools bench used to emit an `offers` node; it is gone, since nothing on the page is offered for sale |
 | Brand kit (2) | CreativeWork | Genre "Brand identity system, fictional example"; no licence for the whole work, because the artwork terms are proposed (doc 18); a `hasPart` SoftwareSourceCode states the MIT tokens and CSS |
 | Example website | CreativeWork | With a `hasPart` SoftwareSourceCode (TypeScript, Next.js, MIT) for its source. Not WebSite: the brand is fictional (doc 22 §7) |
 | Labs home, Explore, Collections, each collection, the five division indexes, Releases | CollectionPage with ItemList | Through the site's `collectionLd()`, `isPartOf` the Ascervon WebSite node |
 | Favourites, printable guidelines, the Fenholm site's inner pages | WebPage | |
 
 No ratings, reviews, offers or prices anywhere; the check fails if a node carries
-`aggregateRating`, `review` or `offers`, or any `/preview` URL. **No HowTo:** no Labs page is a
+`aggregateRating`, `review`, `reviews`, `offers`, `price` or `priceSpecification` at any depth,
+or a `/preview` URL anywhere inside it. **No HowTo:** no Labs page is a
 set of task steps a reader follows (the tutorials explain a technique), and doc 22 §7 rules it
 out. If a later page is a real procedure, its steps can be marked up then.
 
@@ -302,8 +322,19 @@ out. If a later page is a real procedure, its steps can be marked up then.
   Pages that already end with their own service sentence (the three tools, the Halvarre kit)
   keep it. The component pages' generic link to `/services` became the specific service.
 
+The lines sit inside each page's `main` element, in the page's own colours (the Halvarre kit
+and both playgrounds included: their components no longer render `main` themselves, or take
+the lines as a slot).
+
+**Partial release.** Built for a public base, the helper lists and links only what a release
+publishes: ItemLists on the indexes, collections and Explore name only released resources;
+related links pick from released resources; a collection or index is linked, and listed on
+the Labs home or the collections page, only once something in it is released. Under
+`/preview` everything is shown. The release check (section 11.6) builds a partial release
+(every other resource) and fails if a published page refers to one that is not.
+
 The check confirms every resource page links to each of these, and that every service link
-returns 200. **Orphans:** a crawl from `/preview/labs` that follows the links in the server
+returns 200. **Orphans:** a crawl from the Labs home that follows the links in the server
 HTML reaches all 43 pages, the deepest at 2 clicks (the header's menu lists every resource and
 collection), and finds no Labs page missing from the table.
 
@@ -315,9 +346,11 @@ here):
 - public `/labs` URLs only, never `/preview`;
 - only what is released: a resource with a `released` date in the catalogue, and a hub or
   collection once something it lists is released. Today every `released` is null, so it
-  returns nothing; `labsSitemap({ releasedOnly: false })` returns the 32 URLs a full release
+  returns nothing; `labsSitemap({ releasedOnly: false })` returns the 29 URLs a full release
   would add;
 - never the favourites page, the printable guidelines or the Fenholm site's inner routes;
+- never a hub marked `ready: false` in the search copy: the Brand kits, Example websites and
+  Playgrounds indexes, until each has real text of its own (section 11.6);
 - `lastModified`: the later of the release date and the last git commit touching the page's
   sources.
 
@@ -330,7 +363,8 @@ import { labsSitemap } from "@/app/labs/_site/seo"; // the path after the route 
 ...labsSitemap(),
 ```
 
-Conditions, in order: the route move sets `LABS_ROUTE_BASE` to `/labs` and the release
+Conditions, in order: the route move sets `LABS_ROUTE_BASE` to `/labs` (with the catalogue,
+collection and Fenholm paths that `--check` compares with it) and the release
 manifest includes `_site/seo.ts` in the production build (doc 22 §9); the catalogue carries the
 release dates; `node scripts/labs-seo.mjs --lastmod` runs as a release step; a test asserts that
 every Labs sitemap URL returns 200 in a production-equivalent build and that none contains
@@ -340,30 +374,52 @@ stays disallowed. The Labs pages can join `e2e/seo.spec.ts` then, or the gate ca
 
 ### 11.6 Content quality check
 
-Run against the Labs dev server (HANDOFF §1; it reads the HTML a crawler receives):
+Run against the Labs dev server (HANDOFF §1, which serves on port 3000, the script's
+default; pass `--base` for another port). It reads the HTML a crawler receives:
 
 ```bash
-node scripts/labs-seo.mjs --check --base http://127.0.0.1:3102
+node scripts/labs-seo.mjs --check                                 # content, crawl and release mode
+node scripts/labs-seo.mjs --release                               # release mode only
+node scripts/labs-seo.mjs --check --base http://127.0.0.1:3102    # a server on another port
 ```
 
 It fails on: a title over 60 characters, repeated, or different from the table; a description
 outside 70 to 160 characters or repeated; two descriptions that share 0.3 or more of their
 three-word runs (near duplicates); a missing or `/preview` canonical, or one that is not the
-page's own public URL (print versions excepted); `og:url` not equal to the canonical; no
-`og:title` or `twitter:card`; a `/preview` page without `noindex`; anything but exactly one h1;
-JSON-LD that does not parse; no BreadcrumbList, or one whose last item is not the page; a
-forbidden property; a resource page missing a related, collection, index or service link; a
-service link that does not return 200; a page not reachable in three clicks; a Labs page that
-is linked but not in the table. It warns when an indexable page has fewer than 150 words of
-text in its main element.
+page's own public URL; a URL that does not parse; `og:url` not equal to the canonical; no
+`og:title`, `og:image`, `twitter:image` or `twitter:card`; a `/preview` page without
+`noindex`; once the base is public, any head tag pointing into `/preview`; anything but exactly
+one h1; JSON-LD that does not parse; no BreadcrumbList, or one whose last item is not the page;
+a forbidden property at any depth; a resource page missing a related, collection, index or
+service link; a service link that does not return 200; a page not reachable in three clicks; a
+Labs page that is linked but not in the table; catalogue, collection or Fenholm paths that
+disagree with `LABS_ROUTE_BASE`. An indexable page with fewer than 150 words of text in its
+main element fails when its search copy says it is ready, and is a warning when it says
+`ready: false`.
 
-**Result on 15 Dec:** passes. 43 pages: 32 indexable and in the sitemap at release, 11 kept out
-(favourites, two print versions, eight inner pages of the Fenholm site). Closest pair of
-descriptions 0.15. **Flagged as thin:** the Brand kits index (104 words), Example websites
-index (58) and Playgrounds index (80). They are mostly pictures; before release each needs a
-real paragraph on what the division holds and how to choose, or they stay out of the sitemap
-until they have it (doc 22 §6, "hubs only when they have content"). Not fixed here: it is new
-copy, and these pages' look was not to change.
+The page head is read with a small tag reader that accepts attributes in any order and any
+quoting; it is not a full HTML parser, and the checks need nothing more from server HTML.
+
+**Release mode.** The manifest route builds the helper again, in the dev server's process, for
+the base `/labs`, three times: with the catalogue's release dates, with every resource
+released, and with every other one released. For each, every page must resolve; no URL in its
+metadata, structured data, links or the sitemap may name `/preview`; the canonical and
+`og:url` must be the page's public URL; robots must be absent on indexable pages and
+`noindex, follow` on the rest; social images must be under `/labs/files` or the build's static
+files; and a published page may refer (ItemList, breadcrumb, related, collection or index link,
+sitemap) only to published pages. Two rules were seen to fail when broken on purpose: with
+the partial-release filter turned off (57 errors), and with the social images left on the
+`/preview` file route (396 errors).
+
+**Result on 15 Dec, after the review fixes:** passes. 43 pages: 32 indexable, 11 not
+(favourites, two print versions, eight inner pages of the Fenholm site); 29 in the sitemap at
+a full release. Closest pair of descriptions 0.15. Release mode: 43 of 43 pages resolve in
+each of the three builds; 0, 43 and 33 pages published, with sitemaps of 0, 29 and 20 URLs.
+**Thin, marked not ready:** the Brand kits index (104 words), Example websites index (58) and
+Playgrounds index (80). They are mostly pictures; before release each needs a real paragraph
+on what the division holds and how to choose (doc 22 §6, "hubs only when they have content").
+Until then they stay out of the sitemap. Not written here: it is new copy, and these pages'
+look was not to change.
 
 ### 11.7 Preview images
 
@@ -446,11 +502,15 @@ Raw runs are not committed; `node scripts/labs-seo.mjs --lcp --out <file>` repro
 ### 11.9 For Phase II and the founder
 
 - **Phase II at release:** the sitemap line and its conditions (section 11.5); the route move
-  (P7) changes `LABS_ROUTE_BASE`; regenerate `lastmod.generated.json`; decide whether the Labs
-  gate joins `e2e/seo.spec.ts`.
+  (P7) changes `LABS_ROUTE_BASE` and, with it, the catalogue, collection and Fenholm paths
+  (`--check` fails until they agree); regenerate `lastmod.generated.json`; decide whether the
+  Labs gate joins `e2e/seo.spec.ts`. In a partial release, page bodies that list resources
+  directly (the division indexes, Explore, the header menu, component Related cards) need the
+  same released-only filter the helper applies to structured data and links.
 - **Founder decisions:** the Fenholm site's inner routes (`noindex, follow` today, as one of the
-  two options in doc 22 §5 and §16 item 1); text for the three thin division pages before they
-  are listed; whether `offers` and prices ever appear (only with an approved, visible price,
-  section 4).
+  two options in doc 22 §5 and §16 item 1); text for the three thin division pages, after
+  which their `ready: false` is removed; whether `offers` and prices ever appear (only with an
+  approved, visible price, section 4).
 - **Still to make:** 1200 by 630 social images (doc 22 §8, owned by `labs-previews.mjs`); the
-  public home of the poster files, which `labsFile()` will follow.
+  public home of the poster files. Today the helper assumes they are served under the route
+  base (`/labs/files/...` after the move); if they move elsewhere, `labsFileAt()` changes.
