@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { brand } from "@/config/brand";
-import { CURRENT_MAP, LAUNCHES, NAV, UTILITIES, type NavSection } from "./data";
+import { CURRENT_MAP, LAUNCHES, NAV, UTILITIES, currentForPath, type NavSection } from "./data";
+import { openSiteConsultant, openSiteSearch } from "./actions";
 import type { Stage3NavProps } from "./index";
 import s from "./nav.module.css";
 
@@ -14,7 +16,10 @@ import s from "./nav.module.css";
    buttons with aria-expanded, panels follow their trigger in the DOM so Tab
    order is natural; arrows move between triggers; Escape closes.
    Phone: a full-height sheet with the same index as an accordion and the
-   utilities docked at the bottom, in thumb reach. */
+   utilities docked at the bottom, in thumb reach.
+   On the live site (`site`) the bar also carries the search control and
+   Intelligence opens the consultant in place; the link stays the fallback
+   (no script, or a modified click opens the dedicated page). */
 
 const CAP_PREVIEW: Record<string, string> = {
   Build: "/stage3/home/monolith-build-crop.webp",
@@ -71,7 +76,21 @@ function Preview({ section, focus }: { section: NavSection; focus: Focus }) {
   );
 }
 
-export function NavClient({ tone = "dark", current }: Stage3NavProps) {
+function SearchIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m12.2 12.2 3.6 3.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A plain left click opens the consultant in place; anything else follows the link. */
+function plainClick(e: ReactMouseEvent) {
+  return !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+export function NavClient({ tone = "dark", current, site = false }: Stage3NavProps) {
   const uid = useId();
   const [open, setOpen] = useState<number>(-1);
   const [focus, setFocus] = useState<Focus>({ group: 0, link: 0 });
@@ -85,7 +104,28 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
   const menuBtn = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number>(0);
   const openTimer = useRef<number>(0);
-  const cur = current ? CURRENT_MAP[current] : undefined;
+  const pathname = usePathname();
+  const cur = current ? CURRENT_MAP[current] : currentForPath(pathname);
+  const isHome = current ? current === "home" : pathname === "/";
+
+  // In the site chrome the nav outlives each page: a navigation closes
+  // whatever was open (state adjusted while rendering, not in an effect).
+  const [shownFor, setShownFor] = useState(pathname);
+  if (shownFor !== pathname) {
+    setShownFor(pathname);
+    setOpen(-1);
+    setSheet(false);
+  }
+
+  const onIntelligence = (e: ReactMouseEvent<HTMLAnchorElement>, fromSheet?: boolean) => {
+    if (!site || !plainClick(e)) return;
+    e.preventDefault();
+    if (fromSheet) {
+      setSheet(false);
+      menuBtn.current?.focus();
+    }
+    openSiteConsultant();
+  };
 
   // Condense after the first scroll; yield on scroll down, return on scroll up.
   useEffect(() => {
@@ -230,12 +270,13 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
       data-scrolled={scrolled || undefined}
       data-hidden={(hidden && open < 0 && !sheet) || undefined}
       data-open={open >= 0 || undefined}
+      data-site={site || undefined}
     >
       <a href="#main" className={s.skip}>
         Skip to content
       </a>
       <nav ref={navRef} className={s.bar} aria-label="Primary" onPointerLeave={(e) => e.pointerType === "mouse" && open >= 0 && scheduleClose()} onPointerEnter={() => clearTimeout(closeTimer.current)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && open >= 0 && setOpen(-1)}>
-        <Link href="/preview/home" className={s.wordmark} aria-current={current === "home" ? "page" : undefined}>
+        <Link href="/" className={s.wordmark} aria-current={isHome ? "page" : undefined}>
           {brand.name}
         </Link>
 
@@ -311,7 +352,12 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
         </ul>
 
         <div className={s.utils}>
-          <Link href={UTILITIES.intelligence.href} className={s.intel}>
+          {site && (
+            <button type="button" className={s.search} onClick={openSiteSearch} aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K" title="Search (⌘K)">
+              <SearchIcon />
+            </button>
+          )}
+          <Link href={UTILITIES.intelligence.href} className={s.intel} aria-haspopup={site ? "dialog" : undefined} onClick={(e) => onIntelligence(e)}>
             <span className={s.orb} aria-hidden="true" />
             {UTILITIES.intelligence.label}
           </Link>
@@ -323,6 +369,11 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
           </Link>
         </div>
 
+        {site && (
+          <button type="button" className={s.searchPhone} onClick={openSiteSearch} aria-label="Search the site">
+            <SearchIcon />
+          </button>
+        )}
         <button ref={menuBtn} type="button" className={s.menuBtn} aria-expanded={sheet} aria-controls={`${uid}-sheet`} onClick={() => setSheet(true)}>
           <span>Menu</span>
           <i aria-hidden="true" />
@@ -330,9 +381,9 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
       </nav>
       <div className={s.scrim} aria-hidden="true" data-on={open >= 0 || undefined} onClick={() => setOpen(-1)} />
 
-      <div id={`${uid}-sheet`} ref={sheetRef} className={s.sheet} hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu">
+      <div id={`${uid}-sheet`} ref={sheetRef} className={s.sheet} hidden={!sheet} role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent="">
         <div className={s.sheetTop}>
-          <Link href="/preview/home" className={s.wordmark} onClick={() => setSheet(false)}>
+          <Link href="/" className={s.wordmark} onClick={() => setSheet(false)}>
             {brand.name}
           </Link>
           <button
@@ -407,7 +458,15 @@ export function NavClient({ tone = "dark", current }: Stage3NavProps) {
         </div>
         <div className={s.dock}>
           <div className={s.dockRow}>
-            <Link href={UTILITIES.intelligence.href} className={s.dockIntel} onClick={() => setSheet(false)}>
+            <Link
+              href={UTILITIES.intelligence.href}
+              className={s.dockIntel}
+              aria-haspopup={site ? "dialog" : undefined}
+              onClick={(e) => {
+                onIntelligence(e, true);
+                setSheet(false);
+              }}
+            >
               <span className={s.orb} aria-hidden="true" />
               Ask Intelligence
             </Link>

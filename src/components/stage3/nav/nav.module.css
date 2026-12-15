@@ -26,6 +26,11 @@
   --n-btn-ink: #f4f3ef;
   --n-hover: rgba(17, 18, 20, 0.05);
 }
+/* In the live site chrome the bar joins the site's stacking scale, so page
+   furniture (chapter rail, section dock) stays beneath its panels. */
+.header[data-site] {
+  z-index: var(--z-header, 60);
+}
 .header[data-hidden] {
   transform: translateY(-100%);
 }
@@ -148,6 +153,35 @@
 .signin:hover {
   color: var(--n-ink);
   background: var(--n-hover);
+}
+/* Site search: a quiet square in the utilities, the same hover as its
+   neighbours; ⌘K / Ctrl K opens the same palette. */
+.search,
+.searchPhone {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--n-ink-2);
+  cursor: pointer;
+  transition: color var(--s3-micro), background var(--s3-micro);
+}
+.search:hover,
+.searchPhone:hover {
+  color: var(--n-ink);
+  background: var(--n-hover);
+}
+.searchPhone {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  color: var(--n-ink);
 }
 .orb {
   width: 12px;
@@ -681,6 +715,12 @@ a.groupTitle:hover {
   }
   .menuBtn {
     display: inline-flex;
+  }
+  .searchPhone {
+    display: inline-grid;
+  }
+  .searchPhone + .menuBtn {
+    margin-left: 0;
   }
   .bar {
     height: 60px;
