@@ -109,6 +109,7 @@ are local only: they return 404 on any hosted environment and in any production 
 | Script | What it does |
 |---|---|
 | `scripts/labs-registry.mjs [--check]` | Builds the shadcn-compatible registry and the catalogue. It enforces licence headers and import rules. |
+| `scripts/labs-licences.mjs [--check\|--summary]` | Checks that every shipped file, ZIP member and export has a licence entry in `licences.manifest.json` and its notice files (doc 32) |
 | `scripts/labs-verify.mjs --app <clean app>` | Installs every item from its local file into a clean Next.js and shadcn app, then runs `tsc`, `next build`, and Chromium, Firefox and WebKit checks |
 | `scripts/labs-package-site.mjs <slug> <out> [--zip f]` | Packages an example website as a standalone app |
 | `scripts/labs-previews.mjs` | Captures the preview images used in navigation and the homepage |

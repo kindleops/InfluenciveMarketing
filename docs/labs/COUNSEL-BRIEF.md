@@ -1,84 +1,225 @@
-# Counsel brief: Ascervon Labs licensing and fictional names
+# Counsel brief: Ascervon Labs licensing, fictional names and downloads
 
-Prepared 14 Dec 2026 for legal counsel. Two pages at most. Background is in
-`18-LICENSING.md` (proposed architecture), `19-THIRD-PARTY.md` (inventory) and
-`20-FICTIONAL-NAMES.md` (preliminary name research). Nothing has been published; all terms are
-marked "proposed". We are asking for advice, and make no claim that any proposed clause is
-enforceable.
+Prepared for legal counsel. First version 14 Dec 2026; revised for review 15 Dec 2026.
 
-## Context in five lines
+**What this is.** A request for advice. Nothing described here has been published, sold or
+offered to anyone; every term below is marked "proposed". We make no claim that any proposed
+clause is enforceable, and **we claim no trademark or legal clearance for any name or mark**: the
+name research so far is a general web search only. This document holds no prices, margins or
+commercial terms; if a question needs them, the founder will provide them to you separately.
 
-Ascervon Labs is a free collection of web resources: ten React components installed by copying
-source into the user's project (shadcn registry model), two fictional brand identity kits, one
-complete example website for a fictional architecture practice, three browser tools, a material
-playground, and Composer, which exports a React file from selected parts. Code is MIT (founder
-decision D2). The founder wants kits and templates usable commercially but not redistributed or
-resold unchanged (D3). Paid collections may follow; none exist.
+## 1. Context
 
-## Decisions needed
+Ascervon Labs is a free collection of web resources, planned for ascervon.com/labs and today
+running only as a local preview:
 
-| # | Decision | Our proposal |
-|---|---|---|
-| D-1 | Licence for the kits' creative assets (marks, artwork, layouts, guidelines, voice) | One custom asset licence: use and adapt, commercial use of work made with it, no redistribution or resale of the unchanged assets, no use of the fictional names or marks as a real identity. CC BY, CC BY-ND and CC BY-NC each fail D3 (doc 18 §6.1). |
-| D-2 | Whether the same text covers standalone artwork and template content | Yes, one asset licence, with a template variant for paid templates |
-| D-3 | How to separate MIT code from asset data in the same files | Today the files holding marks, artwork and site copy carry MIT headers, and the site ZIP ships them under an MIT `LICENSE`. Proposal: move asset data into separately headed files (doc 18 §6.3). |
-| D-4 | Licence for Composer output | MIT-0 for the generated file, stated in its header; the user's own text stays theirs |
-| D-5 | Licence for code snippets in documentation | MIT-0 |
-| D-6 | Structure of a future commercial component licence | Per seat or per project; unlimited end products; no redistribution as a library, kit or template; separate files and headers from MIT code |
-| D-7 | Whether to keep MIT alone or offer MIT OR Apache-2.0 | Keep MIT unless you see patent exposure in the shipped techniques |
-| D-8 | Handling of IBM Plex Mono (Reserved Font Name "Plex") | Your view on C9 below, then either keep, switch to unmodified upstream files, or replace the family |
-| D-9 | Which fictional names to rename | Seven names flagged in the first pass have been renamed or removed. Doc 20 now recommends renaming Fallowmere and Solid Wall Retrofit Group, clarifying "Field 4", and, subject to the founder, renaming Fenwright |
-| D-10 | Legal entity name for copyright lines | Pending in founder decisions; "Copyright (c) 2026 Ascervon" is a placeholder |
+- ten React components that users install by copying source into their own project (the shadcn
+  registry model);
+- two fictional brand identity kits, **Fenwright** (an architecture practice) and **Halvarre**
+  (small-batch skincare), each downloadable as a ZIP of marks, artwork, tokens and guidelines;
+- one complete example website for the fictional practice, downloadable as a Next.js project;
+- three browser tools and a material playground, which export snippets, tokens and images;
+- **Composer**, an experimental beta that exports one React file from parts the visitor selects.
 
-## Questions
+Founder decisions that frame the questions: code is MIT (D2, approved); kits and templates may be
+used commercially but not redistributed or resold unchanged (D3, approved in direction, subject
+to you); paid collections may follow, and the commercial structure is being planned (docs 27 and
+28, see C18); no pricing is approved.
 
-**Licences**
+Every Labs file now has a recorded licence in a machine-readable manifest, checked by a script
+(doc 32 and `licences.manifest.json`). The counts there are produced by the script.
 
-- **C1.** Can a licence that allows commercial use of derived work but forbids redistribution or
-  resale of unchanged assets be drafted clearly enough for a free download, and what threshold
-  of change should separate "unchanged" from "adapted"?
-- **C2.** Should the asset licence be a plain notice or require acceptance? (The founder has ruled
-  out forced registration for free resources.)
-- **C3.** Under MIT, must the notice appear in minified production bundles, or is the header in
-  the copied source sufficient?
-- **C4.** Tutorials mix prose and code. CC BY 4.0 for prose with MIT-0 for code, or one licence?
-- **C5.** For Composer output: who is the author, under UK CDPA s9(3) and US human-authorship
-  rules, of a file generated from a fixed template plus a visitor's selections and short text?
-  Does releasing it under MIT-0 make the question moot in practice?
+## 2. Questions
+
+Each topic gives the context, our proposal and the questions. Question numbers C1 to C16 are
+unchanged from the first version; C17 to C21 are new.
+
+### A. The kit licence (brand assets, artwork, template content)
+
+**Context.** D3 needs a licence that allows commercial use of work made with the assets but
+forbids redistributing or reselling the assets unchanged. No Creative Commons licence does this:
+CC BY allows resale of unchanged copies, CC BY-ND forbids adaptations, CC BY-NC forbids
+commercial use (doc 18 §6.1). The kit ZIPs and pages today state **proposed** terms: use and
+adapt, commercial use of what you make, no redistribution or resale of the unchanged assets, no
+use of the fictional name or marks as a real identity, fictional notice kept on shared copies.
+Tokens and CSS inside the kits are MIT; fonts stay under their own OFL licence.
+
+**Proposal.** One custom asset licence for kits, standalone artwork and the content of example
+websites, with a template variant if templates are ever sold.
+
+- **C1.** Can such a licence be drafted clearly enough for a free download, and what threshold of
+  change should separate "unchanged" from "adapted"?
+- **C2.** Plain notice, or acceptance? The founder's directive for free resources says no
+  registration, email or payment (DECISIONS.md, §03); C17 asks what changes if some downloads are
+  gated.
+- **C15.** Is a disclaimer beyond "Fictional brand · example by Ascervon Labs" advisable, and
+  should the licence state that no trademark rights are granted in the fictional names?
+
+### B. Assets that are not under MIT, inside a codebase that is
+
+**Context.** Marks, artwork, site copy and voice lines are generated by source files. Twelve such
+files carry a header saying they are fictional demonstration brand assets, not licensed under
+MIT, terms proposed and pending legal review; every other code file carries the MIT header. The
+example-website package's `LICENSE` says MIT covers the code and lists the asset files it does
+not cover (on 15 Dec the list was extended to the public mark file, which it had missed). Two
+Halvarre files under MIT still hold identity data or write the guidelines document (doc 32, L5).
+Single kit files downloaded one at a time carry the fictional notice but no licence statement
+(L3).
+
+**Proposal.** Keep the split by file (doc 18 §6.3 option 1) and put a one-line terms notice in
+every asset file a visitor can download singly.
+
+- **C20.** Is a per-file split, with the carve-out list in the package `LICENSE`, a clear enough
+  boundary? Or should generators stay MIT and only their rendered outputs carry the asset
+  licence (option 3), accepting that anyone can rerun MIT code to reproduce the artwork?
+
+### C. MIT for components and code
+
+**Context.** Component, runtime, tool and site source is MIT, one header per file:
+"MIT licence · Copyright (c) 2026 Ascervon". Installed components bring no npm packages.
+"Ascervon" is a placeholder until the legal entity name for copyright lines is decided (D-10).
+
+- **C3.** Must the MIT notice appear in minified production bundles, or is the header in the
+  copied source sufficient?
+- **C7b.** Keep MIT alone, or offer "MIT OR Apache-2.0" for the express patent grant? We know of
+  no patent exposure in the shipped techniques and ask whether you see any.
+- **D-10.** Which legal entity name should the copyright lines carry?
+
+### D. Fonts: IBM Plex Mono and webfont notices
+
+**Context.** All Labs fonts are SIL OFL 1.1 (Archivo, Newsreader, Schibsted Grotesk, IBM Plex
+Mono, Inter, Instrument Serif, Geist Mono). Only IBM Plex Mono declares a Reserved Font Name,
+"Plex". Labs serves Latin-subset WOFF2 files whose internal name is still "IBM Plex Mono"; the
+OFL FAQ treats subsetting (2.6) and conversion to WOFF (2.2) as modification, and the OFL bars a
+Reserved Font Name on modified versions without the holder's permission. The two Fenwright ZIPs
+bundle Archivo and Newsreader with the full `OFL.txt`; the served webfonts in `src/fonts` have a
+licence summary beside them, not the full text.
+
+- **C9.** Is serving the Plex subsets under their original name a breach risk, and what is the
+  cleanest fix: unmodified upstream files, a renamed build, or another family?
+- **C9b.** For webfonts served with pages, do the copyright and licence fields embedded in each
+  font file meet OFL condition 2, or should the full licence text be served alongside?
+- **C9c.** The kit's font notice calls the Archivo and Newsreader subsets "unmodified". Neither
+  family declares a Reserved Font Name. Should the wording change to "subset"?
+- **C11.** If a kit were ever sold, does bundling OFL fonts with it need any change (OFL FAQ 1.22
+  allows sale only as part of a software bundle)?
+
+### E. Fictional names: Fenwright or Fenholm, and Halvarre
+
+**Context.** Every fictional brand is labelled fictional wherever it appears. Doc 20 records a
+general web search only, not a trademark, company-register or figurative-mark search. **No
+clearance is claimed for any name.**
+
+- **Fenwright** (fictional UK architecture practice): rated medium risk because it sounds the
+  same as **Fenn Wright LLP**, UK chartered surveyors and property consultants, in an adjacent
+  field. The founder prefers **Fenholm** if preliminary name and visual-similarity research
+  supports it; that research and any rename are being prepared now and are not decided.
+- **Halvarre** (fictional skincare brand): rated low risk; no exact match found.
+- Other names in use (Datumvale, Harrowfield, Halden Press, Lathbrook Masonry Circle and the
+  rest) are listed with their ratings in doc 20.
+
+Questions:
+
+- **C13.** Is "Fenwright" too close to Fenn Wright LLP to use, given identical pronunciation and
+  adjacent services? If Fenholm replaces it, what search would you want before it is used?
+- **C14.** For names kept (including Halvarre), which registers, classes and territories should a
+  professional search cover, given worldwide visibility and UK-flavoured fictional businesses?
+  Should it include figurative marks (our marks are drawn from geometry, but no comparison has
+  been made)?
+- **C16.** The citation demo attributes quoted passages to fictional publishers. Any risk beyond
+  confusion if a name later matches a real organisation, and how should the passages be labelled?
+
+### F. Composer exports and other generated output
+
+**Context.** Composer is deterministic, not generative AI: it emits one React file from a fixed
+template plus the parts, settings and short text the visitor chooses. The export header now
+states: the generated file is provided under MIT-0; the components it imports are MIT; fonts are
+OFL 1.1 via `next/font/google`. The tools export palette CSS, tokens, easing snippets, head tags
+and a PNG social card; component pages export an example `.tsx` file; the playground exports a
+PNG. None of those state a licence today (doc 32, L4).
+
+- **C5.** Who is the author of a Composer export, under UK CDPA s9(3) and US human-authorship
+  rules? Does releasing it under MIT-0, with the visitor's own text stated as theirs, make the
+  question moot in practice?
 - **C6.** If a paid part is ever offered in Composer, what must the export say, and can a free tool
   emit code that depends on paid code?
-- **C7.** For a future commercial licence: what is a workable definition of "end product" for UI
-  components (for example inside a site builder used by third parties)?
-- **C8.** Any consumer-law or distance-selling duties if paid collections are sold to individuals?
+- **C19.** Is MIT-0 right for tool exports and example files, and should images made from the
+  visitor's own settings (the playground PNG, the social card) carry any statement at all?
+- **C4.** Tutorials mix prose and code: CC BY 4.0 for prose with MIT-0 for code, or one licence?
 
-**Third-party material**
+### G. Commercial licence tiers (planned, docs 27 and 28)
 
-- **C9.** Labs serves Latin-subset WOFF2 files of IBM Plex Mono whose internal name is "IBM Plex
-  Mono". The OFL bars Reserved Font Names on modified versions, and the OFL FAQ treats
-  subsetting and conversion to WOFF as modification. Is this a breach risk, and what is the
-  cleanest fix?
+**Context.** Labs is to become an acquisition and digital-commerce engine inside one Ascervon
+ecosystem with shared accounts, entitlements and billing. The licence tiers are being written up
+in parallel in docs 27 and 28 (attach when final). No payments are active and no price is
+approved; none is in this brief.
+
+- **C7.** What is a workable definition of "end product" for UI components, for example inside a
+  site builder used by third parties? Is a seat or a project the better unit?
+- **C8.** Consumer-law and distance-selling duties if collections are sold to individuals.
+- **C18.** How should the free MIT line and paid tiers be kept apart so that nothing released
+  under MIT is, or appears to be, relicensed, and a paid component never makes an MIT file look
+  paid? Can source delivered for copying practically carry a no-redistribution condition?
+
+### H. Registration-gated downloads and consent records (doc 26)
+
+**Context.** Doc 26, written in parallel, covers downloads that may require an account and the
+records of consent kept for them (attach when final). The earlier directive said free resources
+need no registration, so whether to gate anything is a founder decision; we ask what follows if
+some downloads are gated.
+
+- **C17.** If a download requires an account, does accepting terms at registration turn the kit
+  or commercial licence into a contract, and is that desirable? What consent records, notices
+  and retention rules apply (UK GDPR and PECR, EU equivalents, US state privacy laws) to account
+  data, download events and any marketing opt-in, and does a gate change the analysis under D6
+  (aggregate, privacy-preserving analytics only)?
+
+### I. Third-party material and the repository
+
 - **C10.** Do numeric constants taken from published papers (colour-vision matrices, OKLab
   matrices released into the public domain) need anything beyond citation?
-- **C11.** The Fenwright kit ZIP bundles OFL fonts with non-software assets for free. Anything to
-  change if a kit is ever sold (OFL FAQ 1.22 allows sale only as part of a software bundle)?
-- **C12.** Do we need a generated third-party notices file for Labs pages and downloads, given that
-  client bundles may include Apache-2.0 compiler helpers?
+- **C12.** Do we need a generated third-party notices file for Labs pages and downloads, given
+  that compiled pages may include Apache-2.0 compiler helpers (doc 19, G1)? No download bundles
+  npm code; the example-website package declares its packages for the user to install.
+- **C21.** The repository is public today; the founder intends to make it private. Does public
+  visibility of source files without a licence header, or of the brand-asset files, create any
+  implied licence or other issue we should address before or after the change?
 
-**Fictional names and marks**
+## 3. What your answers unblock
 
-- **C13.** Is "Fenwright" (fictional UK architecture practice) too close to Fenn Wright LLP
-  (UK chartered surveyors and property consultants) to use, given identical pronunciation and
-  adjacent services?
-- **C14.** For names kept, which registers, classes and territories should the professional
-  search cover, given that Labs will be visible worldwide but the fictional businesses are
-  UK-flavoured?
-- **C15.** Is a disclaimer beyond "Fictional brand · example by Ascervon Labs" advisable, and
-  should the asset licence state that no trademark rights are granted in the fictional names?
-- **C16.** The citation demo attributes quoted passages to fictional publishers. Is there any
-  risk beyond confusion if a name later matches a real organisation, and how should the demo
-  label the passages?
+| Answer | Decision it unblocks | What changes afterwards |
+|---|---|---|
+| C1, C2, C15, C20 | Final kit and asset licence text; how assets are separated from MIT code | Licence text replaces "proposed" in kit ZIPs, kit pages and the site package; asset headers settled; a terms line added to single-file downloads (L3, L5) |
+| C3, C7b, D-10 | MIT notice form and copyright holder | One-line change to every MIT header and the package `LICENSE`, made by script |
+| C9, C9b, C9c, C11 | Keep, replace or rebuild IBM Plex Mono; font notice wording | Font files and notices replaced before any publication (L1, L2, L6) |
+| C13, C14, C16 | Fenwright or Fenholm; which names go to a professional search | Rename lands across kit, site, ZIPs and the manifest; search commissioned; nothing is used publicly before it |
+| C5, C6, C19, C4 | Licence lines for Composer, tool and example exports | MIT-0 lines added to exports (L4); Composer per-part licence labels |
+| C7, C8, C18 | Structure of the commercial licence | Docs 27 and 28 finalised; counsel drafts the commercial licence; no sale before |
+| C17 | Whether and how downloads are gated | Doc 26 finalised; registration and consent flows built only after the founder decides |
+| C10, C12, C21 | Notices file and repository visibility | A generated third-party notices page; repository made private by the founder |
 
-## What we are not asking
+## 4. Documents to attach
 
-We are not asking for approval to publish anything, for a trademark clearance opinion on the
-basis of our web searches, or for review of commercial prices. Those come later and separately.
+All paths are in `docs/labs/` unless stated.
+
+1. This brief.
+2. `18-LICENSING.md`: proposed licensing architecture (supersedes parts of `07-LICENSING.md`; its
+   §1 row on Composer output predates the MIT-0 header).
+3. `19-THIRD-PARTY.md`: third-party inventory (packages, fonts, cited methods).
+4. `32-LICENCE-INVENTORY.md` and `licences.manifest.json`: every file, its licence and status,
+   counts by asset class, and the gaps found.
+5. `20-FICTIONAL-NAMES.md`: preliminary name research (no clearance claimed), with the Fenholm
+   research when it is ready.
+6. `DECISIONS.md`: decisions D2, D3, D5 and D6 and the CC BY finding.
+7. The licence texts as shipped: `LICENSE.txt` in `labs-static/kits/fenwright/fenwright-kit.zip`,
+   `LICENSE` in `labs-static/sites/fenwright/fenwright-site.zip`, and the Halvarre kit's
+   `LICENSE.txt` (`LICENSE_TEXT` in `src/labs/kits/halvarre/exports.ts`).
+8. A sample Composer export (download one from the Composer page, or see `17-COMPOSER.md`).
+9. `21-COMMERCIAL.md`, and docs 26, 27 and 28 when final.
+10. Upstream licence texts: OFL 1.1 and its FAQ; the IBM Plex licence
+    (<https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt>).
+
+## 5. What we are not asking
+
+Approval to publish anything; a trademark clearance opinion based on our web searches; review of
+prices or margins. Those come later and separately.

@@ -1,0 +1,216 @@
+{
+  "$comment": "Ascervon Labs licence manifest. Prepared for counsel; not legal advice. No licence, trademark or legal clearance is claimed. Every entry with status 'proposed' or 'open' awaits counsel (COUNSEL-BRIEF.md). Checked by: node scripts/labs-licences.mjs --check. Human-readable inventory: 32-LICENCE-INVENTORY.md. Kept in docs/, not labs-static/, because the local files route serves any .json under labs-static/.",
+  "$rename": "Fenwright may be renamed Fenholm (founder decision, doc 20). Every Fenwright entry is keyed on a path containing 'fenwright' (kits/fenwright/**, sites/fenwright/**, fenwright-*.svg, fenwright-kit/, zip ids ending -fenwright). When the rename lands, replace 'fenwright' with the new slug throughout this file and rerun the check; it fails on any file the rules no longer cover and on any rule that no longer matches a file.",
+  "manifestVersion": 1,
+  "updated": "2026-12-15",
+  "defaults": {
+    "holder": "Ascervon (copyright line 'Copyright (c) 2026 Ascervon'; the legal entity name is pending, counsel brief D-10)",
+    "origin": "original"
+  },
+  "scope": ["labs-static", "src/labs", "src/fonts", "src/app/preview/labs", "src/content/labs"],
+  "$scope": "Every file under these folders must match a rule. labs-static and src/labs are what Labs ships or offers for download; src/fonts, src/app/preview/labs and src/content/labs are served to visitors as part of Labs pages (webfonts, compiled code, images) and are listed so that every font and code file has a recorded licence.",
+  "classes": ["code", "font", "illustration", "brand asset", "photo/film", "document", "data", "archive"],
+  "statuses": {
+    "settled": "Decided: an approved founder decision (D2 for MIT code), a third party's own licence, or a plain fact such as 'not distributed'.",
+    "proposed": "Proposed by Ascervon, counsel to confirm before any publication.",
+    "open": "A question for counsel is outstanding (named in the note)."
+  },
+  "licences": {
+    "MIT": { "name": "MIT License", "spdx": "MIT", "text": "Header 'MIT licence · Copyright (c) 2026 Ascervon' in each file; full text in the site package LICENSE and kit LICENSE files" },
+    "MIT-0": { "name": "MIT No Attribution", "spdx": "MIT-0", "text": "Stated in the generated file's header" },
+    "OFL-1.1": { "name": "SIL Open Font License 1.1", "spdx": "OFL-1.1", "text": "OFL.txt beside bundled font files; https://openfontlicense.org/open-font-license-official-text/" },
+    "OFL-1.1-RFN": { "name": "SIL Open Font License 1.1 with a Reserved Font Name", "spdx": "OFL-1.1-RFN", "text": "IBM Plex licence: https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt (Reserved Font Name 'Plex')" },
+    "KIT-PROPOSED": { "name": "Proposed kit and brand-asset terms (custom licence for counsel to draft): use and adapt, commercial use of work made with the assets, no redistribution or resale of the unchanged assets, no use of the fictional name or marks as a real identity", "spdx": null, "text": "Kit LICENSE.txt files, the site package LICENSE carve-out and the asset header in source files; all marked 'proposed, pending legal review'" },
+    "NOT-LICENSED": { "name": "Not licensed for reuse: promotional stills and captures (doc 18 §9)", "spdx": null, "text": "No statement is published yet" },
+    "PROPRIETARY-NOT-DISTRIBUTED": { "name": "Ascervon's, all rights reserved; not offered as source or for download (served compiled in Labs pages, or repository only)", "spdx": null, "text": "None needed while not distributed" },
+    "FROM-HEADER": { "name": "Resolved per file: MIT when the file header says 'MIT licence', KIT-PROPOSED when it carries the brand-asset header, otherwise PROPRIETARY-NOT-DISTRIBUTED", "spdx": null, "text": "The file header" },
+    "NOTICE": { "name": "A licence or notice text, reproduced as the licence it carries requires", "spdx": null, "text": "Itself" },
+    "SEE-ARCHIVE": { "name": "An archive: each member has its own entry under 'zips'", "spdx": null, "text": "The archive's LICENSE file" }
+  },
+  "bundles": {
+    "registry": "shadcn registry items (labs-static/r/*.json): component and runtime source embedded verbatim",
+    "static-download": "A single file under labs-static/ linked for download from a Labs page",
+    "kit-zip-fenwright": "Fenwright kit ZIP: labs-static/kits/fenwright/fenwright-kit.zip, and fenwright-kit-custom.zip built in the browser with the same layout",
+    "kit-zip-halvarre": "Halvarre kit ZIP, built in the browser (halvarre-kit.zip)",
+    "kit-file-download": "Single kit files downloaded from a kit page in the browser (tokens, CSS, marks, applications, drawings, plates, guidelines)",
+    "site-zip-fenwright": "Fenwright example website package: labs-static/sites/fenwright/fenwright-site.zip, made by scripts/labs-package-site.mjs",
+    "composer-export": "Composer's exported React file (ComposedHero.tsx), built in the browser",
+    "tool-export": "Text and image files exported by the three tools (palette CSS, Tailwind and DTCG tokens; easing CSS and Web Animations snippets; head tags and a PNG social card)",
+    "example-file": "Component page 'example' download: a .tsx file built in the browser from the stage settings",
+    "playground-png": "Optical glass playground PNG export of the visitor's own settings",
+    "labs-pages": "Served to visitors as part of Labs pages (compiled code, webfonts, images); not offered as source or for download",
+    "repository": "In the repository only; not shipped to visitors"
+  },
+  "rules": [
+    { "$section": "labs-static: registry", "id": "registry-items", "paths": ["labs-static/r/*.json"], "class": "code", "licence": "MIT", "notices": ["'MIT licence · Copyright (c) 2026 Ascervon' header in every embedded file", "meta.license field"], "bundles": ["registry", "static-download"], "status": "settled", "mustContain": ["MIT licence"], "note": "Generated by scripts/labs-registry.mjs from src/labs/ui and src/labs/lib (D2)." },
+    { "id": "registry-index", "paths": ["labs-static/r/registry.json"], "class": "data", "licence": "MIT", "notices": ["meta.license per item"], "bundles": ["registry", "static-download"], "status": "settled", "mustContain": ["\"license\": \"MIT\""] },
+
+    { "$section": "labs-static: previews", "id": "previews", "paths": ["labs-static/previews/*.webp"], "class": "photo/film", "licence": "NOT-LICENSED", "notices": [], "bundles": ["labs-pages"], "status": "proposed", "note": "Playwright captures of Labs resources (scripts/labs-previews.mjs). Kit and site previews show fictional brand assets. No licence statement is published for them." },
+
+    { "$section": "labs-static: Fenwright kit (rename: kits/fenwright)", "id": "fenwright-kit-marks", "paths": ["labs-static/kits/fenwright/fenwright-*.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Fictional brand notice in the SVG title"], "bundles": ["static-download", "kit-zip-fenwright", "labs-pages"], "status": "proposed", "mustContain": ["fictional brand"], "note": "Mark, wordmark and lockup, drawn from geometry in src/labs/sites/fenwright/marks.ts. Downloaded singly they carry the fictional notice but no licence statement; only the kit ZIP's LICENSE.txt states the terms (gap L3)." },
+    { "id": "fenwright-kit-css", "paths": ["labs-static/kits/fenwright/fenwright.css"], "class": "code", "licence": "MIT", "notices": ["MIT header", "fictional brand notice", "OFL pointer for fonts"], "bundles": ["static-download", "kit-zip-fenwright", "kit-file-download"], "status": "settled", "mustContain": ["MIT licence", "fictional brand"] },
+    { "id": "fenwright-kit-tokens", "paths": ["labs-static/kits/fenwright/fenwright.tokens.json"], "class": "data", "licence": "MIT", "notices": ["$description names MIT for tokens and the proposed terms for brand assets"], "bundles": ["static-download", "kit-zip-fenwright", "kit-file-download"], "status": "settled", "mustContain": ["MIT licence", "fictional brand"] },
+    { "id": "fenwright-kit-zip", "paths": ["labs-static/kits/fenwright/fenwright-kit.zip"], "class": "archive", "licence": "SEE-ARCHIVE", "notices": ["LICENSE.txt", "fonts/OFL.txt"], "bundles": ["static-download"], "status": "proposed", "note": "Members are listed under zips.kit-zip-fenwright. Built in the browser by src/labs/kits/fenwright/export.ts; regenerating it needs the dev server." },
+    { "id": "fenwright-kit-fonts-archivo", "paths": ["labs-static/kits/fenwright/fonts/archivo-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Archivo Project Authors (Omnibus-Type), 2020", "origin": { "thirdParty": "Archivo, Latin subset from the Fontsource package", "url": "https://github.com/Omnibus-Type/Archivo" }, "notices": ["fonts/OFL.txt beside the file"], "bundles": ["static-download", "kit-zip-fenwright", "labs-pages"], "status": "settled", "note": "No Reserved Font Name declared. OFL.txt calls the subsets 'unmodified'; the OFL FAQ treats subsetting as modification (gap L6)." },
+    { "id": "fenwright-kit-fonts-newsreader", "paths": ["labs-static/kits/fenwright/fonts/newsreader-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Newsreader Project Authors (Production Type), 2020", "origin": { "thirdParty": "Newsreader, Latin subsets from the Fontsource package", "url": "https://github.com/productiontype/Newsreader" }, "notices": ["fonts/OFL.txt beside the file"], "bundles": ["static-download", "kit-zip-fenwright", "labs-pages"], "status": "settled", "note": "No Reserved Font Name declared. Same 'unmodified' wording as above (gap L6)." },
+    { "id": "fenwright-kit-ofl", "paths": ["labs-static/kits/fenwright/fonts/OFL.txt"], "class": "document", "licence": "NOTICE", "notices": [], "bundles": ["static-download", "kit-zip-fenwright"], "status": "settled", "mustContain": ["SIL Open Font License", "Archivo Project Authors", "Newsreader Project Authors"] },
+
+    { "$section": "labs-static: Fenwright site (rename: sites/fenwright)", "id": "fenwright-site-mark", "paths": ["labs-static/sites/fenwright/mark.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Fictional brand notice in the SVG title", "named in the site package LICENSE carve-out"], "bundles": ["site-zip-fenwright", "labs-pages"], "status": "proposed", "mustContain": ["fictional brand"] },
+    { "id": "fenwright-site-zip", "paths": ["labs-static/sites/fenwright/fenwright-site.zip"], "class": "archive", "licence": "SEE-ARCHIVE", "notices": ["LICENSE", "src/site/fonts/OFL.txt"], "bundles": ["static-download"], "status": "proposed", "note": "Members are listed under zips.site-zip-fenwright. Regenerate with: node scripts/labs-package-site.mjs fenwright <empty dir outside the repo> --zip labs-static/sites/fenwright/fenwright-site.zip" },
+
+    { "$section": "src/labs: default for code", "id": "labs-code", "paths": ["src/labs/**/*.ts", "src/labs/**/*.tsx", "src/labs/**/*.css", "src/labs/**/*.mjs"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "status": "settled", "note": "D2. Compiled into Labs pages; not offered as source unless a later rule says so." },
+
+    { "$section": "src/labs/ui and lib: registry source", "id": "ui-shipped", "paths": ["src/labs/ui/*/*.tsx", "src/labs/ui/*/*.ts", "src/labs/ui/*/*.module.css"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header (scripts/labs-registry.mjs refuses a file without it)"], "bundles": ["registry", "labs-pages"], "status": "settled" },
+    { "id": "ui-examples", "paths": ["src/labs/ui/*/example.tsx"], "class": "code", "licence": "PROPRIETARY-NOT-DISTRIBUTED", "header": "none", "notices": [], "bundles": ["repository"], "status": "settled", "note": "Verification examples copied into the clean test app by scripts/labs-verify.mjs; not in any registry item. They carry no licence header; add the MIT header before any is distributed (gap L8)." },
+    { "id": "lib-runtime", "paths": ["src/labs/lib/*.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["registry", "labs-pages"], "status": "settled" },
+
+    { "$section": "src/labs/tools", "id": "tools-source", "paths": ["src/labs/tools/*/*.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "generates": ["tool-export"], "status": "settled" },
+    { "id": "tools-tests", "paths": ["src/labs/tools/*/*.test.mjs"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["repository"], "status": "settled" },
+
+    { "$section": "src/labs/kits: Fenwright (rename: kits/fenwright)", "id": "fenwright-kit-code", "paths": ["src/labs/kits/fenwright/export.ts", "src/labs/kits/fenwright/zip.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "generates": ["kit-zip-fenwright", "kit-file-download"], "status": "settled" },
+    { "id": "fenwright-kit-assets", "paths": ["src/labs/kits/fenwright/kit.ts", "src/labs/kits/fenwright/applications.tsx", "src/labs/kits/fenwright/specimens.tsx"], "class": "brand asset", "licence": "KIT-PROPOSED", "header": "asset", "notices": ["Brand-asset header: not licensed under MIT, terms proposed, pending legal review"], "bundles": ["labs-pages"], "generates": ["kit-zip-fenwright", "kit-file-download"], "status": "proposed", "note": "kit.ts also holds the kit's README and LICENSE text and the token rules; tokens and CSS it generates are MIT by the kit LICENSE (doc 18 §6.3)." },
+
+    { "$section": "src/labs/kits: Halvarre", "id": "halvarre-kit-code", "paths": ["src/labs/kits/halvarre/color.ts", "src/labs/kits/halvarre/exports.ts", "src/labs/kits/halvarre/tokens.ts", "src/labs/kits/halvarre/zip.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "generates": ["kit-zip-halvarre", "kit-file-download"], "status": "settled" },
+    { "id": "halvarre-kit-identity-code", "paths": ["src/labs/kits/halvarre/brand.ts", "src/labs/kits/halvarre/guidelines.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "generates": ["kit-zip-halvarre", "kit-file-download"], "status": "open", "note": "Under the MIT header, but brand.ts holds identity data (palette names, products, the fictional line) and guidelines.ts writes the guidelines document that the kit LICENSE puts under the proposed terms. Counsel to choose among doc 18 §6.3 options (gap L5)." },
+    { "id": "halvarre-kit-assets", "paths": ["src/labs/kits/halvarre/art.ts", "src/labs/kits/halvarre/campaign.ts", "src/labs/kits/halvarre/marks.ts", "src/labs/kits/halvarre/voice.ts"], "class": "brand asset", "licence": "KIT-PROPOSED", "header": "asset", "notices": ["Brand-asset header"], "bundles": ["labs-pages"], "generates": ["kit-zip-halvarre", "kit-file-download"], "status": "proposed" },
+    { "id": "halvarre-kit-illustrations", "paths": ["src/labs/kits/halvarre/botanicals.ts", "src/labs/kits/halvarre/scenes.ts"], "class": "illustration", "licence": "KIT-PROPOSED", "header": "asset", "notices": ["Brand-asset header"], "bundles": ["labs-pages"], "generates": ["kit-zip-halvarre", "kit-file-download"], "status": "proposed", "note": "Procedural botanical plates and campaign rooms; no photography or generated imagery." },
+    { "id": "kits-shared", "paths": ["src/labs/kits/palette-import.ts"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "status": "settled" },
+
+    { "$section": "src/labs/sites: Fenwright website (rename: sites/fenwright)", "id": "fenwright-site-code", "paths": ["src/labs/sites/fenwright/**/*.ts", "src/labs/sites/fenwright/**/*.tsx", "src/labs/sites/fenwright/**/*.css"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header", "package LICENSE"], "bundles": ["site-zip-fenwright", "labs-pages"], "status": "settled" },
+    { "id": "fenwright-site-content", "paths": ["src/labs/sites/fenwright/content.ts", "src/labs/sites/fenwright/marks.ts"], "class": "brand asset", "licence": "KIT-PROPOSED", "header": "asset", "notices": ["Brand-asset header", "named in the package LICENSE carve-out"], "bundles": ["site-zip-fenwright", "labs-pages"], "generates": ["kit-zip-fenwright", "kit-file-download"], "status": "proposed", "note": "Site copy, and the generators of the mark, wordmark and lockup used by the kit." },
+    { "id": "fenwright-site-drawings", "paths": ["src/labs/sites/fenwright/drawing/examples.ts"], "class": "illustration", "licence": "KIT-PROPOSED", "header": "asset", "notices": ["Brand-asset header", "named in the package LICENSE carve-out"], "bundles": ["site-zip-fenwright", "labs-pages"], "status": "proposed", "note": "The building model behind every drawing. The drawing engine (geometry.ts, views.ts, svg.tsx) is MIT." },
+    { "id": "fenwright-site-fonts-archivo", "paths": ["src/labs/sites/fenwright/fonts/archivo-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Archivo Project Authors (Omnibus-Type), 2020", "origin": { "thirdParty": "Archivo, Latin subset from the Fontsource package", "url": "https://github.com/Omnibus-Type/Archivo" }, "notices": ["fonts/OFL.txt beside the file"], "bundles": ["site-zip-fenwright", "labs-pages"], "status": "settled" },
+    { "id": "fenwright-site-fonts-newsreader", "paths": ["src/labs/sites/fenwright/fonts/newsreader-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Newsreader Project Authors (Production Type), 2020", "origin": { "thirdParty": "Newsreader, Latin subsets from the Fontsource package", "url": "https://github.com/productiontype/Newsreader" }, "notices": ["fonts/OFL.txt beside the file"], "bundles": ["site-zip-fenwright", "labs-pages"], "status": "settled" },
+    { "id": "fenwright-site-ofl", "paths": ["src/labs/sites/fenwright/fonts/OFL.txt"], "class": "document", "licence": "NOTICE", "notices": [], "bundles": ["site-zip-fenwright"], "status": "settled", "mustContain": ["SIL Open Font License", "Archivo Project Authors", "Newsreader Project Authors"] },
+    { "id": "fenwright-site-readme", "paths": ["src/labs/sites/fenwright/README.md"], "class": "document", "licence": "MIT", "notices": ["package LICENSE"], "bundles": ["site-zip-fenwright"], "status": "proposed", "note": "Shipped twice in the package (root and src/site). Doc 18 proposes CC BY 4.0 for documentation prose; inside the package it sits under the MIT LICENSE (counsel C4)." },
+
+    { "$section": "src/labs/composer and playgrounds", "id": "composer-source", "paths": ["src/labs/composer/*.ts", "src/labs/composer/*.tsx"], "class": "code", "licence": "MIT", "header": "MIT", "notices": ["MIT header"], "bundles": ["labs-pages"], "generates": ["composer-export"], "status": "settled", "note": "The export template text is Ascervon's; the generated file is stated as MIT-0 (see generated.composer-export)." },
+
+    { "$section": "src/labs: manifests", "id": "item-manifests", "paths": ["src/labs/**/item.json"], "class": "data", "licence": "MIT", "notices": ["license field (checked)"], "bundles": ["repository"], "status": "settled", "note": "Copied into registry meta and src/content/labs/catalog.generated.json." },
+
+    { "$section": "src/fonts: webfonts served with Labs pages (shared with the site)", "id": "fonts-archivo", "paths": ["src/fonts/archivo-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Archivo Project Authors (Omnibus-Type), 2020", "origin": { "thirdParty": "Archivo, Latin subset from the Fontsource package", "url": "https://github.com/Omnibus-Type/Archivo" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md (summary, not the full OFL text)"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-newsreader", "paths": ["src/fonts/newsreader-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Newsreader Project Authors (Production Type), 2020", "origin": { "thirdParty": "Newsreader, Latin subsets from the Fontsource package", "url": "https://github.com/productiontype/Newsreader" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-schibsted", "paths": ["src/fonts/schibsted-grotesk-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Schibsted-Grotesk Project Authors, 2023", "origin": { "thirdParty": "Schibsted Grotesk, Latin subset from the Fontsource package", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/schibstedgrotesk/OFL.txt" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-ibm-plex-mono", "paths": ["src/fonts/ibm-plex-mono-*.woff2"], "class": "font", "licence": "OFL-1.1-RFN", "holder": "IBM Corp., 2017", "origin": { "thirdParty": "IBM Plex Mono, Latin subsets from the Fontsource package", "url": "https://github.com/IBM/plex" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "open", "note": "Reserved Font Name 'Plex'. Labs serves subset WOFF2 files still named 'IBM Plex Mono'; the OFL FAQ treats subsetting and WOFF conversion as modification. Counsel question C9 (gap L1)." },
+    { "id": "fonts-inter", "paths": ["src/fonts/inter-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Inter Project Authors, 2016", "origin": { "thirdParty": "Inter, Latin subsets from the Fontsource package", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-instrument-serif", "paths": ["src/fonts/instrument-serif-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Instrument Serif Project Authors, 2022", "origin": { "thirdParty": "Instrument Serif, from @fontsource/instrument-serif 5.3.0", "url": "https://fontsource.org/fonts/instrument-serif" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-geist-mono", "paths": ["src/fonts/geist-mono-*.woff2"], "class": "font", "licence": "OFL-1.1", "holder": "The Geist Project Authors, 2024 (embedded name table; src/fonts/LICENSES.md says 'Vercel', gap L7)", "origin": { "thirdParty": "Geist Mono, from the geist package 1.7.2", "url": "https://github.com/vercel/geist-font" }, "notices": ["Embedded name table", "src/fonts/LICENSES.md"], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "fonts-licences-summary", "paths": ["src/fonts/LICENSES.md"], "class": "document", "licence": "NOTICE", "notices": [], "bundles": ["repository"], "status": "open", "mustContain": ["SIL Open Font License"], "note": "A summary, not the full OFL text. Whether the embedded name tables satisfy OFL condition 2 for served webfonts is for counsel (gap L2)." },
+
+    { "$section": "src/app/preview/labs: Labs page code", "id": "labs-page-code", "paths": ["src/app/preview/labs/**"], "class": "code", "licence": "FROM-HEADER", "header": "from-header", "notices": [], "bundles": ["labs-pages"], "generates": ["example-file", "playground-png"], "status": "settled", "note": "Compiled and served in Labs pages; not offered as source. Files with an MIT header resolve to MIT, the rest to all rights reserved." },
+    { "id": "labs-page-css", "paths": ["src/app/preview/labs/**/*.css"], "class": "code", "licence": "FROM-HEADER", "header": "from-header", "notices": [], "bundles": ["labs-pages"], "status": "settled" },
+    { "id": "labs-home-posters", "paths": ["src/app/preview/labs/_site/home/*.webp"], "class": "photo/film", "licence": "NOT-LICENSED", "notices": [], "bundles": ["labs-pages"], "status": "proposed", "note": "Rendered stills of the homepage installation, shown before WebGL starts." },
+
+    { "$section": "src/content/labs: generated data for Labs pages", "id": "content-registry-copies", "paths": ["src/content/labs/registry/*.json"], "class": "code", "licence": "MIT", "notices": ["Identical to labs-static/r/<item>.json"], "bundles": ["labs-pages"], "status": "settled", "mustContain": ["MIT licence"] },
+    { "id": "content-data", "paths": ["src/content/labs/*.json", "src/content/labs/*.ts"], "class": "data", "licence": "FROM-HEADER", "header": "from-header", "notices": [], "bundles": ["labs-pages"], "status": "settled" }
+  ],
+
+  "zips": {
+    "kit-zip-fenwright": {
+      "file": "labs-static/kits/fenwright/fenwright-kit.zip",
+      "root": "fenwright-kit/",
+      "generator": "src/labs/kits/fenwright/export.ts (buildZip), run in the kit page; needs the dev server to regenerate",
+      "members": [
+        { "id": "fw-zip-readme", "paths": ["README.txt"], "class": "document", "licence": "KIT-PROPOSED", "notices": [], "status": "proposed", "mustContain": ["fictional"], "note": "Not named in LICENSE.txt's list of brand assets; covered by reading (gap L9)." },
+        { "id": "fw-zip-licence", "paths": ["LICENSE.txt"], "class": "document", "licence": "NOTICE", "notices": [], "status": "proposed", "mustContain": ["pending legal review", "not a trademark clearance", "MIT", "SIL Open Font License"] },
+        { "id": "fw-zip-tokens", "paths": ["tokens/*"], "map": { "from": "tokens/", "to": "labs-static/kits/fenwright/" } },
+        { "id": "fw-zip-marks", "paths": ["marks/*.svg"], "map": { "from": "marks/", "to": "labs-static/kits/fenwright/" } },
+        { "id": "fw-zip-applications", "paths": ["applications/*.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Proposed-terms comment in each SVG"], "status": "proposed", "mustContain": ["pending legal review", "fictional brand"] },
+        { "id": "fw-zip-drawings", "paths": ["drawings/*.svg"], "class": "illustration", "licence": "KIT-PROPOSED", "notices": ["Proposed-terms comment in each SVG"], "status": "proposed", "mustContain": ["pending legal review", "fictional brand"] },
+        { "id": "fw-zip-fonts", "paths": ["fonts/*"], "map": { "from": "fonts/", "to": "labs-static/kits/fenwright/fonts/" } }
+      ],
+      "requires": [
+        { "kind": "file", "path": "LICENSE.txt" },
+        { "kind": "ofl-beside-fonts" }
+      ]
+    },
+    "site-zip-fenwright": {
+      "file": "labs-static/sites/fenwright/fenwright-site.zip",
+      "root": "",
+      "generator": "scripts/labs-package-site.mjs fenwright <out> --zip <file>",
+      "members": [
+        { "id": "site-zip-source", "paths": ["src/site/**"], "map": { "from": "src/site/", "to": "src/labs/sites/fenwright/" }, "transformed": ["src/site/paths.ts"] },
+        { "id": "site-zip-public", "paths": ["public/**"], "map": { "from": "public/", "to": "labs-static/sites/fenwright/" } },
+        { "id": "site-zip-readme", "paths": ["README.md"], "map": { "from": "README.md", "to": "src/labs/sites/fenwright/README.md" } },
+        { "id": "site-zip-shell", "paths": ["src/app/**"], "class": "code", "licence": "MIT", "notices": ["MIT header"], "status": "settled", "mustContain": ["MIT licence"], "note": "App shell written by the packaging script." },
+        { "id": "site-zip-config", "paths": ["package.json", "tsconfig.json", "next.config.ts", ".gitignore"], "class": "code", "licence": "MIT", "notices": ["package LICENSE"], "status": "settled", "note": "Project files written by the packaging script. package.json declares next, react and react-dom (MIT) and TypeScript (Apache-2.0) and type packages (MIT); the user installs them, the ZIP bundles none." },
+        { "id": "site-zip-licence", "paths": ["LICENSE"], "class": "document", "licence": "NOTICE", "notices": [], "status": "proposed", "mustContain": ["MIT License", "pending legal review", "SIL Open Font License", "fictional brand"] }
+      ],
+      "requires": [
+        { "kind": "file", "path": "LICENSE" },
+        { "kind": "file", "path": "package.json", "mustContain": ["\"license\": \"SEE LICENSE IN LICENSE\""] },
+        { "kind": "ofl-beside-fonts" },
+        { "kind": "assets-named-in", "path": "LICENSE" }
+      ]
+    },
+    "kit-zip-halvarre": {
+      "generate": { "module": "src/labs/kits/halvarre/exports.ts", "export": "kitZip", "argument": { "module": "src/labs/kits/halvarre/brand.ts", "export": "DEFAULTS" } },
+      "root": "halvarre-kit/",
+      "generator": "src/labs/kits/halvarre/exports.ts (kitZip), run in the kit page; the check runs the same function in Node with the default settings",
+      "members": [
+        { "id": "hv-zip-tokens", "paths": ["tokens/*.json"], "class": "data", "licence": "MIT", "notices": ["$description names MIT"], "status": "settled", "mustContain": ["MIT", "fictional brand"] },
+        { "id": "hv-zip-css", "paths": ["css/*.css"], "class": "code", "licence": "MIT", "notices": ["MIT header"], "status": "settled", "mustContain": ["MIT licence", "fictional brand"] },
+        { "id": "hv-zip-marks", "paths": ["marks/*.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Fictional notice in each SVG"], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-dielines", "paths": ["dielines/*.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Fictional notice in each SVG"], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-applications", "paths": ["applications/**/*.svg"], "class": "brand asset", "licence": "KIT-PROPOSED", "notices": ["Fictional notice in each SVG"], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-imagery", "paths": ["imagery/*.svg"], "class": "illustration", "licence": "KIT-PROPOSED", "notices": ["Fictional notice in each SVG"], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-guidelines", "paths": ["guidelines/*.html"], "class": "document", "licence": "KIT-PROPOSED", "notices": ["Fictional notice in the title"], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-settings", "paths": ["settings.json"], "class": "data", "licence": "KIT-PROPOSED", "notices": [], "status": "proposed", "mustContain": ["\"fictional\": true"], "note": "The visitor's settings; LICENSE.txt point 1 places everything except tokens/ and css/ under the proposed terms." },
+        { "id": "hv-zip-readme", "paths": ["README.txt"], "class": "document", "licence": "KIT-PROPOSED", "notices": [], "status": "proposed", "mustContain": ["fictional brand"] },
+        { "id": "hv-zip-licence", "paths": ["LICENSE.txt"], "class": "document", "licence": "NOTICE", "notices": [], "status": "proposed", "mustContain": ["PENDING LEGAL REVIEW", "not a trademark search", "MIT License", "SIL Open Font License"] }
+      ],
+      "requires": [
+        { "kind": "file", "path": "LICENSE.txt" },
+        { "kind": "ofl-beside-fonts" }
+      ]
+    }
+  },
+
+  "generated": {
+    "composer-export": {
+      "file": "ComposedHero.tsx",
+      "class": "code",
+      "licence": "MIT-0",
+      "status": "proposed",
+      "notices": ["Header states MIT-0 for the file, MIT for the imported components, and OFL 1.1 for fonts loaded with next/font/google"],
+      "note": "Ownership of output made from a fixed template plus the visitor's choices and text is counsel question C5. The check exports every preset with both font options.",
+      "check": {
+        "module": "src/labs/composer/export.ts",
+        "export": "exportSource",
+        "inputs": { "module": "src/labs/composer/schema.ts", "export": "PRESETS", "field": "doc" },
+        "variants": [
+          { "options": {}, "mustContain": ["MIT No Attribution licence (MIT-0)", "components it imports are MIT licensed", "SIL OFL 1.1"] },
+          { "options": { "fonts": "system" }, "mustContain": ["MIT No Attribution licence (MIT-0)", "components it imports are MIT licensed"] }
+        ]
+      }
+    },
+    "tool-export": {
+      "class": "code",
+      "licence": "MIT-0",
+      "status": "proposed",
+      "notices": [],
+      "note": "Palette CSS, Tailwind and DTCG tokens; easing CSS and Web Animations snippets; head tags; PNG social card. The exports state no licence today (gap L4). Doc 18 §9 proposes MIT-0 for exported snippets; the visitor's own values and text are theirs."
+    },
+    "example-file": {
+      "class": "code",
+      "licence": "MIT-0",
+      "status": "proposed",
+      "notices": [],
+      "note": "Component page example download, built by src/app/preview/labs/_site/stage/example-file.ts. Its header states no licence (gap L4); doc 18 proposes MIT-0 for snippets."
+    },
+    "playground-png": {
+      "class": "illustration",
+      "licence": "NOT-LICENSED",
+      "status": "open",
+      "notices": [],
+      "note": "Optical glass playground PNG of the visitor's own settings, with no statement. Whether to say 'yours to use' is for counsel with C5 (gap L4)."
+    },
+    "kit-file-download": {
+      "class": "brand asset",
+      "licence": "KIT-PROPOSED",
+      "status": "proposed",
+      "notices": ["Each SVG carries the fictional notice; Fenwright application and drawing SVGs also carry the proposed-terms comment"],
+      "note": "The same files as the kit ZIPs, downloaded one at a time, without the ZIP's LICENSE.txt (gap L3). Tokens and CSS are MIT."
+    }
+  }
+}

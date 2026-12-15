@@ -72,6 +72,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
   - `npm run typecheck`;
   - `npx eslint` on the changed paths;
   - `node scripts/labs-registry.mjs --check` and `node scripts/labs-measure.mjs --check`;
+  - `node scripts/labs-licences.mjs --check` (every shipped file and ZIP member has a licence entry; doc 32);
   - a banned-copy scan of new text.
 - End every commit message with these two trailer lines:
 
