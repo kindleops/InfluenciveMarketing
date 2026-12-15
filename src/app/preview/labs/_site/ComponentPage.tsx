@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import verification from "@/content/labs/verification.generated.json";
 import measurements from "@/content/labs/measurements.generated.json";
 import { LabsChrome } from "./LabsChrome";
+import { LabsJsonLd, ResourceLinks } from "./LabsSeo";
 import { DocTabs } from "./stage/DocTabs";
 import { FavoriteToggle } from "./stage/FavoriteToggle";
 import { ComponentModes, CopyCommand } from "./stage/Modes";
@@ -457,6 +457,7 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
 
   return (
     <LabsChrome division="ui">
+      <LabsJsonLd path={href} />
       <main className={s.main} id="main">
         <ComponentModes
           title={item.title}
@@ -473,9 +474,7 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
 
           <AlsoInPro kind="component" slug={item.name} className={s.alsoPro} />
 
-          <p className={s.service}>
-            Ascervon builds production interfaces like this for real products. <Link href="/services">See the services</Link>.
-          </p>
+          <ResourceLinks path={href} className={s.service} related={false} serviceLead="Ascervon builds production interfaces like this for real products" />
         </div>
       </main>
     </LabsChrome>

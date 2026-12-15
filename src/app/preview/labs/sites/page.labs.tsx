@@ -3,12 +3,15 @@ import { SiteSpread } from "../_site/discovery/Division";
 import { AlsoInPro } from "../_site/pro/AlsoInPro";
 import also from "../_site/pro/also.module.css";
 import s from "../_site/division.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = { title: "Example websites", description: "Complete example websites for the fictional brands, with editable source and tokens." };
+export const metadata = labsMetadata("/preview/labs/sites");
 
 export default function Page() {
   return (
     <LabsChrome division="templates">
+      <LabsJsonLd path="/preview/labs/sites" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Websites</p>

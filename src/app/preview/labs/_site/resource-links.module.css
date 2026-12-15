@@ -1,0 +1,53 @@
+/* MIT licence · Copyright (c) 2026 Ascervon
+   Where a resource belongs (LabsSeo.tsx): quiet lines of text in the colours
+   of the page around them. */
+
+.links {
+  display: grid;
+  gap: 6px;
+}
+
+.links p {
+  margin: 0;
+}
+
+.links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kind {
+  opacity: 0.75;
+}
+
+/* The default frame, on Labs pages without a service line of their own:
+   the outer element fills the row (also in a flex column), the frame
+   inside keeps the Labs measure. */
+.outer {
+  align-self: stretch;
+}
+
+.frame {
+  box-sizing: border-box;
+  margin: 56px auto 0;
+  padding: 20px var(--l-gutter) 48px;
+  max-width: var(--l-max);
+  border-top: 1px solid var(--l-line);
+  color: var(--l-ink-2);
+  font-size: 15px;
+}
+
+.frame a {
+  color: var(--l-ink);
+}
+
+/* Inside the example website: its own ink and rule, not the Labs palette. */
+.site {
+  box-sizing: border-box;
+  margin: 48px auto 0;
+  padding: 20px 24px 40px;
+  max-width: 1200px;
+  border-top: 1px solid currentColor;
+  font-size: 15px;
+}

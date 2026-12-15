@@ -27,11 +27,12 @@ const FAMILY_LINE: Record<string, string> = {
 
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
-function FamilyItem({ e, lead }: { e: Entry; lead: boolean }) {
+/* The first poster of the first family is the page's largest first-screen image (its LCP element at desktop width), so it loads eagerly at high priority. The rest stay lazy, so they do not compete with fonts and CSS on a slow connection. */
+function FamilyItem({ e, lead, priority = false }: { e: Entry; lead: boolean; priority?: boolean }) {
   return (
     <li className={s.comp} data-lead={lead ? "" : undefined}>
       <Link href={e.href} className={s.compPoster} tabIndex={-1} aria-hidden="true">
-        <Poster entry={e} />
+        <Poster entry={e} priority={priority} />
       </Link>
       <div className={s.compText}>
         <h3 className={s.compTitle}>
@@ -69,7 +70,7 @@ export function FamilyIndex() {
           ))}
         </ul>
       </nav>
-      {families.map((f) => (
+      {families.map((f, fi) => (
         <section key={f.family} id={`family-${f.family.toLowerCase()}`} className={s.family} data-family={f.family.toLowerCase()} data-count={Math.min(f.items.length, 3)} aria-labelledby={`family-${f.family.toLowerCase()}-h`}>
           <header className={s.familyHead}>
             <h2 id={`family-${f.family.toLowerCase()}-h`} className={s.familyName}>
@@ -82,7 +83,7 @@ export function FamilyIndex() {
           </header>
           <ul className={s.familyItems}>
             {f.items.map((e, i) => (
-              <FamilyItem key={e.href} e={e} lead={i === 0 && f.items.length !== 2} />
+              <FamilyItem key={e.href} e={e} lead={i === 0 && f.items.length !== 2} priority={fi === 0 && i === 0} />
             ))}
           </ul>
         </section>
@@ -127,22 +128,22 @@ export function SiteSpread() {
   const sites = ENTRIES.filter((e) => e.kind === "site");
   return (
     <div className={s.spreads}>
-      {sites.map((e) => (
+      {sites.map((e, i) => (
         <section key={e.href} className={s.spread} aria-labelledby={`site-${e.slug}`}>
           <Link href={e.href} className={s.devices} tabIndex={-1} aria-hidden="true">
             <figure className={s.device} data-device="desktop">
               {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
-              <img src={previewOf(e)} alt="" width={1600} height={1000} loading="eager" decoding="async" />
+              <img src={previewOf(e)} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" />
               <figcaption>1440</figcaption>
             </figure>
             <figure className={s.device} data-device="tablet">
               {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
-              <img src={tabletPreviewOf(e)} alt="" width={900} height={1200} loading="lazy" decoding="async" />
+              <img src={tabletPreviewOf(e)} alt="" width={900} height={1200} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
               <figcaption>768</figcaption>
             </figure>
             <figure className={s.device} data-device="phone">
               {/* eslint-disable-next-line @next/next/no-img-element -- a local capture, already sized */}
-              <img src={phonePreviewOf(e)} alt="" width={800} height={1000} loading="lazy" decoding="async" />
+              <img src={phonePreviewOf(e)} alt="" width={800} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
               <figcaption>390</figcaption>
             </figure>
           </Link>

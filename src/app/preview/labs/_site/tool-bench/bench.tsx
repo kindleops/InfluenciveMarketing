@@ -9,6 +9,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { LabsChrome } from "../LabsChrome";
+import { LabsJsonLd, ResourceLinks } from "../LabsSeo";
 import { ShareLink } from "./bench-client";
 import s from "./bench.module.css";
 
@@ -40,20 +41,6 @@ export function ToolPage({
   variant?: BenchVariant;
   lede?: ReactNode;
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: `${info.title} · Ascervon Labs`,
-    description: info.description,
-    url: `https://ascervon.com/labs${info.href.replace("/preview/labs", "")}`,
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Any (runs in the browser)",
-    isAccessibleForFree: true,
-    license: "https://opensource.org/license/mit",
-    softwareVersion: info.version,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "GBP" },
-    publisher: { "@type": "Organization", name: "Ascervon" },
-  };
   return (
     <>
       <LabsChrome division="tools">
@@ -114,12 +101,12 @@ export function ToolPage({
                 {limits}
               </section>
               {extra}
-              <p className={s.service}>{service}</p>
+              <ResourceLinks path={info.href} className={s.service} serviceNode={service} />
             </div>
           </div>
         </main>
       </LabsChrome>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <LabsJsonLd path={info.href} />
     </>
   );
 }

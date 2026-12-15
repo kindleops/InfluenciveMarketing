@@ -1,14 +1,11 @@
 /* MIT licence · Copyright (c) 2026 Ascervon */
-import type { Metadata } from "next";
 import Link from "next/link";
 import item from "@/labs/tools/easing-editor/item.json";
 import { ToolPage } from "../../_site/tool-bench/bench";
 import { Tool } from "./Tool";
+import { labsMetadata } from "../../_site/seo";
 
-export const metadata: Metadata = {
-  title: "Easing and spring editor",
-  description: item.description,
-};
+export const metadata = labsMetadata("/preview/labs/tools/easing-editor");
 
 export default function Page() {
   return (

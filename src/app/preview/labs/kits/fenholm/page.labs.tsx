@@ -1,22 +1,22 @@
-import type { Metadata } from "next";
 import { LabsChrome } from "../../_site/LabsChrome";
 import { AlsoInPro } from "../../_site/pro/AlsoInPro";
 import also from "../../_site/pro/also.module.css";
 import { KitBook } from "./KitBook";
+import { labsMetadata } from "../../_site/seo";
+import { LabsJsonLd, ResourceLinks } from "../../_site/LabsSeo";
 
-export const metadata: Metadata = {
-  title: "Fenholm brand kit (fictional)",
-  description: "K3 · A complete identity system for a fictional architecture practice, made from drawing conventions. Fictional brand · example by Ascervon Labs.",
-};
+export const metadata = labsMetadata("/preview/labs/kits/fenholm");
 
 export default function Page() {
   return (
     <LabsChrome division="brand">
+      <LabsJsonLd path="/preview/labs/kits/fenholm" />
       <main id="main">
         <KitBook />
         <div className={also.pageEnd}>
           <AlsoInPro kind="kit" slug="fenholm" />
         </div>
+        <ResourceLinks path="/preview/labs/kits/fenholm" />
       </main>
     </LabsChrome>
   );

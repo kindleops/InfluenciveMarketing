@@ -68,10 +68,10 @@ export const isLive = (href: string) => Boolean(LIVE[href]);
 const ASPECT: Record<PlateSize, string> = { folio: "16 / 10", column: "4 / 5", wide: "16 / 10", half: "16 / 10", mid: "4 / 3", third: "4 / 3", strip: "21 / 8" };
 
 /** The poster, as a link that is hidden from the tab order (the title is the link). */
-function Capture({ entry, eager }: { entry: Entry; eager: boolean }) {
+function Capture({ entry, eager, priority }: { entry: Entry; eager: boolean; priority: boolean }) {
   return (
     <Link href={entry.href} className={s.capture} tabIndex={-1} aria-hidden="true">
-      <Poster entry={entry} eager={eager} />
+      <Poster entry={entry} eager={eager} priority={priority} />
     </Link>
   );
 }
@@ -84,6 +84,8 @@ export type PlateProps = {
   offset?: boolean;
   level?: 2 | 3;
   eager?: boolean;
+  /** The page's largest first-screen image: fetched at high priority. */
+  priority?: boolean;
   /** An editor's note under the title (collections). */
   note?: string;
   /** Frame height as a fraction of the wall's width, e.g. "9 / 21". Plates in a row share it. */
@@ -96,7 +98,7 @@ export type PlateProps = {
   feature?: boolean;
 };
 
-export function Plate({ entry, size = "half", level = 3, eager = false, note, ratio, span, live: allowLive = true, feature = false }: PlateProps) {
+export function Plate({ entry, size = "half", level = 3, eager = false, priority = false, note, ratio, span, live: allowLive = true, feature = false }: PlateProps) {
   const live = allowLive ? LIVE[entry.href] : undefined;
   const frame = useRef<HTMLDivElement>(null);
   const near = useInView(frame, { once: !live?.animated, rootMargin: live?.animated ? "0px" : "300px 0px" });
@@ -136,7 +138,7 @@ export function Plate({ entry, size = "half", level = 3, eager = false, note, ra
             <L src={previewOf(entry)} />
           </div>
         ) : (
-          <Capture entry={entry} eager={eager} />
+          <Capture entry={entry} eager={eager} priority={priority} />
         )}
         {live && !narrow && !stillOnly ? (
           <span className={s.liveMark} aria-hidden="true">

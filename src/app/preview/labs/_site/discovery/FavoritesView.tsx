@@ -33,7 +33,7 @@ export function FavoritesView() {
         </h2>
         {ghost ? (
           <figure className={s.ghost} aria-hidden="true">
-            <Poster entry={ghost} phone={false} />
+            <Poster entry={ghost} phone={false} eager />
             <span className={s.ghostMark}>
               <svg viewBox="0 0 16 16" focusable="false">
                 <path d="M4 1.5h8v13l-4-3.2-4 3.2z" />

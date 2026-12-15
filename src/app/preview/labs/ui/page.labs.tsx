@@ -2,14 +2,17 @@ import Link from "next/link";
 import { LabsChrome } from "../_site/LabsChrome";
 import { FamilyIndex } from "../_site/discovery/Division";
 import s from "../_site/division.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = { title: "UI", description: "Original Ascervon components, grouped by family, each with live demos, source, install commands and accessibility notes." };
+export const metadata = labsMetadata("/preview/labs/ui");
 
 /* UI: the components by family. The exhibition hangs them live on Explore;
    here they are a fast family index with posters, versions and links. */
 export default function Page() {
   return (
     <LabsChrome division="ui">
+      <LabsJsonLd path="/preview/labs/ui" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon UI</p>

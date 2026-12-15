@@ -3,8 +3,9 @@ import { ComponentPage, type RegistryItem } from "../../_site/ComponentPage";
 import { Demo } from "./Demo";
 import { Experience } from "./Experience";
 import { Tutorial } from "./Tutorial";
+import { labsMetadata } from "../../_site/seo";
 
-export const metadata = { title: "Agent run log" };
+export const metadata = labsMetadata("/preview/labs/ui/agent-run-log");
 
 const limitations = (
   <ul>

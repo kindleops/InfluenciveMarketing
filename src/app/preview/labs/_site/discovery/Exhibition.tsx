@@ -103,7 +103,7 @@ function RoomView({ room, index, phone }: { room: Room; index: number; phone: bo
 
       {lead ? (
         <div className={s.lead} data-aside={room.lead.aside ? "" : undefined} data-bleed={room.lead.span === 12 ? "" : undefined}>
-          <Plate entry={lead} span={room.lead.span} ratio={room.lead.ratio} feature level={3} eager={index === 0} />
+          <Plate entry={lead} span={room.lead.span} ratio={room.lead.ratio} feature level={3} eager={index === 0} priority={index === 0} />
           {room.lead.aside ? (
             <div className={s.leadAside} style={{ "--span": 12 - room.lead.span } as CSSProperties}>
               <Aside room={room} kind={room.lead.aside} />

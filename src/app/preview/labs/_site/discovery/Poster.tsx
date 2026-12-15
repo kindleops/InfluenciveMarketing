@@ -12,7 +12,22 @@ import s from "./gallery.module.css";
    title stands in, never a broken image. */
 export const PHONE_MEDIA = "(max-width: 700px)";
 
-export function Poster({ entry, eager = false, className, style, phone = true }: { entry: Entry; eager?: boolean; className?: string; style?: CSSProperties; phone?: boolean }) {
+export function Poster({
+  entry,
+  eager = false,
+  priority = false,
+  className,
+  style,
+  phone = true,
+}: {
+  entry: Entry;
+  eager?: boolean;
+  /** The page's largest first-screen image (its likely LCP element): fetched at high priority. */
+  priority?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  phone?: boolean;
+}) {
   const [broken, setBroken] = useState(false);
   if (broken)
     return (
@@ -24,7 +39,7 @@ export function Poster({ entry, eager = false, className, style, phone = true }:
   return (
     <picture className={s.picture}>
       {phone ? <source media={PHONE_MEDIA} srcSet={phonePreviewOf(entry)} width={800} height={1000} /> : null}
-      <img src={previewOf(entry)} alt="" width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} className={className} style={style} onError={() => setBroken(true)} />
+      <img src={previewOf(entry)} alt="" width={1600} height={1000} loading={eager || priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" draggable={false} className={className} style={style} onError={() => setBroken(true)} />
     </picture>
   );
 }

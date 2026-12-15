@@ -5,8 +5,10 @@ import mega from "@/content/labs/registry/mega-menu.json";
 import { LabsChrome } from "../../_site/LabsChrome";
 import { Composer } from "./Composer";
 import type { Manifest } from "./ExportSheet";
+import { labsMetadata } from "../../_site/seo";
+import { LabsJsonLd, ResourceLinks } from "../../_site/LabsSeo";
 
-export const metadata = { title: "Composer (experimental beta)" };
+export const metadata = labsMetadata("/preview/labs/playgrounds/composer");
 
 type Item = { name: string; title: string; dependencies?: string[]; files: { path: string; target?: string }[]; meta: { version: string; license?: string } };
 
@@ -29,7 +31,9 @@ const manifest: Manifest = Object.fromEntries(
 export default function Page() {
   return (
     <LabsChrome division="playgrounds" footer="compact">
+      <LabsJsonLd path="/preview/labs/playgrounds/composer" />
       <Composer manifest={manifest} />
+      <ResourceLinks path="/preview/labs/playgrounds/composer" />
     </LabsChrome>
   );
 }

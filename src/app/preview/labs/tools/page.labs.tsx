@@ -4,7 +4,6 @@
    hands its settings to. Then the hand-offs in one table, and what is
    planned (honestly marked as not built). */
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import oklch from "@/labs/tools/oklch-palette/item.json";
@@ -19,11 +18,10 @@ import { MiniEasing } from "./_directory/MiniEasing";
 import { MiniHead } from "./_directory/MiniHead";
 import { MiniGlass } from "./_directory/MiniGlass";
 import d from "./_directory/directory.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata: Metadata = {
-  title: "Tools",
-  description: "Browser-only tools from Ascervon Labs: an OKLCH palette builder, an easing and spring editor and a share-ready head generator, each shown working, with what it exports and where its settings go next.",
-};
+export const metadata = labsMetadata("/preview/labs/tools");
 
 type Tone = "booth" | "scope" | "proof" | "glass";
 
@@ -185,6 +183,7 @@ function Emblem({ tone }: { tone: Tone }) {
 export default function Page() {
   return (
     <LabsChrome division="tools">
+      <LabsJsonLd path="/preview/labs/tools" />
       <main id="main" className={d.main}>
         <div className={d.inner}>
           <header className={d.head}>

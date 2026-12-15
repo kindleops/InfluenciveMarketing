@@ -8,6 +8,8 @@ import { coverOf, liveCollections } from "../../_site/discovery/catalog";
 import { Plate } from "../../_site/discovery/Gallery";
 import { Poster } from "../../_site/discovery/Poster";
 import d from "../../_site/division.module.css";
+import { LabsJsonLd } from "../../_site/LabsSeo";
+import { labsMetadata } from "../../_site/seo";
 import s from "../../_site/discovery/collections.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = get((await params).slug);
-  return c ? { title: c.title, description: c.line } : {};
+  return c ? labsMetadata(`/preview/labs/collections/${c.slug}`) : {};
 }
 
 /* One collection, read in order: the cover and introduction, then each
@@ -36,6 +38,7 @@ export default async function Page({ params }: Props) {
   const lead = coverOf(c);
   return (
     <LabsChrome division="explore">
+      <LabsJsonLd path={`/preview/labs/collections/${c.slug}`} />
       <main id="main" className={d.main} data-flush="">
         <header className={`${s.colHead} ${s.toned}`} data-tone={c.tone}>
           <p className={s.where}>
@@ -50,7 +53,7 @@ export default async function Page({ params }: Props) {
           {lead ? (
             <ViewTransition name={`collection-${c.slug}`} share="labs-cover" default="none">
               <div className={s.colBanner} aria-hidden="true">
-                <Poster entry={lead} eager />
+                <Poster entry={lead} priority />
               </div>
             </ViewTransition>
           ) : null}
@@ -67,7 +70,7 @@ export default async function Page({ params }: Props) {
                 <p className={s.readingText}>{note}</p>
               </div>
               <div className={s.readingPiece}>
-                <Plate entry={entry} size="folio" level={3} eager={i === 0} />
+                <Plate entry={entry} size="folio" level={3} />
               </div>
             </li>
           ))}

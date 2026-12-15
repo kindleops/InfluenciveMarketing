@@ -6,8 +6,10 @@ import { FavoritesCount } from "../_site/discovery/FavoritesCount";
 import { Poster } from "../_site/discovery/Poster";
 import d from "../_site/division.module.css";
 import s from "../_site/discovery/collections.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = { title: "Collections", description: "Curated reading orders through Ascervon Labs, each with an introduction and a note on every piece." };
+export const metadata = labsMetadata("/preview/labs/collections");
 
 /* Collections as editorial covers: each collection is a band in its own
    register (glass, agents, drawing, motion, product), its lead piece as the
@@ -35,6 +37,7 @@ export default function Page() {
   const cols = liveCollections();
   return (
     <LabsChrome division="explore">
+      <LabsJsonLd path="/preview/labs/collections" />
       <main id="main" className={d.main} data-flush="">
         <header className={s.head}>
           <p className={s.where}>
@@ -55,7 +58,7 @@ export default function Page() {
                   <Link href={href} className={s.coverPicture} tabIndex={-1} aria-hidden="true">
                     <ViewTransition name={`collection-${c.slug}`} share="labs-cover" default="none">
                       <span className={s.coverFrame}>
-                        <Poster entry={lead} eager={i === 0} />
+                        <Poster entry={lead} priority={i === 0} />
                       </span>
                     </ViewTransition>
                   </Link>

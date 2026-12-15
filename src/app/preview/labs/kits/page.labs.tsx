@@ -1,12 +1,15 @@
 import { LabsChrome } from "../_site/LabsChrome";
 import { KitsDiptych } from "../_site/discovery/Division";
 import s from "../_site/division.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = { title: "Brand kits", description: "Complete identity systems for fictional businesses, to study, customise and download." };
+export const metadata = labsMetadata("/preview/labs/kits");
 
 export default function Page() {
   return (
     <LabsChrome division="brand">
+      <LabsJsonLd path="/preview/labs/kits" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Brand Studio</p>

@@ -1,10 +1,14 @@
 import { GuidelinesView } from "./GuidelinesView";
+import { labsMetadata } from "../../../_site/seo";
+import { LabsJsonLd } from "../../../_site/LabsSeo";
 
-export const metadata = {
-  title: "Halvarre guidelines · printable (fictional)",
-  description: "Printable identity guidelines for Halvarre. Fictional brand · example by Ascervon Labs.",
-};
+export const metadata = labsMetadata("/preview/labs/kits/halvarre/guidelines");
 
 export default function Page() {
-  return <GuidelinesView />;
+  return (
+    <>
+      <GuidelinesView />
+      <LabsJsonLd path="/preview/labs/kits/halvarre/guidelines" />
+    </>
+  );
 }

@@ -1,12 +1,15 @@
 import { LabsChrome } from "../_site/LabsChrome";
 import { PlaygroundStages } from "../_site/discovery/Division";
 import s from "../_site/division.module.css";
+import { labsMetadata } from "../_site/seo";
+import { LabsJsonLd } from "../_site/LabsSeo";
 
-export const metadata = { title: "Playgrounds", description: "Experiments with light, type and code that you can steer, share as a link and export." };
+export const metadata = labsMetadata("/preview/labs/playgrounds");
 
 export default function Page() {
   return (
     <LabsChrome division="playgrounds">
+      <LabsJsonLd path="/preview/labs/playgrounds" />
       <main id="main" className={s.main}>
         <header className={s.head}>
           <p className={s.kicker}>Ascervon Playgrounds</p>
