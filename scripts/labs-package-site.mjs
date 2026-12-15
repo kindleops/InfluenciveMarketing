@@ -88,6 +88,15 @@ const findAssets = (dir) => {
   }
 };
 findAssets(join(outDir, "src/site"));
+// Everything in public/ comes from labs-static/sites/<slug>: the brand's marks and images, which are assets too.
+const findPublic = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const f = join(dir, name);
+    if (statSync(f).isDirectory()) findPublic(f);
+    else assetFiles.push(relative(outDir, f));
+  }
+};
+if (existsSync(join(outDir, "public"))) findPublic(join(outDir, "public"));
 assetFiles.sort();
 
 const header = `/* ${brand} · ${item.fictional ? "fictional example website by Ascervon Labs" : "Ascervon Labs"} · MIT licence · Copyright (c) 2026 Ascervon */\n`;
@@ -177,7 +186,7 @@ writeFileSync(
   join(outDir, "LICENSE"),
   `${
     assetFiles.length
-      ? `The MIT licence below covers the code in this project. It does not cover these files, which hold ${brand}'s fictional demonstration brand assets and say so in their first line: ${assetFiles.join(", ")}. Terms of use for them are proposed and pending legal review.
+      ? `The MIT licence below covers the code in this project. It does not cover these files, which hold ${brand}'s fictional demonstration brand assets (the source files among them say so in their first line): ${assetFiles.join(", ")}. Terms of use for them are proposed and pending legal review.
 
 `
       : ""
@@ -203,7 +212,8 @@ The fonts in src/site/fonts are under the SIL Open Font License 1.1; see the lic
 if (existsSync(join(SRC, "README.md"))) cpSync(join(SRC, "README.md"), join(outDir, "README.md"));
 
 if (zipFile) {
-  rmSync(zipFile, { force: true });
-  execFileSync("zip", ["-qr", zipFile, ".", "-x", "node_modules/*", ".next/*"], { cwd: outDir });
+  rmSync(resolve(zipFile), { force: true });
+  // .labs-package is this script's own marker for safe re-packaging; it stays out of the download.
+  execFileSync("zip", ["-qr", resolve(zipFile), ".", "-x", "node_modules/*", ".next/*", ".labs-package"], { cwd: outDir });
 }
 console.log(`packaged ${slug} -> ${outDir}${zipFile ? ` and ${zipFile}` : ""}`);
