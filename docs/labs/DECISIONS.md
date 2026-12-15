@@ -86,3 +86,26 @@ department; aim for a continuously operating digital product business with one-t
 recurring subscriptions, with no disconnected infrastructure and no duplicated capabilities.
 It authorises no deploys, purchases, payments, publishing or outbound communications.
 Applied in docs 25 §5.1, 27 §5 and §6, 28 §3.1, 31 §1.1 and §1.2, and 34.
+
+## F-18D: commercial infrastructure, monetisation and acquisition (15 Dec 2026)
+
+Recorded from the founder's message of 15 Dec 2026, kept in `DIRECTIVE-F18.md` (one internal
+figure withheld). Claude entered these records. F-18D authorises building the commercial
+foundations **in test mode**. It does **not** authorise deploys, infrastructure purchases,
+live payments, outbound campaigns, published prices or publishing products. The gap audit is
+doc 37.
+
+| # | Decision | Status | Conditions recorded | Where it is applied |
+|---|---|---|---|---|
+| G1 | Next phase | **Decided** | Labs becomes a digital-product business that earns independently of services, with commercial infrastructure, monetisation and acquisition built now, in test mode | doc 37 |
+| G2 | Economics | **Revise** | Replace the single hourly people cost with a model that separates cash spend, existing subscriptions, AI inference, opportunity cost, fees, support, maintenance, storage and bandwidth, at five visitor tiers and three scenarios; no revenue forecast; reuse the paid Cloudflare account | doc 38; prices in the private file |
+| G3 | One identity | **Build, test mode** | One identity for every brand and consulting clients; reuse existing authentication and commercial code; no disconnected user database | doc 37 §2; shared code with Phase II |
+| G4 | Funnel | **Build the foundation** | Free pages public and indexable; registration for eligible downloads, exports and saved collections; consent separate and transparent; outbound campaigns stay off; no aggressive pop-ups, false scarcity or spam | docs 26, 27 |
+| G5 | Catalogue and checkout | **Build, test mode** | 14 product kinds; previews, docs, versions, compatibility, licences, entitlements, updates; entitlements only from verified server events, never a client-side confirmation | doc 37 §2 |
+| G6 | First products | **Develop** | Founding Collection Pro, brand identity production kits, a website template, a motion and interaction collection, a design-system package; original, licensed, documented, independently tested; prices configurable and unpublished | private repository; previews here |
+| G7 | Labs Pro | **Architecture only** | Individual, team, agency, enterprise; no launch until the catalogue gives recurring value; no "unlimited" promises | doc 28 |
+| G8 | Creative direction | **Standing rule** | Extend the Labs language; no generic marketplace look; no unnecessary redesign of the Labs homepage | storefront pages |
+| G9 | SEO | **Build the foundation** | Useful pages only; metadata, canonicals, internal links, structured data, fast previews; no thin pages | doc 29 |
+| G10 | AGNTEI division | **Design and integration architecture** | No agent publishes, prices or bypasses review; no duplicate of AGNTEI; no autonomous spend | doc 34 |
+| G11 | Premium source location | **Founder answer** | A new private repository; created by the founder (the session's GitHub access refused it) | DIRECTIVE-F18 |
+| G12 | Test checkout | **Founder answer** | Real Checkout and webhook code, tested against a local simulated Stripe that signs webhooks; real Stripe test mode later with a founder-supplied test key; live stays off | doc 37 §3 |
