@@ -14,6 +14,7 @@ Attribution key:
 - **F-14D-CORR**: founder message, 14 Dec 2026, "PHASE II CREATIVE DIRECTION CORRECTION" (governing; verbatim in PHASE-II-DIRECTIVE §G).
 - **F-15D-FOUND**: founder message, 15 Dec 2026, a recording of `/preview/home` (Hero A), captioned "Now the newest one you built before. This one".
 - **F-15D-APPROVE**: founder message, 15 Dec 2026, "Homepage Approval & Comprehensive Website Refinement" (governing; PHASE-II-DIRECTIVE §I).
+- **F-15D-CREATIVE**: founder message, 15 Dec 2026, "Founder Creative Directive" (governing for creative direction; verbatim in PHASE-II-DIRECTIVE §J), with a same-day clarification on the homepage.
 - **F-13D-LABS**: founder message, 13 Dec 2026, "Ascervon Labs" (worked on branch `claude/ascervon-labs`).
 
 Values (prices, margins) are deliberately omitted here: the repository is public. They live
@@ -96,7 +97,20 @@ Recorded from the founder's written messages. Nothing here was clicked in a stud
 | Commerce ecosystem | New planning workstream: one account, entitlement, subscription, catalog, billing and CRM architecture for Consulting, Labs, Studio, Intelligence, Marketplace and Academy; consent-based capture; phased, without delaying the services launch; not six platforms. | F-15D-APPROVE §07 |
 | Labs | Coordinate the outstanding Labs decisions with the Phase II owner; protect unpublished Labs assets from public access. | F-15D-APPROVE §06 |
 
+## Creative reset (F-15D-CREATIVE, 15 Dec)
+
+| Decision | Detail |
+|---|---|
+| Rollout | **Stopped.** The present visual direction is rejected sitewide: generic interface patterns, oversized everything, slow motion, long phone pages, too much text. |
+| Homepage | **Restore the original** (the homepage live until 15 Dec), then refine it: more expensive, polished, compact and sophisticated, without replacing its personality. Engineering improvements are kept. Supersedes the 15 Dec approval of the Phase II homepage. |
+| Standard | A cohesive visual system (`docs/creative/VISUAL-SYSTEM.md`). Labs is the internal quality benchmark. |
+| Demonstrations | Kept, but each redesigned as a real, distinct product. No shared dark dashboard shell. |
+| Copy, proportion, phone, motion | Cut filler and repeated disclaimers; compact compositions; dedicated phone layouts reviewed at 320, 375, 390 and 430px; sequences that make their point in one to two seconds. |
+| Method | Four benchmarks first (homepage, SEO, paid media, hospitality), independent reviewers looking at renders and recordings, founder review of recordings **before** propagation. |
+| Boundaries | Functionality, SEO architecture, security, CRM, accessibility and Cloudflare compatibility preserved; changes isolated and reversible; no deployment; no interference with the Labs commercial branch. |
+
 ## Pending or awaiting the founder
+- Review of the four benchmark recordings (F-15D-CREATIVE §10), and confirmation that the restored homepage is the right original.
 - The old-account Creative Audit Studio archive (not received in this session).
 - One confidential item, covered in the private handoff note and not in this repository.
 - Ascervon Labs decisions still open: see "Open founder decisions" in `docs/labs/HANDOFF.md` on `claude/ascervon-labs`.

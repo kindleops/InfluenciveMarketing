@@ -632,3 +632,334 @@ proceed with §05 across every page). It also answers the timing question on the
 confidential item, adds the commerce ecosystem planning workstream, and asks again for the
 Creative Audit Studio restoration (the archive has still not reached any session).
 **Still open:** the Labs history question and the "demo header" question (§H).
+
+## J. 15 Dec 2026: "Founder Creative Directive" (F-15D-CREATIVE; governing; verbatim)
+This supersedes §I for creative direction. §I's other parts (the confidential engineering
+item, commerce planning, Labs coordination, the execution boundaries) stand.
+
+> ASCERVON — FOUNDER CREATIVE DIRECTIVE
+>
+> Stop the current creative rollout.
+>
+> The founder has personally reviewed the website across desktop and mobile and rejects the present visual direction.
+>
+> Despite extensive development and automated verification, the website has regressed significantly in perceived quality.
+>
+> The current website is not representative of the premium, globally competitive technology, engineering, design and consulting company we intend to build.
+>
+> This is a sitewide problem, not an isolated page problem.
+>
+> 1. Understand the failure
+>
+> The website currently exhibits widespread AI-generated design patterns:
+>
+> * Repetitive bluish-gray application interfaces.
+> * Excessive neon blue, green and yellow.
+> * Oversized headings, panels, components and demonstrations.
+> * Fake browser windows with three decorative dots.
+> * Repetitive dashboards, flow diagrams and command centers.
+> * Excessive technical terminology.
+> * Unnecessary numerical identifiers.
+> * Decorative section numbering.
+> * Artificial shimmer effects.
+> * Repeated status indicators.
+> * Excessive explanatory captions.
+> * Repetitive process tiles.
+> * Identical compositions across unrelated services.
+> * Inconsistent typography, corner radii, spacing and visual proportions.
+> * Animations that take too long to communicate anything meaningful.
+> * Extremely long, poorly optimized mobile layouts.
+>
+> These are not signs of sophistication.
+>
+> Sophistication is precision, restraint, taste, clarity, craftsmanship and confidence.
+>
+> The website must make complicated technology feel elegant and effortless.
+>
+> 2. Restore the original homepage
+>
+> The founder explicitly prefers the original homepage to the latest redesign.
+>
+> Locate the original approved homepage using Git history, historical recordings and founder feedback.
+>
+> Establish the exact visual baseline before making additional changes.
+>
+> Restore its original:
+>
+> * Hero.
+> * Composition.
+> * Section order.
+> * Visual rhythm.
+> * Cinematic atmosphere.
+> * Motion language.
+> * Typography.
+> * Interactive experience.
+>
+> Preserve legitimate functional, accessibility, security and performance improvements.
+>
+> Do not reinterpret, replace or reinvent the original homepage.
+>
+> Any further refinement must be demonstrably better than the original, not simply different.
+>
+> Maintain reversible changes.
+>
+> 3. Establish a new visual standard
+>
+> Ascervon should feel like a combination of a world-class technology company, an elite independent design studio and a global enterprise consultancy.
+>
+> Study the design principles behind companies such as Apple, Linear, Stripe, Vercel, Framer, Raycast, Nothing and leading independent creative studios.
+>
+> Do not copy their proprietary interfaces.
+>
+> Study their restraint, typography, composition, product presentation, motion, information hierarchy and craftsmanship.
+>
+> Use Ascervon Labs as an internal quality benchmark. Its creative sophistication currently exceeds that of the primary website.
+>
+> The main website must meet or exceed that standard.
+>
+> Create a cohesive Ascervon visual system governing:
+>
+> * Typography.
+> * Spacing.
+> * Component proportions.
+> * Corner radii.
+> * Surface materials.
+> * Shadows.
+> * Color.
+> * Motion.
+> * Iconography.
+> * Interactive states.
+>
+> Consistency does not mean every page should look identical.
+>
+> 4. Completely rethink every demonstration
+>
+> The interactive demonstrations are the primary source of the problem.
+>
+> We are not removing interactive demonstrations. We are removing their generic AI-generated visual treatment.
+>
+> The demonstrations should look like professionally designed software products, not representations of software designed by an AI.
+>
+> Each interface must have a distinct visual identity appropriate to its function.
+>
+> For example:
+>
+> SEO: A compact, beautifully designed search intelligence product with recognizable search results, organic traffic visualization and a simple improvement sequence.
+>
+> Paid media: An advertising creative and campaign experience emphasizing visual assets, performance and optimization.
+>
+> Branding: Editorial identity presentations, typography, packaging, color systems and brand applications.
+>
+> Frontend engineering: Beautiful, functional product interfaces visibly progressing through responsive layouts and interactions.
+>
+> Backend engineering: Elegant architectural visualizations and concise execution sequences without excessive terminal clutter.
+>
+> AI automation: A restrained workflow showing an input, intelligent action and meaningful outcome.
+>
+> Hospitality: A luxury hospitality product with photography, reservations and a polished guest experience.
+>
+> E-commerce: Beautiful storefronts, merchandise, checkout and commercial analytics.
+>
+> Healthcare: Approachable, clean appointment and practice experiences.
+>
+> Do not place every demonstration inside the same dark dashboard shell.
+>
+> Allow light interfaces, warm neutral surfaces, editorial compositions and sophisticated material treatments.
+>
+> Use color when it communicates meaning or belongs to the demonstrated product’s identity, not because the component needs an accent color.
+>
+> 5. Eliminate unnecessary text
+>
+> Perform a comprehensive copy audit.
+>
+> Remove redundant descriptions, technical filler, decorative labels, unnecessary breadcrumbs, meaningless identifiers and process explanations that communicate no commercial value.
+>
+> The visitor does not need to understand our entire engineering architecture.
+>
+> They need to understand:
+>
+> * What we do.
+> * Why it matters.
+> * What we can build.
+> * How it benefits their business.
+> * Why they should trust us.
+> * How to engage with us.
+>
+> Do not repeatedly announce that a demonstration is illustrative, fictional, simulated, an example or not a live system.
+>
+> Use one unobtrusive disclosure where necessary to prevent a visitor from mistaking fictional metrics, clients or results for real evidence.
+>
+> For portfolio projects, distinguish owned products from client engagements and prototypes from production systems honestly, without surrounding the experience with disclaimers.
+>
+> Rewrite awkward AI-generated terminology into natural, confident, human language.
+>
+> No filler.
+>
+> 6. Fix proportions throughout the website
+>
+> Everything is currently too large.
+>
+> Audit every heading, section, demonstration, card and container.
+>
+> Prioritize compact, meaningful compositions over excessive empty space and oversized components.
+>
+> The website should feel sophisticated at normal browser zoom without requiring the visitor to zoom out.
+>
+> Avoid:
+>
+> * Enormous empty heroes.
+> * Full-viewport demonstrations without justification.
+> * Extremely tall cards.
+> * Excessively padded sections.
+> * Large headings containing unnecessary sentences.
+> * Multiple stacked introductory labels.
+>
+> Use intentional breathing room without wasting the visitor’s time.
+>
+> 7. Completely redesign mobile behavior
+>
+> Mobile is currently unacceptable.
+>
+> Do not simply stack desktop compositions vertically.
+>
+> Create dedicated mobile layouts where necessary.
+>
+> * Condense demonstrations.
+> * Prioritize essential information.
+> * Remove redundant supporting content.
+> * Maintain readable typography.
+> * Avoid horizontal overflow.
+> * Prevent oversized visual elements.
+> * Reduce unnecessary vertical scrolling.
+> * Make interactions immediately accessible.
+>
+> Review actual mobile journeys at 320, 375, 390 and 430 pixels.
+>
+> Every page must be visually excellent on a phone, not merely technically responsive.
+>
+> 8. Accelerate interactions
+>
+> Animations are currently too slow.
+>
+> Visitors will not wait five seconds for every small demonstration to complete.
+>
+> Show a meaningful, visually complete first frame immediately.
+>
+> Most demonstration sequences should communicate their purpose within approximately one to two seconds.
+>
+> Use responsive transitions, natural easing and purposeful microinteractions.
+>
+> Complex sequences may remain interactive or user-controlled.
+>
+> Remove prolonged artificial loading, theatrical delays, excessive typing effects and repetitive looping.
+>
+> Cinematic does not mean slow.
+>
+> Maintain reduced-motion accessibility.
+>
+> 9. Audit every public page
+>
+> This directive applies to the entire website.
+>
+> Audit and refine:
+>
+> * Homepage.
+> * Service hubs.
+> * Individual service pages.
+> * Solutions.
+> * Managed services.
+> * Use cases.
+> * Industry hubs.
+> * Individual industry pages.
+> * Work and portfolio.
+> * Case studies.
+> * About.
+> * Approach.
+> * Capabilities.
+> * Intelligence.
+> * Research.
+> * Contact and project intake.
+> * Navigation and footer.
+> * Relevant account entry points.
+>
+> Solutions must not share one generic white hero and identical process diagrams.
+>
+> Services must not share one generic dark interface.
+>
+> Industries must reflect the actual visual character of their industries.
+>
+> The entire website must feel created by one exceptional creative team, while each page has its own purpose and character.
+>
+> 10. Change the execution methodology
+>
+> Do not blindly generate another hundred page variations.
+>
+> First establish four benchmark experiences:
+>
+> 1. Restored original homepage.
+> 2. SEO service page.
+> 3. Paid media service page.
+> 4. Hospitality or another visually distinctive industry page.
+>
+> Compare them with the original versions and the Ascervon Labs creative standard.
+>
+> Present desktop and mobile recordings for founder review before propagating the new visual treatment across the entire website.
+>
+> Once the direction is confirmed, systematically refine every remaining page.
+>
+> Use independent creative reviewers who are not responsible for implementing the designs.
+>
+> Require reviewers to inspect rendered pages and recordings, not merely source code or descriptions.
+>
+> Reject any work that still resembles generic AI-generated SaaS marketing.
+>
+> 11. Preserve functionality
+>
+> Do not compromise the underlying engineering system, SEO architecture, security, CRM, client experience, accessibility or Cloudflare compatibility.
+>
+> Keep creative changes isolated and reversible.
+>
+> Do not deploy without founder authorization.
+>
+> Do not interfere with the Labs commercial development branch.
+>
+> Automated tests are necessary but are not sufficient evidence of creative quality.
+>
+> 12. Final creative acceptance
+>
+> For every page, answer honestly:
+>
+> * Does this look independently art-directed?
+> * Does the interface look like real, professionally designed software?
+> * Is the composition proportionate?
+> * Is the copy natural and necessary?
+> * Is the mobile experience exceptional?
+> * Is the motion immediate and sophisticated?
+> * Does the page communicate expertise without trying too hard?
+> * Would this belong on the website of a globally respected technology company?
+>
+> If the answer is no, the page is unfinished.
+>
+> Our objective is not more components, more animations, more demonstrations or more technical complexity.
+>
+> Our objective is exceptional taste.
+>
+> Remove the AI slop. Restore the original character of Ascervon. Make the entire website feel genuinely expensive.
+
+**Founder clarification, same day.** Asked which of four homepage versions in Git history is
+"the original" (A: live until 15 Dec; B: the Phase II homepage as first built on 14 Dec; C:
+B as refined and approved on 15 Dec; D: the homepage after Waves 0 and 1), the founder
+answered without naming a letter:
+
+> Restore the original homepage's composition and cinematic identity. Preserve the engineering improvements, but refine the existing design rather than reinventing it. The objective is to make the homepage we originally loved more expensive, polished, compact and sophisticated—not replace its personality. Apply the comprehensive anti-slop directive to every other page.
+
+**How this was read:** A, the only version that predates the Phase II redesigns (B, C and D
+are all redesigns of it). A was restored at "/" pixel-for-pixel, then refined in separate
+commits. B and C remain at the gated `/preview/home`. If the founder meant B, revert
+e0fe304 and 3d41537 and ccf272e.
+
+**What this stops:** Waves 1b to 5 of the section-by-section rollout (SITE-AUDIT), and the
+Wave 1 review fixes. **What it starts:** four benchmarks (the restored homepage, SEO, paid
+media, hospitality) to `docs/creative/VISUAL-SYSTEM.md`, with recordings for the founder
+before anything is propagated.
+
