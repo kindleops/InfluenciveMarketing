@@ -36,8 +36,14 @@ import { claimWebhook, finishWebhook, recordWebhookFailure, verifySvixSignature 
  * OUTBOUND_FROM_EMAIL), an explicit switch (OUTBOUND_EMAIL=on — an
  * integration existing is not consent to use it), and a policy that allows
  * the purpose. Test companies never receive real email.
+ *
+ * The 'marketing' purpose additionally passes consent.canSendMarketing (its
+ * switch, policy, founder decision, a confirmed consent and no suppression)
+ * inside sendEmail itself, and carries List-Unsubscribe and
+ * List-Unsubscribe-Post (RFC 8058 one-click) headers plus an unsubscribe
+ * link in the body. It is off.
  */
-export type Purpose = "transactional" | "client_update" | "sales_followup" | "internal";
+export type Purpose = "transactional" | "client_update" | "sales_followup" | "internal" | "marketing";
 export type DeliveryState = "drafted" | "queued" | "submitted" | "delivered" | "bounced" | "complained" | "failed";
 
 const POLICY: Record<Purpose, PolicyAction> = {
@@ -45,6 +51,8 @@ const POLICY: Record<Purpose, PolicyAction> = {
   client_update: "communication.client_update",
   sales_followup: "communication.sales_followup",
   internal: "communication.internal",
+  // Off by default and never automatic; every send also passes consent.canSendMarketing.
+  marketing: "communication.marketing",
 };
 
 export const DELIVERY_LABEL: Record<DeliveryState, string> = {
@@ -105,10 +113,22 @@ export function withholdSecrets(text: string, secrets: readonly string[] | undef
 export async function sendEmail(
   db: Db,
   actor: Actor,
-  m: { purpose: Purpose; to: string; subject: string; body: string; html?: string | null; template?: string | null; companyId?: string | null; opportunityId?: string | null; projectId?: string | null; correlationId?: string | null; isTest?: boolean; secrets?: string[] },
+  m: { purpose: Purpose; to: string; subject: string; body: string; html?: string | null; template?: string | null; companyId?: string | null; opportunityId?: string | null; projectId?: string | null; correlationId?: string | null; isTest?: boolean; secrets?: string[]; marketing?: { scope: string } },
 ) {
   const commId = id("com");
-  const base = [commId, "email", m.purpose, m.to, withholdSecrets(m.subject.slice(0, 300), m.secrets), withholdSecrets(m.body.slice(0, 20000), m.secrets)];
+  let body = m.body;
+  let listHeaders: Record<string, string> | null = null;
+  let gateRefusal: string | null = null;
+  if (m.purpose === "marketing") {
+    const consent = await import("./consent");
+    const gate = await consent.canSendMarketing(db, m.to, m.marketing?.scope, actor);
+    if (!gate.allowed || !gate.consentId) gateRefusal = gate.reasons.join(" ") || "Marketing email is not allowed.";
+    else {
+      listHeaders = { "List-Unsubscribe": `<${consent.oneClickUrl(gate.consentId)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+      body = `${body}\n\nUnsubscribe from these emails: ${consent.unsubscribeUrl(gate.consentId)}`;
+    }
+  }
+  const base = [commId, "email", m.purpose, m.to, withholdSecrets(m.subject.slice(0, 300), m.secrets), withholdSecrets(body.slice(0, 20000), m.secrets)];
   const test = Boolean(m.isTest) || (await isTestRecord(db, { companyId: m.companyId, opportunityId: m.opportunityId, projectId: m.projectId }));
   const refs = [m.companyId ?? null, m.opportunityId ?? null, m.projectId ?? null, m.correlationId ?? null, actor.id, now()];
   const write = (status: string, provider: string | null, decision: string, error: string | null, delivery: DeliveryState | null) =>
@@ -117,6 +137,7 @@ export async function sendEmail(
         "INSERT INTO communications (id, channel, purpose, to_address, subject, body, status, provider, decision, error, provider_ref, company_id, opportunity_id, project_id, correlation_id, created_by, created_at, sent_at, delivery_state, template, is_test) VALUES (?,?,?,?,?,?,?,?,?,?, NULL, ?,?,?,?,?,?, NULL, ?, ?, ?)",
         [...base, status, provider, decision, error, ...refs, delivery, m.template ?? null, test ? 1 : 0],
       );
+  if (gateRefusal) return (await write("blocked", null, gateRefusal.slice(0, 500), null, null), { id: commId, status: "blocked" as const, deliveryState: null, reason: gateRefusal });
   const d = await decide(db, POLICY[m.purpose], actor.kind === "staff" ? actor.role : null);
   if (d.mode === "draft_only") return (await write("drafted", null, d.reason, null, "drafted"), { id: commId, status: "drafted" as const, deliveryState: "drafted" as DeliveryState, reason: d.reason });
   if (!d.allowed) return (await write("blocked", null, d.reason, null, null), { id: commId, status: "blocked" as const, deliveryState: null, reason: d.reason });
@@ -137,8 +158,9 @@ export async function sendEmail(
         from: process.env.OUTBOUND_FROM_EMAIL,
         to: [m.to],
         subject: m.subject,
-        text: m.template ? m.body : `${m.body}\n\n— ${brand.name}`,
+        text: m.template ? body : `${body}\n\n— ${brand.name}`,
         ...(m.html ? { html: m.html } : {}),
+        ...(listHeaders ? { headers: listHeaders } : {}),
         tags: [{ name: "communication_id", value: commId.replace(/[^A-Za-z0-9_-]/g, "_") }],
       }),
       signal: AbortSignal.timeout(10_000),
@@ -172,7 +194,7 @@ const RESEND_STATE: Record<string, DeliveryState | null> = {
 const RANK: Record<DeliveryState, number> = { drafted: 0, queued: 1, submitted: 2, delivered: 3, failed: 4, bounced: 4, complained: 5 };
 
 /** Apply one verified provider delivery event to its communication. */
-export async function applyDeliveryEvent(db: Db, e: { type: string; emailId: string; at?: string | null; reason?: string | null }): Promise<{ status: "processed" | "ignored"; detail: string }> {
+export async function applyDeliveryEvent(db: Db, e: { type: string; emailId: string; at?: string | null; reason?: string | null; bounceType?: string | null }): Promise<{ status: "processed" | "ignored"; detail: string }> {
   if (!(e.type in RESEND_STATE)) return { status: "ignored", detail: `unhandled type ${e.type}` };
   const next = RESEND_STATE[e.type];
   const c = await db.get<{ id: string; status: string; delivery_state: DeliveryState | null; to_address: string; subject: string; company_id: string | null; project_id: string | null; opportunity_id: string | null }>(
@@ -185,6 +207,11 @@ export async function applyDeliveryEvent(db: Db, e: { type: string; emailId: str
   if (cur && RANK[cur] >= RANK[next]) return { status: "processed", detail: `${e.type}: already ${cur}` };
   const failedNow = next === "bounced" || next === "complained" || next === "failed";
   await db.run("UPDATE communications SET delivery_state = ?, delivery_at = ?, error = ? WHERE id = ?", [next, e.at ?? now(), failedNow ? (e.reason ?? DELIVERY_LABEL[next]).slice(0, 500) : null, c.id]);
+  if (next === "bounced" || next === "complained") {
+    // Hard bounces and complaints block every future marketing send to the address (suppression scope 'all').
+    const { suppressFromDelivery } = await import("./consent");
+    await suppressFromDelivery(db, { email: c.to_address, state: next, bounceType: e.bounceType ?? null, source: `resend:${e.emailId}` });
+  }
   if (failedNow) {
     await record(db, { kind: "workforce", id: null, name: "Email provider" }, {
       kind: `communication.${next}`,
@@ -209,7 +236,7 @@ export async function receiveResendWebhook(
   const secret = opts.secret === undefined ? process.env.RESEND_WEBHOOK_SECRET?.trim() : opts.secret;
   const v = verifySvixSignature(rawBody, headers, secret, { nowSec: opts.nowSec });
   if (!v.ok) return { status: v.reason === "not_configured" ? 503 : 400, body: { ok: false, error: v.reason } };
-  let payload: { type?: string; created_at?: string; data?: { email_id?: string; bounce?: { message?: string }; failed?: { reason?: string } } };
+  let payload: { type?: string; created_at?: string; data?: { email_id?: string; bounce?: { message?: string; type?: string }; failed?: { reason?: string } } };
   try {
     payload = JSON.parse(rawBody);
     if (typeof payload?.type !== "string") throw new Error("shape");
@@ -222,7 +249,7 @@ export async function receiveResendWebhook(
       const claim = await claimWebhook(tx, meta);
       if (claim.result === "duplicate") return { duplicate: true, status: "duplicate", detail: "already processed" };
       const r = payload.data?.email_id
-        ? await applyDeliveryEvent(tx, { type: payload.type!, emailId: payload.data.email_id, at: payload.created_at ?? null, reason: payload.data.bounce?.message ?? payload.data.failed?.reason ?? null })
+        ? await applyDeliveryEvent(tx, { type: payload.type!, emailId: payload.data.email_id, at: payload.created_at ?? null, reason: payload.data.bounce?.message ?? payload.data.failed?.reason ?? null, bounceType: payload.data.bounce?.type ?? null })
         : { status: "ignored" as const, detail: "no email id" };
       await finishWebhook(tx, claim.ledgerId, r.status, r.detail);
       return { duplicate: false, ...r };

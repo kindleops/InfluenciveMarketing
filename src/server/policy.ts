@@ -37,6 +37,7 @@ export type PolicyAction =
   | "communication.transactional"
   | "communication.client_update"
   | "communication.sales_followup"
+  | "communication.marketing"
   | "invoice.issue"
   | "invoice.record_payment"
   | "payment.charge"
@@ -64,6 +65,14 @@ export const DEFAULT_POLICIES: Policy[] = [
   { action: "communication.transactional", label: "Transactional email (receipts, invitations)", class: "delegated", mode: "auto", approvers: [], why: "Expected by the recipient. Sent only through a configured provider." },
   { action: "communication.client_update", label: "Client project updates", class: "delegated", mode: "auto", approvers: [], why: "Within an active engagement's scope." },
   { action: "communication.sales_followup", label: "Sales follow-ups to prospects", class: "delegated", mode: "draft_only", approvers: ["founder", "executive", "sales"], why: "Prospects have not opted in to automated outreach." },
+  {
+    action: "communication.marketing",
+    label: "Marketing email (consented subscribers only)",
+    class: "material",
+    mode: "deny",
+    approvers: ["founder"],
+    why: "Off until the founder decides (act.promotional_email). Never automatic: even when enabled, a person sends each campaign, and only to confirmed consent with no suppression.",
+  },
   { action: "invoice.issue", label: "Issue an invoice", class: "material", mode: "approval", approvers: LEAD, why: "A financial commitment to a client." },
   { action: "invoice.record_payment", label: "Record a payment", class: "material", mode: "approval", approvers: LEAD, why: "Changes collected revenue." },
   { action: "payment.charge", label: "Charge a card or account", class: "material", mode: "deny", approvers: [], why: "No payment provider is integrated." },
@@ -102,6 +111,7 @@ export async function decide(db: Db, action: PolicyAction, role: StaffRole | nul
 
 export async function setPolicy(db: Db, action: PolicyAction, mode: Mode, approvers: StaffRole[], by: string) {
   if (action === "policy.change" && (mode !== "approval" || !approvers.includes("founder"))) throw new Error("The founder must keep authority over policy changes.");
+  if (action === "communication.marketing" && mode === "auto") throw new Error("Marketing email is never automatic: a person sends each campaign.");
   await db.run(
     "INSERT INTO policy_overrides (action, mode, approver_roles, updated_by, updated_at) VALUES (?,?,?,?,?) ON CONFLICT (action) DO UPDATE SET mode = excluded.mode, approver_roles = excluded.approver_roles, updated_by = excluded.updated_by, updated_at = excluded.updated_at",
     [action, mode, JSON.stringify(approvers), by, now()],

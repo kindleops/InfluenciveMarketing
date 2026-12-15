@@ -101,6 +101,7 @@ export const DECISIONS: DecisionDef[] = [
   D("activation", "act.deploy_production", "Deploy to production", `${RUNBOOK}: deploy`),
   D("activation", "act.stripe_live", "Take live card payments through Stripe", "PAYMENTS_LIVE and live keys set by a person (docs/phase-x/PAYMENTS.md)"),
   D("activation", "act.outbound_email", "Send email to clients from the application", "OUTBOUND_EMAIL set by a person (docs/phase-x/NOTIFICATIONS-AND-EMAIL.md)"),
+  D("activation", "act.promotional_email", "Send marketing email to people who confirmed their consent", "MARKETING_EMAIL, the communication.marketing policy and a reviewed release, each by a person (see src/server/consent.ts)"),
   D("activation", "act.consultant_model", "Let the website consultant phrase answers with a model", "CONSULTANT_AI and the model key set by a person"),
   D("activation", "act.agntei_phase1", "Start AGNTEI phase 1 (draft-only agents on fixtures)", "AGNTEI phase 1 plan steps by a person (docs/phase-x/AGNTEI-PHASE-1.md)"),
   D("activation", "act.portfolio_release", "Publish the portfolio", "Portfolio release steps by a person (docs/phase-x/PORTFOLIO.md)"),

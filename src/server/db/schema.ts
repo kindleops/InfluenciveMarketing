@@ -1105,4 +1105,45 @@ CREATE INDEX IF NOT EXISTS email_tokens_user ON email_tokens(user_id, purpose);
 CREATE UNIQUE INDEX IF NOT EXISTS email_tokens_live ON email_tokens(user_id, purpose) WHERE consumed_at IS NULL;
 `,
   },
+  {
+    id: "0011_consent_and_suppression",
+    // Phase II commerce design §3.7, Labs doc 40 §1: one consent ledger for
+    // every brand (purpose 'marketing', scope = brand), double opt-in
+    // (confirmed_at), the wording's version and hash, method, source and
+    // evidence (hashes only); and one suppression list. Hard bounces and
+    // complaints suppress 'all'; an unsubscribe suppresses its own scope.
+    // Marketing sending stays off behind three locks (src/server/consent.ts).
+    sql: `
+CREATE TABLE IF NOT EXISTS consents (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  contact_id TEXT REFERENCES contacts(id) ON DELETE SET NULL,
+  purpose TEXT NOT NULL CHECK (purpose IN ('marketing')),
+  scope TEXT NOT NULL CHECK (scope IN ('labs','studio','intelligence','marketplace','academy','consulting')),
+  status TEXT NOT NULL CHECK (status IN ('pending','granted','withdrawn')),
+  wording_version TEXT NOT NULL,
+  wording_hash TEXT NOT NULL,
+  method TEXT NOT NULL CHECK (method IN ('form','account','staff')),
+  source TEXT,
+  evidence TEXT,
+  requested_at TEXT NOT NULL,
+  confirmed_at TEXT,
+  withdrawn_at TEXT,
+  withdrawn_via TEXT
+);
+CREATE INDEX IF NOT EXISTS consents_email ON consents(email, purpose, scope);
+CREATE INDEX IF NOT EXISTS consents_user ON consents(user_id);
+
+CREATE TABLE IF NOT EXISTS suppressions (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  scope TEXT NOT NULL CHECK (scope IN ('all','labs','studio','intelligence','marketplace','academy','consulting')),
+  reason TEXT NOT NULL CHECK (reason IN ('unsubscribe','hard_bounce','complaint','manual')),
+  source TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE (email, scope)
+);
+`,
+  },
 ];

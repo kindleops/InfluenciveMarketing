@@ -55,7 +55,7 @@ test.beforeAll(async ({ request }) => {
 });
 
 test("signed out, /account pages redirect and their metadata reveals nothing", async ({ page, request }) => {
-  for (const path of ["/account", "/account/profile", "/account/saved"]) {
+  for (const path of ["/account", "/account/profile", "/account/saved", "/account/email"]) {
     const r = await request.get(path, { maxRedirects: 0 });
     expect([303, 307, 308], path).toContain(r.status());
     expect(r.headers()["location"] ?? "", path).toContain("/account/sign-in");
@@ -93,9 +93,27 @@ test("a customer signs up, confirms the email, signs in, sees the overview and s
 
   await page.getByRole("link", { name: "Profile", exact: true }).click();
   await expect(page).toHaveURL(/\/account\/profile$/);
-  await page.getByLabel("Name").fill("Eve Renamed");
+  await page.getByRole("textbox", { name: "Name" }).fill("Eve Renamed");
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
+
+  // Email preferences: marketing is off, subscribing is still confirmed from the inbox.
+  await page.getByRole("link", { name: "Email preferences", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/account\/email$/);
+  await expect(page.getByText("No marketing email is being sent at present")).toBeVisible();
+  const labs = page.getByRole("region", { name: /Labs$/ });
+  await expect(labs).toContainText("Not subscribed");
+  await labs.getByRole("button", { name: "Subscribe" }).click();
+  await expect(labs.getByRole("status")).toContainText("Check your inbox");
+  const confirm = (await lastMailBody(EMAIL.toLowerCase())).match(/\/account\/email\/confirm\/c\.[A-Za-z0-9_.-]+/)?.[0];
+  expect(confirm, "confirmation link in the recorded email").toBeTruthy();
+  await page.goto(confirm!);
+  await page.getByRole("button", { name: "Confirm subscription" }).click();
+  await expect(page.getByRole("status")).toContainText("you're subscribed");
+  await page.goto("/account/email");
+  await expect(labs).toContainText("Subscribed");
+  await labs.getByRole("button", { name: "Unsubscribe" }).click();
+  await expect(labs.getByRole("status")).toContainText("Unsubscribed");
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/account\/sign-in$/);
@@ -121,4 +139,19 @@ test("a studio session is not a customer session", async ({ page }) => {
   await page.getByLabel("Password").fill(STAFF_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText("don't match an active account");
+});
+
+test("unsubscribe links work signed out and a bad one changes nothing", async ({ page, request }) => {
+  await page.goto("/account/unsubscribe/u.cns_AAAAAAAAAAAA.1.not-a-signature");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("isn't valid");
+  // RFC 8058 one-click: a cross-site POST without cookies reaches the handler (and a bad token is refused).
+  const r = await request.post("/api/commerce/unsubscribe/u.cns_AAAAAAAAAAAA.1.not-a-signature", {
+    headers: { origin: "https://mail.example.invalid", "content-type": "application/x-www-form-urlencoded" },
+    data: "List-Unsubscribe=One-Click",
+  });
+  expect(r.status()).toBe(404);
+  expect(r.headers()["cache-control"]).toContain("no-store");
+  const g = await request.get("/api/commerce/unsubscribe/anything", { maxRedirects: 0 });
+  expect(g.status()).toBe(303);
+  expect(g.headers()["location"]).toContain("/account/unsubscribe/anything");
 });

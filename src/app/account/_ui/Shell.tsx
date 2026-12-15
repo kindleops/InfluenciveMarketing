@@ -8,6 +8,7 @@ const NAV = [
   { href: "/account", label: "Overview" },
   { href: "/account/profile", label: "Profile" },
   { href: "/account/saved", label: "Saved" },
+  { href: "/account/email", label: "Email preferences" },
 ] as const;
 
 /** The signed-in customer area: the account card, wider, with a section nav and sign-out. */

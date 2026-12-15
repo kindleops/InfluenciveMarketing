@@ -22,12 +22,12 @@ export default async function AccountOverview({ searchParams }: { searchParams: 
   const p = await customerProfile(db, me);
   const needVerify = (await searchParams).verify === "required";
   return (
-    <AccountShell current="/account" title={`Hello, ${p.name.split(" ")[0]}`} lead="Your account for saved resources. Purchases, licences and downloads will appear here once the catalogue opens.">
+    <AccountShell current="/account" title={`Hello, ${p.name.split(" ")[0]}`} lead="Your account for saved resources and email preferences. Purchases, licences and downloads will appear here once the catalogue opens.">
       {!me.verified && (
         <section className={s.section} aria-labelledby="verify-title">
           <h2 id="verify-title">Confirm your email</h2>
           <p className={s.required}>
-            {needVerify ? "That needs a confirmed email address. " : ""}We sent a link to {p.email}. Until you follow it you can browse your account, but saving resources waits for it.
+            {needVerify ? "That needs a confirmed email address. " : ""}We sent a link to {p.email}. Until you follow it you can browse your account, but saving resources and subscribing wait for it.
           </p>
           <AccountForm action={resendVerificationAction} submit="Send a new link" variant="ghost" fields={[]} />
         </section>
@@ -60,6 +60,11 @@ export default async function AccountOverview({ searchParams }: { searchParams: 
           <li>
             <Link href="/account/saved">
               Saved<small>Resources you keep for later</small>
+            </Link>
+          </li>
+          <li>
+            <Link href="/account/email">
+              Email preferences<small>What we may send you, and unsubscribing</small>
             </Link>
           </li>
         </ul>

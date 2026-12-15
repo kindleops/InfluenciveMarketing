@@ -74,6 +74,11 @@ export function totp(secretB32: string, step = Math.floor(Date.now() / 1000 / ST
 
 export class MfaUnavailable extends Error {}
 
+/** The application key (APP_ENCRYPTION_KEY); a fixed development key outside production. Other modules derive their own subkeys from it. */
+export function appEncryptionKey(): Buffer {
+  return key();
+}
+
 function key(): Buffer {
   const raw = process.env.APP_ENCRYPTION_KEY?.trim();
   if (raw) {

@@ -15,7 +15,7 @@ const EXPECTED = {
   commercial_policy: ["policy.classifications", "policy.milestone_terms", "policy.retainer_allowances", "policy.managed_initial_term", "policy.advance_billing", "policy.contract_execution", "policy.margin_minimum", "policy.margin_target", "policy.authority_boundaries", "policy.support_hours", "policy.discount_margin_guard", "policy.ai_usage_allowance"],
   price: ["price.bands", "price.service_ranges", "price.discovery_fees", "price.entry_offers", "price.recurring_fees", "price.ai_usage_rate"],
   spending: ["spend.workers_paid", "spend.database", "spend.workspace_seat", "spend.trademark", "spend.counsel", "spend.pilot_tools", "spend.model_eval"],
-  activation: ["act.provision_staging", "act.provision_production", "act.dns_email_records", "act.enable_r2", "act.deploy_production", "act.stripe_live", "act.outbound_email", "act.consultant_model", "act.agntei_phase1", "act.portfolio_release"],
+  activation: ["act.provision_staging", "act.provision_production", "act.dns_email_records", "act.enable_r2", "act.deploy_production", "act.stripe_live", "act.outbound_email", "act.promotional_email", "act.consultant_model", "act.agntei_phase1", "act.portfolio_release"],
   blocker: ["blk.credentials", "blk.github_hardening", "blk.trademark_clearance", "blk.legal_entity", "blk.counsel_review", "blk.brand_identity"],
 };
 
