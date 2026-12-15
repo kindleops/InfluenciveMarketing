@@ -174,12 +174,10 @@
   line-height: 0.94;
   letter-spacing: -0.04em;
 }
+/* Two lines in one editorial voice: both roman, one weight (the italic
+   accent line is retired). */
 .title span {
   display: block;
-}
-.title span + span {
-  font-style: italic;
-  font-weight: 400;
 }
 .lead {
   max-width: 50ch;

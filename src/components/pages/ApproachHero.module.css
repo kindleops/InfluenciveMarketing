@@ -1,7 +1,7 @@
 /*
- * Approach: the delivery process drawn as a sequence. A warm graphite ground,
- * one gilt line drawn left to right through seven stations, each lit as the
- * line reaches it; afterwards a small glint travels the line, a week at a time.
+ * Approach: the delivery process as a ruled sequence on a warm graphite
+ * ground. Seven columns under one hairline, each opened by its number; no
+ * lit stations, no travelling glint. Everything is visible at load.
  */
 .hero {
   --ink: #f2eee6;
@@ -9,7 +9,6 @@
   --ink-3: rgb(242 238 230 / 0.66);
   --rule: rgb(242 238 230 / 0.14);
   --gilt: #e2c48f;
-  --draw: 2400ms;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -57,15 +56,14 @@
 .title span {
   display: block;
 }
+/* The second line in a hairline weight of the same face and ink: the pair
+   is carried by weight alone (the italic-serif accent line is retired). */
 .title span + span {
-  font-family: var(--pg-text), var(--font-text);
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  color: var(--gilt);
+  font-weight: 250;
+  letter-spacing: -0.04em;
 }
 
-/* ---- The sequence ------------------------------------------------------- */
+/* ---- The sequence: ruled, quiet --------------------------------------- */
 .seqWrap {
   position: relative;
   margin-top: clamp(2rem, 1rem + 3vw, 3.75rem);
@@ -76,69 +74,26 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0 clamp(0.5rem, 0.2rem + 0.8vw, 1.25rem);
-}
-/* The base line and the drawn line. */
-.seq::before,
-.seq::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2.15rem;
-  height: 1px;
-}
-.seq::before {
-  background: var(--rule);
-}
-.seq::after {
-  height: 2px;
-  top: calc(2.15rem - 0.5px);
-  background: linear-gradient(90deg, rgb(226 196 143 / 0.35), var(--gilt));
-  transform-origin: 0 50%;
-  animation: ap-draw var(--draw) cubic-bezier(0.45, 0, 0.2, 1) 300ms both;
-}
-.glint {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  top: calc(2.15rem - 3px);
-  height: 7px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.glint::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(35px 3.5px at 35px 50%, #fff4dc, rgb(226 196 143 / 0)) no-repeat;
-  opacity: 0;
-  animation: ap-glint 7s linear calc(var(--draw) + 600ms) infinite;
+  border-top: 1px solid var(--rule);
 }
 .seq li {
   position: relative;
   display: grid;
   align-content: start;
   gap: 0.35rem;
-  --at: calc(300ms + var(--draw) * var(--i) / 7);
+  padding: 0.9rem clamp(0.5rem, 0.2rem + 0.8vw, 1.25rem) 0.2rem;
+  border-left: 1px solid var(--rule);
+}
+.seq li:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 .idx {
+  margin-bottom: 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.12em;
-  color: var(--ink-3);
-}
-.dot {
-  position: relative;
-  z-index: 1;
-  width: 13px;
-  height: 13px;
-  margin-block: 0.55rem 0.85rem;
-  border-radius: 50%;
-  border: 1px solid var(--gilt);
-  background: #0d0c0a;
-  animation: ap-lit 500ms var(--ease-out) var(--at) both;
+  color: var(--gilt);
 }
 .name {
   font-size: clamp(1.05rem, 0.85rem + 0.6vw, 1.45rem);
@@ -161,7 +116,7 @@
 }
 .out::before {
   content: "→ ";
-  color: var(--gilt);
+  color: var(--ink-3);
 }
 
 /* ---- Footing ------------------------------------------------------------ */
@@ -210,75 +165,21 @@
   color: var(--ink);
 }
 
-@keyframes ap-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes ap-lit {
-  from {
-    background: #0d0c0a;
-    box-shadow: none;
-  }
-  to {
-    background: var(--gilt);
-    box-shadow: 0 0 0 5px rgb(226 196 143 / 0.14);
-  }
-}
-@keyframes ap-glint {
-  0% {
-    opacity: 0;
-    transform: translateX(-70px);
-  }
-  6% {
-    opacity: 1;
-  }
-  44% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
-/* ---- Mobile: the sequence turns vertical -------------------------------- */
+/* ---- Mobile: the sequence turns into a ruled list ---------------------- */
 @media (max-width: 899px) {
   .seq {
     grid-template-columns: 1fr;
-    gap: 0;
-    padding-left: 1.6rem;
   }
-  .seq::before,
-  .seq::after {
-    left: 6px;
-    right: auto;
-    top: 0.4rem;
-    bottom: 0.4rem;
-    width: 1px;
-    height: auto;
-  }
-  .seq::after {
-    width: 2px;
-    left: 5.5px;
-    background: linear-gradient(180deg, rgb(226 196 143 / 0.35), var(--gilt));
-    transform-origin: 50% 0;
-    animation-name: ap-draw-y;
-  }
-  .glint {
-    display: none;
-  }
-  .seq li {
-    grid-template-columns: 2rem minmax(0, 1fr);
+  .seq li,
+  .seq li:first-child {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
     align-items: baseline;
-    gap: 0 0.25rem;
-    padding-block: 0.3rem;
+    gap: 0;
+    padding: 0.6rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .dot {
-    position: absolute;
-    left: calc(-1.6rem);
-    top: 0.55rem;
+  .idx {
     margin: 0;
   }
   .line,
@@ -288,29 +189,12 @@
   .foot {
     margin-top: 1.5rem;
     padding-top: 1.25rem;
+    border-top: 0;
   }
   .meta {
     order: 3;
   }
   .name {
     font-size: 1.1rem;
-  }
-}
-@keyframes ap-draw-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seq::after,
-  .dot {
-    animation: none;
-  }
-  .dot {
-    background: var(--gilt);
-  }
-  .glint {
-    display: none;
   }
 }
