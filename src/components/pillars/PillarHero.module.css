@@ -397,7 +397,9 @@
 .growCopy {
   display: grid;
   gap: 1.1rem;
-  max-width: 40rem;
+  /* Wide enough for the promise on one line in roman (wider than the
+     italic it replaces); the lead keeps its own measure. */
+  max-width: 46rem;
   margin-top: clamp(1.5rem, 0.8rem + 3vw, 4rem);
 }
 .grow .title {
@@ -411,9 +413,10 @@
 }
 .grow .title span + span {
   margin-top: 0.7rem;
+  /* Newsreader roman in the pillar's accent under the heavy sans name:
+     face, scale and colour, not italic, carry the second voice. */
   font-family: var(--pg-text), var(--font-text);
   font-weight: 300;
-  font-style: italic;
   font-size: clamp(1.6rem, 1rem + 1.8vw, 2.8rem);
   line-height: 1.04;
   letter-spacing: -0.03em;

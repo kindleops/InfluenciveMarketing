@@ -67,9 +67,11 @@
   position: relative;
   display: inline-block;
   padding: 0.06em 0.34em 0.12em 0.62em;
+  /* Roman serif on the shipping tag, against the heavy sans above: the
+     face and the tag itself, not italic, carry the second voice. */
   font-family: var(--font-serif);
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.012em;
   color: var(--tag-ink);
   background: var(--tag);

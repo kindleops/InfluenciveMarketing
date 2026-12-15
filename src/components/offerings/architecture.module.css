@@ -106,9 +106,13 @@
   display: block;
   white-space: nowrap;
 }
+/* The missing system, set in under the first line in the sheet's cobalt,
+   the colour of its drawn connections: colour and the indent, not italic,
+   carry the second voice. */
 .title em {
-  font-style: italic;
+  font-style: normal;
   padding-left: 0.9em;
+  color: var(--cobalt);
 }
 .lead {
   margin: 0 0 14px;
