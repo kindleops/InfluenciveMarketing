@@ -37,7 +37,8 @@ const PAGES: Record<string, number> = {
   "/industries/home-services": 1,
   "/industries/b2b-saas": 1,
   "/industries/ecommerce": 1,
-  "/industries/hospitality-luxury": 1,
+  // /industries/hospitality-luxury is the hospitality flagship now: its four
+  // demos have their own controls and the same contract in hospitality.spec.ts.
 };
 
 function watchConsole(page: Page) {

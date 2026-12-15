@@ -63,7 +63,9 @@ test("the capability catalog is staff-only and carries authority, not unapproved
   expect(res.headers()["cache-control"]).toMatch(/no-store/);
 });
 
-const WORLDS = ["real-estate", "professional-services", "home-services", "b2b-saas", "ecommerce", "hospitality-luxury"];
+/* hospitality-luxury left the shared template for its flagship; its own
+   hero and chapters are checked in hospitality.spec.ts. */
+const WORLDS = ["real-estate", "professional-services", "home-services", "b2b-saas", "ecommerce"];
 
 test("each flagship industry has its own world: a bespoke hero and a system chapter", async ({ request }) => {
   for (const slug of WORLDS) {
