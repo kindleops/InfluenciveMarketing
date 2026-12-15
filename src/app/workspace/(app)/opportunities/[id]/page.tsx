@@ -50,6 +50,7 @@ import s from "@/components/workspace/crm/crm.module.css";
 import c from "@/components/workspace/crm/commercial.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  await requireStaff("crm.read");
   const { id } = await params;
   const db = await requireDb();
   const o = await db.get<{ ref: string }>("SELECT ref FROM opportunities WHERE id = ?", [id]);

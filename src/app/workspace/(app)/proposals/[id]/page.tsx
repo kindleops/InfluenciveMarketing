@@ -21,6 +21,7 @@ import s from "@/components/proposals/builder.module.css";
 import c2 from "@/components/workspace/crm/commercial.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  await requireStaff("crm.read");
   const { id } = await params;
   const db = await requireDb();
   const p = await db.get<{ ref: string }>("SELECT ref FROM proposals WHERE id = ?", [id]);

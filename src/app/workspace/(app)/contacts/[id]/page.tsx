@@ -20,6 +20,7 @@ import { updateContactAction } from "../actions";
 import s from "@/components/workspace/crm/crm.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  await requireStaff("crm.read");
   const { id } = await params;
   const db = await requireDb();
   const c = await db.get<{ name: string }>("SELECT name FROM contacts WHERE id = ?", [id]);

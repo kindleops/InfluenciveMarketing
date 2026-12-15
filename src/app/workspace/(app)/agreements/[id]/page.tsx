@@ -49,6 +49,7 @@ const PROVIDER: Record<string, string> = {
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  await requireStaff("crm.read");
   const { id } = await params;
   const db = await requireDb();
   const a = await db.get<{ ref: string }>("SELECT ref FROM agreements WHERE id = ?", [id]);

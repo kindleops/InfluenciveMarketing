@@ -331,6 +331,40 @@ test("6 · a TEST agreement goes out, is test-signed and executed by an authoriz
   }).toPass({ timeout: 30_000 });
 });
 
+test("6b · a signed-out request for any of these records reveals nothing about it, not even its title", async ({ page, playwright, baseURL }) => {
+  // Signed in: the company, contact, opportunity, proposal and agreement this run created, and the name each page title shows.
+  await staffSignIn(page);
+  await page.goto(oppUrl);
+  const main = page.getByRole("main");
+  const hrefOf = async (kind: string) => {
+    const links = main.locator(`a[href^="/workspace/${kind}/"]`);
+    await expect(links.first()).toBeAttached({ timeout: 20_000 });
+    const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+    const h = hrefs.map((x) => x.split(/[?#]/)[0]).find((x) => /^\/workspace\/[a-z]+\/[^/]+$/.test(x) && !x.endsWith("/new"));
+    expect(h, `the opportunity links to its ${kind} record`).toBeTruthy();
+    return h!;
+  };
+  const paths = [await hrefOf("companies"), await hrefOf("contacts"), oppUrl, proposalUrl, await hrefOf("agreements")];
+  const records: { path: string; name: string }[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    const name = (await page.title()).split(/\s[·|–—-]\s/)[0].trim();
+    expect(name.length, `${path} has a page title that names the record`).toBeGreaterThan(2);
+    records.push({ path, name });
+  }
+  expect(records.find((r) => r.path.startsWith("/workspace/companies/"))?.name).toBe(COMPANY);
+
+  // Signed out: the same URLs answer without the record's name anywhere in the response.
+  const anon = await playwright.request.newContext({ baseURL });
+  for (const r of records) {
+    const res = await anon.get(r.path, { maxRedirects: 0 });
+    const body = await res.text();
+    const escaped = r.name.replace(/&/g, "&amp;").replace(/'/g, "&#x27;");
+    expect(body.includes(r.name) || body.includes(escaped), `${r.path} revealed "${r.name}" to a signed-out request`).toBe(false);
+  }
+  await anon.dispose();
+});
+
 test("7 · onboarding starts on its own: client organization, project, milestones, checklist, invitation", async ({ page }) => {
   await staffSignIn(page);
   await page.goto("/workspace/projects");
