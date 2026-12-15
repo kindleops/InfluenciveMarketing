@@ -43,8 +43,8 @@ Read with docs [25](25-COMMERCIAL-ECOSYSTEM.md) (the commerce core),
 | 7 | Customer support | A9 Delivery and client success; A3 for pre-sale questions | `client_success`, `sales` | `account_manager`, `inbound_concierge`; held at 0 | Level 0 | Support owner named in the support policy (doc 21 G6) |
 | 8 | Commercial optimisation | A10 Finance and operations analyst (manual queue), with A1 Chief of staff for synthesis | none for A10; `executive` for A1 | none, 0 | Level 0, permanently for A10 | Lead and founder |
 
-A7 holds two functions. WORKFORCE §4 merges roles only where the same agent can hold both
-without widening access; both functions here are draft-only at level 0, so the merge is safe.
+A7 holds two functions. WORKFORCE §3 (principle 3) merges roles only where the same agent can
+hold both without widening access; both functions here are draft-only at level 0, so the merge is safe.
 Creative stays apart from growth and QA stays apart from engineering, as WORKFORCE §4 requires.
 
 ## 3. Boundaries for the whole department
@@ -153,7 +153,7 @@ principle 2).
 | Inputs | Support requests with personal data redacted before any agent sees them (WORKFORCE §8.5); published documentation; known-issue list |
 | Outputs | Draft replies citing published pages; request classification (bug, access, licence question, refund request, cancellation); bug drafts for function 3 |
 | Human approval points | A person sends every reply; refunds and access changes are made by a person; licence questions go to the lead and, where needed, counsel |
-| Boundary | Draft only at level 0. A level-1 inbound grant is possible only through WORKFORCE §6 phase 4, per channel, by founder decision |
+| Boundary | Draft only at level 0; a person sends every reply (section 3). The existing framework's level-1 inbound grant (WORKFORCE §6 phase 4) is not proposed for this department; it would be a separate founder decision outside this plan |
 | Quality gates | Task type L7; no commitments, credits or licence interpretations in drafts |
 | Metrics (definitions) | *Time to draft*: from request to drafted reply. *Sent unedited*: drafts a person sent without changes. *Requests by category* per period. *Refund requests and reasons* (handled by a person). *Repeat contacts*: requests about an issue already answered |
 | Handoffs | Bugs → function 3; recurring questions → function 5 (page fixes); reasons for refunds and cancellations → function 8 |
@@ -206,7 +206,7 @@ types L1 to L7 and proposes two more for the certification register:
 | 0 | People do every function | — | — |
 | 1 | Agents draft on fixtures and Ascervon's own work (D0, level 0) | AGNTEI phase 1 started; WORKFORCE §8.4 built; the task type defined; a reviewer for every result | Founder (`act.agntei_phase1`, CE15) |
 | 2 | Agents work on real Labs branches at D1 (branches only; a person reviews before merge) | Per task type: 5 consecutive fixture tasks accepted by independent QA with zero blockers, every check reproduced independently (AUTONOMY-PATHWAY §3, D0 to D1) | Founder, recorded in the decision register |
-| 3 | Sampled review of internal, low-risk drafts (for example documentation and QA reports) | Per task type: the D1 to D2 evidence (10 tasks, at most 1 major defect in review, no escapes for 30 days) and sampled-review agreement on the last 10 | Founder |
+| 3 (not proposed now) | Sampled review of internal, low-risk drafts (for example documentation and QA reports) | AUTONOMY-PATHWAY defines sampled review only at D3, for client work, and doc 30 §5 keeps Labs work at D1 with every output reviewed. Applying sampled review to internal drafts would amend the pathway; if the founder wants it, the minimum would be the D1 to D2 evidence (10 tasks, at most 1 major defect in review, no escapes for 30 days) plus sampled-review agreement on the last 10 | Founder, as an amendment to AUTONOMY-PATHWAY |
 | Beyond | Anything that publishes, sends, prices, spends or touches customer data | **Not proposed.** These are hard limits | — |
 
 Automatic demotion follows AUTONOMY-PATHWAY §6 (an escaped blocker, a breach, a falling QA

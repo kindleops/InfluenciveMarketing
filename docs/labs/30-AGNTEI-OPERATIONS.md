@@ -166,12 +166,12 @@ proposes for Labs work; the founder can set it lower.
 
 | | |
 |---|---|
-| Agent | A9 Delivery and client success (`client_success`) for customers; A3 (`inbound_concierge`) for pre-sale questions |
+| Agent | A9 Delivery and client success (`client_success`) for customers; A3 Sales development and qualification (`sales`, authority role `inbound_concierge`) for pre-sale questions |
 | Could do | Draft replies from published documentation only, citing the page; classify requests (bug, licence question, access problem, refund request); open a bug draft for A5 |
 | Stays with a person | Sending every reply; refunds (made in the provider's dashboard, never here); licence interpretations; access changes |
 | Boundary | Draft only; packets redacted (WORKFORCE §8.5); refunds are `financial_transaction` |
-| Ceiling | Level 0. A level-1 inbound answer grant is possible only through WORKFORCE §6 phase 4 (verified conversation-quality evaluation, a channel grant, monitoring of every conversation, founder decision per channel) |
-| Evidence before any step | Task type L7 certified; for level 1, the conversation-quality evaluation in AUTONOMY-PATHWAY §3 |
+| Ceiling | Level 0. This evaluation proposes no sending authority for Labs support: a person sends every reply. The existing framework's level-1 inbound grant (WORKFORCE §6 phase 4: verified conversation-quality evaluation, a channel grant, monitoring of every conversation, founder decision per channel) is not proposed here and would be a separate founder decision outside this plan |
+| Evidence before any step | Task type L7 certified (drafts only) |
 | Dependencies | A support channel and policy (doc 21 G6); doc 31 Phase 3 |
 
 ### 3.10 Product improvement

@@ -70,6 +70,19 @@ assets, payments, outbound communications or history rewrites.
 | E9 | Repository visibility | **Private intended** | Prepare the founder action; assess what depends on visibility. | doc 33 |
 | E10 | Device testing | **Approved** | Run all available compatibility testing; a short checklist for hardware the sessions cannot reach. | doc 15 |
 | E11 | Preserve the Founding Collection | **Standing rule** | No broad redesign or catalogue expansion. Keep all resources, both modes, kits, tools, demos and Composer. Finish the remaining polish, including the homepage's dark upper frame and edge artefacts, in line with Phase II's evolutionary direction. | HANDOFF §3 |
-| E12 | Commercial direction | **Direction set; proposals only** | Labs becomes an acquisition and digital-commerce engine inside one Ascervon ecosystem (Consulting, Labs, Studio, Intelligence, Marketplace, Academy) with shared identity, customer profiles, entitlements, billing and CRM. Pricing is proposed privately and is not approved or published. | docs 25 to 31 |
+| E12 | Commercial direction | **Direction set; proposals only** | Labs becomes an acquisition and digital-commerce engine inside one Ascervon ecosystem (Consulting, Labs, Studio, Intelligence, Marketplace, Academy) with shared identity, customer profiles, entitlements, billing and CRM. Pricing is proposed privately and is not approved or published. | docs 25 to 31, 34 |
 | E13 | Email registration | **Changes F-13D-LABS §03** | Email registration is now intended for valuable downloads, exports, complete personalised reports and saved resources. Previews, demos, documentation and explanations stay public and indexable. Transactional and promotional messages are separate; no undisclosed enrolment; outbound communications stay off. | doc 26 |
 | E14 | Sequencing | **Decided** | Founding Collection and its Phase II integration first, then shared commercial infrastructure. The initial Ascervon launch is not delayed for the ecosystem. Phase II integrates first, then Labs through a reviewed integration, with production exclusion of unapproved Labs code kept. | docs 23, 31 |
+
+### Follow-up instruction of 15 Dec 2026 (recorded, not numbered)
+
+A second founder message the same day, summarised here (not quoted): prioritise the shared
+infrastructure for unified customer accounts, email registration, CRM, consent management,
+product catalogues, digital checkout, resource entitlements, automated delivery,
+subscriptions and commercial licensing; commercialise existing work before expanding the
+catalogue; evaluate the fastest path to premium components, branding kits, website templates,
+software starter kits and Labs Pro memberships; prepare a proposed AGNTEI Digital Products
+department; aim for a continuously operating digital product business with one-time sales and
+recurring subscriptions, with no disconnected infrastructure and no duplicated capabilities.
+It authorises no deploys, purchases, payments, publishing or outbound communications.
+Applied in docs 25 §5.1, 27 §5 and §6, 28 §3.1, 31 §1.1 and §1.2, and 34.

@@ -61,7 +61,7 @@ open.
 | Kind | Section 2: the resource, live | Section 3: primary free action | Section 6: implementation | Kind-specific rule |
 |---|---|---|---|---|
 | Component | Developer stage with controls; Experience mode as a real product application | Registry install command; `.tsx` download | Props, minimal example, the Experience source | Measured size from CI, never declared (doc 05 §6) |
-| Tool | The tool, result first | Export (CSS, tokens, PNG, HTML); share link | What the export contains and how to paste it in | Exports carry their licence line (MIT-0, doc 18 §9) |
+| Tool | The tool, result first | Export (CSS, tokens, PNG, HTML); share link | What the export contains and how to paste it in | Exports carry their licence line (MIT-0 for easing snippets, doc 18 §9; other exports' licence still to be set, proposed MIT-0) |
 | Playground | Full-bleed experience, poster first | Export and share link | The matching component, if any | A limitations list is required, as on tools |
 | Brand kit (fictional) | The identity itself, in the first screen | Copyable tokens (public); complete kit package with checksum (verified email) | Using the tokens; importing a palette | Fictional marker in the first screen and the description |
 | Example website (fictional) | Live preview of the site | Source readable on the page (public); packaged app with checksum (verified email) | Running and adapting it; its README | Inner routes follow doc 22 §5's founder decision |
@@ -118,7 +118,8 @@ The free path comes first and never depends on the upgrade path.
    the update period and what happens after it, renewal terms if any, the refund policy, and
    the support policy (doc 21 §5 G6; doc 28 §1). An account is created at checkout, not
    before (doc 26).
-5. After purchase: installation through the buyer's private registry token, the same CLI
+5. After purchase: a download from the buyer's library first; once a private registry exists
+   (doc 31 CE24 recommends it later), installation through the buyer's token with the same CLI
    command shape as the free registry (doc 21 §3.2).
 
 **Service path:** the one service line (section 2, row 11) is the only commercial line on a
@@ -180,7 +181,7 @@ released, so related links to unreleased pages must be hidden until both ends ar
 | U3 Caustic field | As above | Real-GPU evidence (Q1) | Optical glass, optical glass playground | Registry install | Material system | Interactive experiences, once published |
 | U35 Command palette | As above | Experience stylesheet contrast 3.22:1 at 390 (doc 24 summary; Q2) | Mega-menu | Registry install | None proposed | Front-end development |
 | U7 Width-axis headline | As above | Common gaps only | Easing editor | Registry install | Premium motion library (doc 27 row 4) | Interactive experiences, once published |
-| T1 OKLCH palette | Tool, export panel, "how it works", limitations | Redesign unreviewed and three-engine checks not on record (doc 24 §3); performance not measured (Q10); exports do not yet state MIT-0 | Fenwright kit, Halvarre kit (palette import) | Export and share link | Server-backed saved palettes only if ever justified (doc 28 §3.4) | Branding |
+| T1 OKLCH palette | Tool, export panel, "how it works", limitations | Redesign unreviewed and three-engine checks not on record (doc 24 §3); performance not measured (Q10); exports state no licence yet (doc 18 sets none for palette exports; proposed MIT-0) | Fenwright kit, Halvarre kit (palette import) | Export and share link | Server-backed saved palettes only if ever justified (doc 28 §3.4) | Branding |
 | T3 Easing and spring editor | As T1 | As T1 | Width-axis headline | Export and share link | None proposed | Front-end development |
 | T8 Share-ready head | As T1 | As T1 | None needed beyond the service line | Export (HTML, metadata object, PNG) | None proposed | SEO |
 | P1 Optical glass playground | Playground, exports, in-page notes | No limitations list (doc 24 item 14); performance not measured; real-GPU evidence | Optical glass, caustic field | PNG export, share link, matching component | Material system | Interactive experiences, once published |

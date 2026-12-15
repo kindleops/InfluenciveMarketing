@@ -6,7 +6,8 @@ for §09 of the founder's directive of 15 Dec 2026. It sequences docs
 [30](30-AGNTEI-OPERATIONS.md) with its organisational form in
 [34](34-AGNTEI-DIGITAL-PRODUCTS.md), and the product documents [27](27-FREE-AND-PREMIUM.md)
 (free and premium), [28](28-RECURRING-REVENUE.md) (recurring revenue) and
-[29](29-RESOURCE-PAGES.md) (resource pages), which another lane writes in parallel.
+[29](29-RESOURCE-PAGES.md) (resource pages), written in parallel by another lane and
+reconciled with this plan in review.
 
 Effort is given in **engineer-weeks, as estimates** of focused build and test time for one
 engineer, not calendar promises. No prices, margins or revenue figures appear here; nothing
@@ -72,26 +73,32 @@ this fast path is CE25.
 
 | | (a) Premium components | (b) Branding kits | (c) Website templates | (d) Software starter kits | (e) Labs Pro membership |
 |---|---|---|---|---|---|
-| **Existing assets that can be sold now** | None as they are: the ten components are MIT and stay free. Sellable once composed: application sections built from them (for example an agent operations console from the run log, approval gate, trace waterfall and citation answer; doc 27 type 3). Candidates later: the Phase II signature pieces (silk field, monolith scroll stage, glass workforce), only after D11's flagship and asset-rights approvals | None as they are: Fenwright and Halvarre are fictional and are never sold as identities (doc 21 §3.5). Sellable once made: a mark-free brand system template built from the kit system (token pipeline, kit book layouts, palette tool) | None as it is: the Fenwright example site stays free. Sellable once extended: a production-oriented template on the same engine and the same packaging script (`scripts/labs-package-site.mjs`, verified to install, typecheck and build), with more page types, a content model and a deployment guide | None: the M3 starter is planned, not built. Basis: the Labs runtime (`src/labs/lib`), registry and verification tooling. Never extracted from the portal, workspace or CRM (doc 14) | None: there is nothing yet to subscribe to |
-| **Minimum infrastructure slice** | First-sale slice; download of a source package. Private registry later (CE24) | First-sale slice | First-sale slice | First-sale slice, plus transactional security notices to buyers | First-sale slice plus subscriptions (9); teams (Phase 5) for team plans |
+| **Existing assets that can be sold now** | None as they are: the ten components are MIT and stay free. Sellable once composed: application sections built from them (for example an agent operations console from the run log, approval gate, trace waterfall and citation answer; doc 27 type 3). Candidates later: the Phase II signature pieces (silk field, monolith scroll stage, glass workforce), only after D11's flagship and asset-rights approvals; selling them is a founder choice that doc 27 does not cover | None as they are: Fenwright and Halvarre are fictional and are never sold as identities (doc 21 §3.5). Sellable once made: a mark-free brand system template built from the kit system (token pipeline, kit book layouts, palette tool) | None as it is: the Fenwright example site stays free. Sellable once extended: a production-oriented template on the same engine and the same packaging script (`scripts/labs-package-site.mjs`, verified to install, typecheck and build), with more page types, a content model and a deployment guide | None: the M3 starter is planned, not built. Basis: the Labs runtime (`src/labs/lib`), registry and verification tooling. Never extracted from the portal, workspace or CRM (doc 14) | None: there is nothing yet to subscribe to. Fastest honest form: a one-time **all-access pass with a year of releases and updates**, sold once two premium products exist; it becomes the Labs Pro subscription in Phase 5 (doc 27 §6, doc 28 §3.1) |
+| **Minimum infrastructure slice** | First-sale slice; download of a source package. Private registry later (CE24) | First-sale slice | First-sale slice | First-sale slice, plus transactional security notices to buyers | The pass: first-sale slice only. The subscription: plus subscriptions (9); teams (Phase 5) for team plans |
 | **Blockers** | Commercial licence (counsel, doc 21 G3); premium source outside every public repository (G4; repository visibility); payment activation and tax (G5, CE12, `act.stripe_live`); support and refund policy (G6, CE23); price on the private desk (G7) | Kit licence (counsel; CC BY cannot carry D3); font licence files; the same payment, support and price gates | Template licence (counsel); the service-conflict rule (doc 21 §3.3); fictional names (Fenholm decision); a dependency update policy; the same payment gates | A named maintainer; a security review per release; the highest liability of any offer (doc 21 §3.6); licence and payment gates | Two or more premium products; one-time sales have worked; a held release cadence (doc 21 §3.9, doc 28 §3.1); cancellation as easy as joining |
-| **Product effort (estimate)** | 3 to 5 engineer-weeks per collection | 2 to 4 | 3 to 6 | 4 to 8, plus ongoing maintenance | Subscriptions module 3 to 5, plus 1 for presentation; the release cadence is continuing work, not estimated |
+| **Product effort (estimate; Labs work, from doc 27 §5 and §6)** | 6 to 8 weeks for the first collection (200 to 280 h) | 3 to 6 weeks | 3 to 5 weeks | 4 to 8 weeks per starter, plus security review and ongoing maintenance | The pass: 1 to 2 weeks beyond the products. The subscription: subscriptions module 3 to 5 engineer-weeks plus 1 for presentation (Phase 5). The release cadence is continuing work, not estimated |
 | **Order** | **1st** | 3rd | **2nd** | 5th (last) | 4th |
 
-The order follows doc 21 §6 and doc 27 §5: the composed premium collection first (most of its
-parts exist, lowest liability), then one template, then the mark-free brand system, then a
-membership only if one-time products have worked, and starter kits last. In every column the
-counsel-drafted licence and the payment activation, not engineering, set the earliest date.
+The order follows doc 21 §6 and doc 27 §6 (the two documents now give the same order): the
+composed premium collection first (most of its parts exist, lowest liability), then one
+template, then the mark-free brand system, then the all-access pass and, once one-time
+products have worked, the membership, and starter kits last. Product effort is doc 27's Labs
+estimate and runs beside the platform slice above, not after it. In every column the
+counsel-drafted licence and the payment activation, not engineering, set the earliest date,
+together with doc 21's gates G1 (the free collections public and maintained for a period the
+founder sets) and G2 (measured signals). Whether "commercialise existing IP first" shortens
+the G1 and G2 periods is an open founder choice (doc 21 §7 item 6 already asks the founder
+for those thresholds), not something this plan assumes.
 
 ## 2. Phase 0: Founding Collection and Phase II integration
 
 | | |
 |---|---|
-| **Scope** | Everything in HANDOFF §10 and doc 23 §10: founder answers to HANDOFF §7; visual polish (homepage dark upper frame and edge artefacts); Fenholm adopted if research supports it; Composer as an experimental beta; licence documentation per file, font, illustration, asset and download (COUNSEL-BRIEF); all available compatibility testing and the founder-assisted device checklist; path helper (P7), token aliases (P8), duplicate chrome behind a flag; release manifest and staged build (P6); route move to `/labs`; the Phase II owner's integration change (Research group, footer column, search rows, sitemap, `llms.txt`, service-page links); staging check; deployment when the founder authorises it |
+| **Scope** | Everything in HANDOFF §10 and doc 23 §10: the F-17D answers to HANDOFF §7 applied (E2 to E11); visual polish (homepage dark upper frame and edge artefacts); Fenholm adopted if research supports it; Composer as an experimental beta; licence documentation per file, font, illustration, asset and download (COUNSEL-BRIEF); all available compatibility testing and the founder-assisted device checklist; path helper (P7), token aliases (P8), duplicate chrome behind a flag; release manifest and staged build (P6); route move to `/labs`; the Phase II owner's integration change (Research group, footer column, search rows, sitemap, `llms.txt`, service-page links); staging check; deployment when the founder authorises it |
 | **Reused** | The whole Labs build, `scripts/labs-*`, the Phase II chrome and tokens, infrastructure patches 01 to 09 (`infra/`), doc 15 verification |
 | **New work** | None commercial. Each resource keeps its one existing service line (doc 04 §8) |
 | **Dependencies** | Phase II merges to main first; patches applied and measured by the Phase II owner; counsel on the kit licence; release list approved |
-| **Founder decisions** | HANDOFF §7 items 1 to 9; doc 23 N1 to N8; release list; deployment |
+| **Founder decisions** | Those HANDOFF §7 items F-17D left conditional (E2, E4, E6, E8, E9); doc 23 N1 to N8; release list; deployment |
 | **Exit criteria** | The approved Founding Collection is public at `/labs`; a production-equivalent build contains only approved names and every unapproved path returns 404; the doc 15 browser checks pass on staging; the integration links resolve; the founder has authorised the deploy |
 | **Not done** | Accounts, email capture, gating, payments, promotional email, analytics beyond D6, AGNTEI work, any catalogue expansion or redesign |
 | **Effort (estimate)** | Labs side 5 to 8: path helper 1, token aliases and chrome flag 1, release manifest and staging 1, visual polish 1, compatibility testing and checklist 0.5, route move 0.5, Fenholm rename 0.5 to 1 if adopted, staging verification 0.5 to 1, review fixes 0 to 1. Phase II owner 1.5 to 3 for the integration change and patches |
@@ -132,7 +139,7 @@ Ascervon to build the real thing; everything after the inquiry already exists.
 | **Scope** | The first paid product chosen in doc 27 (it recommends one composed premium collection, then one template), sold through the platform: orders, hosted checkout, signed webhook to entitlement, refunds and chargebacks revoking access, receipts on the transactional stream, licence shown and accepted before payment |
 | **Reused** | `src/server/payments/stripe.ts` (test mode unless `PAYMENTS_LIVE=on`, idempotency keys, replaceable transport for tests); `/api/webhooks/stripe` and `webhook_events`; Phase 2 identity, entitlements and downloads; `payment.charge` and `payment.refund` stay `deny` |
 | **New work** | `orders` and `order_lines`; checkout session creation; the webhook handler; storefront presentation (a Labs buy panel first; a Marketplace surface only when there are several products, CE3); tax integration per CE12; optionally an authenticated private registry for premium source (doc 21 §3.2) |
-| **Dependencies** | Phase 2 exit; doc 21 gates G1 to G8 (licences drafted by counsel, premium source outside every public repository, payment and tax path verified in test mode, support and refund policies with a named owner, prices set privately); the repository made private before premium work, if the founder so decides (HANDOFF §7 item 8) |
+| **Dependencies** | Phase 2 exit; doc 21 gates G1 to G8 (licences drafted by counsel, premium source outside every public repository, payment and tax path verified in test mode, support and refund policies with a named owner, prices set privately); the repository made private before premium work (E9 intends private visibility; the founder action is in doc 33) |
 | **Founder decisions** | CE12, CE22, CE23, CE24; `act.stripe_live`; the private-desk price decision for the product |
 | **Exit criteria** | In test mode: a purchase grants the entitlement only on a verified webhook; a refund made in the provider's dashboard revokes it; replayed webhooks change nothing; the receipt carries no promotional content; tax is computed as decided; counsel's licence text is the one shown |
 | **Not done** | Subscriptions, team seats, third-party sellers, promotional email, live payments until `act.stripe_live` |
@@ -195,14 +202,14 @@ Ascervon to build the real thing; everything after the inquiry already exists.
 - **Where this plan differs** from their documents is listed in doc 25 §13: a separate
   customer identity, two new communication purposes, a second sending subdomain, and §05's
   narrowing of "free and without an account". Each needs their review.
-- **Doc 27's different view on gating** (doc 26 §2.4) is for the founder to settle in CE1
-  before Phase 2 is scoped.
+- **Gating.** Docs 26 §2 and 27 §4 now apply the same narrow reading of §05; the founder
+  confirms it in CE1 before Phase 2 is scoped.
 
 ## 10. All founder decisions raised in docs 25, 26, 30, 31 and 34
 
 | # | Decision | Recommendation | Owner | Needed by |
 |---|---|---|---|---|
-| CE1 | Confirm that §05 supersedes earlier no-registration rules for packaged downloads, complete reports and saved items only; settle the difference with doc 27 §4; decide whether the distribution repository carries packaged sites | Narrow gate as in doc 26 §2.2 | Founder | Phase 2 |
+| CE1 | Confirm that §05 supersedes earlier no-registration rules for packaged downloads, complete reports and saved items only (the reading docs 26 §2 and 27 §4 share); decide whether the distribution repository carries packaged sites | Narrow gate as in doc 26 §2.2 | Founder | Phase 2 |
 | CE2 | Legal entity and controller for the six brands | One entity; counsel confirms | Founder, counsel | Phase 2 |
 | CE3 | One name for the creative practice ("Studio" or "Ascervon Creative"); Marketplace as Ascervon's own storefront, no third-party sellers | As stated | Founder, Phase II owner | Phase 3 |
 | CE4 | Separate `customers` identity rather than extending `users` | Separate | Founder, platform owner | Phase 2 |
@@ -230,6 +237,9 @@ Ascervon to build the real thing; everything after the inquiry already exists.
 | CE26 | Hold new free collections (C1 onward) until the first paid product built from existing IP has launched; maintenance and fixes continue | Confirm | Founder | Phase 0 exit |
 | CE27 | The AGNTEI Digital Products department (doc 34): approve it as an organisational grouping of existing agents, and name the person who owns it | Approve as a plan; name an owner before any agent works in it | Founder | Before AGNTEI touches Labs |
 | CE28 | Whether that department serves Labs only or every brand's digital products | Labs first, the other brands as they launch products | Founder | Phase 3 |
+
+Docs 27, 28 and 29 list their own open decisions (doc 27 §8, doc 28 §7, doc 29 §10). Doc 27
+§8 item 1 is CE1 and item 2 is CE22; its launch order (item 5) is the order in §1.2 above.
 
 Existing decision keys this plan relies on, unchanged: `act.deploy_production`,
 `act.outbound_email`, `act.stripe_live`, `act.enable_r2`, `act.agntei_phase1`,

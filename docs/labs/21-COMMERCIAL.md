@@ -18,7 +18,8 @@ six Ascervon brands: identity, entitlements, billing, CRM), [26](26-ACCOUNTS-AND
 (accounts, registration gates, email), [27](27-FREE-AND-PREMIUM.md) (free, premium and
 service conversion for fifteen resource types), [28](28-RECURRING-REVENUE.md) (ten recurring
 and licensing models; extends section 3.9 and re-checks section 4),
-[29](29-RESOURCE-PAGES.md) (the standard public resource page) and
+[29](29-RESOURCE-PAGES.md) (the standard public resource page),
+[30](30-AGNTEI-OPERATIONS.md) and [34](34-AGNTEI-DIGITAL-PRODUCTS.md) (AGNTEI, draft-only) and
 [31](31-IMPLEMENTATION-PLAN.md) (sequencing). Where they differ from this document, they are
 the newer proposals. Founder decision E13 (`DECISIONS.md`) narrows rule 3 below.
 

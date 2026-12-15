@@ -58,7 +58,7 @@ founder's decision E13 (`DECISIONS.md`), as doc 26 §2 applies them. "Premium it
 | Licence scope | MIT, MIT-0, CC BY, kit or template licence (doc 18) | The same free licences | The scope bought: personal, commercial, team or agency (section 2.1) | Individual commercial licence | Commercial licence per seat | Commercial licence covering client projects and handover to the client | Negotiated agreement |
 | Kept after cancelling | n/a | n/a (nothing to cancel) | Everything (perpetual) | Everything downloaded while subscribed | Same | Same | As agreed |
 | Updates | Public releases | Public releases; optional update notices | For a stated period, then optional renewal (3.9) | While subscribed | While subscribed | While subscribed | As agreed |
-| Private registry token | No | No | Per buyer | Per subscriber | Per seat | Per seat | Per seat, with revocation |
+| Private registry token (once built; library downloads first, doc 31 CE24) | No | No | Per buyer | Per subscriber | Per seat | Per seat | Per seat, with revocation |
 | Support | Public issues, best effort (doc 21 §3.1) | Same | Installation and defects, for the update period | Installation and defects | Shared team queue | Shared queue, with client-handover questions | Response targets written into the agreement |
 | Seat management, invoices, purchase orders | No | No | No | No | Yes | Yes | Yes |
 | Single sign-on, security questionnaire, custom terms | No | No | No | No | No | No | Yes |
@@ -88,9 +88,11 @@ claimed.
 
 Kits and templates sold in production editions use the template variant of the asset
 licence (brief D-1 and D-2), in the same scopes. Fonts bundled in a sold kit raise C11.
-Note for the brief's owner: question C2 still says the founder has ruled out forced
-registration for free resources; founder decision E13 has since changed that for
-registered-tier downloads, so C2 needs updating.
+Notes for the brief's owner: D-6 in the brief does not yet name these five scopes, so they
+reach counsel only once D-6 is updated to point here; and question C2 still says the founder
+has ruled out forced registration for free resources, which founder decision E13 has since
+changed for registered-tier downloads. The *personal* scope is narrower than doc 18 §5
+option A (which allows client products); whether to offer it at all is in the table above.
 
 ## 3. The ten models
 
@@ -201,7 +203,8 @@ to pricing for existing members when list prices change.
   §6 rule 4) and changes Labs from static to running infrastructure; abuse and unbounded work
   need limits (doc 05 §5.4).
 - **Verdict: later.** Only after the free tools are public and measured use shows which
-  server capability people would actually need.
+  server capability people would actually need. When built, it is delivered inside Labs Pro
+  (section 2 and 3.1; doc 27 §5), not as a separate subscription.
 
 ### 3.5 Commercial resource licensing
 
@@ -351,11 +354,11 @@ Extends doc 21 §4. These are other companies' published prices, not proposals f
 |---|---|---|---|---|---|
 | Aceternity UI | All-Access (Pro) | One-time; 1-year or lifetime; team up to 10 | $169 (1-Year), $199 (Lifetime), $1,590 (Team) | Seen 15 Dec on its brand-facts page; matches doc 21 (13 Dec) | [ui.aceternity.com/brand-facts](https://ui.aceternity.com/brand-facts) |
 | Magic UI | Pro | One-time, lifetime; Personal, Teams (10 developers), Enterprise | $199 in doc 21 (13 Dec); the 15 Dec results showed discounts but no list price | Not re-verified | [pro.magicui.design/pricing](https://pro.magicui.design/pricing) |
-| Tailwind Plus | UI blocks and templates | One-time | Personal $299, Teams $979 in results; secondary sources report it stopped taking new customers in September 2026 | Not re-verified; doc 21 did not quote it | [tailwindcss.com/plus](https://tailwindcss.com/plus) |
+| Tailwind Plus | UI blocks and templates | One-time | Personal $299, Teams $979 in results; secondary sources report it stopped taking new customers in September 2026 | Seen 15 Dec in results only, not on the vendor page; not re-verified; doc 21 did not quote it | [tailwindcss.com/plus](https://tailwindcss.com/plus) |
 | Untitled UI | React PRO | One-time | Business $2,499; Enterprise $8,999 (single-seat price not shown in results) | Seen 15 Dec; user limits disagree between snapshots | [untitledui.com/pricing](https://www.untitledui.com/pricing) |
 | Motion+ | Premium motion examples and components | One-time, lifetime updates; Business package for more than one person | Price not shown in results; a user-reported figure from April 2025 is not cited | Not verified | [motion.dev/plus](https://motion.dev/plus) |
 | GSAP | Animation library, including the former members-only plugins | Free since 30 April 2025, under a "no charge" standard licence that excludes visual no-code animation tools competing with Webflow | Free | Seen 15 Dec | [webflow.com/blog/gsap-becomes-free](https://webflow.com/blog/gsap-becomes-free) |
-| MUI X | Pro and Premium data components | Recurring, per developer per year; moved to application-based licensing in April 2026 | Pro $180; Premium $588 or $599 (results disagree) | Not re-verified | [mui.com/pricing](https://mui.com/pricing/) |
+| MUI X | Pro and Premium data components | Recurring, per developer per year; moved to application-based licensing in April 2026 | Pro $180; Premium $588 or $599 (results disagree) | Seen 15 Dec in results only; not re-verified | [mui.com/pricing](https://mui.com/pricing/) |
 | Unicorn Studio | Legend plan (WebGL effects editor) | Subscription | $168 a year or $20 billed monthly | Seen 15 Dec; matches doc 21 | [unicorn.studio/pricing](https://www.unicorn.studio/pricing) |
 | Spline | 3D design tool | Subscription per seat | Hobby $15, Pro $30, Max $70 a month in trackers; code export from Pro | Matches doc 21 (13 Dec); not re-verified, results disagree on plan names | [spline.design/pricing](https://spline.design/pricing) |
 | Envato Elements | Stock assets, templates, fonts | Subscription; licence for items used while subscribed stays valid after cancelling | Yearly plan reported at $16.50 a month; monthly price disagrees between sources | Seen 15 Dec (yearly only) | [elements.envato.com/pricing](https://elements.envato.com/pricing) |
@@ -380,7 +383,7 @@ Observations (from this sample only, not findings about the market):
 | 3.1 | Labs Pro membership | Subscription | **Later**, with an all-access pass as the bridge | Two or more premium products; cadence funded; doc 31 Phase 5 |
 | 3.2 | Premium component subscriptions | Subscription | **Not recommended** | Fold into Labs Pro |
 | 3.3 | Composer Pro | Part of Labs Pro | **Later, conditional** | Doc 17 ruling reversed; review passed; measured return use; C5, C6 |
-| 3.4 | Advanced creative tools | Subscription (running cost) | **Later** | Free tools public and measured; doc 06 cost line first |
+| 3.4 | Advanced creative tools | Inside Labs Pro (running cost) | **Later** | Free tools public and measured; doc 06 cost line first |
 | 3.5 | Commercial resource licensing | Licence, one-time | **Recommend, first** | G3, G5, G6 (doc 21 §5) |
 | 3.6 | Team memberships | Subscription per seat | **Later** (team licence comes with 3.5) | With Labs Pro; organisations in doc 26 |
 | 3.7 | Agency memberships | Subscription per seat | **Later** (agency licence comes with 3.5) | With Labs Pro; counsel on client handover |

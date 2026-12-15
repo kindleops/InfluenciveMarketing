@@ -92,11 +92,13 @@ Anything the browser already holds is not gated. A browser-side gate is unenforc
 ### 2.4 Where this differs from earlier documents
 
 The earlier rules (F-13D-LABS §03, doc 04 §8, doc 13 §2, doc 21 rules 3 and 4) said no
-email for free resources. Doc 25 §14 lists exactly what §05 changes. **Doc 27 §4, written in
-parallel, recommends keeping every free resource ungated.** Both documents agree that source,
-registry installs, browser exports and Composer stay open; they differ on packaged free
-downloads and complete reports. This document follows §05 as given; the founder settles the
-difference in CE1.
+email for free resources. Doc 25 §14 lists exactly what §05 changes. Doc
+[27](27-FREE-AND-PREMIUM.md) §4 follows the narrow reading in section 2.1 and applies it type
+by type, so the two documents agree: source, registry installs, browser exports and Composer
+stay open; packaged free downloads, complete reports and saved items need a verified email.
+What remains open for the founder in CE1 is confirming the narrow reading itself, and whether
+packaged files that the distribution repository (D5) would also carry are gated in Labs at all
+(doc 27 §4).
 
 ## 3. Verified email flow
 
@@ -302,7 +304,7 @@ the list of messages sent, as JSON.
 
 | Threat | Control | Existing piece |
 |---|---|---|
-| Scripted sign-ups | Turnstile on the email step (free plan, doc 06 §1); honeypot; minimum time on form | `_hp` and `MIN_SUBMIT_MS` in `src/content/intake.ts` |
+| Scripted sign-ups | Turnstile on the email step (free plan, doc 06 §1); honeypot; minimum time on form | The `_hp` honeypot check in `src/app/api/inquiry/route.ts`; `MIN_SUBMIT_MS` in `src/content/intake.ts` |
 | Code guessing | 5 attempts per code, 15-minute expiry, hashed codes | `password_resets` pattern |
 | Email bombing a third party | Rate limit per target address and per IP hash; codes contain no user-supplied text | `hit()` in `src/server/ratelimit.ts` |
 | Bulk downloading or account sharing | Per-account download rate limits; signed URLs of at most 300 seconds tied to the entitlement check; unusual patterns flagged to staff, not punished automatically | `download_events` |
@@ -373,7 +375,7 @@ Every table carries `is_test`.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| CE1 | The gate table in section 2.2, and the difference from doc 27 §4 | Gate only packaged downloads, complete reports and saved items; and decide whether the distribution repository carries packaged sites |
+| CE1 | The narrow reading of §05 and the gate table in section 2.2 (doc 27 §4 applies the same reading) | Gate only packaged downloads, complete reports and saved items; and decide whether the distribution repository carries packaged sites |
 | CE5 | Passwordless customer accounts | Yes |
 | CE6 | Enable transactional email for customer flows (extend `act.outbound_email`) | Only when Phase 2 is ready on staging |
 | CE7 | The promotional subdomain and provider identity; activation key `act.promotional_email` | Separate subdomain; stays off until counsel has reviewed |

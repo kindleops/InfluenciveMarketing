@@ -14,8 +14,8 @@ commercial terms. Every table and file named below was read on `claude/ascervon-
 Companion documents: [26 Accounts and email](26-ACCOUNTS-AND-EMAIL.md) ·
 [27 Free and premium](27-FREE-AND-PREMIUM.md) · [28 Recurring revenue](28-RECURRING-REVENUE.md) ·
 [29 Resource pages](29-RESOURCE-PAGES.md) · [30 AGNTEI operations](30-AGNTEI-OPERATIONS.md) ·
-[31 Implementation plan](31-IMPLEMENTATION-PLAN.md) · [34 AGNTEI Digital Products](34-AGNTEI-DIGITAL-PRODUCTS.md). Docs 27 to 29 are written by another
-lane in parallel; the links assume those filenames.
+[31 Implementation plan](31-IMPLEMENTATION-PLAN.md) · [34 AGNTEI Digital Products](34-AGNTEI-DIGITAL-PRODUCTS.md). Docs 27 to 29 were
+written by another lane in parallel and reconciled with this one in review.
 
 ## 1. The decision in one paragraph
 
@@ -159,7 +159,7 @@ Proposed home: `src/server/commerce/<module>.ts`, except the CRM, which stays in
 | # | Capability | Module | Existing system it extends | New work |
 |---|---|---|---|---|
 | 1 | Unified customer accounts | `commerce/accounts` | Auth: session and token patterns in `src/server/auth/users.ts` and `password.ts`, cookies in `src/server/next/auth.ts`; links to `users` (portal) and `contacts` (CRM) | `customers`, `customer_sessions`, identity linking (section 6) |
-| 2 | Email registration | `commerce/registration` | Hashed one-time tokens and enumeration-safe responses (`src/server/auth/recovery.ts`, `password_resets`); transactional email (`src/server/comms.ts`, `src/server/email/*`); `src/server/ratelimit.ts`; intake spam guards (`src/content/intake.ts`) | `customer_verifications`, code and link flow, Turnstile (doc 26 §3) |
+| 2 | Email registration | `commerce/registration` | Hashed one-time tokens and enumeration-safe responses (`src/server/auth/recovery.ts`, `password_resets`); transactional email (`src/server/comms.ts`, `src/server/email/*`); `src/server/ratelimit.ts`; intake spam guards (`MIN_SUBMIT_MS` in `src/content/intake.ts`, the honeypot in `src/app/api/inquiry/route.ts`) | `customer_verifications`, code and link flow, Turnstile (doc 26 §3) |
 | 3 | CRM | The workspace CRM itself, `src/server/crm.ts` | `companies`, `contacts`, `opportunities`, `activities`, qualification, `/api/inquiry` | A "Labs resource" source, customer-to-contact link, contact panel, customer list view. No second CRM (section 10) |
 | 4 | Consent management | `commerce/consent` | The communications ledger and its delivery states (`communications`, `applyDeliveryEvent`); the append-only pattern of `founder_decision_events`; the privacy notice | `consent_records`, wording versions, `email_suppressions`, preference centre (doc 26 §6, §10) |
 | 5 | Product catalogue | `commerce/catalogue` | Labs catalogue generation (`scripts/labs-registry.mjs`, `src/content/labs/catalog.generated.json`); the services catalogue (`services` table, `src/server/catalog.ts`, the register), referenced and never copied | `catalogue_items`: key, access tier, licence, private file location, price reference (section 8) |
@@ -383,6 +383,7 @@ The founder confirms these changes in CE1 before any gate is built.
 | CE2 | Legal entity and controller for all six brands | One entity and one controller; counsel to confirm |
 | CE3 | "Studio" versus Phase II's "Ascervon Creative"; Marketplace scope | One name for the creative practice, agreed with the Phase II owner; Marketplace as Ascervon's own storefront, no third-party sellers |
 | CE4 | Customer identity separate from `users` | Separate `customers` table |
+| CE12 | Tax on digital goods: merchant of record, or direct handling with the provider's tax features (section 9) | With an accountant (doc 21 G5) |
 | CE13 | Whether a self-serve purchase creates a CRM contact automatically | Yes for purchases, no for registrations |
 | CE14 | Separate customer sign-in or one door with the portal | Separate doors until linking is built |
 | CE18 | Who builds the shared platform code (`src/server/*`, migrations) | The Phase II (platform) owner, with Labs supplying the Labs surfaces |

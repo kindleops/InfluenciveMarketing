@@ -26,7 +26,9 @@ playgrounds and 5 templates. It competes on things other libraries do not publis
 measured performance, a designed reduced-motion state for every piece, honest fallbacks for
 glass and GPU effects, clear licences, and art direction drawn from the Phase II materials.
 Every resource is free without an account; each ends with one quiet line to the service that
-builds that kind of thing for real.
+builds that kind of thing for real. (Since F-17D, decision E13 intends a verified email for
+packaged downloads, complete reports and saved items; previews, demos and documentation stay
+public. Proposed in doc 26, not built.)
 
 ## Contents (directive §12, items 1 to 12)
 
@@ -47,7 +49,7 @@ builds that kind of thing for real.
 | A | [Phase II pieces Labs could reuse](A-PHASE-II-REUSE.md) | §12 "identify reusable opportunities" |
 | B | [Tools research, with sources](B-TOOLS-RESEARCH.md) | Evidence for 01, 06, 11 |
 | C | [Component library research, with sources](C-COMPONENT-RESEARCH.md) | Evidence for 01, 07, 09 |
-| D | [Founder decisions D1 to D12 and findings](DECISIONS.md) | F-13D-LABS §01 |
+| D | [Founder decisions D1 to D12, E1 to E14 and findings](DECISIONS.md) | F-13D-LABS §01; F-17D ([directive](DIRECTIVE-F17.md)) |
 | 13 | [Distribution plan per release](13-DISTRIBUTION.md) | F-13D-LABS §09 |
 | 14 | [Complete example websites](14-EXAMPLE-WEBSITES.md) | F-13D-LABS §05 |
 | 15 | [Registry and browser verification](15-VERIFICATION.md) | F-13D-LABS §07 |
@@ -60,6 +62,15 @@ builds that kind of thing for real.
 | 22 | [Organic discovery](22-ORGANIC-DISCOVERY.md) | F-16D §10 |
 | 23 | [Phase II integration plan](23-PHASE-II-INTEGRATION.md) | F-16D §11 |
 | 24 | [Founding Collection dossier, 25 resources](24-DOSSIER.md) | F-16D §06 |
+| 25 | [Commercial ecosystem: one platform, six brands (proposed)](25-COMMERCIAL-ECOSYSTEM.md) | F-17D §03 |
+| 26 | [Accounts, registration and email (proposed)](26-ACCOUNTS-AND-EMAIL.md) | F-17D §05 |
+| 27 | [Free and premium, by resource type (proposed)](27-FREE-AND-PREMIUM.md) | F-17D §04 |
+| 28 | [Recurring revenue and licensing models (evaluation)](28-RECURRING-REVENUE.md) | F-17D §06 |
+| 29 | [The standard public resource page (proposed)](29-RESOURCE-PAGES.md) | F-17D §07 |
+| 30 | [AGNTEI in commercial operations (evaluation)](30-AGNTEI-OPERATIONS.md) | F-17D §08 |
+| 31 | [Commercial implementation plan (proposed)](31-IMPLEMENTATION-PLAN.md) | F-17D §09 |
+| 33 | [Repository visibility: making the repository private (founder action)](33-REPOSITORY-VISIBILITY.md) | F-17D §01 (repository) |
+| 34 | [AGNTEI Digital Products department (proposed)](34-AGNTEI-DIGITAL-PRODUCTS.md) | F-17D follow-up, 15 Dec |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
 | H | [Handoff: start here](HANDOFF.md) | Account switch, 15 Dec |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
