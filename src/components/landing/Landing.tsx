@@ -62,7 +62,7 @@ export function LandingHero({
   backdrop?: ReactNode;
 }) {
   return (
-    <section className={s.hero} data-tone={tone} data-backdrop={backdrop ? "" : undefined} aria-labelledby="page-title">
+    <section className={s.hero} data-tone={tone} data-lp-tone={tone} data-backdrop={backdrop ? "" : undefined} aria-labelledby="page-title">
       <span className="scroll-progress" aria-hidden="true" />
       <LightField tone={tone} />
       {backdrop && (
@@ -72,7 +72,7 @@ export function LandingHero({
       )}
       <span className={s.heroFloor} aria-hidden="true" />
       <div className={`container ${s.heroFrame}`}>
-        <nav aria-label="Breadcrumb" className={s.crumbsNav}>
+        <nav aria-label="Breadcrumb" className={s.crumbsNav} data-hero-path={crumbs.at(-1)?.path}>
           <ol className={s.crumbs}>
             <li>
               <Link href="/">Home</Link>
