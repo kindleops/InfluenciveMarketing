@@ -9,10 +9,15 @@ import s from "@/components/proposals/client.module.css";
  * Shared proposals: a standalone surface, outside the marketing site and the
  * workspace. The global tokens come from the root layout. Never indexed, and
  * the secret link is never sent onward as a referrer.
+ *
+ * The robots meta tag is set by the proposal page ([token]/page.tsx), not
+ * here: a link that does not open a proposal is a notFound() response, for
+ * which Next already emits its own robots noindex tag, and a second tag from
+ * this layout duplicated it. Every response under /p also carries
+ * X-Robots-Tag: noindex, nofollow, noarchive (next.config.ts headers).
  */
 export const metadata: Metadata = {
   title: { absolute: `Proposal — ${brand.name}` },
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   referrer: "no-referrer",
 };
 

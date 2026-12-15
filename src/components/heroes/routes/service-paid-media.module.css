@@ -94,7 +94,8 @@
   display: block;
   margin-top: 0.12em;
   font-family: var(--font-serif);
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--pm-cobalt-hi);

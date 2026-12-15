@@ -11,17 +11,10 @@ export function WorldChapter({ id, industry, start }: { id: WorldId; industry: s
   return (
     <Chapter id="system" eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
       <div className={s.stage}>
+        <p className={s.cue} data-demo-cue="">{c.try[0]}</p>
         <WorldExperience id={id} />
       </div>
       <div className={s.after}>
-        <div>
-          <h3 className={s.h}>Try it</h3>
-          <ul className={s.try}>
-            {c.try.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
         <div className={s.next}>
           <p>A simulation with example data. It shows how we would build for {industry.toLowerCase()}; it does not describe a client.</p>
           <div className={s.links}>

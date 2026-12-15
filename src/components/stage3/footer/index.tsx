@@ -12,8 +12,15 @@ import s from "./footer.module.css";
 export type Stage3FooterProps = { tone?: "dark" | "light" };
 
 const capabilities = NAV.find((n) => n.id === "capabilities")!;
-const COLUMNS = [
-  ...capabilities.groups.map((g) => ({ title: g.title, href: g.href, links: g.links })),
+/* The capabilities section has no column of its own (Build, Automate and Grow
+   each get one), so its index, /services, heads the first of them. */
+const COLUMNS: { title: string; href?: string; index?: { label: string; href: string }; links: { label: string; href: string }[] }[] = [
+  ...capabilities.groups.map((g, i) => ({
+    title: g.title,
+    href: g.href,
+    index: i === 0 ? { label: "All services", href: capabilities.href } : undefined,
+    links: g.links,
+  })),
   ...NAV.filter((n) => n.id !== "capabilities").map((n) => ({
     title: n.label,
     href: n.href,
@@ -59,6 +66,11 @@ export function Stage3Footer({ tone = "dark" }: Stage3FooterProps) {
               <details open data-fold="">
                 <summary className={s.colTitle}>{c.title}</summary>
                 <ul role="list">
+                  {c.index ? (
+                    <li>
+                      <Link href={c.index.href}>{c.index.label}</Link>
+                    </li>
+                  ) : null}
                   {c.href ? (
                     <li>
                       <Link href={c.href}>{c.title} overview</Link>

@@ -100,10 +100,8 @@
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.05em;
-  background: linear-gradient(180deg, #fff 30%, rgb(244 245 247 / 0.62));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Solid ink: the gradient text fill is retired on headlines. */
+  color: #f4f5f7;
 }
 .lead {
   margin: 1.4rem 0 0;

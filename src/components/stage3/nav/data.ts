@@ -139,6 +139,7 @@ export const NAV: NavSection[] = [
           { label: "Managed services", href: "/managed-services", note: "Operations after launch" },
           { label: "Use cases", href: "/use-cases", note: "Where systems pay off first" },
           { label: "Compare approaches", href: "/compare", note: "Build, buy or automate" },
+          { label: "Alternatives", href: "/alternatives", note: "Other routes, with their trade-offs" },
         ],
       },
     ],
@@ -282,8 +283,8 @@ export const UTILITIES = {
 
 /* On the live site the nav is rendered once by the site chrome, so it marks
    the section from the URL instead of a flagship prop. Section roots and the
-   pages listed under each section; anything else (legal pages, /alternatives)
-   stays unmarked. /capabilities is listed under Work and Company; it is
+   pages listed under each section; anything else (legal pages) stays
+   unmarked. /capabilities is listed under Work and Company; it is
    marked as Company, the index of disciplines. */
 const SECTION_ROOTS: [string, NavSection["id"]][] = [
   ["/services", "capabilities"],
@@ -295,6 +296,7 @@ const SECTION_ROOTS: [string, NavSection["id"]][] = [
   ["/managed-services", "solutions"],
   ["/use-cases", "solutions"],
   ["/compare", "solutions"],
+  ["/alternatives", "solutions"],
   ["/industries", "industries"],
   ["/locations", "industries"],
   ["/work", "work"],

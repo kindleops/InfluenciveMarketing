@@ -61,7 +61,8 @@
   display: block;
   margin-top: 0.3rem;
   font-family: var(--font-serif);
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(1.9rem, 1.1rem + 2.2vw, 3.4rem);
   line-height: 1;

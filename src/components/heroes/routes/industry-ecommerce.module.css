@@ -109,7 +109,8 @@
   bottom: clamp(5.5rem, 11vh, 7.5rem);
   text-align: right;
   font-family: var(--font-serif);
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(3rem, 1.4rem + 3.6vw, 5.4rem);
   letter-spacing: -0.02em;

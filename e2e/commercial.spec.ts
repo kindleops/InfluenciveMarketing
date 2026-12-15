@@ -71,7 +71,7 @@ test("each flagship industry has its own world: a bespoke hero and a system chap
     expect(res.status(), slug).toBe(200);
     const html = await res.text();
     expect(html, slug).toContain('id="system"');
-    expect(html, slug).toContain("Try it");
+    expect(html, slug).toContain("data-demo-cue");
     expect(html, slug).not.toContain("The numbers that matter");
   }
 });

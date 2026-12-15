@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
 import type { Stage } from "@/content/process";
@@ -8,8 +7,8 @@ import s from "./ApproachHero.module.css";
 type Link2 = { label: string; href: string };
 
 /**
- * Approach: the seven stages drawn as one line. The line is drawn once, each
- * station lighting as it arrives; then a glint passes along it on a loop.
+ * Approach: the seven stages as one ruled sequence, each column opened by its
+ * number, its output underneath. Static: nothing lights or travels.
  */
 export function ApproachHero({
   title,
@@ -40,12 +39,10 @@ export function ApproachHero({
         </h1>
 
         <div className={s.seqWrap}>
-          <span className={s.glint} aria-hidden="true" />
           <ol className={s.seq} aria-label="The stages, in order">
-            {stages.map((st, i) => (
-              <li key={st.index} style={{ "--i": i } as CSSProperties}>
+            {stages.map((st) => (
+              <li key={st.index}>
                 <span className={s.idx}>{st.index}</span>
-                <span className={s.dot} aria-hidden="true" />
                 <span className={s.name}>{st.name}</span>
                 <span className={s.line}>{st.line}</span>
                 <span className={s.out}>{st.outputs[0]}</span>

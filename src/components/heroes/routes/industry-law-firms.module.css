@@ -49,7 +49,8 @@
 }
 .clause + .clause {
   padding-left: 1em;
-  font-style: italic;
+  /* Roman: the italic accent line is retired. */
+  font-style: normal;
 }
 .num {
   font-family: var(--font-mono);

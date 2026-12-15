@@ -386,6 +386,22 @@ export function NavClient({ tone = "dark", current, site = false }: Stage3NavPro
           <Link href="/" className={s.wordmark} onClick={() => setSheet(false)}>
             {brand.name}
           </Link>
+          {/* Search stays reachable with the sheet open, where it sat on the
+              bar. Focus moves to Menu first, so the palette returns it there. */}
+          {site && (
+            <button
+              type="button"
+              className={s.searchSheet}
+              aria-label="Search the site"
+              onClick={() => {
+                setSheet(false);
+                menuBtn.current?.focus();
+                openSiteSearch();
+              }}
+            >
+              <SearchIcon />
+            </button>
+          )}
           <button
             type="button"
             className={s.closeBtn}

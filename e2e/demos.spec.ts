@@ -62,7 +62,8 @@ test.describe("service demonstrations", () => {
       // Server HTML carries the demo and its plain-language explanation.
       const html = await (await request.get(url)).text();
       expect((html.match(/data-demo=""/g) ?? []).length, "demos in server HTML").toBe(count);
-      expect(html).toContain("Try it");
+      // One quiet line on where to begin, above the demo (the old "Try it" list is retired).
+      expect(html).toContain("data-demo-cue");
       expect(html).toContain("Simulation");
 
       const problems = watchConsole(page);

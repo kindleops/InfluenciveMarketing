@@ -23,9 +23,12 @@
   max-width: var(--container);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  /* The headline column takes the headline's own width (each line on one
+     line where it fits); the lead and actions take the rest, never less
+     than 22rem. Where the headline cannot fit, its lines balance. */
+  grid-template-columns: minmax(0, max-content) minmax(22rem, 1fr);
   grid-template-areas: "crumbs crumbs" "title side";
-  column-gap: clamp(2rem, 5vw, 6rem);
+  column-gap: clamp(2rem, 4vw, 3.5rem);
   row-gap: 1.1rem;
   align-items: end;
 }
@@ -40,13 +43,16 @@
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 300;
-  font-size: clamp(2.2rem, 1rem + 3.6vw, 4.6rem);
+  /* Sized so both lines sit beside the lead at desktop widths: the crawl
+     sheet starts where it did with the original, shorter second line. */
+  font-size: clamp(2.2rem, 1rem + 3.2vw, 4.3rem);
   line-height: 0.98;
   letter-spacing: -0.045em;
   color: #eceef1;
 }
 .title span {
   display: block;
+  text-wrap: balance;
 }
 /* The second line steps in one module, like a dimensioned offset. */
 .offset {
