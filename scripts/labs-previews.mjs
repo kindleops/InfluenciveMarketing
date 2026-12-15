@@ -254,9 +254,11 @@ im.save(${JSON.stringify(join(HOME_OUT, `${p.name}.webp`))}, "WEBP", quality=80,
 }
 
 if (only?.has("home")) for (const p of HOME_POSTERS) await homePoster(p);
+// Only the homepage asked for: no catalogue page needs opening.
+const homeOnly = only !== null && [...only].every((k) => k === "home");
 
 for (const f of FORMATS) {
-  if (!formats.has(f.name)) continue;
+  if (!formats.has(f.name) || homeOnly) continue;
   page = await browser.newPage({ viewport: { width: f.W, height: f.H }, deviceScaleFactor: 2 });
   for (const e of catalog) {
     const key = `${e.kind}-${e.slug}`;

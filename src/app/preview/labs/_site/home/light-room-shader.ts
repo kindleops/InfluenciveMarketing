@@ -59,13 +59,16 @@ const vec3 RMAX = vec3(11.0, 5.6, 16.0);
    daylight falls down the back wall (WASH_TOP at the top, easing off by
    WASH_FALL per square metre below), and the ceiling is lit back by that
    wall (WASH_CEIL beside it, fading by WASH_CEIL_FALL per metre towards the
-   eye). ROOF_GLOW is the brightness of the well seen from below. */
+   eye). ROOF_GLOW is the brightness of the well seen from below: kept low,
+   so that the glass refracts it as a band of light, not as bright caps. */
 const float ROOF = 0.6;
-const float WASH_TOP = 3.4;
-const float WASH_FALL = 0.3;
+const float WASH_TOP = 2.4;
+const float WASH_FALL = 0.15;
 const float WASH_CEIL = 0.7;
 const float WASH_CEIL_FALL = 0.14;
-const float ROOF_GLOW = 1.8;
+const float ROOF_GLOW = 0.9;
+/* The rooflight's edges are a rounded concrete bevel this wide (metres), not a knife edge. */
+const float BEVEL = 0.08;
 const float FAR = 1e9;
 
 float hash(vec2 p) {
@@ -81,9 +84,8 @@ float vnoise(vec2 p) {
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-/* The angle one pixel spans, at the centre of the frame. The glass and its
-   reflections bend only sideways (the columns are upright), so this stays
-   the vertical angle of every ray; ray cones carry the sideways one. */
+/* The angle one pixel spans, at the centre of the frame: every ray cone
+   starts with it, across and up. */
 float pixAng() {
   return 2.0 * u_fov / u_res.y;
 }
@@ -106,21 +108,21 @@ vec3 skyGrad(float y) {
    is the sideways angle one pixel spans along this ray (see the ray cones
    in main): the sun's disc and the headlands' edges are filtered to it, so
    a view squeezed by the glass never breaks into specks. */
-vec3 outside(vec3 rd, float ang) {
+vec3 outside(vec3 rd, float ang, float angUp) {
   float s = max(dot(rd, u_sun), 0.0);
   vec3 c;
   if (rd.y >= 0.0) {
     c = skyGrad(rd.y) + u_skyLo * 0.35 * exp(-rd.y * 30.0);
     // The disc widens and dims with the pixel's angle, keeping its energy.
-    float ks = 1.0 / (1.0 / 2600.0 + ang * pixAng() * 0.5);
+    float ks = 1.0 / (1.0 / 2600.0 + ang * angUp * 0.5);
     c += u_sunCol * (pow(s, ks) * 30.0 * ks / 2600.0 + pow(s, 420.0) * 0.6 + pow(s, 36.0) * 0.1 + pow(s, 6.0) * 0.035);
     // Two headlands across the bay, hazed by distance: a shape for the glass to bend.
     float az = atan(rd.x, -rd.z);
-    float far1 = (0.012 + 0.012 * vnoise(vec2(az * 9.0, 1.0)) + 0.006 * vnoise(vec2(az * 31.0, 4.0))) * smoothstep(-0.62, -0.42, az) * smoothstep(0.02, -0.16, az);
-    float far2 = (0.007 + 0.008 * vnoise(vec2(az * 13.0, 7.0))) * smoothstep(0.16, 0.3, az) * smoothstep(0.75, 0.5, az);
-    float e = 0.5 * pixAng() + 0.1 * ang;
-    c = mix(c, u_skyLo * 0.62 + u_skyHi * 0.4, 0.75 * smoothstep(far2 + e, far2 - e, rd.y));
-    c = mix(c, u_skyLo * 0.32 + u_skyHi * 0.45, 0.9 * smoothstep(far1 + e, far1 - e, rd.y));
+    float far1 = (0.012 + 0.012 * vnoise(vec2(az * 9.0, 1.0)) + 0.006 * vnoise(vec2(az * 31.0, 4.0))) * smoothstep(-0.62, -0.42, az) * (1.0 - smoothstep(-0.16, 0.02, az));
+    float far2 = (0.007 + 0.008 * vnoise(vec2(az * 13.0, 7.0))) * smoothstep(0.16, 0.3, az) * (1.0 - smoothstep(0.5, 0.75, az));
+    float e = 0.5 * angUp + 0.1 * ang;
+    c = mix(c, u_skyLo * 0.62 + u_skyHi * 0.4, 0.75 * (1.0 - smoothstep(far2 - e, far2 + e, rd.y)));
+    c = mix(c, u_skyLo * 0.32 + u_skyHi * 0.45, 0.9 * (1.0 - smoothstep(far1 - e, far1 + e, rd.y)));
   } else {
     float y = -rd.y;
     vec3 r = vec3(rd.x, y, rd.z);
@@ -136,8 +138,8 @@ vec3 outside(vec3 rd, float ang) {
 }
 
 float inRect(vec2 a, float soft) {
-  return smoothstep(SLOT.x - soft, SLOT.x + soft, a.x) * smoothstep(SLOT.z + soft, SLOT.z - soft, a.x)
-       * smoothstep(SLOT.y - soft, SLOT.y + soft, a.y) * smoothstep(SLOT.w + soft, SLOT.w - soft, a.y);
+  return smoothstep(SLOT.x - soft, SLOT.x + soft, a.x) * (1.0 - smoothstep(SLOT.z - soft, SLOT.z + soft, a.x))
+       * smoothstep(SLOT.y - soft, SLOT.y + soft, a.y) * (1.0 - smoothstep(SLOT.w - soft, SLOT.w + soft, a.y));
 }
 
 /* How much of the sun a point sees through the window (both faces of the wall). */
@@ -165,7 +167,7 @@ vec3 colLight(vec3 p) {
     float q = abs(u.x * Lh.y - u.y * Lh.x);
     float r = c.z;
     if (along > r * 0.5 && q < r * 6.0) {
-      float under = smoothstep(c.w + 0.04, c.w - 0.04, p.y + along * slope);
+      float under = 1.0 - smoothstep(c.w - 0.04, c.w + 0.04, p.y + along * slope);
       if (under > 0.0) {
         float soft = 0.01 + along * 0.009;
         // Footprint of the tube, and of its hollow core.
@@ -211,11 +213,13 @@ vec3 floorShade(vec3 p) {
   return alb * (sun + fill(p, vec3(0.0, 1.0, 0.0)) * ao);
 }
 
-/* The rooflight's daylight. It sees the sky overhead, so it follows the
-   zenith's brightness (gently): stronger at noon, dimmer at dusk. */
+/* The rooflight's daylight: the sky overhead, with the warmth of the low sky
+   it also sees (so it is cool at noon, and not fluorescent at morning and
+   dusk), following the zenith's brightness gently. 0.077 is the morning
+   zenith's luminance, so morning is the reference. */
 vec3 washCol() {
   float zenith = dot(u_skyHi, vec3(0.2126, 0.7152, 0.0722));
-  return mix(u_skyHi * 2.0, vec3(0.4, 0.38, 0.36), 0.5) * pow(zenith / 0.077, 0.35);
+  return mix(u_skyHi * 2.0, 0.5 * (vec3(0.4, 0.38, 0.36) + u_skyLo), 0.5) * pow(zenith / 0.077, 0.35);
 }
 
 /* Board-marked concrete. fy is the pixel's footprint up the surface: the
@@ -252,18 +256,18 @@ float slotIn(vec2 a, float fw, float fwy) {
    the edge of the opening are filtered to the pixel's footprint on the
    outer face, so lines thinner than a pixel (as the glass squeezes them)
    fade to their share of it instead of breaking into dashes. */
-vec3 windowView(vec3 p, vec3 rd, vec2 cone, float fy) {
+vec3 windowView(vec3 p, vec3 rd, vec3 cone, float fy) {
   float tOut = (BACK - DEPTH - p.z) / rd.z;
   vec3 q = p + rd * tOut;
   float fw = max(cone.x + cone.y * tOut, 1e-4);
-  float open = clamp(0.5 + slotIn(q.xy, fw, fy + pixAng() * tOut), 0.0, 1.0);
+  float open = clamp(0.5 + slotIn(q.xy, fw, fy + cone.z * tOut), 0.0, 1.0);
   vec3 view = vec3(0.0);
   if (open > 0.0) {
     // Slender steel mullions, set in the outer face of the wall.
     float m = abs(fract((q.x - SLOT.x) / 1.5 + 0.5) - 0.5) * 1.5;
     float w = max(fw, 0.012);
     float frame = mix(lineCover(m, 0.024, w), 0.032, smoothstep(0.75, 1.5, w));
-    view = mix(outside(rd, cone.y), (u_skyLo * 0.04 + u_sunCol * 0.004), frame);
+    view = mix(outside(rd, cone.y, cone.z), (u_skyLo * 0.04 + u_sunCol * 0.004), frame);
     if (open >= 1.0) return view;
   }
   float t = tOut;
@@ -273,8 +277,12 @@ vec3 windowView(vec3 p, vec3 rd, vec2 cone, float fy) {
   if (rd.x < 0.0) { float s = (SLOT.x - p.x) / rd.x; if (s < t) { t = s; n = vec3(1.0, 0.0, 0.0); } }
   if (rd.x > 0.0) { float s = (SLOT.z - p.x) / rd.x; if (s < t) { t = s; n = vec3(-1.0, 0.0, 0.0); } }
   vec3 h = p + rd * t;
-  vec3 c = concrete(h, n, fy + pixAng() * t) * 1.6;
-  float lit = max(dot(n, u_sun), 0.0) * smoothstep(-DEPTH - 0.05, -DEPTH + 0.3, h.z - BACK) ;
+  vec3 c = concrete(h, n, fy + cone.z * t) * 1.6;
+  // Sun reaches only the outer part of the reveal: a strip that the glass
+  // can squeeze far below a pixel. When the footprint there is that wide,
+  // the strip gives way to its average over the reveal's depth.
+  float strip = smoothstep(-DEPTH - 0.05, -DEPTH + 0.3, h.z - BACK);
+  float lit = max(dot(n, u_sun), 0.0) * mix(strip, 0.4, smoothstep(0.05, 0.4, cone.x + cone.y * t));
   c += vec3(0.16, 0.155, 0.15) * u_sunCol * lit * 0.9;
   c += (u_skyLo * 0.6 + u_skyHi * 0.4) * 0.06;
   return mix(c, view, open);
@@ -292,9 +300,10 @@ void roomHit(vec3 ro, vec3 rd, out float t, out vec3 n) {
 }
 
 /* Walls, ceiling, the rooflight and the window. cone is the ray's cone at p
-   (footprint across, and angle across); fy its footprint up. The edges of
-   both openings are filtered to the footprint. */
-vec3 surface(vec3 p, vec3 rd, vec3 n, vec2 cone, float fy) {
+   (footprint across, angle across, angle up); fy its footprint up. The
+   window's edges are filtered to the footprint, the rooflight's to at
+   least its bevel. */
+vec3 surface(vec3 p, vec3 rd, vec3 n, vec3 cone, float fy) {
   fy = max(fy, 1e-4);
   vec3 glow = washCol() * ROOF_GLOW;
   if (n.y < -0.5) {
@@ -302,28 +311,33 @@ vec3 surface(vec3 p, vec3 rd, vec3 n, vec2 cone, float fy) {
     // slant, so its footprint is longer in depth than up. Both of the well's
     // edges are filtered: the ceiling's, and the top of the back wall.
     float fz = fy / max(-rd.y, 0.05);
-    float open = clamp(0.5 + (BACK + ROOF - p.z) / fz, 0.0, 1.0);
+    float bz = max(fz, BEVEL);
+    float open = clamp(0.5 + (BACK + ROOF - p.z) / bz, 0.0, 1.0);
     vec3 c = open < 1.0 ? concrete(p, n, fz) : vec3(0.0);
     c = open > 0.0 ? mix(c, glow, open) : c;
-    float wall = clamp(0.5 - (p.z - BACK) / fz, 0.0, 1.0);
+    float wall = clamp(0.5 - (p.z - BACK) / bz, 0.0, 1.0);
     return wall > 0.0 ? mix(c, concrete(vec3(p.x, RMAX.y, BACK), vec3(0.0, 0.0, 1.0), fy), wall) : c;
   }
   if (n.z < 0.5) return concrete(p, n, fy);
   float open = clamp(0.5 + slotIn(p.xy, max(cone.x, 1e-4), fy), 0.0, 1.0);
   vec3 v = open > 0.0 ? windowView(p, rd, cone, fy) : vec3(0.0);
   if (open >= 1.0) return v;
-  vec3 c = mix(concrete(p, n, fy), glow, clamp(0.5 - (RMAX.y - p.y) / fy, 0.0, 1.0));
+  vec3 c = mix(concrete(p, n, fy), glow, clamp(0.5 - (RMAX.y - p.y) / max(fy, BEVEL), 0.0, 1.0));
   return mix(c, v, open);
 }
 
 /* The room without glass: floor (lit, no reflection), walls, the window. */
-vec3 room(vec3 ro, vec3 rd, vec2 cone, out float t) {
+vec3 room(vec3 ro, vec3 rd, vec3 cone, out float t) {
   vec3 n;
   roomHit(ro, rd, t, n);
   vec3 p = ro + rd * t;
   if (n.y > 0.5) return floorShade(p);
-  // Up the walls the footprint grows only with the eye's own pixel angle.
-  return surface(p, rd, n, vec2(cone.x + cone.y * t, cone.y), cone.x + pixAng() * t);
+  // The footprint up a wall grows with the cone's upward angle, and also
+  // with its sideways angle in proportion to how steeply the ray climbs or
+  // falls (a sideways spread of a sloping ray lands at different heights).
+  // After a grazing bounce in a column that second term dominates.
+  float fy = cone.x + cone.z * t + max(cone.y - cone.z, 0.0) * t * abs(rd.y) / max(length(rd.xz), 0.1);
+  return surface(p, rd, n, vec3(cone.x + cone.y * t, cone.yz), fy);
 }
 
 void hitColumns(vec3 ro, vec3 rd, out float best, out vec3 n, out vec4 col) {
@@ -360,14 +374,14 @@ void hitColumns(vec3 ro, vec3 rd, out float best, out vec3 n, out vec4 col) {
 
 /* The cone of a ray mirrored by a column's outer face: the convex surface
    spreads it by twice the turn of the normal across the footprint. */
-vec2 mirrorCone(vec2 cone, float t, float r, float cosI) {
+vec3 mirrorCone(vec3 cone, float t, float r, float cosI) {
   float w = cone.x + cone.y * t;
-  return vec2(w, min(cone.y + 2.0 * w / (r * max(cosI, 0.1)), 0.5));
+  return vec3(w, min(cone.y + 2.0 * w / (r * max(cosI, 0.1)), 0.5), cone.z);
 }
 
 /* A column seen in a reflection or through another column: Fresnel over a
    straight, tinted view through it. */
-vec3 traceLite(vec3 ro, vec3 rd, vec2 cone) {
+vec3 traceLite(vec3 ro, vec3 rd, vec3 cone) {
   float tc;
   vec3 nc;
   vec4 cc;
@@ -464,34 +478,43 @@ vec3 bend(vec3 p, vec3 rd, vec3 n, vec4 c, out vec3 q, out vec3 no, out float in
 }
 
 /* Where the eye ray rdn, a pixel beside this one, meets column c: returns
-   the direction it leaves in, or dir (this pixel's own) when it misses. */
-vec3 bendBeside(vec3 ro, vec3 rdn, vec4 c, vec3 dir) {
+   the direction it leaves in. A ray that misses (this pixel is on the
+   silhouette) is taken at the tangent instead, the column's last grazing
+   ray: the silhouette pixel spans everything from here to there, which the
+   glass spreads over the widest angle of all. */
+vec3 bendBeside(vec3 ro, vec3 rdn, vec4 c) {
   vec2 oc = ro.xz - c.xy;
-  float a = dot(rdn.xz, rdn.xz);
+  float a = max(dot(rdn.xz, rdn.xz), 1e-8);
   float b = dot(oc, rdn.xz);
   float disc = b * b - a * (dot(oc, oc) - c.z * c.z);
-  if (disc <= 0.0 || a < 1e-8) return dir;
-  vec3 p = ro + rdn * ((-b - sqrt(disc)) / a);
+  vec3 p = ro + rdn * ((-b - sqrt(max(disc, 0.0))) / a);
+  if (disc <= 0.0) p.xz = c.xy + normalize(p.xz - c.xy) * c.z;
   vec3 q, no;
   float g, k, tir;
   return bend(p, rdn, radial(p, c), c, q, no, g, k, tir);
 }
 
 /* The glass as the eye sees it. cone is the eye ray's cone; rdl and rdr are
-   the rays of the pixels to its left and right. How far apart their exit
-   directions are is the angle the glass spreads this pixel over (a ray
-   differential): near the walls the lens squeezes a wide view into one
-   pixel, and everything behind is filtered to that angle. */
-vec3 glass(vec3 ro, vec3 rd, vec3 rdl, vec3 rdr, float tc, vec3 n, vec4 c, vec2 cone) {
+   the rays of the pixels to its left and right, rdu the one above. How far
+   apart their exit directions are is the angle the glass spreads this pixel
+   over (a ray differential): near the walls the lens squeezes a wide view
+   into one pixel, and everything behind is filtered to that angle. The
+   pixel above counts too: the eye looks slightly up, so stepping up a pixel
+   also turns the ray a little sideways, and at a grazing wall the lens
+   magnifies that turn as much as any other. */
+vec3 glass(vec3 ro, vec3 rd, vec3 rdl, vec3 rdr, vec3 rdu, float tc, vec3 n, vec4 c, vec3 cone) {
   vec3 p = ro + rd * tc;
   float cosI = dot(-rd, n);
-  float F = fresnel(cosI);
+  // A pixel on the silhouette spans the grazing rim, where glass reflects
+  // nearly everything; weight its Fresnel by how far the rim lies inside it.
+  float rim = c.z * (1.0 - sqrt(max(1.0 - cosI * cosI, 0.0)));
+  float F = mix(1.0, fresnel(cosI), smoothstep(0.0, 1.5, rim / max(cone.x + cone.y * tc, 1e-5)));
   vec3 refl = traceLite(p + n * 0.003, reflect(rd, n), mirrorCone(cone, tc, c.z, cosI));
   vec3 q, no;
   float inGlass, keep, tir;
   vec3 d = bend(p, rd, n, c, q, no, inGlass, keep, tir);
-  float spread = 0.5 * (length(bendBeside(ro, rdl, c, d) - d) + length(bendBeside(ro, rdr, c, d) - d));
-  vec2 inner = vec2(cone.x + cone.y * tc, clamp(spread, cone.y, 0.5));
+  float spread = max(max(length(bendBeside(ro, rdl, c) - d), length(bendBeside(ro, rdr, c) - d)), length(bendBeside(ro, rdu, c) - d));
+  vec3 inner = vec3(cone.x + cone.y * tc, clamp(spread, cone.y, 0.5), cone.z);
   vec3 through;
   if (tir > 0.5) {
     // Totally reflected at the outer wall: the edge goes dark, catching a little room.
@@ -532,9 +555,9 @@ void main() {
   vec3 up = cross(rt, fw);
   vec3 ro = u_cam;
   vec3 rd = normalize(fw + (uv.x * rt + uv.y * up) * 2.0 * u_fov);
-  // The ray cone of one pixel: no width at the eye, and the angle a pixel spans.
+  // The ray cone of one pixel: no width at the eye, and the angle a pixel spans, across and up.
   float px = pixAng();
-  vec2 cone = vec2(0.0, px);
+  vec3 cone = vec3(0.0, px, px);
 
   float tc;
   vec3 nc;
@@ -548,7 +571,7 @@ void main() {
   float tEnd;
   if (tc < tr) {
     vec3 side = rt * px;
-    col = glass(ro, rd, normalize(rd - side), normalize(rd + side), tc, nc, cc, cone);
+    col = glass(ro, rd, normalize(rd - side), normalize(rd + side), normalize(rd + up * px), tc, nc, cc, cone);
     tEnd = tc;
   } else {
     vec3 p = ro + rd * tr;
@@ -558,12 +581,15 @@ void main() {
       float polish = 0.8 + 0.2 * vnoise(p.xz * 0.45) - 0.12 * vnoise(p.xz * 6.0 + 7.0);
       float F = fresnel(-rd.y);
       vec3 r = reflect(rd, vec3(0.0, 1.0, 0.0));
-      vec3 rc = traceLite(p + vec3(0.0, 0.002, 0.0), r, vec2(px * tr, px));
-      // Honed stone softens what it mirrors: highlights are compressed, so the sun never stamps the window's shape on the floor.
+      // Honed stone is not a perfect mirror: its reflection spreads by about
+      // 0.03 rad up and down, so edges it mirrors (the window head, the
+      // rooflight) blur with distance instead of drawing hard lines.
+      vec3 rc = traceLite(p + vec3(0.0, 0.002, 0.0), r, vec3(px * tr, px, px + 0.03));
+      // Its highlights are compressed too, so the bright window reads as a soft glow on the floor.
       rc /= 1.0 + max(rc.r, max(rc.g, rc.b)) * 0.6;
       col += rc * F * 0.5 * polish;
     } else {
-      col = surface(p, rd, nr, vec2(px * tr, px), px * tr);
+      col = surface(p, rd, nr, vec3(px * tr, px, px), px * tr);
     }
   }
 
@@ -571,7 +597,7 @@ void main() {
   col += shafts(ro, rd, tEnd, j);
   col = aces(col * u_expo);
   col = pow(col, vec3(1.0 / 2.2));
-  col *= mix(0.72, 1.0, smoothstep(1.3, 0.3, length(uv * vec2(0.75, 1.0))));
+  col *= mix(0.72, 1.0, 1.0 - smoothstep(0.3, 1.3, length(uv * vec2(0.75, 1.0))));
   col += (hash(gl_FragCoord.xy * 1.37 + 3.1) - 0.5) * (1.6 / 255.0);
   FRAG_OUT = vec4(col, 1.0);
 }

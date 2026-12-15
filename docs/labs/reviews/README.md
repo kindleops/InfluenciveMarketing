@@ -145,7 +145,24 @@ were polished on 15 Dec (`_site/home/`, posters re-rendered with
 - Kept: one index, visible refraction of window, sea and headlands, no hairlines,
   floor-to-ceiling columns, pause control, reduced-motion still, idle at zero frames.
   Software-rendering cost of a still frame is unchanged; a coarse moving frame costs a little
-  more. Checked only on SwiftShader: a real-GPU check stays on the founder checklist. Should-fix R2 to R8 were fixed by lanes L2, L7 and L9 (whole-word posters,
+  more. Checked only on SwiftShader: a real-GPU check stays on the founder checklist.
+- **Tuning pass after the polish review.** The rooflight made bright, cool, rounded caps on the
+  column tops that read as domed chrome, and its band crossed the lede like an underline. The
+  rooflight is now half as bright, with its wall wash shorter and softer, and its edges are a
+  rounded concrete bevel rather than a knife edge, so the caps are soft and the band under the
+  lede is faint; the upper frame still reads as lit. The wash takes the sky's colour mixed
+  with the warm walls, so morning and dusk are warm and noon stays cool. The dashed line on
+  the right silhouette of the rightmost column (in the shipped wide poster too) came from the
+  last pixel of a column taking light straight through the glass at grazing incidence; that
+  pixel now takes the glass's near-total grazing reflection instead, and the line is gone in
+  all three times of day. The floor's reflection is slightly rough, so the window head it
+  mirrors no longer draws a hard line. The shade behind the heading is unchanged: the lede's
+  worst pixel is now at 7.3:1 or better at 1440, 1280, 768 and 390 in all three times of day.
+  Still open: a faint, broken highlight inside the rightmost column's left edge at noon
+  (the window jamb refracted to a sliver) remains, and everything was checked on SwiftShader
+  only.
+
+Should-fix R2 to R8 were fixed by lanes L2, L7 and L9 (whole-word posters,
 phone posters from phone layouts, "Light bends here" limited to two places, three distinct
 division layouts, opaque bars, Fenwright film holds each scene, Halvarre phone caption below
 the product, Composer Launch no longer covers the headline).
