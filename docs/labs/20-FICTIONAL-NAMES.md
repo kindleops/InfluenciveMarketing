@@ -378,3 +378,138 @@ way.
 - Wrenmoor was then replaced by **Harrowfield**, the research's second alternative, because the
   main Ascervon site already uses "Wrenmoor House" as a fictional hotel in its hospitality
   pages (`src/components/stage3/hospitality/*`), and the Composer's studio should not share it.
+
+## 6. Revision 3 (15 Dec 2026): Fenholm against Fenwright
+
+Status: **preliminary research, not clearance.** Written for the founder directive of 15 Dec
+("Prefer Fenholm over Fenwright if preliminary name and visual similarity research supports the
+change. Do not claim trademark clearance."). Nothing below says Fenholm is cleared, unique,
+registrable or available.
+
+### 6.1 Method and what could not be checked
+
+- **Web search.** One general web search engine (US-based), standard mode, about twenty
+  queries on 15 Dec 2026: "Fenholm" exact; Fenholm with architecture, design, surveyor,
+  company, brand, studio, journal, publishing, property, app and shop; spelling variants
+  (Fenholme, Fennholm, Fenholmen, Fenholt, "Fen Holm", "Holme Fen"); Fenholm with trademark,
+  and the same search limited to Justia, Trademarkia, USPTO-derived sites, the UK IPO and
+  trademark aggregators; "Fenwright" exact and "Fenwright" with trademark, again, for
+  comparison; logo searches for the nearest names.
+- **Registers: none could be queried directly.** This session's network refused every register
+  host tried on 15 Dec: USPTO trademark search (tmsearch.uspto.gov), Justia Trademarks,
+  EUIPO eSearch, TMview (tmdn.org), WIPO Global Brand Database (branddb.wipo.int), UK IPO
+  (trademarks.ipo.gov.uk), Companies House (find-and-update.company-information.service.gov.uk),
+  Trademarkia and OpenCorporates. Register entries below are what the search engine returned
+  from those registers or from third-party copies of them, and are marked as such.
+- **Visual: no logo of a real business could be viewed.** The firms' own sites (fennwright.co.uk,
+  architizer.com, archello.com) were refused by the same network, and the search engine
+  returns text, not images. The visual comparison in 6.4 is therefore structural (letters,
+  drawing method, mark geometry) and records which comparisons remain open.
+- Not done: domain and social-handle checks, non-English searches beyond the spelling variants,
+  any figurative-mark search.
+
+### 6.2 Fenholm: what was found (seen 15 Dec 2026)
+
+| Name found | What it is | Field | Distance from "Fenholm" | Source |
+|---|---|---|---|---|
+| (none) | No business, practice, product, publication or brand named exactly "Fenholm" in any query | n/a | n/a | general search |
+| (none) | No trademark record for FENHOLM in the results, including the searches limited to Justia, Trademarkia, USPTO-derived sites and the UK IPO | n/a | n/a | general search |
+| FENHOLME LIMITED, Companies House 06957280 | Romford company incorporated 2009; register snippet shows "Active proposal to strike off"; a third-party copy lists SIC 68209 (letting and operating of own or leased real estate) and overdue accounts; no website or trading brand found | Property letting | One added letter, same sound | [Companies House (via search snippet)](https://find-and-update.company-information.service.gov.uk/company/06957280), [Bringo](https://bringo.co.uk/company/8393540), [Global Database](https://uk.globaldatabase.com/company/fenholme-limited) |
+| FENHOM LTD, Companies House 14164151 | Newcastle company incorporated 2022; third-party copy lists SIC 47910 (retail via mail order or internet) | Online retail | One letter missing | [Companies House (via search snippet)](https://find-and-update.company-information.service.gov.uk/company/14164151), [Tinytax](https://tinytax.co.uk/company/fenhom-14164151) |
+| FC Holm | Architectural practice in George, Western Cape, South Africa, since 2002 | Architecture | Shares "Holm" only; different first element | [Architizer](https://architizer.com/firms/fc-holm-1) |
+| HAO / Holm Architecture Office | Design collective in Copenhagen, founded 2010 | Architecture | Shares "Holm" only | [Archello](https://archello.com/brand/hao-holm-architecture-office), [ArchDaily tag](https://www.archdaily.com/tag/holm-architecture-office) |
+| Fen Architecture | Practice in Thebarton, South Australia | Architecture | Shares "Fen" only | [Houzz](https://www.houzz.com/profesionales/arquitectos-y-disenadores-de-edificios/fen-architecture-pfvwus-pf~1670675218) |
+| Holme Fen; HOLME FEN LIMITED (12475169) | National nature reserve and SSSI in Cambridgeshire; a company of the same name (activity not shown) | Place; unknown | Same two elements, reversed order | [Wikipedia](https://en.wikipedia.org/wiki/Holme_Fen), [Companies House (via search snippet)](https://find-and-update.company-information.service.gov.uk/company/12475169) |
+| Holmen AB | Swedish forest, paper and board group; blue "Holmen" logotype | Paper and board (supplies print) | Shares "Holm" only | [holmen.com newsroom](https://www.holmen.com/en/Newsroom/nature-and-technology-in-harmony/) |
+| Fensholt (Denmark), MJ Fensholt AS (Norway) | Consultancy; a company coded for building-project development | Consulting; construction | "Fens-holt", not "Fen-holm" | [danskcvrapi.dk](https://danskcvrapi.dk/en/news/35953094-navneskift-2019-10-29), [Brønnøysund register](https://virksomhet.brreg.no/en/oppslag/enheter/915846254) |
+| Fiholm Castle; the surname Fernholm | A Swedish manor; a Swedish surname | Place; surname | Different letters; one letter added | [Wikipedia: Fiholm Castle](https://en.wikipedia.org/wiki/Fiholm_Castle) |
+
+Nearest marks the trademark-limited searches returned, none sharing "holm" after "Fen":
+FENMOOR (US 79128670, clothing, [Markinton](https://markinton.com/trademark/fenmoor-79128670)),
+FENWORKS (US, advertising and business, [Trademarkdir](https://trademarkdir.com/owner/fenworks-inc)),
+FENKS (EU, [Trademark Elite](https://www.trademarkelite.com/europe/trademark/trademark-detail/019285814/FENKS)),
+FENLO (US 88898016, [Justia](https://trademarks.justia.com/888/98/fenlo-88898016.html)).
+
+### 6.3 Fenwright: what was found again (seen 15 Dec 2026)
+
+- Still no business, mark or product named exactly "Fenwright".
+- **Fenn Wright LLP**: an independent partnership of chartered surveyors, estate and letting
+  agents and commercial property advisers across Essex and Suffolk, regulated by RICS, tracing
+  its roots to 1768, with several RICS-listed offices. Same sound as "Fenwright", same country,
+  built-environment field (building surveying is the closest profession to the fictional
+  practice's condition survey). Sources: [RICS firms](https://ricsfirms.com/office/739546/Fenn-Wright-LLP),
+  [Propertymark](https://www.propertymark.co.uk/company/fenn-wright-4.html),
+  [fennwright.co.uk](https://www.fennwright.co.uk/?p=300222).
+- **FENN WRIGHT MANSON**: registered US marks of Fenn, Wright and Manson Limited (Leicester),
+  mostly class 25 clothing. Sources: [Justia owner page](https://trademark.justia.com/owners/fenn-wright-manson-limited-2399493),
+  [Justia 79181287](https://trademark.justia.com/791/81/fenn-wright-79181287.html).
+- Architects with a shared element, as in revision 2: Wright & Wright, Corstorphine & Wright
+  (which launched a refreshed identity in October 2025,
+  [news](https://www.corstorphine-wright.com/news-insights/unveiling-our-refreshed-brand-identity/)),
+  Fenwick Iribarren.
+
+### 6.4 Visual similarity
+
+**What the kit draws.** The Fenwright wordmark (`labs-static/kits/fenwright/*-wordmark-*.svg`, now `kits/fenholm`)
+is a set of monoline capitals drawn as single strokes on a 10-unit cap height: square stroke
+ends, mitred joins, no contrast, no serifs, open spacing, the G drawn from two half-ellipses.
+The mark is a circle crossed by a horizontal datum line that runs past it to the right, with a
+small filled right-angled triangle (in the accent red) sitting on the line at its right end: a
+section or level marker. **The mark contains no letters**, so a rename leaves its geometry
+unchanged. The lockup sets the mark to the left of the wordmark.
+
+**The proposed FENHOLM wordmark.** The same drawing method. F, E and N are kept stroke for
+stroke; H is the H already in the current wordmark; O, L and M are new, drawn to the same
+stroke, cap height and joins (O from the same half-ellipse construction as the G; M as two
+uprights with a centre vee). Seven letters instead of nine, so the wordmark gets shorter and
+the lockup narrower.
+
+**Comparison with the nearest real names.**
+
+| Real name | Logo seen? | Comparison possible here |
+|---|---|---|
+| Fenholme Limited, Fenhom Ltd | No logo, website or trading brand found for either | Nothing to compare. The risk is the word, not a picture |
+| FC Holm, HAO Holm Architecture Office | Not viewable (sites refused by the network) | Shared letters are only H-O-L-M, at the end of our word. **Open: compare the logos in the professional search** |
+| Holmen AB | File named "Holmen logotype" (blue and white versions) on its site; not viewable | Shares H-O-L-M. Our word is in a dark ink and a warm red with no blue; Holmen's field (forestry, paper) is not ours. **Open** |
+| Fenn Wright LLP (Fenwright's nearest) | Not viewable | **Open** for Fenwright, and it becomes moot if the rename happens |
+
+**Well-known marks with "Fen" or "Holm" letterforms.** Fender's flowing script wordmark (general
+knowledge, not re-viewed in this session) shares nothing with a monoline geometric capital
+setting beyond the three letters. Fenwick (department store; also a fishing-rod brand and two
+law firms) and Holmen appear in the results as names with official logo files, but none could be
+viewed here. No mark found in the searches pairs a circle-and-datum symbol with either word.
+
+**Visual verdict: undecided.** No logo of any real business named here could be viewed, so
+visual similarity was not assessed either way, for Fenholm or for Fenwright. What can be said is
+structural: FENHOLM in this drawing style shares its first three letters with FENWRIGHT, so the
+kit's identity carries over; against the nearest real names it shares only the letters "HOLM"
+(architecture practices abroad, a Swedish paper group) or a near-identical word for which no
+website or trading brand was found (Fenholme Limited). A professional figurative search must
+compare the actual logos; that is not done.
+
+### 6.5 Verdict on the decision rule
+
+The rule: rename to Fenholm if its nearest matches are weaker (fewer, further from architecture
+and design, less visually similar) than Fenwright's. Of the three tests, the count does not
+favour Fenholm (section 6.2 lists more near names for it than section 6.3 does for Fenwright),
+distance from the field does, and the visual test is undecided (section 6.4).
+
+| Test | Fenwright | Fenholm |
+|---|---|---|
+| Nearest name | Fenn Wright LLP: identical sound | Fenholme Limited: one added letter, same sound |
+| How established | A trading brand with roots in 1768, several RICS-listed offices, a public website | A company record with no website or brand found; register snippet shows a strike-off proposal |
+| Field | Chartered surveying and property in the UK: next to the fictional practice and its survey record | Letting its own property: further from architecture, but still property |
+| Registered marks sharing the name | FENN WRIGHT MANSON (US, clothing) | None found |
+| Architecture names sharing an element | Wright & Wright, Corstorphine & Wright, Fenwick Iribarren (UK and Spain) | FC Holm (South Africa), HAO Holm Architecture Office (Denmark), Fen Architecture (Australia) |
+| Visual | Undecided: no logo viewable | Undecided: no logo viewable; mark unchanged; wordmark shares only H-O-L-M with the Holm names |
+
+**Verdict: the research supports the rename, on the name evidence.** Fenholm's nearest matches
+are weaker and further from the field: none is an established trading brand in architecture or
+surveying, while Fenwright's nearest match is a same-sounding UK surveying firm with a public
+brand. The visual leg is undecided, because no logo could be viewed. Fenholm is not risk-free: Fenholme Limited (property letting)
+and Holme Fen (place and company) should be in the professional search's list, with the Holm
+architecture practices. **Fenholm risk: low to medium** (Fenwright stays rated medium).
+
+**Carried into the rename.** "Fenwright Journal" becomes "Fenholm Journal" and "Fenwright site
+record" becomes "Fenholm site record". The kit's mark is unchanged; the lettered wordmark and
+lockups are redrawn for the new letters. "Wrenmoor House" belongs to Phase II and is not used.
