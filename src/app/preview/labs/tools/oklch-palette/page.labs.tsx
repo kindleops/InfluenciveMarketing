@@ -19,6 +19,7 @@ export default function Page() {
         { kind: "Brand kit · fictional", title: "Fenholm", href: "/preview/labs/kits/fenholm", note: "Open in Fenholm sends primary, accent, ink, paper and neutral to its customiser." },
         { kind: "Brand kit · fictional", title: "Halvarre", href: "/preview/labs/kits/halvarre", note: "The same five roles, fitted to Halvarre's labels and contrast rules." },
         { kind: "Tool", title: "Share-ready head", href: "/preview/labs/tools/share-ready-head", note: "Your primary as the accent of the 1200 × 630 social card." },
+        { kind: "Labs Pro · in development", title: "Design system package", href: "/preview/labs/pro/design-system-package", note: "Its OKLCH palettes and token export are built on this tool. This tool stays free." },
         { kind: "Tools", title: "All tools", href: "/preview/labs/tools", note: "What each tool exports and how they connect." },
       ]}
       info={{ code: item.code, title: item.title, version: item.version, license: item.license, description: item.description, href: item.href }}

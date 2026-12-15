@@ -739,6 +739,27 @@
   text-underline-offset: 4px;
 }
 
+/* the quiet way to Labs Pro: one line under the tutorials, no button */
+.proLine {
+  grid-column: 1 / -1;
+  margin: -8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--l-ink-3);
+  max-width: 70ch;
+}
+
+.proLine a {
+  color: var(--l-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--l-line-2);
+  text-underline-offset: 4px;
+}
+
+.proLine a:hover {
+  color: var(--l-ink);
+}
+
 @media (max-width: 900px) {
   .seqTitle,
   .seqLede {

@@ -7,6 +7,7 @@ import { DocTabs } from "./stage/DocTabs";
 import { FavoriteToggle } from "./stage/FavoriteToggle";
 import { ComponentModes, CopyCommand } from "./stage/Modes";
 import { Related } from "./stage/Related";
+import { AlsoInPro } from "./pro/AlsoInPro";
 import s from "./component-page.module.css";
 
 /* The Ascervon UI component page (docs/labs/09-COMPONENTS.md §1, refined by
@@ -469,6 +470,8 @@ export function ComponentPage({ item, demo, tutorial, experience, limitations }:
 
         <div className={s.wrap}>
           <Related kind="component" slug={item.name} />
+
+          <AlsoInPro kind="component" slug={item.name} className={s.alsoPro} />
 
           <p className={s.service}>
             Ascervon builds production interfaces like this for real products. <Link href="/services">See the services</Link>.

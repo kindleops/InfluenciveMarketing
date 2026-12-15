@@ -18,6 +18,7 @@ export default function Page() {
       works={[
         { kind: "Component · kinetic type", title: "Width-axis headline", href: "/preview/labs/ui/width-axis-headline", note: "Use in the width-axis headline opens it with this curve applied." },
         { kind: "Components · motion", title: "Mega-menu, wipe comparator and more", href: "/preview/labs/ui", note: "Seven components move on the Out curve, this editor's default. Swap in yours in one line of CSS." },
+        { kind: "Labs Pro · in development", title: "Design system package", href: "/preview/labs/pro/design-system-package", note: "Its motion tokens are built on this editor's curves. This editor stays free." },
         { kind: "Tools", title: "All tools", href: "/preview/labs/tools", note: "What each tool exports and how they connect." },
       ]}
       info={{ code: item.code, title: item.title, version: item.version, license: item.license, description: item.description, href: item.href }}

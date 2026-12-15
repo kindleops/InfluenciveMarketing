@@ -152,6 +152,9 @@ export function ExploreView() {
       </section>
       <div hidden={view === "index"}>
         <Exhibition />
+        <p className={s.exitLine}>
+          After the exhibition: larger work built from these pieces, for production use, is in development as <Link href="/preview/labs/pro">Labs Pro</Link>. Nothing here moves behind it.
+        </p>
       </div>
     </>
   );

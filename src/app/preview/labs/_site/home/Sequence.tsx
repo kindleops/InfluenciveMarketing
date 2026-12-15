@@ -107,6 +107,9 @@ export function Sequence() {
           <Link href="/preview/labs/ui/optical-glass#tutorial">how the glass bends light</Link> or{" "}
           <Link href="/preview/labs/ui/approval-gate#tutorial">why the consequence comes before the button</Link>.
         </p>
+        <p className={s.proLine}>
+          Larger work built from these pieces, for production use, is in development: <Link href="/preview/labs/pro">Labs Pro</Link>. Everything above stays free.
+        </p>
       </div>
     </section>
   );
