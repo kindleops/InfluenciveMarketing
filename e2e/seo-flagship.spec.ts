@@ -49,8 +49,11 @@ test.describe("seo flagship", () => {
       expect(html).toContain(`id="seo-0${n}"`);
       expect(html).toContain(`href="#seo-0${n}"`);
     }
-    // The retired demo shell is gone.
-    expect(html).not.toContain('data-demo=""');
+    // The flagship's own workspace does not use the shared demo shell. The one
+    // shell left on the page is the answer-readiness demonstration below it
+    // (#demo-aeo, linked from the services index), until Wave 2 rebuilds it.
+    expect(html.split('data-demo=""').length - 1).toBe(1);
+    expect(html).toContain('id="demo-aeo"');
     // Breadcrumbs, and the FAQ the page shows is the FAQ its markup describes.
     expect(html).toContain('aria-label="Breadcrumb"');
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

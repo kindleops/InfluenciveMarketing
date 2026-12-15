@@ -194,10 +194,14 @@ test.describe("hospitality flagship · phone", () => {
 
 test.describe("hospitality flagship · accessibility", () => {
   test("no serious or critical axe violations on the hero or any demo", async ({ page }) => {
+    // Audit the page at rest. "One stay" plays on its own and each scene fades
+    // in over 520 ms, so a sample taken mid-step measures brass small caps
+    // part-way through their fade. Under reduced motion nothing plays on its
+    // own and nothing fades, so every colour is read at its resting value; the
+    // reduced-motion test above already proves every control still steps.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page);
-    // Let the site's route entrance (a short fade, src/app/(site)/template)
-    // finish first: mid-fade, brass small caps measure under their contrast.
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(500);
     await page.addScriptTag({ path: AXE_PATH });
     const result = await page.evaluate(async () => {
       const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe;
