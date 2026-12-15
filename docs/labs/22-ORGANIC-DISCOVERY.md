@@ -6,6 +6,11 @@ submitted or posted. It extends doc 04 (acquisition) and doc 13 (distribution) w
 concrete search, structured data and linking rules, checked against the site's current SEO
 code (read only).
 
+**Update, 15 Dec 2026 (F-18D §9):** the foundation for these rules is now built in Labs files
+(metadata, canonicals, structured data, internal links, a sitemap proposal and a check
+script); what was built, the choices made and the measurements are in
+[doc 29 §11](29-RESOURCE-PAGES.md#11-seo-foundation-and-preview-performance-f-18d-9-built-15-dec-2026).
+
 ## 1. The principle
 
 Labs earns discovery by publishing pages that answer real questions about real, working

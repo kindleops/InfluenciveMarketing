@@ -128,6 +128,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | `scripts/labs-capture.mjs --out <dir> [--only a,b]` | Screenshots (1440 and 390 at double density, 768) and recordings by resource and interaction; both modes for components. |
 | `scripts/labs-previews.mjs` | Regenerates the posters in `labs-static/previews` (desktop, phone, tablet). It needs the dev server and takes about 20 minutes. `--only home` renders only the homepage's two Light room posters, from the live room (under a minute). |
 | `scripts/labs-package-site.mjs fenholm <out> --zip <file>` | Packages the example website as a standalone app. |
+| `scripts/labs-seo.mjs` with `--check`, `--images`, `--lcp` or `--lastmod` | Search and preview checks against the running dev server: titles, descriptions, canonicals, one h1, JSON-LD, near-duplicates and a crawl for orphans (`--check`); image sizing and loading (`--images`); LCP at desktop and phone (`--lcp`); git dates for the sitemap proposal (`--lastmod`). Doc 29 §11. |
 
 **Recreate the clean app.** It is not in the repository.
 
