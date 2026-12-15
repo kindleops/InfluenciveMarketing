@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { after } from "next/server";
@@ -22,16 +23,30 @@ const PREVIEW_AGENT = /bot|crawl|spider|slurp|preview|facebookexternalhit|slack|
  * version only. Invalid or withdrawn links are indistinguishable from a
  * page that does not exist.
  */
-/** Every proposal and expired-proposal screen: never indexed, cached or followed. */
-export const metadata: Metadata = {
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
-};
+/** One lookup per request, shared by the metadata and the page. */
+const lookup = cache(async (token: string) => {
+  const db = await getDb();
+  return db ? { db, pp: await proposalByToken(db, token) } : null;
+});
+
+/**
+ * Every proposal and expired-proposal screen: never indexed, cached or
+ * followed. A link that opens nothing sets no robots tag of its own: its
+ * notFound() response already carries Next's noindex tag, and a second one
+ * from here would be added to the head after hydration (streamed metadata).
+ * Every /p response also sends X-Robots-Tag (next.config.ts).
+ */
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const found = await lookup((await params).token);
+  if (!found?.pp) return {};
+  return { robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } } };
+}
 
 export default async function SharedProposal({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const db = await getDb();
-  if (!db) notFound();
-  const pp = await proposalByToken(db, token);
+  const found = await lookup(token);
+  if (!found) notFound();
+  const { db, pp } = found;
   if (!pp) notFound();
   const { proposal: p, content: c, version, state } = pp;
 
