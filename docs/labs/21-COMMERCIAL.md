@@ -11,6 +11,17 @@ as for services (`docs/phase-ii/SERVICE-ARCHITECTURE.md` on the Phase II branch)
 figures below are list prices published by those companies, each with its source and the date
 it was read. Every estimate is labelled **(estimate)**. Nothing is a forecast of revenue.
 
+**Successor documents (15 Dec 2026, founder directive F-17D).** This document remains the
+base evaluation; its rules in section 1 and gates in section 5 still apply. The commercial
+direction is now developed in: [25](25-COMMERCIAL-ECOSYSTEM.md) (one shared platform for the
+six Ascervon brands: identity, entitlements, billing, CRM), [26](26-ACCOUNTS-AND-EMAIL.md)
+(accounts, registration gates, email), [27](27-FREE-AND-PREMIUM.md) (free, premium and
+service conversion for fifteen resource types), [28](28-RECURRING-REVENUE.md) (ten recurring
+and licensing models; extends section 3.9 and re-checks section 4),
+[29](29-RESOURCE-PAGES.md) (the standard public resource page) and
+[31](31-IMPLEMENTATION-PLAN.md) (sequencing). Where they differ from this document, they are
+the newer proposals. Founder decision E13 (`DECISIONS.md`) narrows rule 3 below.
+
 ## 1. The rules every offer must keep
 
 These come from F-13D-LABS §03 and §08, decisions D2, D3, D6, D9 and D10, and doc 04 §8.
@@ -22,7 +33,10 @@ An offer that breaks one of them is out, however attractive.
 2. **Premium is additional, never subtractive.** A paid item is a different thing (more
    scope, more pages, more support), not the free item with parts removed.
 3. **No forced registration.** Nobody needs an account, an email address or a form to view,
-   copy, install or download anything free. No limit on copies a day.
+   copy, install or download anything free. No limit on copies a day. *(Narrowed on 15 Dec
+   2026 by founder decision E13: a verified email is intended for valuable downloads,
+   exports, complete personalised reports and saved resources; previews, demonstrations,
+   documentation and explanations stay public. See docs 26 §2 and 27 §4.)*
 4. **No intrusive capture.** No pop-ups, exit intents, email gates, countdowns, chat
    interruptions or "book a call" walls (doc 04 §8). One quiet contextual line per resource
    to the matching service is the whole commercial surface of a free page.
@@ -31,7 +45,9 @@ An offer that breaks one of them is out, however attractive.
 6. **Honest numbers only.** No displayed counts unless measured and labelled with what they
    measure (D6, doc 13 §4). A registry request is never shown as an installation.
 7. **No paid education.** Tutorials ship free with each resource; the Academy platform is
-   deferred (D9). This architecture therefore proposes no courses.
+   deferred (D9). This architecture therefore proposes no courses. *(F-17D asks for paid
+   professional education to be evaluated; doc 28 §3.10 does so and leaves this rule to a
+   founder decision on D9.)*
 8. **No public pricing for services.** The scope planner plans scope, not price (D10).
 9. **Nothing paid lives in this public repository.** Premium source, licence keys and
    customer data must never be committed here (doc 15: the repository is public today).
@@ -254,8 +270,11 @@ recommendation.
   nothing new. Most competitors in the sample sell one-time access (section 4), so a
   subscription may meet resistance (estimate, from that sample only).
 - **Recommendation:** not before one-time premium products have worked. Possibly never.
+  *(Evaluated in full, with team, agency and enterprise variants, in doc 28.)*
 
 ## 4. Published competitor prices (for orientation only)
+
+*Re-checked and extended on 15 Dec 2026 in doc 28 §5.*
 
 List prices as published by each company. From Appendix C (read 13 Dec 2026) unless
 marked otherwise. These are their prices, not proposals for Ascervon.
