@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArchitectureGraph } from "./ArchitectureGraph";
 import { Intelligence } from "./Intelligence";
 import { Diagnosis, Inspector, Outline } from "./Panels";
 import { Remediation, type Phase } from "./Remediation";
-import { codeOf, graphOf, health, HOST, ISSUES, NONE, ORPHAN, stateOf, U, type Fx, type IssueId } from "./model";
+import { codeOf, graphOf, health, HOST, ISSUES, NONE, ORPHAN, stateOf, U, type Fx, type Graph, type IssueId } from "./model";
 import s from "./workbench.module.css";
 
 /* The audit workspace. Server-rendered with the crawl complete, so it reads
@@ -116,16 +116,17 @@ export default function Workbench() {
     setPicked(true);
     setSheet(true);
   };
-  const openDiagnosis = (k: number) => {
+  const openDiagnosis = useCallback((k: number) => {
     setSel(k);
     setSheet(false);
     setView("diagnosis");
-  };
-  const toggleStage = (id: IssueId) => {
+  }, []);
+  const toggleStage = useCallback((id: IssueId) => {
     if (live[id]) return;
     setStaged((st) => ({ ...st, [id]: !st[id] }));
     setFocus(id);
-  };
+  }, [live]);
+  const diagnoseSel = useCallback(() => openDiagnosis(sel), [openDiagnosis, sel]);
   const goFix = (id: IssueId) => {
     setFocus(id);
     setView("remediation");
@@ -169,6 +170,7 @@ export default function Workbench() {
   }, [before, live, phase]);
 
   const done = crawled >= U.length;
+  const following = !done && !picked && crawled > 0;
   const openIssues = ISSUES.filter((i) => !live[i.id]);
   const nStaged = ISSUES.filter((i) => staged[i.id] && !live[i.id]).length;
   const log = U.slice(Math.max(0, crawled - 4), crawled).reverse();
@@ -258,7 +260,20 @@ export default function Workbench() {
         {view === "architecture" && (
           <aside className={s.side} data-sheet={sheet ? "" : undefined} aria-label="Selected URL details">
             <button type="button" className={s.sheetClose} onClick={() => setSheet(false)} aria-label="Close details">Close</button>
-            <Inspector k={!done && !picked && crawled > 0 ? crawled - 1 : sel} g={g} fx={live} staged={staged} onStage={toggleStage} onDiagnose={() => openDiagnosis(sel)} onSelect={(k) => setSel(k)} />
+            {following ? (
+              /* While the inspector follows the crawler its content changes
+                 height on every fetch. One inspector per URL, stacked in one
+                 grid cell with only the shown one visible, keeps the panel as
+                 tall as the tallest, so nothing inside it moves. Only while
+                 following: the server and every other state render one. */
+              <div className={s.inspStack}>
+                {U.map((_, j) => (
+                  <InspectorLayer key={j} k={j} shown={crawled - 1 === j} g={g} fx={live} staged={staged} onStage={toggleStage} onDiagnose={diagnoseSel} onSelect={setSel} />
+                ))}
+              </div>
+            ) : (
+              <Inspector k={sel} g={g} fx={live} staged={staged} onStage={toggleStage} onDiagnose={diagnoseSel} onSelect={setSel} />
+            )}
           </aside>
         )}
         {view === "remediation" && (
@@ -274,12 +289,14 @@ export default function Workbench() {
       <div className={s.status}>
         <ol className={s.log} aria-label="Crawl log, latest first">
           {checking
-            ? affectedBy({ ...live, ...staged }).slice(0, 3).map((k) => <li key={k}><code>{`RE-GET ${U[k].p}`}</code></li>)
-            : log.map((x) => (
-                <li key={x.p}>
+            ? affectedBy({ ...live, ...staged }).slice(0, 3).map((k, slot) => <li key={slot}><code>{`RE-GET ${U[k].p}`}</code></li>)
+            : log.map((x, slot) => (
+                // Keyed by slot, in fixed-width slots: a new fetch rewrites the
+                // line in place instead of pushing the trail along.
+                <li key={slot}>
                   <code>
                     <span className={s.logCode} data-code={codeOf(U.indexOf(x), live)}>{codeOf(U.indexOf(x), live)}</span>
-                    {` ${x.p.length > 42 ? x.p.slice(0, 41) + "…" : x.p}`}
+                    <span className={s.logPath}>{` ${x.p.length > 42 ? x.p.slice(0, 41) + "…" : x.p}`}</span>
                     <span className={s.logMs}>{` ${x.ms} ms`}</span>
                   </code>
                 </li>
@@ -298,6 +315,16 @@ export default function Workbench() {
     </div>
   );
 }
+
+/* A stacked inspector. Memoised: during the crawl only the two layers whose
+   visibility changes re-render on each fetch. */
+const InspectorLayer = memo(function InspectorLayer({ shown, ...props }: { k: number; shown: boolean; g: Graph; fx: Fx; staged: Fx; onStage: (id: IssueId) => void; onDiagnose: () => void; onSelect: (k: number) => void }) {
+  return (
+    <div className={s.inspLayer} data-on={shown ? "" : undefined} aria-hidden={shown ? undefined : true} inert={!shown}>
+      <Inspector {...props} />
+    </div>
+  );
+});
 
 function SheetKeys({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => {
