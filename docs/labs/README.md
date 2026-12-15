@@ -76,6 +76,7 @@ public. Proposed in doc 26, not built.)
 | 36 | [Prioritised commercial implementation roadmap (proposed)](36-COMMERCIAL-ROADMAP.md) | F-17D follow-up, 15 Dec |
 | 37 | [Implementation-gap audit against F-18D](37-GAP-AUDIT.md) | F-18D §11, 15 Dec |
 | 39 | [Founder pricing and licensing decision register](39-DECISION-REGISTER.md) | F-18D §11, 15 Dec |
+| 40 | [Commerce foundation: schema proposal for Phase II review](40-COMMERCE-SCHEMA.md) | F-18D §3 to §5, 15 Dec |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |
 | H | [Handoff: start here](HANDOFF.md) | Account switch, 15 Dec |
 | R | [Independent reviews and their disposition](reviews/README.md) | F-13D-LABS §10.11 |
