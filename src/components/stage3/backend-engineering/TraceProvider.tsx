@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CONSTRUCT_MS, Engine } from "./engine";
+import { START_MS, Engine } from "./engine";
 import type { Run } from "./model";
 import s from "./trace.module.css";
 
@@ -141,7 +141,7 @@ export function TraceProvider({ children }: { children: React.ReactNode }) {
     if (prefersReducedMotion()) {
       engine.settleAtEnd();
     } else {
-      engine.start(CONSTRUCT_MS);
+      engine.start(START_MS);
     }
     return () => {
       io.disconnect();

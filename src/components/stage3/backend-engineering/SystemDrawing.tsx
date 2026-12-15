@@ -8,8 +8,8 @@ import type { Engine } from "./engine";
 import s from "./drawing.module.css";
 
 /*
- * The service drawn as an axonometric model that assembles itself, then
- * carries the current request. Two compositions: a wide chevron for large
+ * The service drawn as an axonometric model, complete from the first paint,
+ * that carries the current request. Two compositions: a wide chevron for large
  * screens (the request climbs to the database at the apex; everything after
  * the response runs down the other side) and a single column for phones.
  */
