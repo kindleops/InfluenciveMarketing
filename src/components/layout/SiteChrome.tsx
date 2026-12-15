@@ -9,6 +9,7 @@ import { SmoothScroll } from "@/components/system/SmoothScroll";
 import { ChapterIndicator } from "@/components/system/ChapterIndicator";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { ConsultantHost } from "@/components/consultant/ConsultantHost";
+import css from "./SiteChrome.module.css";
 
 /**
  * The marketing site's frame: the approved homepage's navigation and footer,
@@ -40,7 +41,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <div className={S3}>
         <Stage3Footer tone="dark" />
       </div>
-      <div className="grain" aria-hidden="true" />
+      <div className={`grain ${css.grain}`} aria-hidden="true" />
       <ChapterIndicator />
       <RevealObserver />
       <InteractionLayer />
