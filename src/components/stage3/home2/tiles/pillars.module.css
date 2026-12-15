@@ -97,7 +97,7 @@
 .checks > span > span:first-child { inline-size: 12px; block-size: 12px; }
 .checks > span > span[data-s="idle"] { border-color: rgb(20 22 27 / 0.25); }
 .checks b { font-weight: 500; color: #14161b; }
-.checks em { font-style: normal; color: #5d6270; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checks em { font-style: normal; color: #444956; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .checks span[data-ok] em { color: #13774b; }
 
 .browser {

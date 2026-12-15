@@ -17,7 +17,7 @@
 .stepBar { position: absolute; inset: 2px 11px auto; block-size: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.1); overflow: hidden; }
 .stepBar i { position: absolute; inset: 0; background: #e8b58f; transform-origin: left; }
 .step[data-done] .stepBar i { background: rgb(232 181 143 / 0.55); }
-.stepN { font: 500 12px/1 var(--font-geist-mono), var(--s3-mono); color: inherit; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.stepN { font: 500 12px/1 var(--font-geist-mono), var(--s3-mono); color: inherit; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .token { display: flex; align-items: center; gap: 12px; }
 .tokenL { font: 500 13px/1 var(--font-inter), var(--s3-sans); color: #95918a; }
 
