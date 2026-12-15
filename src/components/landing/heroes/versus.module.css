@@ -100,6 +100,10 @@
   line-height: 0.98;
   letter-spacing: -0.048em;
   text-wrap: balance;
+  /* background-clip paints only inside the box: room for the last line's
+     descenders (they were cut flat), with the layout unchanged. */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
   /* The headline takes both lights: cobalt at its left edge, amber at its right. */
   background: linear-gradient(90deg, #c6d4ff, #f6f7fa 38%, #f8f6f2 62%, #f4d6ae);
   -webkit-background-clip: text;
@@ -110,12 +114,10 @@
 .lineB {
   display: block;
 }
-/* The second line in a hairline weight of the same face: the question the
-   choice turns on, said more quietly. (Sans, not serif: it is preloaded, so
-   the centred lines never rewrap when a late face arrives.) */
+/* One voice: the question the choice turns on is a second sentence, not a
+   quieter hairline line. (Sans, not serif: it is preloaded, so the centred
+   lines never rewrap when a late face arrives.) */
 .lineB {
-  font-weight: 250;
-  letter-spacing: -0.045em;
   margin-top: 0.06em;
 }
 .lead {

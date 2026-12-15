@@ -18,7 +18,7 @@ export function ConsultHero({ crumbs, eyebrow, title, lead, primary, secondary, 
         <header className={s.head}>
           <p className={s.eyebrow}>{eyebrow}</p>
           <h1 id="page-title" className={s.title}>
-            <span>{title[0]}</span> <em>{title[1]}</em>
+            {title[0]} {title[1]}
           </h1>
           <p className={s.lead}>{lead}</p>
           <div className={s.ctas}>

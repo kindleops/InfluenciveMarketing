@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { LocalTime } from "@/components/markets/LocalTime";
 import { MARKET_GEO } from "@/content/geo";
+import { SERIFS } from "@/components/pages/fonts";
 import { HeroCrumbs } from "../Landing";
 import type { HeroLinks } from "./types";
 import s from "./market.module.css";
@@ -48,7 +49,7 @@ export function MarketHero({
   const longest = Math.max(...m.city.split(/\s+|(?<=–)/).map((w) => w.length));
   const presence = m.presence === "office" ? "From our office here" : m.presence === "team" ? "With our team here" : `Remote, on ${m.timeZone.split(" (")[0]} hours`;
   return (
-    <section className={s.hero} data-tone={m.tone} aria-labelledby="page-title">
+    <section className={s.hero} data-tone={m.tone} aria-labelledby="page-title" style={SERIFS}>
       <div className={`container ${s.frame}`}>
         <HeroCrumbs crumbs={crumbs} className={s.crumbs} />
 
@@ -99,7 +100,7 @@ export function MarketHero({
 
         <div className={s.story}>
           <h1 id="page-title" className={s.title}>
-            <span>{title[0]}</span> <span>{title[1]}</span>
+            {title[0]} {title[1]}
           </h1>
           <div className={s.side}>
             <p className={s.lead}>{lead}</p>

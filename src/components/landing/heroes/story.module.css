@@ -43,16 +43,10 @@
   max-width: 22ch;
   text-wrap: balance;
 }
-.title span {
-  display: block;
-  color: #dfe6ee;
-}
-.title em {
-  display: block;
-  font-style: italic;
-  font-weight: 300;
-  padding-left: clamp(1.5rem, 6vw, 7rem);
-  color: #f6dfba;
+/* One voice, read as one sentence: the italic, indented accent line that
+   stood here is retired. */
+.title {
+  color: #e9edf2;
 }
 
 /* ---- The reel --------------------------------------------------------- */
@@ -201,9 +195,6 @@ ul.list li::before {
   .card::before {
     animation: st-lit 10s var(--ease-out) calc(1.1s + var(--i) / var(--n) * 7.6s) infinite;
   }
-  .title em {
-    animation: st-warm 1.6s var(--ease-out) 0.2s both;
-  }
 }
 @keyframes st-play {
   0% {
@@ -237,12 +228,6 @@ ul.list li::before {
   60%,
   100% {
     opacity: 0;
-  }
-}
-@keyframes st-warm {
-  from {
-    color: #dfe6ee;
-    opacity: 0.4;
   }
 }
 
@@ -283,8 +268,5 @@ ul.list li::before {
 @media (max-width: 599px) {
   .title {
     font-size: clamp(2.3rem, 1rem + 7vw, 3rem);
-  }
-  .title em {
-    padding-left: 1.25rem;
   }
 }

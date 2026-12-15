@@ -43,6 +43,8 @@ body {
   letter-spacing: var(--tracking-body);
   font-feature-settings: "calt", "cv05";
   overflow-x: clip;
+  /* Chapter numbers on the landing pages follow document order. */
+  counter-reset: lp-chapter;
 }
 
 img,
@@ -232,8 +234,48 @@ html {
   letter-spacing: 0;
 }
 
-/* Two-tone display type: the accent is a quieter second voice, not a
-   different typeface. The serif is reserved for rare editorial moments. */
+/* ---- Headline voices ---------------------------------------------------
+   Three deliberate voices, so a page never repeats one treatment:
+
+   .t-head       Section headings (the default). One tone, strong weight,
+                 no gradient. A heading that was split only for a two-tone
+                 effect reads as one sentence; an em inside it is ignored.
+   .t-lit        The statement voice: a page's main statement only, where
+                 the second half answers the first (lit first clause, the
+                 answer said more quietly with em.t-accent).
+   .t-editorial  Editorial families (reports, indexes, the article
+                 system): Newsreader roman, one tone. Never italic.
+
+   The italic-serif accent line is retired; nothing here sets one. */
+.t-head {
+  font-weight: 600;
+  letter-spacing: -0.036em;
+  line-height: 1.04;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.t-head em,
+.t-head em.t-accent {
+  font-style: normal;
+  color: inherit;
+}
+.t-editorial {
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  font-weight: 420;
+  letter-spacing: -0.026em;
+  line-height: 1.06;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.t-editorial em,
+.t-editorial em.t-accent {
+  font-style: normal;
+  color: inherit;
+}
+
+/* Two-tone display type (the statement voice): the accent is a quieter
+   second voice, not a different typeface. */
 em.t-accent {
   font-style: normal;
   color: var(--text-tone);

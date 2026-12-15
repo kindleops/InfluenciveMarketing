@@ -185,7 +185,7 @@ export function HubHero({
         </div>
         <div className={s.head}>
           <h1 id="page-title" className={s.title}>
-            <span>{title[0]}</span> <span>{title[1]}</span>
+            {title[0]} {title[1]}
           </h1>
           <div>
             <p className={s.lead}>{lead}</p>

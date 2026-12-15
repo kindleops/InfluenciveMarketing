@@ -77,7 +77,7 @@ export function Hub({
         </Chapter>
       ) : (
         live.map((g, i) => (
-          <Chapter key={g.title} id={i === 0 ? "index" : `group-${i}`} eyebrow={live.length > 1 ? name : "Index"} title={live.length > 1 ? [g.title, ""] : ["Every page,", "one line each."]} lead={g.note} light={i % 2 === 0} tone={TONE[accent]}>
+          <Chapter key={g.title} id={i === 0 ? "index" : `group-${i}`} eyebrow={live.length > 1 ? name : "Index"} title={live.length > 1 ? [g.title, ""] : [`${all.length} pages,`, "one line each."]} lead={g.note}>
             <Cards entries={g.entries} label={g.title} />
           </Chapter>
         ))

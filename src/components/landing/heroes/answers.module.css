@@ -40,9 +40,6 @@
 .title span {
   display: block;
 }
-.title span + span {
-  font-weight: 300;
-}
 .count {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);

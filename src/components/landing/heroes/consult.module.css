@@ -38,13 +38,7 @@
   color: #f1f4ff;
   text-wrap: balance;
 }
-.title span,
-.title em {
-  display: block;
-}
-.title em {
-  color: #b9c8ff;
-}
+/* One voice: no italic or tinted second line. */
 .lead {
   max-width: 64ch;
   font-size: var(--fs-small);

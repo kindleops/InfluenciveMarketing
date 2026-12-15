@@ -50,7 +50,7 @@ export function ProseSection({ kicker, heading, body, id, tone = "dark" }: { kic
           <p className={s.kicker} data-reveal="fade">
             {kicker}
           </p>
-          <h2 id={id} className={`${s.h2} t-lit`} data-reveal="up">
+          <h2 id={id} className={`${s.h2} t-head`} data-reveal="up">
             {heading}
           </h2>
         </div>
@@ -65,7 +65,7 @@ export function ProseSection({ kicker, heading, body, id, tone = "dark" }: { kic
 }
 
 export function Heading({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: [ReactNode, ReactNode]; lead?: ReactNode }) {
-  return <SectionHeading id={id} eyebrow={eyebrow} layout="split" size="2" title={[title[0], <em key="a" className="t-accent">{title[1]}</em>]} lead={lead} />;
+  return <SectionHeading id={id} eyebrow={eyebrow} layout="split" size="2" title={[title[0], title[1]]} lead={lead} />;
 }
 
 export function ItemGrid({ items, numbered = true }: { items: Item[]; numbered?: boolean }) {
@@ -213,7 +213,7 @@ export function Faqs({ faqs, id = "faq-title", tone = "dark" }: { faqs: Faq[]; i
       <div className={s.split}>
         <div className={s.splitHead}>
           <p className={s.kicker}>Questions</p>
-          <h2 id={id} className={`${s.h2} t-lit`}>
+          <h2 id={id} className={`${s.h2} t-head`}>
             What people ask before they start.
           </h2>
         </div>
@@ -240,18 +240,23 @@ function Arrow() {
   );
 }
 
+/**
+ * A compact index of pages: one ruled line each (kind, title, its one line
+ * of context), two columns on wide screens. Replaces the glass card wall;
+ * every link and summary is kept.
+ */
 export function Cards({ entries, label }: { entries: Entry[]; label: string }) {
   return (
     <ul className={s.related} role="list" aria-label={label}>
       {entries.map((e) => (
         <li key={e.path}>
-          <Link href={e.path} className={`glass ${s.card}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
+          <Link href={e.path} className={s.card}>
             <span className={s.cardKind}>{KIND_LABEL[e.kind]}</span>
-            <span className={s.cardTitle}>{e.title}</span>
-            <span className={s.cardText}>{e.summary}</span>
-            <span className={s.cardGo}>
-              Read <Arrow />
+            <span className={s.cardMain}>
+              <span className={s.cardTitle}>{e.title}</span>
+              <span className={s.cardText}>{e.summary}</span>
             </span>
+            <Arrow />
           </Link>
         </li>
       ))}

@@ -141,41 +141,30 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.title > span {
-  display: block;
-}
-.hero[data-v="compare"] .title > span + span {
-  font-weight: 600;
+/* Each family keeps its own face, but every title is one voice read as one
+   sentence: no bold/light split, no italic second line, no capitals. */
+.hero[data-v="compare"] .title {
+  font-weight: 520;
 }
 .hero[data-v="alternatives"] .title,
 .hero[data-v="guides"] .title {
-  font-family: var(--pg-display), var(--font-serif);
+  font-family: var(--pg-text), var(--font-text);
+  font-optical-sizing: auto;
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.92;
-  font-size: clamp(2.9rem, 1.4rem + 5.2vw, 6.8rem);
-}
-.hero[data-v="alternatives"] .title > span + span,
-.hero[data-v="guides"] .title > span + span {
-  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  font-size: clamp(2.8rem, 1.4rem + 5vw, 6.5rem);
 }
 .hero[data-v="use-cases"] .title {
   font-family: var(--pg-text), var(--font-text);
-  font-weight: 300;
+  font-weight: 340;
   letter-spacing: -0.035em;
 }
-.hero[data-v="use-cases"] .title > span + span {
-  font-style: italic;
-}
 .hero[data-v="playbooks"] .title {
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
   letter-spacing: -0.05em;
-  font-size: clamp(2.3rem, 1.1rem + 4.2vw, 5.4rem);
-  line-height: 0.9;
-}
-.hero[data-v="playbooks"] .title > span + span {
-  font-weight: 300;
+  font-size: clamp(2.4rem, 1.1rem + 4.4vw, 5.6rem);
+  line-height: 0.94;
 }
 .lead {
   font-size: var(--fs-body);
