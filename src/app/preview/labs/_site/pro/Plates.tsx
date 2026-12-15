@@ -96,7 +96,7 @@ function System() {
 }
 
 export function Plate({ kind }: { kind: ProductKind }) {
-  const C = { "component-collection": Components, "brand-identity-system": Kits, "website-template": Template, "motion-library": Motion, "design-system": System }[kind];
+  const C = { component_collection: Components, brand_kit: Kits, website_template: Template, motion_library: Motion, design_system: System }[kind];
   return (
     <div aria-hidden="true" className={s.wrap}>
       <C />

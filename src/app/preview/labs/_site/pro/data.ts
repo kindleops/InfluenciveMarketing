@@ -3,7 +3,7 @@
    components, and its free resources through the generated catalogue (so a
    renamed resource is dropped rather than linked dead). */
 
-import { EDITIONS, LICENCE_SCOPES, PRODUCTS, type Edition, type FreeRef, type LicenceScope, type Product } from "@/content/labs/products";
+import { LICENCE_SCOPES, PRODUCTS, type Edition, type FreeRef, type LicenceScope, type Product } from "@/content/labs/products";
 import { priceFor, priceWords, type PriceWords } from "@/content/labs/price-source";
 import { checkoutAdapter } from "./checkout-adapter";
 import { ENTRIES, type Entry } from "../discovery/catalog";
@@ -15,13 +15,16 @@ export type EditionOption = {
   price: PriceWords;
 };
 
-export function editionOptions(p: Product): EditionOption[] {
-  return EDITIONS.filter((e) => p.editions.includes(e.id)).map((edition) => ({
-    edition,
-    scope: LICENCE_SCOPES[edition.licence],
-    alternatives: (edition.alternatives ?? []).map((a) => LICENCE_SCOPES[a]),
-    price: priceWords(priceFor(p.slug, edition.id)),
-  }));
+export async function editionOptions(p: Product): Promise<EditionOption[]> {
+  const offered = p.editions.filter((e) => e.status !== "draft");
+  return Promise.all(
+    offered.map(async (edition) => ({
+      edition,
+      scope: LICENCE_SCOPES[edition.licence_scope],
+      alternatives: (edition.alternatives ?? []).map((a) => LICENCE_SCOPES[a]),
+      price: priceWords(await priceFor(p.slug, edition.key)),
+    })),
+  );
 }
 
 /** The price slot in a product's header: one figure when every edition shares
@@ -35,8 +38,9 @@ export function priceSummary(options: EditionOption[]): string {
 
 /** What the store index says about selling, read from the price source and
     the checkout seam rather than written by hand. */
-export function sellingState(): { anyPrice: boolean; connected: boolean; line: string } {
-  const anyPrice = PRODUCTS.some((p) => EDITIONS.some((e) => p.editions.includes(e.id) && priceFor(p.slug, e.id) !== null));
+export async function sellingState(): Promise<{ anyPrice: boolean; connected: boolean; line: string }> {
+  const prices = await Promise.all(PRODUCTS.flatMap((p) => p.editions.map((e) => priceFor(p.slug, e.key))));
+  const anyPrice = prices.some((x) => x !== null);
   const connected = checkoutAdapter !== null;
   const parts = [anyPrice ? "Prices shown are test prices" : "No prices are set", "the licences are with counsel", connected ? "checkout runs in test mode only" : "checkout is not connected"];
   return { anyPrice, connected, line: `Nothing here is on sale. ${parts[0]}, ${parts[1]}, and ${parts[2]}.` };

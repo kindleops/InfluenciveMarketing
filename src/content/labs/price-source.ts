@@ -11,21 +11,25 @@
 
 import type { EditionId } from "./products";
 
+/** A sellable price, shaped like doc 40's product_prices row (amounts live
+    in the database only; none is ever written in this repository). */
 export type Price = {
-  /** Integer amount in the currency's minor unit. */
+  /** Integer amount in the currency's minor unit (amount_minor). */
   amountMinor: number;
   /** ISO 4217 code. */
   currency: string;
-  /** "test" while payments are in test mode; live prices need the founder's decision (act.stripe_live). */
-  mode: "test" | "live";
-  /** One-time, or the renewal interval for a subscription. */
-  interval: "once" | "year" | "month";
+  /** One-time, or the renewal cadence of a subscription (cadence). */
+  cadence: "one_time" | "month" | "year";
+  /** True while payments are in test mode (is_test); live prices need the founder's decision (act.stripe_live). */
+  isTest: boolean;
   /** How long updates are included, in months, if the price includes them. */
   updatesMonths?: number;
 };
 
-/** The price of one edition of one product, or null when none is set. Null in this repository. */
-export function priceFor(slug: string, edition: EditionId): Price | null {
+/** The price of one edition of one product, or null when none is set. Null in
+    this repository. Asynchronous because the real source is the commerce
+    module's database query. */
+export async function priceFor(slug: string, edition: EditionId): Promise<Price | null> {
   void slug;
   void edition;
   return null;
@@ -47,6 +51,6 @@ export function priceWords(price: Price | null): PriceWords {
   if (!price) return { figure: null, label: PRICE_NOT_SET, note: "Prices are set before release and shown here before anyone can buy." };
   const fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: price.currency });
   const figure = fmt.format(price.amountMinor / 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2));
-  const per = price.interval === "once" ? "one-time" : `per ${price.interval}`;
-  return { figure, label: figure, note: price.mode === "test" ? `Test price, ${per}: not an offer, nothing can be charged` : per };
+  const per = price.cadence === "one_time" ? "one-time" : `per ${price.cadence}`;
+  return { figure, label: figure, note: price.isTest ? `Test price, ${per}: not an offer, nothing can be charged` : per };
 }

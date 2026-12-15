@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { KIND_NAME, LICENCE_STATUS, PRODUCTS, type Product } from "@/content/labs/products";
+import { KIND_NAME, LICENCE_STATUS, PRODUCTS, STATUS_NAME, type Product } from "@/content/labs/products";
 import { LabsChrome } from "../LabsChrome";
 import { displayTitle, KIND_LABEL, licenceOf, previewOf } from "../discovery/catalog";
 import { checkoutHref, editionOptions, NUMERALS, PRO, priceSummary, productHref, resolveRefs } from "./data";
@@ -16,11 +16,11 @@ import s from "./pro.module.css";
    and the proposed licence, compatibility and versioning, what is still
    open, then the quiet route to the service. */
 
-export function ProductPage({ product: p, showcase }: { product: Product; showcase: ReactNode }) {
+export async function ProductPage({ product: p, showcase }: { product: Product; showcase: ReactNode }) {
   const n = PRODUCTS.findIndex((x) => x.slug === p.slug);
   const built = resolveRefs(p.builtFrom);
   const related = resolveRefs(p.related);
-  const options = editionOptions(p);
+  const options = await editionOptions(p);
   const next = PRODUCTS[n + 1] ?? PRODUCTS[0];
 
   return (
@@ -44,7 +44,7 @@ export function ProductPage({ product: p, showcase }: { product: Product; showca
               <dt>Status</dt>
               <dd>
                 <span className={s.dot} aria-hidden="true" />
-                In development
+                {STATUS_NAME[p.status]}
               </dd>
             </div>
             <div>

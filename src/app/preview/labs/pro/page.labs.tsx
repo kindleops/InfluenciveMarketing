@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, MEMBERSHIP, PRODUCTS } from "@/content/labs/products";
+import { KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, MEMBERSHIP, PRODUCTS, STATUS_NAME } from "@/content/labs/products";
 import { LabsChrome } from "../_site/LabsChrome";
 import { checkoutHref, NUMERALS, productHref, sellingState } from "../_site/pro/data";
 import { Plate } from "../_site/pro/Plates";
@@ -33,7 +33,8 @@ const HOW = [
   { title: "Keep a library", text: "Downloads by version, release notes and a licence certificate for each purchase." },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const selling = await sellingState();
   return (
     <LabsChrome division="pro">
       <main id="main" className={s.page}>
@@ -47,7 +48,7 @@ export default function Page() {
             Labs <span>Pro</span>
           </h1>
           <p className={s.indexLede}>Larger work, built from the free collection. Five products are in development: each takes something Labs gives away and finishes it for production use.</p>
-          <p className={s.indexHonest}>{sellingState().line}</p>
+          <p className={s.indexHonest}>{selling.line}</p>
         </header>
 
         <ol className={s.products}>
@@ -62,7 +63,7 @@ export default function Page() {
                 </span>
                 <p className={s.productKind}>
                   {KIND_NAME[p.kind]} · <span className={s.dot} aria-hidden="true" />
-                  In development
+                  {STATUS_NAME[p.status]}
                 </p>
                 <h2 className={s.productName}>
                   <Link href={productHref(p.slug)}>{p.name}</Link>

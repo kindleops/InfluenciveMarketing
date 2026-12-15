@@ -15,11 +15,11 @@ import { TemplateShowcase } from "../../_site/pro/showcase/TemplateShowcase";
 type Props = { params: Promise<{ slug: string }> };
 
 const SHOWCASE: Record<ProductKind, () => ReactNode> = {
-  "component-collection": () => <ComponentsShowcase />,
-  "brand-identity-system": () => <KitsShowcase />,
-  "website-template": () => <TemplateShowcase />,
-  "motion-library": () => <MotionShowcase />,
-  "design-system": () => <DesignSystemShowcase />,
+  component_collection: () => <ComponentsShowcase />,
+  brand_kit: () => <KitsShowcase />,
+  website_template: () => <TemplateShowcase />,
+  motion_library: () => <MotionShowcase />,
+  design_system: () => <DesignSystemShowcase />,
 };
 
 export function generateStaticParams() {

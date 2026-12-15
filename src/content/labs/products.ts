@@ -40,7 +40,6 @@ export type LicenceScope = {
 
 /** Every licence line on Labs pages carries this status until counsel has drafted the text. */
 export const LICENCE_STATUS = "Proposed, under counsel review";
-export const LICENCE_SOURCE = "docs/labs/COUNSEL-BRIEF.md §G (decision D-6), structure in docs/labs/28-RECURRING-REVENUE.md §2.1";
 
 const NO_RESALE = "Redistribute or resell the files themselves, as a library, kit or template";
 
@@ -87,32 +86,51 @@ export const LICENCE_SCOPES: Record<LicenceScopeId, LicenceScope> = {
   },
 };
 
-/* ---------- editions (names and scopes only; prices are not here) ---------- */
+/* ---------- editions (names and scopes only; prices are not here) ----------
+   Shaped like docs/labs/40-COMMERCE-SCHEMA.md's product_editions row: key,
+   name, seats, licence_scope, status. Each product carries its own list, so
+   one product can offer different editions or seat wording; most use the
+   standard four. "commercial" is a schema key with no edition offered yet. */
 
-export type EditionId = "personal" | "team" | "agency" | "enterprise";
+export type EditionId = "personal" | "commercial" | "team" | "agency" | "enterprise";
+
+/** The status vocabulary of doc 40 (products and editions). */
+export type CatalogueStatus = "draft" | "preview" | "active" | "retired";
 
 export type Edition = {
-  id: EditionId;
+  key: EditionId;
   name: string;
   /** Who the edition is for and what it covers, in one line. */
   scope: string;
-  seats: string;
+  /** Seat wording; null where the schema leaves seats open. */
+  seats: string | null;
   /** The proposed licence scope the edition is sold under. */
-  licence: LicenceScopeId;
+  licence_scope: LicenceScopeId;
+  status: CatalogueStatus;
   /** Scopes counsel is asked about as alternatives (doc 28 §2.1: whether a separate personal scope is worth offering). */
   alternatives?: LicenceScopeId[];
   /** True where the edition is arranged by conversation rather than checkout. */
   byAgreement?: boolean;
 };
 
-export const EDITIONS: Edition[] = [
-  { id: "personal", name: "Personal", scope: "One person, for their own projects", seats: "One named person", licence: "personal", alternatives: ["commercial"] },
-  { id: "team", name: "Team", scope: "A product team inside one organisation", seats: "A set number of named seats", licence: "team" },
-  { id: "agency", name: "Agency and client work", scope: "A studio delivering the work into client projects", seats: "Seats in the studio", licence: "agency" },
-  { id: "enterprise", name: "Enterprise", scope: "An organisation with procurement, security review or custom terms", seats: "By agreement", licence: "enterprise", byAgreement: true },
-];
+export const EDITION_DEFAULTS: Record<EditionId, Edition> = {
+  personal: { key: "personal", name: "Personal", scope: "One person, for their own projects", seats: "One named person", licence_scope: "personal", status: "preview", alternatives: ["commercial"] },
+  commercial: { key: "commercial", name: "Commercial", scope: "One person, for their own projects and client work", seats: "One named person", licence_scope: "commercial", status: "draft" },
+  team: { key: "team", name: "Team", scope: "A product team inside one organisation", seats: "A set number of named seats", licence_scope: "team", status: "preview" },
+  agency: { key: "agency", name: "Agency and client work", scope: "A studio delivering the work into client projects", seats: "Seats in the studio", licence_scope: "agency", status: "preview" },
+  enterprise: { key: "enterprise", name: "Enterprise", scope: "An organisation with procurement, security review or custom terms", seats: "By agreement", licence_scope: "enterprise", status: "preview", byAgreement: true },
+};
 
-export const editionById = (id: string): Edition | undefined => EDITIONS.find((e) => e.id === id);
+/** The four editions most products offer, with optional per-product changes. */
+function standardEditions(changes: Partial<Record<EditionId, Partial<Edition>>> = {}): Edition[] {
+  return (["personal", "team", "agency", "enterprise"] as const).map((k) => ({ ...EDITION_DEFAULTS[k], ...changes[k] }));
+}
+
+/** An edition a product offers, by key; undefined when the product does not offer it. */
+export const editionOf = (p: Product, key: string): Edition | undefined => p.editions.find((e) => e.key === key);
+
+/** The editions a visitor can take to the order review (not arranged by agreement, not draft). */
+export const checkoutEditions = (p: Product): Edition[] => p.editions.filter((e) => !e.byAgreement && e.status !== "draft");
 
 /* ---------- compatibility, read from package.json ---------- */
 
@@ -130,14 +148,23 @@ export const STACK = { react: range("react"), next: range("next"), typescript: r
 
 /* ---------- products ---------- */
 
-export type ProductKind = "component-collection" | "brand-identity-system" | "website-template" | "motion-library" | "design-system";
+/** Product kinds in doc 40's vocabulary (products.kind). */
+export type ProductKind = "component_collection" | "brand_kit" | "website_template" | "motion_library" | "design_system";
 
 export const KIND_NAME: Record<ProductKind, string> = {
-  "component-collection": "Component collection",
-  "brand-identity-system": "Branding and identity system",
-  "website-template": "Website template",
-  "motion-library": "Motion library",
-  "design-system": "Design system",
+  component_collection: "Component collection",
+  brand_kit: "Branding and identity system",
+  website_template: "Website template",
+  motion_library: "Motion library",
+  design_system: "Design system",
+};
+
+/** How a catalogue status reads on the page. Every product here is "preview": shown, in development, not sellable. */
+export const STATUS_NAME: Record<CatalogueStatus, string> = {
+  draft: "Draft",
+  preview: "In development",
+  active: "Available",
+  retired: "Retired",
 };
 
 /** A free Labs resource, as the generated catalogue names it (kind and slug; components by registry slug). */
@@ -185,7 +212,7 @@ export type Product = {
   /** True when the name is a working title. */
   workingTitle?: boolean;
   kind: ProductKind;
-  status: "in development";
+  status: CatalogueStatus;
   /** One sentence for lists. */
   summary: string;
   /** The page's opening paragraph. */
@@ -194,8 +221,8 @@ export type Product = {
   free: string[];
   /** What Pro adds (planned). */
   pro: { title: string; text: string }[];
-  /** Edition ids offered (names and scopes live in EDITIONS). */
-  editions: EditionId[];
+  /** The editions this product offers (doc 40 product_editions). */
+  editions: Edition[];
   compatibility: Compatibility;
   versioning: Versioning;
   /** Free resources the product is built from or sits beside. */
@@ -225,8 +252,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "founding-collection-pro",
     name: "Founding Collection Pro",
-    kind: "component-collection",
-    status: "in development",
+    kind: "component_collection",
+    status: "preview",
     summary: "Composed marketing sections and an agent console, built from the ten free components.",
     lede: "The ten free components are parts. Pro composes them into finished work: marketing sections a site can be built from, and an agent console that holds a long run, a person's approval, the sources behind an answer and the trace of every call.",
     free: [
@@ -244,7 +271,7 @@ export const PRODUCTS: Product[] = [
       { title: "Trace explorer", text: "A virtualised explorer for thousands of spans, written as new files beside the trace waterfall." },
       { title: "Async command-palette adapters", text: "Asynchronous and server search adapters for the command palette, with an app-shell section to hold it." },
     ],
-    editions: ["personal", "team", "agency", "enterprise"],
+    editions: standardEditions(),
     compatibility: {
       rows: [...CODE_ROWS, { label: "Install", value: "Planned: a packaged download first, then a private registry for the shadcn CLI" }, { label: "Dependencies", value: "Planned: none beyond React, as in the free collection" }],
       notes: ["Versions are those the free collection is built against in this repository's package.json; the premium work is planned to the same target.", "Each premium file carries its own licence header, kept apart from the MIT files it builds on."],
@@ -275,8 +302,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "brand-identity-production-kits",
     name: "Brand identity production kits",
-    kind: "brand-identity-system",
-    status: "in development",
+    kind: "brand_kit",
+    status: "preview",
     summary: "Production editions of the Fenholm and Halvarre kits, and a mark-free brand system template.",
     lede: "Fenholm and Halvarre are fictional brands, made to show what a finished identity system contains. The production editions take each one to the printer and the studio: files ready for print, more applications, layered source, and for Halvarre the packaging dielines. A mark-free template keeps the system and leaves the name to you.",
     free: [
@@ -291,7 +318,7 @@ export const PRODUCTS: Product[] = [
       { title: "Packaging dielines for Halvarre", text: "Carton and label dielines prepared for print, building on the dielines the kit draws on its page." },
       { title: "Mark-free brand system template", text: "The structure of both systems without the fictional marks: grid, type scale, palette roles and application layouts, ready for a real name." },
     ],
-    editions: ["personal", "team", "agency", "enterprise"],
+    editions: standardEditions(),
     compatibility: {
       rows: [
         { label: "Artwork", value: "Planned: SVG, and PDF for print to a stated specification" },
@@ -320,8 +347,8 @@ export const PRODUCTS: Product[] = [
     slug: "website-template",
     name: "Drawing Office",
     workingTitle: true,
-    kind: "website-template",
-    status: "in development",
+    kind: "website_template",
+    status: "preview",
     summary: "A production website template from the Fenholm site engine, with neutral content and a CMS adapter.",
     lede: "The Fenholm example website is a complete site for a fictional practice. The template is the same engine made ready for a real one: neutral placeholder content in place of the fictional brand, more page types, a content model with a CMS adapter, and a guide to deploying it.",
     free: [
@@ -335,7 +362,7 @@ export const PRODUCTS: Product[] = [
       { title: "Content model and CMS adapter", text: "A typed content model with an adapter, so the pages can read from a content management system rather than a file." },
       { title: "Deployment guide", text: "A written guide from a fresh checkout to a deployed site, with the checks to run before going live." },
     ],
-    editions: ["personal", "team", "agency", "enterprise"],
+    editions: standardEditions(),
     compatibility: {
       rows: [...CODE_ROWS, { label: "Styling", value: "CSS modules and custom properties, no CSS framework, as in the free site" }, { label: "Content", value: "Planned: typed files by default, with a CMS adapter" }],
       notes: ["Versions are those the free site is built against in this repository's package.json; the template is planned to the same target.", "\"Drawing Office\" is a working title. The product's name is not decided."],
@@ -355,8 +382,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "motion-interaction-collection",
     name: "Motion and interaction collection",
-    kind: "motion-library",
-    status: "in development",
+    kind: "motion_library",
+    status: "preview",
     summary: "Choreographed type sequences, optical and caustic material presets, and scroll choreography, each with a still state.",
     lede: "Motion that carries information, written so that it can stop. The collection grows the width-axis headline into choreographed type sequences, the glass and caustic components into material presets tuned for each class of device, and adds scroll choreography. Every piece has a reduced-motion version and a designed still.",
     free: [
@@ -370,7 +397,7 @@ export const PRODUCTS: Product[] = [
       { title: "Caustic presets", text: "Light-through-water presets for the caustic field, tiered the same way." },
       { title: "Scroll choreography", text: "Sections that move with the reader's scroll and never hold the page, each with a reduced-motion layout." },
     ],
-    editions: ["personal", "team", "agency", "enterprise"],
+    editions: standardEditions(),
     compatibility: {
       rows: [...CODE_ROWS, { label: "Animation library", value: "Planned: none; CSS and the shared Ascervon runtime, as in the free pieces" }, { label: "GPU", value: "WebGL where a piece needs it, poster first, paused off screen" }],
       notes: ["Quality tiers are planned to be verified on real devices before release; so far the free WebGL pieces are checked on a software renderer only.", "Reduced motion is a designed still state in every piece, not motion switched off."],
@@ -393,8 +420,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "design-system-package",
     name: "Design system package",
-    kind: "design-system",
-    status: "in development",
+    kind: "design_system",
+    status: "preview",
     summary: "Tokens in the W3C design-tokens format, type and spacing scales, OKLCH palettes, component primitives and documentation.",
     lede: "The decisions underneath the Labs collection, packaged to start a product from: tokens in the W3C design-tokens format, type and spacing scales, OKLCH palettes checked for contrast, component primitives, and documentation that explains each choice.",
     free: [
@@ -409,7 +436,7 @@ export const PRODUCTS: Product[] = [
       { title: "Component primitives", text: "Buttons, fields, disclosure, dialogs and layout primitives with keyboard support and visible focus." },
       { title: "Documentation", text: "Why each value is what it is, how to change it, and what breaks if you do." },
     ],
-    editions: ["personal", "team", "agency", "enterprise"],
+    editions: standardEditions(),
     compatibility: {
       rows: [...CODE_ROWS, { label: "Tokens", value: "W3C design-tokens format (JSON), with CSS custom properties generated from it" }, { label: "Design tools", value: "Importable by common Figma token plugins; no Figma file is part of the package" }],
       notes: ["The token export on this page is generated by the free OKLCH palette tool's own code.", "Versions are those the free collection is built against in this repository's package.json."],

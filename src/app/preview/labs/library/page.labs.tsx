@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EDITIONS, KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, productBySlug } from "@/content/labs/products";
+import { EDITION_DEFAULTS, KIND_NAME, LICENCE_SCOPES, LICENCE_STATUS, productBySlug } from "@/content/labs/products";
 import { LIBRARY_EXAMPLE } from "@/content/labs/library.fixture";
 import { LabsChrome } from "../_site/LabsChrome";
 import { NotConnected } from "../_site/pro/NotConnected";
@@ -50,7 +50,7 @@ export default function Page() {
         <ol className={s.shelf}>
           {lib.items.map((it) => {
             const p = productBySlug(it.product);
-            const ed = EDITIONS.find((e) => e.id === it.edition);
+            const ed = (p && p.editions.find((e) => e.key === it.edition)) ?? EDITION_DEFAULTS[it.edition];
             const scope = LICENCE_SCOPES[it.certificate.scope];
             if (!p || !ed) return null;
             return (

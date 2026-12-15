@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EDITIONS, KIND_NAME, LICENCE_SCOPES, PRODUCTS, editionById, productBySlug } from "@/content/labs/products";
+import { KIND_NAME, LICENCE_SCOPES, PRODUCTS, STATUS_NAME, checkoutEditions, editionOf, productBySlug } from "@/content/labs/products";
 import { priceFor, priceWords } from "@/content/labs/price-source";
 import { LabsChrome } from "../../_site/LabsChrome";
 import { CheckoutReview } from "../../_site/pro/CheckoutReview";
@@ -23,11 +23,11 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 export default async function Page({ searchParams }: Props) {
   const q = await searchParams;
   const p = productBySlug(one(q.product));
-  const asked = editionById(one(q.edition));
-  const offered = p && asked && p.editions.includes(asked.id) ? asked : undefined;
+  const offered = p ? editionOf(p, one(q.edition)) : undefined;
   /* Enterprise is arranged by agreement: say so, never fall back to another edition. */
   const byAgreement = offered?.byAgreement ? offered : undefined;
-  const edition = offered && !offered.byAgreement ? offered : p && !byAgreement ? EDITIONS.find((e) => p.editions.includes(e.id) && !e.byAgreement) : undefined;
+  const edition = offered && !offered.byAgreement && offered.status !== "draft" ? offered : p && !byAgreement ? checkoutEditions(p)[0] : undefined;
+  const price = p && edition ? priceWords(await priceFor(p.slug, edition.key)) : null;
 
   return (
     <LabsChrome division="pro" footer="compact">
@@ -57,31 +57,33 @@ export default async function Page({ searchParams }: Props) {
               <Link href="/start">Start a conversation</Link>, or <Link href={`${productHref(p.slug)}#editions`}>compare the other editions</Link>.
             </p>
           </section>
-        ) : p && edition ? (
+        ) : p && edition && price ? (
           <>
             <CheckoutReview
               order={{
                 product: p.slug,
                 productName: p.name + (p.workingTitle ? " (working title)" : ""),
-                kind: `${KIND_NAME[p.kind]} · in development`,
-                edition: edition.id,
+                kind: `${KIND_NAME[p.kind]} · ${STATUS_NAME[p.status].toLowerCase()}`,
+                edition: edition.key,
                 editionName: edition.name,
                 editionScope: edition.scope,
-                seats: edition.seats,
+                seats: edition.seats ?? "Not set",
                 version: "No version released yet",
                 updates: "For a stated period, set before release",
-                price: priceWords(priceFor(p.slug, edition.id)),
-                scope: LICENCE_SCOPES[edition.licence],
+                price,
+                scope: LICENCE_SCOPES[edition.licence_scope],
                 alternatives: (edition.alternatives ?? []).map((a) => LICENCE_SCOPES[a]),
               }}
             />
             <nav className={s.otherEditions} aria-label="Other editions">
               <span>Change the edition:</span>
-              {EDITIONS.filter((e) => p.editions.includes(e.id) && !e.byAgreement && e.id !== edition.id).map((e) => (
-                <Link key={e.id} href={checkoutHref(p.slug, e.id)}>
-                  {e.name}
-                </Link>
-              ))}
+              {checkoutEditions(p)
+                .filter((e) => e.key !== edition.key)
+                .map((e) => (
+                  <Link key={e.key} href={checkoutHref(p.slug, e.key)}>
+                    {e.name}
+                  </Link>
+                ))}
             </nav>
           </>
         ) : (
