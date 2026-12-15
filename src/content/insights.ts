@@ -45,13 +45,13 @@ export const insights: Insight[] = [
   {
     slug: "ai-is-infrastructure",
     title: "AI is infrastructure, not a feature",
-    dek: "The companies getting real leverage from AI are not adding chatbots. They are redesigning workflows.",
+    dek: "The companies getting real value from AI are redesigning their workflows rather than adding chatbots.",
     category: "Intelligence",
     date: "2026-07-02",
     readingTime: "5 min",
     body: [
       { type: "p", text: "The first wave of AI adoption in most companies looked like a feature launch: a chat widget on the site, a writing assistant in the CMS, a pilot that impressed in a demo and then quietly stalled. The tools were capable. The problem was where they were placed." },
-      { type: "h2", text: "Workflows, not widgets" },
+      { type: "h2", text: "Inside the workflow, where the work happens" },
       { type: "p", text: "Durable value comes from treating AI as a component inside an operational system — one step in a workflow with defined inputs, outputs, owners and fallbacks. Framed that way, the questions change from ‘what can the model do?’ to ‘where does judgement repeat, and what does a good decision look like?’" },
       { type: "list", items: [
         "Classify and route every inbound request in seconds, with a confidence threshold that sends edge cases to a person.",
@@ -75,7 +75,7 @@ export const insights: Insight[] = [
     body: [
       { type: "p", text: "Redesigns are usually justified aesthetically: the brand evolved, the site looks dated, a competitor launched something sharper. Those are real reasons. They are also the least valuable way to think about a website." },
       { type: "h2", text: "The site is where every system meets" },
-      { type: "p", text: "Paid media lands there. Search indexes it. Sales sends prospects to it. The CRM depends on what it captures, analytics depends on what it tracks, and the brand is judged by how it feels. A website is the one surface every growth system shares — which makes it the most leveraged piece of infrastructure a company owns." },
+      { type: "p", text: "Paid media lands there. Search indexes it. Sales sends prospects to it. The CRM depends on what it captures, analytics depends on what it tracks, and the brand is judged by how it feels. A website is the one surface every growth system shares — which makes it the piece of infrastructure where every improvement pays off most widely." },
       { type: "list", items: [
         "Architecture decides what search engines understand and what buyers can find.",
         "Components decide how quickly marketing can launch and test.",

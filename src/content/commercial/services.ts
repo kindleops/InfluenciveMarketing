@@ -21,7 +21,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "SEO",
-      title: ["Search that compounds.", "Not search that stalls."],
+      title: ["Search that compounds.", "Each month builds on the last."],
       lead:
         "We treat organic search as infrastructure: a site search engines can crawl and trust, content that answers what your buyers actually ask, and an architecture that lets both scale without starting over.",
     },
@@ -155,7 +155,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Paid Media",
-      title: ["Spend that answers to revenue.", "Not to the ad platform."],
+      title: ["Spend that answers to revenue.", "Counted in your own CRM."],
       lead:
         "We run paid search, paid social and shopping as one budget with one question behind it: what did this spend cause that wouldn't have happened anyway? Bids, audiences and creative are all set up to answer it.",
     },
@@ -291,7 +291,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Web Design & Development",
-      title: ["A site your team can run.", "Not one they work around."],
+      title: ["A site your team can run.", "Kept up to date in-house."],
       lead:
         "We design and build marketing sites as working systems: a content model that matches how you actually publish, templates that stay fast as pages multiply, and design decisions made with the conversion path in view.",
     },
@@ -429,7 +429,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Social Media",
-      title: ["Presence with a purpose.", "Not posting for its own sake."],
+      title: ["Presence with a purpose.", "Every post earns its place."],
       lead:
         "We plan organic social, creator partnerships and paid social support as one program, so each does the job it's suited to — and nobody expects a content calendar to do the work of a media budget.",
     },
@@ -960,7 +960,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Email & Lifecycle",
-      title: ["The right message at the right moment.", "Not another blast to everyone."],
+      title: ["The right message at the right moment.", "Written for the person reading it."],
       lead:
         "We build lifecycle programs that respond to what customers do — sign up, activate, buy, lapse — on sending infrastructure mailbox providers trust, and test them so they keep improving long after launch.",
     },
@@ -1094,7 +1094,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Marketing Analytics",
-      title: ["Numbers you can decide with.", "Not numbers you argue about."],
+      title: ["Numbers you can decide with.", "One version everyone works from."],
       lead:
         "We build measurement from the ground up: a tracking plan that defines what matters, collection that holds up under browser and consent restrictions, reporting people actually open, and experiments that show what marketing really caused.",
     },

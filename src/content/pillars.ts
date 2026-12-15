@@ -368,7 +368,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     },
     process: [
       { title: "Map", detail: "We audit tracking, search visibility, ad accounts and the path from first visit to customer. The output is a short list of where demand is leaking and what it would take to stop it." },
-      { title: "Prototype", detail: "A small, measurable bet in the spot with the most leverage: a page rebuilt around one query, a campaign with clean conversion tracking, or a single lifecycle sequence." },
+      { title: "Prototype", detail: "A small, measurable bet where a change will count for the most: a page rebuilt around one query, a campaign with clean conversion tracking, or a single lifecycle sequence." },
       { title: "Evaluate", detail: "Results are read in your analytics against a baseline taken before the work, over a period long enough to separate signal from noise. Bets that don't hold up are stopped." },
       { title: "Launch", detail: "What worked is scaled into a program, with a content calendar, campaign structure or sequence library your team can see and edit." },
       { title: "Operate", detail: "A monthly rhythm of reporting, tests and new content, with spend and effort moved toward what the data supports and away from what it doesn't." },

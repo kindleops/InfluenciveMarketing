@@ -108,7 +108,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "B2B SaaS",
-      title: ["Pipeline you can trace.", "Not leads you have to explain."],
+      title: ["Pipeline you can trace", "from first visit to closed deal."],
       lead:
         "Software buyers research quietly, decide in groups and take their time. We build marketing that follows that reality — positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
     },
