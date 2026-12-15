@@ -265,6 +265,13 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
         parts.push({ n, vis, rest: g.slice(vis.length) });
       });
       const shownCites = Math.max(0, ...parts.map((x) => x.cite ?? 0));
+      // The evidence the writer works from: each citation's source, pulled in first, marked once cited.
+      const sys = [sc.nodes.src, ...sc.nodes.tools];
+      const sources = scene.cites.map((c) => {
+        const [app, ...rest] = c.includes(" · ") ? c.split(" · ") : [c.split(" › ")[0], c.split(" › ").slice(1).join(" › ")];
+        const node = sys.find((n) => n.name === app || n.short === app);
+        return { c, app, fact: rest.join(" · "), logo: node?.logo, mono: node ? node.mono : app.slice(0, 2) };
+      });
       return (
         <div className={s.sDraft} data-doc={scene.doc}>
           <div className={s.doc}>
@@ -285,28 +292,46 @@ export function SceneView({ sc, scene, p }: { sc: Scenario; scene: Scene; p: num
                 ) : (
                   <span key={x.n}>
                     {x.vis}
-                    <span className={s.ghost}>{x.rest}</span>
+                    <span className={s.skel}>{x.rest}</span>
                   </span>
                 ),
               )}
               {typing ? <span className={s.caret} /> : null}
             </p>
-            <ol className={s.cites}>
-              {scene.cites.map((c, n) => (
-                <li key={c} data-on={n < shownCites || undefined}>
-                  <span>{n + 1}</span>
-                  {c}
-                </li>
-              ))}
+          </div>
+          <div className={s.srcs}>
+            <p className={s.srcsK}>Evidence the writer cites</p>
+            <ol>
+              {sources.map((x, n) => {
+                const cited = n < shownCites;
+                return (
+                  <li key={x.c} data-on={on(p, 0.02 + n * 0.05)} data-cited={cited || undefined}>
+                    <span className={s.tile}>
+                      <Mark logo={x.logo} mono={x.mono} size={16} />
+                    </span>
+                    <span className={s.srcBody}>
+                      <em>{x.app}</em>
+                      <b>{x.fact}</b>
+                    </span>
+                    <span className={s.srcState}>
+                      {cited ? "Cited" : "Pulled"} <i>{n + 1}</i>
+                    </span>
+                  </li>
+                );
+              })}
             </ol>
           </div>
-          <ul className={s.checksRow}>
-            {scene.checks.map((c, n) => (
-              <li key={c} data-on={on(p, 0.84 + n * 0.05)}>
-                <Check />
-                {c}
-              </li>
-            ))}
+          <ul className={s.checksRow} data-on={on(p, 0.04)}>
+            <li className={s.checksK}>Checks</li>
+            {scene.checks.map((c, n) => {
+              const ok = p >= 0.84 + n * 0.05;
+              return (
+                <li key={c} data-ok={ok || undefined}>
+                  {ok ? <Check /> : <i />}
+                  {c}
+                </li>
+              );
+            })}
           </ul>
         </div>
       );

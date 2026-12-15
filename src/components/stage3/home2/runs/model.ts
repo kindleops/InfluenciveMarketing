@@ -27,8 +27,8 @@ export function place(sc: Scenario): Placed[] {
   const { src, person, agents, tools } = sc.nodes;
   const gate = hasGate(sc);
   const out: Placed[] = [];
-  out.push({ ...src, role: "src", d: { x: LANE.src, y: 26 }, m: { x: 25, y: 8 } });
-  out.push({ ...person, role: "person", d: gate ? { x: LANE.gate, y: 50 } : { x: LANE.src, y: 70 }, m: gate ? { x: 50, y: BOUND_M } : { x: 75, y: 8 } });
+  out.push({ ...src, role: "src", d: { x: LANE.src, y: 30 }, m: { x: 25, y: 8 } });
+  out.push({ ...person, role: "person", d: gate ? { x: LANE.gate, y: 50 } : { x: LANE.src, y: 74 }, m: gate ? { x: 50, y: BOUND_M } : { x: 75, y: 8 } });
   const team = agents.filter((a) => a.id !== VERIFIER);
   const ay = spread(team.length, 19, 61);
   team.forEach((a, k) => out.push({ ...a, role: "agent", d: { x: LANE.agents, y: ay[k] }, m: { x: k % 2 ? 75 : 25, y: 24 + Math.floor(k / 2) * 17 } }));

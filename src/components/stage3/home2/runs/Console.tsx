@@ -207,6 +207,35 @@ export function Console({
       </div>
 
       <div className={s.dock}>
+        <ol ref={strip} className={s.stages} style={{ "--n": sc.stages.length } as V} aria-label="Stages of the run. Choose one to inspect it.">
+          {sc.stages.map((x, k) => {
+            const past = k < i;
+            const cur = k === i;
+            const hold = cur && x.scene.kind === "approve" && p < APPROVED_AT;
+            return (
+              <li key={x.id}>
+                <button
+                  type="button"
+                  onClick={() => ctl.go(k)}
+                  aria-current={cur ? "step" : undefined}
+                  data-past={past || undefined}
+                  data-hold={hold || undefined}
+                  data-kind={x.scene.kind}
+                  style={{ "--p": cur ? p.toFixed(3) : past ? 1 : 0 } as V}
+                >
+                  <span className={s.stTop}>
+                    <span className={s.stN}>{pad(k + 1)}</span>
+                    <span className={s.stT}>{past || cur ? clock(sc.start, x.at) : ""}</span>
+                  </span>
+                  <span className={s.stName}>{x.name}</span>
+                  <span className={s.vh}>{past ? ", complete" : cur ? ", in progress" : ", not yet run"}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <div className={s.foot2}>
         <Transport
           label="Illustrative run"
           i={i}
@@ -218,32 +247,6 @@ export function Console({
           onPrev={ctl.prev}
           onNext={ctl.next}
         />
-        <ol ref={strip} className={s.stages} aria-label="Stages of the run. Choose one to inspect it.">
-          {sc.stages.map((x, k) => {
-            const past = k < i;
-            const cur = k === i;
-            const hold = cur && x.scene.kind === "approve" && p < APPROVED_AT;
-            return (
-              <li key={x.id} data-cur={cur || undefined}>
-                <button
-                  type="button"
-                  onClick={() => ctl.go(k)}
-                  aria-current={cur ? "step" : undefined}
-                  data-past={past || undefined}
-                  data-hold={hold || undefined}
-                  data-kind={x.scene.kind}
-                  style={{ "--p": cur ? p.toFixed(3) : past ? 1 : 0 } as V}
-                >
-                  <span className={s.stN}>{pad(k + 1)}</span>
-                  <span className={s.stName}>{x.name}</span>
-                  <span className={s.vh}>{past ? ", complete" : cur ? ", in progress" : ", not yet run"}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-      <div className={s.foot2}>
         <Synthetic>Illustrative · fictional names · synthetic data · not a live system</Synthetic>
         {hint ? <p className={s.hint}>{hint}</p> : null}
         <dl className={s.tally}>

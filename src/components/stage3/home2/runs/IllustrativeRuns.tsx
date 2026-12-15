@@ -89,10 +89,10 @@ export function IllustrativeRuns() {
   const chips = SCENARIOS.map((x) => ({ id: x.id, label: x.chip }));
   const tabs = <Scenarios label="Example runs" value={sid} options={chips} onChange={choose} />;
   const hint = reduced
-    ? "Step through the run, or choose any stage to inspect it."
+    ? "Step through, or choose any stage"
     : auto && tl.playing
-      ? "Plays through all four departments. Pick one, or choose any stage."
-      : "Choose any stage to inspect it. Replay to watch it again.";
+      ? "Plays all four runs · choose any stage"
+      : "Choose any stage · replay to rewatch";
 
   return (
     <div ref={ref} className={s.root} data-active={active || undefined}>
