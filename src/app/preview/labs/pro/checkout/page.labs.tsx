@@ -11,8 +11,10 @@ export const metadata: Metadata = { title: "Review your order · Labs Pro", desc
 
 /* The checkout review (design only). Reads ?product= and ?edition= and shows
    the order and the licence to accept, with one action that, with no
-   commerce backend, reports that the test checkout is not connected. An
-   unknown product or edition shows the products to choose from instead. */
+   commerce backend, reports that the test checkout is not connected. The
+   enterprise edition is arranged by agreement and says so, with the contact
+   link; an unknown edition falls back to the first one with a checkout, and
+   an unknown product shows the products to choose from. */
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -22,7 +24,10 @@ export default async function Page({ searchParams }: Props) {
   const q = await searchParams;
   const p = productBySlug(one(q.product));
   const asked = editionById(one(q.edition));
-  const edition = p && asked && p.editions.includes(asked.id) && !asked.byAgreement ? asked : p ? EDITIONS.find((e) => p.editions.includes(e.id) && !e.byAgreement) : undefined;
+  const offered = p && asked && p.editions.includes(asked.id) ? asked : undefined;
+  /* Enterprise is arranged by agreement: say so, never fall back to another edition. */
+  const byAgreement = offered?.byAgreement ? offered : undefined;
+  const edition = offered && !offered.byAgreement ? offered : p && !byAgreement ? EDITIONS.find((e) => p.editions.includes(e.id) && !e.byAgreement) : undefined;
 
   return (
     <LabsChrome division="pro" footer="compact">
@@ -42,7 +47,17 @@ export default async function Page({ searchParams }: Props) {
           </p>
         </header>
 
-        {p && edition ? (
+        {p && byAgreement ? (
+          <section className={s.pick} aria-labelledby="agree-h">
+            <h2 id="agree-h" className={s.sectionTitle}>
+              {byAgreement.name} is arranged by agreement
+            </h2>
+            <p className={s.agreeText}>
+              There is no checkout for the {byAgreement.name.toLowerCase()} edition of {p.name}. Seats, scope, security review and support targets are agreed in writing first.{" "}
+              <Link href="/start">Start a conversation</Link>, or <Link href={`${productHref(p.slug)}#editions`}>compare the other editions</Link>.
+            </p>
+          </section>
+        ) : p && edition ? (
           <>
             <CheckoutReview
               order={{

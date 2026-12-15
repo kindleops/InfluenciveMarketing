@@ -8,7 +8,8 @@ import { LicenceCard } from "./LicenceCard";
 import s from "./pro.module.css";
 
 /* The order review: the order on the left, the licence to accept on the
-   right, one action. Acceptance is required before the action does
+   right, one action. The visitor confirms reading the summary of the
+   proposed licence (no licence text exists yet) before the action does
    anything, and the error says so next to the box. Without a commerce
    backend (checkoutAdapter is null) the action reports "Test checkout not
    connected" and nothing else happens: no request, no storage, no charge. */
@@ -28,7 +29,8 @@ export type ReviewOrder = {
   alternatives: LicenceScope[];
 };
 
-const TERMS = "No licence text drafted yet (counsel review)";
+/* Shown, never sent: the server decides which terms version was shown. */
+const TERMS = "Not drafted yet. Counsel is drafting it, and it is shown in full before any purchase.";
 
 export function CheckoutReview({ order }: { order: ReviewOrder }) {
   const [accepted, setAccepted] = useState(false);
@@ -41,7 +43,7 @@ export function CheckoutReview({ order }: { order: ReviewOrder }) {
   const submit = async () => {
     setSaid("");
     if (!accepted) {
-      setError("Accept the licence first: tick the box above.");
+      setError("Confirm you have read the licence summary first: tick the box above.");
       box.current?.focus();
       return;
     }
@@ -52,7 +54,7 @@ export function CheckoutReview({ order }: { order: ReviewOrder }) {
     }
     setBusy(true);
     try {
-      const r = await checkoutAdapter({ product: order.product, edition: order.edition, licenceTerms: TERMS, acceptedAt: new Date().toISOString() });
+      const r = await checkoutAdapter({ product: order.product, edition: order.edition, accepted: true });
       if ("redirect" in r) window.location.assign(r.redirect);
       else setSaid(r.error);
     } finally {
@@ -124,7 +126,9 @@ export function CheckoutReview({ order }: { order: ReviewOrder }) {
               aria-describedby={error ? `${id}-err` : undefined}
               aria-invalid={error ? true : undefined}
             />
-            <span>I have read the licence for the {order.editionName.toLowerCase()} edition and accept it.</span>
+            <span>
+              I have read the summary of the proposed licence for the {order.editionName.toLowerCase()} edition. The full licence text is provided before any purchase.
+            </span>
           </label>
           {error ? (
             <p id={`${id}-err`} className={s.acceptError}>

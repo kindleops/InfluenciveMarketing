@@ -10,13 +10,14 @@
 
 import type { EditionId } from "@/content/labs/products";
 
+/** What the browser may say: which product and edition, and that the box
+    was ticked. Which licence terms version was shown, and when it was
+    accepted, are decided and recorded by the server, never taken from the
+    client. */
 export type CheckoutRequest = {
   product: string;
   edition: EditionId;
-  /** The licence text version the buyer accepted (recorded before payment). */
-  licenceTerms: string;
-  /** ISO time of acceptance, as the browser saw it; the server records its own. */
-  acceptedAt: string;
+  accepted: true;
 };
 
 export type CheckoutResult = { redirect: string } | { error: string };
