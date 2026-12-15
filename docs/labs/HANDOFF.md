@@ -214,7 +214,8 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 3. When the founder approves a release: write the release manifest (`infra/RELEASE-MANIFEST.md`), move the routes from `/preview/labs` to `/labs` (doc 23 P7: about 220 hard-coded paths), and apply the asset headers.
 4. Run the founder-assisted hardware checklist (doc 35) and record the results in doc 15.
 5. Address the deferred low items in `reviews/review-technical-3.md`, doc 17 §9 and the licence gaps in doc 32.
-6. Commercial work follows doc 36; Labs supplies product packages and catalogue rows, Phase II builds the shared platform.
+6. Open compatibility findings (doc 15 §6): on software WebGL the homepage blocks the main thread for several seconds (suggestion: keep the poster when a software renderer is detected); the sun slider has no visible thumb in forced colours; the command-palette Experience moves focus on load; the shipped `citation-answer` forced-colours fix needs a versioned component change; small tap targets listed there. To re-run `labs-verify` and Firefox, the environment must allow ui.shadcn.com and the Playwright browser download hosts.
+7. Commercial work follows doc 36; Labs supplies product packages and catalogue rows, Phase II builds the shared platform.
 
 ## 11. What changed on 15 Dec (F-17D)
 
@@ -226,4 +227,4 @@ Every workstream was reviewed by an independent reviewer before it was integrate
 - Fenwright renamed Fenholm, with redirects (doc 20 §6).
 - Homepage Light room: lit upper frame and filtered edge artefacts, tuned after a creative review.
 - Exhibition posters no longer vanish on hover or focus.
-- Compatibility round across Chromium, Firefox and WebKit with device emulation (doc 15) and the founder hardware checklist (doc 35): in progress at the time of this update.
+- Compatibility round (doc 15 §6): 55 Labs URLs plus the redirects on Chromium with phone, tablet and desktop profiles and emulations, and on WebKitGTK (Safari's engine family, not Safari). Four contained fixes (phone fit of both guideline sheets, palette tap targets, forced-colours selected states). **Not run:** Firefox (its browser download was refused by the container network) and the registry install check `labs-verify` (`shadcn` needs ui.shadcn.com, also refused); the 14 Dec results for both stand. Founder hardware checklist: doc 35.
