@@ -39,14 +39,15 @@
   padding-inline-end: 12px; border-inline-end: 1px solid var(--line2);
   font: 500 12px/1 var(--s3-mono); font-variant-numeric: tabular-nums; color: var(--mute);
 }
-/* Two voices in one headline: the statement in heavy, condensed Archivo,
-   the answer in a light weight at normal width, in titanium. */
+/* The answer half of each headline keeps the heavy, condensed voice of
+   the statement and steps back in titanium (raised from the old dim grey
+   for contrast). */
 .h2 {
   margin: 0; font-family: var(--s3-sans); font-weight: 640; font-stretch: 88%;
   font-size: clamp(36px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.03em; color: #f4f3ef; text-wrap: balance;
   font-kerning: normal; font-optical-sizing: auto;
 }
-.h2 span { color: #8d8a84; font-weight: 340; font-stretch: 96%; letter-spacing: -0.035em; }
+.h2 span { color: #8d8a84; }
 
 /* Heads rise into place as they enter the viewport. Scroll-linked, so the
    state always matches the scroll position and nothing waits on a timer. */
@@ -137,7 +138,7 @@
 /* ---- Ways in ------------------------------------------------------------ */
 .ways { padding-block: clamp(96px, 12vw, 180px); border-block-start: 1px solid var(--line); background: radial-gradient(70% 60% at 50% 100%, rgb(47 91 255 / 0.12), transparent 70%); }
 .waysTitle { margin: 0 0 clamp(40px, 5vw, 72px); max-inline-size: 16ch; font-weight: 660; font-stretch: 84%; font-size: clamp(44px, 7vw, 112px); line-height: 0.94; letter-spacing: -0.035em; color: #f4f3ef; }
-.waysTitle span { color: #8d8a84; font-weight: 340; font-stretch: 96%; }
+.waysTitle span { color: #8d8a84; }
 
 /* "What do you need help with?" A native radio group drawn as chips. */
 .need { margin: 0 0 28px; padding: 0; border: 0; min-inline-size: 0; display: grid; gap: 16px; }
