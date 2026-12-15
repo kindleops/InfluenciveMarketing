@@ -29,3 +29,31 @@ downloadable documents and kits; Academy moves to Phase 4. **Founder.**
 Labs writes only to `claude/ascervon-labs`; Phase II writes only to its own branch. Phase II
 merges first, then Labs. No Labs code enters `main` or a public registry until the founder
 approves publication and licensing (F-14D-P2A §09).
+
+## Commerce foundation: who builds it (15 Dec, evening)
+
+The founder's directive F-18D to Labs (recorded on `claude/ascervon-labs` as
+`docs/labs/DIRECTIVE-F18.md`, commit c46bc4e) asks Labs to implement one identity, catalogue
+and entitlement system in test mode, reusing shared infrastructure. That is phases 0 to 2 of
+`COMMERCE-ECOSYSTEM.md`. Agreed with the Labs session:
+
+- **Labs builds phases 0 to 2 of this design** on `claude/ascervon-labs`, as reviewable
+  commits. The Phase II owner reviews every commit, may veto schema names, and integrates on
+  `claude/festive-cerf-uiau60` only after review, Phase II first.
+- **Security boundaries, each with failing tests on SQLite and Postgres:** a `customer` never
+  passes `requireStaff`, `requirePortal` or `requireClient`; self-signup creates `customer`
+  only; entitlements are written only by verified webhooks and staff tools; `/account`
+  metadata runs its guard first (the c549b66 rule, extended in
+  `tests/domain/private-metadata.cjs`); webhook signatures are checked on the raw body, with
+  replay and tamper tests.
+- **Money and messaging:** test mode with a local simulated Stripe; no keys, no live calls; no
+  price amounts in code, fixtures, seeds or docs; marketing sending off behind the three locks
+  (COMMERCE-ECOSYSTEM §7).
+- **Shared files** (`next.config.ts`, `src/proxy.ts`, the root layout, `(site)`, `package.json`)
+  change only through a patch to the Phase II owner. Turnstile and CSP changes stay deferred.
+- **Schema** (Labs doc 40, 273b23a): migrations 0010 to 0013. The SQLite rebuild that widens
+  `users.kind` uses a runner flag that turns foreign keys off for that migration only, checks
+  `foreign_key_check` inside the transaction and restores them in `finally`, with tests that
+  existing users, sessions and memberships survive unchanged. `email_tokens` stores hashes,
+  expiries and single use. `companies.origin` keeps self-serve buyers out of CRM lists.
+  `invoices.order_id` joins the one ledger: an invoice has exactly one source.
