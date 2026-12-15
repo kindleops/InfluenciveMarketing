@@ -83,8 +83,8 @@ session is assigned a different branch name, branch from the tip of this one.
 |---|---|
 | Live site (untouched by Phase II previews) | `/`, `src/app/(site)/`, `src/components/home/*` |
 | **Homepage refinement (the current foundation)** | `/preview/home` (Hero A), `src/components/stage3/home2/*` |
-| Alternative hero concepts (kept privately, not on the homepage) | `/preview/home/hero/{b,c}`, `/preview/home/concept/{a,b,c}` |
-| Earlier Stage 3 homepage (superseded) | `/preview/home-stage3` |
+| Alternative hero concepts (kept privately, not on the homepage) | `/preview/home/hero/{b,c}` |
+| Retired from the build (Wave 1), kept in git history | `/preview/home-stage3` and `/preview/home/concept/{a,b,c}`: restore with `git checkout 8ee4138 -- src/app/preview/home-stage3 src/app/preview/home/concept src/components/stage3/home src/components/stage3/concepts public/stage3/concepts public/stage3/home` |
 | Five other flagships | `/preview/{backend-engineering,ai-agents,seo,hospitality,biluxr}`, `src/components/stage3/<slug>/` |
 | Preview gate | `src/app/preview/layout.tsx`. Requires `STAGE3_PREVIEW=on`, sets noindex, and is never on in production |
 | Shared tokens | `src/components/stage3/tokens.css` |

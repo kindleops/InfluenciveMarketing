@@ -1704,12 +1704,6 @@
   "auth": null
  },
  {
-  "route": "/preview/home-stage3",
-  "family": "preview",
-  "tier": "deep",
-  "auth": null
- },
- {
   "route": "/preview/home/hero/b",
   "family": "preview",
   "tier": "deep",
@@ -1717,24 +1711,6 @@
  },
  {
   "route": "/preview/home/hero/c",
-  "family": "preview",
-  "tier": "deep",
-  "auth": null
- },
- {
-  "route": "/preview/home/concept/a",
-  "family": "preview",
-  "tier": "deep",
-  "auth": null
- },
- {
-  "route": "/preview/home/concept/b",
-  "family": "preview",
-  "tier": "deep",
-  "auth": null
- },
- {
-  "route": "/preview/home/concept/c",
   "family": "preview",
   "tier": "deep",
   "auth": null

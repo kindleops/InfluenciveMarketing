@@ -2,7 +2,7 @@
 
 Directive: "Homepage Executive Creative Review" (§02–§11).
 
-**Status:** proposal only. Nothing here is built on the homepage until the founder selects a hero concept and approves the sequence. The three hero prototypes are at `/preview/home/concept/a`, `/b` and `/c`.
+**Status:** proposal only. Nothing here is built on the homepage until the founder selects a hero concept and approves the sequence. The three hero prototypes were at `/preview/home/concept/a`, `/b` and `/c`; they were retired from the build in Wave 1 and are kept in git history (restore from 8ee4138).
 
 ## The diagnosis this answers
 

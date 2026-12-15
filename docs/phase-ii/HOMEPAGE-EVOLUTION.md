@@ -16,7 +16,7 @@ Phase II refines it. It does not replace it.
 - **Phase II refinement:** `/preview/home` (`src/components/stage3/home2/*`, Hero A) is where the refinement happens.
 - **Alternative hero concepts:** they are kept privately for possible future use and are not on the homepage:
   - `/preview/home/hero/b`, `/preview/home/hero/c`;
-  - `/preview/home/concept/{a,b,c}`.
+  - `/preview/home/concept/{a,b,c}`, retired from the build in Wave 1 and kept in git history (restore from 8ee4138: `src/app/preview/home/concept`, `src/components/stage3/concepts`, `public/stage3/concepts`).
 - **Superseded storyboard:** the nine-chapter restructure in [HOMEPAGE-STORYBOARD.md](HOMEPAGE-STORYBOARD.md) is superseded. Its craft notes (distinct product identities, populated opening frames, typography) still apply. Its section merges and reordering do not.
 
 ## Restoration path
