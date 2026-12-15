@@ -33,6 +33,16 @@ Read through the GitHub API and the repository itself:
 | Security features | Secret scanning and push protection are free on public repositories; on private repositories of a personal account they may need a paid GitHub plan | Possible loss of automatic secret scanning | Check Settings → Code security after switching; see section 4. |
 | Plan-gated features | Branch protection rules, rulesets, wikis and Pages on private repositories need a paid GitHub plan on personal accounts (GitHub's published plan terms; confirm on the settings page) | Any protection rules on `main` stop being enforced on the free plan | Check Settings → Branches before switching. If rules exist and matter, decide whether a paid plan is needed. |
 
+**Phase II's answer (15 Dec).** The Phase II owner confirmed that nothing on their side relies
+on the repository being public: no GitHub deployments and no Actions workflows. Their session
+also cannot read the webhooks or Pages settings, so neither session can confirm whether
+Cloudflare Workers Builds or Vercel was ever connected. Their handoff says there are no
+Workers Builds and that deploys run only from the founder's machine. The code keeps legacy
+Vercel support (`VERCEL_ENV`, an `x-vercel` bypass header in `e2e/global-setup.ts`), but there
+is no evidence a Vercel project was connected. **The founder's check of the GitHub app
+installations and the Cloudflare dashboard (section 4, step 1) is therefore the one remaining
+verification before switching.**
+
 No Labs code depends on public GitHub URLs: Labs static files are served by the gated route
 `/preview/labs/files/[...path]`, and the shadcn registry JSON lives in `labs-static/r/`.
 

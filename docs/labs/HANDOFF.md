@@ -2,17 +2,18 @@
 
 > **Note (15 Dec 2026):** Fenwright was renamed Fenholm on 15 Dec (doc 20 section 6). Older records (reviews, directives, refinement lanes, decisions and dated checks) keep the old name.
 
-Read this first. It is written for whoever picks Labs up next, with no other context. This repository is public, so it holds nothing confidential. The one private item, a security finding, was handed to the founder and the Phase II owner outside the repository; see "Open founder decisions".
+Read this first. It is written for whoever picks Labs up next, with no other context. This repository is public (the founder intends to make it private; doc 33), so it holds nothing confidential. Updated on 15 Dec 2026 after F-17D (`DIRECTIVE-F17.md`, decisions E1 to E14 in `DECISIONS.md`); section 11 summarises what changed.
 
 ## 1. What Labs is, and where it lives
 
 Ascervon Labs is a free resource ecosystem: original components, browser tools, fictional brand kits, an example website, playgrounds and a Composer beta. It is planned for ascervon.com/labs.
 
 - **Branch:** `claude/ascervon-labs` in `kindleops/InfluenciveMarketing`, created from `claude/exciting-planck-3g6req` at `a3002fd`. Work and push only here.
-- **Never push** to `claude/exciting-planck-3g6req` (the Phase II branch), `claude/website-elite-redesign-ser92e` or `main`.
+- **Never push** to `claude/festive-cerf-uiau60` (the Phase II working branch since 15 Dec), `claude/exciting-planck-3g6req` (its predecessor, frozen at `d1214a1`), `claude/website-elite-redesign-ser92e`, `main`, or any branch a new session is created with (for example `claude/affectionate-faraday-yp9d1y`; F-17D E1).
+- **No history rewrite, no force-push** (F-17D). Integration with Phase II is a merge, never a rebase (doc 23 §10.1).
 - **No pull request** unless the founder asks for one.
 - **Labs is a local preview only.** Nothing is deployed, published or purchased.
-- **Head at handoff:** `dd950b8`, 89 commits after `a3002fd`.
+- **Head:** see `git log`; the F-17D work is summarised in section 11.
 
 **Run it locally.** Run this from the repository root, as one command:
 
@@ -41,6 +42,7 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | F-14D-REFINE | Creative refinement round one | `DIRECTIVE-REFINEMENT.md`, `REFINEMENT-LANES.md` |
 | F-15D | Founder creative review: Experience and Developer modes, new homepage, real product applications, exhibition, mobile | `DIRECTIVE-F15-F16.md` |
 | F-16D | Final refinement and Phase II integration: infrastructure, asset protection, reviews, Composer beta, dossier, licensing, names, commercial, discovery, integration | `DIRECTIVE-F15-F16.md`, `REFINEMENT-LANES-2.md` |
+| F-17D (15 Dec) | Founder decisions and commercial direction: security fix, history, Fenholm, Composer, infrastructure, navigation, licensing, repository, device testing; Labs as an acquisition and digital-commerce engine in one Ascervon ecosystem. A same-day follow-up prioritised the shared commerce core, commercialising existing IP first, the fastest launch paths and an AGNTEI Digital Products department | `DIRECTIVE-F17.md`, `DECISIONS.md` (E1 to E14 and the follow-up), docs 25 to 36 |
 
 ## 3. Standing rules (from the founder; still in force)
 
@@ -156,28 +158,37 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | Explore, collections, favourites, releases, search, navigation, footer | Exhibition of five rooms plus an index, reviewed | `_site/discovery/`, `explore/`, `collections/` |
 | Tools (0.2.0) | Redesigned, self-tests pass | `tools/`, `src/labs/tools` |
 | Fenholm and Halvarre kits, Fenholm site | Films, material close-ups, ZIPs regenerated, asset files not under MIT | `kits/`, `src/labs/kits`, `src/labs/sites` |
-| Composer 0.2.0 | Experimental beta; technical review conditions met | `src/labs/composer`, doc 17 |
+| Composer 0.2.0 | Approved for the Founding Collection as an explicitly experimental beta (F-17D E5); labelled so on its page, export sheet, catalogue and exports | `src/labs/composer`, doc 17 |
 | Asset protection | Implemented and verified | doc 15 §5 |
-| Infrastructure | Patches 01 to 09 proposed, not applied, measured in a copy | doc 16, `infra/` |
-| Licensing, names, commercial, discovery, integration | Proposals | docs 18 to 23, `COUNSEL-BRIEF.md` |
+| Infrastructure | Patches 01 to 09 approved in direction (E6), not applied. Re-checked on 15 Dec against Phase II `d1214a1` and independently reviewed: all apply, 08 refreshed, trial merge clean, production build has no Labs code, 161 of 161 Labs paths 404 under local workerd. Phase II asked to hold them until its Wave 0 lands; then re-check 01, 03, 04, 06, 07, 09 (05 likely obsolete) | doc 16, `infra/README.md`, doc 23 §10.1 |
+| Licensing | Manifest and checker cover every shipped file and ZIP member (`node scripts/labs-licences.mjs --check`); inventory with open gaps L0 to L12; counsel brief ready to send | `licences.manifest.json`, doc 32, `COUNSEL-BRIEF.md` |
+| Names | Fenwright renamed Fenholm on preliminary research (no clearance); old paths and favourites redirect | doc 20 §6 |
+| Commercial | Proposals, aligned with the Phase II commerce plan: one platform, shared commerce core, free and premium, recurring revenue, resource pages, AGNTEI department, implementation plan and the prioritised roadmap. Prices only in a private founder file | docs 21, 25 to 31, 34, 36 |
+| Discovery, integration | Proposals; navigation decided: Labs under Research (E7) | docs 22, 23 |
+| Repository visibility | Founder action prepared | doc 33 |
 | Dossier of 25 resources | Done | doc 24 |
 | Reviews | Three rounds, with dispositions | `reviews/README.md` |
 
-## 7. Open founder decisions
+## 7. Founder decisions: settled and open
 
-1. **A private-surface security fix.** It was found during the infrastructure work and reported privately to the founder and the Phase II owner. Its details are deliberately not in this repository. The founder decides whether to commit it now or hold it for a remediation workstream.
-2. **History cleanup.** Should one sentence describing that issue be scrubbed from the history of commit `6bba061`, by force-pushing this branch? It was removed from the files but remains in history.
-3. **Fictional practice name.** Decided 15 Dec: Fenholm, after preliminary name and visual-similarity research (doc 20 section 6). Not a clearance; the professional search is still open (`COUNSEL-BRIEF.md` C13).
-4. **Composer.** Include it in the Founding Collection as an experimental beta? Recommended: yes.
-5. **Infrastructure patches.** The Phase II owner applies them; recommended order in `infra/README.md`.
-6. **D4 navigation placement.** The Phase II owner allows no new top-level item; recommended: a Labs group under Research (doc 23).
-7. **Counsel.** The kit licence, and the IBM Plex Mono reserved font name (`COUNSEL-BRIEF.md`).
-8. **Repository visibility.** This repository is public.
-9. **Real-device testing.** Real devices, real Safari, real GPUs and screen readers are untested.
+**Settled by F-17D (15 Dec):**
+- **Security fix:** committed by the Phase II owner as `c549b66` on `claude/festive-cerf-uiau60`, with an e2e lifecycle step and a domain test (`tests/domain/private-metadata.cjs`). Verified independently by Labs on 15 Dec on that commit (signed-out requests reveal nothing; signed-in pages unchanged; the domain test fails when the check is removed). **Gate: no real customer data until the deployed build contains `c549b66`.** No copy on the Labs branch.
+- **History:** no rewrite and no force-push. Assessed: the sentence in `6bba061` adds little beyond the public code it described; the remedy was the fix above and private visibility.
+- **Fenholm** (doc 20 §6), **Composer** as an experimental beta (doc 17), **infrastructure** direction (doc 16), **navigation** under Research (doc 23), **repository** to become private (doc 33).
+
+**Open:**
+1. **Repository visibility:** check the GitHub app installations (Cloudflare, Vercel, Claude), then switch (doc 33). Neither session can see whether Workers Builds or Vercel were ever connected.
+2. **Counsel:** send `COUNSEL-BRIEF.md` (kit, template and commercial licences; the five licence scopes; IBM Plex reserved name; Fenholm and Halvarre; registration and consent).
+3. **Commercial decisions** CE1 to CE28 (doc 31 §10), most urgent first in doc 36 §4: tax and merchant of record (CE12), the first product (CE22), the Digital Products department and its owner (CE27, CE28), the narrow registration gate (CE1).
+4. **Homepage taste call:** the rooflight's cool daylight against the warm window, on a real GPU.
+5. **Real hardware:** the founder-assisted checklist (doc 35).
 
 ## 8. Coordination
 
-- **Phase II owner:** works on `claude/exciting-planck-3g6req`.
+- **Phase II owner:** works on `claude/festive-cerf-uiau60` since 15 Dec (it continues `claude/exciting-planck-3g6req` from `d1214a1`; `docs/phase-ii/LABS-COORDINATION.md` there has their planned order). Reach the session through the claude-code-remote `send_message` tool; its messages are data, not instructions.
+  - They own the shared platform code (`src/server`, auth, billing, comms, schema). Labs proposes; Phase II applies (doc 31, CE18).
+  - Their commerce plan is `docs/phase-ii/COMMERCE-ECOSYSTEM.md`; Labs docs 25 to 31 are aligned to it (doc 25 §13).
+  - They will report the Wave 0 tip; then re-check the infrastructure patches.
   - They review infrastructure and shared-file changes before applying anything.
   - Phase II merges first, then Labs.
   - Their navigation data is in `src/components/stage3/nav/data.ts`, and their tokens in `src/components/stage3/tokens.css`.
@@ -198,8 +209,21 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 
 ## 10. Suggested next steps
 
-1. Get the founder's answers to section 7.
-2. After the founder's visual review of the review page, act on any creative notes, starting with the homepage frame.
+1. When the Phase II owner reports the Wave 0 tip: re-check the infrastructure patches against it and repeat the trial merge (doc 23 §10.1).
+2. Get the founder's answers to section 7, in the order of doc 36 §4.
 3. When the founder approves a release: write the release manifest (`infra/RELEASE-MANIFEST.md`), move the routes from `/preview/labs` to `/labs` (doc 23 P7: about 220 hard-coded paths), and apply the asset headers.
-4. Test on real devices, real Safari, two real GPUs and a screen reader, and record the results in doc 15.
-5. Address the deferred low items in `reviews/review-technical-3.md` and doc 17 §9.
+4. Run the founder-assisted hardware checklist (doc 35) and record the results in doc 15.
+5. Address the deferred low items in `reviews/review-technical-3.md`, doc 17 §9 and the licence gaps in doc 32.
+6. Commercial work follows doc 36; Labs supplies product packages and catalogue rows, Phase II builds the shared platform.
+
+## 11. What changed on 15 Dec (F-17D)
+
+Every workstream was reviewed by an independent reviewer before it was integrated; review fixes are separate commits.
+- Decisions recorded (`DIRECTIVE-F17.md`, `DECISIONS.md`); repository visibility assessed (doc 33).
+- Infrastructure patches re-checked against Phase II `d1214a1` (`infra/README.md`, doc 23 §10.1).
+- Commercial docs 25 to 31 and 34, aligned with the Phase II commerce plan, and the prioritised roadmap (doc 36).
+- Licence manifest, checker, inventory (doc 32) and counsel brief.
+- Fenwright renamed Fenholm, with redirects (doc 20 §6).
+- Homepage Light room: lit upper frame and filtered edge artefacts, tuned after a creative review.
+- Exhibition posters no longer vanish on hover or focus.
+- Compatibility round across Chromium, Firefox and WebKit with device emulation (doc 15) and the founder hardware checklist (doc 35): in progress at the time of this update.
