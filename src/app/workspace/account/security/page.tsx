@@ -7,7 +7,9 @@ import { mfaRequiredFor, mfaStatus } from "@/server/auth/mfa";
 import { staffCan, STAFF_LABEL } from "@/server/auth/roles";
 import { AccountForm } from "@/components/account/AccountForm";
 import { beginMfaAction, changePasswordAction, confirmMfaAction, disableMfaAction, issueResetLinkAction, revokeOtherSessionsAction, revokeSessionAction } from "../../security-actions";
+import { signOut } from "../../auth-actions";
 import s from "@/components/account/account.module.css";
+import nav from "./security.module.css";
 
 export const metadata: Metadata = { title: "Account security" };
 export const dynamic = "force-dynamic";
@@ -28,10 +30,30 @@ export default async function Security({ searchParams }: { searchParams: Promise
   const sessions = await listSessions(db, me.id, await sessionToken());
   const staff = staffCan(me.role, "users.manage") ? await db.all<{ id: string; name: string; email: string; staff_role: string; mfa_enabled_at: string | null }>("SELECT id, name, email, staff_role, mfa_enabled_at FROM users WHERE kind = 'staff' AND status = 'active' ORDER BY name") : [];
   const forced = (await searchParams).required === "1" && required && !status.enabled;
+  // The workspace opens for this account once two-step verification is on
+  // (or when its role does not require it). Until then the way out is to
+  // sign out: a link to /workspace would only bring the user back here.
+  const opens = status.enabled || !required;
 
   return (
     <main className={s.page}>
       <div className={`${s.card} ${s.wide}`}>
+        {/* This page sits outside the workspace shell (it must work before
+            MFA enrolment), so it carries its own route back. */}
+        <nav className={nav.bar} aria-label="Account">
+          {opens ? (
+            <Link href="/workspace" className={nav.back}>
+              <span aria-hidden="true">←</span> Back to the workspace
+            </Link>
+          ) : (
+            <span className={nav.waiting}>Workspace · opens after two-step verification</span>
+          )}
+          <form action={signOut}>
+            <button type="submit" className={`${s.ghost} ${nav.signOut}`}>
+              Sign out of the workspace
+            </button>
+          </form>
+        </nav>
         <div>
           <h1 className={s.title}>Account security</h1>
           <p className={s.lead}>
