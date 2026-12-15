@@ -13,6 +13,7 @@ Attribution key:
 - **F-14D-ECR**: founder message, 14 Dec 2026, "Homepage Executive Creative Review".
 - **F-14D-CORR**: founder message, 14 Dec 2026, "PHASE II CREATIVE DIRECTION CORRECTION" (governing; verbatim in PHASE-II-DIRECTIVE §G).
 - **F-15D-FOUND**: founder message, 15 Dec 2026, a recording of `/preview/home` (Hero A), captioned "Now the newest one you built before. This one".
+- **F-15D-APPROVE**: founder message, 15 Dec 2026, "Homepage Approval & Comprehensive Website Refinement" (governing; PHASE-II-DIRECTIVE §I).
 - **F-13D-LABS**: founder message, 13 Dec 2026, "Ascervon Labs" (worked on branch `claude/ascervon-labs`).
 
 Values (prices, margins) are deliberately omitted here: the repository is public. They live
@@ -88,11 +89,15 @@ Recorded from the founder's written messages. Nothing here was clicked in a stud
 | Governing rule | "EVOLUTION, NOT REPLACEMENT." Preserve the structure, the hero, live interfaces, glass, depth and motion. Make each example interface a distinct product. Reject any change that is less impressive than the original. Keep a restoration path. | F-14D-CORR §01 to §06 |
 | Foundation to evolve | `/preview/home` with Hero A, as built before the concepts. The live `/` is not it. | F-15D-FOUND |
 | Homepage evolution | **Done, awaiting founder review** (CURRENT-STATE; `docs/phase-ii/HOMEPAGE-EVOLUTION.md`). Restoration baseline `d9c89b6`. | F-14D-CORR |
-| §05: every other page | **Not started.** Waiting on the founder's answer: proceed now, or review the homepage first. | F-14D-CORR §05 |
+| §05: every other page | **Approved to proceed, 15 Dec.** Same section-by-section method on every remaining page, with the homepage as the quality benchmark. Every page audited as preserve / refine / reconstruct / remove. No silent exclusions. | F-14D-CORR §05, F-15D-APPROVE §01, §03 |
+| Homepage evolution | **Approved** as the authoritative creative direction. No further homepage concepts. | F-15D-APPROVE |
+| Headline typography | Review the recurring white-and-grey sentence treatment; more intentional variation without losing the identity. No broad global redesign. | F-15D-APPROVE §05 |
+| Confidential engineering item | **Approved to commit** if technically sound, independently verified and consistent with existing authorization boundaries, as its own commit with regression coverage. Details stay in the private note. | F-15D-APPROVE §06 |
+| Commerce ecosystem | New planning workstream: one account, entitlement, subscription, catalog, billing and CRM architecture for Consulting, Labs, Studio, Intelligence, Marketplace and Academy; consent-based capture; phased, without delaying the services launch; not six platforms. | F-15D-APPROVE §07 |
+| Labs | Coordinate the outstanding Labs decisions with the Phase II owner; protect unpublished Labs assets from public access. | F-15D-APPROVE §06 |
 
 ## Pending or awaiting the founder
 - The old-account Creative Audit Studio archive (not received in this session).
-- Homepage evolution review, and the go-ahead for §05 (every other page).
 - One confidential item, covered in the private handoff note and not in this repository.
 - Ascervon Labs decisions still open: see "Open founder decisions" in `docs/labs/HANDOFF.md` on `claude/ascervon-labs`.
 - Final typography (after rendered comparison).

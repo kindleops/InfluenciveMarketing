@@ -436,3 +436,198 @@ the Labs session, which reports it was already implemented on `claude/ascervon-l
 - An earlier request, "Remove the demo header so looks cleaner", was ambiguous: it was not
   clear which header was meant. It was never actioned and was superseded by G. Ask the
   founder if it still applies.
+
+## I. 15 Dec 2026: "Homepage Approval & Comprehensive Website Refinement" (F-15D-APPROVE; governing; verbatim except one redaction)
+One sentence pair in §06 concerns a confidential engineering item. It is replaced below by
+"[confidential engineering item: see the founder's private note]" because this repository
+is public. Everything else is verbatim.
+
+> ASCERVON — PHASE II
+>
+> Homepage Approval & Comprehensive Website Refinement
+>
+> The final homepage recordings have been reviewed.
+>
+> The refined homepage is approved as the authoritative creative direction for Phase II.
+>
+> Preserve the existing structure, hero, animated interfaces, cinematic atmosphere, section order and technological sophistication.
+>
+> Do not commission additional homepage concepts.
+>
+> 01 — Proceed across the entire website
+>
+> Immediately begin applying the same section-by-section evolutionary refinement process to every remaining page.
+>
+> Use the completed homepage as the creative quality benchmark.
+>
+> Audit every existing page and determine which elements should be:
+>
+> * Preserved.
+> * Refined.
+> * Reconstructed.
+> * Removed.
+>
+> Do not replace strong experiences unnecessarily.
+>
+> Preserve functional sophistication while improving visual craftsmanship.
+>
+> 02 — Individual software product identities
+>
+> Every service demonstration must feel like an independently designed premium software product.
+>
+> The hotel front-desk application, differentiated pillar interfaces and ivory workflow builder demonstrate the intended direction.
+>
+> Continue eliminating repetitive dark dashboards, generic cards, artificial interfaces, excessive labels and formulaic visual treatments.
+>
+> Improve typography, composition, materials, dimensionality, realistic application states, interaction quality and motion.
+>
+> 03 — Review every page
+>
+> Include all:
+>
+> * Services.
+> * Industries.
+> * Solutions.
+> * Managed services.
+> * Portfolio.
+> * Research.
+> * Insights.
+> * Comparisons.
+> * Alternatives.
+> * Locations.
+> * Use cases.
+> * Service-by-industry pages.
+> * Ascervon Intelligence.
+> * Project Architect.
+> * Client workspace.
+> * Staff workspace.
+> * Authentication.
+> * Supporting and legal pages.
+>
+> Maintain the complete route inventory.
+>
+> Do not silently exclude pages.
+>
+> Review actual rendered experiences on desktop and mobile.
+>
+> 04 — Creative regression protection
+>
+> Continue the successful homepage methodology:
+>
+> * Preserve original implementations in version control.
+> * Maintain independently reversible section-level commits.
+> * Capture before-and-after evidence.
+> * Require independent creative review.
+> * Identify where refinements are weaker than their originals.
+> * Correct genuine creative regressions.
+> * Preserve technical functionality and performance.
+>
+> Do not mistake passing automated tests for visual approval.
+>
+> 05 — Global refinement
+>
+> Review repetitive headline typography, especially the recurring white-and-gray sentence treatment.
+>
+> Introduce more intentional typographic variation without losing Ascervon’s identity.
+>
+> Refine global spacing, navigation, material treatments, motion, accessibility and micro-interactions.
+>
+> Do not initiate another broad global redesign.
+>
+> 06 — Outstanding engineering decisions
+>
+> [confidential engineering item: see the founder's private note]
+>
+> Restore the private Creative Audit Studio and preserve its review history, screenshots, recordings and founder feedback functionality.
+>
+> Coordinate all outstanding Labs decisions with the Phase II owner.
+>
+> Protect unpublished Labs assets from public access.
+>
+> Continue using our existing paid Cloudflare account.
+>
+> 07 — Establish the commercial ecosystem workstream
+>
+> While Phase II refinement continues, establish a separate planning workstream for Ascervon’s scalable digital commerce and recurring revenue ecosystem.
+>
+> The intended architecture includes:
+>
+> * Ascervon Consulting.
+> * Ascervon Labs.
+> * Ascervon Studio.
+> * Ascervon Intelligence.
+> * Ascervon Marketplace.
+> * Ascervon Academy.
+>
+> Evaluate the existing implementation and identify reusable capabilities supporting:
+>
+> * Free premium resources.
+> * Email-gated downloads.
+> * Premium components.
+> * Branding kits.
+> * Website templates.
+> * Software starter kits.
+> * Digital documents.
+> * Automation kits.
+> * Professional education.
+> * Interactive business tools.
+> * Paid memberships.
+> * Recurring software subscriptions.
+> * Commercial licensing.
+> * Automated lifecycle marketing.
+> * Customer acquisition.
+> * Professional service conversion.
+>
+> Develop one unified account, entitlement, subscription, product catalog, billing and CRM architecture.
+>
+> Prioritize genuinely useful public content, transparent email capture and consent-based marketing.
+>
+> Establish a phased commercial implementation plan without delaying the initial services launch.
+>
+> Do not immediately build six separate platforms.
+>
+> 08 — Final engineering verification
+>
+> Rerun the complete end-to-end suites on the final implementation commit before integration approval.
+>
+> Preserve the existing security, commercial, authentication and tenant isolation safeguards.
+>
+> Repeat representative performance measurements rather than relying exclusively on single-run results.
+>
+> Maintain accurate distinctions between implemented, verified, simulated, proposed and production-ready functionality.
+>
+> Execution boundaries
+>
+> Do not deploy publicly, purchase additional resources, change DNS, activate paid AI services, publish unapproved pricing or expose private assets.
+>
+> The existing security, branding, legal and commercial launch gates remain in effect.
+>
+> FINAL DIRECTIVE
+>
+> The homepage creative direction is established.
+>
+> We are no longer searching for a visual identity.
+>
+> We are refining and completing the extraordinary technology ecosystem we have already built.
+>
+> Bring every page up to the homepage’s creative standard.
+>
+> Preserve technological sophistication.
+>
+> Eliminate generic execution.
+>
+> Establish the foundations for scalable digital commerce and recurring revenue.
+>
+> Prioritize completion and commercial readiness.
+>
+> ASCERVON
+>
+> BUILD. AUTOMATE. GROW.
+>
+> Proceed.
+
+**What this settles:** the homepage evolution is approved (NEXT-ACTIONS §1 is answered:
+proceed with §05 across every page). It also answers the timing question on the
+confidential item, adds the commerce ecosystem planning workstream, and asks again for the
+Creative Audit Studio restoration (the archive has still not reached any session).
+**Still open:** the Labs history question and the "demo header" question (§H).
