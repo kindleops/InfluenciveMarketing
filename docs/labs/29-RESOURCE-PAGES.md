@@ -411,7 +411,7 @@ sitemap) only to published pages. Two rules were seen to fail when broken on pur
 the partial-release filter turned off (57 errors), and with the social images left on the
 `/preview` file route (396 errors).
 
-**Result on 15 Dec, after the review fixes:** passes. 43 pages: 32 indexable, 11 not
+**Result on 15 Dec, after the review fixes** (before Labs Pro joined the table; section 11.10 has the current figures): passes. 43 pages: 32 indexable, 11 not
 (favourites, two print versions, eight inner pages of the Fenholm site); 29 in the sitemap at
 a full release. Closest pair of descriptions 0.15. Release mode: 43 of 43 pages resolve in
 each of the three builds; 0, 43 and 33 pages published, with sitemaps of 0, 29 and 20 URLs.
@@ -505,7 +505,8 @@ Raw runs are not committed; `node scripts/labs-seo.mjs --lcp --out <file>` repro
   (P7) changes `LABS_ROUTE_BASE` and, with it, the catalogue, collection and Fenholm paths
   (`--check` fails until they agree); regenerate `lastmod.generated.json`; decide whether the
   Labs gate joins `e2e/seo.spec.ts`. In a partial release, page bodies that list resources
-  directly (the division indexes, Explore, the header menu, component Related cards) need the
+  directly (the division indexes, Explore, the header menu, component Related cards, the Pro
+  product pages' "built from" lists) need the
   same released-only filter the helper applies to structured data and links.
 - **Founder decisions:** the Fenholm site's inner routes (`noindex, follow` today, as one of the
   two options in doc 22 §5 and §16 item 1); text for the three thin division pages, after
@@ -514,3 +515,37 @@ Raw runs are not committed; `node scripts/labs-seo.mjs --lcp --out <file>` repro
 - **Still to make:** 1200 by 630 social images (doc 22 §8, owned by `labs-previews.mjs`); the
   public home of the poster files. Today the helper assumes they are served under the route
   base (`/labs/files/...` after the move); if they move elsewhere, `labsFileAt()` changes.
+
+### 11.10 Labs Pro, checkout and the library
+
+The storefront pages joined the page table when this work was moved onto the branch tip.
+Storefront files changed only where their metadata is wired: `pro/page.labs.tsx`,
+`pro/[slug]/page.labs.tsx`, `pro/checkout/page.labs.tsx` and `library/page.labs.tsx` now take
+`labsMetadata()` and place `LabsJsonLd`; nothing else in them changed.
+
+| Page | Search treatment | Structured data |
+|---|---|---|
+| Labs Pro index | Indexable once released; title and description in the search copy | CollectionPage with an ItemList of the five products (released ones only, in a partial release) |
+| Each product (5) | Indexable once released; the title from the product data, the description from `LABS_PRO_COPY` | CreativeWork with `creativeWorkStatus` "In development", its genre and `isBasedOn` the free resources it is built from. Not Product: nothing is offered, so no offers, price, ratings or reviews until a price is approved and shown on the page |
+| Checkout (order review) | `noindex, nofollow` at every stage, never in the sitemap or an ItemList: a transactional page | WebPage |
+| Library | The same: it shows example data only | WebPage |
+
+**Release gate.** A product counts as released when its catalogue status is `active` (on
+sale); the Pro index once any product is. Every product is `preview` today, so the Pro pages
+stay out of the sitemap, and after the route move they send `noindex, follow` until the
+founder releases them. Release mode marks them released in its "all" and "some" builds,
+and fails if checkout or the library ever appears in a sitemap or an ItemList, or sends
+anything but `noindex, nofollow`.
+
+**Links.** The Pro index must link to every product and each product back to the index (the
+check enforces both). Free resource pages keep the storefront's "Also in Labs Pro" line;
+`ResourceLinks` does not repeat it, and names no Pro page, so there is one link to each product
+per page and no page without a way in. `PRO` in `_site/pro/data.ts` is checked against
+`LABS_ROUTE_BASE` like the other route constants. In a partial release, the product pages'
+own "built from" lists need the released-only filter too (section 11.9).
+
+**Result on 15 Dec, on the branch tip:** `--check` passes. 51 pages: 38 indexable, 13 not
+(favourites, two print versions, checkout, library, eight inner pages of the Fenholm site); 35
+in the sitemap at a full release. Deepest page at 2 clicks; no orphans or unlisted pages;
+closest pair of descriptions 0.15; the same three thin hubs, marked not ready. Release mode:
+51 of 51 pages resolve in each build; 0, 51 and 39 published; sitemaps of 0, 35 and 24 URLs.
