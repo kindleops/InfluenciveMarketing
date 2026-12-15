@@ -197,7 +197,7 @@
 .body:focus { outline: none; border-color: var(--be-ph); box-shadow: 0 0 0 3px rgba(75, 246, 161, 0.14); }
 .bodyBar { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .hint { flex: 1 1 100%; font-family: var(--s3-mono); font-size: 11.5px; line-height: 1.45; }
-.res { padding-top: 14px; min-height: 180px; }
+.res { padding-top: 14px; min-height: 228px; }
 .resLine { margin: 0 0 8px; font-family: var(--s3-sans); font-variation-settings: "wdth" 90; font-size: 17px; font-weight: 560; display: flex; align-items: baseline; gap: 8px; }
 .code3 { font-family: var(--s3-mono); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
 .resAt { margin-left: auto; font-family: var(--s3-mono); font-size: 12px; color: var(--be-ink3); }
