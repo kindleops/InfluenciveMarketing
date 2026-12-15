@@ -12,9 +12,10 @@ import s from "./pro.module.css";
    be compared; the showcase in the middle is each category's own
    composition (passed in by the route), so they never look alike:
    head and status, the showcase, free and Pro side by side, what it is built
-   from (included free), premium previews (only when they exist), editions
-   and the proposed licence, compatibility and versioning, what is still
-   open, then the quiet route to the service. */
+   from (included free), premium previews (only when they exist), then one
+   composed block: the editions and proposed licence, with compatibility,
+   versions and what is still open set beneath them like a title block, then
+   the quiet route to the service. */
 
 export async function ProductPage({ product: p, showcase }: { product: Product; showcase: ReactNode }) {
   const n = PRODUCTS.findIndex((x) => x.slug === p.slug);
@@ -112,11 +113,11 @@ export async function ProductPage({ product: p, showcase }: { product: Product; 
           </section>
         ) : null}
 
-        <section className={s.previews} aria-labelledby="previews-h">
-          <h2 id="previews-h" className={s.sectionTitle}>
-            Premium previews
-          </h2>
-          {p.previews.length ? (
+        {p.previews.length ? (
+          <section className={s.previews} aria-labelledby="previews-h">
+            <h2 id="previews-h" className={s.sectionTitle}>
+              Premium previews
+            </h2>
             <ul className={s.previewList}>
               {p.previews.map((v) => (
                 <li key={v.src}>
@@ -134,61 +135,49 @@ export async function ProductPage({ product: p, showcase }: { product: Product; 
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className={s.previewsNone}>None yet. Everything shown on this page is the free work the product is built from. Previews of premium-only work appear here, marked as such, once that work exists.</p>
-          )}
-        </section>
+          </section>
+        ) : null}
 
         <section className={s.buy} aria-labelledby="editions-h" id="editions">
           <div className={s.buyHead}>
             <h2 id="editions-h" className={s.sectionTitle}>
-              Editions and licence
+              Editions and terms
             </h2>
             <p className={s.buyLede}>Editions differ by who may use the work and how, not by what is in it. The licence scopes are proposed and under counsel review.</p>
           </div>
           <EditionChooser options={options} checkoutBase={checkoutHref(p.slug)} />
-        </section>
-
-        <section className={s.spec} aria-labelledby="spec-h">
-          <h2 id="spec-h" className={s.sectionTitle}>
-            Compatibility and versions
-          </h2>
-          <dl className={s.specList}>
-            {p.compatibility.rows.map((r) => (
-              <div key={r.label}>
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>Versioning</dt>
-              <dd>{p.versioning.scheme}</dd>
+          <div className={s.titleBlock}>
+            <div className={s.termsCol}>
+              <h3 className={s.termsHead}>Works with</h3>
+              <dl className={s.termsList}>
+                {p.compatibility.rows.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {p.compatibility.notes.map((x) => (
+                <p key={x} className={s.termsNote}>
+                  {x}
+                </p>
+              ))}
             </div>
-            <div>
-              <dt>Updates</dt>
-              <dd>{p.versioning.updates}</dd>
+            <div className={s.termsCol}>
+              <h3 className={s.termsHead}>Versions and updates</h3>
+              <p>{p.versioning.scheme}</p>
+              <p>{p.versioning.updates}</p>
+              <p>{p.versioning.notes}</p>
             </div>
-            <div>
-              <dt>Release notes</dt>
-              <dd>{p.versioning.notes}</dd>
+            <div className={s.termsCol} data-open="">
+              <h3 className={s.termsHead}>Not decided yet</h3>
+              <ul>
+                {p.open.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
             </div>
-          </dl>
-          <ul className={s.specNotes}>
-            {p.compatibility.notes.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={s.open} aria-labelledby="open-h">
-          <h2 id="open-h" className={s.sectionTitle}>
-            Not decided yet
-          </h2>
-          <ul>
-            {p.open.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
+          </div>
         </section>
 
         <RegisterPrompt id={`product-${p.slug}`} />

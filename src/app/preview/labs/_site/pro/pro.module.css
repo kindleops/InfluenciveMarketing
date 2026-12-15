@@ -148,7 +148,6 @@
 }
 
 .status > div,
-.specList > div,
 .orderList > div,
 .account > div,
 .shelfFacts > div,
@@ -161,7 +160,6 @@
 }
 
 .status dt,
-.specList dt,
 .orderList dt,
 .account dt,
 .shelfFacts dt,
@@ -172,7 +170,6 @@
 }
 
 .status dd,
-.specList dd,
 .orderList dd,
 .account dd,
 .shelfFacts dd,
@@ -767,69 +764,98 @@
   color: var(--l-ink-3);
 }
 
-/* ---------- specifications ---------- */
+/* ---------- terms, beneath the editions ----------
+   Compatibility, versions and what is still open sit under the chooser as
+   one title block: three columns divided by hairlines, read in a glance
+   rather than as a table. */
 
-.spec {
-  margin-top: clamp(88px, 11vw, 160px);
+.titleBlock {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
-}
-
-.spec > .sectionTitle {
-  grid-column: 1 / -1;
-}
-
-.specList {
-  grid-column: 1 / 9;
-  margin: 0;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  margin-top: 36px;
   border-top: 1px solid var(--l-line-2);
 }
 
-.specList > div {
-  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.6fr);
+.termsCol {
+  min-width: 0;
+  padding: 22px 28px 0 0;
 }
 
-.specList code {
+.termsCol + .termsCol {
+  padding-left: 28px;
+  border-left: 1px solid var(--l-line);
+}
+
+.termsCol:last-child {
+  padding-right: 0;
+}
+
+.termsHead {
+  margin: 0 0 14px;
   font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 92;
   color: var(--l-ink-2);
 }
 
-.specNotes {
-  grid-column: 9 / 13;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.termsList {
+  margin: 0 0 14px;
+}
+
+.termsList > div {
   display: grid;
-  align-content: start;
-  gap: 16px;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
 }
 
-.specNotes li {
+.termsList dt {
+  font-size: 13.5px;
+  color: var(--l-ink-3);
+  font-variation-settings: "wdth" 90;
+}
+
+.termsList dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.termsCol p,
+.termsCol li {
+  margin: 0 0 10px;
   font-family: var(--l-serif);
-  font-size: 16.5px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--l-ink-2);
 }
 
-.open {
-  margin-top: clamp(64px, 8vw, 112px);
+.termsCol .termsNote {
+  font-size: 14.5px;
+  color: var(--l-ink-3);
 }
 
-.open ul {
+.termsCol ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
-.open li {
-  padding: 8px 14px;
-  border: 1px dashed var(--l-line-2);
-  font-size: 15px;
-  color: var(--l-ink-2);
+.termsCol[data-open] li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.termsCol[data-open] li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  inline-size: 8px;
+  border-top: 1px dashed var(--l-ink-3);
 }
 
 /* ---------- registration prompt ---------- */
@@ -1883,8 +1909,6 @@
   .ledgerNote,
   .buyHead .sectionTitle,
   .buyLede,
-  .specList,
-  .specNotes,
   .promptLead,
   .promptForm,
   .service,
@@ -1907,8 +1931,16 @@
   .buyLede {
     margin-top: 12px;
   }
-  .specNotes {
-    margin-top: 24px;
+  .titleBlock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .termsCol,
+  .termsCol + .termsCol {
+    padding: 20px 0 6px;
+    border-left: 0;
+  }
+  .termsCol + .termsCol {
+    border-top: 1px solid var(--l-line);
   }
   .nextLink {
     justify-self: start;
@@ -1972,7 +2004,7 @@
     grid-row: auto;
   }
   .status > div,
-  .specList > div,
+  .termsList > div,
   .orderList > div {
     grid-template-columns: 1fr;
     gap: 2px;

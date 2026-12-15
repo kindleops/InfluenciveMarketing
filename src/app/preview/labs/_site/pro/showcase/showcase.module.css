@@ -502,6 +502,7 @@
 .elevation {
   display: flex;
   align-items: flex-end;
+  justify-content: flex-start;
   gap: clamp(12px, 2vw, 32px);
   padding: clamp(20px, 3vw, 40px);
   background: #0e0f11;
@@ -515,19 +516,37 @@
   display: grid;
   gap: 10px;
   container-type: inline-size;
-  transition: opacity 500ms var(--l-ease), filter 500ms var(--l-ease);
+  transition: flex 600ms var(--l-ease);
+}
+
+.elev[data-w="tablet"] {
+  --max: 600px;
+}
+
+.elev[data-w="phone"] {
+  --max: 520px;
+}
+
+/* A width brought forward grows to fill the elevation (portrait frames
+   capped so they stay on screen); the other two step back as small dimmed
+   thumbnails at the same ground line. */
+.elevation[data-focus] {
+  justify-content: center;
 }
 
 .elevation[data-focus] .elev {
+  flex: 0 0 clamp(72px, 9vw, 150px);
+}
+
+/* Only the picture steps back; captions keep their contrast. */
+.elevation[data-focus] .elev:not([data-on]) .elevFrame {
   opacity: 0.32;
   filter: grayscale(1);
 }
 
-.elevation[data-focus="desktop"] .elev[data-w="desktop"],
-.elevation[data-focus="tablet"] .elev[data-w="tablet"],
-.elevation[data-focus="phone"] .elev[data-w="phone"] {
-  opacity: 1;
-  filter: none;
+.elevation[data-focus] .elev[data-on] {
+  flex: 1 1 0;
+  max-inline-size: var(--max, none);
 }
 
 .dim {
@@ -572,6 +591,7 @@
 .elevFrame {
   border: 1px solid var(--l-line-2);
   background: #000;
+  transition: opacity 500ms var(--l-ease), filter 500ms var(--l-ease);
 }
 
 .elevFrame img {
@@ -585,77 +605,265 @@
   color: var(--l-ink-2);
 }
 
-.miniWrap,
-.model {
+/* The page set: the free site's page types as sheet schematics standing on
+   one ground line, on the site's own paper. */
+
+.fhScope {
   margin-top: clamp(48px, 6vw, 88px);
+}
+
+.pageSet,
+.seam {
   display: grid;
-  gap: 18px;
+  gap: 22px;
 }
 
-.modelRows {
+.seam {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+.setHead {
   display: grid;
-  gap: 18px;
 }
 
-.modelRow {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 12px 24px;
-  align-items: center;
-  padding: 18px 0;
-  border-top: 1px solid var(--l-line);
-}
-
-.modelRow[data-pro] {
-  border-top-color: var(--pro-accent, var(--l-line-2));
-}
-
-.modelLabel {
-  margin: 0;
-  font-size: 14px;
-  color: var(--l-ink-2);
-}
-
-.flow {
+.sheets {
+  --gx: clamp(10px, 1.4vw, 20px);
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 10px;
-}
-
-.flow li {
-  position: relative;
+  padding: 28px clamp(16px, 2.4vw, 32px) 4px;
   display: grid;
-  gap: 4px;
-  padding: 10px 14px;
-  border: 1px solid var(--l-line-2);
-  font-size: 14px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 28px var(--gx);
+  align-items: start;
+  background: var(--fh-paper);
+  color: var(--fh-ink);
+  font-family: var(--fh-sans);
+  border: 1px solid var(--l-line);
 }
 
-.flow li + li::before {
-  content: "\2192";
-  position: absolute;
-  left: -11px;
-  top: 0;
-  bottom: 0;
+.sheet {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sheetSvg {
+  display: block;
+  inline-size: 100cqi;
+  block-size: auto;
+}
+
+.ground {
+  display: block;
+  block-size: 2px;
+  margin: 0 calc(var(--gx) / -2 - 1px) 10px;
+  background: var(--fh-ink);
+}
+
+.pPaper {
+  fill: var(--fh-paper);
+  stroke: var(--fh-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pBar {
+  fill: var(--fh-ink);
+}
+
+.pAccent {
+  fill: var(--fh-accent);
+}
+
+.pLines line,
+.pBox,
+.pRule {
+  fill: none;
+  stroke: var(--fh-graphite);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pRule {
+  stroke: var(--fh-concrete);
+}
+
+.sheetPlanned {
   display: grid;
   place-items: center;
-  inline-size: 12px;
+  aspect-ratio: 100 / 150;
+  border: 1px dashed var(--fh-text-graphite);
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--fh-text-graphite);
+}
+
+.sheetName {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 560;
+  font-variation-settings: "wdth" 84;
+}
+
+.sheetNo {
+  font-family: var(--l-code);
+  font-size: 11.5px;
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.sheetPath {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--fh-text-graphite);
+  overflow-wrap: anywhere;
+}
+
+.sheetPath code {
+  font-family: var(--l-code);
   font-size: 12px;
-  color: var(--l-ink-3);
 }
 
-.flowCode {
-  font-weight: inherit;
+.sheetRole {
+  margin: 4px 0 18px;
+  font-family: var(--fh-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--fh-text-graphite);
 }
 
-.flow li span {
+/* The content seam: three steps divided by hairlines, a small arrowhead on
+   each divider for the direction of travel. */
+
+.seamRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+  border-top: 1px solid var(--l-line-2);
+}
+
+.seamStep {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px 0 0;
+}
+
+.seamStep + .seamStep {
+  padding-left: 24px;
+  border-left: 1px solid var(--l-line);
+}
+
+.seamStep + .seamStep::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  border-block: 5px solid transparent;
+  border-left: 7px solid var(--l-ink-2);
+}
+
+.seamLabel {
+  margin: 0;
   font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 92;
   color: var(--l-ink-2);
 }
+
+.seamCode {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--l-line);
+  background: var(--l-field);
+  font-family: var(--l-code);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--l-ink);
+}
+
+.seamCode[data-planned] {
+  border-style: dashed;
+  border-color: var(--l-line-2);
+  background: transparent;
+}
+
+.seamNote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--l-ink-2);
+}
+
+.seamBlock {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border-top: 2px solid var(--fh-ink);
+  background: var(--fh-paper);
+  color: var(--fh-ink);
+  font-family: var(--fh-sans);
+}
+
+.seamBlockHead {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.seamBlockNo {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 560;
+  font-variation-settings: "wdth" 72;
+}
+
+.seamBlockName {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 520;
+  font-variation-settings: "wdth" 84;
+}
+
+.seamBlockLine {
+  margin: 0;
+  font-family: var(--fh-serif);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--fh-text-graphite);
+}
+
+.seamFacts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--fh-rule);
+}
+
+.seamFacts dt {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fh-text-graphite);
+}
+
+.seamFacts dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 520;
+  font-variation-settings: "wdth" 84;
+}
+
 
 /* ---------- motion ---------- */
 
@@ -1188,6 +1396,30 @@
   .tokenGroups {
     grid-column: 1 / -1;
   }
+  .seamRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seamStep,
+  .seamStep + .seamStep {
+    padding: 20px 0 24px;
+    border-left: 0;
+  }
+  .seamStep + .seamStep {
+    border-top: 1px solid var(--l-line);
+  }
+  .seamStep + .seamStep::before {
+    left: 18px;
+    top: 0;
+    border-block: 0;
+    border-inline: 5px solid transparent;
+    border-top: 7px solid var(--l-ink-2);
+  }
+}
+
+@media (max-width: 1180px) {
+  .sheets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -1214,18 +1446,16 @@
   .elevation {
     container-type: inline-size;
   }
-  .modelRow {
-    grid-template-columns: 1fr;
+  .elevation[data-focus] .elev:not([data-on]) {
+    display: none;
   }
-  .flow {
-    flex-direction: column;
+  .elevation[data-focus] .elev[data-on] {
+    inline-size: auto;
+    max-inline-size: none;
   }
-  .flow li + li::before {
-    content: "\2193";
-    left: 18px;
-    top: -14px;
-    bottom: auto;
-    block-size: 12px;
+  .sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 16px;
   }
   .tokenSide {
     grid-template-columns: 1fr;
@@ -1269,6 +1499,7 @@
   }
   .swatch,
   .elev,
+  .elevFrame,
   .benchBtn,
   .tokenGroup {
     transition: none;
