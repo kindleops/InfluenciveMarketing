@@ -15,6 +15,7 @@ export const COMPANY_COOKIE = "asx_company";
 
 type Staff = Extract<Actor, { kind: "staff" }>;
 type Client = Extract<Actor, { kind: "client" }>;
+type Customer = Extract<Actor, { kind: "customer" }>;
 
 /** The signed-in actor for this request, or null. Never trusts anything but the session. */
 export const currentActor = cache(async (): Promise<Actor | null> => {
@@ -51,6 +52,21 @@ export async function sessionToken() {
 export async function requireClient(): Promise<Client> {
   const a = await currentActor();
   if (!a || a.kind !== "client") redirect("/portal/access");
+  return a;
+}
+
+/**
+ * Pages and actions in the customer account area (/account). Only a
+ * self-serve customer passes: staff and client sessions are sent to the
+ * customer sign-in like a signed-out visitor (a consulting client is not a
+ * customer; the two stay separate accounts unless the founder decides
+ * otherwise). `verified` additionally requires a confirmed email address
+ * (see src/server/customers.ts for which actions need it).
+ */
+export async function requireCustomer(opts: { verified?: boolean } = {}): Promise<Customer> {
+  const a = await currentActor();
+  if (!a || a.kind !== "customer") redirect("/account/sign-in");
+  if (opts.verified && !a.verified) redirect("/account?verify=required");
   return a;
 }
 

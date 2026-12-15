@@ -56,6 +56,8 @@ export async function requestPasswordReset(db: Db, email: string, meta: { ipHash
     to: user.email,
     subject: "Reset your password",
     body: `Hi ${user.name},\n\nUse this link within ${RESET_MINUTES} minutes to choose a new password:\n${link}\n\nIf you didn't ask for this, ignore this email — your password stays the same.`,
+    // The recorded copy never holds the live token (comms.withholdSecrets).
+    secrets: [raw],
   });
   await record(db, SYSTEM, { kind: "security.reset_requested", summary: `Password reset requested for ${user.email}; email ${r.status}.`, entity: { kind: "user", id: user.id } });
   return { sent: r.status === "sent", status: r.status };

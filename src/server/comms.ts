@@ -5,6 +5,7 @@ import type { PolicyAction } from "./policy";
 import { decide } from "./policy";
 import { brand } from "../config/brand";
 import { isTestRecord } from "./classification";
+import { testOnly } from "./env-guard";
 import { record } from "./activity";
 import { claimWebhook, finishWebhook, recordWebhookFailure, verifySvixSignature } from "./webhooks";
 
@@ -87,13 +88,27 @@ export const emailTransport: { fetch: (url: string, init: RequestInit) => Promis
   fetch: (url, init) => fetch(url, init),
 };
 
+/**
+ * Single-use secrets (link tokens) are withheld from the recorded copy of a
+ * message: the provider receives them, the communications row does not. A
+ * development or test deployment (ALLOW_DEV_SEED, never honoured in
+ * production) keeps them, because nothing is sent there and the recorded
+ * copy is the only way to follow the link.
+ */
+export function withholdSecrets(text: string, secrets: readonly string[] | undefined) {
+  if (!secrets?.length || testOnly("ALLOW_DEV_SEED") === "1") return text;
+  let out = text;
+  for (const x of secrets) if (x && x.length >= 16) out = out.split(x).join("[withheld]");
+  return out;
+}
+
 export async function sendEmail(
   db: Db,
   actor: Actor,
-  m: { purpose: Purpose; to: string; subject: string; body: string; html?: string | null; template?: string | null; companyId?: string | null; opportunityId?: string | null; projectId?: string | null; correlationId?: string | null; isTest?: boolean },
+  m: { purpose: Purpose; to: string; subject: string; body: string; html?: string | null; template?: string | null; companyId?: string | null; opportunityId?: string | null; projectId?: string | null; correlationId?: string | null; isTest?: boolean; secrets?: string[] },
 ) {
   const commId = id("com");
-  const base = [commId, "email", m.purpose, m.to, m.subject.slice(0, 300), m.body.slice(0, 20000)];
+  const base = [commId, "email", m.purpose, m.to, withholdSecrets(m.subject.slice(0, 300), m.secrets), withholdSecrets(m.body.slice(0, 20000), m.secrets)];
   const test = Boolean(m.isTest) || (await isTestRecord(db, { companyId: m.companyId, opportunityId: m.opportunityId, projectId: m.projectId }));
   const refs = [m.companyId ?? null, m.opportunityId ?? null, m.projectId ?? null, m.correlationId ?? null, actor.id, now()];
   const write = (status: string, provider: string | null, decision: string, error: string | null, delivery: DeliveryState | null) =>
