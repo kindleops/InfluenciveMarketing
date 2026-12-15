@@ -235,36 +235,55 @@ html {
 }
 
 /* ---- Headline voices ---------------------------------------------------
-   Three deliberate voices, so a page never repeats one treatment:
+   Three deliberate voices, each with its own role, face and scale, so a
+   page never repeats one treatment (Voice in ui/Typography.tsx):
 
-   .t-head       Section headings (the default). One tone, strong weight,
-                 no gradient. A heading that was split only for a two-tone
-                 effect reads as one sentence; an em inside it is ignored.
-   .t-lit        The statement voice: a page's main statement only, where
-                 the second half answers the first (lit first clause, the
-                 answer said more quietly with em.t-accent).
-   .t-editorial  Editorial families (reports, indexes, the article
-                 system): Newsreader roman, one tone. Never italic.
+   .t-statement  A page's main statement (hero, the close): the approved
+                 homepage's Archivo, heavy and condensed on its width axis,
+                 at display size. The only voice that may keep a two-tone
+                 line (em.t-accent), and a page has at most one.
+   .t-head       Section headings (the default): Archivo, semi-bold and
+                 condensed, one tone, mid scale. A heading split only for
+                 the old two-tone effect reads as one sentence; an em inside
+                 it is ignored.
+   .t-editorial  The argument and the editorial families: Newsreader roman,
+                 lighter, one tone. Never italic.
 
-   The italic-serif accent line is retired; nothing here sets one. */
+   Archivo arrives through --s3-archivo, which HEAD_FACE (Typography.tsx)
+   exposes on the element; without it the site sans stands in, unchanged.
+   The width axis is set with font-variation-settings because the face is
+   declared without a font-stretch range. The italic-serif accent line is
+   retired; nothing here sets one. */
 .t-head {
-  font-weight: 600;
-  letter-spacing: -0.036em;
-  line-height: 1.04;
+  font-family: var(--s3-archivo, var(--font-sans));
+  font-weight: 620;
+  font-variation-settings: "wdth" 86;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
   color: var(--text-primary);
   text-wrap: balance;
+  font-kerning: normal;
 }
 .t-head em,
 .t-head em.t-accent {
   font-style: normal;
   color: inherit;
 }
+.t-statement {
+  font-family: var(--s3-archivo, var(--font-sans));
+  font-weight: 660;
+  font-variation-settings: "wdth" 84;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+  font-kerning: normal;
+}
 .t-editorial {
   font-family: var(--font-text);
   font-optical-sizing: auto;
-  font-weight: 420;
-  letter-spacing: -0.026em;
-  line-height: 1.06;
+  font-weight: 360;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
   color: var(--text-primary);
   text-wrap: balance;
 }
@@ -369,6 +388,59 @@ em.t-accent {
   );
   border: 0;
 }
+
+/* ---- Page accent -------------------------------------------------------
+   The lower page carries its hero's accent, the way the approved homepage
+   carries its one cobalt. Two sources, the first that applies wins:
+   1. --hero-accent ("r g b"): the accent the page's own hero is drawn in,
+      found by the hero's breadcrumb (data-hero-path, HeroCrumbs) below; a
+      hero module can also set it itself, e.g.
+      :global(main):has(.root) { --hero-accent: 111 140 255; }
+   2. The page's tone, declared on its hero or its first toned chapter
+      (data-lp-tone, set by the landing kit); the first in document order.
+   Accents on dark heroes are the hero's own colour; where a hero is drawn
+   on paper, its accent is lifted to read on the dark lower page. */
+main {
+  --page-accent-rgb: var(--hero-accent, 143 168 255);
+}
+main:has([data-lp-tone="gold"]:not([data-lp-tone] ~ *)) {
+  --page-accent-rgb: var(--hero-accent, 226 192 127);
+}
+main:has([data-lp-tone="violet"]:not([data-lp-tone] ~ *)) {
+  --page-accent-rgb: var(--hero-accent, 184 166 255);
+}
+main:has([data-lp-tone="teal"]:not([data-lp-tone] ~ *)) {
+  --page-accent-rgb: var(--hero-accent, 111 214 198);
+}
+main {
+  --page-accent: rgb(var(--page-accent-rgb));
+}
+/* The route heroes' accents (values from each hero's module). */
+main:has([data-hero-path="/industries/fintech"]) { --hero-accent: 111 140 255; }
+main:has([data-hero-path="/industries/b2b-saas"]) { --hero-accent: 201 243 106; }
+main:has([data-hero-path="/industries/ecommerce"]) { --hero-accent: 220 174 114; }
+main:has([data-hero-path="/industries/healthcare"]) { --hero-accent: 127 209 194; }
+main:has([data-hero-path="/industries/home-services"]) { --hero-accent: 255 154 82; }
+main:has([data-hero-path="/industries/law-firms"]) { --hero-accent: 157 178 255; }
+main:has([data-hero-path="/industries/multi-location"]) { --hero-accent: 233 168 115; }
+main:has([data-hero-path="/industries/real-estate"]) { --hero-accent: 242 196 109; }
+main:has([data-hero-path="/services/ai-agent-development"]) { --hero-accent: 168 152 255; }
+main:has([data-hero-path="/services/ai-automation"]) { --hero-accent: 79 216 199; }
+main:has([data-hero-path="/services/backend-development"]) { --hero-accent: 255 179 64; }
+main:has([data-hero-path="/services/branding"]) { --hero-accent: 239 106 79; }
+main:has([data-hero-path="/services/content-marketing"]) { --hero-accent: 226 119 79; }
+main:has([data-hero-path="/services/cro"]) { --hero-accent: 255 143 120; }
+main:has([data-hero-path="/services/custom-ai-development"]) { --hero-accent: 128 152 255; }
+main:has([data-hero-path="/services/email-marketing"]) { --hero-accent: 201 187 255; }
+main:has([data-hero-path="/services/frontend-development"]) { --hero-accent: 159 176 255; }
+main:has([data-hero-path="/services/marketing-analytics"]) { --hero-accent: 125 150 255; }
+main:has([data-hero-path="/services/marketing-automation"]) { --hero-accent: 111 140 255; }
+main:has([data-hero-path="/services/paid-media"]) { --hero-accent: 169 185 255; }
+main:has([data-hero-path="/services/seo"]) { --hero-accent: 201 204 209; }
+main:has([data-hero-path="/services/social-media"]) { --hero-accent: 201 154 61; }
+main:has([data-hero-path="/services/web-app-development"]) { --hero-accent: 165 150 255; }
+main:has([data-hero-path^="/use-cases/"]) { --hero-accent: 240 192 120; }
+main:has([data-hero-path^="/solutions/"]) { --hero-accent: 154 168 230; }
 
 /* ---- Global atmosphere: grain ----------------------------------------- */
 

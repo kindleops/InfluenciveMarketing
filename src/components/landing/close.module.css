@@ -6,24 +6,19 @@
   border-top: 1px solid var(--border-subtle);
   background: radial-gradient(70% 60% at 50% 100%, rgb(47 91 255 / 0.11), transparent 70%);
 }
-/* A page that ends with the shared close shows only that one: the mid-page
-   "Convert" card stays out of the way (it remains the close on the pages
-   that have no other). */
-:global(body):has([data-close="project"]) .close[data-close="convert"] {
-  display: none;
-}
+/* The statement voice (t-statement), one tone: the homepage's Archivo,
+   heavy and condensed. Restated here so it never depends on load order. */
 .title {
   max-width: 16ch;
   margin: 0;
-  font-weight: 650;
-  font-size: clamp(2.6rem, 1rem + 6vw, 6.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-family: var(--s3-archivo, var(--font-sans));
+  font-weight: 660;
+  font-variation-settings: "wdth" 84;
+  font-size: clamp(2.75rem, 1rem + 6.6vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
   color: #f4f3ef;
   text-wrap: balance;
-}
-.title span {
-  color: #8d8a84;
 }
 .text {
   max-width: 56ch;

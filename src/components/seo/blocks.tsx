@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd, ld } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
-import { SectionHeading } from "@/components/ui/Typography";
+import { SectionHeading, VOICE_CLASS } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
 import s from "./seo.module.css";
 
@@ -50,7 +50,7 @@ export function ProseSection({ kicker, heading, body, id, tone = "dark" }: { kic
           <p className={s.kicker} data-reveal="fade">
             {kicker}
           </p>
-          <h2 id={id} className={`${s.h2} t-head`} data-reveal="up">
+          <h2 id={id} className={`${s.h2} ${VOICE_CLASS.section}`} data-reveal="up">
             {heading}
           </h2>
         </div>
@@ -213,7 +213,7 @@ export function Faqs({ faqs, id = "faq-title", tone = "dark" }: { faqs: Faq[]; i
       <div className={s.split}>
         <div className={s.splitHead}>
           <p className={s.kicker}>Questions</p>
-          <h2 id={id} className={`${s.h2} t-head`}>
+          <h2 id={id} className={`${s.h2} ${VOICE_CLASS.section}`}>
             What people ask before they start.
           </h2>
         </div>

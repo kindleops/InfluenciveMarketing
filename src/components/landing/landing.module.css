@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Landing kit — commercial search pages as cinematic landing pages.
-   Liquid glass over moving light; one idea per module; a way forward on
-   every screen.
+   Landing kit — commercial search pages as landing pages. One idea per
+   module, each kind of section in its own editorial form (rules, scale,
+   spacing and type; no cards, glass or glow), the page's accent carried
+   from its hero, and a way forward on every screen.
    ========================================================================== */
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -197,7 +198,6 @@
   width: 100%;
 }
 .heroFacts dt,
-.specList dt,
 .option dt {
   font-size: 0.8125rem;
   font-weight: 500;
@@ -214,7 +214,7 @@
   min-width: 0;
 }
 
-/* ---- Measures: what the work is judged on, as a ruled list ------------- */
+/* ---- Measures: a reporting sheet of what the work is judged on ---------- */
 .measures {
   display: grid;
   gap: 0;
@@ -224,15 +224,19 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.75rem;
+  padding: 0.8rem 0 0.7rem;
+  border-top: 3px double var(--border-strong);
   border-bottom: 1px solid var(--border-default);
-  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
   font-weight: 500;
-  color: var(--brand-bright);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--page-accent, var(--brand-bright));
 }
 .measuresHead span + span {
   color: var(--text-muted);
-  font-weight: 400;
 }
 .measuresList {
   list-style: none;
@@ -241,19 +245,19 @@
 }
 .measuresList li {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.85rem 0;
+  border-bottom: 1px dotted var(--border-default);
   font-size: var(--fs-small);
   line-height: 1.5;
 }
 .measuresList li > span {
   padding-top: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--page-accent, var(--text-muted));
 }
 .measuresNote {
   margin-top: 0.9rem;
@@ -262,13 +266,13 @@
   color: var(--text-muted);
 }
 
-.roleName a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* ---- Chapter ------------------------------------------------------------ */
+/* Every chapter carries the page's accent (base.css, "Page accent") and
+   the homepage's heading face (HEAD_FACE on the section). */
 .chapter {
+  --acc: var(--page-accent, #8fa8ff);
+  --acc-rgb: var(--page-accent-rgb, 143 168 255);
+  --face: var(--s3-archivo, var(--font-sans));
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -281,6 +285,18 @@
 .chapter[data-raised] {
   background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.018) 18%, rgb(255 255 255 / 0.018) 82%, transparent);
 }
+/* A quiet band of the page's accent at the chapter's head, in place of the
+   moving light field: a tint that falls away, under one hairline. */
+.chapter[data-band]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  block-size: min(36rem, 100%);
+  border-top: 1px solid rgb(var(--acc-rgb) / 0.16);
+  background: linear-gradient(180deg, rgb(var(--acc-rgb) / 0.055), transparent);
+  pointer-events: none;
+}
 .chapter :global(.light-field) {
   z-index: -1;
 }
@@ -291,8 +307,25 @@
 }
 .chapterHead {
   display: grid;
-  gap: var(--space-4);
-  max-width: 60rem;
+  gap: 1.15rem;
+  max-width: 62rem;
+}
+.chapterBody {
+  display: grid;
+  gap: clamp(2.5rem, 1.8rem + 2vw, 4rem);
+  min-width: 0;
+}
+/* The reporting chapter sets its head beside the sheet on wide screens. */
+@media (min-width: 1000px) {
+  .chapter[data-head="aside"] .chapterFrame {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    column-gap: clamp(3rem, 1rem + 5vw, 7rem);
+  }
+  .chapter[data-head="aside"] .chapterHead {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
 }
 .eyebrow {
   font-size: 0.8125rem;
@@ -300,18 +333,19 @@
   color: var(--text-muted);
 }
 /* The chapter label: a tabular index, a hairline, then the label in the
-   accent tint (the approved homepage's chapter head). Numbers follow
+   page's accent (the approved homepage's chapter head). Numbers follow
    document order, so a chapter a page leaves out leaves no gap. */
 .label {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   margin: 0;
+  font-family: var(--face, var(--font-sans));
   font-size: 0.8125rem;
   line-height: 1;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--brand-bright);
+  color: var(--acc, var(--brand-bright));
   counter-increment: lp-chapter;
 }
 .label::before {
@@ -323,8 +357,28 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
+/* Three scales for the three voices: the section head (Archivo, mid), the
+   argument (Newsreader, a step down and wider), the reporting head beside
+   its sheet (smallest). The statement scale belongs to the hero and the
+   close. */
 .h2 {
-  max-width: 22ch;
+  max-width: 20ch;
+  font-size: clamp(2.15rem, 1.05rem + 3.5vw, 4.5rem);
+}
+.chapter[data-voice="editorial"] .h2 {
+  max-width: 24ch;
+  font-size: clamp(2.05rem, 1.15rem + 2.7vw, 3.9rem);
+}
+.chapter[data-head="aside"] .h2 {
+  max-width: 16ch;
+  font-size: clamp(1.95rem, 1.1rem + 2.1vw, 3.1rem);
+}
+.chapter[data-head="minor"] .h2 {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 1.15rem + 1.6vw, 2.75rem);
+}
+.chapter[data-head="minor"] .chapterFrame {
+  gap: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
 }
 .chapterLead {
   max-width: 56ch;
@@ -361,144 +415,512 @@
   }
 }
 
-/* ---- Ruled index (was the glass icon-card bento) ------------------------ */
-.index {
+/* Titles inside the kit share the heading face on its width axis. */
+.regTitle,
+.sheetTitle,
+.noteTitle,
+.ledgerName,
+.ganttStage,
+.sequenceName,
+.roleName,
+.termsList dd {
+  font-family: var(--face, var(--font-sans));
+  font-kerning: normal;
+}
+
+/* ---- Register: problems, risks, mistakes -------------------------------- */
+/* Each entry: a reference (P-01), the problem and its first sentence, and
+   the rest of the detail as a note under an accent rule beside it. */
+.register {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-strong);
 }
-.indexRow {
+.regRow {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 0.45rem 0.75rem;
-  padding: 1.35rem 0 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.6rem 0 1.85rem;
   border-bottom: 1px solid var(--border-subtle);
 }
-.indexNo {
-  grid-row: span 2;
+.regRef {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc);
+}
+.regRef::after {
+  content: "";
+  inline-size: 1.75rem;
+  block-size: 1px;
+  background: rgb(var(--acc-rgb) / 0.5);
+}
+.regTitle {
+  font-weight: 600;
+  font-variation-settings: "wdth" 92;
+  font-size: clamp(1.35rem, 1.08rem + 0.85vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+}
+.regLead {
+  margin-top: 0.6rem;
+  max-width: 54ch;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.regNote {
+  max-width: 46ch;
+  padding: 0.1rem 0 0.15rem 1.1rem;
+  border-left: 2px solid rgb(var(--acc-rgb) / 0.6);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: rgb(244 245 247 / 0.86);
+}
+@media (min-width: 960px) {
+  .regRow {
+    grid-template-columns: 6.5rem minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 1rem + 2.5vw, 4rem);
+    align-items: start;
+    padding: 2.15rem 0 2.35rem;
+  }
+  .regRef {
+    padding-top: 0.55rem;
+  }
+  .regNote {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ---- Spec sheet: what's included ----------------------------------------- */
+/* A printed sheet: a heavy rule, a caption line, then numbered parts in a
+   ruled grid (three across, four when there are four). Numbers stay small
+   and mono here; large numerals belong to the sequence. */
+.sheet {
+  border-top: 2px solid rgb(244 245 247 / 0.78);
+}
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.sheetHead span:first-child {
+  color: var(--acc);
+}
+.sheetGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sheetCell {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  row-gap: 0.65rem;
+  padding: 1.4rem 0 1.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sheetNo {
   padding-top: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--acc);
 }
-.indexTitle {
-  font-size: var(--fs-title);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 560;
+.sheetTitle {
+  font-weight: 600;
+  font-variation-settings: "wdth" 94;
+  font-size: clamp(1.13rem, 1.05rem + 0.3vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
   color: var(--text-primary);
 }
-.indexText {
-  max-width: 62ch;
+.sheetText {
+  grid-column: 2;
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-secondary);
 }
-@media (min-width: 900px) {
-  .indexRow {
-    grid-template-columns: 4rem minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 2.5rem;
-    align-items: baseline;
-    padding: 1.7rem 0;
+@media (min-width: 700px) {
+  .sheetGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .indexNo {
-    grid-row: auto;
-    padding-top: 0;
+  .sheetCell {
+    padding: 1.6rem 1.75rem 2rem;
+    border-left: 1px solid var(--border-subtle);
   }
-  .indexText {
-    font-size: var(--fs-body);
+  .sheetCell:nth-child(2n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .sheetGrid:not([data-count="4"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sheetGrid[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheetGrid .sheetCell:nth-child(2n + 1) {
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 1.75rem;
+  }
+  .sheetGrid:not([data-count="4"]) .sheetCell:nth-child(3n + 1),
+  .sheetGrid[data-count="4"] .sheetCell:nth-child(4n + 1) {
+    border-left: 0;
+    padding-left: 0;
   }
 }
 
-/* ---- Sequence: a plain schedule table (was the glowing stepper) ---------- */
-.seqWrap {
+/* ---- Field notes: a market's landscape ------------------------------------ */
+ol.notes {
+  list-style: none;
+  margin: 0;
+  padding: 2rem 0 0;
+  display: grid;
+  gap: 2.5rem 4.5rem;
   border-top: 1px solid var(--border-default);
 }
-.seq {
+@media (min-width: 900px) {
+  ol.notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.note {
+  max-width: 60ch;
+  font-size: clamp(1.06rem, 1rem + 0.25vw, 1.19rem);
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+.noteNo {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--acc);
+}
+.noteTitle {
+  display: inline;
+  font-size: 1em;
+  font-weight: 620;
+  font-variation-settings: "wdth" 96;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.noteText {
+  display: inline;
+}
+
+/* ---- Ledger: what is reported, line by line ------------------------------- */
+.ledger {
+  border-block: 3px double var(--border-strong);
+}
+.ledgerTable {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
-.seq thead th {
-  padding: 0.85rem 1.5rem 0.85rem 0;
-  font-size: 0.8125rem;
+.ledgerTable thead th {
+  padding: 0.75rem 1.25rem 0.7rem 0;
+  border-bottom: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  border-bottom: 1px solid var(--border-subtle);
 }
-.seq tbody > tr > * {
-  padding: 1.35rem 1.5rem 1.45rem 0;
+.ledgerTable tbody > tr > * {
+  padding: 1.2rem 1.25rem 1.25rem 0;
   vertical-align: baseline;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px dotted var(--border-default);
 }
-.seqNo {
-  width: 4rem;
+.ledgerTable tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+.ledgerNo {
+  width: 3.75rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--acc);
 }
-.seqWhen {
-  width: 9rem;
-  font-size: var(--fs-small);
-  color: var(--brand-bright);
-  white-space: nowrap;
-}
-.seqStage {
-  width: 30%;
-  font-size: var(--fs-title);
+.ledgerName {
+  width: 40%;
+  font-weight: 600;
+  font-variation-settings: "wdth" 94;
+  font-size: 1.125rem;
   line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 560;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
-.seqText {
-  font-size: var(--fs-body);
-  line-height: 1.6;
+.ledgerText {
+  font-size: var(--fs-small);
+  line-height: 1.55;
   color: var(--text-secondary);
-  max-width: 62ch;
 }
-@media (max-width: 759px) {
-  .seq thead {
+@media (max-width: 699px) {
+  .ledgerTable thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-  .seq,
-  .seq tbody,
-  .seq tr {
+  .ledgerTable,
+  .ledgerTable tbody {
     display: block;
   }
-  .seq tbody > tr {
+  .ledgerTable tbody > tr {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.35rem 0.75rem;
-    padding: 1.2rem 0 1.3rem;
-    border-bottom: 1px solid var(--border-subtle);
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.45rem 0.5rem;
+    padding: 1.1rem 0 1.15rem;
+    border-bottom: 1px dotted var(--border-default);
   }
-  .seq tbody > tr > * {
+  .ledgerTable tbody > tr:last-child {
+    border-bottom: 0;
+  }
+  .ledgerTable tbody > tr > * {
     display: block;
     width: auto;
     padding: 0;
     border: 0;
   }
-  .seqNo {
-    align-self: baseline;
-  }
-  .seqWhen {
+  .ledgerText {
     grid-column: 2;
-    white-space: normal;
   }
-  .seqStage,
-  .seqText {
-    grid-column: 1 / -1;
+}
+
+/* ---- Schedule: a dated sequence on a week axis --------------------------- */
+.gantt {
+  --weeks: 13;
+  border-top: 1px solid var(--border-strong);
+}
+.ganttAxis,
+.ganttRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ganttAxis {
+  padding: 0.7rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.ganttAxisLabel {
+  display: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ganttScale {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  font-variant-numeric: tabular-nums;
+}
+.ganttScale span {
+  padding-left: 0.25rem;
+  border-left: 1px solid var(--border-subtle);
+}
+.ganttRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ganttRow {
+  row-gap: 1.1rem;
+  padding: 1.6rem 0 1.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ganttWhen {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--face, var(--font-sans));
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 560;
+  font-variation-settings: "wdth" 100;
+  color: var(--acc);
+}
+.ganttWhen span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.ganttStage {
+  margin-top: 0.65rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 92;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.ganttText {
+  margin-top: 0.55rem;
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.ganttTrack {
+  position: relative;
+  min-block-size: 0.75rem;
+  background-image: linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: calc(100% / var(--weeks)) 100%;
+}
+.ganttBar {
+  position: absolute;
+  top: 0;
+  left: calc((var(--from) - 1) / var(--weeks) * 100%);
+  width: calc((var(--to) - var(--from) + 1) / var(--weeks) * 100%);
+  height: 0.75rem;
+  background: var(--acc);
+}
+@media (min-width: 960px) {
+  .ganttAxis,
+  .ganttRow {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    column-gap: clamp(2rem, 1rem + 3vw, 4.5rem);
   }
-  .seqText {
-    font-size: var(--fs-small);
+  .ganttAxisLabel {
+    display: block;
+  }
+  .ganttRow {
+    padding: 2rem 0 2.2rem;
+  }
+  .ganttTrack {
+    align-self: stretch;
+    margin-block: -2rem -2.2rem;
+  }
+  .ganttBar {
+    top: 2rem;
+    height: 0.875rem;
+  }
+}
+
+/* ---- Sequence: ordered stages under one rule ----------------------------- */
+/* (ol.x: the global list reset outranks a lone class for padding.) */
+ol.sequence {
+  --steps: 4;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  display: grid;
+  gap: 2.25rem;
+  border-left: 1px solid var(--border-strong);
+}
+/* The rule ends in an arrowhead: this is an order, not a list. */
+.sequence::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -7px;
+  border-top: 8px solid var(--border-strong);
+  border-inline: 4.5px solid transparent;
+}
+.sequenceStep {
+  position: relative;
+}
+.sequenceStep::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 1.2rem;
+  inline-size: 0.9rem;
+  block-size: 2px;
+  background: var(--acc);
+}
+.sequenceNo {
+  display: block;
+  font-family: var(--face, var(--font-sans));
+  font-weight: 240;
+  font-variation-settings: "wdth" 72;
+  font-size: clamp(2.6rem, 1.6rem + 2.8vw, 4.75rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.sequenceName {
+  margin-top: 1rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 94;
+  font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.sequenceWhen {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--acc);
+}
+.sequenceText {
+  margin-top: 0.6rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+@media (min-width: 1000px) {
+  ol.sequence {
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    gap: 0 clamp(1.25rem, 0.5rem + 1.6vw, 2.25rem);
+    padding: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+  .sequence::after {
+    left: auto;
+    right: -1px;
+    bottom: auto;
+    top: -5px;
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+    border-left: 8px solid var(--border-strong);
+    border-right: 0;
+  }
+  .sequenceStep {
+    padding-top: 1.75rem;
+  }
+  .sequenceStep::before {
+    left: 0;
+    top: -1px;
+    inline-size: 2.75rem;
+  }
+  .sequenceNo {
+    padding-bottom: 0.25rem;
   }
 }
 
@@ -569,35 +991,56 @@
   }
 }
 
-/* ---- Spec: the engagement's terms as one ruled line ---------------------- */
-.spec {
+/* ---- Terms sheet: the engagement's terms --------------------------------- */
+.terms {
   display: grid;
-  gap: var(--space-5);
-  align-items: end;
-  padding-block: 1.25rem;
-  border-block: 1px solid var(--border-default);
+  gap: 1.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-strong);
 }
-@media (min-width: 1000px) {
-  .spec {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-7);
-  }
+.termsHead {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc, var(--brand-bright));
 }
-.specList {
+.termsList {
   display: grid;
-  gap: var(--space-5);
+  gap: 1.5rem;
 }
-@media (min-width: 700px) {
-  .specList {
+@media (min-width: 760px) {
+  .termsList {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    column-gap: 2.5rem;
   }
 }
-.specList dd {
-  margin-top: 0.4rem;
+.termsList dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.termsList dt span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--acc, var(--brand-bright));
+}
+.termsList dd {
+  margin-top: 0.5rem;
+  font-weight: 520;
+  font-variation-settings: "wdth" 96;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  line-height: 1.45;
 }
 .specLink {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -614,48 +1057,58 @@
   text-decoration-color: currentColor;
 }
 
-/* ---- Role map: one ruled column, read top to bottom ---------------------- */
+/* ---- Channel index: a compact lettered index, read across ---------------- */
 .roles {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-default);
+  border-top: 2px solid var(--acc, var(--border-strong));
+}
+@media (min-width: 720px) {
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .roles li {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 0.35rem 0.75rem;
-  align-items: baseline;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.roleText {
-  grid-column: 2;
-}
-@media (min-width: 900px) {
-  .roles li {
-    grid-template-columns: 4rem minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 2.5rem;
-  }
-  .roleText {
-    grid-column: auto;
-  }
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-content: start;
+  gap: 0.6rem 0.5rem;
+  padding: 1.35rem 0 1.6rem;
+  border-bottom: 1px solid var(--border-hairline);
 }
 .roleIdx {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  line-height: 1.45;
+  color: var(--acc, var(--text-muted));
 }
 .roleName {
-  font-size: var(--fs-title);
-  font-weight: 560;
-  letter-spacing: -0.02em;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 640;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.roleName a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .roleText {
-  font-size: var(--fs-body);
-  line-height: 1.6;
+  grid-column: 2;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
