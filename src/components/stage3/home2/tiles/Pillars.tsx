@@ -11,7 +11,7 @@ import s from "./pillars.module.css";
 /*
  * What we do: Build, Automate, Grow (content from src/content/pillars.ts,
  * as on the original homepage). A composed triptych, not three equal
- * cards: each pillar is a different product Ascervon built for a fictional
+ * cards: each pillar is a different product the studio built for a fictional
  * client, with its own ground, type and layout.
  *   Build     "Halden Portal": a light client-portal SaaS (Schibsted Grotesk)
  *             assembling from typed components, the matching code beside it.
