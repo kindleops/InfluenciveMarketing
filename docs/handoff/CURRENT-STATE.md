@@ -1,9 +1,10 @@
-# Current state (15 Dec 2026, end of the second account's session)
+# Current state (15 Dec 2026, third account, after Wave 0)
 
 ## Repository
 - Repo: `kindleops/InfluenciveMarketing` (PUBLIC).
-- Working branch: `claude/exciting-planck-3g6req`. The tip before this handoff commit is
-  `110bb43`.
+- Working branch: `claude/festive-cerf-uiau60` (third account, from 15 Dec). Wave 0 ends at
+  `1e18ff2`; docs commits follow it. The second account's branch was
+  `claude/exciting-planck-3g6req` (tip `110bb43`).
 - Other remote branches:
   - `main`: untouched; never merge into it.
   - `claude/website-elite-redesign-ser92e`: the previous account's branch, fast-forwarded to
@@ -25,8 +26,16 @@
 - c549b66: workspace record pages check access before page metadata; lifecycle step 6b and
   the domain test `tests/domain/private-metadata.cjs` guard it. Independently reviewed.
 - 4add544: `docs/phase-ii/COMMERCE-ECOSYSTEM.md` (proposed architecture and phases).
-- Site audit in progress: every route captured at 1440 and 390 on a production build of
-  a5fa288, reviewed by family against the approved homepage (`docs/phase-ii/SITE-AUDIT.md`).
+- a0ef103: the site audit (`docs/phase-ii/SITE-AUDIT.md`): all 290 routes captured at 1440
+  and 390 on a production build of a5fa288 and scored by family against the approved homepage.
+- e4a2bc3: `docs/phase-ii/LABS-COORDINATION.md`; c79ea15: positions on the Labs commerce
+  proposals (COMMERCE-ECOSYSTEM §7).
+- **Wave 0 (shared system), 4d3b483 → 18de0ab → 1e18ff2:** the homepage's nav and footer on
+  every public page; the approved homepage at `/`; three headline voices with Archivo section
+  heads; one close per page; the lower page's sections in distinct editorial forms; retired
+  patterns removed and hero second lines re-voiced without italic; the audit's defects fixed.
+  Two independent before/after reviews sent work back twice; both send-backs were corrected.
+  The record, timings and open items are in SITE-AUDIT "Wave 0 record".
 
 ### Homepage evolution (14 to 15 Dec): the current focus
 The founder's "Creative Direction Correction" (PHASE-II-DIRECTIVE §F) made the original
@@ -97,7 +106,18 @@ now at or below it. The numbers are in HOMEPAGE-EVOLUTION.md.
 
 ## Verification
 
-**Latest full regression, on d1214a1 (15 Dec, third account, fresh container): all green.**
+**Latest full regression, on 1e18ff2 (end of Wave 0, 15 Dec): all green.**
+
+| Check | Result |
+|---|---|
+| tsc | clean |
+| eslint | 0 errors, 214 warnings (unchanged; a local, git-excluded Playwright config adds one more when present) |
+| Domain tests | 27/27 on SQLite and on Postgres (27 since c549b66 added `private-metadata.cjs`) |
+| e2e | 212 passed / 1 skipped / 0 failed, on both SQLite and Postgres |
+
+Not rerun: `npm run cf:build` and `npm run env:manifest`.
+
+**Earlier full regression, on d1214a1 (15 Dec, third account, fresh container): all green.**
 
 | Check | Result |
 |---|---|
@@ -121,8 +141,7 @@ This confirms the 110bb43 comment fix. Not rerun: `npm run cf:build` and `npm ru
 
 - The single e2e failure was `e2e/brand-consistency.spec.ts` ("no hardcoded company name").
   A code comment in `tiles/Pillars.tsx` caused it, and 110bb43 fixed it. That spec was rerun
-  and passed. **The full e2e suite has not been rerun since 110bb43.** It is expected to be
-  green; rerun it first.
+  and passed. The full suite has since been rerun green (d1214a1, then the Wave 0 tips).
 - Production checks of `/preview/home` at 1280 and 1440px: no horizontal overflow, no
   truncated run labels, no console errors.
 

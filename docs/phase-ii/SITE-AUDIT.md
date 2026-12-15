@@ -111,6 +111,58 @@ Each wave follows the homepage method:
 | **4. Applications** | The proposal-link state, the workspace command center and list/record patterns, one authentication layout, the agreement typeset | Portal, workspace, auth |
 | **5. Verification** | The full end-to-end suites on both databases on the final commit, plus performance runs | All |
 
+## Wave 0 record (15 Dec)
+
+Wave 0 ran as six builders in three passes on `claude/festive-cerf-uiau60`. Each pass was
+merged, verified on both databases, and then reviewed by an independent agent that compared
+the original build (a5fa288) with the result, route by route, at 1440 and 390.
+
+| Pass | Builders | What changed | Independent review |
+|---|---|---|---|
+| First (4d3b483) | A: chrome and homepage; B: headline system and lower page; C: defects | The homepage's nav and footer on every public page; the approved homepage at `/`; three headline voices; one close per page; marquees, glass cards, glowing steppers, card walls and "X. Not Y." lines removed; the audit's defects fixed | Accepted the chrome, homepage and defects. **Sent back** the lower page (every section became the same ruled table) and the compare and alternative heroes (weight contrast lost) |
+| Corrections (18de0ab) | D: lower page and voices; E: heroes, links, survivors | Each kind of section in its own form (register, spec sheet, Gantt schedule, ledger, lettered index, terms sheet); Archivo for section heads; a single-tone close; compare and alternative heroes restored; Alternatives back in the nav and footer; "Try it" blocks replaced by a one-line cue; gradient fills and italic accents removed | Both HIGH findings fixed, nothing broken. **Sent back** the italic removal, which flattened heroes instead of re-voicing them |
+| Last (1e18ff2) | F: hero second lines | Use-case, location, service-by-industry, route and hub heroes keep a distinct second line through face, weight or accent colour, without italic; remaining coloured fills made solid; the proposal-link 404 emits one robots tag | Checked by the integrator against the builder's three-way captures (original, first correction, final); the security-relevant change (proposal robots) reviewed in code |
+
+**Verification of the final tip (1e18ff2):** e2e 212 passed / 1 skipped / 0 failed on SQLite
+and on Postgres; domain tests 27/27 on both; tsc clean; eslint 0 errors and no new warnings.
+
+**Page weight** (first-party JS and CSS, gzip, production builds): interior pages are about
+15 percent lighter, mostly because the CSS halved (for example /industries/fintech 368 to
+306 KB). `/` is heavier (391 to 554 KB) because it now serves the approved homepage, which is
+slightly lighter than its own preview was before Wave 0 (582 KB).
+
+**Lab timings** (median of 3 loads; LCP / CLS / long-task time over 50 ms in the first 3 s;
+desktop 1440, and a 390 phone at 4x CPU throttling; a5fa288 against 1e18ff2):
+
+| Route | Desktop before | Desktop after | Phone before | Phone after |
+|---|---|---|---|---|
+| `/` | 532 ms / 0.002 / 81 ms | 804 ms / 0.002 / 541 ms | 492 ms / 0.000 / 323 ms | 616 ms / 0.018 / 1710 ms |
+| /services/seo | 364 / 0.000 / 64 | 372 / 0.000 / 72 | 560 / 0.000 / 603 | 420 / 0.000 / 394 |
+| /industries/fintech | 316 / 0.008 / 40 | 308 / 0.010 / 14 | 564 / 0.000 / 410 | 472 / 0.000 / 125 |
+| /compare/seo-vs-ppc | 368 / 0.000 / 51 | 328 / 0.000 / 28 | 564 / 0.000 / 180 | 456 / 0.000 / 128 |
+| /use-cases/website-migration | 300 / 0.001 / 1 | 300 / 0.001 / 0 | 572 / 0.000 / 439 | 504 / 0.000 / 94 |
+| /locations/chicago | 292 / 0.000 / 36 | 260 / 0.000 / 23 | 564 / 0.000 / 391 | 504 / 0.000 / 350 |
+
+Interior pages are as fast or faster on every measure. `/` is slower because it is now the
+approved homepage, a far larger page than the one it replaced. **Open item (Wave 1):** on a
+throttled phone, `/` spends roughly twice the long-task time of `/preview/home` while loading
+(repeat runs on one build: about 1.3 to 1.7 s against 0.5 to 0.8 s), while their steady-state
+cost after load is the same (about 0.9 s of main-thread work per 5 s on desktop, 1.9 s on the
+phone, for both). The likely cause, not yet confirmed, is the site shell's systems (smooth scroll,
+reveal and interaction layers, chapter indicator) starting up over the homepage's very large
+DOM; `/preview/home` does not mount them. Measure each in isolation before changing any.
+
+**Left for later waves:** the shared demo chrome (Wave 2); the glass cards on `/build` and
+`/locations/*`, the flattened second lines on the `/architect`, `/intelligence`,
+`/automations` and `/answers` heroes, and the identical order of sections across service pages
+(Wave 3).
+
+**For the founder.** The approved homepage keeps its two-tone headings on 15 of 16 section
+heads and its own close. Three review notes concern it: four AI service pages are linked
+from the nav and footer but not from the page body, its closer has no "A brand" choice, and
+its Start link carries no `from` until a choice is made. None was changed, because the page
+was approved as it is.
+
 ## Appendix: every route
 
 Generated from the six reviewers' files. 291 entries for 290 inventoried routes; none missing.
