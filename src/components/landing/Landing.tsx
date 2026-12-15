@@ -125,95 +125,30 @@ export function LandingHero({
  */
 export { HeroCrumbs } from "./HeroCrumbs";
 
-/** The hero's instrument: what this work is judged on, drawn as live traces. */
+/**
+ * What this work is judged on, as a ruled list. (The live-trace instrument
+ * with empty bars that stood here is retired; the measures are the content.)
+ */
 export function SignalPanel({ label, aside, items, chip }: { label: string; aside?: string; items: string[]; chip?: [string, string] }) {
   return (
-    <div className={s.panelStage}>
-      <span className={s.halo} aria-hidden="true" />
-      <div className={`glass ${s.panel}`} data-level="3" data-liquid="deep" data-pointer-light="" data-tilt="4">
-        <span className={s.scan} aria-hidden="true" />
-        <div className={s.panelHead}>
-          <span>
-            <i className={s.live} />
-            {label}
-          </span>
-          {aside && <span>{aside}</span>}
-        </div>
-        <ul className={s.signals} role="list">
-          {items.slice(0, 6).map((it, i) => (
-            <li key={it} style={{ "--i": i, "--w": `${86 - ((i * 19) % 44)}%` } as CSSProperties}>
-              <i>{String(i + 1).padStart(2, "0")}</i>
-              <span>{it}</span>
-              <span className={s.trace} />
-            </li>
-          ))}
-        </ul>
-        <svg className={s.wave} viewBox="0 0 400 80" preserveAspectRatio="none">
-          <path d="M0 62 C 40 60, 60 48, 100 50 S 170 30, 210 34 S 290 18, 330 16 S 380 8, 400 6" />
-          <path d="M0 62 C 40 60, 60 48, 100 50 S 170 30, 210 34 S 290 18, 330 16 S 380 8, 400 6 V 80 H 0 Z" />
-        </svg>
-      </div>
+    <div className={s.measures}>
+      <p className={s.measuresHead}>
+        <span>{label}</span>
+        {aside && <span>{aside}</span>}
+      </p>
+      <ol className={s.measuresList} role="list">
+        {items.map((it, i) => (
+          <li key={it}>
+            <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            {it}
+          </li>
+        ))}
+      </ol>
       {chip && (
-        <div className={`glass ${s.floatChip}`} data-level="2" data-liquid="">
-          <span>{chip[0]}</span>
-          <b>{chip[1]}</b>
-        </div>
+        <p className={s.measuresNote}>
+          {chip[0]}: {chip[1].charAt(0).toLowerCase() + chip[1].slice(1)}.
+        </p>
       )}
-    </div>
-  );
-}
-
-/** The compare hero's visual: the two options as panes of glass, face to face. */
-export function VersusVisual({ a, b }: { a: string; b: string }) {
-  return (
-    <div className={s.vsVisual}>
-      <div className={`glass ${s.vsPane}`} data-level="3" data-liquid="" data-side="a">
-        <span>Option A</span>
-        <b>{a}</b>
-      </div>
-      <div className={`glass ${s.vsPane}`} data-level="3" data-liquid="" data-side="b">
-        <span>Option B</span>
-        <b>{b}</b>
-      </div>
-      <span className={`glass ${s.vsOrb} ${s.vsOrbHero}`} data-level="3" data-liquid="">
-        vs
-      </span>
-    </div>
-  );
-}
-
-/** A market page's hero object: the place, its hours, the area it covers. */
-export function AreaPanel({ city, region, timeZone, area, presence }: { city: string; region: string; timeZone: string; area: string[]; presence: "office" | "team" | "remote" }) {
-  return (
-    <div className={s.panelStage}>
-      <div className={`glass ${s.panel} ${s.area}`} data-level="3" data-liquid="deep">
-        <div className={s.panelHead}>
-          <span>
-            <i className={s.live} />
-            Market
-          </span>
-          <span>{region}</span>
-        </div>
-        <p className={s.areaCity}>{city}</p>
-        <p className={s.areaTz}>{timeZone}</p>
-        <ul className={s.areaList} role="list">
-          {area.slice(0, 8).map((a, i) => (
-            <li key={a} style={{ "--i": i } as CSSProperties}>
-              {a}
-            </li>
-          ))}
-        </ul>
-        <svg className={s.rings} viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="30" />
-          <circle cx="100" cy="100" r="58" />
-          <circle cx="100" cy="100" r="86" />
-          <circle cx="100" cy="100" r="4" className={s.pin} />
-        </svg>
-      </div>
-      <div className={`glass ${s.floatChip}`} data-level="2" data-liquid="">
-        <span>Working hours</span>
-        <b>{presence === "office" ? "From our office here" : presence === "team" ? "With our team here" : `Aligned to ${timeZone.split(" (")[0]}`}</b>
-      </div>
     </div>
   );
 }
@@ -359,85 +294,64 @@ export function Statement({ body }: { body: string[] }) {
   );
 }
 
-const GLYPHS = [
-  // rings
-  <g key="0">
-    <circle pathLength={1} cx="20" cy="20" r="15" />
-    <circle pathLength={1} cx="20" cy="20" r="9" />
-    <circle pathLength={1} cx="20" cy="20" r="3" />
-  </g>,
-  // stack
-  <g key="1">
-    <path pathLength={1} d="M6 27h28M6 20h22M6 13h14" />
-  </g>,
-  // nodes
-  <g key="2">
-    <circle pathLength={1} cx="9" cy="10" r="3" />
-    <circle pathLength={1} cx="31" cy="14" r="3" />
-    <circle pathLength={1} cx="18" cy="31" r="3" />
-    <path pathLength={1} d="M12 11l16 3M29 17l-9 12M10 13l7 15" />
-  </g>,
-  // grid
-  <g key="3">
-    <rect pathLength={1} x="6" y="6" width="11" height="11" rx="2" />
-    <rect pathLength={1} x="23" y="6" width="11" height="11" rx="2" />
-    <rect pathLength={1} x="6" y="23" width="11" height="11" rx="2" />
-    <rect pathLength={1} x="23" y="23" width="11" height="11" rx="2" />
-  </g>,
-  // wave
-  <g key="4">
-    <path pathLength={1} d="M4 26c5 0 5-12 10-12s5 12 10 12 5-12 10-12" />
-    <path pathLength={1} d="M4 32h32" />
-  </g>,
-  // target
-  <g key="5">
-    <path pathLength={1} d="M20 4v8M20 28v8M4 20h8M28 20h8" />
-    <circle pathLength={1} cx="20" cy="20" r="8" />
-  </g>,
-  // bars
-  <g key="6">
-    <path pathLength={1} d="M9 32V22M16 32V14M23 32V18M30 32V8" />
-  </g>,
-];
-
-/** Everything included, as a bento of liquid cells. */
+/**
+ * Everything included, as a ruled, numbered list: one row per item, read
+ * top to bottom on every screen (the glass icon-card grid, whose dense
+ * packing read 01, 03 / 02, 04, is retired).
+ */
 export function Bento({ items }: { items: Item[] }) {
-  const span = (3 - (items.length % 3)) % 3;
   return (
-    <ul className={s.bento} role="list">
+    <ol className={s.index} role="list">
       {items.map((it, i) => (
-        <li key={it.title} className={s.slot} data-wide={i < span || undefined} data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as CSSProperties}>
-          <div className={`glass ${s.cell}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="5">
-            <svg className={s.glyph} viewBox="0 0 40 40" aria-hidden="true">
-              {GLYPHS[i % GLYPHS.length]}
-            </svg>
-            <span className={s.cellIdx}>{String(i + 1).padStart(2, "0")}</span>
-            <h3 className={s.cellTitle}>{it.title}</h3>
-            <p className={s.cellText}>{it.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** A sequence with a light that travels along it as it scrolls into view. */
-export function Process({ items }: { items: Item[] }) {
-  return (
-    <ol className={s.process} role="list" style={{ "--n": items.length } as CSSProperties}>
-      <span className={s.rail} aria-hidden="true">
-        <span />
-      </span>
-      {items.map((it, i) => (
-        <li key={it.title} className={s.phase} data-reveal="up" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
-          <span className={`glass ${s.node}`} data-level="2" data-liquid="" aria-hidden="true">
+        <li key={it.title} className={s.indexRow}>
+          <span className={s.indexNo} aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h3 className={s.phaseTitle}>{it.title}</h3>
-          <p className={s.phaseText}>{it.detail}</p>
+          <h3 className={s.indexTitle}>{it.title}</h3>
+          <p className={s.indexText}>{it.detail}</p>
         </li>
       ))}
     </ol>
+  );
+}
+
+/**
+ * A sequence as a plain schedule table: step, stage, what happens. When
+ * every stage is written "When: what" (e.g. "Weeks 1–3: Measurement"), the
+ * timing gets its own column. On phones each row stacks.
+ */
+export function Process({ items }: { items: Item[] }) {
+  const rows = items.map((it) => {
+    const m = it.title.match(/^([^:]{1,32}):\s+(.+)$/);
+    return { title: it.title, when: m?.[1], stage: m ? m[2] : it.title, detail: it.detail };
+  });
+  const timed = rows.every((r) => r.when);
+  return (
+    <div className={s.seqWrap}>
+      <table className={s.seq}>
+        <caption className="sr-only">The sequence, step by step</caption>
+        <thead>
+          <tr>
+            <th scope="col">Step</th>
+            {timed && <th scope="col">When</th>}
+            <th scope="col">Stage</th>
+            <th scope="col">What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r.title}>
+              <td className={s.seqNo}>{String(i + 1).padStart(2, "0")}</td>
+              {timed && <td className={s.seqWhen}>{r.when}</td>}
+              <th scope="row" className={s.seqStage}>
+                {r.stage}
+              </th>
+              <td className={s.seqText}>{r.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -462,7 +376,7 @@ export function Duo({ a, b }: { a: { title: string; items: string[] }; b: { titl
       {[a, b].map((col, i) => {
         const no = i === 1 && b.negative;
         return (
-          <div key={col.title} className={`glass ${s.duoCol}`} data-level="2" data-liquid="" data-quiet={no || undefined} data-reveal="up" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
+          <div key={col.title} className={s.duoCol} data-quiet={no || undefined}>
             <h3 className={s.duoTitle}>{col.title}</h3>
             <ul role="list" className={s.duoList}>
               {col.items.map((x) => (
@@ -479,10 +393,10 @@ export function Duo({ a, b }: { a: { title: string; items: string[] }; b: { titl
   );
 }
 
-/** A checklist set as a grid of small glass tiles. */
+/** A checklist, ruled: two columns on wide screens, one on phones. */
 export function Checks({ items }: { items: string[] }) {
   return (
-    <ul className={s.checks} role="list" data-stagger="">
+    <ul className={s.checks} role="list">
       {items.map((x) => (
         <li key={x}>
           <Tick />
@@ -493,10 +407,11 @@ export function Checks({ items }: { items: string[] }) {
   );
 }
 
-/** Terms of the engagement, with the next step beside them. */
+/** Terms of the engagement as a ruled line, with the next step as a link
+    (the page's one close is at the foot of the page). */
 export function Spec({ items, cta }: { items: { label: string; value: ReactNode }[]; cta: Link2 }) {
   return (
-    <div className={`glass ${s.spec}`} data-level="3" data-liquid="deep" data-reveal="up">
+    <div className={s.spec}>
       <dl className={s.specList}>
         {items.map((f) => (
           <div key={f.label}>
@@ -505,9 +420,9 @@ export function Spec({ items, cta }: { items: { label: string; value: ReactNode 
           </div>
         ))}
       </dl>
-      <Button href={cta.href} arrow magnetic>
-        {cta.label}
-      </Button>
+      <Link href={cta.href} className={s.specLink}>
+        {cta.label} <Arrow />
+      </Link>
     </div>
   );
 }
@@ -517,7 +432,7 @@ export function RoleMap({ items }: { items: { name: string; role: string; href?:
   return (
     <ul className={s.roles} role="list">
       {items.map((c, i) => (
-        <li key={c.name} data-reveal="up" style={{ "--reveal-delay": `${(i % 4) * 60}ms` } as CSSProperties}>
+        <li key={c.name}>
           <span className={s.roleIdx}>{String(i + 1).padStart(2, "0")}</span>
           <h3 className={s.roleName}>{c.href ? <Link href={c.href}>{c.name} →</Link> : c.name}</h3>
           <p className={s.roleText}>{c.role}</p>
@@ -527,12 +442,15 @@ export function RoleMap({ items }: { items: { name: string; role: string; href?:
   );
 }
 
-/** Options with what each is best for and what it costs you. */
+/** Options as a ruled list: what each is best for and what it costs you. */
 export function Options({ items }: { items: { name: string; bestFor: string; tradeoffs: string }[] }) {
   return (
     <ul className={s.options} role="list">
       {items.map((o, i) => (
-        <li key={o.name} className={`glass ${s.option}`} data-level="2" data-liquid="" data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 80}ms` } as CSSProperties}>
+        <li key={o.name} className={s.option}>
+          <span className={s.optionNo} aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
           <h3 className={s.optionName}>{o.name}</h3>
           <dl>
             <dt>Best for</dt>
@@ -558,7 +476,7 @@ export function Versus({
 }) {
   return (
     <div className={s.versus}>
-      <fieldset className={`glass ${s.vsFocus}`} data-level="2" data-liquid="deep">
+      <fieldset className={s.vsFocus}>
         <legend className="sr-only">Focus the comparison</legend>
         {[
           ["both", "Both"],
@@ -573,15 +491,12 @@ export function Versus({
       </fieldset>
       <div className={s.vsHead}>
         {[a, b].map((o, i) => (
-          <div key={o.name} className={`glass ${s.vsOption}`} data-level="3" data-liquid="" data-side={i ? "b" : "a"} data-reveal="up" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
+          <div key={o.name} className={s.vsOption} data-side={i ? "b" : "a"}>
             <span className={s.vsTag}>Option {i ? "B" : "A"}</span>
             <h3 className={s.vsName}>{o.name}</h3>
             <p className={s.vsSummary}>{o.summary}</p>
           </div>
         ))}
-        <span className={`glass ${s.vsOrb}`} data-level="3" data-liquid="" aria-hidden="true">
-          vs
-        </span>
       </div>
       <div className={s.vsTableWrap} role="region" aria-label={`${a.name} and ${b.name}, criterion by criterion`} tabIndex={0}>
         <table className={s.vsTable}>
@@ -597,7 +512,7 @@ export function Versus({
           </thead>
           <tbody>
             {criteria.map((c) => (
-              <tr key={c.criterion} data-reveal="fade">
+              <tr key={c.criterion}>
                 <th scope="row">{c.criterion}</th>
                 <td data-label={a.name}>{c.a}</td>
                 <td data-label={b.name}>{c.b}</td>
@@ -610,10 +525,10 @@ export function Versus({
   );
 }
 
-/** The honest answer, set large. */
+/** The honest answer, set large in the editorial voice under a rule. */
 export function Verdict({ label, text }: { label: string; text: string }) {
   return (
-    <div className={`glass ${s.verdict}`} data-level="3" data-liquid="deep" data-reveal="scale">
+    <div className={s.verdict}>
       <p className={s.eyebrow}>{label}</p>
       <p className={s.verdictText}>{text}</p>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import s from "./interactive.module.css";
 
@@ -56,7 +56,7 @@ export function FitCheck({
 
   return (
     <div className={s.fit}>
-      <div className={`glass ${s.fitCard}`} data-level="3" data-liquid="deep" data-reveal="up">
+      <div className={s.fitCard}>
         <div className={s.fitHead}>
           <p className={s.eyebrow}>Is this for you?</p>
           <span className={s.count} aria-live="polite">
@@ -107,7 +107,7 @@ export function FitCheck({
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className={s.notFor} data-reveal="up" style={{ "--reveal-delay": "100ms" } as CSSProperties}>
+      <div className={s.notFor}>
         <p className={s.eyebrow}>Not the right fit</p>
         <ul role="list">
           {notFor.map((t) => (
@@ -150,7 +150,7 @@ export function TickList({ items, storageKey, label = "Progress" }: { items: str
   const c = 2 * Math.PI * r;
   return (
     <div className={s.tick}>
-      <div className={`glass ${s.ring}`} data-level="2" data-liquid="" aria-live="polite">
+      <div className={s.ring} aria-live="polite">
         <svg width="64" height="64" viewBox="0 0 56 56" aria-hidden="true">
           <circle cx="28" cy="28" r={r} className={s.ringTrack} />
           <motion.circle cx="28" cy="28" r={r} className={s.ringFill} strokeDasharray={c} initial={false} animate={{ strokeDashoffset: c * (1 - n / items.length) }} transition={{ type: "spring", stiffness: 90, damping: 18 }} />
