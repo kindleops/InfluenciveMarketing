@@ -63,12 +63,14 @@
   opacity: 1;
 }
 
-/* The room's own dark, deepened where the words sit. */
+/* The room's own dark, deepened where the words sit: behind the heading
+   (where the rooflight's band of daylight crosses it), above, and below. */
 .shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
+    radial-gradient(ellipse 64rem 28rem at 0% 0%, rgba(5, 4, 4, 0.56) 40%, rgba(5, 4, 4, 0) 100%),
     linear-gradient(180deg, rgba(5, 4, 4, 0.62) 0%, rgba(5, 4, 4, 0) 26%),
     linear-gradient(0deg, rgba(5, 4, 4, 0.86) 0%, rgba(5, 4, 4, 0.5) 22%, rgba(5, 4, 4, 0) 44%);
 }

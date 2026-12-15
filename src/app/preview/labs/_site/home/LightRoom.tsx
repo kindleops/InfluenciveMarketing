@@ -43,6 +43,8 @@ export function LightRoom({ poster, children }: { poster: ReactNode; children?: 
     if (!c) return;
     const r = createLightRoom(c, {
       preset: 0,
+      // Poster renders (scripts/labs-previews.mjs --only home) take the still at full resolution on any renderer.
+      restScale: (window as Window & { __labsPosterRender?: boolean }).__labsPosterRender ? 1 : undefined,
       onReady: () => setReady(true),
       onLost: () => {
         setReady(false);

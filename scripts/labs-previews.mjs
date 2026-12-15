@@ -14,6 +14,13 @@
  *
  *   node scripts/labs-previews.mjs [--base http://localhost:3000] [--only kind-slug,...] [--formats desktop,phone,tablet] [--list]
  *
+ * `--only home` renders the two posters of the homepage's Light room instead
+ * (src/app/preview/labs/_site/home/poster-wide.webp, 1600 x 930, and
+ * poster-tall.webp, 640 x 1285): the still shown until WebGL's first frame,
+ * and for good without WebGL. The live room draws them itself, at full
+ * resolution, in a window sized so that its canvas is exactly the poster.
+ * They are made only when asked for by name, never by a full run.
+ *
  * The dev server must be running (npm run dev). Component pages are being
  * redesigned, so the capture target does not depend on any one layout. On
  * each page it takes the first of these that exists and is visible:
@@ -102,6 +109,13 @@ const HIDE = `
   }
   *, *::before, *::after { caret-color: transparent !important; }
 `;
+
+/** The Light room posters: window size and device scale that give a canvas of exactly the poster's size. */
+const HOME_OUT = join(ROOT, "src/app/preview/labs/_site/home");
+const HOME_POSTERS = [
+  { name: "poster-wide", W: 1600, H: 930, scale: 1 },
+  { name: "poster-tall", W: 512, H: 1028, scale: 1.25 },
+];
 
 const catalog = JSON.parse(readFileSync(join(ROOT, "src/content/labs/catalog.generated.json"), "utf8"));
 if (!listOnly) mkdirSync(TMP, { recursive: true });
@@ -192,6 +206,54 @@ im.save(${JSON.stringify(join(OUT, `${key}${f.suffix}.webp`))}, "WEBP", quality=
   ]);
   console.log(`captured ${(key + f.suffix).padEnd(36)} ${rule} (${Math.round(clip.width)} x ${Math.round(clip.height)})`);
 }
+
+async function homePoster(p) {
+  // Reduced motion keeps the room at its designed still, with no drift, on any machine.
+  const ctx = await browser.newContext({ viewport: { width: p.W, height: p.H + 61 }, deviceScaleFactor: p.scale, reducedMotion: "reduce" });
+  // Read by LightRoom.tsx: draw the still at full resolution even on a software renderer.
+  await ctx.addInitScript(() => (window.__labsPosterRender = true));
+  page = await ctx.newPage();
+  let box;
+  for (let i = 0; i < 3; i++) {
+    await open(BASE + "/preview/labs");
+    await page.waitForSelector("[data-ready] canvas", { timeout: 120000 });
+    box = await page.locator("[data-ready] canvas").boundingBox();
+    if (Math.round(box.height) === p.H && Math.round(box.width) === p.W) break;
+    // The stage is the window less the header: correct the window by what is missing.
+    await page.setViewportSize({ width: p.W, height: page.viewportSize().height + p.H - Math.round(box.height) });
+  }
+  const size = await page.evaluate(() => {
+    const c = document.querySelector("[data-ready] canvas");
+    return [c.width, c.height];
+  });
+  const want = [Math.round(p.W * p.scale), Math.round(p.H * p.scale)];
+  if (size[0] !== want[0] || size[1] !== want[1]) throw new Error(`${p.name}: canvas is ${size.join(" x ")}, not ${want.join(" x ")}`);
+  if (listOnly) {
+    console.log(`${p.name.padEnd(36)} live Light room canvas ${size.join(" x ")}`);
+  } else {
+    // Only the room: the words, the plaque, the shade and dev overlays are hidden; the canvas is shown at once.
+    await page.addStyleTag({
+      content: `nextjs-portal, [data-labs-chrome], section[aria-labelledby="labs-title"] :is(div:has(> #labs-title), nav, aside, [aria-hidden="true"]:not(:has(canvas))) { visibility: hidden !important; }
+        section[aria-labelledby="labs-title"] canvas { transition: none !important; opacity: 1 !important; }`,
+    });
+    await page.waitForTimeout(1500);
+    const png = join(TMP, `${p.name}.png`);
+    await page.screenshot({ path: png, clip: box });
+    execFileSync("python3", [
+      "-c",
+      `
+from PIL import Image
+im = Image.open(${JSON.stringify(png)}).convert("RGB")
+assert im.size == (${want[0]}, ${want[1]}), im.size
+im.save(${JSON.stringify(join(HOME_OUT, `${p.name}.webp`))}, "WEBP", quality=80, method=6)
+`,
+    ]);
+    console.log(`captured ${p.name.padEnd(36)} live Light room (${want.join(" x ")})`);
+  }
+  await ctx.close();
+}
+
+if (only?.has("home")) for (const p of HOME_POSTERS) await homePoster(p);
 
 for (const f of FORMATS) {
   if (!formats.has(f.name)) continue;
