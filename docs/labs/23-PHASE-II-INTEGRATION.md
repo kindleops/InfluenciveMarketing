@@ -293,7 +293,7 @@ not add Worker requests on view (doc 16 F4).
 | P2 | Founder decides N1 (navigation) and the other decisions in section 13 | Founder | Open |
 | P3 | Licences approved for publication (counsel), fictional names checked | Lane D2, counsel, founder | In progress |
 | P4 | Phase II merges to the main branch first | Phase II owner | Not scheduled |
-| P5 | **D1's infrastructure patches** applied and measured by the Phase II owner: static public tree (the `not-found.tsx` `connection()` fix with private catch-alls), the `dynamic = "error"` guard, `dynamicParams = false` on SSG families, intent prefetching in the chrome (doc 16 §6) | Lane D1 prepares, Phase II owner applies | Prepared, not applied |
+| P5 | **D1's infrastructure patches** applied and measured by the Phase II owner: static public tree (the `not-found.tsx` `connection()` fix with private catch-alls), the `dynamic = "error"` guard, `dynamicParams = false` on SSG families, intent prefetching in the chrome (doc 16 §6) | Lane D1 prepares, Phase II owner applies | Prepared, not applied; re-checked on Phase II `d1214a1` on 15 Dec (section 10.1) |
 | P6 | **Per-resource asset exclusion.** Today `LABS_BUILD=on` includes every Labs route. Before any partial release it is replaced, or wrapped, by an approved-release manifest and a prebuild step that stages only approved route folders and approved files from `labs-static/`. `labsFile()` changes to the public path in one place. Verified by the doc 15 grep for every unapproved name and by direct requests. | Lane D1 patch, Phase II owner for `next.config.ts` | Proposed |
 | P7 | **Path helper.** About 220 lines containing `/preview/labs` across 53 files under `src/` and `scripts/` (counted 14 Dec 2026, while other lanes were editing), the catalogue `href`s generated in `scripts/labs-registry.mjs`, and the Fenwright `BASE_PATH` are replaced by one helper, with no change in behaviour. Then the route move changes one constant. | Labs lead | Not started |
 | P8 | Token aliasing (section 3) and shared font loaders | Labs lead, with the Phase II owner | Not started |
@@ -313,6 +313,58 @@ not add Worker requests on view (doc 16 F4).
 | 8 | Non-production staging check (noindex by default): Chromium, Firefox, WebKit, axe at 1440 and 390, reduced motion, request counts | Labs lead, independent reviewers | Recorded results |
 | 9 | Founder authorises deployment | Founder | — |
 | 10 | After deployment, each distribution step in doc 13, each with its own authorisation | Founder | — |
+
+### 10.1 Trial merge (15 Dec 2026)
+
+A trial merge of Labs into Phase II, in a throwaway detached worktree: Phase II
+`claude/exciting-planck-3g6req` at `d1214a1`, then
+`git merge --no-commit origin/claude/ascervon-labs` (Labs at `614660b`). Nothing was
+committed or pushed.
+
+**Result: no conflicts.** Git completed the merge automatically. Since the merge base
+`a3002fd`, Phase II changed 232 files and Labs 496, and **no file was changed on both
+sides**.
+
+| Check on the merged tree | Result |
+|---|---|
+| `npm run typecheck` (the Labs script: `LABS_BUILD=on next typegen && tsc --noEmit`) | Pass, with infrastructure patches 01 to 09 applied |
+| `npm run cf:build` without `LABS_BUILD` or `STAGE3_PREVIEW` | Pass; no Labs route and no Stage 3 preview route in the build (with patch 08) |
+| Labs strings in `.open-next` | None |
+| Labs paths under local workerd | 161 of 161 return 404 |
+
+Full numbers: [`infra/README.md`, "Re-checked against Phase II d1214a1"](infra/README.md#re-checked-against-phase-ii-d1214a1-15-dec-2026).
+
+**Shared files the merge brings in from Labs.** Only three files outside Labs' own folders
+differ from the merge base on the Labs side, and Phase II has not touched any of them since
+`a3002fd`, so they arrive as the Labs versions. These are the shared-file part of the merge
+for the Phase II owner to review:
+
+| File | Labs change | Why |
+|---|---|---|
+| `next.config.ts` | `pageExtensions` adds `labs.tsx`, `labs.ts` only in `next dev` or with `LABS_BUILD=on`; `typescript.tsconfigPath` switches to `tsconfig.build.json` otherwise | Production builds contain no Labs code (doc 15 §5) |
+| `package.json` | `typecheck` becomes `LABS_BUILD=on next typegen && tsc --noEmit` | Route types include Labs when type-checking the whole tree |
+| `tsconfig.build.json` | New; the build's type-check leaves out the dev server's route types | Same reason |
+
+**Resolution plan if conflicts appear before the real merge.** The trial is clean today,
+but both branches keep moving:
+
+1. `next.config.ts`: keep both sides' intent. If Phase II edits `pageExtensions`,
+   combine it with the Labs condition in one array, as the refreshed patch 08 does
+   (`labs.tsx`, `labs.ts`, then `preview.tsx`, then the defaults). If Phase II edits
+   `images`, keep patch 09's `unoptimized: true` unless an Images binding is added.
+2. `package.json`: keep the Labs `typecheck` script; take Phase II's side for every other
+   line (dependencies, other scripts). The lockfiles are identical on both branches today;
+   if Phase II changes dependencies, regenerate the lockfile on the merge with `npm install`
+   rather than merging it by hand.
+3. `src/components/stage3/`: Labs never edits it, so a conflict there can only come from
+   patch 07 being applied on one side. Re-run `git apply --check` for 07 at merge time;
+   if Phase II changed the navigation or footer, regenerate 07 on their tree.
+4. `src/app/preview/`: if Phase II adds preview pages before applying 08, rename each to
+   `page.preview.tsx` in the same change (08 was refreshed once already for
+   `/preview/home/concept/[v]`).
+5. Step 3 of the sequence above says "rebased"; a **merge** (as in this trial) gives the
+   same tree without rewriting the Labs branch's published history, which the standing
+   rules forbid. Recommended: merge, not rebase.
 
 ## 11. Route move and redirect policy
 

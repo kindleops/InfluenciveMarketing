@@ -23,38 +23,32 @@ index 10a0f95..60572fd 100644
    // which include the Labs routes.
    typescript: { tsconfigPath: labsRoutes ? "tsconfig.json" : "tsconfig.build.json" },
 diff --git a/src/app/preview/ai-agents/page.tsx b/src/app/preview/ai-agents/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/ai-agents/page.tsx
 rename to src/app/preview/ai-agents/page.preview.tsx
 diff --git a/src/app/preview/backend-engineering/page.tsx b/src/app/preview/backend-engineering/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/backend-engineering/page.tsx
 rename to src/app/preview/backend-engineering/page.preview.tsx
 diff --git a/src/app/preview/biluxr/page.tsx b/src/app/preview/biluxr/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/biluxr/page.tsx
 rename to src/app/preview/biluxr/page.preview.tsx
 diff --git a/src/app/preview/home-stage3/page.tsx b/src/app/preview/home-stage3/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/home-stage3/page.tsx
 rename to src/app/preview/home-stage3/page.preview.tsx
+diff --git a/src/app/preview/home/concept/[v]/page.tsx b/src/app/preview/home/concept/[v]/page.preview.tsx
+rename from src/app/preview/home/concept/[v]/page.tsx
+rename to src/app/preview/home/concept/[v]/page.preview.tsx
 diff --git a/src/app/preview/home/hero/[v]/page.tsx b/src/app/preview/home/hero/[v]/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/home/hero/[v]/page.tsx
 rename to src/app/preview/home/hero/[v]/page.preview.tsx
 diff --git a/src/app/preview/home/page.tsx b/src/app/preview/home/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/home/page.tsx
 rename to src/app/preview/home/page.preview.tsx
 diff --git a/src/app/preview/hospitality/page.tsx b/src/app/preview/hospitality/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/hospitality/page.tsx
 rename to src/app/preview/hospitality/page.preview.tsx
 diff --git a/src/app/preview/page.tsx b/src/app/preview/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/page.tsx
 rename to src/app/preview/page.preview.tsx
 diff --git a/src/app/preview/seo/page.tsx b/src/app/preview/seo/page.preview.tsx
-similarity index 100%
 rename from src/app/preview/seo/page.tsx
 rename to src/app/preview/seo/page.preview.tsx
