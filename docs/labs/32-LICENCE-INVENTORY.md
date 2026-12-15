@@ -40,8 +40,8 @@ longer matches a file, so nothing is left behind silently.
 
 ## 2. Counts
 
-Counted by `node scripts/labs-licences.mjs --summary` on 15 Dec 2026, on top of commit `3c5bae8`
-(the site ZIP regenerated as described in section 4). Rerun the command for current figures;
+Counted by `node scripts/labs-licences.mjs --summary` on 15 Dec 2026, on the Labs branch at
+`7f7e3cc` plus this lane's commits (the site ZIP regenerated as described in section 4). Rerun the command for current figures;
 these tables are not updated automatically.
 
 ### 2.1 Files in scope: 440, by asset class
@@ -73,15 +73,16 @@ MIT header (25 files) counts as MIT.
 
 | Status | Files |
 |---|---|
-| Settled | 374 |
+| Settled | 355 |
 | Proposed (counsel to confirm) | 61 |
-| Open (counsel question outstanding) | 5 |
+| Open (counsel question outstanding) | 24 |
 
 | Where files go (a file can go to several) | Files |
 |---|---|
 | Registry items | 35 |
 | Single static downloads | 25 |
 | Fenwright kit ZIP | 12 |
+| Single kit files downloaded from the kit pages | 2 |
 | Fenwright site ZIP | 41 |
 | Labs pages (served, not offered for download) | 391 |
 | Repository only | 31 |
@@ -102,12 +103,14 @@ MIT header (25 files) counts as MIT.
 | Tool exports (palette CSS, Tailwind and DTCG tokens, easing snippets, head tags, PNG social card) | MIT-0 for the snippets; the visitor's values are theirs | Proposed | No: documented only |
 | Component page example file (`.tsx`) | MIT-0 | Proposed | No: documented only |
 | Optical glass playground PNG | No statement | Open | No: documented only |
-| Single kit files from the kit pages | As the kit ZIP members | Proposed | Same builders as the ZIPs |
+| Single kit files from the kit pages | As the kit ZIP members | Proposed | No: documented only (the same builders make the ZIPs, which are checked) |
 
 ## 3. What each class carries
 
 - **Code.** Component, runtime, tool, kit-builder, site and Composer source is MIT (D2, approved),
   with the header `MIT licence · Copyright (c) 2026 Ascervon`. Registry items embed it verbatim.
+  The open exception is the Fenwright site's page and component code: MIT-headed, but several
+  of those files hold brand copy (L12).
   Labs page code is compiled into pages and not offered as source; without a header it stays
   all rights reserved. The copyright line names "Ascervon" as a placeholder until the legal entity
   name is decided.
@@ -143,8 +146,9 @@ MIT header (25 files) counts as MIT.
 | L7 | `src/fonts/LICENSES.md` names Vercel as Geist Mono's copyright holder; the font's embedded name table says "The Geist Project Authors" | Found | Correct the summary when the fonts are next touched (shared with the site) |
 | L8 | The ten component `example.tsx` files have no licence header | Not distributed today | Add the MIT header before any is distributed |
 | L9 | The Fenwright kit `LICENSE.txt` lists brand-asset categories but not `README.txt` | Minor | Name it when the kit text is next revised |
-| L10 | Doc 18 §1 says the Composer export states no licence for the file; the export header now states MIT-0 | Doc out of date | Counsel brief reflects the current state; doc 18 can be corrected with the next licensing edit |
-| L11 | The repository is public, so un-headed page code and the brand-asset source files are readable by anyone | Founder action in progress (private visibility) | Counsel C21 |
+| L10 | Doc 18 is out of date in two places: §1 says the Composer export states no licence for the file (the header now states MIT-0), and §8 says `marks.ts` and `content.ts` carry MIT headers (they carry the brand-asset header, and the package `LICENSE` names them) | Doc out of date | Counsel brief reflects the current state; doc 18 can be corrected with the next licensing edit |
+| L11 | The repository is public, so un-headed page code and the brand-asset source files are readable by anyone | Founder action in progress (private visibility, E9, doc 33) | Counsel C21 |
+| L12 | The Fenwright site's page and component files under the MIT header (19 files: `SiteLayout.tsx`, `components/*.tsx`, `pages/*.tsx`) include several that hold literal brand copy, for example the footer line "Drawn to be built" and the practice, contact and projects text. Under the headers as they stand, that copy reads as MIT, while the same kind of text in `content.ts` is under the proposed kit terms | Open (entry `fenwright-site-pages`) | Counsel C20; if the split by file is kept, the site lane moves the copy into `content.ts`, which also changes the site ZIP |
 
 The Fenwright kit ZIP is built in the browser, so changing anything in it needs the dev server
 and a fresh download from the kit page. It has its `LICENSE.txt` and `fonts/OFL.txt`; no notice
@@ -156,7 +160,8 @@ These are the counsel questions the manifest points to. The full list, with cont
 `COUNSEL-BRIEF.md`: kit licence terms (C1, C2), separating assets from MIT code (C20), MIT
 notices in compiled bundles (C3), IBM Plex Mono and webfont notices (C9), fictional names
 (C13 to C15), Composer and tool exports (C5, C6, C19), commercial tiers (C7, C8, C18),
-registration-gated downloads and consent records (C17), and the public repository (C21).
+registration-gated downloads and consent records (C2, C17), the Fenwright site's brand copy in
+MIT-headed files (C20, L12), and the public repository (C21).
 
 ## 6. How the check runs
 
@@ -168,20 +173,23 @@ node scripts/labs-licences.mjs --list      # every file and archive member with 
 
 It needs Node 22.18 or later (TypeScript type stripping) and no packages. `--check` fails when:
 
-- a file in scope has no entry, or an entry matches no file;
-- a code file's header differs from its entry (MIT or brand-asset), or a text file lacks a notice
-  its entry requires;
+- a file in scope has no entry, an entry matches no file, or a path is a symlink;
+- a code file's header differs from its entry (MIT or brand-asset; only the first comment block
+  counts, so a sentence such as "not covered by the MIT licence" does not read as MIT), or a text
+  file lacks a notice its entry requires;
 - a registry item or `item.json` has no licence field, a registry item embeds a file whose entry
   does not list the registry, or an entry lists the registry for a file no item ships;
-- a ZIP member has no entry, a mapped member's source does not list that ZIP, an entry lists a
+- a ZIP member has no entry or appears twice, a member copied from a repository file differs
+  from it (unless listed as transformed) or carries a different header, a mapped member's source
+  does not list that ZIP, an entry asks for notice text in a binary member, an entry lists a
   ZIP that does not contain the file, a ZIP lacks its `LICENSE`, a font lacks `OFL.txt` beside
   it, or the site `LICENSE` does not name a brand-asset file;
 - a Composer export, for any preset and font option, does not state its licence.
 
 ZIPs are read with a small reader in the script (central directory, stored and deflated entries).
 The Halvarre kit ZIP and the Composer export exist only in the browser, so the script builds them
-in Node with the same functions, resolving the `@/` alias itself. A mapped ZIP member that differs
-from its source prints a warning, which usually means the ZIP needs regenerating.
+in Node with the same functions, resolving the `@/` alias itself. A ZIP member that differs from
+its source usually means the ZIP needs regenerating.
 
 When it fails: add or correct the entry in `licences.manifest.json` (a new file type, a new kit or
 resource, a rename), or fix the file or ZIP. Regenerate the site ZIP with

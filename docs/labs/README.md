@@ -69,6 +69,7 @@ public. Proposed in doc 26, not built.)
 | 29 | [The standard public resource page (proposed)](29-RESOURCE-PAGES.md) | F-17D §07 |
 | 30 | [AGNTEI in commercial operations (evaluation)](30-AGNTEI-OPERATIONS.md) | F-17D §08 |
 | 31 | [Commercial implementation plan (proposed)](31-IMPLEMENTATION-PLAN.md) | F-17D §09 |
+| 32 | [Licence inventory and manifest check](32-LICENCE-INVENTORY.md) | F-17D E8 |
 | 33 | [Repository visibility: making the repository private (founder action)](33-REPOSITORY-VISIBILITY.md) | F-17D §01 (repository) |
 | 34 | [AGNTEI Digital Products department (proposed)](34-AGNTEI-DIGITAL-PRODUCTS.md) | F-17D follow-up, 15 Dec |
 | C | [Brief for legal counsel](COUNSEL-BRIEF.md) | F-16D §07 |

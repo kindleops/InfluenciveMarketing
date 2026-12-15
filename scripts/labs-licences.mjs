@@ -14,12 +14,16 @@
  * What --check enforces:
  *   - every file under the manifest's scope folders matches a rule, and every
  *     rule matches at least one file (so a rename cannot leave stale entries);
- *   - code files carry the header their rule expects (MIT or brand-asset);
+ *     symlinks and other non-regular files fail;
+ *   - code files carry the header their rule expects (MIT or brand-asset),
+ *     read from the file's first comment block only;
  *   - text files contain the notices their rule lists in mustContain;
  *   - every registry item (labs-static/r) and every item.json has a licence
  *     field, and every file a registry item embeds maps back to a source file
  *     whose entry ships it in the registry, and the other way round;
- *   - every member of each ZIP has an entry, and each ZIP holds its required
+ *   - every member of each ZIP has an entry (duplicate names fail); a member
+ *     copied from a repository file must equal it byte for byte (unless its
+ *     entry lists it as transformed) and carry the same header; each ZIP holds its required
  *     licence files (LICENSE, OFL.txt beside fonts, a LICENSE carve-out that
  *     names every brand-asset file); ZIPs are read with a small pure-Node
  *     reader, and the Halvarre kit ZIP, which is built in the browser, is
@@ -113,14 +117,18 @@ function walk(dir) {
     const p = posix.join(dir, d.name);
     if (d.isDirectory()) out.push(...walk(p));
     else if (d.isFile()) out.push(p);
+    else fail(`${p}: not a regular file or folder (a symlink?); the manifest records regular files only`);
   }
   return out;
 }
 const TEXT = /\.(tsx?|mjs|css|json|md|txt|svg|html)$/;
 const ASSET_HEADER = "Fictional demonstration brand assets";
+const MIT_HEADER = /MIT licence · Copyright \(c\) \d{4} Ascervon/;
+/** The licence named by the file's first comment block (after an optional "use client"), not by any later text. */
 const headerOf = (text) => {
-  const head = text.slice(0, 800);
-  return head.includes(ASSET_HEADER) ? "asset" : head.includes("MIT licence") ? "MIT" : "none";
+  const m = text.match(/^\uFEFF?\s*(?:["']use client["'];?\s*)?(\/\*[\s\S]*?\*\/)/);
+  const head = m ? m[1] : "";
+  return head.includes(ASSET_HEADER) ? "asset" : MIT_HEADER.test(head) ? "MIT" : "none";
 };
 const licenceFromHeader = (h) => (h === "MIT" ? "MIT" : h === "asset" ? "KIT-PROPOSED" : "PROPRIETARY-NOT-DISTRIBUTED");
 const lower = (s) => s.toLowerCase();
@@ -215,6 +223,7 @@ function readZip(buf, label) {
     const name = buf.toString("utf8", p + 46, p + 46 + nameLen);
     p += 46 + nameLen + extraLen + commentLen;
     if (name.endsWith("/")) continue;
+    if (entries.has(name)) throw new Error(`${label}: ${name} appears twice in the archive`);
     entries.set(name, () => {
       const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
       const raw = buf.subarray(start, start + size);
@@ -299,10 +308,17 @@ for (const [zid, z] of Object.entries(manifest.zips)) {
       }
       mapped.add(src);
       if (!entry.rule.bundles.includes(zid)) fail(`${src}: shipped in ${label} as ${name}, but its entry (${entry.rule.id}) does not list "${zid}"`);
-      if (!(m.transformed ?? []).includes(name) && !entries.get(full)().equals(readFileSync(join(ROOT, src)))) warnings.push(`${label}: ${name} differs from ${src} (regenerate the ZIP?)`);
+      const transformed = (m.transformed ?? []).includes(name);
+      if (!transformed && !entries.get(full)().equals(readFileSync(join(ROOT, src)))) fail(`${label}: ${name} differs from ${src}; regenerate the ZIP, or list the member under "transformed" if the packaging script changes it`);
+      // The copy in the archive must carry the header its source's entry expects (checked for transformed members too).
+      if (TEXT.test(name) && entry.rule.header && entry.rule.header !== "from-header") {
+        const h = headerOf(text(full));
+        if (h !== entry.rule.header) fail(`${label}: ${name} has ${h === "none" ? "no licence header" : `the ${h} header`}, but its source's entry (${entry.rule.id}) expects ${entry.rule.header}`);
+      }
       resolved.push({ name, class: entry.rule.class, licence: entry.licence, status: entry.rule.status, from: src });
     } else {
       if (TEXT.test(name) || name === "LICENSE" || name.startsWith(".")) checkContains(`${label}: ${name}`, text(full), m.mustContain);
+      else if (m.mustContain?.length) fail(`${label}: zips.${zid}.${m.id} lists mustContain for ${name}, which is not a text file`);
       resolved.push({ name, class: m.class, licence: m.licence, status: m.status, from: `zips.${zid}.${m.id}` });
     }
   }
