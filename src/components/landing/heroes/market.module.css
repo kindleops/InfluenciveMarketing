@@ -61,18 +61,14 @@
   font-size: clamp(3rem, calc((min(100vw, var(--container) + var(--gutter) * 2) - var(--gutter) * 2) / (var(--len) * 0.47)), 15rem);
   line-height: 0.86;
   letter-spacing: -0.06em;
-  /* The text is painted by background-clip, which paints only inside the
-     element's box; at this leading the descenders (g, p, y) hang below the
-     line box and were cut flat. The padding gives them room (and keeps them
-     inside the print-in clip-path) and keeps them clear of the facts rule. */
+  /* At this leading the descenders (g, p, y) hang below the line box; the
+     print-in clip-path would cut them flat. The padding gives them room and
+     keeps them clear of the facts rule. Solid platinum ink: the gradient
+     text fill is retired. */
   padding-bottom: 0.2em;
   margin: 0.08em 0 0 -0.04em;
   white-space: nowrap;
   color: var(--plat);
-  background: linear-gradient(180deg, #fbfbfc 0%, #d9dbe1 62%, #a9adb7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 .facts {
   display: grid;

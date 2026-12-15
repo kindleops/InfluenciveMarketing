@@ -27,8 +27,10 @@
 .cat {
   color: var(--light);
 }
+/* Solid ink, not the gradient text fill (retired on headlines). */
 .title {
   max-width: 20ch;
+  color: var(--text-primary);
 }
 .dek {
   margin-top: var(--space-6);

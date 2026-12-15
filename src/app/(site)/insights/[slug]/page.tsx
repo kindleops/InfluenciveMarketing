@@ -58,7 +58,7 @@ export default async function Article({ params }: Props) {
               <time dateTime={a.date}>{formatDate(a.date)}</time>
               <span>{a.readingTime} read</span>
             </p>
-            <SplitText as="h1" id="page-title" className={`t-display-2 t-lit ${styles.title}`} lines={[a.title]} />
+            <SplitText as="h1" id="page-title" className={`t-display-2 ${styles.title}`} lines={[a.title]} />
             <p className={styles.dek} data-reveal="up">
               {a.dek}
             </p>
