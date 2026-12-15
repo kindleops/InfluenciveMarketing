@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand } from "@/config/brand";
 import { Ascent } from "@/components/brand/Ascent";
 import s from "@/components/proposals/client.module.css";
@@ -8,7 +9,7 @@ import s from "@/components/proposals/client.module.css";
  * private proposal shell (app/p/layout.tsx: noindex, no referrer), in the
  * proposal's own screen style rather than the marketing 404. It says the same
  * thing for every such link, so it reveals nothing about whether a token ever
- * existed, and it offers no route into the marketing site.
+ * existed. One quiet link leads back to the home page, so it is not a dead end.
  */
 export default function ProposalLinkNotFound() {
   return (
@@ -27,6 +28,11 @@ export default function ProposalLinkNotFound() {
             </a>
           </p>
         )}
+        <p className={s.screenBody}>
+          <Link className={s.screenBack} href="/">
+            <span aria-hidden="true">←</span> Back to {brand.name}
+          </Link>
+        </p>
       </div>
     </main>
   );

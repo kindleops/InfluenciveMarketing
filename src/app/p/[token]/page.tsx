@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { after } from "next/server";
@@ -21,6 +22,11 @@ const PREVIEW_AGENT = /bot|crawl|spider|slurp|preview|facebookexternalhit|slack|
  * version only. Invalid or withdrawn links are indistinguishable from a
  * page that does not exist.
  */
+/** Every proposal and expired-proposal screen: never indexed, cached or followed. */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+};
+
 export default async function SharedProposal({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const db = await getDb();
