@@ -165,7 +165,7 @@ export function Diagnosis({ k, g, fx, onSelect, onStage, staged }: {
                 ? "No document: the server answers with a status and nothing to render."
                 : renderedOnly === 0
                   ? "Identical: everything a crawler needs is in the first response."
-                  : `Rendering adds ${renderedOnly} line${renderedOnly > 1 ? "s" : ""}${renLinks ? `, including ${renLinks} internal link${renLinks > 1 ? "s" : ""}` : ""}${renSchema ? " and the structured data" : ""}. Discovered only on the rendering pass.`}
+                  : `Rendering adds ${renderedOnly} line${renderedOnly > 1 ? "s" : ""}${renLinks ? `, including ${renLinks} internal link${renLinks > 1 ? "s" : ""}` : ""}${renSchema ? " and the structured data" : ""}. A crawler sees them only if it renders the page.`}
             </p>
           </header>
           <div className={s.htmlCols} role="table" aria-label="Line by line">
@@ -220,7 +220,7 @@ export function Diagnosis({ k, g, fx, onSelect, onStage, staged }: {
                 <p className={s.serpDesc}>{f.desc || "No description; the search engine would choose text from the page."}</p>
                 <p className={s.serpMeter}>
                   <span className={s.meter} aria-hidden="true"><span style={{ width: `${Math.min(100, (px / TITLE_MAX) * 100)}%` }} data-over={px > TITLE_MAX ? "" : undefined} /></span>
-                  {`Title ≈ ${px} of ${TITLE_MAX} px${px > TITLE_MAX ? ", truncated" : ""} · ${f.desc.length} character description`}
+                  {`Title ≈ ${px} of about ${TITLE_MAX} px (estimate)${px > TITLE_MAX ? ", likely cut" : ""} · ${f.desc.length} character description`}
                 </p>
                 {stateOf(k, fx) !== "indexed" && <p className={s.serpWarn}>{`Not shown in results today: ${STATE[stateOf(k, fx)].label.toLowerCase()}.`}</p>}
               </div>
