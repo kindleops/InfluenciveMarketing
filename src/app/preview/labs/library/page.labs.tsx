@@ -72,8 +72,8 @@ export default function Page() {
                       </dd>
                     </div>
                     <div>
-                      <dt>Updates until</dt>
-                      <dd>{it.updatesUntil ? date(it.updatesUntil) : "While a member"}</dd>
+                      <dt>Updates</dt>
+                      <dd>{it.updatesUntil ? `Example period, to ${date(it.updatesUntil)}` : "While a member"}</dd>
                     </div>
                   </dl>
                 </header>

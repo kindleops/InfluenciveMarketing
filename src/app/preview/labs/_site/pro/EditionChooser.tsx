@@ -8,7 +8,7 @@ import s from "./pro.module.css";
 
 /* The edition chooser: native radio buttons, one per edition, each with its
    scope, seats, licence and price line. The price line comes from
-   priceFor() on the server and is "to be announced" in this repository. The
+   priceFor() on the server and is "Price not set" in this repository. The
    choice is carried to the checkout review in its link; nothing is stored.
    Enterprise is arranged by conversation, so its action is a contact line,
    not a checkout. */

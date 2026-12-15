@@ -62,7 +62,7 @@ export function TemplateShowcase() {
       </div>
       <p className={s.built}>
         <span className={s.builtTag}>Included free</span>
-        Captures of the free <Link href={SITE}>Fenholm example website</Link> (fictional practice). <Link href={SITE}>Open it live</Link> and resize the window.
+        Captures of the <Link href={SITE}>Fenholm example website</Link> (fictional practice). <Link href={SITE}>Open it live</Link> and resize the window.
       </p>
 
       <div className={s.miniWrap}>

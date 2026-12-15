@@ -3,7 +3,7 @@
    This public repository holds no prices (HANDOFF §3; F-18D §6: prices stay
    configurable and unpublished). priceFor() is the one place a page asks for
    one, and here it always answers null: the pages then say that pricing is to
-   be announced. The commerce module (Phase II's catalogue, with amounts in the
+   not set. The commerce module (Phase II's catalogue, with amounts in the
    database only) replaces this implementation and supplies test-mode prices
    for the test checkout; it never writes an amount into this file.
 
@@ -31,6 +31,9 @@ export function priceFor(slug: string, edition: EditionId): Price | null {
   return null;
 }
 
+/** The one phrasing for a missing price, everywhere on Labs Pro. */
+export const PRICE_NOT_SET = "Price not set";
+
 export type PriceWords = {
   /** The formatted amount, or null when no price is set. */
   figure: string | null;
@@ -41,7 +44,7 @@ export type PriceWords = {
 
 /** The words a page shows for a price: honest about null and about test mode. */
 export function priceWords(price: Price | null): PriceWords {
-  if (!price) return { figure: null, label: "To be announced", note: "Pricing to be announced. Prices are set before release and shown here before anyone can buy." };
+  if (!price) return { figure: null, label: PRICE_NOT_SET, note: "Prices are set before release and shown here before anyone can buy." };
   const fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: price.currency });
   const figure = fmt.format(price.amountMinor / 10 ** (fmt.resolvedOptions().maximumFractionDigits ?? 2));
   const per = price.interval === "once" ? "one-time" : `per ${price.interval}`;

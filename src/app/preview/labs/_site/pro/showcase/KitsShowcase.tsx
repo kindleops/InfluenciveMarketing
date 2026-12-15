@@ -109,7 +109,7 @@ function HalvarreSpreads() {
       <figure className={s.spread} data-layout="sheet">
         <Art className={s.spreadArt} svg={cartonDielineSvg(c)} />
         <figcaption className={s.spreadCap}>
-          <span>Carton dieline, as the free kit draws it on its page</span>
+          <span>Carton dieline, as the kit draws it on its page</span>
           <span>Print-prepared dielines are Pro (planned)</span>
         </figcaption>
       </figure>
@@ -175,14 +175,14 @@ export function KitsShowcase() {
       <div className={s.reel} key={`reel-${kit}`} data-kit={kit}>
         <p className={s.built}>
           <span className={s.builtTag}>Included free</span>
-          The campaign film from the free <Link href={current.href}>{current.name} kit</Link>
+          The campaign film from the <Link href={current.href}>{current.name} kit</Link>
         </p>
         {kit === "fenholm" ? <FenholmReel /> : <HalvarreReel />}
       </div>
 
       <div className={s.spreadsHead}>
         <h3 className={s.subTitle}>Application spreads</h3>
-        <p className={s.subLede}>What the production edition prepares for a printer: stationery, signage and, for Halvarre, packaging. Shown here as the free kit draws them.</p>
+        <p className={s.subLede}>What the production edition prepares for a printer: stationery, signage and, for Halvarre, packaging. Shown here as the kits draw them today.</p>
       </div>
       {kit === "fenholm" ? <FenholmSpreads /> : <HalvarreSpreads />}
     </section>

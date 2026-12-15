@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CausticField } from "@/labs/ui/caustic-field/CausticField";
 import { OpticalGlass } from "@/labs/ui/optical-glass/OpticalGlass";
 import { WidthAxisHeadline } from "@/labs/ui/width-axis-headline/WidthAxisHeadline";
+import { BuiltFrom, ui } from "./BuiltFrom";
 import s from "./showcase.module.css";
 
 /* The motion and interaction collection, shown with what exists today:
@@ -13,8 +13,6 @@ import s from "./showcase.module.css";
    switch at the top puts every piece into its reduced-motion state (it
    starts on when the visitor's device asks for reduced motion), so the
    still is something you can look at, not a fallback you never see. */
-
-const UI = "/preview/labs/ui";
 
 const LINES = [
   { text: "Enter", from: { width: 62, weight: 200 }, to: { width: 112, weight: 760 }, stagger: 40, duration: 900 },
@@ -40,15 +38,6 @@ function useReducedMotion() {
     return () => m.removeEventListener("change", on);
   }, []);
   return reduce;
-}
-
-function Built({ slug, name }: { slug: string; name: string }) {
-  return (
-    <p className={s.built}>
-      <span className={s.builtTag}>Included free</span>
-      Built from the free <Link href={`${UI}/${slug}`}>{name}</Link>
-    </p>
-  );
 }
 
 export function MotionShowcase() {
@@ -108,9 +97,6 @@ export function MotionShowcase() {
           </button>
           {still ? <p className={s.motionNote}>In the still state each line is set at its final width and weight, and nothing plays.</p> : null}
         </div>
-        <figcaption>
-          <Built slug="width-axis-headline" name="width-axis headline" />
-        </figcaption>
       </figure>
 
       <figure className={s.material}>
@@ -130,9 +116,7 @@ export function MotionShowcase() {
           ))}
         </div>
         <figcaption>
-          <p className={s.motionNote}>The tiers are the free components&rsquo; own settings, chosen by hand here. Choosing a tier from the visitor&rsquo;s device, and tested presets for each, is the planned premium work.</p>
-          <Built slug="optical-glass" name="optical glass" />
-          <Built slug="caustic-field" name="caustic field" />
+          <p className={s.motionNote}>The tiers are the components&rsquo; own settings, chosen by hand here. Choosing a tier from the visitor&rsquo;s device, and tested presets for each, is the planned Pro work.</p>
         </figcaption>
       </figure>
 
@@ -149,6 +133,7 @@ export function MotionShowcase() {
           <p className={s.motionNote}>Driven by the browser&rsquo;s scroll timeline in CSS, with no script; where a browser has no scroll timelines, and in the still state, the lines are set at their final width.</p>
         </figcaption>
       </figure>
+      <BuiltFrom parts={[ui("width-axis-headline", "width-axis headline"), ui("optical-glass", "optical glass"), ui("caustic-field", "caustic field")]} />
     </section>
   );
 }

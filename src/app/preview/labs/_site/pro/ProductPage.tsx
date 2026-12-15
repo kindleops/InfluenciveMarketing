@@ -93,7 +93,7 @@ export function ProductPage({ product: p, showcase }: { product: Product; showca
         {built.length ? (
           <section className={s.built} aria-labelledby="built-h">
             <h2 id="built-h" className={s.sectionTitle}>
-              Built from, included free
+              Built from
             </h2>
             <ul className={s.builtList} data-count={built.length}>
               {built.map((e) => (
@@ -191,7 +191,7 @@ export function ProductPage({ product: p, showcase }: { product: Product; showca
           </ul>
         </section>
 
-        <RegisterPrompt context={p.name} id={`product-${p.slug}`} />
+        <RegisterPrompt id={`product-${p.slug}`} />
 
         {related.length ? (
           <nav className={s.alsoFree} aria-labelledby="also-h">

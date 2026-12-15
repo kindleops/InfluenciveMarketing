@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { AgentRunLog } from "@/labs/ui/agent-run-log/AgentRunLog";
 import { useRunReplay } from "@/labs/ui/agent-run-log/run-replay";
 import { ApprovalGate } from "@/labs/ui/approval-gate/ApprovalGate";
@@ -18,6 +17,7 @@ import { ANSWER, QUESTION, SOURCES as CITE_SOURCES } from "../../../ui/citation-
 import { SECTIONS } from "../../../ui/mega-menu/site";
 import { buildTrace, ROUTE, SERVICES } from "../../../ui/trace-waterfall/trace";
 import { SUBJECTS } from "../../../ui/wipe-comparator/scenes";
+import { BuiltFrom, ui } from "./BuiltFrom";
 import s from "./showcase.module.css";
 
 /* Founding Collection Pro, shown with what exists today: the ten FREE
@@ -25,18 +25,6 @@ import s from "./showcase.module.css";
    labelled with the free component it is built from; nothing on this stage
    is premium work. Two benches, one mounted at a time: marketing sections and
    the agent console. All data is the free pages' own example data. */
-
-const UI = "/preview/labs/ui";
-
-function Built({ slug, name, children }: { slug: string; name: string; children?: ReactNode }) {
-  return (
-    <p className={s.built}>
-      <span className={s.builtTag}>Included free</span>
-      Built from the free <Link href={`${UI}/${slug}`}>{name}</Link>
-      {children}
-    </p>
-  );
-}
 
 function Marketing() {
   const subject = SUBJECTS[0];
@@ -67,28 +55,22 @@ function Marketing() {
           <OpticalGlass className={s.heroGlass} tint="#0d1a22" ink="#f2efe8" radius={0} bezel={18} thickness={22} refraction={1.45} dispersion={0.25} contrast="AAA">
             <p className={s.heroKicker}>Datumvale · fictional company · example data</p>
             <WidthAxisHeadline text="Measured once, kept true" as="p" trigger="enter" className={s.heroHead} />
-            <p className={s.heroLine}>A hero section composed from four free components: the navigation, the light, the glass and the headline.</p>
+            <p className={s.heroLine}>A hero section composed from four components: the navigation, the light, the glass and the headline.</p>
           </OpticalGlass>
         </div>
-        <figcaption className={s.caption}>
-          <Built slug="mega-menu" name="mega-menu" />
-          <Built slug="caustic-field" name="caustic field" />
-          <Built slug="optical-glass" name="optical glass" />
-          <Built slug="width-axis-headline" name="width-axis headline" />
-        </figcaption>
       </figure>
 
       <figure className={s.compare}>
         <div className={s.compareText}>
-          <p className={s.compareNo}>Comparison section</p>
+          <p className={s.compareNo}>Comparison section · a fictional place</p>
           <p className={s.compareTitle}>{subject.place}</p>
           <p className={s.compareLine}>{subject.line}</p>
-          <Built slug="wipe-comparator" name="wipe comparator" />
         </div>
         <div className={s.compareStage}>
           <WipeComparator before={<Before />} after={<After />} beforeLabel={subject.beforeLabel} afterLabel={subject.afterLabel} defaultValue={46} aspectRatio="16 / 10" label={`${subject.place}: ${subject.beforeLabel} and ${subject.afterLabel}`} />
         </div>
       </figure>
+      <BuiltFrom parts={[ui("mega-menu", "mega-menu"), ui("caustic-field", "caustic field"), ui("optical-glass", "optical glass"), ui("width-axis-headline", "width-axis headline"), ui("wipe-comparator", "wipe comparator")]} />
     </div>
   );
 }
@@ -155,31 +137,18 @@ function Console() {
               )
             }
           />
-          <figcaption className={s.caption}>
-            <Built slug="agent-run-log" name="agent run log" />
-            <Built slug="approval-gate" name="approval gate">
-              {" "}
-              (in the browser only; server-side finalisation is part of Pro)
-            </Built>
-          </figcaption>
         </figure>
         <figure className={s.cell} data-cell="answer">
           <CitationAnswer question={QUESTION} answer={ANSWER} sources={CITE_SOURCES} headingLevel={3} scheme="dark" />
-          <figcaption className={s.caption}>
-            <Built slug="citation-answer" name="citation answer" />
-          </figcaption>
         </figure>
         <figure className={s.cell} data-cell="trace">
           <TraceWaterfall title={`${ROUTE} (example data)`} spans={spans} services={SERVICES} headingLevel={3} defaultSelectedId={null} />
-          <figcaption className={s.caption}>
-            <Built slug="trace-waterfall" name="trace waterfall">
-              {" "}
-              ({spans.length} spans here; the Pro explorer is planned for thousands)
-            </Built>
-            <Built slug="command-palette" name="command palette" />
-          </figcaption>
         </figure>
       </div>
+      <BuiltFrom
+        parts={[ui("agent-run-log", "agent run log"), ui("approval-gate", "approval gate"), ui("citation-answer", "citation answer"), ui("trace-waterfall", "trace waterfall"), ui("command-palette", "command palette")]}
+        note={`The approval holds in the browser only and the trace has ${spans.length} spans; server-side finalisation and an explorer for thousands of spans are planned for Pro.`}
+      />
     </div>
   );
 }
@@ -197,7 +166,7 @@ export function ComponentsShowcase() {
         <h2 id="show-h" className={s.showTitle}>
           The free parts, composed
         </h2>
-        <p className={s.showLede}>Everything running below is the ten free components, composed the way the premium sections will be. Use it: open the menu, drag the comparison, approve the step in the run.</p>
+        <p className={s.showLede}>Everything running below is the ten free components, composed the way the Pro sections will be. Use it: open the menu, drag the comparison, approve the step in the run.</p>
       </header>
       <div className={s.benchPick} role="group" aria-label="Bench">
         {BENCHES.map((b) => (

@@ -234,10 +234,10 @@ export function DesignSystemShowcase() {
         <pre className={s.code} tabIndex={0} aria-label="Design tokens JSON">
           <code>{json}</code>
         </pre>
-        <p className={s.motionNote}>Colour tokens come from the free tool&rsquo;s exporter; type, space and motion are example values in the same format. Files in this format are importable by common Figma token plugins and by build tools. There is no Figma file.</p>
+        <p className={s.motionNote}>Colour tokens come from the tool&rsquo;s exporter; type, space and motion are example values in the same format. Files in this format are importable by common Figma token plugins and by build tools. There is no Figma file.</p>
         <p className={s.built}>
           <span className={s.builtTag}>Included free</span>
-          Built with the free <Link href="/preview/labs/tools/oklch-palette">OKLCH palette</Link>, which exports these formats today
+          Built with the <Link href="/preview/labs/tools/oklch-palette">OKLCH palette</Link>, which exports these formats today
         </p>
       </div>
     </section>

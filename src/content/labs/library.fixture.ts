@@ -29,7 +29,9 @@ export type LibraryItem = {
   product: string;
   edition: EditionId;
   acquired: string;
-  /** Last date updates are included; null for membership while it lasts. */
+  /** End of an EXAMPLE update period, or null for membership while it lasts.
+      The real period is founder decision G6 and is not set; the two items
+      use different spans on purpose so neither reads as the term. */
   updatesUntil: string | null;
   how: "purchase" | "membership";
   versions: LibraryVersion[];
@@ -45,7 +47,7 @@ export const LIBRARY_EXAMPLE: LibraryFixture = {
       product: "founding-collection-pro",
       edition: "agency",
       acquired: "2027-03-02",
-      updatesUntil: "2028-03-02",
+      updatesUntil: "2027-11-02",
       how: "purchase",
       versions: [
         {
@@ -70,7 +72,7 @@ export const LIBRARY_EXAMPLE: LibraryFixture = {
       product: "brand-identity-production-kits",
       edition: "personal",
       acquired: "2027-05-20",
-      updatesUntil: "2028-05-20",
+      updatesUntil: "2028-08-20",
       how: "purchase",
       versions: [
         {

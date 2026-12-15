@@ -2,7 +2,7 @@
    five compositions, each in its own register: an instrument bench for the
    components, a screening and print spreads for the kits, an elevation for
    the template, a dark stage for motion, a token table for the system.
-   No per-cent sign; container units where a size follows the frame. */
+   Container units where a size follows the frame. */
 
 .showcase {
   margin-top: clamp(64px, 8vw, 112px);
