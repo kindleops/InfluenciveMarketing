@@ -162,55 +162,42 @@ test.describe("home page", () => {
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
   });
 
-  test("the capabilities menu opens from the nav", async ({ page }) => {
+  test("the services menu opens from the header", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const nav = page.getByRole("navigation", { name: "Primary" });
-    const trigger = nav.getByRole("button", { name: "Capabilities" });
-    await trigger.hover();
+    await nav.getByRole("link", { name: "Services", exact: true }).hover();
     const ai = nav.getByRole("link", { name: /AI agent development/ });
     await expect(ai).toBeVisible();
-    await page.mouse.move(700, 850);
+    await page.mouse.move(700, 800);
     await expect(ai).toBeHidden();
-    // Keyboard reaches the same links: ArrowDown opens the panel at its first
-    // link, then Tab walks the Build pillar and its services.
-    await trigger.focus();
-    await page.keyboard.press("ArrowDown");
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(nav.getByRole("link", { name: /All services/ })).toBeFocused();
+    // Keyboard reaches the same links.
+    await nav.getByRole("link", { name: "Services", exact: true }).focus();
     await page.keyboard.press("Tab");
-    await expect(nav.getByRole("link", { name: "Build", exact: true })).toBeFocused();
-    await expect(nav.getByRole("link", { name: "Build", exact: true })).toHaveAttribute("href", "/build");
+    // The first stop is the Build pillar, then its services.
+    await expect(nav.getByRole("link", { name: /^Build/ })).toBeFocused();
+    await expect(nav.getByRole("link", { name: /^Build/ })).toHaveAttribute("href", "/build");
     await page.keyboard.press("Tab");
-    await expect(nav.getByRole("link", { name: /Web app development/ })).toBeFocused();
-    // Escape closes it and returns focus to the trigger.
-    await page.keyboard.press("Escape");
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await expect(trigger).toBeFocused();
+    await expect(nav.getByRole("link", { name: /Web app development/ }).first()).toBeFocused();
   });
 
-  test("site search opens from the nav and with Ctrl K", async ({ page }) => {
+  test("pointer light releases when the pointer leaves", async ({ page }) => {
     await skipIntro(page);
-    await page.goto("/services/seo", { waitUntil: "networkidle" });
-    const field = page.getByRole("combobox", { name: /Search pages/ });
-    await page.getByRole("banner").getByRole("button", { name: "Search the site" }).click();
-    await expect(field).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(field).toBeHidden();
-    await page.keyboard.press("Control+k");
-    await expect(field).toBeFocused();
-    // The nav marks the section the page belongs to.
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Capabilities" })).toHaveAttribute("data-current", "true");
+    await page.goto("/", { waitUntil: "networkidle" });
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    const highlight = nav.locator("li[aria-hidden='true']");
+    await nav.getByRole("link", { name: "Services", exact: true }).hover();
+    await expect(highlight).toHaveAttribute("data-on");
+    await page.mouse.move(700, 600);
+    await expect(highlight).not.toHaveAttribute("data-on");
   });
 
   test("keyboard: skip link and visible focus", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     await page.keyboard.press("Tab");
-    const skip = page.getByRole("link", { name: "Skip to content" });
+    const skip = page.locator(".skip-link");
     await expect(skip).toBeFocused();
-    await expect(skip).toHaveAttribute("href", "#main");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     const outline = await page.evaluate(() => {

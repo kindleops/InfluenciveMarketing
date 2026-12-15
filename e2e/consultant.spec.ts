@@ -9,14 +9,9 @@ import { test, expect, type Page } from "@playwright/test";
 
 async function openFromHeader(page: Page) {
   const dialog = page.getByRole("dialog");
-  // Before hydration the link would navigate to /intelligence; wait for the
-  // page to settle so the click opens the slide-over over this page.
-  await page.waitForLoadState("networkidle");
   // The header hydrates after first paint; retry the click until it opens.
   await expect(async () => {
-    // Intelligence in the nav opens the consultant in place (its href is the
-    // dedicated page, for a modified click or no script).
-    if (!(await dialog.isVisible())) await page.getByRole("banner").getByRole("link", { name: "Intelligence", exact: true }).click();
+    if (!(await dialog.isVisible())) await page.getByRole("banner").getByRole("button", { name: "Ask", exact: true }).click();
     await expect(dialog).toBeVisible({ timeout: 2_000 });
   }).toPass({ timeout: 60_000 });
   return dialog;
@@ -67,8 +62,7 @@ test.describe("Solutions consultant", () => {
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole("banner").getByRole("link", { name: "Intelligence", exact: true })).toBeFocused();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Ask", exact: true })).toBeFocused();
   });
 
   test("the API rejects cross-origin posts and oversize turns", async ({ request, baseURL }) => {
