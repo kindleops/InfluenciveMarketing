@@ -285,7 +285,6 @@ export function SiteHeader() {
             {primaryNav.map((item, i) => (
               <li key={item.href} style={{ "--i": i } as CSSProperties}>
                 <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
-                  <span className={styles.menuIndex}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={styles.menuLabel}>{item.label}</span>
                   <span className={styles.menuDesc}>{item.description}</span>
                 </Link>
@@ -294,7 +293,6 @@ export function SiteHeader() {
             {mobileExtraNav.map((item, n) => (
               <li key={item.href} style={{ "--i": primaryNav.length + n } as CSSProperties}>
                 <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
-                  <span className={styles.menuIndex}>{String(primaryNav.length + n + 1).padStart(2, "0")}</span>
                   <span className={styles.menuLabel}>{item.label}</span>
                   <span className={styles.menuDesc}>{item.description}</span>
                 </Link>

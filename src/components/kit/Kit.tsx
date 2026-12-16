@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { LinkGroup } from "./LinkGroup";
 import s from "./kit.module.css";
 
 /*
@@ -114,24 +115,16 @@ export function Onward({ links }: { links: { label: string; href: string }[] }) 
 
 /**
  * Onward links in labelled groups (for example by industry, related,
- * answers). Every link given is rendered: these are the page's internal
- * links, and the page decides how many to pass.
+ * answers): a compact index, not a section of its own weight. Every link
+ * given is rendered: these are the page's internal links, and the page
+ * decides how many to pass. On a phone each group opens on request.
  */
 export function OnwardGroups({ groups }: { groups: { label: string; links: { label: string; href: string }[] }[] }) {
   const shown = groups.filter((g) => g.links.length > 0);
   return (
     <div className={s.groups} data-count={shown.length}>
       {shown.map((g) => (
-        <nav key={g.label} aria-label={g.label}>
-          <h3 className={s.groupLabel}>{g.label}</h3>
-          <ul role="list">
-            {g.links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <LinkGroup key={g.label} label={g.label} links={g.links} />
       ))}
     </div>
   );
@@ -139,7 +132,7 @@ export function OnwardGroups({ groups }: { groups: { label: string; links: { lab
 
 /**
  * The page's one close: a line, a sentence and the way in. The site footer's
- * own statement steps aside on a page that has this (base.css).
+ * own statement steps aside on a page that has this (SiteFooter.module.css).
  */
 export function Close({ title, body, href, cta = "Start a project", secondary }: { title: string; body?: string; href: string; cta?: string; secondary?: { label: string; href: string } }) {
   return (

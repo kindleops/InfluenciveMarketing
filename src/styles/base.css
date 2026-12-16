@@ -477,9 +477,3 @@ main:has([data-hero-path^="/solutions/"]) { --hero-accent: 154 168 230; }
     --edge-angle: 360deg;
   }
 }
-
-/* One close per page: where a page ends with its own close (the benchmark
-   kit's Close), the footer's statement and its rule step aside. */
-main:has([data-page-close]) ~ footer [data-footer-lead] {
-  display: none;
-}

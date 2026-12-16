@@ -8,15 +8,17 @@
   border-top: 1px solid var(--border-hairline);
 }
 
-/* After the home page's finale the footer does not ask again: the scene
-   decays into it — no rule, no second call to action, just the horizon
-   line fading out and the index of the company. */
-:global(body:has(#cta-title)) .footer {
+/* After a page's own close (the home page's finale, or a kit page's Close)
+   the footer does not ask again: no rule, no second call to action, just
+   the horizon line fading out and the index of the company. */
+:global(body:has(#cta-title)) .footer,
+:global(body:has([data-page-close])) .footer {
   padding-top: var(--space-8);
   border-top: 0;
   background: linear-gradient(180deg, var(--color-void) 0%, var(--color-background-warm) 100%);
 }
-:global(body:has(#cta-title)) .footer::before {
+:global(body:has(#cta-title)) .footer::before,
+:global(body:has([data-page-close])) .footer::before {
   content: "";
   position: absolute;
   top: 0;
@@ -27,7 +29,9 @@
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.2), transparent);
 }
 :global(body:has(#cta-title)) .lead,
-:global(body:has(#cta-title)) .lead + :global(.hairline) {
+:global(body:has(#cta-title)) .lead + :global(.hairline),
+:global(body:has([data-page-close])) .lead,
+:global(body:has([data-page-close])) .lead + :global(.hairline) {
   display: none;
 }
 
@@ -93,14 +97,31 @@
   gap: var(--space-4);
   align-content: start;
 }
+/* Column headings are plain small type, not tracked capitals. */
+.col :global(.t-label) {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
 .col ul {
   display: grid;
-  gap: 0.55rem;
+  gap: 0;
 }
 .link {
   font-size: var(--fs-small);
   color: var(--text-secondary);
   transition: color var(--dur-micro) var(--ease-soft);
+}
+.col .link {
+  display: block;
+  padding-block: 0.3rem;
+}
+@media (pointer: coarse) {
+  .col .link {
+    padding-block: 0.5rem;
+  }
 }
 .link:hover {
   color: var(--text-primary);
@@ -148,7 +169,6 @@
 .horizonTrack {
   display: flex;
   width: max-content;
-  animation: horizon-drift 90s linear infinite;
 }
 .horizonSet {
   display: flex;
@@ -165,9 +185,4 @@
   height: 0.14em;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.175);
-}
-@keyframes horizon-drift {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
 }

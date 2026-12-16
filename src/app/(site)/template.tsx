@@ -1,15 +1,8 @@
-import styles from "./template.module.css";
-
 /**
- * Re-mounts on every navigation. A curtain of the void lifts off the new
- * route while its content settles — continuous, never blocking: the page
- * underneath is interactive from the first frame.
+ * Re-mounts on every navigation. A new route is complete on its first frame:
+ * there is no curtain and no entrance animation between pages. (The home
+ * page's own title sequence on a first visit is separate and unchanged.)
  */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <div className={styles.curtain} aria-hidden="true" />
-      <div className={styles.route}>{children}</div>
-    </>
-  );
+  return <>{children}</>;
 }
