@@ -317,3 +317,15 @@
     animation: none;
   }
 }
+
+/* Phone: one drawing per card. The budget table and the service chips are
+   supporting detail and stay on larger screens. */
+@media (max-width: 640px) {
+  .budgets,
+  .arch {
+    display: none;
+  }
+  .app {
+    min-height: 0;
+  }
+}

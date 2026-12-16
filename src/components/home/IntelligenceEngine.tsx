@@ -403,6 +403,19 @@ export function IntelligenceEngine() {
             </li>
           ))}
         </ol>
+        {/* Phone only: the nine segments are too narrow to tap, so two full-size buttons step through the run. */}
+        <div className={s.stepper}>
+          <button type="button" onClick={() => pick(Math.max(0, stage - 1))} disabled={stage === 0} aria-label="Previous stage">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => pick(Math.min(STAGES.length - 1, stage + 1))} disabled={stage === STAGES.length - 1} aria-label="Next stage">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );

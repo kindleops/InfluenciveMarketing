@@ -143,3 +143,22 @@
 .askFoot span {
   max-width: 34ch;
 }
+
+/* Phone: the question sits close under the headline; chips are 44px targets. */
+@media (max-width: 640px) {
+  .cta {
+    padding-block: 3.5rem 3.25rem;
+  }
+  .inner {
+    gap: var(--space-4);
+  }
+  .stageGap {
+    display: none;
+  }
+  .ask {
+    margin-top: var(--space-4);
+  }
+  .chip {
+    height: 44px;
+  }
+}

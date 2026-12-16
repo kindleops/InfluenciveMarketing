@@ -259,3 +259,19 @@
     opacity: 0.6;
   }
 }
+
+/* Phone: the route as a short list; the three footnotes stay on larger screens. */
+@media (max-width: 640px) {
+  .canvas {
+    padding: 14px 14px 14px 30px;
+  }
+  .nodes {
+    gap: 8px;
+  }
+  .foot {
+    display: none;
+  }
+  .switch button {
+    min-height: 44px;
+  }
+}

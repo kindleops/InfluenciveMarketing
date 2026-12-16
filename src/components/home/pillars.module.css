@@ -390,3 +390,56 @@
     offset-distance: 50%;
   }
 }
+
+/* Phone: the three words, one small scene, the plain paragraph, and the six
+   capabilities as names (their one-line details stay on larger screens). */
+@media (max-width: 640px) {
+  .moment {
+    gap: 1.25rem;
+  }
+  .art {
+    display: none;
+  }
+  .tab {
+    min-height: 48px;
+    padding: 0.6rem 0;
+  }
+  .tab[aria-selected="true"] .tabPromise {
+    margin-top: 0.35rem;
+  }
+  .panel {
+    gap: 1.1rem;
+  }
+  .scene {
+    height: 112px;
+  }
+  .caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .caps li {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+  }
+  .caps span {
+    display: none;
+  }
+  .foot {
+    gap: 0.6rem 1rem;
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .services a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+  .explore {
+    min-height: 44px;
+  }
+}

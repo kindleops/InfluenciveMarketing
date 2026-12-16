@@ -115,3 +115,41 @@
 .job:hover::after {
   opacity: 1;
 }
+
+/* Phone: each job is its name, what it does and who stays in charge. The
+   list of systems it touches stays on larger screens. */
+@media (max-width: 640px) {
+  .wrap {
+    gap: 1rem;
+  }
+  .tabs button {
+    min-height: 44px;
+    padding: 0 0.95rem;
+  }
+  .panel {
+    gap: 10px;
+  }
+  .job {
+    gap: 0.5rem;
+    padding: 1.05rem 1.1rem;
+  }
+  .job dl {
+    margin-top: 0.25rem;
+    padding-top: 0.7rem;
+  }
+  .job dl div + div {
+    display: none;
+  }
+  .job dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .job dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+}
