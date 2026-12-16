@@ -11,6 +11,7 @@
   --b-line: rgb(27 23 20 / 0.12);
   --b-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --b-display: var(--s3-archivo), var(--font-sans);
+  container-type: inline-size;
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -120,7 +121,7 @@
 }
 .story { aspect-ratio: 9 / 16; }
 .feed { aspect-ratio: 4 / 5; }
-.art { display: block; width: 100%; height: 100%; }
+.art { display: block; width: 100%; height: 100%; overflow: hidden; }
 .cut {
   position: absolute;
   inset: 0;
@@ -181,6 +182,8 @@
 
 /* The search ad: a text ad as a searcher meets it. */
 .search {
+  /* Takes the height of the two image ads; it never sets it. */
+  contain: size;
   align-self: stretch;
   width: 100%;
   padding: 12px 12px 6px;
@@ -238,6 +241,11 @@
 .sitelinks span {
   padding: 5px 0;
   border-top: 1px solid var(--b-line);
+}
+
+/* A narrow board (small laptops): the ad itself matters more than the query. */
+@container (max-width: 690px) {
+  .query { display: none; }
 }
 
 /* Under each ad: what it is, what it gets, what a purchase costs. */
@@ -312,7 +320,7 @@
   }
   .story { width: min(100%, calc(var(--h) * 0.5625)); }
   .feed { width: min(100%, calc(var(--h) * 0.8)); }
-  .search { align-self: center; max-height: 100%; }
+  .search { contain: none; align-self: center; max-height: 100%; padding-bottom: 12px; }
   .sitelinks { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
   .sitelinks span { padding: 0; border: 0; }
 

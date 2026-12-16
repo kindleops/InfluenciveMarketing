@@ -8,11 +8,11 @@
   padding: 0 var(--k-gutter);
   display: grid;
   grid-template-columns: minmax(0, 384fr) minmax(0, 720fr);
-  gap: 48px;
+  gap: clamp(32px, 3.4vw, 48px);
   align-items: center;
 }
 .h1 {
-  font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem);
+  font-size: clamp(2.625rem, 4.17vw, 3.75rem);
   font-weight: 580;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -54,8 +54,9 @@
 }
 .demo { display: grid; gap: 12px; min-width: 0; }
 
-@media (max-width: 1080px) {
+@media (max-width: 959px) {
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 3.25rem); }
   .lead { max-width: 48ch; }
   .demo { max-width: 720px; }
 }

@@ -109,10 +109,9 @@ function SearchAd({ winner }: { winner: boolean }) {
           Golden Hour, Canned | Hesper Sparkling Citrus
         </span>
       </p>
-      <p className={s.desc}>Yuzu, blood orange and pink grapefruit, sparkling and unsweetened. Free delivery on a mixed case of twelve.</p>
+      <p className={s.desc}>Yuzu, blood orange and pink grapefruit. No sugar, delivered by the case.</p>
       <p className={s.sitelinks}>
-        <span>Mixed case</span>
-        <span>Subscribe</span>
+        <span>Mixed case of twelve</span>
         <span>Find a shop</span>
       </p>
     </div>
