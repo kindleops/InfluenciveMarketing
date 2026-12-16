@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb } from "@/server/db";
 import { staffCount } from "@/server/auth/users";
-import { Ascent } from "@/components/brand/Ascent";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { AuthForm } from "@/components/workspace/AuthForm";
 import { setupFounder } from "../auth-actions";
 import s from "@/components/workspace/auth.module.css";
@@ -17,7 +17,7 @@ export default async function Setup() {
   return (
     <main className={s.page}>
       <div className={s.card}>
-        <Ascent variant="mark" className={s.mark} />
+        <BrandMark size={36} className={s.mark} />
         <div>
           <h1 className={s.title}>First-time setup</h1>
           <p className={s.lead}>Create the founder account. This works once, and only with the setup token from the deployment&apos;s environment.</p>
