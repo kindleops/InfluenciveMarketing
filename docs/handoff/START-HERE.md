@@ -1,5 +1,18 @@
 # START HERE: Ascervon handoff (updated 15 Dec 2026)
 
+> **CREATIVE RESET, 15 Dec 2026 (late). Read this before anything below.**
+> The founder rejected the Phase II visual direction sitewide and stopped the rollout
+> (PHASE-II-DIRECTIVE §J, verbatim; FOUNDER-DECISIONS "Creative reset"). Where this folder
+> says "approved homepage", "Stage 3", "Wave 0 to 5" or "evolution of `/preview/home`",
+> treat it as history. What governs now:
+> 1. `PHASE-II-DIRECTIVE.md` §J and the founder's clarification under it.
+> 2. `../creative/VISUAL-SYSTEM.md` (the draft standard) and
+>    `../creative/briefs/BENCHMARK-BUILDER-BRIEF.md` (how a benchmark page is built).
+> 3. `CURRENT-STATE.md` "Creative reset" and `NEXT-ACTIONS.md` "Creative reset: do this".
+>
+> "/" is the **original** homepage again (the one live until 15 Dec), with the original
+> header and footer on every public page. Working branch: `claude/festive-cerf-uiau60`.
+
 You are continuing the Ascervon engagement from a previous Claude account. Everything needed
 to continue is in this folder, in `docs/phase-ii/`, in `docs/creative-phase-ii/` and in the
 repository history. **Do not restart the audit, the flagships or the homepage work, and do

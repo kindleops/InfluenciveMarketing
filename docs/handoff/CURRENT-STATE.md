@@ -1,5 +1,61 @@
 # Current state (15 Dec 2026, third account, after Wave 0)
 
+## Creative reset (15 to 16 Dec 2026): the current state
+
+**Directive:** F-15D-CREATIVE (PHASE-II-DIRECTIVE §J). The rollout (Waves 1b to 5) is
+stopped. Method now: four benchmark pages, independent review of renders and recordings,
+founder review of recordings, and only then propagation.
+
+**Done and pushed:**
+- e0fe304: `/` is the original homepage again (revert of 1856947).
+- 3d41537: the original header and footer on every public page (SiteChrome renders
+  SiteHeader and SiteFooter; the Stage 3 nav and footer components are unchanged and used
+  only by the gated previews).
+- ccf272e: the homepage's original close (`src/components/home/HomeClose.tsx`, homepage
+  only). Verified: `/` matches a build of d9c89b6 at 1440 and 390 under reduced motion, with
+  no differing pixels.
+- d2a7a74: the directive recorded; `docs/creative/VISUAL-SYSTEM.md`; the page kit
+  `src/components/kit/` (section, outcomes, steps, FAQ, onward links, close, disclosure).
+
+**Which homepage is "the original":** four versions exist. A is the homepage live until
+15 Dec (d9c89b6 `/`). B is the Phase II homepage as first built (d9c89b6 `/preview/home`).
+C is B refined and approved on 15 Dec. D is C after Waves 0 and 1. The founder was shown all
+four and answered without naming a letter (§J). A was restored. **Unconfirmed:** ask the
+founder to confirm A when showing the benchmark recordings.
+
+**In progress (not yet merged; each in its own builder worktree, base d2a7a74):**
+- Homepage refinement: proportion, phone layout, speed, detail and copy, one commit each,
+  without changing the hero, the section order or the demonstrations.
+- `/services/seo`: a light search-results product; the client's result climbs and becomes
+  a cited source; an organic-traffic chart.
+- `/services/paid-media`: three real ad formats for an invented drinks brand; spend moves
+  to the winner. New static route beside `services/[slug]`.
+- `/industries/hospitality-luxury`: the hotel's own booking experience, led by the room
+  photography in `public/stage3/hospitality/`.
+
+If those worktrees are lost, rebuild from `docs/creative/briefs/BENCHMARK-BUILDER-BRIEF.md`
+and the per-page art direction in NEXT-ACTIONS.
+
+**Not verified since the restore:** the full e2e suite. Tests added during Wave 0 for the
+Stage 3 nav (search in the phone sheet, Alternatives in the nav panel) will need repointing
+at the original header; the homepage builder is doing this in `e2e/site.spec.ts`.
+
+**Measurements behind the reset** (1440×900 and 390×844 screens): Labs home 5.1 and 6.0;
+original homepage 19.6 and 25.0; Phase II homepage 26.4 and 40.4; the three benchmark pages
+before the reset 13.7 to 16.8 and 19.7 to 27.5. Benchmark budget: 6 and 9, about 700 words.
+
+**Labs:** the infra patches (`docs/labs/infra` on the Labs branch) are on hold until the
+benchmarks are confirmed. Commerce part 1 (`8f6b740..ce9d53a` on `claude/ascervon-labs`:
+migrations 0010 and 0011, customer accounts, consent) was independently reviewed on 16 Dec:
+approve with conditions, no high-severity finding, four medium findings sent to the Labs
+session to fix (three before public sign-up, one before integration). The findings are
+security details and are not in this repository; they are in the private handoff bundle.
+Two integration patches (`docs/labs/integration/commerce-signin.diff`,
+`commerce-private-metadata.diff`) are to be applied here when part 1 integrates. The highest
+migration on this branch is still 0009.
+
+Everything below this section describes the state before the reset.
+
 ## Repository
 - Repo: `kindleops/InfluenciveMarketing` (PUBLIC).
 - Working branch: `claude/festive-cerf-uiau60` (third account, from 15 Dec). Wave 0 ends at

@@ -1,5 +1,50 @@
 # Next actions (15 Dec 2026)
 
+## Creative reset: do this (supersedes the sections below where they conflict)
+
+1. **Finish the four benchmarks** (CURRENT-STATE "Creative reset"). For each builder
+   worktree: read its report, look at its screenshots and recordings yourself, merge it
+   into `claude/festive-cerf-uiau60` with `--no-ff`, and keep each page independently
+   revertable.
+2. **Verify:** `npx tsc --noEmit -p .`; eslint; domain tests on both databases; the full
+   e2e suite on both databases on the merged commit (TECHNICAL-RUNBOOK §3). Fix or repoint
+   tests that still target the Stage 3 nav or the Phase II homepage; never delete coverage.
+3. **Independent creative review.** Reviewers who did not build the pages inspect rendered
+   pages and recordings at 1440 and at 320, 375, 390 and 430, against the originals, Labs
+   (`/preview/labs` on `claude/ascervon-labs`, dev server only) and directive §1 and §12.
+   Send back anything that still reads as generic. Fix and re-review.
+4. **Founder review.** Send desktop and phone recordings of the four benchmarks, with the
+   originals beside them, and ask the founder to (a) confirm that A is the right original
+   homepage and (b) confirm or correct the direction. **Do not propagate before this.**
+5. **Then propagate** family by family to `docs/creative/VISUAL-SYSTEM.md`: services (each
+   demonstration its own product), solutions, managed services, use cases, industries, work
+   and case studies, about, approach, capabilities, intelligence, research, intake,
+   navigation and footer, account entry points. Independent review per family.
+6. **Labs:** review commerce part 2 when its range arrives; apply the two integration
+   patches and the infra patches after the benchmarks are confirmed; re-verify.
+
+**Per-page art direction given to the benchmark builders** (in case a page must be rebuilt):
+- **SEO:** a light product surface showing a search results page for one query (query
+  field, an answer block with cited sources, organic results), our own design, no real
+  search engine's branding. Three labelled steps move the fictional client's result up the
+  page and finally into the cited sources; a compact organic-traffic chart redraws per step.
+  Keep an element with `id="demo-aeo"`.
+- **Paid media:** one invented consumer brand with a real identity; three creatives in true
+  formats (9:16 story, feed post, search text ad) on a light creative-review surface, each
+  with one quiet performance line and a budget bar; three labelled states in which spend
+  moves from the weakest creative to the strongest and the weakest is replaced.
+- **Hospitality:** the fictional house's own booking experience on a warm, light surface
+  with a serif voice; the room photograph is the largest thing; three states: choose,
+  reserve, arrive (the key photograph and one message). No regulatory statements.
+- **Homepage:** keep the hero, section order, every demonstration, glass and motion
+  language. Refine proportion (target at most 14 desktop and 17 phone screens, hero H1 about
+  72 to 76px at 1440), the phone layout, speed (complete first frames, no typing effects),
+  detail (numbering, repeated captions, dot eyebrows, status pills) and copy (about 1,400
+  words). One concern per commit, each reverted if not clearly better.
+
+**Waiting on the founder (added by the reset):** confirmation of homepage A; review of the
+benchmark recordings; clearance of the fictional brand names the builders used.
+
 ## 0. First, in the new session
 1. Verify the repository (START-HERE §2).
 2. Read the founder's private handoff note. It is not in the repo.
