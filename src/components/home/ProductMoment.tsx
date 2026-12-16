@@ -20,7 +20,7 @@ const BEFORE = [
 ];
 
 const AFTER = [
-  ["One timeline", "Every milestone and decision for the next fortnight, in one row."],
+  ["One timeline", "Every milestone and decision for the next fortnight."],
   ["Approvals with context", "Each request says why it matters and what it unblocks."],
   ["Live workstreams", "Progress comes from the work itself, not a status meeting."],
 ];
@@ -60,7 +60,7 @@ export function ProductMoment() {
           />
         </div>
         <figcaption className={s.caption}>
-          Built in this codebase: the {brand.name} client portal, captured from the running app on its demo data set. No client account is shown.
+          The {brand.name} client portal, built in this codebase and shown on its demo data.
         </figcaption>
         <ul className={s.points} role="list">
           {AFTER.map(([t, d]) => (

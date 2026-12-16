@@ -24,7 +24,7 @@ function Cell({ title, text, children, wide, full }: { title: string; text: stri
 export function Production() {
   return (
     <ul className={s.bento} role="list" data-stagger="">
-      <Cell wide title="Evaluations before launch" text="Every agent ships with a test set built from your real cases. A change to a prompt, a model or a tool is run against it before it reaches anyone.">
+      <Cell wide title="Evaluations before launch" text="Every agent ships with a test set built from your real cases, and every change is run against it first.">
         <div className={s.evals}>
           {["Refund over limit → escalates", "Missing order number → asks", "Angry tone → hands to a person", "Policy question → cites source", "Out of scope → declines politely"].map((c, i) => (
             <span key={c} style={{ "--i": i } as CSSProperties} data-fail={i === 2 || undefined}>
@@ -35,7 +35,7 @@ export function Production() {
           ))}
         </div>
       </Cell>
-      <Cell title="Guardrails" text="Inputs and outputs are constrained to a schema. Personal data is redacted before it reaches a model.">
+      <Cell title="Guardrails" text="Inputs and outputs follow a schema, and personal data is redacted before it reaches a model.">
         <pre className={s.schema}>
           {"{\n  intent: "}
           <em>&quot;refund&quot;</em>
@@ -55,7 +55,7 @@ export function Production() {
           </span>
         </div>
       </Cell>
-      <Cell title="Grounded in your documents" text="Answers come from your policies, product docs and records, with the passage cited. No source, no answer.">
+      <Cell title="Grounded in your documents" text="Answers come from your own policies and records, with the passage cited. No source, no answer.">
         <div className={s.cite}>
           <span>
             Orders can be returned within the window in your policy <sup>1</sup>, and exchanges ship free <sup>2</sup>.
@@ -63,7 +63,7 @@ export function Production() {
           <small>1 returns-policy.pdf · 2 shipping.md</small>
         </div>
       </Cell>
-      <Cell title="Every run traced" text="Each step, tool call, prompt and output is logged, so a wrong answer can be traced to its cause in minutes.">
+      <Cell title="Every run traced" text="Every step, tool call and output is logged, so a wrong answer can be traced to its cause.">
         <div className={s.trace}>
           {[
             [0, 18],
@@ -75,7 +75,7 @@ export function Production() {
           ))}
         </div>
       </Cell>
-      <Cell full title="Cost you can predict" text="Small, fast models handle routing and extraction; larger ones only draft and reason. Every agent has a budget per run and an alert when it drifts.">
+      <Cell full title="Cost you can predict" text="Small, fast models route and extract; larger ones only draft and reason, inside a budget per run.">
         <div className={s.route}>
           <span>
             <b>Route</b>

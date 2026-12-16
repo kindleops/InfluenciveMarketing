@@ -46,7 +46,7 @@ export function HomeClose() {
               ))}
             </ul>
             <div className={styles.askFoot}>
-              <span>About three minutes — and everything we need for a genuinely useful first conversation.</span>
+              <span>About three minutes, and we have what we need for a useful first conversation.</span>
               <Button href="/start" arrow magnetic>
                 Start a Project
               </Button>
