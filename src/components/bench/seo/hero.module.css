@@ -78,7 +78,7 @@
   color: var(--k-ink-3);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1159px) {
   .wrap {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -88,6 +88,14 @@
   }
   .product {
     max-width: 760px;
+  }
+}
+/* A thumb-sized target for each onward link. */
+@media (max-width: 640px), (pointer: coarse) {
+  .group a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 @media (max-width: 640px) {

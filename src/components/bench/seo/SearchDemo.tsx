@@ -228,7 +228,7 @@ const Y_TICKS = [0, 2000, 4000];
 const X_LABELS = [0, 3, 6, 9];
 
 type Box = { w: number; h: number; l: number; r: number; t: number; b: number };
-const FULL: Box = { w: 224, h: 196, l: 26, r: 6, t: 8, b: 22 };
+const FULL: Box = { w: 224, h: 214, l: 26, r: 6, t: 8, b: 22 };
 const SLIM: Box = { w: 132, h: 36, l: 1, r: 4, t: 4, b: 3 };
 
 function scale(box: Box) {
@@ -280,7 +280,9 @@ function Traffic({ step, gained }: { step: Step; gained: number }) {
     <div className={s.traffic}>
       <div className={s.trafficText}>
         <p className={s.trafficHead}>
-          <span>Organic visits a month</span>
+          <span>
+            Organic visits<span className={s.perMonth}> a month</span>
+          </span>
           <span className={s.legend} aria-hidden="true">
             <i /> Before
           </span>

@@ -135,11 +135,18 @@ export default function SeoServicePage() {
           )}
           <div className={hero.group}>
             <h3 className={hero.groupTitle}>Related</h3>
-            <Onward links={[...related, { label: "All services", href: "/services" }, { label: "All answers", href: "/answers" }]} />
+            <Onward
+              links={[
+                ...related,
+                { label: "All services", href: "/services" },
+                { label: "All answers", href: "/answers" },
+                { label: "Plan it with the Project Architect", href: "/architect" },
+              ]}
+            />
           </div>
         </Section>
 
-        <Close title="Find out what is holding your site back." body="Tell us about the site and what you want it to earn. We reply with where we would start." href={start} secondary={{ label: "Plan it with the Project Architect", href: "/architect" }} />
+        <Close title="Find out what is holding your site back." body="Tell us about the site and what you want it to earn. We reply with where we would start." href={start} />
       </Page>
     </>
   );

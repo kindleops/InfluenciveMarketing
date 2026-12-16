@@ -112,9 +112,9 @@ export function sourcesAt(step: Step): { id: string; site: string }[] {
 }
 
 export const STEPS: { label: string; short: string; note: string; month: number }[] = [
-  { label: "Fix what blocks crawling", short: "Fix crawling", note: "February · up to third", month: 1 },
+  { label: "Fix what blocks crawling", short: "Fix crawling", note: "Feb · up to third", month: 1 },
   { label: "Answer the question", short: "Answer the question", note: "May · up to second", month: 4 },
-  { label: "Earn the citations", short: "Earn citations", note: "September · cited in the AI answer", month: 8 },
+  { label: "Earn the citations", short: "Earn citations", note: "Sep · cited in the AI answer", month: 8 },
 ];
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
