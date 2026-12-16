@@ -23,7 +23,8 @@ const PAGES: Record<string, number> = {
   "/services/marketing-analytics": 1,
   "/services/web-design": 1,
   "/services/branding": 1,
-  "/services/paid-media": 1,
+  // /services/paid-media is a benchmark page now: its creative review has its
+  // own controls and is held to the same contract in paid-media.spec.ts.
   "/services/email-marketing": 1,
   "/services/social-media": 1,
   "/services/content-marketing": 1,
