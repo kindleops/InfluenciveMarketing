@@ -64,6 +64,7 @@
   background: none;
   font: inherit;
   font-size: 13.5px;
+  font-weight: 500;
   color: var(--w-ink-2);
   cursor: pointer;
   transition: color 180ms var(--w-ease);
@@ -81,7 +82,7 @@
   transition: transform 260ms var(--w-ease);
 }
 .step:hover { color: var(--w-ink); }
-.step[aria-current] { color: var(--w-ink); font-weight: 560; }
+.step[aria-current] { color: var(--w-ink); }
 .step[aria-current]::after { transform: scaleX(1); }
 
 .product :focus-visible {
@@ -129,17 +130,17 @@
   visibility: hidden;
   transform: translateY(6px);
   transition:
-    opacity 160ms var(--w-ease),
-    transform 160ms var(--w-ease),
-    visibility 0s linear 160ms;
+    opacity 150ms var(--w-ease),
+    transform 150ms var(--w-ease),
+    visibility 0s linear 150ms;
 }
 .panel[data-on] {
   opacity: 1;
   visibility: visible;
   transform: none;
   transition:
-    opacity 300ms var(--w-ease) 90ms,
-    transform 300ms var(--w-ease) 90ms,
+    opacity 280ms var(--w-ease) 60ms,
+    transform 280ms var(--w-ease) 60ms,
     visibility 0s;
 }
 
