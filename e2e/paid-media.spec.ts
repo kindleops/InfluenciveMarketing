@@ -40,6 +40,8 @@ const board = (page: Page) => page.getByRole("region", { name: "Creative review 
 const stage = (page: Page, name: string) => board(page).getByRole("group", { name: "Campaign stage" }).getByRole("radio", { name });
 
 async function axeViolations(page: Page) {
+  // Contrast is judged on the resting colours, not on a frame part-way through a control's colour change.
+  await page.waitForFunction(() => document.getAnimations().every((a) => !(a instanceof CSSTransition) || a.playState !== "running"));
   await page.addScriptTag({ path: AXE_PATH });
   const result = await page.evaluate(async () => {
     const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe;
