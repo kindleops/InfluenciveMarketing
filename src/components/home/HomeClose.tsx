@@ -13,7 +13,7 @@ import styles from "./HomeClose.module.css";
  */
 export function HomeClose() {
   return (
-    <section className={styles.cta} aria-labelledby="cta-title" data-chapter="10|Start a project">
+    <section className={styles.cta} aria-labelledby="cta-title">
 
       <div className="container">
         <div className={styles.inner}>
