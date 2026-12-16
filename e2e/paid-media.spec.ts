@@ -69,7 +69,9 @@ test.describe("paid media benchmark", () => {
     expect(html).toContain("Hesper Sparkling Citrus | No Sugar, Real Peel");
     // The shared demo shell is gone from this page, and the example is disclosed once.
     expect(html.split('data-demo=""').length - 1).toBe(0);
-    expect(html.split("Example data. Hesper is a fictional company.").length - 1).toBe(1);
+    const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
+    expect(visible.split("Example data. Hesper is a fictional company.").length - 1).toBe(1);
+    expect(visible.match(/fictional|illustrative|simulat/gi)?.length, "one disclosure, not several").toBe(1);
 
     // Structured data: the same three blocks, and the FAQ shown is the FAQ described.
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

@@ -244,7 +244,7 @@
 }
 
 /* A narrow board (small laptops): the ad itself matters more than the query. */
-@container (max-width: 690px) {
+@container (max-width: 660px) {
   .query { display: none; }
 }
 

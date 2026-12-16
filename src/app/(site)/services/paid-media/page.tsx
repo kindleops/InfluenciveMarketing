@@ -77,8 +77,12 @@ export default function PaidMediaServicePage() {
     { name: p.name, path },
   ];
   const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${encodeURIComponent(path)}`;
-  const industries = combosFor({ service: p.slug }).map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: `${p.name} for ${industryBySlug(c.industry)!.name}` }));
-  const related = resolveRelated(p.related, path).map((e) => ({ href: e.path, label: e.title }));
+  const linked = resolveRelated(p.related, path);
+  const industries = [
+    ...combosFor({ service: p.slug }).map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: `${p.name} for ${industryBySlug(c.industry)!.name}` })),
+    ...linked.filter((e) => e.kind === "industry").map((e) => ({ href: e.path, label: `${e.title} overview` })),
+  ];
+  const related = linked.filter((e) => e.kind !== "industry").map((e) => ({ href: e.path, label: e.title }));
   const answers = answersForService(p.slug).map((a) => ({ href: `/answers/${a.slug}`, label: a.question }));
 
   return (
