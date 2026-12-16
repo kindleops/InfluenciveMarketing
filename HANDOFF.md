@@ -35,8 +35,8 @@ Repository: **`kindleops/influencivemarketing`** (GitHub).
 
 | Branch | Purpose |
 |---|---|
-| **`claude/ascervon-identity-final`** | **This work.** Branched from `claude/website-elite-redesign-ser92e` at `a3002fd`. Contains the brand package, the guidelines, the site integration and this file. Not merged, not deployed. |
-| `claude/website-elite-redesign-ser92e` | The website redesign working branch (other agents). Still carries the old "apex" mark until this branch is merged into it. |
+| `claude/website-elite-redesign-ser92e` | **The website working branch. Now includes this work** (fast-forwarded from `a3002fd` to the identity commits on 16 Dec 2026, with founder approval). Continue here. Not deployed to production. |
+| `claude/ascervon-identity-final` | The branch this work was built on. Identical to the redesign branch as of the merge; kept for reference. |
 | `claude/ascervon-labs` | Ascervon Labs build (other agents; last commit `3a9ecff`, its own handoff in `docs/labs/`). Still carries the old apex mark. |
 | `main` | Production line. Untouched. |
 
@@ -99,7 +99,7 @@ Done and verified locally (`next dev`, screenshots of each surface; no runtime e
 
 Not done or deliberately left:
 
-- **Not merged** into `claude/website-elite-redesign-ser92e` and **not deployed** anywhere. A push to this branch may create a preview build if the hosting is connected to branches; nothing was promoted.
+- **Merged** into `claude/website-elite-redesign-ser92e` (fast-forward, founder-approved). Before merging: `npx eslint .` 0 errors, `npx next build` succeeded. **Not deployed to production.** Pushing the branch may create a preview build if hosting is connected to branches; nothing was promoted.
 - `npx tsc --noEmit` reports missing module types for `@/assets/plates/*.jpg`. This existed before this work and comes from `next-env.d.ts` not being present until `next dev`/`next build` generates it.
 - Internal identifiers still say `ascndix` (`localStorage` keys `ascndix:architect`, `ascndix:attribution`, SQLite file `.data/ascndix.sqlite`, the development MFA seed, dev seed emails). These are not branding. Renaming them would drop users' saved drafts and invalidate development MFA secrets, so plan a migration before changing them.
 - The site's typography (Inter, Geist Mono, serif accents) is unchanged and matches the guidelines.
@@ -119,8 +119,8 @@ Not done or deliberately left:
 - Re-render the cinematic hero at campaign quality on a GPU (current renders: CPU, 64 samples, procedural materials). Reveal film at full resolution with sound.
 
 **Engineering**
-- Merge `claude/ascervon-identity-final` into `claude/website-elite-redesign-ser92e` (expect small conflicts only if those files changed in the meantime), then into the Labs branch as above.
-- Run the full test suite and `next build` on the merged branch.
+- Done: merged into `claude/website-elite-redesign-ser92e`; lint and production build pass. Next: apply to the Labs branch as above.
+- Run the full test suite on the merged branch (only lint and build were run).
 - Optional: plan the `ascndix` → `ascervon` internal-identifier migration (see §3).
 
 **Content and SEO**
@@ -144,7 +144,7 @@ Not done or deliberately left:
 ## 7. Exact instructions for the next agent
 
 ```bash
-git clone --depth 50 -b claude/ascervon-identity-final https://github.com/kindleops/influencivemarketing
+git clone --depth 50 -b claude/website-elite-redesign-ser92e https://github.com/kindleops/influencivemarketing
 cd influencivemarketing
 cat HANDOFF.md brand/GUIDELINES.md      # this file and the rules
 ls brand/*                              # the asset package
@@ -155,7 +155,7 @@ npx eslint src/components/brand         # expect 0 errors
 
 Then, in order:
 
-1. Ask the founder whether to merge `claude/ascervon-identity-final` into `claude/website-elite-redesign-ser92e`. If yes: merge, resolve, `npm ci`, `npx eslint .`, `npx next build`, push. Do not deploy to production without explicit approval.
+1. The identity is already on `claude/website-elite-redesign-ser92e`. Run the test suite there. Do not deploy to production without explicit approval.
 2. Apply the identity to `claude/ascervon-labs` (see §4).
 3. Work through §5. Treat `brand/GUIDELINES.md` as binding. Do not alter the symbol or the wordmark; if something looks wrong, raise it with the founder rather than redrawing.
 

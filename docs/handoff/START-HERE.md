@@ -1,6 +1,6 @@
 # START HERE — Ascervon handoff (written 13 Dec 2026)
 
-> **16 Dec 2026: brand identity is final.** The founder approved Lumen Ray + Axis. See `/HANDOFF.md` (branch `claude/ascervon-identity-final`) and `brand/GUIDELINES.md` before touching anything brand-related. Do not reopen creative exploration.
+> **16 Dec 2026: brand identity is final.** The founder approved Lumen Ray + Axis. See `/HANDOFF.md` (now on this branch) and `brand/GUIDELINES.md` before touching anything brand-related. Do not reopen creative exploration.
 
 You are continuing an engagement for **Ascervon** (formerly "ascndix" in older code)
 from a previous Claude account. Everything needed to continue is in this folder, in
