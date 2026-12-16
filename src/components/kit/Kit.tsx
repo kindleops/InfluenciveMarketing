@@ -114,28 +114,25 @@ export function Onward({ links }: { links: { label: string; href: string }[] }) 
 
 /**
  * Onward links in labelled groups (for example by industry, related,
- * answers). Each group shows at most `max` links, so the section never
- * becomes a wall; put the "all of them" link last in a group and it is kept.
+ * answers). Every link given is rendered: these are the page's internal
+ * links, and the page decides how many to pass.
  */
-export function OnwardGroups({ groups, max = 6 }: { groups: { label: string; links: { label: string; href: string }[] }[]; max?: number }) {
+export function OnwardGroups({ groups }: { groups: { label: string; links: { label: string; href: string }[] }[] }) {
   const shown = groups.filter((g) => g.links.length > 0);
   return (
     <div className={s.groups} data-count={shown.length}>
-      {shown.map((g) => {
-        const links = g.links.length > max ? [...g.links.slice(0, max - 1), g.links[g.links.length - 1]] : g.links;
-        return (
-          <nav key={g.label} aria-label={g.label}>
-            <h3 className={s.groupLabel}>{g.label}</h3>
-            <ul role="list">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        );
-      })}
+      {shown.map((g) => (
+        <nav key={g.label} aria-label={g.label}>
+          <h3 className={s.groupLabel}>{g.label}</h3>
+          <ul role="list">
+            {g.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
     </div>
   );
 }
