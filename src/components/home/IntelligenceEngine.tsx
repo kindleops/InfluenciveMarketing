@@ -214,10 +214,7 @@ export function IntelligenceEngine() {
 
         {/* The scene for the current stage. */}
         <div className={s.scene} aria-hidden="true" key={cur.id} data-stage={cur.id}>
-          <p className={s.sceneHead}>
-            <span>{String(stage + 1).padStart(2, "0")}</span>
-            {cur.name}
-          </p>
+          <p className={s.sceneHead}>{cur.name}</p>
 
           {cur.id === "objective" && (
             <div className={s.composer}>
@@ -350,7 +347,7 @@ export function IntelligenceEngine() {
                 ))}
               </ul>
               <p className={s.receipt} data-shown={at(t, 4)}>
-                Run 1042 · 7 steps · 1 approval · 0 policy exceptions
+                7 steps · 1 approval · 0 policy exceptions
               </p>
             </div>
           )}
@@ -358,9 +355,7 @@ export function IntelligenceEngine() {
 
         {/* Plain English: what is happening, for anyone. */}
         <aside className={s.plain}>
-          <p className={s.label}>
-            In plain English <span>{stage + 1} / {STAGES.length}</span>
-          </p>
+          <p className={s.label}>In plain English</p>
           <p className={s.plainText} aria-live={playing ? "off" : "polite"}>
             {cur.plain}
           </p>

@@ -11,7 +11,7 @@
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgb(255 255 255 / 0.03);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
@@ -22,7 +22,7 @@
   flex: none;
   padding: 0.55rem 1rem;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 0.92rem;
@@ -90,16 +90,6 @@
   margin: 0.1rem 0 0;
   font-size: 0.9rem;
   color: var(--text-primary);
-}
-.job div:first-child dd::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 8px;
-  vertical-align: 2px;
-  border-radius: 50%;
-  background: #f1c37a;
 }
 @media (prefers-reduced-motion: reduce) {
   .job {

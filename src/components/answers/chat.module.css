@@ -747,6 +747,9 @@ button.send:active {
   align-items: start;
   padding: 0 1.4rem 1.35rem;
 }
+.faqA[data-plain] {
+  grid-template-columns: minmax(0, 1fr);
+}
 .faqA .orb {
   margin-top: 0.15rem;
 }

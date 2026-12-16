@@ -230,18 +230,18 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           {layers.prev && layers.prev !== layers.cur && layerOf(layers.prev) && (
             <div className={s.layer} data-role="out" key={`out-${layers.prev}`}>
               <Director screen={layerOf(layers.prev)!.sc} still>
-                <ScreenWindow sys={layerOf(layers.prev)!.sys} screen={layerOf(layers.prev)!.sc} />
+                <ScreenWindow sys={layerOf(layers.prev)!.sys} screen={layerOf(layers.prev)!.sc} plain={compact} />
               </Director>
             </div>
           )}
           {screens[shownIdx] && (
             <div className={s.layer} data-role="in" key={`in-${curKey}`}>
               <Director screen={screens[shownIdx]} still={still || !playing || compact}>
-                <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} />
+                <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} plain={compact} />
               </Director>
             </div>
           )}
-          <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>
+          {!compact && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
         <div className={s.track} style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties} key={flow.id}>
           {flow.steps.map((st, i) => {

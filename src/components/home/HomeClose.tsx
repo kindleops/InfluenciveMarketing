@@ -17,9 +17,6 @@ export function HomeClose() {
 
       <div className="container">
         <div className={styles.inner}>
-          <p className={styles.eyebrow} data-reveal="fade">
-            Start a project
-          </p>
           <SplitText
             as="h2"
             id="cta-title"

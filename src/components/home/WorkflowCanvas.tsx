@@ -93,18 +93,9 @@ export function WorkflowCanvas() {
         </ol>
       </div>
       <div className={s.foot} aria-hidden="true">
-        <span>
-          <i data-tone="ok" />
-          Every run logged
-        </span>
-        <span>
-          <i data-tone="warn" />
-          Failures retried, then queued for a person
-        </span>
-        <span>
-          <i data-tone="accent" />
-          Owner notified on anything unusual
-        </span>
+        <span>Every run logged</span>
+        <span>Failures retried, then queued for a person</span>
+        <span>Owner notified on anything unusual</span>
       </div>
     </div>
   );

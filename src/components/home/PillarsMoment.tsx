@@ -48,7 +48,6 @@ export function PillarsMoment() {
               onClick={() => setActive(i as 0 | 1 | 2)}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i as 0 | 1 | 2)}
             >
-              <span className={s.tabNum}>{String(i + 1).padStart(2, "0")}</span>
               <span className={s.tabWord}>{x.name}.</span>
               <span className={s.tabPromise}>{x.promise}</span>
             </button>
@@ -133,7 +132,6 @@ function Scene({ id }: { id: string }) {
           <line key={x} x1={x} x2={x} y1="0" y2="120" />
         ))}
       </svg>
-      <span className={s.growNote}>Illustrative curve · no data</span>
     </div>
   );
 }

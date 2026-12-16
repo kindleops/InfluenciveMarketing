@@ -774,3 +774,15 @@
 .theater[data-compact] .result {
   transition-duration: 280ms;
 }
+
+/* Compact carries no glow: the result and the note are plain. */
+.theater[data-compact] .result {
+  box-shadow: inset 0 0 0 1px rgb(111 220 170 / 0.3);
+}
+.theater[data-compact] .resultDot,
+.theater[data-compact] .person i {
+  box-shadow: none;
+}
+.theater[data-compact] {
+  border-radius: 20px;
+}

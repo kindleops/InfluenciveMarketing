@@ -63,17 +63,20 @@ const HOME_APP: Partial<Record<Screen["t"], FlowSystem>> = {
   ticket: { name: "Zendesk", logo: "zendesk" },
 };
 
-export function ScreenWindow({ sys: actor, screen }: { sys: FlowSystem; screen: Screen }) {
+/** `plain` drops the three window-control dots and keeps the address bar. Off by default. */
+export function ScreenWindow({ sys: actor, screen, plain = false }: { sys: FlowSystem; screen: Screen; plain?: boolean }) {
   const sys = actor.name === "Agent" && screen.t !== "agent" ? (HOME_APP[screen.t] ?? actor) : actor;
   const look = LOOK[sys.name] ?? { url: sys.name.toLowerCase(), accent: "#8f9bff" };
   return (
     <div className={s.win} data-dark={look.dark || undefined} style={{ "--acc": look.accent } as CSSProperties}>
       <div className={s.chrome}>
-        <span className={s.lights}>
-          <i />
-          <i />
-          <i />
-        </span>
+        {!plain && (
+          <span className={s.lights}>
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
         <span className={s.url}>
           {sys.logo ? <BrandLogo slug={sys.logo} size={11} /> : <b>{sys.mono}</b>}
           {urlFor(sys.name, look, screen)}
