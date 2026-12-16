@@ -69,7 +69,7 @@ export function Booking() {
   };
 
   return (
-    <div ref={root} className={s.product} data-demo="" data-step={step} onPointerDown={touch} onKeyDown={touch}>
+    <div ref={root} className={s.product} data-demo="" data-step={step} onPointerDown={touch} onKeyDown={touch} onChangeCapture={touch}>
       <p className={s.mark}>Wrenmoor House</p>
 
       <div className={s.steps} role="group" aria-label="Booking steps">

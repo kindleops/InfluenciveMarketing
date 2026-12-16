@@ -395,9 +395,9 @@
   .reserve .head { display: block; }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 11px;
+    margin-top: 10px;
   }
-  .facts > div { padding: 8px 8px 9px 0; }
+  .facts > div { padding: 7px 8px 8px 0; }
   .facts > div + div { padding-left: 0; border-left: 0; }
   .facts > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--w-line); }
   .facts > div:nth-child(n + 3) { border-top: 1px solid var(--w-line); }
@@ -405,7 +405,7 @@
     position: absolute;
     left: 20px;
     right: 20px;
-    bottom: 16px;
+    bottom: 14px;
     display: block;
   }
   .actions .primary { width: 100%; }
