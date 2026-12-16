@@ -85,6 +85,10 @@
 .step[aria-current] { color: var(--w-ink); }
 .step[aria-current]::after { transform: scaleX(1); }
 
+/* A press darkens the control; the browser's own tap flash is not the house's colour. */
+.product button,
+.product select { -webkit-tap-highlight-color: transparent; }
+
 .product :focus-visible {
   outline: 2px solid var(--w-green);
   outline-offset: 2px;
@@ -256,6 +260,7 @@
   transition: background-color 180ms var(--w-ease);
 }
 .primary:hover { background: var(--w-green-2); }
+.primary:active { background: #172d22; }
 .primary:focus-visible { outline-offset: 3px; border-radius: 8px; }
 .quiet {
   display: inline-flex;
