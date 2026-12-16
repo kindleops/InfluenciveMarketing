@@ -1,7 +1,7 @@
 import path from "node:path";
 import { test, expect, type Page, type ConsoleMessage } from "@playwright/test";
 import { servicePages } from "@/content/commercial/services";
-import { combosFor, resolveRelated } from "@/seo/registry";
+import { answersForService, combosFor, resolveRelated } from "@/seo/registry";
 
 /*
  * /services/seo: the SEO benchmark page. Its hero is a search results page
@@ -89,6 +89,7 @@ test.describe("seo benchmark", () => {
     const related = resolveRelated(seo.related, URL);
     expect(related.length).toBeGreaterThan(0);
     for (const e of related) expect(main).toContain(`href="${e.path}"`);
+    for (const a of answersForService("seo").slice(0, 6)) expect(main).toContain(`href="/answers/${a.slug}"`);
     for (const href of ["/services", "/answers", "/architect"]) expect(main).toContain(`href="${href}"`);
   });
 
@@ -213,10 +214,10 @@ test.describe("seo benchmark · phone", () => {
     await d.scrollIntoViewIfNeeded();
     // The query, the answer, four results, the traffic strip and the three steps.
     await expect(d.getByText("how to choose an accountant", { exact: true })).toBeVisible();
-    await expect(d.getByText("AI answer")).toBeVisible();
+    await expect(d.getByText("AI answer", { exact: true })).toBeVisible();
     await expect(d.getByRole("list", { name: "Results" }).locator("> li")).toHaveCount(4);
     for (const row of await d.getByRole("list", { name: "Results" }).locator("> li").all()) await expect(row).toBeVisible();
-    await expect(d.getByText("Organic visits")).toBeVisible();
+    await expect(d.getByText("Organic visits a month")).toBeVisible();
     await expect(d.getByRole("img", { name: /Organic visits by month/ })).toBeHidden();
     for (const n of [1, 2, 3]) {
       const b = await stepButton(page, n).boundingBox();

@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
+import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 /*
@@ -21,7 +21,7 @@ import { pageMetadata } from "@/seo/site";
  *
  * From the registry entry, as before: title, description and canonical; the
  * Service, BreadcrumbList and FAQPage JSON-LD; the FAQs; the industry pages;
- * the related pages; /start?need=. The demonstration keeps the #demo-aeo
+ * the related pages and the answers; /start?need=. The demonstration keeps the #demo-aeo
  * anchor that the services index and the capabilities data link to.
  *
  * The page this replaced (the audit workspace, src/components/stage3/seo,
@@ -76,6 +76,9 @@ export default function SeoServicePage() {
   const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${path}`;
   const industries = combosFor({ service: p.slug }).map((c) => ({ label: `${p.name} for ${industryBySlug(c.industry)!.name}`, href: `/services/${c.service}/${c.industry}` }));
   const related = resolveRelated(p.related, path).map((e) => ({ label: e.title, href: e.path }));
+  const answers = answersForService(p.slug)
+    .slice(0, 6)
+    .map((a) => ({ label: a.question, href: `/answers/${a.slug}` }));
 
   return (
     <>
@@ -135,14 +138,11 @@ export default function SeoServicePage() {
           )}
           <div className={hero.group}>
             <h3 className={hero.groupTitle}>Related</h3>
-            <Onward
-              links={[
-                ...related,
-                { label: "All services", href: "/services" },
-                { label: "All answers", href: "/answers" },
-                { label: "Plan it with the Project Architect", href: "/architect" },
-              ]}
-            />
+            <Onward links={[...related, { label: "All services", href: "/services" }, { label: "Plan it with the Project Architect", href: "/architect" }]} />
+          </div>
+          <div className={hero.group}>
+            <h3 className={hero.groupTitle}>Answers</h3>
+            <Onward links={[...answers, { label: "All answers", href: "/answers" }]} />
           </div>
         </Section>
 
