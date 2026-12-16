@@ -93,9 +93,12 @@
 /* A thumb-sized target for each onward link. */
 @media (max-width: 640px), (pointer: coarse) {
   .group a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .group ul {
+    row-gap: 0;
+    margin-top: 16px;
   }
 }
 @media (max-width: 640px) {
