@@ -170,6 +170,9 @@ const HUBS = [
   ...(answerPages.length ? ["/answers"] : []),
 ];
 
+/** Pages whose breadcrumb trail is in the BreadcrumbList JSON-LD only. */
+const NO_BREADCRUMB_ROW = new Set(["/services/seo"]);
+
 test.describe("seo rendering", () => {
   // Checked on the server HTML — what a crawler receives before any script runs.
   test("every page ships a canonical, one h1, valid JSON-LD and breadcrumbs", async ({ request }) => {
@@ -195,7 +198,8 @@ test.describe("seo rendering", () => {
       } catch {
         problems.push(`${path}: JSON-LD does not parse`);
       }
-      if (!/aria-label="Breadcrumb"/.test(html)) problems.push(`${path}: no breadcrumb nav`);
+      // Benchmark pages (docs/creative/VISUAL-SYSTEM.md) keep the BreadcrumbList markup checked above and drop the visible row.
+      if (!NO_BREADCRUMB_ROW.has(path) && !/aria-label="Breadcrumb"/.test(html)) problems.push(`${path}: no breadcrumb nav`);
       // No premises is claimed where there isn't one.
       const market = locationPages.find((l) => path === `/locations/${l.slug}`);
       if (market && market.presence !== "office" && /PostalAddress/.test(html)) problems.push(`${path}: address markup on a ${market.presence} market`);

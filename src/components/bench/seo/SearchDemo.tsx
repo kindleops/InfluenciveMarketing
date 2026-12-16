@@ -150,7 +150,12 @@ export function SearchDemo({ id }: { id: string }) {
                         {st.short}
                       </span>
                     </span>
-                    <span className={s.stepNote}>{st.note}</span>
+                    <span className={s.stepNote}>
+                      {st.note}
+                      <span className={s.apply} aria-hidden="true">
+                        Apply
+                      </span>
+                    </span>
                   </span>
                 </button>
               </li>

@@ -474,9 +474,21 @@
   display: none;
 }
 .stepNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
   font-size: 12.5px;
   line-height: 16px;
   color: var(--p-ink-3);
+}
+/* The next step says what pressing it does. */
+.apply {
+  display: none;
+  color: var(--p-blue);
+  font-weight: 560;
+}
+.step[data-next] .apply {
+  display: inline;
 }
 
 /* ---- phone: query, one-line answer, four results, a strip, three keys --- */
