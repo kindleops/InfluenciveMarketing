@@ -1,8 +1,8 @@
-# Ascervon Labs: handoff (15 Dec 2026)
+# Ascervon Labs: handoff (16 Dec 2026)
 
 > **Note (15 Dec 2026):** Fenwright was renamed Fenholm on 15 Dec (doc 20 section 6). Older records (reviews, directives, refinement lanes, decisions and dated checks) keep the old name.
 
-Read this first. It is written for whoever picks Labs up next, with no other context. This repository is public (the founder intends to make it private; doc 33), so it holds nothing confidential. Updated on 15 Dec 2026 after F-17D (`DIRECTIVE-F17.md`, decisions E1 to E14 in `DECISIONS.md`); section 11 summarises what changed.
+Read this first. It is written for whoever picks Labs up next, with no other context. This repository is public (the founder intends to make it private; doc 33), so it holds nothing confidential. Updated on 16 Dec 2026 for an account switch, during F-18D (`DIRECTIVE-F18.md`). **Start with section 12**: the state of the F-18D work, what is on the branch, what is not, and the exact next steps. Sections 1 to 11 still hold; section 11 summarises F-17D.
 
 ## 1. What Labs is, and where it lives
 
@@ -43,6 +43,8 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | F-15D | Founder creative review: Experience and Developer modes, new homepage, real product applications, exhibition, mobile | `DIRECTIVE-F15-F16.md` |
 | F-16D | Final refinement and Phase II integration: infrastructure, asset protection, reviews, Composer beta, dossier, licensing, names, commercial, discovery, integration | `DIRECTIVE-F15-F16.md`, `REFINEMENT-LANES-2.md` |
 | F-17D (15 Dec) | Founder decisions and commercial direction: security fix, history, Fenholm, Composer, infrastructure, navigation, licensing, repository, device testing; Labs as an acquisition and digital-commerce engine in one Ascervon ecosystem. A same-day follow-up prioritised the shared commerce core, commercialising existing IP first, the fastest launch paths and an AGNTEI Digital Products department | `DIRECTIVE-F17.md`, `DECISIONS.md` (E1 to E14 and the follow-up), docs 25 to 36 |
+| F-18D (15 Dec) | Commercial infrastructure in test mode: cash-cost model, one identity system, free-to-premium funnel with consent (sending off), catalogue and entitlements, test checkout with webhook-verified fulfilment, five first products, Labs Pro, an SEO foundation, the AGNTEI digital-product division; independent creative, engineering and security reviews; no deploys, purchases or live payments | `DIRECTIVE-F18.md`, `DECISIONS.md` (F-18D G1 to G12), docs 37 to 40, section 12 |
+| F-15D-CREATIVE (15 Dec, Phase II) | Issued to Phase II: the main site's new visual direction was rejected and Labs named the internal quality benchmark; "/" and the site shell are the original ones again; four benchmark pages are rebuilt first. Nothing asks Labs to change. Infrastructure patches are on hold until the founder confirms the benchmarks | `docs/handoff/PHASE-II-DIRECTIVE.md` §J on `claude/festive-cerf-uiau60` |
 
 ## 3. Standing rules (from the founder; still in force)
 
@@ -69,6 +71,8 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 
 **Shared infrastructure** (`next.config.ts`, `src/proxy.ts`, root layout and not-found, `src/app/(site)`, `package.json`, wrangler and OpenNext config) changes only in coordination with the Phase II owner.
 
+**Proposed prices, margins, test prices and security findings** live only in the founder's private bundle (section 12.6), never in the repository, docs or commit messages. Tests build placeholder amounts at run time.
+
 **Identity:** the Labs wordmark comes from `brand.name`, and there is no Labs logo; the identity is a separate engagement.
 
 **Commits:**
@@ -77,6 +81,9 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
   - `npx eslint` on the changed paths;
   - `node scripts/labs-registry.mjs --check` and `node scripts/labs-measure.mjs --check`;
   - `node scripts/labs-licences.mjs --check` (every shipped file and ZIP member has a licence entry; doc 32);
+  - `node scripts/labs-cost-model.mjs --check` (doc 38 matches its inputs);
+  - when Labs pages or metadata change: `node scripts/labs-seo.mjs --check` against the running dev server (doc 29 §11);
+  - when shared platform code changes: the domain suite on SQLite and Postgres (section 5);
   - a banned-copy scan of new text.
 - End every commit message with these two trailer lines:
 
@@ -130,6 +137,17 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | `scripts/labs-package-site.mjs fenholm <out> --zip <file>` | Packages the example website as a standalone app. |
 | `scripts/labs-seo.mjs` with `--check`, `--release`, `--images`, `--lcp` or `--lastmod` | Search and preview checks against the running dev server (port 3000 by default; `--base` for another): titles, descriptions, canonicals, one h1, JSON-LD, near-duplicates, a crawl for orphans and the release-mode checks with the route base flipped to `/labs` (`--check`); the release-mode checks alone (`--release`); image sizing and loading (`--images`); LCP at desktop and phone (`--lcp`); git dates for the sitemap proposal (`--lastmod`). Doc 29 §11. |
 
+**Domain tests (shared platform code, commerce):** `node scripts/test-domain.mjs [filter]` runs on SQLite. For Postgres, set `TEST_DATABASE_URL`. A local Postgres 16 in a Claude container, run as the `postgres` user:
+
+```bash
+mkdir -p /var/tmp/labs-pg && chown postgres /var/tmp/labs-pg
+su postgres -s /bin/bash -c "/usr/lib/postgresql/16/bin/initdb -D /var/tmp/labs-pg/data"
+su postgres -s /bin/bash -c "/usr/lib/postgresql/16/bin/pg_ctl -D /var/tmp/labs-pg/data -o '-p 55432 -k /var/tmp/labs-pg -c listen_addresses=127.0.0.1' -l /var/tmp/labs-pg/log start"
+TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55432/postgres node scripts/test-domain.mjs
+```
+
+Two Phase II tests are known to be flaky on SQLite (`margin-policy.cjs`, `workforce-agntei-pull.cjs`: rows written in the same millisecond sort by a random id); rerun before suspecting a change. The account e2e specs are `e2e/customer-account.spec.ts` and `e2e/account-security.spec.ts`; commerce part 2 adds `e2e/commerce-lifecycle.spec.ts` with its own `e2e/commerce.config.ts`.
+
 **Recreate the clean app.** It is not in the repository.
 
 1. Create the app with `npx create-next-app@latest clean`.
@@ -169,6 +187,12 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 | Repository visibility | Founder action prepared | doc 33 |
 | Dossier of 25 resources | Done | doc 24 |
 | Reviews | Three rounds, with dispositions | `reviews/README.md` |
+| Cost model (F-18D §2) | Built and reviewed: cash separated from subscriptions, AI, opportunity hours, fees and storage, at five visitor tiers and three scenarios; vendor prices marked "to confirm" where hosts were blocked | doc 38, `cost-model.inputs.json`, `scripts/labs-cost-model.mjs` |
+| Customer accounts and consent (commerce part 1) | On the branch (`85af58f`..`ce9d53a`): migrations 0010 and 0011, customer accounts, `/account` pages, consent and suppression with marketing sending locked off. Three Labs security rounds; Phase II review returned **approve with conditions** (section 12.3) | doc 40, `src/server/customers.ts`, `src/server/consent.ts`, `src/app/account/` |
+| Catalogue, orders, test checkout (commerce part 2) | Built, **not on the branch**: in a local worktree and the founder's private bundle (section 12.4); its security review was cut off | doc 40 (in the bundle) |
+| Labs Pro storefront | On the branch, reviewed twice: `/preview/labs/pro`, five product pages, order review, library (example data). Nothing is on sale; prices come from a price source that returns none | `src/content/labs/products.ts`, `src/app/preview/labs/pro`, `_site/pro/` |
+| SEO foundation (F-18D §9) | On the branch, reviewed: metadata on 51 pages from one route base, noindex under /preview, JSON-LD without offers, internal links, a sitemap proposal, release-mode checks | doc 29 §11, `_site/seo.ts`, `src/content/labs/seo.ts`, `scripts/labs-seo.mjs` |
+| AGNTEI digital-product division | Designed: nine responsibilities, a gated release pipeline, no agent publishes, prices or writes commerce data | doc 34 §9 |
 
 ## 7. Founder decisions: settled and open
 
@@ -197,6 +221,9 @@ If edits stop appearing (a stale dev cache), stop the server, delete `.next/dev`
 - **"Wrenmoor House"** is a Phase II fictional hotel. Labs must not reuse it.
 
 ## 9. Things that do not survive an account switch
+
+**F-18D (16 Dec): see section 12.6 first.** The founder's private bundle (prices, the security assessment, Phase II's private review, and commerce part 2 as a git bundle) exists only as a chat file and in this container. Download it before switching.
+
 
 - **Founder review pages** are claude.ai artifacts owned by the old account:
   - round two: https://claude.ai/artifact/NU1cTU4q3WhWEemnZh6yyd;
@@ -229,3 +256,65 @@ Every workstream was reviewed by an independent reviewer before it was integrate
 - Homepage Light room: lit upper frame and filtered edge artefacts, tuned after a creative review.
 - Exhibition posters no longer vanish on hover or focus.
 - Compatibility round (doc 15 §6): 55 Labs URLs plus the redirects on Chromium with phone, tablet and desktop profiles and emulations, and on WebKitGTK (Safari's engine family, not Safari). Four contained fixes (phone fit of both guideline sheets, palette tap targets, forced-colours selected states). **Not run:** Firefox (its browser download was refused by the container network) and the registry install check `labs-verify` (`shadcn` needs ui.shadcn.com, also refused); the 14 Dec results for both stand. Founder hardware checklist: doc 35.
+
+## 12. F-18D state at the account switch (16 Dec 2026)
+
+### 12.1 On the branch (`claude/ascervon-labs`, pushed)
+
+From `8f6b740` to the head:
+- **Commerce part 1:** `85af58f`..`ce9d53a`. Migration runner (dialect SQL, a per-migration SQLite foreign-keys-off flag), 0010 customer identity (`users.kind` gains `customer`, `companies.origin`, email tokens), 0011 consent and suppression, `src/server/customers.ts`, `requireCustomer`, `/account` sign-up, sign-in, verification, profile, saved and email pages, RFC 8058 unsubscribe, the client-address helper `src/server/auth/client-ip.ts`. Two patches for Phase II-owned files are in `docs/labs/integration/` (not applied). The last commit folds three rounds of review fixes into one.
+- **Labs Pro storefront:** `757ba40`..`4401fe4`.
+- **SEO foundation:** `530d881`..`5d2b14c`.
+- Before them, in this phase: the gap audit (doc 37), decision register (doc 39), commerce schema (doc 40), the AGNTEI division (doc 34 §9) and the cost model (doc 38).
+
+Verified on the integrated head: typecheck; the domain suite 34 of 34 on SQLite and on Postgres 16; the registry, measure, licences, cost-model and SEO checks; the banned-copy scan.
+
+### 12.2 Phase II coordination
+
+- Phase II owner: `claude/festive-cerf-uiau60` (their session may also move accounts; their public handoff there points at this branch). Their highest migration is `0009_founder_decisions`; Labs uses 0010 to 0013.
+- Agreed model (Phase II option A): Labs builds the commerce foundation as reviewable commits on this branch; Phase II reviews in a scratch worktree; integration happens on their branch, Phase II first. Conditions are in doc 40 §5: test mode only, no Stripe key, no amounts in code, fixtures, seeds or docs, marketing off behind three locks, no changes to Phase II-owned shared files without a patch.
+- Infrastructure patches (`infra/`) are on hold until the founder confirms the F-15D-CREATIVE benchmark pages; Phase II re-checks them against its tip then. Patches touching the site chrome or navigation need another look. Docs 08 and 23 assume the Stage 3 navigation on public pages: treat that as open.
+
+### 12.3 Phase II review of commerce part 1
+
+Verdict: **approve with conditions**, no high-severity finding. Four medium items: three must be fixed before `/account/sign-up` is reachable by the public, and one before integration with the Phase II branch. There are also low items to fix or accept, and answers to Labs' nine questions. The findings are security details, so they are only in the founder's private bundle (`phase-ii-review-commerce-part1-PRIVATE.md`). Phase II also asked for patches to its own sign-in rate limiting, IP handling in three API routes, a password-reset message, and the CSP rule for `/account`.
+
+### 12.4 Commerce part 2: built, not on the branch
+
+Four commits on `ce9d53a` (`8fcacac`, `6529f34`, `955aa6a`, `138e088`): migrations 0012 (catalogue: licences, products, editions, prices with `is_test`, versions, files) and 0013 (orders, entitlements, certificates, download grants and events, `invoices.order_id` with a CHECK); `src/server/commerce/` (catalogue, checkout, fulfil, entitlements, delivery, staff, library); a simulated Stripe (`STRIPE_SIMULATOR=on`, test keys only, ignored in production); `/account/library`; checkout and download routes; `e2e/commerce-lifecycle.spec.ts`. Reported by its author: the domain suite 35 of 35 on both databases, 43 guard mutations all caught, and the full test lifecycle passing in a browser on both databases.
+
+It is held off the branch because its independent security review was cut off by a usage limit before reporting. To restore it from the bundle (section 12.6):
+
+```bash
+git fetch origin claude/ascervon-labs
+git fetch /path/to/commerce-part2.bundle commerce-part2:commerce-part2
+git log --oneline ce9d53a..commerce-part2   # the four commits
+```
+
+### 12.5 Next steps, in order
+
+1. **Download the private bundle** (section 12.6) before the old account is gone.
+2. **Commerce part 2 security review:** run an independent review of `ce9d53a..commerce-part2` (entitlements only from verified webhooks or staff tools; test and live separation and the simulator; checkout CSRF, including the rule that accepts `Origin: null` with `Sec-Fetch-Site: same-origin`; download grants; refunds and disputes; invoice routing and finance views; authorisation). Fix, re-review, then cherry-pick onto the branch and send Phase II the range.
+3. **Phase II's part 1 conditions:** fix the four medium items and decide the low ones (private bundle). Send Phase II the requested patches and say which low items are fixed or accepted. Several of the fixes interact with part 2 (for example, unverified customers), so do them on top of part 2.
+4. **Connect the storefront to commerce:** `priceFor` and the checkout adapter in `src/content/labs/` call `src/server/commerce/` (test mode only). Then a creative pass on the `/account` pages in the Labs language.
+5. **Premium products (F-18D §6):** blocked until the founder creates the empty private repository `ascervon-labs-premium` in the kindleops account and installs the Claude GitHub App on it. Product source goes only there; previews, docs and catalogue rows come here.
+6. **Verification for the founder:** Cloudflare compatibility and performance of the new routes under local workerd, desktop and mobile screenshots and recordings of the free-registration-to-purchase test lifecycle, and a launch-blockers document.
+
+### 12.6 The founder's private bundle
+
+Sent to the founder as a chat file at the switch, because the repository is public. It is not in the repository. It contains:
+- proposed prices and margins, test prices by product, and the F-18D economics note;
+- the security and history assessment;
+- Phase II's private review of commerce part 1, and a private handoff with the fix plan;
+- `commerce-part2.bundle` (requires `ce9d53a`, which is on the branch).
+
+### 12.7 Open founder decisions from F-18D
+
+- Text for three thin division pages (Brand kits, Websites, Playgrounds); until then they stay out of the sitemap.
+- Whether "active" in the product data is the signal that releases a Labs Pro page.
+- Indexing of the Fenholm site's inner pages: noindex, follow now, or canonical to its home page.
+- The storefront's ten questions: the template's working title "Drawing Office", a personal licence, the update period and support, Labs Pro thresholds, download versus registry, fonts in kits, the CMS adapter, a Figma library, the name Labs Pro, the example dates.
+- Commerce questions in doc 40: partial refunds, disputes, how order revenue is reported, staff screens, receipt email, file storage (database or R2).
+- The cost-model inputs only the founder holds (doc 38 §14) and the decision register (doc 39).
+- Counsel: the consent wording is a draft, and it contains a promise on frequency.
+
