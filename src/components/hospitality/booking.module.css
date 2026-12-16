@@ -428,6 +428,20 @@
   .note footer { margin-top: 6px; font-size: 16px; }
 }
 
+/* The narrowest phones: a little less padding and no chevrons, so both dates read in full. */
+@media (max-width: 359px) {
+  .mark { padding-left: 16px; }
+  .panel { padding-left: 16px; padding-right: 16px; }
+  .actions { left: 16px; right: 16px; }
+  .book { gap: 8px; }
+  .field label { left: 11px; }
+  .field select {
+    padding-left: 11px;
+    padding-right: 11px;
+    background-image: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .key,
   .panel,
