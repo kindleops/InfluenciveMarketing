@@ -1,9 +1,9 @@
 /* The integration constellation: systems on a ring, wired to one hub. */
 .wrap {
   position: relative;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 2.2 / 1;
   max-width: 1040px;
-  max-height: 520px;
+  max-height: 472px;
   margin-inline: auto;
   border-radius: 20px;
   background:

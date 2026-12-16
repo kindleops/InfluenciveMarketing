@@ -168,7 +168,7 @@ export function IntelligenceEngine() {
   const cur = STAGES[stage];
   const approved = stage > 6 || (stage === 6 && t >= 12);
   const done = stage === STAGES.length - 1;
-  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= 1 + i * 2 && (i < 3 || approved)).length;
+  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= i * 2 && (i < 3 || approved)).length;
 
   return (
     <div
@@ -231,7 +231,7 @@ export function IntelligenceEngine() {
           {cur.id === "interpret" && (
             <dl className={s.kv}>
               {INTERPRET.map(([k, v], i) => (
-                <div key={k} data-shown={at(t, 1 + i)}>
+                <div key={k} data-shown={at(t, i)}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
                 </div>
@@ -242,7 +242,7 @@ export function IntelligenceEngine() {
           {cur.id === "retrieve" && (
             <ul className={s.sources}>
               {SOURCES.map((src, i) => (
-                <li key={src.app} data-shown={at(t, 1 + i)}>
+                <li key={src.app} data-shown={at(t, i)}>
                   <BrandLogo slug={src.logo} size={18} className={s.logo} />
                   <span>
                     <b>{src.title}</b>
@@ -257,7 +257,7 @@ export function IntelligenceEngine() {
           {cur.id === "plan" && (
             <ol className={s.plan}>
               {PLAN.map((p, i) => (
-                <li key={p.t} data-kind={p.k} data-shown={at(t, 1 + i)}>
+                <li key={p.t} data-kind={p.k} data-shown={at(t, i)}>
                   <span className={s.planK}>{p.k}</span>
                   {p.t}
                 </li>
@@ -268,7 +268,7 @@ export function IntelligenceEngine() {
           {cur.id === "tools" && (
             <ul className={s.tools}>
               {TOOLS.map((tool, i) => (
-                <li key={tool.name} data-on={(tool.on && at(t, 1 + i)) || undefined} data-off={(!tool.on && at(t, 5)) || undefined}>
+                <li key={tool.name} data-on={(tool.on && at(t, i)) || undefined} data-off={(!tool.on && at(t, 5)) || undefined}>
                   {tool.logo ? <BrandLogo slug={tool.logo} size={20} className={s.logo} /> : <span className={s.mono}>{tool.mono}</span>}
                   <span>{tool.name}</span>
                   <em>{tool.on ? "Selected" : "Not needed"}</em>
@@ -281,7 +281,7 @@ export function IntelligenceEngine() {
             <table className={s.perms}>
               <tbody>
                 {PERMS.map((p, i) => (
-                  <tr key={p.scope} data-shown={at(t, 1 + i)} data-verdict={p.verdict}>
+                  <tr key={p.scope} data-shown={at(t, i)} data-verdict={p.verdict}>
                     <td>
                       <code>{p.scope}</code>
                     </td>
@@ -297,7 +297,7 @@ export function IntelligenceEngine() {
           {cur.id === "execute" && (
             <ol className={s.exec}>
               {EXEC.map((e, i) => {
-                const startAt = 1 + i * 2;
+                const startAt = i * 2;
                 const shown = t >= startAt && (i < 3 || approved);
                 const isHold = e.hold && !approved;
                 return (
@@ -320,7 +320,7 @@ export function IntelligenceEngine() {
           {cur.id === "record" && (
             <ol className={s.log}>
               {LOG.map(([time, kind, text], i) => (
-                <li key={time + kind} data-kind={kind} data-shown={at(t, 1 + i)}>
+                <li key={time + kind} data-kind={kind} data-shown={at(t, i)}>
                   <time>{time}</time>
                   <span>{kind}</span>
                   {text}
@@ -337,7 +337,7 @@ export function IntelligenceEngine() {
                   { logo: "googlecalendar" as LogoSlug, t: "Call booked", d: "Thursday 10:30 with AE West" },
                   { logo: "hubspot" as LogoSlug, t: "Deal opened", d: "Discovery stage, full run attached" },
                 ].map((o, i) => (
-                  <li key={o.t} data-shown={at(t, 1 + i)}>
+                  <li key={o.t} data-shown={at(t, i)}>
                     <BrandLogo slug={o.logo} size={20} className={s.logo} />
                     <span>
                       <b>{o.t}</b>

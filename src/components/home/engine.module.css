@@ -94,7 +94,7 @@
 .body {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr) 230px;
-  min-height: 380px;
+  min-height: 340px;
 }
 .objective,
 .plain {
