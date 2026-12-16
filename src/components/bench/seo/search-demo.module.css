@@ -1,0 +1,675 @@
+/*
+ * The search demonstration's own product surface: white, near-black ink,
+ * one link blue used the way a results page uses it, and one green that
+ * only ever means "gained". Radii 8 and 14, hairlines, the one frame shadow
+ * (docs/creative/VISUAL-SYSTEM.md).
+ */
+.frame {
+  --p-bg: #ffffff;
+  --p-panel: #f5f4ef;
+  --p-mine: #f9f6ea;
+  --p-line: rgb(22 23 26 / 0.1);
+  --p-ink: #16171a;
+  --p-ink-2: #4d5057;
+  --p-ink-3: #686b73;
+  --p-blue: #1b4bc9;
+  --p-green: #0a7446;
+  --p-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "results traffic"
+    "results plan";
+  background: var(--p-bg);
+  color: var(--p-ink);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  color-scheme: light;
+}
+.frame ::selection {
+  background: rgb(27 75 201 / 0.18);
+  color: inherit;
+}
+.frame :focus-visible {
+  outline: 2px solid var(--p-blue);
+  outline-offset: 2px;
+}
+
+/* ---- results ----------------------------------------------------------- */
+.results {
+  grid-area: results;
+  min-width: 0;
+  padding: 14px 20px 6px;
+}
+.brief {
+  display: none;
+}
+.query {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--p-ink);
+}
+.query svg {
+  flex: none;
+  color: var(--p-ink-3);
+}
+.queryText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.where {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--p-ink-3);
+}
+
+.ai {
+  margin-top: 10px;
+  padding: 9px 14px 10px;
+  border-radius: 8px;
+  background: var(--p-panel);
+}
+.aiHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.aiLabel {
+  font-weight: 620;
+}
+.aiStatus {
+  color: var(--p-ink-3);
+  white-space: nowrap;
+}
+.aiStatus[data-cited] {
+  color: var(--p-green);
+  font-weight: 560;
+  animation: arrive 220ms var(--p-ease) both;
+}
+.aiText {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--p-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: auto;
+}
+.sources {
+  display: flex;
+  gap: 6px;
+  height: 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: hidden;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-bg);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.source[data-mine] {
+  border-color: rgb(10 116 70 / 0.5);
+  color: var(--p-green);
+  font-weight: 560;
+  animation: arrive 260ms var(--p-ease) both;
+}
+
+.mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #e7e5de;
+  color: var(--p-ink-2);
+  font-size: 9.5px;
+  font-weight: 650;
+  line-height: 1;
+}
+.mark[data-mine] {
+  background: var(--p-ink);
+  color: #fff;
+}
+
+.list {
+  position: relative;
+  list-style: none;
+  margin: 6px -10px 0;
+  padding: 0;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  padding: 8px 10px 9px;
+  border-radius: 8px;
+  background: var(--p-bg);
+}
+/* The page being followed: a warm band that the eye can track as it moves. */
+.row[data-mine] {
+  z-index: 1;
+  background: var(--p-mine);
+}
+.rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-top: 1px;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--p-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.row[data-mine] .rank {
+  color: var(--p-ink);
+  font-weight: 620;
+}
+.up {
+  color: var(--p-green);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.body {
+  min-width: 0;
+}
+.site {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.siteName {
+  flex: none;
+  font-weight: 560;
+}
+.url {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--p-ink-3);
+}
+.yours {
+  flex: none;
+  margin-left: auto;
+  padding-left: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.yours[data-cited] {
+  color: var(--p-green);
+  animation: arrive 220ms var(--p-ease) both;
+}
+.title {
+  margin-top: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.006em;
+  color: var(--p-blue);
+}
+.snippet {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  height: 36px;
+  color: var(--p-ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: auto;
+}
+.snippet b {
+  font-weight: 620;
+  color: var(--p-ink);
+}
+/* Text that changed with a step settles in rather than snapping. */
+.frame:not([data-step="0"]) .row[data-mine] .url,
+.frame:not([data-step="0"]) .row[data-mine] .title,
+.frame:not([data-step="0"]) .row[data-mine] .snippet {
+  animation: settle 320ms var(--p-ease) both;
+}
+@keyframes settle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- organic traffic --------------------------------------------------- */
+.traffic {
+  grid-area: traffic;
+  padding: 16px 20px 12px;
+  border-left: 1px solid var(--p-line);
+}
+.trafficHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--p-ink-2);
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--p-ink-3);
+}
+.legend i {
+  width: 14px;
+  border-top: 1.5px dashed #a3a5ab;
+}
+.trafficValue {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+.value {
+  font-size: 30px;
+  font-weight: 560;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.gained {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--p-green);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 200ms var(--p-ease);
+}
+.gained[data-on] {
+  opacity: 1;
+}
+.chart {
+  margin-top: 8px;
+  overflow: visible;
+}
+.spark {
+  display: none;
+  overflow: visible;
+}
+.grid {
+  stroke: var(--p-line);
+  stroke-width: 1;
+}
+.axis {
+  font-size: 12px;
+  fill: var(--p-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.marker {
+  stroke: var(--p-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0;
+  transition: opacity 200ms var(--p-ease);
+}
+.marker[data-on] {
+  opacity: 0.32;
+}
+.area {
+  fill: var(--p-green);
+  fill-opacity: 0.14;
+}
+.before {
+  fill: none;
+  stroke: #a3a5ab;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+.line {
+  fill: none;
+  stroke: var(--p-ink);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dot {
+  fill: var(--p-ink);
+  stroke: var(--p-bg);
+  stroke-width: 1.5;
+}
+
+/* ---- plan --------------------------------------------------------------- */
+.plan {
+  grid-area: plan;
+  padding: 12px 10px 12px;
+  border-left: 1px solid var(--p-line);
+  border-top: 1px solid var(--p-line);
+}
+.planHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--p-ink-2);
+}
+.reset {
+  margin: -14px -8px;
+  padding: 14px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--p-blue);
+  transition: opacity 160ms var(--p-ease);
+}
+.reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reset:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.steps {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.step {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  transition: background-color 160ms var(--p-ease);
+}
+.step[data-next] {
+  background: var(--p-panel);
+}
+@media (hover: hover) {
+  .step:hover {
+    background: var(--p-panel);
+  }
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 999px;
+  border: 1.5px solid #b9bbc0;
+  color: transparent;
+  transition:
+    background-color 180ms var(--p-ease),
+    border-color 180ms var(--p-ease),
+    color 180ms var(--p-ease);
+}
+.step[data-next] .tick {
+  border-color: var(--p-ink);
+}
+.step[aria-pressed="true"] .tick {
+  background: var(--p-ink);
+  border-color: var(--p-ink);
+  color: #fff;
+}
+.stepText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.stepLabel {
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 19px;
+  letter-spacing: -0.005em;
+  color: var(--p-ink);
+}
+.short {
+  display: none;
+}
+.stepNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--p-ink-3);
+}
+/* The next step says what pressing it does. */
+.apply {
+  display: none;
+  color: var(--p-blue);
+  font-weight: 560;
+}
+.step[data-next] .apply {
+  display: inline;
+}
+
+/* ---- phone: query, one-line answer, four results, a strip, three keys --- */
+@media (max-width: 640px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "results"
+      "traffic"
+      "plan";
+  }
+  .results {
+    padding: 12px 14px 0;
+  }
+  .query {
+    height: 40px;
+  }
+  .ai {
+    margin-top: 8px;
+    padding: 9px 12px;
+  }
+  .aiText {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 18px;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .sources,
+  .where,
+  .full {
+    display: none;
+  }
+  .brief {
+    display: inline;
+  }
+  .list {
+    margin: 4px -8px 0;
+  }
+  /* Once cited, the label needs the room the address had. */
+  .url:has(+ .yours[data-cited]) {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    padding: 8px 8px 9px;
+  }
+  .title {
+    margin-top: 2px;
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  .snippet {
+    height: 18px;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .traffic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 14px;
+    border-left: 0;
+    border-top: 1px solid var(--p-line);
+  }
+  .legend {
+    display: none;
+  }
+  .trafficValue {
+    margin-top: 0;
+    gap: 8px;
+  }
+  .value {
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+  }
+  .gained {
+    font-size: 12.5px;
+  }
+  .chart {
+    display: none;
+  }
+  .spark {
+    display: block;
+    flex: none;
+  }
+
+  .plan {
+    padding: 0;
+    border-left: 0;
+  }
+  .planHead {
+    display: none;
+  }
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+  .steps > li + li {
+    border-left: 1px solid var(--p-line);
+  }
+  .step {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 7px;
+    align-items: center;
+    min-height: 54px;
+    padding: 6px 8px 6px 10px;
+    border-radius: 0;
+  }
+  .step:focus-visible {
+    outline-offset: -3px;
+  }
+  .tick {
+    width: 16px;
+    height: 16px;
+    margin-top: 0;
+  }
+  .stepLabel {
+    font-size: 12.5px;
+    line-height: 15px;
+  }
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .short {
+    display: inline;
+  }
+  .stepNote {
+    display: none;
+  }
+}
+
+/* The narrowest phones: names without addresses, and the three keys read
+   as a rail (a bar over each step that is done) instead of ticks. */
+@media (max-width: 360px) {
+  .url,
+  .perMonth {
+    display: none;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 8px;
+    box-shadow: inset 0 2px 0 transparent;
+  }
+  .step[aria-pressed="true"] {
+    box-shadow: inset 0 2px 0 var(--p-ink);
+  }
+  .step[aria-pressed="false"]:not([data-next]) .stepLabel {
+    color: var(--p-ink-2);
+  }
+  .tick {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiStatus[data-cited],
+  .yours[data-cited],
+  .source[data-mine],
+  .frame:not([data-step="0"]) .row[data-mine] .url,
+  .frame:not([data-step="0"]) .row[data-mine] .title,
+  .frame:not([data-step="0"]) .row[data-mine] .snippet {
+    animation: none;
+  }
+  .gained,
+  .marker,
+  .tick,
+  .step,
+  .reset {
+    transition: none;
+  }
+}

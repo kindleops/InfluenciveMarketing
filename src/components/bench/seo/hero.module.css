@@ -1,0 +1,117 @@
+/* The /services/seo hero: copy on the left, the product on the right. On a
+   phone the product sits under the copy. Scale from docs/creative/VISUAL-SYSTEM.md. */
+.hero {
+  padding: calc(var(--header-h) + clamp(28px, 3.6vw, 52px)) 0 clamp(36px, 4.4vw, 60px);
+}
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 384px) minmax(0, 1fr);
+  gap: 20px 48px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.copy {
+  min-width: 0;
+}
+.h1 {
+  font-size: clamp(2.5rem, 2.22rem + 1.14vw, 3.25rem);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.h1 span {
+  display: block;
+  color: var(--text-tone-solid);
+}
+.lead {
+  margin-top: 20px;
+  max-width: 36ch;
+  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.28);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--k-ease);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.product {
+  min-width: 0;
+}
+.note {
+  margin-top: 12px;
+}
+
+/* Onward links come in two short groups. */
+.group + .group {
+  margin-top: 36px;
+}
+.groupTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--k-ink-3);
+}
+
+@media (max-width: 1159px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .lead {
+    max-width: 46ch;
+  }
+  .product {
+    max-width: 760px;
+  }
+}
+/* A thumb-sized target for each onward link. */
+@media (max-width: 640px), (pointer: coarse) {
+  .group a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .group ul {
+    row-gap: 0;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 24px);
+  }
+  .wrap {
+    gap: 28px;
+  }
+  .lead {
+    margin-top: 16px;
+  }
+  .actions {
+    margin-top: 22px;
+  }
+}

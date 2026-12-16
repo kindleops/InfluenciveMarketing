@@ -1,22 +1,27 @@
 import path from "node:path";
 import { test, expect, type Page, type ConsoleMessage } from "@playwright/test";
 import { servicePages } from "@/content/commercial/services";
+import { answersForService, combosFor, resolveRelated } from "@/seo/registry";
 
 /*
- * /services/seo: the SEO flagship's audit workspace, held to the same
- * contract as the service demonstrations in demos.spec.ts (which covered
- * this page's two shell demos until the flagship replaced them):
- * server-rendered, plays once in view without moving the page, honours
- * reduced motion, its controls step, it fits a phone, has no serious
- * accessibility violations and logs no errors. Plus what the integration
- * must keep: the registry FAQ as FAQPage, breadcrumbs, and the mechanism
- * band's links into the issue register.
+ * /services/seo: the SEO benchmark page. Its hero is a search results page
+ * for one example query, with an organic traffic chart and a three-step
+ * plan. It is held to the same contract as the service demonstrations in
+ * demos.spec.ts: server-rendered, plays once in view without moving the
+ * page, honours reduced motion, its controls step, it fits a phone, has no
+ * accessibility violations and logs no errors. Plus what the page must
+ * keep: the registry FAQ as FAQPage, the breadcrumb markup, the industry
+ * and related links, the need on the way into /start, and the #demo-aeo
+ * anchor other pages link to.
  */
 
 const URL = "/services/seo";
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i, /was preloaded using link preload but not used/i];
 const seo = servicePages.find((p) => p.slug === "seo")!;
+const CLIENT = "Pennoway";
+const BEFORE_TITLE = "Home - Pennoway Accountants Ltd";
+const STEPS = ["Fix what blocks crawling", "Answer the question", "Earn the citations"];
 
 function watchConsole(page: Page) {
   const problems: string[] = [];
@@ -29,159 +34,230 @@ function watchConsole(page: Page) {
   return problems;
 }
 
-async function open(page: Page) {
+async function open(page: Page, url = URL) {
   await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
-  await page.goto(URL, { waitUntil: "networkidle" });
+  await page.goto(url, { waitUntil: "networkidle" });
 }
 
-const workspace = (page: Page) => page.getByRole("region", { name: "Search audit workspace, example data" });
+const demo = (page: Page) => page.locator("#demo-aeo");
+const stepButton = (page: Page, n: number) => demo(page).getByRole("button", { name: new RegExp(`^${STEPS[n - 1]}`) });
+/** The fictional firm's place in the results, counted from one. */
+const clientPosition = (page: Page) =>
+  demo(page)
+    .getByRole("list", { name: "Results" })
+    .locator("> li")
+    .evaluateAll((rows) => rows.findIndex((r) => r.hasAttribute("data-mine")) + 1);
+const sources = (page: Page) => demo(page).getByRole("list", { name: "Sources" });
 
-test.describe("seo flagship", () => {
-  test("server HTML carries the workspace, the files, the FAQ and breadcrumbs", async ({ request }) => {
+test.describe("seo benchmark", () => {
+  test("server HTML carries the results page, the plan, the FAQ and the page's links", async ({ request }) => {
     const html = await (await request.get(URL)).text();
-    // The workspace is server-rendered with the crawl complete, labelled as example data.
-    expect(html).toContain('aria-label="Search audit workspace, example data"');
-    expect(html).toContain("Fictional property · example data");
-    expect(html).toMatch(/24 URLs/);
-    // The six files, and one register row per finding for the band to link to.
-    for (const f of ["issue-register.csv", "redirects-and-canonicals.csv", "recrawl-verification.txt", "vitals-by-template.json", "query-to-url-map.csv"]) expect(html).toContain(f);
-    for (let n = 1; n <= 6; n++) {
-      expect(html).toContain(`id="seo-0${n}"`);
-      expect(html).toContain(`href="#seo-0${n}"`);
-    }
-    // The flagship's own workspace does not use the shared demo shell. The one
-    // shell left on the page is the answer-readiness demonstration below it
-    // (#demo-aeo, linked from the services index), until Wave 2 rebuilds it.
-    expect(html.split('data-demo=""').length - 1).toBe(1);
-    expect(html).toContain('id="demo-aeo"');
-    // Breadcrumbs, and the FAQ the page shows is the FAQ its markup describes.
-    expect(html).toContain('aria-label="Breadcrumb"');
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    // The demonstration is server-rendered at "before": four results, the firm last and not cited.
+    expect(main).toContain('id="demo-aeo"');
+    expect(main).toContain('data-step="0"');
+    expect(main).toContain("how to choose an accountant");
+    expect(main).toContain("AI answer");
+    expect(main).toContain(`${CLIENT} not cited`);
+    expect(main).toContain(BEFORE_TITLE);
+    expect(main.split('data-row="').length - 1).toBe(4);
+    expect(main.indexOf('data-row="client"')).toBeGreaterThan(main.indexOf('data-row="rival"'));
+    for (const s of STEPS) expect(main).toContain(s);
+    expect(main).toContain("Organic visits");
+    // One disclosure for the example, and no shared demo shell.
+    expect(main.split("is a fictional company").length - 1).toBe(1);
+    expect(html.split('data-demo=""').length - 1).toBe(0);
+    // One h1; the breadcrumb trail is in the markup, not in a visible row.
+    expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+    expect(main).not.toContain('aria-label="Breadcrumb"');
+    // The FAQ the page shows is the FAQ its markup describes.
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const faq = ld.find((d) => d["@type"] === "FAQPage");
     expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(seo.faqs.map((f) => f.q));
-    for (const f of seo.faqs) expect(html).toContain(f.q.replace(/'/g, "&#x27;"));
+    for (const f of seo.faqs) expect(main).toContain(f.q.replace(/'/g, "&#x27;"));
     expect(ld.map((d) => d["@type"]).sort()).toEqual(["BreadcrumbList", "FAQPage", "Service"]);
-    // Every way into /start from the page body carries the need.
-    expect(html).toContain('href="/start?need=seo"');
+    const crumbs = ld.find((d) => d["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Home", "Services", "SEO"]);
+    // Every way into /start from the page body carries the need and where it came from.
+    const starts = [...main.matchAll(/href="(\/start[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+    expect(starts.length).toBeGreaterThanOrEqual(2);
+    for (const s of starts) expect(s).toBe("/start?need=seo&from=/services/seo");
+    // The industry pages and the related pages are still linked.
+    const industries = combosFor({ service: "seo" });
+    expect(industries.length).toBeGreaterThan(0);
+    for (const c of industries) expect(main).toContain(`href="/services/seo/${c.industry}"`);
+    const related = resolveRelated(seo.related, URL);
+    expect(related.length).toBeGreaterThan(0);
+    for (const e of related) expect(main).toContain(`href="${e.path}"`);
+    for (const a of answersForService("seo").slice(0, 6)) expect(main).toContain(`href="/answers/${a.slug}"`);
+    for (const href of ["/services", "/answers", "/architect"]) expect(main).toContain(`href="${href}"`);
   });
 
-  test("the crawl plays once in view without layout shift, and logs no errors", async ({ page }) => {
+  test("the first step plays once in view without layout shift, and logs no errors", async ({ page }) => {
     const problems = watchConsole(page);
-    await open(page);
-    const ws = workspace(page);
-    await page.evaluate(() => {
+    await page.addInitScript(() => {
       (window as unknown as { __shift: number }).__shift = 0;
       new PerformanceObserver((l) => {
         for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __shift: number }).__shift += e.value;
-      }).observe({ type: "layout-shift" });
+      }).observe({ type: "layout-shift", buffered: true });
     });
-    await ws.scrollIntoViewIfNeeded();
-    const box1 = await ws.boundingBox();
-    // The crawl rewinds to the home page and plays (about five seconds).
-    await expect(ws.getByText(/^\d+ \/ 24$/)).toBeVisible();
-    await expect(ws.getByText("crawl complete", { exact: true })).toBeVisible({ timeout: 12_000 });
-    await expect(ws.getByText("24 URLs", { exact: true })).toBeVisible();
-    const box2 = await ws.boundingBox();
-    expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "workspace height is stable while the crawl plays").toBeLessThan(2);
+    await open(page);
+    const d = demo(page);
+    // The whole demonstration is on the first screen at 1440 by 900.
+    await expect(d).toBeInViewport({ ratio: 1 });
+    const box1 = await d.boundingBox();
+    expect(box1?.height ?? 0, "the demonstration is at most 560px tall").toBeLessThanOrEqual(560);
+    // The first step plays: the firm moves from fourth to third and its snippet is rewritten.
+    await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
+    expect(await clientPosition(page)).toBe(3);
+    await expect(d.getByText("Small business accountants | Pennoway")).toBeVisible();
+    await expect(stepButton(page, 1)).toHaveAttribute("aria-pressed", "true");
+    // Then it rests: nothing else plays on its own.
+    await page.waitForTimeout(2_000);
+    await expect(d).toHaveAttribute("data-step", "1");
+    expect(await d.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), "nothing is still animating").toBe(0);
+    const box2 = await d.boundingBox();
+    expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "the frame's height is stable while the step plays").toBeLessThan(1);
     const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
-    expect(shift, "layout shift while the crawl plays").toBeLessThan(0.02);
+    expect(shift, "layout shift from load through the first step").toBeLessThan(0.02);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
-  test("controls step: views, URLs, a staged deploy verified by re-crawl, and revert", async ({ page }) => {
+  test("controls step: up the page, into the AI answer, back a step, reset, and by keyboard", async ({ page }) => {
     const problems = watchConsole(page);
     await open(page);
-    const ws = workspace(page);
-    await ws.scrollIntoViewIfNeeded();
-    await expect(ws.getByText("crawl complete", { exact: true })).toBeVisible({ timeout: 12_000 });
-    const views = ws.getByRole("navigation", { name: "Workspace views" });
+    const d = demo(page);
+    await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
+    const height = (await d.boundingBox())?.height ?? 0;
 
-    // Architecture: selecting a URL fills the inspector.
-    await ws.getByRole("button", { name: /^\/services\/legionella-risk-assessment\/,/ }).click();
-    await expect(ws.getByRole("heading", { name: "/services/legionella-risk-assessment/" })).toBeVisible();
+    // Step two: second place, a snippet that answers the question, more traffic.
+    await stepButton(page, 2).click();
+    await expect(d).toHaveAttribute("data-step", "2");
+    expect(await clientPosition(page)).toBe(2);
+    await expect(d.getByText("How to choose an accountant: what to ask")).toBeVisible();
+    await expect(d.getByText("3,380", { exact: true })).toBeVisible();
+    await expect(sources(page).getByRole("listitem")).toHaveCount(2);
+    await expect(d.getByText(`${CLIENT} not cited`)).toBeVisible();
 
-    // Diagnosis: step through URLs.
-    await views.getByRole("button", { name: /Diagnosis/ }).click();
-    await expect(views.getByRole("button", { name: /Diagnosis/ })).toHaveAttribute("aria-current", "page");
-    const pick = ws.getByRole("combobox", { name: "URL to diagnose" });
-    const before = await pick.inputValue();
-    await ws.getByRole("button", { name: "Next URL" }).click();
-    await expect(pick).not.toHaveValue(before);
-    await ws.getByRole("button", { name: "Previous URL" }).click();
-    await expect(pick).toHaveValue(before);
+    // Step three: cited in the AI answer.
+    await stepButton(page, 3).click();
+    await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible();
+    await expect(sources(page).getByRole("listitem")).toHaveCount(3);
+    await expect(sources(page).getByRole("listitem").last()).toContainText(CLIENT);
+    await expect(d.getByText("Cited in AI answer")).toBeVisible();
+    await expect(d.getByText("4,840", { exact: true })).toBeVisible();
+    for (const n of [1, 2, 3]) await expect(stepButton(page, n)).toHaveAttribute("aria-pressed", "true");
+    await expect(d.getByRole("status")).toContainText("cited in the AI answer");
 
-    // Search intelligence: choose a query.
-    await views.getByRole("button", { name: /Search intelligence/ }).click();
-    await ws.getByRole("button", { name: /fire safety inspection manchester/ }).first().click();
-    await expect(ws.getByRole("heading", { name: "fire safety inspection manchester" })).toBeVisible();
+    // Pressing the last applied step takes it back off.
+    await stepButton(page, 3).click();
+    await expect(d).toHaveAttribute("data-step", "2");
+    await expect(sources(page).getByRole("listitem")).toHaveCount(2);
 
-    // Remediation: deploy the staged fixes; the re-crawl verifies them.
-    await views.getByRole("button", { name: /Remediation/ }).click();
-    await ws.getByRole("button", { name: /^Deploy 3 fixes and re-crawl$/ }).click();
-    await expect(ws.getByRole("table", { name: "Re-crawl verification" })).toBeVisible({ timeout: 8_000 });
-    await expect(ws.getByText("re-crawl verified", { exact: true })).toBeVisible();
-    await ws.getByRole("button", { name: "Revert deployment" }).click();
-    await expect(ws.getByRole("table", { name: "Re-crawl verification" })).toHaveCount(0);
+    // Reset returns to where it started.
+    await d.getByRole("button", { name: "Reset" }).click();
+    await expect(d).toHaveAttribute("data-step", "0");
+    expect(await clientPosition(page)).toBe(4);
+    await expect(d.getByText(BEFORE_TITLE)).toBeVisible();
+    await expect(d.getByText("1,180", { exact: true })).toBeVisible();
+    await expect(d.getByRole("button", { name: "Reset" })).toBeDisabled();
 
-    await views.getByRole("button", { name: /Architecture/ }).click();
-    await expect(views.getByRole("button", { name: /Architecture/ })).toHaveAttribute("aria-current", "page");
+    // Keyboard: the steps are buttons.
+    await stepButton(page, 1).focus();
+    await page.keyboard.press("Enter");
+    await expect(d).toHaveAttribute("data-step", "1");
+    await page.keyboard.press("Tab");
+    await expect(stepButton(page, 2)).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(d).toHaveAttribute("data-step", "2");
+
+    expect(Math.abs(((await d.boundingBox())?.height ?? 0) - height), "the frame never changes height").toBeLessThan(1);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
-  test("the mechanism band links to its rows in the issue register", async ({ page }) => {
-    await open(page);
-    const band = page.getByRole("region", { name: "Where search problems actually live." });
-    const links = band.getByRole("link");
-    await expect(links).toHaveCount(6);
-    await band.getByRole("link", { name: /SEO-02/ }).click();
-    await expect(page).toHaveURL(/#seo-02$/);
-    await expect(page.locator("#seo-02")).toBeInViewport();
-    await expect(page.locator("#seo-02")).toContainText("Orphan service page");
+  test("in-page links land: the anchor other pages use, and how it runs", async ({ page }) => {
+    await open(page, `${URL}#demo-aeo`);
+    await expect(demo(page)).toBeInViewport();
+    await page.getByRole("link", { name: "How it runs" }).click();
+    await expect(page).toHaveURL(/#how$/);
+    await expect(page.getByRole("heading", { level: 2, name: "How an engagement runs" })).toBeInViewport();
   });
 });
 
-test.describe("seo flagship · reduced motion", () => {
+test.describe("seo benchmark · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  test("nothing plays on its own; the crawl is complete and fixes still deploy", async ({ page }) => {
+  test("nothing plays on its own; the steps still apply, at once", async ({ page }) => {
     await open(page);
-    const ws = workspace(page);
-    await ws.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(800);
-    await expect(ws.getByText("24 URLs", { exact: true })).toBeVisible();
-    await expect(ws.getByText("crawl complete", { exact: true })).toBeVisible();
-    await ws.getByRole("navigation", { name: "Workspace views" }).getByRole("button", { name: /Remediation/ }).click();
-    await ws.getByRole("button", { name: /^Deploy 3 fixes and re-crawl$/ }).click();
-    await expect(ws.getByRole("table", { name: "Re-crawl verification" })).toBeVisible({ timeout: 1_000 });
+    const d = demo(page);
+    await page.waitForTimeout(2_500);
+    await expect(d).toHaveAttribute("data-step", "0");
+    expect(await clientPosition(page)).toBe(4);
+    await stepButton(page, 3).click();
+    expect(await d.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), "no animation under reduced motion").toBe(0);
+    expect(await clientPosition(page)).toBe(2);
+    await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible({ timeout: 1_000 });
+    await expect(d.getByText("4,840", { exact: true })).toBeVisible({ timeout: 1_000 });
   });
 });
 
-test.describe("seo flagship · phone", () => {
+test.describe("seo benchmark · phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  test("fits a phone", async ({ page }) => {
+  test("fits a phone: the demonstration in one screen, steps under the thumb", async ({ page }) => {
     await open(page);
-    const ws = workspace(page);
-    await ws.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(600);
+    const d = demo(page);
+    const box = await d.boundingBox();
+    expect(box?.y ?? 9999, "the demonstration starts in the first screen").toBeLessThan(844);
+    expect(box?.height ?? 9999, "and all of it fits one screen").toBeLessThanOrEqual(560);
+    expect(box?.width ?? 9999).toBeLessThanOrEqual(390);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, "no horizontal page overflow").toBeLessThanOrEqual(1);
-    expect((await ws.boundingBox())?.width ?? 0).toBeLessThanOrEqual(390);
-    // The phone outline replaces the drawn tree.
-    await expect(ws.getByRole("list", { name: "Site architecture as an outline" })).toBeVisible();
+    await d.scrollIntoViewIfNeeded();
+    // The query, the answer, four results, the traffic strip and the three steps.
+    await expect(d.getByText("how to choose an accountant", { exact: true })).toBeVisible();
+    await expect(d.getByText("AI answer", { exact: true })).toBeVisible();
+    await expect(d.getByRole("list", { name: "Results" }).locator("> li")).toHaveCount(4);
+    for (const row of await d.getByRole("list", { name: "Results" }).locator("> li").all()) await expect(row).toBeVisible();
+    await expect(d.getByText("Organic visits a month")).toBeVisible();
+    await expect(d.getByRole("img", { name: /Organic visits by month/ })).toBeHidden();
+    for (const n of [1, 2, 3]) {
+      const b = await stepButton(page, n).boundingBox();
+      expect(b?.height ?? 0, `step ${n} is a thumb-sized target`).toBeGreaterThanOrEqual(44);
+    }
+    await stepButton(page, 3).tap();
+    await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible();
+    expect(await clientPosition(page)).toBe(2);
+    expect((await d.boundingBox())?.height, "the frame keeps its height").toBe(box?.height);
   });
 });
 
-test.describe("seo flagship · accessibility", () => {
-  test("the workspace has no serious or critical axe violations", async ({ page }) => {
-    await open(page);
-    const ws = workspace(page);
-    await ws.scrollIntoViewIfNeeded();
-    await expect(ws.getByText("crawl complete", { exact: true })).toBeVisible({ timeout: 12_000 });
-    await page.addScriptTag({ path: AXE_PATH });
-    const result = await page.evaluate(async () => {
-      const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe;
-      return axe.run({ include: [['[aria-label="Search audit workspace, example data"]']] }, { resultTypes: ["violations"] });
+test.describe("seo benchmark · accessibility", () => {
+  for (const reduced of [false, true]) {
+    test(`the page has no axe violations${reduced ? " under reduced motion" : ""}`, async ({ browser }) => {
+      for (const viewport of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 },
+      ]) {
+        const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport, reducedMotion: reduced ? "reduce" : "no-preference" });
+        const page = await context.newPage();
+        await open(page);
+        const scan = async () => {
+          await page.addScriptTag({ path: AXE_PATH });
+          return page.evaluate(async () => {
+            const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe;
+            const result = await axe.run({ include: [["main"]] }, { resultTypes: ["violations"] });
+            return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
+          });
+        };
+        if (!reduced) await expect(demo(page)).toHaveAttribute("data-step", "1", { timeout: 5_000 });
+        await page.waitForTimeout(900);
+        expect(await scan(), `at ${viewport.width}, as loaded`).toEqual([]);
+        // Again with every step applied and the questions open.
+        await stepButton(page, 3).click();
+        await page.evaluate(() => document.querySelectorAll("details").forEach((el) => (el.open = true)));
+        await page.waitForTimeout(900);
+        expect(await scan(), `at ${viewport.width}, all steps applied`).toEqual([]);
+        await context.close();
+      }
     });
-    const serious = result.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
-  });
+  }
 });
