@@ -171,7 +171,7 @@ const HUBS = [
 ];
 
 /** Pages whose breadcrumb trail is in the BreadcrumbList JSON-LD only. */
-const NO_BREADCRUMB_ROW = new Set(["/services/seo"]);
+const NO_BREADCRUMB_ROW = new Set(["/services/seo", "/services/paid-media", "/industries/hospitality-luxury"]);
 
 test.describe("seo rendering", () => {
   // Checked on the server HTML — what a crawler receives before any script runs.

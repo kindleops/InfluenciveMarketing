@@ -82,7 +82,7 @@ test.describe("paid media benchmark", () => {
       expect(html).toContain(f.q.replace(/'/g, "&#x27;"));
       expect(html).toContain(f.a.replace(/'/g, "&#x27;"));
     }
-    expect(html).toContain('aria-label="Breadcrumb"');
+    expect(html).not.toContain('aria-label="Breadcrumb"');
 
     // The way into intake carries the need and where the visitor came from.
     expect(html).toContain('href="/start?need=growth&amp;from=%2Fservices%2Fpaid-media"');

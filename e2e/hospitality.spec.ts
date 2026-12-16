@@ -83,9 +83,9 @@ test.describe("hospitality benchmark · server HTML", () => {
     expect(main).not.toMatch(/Federal Trade Commission|in force since|by EU law|\bFTC\b|state law/);
     expect(main).not.toMatch(/\baward|\bfive-star|\b5-star|\brated\b|\breviews?\b/i);
 
-    // One h1, the breadcrumb trail (kept for assistive technology, no visual row), canonical, JSON-LD.
+    // One h1, no visible breadcrumb row (the trail is in the JSON-LD), canonical, JSON-LD.
     expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
-    expect(html).toContain('aria-label="Breadcrumb"');
+    expect(html).not.toContain('aria-label="Breadcrumb"');
     expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toMatch(/\/industries\/hospitality-luxury$/);
     expect(html).toContain(`<title>${esc(industry.metaTitle)}`);
     expect(html.match(/<meta name="description" content="([^"]*)"/)?.[1]).toBe(esc(industry.metaDescription));

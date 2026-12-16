@@ -36,6 +36,7 @@ export default function HospitalityLuxury() {
   const p = industryBySlug(SLUG);
   if (!p) notFound();
   const path = `/industries/${p.slug}`;
+  const related = resolveRelated(p.related, path);
   const trail = [
     { name: "Industries", path: "/industries" },
     { name: p.name, path },
@@ -56,9 +57,12 @@ export default function HospitalityLuxury() {
       <JsonLd data={faqLd(p.faqs)} />
       <HospitalityPage
         path={path}
-        trail={trail}
         faqs={p.faqs}
-        onward={[...resolveRelated(p.related, path).map((e) => ({ label: e.kind === "guide" ? `Guide: ${e.title.split(":")[0].toLowerCase()}` : e.title, href: e.path })), { label: "All industries", href: "/industries" }]}
+        onward={[
+          { label: "Services", links: related.filter((e) => e.kind === "service").map((e) => ({ label: e.title, href: e.path })) },
+          { label: "Guides", links: related.filter((e) => e.kind === "guide").map((e) => ({ label: e.title.split(":")[0], href: e.path })) },
+          { label: "More", links: [...related.filter((e) => e.kind !== "service" && e.kind !== "guide").map((e) => ({ label: e.title, href: e.path })), { label: "All industries", href: "/industries" }] },
+        ]}
       />
     </>
   );

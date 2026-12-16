@@ -90,7 +90,7 @@ test.describe("seo benchmark", () => {
     expect(related.length).toBeGreaterThan(0);
     for (const e of related) expect(main).toContain(`href="${e.path}"`);
     for (const a of answersForService("seo").slice(0, 6)) expect(main).toContain(`href="/answers/${a.slug}"`);
-    for (const href of ["/services", "/answers", "/architect"]) expect(main).toContain(`href="${href}"`);
+    for (const href of ["/services", "/answers"]) expect(main).toContain(`href="${href}"`);
   });
 
   test("the first step plays once in view without layout shift, and logs no errors", async ({ page }) => {

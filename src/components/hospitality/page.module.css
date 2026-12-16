@@ -13,35 +13,6 @@
   padding: 0 var(--k-gutter);
 }
 
-/* Present for assistive technology and crawlers, shown only when focused. */
-.trail {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.trail:focus-within {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  margin-bottom: 16px;
-  font-size: 0.875rem;
-  color: var(--k-ink-2);
-}
-.trail ol {
-  display: flex;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.trail li + li::before { content: "/"; margin-right: 8px; color: var(--k-ink-3); }
-.trail a { text-decoration: underline; text-underline-offset: 4px; }
-
 .h1 {
   font-size: clamp(2.5rem, 2.22rem + 1.15vw, 3.25rem);
   font-weight: 580;

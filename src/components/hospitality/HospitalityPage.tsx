@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Close, Disclosure, Faq, Onward, Outcomes, Page, Section } from "@/components/kit/Kit";
+import { Close, Disclosure, Faq, OnwardGroups, Outcomes, Page, Section } from "@/components/kit/Kit";
 import { Booking } from "./Booking";
 import { houseSerif } from "./fonts";
 import s from "./page.module.css";
@@ -15,9 +14,8 @@ const P = "/stage3/hospitality/";
 
 type Props = {
   path: string;
-  trail: { name: string; path: string }[];
   faqs: { q: string; a: string }[];
-  onward: { label: string; href: string }[];
+  onward: { label: string; links: { label: string; href: string }[] }[];
 };
 
 const OUTCOMES = [
@@ -50,24 +48,13 @@ const BUILD = [
   },
 ];
 
-export function HospitalityPage({ path, trail, faqs, onward }: Props) {
+export function HospitalityPage({ path, faqs, onward }: Props) {
   const start = `/start?need=website&from=${path}`;
   return (
     <Page className={houseSerif.variable}>
       <section className={s.hero} aria-labelledby="hosp-title">
         <div className={s.wrap}>
           <div className={s.copy}>
-            {/* The trail is kept for assistive technology and crawlers; it has no visual row. */}
-            <nav aria-label="Breadcrumb" className={s.trail}>
-              <ol>
-                <li>
-                  <Link href="/">Home</Link>
-                </li>
-                {trail.map((c, i) => (
-                  <li key={c.path}>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.path}>{c.name}</Link>}</li>
-                ))}
-              </ol>
-            </nav>
             <h1 id="hosp-title" className={s.h1}>
               The stay begins <span>long before arrival.</span>
             </h1>
@@ -114,7 +101,7 @@ export function HospitalityPage({ path, trail, faqs, onward }: Props) {
       </Section>
 
       <Section id="related" title="Related services and guides">
-        <Onward links={onward} />
+        <OnwardGroups groups={onward} />
       </Section>
 
       <Close title="Tell us about your property." body="A person reads every brief and replies with how we would approach it." href={start} />

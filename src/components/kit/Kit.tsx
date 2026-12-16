@@ -112,10 +112,41 @@ export function Onward({ links }: { links: { label: string; href: string }[] }) 
   );
 }
 
-/** The page's one close: a line, a sentence and the way in. */
+/**
+ * Onward links in labelled groups (for example by industry, related,
+ * answers). Each group shows at most `max` links, so the section never
+ * becomes a wall; put the "all of them" link last in a group and it is kept.
+ */
+export function OnwardGroups({ groups, max = 6 }: { groups: { label: string; links: { label: string; href: string }[] }[]; max?: number }) {
+  const shown = groups.filter((g) => g.links.length > 0);
+  return (
+    <div className={s.groups} data-count={shown.length}>
+      {shown.map((g) => {
+        const links = g.links.length > max ? [...g.links.slice(0, max - 1), g.links[g.links.length - 1]] : g.links;
+        return (
+          <nav key={g.label} aria-label={g.label}>
+            <h3 className={s.groupLabel}>{g.label}</h3>
+            <ul role="list">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * The page's one close: a line, a sentence and the way in. The site footer's
+ * own statement steps aside on a page that has this (base.css).
+ */
 export function Close({ title, body, href, cta = "Start a project", secondary }: { title: string; body?: string; href: string; cta?: string; secondary?: { label: string; href: string } }) {
   return (
-    <section className={s.close} aria-labelledby="close-title">
+    <section className={s.close} aria-labelledby="close-title" data-page-close="">
       <div className={s.wrap}>
         <h2 id="close-title" className={s.closeTitle}>
           {title}

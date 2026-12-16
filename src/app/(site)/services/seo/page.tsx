@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SearchDemo } from "@/components/bench/seo/SearchDemo";
 import { CLIENT } from "@/components/bench/seo/model";
 import hero from "@/components/bench/seo/hero.module.css";
-import { Close, Disclosure, Faq, Onward, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
+import { Close, Disclosure, Faq, OnwardGroups, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -130,20 +130,13 @@ export default function SeoServicePage() {
         </Section>
 
         <Section id="more" title="Keep reading">
-          {industries.length > 0 && (
-            <div className={hero.group}>
-              <h3 className={hero.groupTitle}>By industry</h3>
-              <Onward links={industries} />
-            </div>
-          )}
-          <div className={hero.group}>
-            <h3 className={hero.groupTitle}>Related</h3>
-            <Onward links={[...related, { label: "All services", href: "/services" }, { label: "Plan it with the Project Architect", href: "/architect" }]} />
-          </div>
-          <div className={hero.group}>
-            <h3 className={hero.groupTitle}>Answers</h3>
-            <Onward links={[...answers, { label: "All answers", href: "/answers" }]} />
-          </div>
+          <OnwardGroups
+            groups={[
+              { label: "By industry", links: industries },
+              { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
+              { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
+            ]}
+          />
         </Section>
 
         <Close title="Find out what is holding your site back." body="Tell us about the site and what you want it to earn. We reply with where we would start." href={start} />

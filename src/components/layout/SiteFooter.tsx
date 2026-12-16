@@ -18,7 +18,7 @@ export function SiteFooter() {
       <AmbientGlow color="gold" size={900} x="85%" y="100%" intensity={0.07} />
 
       <div className="container">
-        <div className={styles.lead}>
+        <div className={styles.lead} data-footer-lead="">
           <SplitText
             as="h2"
             id="footer-statement"
@@ -42,7 +42,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="hairline" data-reveal="line" />
+        <div className="hairline" data-reveal="line" data-footer-lead="" />
 
         <div className={styles.grid}>
           <div className={styles.brandCol}>

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaidMediaHero } from "@/components/benchmarks/paid-media/PaidMediaHero";
-import page from "@/components/benchmarks/paid-media/page.module.css";
-import { Close, Faq, Onward, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
+import { Close, Faq, OnwardGroups, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
@@ -92,19 +90,6 @@ export default function PaidMediaServicePage() {
       <JsonLd data={faqLd(p.faqs)} />
 
       <Page>
-        {/* No breadcrumb row in the design; the trail stays for assistive technology and appears when focused. */}
-        <nav aria-label="Breadcrumb" className={page.trail}>
-          <ol>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/services">Services</Link>
-            </li>
-            <li aria-current="page">{p.name}</li>
-          </ol>
-        </nav>
-
         <PaidMediaHero start={start} />
 
         <Section id="outcomes" title="What you get">
@@ -120,20 +105,13 @@ export default function PaidMediaServicePage() {
         </Section>
 
         <Section id="more" title="Keep reading">
-          <div className={page.groups}>
-            <div>
-              <h3 className={page.label}>By industry</h3>
-              <Onward links={industries} />
-            </div>
-            <div>
-              <h3 className={page.label}>Related</h3>
-              <Onward links={related} />
-            </div>
-            <div>
-              <h3 className={page.label}>Short answers</h3>
-              <Onward links={[...answers, { href: "/answers", label: "All answers" }]} />
-            </div>
-          </div>
+          <OnwardGroups
+            groups={[
+              { label: "By industry", links: industries },
+              { label: "Related", links: related },
+              { label: "Short answers", links: [...answers, { href: "/answers", label: "All answers" }] },
+            ]}
+          />
         </Section>
 
         <Close title="Show us the account." body="Tell us what you spend and what it has to return. You’ll hear back from someone senior, not a sales sequence." href={start} />
