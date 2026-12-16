@@ -126,7 +126,7 @@ test.describe("hospitality benchmark · the booking example", () => {
 
     // Arrive: the key, the room number and one message from the house.
     await step(page, "Arrive").click();
-    await expect(d.getByText("Room 304")).toBeVisible();
+    await expect(d.getByText("Room 304", { exact: true })).toBeVisible();
     await expect(d.getByText(/^Welcome back\./)).toBeVisible();
     await expect(d.getByRole("img", { name: /brass key/ })).toHaveCSS("opacity", "1");
     await expect(d.getByText("Your room is reserved.")).toBeHidden();
@@ -135,11 +135,11 @@ test.describe("hospitality benchmark · the booking example", () => {
 
     // Choose: the dates are real controls, and the stay follows them.
     await expect(d.getByText("£770 for 2 nights")).toBeVisible();
-    await d.getByLabel("Arrive").selectOption({ label: "Mon 17 May" });
-    await expect(d.getByLabel("Depart")).toHaveValue(/\d+/);
-    await d.getByLabel("Depart").selectOption({ label: "Thu 20 May" });
+    await d.getByLabel("Arrive", { exact: true }).selectOption({ label: "Mon 17 May" });
+    await expect(d.getByLabel("Depart", { exact: true })).toHaveValue(/\d+/);
+    await d.getByLabel("Depart", { exact: true }).selectOption({ label: "Thu 20 May" });
     await expect(d.getByText("£1,155 for 3 nights")).toBeVisible();
-    await d.getByLabel("Guests").selectOption({ label: "1 guest" });
+    await d.getByLabel("Guests", { exact: true }).selectOption({ label: "1 guest" });
     await d.getByRole("button", { name: "Reserve", exact: true }).last().click();
     await expect(d).toHaveAttribute("data-step", "reserve");
     await expect(d.getByText("3 nights with breakfast, £1,155. Pay at the house.")).toBeVisible();
@@ -148,7 +148,7 @@ test.describe("hospitality benchmark · the booking example", () => {
     await expect(facts.getByText(/^WH \d{5}$/)).toBeVisible();
     await expect(d.getByRole("status")).toHaveText(/Reserved: the Garden Room, Mon 17 May to Thu 20 May\./);
     await d.getByRole("button", { name: "See the day you arrive" }).click();
-    await expect(d.getByText("Monday 17 May")).toBeVisible();
+    await expect(d.getByText("Monday 17 May", { exact: true })).toBeVisible();
     await d.getByRole("button", { name: "Book another stay" }).click();
     await d.getByRole("button", { name: "Reserve", exact: true }).last().click();
     await d.getByRole("button", { name: "Change dates" }).click();
@@ -164,9 +164,14 @@ test.describe("hospitality benchmark · the booking example", () => {
   });
 
   test("a visitor who starts first is not interrupted", async ({ page }) => {
+    // A short window: the frame is less than 60 percent in view, so it has not played yet.
+    await page.setViewportSize({ width: 1440, height: 420 });
     await open(page);
     const d = demo(page);
-    await d.getByLabel("Guests").selectOption({ label: "1 guest" });
+    await page.waitForTimeout(1500);
+    await expect(d).toHaveAttribute("data-step", "choose");
+    // Changing a field brings the frame into view and is the visitor's first move.
+    await d.getByLabel("Guests", { exact: true }).selectOption({ label: "1 guest" });
     await page.waitForTimeout(2500);
     await expect(d).toHaveAttribute("data-step", "choose");
   });
@@ -182,10 +187,10 @@ test.describe("hospitality benchmark · reduced motion", () => {
     await d.getByRole("button", { name: "Reserve", exact: true }).last().click();
     await expect(d.getByText("Your room is reserved.")).toBeVisible();
     await step(page, "Arrive").click();
-    await expect(d.getByText("Room 304")).toBeVisible();
+    await expect(d.getByText("Room 304", { exact: true })).toBeVisible();
     await expect(d.getByRole("img", { name: /brass key/ })).toHaveCSS("opacity", "1");
     await step(page, "Choose").click();
-    await expect(d.getByText("The Garden Room")).toBeVisible();
+    await expect(d.getByText("The Garden Room", { exact: true })).toBeVisible();
     expect(await shift(page)).toBeLessThan(0.02);
   });
 });
