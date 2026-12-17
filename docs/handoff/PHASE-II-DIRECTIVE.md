@@ -963,3 +963,23 @@ Wave 1 review fixes. **What it starts:** four benchmarks (the restored homepage,
 media, hospitality) to `docs/creative/VISUAL-SYSTEM.md`, with recordings for the founder
 before anything is propagated.
 
+
+## K. 17 Dec 2026: founder feedback on the benchmark direction (governing; verbatim)
+
+Given after seeing the SEO benchmark after its fixes and the final identity on the site.
+It amends §J: §J removes noise; this keeps the ambition.
+
+> The new direction is substantially cleaner, and the approved Ascervon identity looks excellent.
+> However, do not overcorrect from AI slop into generic minimalism. Removing neon, unnecessary copy and repetitive dashboards is only half of the objective.
+> The website must retain its technological sophistication, cinematic character, dimensionality and premium motion.
+> The SEO demonstration should feel like an exquisitely designed search intelligence product, not simply a white search-results panel.
+> Refine the proportions, visual depth, typography, microinteractions and transitions. Make the mobile experience more compact without sacrificing readability.
+> Ensure the lower sections feel purposefully art-directed rather than like static document previews.
+> Do not introduce unapproved commercial commitments, such as minimum six-month retainers.
+> Finish the four benchmark pages and provide complete desktop and mobile recordings before propagating this direction.
+> We are eliminating visual noise, not creative ambition.
+
+**How this is applied:** `docs/creative/VISUAL-SYSTEM.md` gains a "Depth, motion and ambition"
+section; the four benchmarks are finished against it; recordings go to the founder before any
+propagation. Copy on public pages states no commercial terms (minimum terms, retainer lengths,
+prices, timelines, guarantees) that the founder has not approved.

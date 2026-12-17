@@ -85,6 +85,32 @@ Never: fake window chrome with three dots; a "Step 1 of N" pill; scenario rails 
 bars around a demo; dashboards made of identical stat cards; flow diagrams of rounded boxes
 and dotted arrows; decorative identifiers (`run 2187`, `01`, `b.2`); terminal clutter.
 
+## Depth, motion and ambition (founder feedback, 17 Dec; PHASE-II-DIRECTIVE §K)
+
+Restraint removes noise; it must not remove ambition. A page that is merely clean, flat and
+white has failed as surely as one full of neon.
+
+- **Dimensionality.** Product frames sit in space: layered surfaces, real material (glass on
+  dark, paper with weight, tinted product chrome), light that has a source, and the one frame
+  shadow used with intent. Perspective, parallax or staging are welcome where they show how a
+  product works; never as decoration on every card.
+- **A product, not a panel.** Each demonstration is an exquisitely designed product of its kind,
+  with its own identity, typographic hierarchy, data visualisation and state changes. A plain
+  results list or table on white is not enough on its own.
+- **Premium motion.** Purposeful, physical transitions between states (eased position, scale,
+  opacity and colour together; shared-element moves; staggered reveals of 30 to 60ms), hover
+  and press states that respond, numbers and charts that animate to their new value. Fast:
+  a state change completes within about 400ms; a demonstration makes its point in 1 to 2 s.
+- **Art-directed lower sections.** Each lower section is composed: scale contrast, layering,
+  a staged artefact with entry motion and at least one interaction or living detail. Not a
+  static screenshot of a document beside a column of text.
+- **Cinematic character.** The dark ground, atmosphere and glass of the original homepage are
+  the house character. Light grounds are for products and editorial moments inside it.
+- **Phone.** Compact but readable: body at least 15px, nothing a reader needs under 12px;
+  compress by removing and re-composing, not by shrinking type.
+- **No unapproved commitments.** No minimum terms, retainer lengths, prices, timelines or
+  guarantees in public copy unless the founder has approved them.
+
 ## Copy
 
 - A visitor needs: what we do, why it matters, what we can build, how it helps their
