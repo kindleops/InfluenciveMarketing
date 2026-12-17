@@ -33,12 +33,15 @@ type Stage = { active: string; run: boolean; still: boolean; token: number };
 const StageContext = createContext<Stage>({ active: "", run: false, still: true, token: 0 });
 export const useStage = () => useContext(StageContext);
 
-const FADE = 360;
+/** How long a leaving moment stays mounted: its 150ms fade, with room to spare. */
+const FADE = 240;
 
 export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: string }) {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
+  // Paused with the control (not by choosing a service): the bar holds where it was.
+  const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
   const [seen, setSeen] = useState(false);
   // Set once the map has hydrated and read the visitor's motion setting.
@@ -108,8 +111,13 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
 
   // The clock: while playing and not held, the active moment's time runs; at its end the next one comes on.
   useEffect(() => {
-    if (!playing || still || !seen) {
+    if (still || !seen) {
       bar.current?.style.setProperty("--p", "0");
+      return;
+    }
+    // Paused: the bar keeps how far the moment had run ; a chosen moment shows its bar whole, as the choice).
+    if (!playing) {
+      bar.current?.style.setProperty("--p", String(Math.min(1, elapsed.current / moments[index].duration)));
       return;
     }
     let frame = 0;
@@ -142,6 +150,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
 
   const choose = (i: number) => {
     setPlaying(false);
+    setPaused(false);
     go(i);
   };
 
@@ -166,6 +175,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
         data-map=""
         data-ready={ready ? "" : undefined}
         data-playing={playing && !still ? "" : undefined}
+        data-paused={paused && !playing && !still ? "" : undefined}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") held.current.hover = true;
         }}
@@ -200,7 +210,15 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
             ))}
           </div>
           {!still && (
-            <button type="button" className={s.toggle} data-toggle="" onClick={() => setPlaying((p) => !p)}>
+            <button
+              type="button"
+              className={s.toggle}
+              data-toggle=""
+              onClick={() => {
+                setPaused(playing);
+                setPlaying(!playing);
+              }}
+            >
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 {playing ? <path d="M4 2.5v9M10 2.5v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /> : <path d="M4 2.2v9.6L11.6 7z" fill="currentColor" />}
               </svg>
@@ -242,7 +260,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
                       <li key={l.href}>
                         <Link href={l.href}>
                           {l.name}
-                          <span aria-hidden="true"> →</span>
+                          <span aria-hidden="true">→</span>
                         </Link>
                       </li>
                     ))}

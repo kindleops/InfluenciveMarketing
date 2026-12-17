@@ -64,7 +64,9 @@
   transform-origin: top;
 }
 .tab[aria-selected="true"] .progress { transform: scaleY(1); }
-.map[data-playing] .tab[aria-selected="true"] .progress { transform: scaleY(var(--p, 0)); }
+/* While the tour plays, and while it is paused, the bar shows how far the moment has run. */
+.map[data-playing] .tab[aria-selected="true"] .progress,
+.map[data-paused] .tab[aria-selected="true"] .progress { transform: scaleY(var(--p, 0)); }
 
 .toggle {
   display: inline-flex;
@@ -94,11 +96,16 @@
   display: grid;
   min-width: 0;
 }
+/*
+ * A change of moment goes out, then in: the leaving one fades in 150ms,
+ * and only then does the arriving one (frame and caption) come up, so two
+ * moments' words are never over each other.
+ */
 .panel {
   grid-area: 1 / 1;
   min-width: 0;
   opacity: 1;
-  transition: opacity 360ms var(--m-ease);
+  transition: opacity 260ms var(--m-ease) 150ms;
 }
 .panel[data-off] {
   visibility: hidden;
@@ -108,9 +115,10 @@
 .panel[data-leaving] {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 150ms linear;
 }
 /* The arriving moment rises a little into place. */
-.panel[data-on] .frame { animation: arrive 420ms var(--m-ease) both; }
+.panel[data-on] .frame { animation: arrive 380ms var(--m-ease) 150ms both; }
 @keyframes arrive {
   from { opacity: 0; transform: translateY(10px) scale(0.992); }
 }
@@ -166,6 +174,7 @@
 .links a {
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 32px;
   font-size: 0.9375rem;
   color: #f4f5f7;
@@ -242,19 +251,20 @@
   .list {
     flex: 1;
     flex-direction: row;
-    gap: 22px;
+    gap: 18px;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-right: 24px;
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    padding-right: 56px;
+    /* The row runs on past the edge: the next labels show, fading, so it reads as more than two. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 88px), rgb(0 0 0 / 0.35) calc(100% - 28px), transparent);
   }
   .list::-webkit-scrollbar { display: none; }
   .tab {
     flex: none;
     min-height: 44px;
     padding: 0;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
   .track {
@@ -268,7 +278,8 @@
   }
   .progress { transform: scaleX(0); transform-origin: left; }
   .tab[aria-selected="true"] .progress { transform: scaleX(1); }
-  .map[data-playing] .tab[aria-selected="true"] .progress { transform: scaleX(var(--p, 0)); }
+  .map[data-playing] .tab[aria-selected="true"] .progress,
+  .map[data-paused] .tab[aria-selected="true"] .progress { transform: scaleX(var(--p, 0)); }
   /* The pause control keeps its name for assistive technology and shows only its mark. */
   .toggle {
     flex: none;
@@ -279,7 +290,8 @@
     font-size: 0;
     gap: 0;
   }
-  .caption { margin-top: 10px; gap: 2px 18px; }
+  .caption { margin-top: 10px; gap: 0 18px; }
+  .links a { min-height: 44px; }
 }
 @media (max-width: 380px) {
   .map { --m-frame-h: 410px; }

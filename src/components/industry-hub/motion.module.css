@@ -44,7 +44,7 @@
 /* A sheet that comes up from the bottom edge. */
 .sheet { animation-name: sheet; --d: 460ms; }
 @keyframes sheet {
-  from { translate: 0 105%; }
+  from { translate: 0 calc(100% + 32px); }
 }
 .drop { animation-name: drop; animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1); }
 @keyframes drop {
