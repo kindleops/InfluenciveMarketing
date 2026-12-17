@@ -36,7 +36,9 @@
   color: var(--w-ink);
   color-scheme: light;
   border-radius: 14px;
-  overflow: hidden;
+  /* clip, not hidden: a clipping box that is not a scroll container, so
+     scrolling a control into view never scrolls the card's own contents. */
+  overflow: clip;
   box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -70,7 +72,7 @@
 .photo {
   position: relative;
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
   background: #2b2a22;
 }
 .shot {

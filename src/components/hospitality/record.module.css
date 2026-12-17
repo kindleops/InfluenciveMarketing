@@ -21,7 +21,7 @@
   color: var(--w-ink);
   color-scheme: light;
   border-radius: 14px;
-  overflow: hidden;
+  overflow: clip;
   /* It lies on the paper section: a hairline and a soft shadow, not the dark page's. */
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.1),
