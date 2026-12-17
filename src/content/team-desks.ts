@@ -9,7 +9,12 @@ import type { FlowSystem } from "./flows";
  * and people), drawn with the same app screens as the automation flows.
  */
 
-export type Desk = { sys: FlowSystem; screen: Screen; doing: string; done: string };
+export type Desk = {
+  sys: FlowSystem;
+  screen: Screen;
+  doing: string;
+  done: string;
+};
 
 const HUBSPOT: FlowSystem = { name: "HubSpot", logo: "hubspot" };
 const GMAIL: FlowSystem = { name: "Gmail", logo: "gmail" };
@@ -34,7 +39,12 @@ const at = (flow: string, i: number) => SCREENS[flow][i];
 
 export const DESKS: Record<string, Desk[]> = {
   "Inbound qualification": [
-    { sys: HUBSPOT, screen: at("lead-to-meeting", 1), doing: "Enriching contact", done: "Contact enriched" },
+    {
+      sys: HUBSPOT,
+      screen: at("lead-to-meeting", 1),
+      doing: "Enriching contact",
+      done: "Contact enriched",
+    },
     {
       sys: GMAIL,
       screen: {
@@ -43,12 +53,20 @@ export const DESKS: Record<string, Desk[]> = {
         from: "AE · West",
         to: "dana@bellweir…",
         subject: "Re: Demo request",
-        body: ["Hi Dana, thanks for reaching out.", "Teams your size usually start with support triage. Does Thursday at 10:30 work for a 30-minute call?"],
+        body: [
+          "Hi Dana, thanks for reaching out.",
+          "Teams your size usually start with support triage. Does Thursday at 10:30 work for a 30-minute call?",
+        ],
       },
-      doing: "Drafting reply",
-      done: "Reply drafted",
+      doing: "Writing the reply",
+      done: "Reply sent",
     },
-    { sys: CAL, screen: at("lead-to-meeting", 3), doing: "Booking the slot", done: "Thu 10:30 booked" },
+    {
+      sys: CAL,
+      screen: at("lead-to-meeting", 3),
+      doing: "Booking the slot",
+      done: "Thu 10:30 booked",
+    },
     {
       sys: SLACK,
       screen: {
@@ -73,7 +91,11 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "📄",
         title: "Brief · Elmhaven Health",
-        blocks: ["Opened 3 clinics in 2026; a new COO started in March.", "Hiring front-desk staff at every location.", "Likely pain: intake and scheduling across sites."],
+        blocks: [
+          "Opened 3 clinics in 2026; a new COO started in March.",
+          "Hiring front-desk staff at every location.",
+          "Likely pain: intake and scheduling across sites.",
+        ],
         hl: [2],
         note: "6 sources linked",
       },
@@ -100,12 +122,34 @@ export const DESKS: Record<string, Desk[]> = {
     },
     {
       sys: CAL,
-      screen: { t: "calendar", day: "Thu 17", title: "Elmhaven Health · Intro", time: "9:00 – 9:30", who: ["AE · East", "COO · Elmhaven"] },
+      screen: {
+        t: "calendar",
+        day: "Thu 17",
+        title: "Elmhaven Health · Intro",
+        time: "9:00 – 9:30",
+        who: ["AE · East", "COO · Elmhaven"],
+      },
       doing: "Adding prep notes",
       done: "Brief on the invite",
     },
   ],
   "Follow-up drafting": [
+    {
+      sys: SLACK,
+      screen: {
+        t: "chat",
+        channel: "sales-west",
+        text: "Recap for Bellweir Logistics is drafted. It sends when you approve it.",
+        fields: [
+          ["Next steps", "3"],
+          ["Pilot", "Q1"],
+        ],
+        actions: ["Approve", "Edit"],
+        approved: "Approved by the rep",
+      },
+      doing: "Waiting on the rep",
+      done: "Approved by the rep",
+    },
     {
       sys: GMAIL,
       screen: {
@@ -114,10 +158,13 @@ export const DESKS: Record<string, Desk[]> = {
         from: "AE · West",
         to: "dana@bellweir…",
         subject: "Recap: discovery call and next steps",
-        body: ["Hi Dana, thanks for the time today.", "Next steps: two sample tickets from your team, a security review, and a pilot plan for Q1."],
+        body: [
+          "Hi Dana, thanks for the time today.",
+          "Next steps: two sample tickets from your team, a security review, and a pilot plan for Q1.",
+        ],
       },
-      doing: "Drafting the recap",
-      done: "Recap drafted",
+      doing: "Sending the recap",
+      done: "Recap sent",
     },
     {
       sys: HUBSPOT,
@@ -136,29 +183,25 @@ export const DESKS: Record<string, Desk[]> = {
       doing: "Moving the deal",
       done: "Stage: Demo",
     },
-    {
-      sys: SLACK,
-      screen: {
-        t: "chat",
-        channel: "sales-west",
-        text: "Recap for Bellweir Logistics is ready. It sends when you approve it.",
-        fields: [
-          ["Next steps", "3"],
-          ["Pilot", "Q1"],
-        ],
-        actions: ["Approve", "Edit"],
-        approved: "Sent by the rep",
-      },
-      doing: "Waiting on the rep",
-      done: "Sent by the rep",
-    },
   ],
 
   "Triage and routing": [
-    { sys: ZENDESK, screen: at("ticket-to-resolution", 0), doing: "Reading the ticket", done: "Tagged: shipping" },
     {
       sys: ZENDESK,
-      screen: { t: "ticket", id: "#5522", subject: "Charged twice", requester: "Morgan Diaz", message: "I see two charges for the same order, four minutes apart.", tags: ["billing", "urgent"] },
+      screen: at("ticket-to-resolution", 0),
+      doing: "Reading the ticket",
+      done: "Tagged: shipping",
+    },
+    {
+      sys: ZENDESK,
+      screen: {
+        t: "ticket",
+        id: "#5522",
+        subject: "Charged twice",
+        requester: "Morgan Diaz",
+        message: "I see two charges for the same order, four minutes apart.",
+        tags: ["billing", "urgent"],
+      },
       doing: "Setting priority",
       done: "Billing · urgent",
     },
@@ -178,13 +221,38 @@ export const DESKS: Record<string, Desk[]> = {
     },
   ],
   "Grounded answers": [
-    { sys: NOTION, screen: at("ticket-to-resolution", 2), doing: "Finding the policy", done: "Policy §2 cited" },
-    { sys: ZENDESK, screen: at("ticket-to-resolution", 3), doing: "Drafting the reply", done: "Reply drafted" },
-    { sys: SLACK, screen: at("ticket-to-resolution", 4), doing: "Asking a lead", done: "Approved" },
+    {
+      sys: NOTION,
+      screen: at("ticket-to-resolution", 2),
+      doing: "Finding the policy",
+      done: "Policy §2 cited",
+    },
+    {
+      sys: ZENDESK,
+      screen: at("ticket-to-resolution", 3),
+      doing: "Drafting the reply",
+      done: "Reply drafted",
+    },
+    {
+      sys: SLACK,
+      screen: at("ticket-to-resolution", 4),
+      doing: "Asking a lead",
+      done: "Approved",
+    },
   ],
   "Account context": [
-    { sys: ZENDESK, screen: at("return-to-refund", 0), doing: "Reading the ticket", done: "Ticket read" },
-    { sys: SHOPIFY, screen: at("return-to-refund", 1), doing: "Loading orders", done: "Order #1187 found" },
+    {
+      sys: ZENDESK,
+      screen: at("return-to-refund", 0),
+      doing: "Reading the ticket",
+      done: "Ticket read",
+    },
+    {
+      sys: SHOPIFY,
+      screen: at("return-to-refund", 1),
+      doing: "Loading orders",
+      done: "Order #1187 found",
+    },
     {
       sys: STRIPE,
       screen: {
@@ -211,7 +279,10 @@ export const DESKS: Record<string, Desk[]> = {
         from: "Ashgrove Works LLC",
         to: "vendors@quillfern…",
         subject: "W-9 for vendor setup",
-        body: ["Hi, attached is our W-9 as requested.", "Remit-to address is on page 1."],
+        body: [
+          "Hi, attached is our W-9 as requested.",
+          "Remit-to address is on page 1.",
+        ],
         attach: "W-9_Ashgrove.pdf",
       },
       doing: "Reading the PDF",
@@ -257,7 +328,8 @@ export const DESKS: Record<string, Desk[]> = {
         contact: "Customer · Austin",
         number: "(555) 014-3381",
         thread: [["them", "AC stopped blowing cold this morning."]],
-        reply: "Luis can be there today between 1 and 3 PM. Reply YES to confirm.",
+        reply:
+          "Luis can be there today between 1 and 3 PM. Reply YES to confirm.",
         answer: "YES",
       },
       doing: "Texting the customer",
@@ -265,7 +337,13 @@ export const DESKS: Record<string, Desk[]> = {
     },
     {
       sys: CAL,
-      screen: { t: "calendar", day: "Wed 16", title: "HVAC repair · Austin", time: "1:00 – 3:00", who: ["Luis R.", "Customer"] },
+      screen: {
+        t: "calendar",
+        day: "Wed 16",
+        title: "HVAC repair · Austin",
+        time: "1:00 – 3:00",
+        who: ["Luis R.", "Customer"],
+      },
       doing: "Booking the tech",
       done: "Luis R. booked",
     },
@@ -287,15 +365,45 @@ export const DESKS: Record<string, Desk[]> = {
     },
   ],
   Reconciliation: [
-    { sys: PG, screen: at("nightly-reconciliation", 0), doing: "Counting orders", done: "1,873 orders" },
-    { sys: SNOW, screen: at("nightly-reconciliation", 2), doing: "Matching rows", done: "2 unmatched" },
-    { sys: SLACK, screen: at("nightly-reconciliation", 4), doing: "Posting the summary", done: "Explained" },
+    {
+      sys: PG,
+      screen: at("nightly-reconciliation", 0),
+      doing: "Counting orders",
+      done: "1,873 orders",
+    },
+    {
+      sys: SNOW,
+      screen: at("nightly-reconciliation", 2),
+      doing: "Matching rows",
+      done: "2 unmatched",
+    },
+    {
+      sys: SLACK,
+      screen: at("nightly-reconciliation", 4),
+      doing: "Posting the summary",
+      done: "Explained",
+    },
   ],
 
   "Invoice matching": [
-    { sys: GMAIL, screen: at("invoice-to-bill", 0), doing: "Reading the invoice", done: "INV-7710 read" },
-    { sys: AIRTABLE, screen: at("invoice-to-bill", 2), doing: "Matching the PO", done: "PO-4417 matched" },
-    { sys: QBO, screen: at("invoice-to-bill", 3), doing: "Booking the bill", done: "Bill B-1188 booked" },
+    {
+      sys: GMAIL,
+      screen: at("invoice-to-bill", 0),
+      doing: "Reading the invoice",
+      done: "INV-7710 read",
+    },
+    {
+      sys: AIRTABLE,
+      screen: at("invoice-to-bill", 2),
+      doing: "Matching the PO",
+      done: "PO-4417 matched",
+    },
+    {
+      sys: QBO,
+      screen: at("invoice-to-bill", 3),
+      doing: "Booking the bill",
+      done: "Bill B-1188 booked",
+    },
     {
       sys: SLACK,
       screen: {
@@ -314,12 +422,32 @@ export const DESKS: Record<string, Desk[]> = {
     },
   ],
   "Collections nudges": [
-    { sys: QBO, screen: at("overdue-invoice-follow-up", 0), doing: "Reading receivables", done: "3 overdue" },
-    { sys: GMAIL, screen: at("overdue-invoice-follow-up", 3), doing: "Sending a reminder", done: "Reminder sent" },
-    { sys: SLACK, screen: at("overdue-invoice-follow-up", 4), doing: "Asking finance", done: "Call approved" },
+    {
+      sys: QBO,
+      screen: at("overdue-invoice-follow-up", 0),
+      doing: "Reading receivables",
+      done: "3 overdue",
+    },
+    {
+      sys: GMAIL,
+      screen: at("overdue-invoice-follow-up", 3),
+      doing: "Sending a reminder",
+      done: "Reminder sent",
+    },
+    {
+      sys: SLACK,
+      screen: at("overdue-invoice-follow-up", 4),
+      doing: "Asking finance",
+      done: "Call approved",
+    },
   ],
   "Close prep": [
-    { sys: QBO, screen: at("weekly-leadership-brief", 1), doing: "Pulling balances", done: "Balances pulled" },
+    {
+      sys: QBO,
+      screen: at("weekly-leadership-brief", 1),
+      doing: "Pulling balances",
+      done: "Balances pulled",
+    },
     {
       sys: SHEETS,
       screen: {
@@ -365,7 +493,10 @@ export const DESKS: Record<string, Desk[]> = {
         from: "Bellweir Logistics · Legal",
         to: "legal@quillfern…",
         subject: "MSA on our paper",
-        body: ["Hi, attached is our standard MSA for your review.", "Happy to discuss any changes on a call."],
+        body: [
+          "Hi, attached is our standard MSA for your review.",
+          "Happy to discuss any changes on a call.",
+        ],
         attach: "Bellweir_MSA_v3.pdf",
       },
       doing: "Reading the draft",
@@ -377,7 +508,11 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "⚖️",
         title: "Contract playbook · MSA",
-        blocks: ["Liability cap: twelve months of fees, never unlimited.", "Auto-renewal: allowed with 60 days' notice.", "Venue: our home state or a neutral one."],
+        blocks: [
+          "Liability cap: twelve months of fees, never unlimited.",
+          "Auto-renewal: allowed with 60 days' notice.",
+          "Venue: our home state or a neutral one.",
+        ],
         hl: [0],
         note: "3 deviations found",
       },
@@ -406,7 +541,11 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "📘",
         title: "Expense policy",
-        blocks: ["4.1 Travel is booked through the travel desk.", "4.2 Home-office equipment up to $150 a year, with a receipt.", "4.3 Anything else needs a manager's approval."],
+        blocks: [
+          "4.1 Travel is booked through the travel desk.",
+          "4.2 Home-office equipment up to $150 a year, with a receipt.",
+          "4.3 Anything else needs a manager's approval.",
+        ],
         hl: [1],
       },
       doing: "Finding the section",
@@ -490,7 +629,13 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "terminal",
         prompt: "admin=#",
-        lines: ["SELECT id, amount, status FROM refund_requests WHERE id IN (318, 319);", " id  | amount | status", "-----+--------+----------------", " 318 |  84.00 | within_policy", " 319 | 620.00 | needs_approval"],
+        lines: [
+          "SELECT id, amount, status FROM refund_requests WHERE id IN (318, 319);",
+          " id  | amount | status",
+          "-----+--------+----------------",
+          " 318 |  84.00 | within_policy",
+          " 319 | 620.00 | needs_approval",
+        ],
       },
       doing: "Loading requests",
       done: "2 requests loaded",
@@ -534,7 +679,12 @@ export const DESKS: Record<string, Desk[]> = {
         t: "commits",
         repo: "quillfern/app",
         items: [
-          ["c41e9a0", "summaries: tighten the prompt for long threads", "ai", true],
+          [
+            "c41e9a0",
+            "summaries: tighten the prompt for long threads",
+            "ai",
+            true,
+          ],
           ["9b27d13", "search: add the hybrid retriever", "ai"],
           ["5e80f4c", "assistant: register the order lookup tool", "ai"],
         ],
@@ -547,7 +697,11 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "terminal",
         prompt: "$",
-        lines: ["npm run eval -- summaries", "240 cases · 236 passed · 4 to review", "report: evals/summaries-v2.html"],
+        lines: [
+          "npm run eval -- summaries",
+          "240 cases · 236 passed · 4 to review",
+          "report: evals/summaries-v2.html",
+        ],
       },
       doing: "Running evals",
       done: "236 of 240 pass",
@@ -569,13 +723,23 @@ export const DESKS: Record<string, Desk[]> = {
     },
   ],
   "Integration layer": [
-    { sys: SHOPIFY, screen: at("order-to-books", 0), doing: "Receiving orders/create", done: "Delivered to 3" },
+    {
+      sys: SHOPIFY,
+      screen: at("order-to-books", 0),
+      doing: "Receiving orders/create",
+      done: "Delivered to 3",
+    },
     {
       sys: TERM,
       screen: {
         t: "terminal",
         prompt: "$",
-        lines: ["tail -f webhooks.log", "orders/create   #1042    200  180 ms  → erp, crm, sheets", "invoice.paid    in_8812  retry 2 of 5 · ERP timeout", "contact.update  409      schema mismatch · paused"],
+        lines: [
+          "tail -f webhooks.log",
+          "orders/create   #1042    200  180 ms  → erp, crm, sheets",
+          "invoice.paid    in_8812  retry 2 of 5 · ERP timeout",
+          "contact.update  409      schema mismatch · paused",
+        ],
       },
       doing: "Watching deliveries",
       done: "1 paused",
