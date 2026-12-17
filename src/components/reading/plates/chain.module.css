@@ -1,0 +1,83 @@
+.body {
+  padding: 16px 18px 18px;
+}
+.start {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--p-line-2);
+  font-size: 13px;
+  color: var(--p-ink-2);
+}
+.start b {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li,
+.answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "by value"
+    "label value";
+  align-items: center;
+  gap: 1px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--p-line);
+}
+.by {
+  grid-area: by;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--p-ink-3);
+}
+.label {
+  grid-area: label;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--p-ink);
+}
+.value {
+  grid-area: value;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition:
+    opacity 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
+    transform 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
+    filter 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
+}
+.answer {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--p-ink);
+}
+.answer .by {
+  color: rgb(252 251 248 / 0.72);
+}
+.answer .label {
+  color: var(--p-paper);
+}
+.answer .value {
+  font-size: 30px;
+  color: var(--p-paper);
+}
+[data-phase="a"] .value,
+[data-phase="r"] .value {
+  opacity: 0;
+  transform: translateY(6px);
+}

@@ -1,0 +1,124 @@
+.desk {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--p-chrome);
+  color: var(--p-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.part {
+  --gap: 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  margin-bottom: var(--gap);
+  padding: 0 14px;
+  background: var(--p-paper);
+  box-shadow: 0 0 0 1px var(--p-line-2);
+  transition:
+    margin 560ms var(--p-ease) calc(var(--i) * 40ms),
+    border-radius 560ms var(--p-ease);
+}
+.part:first-child {
+  border-radius: 10px 10px 0 0;
+}
+.part:last-child {
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 0;
+}
+[data-phase="a"] .part,
+[data-phase="r"] .part {
+  --gap: 30px;
+  border-radius: 10px;
+}
+[data-phase="a"] .part:last-child,
+[data-phase="r"] .part:last-child {
+  margin-bottom: 0;
+}
+.name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.vendor {
+  display: grid;
+  font-size: 12px;
+  color: var(--p-ink-3);
+}
+.vA,
+.vB {
+  grid-area: 1 / 1;
+  justify-self: end;
+  transition: opacity 240ms var(--p-ease) 300ms;
+}
+.vA {
+  opacity: 0;
+}
+[data-phase="a"] .vA,
+[data-phase="r"] .vA {
+  opacity: 1;
+}
+[data-phase="a"] .vB,
+[data-phase="r"] .vB {
+  opacity: 0;
+}
+/* A seam: under each part, between it and the next. */
+.seam {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: calc(100% + var(--gap) / 2);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  height: 0;
+  overflow: visible;
+  z-index: 1;
+}
+.tA,
+.tB {
+  grid-area: 1 / 1;
+  transform: translateY(-50%);
+  transition: opacity 240ms var(--p-ease) 260ms;
+}
+.tA {
+  opacity: 0;
+}
+/* Closed seam: the tag sits on the joint, clear of the names and vendors. */
+.tB {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+  opacity: 1;
+  transition-delay: 620ms;
+}
+.leak {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  font-size: 12.5px;
+  color: var(--p-red);
+  opacity: 0;
+  transition: opacity 200ms var(--p-ease);
+}
+[data-phase="a"] .tA,
+[data-phase="r"] .tA,
+[data-phase="a"] .leak,
+[data-phase="r"] .leak {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+[data-phase="a"] .tB,
+[data-phase="r"] .tB {
+  opacity: 0;
+  transition-delay: 0ms;
+}

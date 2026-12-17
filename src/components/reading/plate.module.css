@@ -1,0 +1,177 @@
+/*
+ * Plates: the drawn figure each reading page opens on. One material for all
+ * of them, matched to the benchmarks: a light product window or a sheet of
+ * paper on the dark ground, ink type, hairlines, the one frame shadow, and
+ * colour only where it means something (a status that also says its name).
+ */
+.plate {
+  --p-paper: #fcfbf8;
+  --p-chrome: #f2f0ea;
+  --p-sunk: #f4f2ec;
+  --p-ink: #17181c;
+  --p-ink-2: #3d3f45;
+  --p-ink-3: #64666c;
+  --p-line: rgb(23 24 28 / 0.1);
+  --p-line-2: rgb(23 24 28 / 0.16);
+  --p-cobalt: #2f45c8;
+  --p-cobalt-tint: #e8ebfa;
+  --p-green: #1d6b45;
+  --p-green-tint: #e3f0e8;
+  --p-red: #a8261d;
+  --p-red-tint: #f7e4e1;
+  --p-amber: #7d5200;
+  --p-amber-tint: #f6ecd6;
+  --p-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  container-type: inline-size;
+  font-family: var(--font-sans);
+}
+.plate[data-phase="r"] *,
+.plate[data-phase="r"] *::before,
+.plate[data-phase="r"] *::after {
+  transition: none !important;
+}
+
+/* The window: a light product surface with weight. */
+.win {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--p-paper);
+  color: var(--p-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 16px;
+  background: var(--p-chrome);
+  border-bottom: 1px solid var(--p-line);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.barTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-weight: 580;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barMeta {
+  flex: none;
+  color: var(--p-ink-3);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.glyph {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--p-ink);
+  color: var(--p-paper);
+}
+
+/* A status that names itself. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--p-sunk);
+  color: var(--p-ink-2);
+}
+.tag[data-tone="ok"] {
+  background: var(--p-green-tint);
+  color: var(--p-green);
+}
+.tag[data-tone="bad"] {
+  background: var(--p-red-tint);
+  color: var(--p-red);
+}
+.tag[data-tone="warn"] {
+  background: var(--p-amber-tint);
+  color: var(--p-amber);
+}
+.tag[data-tone="info"] {
+  background: var(--p-cobalt-tint);
+  color: var(--p-cobalt);
+}
+.tag[data-tone="ink"] {
+  background: var(--p-ink);
+  color: var(--p-paper);
+}
+
+/* Under the plate: one editorial line and the replay control. */
+.caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.caption > span {
+  padding-top: 11px;
+  text-wrap: pretty;
+}
+.replay {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px 0 10px;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color 160ms var(--p-ease),
+    opacity 200ms var(--p-ease);
+}
+.replay:hover {
+  color: var(--text-primary);
+}
+.replay:disabled {
+  opacity: 0;
+  cursor: default;
+}
+.replay:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.replay svg {
+  transition: transform 300ms var(--p-ease);
+}
+.replay:hover svg {
+  transform: rotate(-40deg);
+}

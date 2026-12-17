@@ -1,0 +1,96 @@
+/* Doubled: outranks the global reset for lists with role="list". */
+.list.list {
+  margin: 0;
+  padding: 4px 16px 6px;
+  list-style: none;
+}
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "from out"
+    "text out";
+  align-items: center;
+  gap: 2px 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--p-line);
+  transition: background-color 200ms var(--p-ease);
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.from {
+  grid-area: from;
+  font-size: 12px;
+  color: var(--p-ink-3);
+}
+.text {
+  grid-area: text;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--p-ink);
+}
+.out {
+  grid-area: out;
+  display: grid;
+  justify-items: end;
+}
+.wait,
+.done {
+  grid-area: 1 / 1;
+  transition:
+    opacity 260ms var(--p-ease) calc(var(--i) * 160ms + 60ms),
+    transform 260ms var(--p-ease) calc(var(--i) * 160ms + 60ms);
+}
+.wait {
+  align-self: center;
+  font-size: 12.5px;
+  color: var(--p-ink-3);
+  opacity: 0;
+}
+.done {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.label {
+  font-size: 12px;
+  color: var(--p-ink-2);
+}
+.label b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.item[data-tone="warn"] .label b {
+  color: var(--p-amber);
+}
+[data-phase="a"] .wait,
+[data-phase="r"] .wait {
+  opacity: 1;
+}
+[data-phase="a"] .done,
+[data-phase="r"] .done {
+  opacity: 0;
+  transform: translateX(6px);
+}
+@container (max-width: 420px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "from"
+      "text"
+      "out";
+  }
+  .out,
+  .done {
+    justify-items: start;
+  }
+  .done {
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .wait {
+    justify-self: start;
+  }
+}
