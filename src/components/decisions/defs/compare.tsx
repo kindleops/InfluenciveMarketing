@@ -472,7 +472,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
 
   "traditional-marketing-agency": {
     tagline: "Other shapes of help.",
-    label: "Alternatives demonstration: a review of what the next arrangement has to fix, then last year's agency work reassigned",
+    label: "Alternatives demonstration: a team thread on what the next arrangement has to fix, then last year's agency work reassigned",
     scenes: [
       {
         key: "review",
@@ -480,22 +480,16 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         caption: "What the change has to fix",
         duration: 5200,
         view: (
-          <Doc
-            title="Agency review · what we need next"
-            share="Share"
-            blocks={[
-              { kind: "h1", runs: ["What frustrated us, specifically"] },
-              { kind: "li", runs: [{ hi: "Senior people at the pitch, juniors on the work", at: 1000 }] },
-              { kind: "li", runs: [{ hi: "Reports on clicks; nobody tied them to sales", at: 1600 }] },
-              { kind: "li", runs: ["Three teams who didn't talk to each other"] },
-              { kind: "h2", runs: ["What the next arrangement has to do"] },
-              { kind: "li", runs: [{ ins: "Name who does the work, in the contract", at: 2400 }] },
-              { kind: "li", runs: [{ ins: "Report pipeline from our CRM, not platform numbers", at: 2900 }] },
-              { kind: "li", runs: [{ ins: "One owner across channels, ours or theirs", at: 3400 }] },
-            ]}
-            comments={[
-              { who: "CFO", color: YOU, role: "Your company", text: "The second point is the one I care about.", at: 2100 },
-              { who: "Marketing lead", color: THIRD, role: "Your company", text: "Each of these points to a different kind of help. Listing them next.", at: 3600 },
+          <Chat
+            workspace="Your company"
+            channel="agency-review"
+            channels={["general", "agency-review", "marketing", "finance"]}
+            topic="Before the renewal: what the next arrangement has to fix"
+            msgs={[
+              { who: "Marketing lead", color: THIRD, role: "Your company", when: "Tue 9:20 AM", text: "Senior people at the pitch, juniors on the work. The next contract names who does it.", tag: { text: "Must fix", tone: "bad" } },
+              { who: "CFO", color: YOU, role: "Your company", when: "Tue 9:41 AM", text: "Reports on clicks, and nobody tied them to sales. Pipeline from our CRM, not platform numbers.", at: 1100, attach: { icon: "chart", title: "Agency report · last quarter", sub: "Clicks and impressions only" }, tag: { text: "Must fix", tone: "bad" } },
+              { who: "Sales lead", color: THEM, role: "Your company", when: "Tue 10:02 AM", text: "Three teams who didn't talk to each other. One owner across channels, ours or theirs.", at: 2200 },
+              { who: "Marketing lead", color: THIRD, role: "Your company", when: "Tue 10:15 AM", text: "Each of these points to a different kind of help. Listing them next.", at: 3200, tag: { text: "Next step", tone: "good" } },
             ]}
           />
         ),
