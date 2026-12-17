@@ -21,15 +21,14 @@ const PAGES: Record<string, number> = {
   "/services/ai-automation": 1,
   "/services/web-app-development": 2,
   "/services/marketing-analytics": 1,
-  "/services/web-design": 1,
-  "/services/branding": 1,
+  // /services/web-design, /services/branding, /services/social-media,
+  // /services/content-marketing and /services/marketing-automation are on the
+  // SEO benchmark's pattern now: their product demonstrations have their own
+  // workspace and are held to the same contract in growth-services-b.spec.ts.
   // /services/paid-media is a benchmark page now: its creative review has its
   // own controls and is held to the same contract in paid-media.spec.ts.
   "/services/email-marketing": 1,
-  "/services/social-media": 1,
-  "/services/content-marketing": 1,
   "/services/cro": 1,
-  "/services/marketing-automation": 1,
   "/services/local-seo": 1,
   "/services/custom-ai-development": 1,
   // Industry worlds follow the same contract.

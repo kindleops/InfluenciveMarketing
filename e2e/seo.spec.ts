@@ -171,7 +171,18 @@ const HUBS = [
 ];
 
 /** Pages whose breadcrumb trail is in the BreadcrumbList JSON-LD only. */
-const NO_BREADCRUMB_ROW = new Set(["/services/seo", "/services/paid-media", "/industries/hospitality-luxury"]);
+const NO_BREADCRUMB_ROW = new Set([
+  "/services/seo",
+  "/services/paid-media",
+  "/industries/hospitality-luxury",
+  // The growth pages rebuilt on the SEO benchmark's pattern (growth-services-b.spec.ts);
+  // their breadcrumb is kept in the BreadcrumbList JSON-LD, as on the benchmark.
+  "/services/web-design",
+  "/services/social-media",
+  "/services/branding",
+  "/services/content-marketing",
+  "/services/marketing-automation",
+]);
 
 test.describe("seo rendering", () => {
   // Checked on the server HTML — what a crawler receives before any script runs.
