@@ -1,0 +1,170 @@
+/* The transcript on white paper with the frame shadow; the pieces beside it
+   as a stack of choices and the one written from it. Marked lines take a
+   warm highlighter, as an editor would mark a printout. */
+.set {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  min-width: 0;
+}
+.transcript {
+  padding: 18px 20px 12px;
+  border-radius: 14px;
+  background: #fff;
+  color: #1a1d1c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+}
+.head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6e3dc;
+  font-size: 13px;
+}
+.head span {
+  margin-left: auto;
+  color: #5a605e;
+}
+.lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 46px 44px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  transition: background 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lines li[data-on] {
+  background: #fdf0c4;
+}
+.time {
+  color: #5a605e;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  padding-top: 2px;
+}
+.who {
+  font-weight: 600;
+  color: #414745;
+}
+.text {
+  color: #1a1d1c;
+}
+.pieces {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.piece {
+  display: grid;
+  gap: 3px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--k-line, rgb(255 255 255 / 0.14));
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--k-ink, #fff);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 220ms,
+    border-color 220ms;
+}
+.piece b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.piece span {
+  font-size: 12px;
+  color: var(--k-ink-2, rgb(255 255 255 / 0.72));
+}
+.piece[aria-checked="true"] {
+  border-color: rgb(253 240 196 / 0.7);
+  background: rgb(253 240 196 / 0.1);
+}
+.piece:focus-visible {
+  outline: 2px solid #fdf0c4;
+  outline-offset: 2px;
+}
+.out {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #fbfaf6;
+  color: #1a1d1c;
+  animation: in 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.out figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5a605e;
+}
+.out blockquote {
+  margin: 8px 0 0;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  .set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .transcript {
+    padding: 14px 14px 8px;
+  }
+  .lines li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    font-size: 13px;
+  }
+  .who {
+    display: none;
+  }
+  .lines li:nth-child(1),
+  .lines li:nth-child(4) {
+    display: none;
+  }
+  .out blockquote {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .out {
+    animation: none;
+  }
+  .lines li {
+    transition: none;
+  }
+}
