@@ -60,8 +60,18 @@
   .lead { max-width: 48ch; }
   .demo { max-width: 720px; }
 }
+/* The phone: the board and its week control sit inside the first screen. */
 @media (max-width: 640px) {
-  .wrap { gap: 28px; }
+  .hero { padding-top: calc(var(--header-h) + 12px); }
+  .wrap { gap: 22px; }
   .lead { margin-top: 14px; }
-  .actions { margin-top: 20px; }
+  .actions { margin-top: 18px; }
+}
+/* Narrow phones set the headline on three lines, so the buttons follow the
+   board instead of pushing it below the first screen. */
+@media (max-width: 379px) {
+  .wrap { gap: 0; }
+  .copy { display: contents; }
+  .demo { margin-top: 22px; }
+  .actions { order: 1; margin-top: 24px; }
 }
