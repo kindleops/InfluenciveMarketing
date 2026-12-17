@@ -1,0 +1,79 @@
+/* /approach's lower sections: the two working notes and the point of view. */
+
+.working {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  border-top: 1px solid var(--k-line);
+}
+.working li {
+  padding: 24px 0;
+}
+.wTitle {
+  font-size: 1.125rem;
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.wText {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+.manifesto {
+  max-width: 16ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: var(--k-ink);
+}
+.manifesto span {
+  color: var(--k-ink-2);
+}
+.manifesto em {
+  font-style: normal;
+  color: var(--text-tone-solid);
+}
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 48px;
+  border-top: 1px solid var(--k-line);
+}
+.principles li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--k-line);
+}
+.numeral {
+  grid-row: span 2;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  color: var(--k-ink-3);
+}
+.pTitle {
+  font-size: 1.125rem;
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.pTitle span {
+  color: var(--k-ink-2);
+}
+.pText {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+@media (max-width: 760px) {
+  .working,
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .principles {
+    margin-top: 32px;
+  }
+}
