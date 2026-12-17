@@ -16,7 +16,7 @@ const PAGES: Record<string, number> = {
   "/services/frontend-development": 1,
   "/services/ai-agent-development": 1,
   "/services/workflow-automation": 1,
-  // /services/seo is the SEO benchmark page; its search results hero has no
+  // /services/seo is the SEO benchmark page; its search console hero has no
   // demo shell and is held to the same contract in seo-flagship.spec.ts.
   "/services/ai-automation": 1,
   "/services/web-app-development": 2,
