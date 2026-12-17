@@ -20,7 +20,7 @@ import { Website } from "./moments/Website";
  * The moments are set at group scale. The businesses in them are fictional:
  * Vellamy Hotels & Resorts (eighteen properties, Wrenmoor House among them),
  * Quillon & Ash (nine restaurants), The Tessaly Club (houses in Chicago, New
- * York and Miami) and Corvane (a leather house). Their names stay inside the
+ * York and Miami) and Corvane (a fragrance house). Their names stay inside the
  * screens; the line under each frame says only what the service does. No
  * figure here is a client's result.
  */

@@ -3,16 +3,18 @@ import m from "../../motion.module.css";
 import s from "./brand.module.css";
 
 /*
- * Brand & content: a luxury leather house's brand sheet beside the spring
+ * Brand & content: a fragrance house's brand sheet beside the spring
  * campaign story set in it, ready to publish and linked from the pages
- * customers buy on. Corvane is fictional.
+ * customers buy on. The story's kicker and headline are set from the first
+ * frame; only the photograph and the publish step move. Corvane is
+ * fictional.
  */
 
 const PALETTE = [
-  { name: "Saddle", hex: "#9b5a2e" },
-  { name: "Harbor", hex: "#1f2f55" },
-  { name: "Bottle", hex: "#23493d" },
-  { name: "Stone", hex: "#ebe5db" },
+  { name: "Amber", hex: "#a8642a" },
+  { name: "Brass", hex: "#b59a62" },
+  { name: "Moss", hex: "#3f4a33" },
+  { name: "Travertine", hex: "#e6ddcf" },
 ];
 
 export function Brand() {
@@ -51,24 +53,20 @@ export function Brand() {
           <span className={s.pageNav}>The Journal</span>
         </div>
         <div className={s.article}>
-          <p className={`${s.kicker} ${m.rise}`} style={at(1200)}>
-            Spring campaign
-          </p>
-          <p className={`${s.headline} ${m.rise}`} style={at(1280)}>
-            The Weekend Case, and what travels in it
-          </p>
-          <div className={`${s.photo} ${m.fade}`} style={at(1400, 600)}>
+          <p className={s.kicker}>Spring campaign</p>
+          <p className={s.headline}>Spring Field, and the morning it was made for</p>
+          <div className={`${s.photo} ${m.fade}`} style={at(300, 600)}>
             <img
-              src="/industry-hub/hospitality/flatlay-1200.webp"
-              alt="A tan leather case laid out with a scent bottle, a striped silk scarf and a wrapped gift."
-              width={1200}
-              height={750}
+              src="/industry-hub/hospitality/bottle-800.webp"
+              alt="A bottle of Corvane Spring Field, amber glass with a brass cap, on travertine in morning window light."
+              width={800}
+              height={500}
               loading="lazy"
               decoding="async"
             />
           </div>
-          <p className={`${s.lede} ${m.rise}`} style={at(1550)}>
-            One case, cut from a single hide and stitched by hand, packed for two nights away and nothing more.
+          <p className={`${s.lede} ${m.rise}`} style={at(700)}>
+            Cut grass, fig leaf and a little smoke: the first warm weekend of the year, in one size of bottle.
           </p>
         </div>
         <div className={s.publish}>
