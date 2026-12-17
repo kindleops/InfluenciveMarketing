@@ -767,10 +767,11 @@
   color: var(--r-paper-ink);
 }
 .basis a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 32px;
-  margin-top: 4px;
+  width: fit-content;
+  min-height: 44px;
+  margin-bottom: -8px;
   font-weight: 560;
   color: var(--r-link);
 }
