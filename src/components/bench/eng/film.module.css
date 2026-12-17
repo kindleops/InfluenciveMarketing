@@ -251,7 +251,7 @@
 /* Phone: the project and the play button share the top line; the acts take a row of their own. */
 @media (max-width: 640px) {
   .frame {
-    height: 540px;
+    height: 520px;
   }
   .bar {
     grid-template-columns: minmax(0, 1fr) auto;

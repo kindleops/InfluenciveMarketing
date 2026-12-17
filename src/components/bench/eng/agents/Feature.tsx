@@ -53,7 +53,7 @@ export function Limits() {
           <h2 id="limits-title" className={l.title}>
             Set the limits yourself.
           </h2>
-          <p className={l.featureLead}>Every agent we ship has a policy like this one: the tools it may call and how far it may go alone. Change it and the test requests re-run.</p>
+          <p className={l.featureLead}>The tools an agent may call, and how far it may go alone. Change them and the test requests re-run.</p>
         </div>
 
         <div className={s.editor}>

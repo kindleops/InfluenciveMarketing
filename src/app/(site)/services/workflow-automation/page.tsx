@@ -51,7 +51,7 @@ export default function WorkflowAutomationPage() {
             Work that happens a handful of times a month. If it needs reading and judgment, see <Link href="/services/ai-automation">AI automation</Link>.
           </>,
         ],
-        close: { title: "Show us the process someone has to push.", lead: "Tell us the steps and the tools. We reply with what we would remove, what we would automate, and on which platform." },
+        close: { title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate." },
       }}
     />
   );

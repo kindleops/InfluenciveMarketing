@@ -59,7 +59,7 @@ const TREE: File[] = [
     path: "README.md",
     depth: 0,
     lang: "md",
-    lines: ["# Shipper portal", "", "pnpm install && pnpm dev", "", "Owner: Haddon engineering", "Hosting, database and secrets: your accounts", "Architecture: docs/decisions"],
+    lines: ["# Shipper portal", "", "pnpm install && pnpm dev", "", "Owner: Haddon engineering", "Hosting: Haddon cloud account", "Architecture: docs/decisions"],
   },
 ];
 
@@ -73,9 +73,9 @@ export function Handover() {
       <div className={`${l.wrap} ${l.featureGrid}`}>
         <div>
           <h2 id="handover-title" className={l.title}>
-            What you own when we hand over.
+            What a handover looks like.
           </h2>
-          <p className={l.featureLead}>The code, the tests, the pipeline and the notes that explain them, in your accounts from the first commit. Open a file.</p>
+          <p className={l.featureLead}>The code, the tests, the pipeline and the notes that explain them, in one repository. Open a file.</p>
         </div>
 
         <div className={s.editor}>
@@ -108,7 +108,7 @@ export function Handover() {
               ))}
             </pre>
             <p className={s.status}>
-              <span>Your GitHub organization</span>
+              <span>haddon / shipper-portal</span>
               <span>main · 7c1e2a9</span>
               <span>{file.lines!.length} lines</span>
             </p>

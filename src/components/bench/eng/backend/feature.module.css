@@ -188,6 +188,9 @@
   .workers {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+  .rules {
+    display: none;
+  }
   .workers li {
     height: 28px;
   }

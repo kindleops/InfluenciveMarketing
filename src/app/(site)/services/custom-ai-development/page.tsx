@@ -28,7 +28,7 @@ export default function CustomAiDevelopmentPage() {
       spec={{
         slug: SLUG,
         h1: ["Language models, grounded in your data.", "Tested before anyone depends on them."],
-        lead: "Assistants, search and AI features that answer from your own documents, respect who may read what, and are scored before launch.",
+        lead: "Assistants and search that answer from your own documents, respect who may read what, and are scored before launch.",
         aside: { label: "Try the access rules", href: "#access" },
         demo: <CustomAiDemo />,
         feature: <Access />,
@@ -51,7 +51,7 @@ export default function CustomAiDevelopmentPage() {
             An agent that takes actions in your systems. That is <Link href="/services/ai-agent-development">agent development</Link>.
           </>,
         ],
-        close: { title: "Tell us what people keep asking.", lead: "Tell us where the answers live and who may read them. We reply with how we would ground it, and how we would test it." },
+        close: { title: "What do people keep asking?", lead: "Tell us where the answers live. We reply with how we would ground and test it." },
       }}
     />
   );

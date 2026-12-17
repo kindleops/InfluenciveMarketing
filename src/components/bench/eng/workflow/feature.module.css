@@ -187,6 +187,13 @@
   .why {
     font-size: 0.9375rem;
   }
+  /* The picked option's reason is spelled out below; the four cards keep their names. */
+  .good {
+    display: none;
+  }
+  .col {
+    min-height: 44px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .col,

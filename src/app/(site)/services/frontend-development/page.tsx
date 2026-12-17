@@ -28,7 +28,7 @@ export default function FrontendDevelopmentPage() {
       spec={{
         slug: SLUG,
         h1: ["Interfaces that feel fast.", "Code that stays easy to change."],
-        lead: "The part of your product people touch, in React, Next.js and TypeScript: a component system design and engineering share, pages that load quickly on ordinary phones, and interfaces that work with a keyboard and a screen reader.",
+        lead: "React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard.",
         aside: { label: "Drag the edge", href: "#viewport" },
         demo: <FrontendDemo />,
         feature: <Viewport />,
@@ -51,7 +51,7 @@ export default function FrontendDevelopmentPage() {
           </>,
           "A front end with no API to talk to yet, and no plan for one.",
         ],
-        close: { title: "Tell us where your front end hurts.", lead: "Slow pages, a component sprawl, an accessibility complaint. We reply with what we would look at first." },
+        close: { title: "Where does it hurt?", lead: "Slow pages, sprawling components, a complaint. We reply with where we would look first." },
       }}
     />
   );

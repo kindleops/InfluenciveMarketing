@@ -29,13 +29,13 @@ export default function WebAppDevelopmentPage() {
         slug: SLUG,
         h1: ["Software your team can own.", "Long after it ships."],
         lead: "Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete.",
-        aside: { label: "What you own", href: "#handover" },
+        aside: { label: "The handover", href: "#handover" },
         demo: <WebAppDemo />,
         feature: <Handover />,
         light: "cobalt",
         scope: {
           ground: "cool",
-          lead: "One team from the first scoping session to the handover, with working software to review every week.",
+          lead: "From the first scoping session to the handover, with working software to review along the way.",
           areas: [
             { title: "Scoping", text: "The smallest version worth building, and what can wait.", items: ["User flows", "Data model sketch", "Risks first"] },
             { title: "Front end", text: "Fast, accessible screens on a design system your team can extend.", items: ["React", "Next.js", "Design system"] },
@@ -50,9 +50,9 @@ export default function WebAppDevelopmentPage() {
           <>
             A marketing site. That is <Link href="/services/web-design">web design</Link>.
           </>,
-          "A team with no time to review working software each week.",
+          "A team with no time to review working software as it is built.",
         ],
-        close: { title: "Tell us what your team needs to run on.", lead: "Tell us who will use it and what it replaces. We reply with the smallest version worth building first." },
+        close: { title: "Tell us what your team needs to run on.", lead: "Tell us who will use it. We reply with the smallest version worth building first." },
       }}
     />
   );

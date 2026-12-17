@@ -173,6 +173,29 @@
   .result {
     padding: 10px 12px;
   }
+  .toolText > span,
+  .outcome > span {
+    display: none;
+  }
+  .tools.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+  .tool {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px;
+    min-height: 48px;
+  }
+  .tool code {
+    font-size: 0.75rem;
+  }
+  .ask {
+    font-size: 0.875rem;
+  }
+  .results.results {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .switch,

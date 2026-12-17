@@ -27,8 +27,8 @@ export default function AiAutomationPage() {
       spec={{
         slug: SLUG,
         h1: ["Automate the busywork.", "Use a model only where a rule can’t."],
-        lead: "Intake, invoices, tickets and handoffs, automated with rules first, a model where reading is needed, and a person on anything costly.",
-        aside: { label: "Is it worth automating?", href: "#worth-it" },
+        lead: "Rules first, a model only where reading is needed, and a person on anything costly.",
+        aside: { label: "Worth automating?", href: "#worth-it" },
         demo: <AutomationDemo />,
         feature: <WorthIt />,
         light: "silver",
@@ -50,7 +50,7 @@ export default function AiAutomationPage() {
             A website chatbot as an AI strategy. If it is the chat you need, see <Link href="/services/custom-ai-development">custom AI</Link>.
           </>,
         ],
-        close: { title: "Name the task that eats your week.", lead: "Tell us what it is and how often it happens. We reply with whether it is worth automating, and how we would start." },
+        close: { title: "Which task eats your week?", lead: "Tell us what it is and how often. We reply with whether it is worth automating." },
       }}
     />
   );

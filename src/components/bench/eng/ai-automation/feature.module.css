@@ -122,6 +122,12 @@
   .verdict {
     font-size: 0.9375rem;
   }
+  .year,
+  .split,
+  .legend,
+  .design span {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .split span {

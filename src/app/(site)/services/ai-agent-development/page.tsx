@@ -29,14 +29,14 @@ export default function AiAgentDevelopmentPage() {
       spec={{
         slug: SLUG,
         h1: ["Agents that finish the task.", "And stop when they should."],
-        lead: "Agents that call your tools to finish real work, with scoped permissions, a person on anything irreversible, and evals before every release.",
+        lead: "Real work through your own tools, and a person on anything irreversible.",
         aside: { label: "Set the limits", href: "#limits" },
         demo: <AgentDemo />,
         feature: <Limits />,
         light: "violet",
         scope: {
           ground: "cool",
-          lead: "The parts of an agent you don’t see in a demo, and the ones that decide whether it holds up.",
+          lead: "What a demo doesn’t show, and what decides whether an agent holds up.",
           areas: [
             { title: "Task and tools", text: "A narrow job, and tools with typed inputs, clear outputs and useful errors.", items: ["Function calling", "Tool descriptions", "Error handling"] },
             { title: "Your knowledge", text: "Answers from your documents and records, with the passages it used kept.", items: ["Retrieval", "Citations", "Freshness"] },

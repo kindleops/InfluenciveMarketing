@@ -27,7 +27,7 @@ export default function BackendDevelopmentPage() {
       spec={{
         slug: SLUG,
         h1: ["The part nobody sees.", "And everybody notices when it breaks."],
-        lead: "APIs, data models, queues and integrations, built to be correct when a request arrives twice, a vendor goes down or a table grows past a million rows.",
+        lead: "APIs, data and queues that stay correct when a request arrives twice or a vendor goes down.",
         aside: { label: "Push traffic at it", href: "#load" },
         demo: <BackendDemo />,
         feature: <Load />,
@@ -51,7 +51,7 @@ export default function BackendDevelopmentPage() {
           </>,
           "Skipping tests and monitoring to ship sooner.",
         ],
-        close: { title: "Tell us what keeps breaking.", lead: "Duplicate orders, a slow report, a sync that drops records. We reply with where we would look first." },
+        close: { title: "Tell us what keeps breaking.", lead: "Duplicate orders, a slow report, a dropped sync. We reply with where we would look first." },
       }}
     />
   );
