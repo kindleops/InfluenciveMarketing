@@ -5,19 +5,43 @@ import s from "./social.module.css";
 /*
  * Social, for a restaurant group: one calendar across all nine of its
  * restaurants. The pointer drags the bar's aperitivo post from Tuesday to
- * Thursday, ahead of the terrace weekend, and the preview shows what goes
+ * Thursday, ahead of the weekend, and the preview shows what goes
  * out. Quillon & Ash is a fictional restaurant group.
  */
 
 const H = "/industry-hub/hospitality/";
-const S = "/stage3/hospitality/";
 type Post = { title: string; place: string; time: string; img: string; pos?: string };
+const BAR = `${H}bar-800.webp`;
+const DISH = `${H}dish-800.webp`;
+const ROOM = `${H}dining-800.webp`;
+// Tuesday's post is no taller than Thursday's first, so the dragged post leaves Tuesday's second place clear.
 const WEEK: { day: string; date: number; posts: Post[] }[] = [
-  { day: "Mon", date: 12, posts: [{ title: "Late supper at the bar", place: "Ash, Nashville", time: "11:00 am", img: `${H}bar-800.webp`, pos: "74% 62%" }] },
-  { day: "Tue", date: 13, posts: [] },
-  { day: "Wed", date: 14, posts: [{ title: "Supper on the lawn", place: "Quillon House", time: "5:00 pm", img: `${S}facade-land-dusk.jpg`, pos: "60% 50%" }] },
-  { day: "Thu", date: 15, posts: [] },
-  { day: "Fri", date: 16, posts: [{ title: "The terrace opens tonight", place: "Quillon, Atlanta", time: "12:00 pm", img: `${S}door-night.jpg`, pos: "62% 45%" }] },
+  {
+    day: "Mon",
+    date: 12,
+    posts: [
+      { title: "Late supper at the bar", place: "Quillon Bar", time: "11:00 am", img: BAR, pos: "74% 62%" },
+      { title: "Scallops and brown butter", place: "Quillon House", time: "6:00 pm", img: DISH, pos: "50% 55%" },
+    ],
+  },
+  { day: "Tue", date: 13, posts: [{ title: "Tables open for May", place: "Quillon Atlanta", time: "9:00 am", img: ROOM, pos: "40% 50%" }] },
+  {
+    day: "Wed",
+    date: 14,
+    posts: [
+      { title: "The chef's table", place: "Quillon House", time: "5:00 pm", img: ROOM, pos: "78% 50%" },
+      { title: "The house vermouth", place: "Quillon Bar", time: "7:00 pm", img: BAR, pos: "30% 40%" },
+    ],
+  },
+  { day: "Thu", date: 15, posts: [{ title: "Spring menu, first look", place: "Quillon Atlanta", time: "10:00 am", img: DISH, pos: "40% 50%" }] },
+  {
+    day: "Fri",
+    date: 16,
+    posts: [
+      { title: "Last seating at ten", place: "Quillon Atlanta", time: "12:00 pm", img: ROOM, pos: "55% 50%" },
+      { title: "Brunch is back Sunday", place: "Quillon House", time: "6:00 pm", img: DISH, pos: "65% 45%" },
+    ],
+  },
 ];
 
 export function Social() {
@@ -48,7 +72,7 @@ export function Social() {
                   // The dragged post: it rests on Thursday and its motion starts from Tuesday.
                   <div className={s.drag} style={at(1500, 1000)} {...cue(1500, 1000)}>
                     <div className={s.lift} style={at(1500, 1000)}>
-                      <PostCard title="Aperitivo hour, 4 to 6" place="All bars" time="4:30 pm" img={`${H}bar-800.webp`} pos="38% 45%" on />
+                      <PostCard title="Aperitivo hour, 4 to 6" place="All bars" time="4:30 pm" img={BAR} pos="38% 45%" on />
                     </div>
                   </div>
                 )}
@@ -56,7 +80,7 @@ export function Social() {
             </div>
           ))}
           <p className={`${s.toast} ${m.rise}`} style={at(2650)}>
-            Moved to Thursday at 4:30 pm, ahead of the terrace weekend.
+            Moved to Thursday at 4:30 pm, ahead of the weekend.
           </p>
         </div>
 
