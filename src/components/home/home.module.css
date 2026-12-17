@@ -485,6 +485,46 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Phones show one side at a time; the switch is only drawn there. */
+.engSwitch {
+  display: none;
+}
+@media (max-width: 720px) {
+  .engSwitch {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.03);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .engSwitch button {
+    flex: 1 1 0;
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 200ms, color 200ms;
+  }
+  .engSwitch button[aria-pressed="true"] {
+    color: var(--text-primary);
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 2px 6px rgb(0 0 0 / 0.4);
+  }
+  .engSwitch button:focus-visible {
+    outline: 2px solid var(--page-accent, #8fa8ff);
+    outline-offset: 2px;
+  }
+  .engGrid[data-side="front"] > :nth-child(2),
+  .engGrid[data-side="back"] > :nth-child(1) {
+    display: none;
+  }
+}
 .engCard {
   display: grid;
   align-content: start;
@@ -586,6 +626,18 @@
 .cellText {
   display: grid;
   gap: 0.4rem;
+}
+/* Phones: the drawings sit tight around what they show. */
+@media (max-width: 640px) {
+  .cell {
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: 18px;
+  }
+  .cellArt {
+    min-height: 0;
+    padding: 0.85rem;
+  }
 }
 .cellText h3 {
   font-size: 1.12rem;
@@ -903,6 +955,14 @@
 .more svg {
   width: 12px;
   height: 12px;
+}
+@media (max-width: 640px) {
+  .more {
+    margin-top: 1rem;
+  }
+  .more a {
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

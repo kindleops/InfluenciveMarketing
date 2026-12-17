@@ -22,12 +22,6 @@ const BEFORE: { k: string; t: string; d: string; zone: Zone; now: string }[] = [
   { k: "Meeting", t: "Weekly status", d: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work itself" },
 ];
 
-const AFTER = [
-  ["One timeline", "Every milestone and decision for the next two weeks, in one row."],
-  ["Approvals with context", "Each request says why it matters and what it unblocks."],
-  ["Live workstreams", "Progress comes from the work itself, not a status meeting."],
-];
-
 const DAYS = [
   ["Today", 14],
   ["Tue", 15],
@@ -282,16 +276,8 @@ export function ProductMoment() {
           </div>
         </div>
         <figcaption className="sr-only">
-          An example client portal for a fictional company: a two-week timeline, the decisions waiting on the client with an Approve button, and progress on each workstream.
+          A client portal: a two-week timeline, the decisions waiting on the client and progress on each workstream.
         </figcaption>
-        <ul className={s.points} role="list">
-          {AFTER.map(([t, d]) => (
-            <li key={t}>
-              <b>{t}</b>
-              {d}
-            </li>
-          ))}
-        </ul>
       </figure>
     </div>
   );

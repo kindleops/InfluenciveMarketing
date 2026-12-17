@@ -212,6 +212,12 @@
   font-weight: 540;
   color: var(--text-primary);
 }
+/* Phones: a full 44px tap target, drawn at the same size. */
+@media (max-width: 640px) {
+  .explore {
+    min-height: 44px;
+  }
+}
 
 /* ---- Scenes -------------------------------------------------------------- */
 /* Build: a blueprint. Exact, still, structural. */

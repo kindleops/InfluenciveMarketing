@@ -506,7 +506,7 @@ export function WorkflowCanvas() {
         <div className={s.canvas} data-route={route}>
           <div ref={board} className={s.board} style={{ "--z": ZOOMS[zoom] } as CSSProperties}>
             <p className={s.note} aria-hidden="true">
-              Every new Intercom conversation. Leads worth a call wait for the owner in Slack; questions are answered from the docs.
+              Runs on every new Intercom conversation. Leads worth a call wait for their owner.
             </p>
             <svg className={s.edges} aria-hidden="true">
               {EDGES.map(([a, b, r]) => {

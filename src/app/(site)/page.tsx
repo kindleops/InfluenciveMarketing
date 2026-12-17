@@ -6,6 +6,7 @@ import { ProductMoment } from "@/components/home/ProductMoment";
 import { WorkflowCanvas } from "@/components/home/WorkflowCanvas";
 import { BackEndPanel, FrontEndPanel, Pipeline } from "@/components/home/Engineering";
 import { Production } from "@/components/home/Production";
+import { EngSwitch } from "@/components/home/EngSwitch";
 import { TeamAgents } from "@/components/home/TeamAgents";
 import { Integrations } from "@/components/home/Integrations";
 import { FlowTheater } from "@/components/flows/FlowTheater";
@@ -156,7 +157,7 @@ export default function Home() {
           </div>
           <figcaption className="sr-only">
             <span className="sr-only">
-              An example run in nine stages: a person writes an objective; the system interprets it, looks up the contact, playbook and calendar, plans a workflow, selects four tools, checks permissions, executes and holds the customer email until a sales lead approves it, records every step, and lands the reply, the booked call and the new deal in the team&apos;s tools.
+              An example run: a demo request is read, checked against the playbook and planned; the reply waits for a sales lead&apos;s approval, then the call is booked and the deal opened.
             </span>
           </figcaption>
         </figure>
@@ -197,7 +198,7 @@ export default function Home() {
       {/* ---- Automation --------------------------------------------- */}
       <section className={s.section} aria-labelledby="flow-title" data-light="matte">
         <div className="container">
-          <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, retry what can be retried and send the rest to a named owner, with the model's reasoning attached." />
+          <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, with the model's reasoning, and send what a retry can't fix to a named owner." />
           <figure className={s.wide} data-reveal="up">
             <WorkflowCanvas />
           </figure>
@@ -233,25 +234,29 @@ export default function Home() {
       {/* ---- Engineering -------------------------------------------- */}
       <section className={s.section} aria-labelledby="eng-title" data-light="silver" data-light-at="left">
         <div className="container">
-          <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build the interfaces people use and the services behind them, typed end to end and tested on every change." />
-          <div className={s.engGrid}>
-            <article className={s.engCard} data-pointer-light="" data-reveal="up">
-              <div className={s.engText}>
-                <p className={s.pillarLabel}>Front end</p>
-                <h3>Fast, accessible interfaces your team can extend.</h3>
-                <p>React and Next.js on a design system, with performance and accessibility budgets agreed before the first screen ships.</p>
-              </div>
-              <FrontEndPanel />
-            </article>
-            <article className={s.engCard} data-pointer-light="" data-reveal="up" style={{ "--reveal-delay": "100ms" } as CSSProperties}>
-              <div className={s.engText}>
-                <p className={s.pillarLabel}>Back end</p>
-                <h3>APIs, data and jobs that stay up when things go wrong.</h3>
-                <p>Typed APIs, Postgres, queues and background workers, with retries, idempotency and tracing built in from the first endpoint.</p>
-              </div>
-              <BackEndPanel />
-            </article>
-          </div>
+          <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build both sides, typed end to end and tested on every change." />
+          <EngSwitch
+            front={
+              <article className={s.engCard} data-pointer-light="" data-reveal="up">
+                <div className={s.engText}>
+                  <p className={s.pillarLabel}>Front end</p>
+                  <h3>Fast, accessible interfaces your team can extend.</h3>
+                  <p>React and Next.js on a design system, with performance and accessibility budgets agreed before the first screen ships.</p>
+                </div>
+                <FrontEndPanel />
+              </article>
+            }
+            back={
+              <article className={s.engCard} data-pointer-light="" data-reveal="up" style={{ "--reveal-delay": "100ms" } as CSSProperties}>
+                <div className={s.engText}>
+                  <p className={s.pillarLabel}>Back end</p>
+                  <h3>APIs, data and jobs that stay up when things go wrong.</h3>
+                  <p>Typed APIs, Postgres, queues and background workers, with retries, idempotency and tracing built in from the first endpoint.</p>
+                </div>
+                <BackEndPanel />
+              </article>
+            }
+          />
           <div className={s.pipeRow}>
             <p className={s.pipeLabel}>Every change</p>
             <Pipeline />
@@ -262,7 +267,7 @@ export default function Home() {
       {/* ---- Product ------------------------------------------------ */}
       <section className={s.section} aria-labelledby="product-title" data-light="matte" data-light-at="right">
         <div className="container">
-          <Head id="product-title" label="Product transformation" title={["From scattered threads", "to one system people log into."]} lead="Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home, with the decisions, approvals and progress in plain view." />
+          <Head id="product-title" label="Product transformation" title={["From scattered threads", "to one system people log into."]} lead="Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home." />
           <ProductMoment />
         </div>
       </section>
