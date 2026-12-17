@@ -104,6 +104,14 @@ test.describe("home page", () => {
     await expect(engine.getByText("email.send")).toBeVisible();
     await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
+    // Its stages show real records: the contact it read and the Slack
+    // approval the email waited on.
+    await stages.getByRole("button", { name: "Retrieve" }).click();
+    await expect(engine.getByText("Dana Ortiz")).toBeVisible();
+    await expect(engine.getByText("Mid-market fit: 50–500 staff, ops-heavy teams.")).toBeVisible();
+    await stages.getByRole("button", { name: "Execute" }).click();
+    await expect(engine.getByText("#sales-approvals")).toBeVisible();
+    await expect(engine.getByText("Approved by sales lead")).toBeVisible();
 
     // Automation: choosing the request changes which route is lit.
     const flow = page.getByRole("radiogroup", { name: "Run the workflow with" });
@@ -114,6 +122,19 @@ test.describe("home page", () => {
     await expect(flow.getByRole("radio", { name: "Routine question" })).toHaveAttribute("aria-checked", "true");
     await expect(steps.filter({ hasText: "Draft answer" })).toHaveCount(1);
     await expect(steps.filter({ hasText: "Owner reviews" })).toHaveCount(0);
+    // It is a builder canvas: each node names its app and operation, shows
+    // what went in and out, and the skipped branch says so.
+    const canvas = page.locator("section[aria-labelledby='flow-title']");
+    await expect(canvas.locator("li[data-node='review']")).toHaveAttribute("data-st", "skipped");
+    await expect(canvas.locator("li[data-node='draft']")).toContainText("Integrations FAQ");
+    await expect(canvas.locator("li[data-node='enrich']")).toContainText("HubSpot");
+    await expect(canvas.locator("li[data-node='trigger'] svg").first()).toBeVisible();
+    // Switching back re-runs the high-value branch through the Slack approval.
+    await flow.getByRole("radio", { name: "High-value lead" }).click();
+    await expect(canvas.locator("li[data-node='review']")).toContainText("Approve");
+    await expect(canvas.locator("li[data-node='review']")).toHaveAttribute("data-st", "done", { timeout: 15_000 });
+    await expect(canvas.locator("li[data-node='deal']")).toHaveAttribute("data-st", "done", { timeout: 10_000 });
+    await expect(canvas.getByText(/^Succeeded/)).toBeVisible();
 
     // Finale: the closing question follows the headline directly. The
     // rising-chart illustration that used to settle here was removed (Phase II
@@ -185,6 +206,38 @@ test.describe("home page", () => {
     await expect(invoices.locator("li")).toHaveCount(3);
     await expect(invoices.getByRole("button", { name: "Pause the example" })).toBeVisible();
     await expect.poll(() => invoices.locator("li").first().getAttribute("data-stage"), { timeout: 5_000 }).not.toBe("4");
+    // Beside the queue, the job's own tools: real apps in tabs, one open.
+    const desk = panel.locator("[class*='desk']").first();
+    for (const app of ["Gmail", "Airtable", "QuickBooks", "Slack"]) await expect(desk).toContainText(app);
+    await expect(desk.locator("[class*='win']").first()).toBeVisible();
+    await expect(invoices).toContainText("Touches Gmail, Airtable, QuickBooks, Slack.");
+  });
+
+  test("the homepage demonstrations carry material, not neon", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    // No coloured glow anywhere in the hero, the team workspace, the workflow
+    // canvas or the flows: shadows are neutral, and colour stays in 1px rules.
+    const glows = await page.evaluate(() => {
+      const sel = ["hero-title", "teams-title", "flow-title", "flows-title"].map((id) => `section[aria-labelledby='${id}'] *`).join(",");
+      const out: string[] = [];
+      const coloured = (c: string) => {
+        const n = c.match(/[\d.]+/g)!.map(Number);
+        const a = n.length > 3 ? n[3] : 1;
+        return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
+      };
+      for (const el of document.querySelectorAll(sel)) {
+        const cs = getComputedStyle(el);
+        for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
+          if (!m[0].includes("inset") && Number(m[4]) >= 6 && coloured(m[1])) out.push(`${el.className} box-shadow ${m[0]}`);
+        }
+        for (const m of cs.filter.matchAll(/drop-shadow\((rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) {
+          if (Number(m[4]) >= 2 && coloured(m[1])) out.push(`${el.className} filter ${m[0]}`);
+        }
+      }
+      return out.slice(0, 8);
+    });
+    expect(glows, "coloured glows").toEqual([]);
   });
 
   for (const width of [320, 390]) {
