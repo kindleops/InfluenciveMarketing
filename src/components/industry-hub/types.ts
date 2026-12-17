@@ -53,7 +53,13 @@ export interface IndustryHub {
   /** The section after the hero that shows how the services connect, set by the industry. */
   connect: { title: string; lead: string; artefact: ReactNode };
   /** The offer: every published service, grouped. Missing services are added by the page. */
-  offer: { title: string; lead: string; groups: HubOfferGroup[] };
+  offer: {
+    title: string;
+    lead: string;
+    groups: HubOfferGroup[];
+    /** Optional words for the offer card's foot before a service is pointed at (the card's own line otherwise). */
+    hint?: string;
+  };
   /** The page's close. */
   close: { title: string; body: string };
   /**
@@ -62,6 +68,11 @@ export interface IndustryHub {
    * hero has the drawn window light.
    */
   backdrop?: string;
+  /**
+   * Optional light for the hero, drawn by the industry (its own source and
+   * temperature), in place of the window panes or the backdrop picture.
+   */
+  ambient?: ReactNode;
   /** Optional class for the page (e.g. a font variable the moments use). */
   className?: string;
 }

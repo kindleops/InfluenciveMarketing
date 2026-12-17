@@ -50,7 +50,9 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
       <section className={s.hero} aria-labelledby="hub-title">
         {/* Late light from a tall window, falling across the room behind the stage. */}
         <div className={s.light} aria-hidden="true">
-          {def.backdrop ? (
+          {def.ambient ? (
+            def.ambient
+          ) : def.backdrop ? (
             <div className={s.room} style={{ backgroundImage: `url(${def.backdrop})` }} />
           ) : (
             <div className={s.panes}>
@@ -105,7 +107,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
       <section id="offer" className={s.offer} aria-labelledby="offer-title">
         <div className={s.wrap}>
           {/* The offer set like a menu card under a lamp: each course a stage of the customer's year. */}
-          <OfferCard where={where}>
+          <OfferCard where={where} hint={def.offer.hint}>
             <header className={s.offerHead}>
               <h2 id="offer-title" className={s.offerTitle}>
                 {def.offer.title}
