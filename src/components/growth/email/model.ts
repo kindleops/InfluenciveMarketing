@@ -10,7 +10,7 @@
  * names on the reserved .example ending.
  */
 
-export const ACCOUNT = { name: "Halvorne Tea Co.", host: "halvorne.example", initial: "H", tint: "#4d5e3c" };
+export const ACCOUNT = { name: "Merrivane Tea Co.", host: "merrivane.example", initial: "M", tint: "#4d5e3c" };
 
 /* ---- Flow ----------------------------------------------------------------- */
 
@@ -49,12 +49,9 @@ export const CONDITIONS = [
 
 /* ---- Deliverability ------------------------------------------------------- */
 
-export const DOMAIN = "send.halvorne.example";
+export const DOMAIN = "send.merrivane.example";
 export const RECORDS = [
-  { name: "SPF", host: "send.halvorne.example", value: "v=spf1 include:_spf.klaviyo.example ~all" },
-  { name: "DKIM", host: "kl._domainkey.send.halvorne.example", value: "k=rsa; p=MIGfMA0GCSqGSIb3…" },
-  { name: "DMARC", host: "_dmarc.halvorne.example", before: "None found", value: "v=DMARC1; p=none; rua=mailto:dmarc@halvorne.example" },
+  { name: "SPF", host: "send.merrivane.example", value: "v=spf1 include:_spf.klaviyo.example ~all" },
+  { name: "DKIM", host: "kl._domainkey.send.merrivane.example", value: "k=rsa; p=MIGfMA0GCSqGSIb3…" },
+  { name: "DMARC", host: "_dmarc.merrivane.example", before: "None found", value: "v=DMARC1; p=none; rua=mailto:dmarc@merrivane.example" },
 ];
-/** Complaints per 1,000 delivered to Gmail, as Postmaster Tools reports it. */
-export const SPAM_RATE = 0.6;
-export const GMAIL_LIMIT = 3;

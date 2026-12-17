@@ -155,7 +155,7 @@ export function FlowAct({ beat }: Stage) {
           {picked === "email" ? (
             <div className={s.mail} key="e">
               <div className={s.inbox}>
-                <b>Halvorne Tea Co.</b>
+                <b>Merrivane Tea Co.</b>
                 <span className={s.subject}>{FLOW.email.subject}</span>
                 <span className={s.preview}>{FLOW.email.preview}</span>
               </div>
@@ -177,7 +177,7 @@ export function FlowAct({ beat }: Stage) {
               </span>
               <p className={s.why}>Days from one order of this tin to the next</p>
               <Reorder day={wait} />
-              <p>{beat >= 2 ? "On day 21, four in five buyers have yet to reorder, and the tin has time to ship." : "On day 24, a third of buyers have already reordered."}</p>
+              <p>{beat >= 2 ? "At day 21, four in five buyers have yet to reorder. At day 24, as the split shows, it was two in three." : "On day 24, a third of buyers have already reordered."}</p>
             </div>
           )}
         </aside>

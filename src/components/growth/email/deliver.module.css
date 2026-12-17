@@ -114,8 +114,8 @@
   margin: 12px 16px 6px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #fce8e6;
-  color: #a50e0e;
+  background: #fef7e0;
+  color: #8a4b00;
   font-weight: 500;
   transition: background-color 300ms ease, color 300ms ease;
 }
@@ -124,51 +124,64 @@
   color: #137333;
 }
 .verdict[data-ok] .state,
-.checks li[data-ok] .state {
+.checks li[data-status="Compliant"] .state {
   background: #188038
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.5 2.5 5-5.2' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* Needs work: an amber warning, as Postmaster marks it. */
+.verdict:not([data-ok]) .state,
+.checks li[data-status="Needs work"] .state {
+  background: #e37400
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.2v4.6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.4' r='1.1' fill='white'/%3E%3C/svg%3E");
+}
+.checks li[data-status="No data found"] .state {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #9aa0a6;
 }
 .state {
   flex: none;
 }
-.checks {
+.group {
+  margin: 0 16px;
+}
+.groupHead {
+  margin: 10px 0 2px;
+  color: var(--d-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.checks[role="list"] {
   display: grid;
   margin: 0;
-  padding: 0 16px;
+  padding: 0;
   list-style: none;
 }
 .checks li {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr) auto;
-  grid-template-areas:
-    "state name verdict"
-    "state note verdict";
   align-items: center;
   column-gap: 12px;
   padding: 7px 0;
   border-bottom: 1px solid #f1f3f4;
 }
-.checks .state {
-  grid-area: state;
-}
 .checks b {
-  grid-area: name;
+  overflow: hidden;
   font-weight: 500;
-}
-.checks small {
-  grid-area: note;
-  color: var(--d-ink-2);
-  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .checks em {
-  grid-area: verdict;
-  color: #a50e0e;
+  color: #b06000;
   font-size: 12px;
   font-style: normal;
   font-weight: 500;
+  white-space: nowrap;
 }
-.checks li[data-ok] em {
+.checks li[data-status="Compliant"] em {
   color: #137333;
+}
+.checks li[data-status="No data found"] em {
+  color: var(--d-ink-2);
 }
 
 /* The DNS editor, lifted over the other two while the record goes in. */
@@ -288,22 +301,49 @@
   .verdict {
     margin: 10px 12px 4px;
   }
-  .checks {
-    padding: 0 12px;
+  .group {
+    margin: 0 12px;
+  }
+  .groupHead {
+    margin-top: 6px;
   }
   .checks li {
+    column-gap: 10px;
     padding: 5px 0;
   }
   .dnsTable th:nth-child(2) {
     width: 84px;
   }
   .dnsTable th:first-child {
-    width: 52px;
+    width: 66px;
   }
   .dnsTable td,
   .dnsTable th {
     padding-left: 10px;
     padding-right: 10px;
+  }
+}
+/* At 320 the two group headings give their room to the full requirement
+   names, which may wrap rather than be cut. */
+@media (max-width: 360px) {
+  .groupHead {
+    display: none;
+  }
+  .group + .group {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #dadce0;
+  }
+  .checks b {
+    white-space: normal;
+  }
+}
+/* The narrowest phones keep the record type and its content whole and drop
+   the name column; the new record still reads as DMARC by its content. */
+@media (max-width: 400px) {
+  .dnsTable th:nth-child(2),
+  .dnsTable td:nth-child(2) {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

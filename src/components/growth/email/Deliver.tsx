@@ -2,24 +2,26 @@
 
 import { Mark } from "../Mark";
 import type { Stage } from "../film/Film";
-import { DOMAIN, GMAIL_LIMIT, RECORDS, SPAM_RATE } from "./model";
+import { DOMAIN, RECORDS } from "./model";
 import s from "./deliver.module.css";
 
 /*
  * Act three: deliverability, in three tools at once. On the left, the
  * sending domain as the email platform lists its records; on the right,
- * Google Postmaster Tools' compliance status, a pass or a fail for each of
- * Gmail's sender requirements (it replaced the old reputation dashboards).
- * DMARC is missing and one-click unsubscribe is not in the marketing
- * emails' headers. The DMARC record is published in the domain's DNS, in a
- * window over the other two; Postmaster's next update passes DMARC and its
- * alignment; then the unsubscribe header goes in and the last row passes.
+ * Google Postmaster Tools' compliance status for each of Gmail's sender
+ * requirements, in its own words (it replaced the old reputation
+ * dashboards). DMARC is missing and one-click unsubscribe is not in the
+ * marketing emails' headers, so two rows need work and honoring
+ * unsubscribes has no data. The DMARC record is published in the domain's
+ * DNS, in a window over the other two; Postmaster's next update passes
+ * DMARC; then the unsubscribe header goes in and the bulk rows pass.
  */
 
 export const DELIVER_BEATS = [900, 1100, 1000, 1000];
 export const DELIVER_CUES = [null, null, "dv-save", "dv-dmarc", "dv-unsub"];
 
-type Row = { name: string; ok: boolean; note: string; cue?: string };
+type Status = "Compliant" | "Needs work" | "No data found";
+type Row = { name: string; status: Status; cue?: string };
 
 export function DeliverAct({ beat }: Stage) {
   const dmarc = beat >= 2;
@@ -31,15 +33,21 @@ export function DeliverAct({ beat }: Stage) {
     { key: "dmarc", name: "DMARC", host: RECORDS[2].host, value: dmarc ? RECORDS[2].value : RECORDS[2].before, ok: dmarc },
     { key: "unsub", name: "One-click unsubscribe", host: "List-Unsubscribe-Post header", value: unsub ? "List-Unsubscribe=One-Click" : "Not in marketing emails", ok: unsub, cue: "dv-unsub" },
   ];
-  const rows: Row[] = [
-    { name: "SPF and DKIM", ok: true, note: "Both pass" },
-    { name: "DMARC", ok: passed, note: passed ? "Policy found" : "No record", cue: "dv-dmarc" },
-    { name: "DMARC alignment", ok: passed, note: passed ? "From domain aligned" : "Needs DMARC" },
-    { name: "TLS", ok: true, note: "All mail encrypted" },
-    { name: "Spam rate", ok: true, note: `${SPAM_RATE} per 1,000, under ${GMAIL_LIMIT}` },
-    { name: "One-click unsubscribe", ok: unsub, note: unsub ? "Header present" : "Header missing" },
+  /* Postmaster's own rows and words: five requirements for every sender,
+     three more for bulk senders, each Compliant, Needs work or No data found. */
+  const all: Row[] = [
+    { name: "SPF and DKIM authentication", status: "Compliant" },
+    { name: "DNS records", status: "Compliant" },
+    { name: "Message formatting", status: "Compliant" },
+    { name: "Encryption", status: "Compliant" },
+    { name: "User-reported spam rate", status: "Compliant" },
   ];
-  const failing = rows.filter((r) => !r.ok).length;
+  const bulk: Row[] = [
+    { name: "DMARC authentication", status: passed ? "Compliant" : "Needs work", cue: "dv-dmarc" },
+    { name: "One-click unsubscribe", status: unsub ? "Compliant" : "Needs work" },
+    { name: "Honor-unsubscribe", status: unsub ? "Compliant" : "No data found" },
+  ];
+  const work = [...all, ...bulk].filter((r) => r.status === "Needs work").length;
   return (
     <div className={s.app}>
       <section className={s.auth} aria-label="Sending domain">
@@ -69,20 +77,27 @@ export function DeliverAct({ beat }: Stage) {
           <span className={s.domain}>Compliance status</span>
           <span className={s.updated}>{unsub ? "Updated Dec 7" : passed ? "Updated Dec 3" : "Updated Nov 30"}</span>
         </header>
-        <p className={s.verdict} data-ok={failing ? undefined : ""}>
-          <span className={s.state} role="img" aria-label={failing ? "Not compliant" : "Compliant"} />
-          {failing ? `halvorne.example: ${failing} of ${rows.length} requirements not met` : "halvorne.example meets Gmail’s sender requirements"}
+        <p className={s.verdict} data-ok={work ? undefined : ""}>
+          <span className={s.state} role="img" aria-label={work ? "Needs work" : "Compliant"} />
+          {work ? `merrivane.example: ${work} requirements need work` : "merrivane.example meets Gmail’s sender requirements"}
         </p>
-        <ul className={s.checks} role="list">
-          {rows.map((r) => (
-            <li key={r.name} data-ok={r.ok ? "" : undefined} data-cue={r.cue}>
-              <span className={s.state} role="img" aria-label={r.ok ? "Compliant" : "Not compliant"} />
-              <b>{r.name}</b>
-              <small>{r.note}</small>
-              <em>{r.ok ? "Compliant" : "Not compliant"}</em>
-            </li>
-          ))}
-        </ul>
+        {[
+          { title: "All senders", rows: all },
+          { title: "Bulk senders", rows: bulk },
+        ].map((g) => (
+          <div key={g.title} className={s.group}>
+            <p className={s.groupHead}>{g.title}</p>
+            <ul className={s.checks} role="list">
+              {g.rows.map((r) => (
+                <li key={r.name} data-status={r.status} data-cue={r.cue}>
+                  <span className={s.state} role="img" aria-label={r.status} />
+                  <b>{r.name}</b>
+                  <em>{r.status}</em>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       {beat === 1 && (
@@ -90,7 +105,7 @@ export function DeliverAct({ beat }: Stage) {
           <header className={s.dnsHead}>
             <Mark name="tile" label="DNS" size={18} />
             <b>DNS records</b>
-            <span>halvorne.example</span>
+            <span>merrivane.example</span>
           </header>
           <table className={s.dnsTable}>
             <thead>
