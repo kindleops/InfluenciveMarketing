@@ -8,6 +8,8 @@ import s from "./account.module.css";
  * month's, and, the first time the pair is seen, this month's sheet settles
  * into place while the platforms' claim shrinks to what the orders show.
  * Plays once; reduced motion and no scripting show the settled state.
+ * Tapping a line (on a phone there is no pointing) quiets the other, as
+ * pointing at it does on a desktop; a second tap clears it.
  */
 export function AccountStage({ under, children }: { under: ReactNode; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -24,14 +26,26 @@ export function AccountStage({ under, children }: { under: ReactNode; children: 
         io.disconnect();
         setSeen(true);
       },
-      { threshold: 0.45 },
+      // Late enough that the settle is watched, not missed mid-scroll.
+      { threshold: 0.6 },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div ref={root} className={s.stage} data-seen={seen ? "" : undefined}>
+    <div
+      ref={root}
+      className={s.stage}
+      data-seen={seen ? "" : undefined}
+      onClick={(e) => {
+        const group = (e.target as Element).closest("tbody");
+        if (!group || !root.current?.contains(group)) return;
+        const was = group.hasAttribute("data-picked");
+        root.current.querySelectorAll("tbody[data-picked]").forEach((g) => g.removeAttribute("data-picked"));
+        if (!was) group.setAttribute("data-picked", "");
+      }}
+    >
       <div className={s.under} aria-hidden="true">
         {under}
       </div>

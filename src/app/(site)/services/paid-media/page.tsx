@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CloseProof } from "@/components/benchmarks/paid-media/CloseProof";
+import { HowItRuns } from "@/components/benchmarks/paid-media/HowItRuns";
 import { MonthlyAccount } from "@/components/benchmarks/paid-media/MonthlyAccount";
 import { PaidMediaHero } from "@/components/benchmarks/paid-media/PaidMediaHero";
 import a from "@/components/benchmarks/paid-media/account.module.css";
-import { Close, Faq, Onward, OnwardGroups, Page, Section, Steps } from "@/components/kit/Kit";
+import h from "@/components/benchmarks/paid-media/how.module.css";
+import l from "@/components/benchmarks/paid-media/lower.module.css";
+import { Faq, Onward, OnwardGroups, Page, Section } from "@/components/kit/Kit";
+import { archivo } from "@/components/stage3/fonts";
 import { JsonLd } from "@/components/seo/blocks";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
@@ -27,9 +32,12 @@ import { pageMetadata } from "@/seo/site";
  * word for word; /start?need=; and the links to the industry pages, the
  * related pages and the answers.
  *
- * Below the hero the page has its own shape: the argument on the paper
- * section beside the monthly account it produces, then how an engagement
- * runs, the questions and the onward index.
+ * Below the hero the page has its own shape, all of it from the same
+ * client's studio: the monthly account on the paper section with the
+ * argument beside it; how an engagement runs, beside the story ad's cuts on
+ * the lightbox (choose a moment, the cuts it concerns are marked); the
+ * questions with the onward index as their margin column; and the close,
+ * back on the hero's lamp-lit table beside an approved proof.
  *
  * Restore the template for this URL by deleting this folder.
  */
@@ -49,8 +57,8 @@ const STEPS = [
   },
   {
     when: "Then",
-    title: "Fix the signal, then test",
-    body: "We send the platforms the conversions that matter: qualified leads or margin. Our designers make the ads for each round of tests, and every result is logged.",
+    title: "Count the right sales, then test",
+    body: "The platforms learn from the sales that matter: qualified leads or margin. Our designers make the ads for each round of tests, and every result is logged.",
   },
   {
     when: "Every week after",
@@ -125,26 +133,37 @@ export default function PaidMediaServicePage() {
           </div>
         </Section>
 
-        <Section id="how" title="How it runs">
-          <Steps items={STEPS} />
-        </Section>
+        <section id="how" className={`${h.section} ${archivo.variable}`} aria-labelledby="how-title">
+          <div className={h.wrap}>
+            <HowItRuns steps={STEPS} />
+          </div>
+        </section>
 
-        <Section id="faq" title="Questions">
-          <Faq faqs={p.faqs} />
-          <Onward links={[{ label: "Work out the most you can pay for a click", href: "/research/paid-search-economics-high-ticket-services" }]} />
-        </Section>
+        <section id="faq" className={l.qa} aria-labelledby="faq-title">
+          <div className={l.qaWrap}>
+            <div className={l.faqCol}>
+              <h2 id="faq-title" className={l.h2}>
+                Questions
+              </h2>
+              <Faq faqs={p.faqs} />
+              <Onward links={[{ label: "Work out the most you can pay for a click", href: "/research/paid-search-economics-high-ticket-services" }]} />
+            </div>
+            <div id="more" className={l.index}>
+              <h2 id="more-title" className={l.indexTitle}>
+                More on paid media
+              </h2>
+              <OnwardGroups
+                groups={[
+                  { label: "By industry", links: industries },
+                  { label: "Related", links: related },
+                  { label: "Short answers", links: [...answers, { href: "/answers", label: "All answers" }] },
+                ]}
+              />
+            </div>
+          </div>
+        </section>
 
-        <Section id="more" title="More on paid media">
-          <OnwardGroups
-            groups={[
-              { label: "By industry", links: industries },
-              { label: "Related", links: related },
-              { label: "Short answers", links: [...answers, { href: "/answers", label: "All answers" }] },
-            ]}
-          />
-        </Section>
-
-        <Close title="Show us the account." body="Tell us what you spend and what it has to return. You’ll hear back from someone senior, not a sales sequence." href={start} />
+        <CloseProof title="Show us the account." body="Tell us what you spend and what it has to return. You’ll hear back from someone senior, not a sales sequence." href={start} />
       </Page>
     </>
   );

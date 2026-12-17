@@ -1,16 +1,17 @@
 /*
- * The paper section of /services/paid-media: the argument on the left, the
- * monthly account it produces on the right. Type and spacing from
+ * The paper section of /services/paid-media: the monthly account on the
+ * left, the argument beside it. Type and spacing from
  * docs/creative/VISUAL-SYSTEM.md; the sheet uses the board's warm ink and
  * the fictional brand's wordmark, so it reads as the same client's paperwork.
  */
+/* The account leads, at the left, and the argument is set as its margin. */
 .spread {
   display: grid;
-  grid-template-columns: minmax(0, 440fr) minmax(0, 600fr);
+  grid-template-columns: minmax(0, 620fr) minmax(0, 420fr);
   grid-template-rows: auto 1fr;
   grid-template-areas:
-    "intro doc"
-    "more doc";
+    "doc intro"
+    "doc more";
   column-gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
@@ -209,6 +210,10 @@
 /* Pointing at one line quiets the other, and the bar follows. */
 .sheetTop:has(.group:hover) .group:not(:hover) { opacity: 0.42; }
 .sheetTop:has(.group[data-strong]:hover) .reconClaim { opacity: 0.3; }
+/* On a phone a tap does what pointing does (AccountStage marks the line tapped). */
+.sheetTop:has(.group[data-picked]) .group:not([data-picked]) { opacity: 0.42; }
+.sheetTop:has(.group[data-strong][data-picked]) .reconClaim { opacity: 0.3; }
+.group { cursor: default; -webkit-tap-highlight-color: transparent; }
 .line th,
 .line td {
   padding-top: 14px;

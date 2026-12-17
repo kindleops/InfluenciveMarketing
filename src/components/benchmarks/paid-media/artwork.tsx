@@ -125,6 +125,31 @@ export function StoryStill({ uid }: { uid: string }) {
   );
 }
 
+/** Story, a recut tested against the golden-hour cut: a headline on the product shot. Better than the first, not good enough. */
+export function StoryPink({ uid }: { uid: string }) {
+  return (
+    <svg viewBox="0 0 270 480" role="img" aria-label="Story ad, recut. A can of Hesper pink grapefruit on a pale pink ground. No sugar. All sunset." className={s.art}>
+      <CanDefs uid={uid} />
+      <rect width="270" height="480" fill={HESPER.pinkPale} />
+      <rect y="300" width="270" height="180" fill={HESPER.pink} />
+      <text x="20" y="70" className={s.adHead} fill={HESPER.dusk}>
+        No sugar.
+      </text>
+      <text x="20" y="114" className={s.adHead} fill={HESPER.orangeDeep}>
+        All sunset.
+      </text>
+      <ellipse cx="139" cy="386" rx="54" ry="6" fill={HESPER.dusk} fillOpacity="0.2" />
+      <Can uid={uid} flavour="pink" x={135} y={386} w={96} />
+      <text x="20" y="456" className={s.adMarkSm} fill={HESPER.dusk}>
+        HESPER
+      </text>
+      <text x="250" y="456" textAnchor="end" className={s.adCta} fill={HESPER.dusk}>
+        Shop now →
+      </text>
+    </svg>
+  );
+}
+
 /** Story, second cut: the idea, not the product shot. */
 export function StoryGolden({ uid }: { uid: string }) {
   return (
