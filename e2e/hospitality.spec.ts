@@ -7,9 +7,12 @@ import { published, publishedCombos, resolveRelated } from "@/seo/registry";
  * /industries/hospitality-luxury: the industry hub (src/components/industry-hub),
  * the benchmark for every industry page. The hero is a service map: a chooser
  * of every service and, beside it, that service applied to a hospitality
- * business as a moving product moment, linked on to the service. Below: one
- * guest record under every service, the whole offer (every published
- * service, linked), questions, related pages and the close.
+ * business as a moving product moment, linked on to the service. The
+ * moments are set at group scale (a hotel group, a restaurant group, a club
+ * network, a luxury house); the line under each says what the service does,
+ * without naming a business or claiming a result. Below: one guest record
+ * under every service, the whole offer (every published service, linked,
+ * set as a menu card), questions, related pages and the close.
  *
  * This spec holds its contract: server-rendered (every moment, every service
  * link, the FAQ and its structured data), every service link resolving, the
@@ -38,7 +41,9 @@ const BANNED = [
   /cutting-edge/i, /state-of-the-art/i, /revolutioni[sz]/i, /game-changing/i, /our clients/i, /we've helped/i, /proven results/i, /track record/i,
   /studies show/i, /according to/i, /\bunlock/i, /\bleverage/i, /supercharge/i, /seamless/i,
 ];
-const BRITISH = [/enquir/i, /colour/i, /\bcentre/i, /programme/i, /traveller/i, /optimis/i, /favourite/i, /organis/i, /\bcheque/i, /\bholiday(s)? let/i];
+const BRITISH = [/enquir/i, /colour/i, /\bcentre/i, /programme/i, /traveller/i, /optimis/i, /favourite/i, /organis/i, /\bcheque/i, /\bholiday(s)? let/i, /private hire/i, /\bgrey\b/i];
+/** The fictional businesses in the moments: named inside the screens only, never in the line under a frame. */
+const BUSINESSES = /Vellamy|Wrenmoor|Sea Myrtle|Hemlock Rise|Quillon|Tessaly|Corvane|Tansy Court|Ostler/;
 
 function watchConsole(page: Page) {
   const problems: string[] = [];
@@ -156,8 +161,32 @@ test.describe("hospitality hub · server HTML", () => {
     expect(html).toContain(`<title>${esc(industry.metaTitle)}`);
     expect(html.match(/<meta name="description" content="([^"]*)"/)?.[1]).toBe(esc(industry.metaDescription));
 
-    // The rejected booking-widget page is gone from this URL.
-    for (const gone of ["data-demo=", "The stay begins", "Your room is reserved.", "Dear Mrs Hart", "Tell us about your property."]) expect(html, gone).not.toContain(gone);
+    // The rejected booking-widget page is gone from this URL, and so is the single-hotel opening.
+    for (const gone of ["data-demo=", "The stay begins", "Your room is reserved.", "Dear Mrs Hart", "Tell us about your property.", "You’re booked.", "$868.00"]) expect(html, gone).not.toContain(gone);
+
+    // Group scale: the opening moment searches a portfolio, and one hotel is named in no more than three moments.
+    const moment = (id: string) => {
+      const at = main.indexOf(`data-moment="${id}"`);
+      const next = MOMENTS.map((m) => main.indexOf(`data-moment="${m}"`)).filter((i) => i > at).sort((a, b) => a - b)[0] ?? main.length;
+      return decode(main.slice(at, next).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    };
+    expect(moment("website")).toContain("6 hotels in Coastal South");
+    expect(MOMENTS.filter((id) => moment(id).includes("Wrenmoor")).length, "moments naming Wrenmoor").toBeLessThanOrEqual(3);
+    expect(moment("brand"), "a luxury-brand moment").toContain("Corvane");
+    // No case-study framing: the line under each frame names no business; no claimed outcome figures anywhere.
+    const settings = [...main.matchAll(/<p class="[^"]*setting[^"]*">([^<]*)<\/p>/g)].map((m) => decode(m[1]));
+    expect(settings.length, "a line under every moment").toBe(MOMENTS.length);
+    for (const line of settings) expect(line, line).not.toMatch(BUSINESSES);
+    for (const gone of ["Larkspur", "Calloway", "Calder Club", "ROAS", "Ship variant B", "41.2", "30.7", "$1.37M", "29,260"]) expect(words, gone).not.toContain(gone);
+
+    // The offer is a set of names, no description line per service.
+    const offer = main.slice(main.indexOf('id="offer"'), main.indexOf('id="questions"'));
+    for (const a of offer.matchAll(/<a[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const text = decode(a[2].replace(/<[^>]+>/g, "")).trim();
+      expect(text.split(/\s+/).length, `${a[1]}: a name, not a description`).toBeLessThanOrEqual(5);
+    }
+    // Under 700 words on the page.
+    expect(words.split(" ").filter(Boolean).length, "words").toBeLessThan(700);
 
     // The words: US English, no disclaimers presented as captions, nothing claimed, no banned phrasing.
     expect(words).not.toMatch(/Example data|fictional|illustrative|simulat/i);
@@ -221,11 +250,18 @@ test.describe("hospitality hub · the service map", () => {
     await open(page);
     await away(page);
     const pause = map(page).getByRole("button", { name: "Pause the tour" });
+    const bar = map(page).locator("[role=tab][aria-selected=true] span[aria-hidden] > span");
+    const scale = () => bar.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).d);
+    await page.waitForTimeout(1500);
     await pause.click();
     await away(page);
     await expect(map(page).getByRole("button", { name: "Play the tour" })).toBeVisible();
+    // Paused, the progress bar keeps how far the moment had run; it is not emptied.
+    const held = await scale();
+    expect(held, "progress kept on pause").toBeGreaterThan(0.05);
     await page.waitForTimeout(8500);
     expect(await onMoment(page), "paused").toBe("website");
+    expect(Math.abs((await scale()) - held), "progress holds while paused").toBeLessThan(0.02);
     await map(page).getByRole("button", { name: "Play the tour" }).click();
     await away(page);
     await expect(map(page).getByRole("button", { name: "Pause the tour" })).toBeVisible();
@@ -267,14 +303,15 @@ test.describe("hospitality hub · the service map", () => {
     await open(page);
     await tab(page, "Website & booking").click();
     await away(page);
-    await expect(panel(page, "website").getByText("You’re booked.")).toBeVisible({ timeout: 10_000 });
-    await expect(panel(page, "website").getByText("$868.00")).toBeVisible();
+    // The portfolio search ends with one hotel's room held on the group's site.
+    await expect(panel(page, "website").getByText("Wrenmoor House, Garden Room")).toBeVisible({ timeout: 10_000 });
+    await expect(panel(page, "website").getByText("6 hotels in Coastal South")).toBeVisible();
     await expect.poll(() => clipped(page), { timeout: 10_000 }).toEqual([]);
   });
 
   test("the guest record filters by part of the guest's year", async ({ page }) => {
     await open(page);
-    const record = page.getByRole("article", { name: "A guest's record at Wrenmoor House" });
+    const record = page.getByRole("article", { name: "A guest's record across Vellamy Hotels" });
     await record.scrollIntoViewIfNeeded();
     const filters = record.getByRole("group", { name: "Part of the guest's year" });
     await expect(filters.getByRole("button", { name: "Whole year" })).toHaveAttribute("aria-pressed", "true");
@@ -283,7 +320,7 @@ test.describe("hospitality hub · the service map", () => {
     await expect(filters.getByRole("button", { name: "Booking" })).toHaveAttribute("aria-pressed", "true");
     await expect(filters.getByRole("button", { name: "Whole year" })).toHaveAttribute("aria-pressed", "false");
     expect(await record.locator("li[data-dim]").count()).toBeGreaterThan(0);
-    await expect(record.locator("li:not([data-dim])").filter({ hasText: "Booked the Garden Room" })).toHaveCount(1);
+    await expect(record.locator("li:not([data-dim])").filter({ hasText: "booked Wrenmoor House direct" })).toHaveCount(1);
     await filters.getByRole("button", { name: "Whole year" }).click();
     expect(await record.locator("li[data-dim]").count()).toBe(0);
   });
@@ -297,7 +334,7 @@ test.describe("hospitality hub · reduced motion", () => {
     await expect(map(page).getByRole("button", { name: /the tour/ })).toHaveCount(0);
     await page.waitForTimeout(9000);
     expect(await onMoment(page), "no autoplay").toBe("website");
-    await expect(panel(page, "website").getByText("You’re booked.")).toBeVisible();
+    await expect(panel(page, "website").getByText("Wrenmoor House, Garden Room")).toBeVisible();
     for (const id of MOMENTS) {
       await map(page).locator("[role=tab]").nth(MOMENTS.indexOf(id)).click();
       await expect(panel(page, id)).toHaveAttribute("data-on", "");
@@ -308,7 +345,7 @@ test.describe("hospitality hub · reduced motion", () => {
       expect(await clipped(page), id).toEqual([]);
     }
     // The guest record is complete without playing.
-    const record = page.getByRole("article", { name: "A guest's record at Wrenmoor House" });
+    const record = page.getByRole("article", { name: "A guest's record across Vellamy Hotels" });
     await expect(record).toHaveAttribute("data-stage", /rest|seen/);
     expect(problems).toEqual([]);
   });
@@ -330,6 +367,8 @@ test.describe("hospitality hub · phone", () => {
       expect(frame.x + frame.width).toBeLessThanOrEqual(width);
       const row = map(page).getByRole("tablist");
       expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth), "the chooser is a scrolling row").toBe(true);
+      // The row fades at its edge, so it reads as running on past two services.
+      expect(await row.evaluate((el) => getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage), "edge fade").toContain("gradient");
       for (const id of MOMENTS) {
         const t = map(page).locator("[role=tab]").nth(MOMENTS.indexOf(id));
         await t.tap();
@@ -337,8 +376,9 @@ test.describe("hospitality hub · phone", () => {
         expect((await t.boundingBox())!.height, `${id}: tab height`).toBeGreaterThanOrEqual(44);
         expect(await overflow(page), `${id}: page overflow`).toBeLessThanOrEqual(1);
         expect(await clipped(page), `${id}: text inside its frame`).toEqual([]);
-        // The way on to the service is on the phone too.
+        // The way on to the service is on the phone too, a fingertip tall.
         await expect(panel(page, id).getByRole("link").first()).toBeVisible();
+        for (const h of await panel(page, id).getByRole("link").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(h, `${id}: link height`).toBeGreaterThanOrEqual(44);
       }
       expect(await overflow(page)).toBeLessThanOrEqual(1);
     });
