@@ -103,24 +103,24 @@ export const servicePages: ServicePage[] = [
         "Leaders who can commit to at least two quarters",
       ],
       notFor: [
-        "Anyone looking for guaranteed rankings or a fixed number of links",
+        "Anyone looking for promised rankings or a fixed number of links",
         "A single launch that needs traffic next week — that's paid media",
         "Sites that can't make technical changes to templates or hosting",
       ],
     },
     engagement: {
       model: "Retainer, after a fixed-scope audit",
-      duration: "Six-month minimum; results are read quarterly",
+      duration: "Technical fixes first; content and citations build over months",
       team: "SEO lead, technical SEO, content strategist, writers with subject expertise",
     },
     faqs: [
       {
         q: "How long does SEO take to show results?",
-        a: "Technical fixes on a site with existing authority can show movement within weeks of being crawled. New content usually takes months to reach its potential, and competitive head terms take longer. We plan in quarters and report what moved, what didn't and why at each one.",
+        a: "Technical fixes on a site with existing authority can show movement within weeks of being crawled. New content usually takes months to reach its potential, and competitive head terms take longer. You see what moved, what didn't and why as the work goes.",
       },
       {
-        q: "Do you guarantee rankings?",
-        a: "No. Nobody controls how a search engine ranks pages, and anyone promising a position is either guessing or doing something that puts the site at risk. We commit to the work, the cadence and transparent measurement.",
+        q: "Can you promise rankings?",
+        a: "No. Nobody controls how a search engine ranks pages, and anyone promising a position is either guessing or doing something that puts the site at risk. What we can show you is the work and what it moved.",
       },
       {
         q: "Do you write the content or do we?",
@@ -238,14 +238,14 @@ export const servicePages: ServicePage[] = [
         "Leaders who want to know what's incremental, even when the answer is uncomfortable",
       ],
       notFor: [
-        "Anyone who wants a guaranteed ROAS target written into the contract",
+        "Anyone who wants a ROAS target written into the contract",
         "Offers that don't yet convert through sales or organic channels — ads only make that problem more expensive",
         "Accounts where new creative can't be produced more than once a quarter",
       ],
     },
     engagement: {
       model: "Monthly retainer, after a fixed-scope account audit",
-      duration: "One-quarter initial term; performance is reviewed quarterly after that",
+      duration: "Account audit first; testing is ongoing after that",
       team: "Paid media lead, channel specialists, creative strategist, analytics support",
     },
     faqs: [
@@ -254,8 +254,8 @@ export const servicePages: ServicePage[] = [
         a: "That depends on your acquisition economics, not an industry benchmark. We work backward from what a customer is worth and what you can afford to pay for one, then find the spend level where marginal cost stays inside that limit. We'd rather tell you a channel is saturated than keep spending into it.",
       },
       {
-        q: "Do you guarantee ROAS or cost per lead?",
-        a: "No. Auction prices, competitor behavior and platform changes are outside anyone's control, and a guaranteed target encourages chasing easy attributed conversions. We commit to disciplined testing, honest reporting and a clear account of what the spend actually caused.",
+        q: "Can you promise a ROAS or cost per lead?",
+        a: "No. Auction prices, competitor behavior and platform changes are outside anyone's control, and a promised target encourages chasing easy attributed conversions. We commit to disciplined testing, honest reporting and a clear account of what the spend actually caused.",
       },
       {
         q: "Why don't our ad platform numbers match our CRM?",
@@ -669,7 +669,7 @@ export const servicePages: ServicePage[] = [
         a: "A redesign changes many things at once, so you can't tell which change helped or hurt. CRO changes things in measured steps. They work well together: CRO research should shape a redesign, and a new site gives testing a clean foundation to build on.",
       },
       {
-        q: "Do you guarantee a conversion rate increase?",
+        q: "Can you promise a higher conversion rate?",
         a: "No. Many well-designed tests lose or come out flat, and that is useful information. We commit to a rigorous process, tests capable of detecting a real effect and a plain account of what each one taught.",
       },
       {
@@ -917,7 +917,7 @@ export const servicePages: ServicePage[] = [
     },
     engagement: {
       model: "Monthly retainer, after a strategy phase",
-      duration: "Six-month minimum; the editorial plan is reset each quarter",
+      duration: "Strategy first; the editorial plan is revisited as results come in",
       team: "Content strategist, managing editor, subject-aware writers, designer, distribution specialist",
     },
     faqs: [
