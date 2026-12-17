@@ -36,23 +36,52 @@
   color: var(--a-ink-3);
   font-variant-numeric: tabular-nums;
 }
+.barLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 560;
+  color: #2b3fb8;
+  text-decoration: none;
+}
+.barLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hintTap {
+  display: none;
+}
+@media (hover: none) {
+  .hintPoint {
+    display: none;
+  }
+  .hintTap {
+    display: inline;
+  }
+}
 .map {
+  padding: clamp(12px, 3vw, 40px) clamp(12px, 5vw, 72px);
+  container-type: inline-size;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 975 / 610;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  padding: clamp(12px, 3vw, 40px) clamp(12px, 5vw, 72px);
+  height: 100%;
 }
 .dots {
   fill: none;
   stroke: rgb(21 22 26 / 0.2);
   stroke-width: 3.6;
   stroke-linecap: round;
-}
-.marker {
-  cursor: pointer;
-}
-.hit {
-  fill: transparent;
 }
 .pin {
   fill: var(--a-ink);
@@ -62,20 +91,42 @@
     r 200ms var(--a-ease),
     fill 200ms var(--a-ease);
 }
-.marker[data-on] .pin {
+.pin[data-on] {
   r: 9px;
   fill: var(--a-cobalt);
 }
+/* Names are type: they keep their size while the map scales. */
 .label {
+  position: absolute;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgb(252 251 248 / 0.88);
   font-family: var(--font-sans);
-  font-size: 17px;
-  font-weight: 600;
-  fill: var(--a-ink);
-  stroke: #fcfbf8;
-  stroke-width: 5px;
-  stroke-linejoin: round;
-  paint-order: stroke;
+  font-size: 12.5px;
+  font-weight: 540;
+  line-height: 1.4;
+  color: var(--a-ink-2);
+  white-space: nowrap;
   pointer-events: none;
+  transform: translate(9px, -50%);
+}
+.label[data-side="l"] {
+  transform: translate(calc(-100% - 9px), -50%);
+}
+.label[data-on] {
+  z-index: 1;
+  font-weight: 620;
+  color: var(--a-ink);
+}
+/* On a narrow card only the marked city is named. */
+@container (max-width: 700px) {
+  .label {
+    display: none;
+  }
+  .label[data-on] {
+    display: block;
+    font-size: 13px;
+  }
 }
 
 .areas {
@@ -96,12 +147,6 @@
   font-weight: 580;
   letter-spacing: -0.015em;
 }
-.areaTitle span {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--a-ink-3);
-}
 /* Doubled: outranks the global reset for lists with role="list". */
 .rows.rows {
   margin: 0;
@@ -118,7 +163,7 @@
   min-height: 44px;
   padding: 11px 6px 12px;
   margin: 0 -6px;
-  border-radius: 6px;
+  border-radius: 8px;
   color: inherit;
   text-decoration: none;
   transition: background-color 160ms var(--a-ease);

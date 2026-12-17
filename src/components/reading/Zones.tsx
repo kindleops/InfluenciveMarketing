@@ -1,4 +1,4 @@
-import { LocalTime } from "@/components/markets/LocalTime";
+import { Clock } from "./ZoneClock";
 import s from "./zones.module.css";
 
 /*
@@ -14,7 +14,7 @@ export function Zones({ zones }: { zones: { label: string; tz: string; cities: s
         {zones.map((z) => (
           <li key={z.label} className={s.zone}>
             <span className={s.label}>{z.label}</span>
-            <LocalTime tz={z.tz} className={s.time} />
+            <Clock tz={z.tz} className={s.time} />
             <span className={s.cities}>{z.cities.join(" · ")}</span>
           </li>
         ))}
