@@ -1,14 +1,37 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { COMPARE_DEMOS } from "@/components/decisions/defs/compare";
+import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Versus } from "@/components/decisions/page/Interactive";
+import { Block, Editorial, Pair, Questions } from "@/components/decisions/page/Lower";
+import lower from "@/components/decisions/page/lower.module.css";
+import { Stage } from "@/components/decisions/stage/Stage";
+import { Figure } from "@/components/editorial/Figure";
+import { Close, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
-import { Chapter, Convert, Duo, FaqList, Marquee, ModelChapter, RelatedRail, Verdict, Versus } from "@/components/landing/Landing";
-import { VersusHero } from "@/components/landing/heroes/VersusHero";
-import { firstSentence } from "@/components/landing/heroes/types";
-import { SectionDock } from "@/components/landing/SectionDock";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
+
+/*
+ * A comparison (/compare/<slug>): two ways of doing the same thing, set
+ * out fairly.
+ *
+ *   1. The hero: the question in two tones, and a short film of the same
+ *      work under each option (components/decisions/defs/compare). No
+ *      business is named and neither option is staged to lose.
+ *   2. The two options criterion by criterion, on paper (one column at a
+ *      time on a phone).
+ *   3. When each is the right call, and our view.
+ *   4. For SEO against PPC, the paid search model to run your own numbers.
+ *   5. Questions; the close.
+ *
+ * Kept from the page this replaces: metadata and canonical, the Article,
+ * BreadcrumbList and FAQPage JSON-LD, both summaries, every criterion,
+ * reason to choose, the verdict, every FAQ, the model and its report link,
+ * and the related links.
+ */
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.compare.find((p) => p.slug === slug);
@@ -20,55 +43,70 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = get((await params).slug);
   if (!p) return {};
-  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/compare/${p.slug}`, type: "article", updated: p.updated });
+  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/compare/${p.slug}` });
 }
 
 export default async function ComparePage({ params }: Props) {
   const p = get((await params).slug);
   if (!p) notFound();
+  const demo = COMPARE_DEMOS[p.slug];
+  if (!demo) throw new Error(`No demonstration for /compare/${p.slug}`);
   const path = `/compare/${p.slug}`;
   const [a, b] = p.options;
   const trail = [
     { name: "Compare", path: "/compare" },
     { name: p.name, path },
   ];
-  const start = { label: "Get a straight answer", href: "/start?need=unsure" };
+  const start = `/start?need=unsure&from=${path}`;
+  const related = resolveRelated(p.related, path);
+
   return (
     <>
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <VersusHero
-        crumbs={trail}
-        eyebrow={p.hero.eyebrow}
-        title={p.hero.title}
-        lead={p.hero.lead}
-        primary={{ label: "See the comparison", href: "#compare" }}
-        secondary={{ label: "Skip to our view", href: "#verdict" }}
-        a={{ tag: "Option A", name: a.name, note: firstSentence(a.summary) }}
-        b={{ tag: "Option B", name: b.name, note: firstSentence(b.summary) }}
-        criteria={{ label: `Weighed on ${p.criteria.length} criteria`, items: p.criteria.map((x) => x.criterion) }}
-      />
-      <Marquee items={p.criteria.map((x) => x.criterion)} tone={"violet"} />
-      <Chapter id="compare" eyebrow="Side by side" title={[`${a.name} and ${b.name},`, "criterion by criterion."]} light tone="violet">
-        <Versus a={a} b={b} criteria={p.criteria} />
-      </Chapter>
-      <Chapter id="verdict" eyebrow="Choosing" title={["When each", "is the right call."]}>
-        <Duo a={{ title: `Choose ${a.name} when`, items: p.chooseA }} b={{ title: `Choose ${b.name} when`, items: p.chooseB }} />
-        <Verdict label="Our view" text={p.verdict} />
-      </Chapter>
-      {p.slug === "seo-vs-ppc" && <ModelChapter tone="violet" />}
-      <Convert stepAside tone="violet" title={["Still weighing", "it up?"]} text="Tell us about the business and what you’re deciding between. We’ll give you our honest read — including when the answer isn’t us." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
-      <FaqList faqs={p.faqs} />
-      <RelatedRail entries={resolveRelated(p.related, path)} />
-      <ProjectCTA />
-      <SectionDock
-        items={[
-          { id: "compare", label: "Comparison" },
-          { id: "verdict", label: "Our view" },
-          { id: "faq", label: "FAQ" },
-        ]}
-        cta={start}
-      />
+      <Page>
+        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }}>
+          <Stage id="demo" scenes={demo.scenes} label={demo.label} />
+        </Hero>
+
+        <Block id="compare" paper title={<>{a.name} and {b.name}, <em>criterion by criterion.</em></>}>
+          <div className={lower.summaries}>
+            <p>
+              <b>{a.name}.</b> {a.summary}
+            </p>
+            <p>
+              <b>{b.name}.</b> {b.summary}
+            </p>
+          </div>
+          <Versus a={a.name} b={b.name} rows={p.criteria} />
+        </Block>
+
+        <Block id="verdict" title={<>When each <em>is the right call.</em></>}>
+          <Pair a={{ title: `Choose ${a.name} when`, items: p.chooseA }} b={{ title: `Choose ${b.name} when`, items: p.chooseB }} />
+          <div className={lower.verdict}>
+            <Editorial line={firstSentence(p.verdict)} body={[p.verdict.slice(firstSentence(p.verdict).length).trim()].filter(Boolean)} />
+          </div>
+        </Block>
+
+        {p.slug === "seo-vs-ppc" && (
+          <Block id="model" paper title={<>What can you afford <em>to pay for a click?</em></>} lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
+            <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark. The full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
+            <p className={lower.modelLink}>
+              <Link href="/research/paid-search-economics-high-ticket-services">Read the report behind the model</Link>
+            </p>
+          </Block>
+        )}
+
+        <Questions
+          faqs={p.faqs}
+          groups={[
+            { label: "Other comparisons", links: published.compare.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/compare/${x.slug}` })) },
+            { label: "Related", links: related.map((e) => ({ label: e.title, href: e.path })) },
+          ]}
+        />
+
+        <Close title="Still weighing it up?" body="Tell us about the business and what you’re deciding between. We’ll give you our honest read, including when the answer isn’t us." href={start} cta="Get a straight answer" />
+      </Page>
     </>
   );
 }

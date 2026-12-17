@@ -105,7 +105,7 @@ export function Report({
               ))}
               {chart.compare && <path d={path(chart.compare)} fill="none" stroke="#a7abb3" strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />}
               <path className={m.fade} style={at(900, 700)} d={area} fill="var(--accent)" opacity="0.08" />
-              <path className={m.draw} style={at(400, 1400)} pathLength={1} d={path(chart.series)} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path className={s.wipe} style={at(400, 1400)} d={path(chart.series)} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
               {mk && <line className={m.fade} style={at(1500, 300)} x1={x(mk.i)} x2={x(mk.i)} y1="0" y2={H} stroke="#17191d" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />}
             </svg>
             {mk && (

@@ -1,0 +1,155 @@
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  min-height: 0;
+}
+.main,
+.paths {
+  padding: 12px 14px;
+  min-height: 0;
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: #ebeae6;
+  flex: none;
+}
+.opt {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--soft);
+}
+.opt:last-child {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.rows {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 10px;
+}
+.ch {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track {
+  display: grid;
+  gap: 3px;
+}
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  transform-origin: left center;
+}
+.bar[data-k="a"],
+.keys [data-k="a"]::before {
+  background: #b9bcc3;
+}
+.bar[data-k="b"],
+.keys [data-k="b"]::before {
+  background: var(--accent);
+}
+.val {
+  display: grid;
+  justify-items: end;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.val > * {
+  grid-area: 1 / 1;
+}
+.keys {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.keys span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.pHead {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+.paths ol {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.paths li {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.step {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f1f0ec;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.outcome {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--good);
+}
+
+@container scene (max-width: 680px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .paths {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 92px minmax(0, 1fr) 64px;
+  }
+}

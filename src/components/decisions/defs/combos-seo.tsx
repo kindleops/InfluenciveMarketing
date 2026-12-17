@@ -12,8 +12,8 @@ import type { Demo } from "./types";
  * the industry's own. Every business here is fictional.
  */
 
-const crawl = (nav = ["Issues", "Pages", "Links"]) => ({ name: `${brand.name} crawl`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
-const analytics = (nav = ["Reports", "Explore"]) => ({ name: "Analytics", mark: <Icon name="chart" size={16} />, nav });
+export const crawl = (nav = ["Issues", "Pages", "Links"]) => ({ name: `${brand.name} crawl`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
+export const analytics = (nav = ["Reports", "Explore"]) => ({ name: "Analytics", mark: <Icon name="chart" size={16} />, nav });
 
 export const SEO_DEMOS: Record<string, Demo> = {
   /* A cookware store: thousands of filter URLs, collections that should rank, products that share a manufacturer's copy. */

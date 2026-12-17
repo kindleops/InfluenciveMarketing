@@ -831,3 +831,41 @@
     min-height: 52px;
   }
 }
+
+/* Comparison: the two options' summaries above the table. */
+.summaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 28px;
+  color: var(--l-ink-2);
+  line-height: 1.55;
+}
+.summaries b {
+  color: var(--l-ink);
+  font-weight: 600;
+}
+.verdict {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--l-line);
+}
+.modelLink {
+  margin-top: 18px;
+}
+.modelLink a {
+  color: var(--l-ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .summaries {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .verdict {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+}

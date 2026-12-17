@@ -40,7 +40,7 @@ export function Audit({
   app: { name: string; mark: ReactNode; nav?: string[] };
   title: string;
   meta: string;
-  score: { from: number; to: number; label: string };
+  score: { from: number; to: number; label: string; max?: number };
   rows: AuditRow[];
   side: { title: string; items: { k: string; v: ReactNode }[] };
   /** Rows name things rather than URLs: set in the interface face. */
@@ -105,7 +105,7 @@ export function Audit({
               <Tally scene={scene} value={score.to} from={score.from} at={Math.min(...rows.filter((r) => r.at).map((r) => r.at!))} length={Math.max(900, (rows.filter((r) => r.at).length - 1) * 420)} />
             </p>
             <span className={s.scoreTrack} aria-hidden="true">
-              <span className={m.grow} style={{ ...at(rows.find((r) => r.at)?.at ?? 400, 1400), width: `${score.to}%` }} />
+              <span className={m.grow} style={{ ...at(rows.find((r) => r.at)?.at ?? 400, 1400), width: `${(score.to / (score.max ?? 100)) * 100}%` }} />
             </span>
           </div>
           <div className={`${w.card} ${s.facts}`}>

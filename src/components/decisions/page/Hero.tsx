@@ -75,3 +75,4 @@ export function firstSentence(t: string) {
   const m = t.match(/^.+?[.!?](?=\s|$)/);
   return (m ? m[0] : t).trim();
 }
+

@@ -1,15 +1,31 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { TickList } from "@/components/landing/Interactive";
+import { ALTERNATIVE_DEMOS } from "@/components/decisions/defs/compare";
+import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Checklist, Routes } from "@/components/decisions/page/Interactive";
+import { Block, Editorial, Questions, Scorecard } from "@/components/decisions/page/Lower";
+import lower from "@/components/decisions/page/lower.module.css";
+import { Stage } from "@/components/decisions/stage/Stage";
+import { Close, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
-import { Chapter, Checks, Convert, FaqList, Marquee, Options, RelatedRail, Statement } from "@/components/landing/Landing";
-import { VersusHero } from "@/components/landing/heroes/VersusHero";
-import { firstSentence } from "@/components/landing/heroes/types";
-import { SectionDock } from "@/components/landing/SectionDock";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
+
+/*
+ * Alternatives (/alternatives/<slug>): what else a company could do instead
+ * of one familiar route, with each route's trade-offs.
+ *
+ *   1. The hero, and a short film of the work covered another way
+ *      (components/decisions/defs/compare). No business is named.
+ *   2. What you'd be replacing, beside the usual reasons to change.
+ *   3. Every realistic route, master and detail, on paper.
+ *   4. How to decide, as a checklist; questions; the close.
+ *
+ * Kept from the page this replaces: metadata and canonical, the Article,
+ * BreadcrumbList and FAQPage JSON-LD, every reason, route, trade-off,
+ * decision question and FAQ, and the related links.
+ */
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.alternatives.find((p) => p.slug === slug);
@@ -21,60 +37,58 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = get((await params).slug);
   if (!p) return {};
-  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/alternatives/${p.slug}`, type: "article", updated: p.updated });
+  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/alternatives/${p.slug}` });
 }
 
 export default async function AlternativesPage({ params }: Props) {
   const p = get((await params).slug);
   if (!p) notFound();
+  const demo = ALTERNATIVE_DEMOS[p.slug];
+  if (!demo) throw new Error(`No demonstration for /alternatives/${p.slug}`);
   const path = `/alternatives/${p.slug}`;
   const trail = [
     { name: "Alternatives", path: "/alternatives" },
     { name: p.name, path },
   ];
-  const start = { label: "Get a straight answer", href: "/start?need=unsure" };
+  const start = `/start?need=unsure&from=${path}`;
+  const related = resolveRelated(p.related, path);
+  const [first, ...more] = p.replacing.body;
+  const line = firstSentence(first);
+
   return (
     <>
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <VersusHero
-        crumbs={trail}
-        eyebrow={p.hero.eyebrow}
-        title={p.hero.title}
-        lead={p.hero.lead}
-        primary={{ label: "Compare the options", href: "#options" }}
-        secondary={{ label: "How to decide", href: "#decide" }}
-        a={{ tag: "What you’d replace", name: p.name.replace(/^Alternatives to (hiring )?(an? )?/i, ""), note: p.replacing.heading }}
-        b={{ tag: `${p.options.length} realistic routes`, name: "The alternatives", items: p.options.map((o) => o.name) }}
-        criteria={{ label: "Decide on", items: p.howToDecide.map((x) => firstSentence(x).replace(/[.:]$/, "")) }}
-      />
-      <Marquee items={p.options.map((x) => x.name)} tone={"violet"} />
-      <Chapter id="replacing" eyebrow="What you’re replacing" title={[p.replacing.heading, ""]}>
-        <Statement body={p.replacing.body} />
-      </Chapter>
-      <Chapter id="reasons" eyebrow="Why people look elsewhere" title={["The usual reasons", "to change."]} light tone="violet">
-        <Checks items={p.reasons} />
-      </Chapter>
-      <Chapter id="options" eyebrow="The options" title={["Every realistic route,", "with its trade-offs."]}>
-        <Options items={p.options} />
-      </Chapter>
-      <Chapter id="decide" eyebrow="Deciding" title={["How to choose", "between them."]} light tone="blue" raised>
-        <TickList items={p.howToDecide} storageKey={`alternatives:${p.slug}`} label="answered" />
-      </Chapter>
-      <Convert stepAside tone="violet" title={["Not sure which", "route fits?"]} text="Tell us what you have today and what isn’t working. We’ll tell you which route we’d take in your position — even when it isn’t us." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
-      <FaqList faqs={p.faqs} />
-      <RelatedRail entries={resolveRelated(p.related, path)} />
-      <ProjectCTA />
-      <SectionDock
-        items={[
-          { id: "replacing", label: "Replacing" },
-          { id: "reasons", label: "Reasons" },
-          { id: "options", label: "Options" },
-          { id: "decide", label: "Deciding" },
-          { id: "faq", label: "FAQ" },
-        ]}
-        cta={start}
-      />
+      <Page>
+        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }}>
+          <Stage id="demo" scenes={demo.scenes} label={demo.label} />
+        </Hero>
+
+        <Block id="replacing" title={p.replacing.heading}>
+          <div className={lower.angle}>
+            <Editorial line={line} body={[first.slice(line.length).trim(), ...more].filter(Boolean)} />
+            <Scorecard title="Why people look elsewhere" items={p.reasons} />
+          </div>
+        </Block>
+
+        <Block id="options" paper title={<>Every realistic route, <em>with its trade-offs.</em></>}>
+          <Routes routes={p.options} label="The routes" />
+        </Block>
+
+        <Block id="decide" title={<>How to choose <em>between them.</em></>}>
+          <Checklist items={p.howToDecide} storageKey={`alternatives:${p.slug}`} label="Questions to answer" done="answered" />
+        </Block>
+
+        <Questions
+          faqs={p.faqs}
+          groups={[
+            { label: "Other alternatives", links: published.alternatives.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/alternatives/${x.slug}` })) },
+            { label: "Related", links: related.map((e) => ({ label: e.title, href: e.path })) },
+          ]}
+        />
+
+        <Close title="Not sure which route fits?" body="Tell us what you have today and what isn’t working. We’ll tell you which route we’d take in your position, even when it isn’t us." href={start} cta="Get a straight answer" />
+      </Page>
     </>
   );
 }

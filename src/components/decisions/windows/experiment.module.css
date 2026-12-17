@@ -178,7 +178,7 @@
 }
 .rRow {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr) 54px;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px;
   align-items: center;
   gap: 10px;
   margin-top: 14px;
