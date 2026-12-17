@@ -216,28 +216,43 @@ test.describe("home page", () => {
   test("the homepage demonstrations carry material, not neon", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    // No coloured glow anywhere in the hero, the team workspace, the workflow
-    // canvas or the flows: shadows are neutral, and colour stays in 1px rules.
-    const glows = await page.evaluate(() => {
-      const sel = ["hero-title", "teams-title", "flow-title", "flows-title"].map((id) => `section[aria-labelledby='${id}'] *`).join(",");
-      const out: string[] = [];
-      const coloured = (c: string) => {
-        const n = c.match(/[\d.]+/g)!.map(Number);
-        const a = n.length > 3 ? n[3] : 1;
-        return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
-      };
-      for (const el of document.querySelectorAll(sel)) {
-        const cs = getComputedStyle(el);
-        for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
-          if (!m[0].includes("inset") && Number(m[4]) >= 6 && coloured(m[1])) out.push(`${el.className} box-shadow ${m[0]}`);
+    // No coloured glow anywhere in the hero, the pillars, the team workspace,
+    // the workflow canvas, the integrations hub or the flows: shadows are
+    // neutral, colour stays in 1px rules, and moving marks are not tinted.
+    const scan = () =>
+      page.evaluate(() => {
+        const ids = ["hero-title", "build-title", "teams-title", "flow-title", "int-title", "flows-title"];
+        const sel = ids.map((id) => `section[aria-labelledby='${id}'] *`).join(",");
+        const out: string[] = [];
+        const coloured = (c: string) => {
+          const n = c.match(/[\d.]+/g)!.map(Number);
+          const a = n.length > 3 ? n[3] : 1;
+          return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
+        };
+        for (const el of document.querySelectorAll(sel)) {
+          const cs = getComputedStyle(el);
+          const name = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
+          for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
+            if (!m[0].includes("inset") && Number(m[4]) >= 6 && coloured(m[1])) out.push(`${name} box-shadow ${m[0]}`);
+          }
+          for (const m of cs.filter.matchAll(/drop-shadow\((rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) {
+            if (Number(m[4]) >= 2 && coloured(m[1])) out.push(`${name} filter ${m[0]}`);
+          }
+          // Pillar art and the integrations hub: anything that moves is neutral.
+          if (el instanceof SVGElement && cs.animationName !== "none" && el.closest("section[aria-labelledby='build-title'], section[aria-labelledby='int-title']")) {
+            for (const c of [cs.stroke, cs.fill]) if (c.startsWith("rgb") && coloured(c)) out.push(`${name} moving ${c}`);
+          }
         }
-        for (const m of cs.filter.matchAll(/drop-shadow\((rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) {
-          if (Number(m[4]) >= 2 && coloured(m[1])) out.push(`${el.className} filter ${m[0]}`);
-        }
-      }
-      return out.slice(0, 8);
-    });
-    expect(glows, "coloured glows").toEqual([]);
+        return out.slice(0, 8);
+      });
+    expect(await scan(), "coloured glows").toEqual([]);
+    // Every pillar's scene, not only the one that opens.
+    const tabs = page.getByRole("tablist", { name: "Pillars" }).getByRole("tab");
+    for (const i of [0, 2]) {
+      await tabs.nth(i).click();
+      await page.waitForTimeout(700);
+      expect(await scan(), `coloured glows with pillar ${i} chosen`).toEqual([]);
+    }
   });
 
   for (const width of [320, 390]) {

@@ -27,8 +27,8 @@
   stroke-width: 1;
 }
 .pulse {
-  stroke: #9fa9ff;
-  stroke-width: 1.6;
+  stroke: rgb(255 255 255 / 0.42);
+  stroke-width: 1.2;
   stroke-linecap: round;
   stroke-dasharray: 8 92;
   stroke-dashoffset: 100;
@@ -37,7 +37,6 @@
 }
 .lines g:nth-child(even) .pulse {
   animation-name: outbound;
-  stroke: #7fe0c4;
 }
 @keyframes outbound {
   from {
@@ -115,7 +114,7 @@
   transition: color 250ms;
 }
 .tiles li:hover .mono svg {
-  color: var(--brand);
+  color: var(--text-primary);
 }
 .tiles li:hover {
   translate: -50% calc(-50% - 2px);

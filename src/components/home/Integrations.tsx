@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import s from "./integrations.module.css";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
+import { SlackMark } from "@/components/flows/SlackMark";
 
 /*
  * The systems an agent or app usually has to talk to, around the thing we
@@ -10,10 +11,10 @@ import type { LogoSlug } from "@/content/logos";
  */
 
 /** [name, logo or monogram, kind]. Brands that don't permit redistribution of their mark keep a monogram. */
-const SYSTEMS: [string, LogoSlug | { mono: string }, string][] = [
+const SYSTEMS: [string, LogoSlug | "slack" | { mono: string }, string][] = [
   ["Salesforce", { mono: "Sf" }, "CRM"],
   ["HubSpot", "hubspot", "CRM"],
-  ["Slack", { mono: "Sl" }, "Chat"],
+  ["Slack", "slack", "Chat"],
   ["Gmail", "gmail", "Email"],
   ["Notion", "notion", "Docs"],
   ["Zendesk", "zendesk", "Support"],
@@ -55,7 +56,7 @@ export function Integrations() {
           return (
             <li key={name} style={{ "--x": `${50 + Math.cos(a) * 41}%`, "--y": `${50 + Math.sin(a) * 41}%`, "--i": i } as CSSProperties}>
               <span className={s.mono} aria-hidden="true">
-                {typeof mark === "string" ? <BrandLogo slug={mark} size={16} /> : mark.mono}
+                {mark === "slack" ? <SlackMark size={16} /> : typeof mark === "string" ? <BrandLogo slug={mark} size={16} /> : mark.mono}
               </span>
               <span className={s.name}>
                 {name}
