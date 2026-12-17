@@ -47,3 +47,22 @@
     padding: 18px 0;
   }
 }
+
+.disc {
+  display: grid;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.disc li {
+  padding: 12px 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #3a3c42;
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+}
+.disc b {
+  margin-right: 6px;
+  font-weight: 600;
+  color: #15161a;
+}

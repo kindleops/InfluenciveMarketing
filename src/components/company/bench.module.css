@@ -18,6 +18,14 @@
     0 24px 60px -28px rgb(0 0 0 / 0.6),
     24px 44px 90px -50px rgb(0 0 0 / 0.65);
 }
+.bench[data-flip] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+}
+.bench[data-flip] .index {
+  order: 2;
+  border-right: 0;
+  border-left: 1px solid var(--b-line);
+}
 .index {
   display: flex;
   flex-direction: column;
@@ -67,7 +75,7 @@
 }
 .panel {
   min-width: 0;
-  padding: 28px 32px 32px;
+  padding: clamp(20px, 3vw, 40px) clamp(18px, 3vw, 44px);
   outline: none;
 }
 .panel:focus-visible {
@@ -90,8 +98,13 @@
 }
 
 @media (max-width: 760px) {
-  .bench {
+  .bench,
+  .bench[data-flip] {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .bench[data-flip] .index {
+    order: 0;
+    border-left: 0;
   }
   .index {
     flex-direction: row;
@@ -123,18 +136,30 @@
 /* Common pieces inside a panel. */
 .panel h3,
 .panel h4 {
-  font-size: 1.25rem;
+  margin-bottom: 10px;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   font-weight: 600;
   letter-spacing: -0.016em;
   line-height: 1.25;
   color: var(--b-ink);
 }
 .panel p {
-  font-size: 0.9375rem;
+  max-width: 62ch;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
   line-height: 1.6;
   color: var(--b-ink-2);
   text-wrap: pretty;
 }
 .panel p + p {
   margin-top: 10px;
+}
+.panel .how {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--b-line);
+  font-size: 0.875rem;
+}
+.panel .how b {
+  font-weight: 600;
+  color: var(--b-ink);
 }

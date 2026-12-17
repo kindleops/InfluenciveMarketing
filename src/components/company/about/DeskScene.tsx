@@ -131,7 +131,6 @@ export function DeskScene() {
           {NATURE.map((n, i) => (
             <li key={n.word}>
               <button type="button" className={st.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => seek(i, false)}>
-                <span className={st.layerIdx}>0{i + 1}</span>
                 <span className={st.layerName}>{n.word}</span>
                 <span className={st.layerQ}>{n.line}</span>
               </button>

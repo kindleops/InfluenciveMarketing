@@ -229,7 +229,6 @@ export function StackScene() {
           {capabilityLayers.map((l, i) => (
             <li key={l.id}>
               <button type="button" className={s.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => seek(i, false)}>
-                <span className={s.layerIdx}>{l.index}</span>
                 <span className={s.layerName}>{l.layer}</span>
                 <span className={s.layerQ}>{l.question}</span>
               </button>

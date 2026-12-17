@@ -188,9 +188,7 @@
 .deploys p b,
 .runs p b {
   font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
 }
 .deploys p span,
 .runs p span {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { brand } from "@/config/brand";
 import { Page } from "@/components/kit/Kit";
 import { Band, Close, Head, Hero } from "@/components/company/Kit";
-import { Sheet } from "@/components/company/Lower";
+import { Bench } from "@/components/company/Bench";
 import { DeskScene } from "@/components/company/about/DeskScene";
 import { NATURE } from "@/components/company/about/nature";
 import { ProofSection } from "@/components/proof/Proof";
@@ -22,6 +22,16 @@ const disciplines = [
   { title: "Data & AI", text: "Measurement, attribution, intelligence and applied AI workflows." },
 ];
 
+/** Which craft each discipline sits in. */
+const CRAFT: Record<string, string> = {
+  Strategy: "Consultancy",
+  Growth: "Consultancy",
+  "Brand & Design": "Studio",
+  Product: "Studio",
+  Engineering: "Engineering",
+  "Data & AI": "Engineering",
+};
+
 const clients = [
   { name: "Venture-backed software", detail: "Series A to C companies whose product has outgrown their brand and site." },
   { name: "Scaling consumer brands", detail: "Businesses where acquisition costs are rising faster than revenue." },
@@ -29,7 +39,7 @@ const clients = [
   { name: "Established companies", detail: "Organizations modernizing their digital core without pausing the business." },
 ];
 
-/** /about: what the company is, shown on the one project it can show in full, then the disciplines and who it is for. */
+/** /about: what the company is, shown on the one project it can show in full, then its three crafts and who it is for. */
 export default function AboutPage() {
   return (
     <Page>
@@ -45,21 +55,30 @@ export default function AboutPage() {
       </Hero>
 
       <Band id="nature" label="nature-title" light="silver" at="right">
-        <Head id="nature-title" title={["Three companies,", "one standard."]} lead="Most firms are great at one of these. The work only compounds when all three sit at the same table." side />
-        <ul role="list" className={s.nature}>
-          {NATURE.map((n) => (
-            <li key={n.word}>
-              <p className={s.word}>{n.word}</p>
-              <p className={s.line}>{n.line}</p>
-              <p className={s.detail}>{n.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      <Band id="disciplines" label="disciplines-title">
-        <Head id="disciplines-title" title={["Six disciplines.", "One team."]} lead="Each engagement draws on the disciplines it needs." />
-        <Sheet columns={["Discipline", "What it covers"]} rows={disciplines} />
+        <Head id="nature-title" title={["One company,", "three crafts."]} lead="Strategy, design and engineering at the same table on every engagement, drawing on the disciplines the work needs." side />
+        <Bench
+          label="The three crafts"
+          items={NATURE.map((n) => ({
+            key: n.word,
+            name: n.word,
+            note: n.line,
+            panel: (
+              <>
+                <h3>{n.line}</h3>
+                <p>{n.detail}</p>
+                <ul role="list" className={s.disc}>
+                  {disciplines
+                    .filter((d) => CRAFT[d.title] === n.word)
+                    .map((d) => (
+                      <li key={d.title}>
+                        <b>{d.title}</b> {d.text}
+                      </li>
+                    ))}
+                </ul>
+              </>
+            ),
+          }))}
+        />
       </Band>
 
       <Band id="who" label="clients-title" tight>

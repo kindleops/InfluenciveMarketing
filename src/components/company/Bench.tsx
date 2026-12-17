@@ -20,7 +20,7 @@ export type BenchItem = {
   panel: ReactNode;
 };
 
-export function Bench({ label, items, initial = 0, dark = false }: { label: string; items: BenchItem[]; initial?: number; dark?: boolean }) {
+export function Bench({ label, items, initial = 0, flip = false }: { label: string; items: BenchItem[]; initial?: number; /** The index on the right. */ flip?: boolean }) {
   const [at, setAt] = useState(initial);
   const id = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -35,7 +35,7 @@ export function Bench({ label, items, initial = 0, dark = false }: { label: stri
   };
 
   return (
-    <div className={s.bench} data-dark={dark || undefined}>
+    <div className={s.bench} data-flip={flip || undefined}>
       <div className={s.index} role="tablist" aria-label={label} aria-orientation="vertical" onKeyDown={onKey}>
         {items.map((it, i) => (
           <button
@@ -63,5 +63,14 @@ export function Bench({ label, items, initial = 0, dark = false }: { label: stri
         </div>
       ))}
     </div>
+  );
+}
+
+/** A closing line in a bench piece, set off by a hairline: how it is done, or how it was checked. */
+export function BenchNote({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <p className={s.how}>
+      <b>{label}</b> {children}
+    </p>
   );
 }

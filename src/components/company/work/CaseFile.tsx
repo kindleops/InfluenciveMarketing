@@ -6,7 +6,7 @@ import {
   type WorkItem,
   type WorkShot,
 } from "@/content/work";
-import { Bench } from "../Bench";
+import { Bench, BenchNote } from "../Bench";
 import { Band, Head } from "../Kit";
 import { Sheet } from "../Lower";
 import { Browser, Tick } from "../Parts";
@@ -212,9 +212,7 @@ export function CaseBody({
                 <>
                   <h3>{c.name}</h3>
                   <p>{c.detail}</p>
-                  <p className={s.basis}>
-                    <b>How it was checked.</b> {c.basis}
-                  </p>
+                  <BenchNote label="How it was checked.">{c.basis}</BenchNote>
                 </>
               ),
             }))}

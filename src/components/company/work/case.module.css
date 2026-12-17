@@ -128,17 +128,6 @@
 }
 
 /* ---- lower -------------------------------------------------------------- */
-.basis {
-  margin-top: 14px !important;
-  padding-top: 14px;
-  border-top: 1px solid rgb(21 22 26 / 0.1);
-  font-size: 0.875rem !important;
-}
-.basis b {
-  font-weight: 600;
-  color: #15161a;
-}
-
 .flow {
   display: flex;
   flex-wrap: wrap;

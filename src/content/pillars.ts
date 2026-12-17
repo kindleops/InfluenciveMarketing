@@ -293,7 +293,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     questionAnswers: [
       "We'd find the system that should be the source of truth, then build one flow that writes from it to the other three, with a log of every write. Most of this is plain integration; a model, if any, reads the messy input.",
       "We'd look for a task with clear inputs, a clear output and a person who checks it today. That is where an agent saves time early, and where its mistakes are caught before anyone outside sees them.",
-      "We'd have a model read and sort every request as it arrives, draft the routine replies for approval, and route the rest to a named owner with a summary attached. Nothing waits for someone to open the inbox.",
+      "We'd have a model read and sort every request as it arrives, draft the routine replies for approval, and route the rest to the right person with a summary attached. Nothing waits for someone to open the inbox.",
     ],
     connects: {
       build:
