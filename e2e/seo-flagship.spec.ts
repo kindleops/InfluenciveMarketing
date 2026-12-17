@@ -154,7 +154,10 @@ test.describe("seo benchmark", () => {
     await open(page);
     const d = demo(page);
     await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
-    const height = (await d.boundingBox())?.height ?? 0;
+    // Its laid-out height: on a desktop the frame turns slightly with the pointer, which
+    // changes its projected box but never its layout.
+    const layoutHeight = () => d.evaluate((el) => (el as HTMLElement).offsetHeight);
+    const height = await layoutHeight();
 
     // Step two: second place, a snippet that answers the question, more traffic.
     await stepButton(page, 2).click();
@@ -177,10 +180,18 @@ test.describe("seo benchmark", () => {
     for (const n of [1, 2, 3]) await expect(stepButton(page, n)).toHaveAttribute("aria-pressed", "true");
     await expect(d.getByRole("status")).toContainText("cited in the AI answer");
 
-    // Pressing the last applied step takes it back off.
+    // A step always goes to that step: pressing one already applied keeps it (only Reset
+    // undoes), and pressing an earlier one goes back to it.
     await stepButton(page, 3).click();
+    await page.waitForTimeout(600);
+    await expect(d).toHaveAttribute("data-step", "3");
+    await expect(sources(page).getByRole("listitem")).toHaveCount(3);
+    await stepButton(page, 2).click();
     await expect(d).toHaveAttribute("data-step", "2");
     await expect(sources(page).getByRole("listitem")).toHaveCount(2);
+    await stepButton(page, 2).click();
+    await page.waitForTimeout(600);
+    await expect(d).toHaveAttribute("data-step", "2");
 
     // Reset returns to where it started.
     await d.getByRole("button", { name: "Reset" }).click();
@@ -199,8 +210,43 @@ test.describe("seo benchmark", () => {
     await page.keyboard.press("Space");
     await expect(d).toHaveAttribute("data-step", "2");
 
-    expect(Math.abs(((await d.boundingBox())?.height ?? 0) - height), "the frame never changes height").toBeLessThan(1);
+    expect(Math.abs((await layoutHeight()) - height), "the frame never changes height").toBeLessThan(1);
     expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  test("the visits count only ever runs toward its new value", async ({ page }) => {
+    await open(page);
+    const d = demo(page);
+    await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
+    await stepButton(page, 3).click();
+    await expect(d.getByText("4,840", { exact: true })).toBeVisible();
+    // Sample the figure on every frame while it counts down from 4,840 to 1,960, and
+    // then from 1,960 down to 1,180 on Reset.
+    for (const [act, from, to] of [
+      [() => stepButton(page, 1).click(), 4840, 1960],
+      [() => d.getByRole("button", { name: "Reset" }).click(), 1960, 1180],
+    ] as const) {
+      await page.evaluate(() => {
+        const w = window as unknown as { __visits: number[] };
+        w.__visits = [];
+        // The visible figure: the aria-hidden span that holds a count in the thousands.
+        const el = [...document.querySelectorAll("#demo-aeo span[aria-hidden='true']")].find((e) => /^\d{1,2},\d{3}$/.test((e.textContent ?? "").trim()));
+        const t0 = performance.now();
+        const read = () => {
+          w.__visits.push(Number((el?.textContent ?? "").replace(/,/g, "")));
+          if (performance.now() - t0 < 900) requestAnimationFrame(read);
+        };
+        requestAnimationFrame(read);
+      });
+      await act();
+      await page.waitForTimeout(1_000);
+      const seen = await page.evaluate(() => (window as unknown as { __visits: number[] }).__visits);
+      expect(seen.length).toBeGreaterThan(10);
+      expect(Math.max(...seen), "never above where it started").toBeLessThanOrEqual(from);
+      expect(Math.min(...seen), "never below where it ends").toBeGreaterThanOrEqual(to);
+      for (let i = 1; i < seen.length; i++) expect(seen[i], `frame ${i} does not turn back`).toBeLessThanOrEqual(seen[i - 1]);
+      expect(seen.at(-1)).toBe(to);
+    }
   });
 
   test("in-page links land: the anchor other pages use, and how it runs", async ({ page }) => {
@@ -220,6 +266,9 @@ test.describe("seo benchmark · the plan", () => {
     await how.scrollIntoViewIfNeeded();
     const tabs = how.getByRole("tab");
     await expect(tabs).toHaveCount(3);
+    // The stages are how the work runs, not a timeline: no months on them. The months
+    // belong to the fictional firm's own sheets ("Search plan · February").
+    for (const tab of await tabs.all()) await expect(tab).not.toContainText(/January|February|March|April|May|June|July|August|September|October|November|December/);
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
     // Only the sheet in front is readable; the ones behind are paper.
     await expect(how.getByRole("tabpanel")).toHaveCount(1);
@@ -247,7 +296,7 @@ test.describe("seo benchmark · the plan", () => {
 });
 
 test.describe("seo benchmark · the lower run", () => {
-  test("the questions can be searched, the index reads out its addresses, the close draws the rank track", async ({ page }) => {
+  test("the questions can be searched, the index is one compact band, the close reads the rank track", async ({ page }) => {
     const problems = watchConsole(page);
     await open(page);
     const faq = page.locator("#faq");
@@ -268,17 +317,32 @@ test.describe("seo benchmark · the lower run", () => {
     await field.fill("");
     await expect(questions).toHaveCount(seo.faqs.length);
 
-    // The index reads out the address under the pointer.
-    const more = page.locator("#more");
-    const first = more.getByRole("link").first();
-    await first.hover();
-    await expect(more.locator("header p")).toHaveText((await first.getAttribute("href"))!);
+    // One magnifier, in the field; each question row carries only its chevron.
+    await expect(faq.locator("summary svg")).toHaveCount(seo.faqs.length);
 
-    // The close: one heading, the way in, and the firm's year for the query.
+    // The index: its groups as one compact band, every link a plain link.
+    const more = page.locator("#more");
+    await expect(more.getByRole("navigation")).toHaveCount(3);
+    expect((await more.boundingBox())?.height ?? 9999, "the index is a compact band").toBeLessThan(460);
+
+    // The close: one heading on the H2 scale, the way in, and the firm's year for the
+    // query, which reads out the month under the pointer and the step that moved it.
     const close = page.locator("[data-page-close]");
     await close.scrollIntoViewIfNeeded();
-    await expect(close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." })).toBeVisible();
-    await expect(close.getByRole("img", { name: /cited in the AI answer from September/ })).toBeVisible();
+    const heading = close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." });
+    await expect(heading).toBeVisible();
+    const size = await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(size, "the close heading is an H2 (26 to 40px)").toBeGreaterThanOrEqual(26);
+    expect(size).toBeLessThanOrEqual(40);
+    await expect(close).not.toContainText("› start");
+    const track = close.getByRole("img", { name: /cited in the AI answer from September/ });
+    await expect(track).toBeVisible();
+    await page.waitForTimeout(1_200);
+    const tb = (await track.boundingBox())!;
+    // May sits four elevenths of the way along the plotted width (30 to 446 of 460).
+    await page.mouse.move(tb.x + ((30 + (4 / 11) * 416) / 460) * tb.width, tb.y + tb.height / 2);
+    await expect(close.locator("figure")).toContainText("in May");
+    await expect(close.locator("figure")).toContainText("Answer the question");
     await expect(close.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
     expect(problems, problems.join("\n")).toEqual([]);
   });
@@ -357,6 +421,9 @@ test.describe("seo benchmark · phone", () => {
       const box = await d.boundingBox();
       expect(box!.y, "the demonstration starts under the headline").toBeGreaterThan(0);
       expect(box!.y + box!.height, "and ends inside the first screen").toBeLessThanOrEqual(844);
+      // The way in is on the first screen too (at 320 it follows the demonstration).
+      const cta = (await page.locator("main section").first().getByRole("link", { name: /Start a Project/ }).boundingBox())!;
+      expect(cta.y + cta.height, "the hero's Start a Project is on the first screen").toBeLessThanOrEqual(844);
       for (const n of [1, 2, 3]) {
         const b = (await stepButton(page, n).boundingBox())!;
         expect(b.y + b.height, `step ${n} is on the first screen`).toBeLessThanOrEqual(844);

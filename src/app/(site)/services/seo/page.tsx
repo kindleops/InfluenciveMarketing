@@ -21,8 +21,9 @@ import { pageMetadata } from "@/seo/site";
  * query, lit by the house light; how the work runs, on paper, beside the
  * plan the same fictional firm receives after its audit, staged as sheets
  * that can put the demonstration on their step; the questions as a query
- * console you can search, beside who this is not for; the onward index with
- * an address readout; and the close, set as a search result. All of it in
+ * console you can search, beside who this is not for; the onward links as
+ * one compact band; and the close beside the firm's year for the query,
+ * which answers the pointer month by month. All of it in
  * this page's own folder, so it does not share the kit's lower skeleton.
  *
  * This static segment takes precedence over [slug] for /services/seo only.
@@ -109,7 +110,6 @@ export default function SeoServicePage() {
         <Index
           id="more"
           title="Keep reading"
-          here={path}
           groups={[
             { label: "By industry", links: industries },
             { label: "Related", links: [...related, { label: "All services", href: "/services" }] },

@@ -96,21 +96,11 @@
   outline-offset: 2px;
   border-radius: 8px;
 }
-.tabHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
 .term {
   font-size: 1rem;
   font-weight: 560;
   letter-spacing: -0.01em;
   line-height: 1.4;
-}
-.tabMonth {
-  font-size: 0.8125rem;
-  color: var(--w-ink-3);
 }
 .tabBody {
   font-size: 0.9375rem;
@@ -170,17 +160,11 @@
   padding: 30px 36px 28px;
   font-size: 0.875rem;
   line-height: 1.45;
-  /* The sheet coming forward is on top at once, so its text can arrive with it. */
-  transition:
-    opacity 200ms var(--w-ease) 40ms,
-    visibility 0s linear 0s;
 }
+/* The sheet coming forward is on top at once and carries its text with it,
+   so the front sheet is never blank; the ones behind are paper only. */
 .sheet:not([data-depth="0"]) .sheetInner {
   visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 120ms var(--w-ease),
-    visibility 0s linear 120ms;
 }
 .mast {
   display: flex;
@@ -401,9 +385,9 @@
     border-top: 1px solid var(--w-line);
   }
   .tab {
-    align-content: start;
+    align-content: center;
     gap: 0;
-    min-height: 56px;
+    min-height: 48px;
     padding: 10px 0 10px;
     border-top: 0;
   }
@@ -426,10 +410,6 @@
   }
   .tab[aria-selected="true"]::before {
     transform: none;
-  }
-  .tabHead {
-    display: grid;
-    gap: 0;
   }
   .tabBody {
     display: none;
