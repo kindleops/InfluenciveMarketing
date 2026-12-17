@@ -165,10 +165,10 @@ async function smallTargets(region: Locator) {
 async function axe(page: Page) {
   await page.addScriptTag({ path: AXE_PATH });
   const result = await page.evaluate(async () => {
-    const run = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[] }[] }[] }> } }).axe.run;
+    const run = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string; failureSummary?: string }[] }[] }> } }).axe.run;
     return run({ include: [["main"]] }, { resultTypes: ["violations"] });
   });
-  return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
+  return result.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => `${n.target.join(" ")} ${n.html.slice(0, 120)} ${n.failureSummary ?? ""}`).slice(0, 3).join(", ")}`);
 }
 
 test.describe("hospitality benchmark · server HTML", () => {
@@ -560,9 +560,10 @@ test.describe("hospitality benchmark · accessibility", () => {
       await record(page).getByRole("button", { name: "Approve" }).click();
       await letter(page).getByRole("button", { name: "Sign", exact: true }).click();
       // Judged at rest: the record's and the letter's entrances (opacity) have finished.
-      // The signed lines mount a frame or two after the click, so let their entrances start first.
-      await page.waitForTimeout(300);
-      await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).every((a) => a.playState !== "running"))).toBe(true);
+      // The signed lines mount a frame or two after the click, and the letter settles when first
+      // seen, so wait until nothing finite has been running for two checks 400ms apart.
+      const atRest = () => page.evaluate(() => document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).every((a) => a.playState !== "running"));
+      await expect.poll(async () => (await atRest()) && (await page.waitForTimeout(400), await atRest()), { timeout: 15_000 }).toBe(true);
       expect(await axe(page)).toEqual([]);
     });
 
