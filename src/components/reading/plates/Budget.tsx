@@ -21,7 +21,7 @@ const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", c
 
 export function BudgetPlate({ bare }: { bare?: boolean }) {
   return (
-    <Plate label="An illustrative fifty thousand dollar month, split into seven layers" caption="The report’s illustrative month. Media is only part of it; the rest is what makes the media work." bare={bare}>
+    <Plate label="An illustrative fifty thousand dollar month, split into seven layers" caption="The report’s example month. Media is only part of it; the rest is what makes the media work." bare={bare}>
       <Win title="Monthly acquisition plan" meta="One month, by layer" glyph={<Glyph />}>
         <div className={s.body}>
           <p className={s.total}>

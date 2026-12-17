@@ -2,7 +2,7 @@
   position: relative;
   aspect-ratio: 16 / 11;
   margin: 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   background:
     radial-gradient(circle at 1px 1px, rgb(23 24 28 / 0.12) 1px, transparent 1.2px) 0 0 / 16px 16px,
     var(--p-sunk);

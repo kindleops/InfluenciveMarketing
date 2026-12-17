@@ -87,14 +87,16 @@
   gap: 8px;
   min-width: 0;
 }
-.crumbs li + li::before {
+/* The slash closes the crumb before it, so a wrapped line never opens on one. */
+.crumbs li:not(:last-child)::after {
   content: "/";
   color: rgb(244 245 247 / 0.32);
 }
 .crumbs a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
+  margin-block: -6px;
   color: var(--r-ink-2);
   text-decoration: none;
   transition: color 160ms var(--r-ease);
@@ -193,7 +195,7 @@
 .crumbs a:focus-visible {
   outline: 2px solid var(--brand-bright);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 @media (max-width: 960px) {
@@ -328,7 +330,7 @@
   top: 7px;
   bottom: 7px;
   width: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--r-paper-ink);
   transform: scaleY(0);
   transition: transform 220ms var(--r-ease);
@@ -345,12 +347,12 @@
 .tocList a:focus-visible {
   outline: 2px solid var(--r-link);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 .tocProgress {
   margin-top: 18px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--r-paper-line);
   overflow: hidden;
 }
@@ -416,6 +418,15 @@
   line-height: 1.66;
   color: var(--r-paper-ink-2);
   font-optical-sizing: auto;
+}
+/* Running text keeps a reading measure of about 65 to 70 characters;
+   figures, tables and panels use the column's full width. */
+.prose > p,
+.prose > ul,
+.prose > ol,
+.prose > blockquote,
+.prose > h3 {
+  max-width: 27.5em;
 }
 .prose > * + * {
   margin-top: 1.05em;
@@ -550,7 +561,7 @@
   place-items: center;
   width: 1.1em;
   height: 1.1em;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--r-paper-ink);
   color: var(--r-paper);
 }

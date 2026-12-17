@@ -6,8 +6,8 @@ import s from "./figure.module.css";
 
 /*
  * Figures inside the text, drawn in ink on the paper. Every number is either
- * a worked example (the figure says "Illustrative", as the content does) or
- * the reader's own input. Magnitudes are one ink; the row a figure is about
+ * a worked example (the report says so once, in what it rests on, and the
+ * captions give the assumptions) or the reader's own input. Magnitudes are one ink; the row a figure is about
  * is set darker and named in words, never by colour alone. Each figure
  * draws itself once as it comes into view.
  */
@@ -19,13 +19,11 @@ const parseTotal = (t: string) => {
 };
 
 export function Figure({ n, title, caption, figure }: { n: number; title: string; caption: string; figure: FigureSpec }) {
-  const illustrative = "illustrative" in figure && figure.illustrative;
   const id = `figure-${n}`;
   return (
     <figure className={s.figure} data-kind={figure.kind} aria-labelledby={`${id}-title`} id={id}>
       <header className={s.head}>
         <span className={s.num}>Figure {n}</span>
-        {illustrative && <span className={s.flag}>Illustrative</span>}
         {figure.kind === "calculator" && <span className={s.flag}>Your numbers</span>}
       </header>
       <p id={`${id}-title`} className={s.title}>

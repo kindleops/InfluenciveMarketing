@@ -20,9 +20,6 @@
   list-style: none;
 }
 .points li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 8px;
   padding: 13px 0;
   border-top: 1px solid rgb(21 22 26 / 0.08);
   font-size: 15px;
@@ -32,12 +29,6 @@
 }
 .points li:first-child {
   border-top: 0;
-}
-.no {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.9;
-  color: #5e6066;
 }
 .foot {
   padding: 12px 22px 14px;

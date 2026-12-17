@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
-import { formatDate, getInsight, insights } from "@/content/insights";
+import { getInsight, insights } from "@/content/insights";
 import { JsonLd } from "@/components/seo/blocks";
 import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
+import { fmtDate } from "@/components/reading/Prose";
 import { coverFor } from "@/components/reading/plates";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
@@ -51,7 +52,7 @@ export default async function InsightPage({ params }: Props) {
         kicker={[<b key="k">Essay</b>, a.category]}
         title={a.title}
         dek={a.dek}
-        meta={[`${a.readingTime} read`, <time key="t" dateTime={a.date}>{formatDate(a.date)}</time>, `Published by ${brand.name}`]}
+        meta={[`${a.readingTime} read`, <time key="t" dateTime={a.date}>{fmtDate(a.date)}</time>, `Published by ${brand.name}`]}
         plate={coverFor("insight", a.slug)}
         blocks={a.body}
         related={more}

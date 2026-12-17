@@ -46,7 +46,7 @@
   overflow: hidden;
   padding: 12px 14px 14px;
   margin-bottom: 10px;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--p-cobalt-tint);
   transition:
     opacity 360ms var(--p-ease) 200ms,

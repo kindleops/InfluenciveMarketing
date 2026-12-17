@@ -82,7 +82,7 @@
 .key {
   width: 9px;
   height: 9px;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 .label {
   overflow: hidden;
@@ -117,5 +117,5 @@
 .legend i {
   width: 9px;
   height: 9px;
-  border-radius: 2px;
+  border-radius: 999px;
 }

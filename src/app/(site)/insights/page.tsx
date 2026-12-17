@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { formatDate, insights } from "@/content/insights";
+import { insights } from "@/content/insights";
 import { JsonLd } from "@/components/seo/blocks";
 import { Onward } from "@/components/reading/Onward";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { fmtDate } from "@/components/reading/Prose";
 import { Contents, Shelf } from "@/components/reading/Shelf";
 import { coverFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
@@ -40,7 +41,7 @@ export default function InsightsPage() {
               href: `/insights/${a.slug}`,
               title: a.title,
               dek: a.dek,
-              meta: [a.category, `${a.readingTime} read`, formatDate(a.date)],
+              meta: [a.category, `${a.readingTime} read`, fmtDate(a.date)],
               cover: coverFor("insight", a.slug, true),
               cta: "Read the essay",
             })),

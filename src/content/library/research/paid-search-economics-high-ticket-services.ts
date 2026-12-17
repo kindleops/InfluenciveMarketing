@@ -52,7 +52,7 @@ export const paidSearchEconomics: Research = {
 
     { type: "h2", text: "Close rate moves the ceiling more than bids do" },
     { type: "p", text: "Because the chain multiplies, every rate in it is a lever on what you can afford. The one most accounts ignore is the close rate, because it lives in the sales team, not in the ad platform." },
-    { type: "figure", title: "Allowable cost per click as the close rate changes", caption: "Illustrative. Holds the example inputs fixed: $5,400 allowable acquisition cost, two in five leads qualified, one in twenty visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.", figure: { kind: "bars", illustrative: true, unit: "dollars per click", rows: [
+    { type: "figure", title: "Allowable cost per click as the close rate changes", caption: "Holds the example inputs fixed: $5,400 allowable acquisition cost, two in five leads qualified, one in twenty visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.", figure: { kind: "bars", illustrative: true, unit: "dollars per click", rows: [
       { label: "One in ten qualified leads won", value: 10.8 },
       { label: "One in five won", value: 21.6 },
       { label: "One in four won", value: 27, note: "The worked example" },
