@@ -91,7 +91,7 @@ function Performance(p: Extract<Parameters<typeof Console>[0], { mode: "performa
   return (
     <div className={s.main}>
       <div className={s.head}>
-        <h3 className={s.title}>Performance on Search results</h3>
+        <p className={s.title}>Performance on Search results</p>
       </div>
       <div className={s.chips}>
         <span className={s.chip}>Search type: Web</span>
@@ -172,7 +172,7 @@ function Indexing(p: Extract<Parameters<typeof Console>[0], { mode: "indexing" }
   return (
     <div className={s.main}>
       <div className={s.head}>
-        <h3 className={s.title}>Page indexing</h3>
+        <p className={s.title}>Page indexing</p>
         <span className={s.chip}>All known pages</span>
       </div>
       <div className={s.metrics} data-two="">

@@ -72,7 +72,7 @@ export function Ads({
           <table className={`${w.table} ${s.table}`}>
             <thead>
               <tr>
-                <th aria-label="On or off" />
+                <th><span className="sr-only">On or off</span></th>
                 <th>Campaign</th>
                 <th className={w.wide}>Budget</th>
                 <th>{columns[0]}</th>

@@ -49,9 +49,8 @@ export function Doc({
       <div className={s.body}>
         <div className={s.page}>
           {blocks.map((b, i) => {
-            const Tag = b.kind === "h1" ? "h3" : b.kind === "h2" ? "h4" : "p";
             return (
-              <Tag key={i} className={s[b.kind]}>
+              <p key={i} className={s[b.kind]}>
                 {b.kind === "li" && <span className={s.bullet} aria-hidden="true" />}
                 {b.runs.map((r, j) =>
                   typeof r === "string" ? (
@@ -70,7 +69,7 @@ export function Doc({
                     </mark>
                   ),
                 )}
-              </Tag>
+              </p>
             );
           })}
         </div>

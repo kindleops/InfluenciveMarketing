@@ -65,7 +65,7 @@ export function Store({
         </nav>
         <div className={s.main}>
           <div className={s.head}>
-            <h3 className={s.title}>{title}</h3>
+            <p className={s.title}>{title}</p>
             <span className={s.range}>
               <Icon name="calendar" size={13} />
               {range}
