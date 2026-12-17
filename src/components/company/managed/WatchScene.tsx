@@ -16,7 +16,7 @@ import s from "./watch.module.css";
  */
 
 // Beats: 0 calm · 1 error climbs, syncs fail · 2 rollback · 3 rolled back, retries running · 4 retried · 5 the note.
-const DELAYS = [900, 1300, 1000, 1100, 1000] as const;
+const DELAYS = [700, 1000, 800, 900, 800] as const;
 
 const DEPLOYS = [
   { sha: "9c41d2e", msg: "Add gift wrap to checkout", by: "jules-p", at: "1:52 AM" },

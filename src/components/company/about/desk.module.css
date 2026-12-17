@@ -13,10 +13,13 @@
   background: #0a0b0d;
 }
 .word {
-  font-size: 30px;
-  font-weight: 560;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: flex;
+  color: #f4f5f7;
+}
+.word svg {
+  display: block;
+  height: 34px;
+  width: auto;
 }
 .palette {
   display: grid;
@@ -142,8 +145,8 @@
   .palette li:nth-child(n + 4) {
     display: none;
   }
-  .word {
-    font-size: 22px;
+  .word svg {
+    height: 24px;
   }
   .board,
   .doc {

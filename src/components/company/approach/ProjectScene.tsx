@@ -14,7 +14,7 @@ import s from "./project.module.css";
  * The visitor can pick any stage; under reduced motion the last stage rests.
  */
 
-const DELAYS = [2300, 2300, 2300, 2300, 2300, 2300] as const;
+const DELAYS = [1300, 1300, 1300, 1300, 1300, 1300] as const;
 
 type Doc = { app: string; mark?: "notion" | "github" | "linear"; mono?: string; url: string; title: string; lines: string[] };
 const DOCS: Doc[] = [

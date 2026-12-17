@@ -14,8 +14,8 @@ import s from "./ship.module.css";
  * one, the preview comes up with the new approval panel, someone approves
  * a charge in it, and the pull request merges.
  *
- * Brakemoor Freight is invented (brakemoor.example). The first frame is
- * complete (the change open, its checks queued); the film plays once,
+ * Varnaby Freight is invented (varnaby.example). The first frame is
+ * complete (checks passed, the preview up with the new panel); the film plays once,
  * then rests on production.
  */
 
@@ -24,29 +24,29 @@ const CHECKS = [
   { name: "Unit tests", detail: "212 passed" },
   { name: "Portal end to end", detail: "Playwright · 38 passed" },
   { name: "Accessibility", detail: "axe · no violations" },
-  { name: "Performance budget", detail: "LCP 1.4 s · JS 148 kB" },
+  { name: "Performance budget", detail: "LCP 1.4 s" },
 ];
 
-// Beats: 0 queued · 1-5 checks pass · 6 preview with the panel · 7 approved · 8 merged and live.
-const DELAYS = [800, 280, 300, 360, 280, 520, 900, 760] as const;
+// Beats: 0 checks passed, the preview up with the new panel · 1 the charge is approved · 2 merged and live.
+const DELAYS = [1100, 1000] as const;
 
 const LOADS = [
-  { id: "BF-20418", lane: ["Columbus, OH", "Atlanta, GA"], when: "Today, 2:00 PM", status: "In transit" },
-  { id: "BF-20411", lane: ["Dayton, OH", "Nashville, TN"], when: "Yesterday", status: "Delivered" },
-  { id: "BF-20406", lane: ["Toledo, OH", "Louisville, KY"], when: "Dec 15", status: "Delivered" },
-  { id: "BF-20433", lane: ["Columbus, OH", "Charlotte, NC"], when: "Dec 19", status: "Booked" },
+  { id: "VF-20418", lane: ["Columbus, OH", "Atlanta, GA"], when: "Today, 2:00 PM", status: "In transit" },
+  { id: "VF-20411", lane: ["Dayton, OH", "Nashville, TN"], when: "Yesterday", status: "Delivered" },
+  { id: "VF-20406", lane: ["Toledo, OH", "Louisville, KY"], when: "Dec 15", status: "Delivered" },
+  { id: "VF-20433", lane: ["Columbus, OH", "Charlotte, NC"], when: "Dec 19", status: "Booked" },
 ];
 
 export function ShipScene() {
   const film = useFilm(DELAYS);
   const scene = useRef<HTMLDivElement>(null);
   const b = film.beat;
-  const passed = Math.min(CHECKS.length, b);
-  const preview = b >= 6;
-  const approved = b >= 7;
-  const merged = b >= 8;
-  const url = merged ? "portal.brakemoor.example/shipments" : preview ? "brakemoor-portal-git-shipment-approvals.vercel.app/shipments" : "portal.brakemoor.example/shipments";
-  const cursor = b === 6 ? "approve" : b === 7 ? "merge" : null;
+  const passed = CHECKS.length;
+  const preview = true;
+  const approved = b >= 1;
+  const merged = b >= 2;
+  const url = merged ? "portal.varnaby.example/shipments" : preview ? "preview-214.portal.varnaby.example/shipments" : "portal.varnaby.example/shipments";
+  const cursor = b === 0 ? "approve" : b === 1 ? "merge" : null;
 
   return (
     <figure className={s.figure}>
@@ -58,10 +58,10 @@ export function ShipScene() {
         className={s.scene}
         data-beat={b}
         role="img"
-        aria-label="A pull request on a freight company's customer portal: five checks pass, a preview deploys with a new approval panel, a charge is approved in it, and the change merges to production."
+        aria-label="A pull request on a freight company's customer portal: its five checks have passed and its preview shows a new approval panel; a charge is approved in it, and the change merges to production."
       >
         {/* ---- GitHub: the pull request -------------------------------- */}
-        <Browser className={s.pr} url="github.com/brakemoor/portal/pull/214" mark="github">
+        <Browser className={s.pr} url="github.com/varnaby/portal/pull/214" mark="github">
           <div className={s.gh}>
             <p className={s.ghTitle}>
               Add shipment approvals to the customer portal <span>#214</span>
@@ -116,7 +116,7 @@ export function ShipScene() {
                 <Mark slug="vercel" size={13} />
                 <p>
                   <b>Preview ready</b>
-                  <span>brakemoor-portal-git-shipment-approvals.vercel.app</span>
+                  <span>preview-214.portal.varnaby.example</span>
                 </p>
               </div>
               <div className={s.merge}>
@@ -130,11 +130,11 @@ export function ShipScene() {
         </Browser>
 
         {/* ---- The portal, on the preview and then live ------------------ */}
-        <Browser className={s.portal} url={url} mono="B">
+        <Browser className={s.portal} url={url} mono="V">
           <div className={s.app}>
             <div className={s.side}>
               <p className={s.logo}>
-                <span aria-hidden="true">B</span> Brakemoor
+                <span aria-hidden="true">V</span> Varnaby
               </p>
               <ul role="list">
                 <li data-on="">Shipments</li>
@@ -143,7 +143,7 @@ export function ShipScene() {
                 <li>Documents</li>
               </ul>
               <p className={s.account}>
-                Hollisford Paper Co.
+                Carrowfield Paper Co.
                 <span>Shipper account</span>
               </p>
             </div>
@@ -158,7 +158,7 @@ export function ShipScene() {
                 <div className={s.panelText}>
                   <p className={s.panelTitle}>{approved ? "Approved" : "Awaiting your approval"}</p>
                   <p>
-                    Detention at pickup, 2 hours, on BF-20418: <b>$150.00</b>
+                    Detention at pickup, 2 hours, on VF-20418: <b>$150.00</b>
                   </p>
                 </div>
                 <div className={s.panelActions}>

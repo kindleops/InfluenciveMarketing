@@ -15,13 +15,13 @@ import s from "./week.module.css";
  * lead from an organic page becomes a booked estimate. Then the week
  * closes and the report takes its new bar.
  *
- * Thistlebrook Heating & Air is invented (thistlebrook.example); every
+ * Gorsewell Heating & Air is invented (gorsewell.example); every
  * figure is the fictional company's working data. The first frame is
  * complete; the film plays once, then rests.
  */
 
 // Beats: 0 report · 1 a wasted term flagged · 2 excluded · 3 budget moved · 4 lead arrives · 5 estimate booked · 6 the week closes.
-const DELAYS = [900, 750, 750, 800, 800, 900] as const;
+const DELAYS = [700, 550, 550, 600, 600, 700] as const;
 
 /* Qualified leads per week by channel: organic, ads, local services, email. */
 const WEEKS: [number, number, number, number][] = [
@@ -67,11 +67,11 @@ export function WeekScene() {
         aria-label="One week of a heating and air company's growth: in Google Ads a search term that spends and never converts is excluded and budget moves to the heat pump campaign; in HubSpot a lead from an organic page books an estimate; the weekly report in Looker Studio takes the new week, with more qualified leads at a lower cost each."
       >
         {/* ---- Looker Studio: the weekly report ------------------------- */}
-        <Browser className={s.report} url="lookerstudio.google.com/reporting/thistlebrook-weekly" mono="L">
+        <Browser className={s.report} url="lookerstudio.google.com/reporting/gorsewell-weekly" mono="L">
           <div className={s.rep}>
             <div className={s.repHead}>
               <p>
-                <b>Thistlebrook Heating &amp; Air</b>
+                <b>Gorsewell Heating &amp; Air</b>
                 <span>Weekly growth review · {closed ? "Dec 8 to 14" : "Dec 1 to 7"}</span>
               </p>
               <span className={s.repRange}>Last 8 weeks</span>

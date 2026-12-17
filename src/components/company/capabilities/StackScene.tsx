@@ -15,7 +15,7 @@ import s from "./stack.module.css";
  * behind, so the page shows the layers building on each other.
  */
 
-const HOLD = 2600;
+const HOLD = 1800;
 const DELAYS = [HOLD, HOLD, HOLD, HOLD, HOLD] as const;
 
 function BrandBoard() {

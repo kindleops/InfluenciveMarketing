@@ -38,8 +38,10 @@ const statusAt = (r: Row, b: number) => {
   return v;
 };
 
-// Beats: 0 read · 1 order found · 2 policy read · 3 drafted, approval asked · 4 approved · 5 refunded and replied · 6 next ticket handed over.
-const DELAYS = [900, 650, 650, 1100, 700, 1100] as const;
+// Stages: 0 read · 1 order found · 2 policy read · 3 drafted, approval asked · 4 approved · 5 refunded and replied · 6 next ticket handed over.
+// The film opens at stage 3, the agent's work done and the approval waiting, so the first frame is complete.
+const FIRST = 3;
+const DELAYS = [1000, 900, 1100] as const;
 
 const STEPS = [
   { at: 0, tool: "Zendesk", mark: "zendesk", title: "Read ticket #4471", detail: "Damaged on arrival · photo attached" },
@@ -53,7 +55,7 @@ const STEPS = [
 export function QueueScene() {
   const film = useFilm(DELAYS);
   const scene = useRef<HTMLDivElement>(null);
-  const b = film.beat;
+  const b = film.beat + FIRST;
   const solved = ROWS.filter((r) => statusAt(r, b) === "Solved").length;
   const handed = ROWS.filter((r) => statusAt(r, b) === "With a person").length;
   const cursor = b === 3 ? "approve" : null;

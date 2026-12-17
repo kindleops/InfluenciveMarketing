@@ -564,7 +564,7 @@ const reivesti: WorkItem = {
     ],
     disclosure: "Captured locally in preview mode on built-in sample data: drawn sample homes, fictional people and illustrative figures, marked as sample or illustrative on screen.",
     redactions: [
-      "City and neighbourhood names of the sample market, and fictional management company names that could match real businesses, are covered.",
+      "City and neighborhood names of the sample market, and fictional management company names that could match real businesses, are covered.",
       "Screens built around the sample market, its map and its market page, are not published.",
     ],
   },
