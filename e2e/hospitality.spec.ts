@@ -45,6 +45,14 @@ const BRITISH = [/enquir/i, /colour/i, /\bcentre/i, /programme/i, /traveller/i, 
 /** The fictional businesses in the moments: named inside the screens only, never in the line under a frame. */
 const BUSINESSES = /Vellamy|Wrenmoor|Sea Myrtle|Hemlock Rise|Quillon|Tessaly|Corvane|Tansy Court|Ostler/;
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DATED = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat), (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(?:, (\d{4}))?/g;
+/** The page's story runs from spring 2027: a date without a year is in 2027. */
+const day = (m: RegExpMatchArray) => new Date(Date.UTC(Number(m[4] ?? 2027), MONTHS.indexOf(m[2]), Number(m[3])));
+/** Dates written with a weekday whose weekday is wrong for that date. */
+const wrongWeekdays = (text: string) => [...text.matchAll(DATED)].filter((m) => DAYS[day(m).getUTCDay()] !== m[1]).map((m) => m[0]);
+
 function watchConsole(page: Page) {
   const problems: string[] = [];
   page.on("console", (m: ConsoleMessage) => {
@@ -179,6 +187,42 @@ test.describe("hospitality hub · server HTML", () => {
     expect(settings.length, "a line under every moment").toBe(MOMENTS.length);
     for (const line of settings) expect(line, line).not.toMatch(BUSINESSES);
     for (const gone of ["Larkspur", "Calloway", "Calder Club", "ROAS", "Ship variant B", "41.2", "30.7", "$1.37M", "29,260"]) expect(words, gone).not.toContain(gone);
+
+    // One guest story: Lifecycle and the guest record agree on where she stayed in April, and every date is a real one.
+    const record = decode(main.slice(main.indexOf('id="connect"'), main.indexOf('id="offer"')).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    expect(moment("lifecycle")).toContain("Before Charleston");
+    expect(moment("lifecycle")).toContain("Thank you for staying with us in Charleston");
+    expect(moment("lifecycle"), "her April stay was in Charleston").not.toContain("Savannah");
+    expect(record).toContain("Arrived at Wrenmoor House");
+    expect(wrongWeekdays(words), "weekdays that match their dates").toEqual([]);
+    const firstTouch = [...record.matchAll(DATED)][0];
+    const welcome = [...moment("lifecycle").matchAll(DATED)][0];
+    expect(firstTouch && welcome, "dated first touch and welcome").toBeTruthy();
+    expect(day(welcome!).getTime(), "the welcome follows the first touch").toBeGreaterThanOrEqual(day(firstTouch!).getTime());
+
+    // Each picture belongs to one business: the restaurant group never shows a hotel, and no image serves two companies.
+    const pictures = (id: string) => {
+      const at = main.indexOf(`data-moment="${id}"`);
+      const next = MOMENTS.map((m) => main.indexOf(`data-moment="${m}"`)).filter((i) => i > at).sort((a, b) => a - b)[0] ?? main.indexOf('id="connect"');
+      return new Set([...main.slice(at, next).matchAll(/(?:src|srcset)="([^"]+)"/gi)].map((m) => m[1].replace(/.*\//, "").replace(/(-(?:800|1200))?\.(jpg|avif|webp)$/, "")));
+    };
+    const OWNERS: Record<string, string[]> = { website: ["vellamy"], paid: ["vellamy"], social: ["quillon"], apps: ["tessaly"], brand: ["corvane"] };
+    const SEEN: Record<string, string> = {};
+    for (const [id, [owner]] of Object.entries(OWNERS)) {
+      for (const pic of pictures(id)) {
+        expect(SEEN[pic] ?? owner, `${pic} is shown for one business`).toBe(owner);
+        SEEN[pic] = owner;
+      }
+    }
+    for (const pic of pictures("social")) expect(["dish", "dining", "bar"], `${pic}: the restaurant group's own pictures`).toContain(pic);
+    expect(pictures("brand")).toEqual(new Set(["bottle"]));
+    expect(pictures("website")).toContain("porch");
+    for (const gone of ["flatlay", "facade-land-dusk", "Ash, Nashville", "leather"]) expect(main, gone).not.toContain(gone);
+    // A hotel's price for the dates does not change as the destination narrows: each is written once.
+    for (const price of ["$778", "$1,224"]) expect(moment("website").split(price).length - 1, price).toBe(1);
+    // The analytics totals are the same money as the bars: revenue, not room nights.
+    expect(moment("analytics")).toContain("Rooms revenue");
+    expect(moment("analytics")).not.toContain("Room nights");
 
     // The offer is a set of names, no description line per service.
     const offer = main.slice(main.indexOf('id="offer"'), main.indexOf('id="questions"'));
@@ -328,6 +372,51 @@ test.describe("hospitality hub · the service map", () => {
   });
 });
 
+test.describe("hospitality hub · the offer card", () => {
+  test("its courses are set down in turn as it comes into view", async ({ page }) => {
+    await open(page);
+    const card = page.locator("#offer [data-entry]");
+    await expect(card).toHaveAttribute("data-entry", "armed");
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveAttribute("data-entry", "seen");
+    const delays = await card.evaluate((el) =>
+      [...el.querySelectorAll("h3")].map((h) => parseFloat(getComputedStyle(h.parentElement!).animationDelay) * 1000),
+    );
+    expect(delays.length).toBeGreaterThanOrEqual(4);
+    for (let i = 1; i < delays.length; i++) {
+      expect(delays[i] - delays[i - 1], "courses 40 to 60ms apart").toBeGreaterThanOrEqual(40);
+      expect(delays[i] - delays[i - 1], "courses 40 to 60ms apart").toBeLessThanOrEqual(60);
+    }
+    // Everything is set down: nothing left faint.
+    await expect.poll(() => card.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), { timeout: 3000 }).toBe(0);
+  });
+
+  test("a service under the pointer names its moment in the map and takes the visitor there", async ({ page }) => {
+    await open(page);
+    const card = page.locator("#offer [data-entry]");
+    await card.scrollIntoViewIfNeeded();
+    await page.locator('#offer a[data-service="seo"]').hover();
+    await expect(card).toContainText("Search & AI answers");
+    // The services the same moment shows are lit with it; others are not.
+    await expect(page.locator('#offer a[data-service="local-seo"]')).toHaveAttribute("data-lit", "");
+    await expect(page.locator('#offer a[data-service="paid-media"]')).not.toHaveAttribute("data-lit", "");
+    await card.getByRole("button", { name: "Show Search & AI answers" }).click();
+    await expect.poll(() => onMoment(page)).toBe("search");
+    await expect(tab(page, "Search & AI answers")).toBeFocused();
+    await expect(map(page)).toBeInViewport({ ratio: 0.5 });
+    // Chosen, so it stays.
+    await page.waitForTimeout(7500);
+    expect(await onMoment(page)).toBe("search");
+  });
+
+  test("with reduced motion the card is simply there", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page);
+    const card = page.locator("#offer [data-entry]");
+    await expect(card).toHaveAttribute("data-entry", "rest");
+  });
+});
+
 test.describe("hospitality hub · reduced motion", () => {
   test("nothing plays on its own, there is no pointer, and every moment is at its finished state", async ({ page }) => {
     const problems = watchConsole(page);
@@ -367,6 +456,29 @@ test.describe("hospitality hub · phone", () => {
       expect(frame.height, "a moment fits a phone screen").toBeLessThanOrEqual(560);
       expect(frame.x).toBeGreaterThanOrEqual(0);
       expect(frame.x + frame.width).toBeLessThanOrEqual(width);
+      // The first screen: two hotels, each Select whole on its card, and the held room in the flow under them, clear of every Select.
+      const fit = await panel(page, "website").locator("[data-frame]").evaluate((f) => {
+        const frameBox = f.getBoundingClientRect();
+        const tray = [...f.querySelectorAll("strong")].find((e) => e.textContent?.includes("Garden Room"))!.closest("div")!.getBoundingClientRect();
+        const cards = [...f.querySelectorAll<HTMLElement>("ul[role=list] > li")].filter((li) => li.checkVisibility({ checkVisibilityCSS: true }));
+        const selects = cards.map((li) => {
+          const c = li.getBoundingClientRect();
+          // The button is the outermost element whose words are only "Select".
+          let btn = [...li.querySelectorAll<HTMLElement>("span")].find((e) => e.textContent?.trim() === "Select" && e.children.length === 0)!;
+          while (btn.parentElement && btn.parentElement.textContent?.trim() === "Select") btn = btn.parentElement;
+          const b = btn.getBoundingClientRect();
+          return { inCard: b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5, gap: tray.top - b.bottom };
+        });
+        const lastCard = cards.length ? cards[cards.length - 1].getBoundingClientRect().bottom : 0;
+        return { cards: cards.length, selects, trayInFrame: tray.bottom <= frameBox.bottom + 0.5, belowCards: tray.top - lastCard };
+      });
+      expect(fit.cards, "two hotel cards on a phone, no sliver of a third").toBe(2);
+      for (const sel of fit.selects) {
+        expect(sel.inCard, "Select inside its card").toBe(true);
+        expect(sel.gap, "the held room is clear of Select").toBeGreaterThanOrEqual(12);
+      }
+      expect(fit.trayInFrame, "the held room inside the frame").toBe(true);
+      expect(fit.belowCards, "the held room under the cards, not over them").toBeGreaterThanOrEqual(0);
       const row = map(page).getByRole("tablist");
       expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth), "the chooser is a scrolling row").toBe(true);
       // The row fades at its edge, so it reads as running on past two services.
