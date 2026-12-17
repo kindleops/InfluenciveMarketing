@@ -22,6 +22,9 @@ import { pageMetadata } from "@/seo/site";
 
 const SLUG = "hospitality-luxury";
 
+/** The page is written in British English; a shared guide title is shown in it here. */
+const british = (t: string) => t.replace(/optimiz/g, "optimis");
+
 export function generateMetadata(): Metadata {
   const p = industryBySlug(SLUG);
   if (!p) return {};
@@ -60,7 +63,7 @@ export default function HospitalityLuxury() {
         faqs={p.faqs}
         onward={[
           { label: "Services", links: related.filter((e) => e.kind === "service").map((e) => ({ label: e.title, href: e.path })) },
-          { label: "Guides", links: related.filter((e) => e.kind === "guide").map((e) => ({ label: e.title.split(":")[0], href: e.path })) },
+          { label: "Guides", links: related.filter((e) => e.kind === "guide").map((e) => ({ label: british(e.title.split(":")[0]), href: e.path })) },
           { label: "More", links: [...related.filter((e) => e.kind !== "service" && e.kind !== "guide").map((e) => ({ label: e.title, href: e.path })), { label: "All industries", href: "/industries" }] },
         ]}
       />

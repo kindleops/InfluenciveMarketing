@@ -4,7 +4,17 @@
  * green of the headboard and the baize the key lies on. Shape and depth come
  * from docs/creative/VISUAL-SYSTEM.md: radius 14 for the frame, 8 for
  * controls, hairlines, the one shadow.
+ *
+ * The frame has a fixed height and the three states share one cell, so the
+ * frame never changes size. That cell is as tall as its tallest state needs;
+ * the photograph takes what is left. Text that wraps on a narrow phone costs
+ * the photograph a few pixels, never the spacing between controls.
  */
+.frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
 .product {
   --w-paper: #f7f2e8;
   --w-ink: #1e1c17;
@@ -14,22 +24,29 @@
   --w-green-2: #2a4c3b;
   --w-serif: var(--wm-serif), "Times New Roman", serif;
   --w-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --w-pad: 26px;
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 54px auto 206px;
-  grid-template-areas:
-    "mark steps"
-    "photo photo"
-    "panels panels";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 54px minmax(0, 1fr) auto;
   width: 100%;
+  height: 560px;
   background: var(--w-paper);
   color: var(--w-ink);
   color-scheme: light;
   border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
+  /* clip, not hidden: a clipping box that is not a scroll container, so
+     scrolling a control into view never scrolls the card's own contents. */
+  overflow: clip;
+  /* Paper with weight: a lit top edge, a hairline where it meets the
+     ground, a short contact shadow and the system's long soft one. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 3px rgb(0 0 0 / 0.28),
+    0 12px 24px -12px rgb(0 0 0 / 0.45),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
@@ -37,53 +54,16 @@
 }
 
 .mark {
-  grid-area: mark;
   align-self: center;
   margin: 0;
-  padding-left: 26px;
+  padding: 0 var(--w-pad);
   font-family: var(--w-serif);
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1;
   letter-spacing: 0.01em;
+  text-align: center;
   color: var(--w-ink);
 }
-
-/* The three states, as the booking's own progress. */
-.steps {
-  grid-area: steps;
-  display: flex;
-  align-items: stretch;
-  padding-right: 14px;
-}
-.step {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--w-ink-2);
-  cursor: pointer;
-  transition: color 180ms var(--w-ease);
-}
-.step::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 0;
-  height: 2px;
-  background: var(--w-green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 260ms var(--w-ease);
-}
-.step:hover { color: var(--w-ink); }
-.step[aria-current] { color: var(--w-ink); }
-.step[aria-current]::after { transform: scaleX(1); }
 
 /* A press darkens the control; the browser's own tap flash is not the house's colour. */
 .product button,
@@ -97,10 +77,9 @@
 
 /* The photograph: the room, then the key on the day. */
 .photo {
-  grid-area: photo;
   position: relative;
-  aspect-ratio: 660 / 300;
-  overflow: hidden;
+  min-height: 0;
+  overflow: clip;
   background: #2b2a22;
 }
 .shot {
@@ -110,43 +89,89 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 58%;
+  transition:
+    opacity 320ms var(--w-ease),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* A soft vignette from the panel below, so the picture sits in the card rather than on it. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -1px 0 rgb(30 28 23 / 0.18);
+  pointer-events: none;
 }
 .key {
-  object-position: 0% 62%;
+  object-position: 30% 50%;
   opacity: 0;
-  transition: opacity 380ms var(--w-ease);
+  transform: scale(1.05);
 }
-.product[data-step="arrive"] .key { opacity: 1; }
+/* On the day the room steps back and the key settles into place. */
+.product[data-step="arrive"] .shot:not(.key) { transform: scale(1.03); }
+.product[data-step="arrive"] .key { opacity: 1; transform: none; }
 
-/* The three panels share one cell, so the frame never changes size. */
+/* The three states share one cell. */
 .panels {
-  grid-area: panels;
   display: grid;
   min-height: 0;
 }
 .panel {
   position: relative;
   grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
   min-width: 0;
-  min-height: 0;
-  padding: 22px 26px 24px;
+  padding: 22px var(--w-pad) 24px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
   transition:
-    opacity 150ms var(--w-ease),
-    transform 150ms var(--w-ease),
-    visibility 0s linear 150ms;
+    opacity 140ms var(--w-ease),
+    transform 140ms var(--w-ease),
+    visibility 0s linear 140ms;
 }
 .panel[data-on] {
   opacity: 1;
   visibility: visible;
   transform: none;
   transition:
-    opacity 280ms var(--w-ease) 60ms,
-    transform 280ms var(--w-ease) 60ms,
+    opacity 220ms var(--w-ease) 40ms,
+    transform 220ms var(--w-ease) 40ms,
     visibility 0s;
 }
+/* A state takes focus when it arrives, so the keyboard stays in the frame; it is not a control. */
+.panel:focus-visible { outline: none; }
+
+/*
+ * Once the visitor has moved, a state arrives in a short staged sequence:
+ * heading, line, details, buttons, 40ms apart, 220ms each. At load nothing
+ * animates, so the first frame is complete.
+ */
+@keyframes wm-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.product[data-moved] .panel[data-on] { transform: none; }
+.product[data-moved] .panel[data-on] > *,
+.product[data-moved] .reserve[data-on] .facts > div {
+  animation: wm-rise 220ms var(--w-ease) both;
+  animation-delay: 40ms;
+}
+.product[data-moved] .panel[data-on] > :nth-child(2) { animation-delay: 80ms; }
+.product[data-moved] .panel[data-on] > :nth-child(3) { animation-delay: 120ms; }
+.product[data-moved] .panel[data-on] > :nth-child(n + 4) { animation-delay: 160ms; }
+.product[data-moved] .reserve[data-on] .facts { animation: none; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(1) { animation-delay: 120ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(2) { animation-delay: 150ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(3) { animation-delay: 180ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(4) { animation-delay: 210ms; }
+
+/* A new total arrives with a short tick. */
+@keyframes wm-tick {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+.product[data-moved] .tick { animation: wm-tick 200ms var(--w-ease); }
 
 .title,
 .room {
@@ -160,20 +185,25 @@
 }
 .sub {
   margin: 7px 0 0;
-  max-width: 46ch;
   color: var(--w-ink-2);
   text-wrap: pretty;
 }
 
-.head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
+/* Choose: the room, its rate and the booking bar. */
+.choose {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title rate"
+    "sub total"
+    "book book";
+  column-gap: 28px;
 }
+.choose .title { grid-area: title; }
+.choose .sub { grid-area: sub; max-width: 46ch; }
 .rate {
-  flex: none;
-  margin: 3px 0 0;
+  grid-area: rate;
+  align-self: end;
+  margin: 0;
   text-align: right;
   white-space: nowrap;
   color: var(--w-ink-2);
@@ -186,14 +216,18 @@
   font-variant-numeric: lining-nums;
 }
 .total {
-  display: block;
-  margin-top: 6px;
-  font-size: 13px;
+  grid-area: total;
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  color: var(--w-ink-2);
 }
 
-/* Choose: the booking bar. */
 .book {
+  grid-area: book;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 148px;
   gap: 12px;
@@ -211,6 +245,9 @@
   min-width: 0;
 }
 .field + .field { border-left: 1px solid var(--w-line); }
+.field { transition: background-color 160ms var(--w-ease); }
+.field:hover { background: rgb(255 255 255 / 0.55); }
+.field:first-child:hover { border-radius: 8px 0 0 8px; }
 .field label {
   position: absolute;
   top: 9px;
@@ -228,7 +265,7 @@
   height: 56px;
   padding: 24px 30px 8px 14px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231e1c17' stroke-opacity='.6' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 13px top 31px;
@@ -240,7 +277,7 @@
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.field select:focus-visible { outline-offset: -2px; border-radius: 7px; }
+.field select:focus-visible { outline-offset: -2px; border-radius: 8px; }
 
 .primary {
   display: inline-flex;
@@ -257,10 +294,15 @@
   font-weight: 540;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 180ms var(--w-ease);
+  transition:
+    background-color 160ms var(--w-ease),
+    transform 120ms var(--w-ease);
 }
 .primary:hover { background: var(--w-green-2); }
-.primary:active { background: #172d22; }
+.primary {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(20 30 24 / 0.3);
+}
+.primary:active { background: #172d22; transform: translateY(1px) scale(0.985); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3); }
 .primary:focus-visible { outline-offset: 3px; border-radius: 8px; }
 .quiet {
   display: inline-flex;
@@ -280,17 +322,29 @@
 .quiet:hover { text-decoration-color: currentColor; }
 
 /* Reserve: the confirmation. */
+.reserve {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title actions"
+    "sub actions"
+    "facts facts";
+  column-gap: 28px;
+}
+.reserve .title { grid-area: title; }
+.reserve .sub { grid-area: sub; align-self: start; }
 .actions {
-  flex: none;
+  grid-area: actions;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 8px;
 }
 .facts {
+  grid-area: facts;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   border-top: 1px solid var(--w-line);
 }
 .facts > div { padding: 14px 14px 0 0; }
@@ -309,18 +363,29 @@
 
 /* Arrive: the guest's view on the day. */
 .arrive {
-  display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 32px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "door note"
+    "again note";
+  column-gap: 32px;
+  align-content: stretch;
 }
+.door { grid-area: door; }
 .day {
   margin: 0 0 6px;
   color: var(--w-ink-2);
 }
 .room { font-size: 46px; line-height: 0.95; }
 .door .sub { max-width: 30ch; }
-.door .quiet { margin-top: 8px; }
+.again {
+  grid-area: again;
+  align-self: end;
+  justify-self: start;
+  margin-top: 6px;
+}
 .note {
+  grid-area: note;
   margin: 0;
   padding: 2px 0 0 28px;
   border-left: 1px solid var(--w-line);
@@ -341,48 +406,41 @@
   color: var(--w-ink-2);
 }
 
+/* Fingers, on a tablet: the text buttons are as tall as any other target. */
+@media (pointer: coarse) {
+  .quiet { min-height: 44px; }
+}
+
 /*
- * A phone: this is the hotel's mobile booking flow. Photograph on top, the
- * controls beneath, the three states along the bottom under the thumb.
+ * Under 620px of frame (a phone, or a narrow column): the hotel's mobile
+ * booking flow. Photograph on top, then each state in one column with its
+ * buttons last, under the thumb.
  */
-@media (max-width: 700px) {
+@container (max-width: 619px) {
   .product {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 44px auto minmax(0, 1fr) 48px;
-    height: 558px;
-    grid-template-areas:
-      "mark"
-      "photo"
-      "panels"
-      "steps";
+    --w-pad: 20px;
+    grid-template-rows: 46px minmax(112px, 1fr) auto;
+    height: 552px;
   }
-  .mark { padding-left: 20px; font-size: 20px; }
-  .photo { aspect-ratio: auto; height: clamp(150px, 50vw, 196px); }
-  .key { object-position: 0% 60%; }
+  .mark { font-size: 21px; }
+  .key { object-position: 24% 50%; }
 
-  .steps {
-    padding: 0;
-    border-top: 1px solid var(--w-line);
-  }
-  .step {
-    flex: 1;
-    justify-content: center;
-    font-size: 14.5px;
-  }
-  .step::after { top: -1px; bottom: auto; left: 0; right: 0; transform-origin: center; }
-  .step:focus-visible { outline-offset: -3px; }
-
-  .panel { padding: 16px 20px 16px; }
+  .panel { padding: 16px var(--w-pad) 16px; }
   .title { font-size: 27px; }
-  .head { gap: 16px; }
-  .choose .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .choose .head > div { display: contents; }
-  .choose .title { grid-area: 1 / 1; align-self: start; }
-  .choose .rate { grid-area: 1 / 2; margin-top: 1px; }
-  .choose .sub { grid-area: 2 / 1 / 3 / 3; margin-top: -8px; }
-  .figure { font-size: 24px; }
-  .total { margin-top: 3px; }
+  .sub { margin-top: 6px; }
+  .quiet { min-height: 44px; }
 
+  .choose {
+    grid-template-areas:
+      "title rate"
+      "sub sub"
+      "book book"
+      "total total";
+    column-gap: 12px;
+  }
+  .choose .title { align-self: end; }
+  .choose .sub { max-width: none; }
+  .figure { font-size: 24px; }
   .book {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
@@ -395,49 +453,86 @@
     background: rgb(255 255 255 / 0.5);
   }
   .field + .field { border-left: 1px solid var(--w-line); }
-  .field select { height: 54px; font-size: 16px; }
+  .field label { left: 12px; }
+  .field select {
+    height: 54px;
+    padding-left: 12px;
+    padding-right: 26px;
+    background-position: right 11px top 30px;
+    font-size: 16px;
+  }
   .book .primary { min-height: 56px; }
+  .total {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+  }
 
-  .reserve .head { display: block; }
+  .reserve {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "title"
+      "sub"
+      "facts"
+      "actions";
+  }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 10px;
+    margin-top: 12px;
   }
-  .facts > div { padding: 7px 8px 8px 0; }
+  .facts > div { padding: 8px 8px 9px 0; }
   .facts > div + div { padding-left: 0; border-left: 0; }
   .facts > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--w-line); }
-  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--w-line); }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--w-line); padding-bottom: 0; }
   .actions {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 14px;
-    display: block;
-  }
-  .actions .primary { width: 100%; }
-  .actions .quiet { display: none; }
-  .quiet { min-height: 44px; }
-
-  .arrive { display: block; position: relative; }
-  .day { margin-bottom: 4px; }
-  .room { font-size: 40px; }
-  .door .sub { max-width: none; margin-top: 5px; }
-  .door .quiet { display: none; }
-  .note {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
     margin-top: 14px;
-    padding: 14px 0 0;
+  }
+  .actions .primary { min-height: 52px; }
+
+  .arrive {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "door"
+      "note"
+      "again";
+    align-content: start;
+  }
+  .day { margin-bottom: 4px; }
+  .room { font-size: 38px; }
+  .door .sub { max-width: none; margin-top: 5px; }
+  .note {
+    margin-top: 12px;
+    padding: 12px 0 0;
     border-left: 0;
     border-top: 1px solid var(--w-line);
   }
-  .note p { font-size: 18.5px; line-height: 1.26; }
-  .note footer { margin-top: 6px; font-size: 16px; }
+  .note p { font-size: 18px; line-height: 1.26; }
+  .note footer { margin-top: 4px; font-size: 16px; }
+  .again { margin-top: 2px; }
 }
 
-/* The narrowest phones: a little less padding and no chevrons, so both dates read in full. */
-@media (max-width: 359px) {
-  .mark { padding-left: 16px; }
-  .panel { padding-left: 16px; padding-right: 16px; }
-  .actions { left: 16px; right: 16px; }
+/*
+ * The narrowest phones: a little less padding, no chevrons so both dates read
+ * in full, the rate on its own line under the room, and the confirmation's
+ * two buttons one above the other.
+ */
+@container (max-width: 339px) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 8px;
+  }
+  .actions .primary { width: 100%; }
+}
+@container (max-width: 319px) {
+  .product { --w-pad: 16px; }
   .book { gap: 8px; }
   .field label { left: 11px; }
   .field select {
@@ -445,15 +540,30 @@
     padding-right: 11px;
     background-image: none;
   }
+  .choose {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "rate"
+      "sub"
+      "book"
+      "total";
+  }
+  .choose .rate { justify-self: start; margin-top: 4px; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .key,
+  .shot,
+  .field,
   .panel,
   .panel[data-on],
-  .step,
-  .step::after,
   .primary,
   .quiet { transition: none; }
-  .panel { transform: none; }
+  .panel,
+  .key,
+  .product[data-step="arrive"] .shot:not(.key) { transform: none; }
+  .product[data-moved] .panel[data-on] > *,
+  .product[data-moved] .reserve[data-on] .facts > div,
+  .product[data-moved] .tick { animation: none; }
+  .primary:active { transform: none; }
 }
