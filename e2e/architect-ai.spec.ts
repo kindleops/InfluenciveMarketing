@@ -38,7 +38,8 @@ test("a visitor describes their business and gets a labelled, editable blueprint
   // Labelled as test output; structured sections; the canvas renders.
   await expect(page.getByText(/Test provider output/).first()).toBeVisible({ timeout: 30_000 });
   for (const h of ["Business objective", "Components", "Human approval boundaries", "Implementation phases"]) await expect(page.getByText(h, { exact: false }).first()).toBeVisible();
-  await expect(page.locator("svg").filter({ has: page.locator("g, rect, circle") }).first()).toBeVisible();
+  // The blueprint's diagram, not an icon in the site header.
+  await expect(page.getByRole("main").locator("svg").filter({ has: page.locator("g, rect, circle") }).first()).toBeVisible();
   // Nothing priced or promised.
   await expect(page.getByRole("main")).not.toContainText(/\$\d/);
 
