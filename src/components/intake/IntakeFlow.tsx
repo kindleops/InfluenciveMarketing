@@ -580,11 +580,8 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           {outcome.delivered ? "Your brief was delivered." : "Your brief is saved in our system and waiting for review."} Here is what happens next.
         </p>
         <ol className={styles.nextSteps} role="list">
+          <li>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.</li>
           <li>
-            <span>01</span>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.
-          </li>
-          <li>
-            <span>02</span>
             {booking ? (
               <>
                 Pick a time for a first conversation now, or we reply to <b>{a.email}</b> with times.
@@ -595,9 +592,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
               </>
             )}
           </li>
-          <li>
-            <span>03</span>If there is a fit, we propose a focused diagnostic to scope the work.
-          </li>
+          <li>If there is a fit, we propose a focused diagnostic to scope the work.</li>
         </ol>
         <div className={styles.doneActions}>
           {booking && (
@@ -735,7 +730,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
               return (
                 <li key={s.id} data-state={i === step ? "current" : i < step ? "done" : "todo"}>
                   <button type="button" disabled={!reachable} onClick={() => go(i)} aria-current={i === step ? "step" : undefined}>
-                    <span className={styles.railIdx}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={styles.railIdx}>{i + 1}</span>
                     <span className={styles.railLabel}>
                       {s.label}
                       {s.id === "detail" && <i> · optional</i>}
@@ -751,9 +746,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
         <form ref={formRef} className={styles.panel} onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
           <div className={styles.mobileProgress}>
             <span>
-              <span className="sr-only">Step </span>
-              {String(step + 1).padStart(2, "0")} <span aria-hidden="true">/</span>
-              <span className="sr-only"> of </span> {String(STEPS.length).padStart(2, "0")}
+              Step {step + 1} of {STEPS.length}
             </span>
             <i aria-hidden="true">
               <b />
@@ -771,7 +764,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           <fieldset className={styles.step} key={current.id}>
             <legend className="sr-only">{current.question}</legend>
             <p className={styles.stepIdx} aria-hidden="true">
-              {String(step + 1).padStart(2, "0")} — {current.label}
+              Step {step + 1} of {STEPS.length} · {current.label}
               {current.id === "detail" && " · optional"}
             </p>
             <h2 id="intake-question" ref={headingRef} tabIndex={-1} className={styles.question}>
