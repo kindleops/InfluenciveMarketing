@@ -490,13 +490,10 @@
   transition: transform 600ms var(--ease-out);
 }
 
-/* Arrival: a zone is empty until its scattered item moves in. Space is kept. */
+/* The portal is whole from the first frame; the zone each scattered item
+   lands in lights up as it arrives. */
 .portal [data-zone] {
-  transition: opacity 450ms var(--ease-out), box-shadow 450ms, filter 450ms;
-}
-.portal [data-zone]:not([data-in]) {
-  opacity: 0.14;
-  filter: saturate(0);
+  transition: box-shadow 450ms var(--ease-out), background 450ms var(--ease-out);
 }
 .portal[data-focus="time"] [data-zone="time"][data-in],
 .portal[data-focus="work"] [data-zone="work"][data-in],
