@@ -71,7 +71,7 @@
 .lines { list-style: none; margin: 0; padding: 0; }
 .line {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
   gap: 4px 16px;
   align-items: baseline;
   padding: 11px 0;

@@ -25,14 +25,14 @@ const STAGES: { id: Stage | "all"; label: string }[] = [
 ];
 
 const LINES: { date: string; stage: Stage; text: string; by: string[]; fills?: string }[] = [
-  { date: "Mar 2", stage: "find", text: "Asked an AI assistant for a quiet Charleston hotel; it cited Wrenmoor House\u2019s own page.", by: ["SEO"] },
-  { date: "Mar 4", stage: "find", text: "Saw the spring weekends ad in her feed and came back to the group\u2019s site.", by: ["Paid media"] },
-  { date: "Mar 9", stage: "book", text: "Searched every Coastal South hotel and booked Wrenmoor House direct, $868 all in.", by: ["Website"] },
-  { date: "Mar 9", stage: "book", text: "Asked for her arrival time in the confirmation; answered about 9:30 pm.", by: ["Automation"], fills: "arrive" },
-  { date: "Apr 16", stage: "stay", text: "Texted for a late supper without shellfish; the agent held a table at 9:45 pm.", by: ["AI agent"], fills: "dining" },
-  { date: "Apr 19", stage: "return", text: "Thank-you sent. The quiet side saved as her room preference, at every hotel.", by: ["Email", "CRM"], fills: "room" },
-  { date: "Oct 8", stage: "stay", text: "Checked in at The Vellamy Savannah. The front desk app showed her notes.", by: ["Apps"] },
-  { date: "Feb 2028", stage: "return", text: "Invited to Sea Myrtle Hall for spring. Booked direct again.", by: ["Lifecycle", "Analytics"] },
+  { date: "Tue, Mar 2", stage: "find", text: "Asked an AI assistant for a quiet Charleston hotel; it cited Wrenmoor House\u2019s own page.", by: ["SEO"] },
+  { date: "Thu, Mar 4", stage: "find", text: "Saw the spring weekends ad in her feed and came back to the group\u2019s site.", by: ["Paid media"] },
+  { date: "Tue, Mar 9", stage: "book", text: "Searched every Coastal South hotel and booked Wrenmoor House direct, $868 all in.", by: ["Website"] },
+  { date: "Tue, Mar 9", stage: "book", text: "Asked for her arrival time in the confirmation; answered about 9:30 pm.", by: ["Automation"], fills: "arrive" },
+  { date: "Fri, Apr 16", stage: "stay", text: "Arrived at Wrenmoor House and texted for a late supper without shellfish; the agent held a table at 9:45 pm.", by: ["AI agent"], fills: "dining" },
+  { date: "Mon, Apr 19", stage: "return", text: "Thank-you sent. The quiet side saved as her room preference, at every hotel.", by: ["Email", "CRM"], fills: "room" },
+  { date: "Fri, Oct 8", stage: "stay", text: "Second stay: checked in at The Vellamy Savannah. The front desk app showed her notes.", by: ["Apps"] },
+  { date: "Tue, Feb 8, 2028", stage: "return", text: "Invited to Sea Myrtle Hall for spring. Booked direct again.", by: ["Lifecycle", "Analytics"] },
 ];
 
 export function GuestFile() {
@@ -65,7 +65,7 @@ export function GuestFile() {
         <div className={s.who}>
           <p className={s.house}>Vellamy Hotels · Guest</p>
           <p className={s.name}>Eleanor Hart</p>
-          <p className={s.meta}>Atlanta, Georgia · 3 stays at 3 hotels</p>
+          <p className={s.meta}>Atlanta, Georgia · Vellamy Circle since March 2027</p>
         </div>
         <dl className={s.fields}>
           <div data-fill="arrive" style={{ "--i": 3 } as CSSProperties}>
