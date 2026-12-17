@@ -17,10 +17,11 @@
   --infobg: #e5e9ff;
   display: grid;
   grid-template-rows: auto 1fr;
+  container: win / inline-size;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -52,10 +53,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 32px;
+  height: 34px;
   padding: 0 12px;
-  background: color-mix(in srgb, var(--bg2) 90%, #000 6%);
-  border-bottom: 1px solid var(--line);
+  background: #dfe1e5;
+  border-bottom: 1px solid #c9ccd1;
+}
+.win[data-dark] .chrome {
+  background: #202124;
+  border-bottom-color: #000;
+}
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f6368;
+}
+.win[data-dark] .nav {
+  color: #9aa0a6;
 }
 .lights {
   display: flex;
@@ -77,24 +91,27 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: 70%;
-  margin-inline: auto;
-  padding: 3px 12px;
-  border-radius: 7px;
-  font-size: 11px;
-  color: var(--dim);
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--line);
+  flex: 1;
+  max-width: 560px;
+  margin-right: auto;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  color: #3c4043;
+  background: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.win[data-dark] .url {
+  color: #bdc1c6;
+  background: #35363a;
+}
 .url svg {
   flex: none;
-  color: var(--acc);
 }
 .url b {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--acc);
 }
 .body {
