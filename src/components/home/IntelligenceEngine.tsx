@@ -13,25 +13,28 @@ import { brand } from "@/config/brand";
  * checks permissions, executes (holding where a person must decide),
  * records everything and lands the outcome in the tools the team uses.
  *
- * Every value is an example. It is not a live system and is labeled so.
- * It plays while on screen; a visitor can step through stages themselves.
- * Reduced motion shows each stage complete, starting from the outcome.
+ * Every value is an example (a fictional run, not a live system).
+ * The first frame (server render included) is the objective, already
+ * written, so the run starts where the page starts and nothing jumps back
+ * when it begins. It plays through once when first seen, in under eight
+ * seconds, then rests on the outcome. A visitor can replay it or pick a
+ * stage. Reduced motion shows each stage complete, starting from the outcome.
  */
 
-const TICK = 120;
+const TICK = 100;
 
 type StageId = "objective" | "interpret" | "retrieve" | "plan" | "tools" | "permissions" | "execute" | "record" | "outcome";
 
 const STAGES: { id: StageId; name: string; plain: string; ticks: number }[] = [
-  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 34 },
-  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 24 },
-  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 24 },
-  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 26 },
-  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 20 },
-  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 26 },
-  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 46 },
-  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 24 },
-  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 40 },
+  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 6 },
+  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 8 },
+  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 7 },
+  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 9 },
+  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 8 },
+  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 9 },
+  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 15 },
+  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 10 },
+  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 6 },
 ];
 
 const OBJECTIVE = "When a demo request comes in, qualify it, reply with the right answer, and book a call if it's a fit.";
@@ -97,15 +100,22 @@ const LOG = [
 /** How far into a stage each element appears, in ticks. */
 const at = (t: number, k: number) => t >= k || undefined;
 
+/** Execute: the first three calls arrive two ticks apart; the email then waits
+ *  for its approval, and the last two follow it. */
+const APPROVE_AT = 10;
+const execAt = (i: number) => (i < 3 ? i * 2 : APPROVE_AT + (i - 3) * 2);
+
 export function IntelligenceEngine() {
   const root = useRef<HTMLDivElement>(null);
-  // Server render and reduced motion: the outcome, complete.
-  const [stage, setStage] = useState(STAGES.length - 1);
-  const [t, setT] = useState(999);
+  // Server render and first frame: the objective, written, about to run.
+  // Reduced motion moves to the finished outcome instead.
+  const [stage, setStage] = useState(0);
+  const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [still, setStill] = useState(false);
   const visible = useRef(false);
-  const state = useRef({ stage: STAGES.length - 1, t: 999 });
+  const played = useRef(false);
+  const state = useRef({ stage: 0, t: 0 });
 
   const go = useCallback((i: number, tick: number) => {
     state.current = { stage: i, t: tick };
@@ -117,6 +127,7 @@ export function IntelligenceEngine() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStill(true);
       setPlaying(false);
+      go(STAGES.length - 1, 999);
       return;
     }
     const el = root.current;
@@ -124,7 +135,10 @@ export function IntelligenceEngine() {
     const io = new IntersectionObserver(([e]) => {
       const was = visible.current;
       visible.current = e.isIntersecting;
-      if (visible.current && !was && state.current.t >= 999) go(0, 0);
+      if (visible.current && !was && !played.current) {
+        played.current = true;
+        go(0, 0);
+      }
     });
     io.observe(el);
     return () => io.disconnect();
@@ -135,8 +149,13 @@ export function IntelligenceEngine() {
     const id = setInterval(() => {
       if (!visible.current) return;
       const { stage: i, t: k } = state.current;
-      if (k + 1 >= STAGES[i].ticks) go((i + 1) % STAGES.length, 0);
-      else go(i, k + 1);
+      if (k + 1 < STAGES[i].ticks) go(i, k + 1);
+      else if (i + 1 < STAGES.length) go(i + 1, 0);
+      else {
+        // The run has landed: rest on the outcome until someone replays it.
+        go(i, 999);
+        setPlaying(false);
+      }
     }, TICK);
     return () => clearInterval(id);
   }, [playing, still, go]);
@@ -147,15 +166,17 @@ export function IntelligenceEngine() {
   };
   const toggle = () => {
     if (still) return;
-    if (!playing && state.current.t >= 999) go(state.current.stage, 0);
+    if (!playing && state.current.t >= 999) {
+      const i = state.current.stage;
+      go(i === STAGES.length - 1 ? 0 : i, 0);
+    }
     setPlaying((p) => !p);
   };
 
   const cur = STAGES[stage];
-  const typed = stage === 0 ? OBJECTIVE.slice(0, Math.max(0, (t - 3) * 4)) : OBJECTIVE;
-  const approved = stage > 6 || (stage === 6 && t >= 30);
+  const approved = stage > 6 || (stage === 6 && t >= APPROVE_AT);
   const done = stage === STAGES.length - 1;
-  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= 4 + i * 6 && (i < 3 || approved)).length;
+  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= execAt(i) && (i < 3 || approved)).length;
 
   return (
     <div
@@ -182,10 +203,7 @@ export function IntelligenceEngine() {
         {/* Objective: always visible, the sentence everything comes from. */}
         <aside className={s.objective} aria-hidden="true">
           <p className={s.label}>Objective</p>
-          <p className={s.objText}>
-            {typed}
-            {stage === 0 && typed.length < OBJECTIVE.length && <span className={s.caret} />}
-          </p>
+          <p className={s.objText}>{OBJECTIVE}</p>
           <p className={s.by}>
             <span className={s.avatar}>OP</span> Operations lead
           </p>
@@ -204,20 +222,14 @@ export function IntelligenceEngine() {
 
         {/* The scene for the current stage. */}
         <div className={s.scene} aria-hidden="true" key={cur.id} data-stage={cur.id}>
-          <p className={s.sceneHead}>
-            <span>{String(stage + 1).padStart(2, "0")}</span>
-            {cur.name}
-          </p>
+          <p className={s.sceneHead}>{cur.name}</p>
 
           {cur.id === "objective" && (
             <div className={s.composer}>
-              <p className={s.composerText}>
-                {typed || <span className={s.placeholder}>Describe the outcome you want…</span>}
-                {typed.length < OBJECTIVE.length && <span className={s.caret} />}
-              </p>
+              <p className={s.composerText}>{OBJECTIVE}</p>
               <div className={s.composerFoot}>
                 <span>Plain language · no setup</span>
-                <span className={s.run} data-pressed={at(t, 30)}>
+                <span className={s.run} data-pressed={at(t, 3)}>
                   Plan it <kbd>↵</kbd>
                 </span>
               </div>
@@ -227,7 +239,7 @@ export function IntelligenceEngine() {
           {cur.id === "interpret" && (
             <dl className={s.kv}>
               {INTERPRET.map(([k, v], i) => (
-                <div key={k} data-shown={at(t, 2 + i * 4)}>
+                <div key={k} data-shown={at(t, i)}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
                 </div>
@@ -238,7 +250,7 @@ export function IntelligenceEngine() {
           {cur.id === "retrieve" && (
             <ul className={s.sources}>
               {SOURCES.map((src, i) => (
-                <li key={src.app} data-shown={at(t, 2 + i * 5)}>
+                <li key={src.app} data-shown={at(t, i)}>
                   <BrandLogo slug={src.logo} size={18} className={s.logo} />
                   <span>
                     <b>{src.title}</b>
@@ -253,7 +265,7 @@ export function IntelligenceEngine() {
           {cur.id === "plan" && (
             <ol className={s.plan}>
               {PLAN.map((p, i) => (
-                <li key={p.t} data-kind={p.k} data-shown={at(t, 2 + i * 4)}>
+                <li key={p.t} data-kind={p.k} data-shown={at(t, i)}>
                   <span className={s.planK}>{p.k}</span>
                   {p.t}
                 </li>
@@ -264,7 +276,7 @@ export function IntelligenceEngine() {
           {cur.id === "tools" && (
             <ul className={s.tools}>
               {TOOLS.map((tool, i) => (
-                <li key={tool.name} data-on={(tool.on && at(t, 3 + i * 2)) || undefined} data-off={(!tool.on && at(t, 12)) || undefined}>
+                <li key={tool.name} data-on={(tool.on && at(t, i)) || undefined} data-off={(!tool.on && at(t, 5)) || undefined}>
                   {tool.logo ? <BrandLogo slug={tool.logo} size={20} className={s.logo} /> : <span className={s.mono}>{tool.mono}</span>}
                   <span>{tool.name}</span>
                   <em>{tool.on ? "Selected" : "Not needed"}</em>
@@ -277,7 +289,7 @@ export function IntelligenceEngine() {
             <table className={s.perms}>
               <tbody>
                 {PERMS.map((p, i) => (
-                  <tr key={p.scope} data-shown={at(t, 2 + i * 4)} data-verdict={p.verdict}>
+                  <tr key={p.scope} data-shown={at(t, i)} data-verdict={p.verdict}>
                     <td>
                       <code>{p.scope}</code>
                     </td>
@@ -293,8 +305,7 @@ export function IntelligenceEngine() {
           {cur.id === "execute" && (
             <ol className={s.exec}>
               {EXEC.map((e, i) => {
-                const startAt = 4 + i * 6;
-                const shown = t >= startAt && (i < 3 || approved);
+                const shown = t >= execAt(i) && (i < 3 || approved);
                 const isHold = e.hold && !approved;
                 return (
                   <li key={e.call} data-shown={shown || undefined} data-hold={(e.hold && shown && isHold) || undefined} data-ok={(shown && !isHold) || undefined}>
@@ -316,7 +327,7 @@ export function IntelligenceEngine() {
           {cur.id === "record" && (
             <ol className={s.log}>
               {LOG.map(([time, kind, text], i) => (
-                <li key={time + kind} data-kind={kind} data-shown={at(t, 1 + i * 3)}>
+                <li key={time + kind} data-kind={kind} data-shown={at(t, i)}>
                   <time>{time}</time>
                   <span>{kind}</span>
                   {text}
@@ -333,7 +344,7 @@ export function IntelligenceEngine() {
                   { logo: "googlecalendar" as LogoSlug, t: "Call booked", d: "Thursday 10:30 with AE West" },
                   { logo: "hubspot" as LogoSlug, t: "Deal opened", d: "Discovery stage, full run attached" },
                 ].map((o, i) => (
-                  <li key={o.t} data-shown={at(t, 2 + i * 4)}>
+                  <li key={o.t} data-shown={at(t, i)}>
                     <BrandLogo slug={o.logo} size={20} className={s.logo} />
                     <span>
                       <b>{o.t}</b>
@@ -342,8 +353,8 @@ export function IntelligenceEngine() {
                   </li>
                 ))}
               </ul>
-              <p className={s.receipt} data-shown={at(t, 14)}>
-                Run 1042 · 7 steps · 1 approval · 0 policy exceptions
+              <p className={s.receipt} data-shown={at(t, 4)}>
+                7 steps · 1 approval · 0 policy exceptions
               </p>
             </div>
           )}
@@ -351,9 +362,7 @@ export function IntelligenceEngine() {
 
         {/* Plain English: what is happening, for anyone. */}
         <aside className={s.plain}>
-          <p className={s.label}>
-            In plain English <span>{stage + 1} / {STAGES.length}</span>
-          </p>
+          <p className={s.label}>In plain English</p>
           <p className={s.plainText} aria-live={playing ? "off" : "polite"}>
             {cur.plain}
           </p>
@@ -401,6 +410,26 @@ export function IntelligenceEngine() {
             </li>
           ))}
         </ol>
+        {/* Phone only: the nine segments are too narrow to tap, so they become a
+            progress line (a picture, not controls) and two full-size buttons
+            step through the run. */}
+        <ol className={s.dots} aria-hidden="true">
+          {STAGES.map((st, i) => (
+            <li key={st.id} data-past={i < stage || undefined} style={{ "--p": i === stage ? Math.min(1, t / st.ticks) : i < stage ? 1 : 0 } as CSSProperties} />
+          ))}
+        </ol>
+        <div className={s.stepper}>
+          <button type="button" onClick={() => pick(Math.max(0, stage - 1))} disabled={stage === 0} aria-label="Previous stage">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => pick(Math.min(STAGES.length - 1, stage + 1))} disabled={stage === STAGES.length - 1} aria-label="Next stage">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );

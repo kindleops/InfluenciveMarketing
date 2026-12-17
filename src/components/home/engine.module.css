@@ -1,5 +1,5 @@
 /* The intelligence engine: an operating-system window. Hairline structure,
-   one lit thing at a time, colour reserved for state (model, person, ok). */
+   one lit thing at a time, color reserved for state (model, person, ok). */
 
 .engine {
   --e-line: rgb(255 255 255 / 0.07);
@@ -13,7 +13,7 @@
   --e-deny: #ff8a7a;
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 14px;
   background:
     linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0) 140px),
     #0d0e11;
@@ -77,17 +77,12 @@
   height: 7px;
   border-radius: 50%;
   background: var(--e-accent);
-  box-shadow: 0 0 10px var(--e-accent);
-  animation: pulse 1.4s ease-in-out infinite;
 }
 .status[data-state="hold"] i {
   background: var(--e-warn);
-  box-shadow: 0 0 10px var(--e-warn);
 }
 .status[data-state="done"] i {
   background: var(--e-ok);
-  box-shadow: 0 0 10px var(--e-ok);
-  animation: none;
 }
 @keyframes pulse {
   50% {
@@ -99,7 +94,7 @@
 .body {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr) 230px;
-  min-height: 380px;
+  min-height: 340px;
 }
 .objective,
 .plain {
@@ -160,7 +155,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--e-line);
   opacity: 0.25;
-  transition: opacity 500ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out);
 }
 .ctx[data-shown] {
   opacity: 1;
@@ -218,7 +213,7 @@
   gap: 14px;
   min-width: 0;
   padding: 18px 22px 22px;
-  animation: scene-in 520ms var(--ease-out) both;
+  animation: scene-in 260ms var(--ease-out) both;
 }
 @keyframes scene-in {
   from {
@@ -254,8 +249,8 @@
 .outcome li,
 .receipt {
   transition:
-    opacity 420ms var(--ease-out),
-    transform 420ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 .kv > div:not([data-shown]),
 .sources li:not([data-shown]),
@@ -341,7 +336,7 @@
   grid-template-columns: 120px minmax(0, 1fr);
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: rgb(255 255 255 / 0.025);
   box-shadow: inset 0 0 0 1px var(--e-line);
 }
@@ -373,7 +368,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: rgb(255 255 255 / 0.025);
   box-shadow: inset 0 0 0 1px var(--e-line);
 }
@@ -416,7 +411,7 @@
   align-items: center;
   gap: 12px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--e-ink);
   background: rgb(255 255 255 / 0.025);
   box-shadow: inset 0 0 0 1px var(--e-line);
@@ -516,11 +511,11 @@
   box-shadow: inset 0 1px 0 var(--e-line), inset 0 -1px 0 var(--e-line);
 }
 .perms td:first-child {
-  border-radius: 10px 0 0 10px;
+  border-radius: 8px 0 0 8px;
   box-shadow: inset 1px 1px 0 var(--e-line), inset 0 -1px 0 var(--e-line);
 }
 .perms td:last-child {
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 8px 8px 0;
   text-align: right;
   box-shadow: inset -1px 1px 0 var(--e-line), inset 0 -1px 0 var(--e-line);
 }
@@ -563,7 +558,7 @@
   column-gap: 12px;
   row-gap: 8px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: rgb(255 255 255 / 0.025);
   box-shadow: inset 0 0 0 1px var(--e-line);
 }
@@ -828,6 +823,124 @@
   .crumbs > i:first-of-type,
   .crumbs > i:first-of-type + * {
     display: none;
+  }
+}
+
+/* The phone stepper: hidden unless the rail's segments are too small to tap.
+   There the segments give way to a progress line drawn from the same values. */
+.stepper,
+.dots {
+  display: none;
+}
+@media (max-width: 720px) {
+  .scene {
+    min-height: 300px;
+  }
+  .rail {
+    gap: 8px;
+    padding: 8px;
+  }
+  .play {
+    width: 46px;
+    height: 46px;
+  }
+  .stages {
+    display: none;
+  }
+  .dots {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dots li {
+    position: relative;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+  .dots li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--e-accent);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 120ms linear;
+  }
+  .dots li[data-past]::after {
+    background: rgb(143 155 255 / 0.5);
+  }
+  /* What was found sits under its source instead of squeezing beside it. */
+  .sources li {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .found {
+    grid-column: 2;
+    text-align: left;
+  }
+  .stepper {
+    display: flex;
+    flex: none;
+    gap: 6px;
+  }
+  .stepper button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--e-ink);
+    background: rgb(255 255 255 / 0.06);
+    cursor: pointer;
+  }
+  .stepper button:disabled {
+    color: var(--e-ink-3);
+    cursor: default;
+  }
+  .stepper button:focus-visible {
+    outline: 2px solid var(--e-accent);
+    outline-offset: 2px;
+  }
+  .stepper svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* The narrowest phones: a permission's verdict stays beside its scope when
+   both fit and wraps under it when they do not, never past the frame's edge. */
+@media (max-width: 400px) {
+  .perms,
+  .perms tbody {
+    display: block;
+  }
+  .perms tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px 12px;
+    margin-bottom: 6px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.025);
+    box-shadow: inset 0 0 0 1px var(--e-line);
+  }
+  .perms td,
+  .perms td:first-child,
+  .perms td:last-child {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
   }
 }
 

@@ -985,3 +985,51 @@
     font-size: 0.75rem;
   }
 }
+
+/* Phones: the hero pill's link is a full 44px tall; the pill is drawn inside
+   it at its usual size, so it looks the same and is easy to tap. */
+@media (max-width: 640px) {
+  .pill {
+    position: relative;
+    isolation: isolate;
+    min-height: 44px;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .pill::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(12px);
+    transition: background 200ms, box-shadow 200ms;
+  }
+  .pill:hover {
+    background: none;
+    box-shadow: none;
+  }
+  .pill:hover::after {
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(143 155 255 / 0.4);
+  }
+}
+/* The narrowest phones: the arrow gives way so the whole pill sits inside the gutters. */
+@media (max-width: 359px) {
+  .pill {
+    max-width: 100%;
+    gap: 0.35rem;
+    padding-right: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .pillTag {
+    padding-inline: 0.45rem;
+  }
+  .pill svg {
+    display: none;
+  }
+}
