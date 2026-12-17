@@ -1,0 +1,123 @@
+/* The journey as a column of selects, each a touch with its distance from
+   the sale; the five models as stacked bars, one color per channel, the
+   same colors as the conversion paths in the film above. */
+.path {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+.path legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #15161a;
+}
+.touch {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.touch span {
+  font-size: 0.8125rem;
+  color: #5f6167;
+}
+.touch select {
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgb(21 22 26 / 0.18);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: #15161a;
+}
+.touch select:focus-visible {
+  outline: none;
+  border-color: #2f45c8;
+  box-shadow: 0 0 0 3px rgb(47 69 200 / 0.15);
+}
+.models {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.models li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.modelName {
+  font-size: 0.875rem;
+  color: #3a3c42;
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stack span {
+  flex-basis: 0;
+  transition: flex-grow 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.8125rem;
+  color: #3a3c42;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.stack [data-ch="Paid social"],
+.legend [data-ch="Paid social"] i {
+  background: #c5221f;
+}
+.stack [data-ch="Paid search"],
+.legend [data-ch="Paid search"] i {
+  background: #1a73e8;
+}
+.stack [data-ch="Organic search"],
+.legend [data-ch="Organic search"] i {
+  background: #188038;
+}
+.stack [data-ch="Email"],
+.legend [data-ch="Email"] i {
+  background: #b06000;
+}
+.stack [data-ch="Direct"],
+.legend [data-ch="Direct"] i {
+  background: #5f6368;
+}
+.stack [data-ch="Referral"],
+.legend [data-ch="Referral"] i {
+  background: #8430ce;
+}
+@media (max-width: 420px) {
+  .touch,
+  .models li {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack span {
+    transition: none;
+  }
+}
