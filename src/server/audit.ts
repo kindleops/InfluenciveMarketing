@@ -60,9 +60,25 @@ export async function assertPublicUrl(raw: string): Promise<URL> {
   return url;
 }
 
+/**
+ * Limits for one audit. The defaults are the staff audit's; the public check
+ * on /services/seo (src/server/seo-live-check.ts) passes tighter ones and
+ * listens to each read as it finishes.
+ */
+export type AuditOptions = {
+  timeoutMs?: number;
+  maxBytes?: number;
+  /** Called after each of the three reads, in order, with what it found. */
+  onRead?: (read: AuditRead) => void;
+};
+export type AuditRead =
+  | { file: "robots"; ok: boolean; ms: number; status: number | null }
+  | { file: "homepage"; ok: boolean; ms: number; status: number | null; bytes: number }
+  | { file: "sitemap"; ok: boolean; ms: number; status: number | null; urls: number | null };
+
 /** One bounded, SSRF-guarded GET (see src/server/net/safeFetch.ts). */
-async function get(url: URL): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
-  const r = await safeFetch(url, { timeoutMs: TIMEOUT, maxBytes: MAX_BYTES, userAgent: UA });
+async function get(url: URL, o: AuditOptions = {}): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
+  const r = await safeFetch(url, { timeoutMs: o.timeoutMs ?? TIMEOUT, maxBytes: o.maxBytes ?? MAX_BYTES, userAgent: UA });
   return { res: { status: r.status, ok: r.status >= 200 && r.status < 300, headers: new Headers(r.headers) }, body: r.body, url: r.url, ms: r.ms };
 }
 
@@ -180,12 +196,15 @@ export function analyze(requestedUrl: string, finalUrl: string, html: string, ht
   return { method: "public-v1", requestedUrl, finalUrl, fetchedAt, http, page, robots, sitemap, technology, findings: F, unknowns, summary, analysis: "audit-findings@2", detailed: v2.findings, passed: v2.passed };
 }
 
-export async function auditWebsite(rawUrl: string): Promise<AuditResult> {
+export async function auditWebsite(rawUrl: string, o: AuditOptions = {}): Promise<AuditResult> {
   const start = await assertPublicUrl(rawUrl);
   const origin = `${start.protocol}//${start.host}`;
   const robots: AuditResult["robots"] = { found: false, disallowAll: false, sitemaps: [] };
+  const t0 = Date.now();
+  let robotsStatus: number | null = null;
   try {
-    const r = await get(new URL("/robots.txt", origin));
+    const r = await get(new URL("/robots.txt", origin), o);
+    robotsStatus = r.res.status;
     if (r.res.ok && !/<html/i.test(r.body.slice(0, 200))) {
       robots.found = true;
       robots.sitemaps = [...r.body.matchAll(/^sitemap:\s*(\S+)/gim)].map((m) => m[1]).slice(0, 5);
@@ -193,12 +212,14 @@ export async function auditWebsite(rawUrl: string): Promise<AuditResult> {
       robots.disallowAll = groups.some((g) => /user-agent:\s*\*/i.test(g) && /^disallow:\s*\/\s*$/im.test(g));
     }
   } catch {}
+  o.onRead?.({ file: "robots", ok: robots.found, ms: Date.now() - t0, status: robotsStatus });
   const base = { requestedUrl: rawUrl, finalUrl: start.toString(), http: { status: 0, ms: 0, bytes: 0, https: start.protocol === "https:", headers: {} }, robots };
   if (robots.disallowAll) {
     const empty = analyze(rawUrl, start.toString(), "", base.http, robots, { found: false, url: null, urls: null });
     return { ...empty, blocked: "robots.txt disallows crawling; the homepage was not fetched.", findings: empty.findings.filter((f) => f.title === "robots.txt blocks all crawlers"), summary: "robots.txt asks crawlers not to read this site, so the audit stopped there." };
   }
-  const home = await get(start);
+  const home = await get(start, o);
+  o.onRead?.({ file: "homepage", ok: home.res.ok, ms: home.ms, status: home.res.status, bytes: Buffer.byteLength(home.body) });
   const headers: Record<string, string> = {};
   for (const k of ["server", "x-powered-by", "content-type", "cache-control", "strict-transport-security", "content-security-policy", "content-encoding", "x-robots-tag"]) {
     const v = home.res.headers.get(k);
@@ -206,13 +227,17 @@ export async function auditWebsite(rawUrl: string): Promise<AuditResult> {
   }
   const http = { status: home.res.status, ms: home.ms, bytes: Buffer.byteLength(home.body), https: home.url.protocol === "https:", headers };
   const sitemap: AuditResult["sitemap"] = { found: false, url: robots.sitemaps[0] ?? new URL("/sitemap.xml", origin).toString(), urls: null };
+  const t1 = Date.now();
+  let sitemapStatus: number | null = null;
   try {
-    const s = await get(new URL(sitemap.url!));
+    const s = await get(new URL(sitemap.url!), o);
+    sitemapStatus = s.res.status;
     if (s.res.ok && /<(urlset|sitemapindex)/i.test(s.body)) {
       sitemap.found = true;
       sitemap.urls = (s.body.match(/<loc>/gi) ?? []).length;
     }
   } catch {}
+  o.onRead?.({ file: "sitemap", ok: sitemap.found, ms: Date.now() - t1, status: sitemapStatus, urls: sitemap.urls });
   if (!home.res.ok) throw new Error(`The homepage answered ${home.res.status}.`);
   return analyze(rawUrl, home.url.toString(), home.body, http, robots, sitemap);
 }
