@@ -1,0 +1,338 @@
+/* The growth pages' hero film: a graphite chrome that carries the client's
+   account and the tools the work runs in, over a canvas where each tool is
+   drawn as itself, light, on the dark page. One light from above and to the
+   left catches the chrome's top edge and the canvas's near corner; the
+   frame's shadow falls down and to the right, away from it. Radii, shadow
+   and motion from docs/creative/VISUAL-SYSTEM.md. */
+.stage {
+  position: relative;
+  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+.film {
+  --f-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --f-chrome: #1d2026;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  border-radius: 14px;
+  color: #1f1f1f;
+  background: #f6f5f2;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 62px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(100deg, #2a2d34, var(--f-chrome) 55%, #191b20);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #eef0f4;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.favicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tint);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff;
+}
+.accountText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.accountName {
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.accountHost {
+  font-size: 12px;
+  color: rgb(238 240 244 / 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The tools: one segmented control, the open tool lifted onto the canvas's light. */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+  min-height: 46px;
+  padding: 5px 14px 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  color: rgb(238 240 244 / 0.76);
+  transition:
+    background-color 200ms var(--f-ease),
+    color 200ms var(--f-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:hover {
+  color: #fff;
+}
+.tab[aria-selected="true"] {
+  color: #17181c;
+  background: #f6f5f2;
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.7);
+}
+.tab:focus-visible {
+  outline: 2px solid #8fa0ff;
+  outline-offset: 2px;
+}
+.tabMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.tabText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.tabLabel {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.short {
+  display: none;
+}
+.tabCaption {
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0.86;
+}
+.tab[aria-selected="true"] .tabCaption {
+  color: #55575e;
+  opacity: 1;
+}
+.tabTrack {
+  position: absolute;
+  left: 46px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  overflow: hidden;
+}
+.tab[aria-selected="true"] .tabTrack {
+  background: rgb(0 0 0 / 0.07);
+}
+.tabTrack span {
+  display: block;
+  height: 100%;
+  background: #aeb6c8;
+  transform-origin: left;
+  transition: transform 220ms var(--f-ease);
+}
+.tab[aria-selected="true"] .tabTrack span {
+  background: #2b2e36;
+}
+.film[data-still] .tabTrack {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: rgb(238 240 244 / 0.8);
+  transition:
+    background-color 180ms var(--f-ease),
+    color 180ms var(--f-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.play:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.play:focus-visible {
+  outline: 2px solid #8fa0ff;
+  outline-offset: -2px;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  contain: layout style;
+  visibility: hidden;
+}
+.layer[data-on] {
+  visibility: visible;
+}
+
+/* The pointer: a person's hand on the controls, never a spotlight. */
+.cursor {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(60%, 70%);
+  transition:
+    transform 560ms cubic-bezier(0.45, 0.05, 0.2, 1),
+    opacity 200ms var(--f-ease);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
+}
+.cursorArrow {
+  display: block;
+  transform-origin: 2px 2px;
+}
+.cursorArrow[data-press] {
+  animation: press 260ms var(--f-ease);
+}
+@keyframes press {
+  40% {
+    transform: scale(0.82);
+  }
+}
+
+@media (max-width: 1159px) {
+  .tab {
+    min-width: 0;
+    padding-right: 12px;
+  }
+  .tabCaption {
+    display: none;
+  }
+  .tab {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+  .tabTrack {
+    left: 10px;
+    right: 10px;
+    bottom: 3px;
+  }
+}
+@media (max-width: 900px) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+
+/* Phone: the account and the play button share the top line; the tools take a row of their own. */
+@media (max-width: 640px) {
+  .film {
+    height: 540px;
+  }
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "account controls"
+      "tabs tabs";
+    gap: 2px 8px;
+    padding: 4px 4px 8px 12px;
+  }
+  .account {
+    grid-area: account;
+  }
+  .controls {
+    grid-area: controls;
+  }
+  .tabs {
+    grid-area: tabs;
+    justify-self: stretch;
+    margin-right: 8px;
+  }
+  .tab {
+    flex: 1;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 6px 10px;
+  }
+  .tabMark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .tabLabel {
+    font-size: 13px;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+  .tabTrack span,
+  .cursor {
+    transition: none;
+  }
+}
