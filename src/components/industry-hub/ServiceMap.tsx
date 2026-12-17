@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import s from "./map.module.css";
+import { HUB_SHOW } from "./OfferCard";
 
 /*
  * The service map: a chooser of services down the side and a stage that
@@ -15,7 +16,8 @@ import s from "./map.module.css";
  * first frame until the map is on screen and hydrated (data-run). The map
  * then plays on its own, moment after moment, pausing while a pointer or
  * focus is on it, off screen or in a background tab; choosing a service or
- * pressing Pause hands it to the visitor. A cursor walks each moment's
+ * pressing Pause hands it to the visitor, as does the offer card's link
+ * back to a moment (a "hub:show" event). A cursor walks each moment's
  * cues (data-cue, data-at) so the clicking and dragging is visible.
  * With reduced motion nothing plays: each moment shows its finished state.
  */
@@ -153,6 +155,24 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
     setPaused(false);
     go(i);
   };
+
+  // The offer card's way back: show the named moment (or just the map) and bring the map into view.
+  useEffect(() => {
+    const show = (e: Event) => {
+      const want = (e as CustomEvent<{ id?: string }>).detail?.id;
+      const i = want ? moments.findIndex((m) => m.id === want) : -1;
+      if (i >= 0) {
+        setPlaying(false);
+        setPaused(false);
+        go(i);
+      }
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      list.current?.querySelector<HTMLElement>(`[data-index="${i >= 0 ? i : index}"]`)?.focus({ preventScroll: true });
+    };
+    window.addEventListener(HUB_SHOW, show);
+    return () => window.removeEventListener(HUB_SHOW, show);
+  }, [moments, go, index]);
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = moments.length;

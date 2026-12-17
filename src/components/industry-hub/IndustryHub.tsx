@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { Faq, OnwardGroups, Page } from "@/components/kit/Kit";
 import { fullOffer, serviceLink } from "./links";
+import { OfferCard, type OfferWhere } from "./OfferCard";
 import { ServiceMap } from "./ServiceMap";
 import type { IndustryHub } from "./types";
 import s from "./hub.module.css";
@@ -14,7 +16,8 @@ import s from "./hub.module.css";
  *  2. How the services connect, through the industry's own artefact.
  *  3. The offer: every published service, grouped by the stage of the
  *     customer's year it serves, each linking on (to the
- *     service-for-industry page where one exists).
+ *     service-for-industry page where one exists), and each pointing back
+ *     to the moment of the map that shows it (./OfferCard.tsx).
  *  4. Questions and the onward index, then the close.
  *
  * Everything industry-specific comes from the definition (./types.ts);
@@ -39,6 +42,8 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
     links: mo.services.map((svc) => serviceLink(svc, def.industry)).map((l) => ({ href: l.href, name: l.name })),
   }));
   const offer = fullOffer(def.offer.groups, def.industry);
+  // Which moment of the map shows each service, for the offer card's link back to it.
+  const where: OfferWhere = Object.fromEntries(def.moments.flatMap((mo) => mo.services.map((svc) => [svc, { id: mo.id, label: mo.label }])));
 
   return (
     <Page className={def.className}>
@@ -96,7 +101,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
       <section id="offer" className={s.offer} aria-labelledby="offer-title">
         <div className={s.wrap}>
           {/* The offer set like a menu card under a lamp: each course a stage of the customer's year. */}
-          <div className={s.card}>
+          <OfferCard where={where}>
             <header className={s.offerHead}>
               <h2 id="offer-title" className={s.offerTitle}>
                 {def.offer.title}
@@ -104,14 +109,14 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
               <p className={s.offerLead}>{def.offer.lead}</p>
             </header>
             <div className={s.groups}>
-              {offer.map((g) => (
-                <div key={g.title} className={s.group}>
+              {offer.map((g, i) => (
+                <div key={g.title} className={s.group} style={{ "--i": i } as CSSProperties}>
                   <h3 className={s.groupTitle}>{g.title}</h3>
                   {g.line && <p className={s.groupLine}>{g.line}</p>}
                   <ul role="list" className={s.items}>
                     {g.items.map((it) => (
                       <li key={it.service}>
-                        <Link href={it.href} className={s.item} data-service={it.service}>
+                        <Link href={it.href} className={s.item} data-service={it.service} data-moment={where[it.service]?.id}>
                           {it.name}
                           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                             <path d="M1 6h9.2M6.4 1.8 10.6 6l-4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -123,7 +128,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
                 </div>
               ))}
             </div>
-          </div>
+          </OfferCard>
         </div>
       </section>
 

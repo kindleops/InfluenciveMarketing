@@ -310,6 +310,65 @@
 .item:hover svg,
 .item:focus-visible svg { translate: 0 0; opacity: 0.8; }
 .item:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; border-radius: 4px; }
+/* Lit with the service under the pointer: the others its moment of the map shows. */
+.item[data-lit]::after { transform: scaleX(1); background: rgb(240 212 166 / 0.28); }
+.item[data-lit] { color: #f3eadb; }
+.item[data-lit]:hover::after,
+.item[data-lit]:focus-visible::after { background: rgb(240 212 166 / 0.5); }
+
+/* The card's foot: which moment of the map shows the service in hand, and the way back to it. */
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  padding-top: 18px;
+  border-top: 1px solid rgb(240 212 166 / 0.14);
+}
+.cardHint {
+  font-family: var(--hub-serif, var(--font-sans));
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--k-ink-2);
+}
+.cardHint b { font-weight: 400; color: #e9d5ae; }
+.cardShow {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(240 212 166 / 0.26);
+  border-radius: 999px;
+  background: transparent;
+  color: #f3eadb;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms var(--k-ease), border-color 200ms var(--k-ease);
+}
+.cardShow:hover { background: rgb(240 212 166 / 0.08); border-color: rgb(240 212 166 / 0.42); }
+.cardShow:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+
+/* The entry, once: each course is set down on the card in turn, 55ms apart. */
+.card[data-entry="armed"] .group,
+.card[data-entry="armed"] .cardFoot { opacity: 0; }
+.card[data-entry="seen"] .group {
+  animation: course 560ms var(--k-ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 55ms);
+}
+.card[data-entry="seen"] .cardFoot { animation: course 560ms var(--k-ease) 420ms both; }
+@keyframes course {
+  from { opacity: 0; translate: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card[data-entry] .group,
+  .card[data-entry] .cardFoot { animation: none; opacity: 1; }
+}
 
 /* ---- Questions and the onward index ----------------------------------- */
 .questions {
@@ -444,4 +503,6 @@
   .groupLine { display: none; }
   .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin-top: 4px; }
   .item { font-size: 0.9375rem; line-height: 1.25; padding: 4px 0; }
+  .cardFoot { flex-direction: column; align-items: flex-start; margin-top: 16px; }
+  .cardHint { font-size: 1rem; }
 }
