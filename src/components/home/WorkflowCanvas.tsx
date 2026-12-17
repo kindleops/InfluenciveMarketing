@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { LOGOS, type LogoSlug } from "@/content/logos";
@@ -16,6 +16,8 @@ import s from "./canvas.module.css";
  * people, companies and records are an example, labeled as such in the
  * toolbar.
  */
+
+const OWNER = "Lena Okafor";
 
 type Route = "high" | "routine";
 type Id = "trigger" | "enrich" | "classify" | "review" | "deal" | "draft" | "send";
@@ -113,7 +115,7 @@ const NODES: Node[] = [
     io: {
       high: [
         ["deal", "Bellweir · Discovery"],
-        ["owner", "Lena Okafor"],
+        ["owner", OWNER],
         ["event", "Thu 17 · 10:30"],
       ],
       routine: [],
@@ -177,7 +179,7 @@ function beats(route: Route): Beat[] {
   const out: Beat[] = [];
   PATH[route].forEach((id, i) => {
     if (id === "review") {
-      out.push({ at: i, kind: "wait", ms: 1900 });
+      out.push({ at: i, kind: "wait", ms: 3200 });
       out.push({ at: i, kind: "approve", ms: 900 });
     } else out.push({ at: i, kind: "run", ms: RUN_MS[id] });
     if (i < PATH[route].length - 1) out.push({ at: i, kind: "edge", ms: 560 });
@@ -204,13 +206,19 @@ function Tile({ icon }: { icon: LogoSlug | "slack" }) {
   );
 }
 
+function Check() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+    </svg>
+  );
+}
+
 function StatusMark({ st, ms }: { st: Status; ms: string }) {
   if (st === "done")
     return (
       <span className={s.st} data-st="done">
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-        </svg>
+        <Check />
         {ms}
       </span>
     );
@@ -243,7 +251,7 @@ function StatusMark({ st, ms }: { st: Status; ms: string }) {
   );
 }
 
-function Approval({ st }: { st: Status }) {
+function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove: () => void }) {
   const decided = st === "done";
   return (
     <div className={s.slack} data-decided={decided || undefined}>
@@ -260,36 +268,62 @@ function Approval({ st }: { st: Status }) {
       <p>
         <b>High-value lead:</b> Bellweir Logistics, 50–200 staff, wants a demo. Create the deal and book a discovery call?
       </p>
-      <div className={s.slackBtns}>
-        <span data-primary="" data-pressed={st === "done" || undefined}>
-          Approve
-        </span>
-        <span>Edit first</span>
-      </div>
-      <p className={s.slackDone}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-        </svg>
-        Approved by Lena Okafor
-      </p>
+      {decided ? (
+        <p className={s.slackDone}>
+          <Check />
+          Approved by {you ? "you" : OWNER}
+        </p>
+      ) : (
+        <div className={s.slackBtns}>
+          <button type="button" disabled={st !== "waiting"} onClick={onApprove}>
+            Approve
+          </button>
+          <small>or reply in thread to change it</small>
+        </div>
+      )}
     </div>
   );
 }
+
+/* Where each node sits on the board, for the minimap: left and width as a
+   share of the board, top and height in board pixels. */
+const MAP: Record<Id, [number, number]> = {
+  trigger: [1.6, 196],
+  enrich: [21.8, 196],
+  classify: [42, 196],
+  review: [62.2, 26],
+  deal: [82.4, 26],
+  draft: [62.2, 364],
+  send: [82.4, 364],
+};
+const BOARD_H = 592;
+const ZOOMS = [0.8, 0.9, 1, 1.1, 1.2];
+
+type Past = { id: number; route: Route; res: "ok" | "retry" | "stop"; t: string };
+const SAMPLE: Record<Route, string> = { high: "High-value lead", routine: "Routine question" };
+const took = (route: Route, you: boolean) => (route === "routine" ? "4.7 s" : you ? "5.8 s" : "45 s");
 
 export function WorkflowCanvas() {
   const reduced = useReducedMotion();
   const [route, setRoute] = useState<Route>("high");
   const [pos, setPos] = useState(REST.high);
-  const [run, setRun] = useState(4811);
+  const [run, setRun] = useState(4812);
+  const [you, setYou] = useState(false);
+  const [past, setPast] = useState<Past[]>([
+    { id: 4811, route: "routine", res: "ok", t: "4.7 s" },
+    { id: 4810, route: "high", res: "ok", t: "1m 52s" },
+    { id: 4809, route: "routine", res: "retry", t: "6.9 s" },
+  ]);
+  const [zoom, setZoom] = useState(2);
   const [live, setLive] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLDivElement>(null);
+  const board = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<Record<string, string>>({});
 
   // Edges follow the nodes: measured from the laid-out cards, so the graph
   // stays wired at every width the canvas renders at.
   const measure = useCallback(() => {
-    const c = canvas.current;
+    const c = board.current;
     if (!c) return;
     const box = (id: string) => c.querySelector<HTMLElement>(`[data-node="${id}"]`);
     const next: Record<string, string> = {};
@@ -300,9 +334,9 @@ export function WorkflowCanvas() {
       const x1 = A.offsetLeft + A.offsetWidth;
       // A fork leaves from the output port for its branch.
       const port = A.querySelector<HTMLElement>(`[data-port="${b}"]`);
-      const y1 = A.offsetTop + (port ? port.offsetTop + port.offsetHeight / 2 : 22);
+      const y1 = A.offsetTop + (port ? port.offsetTop + port.offsetHeight / 2 : 26);
       const x2 = B.offsetLeft;
-      const y2 = B.offsetTop + 22;
+      const y2 = B.offsetTop + 26;
       const dx = Math.max(24, (x2 - x1) / 2);
       next[a + b] = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
     }
@@ -310,12 +344,12 @@ export function WorkflowCanvas() {
   }, []);
   useLayoutEffect(() => {
     measure();
-    const c = canvas.current;
+    const c = board.current;
     if (!c || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(c);
     return () => ro.disconnect();
-  }, [measure]);
+  }, [measure, route]);
 
   useEffect(() => {
     const el = wrap.current;
@@ -326,27 +360,40 @@ export function WorkflowCanvas() {
   }, [reduced]);
 
   // The clock: one beat at a time, looping into a fresh run after the hold.
+  // A finished run moves into the executions tray.
   useEffect(() => {
     if (!live || reduced) return;
     const beat = BEATS[route][pos];
     const t = window.setTimeout(() => {
       if (pos >= REST[route]) {
-        setRun((r) => r + 1);
+        setPast((p) => [{ id: run, route, res: "ok" as const, t: took(route, you) }, ...p].slice(0, 3));
+        setRun(run + 1);
+        setYou(false);
         setPos(0);
       } else setPos(pos + 1);
     }, beat.ms);
     return () => window.clearTimeout(t);
-  }, [live, reduced, route, pos]);
+  }, [live, reduced, route, pos, run, you]);
 
   const pick = (r: Route) => {
     if (r === route) return;
+    // The run in flight is stopped for the new test, and says so in the tray.
+    const doneRun = BEATS[route][pos].kind === "hold";
+    setPast((p) => [{ id: run, route, res: doneRun ? ("ok" as const) : ("stop" as const), t: took(route, you) }, ...p].slice(0, 3));
     setRoute(r);
     setRun((n) => n + 1);
+    setYou(false);
     setPos(live && !reduced ? 0 : REST[r]);
   };
 
   const beat = BEATS[route][pos];
   const path = PATH[route];
+  // The owner's approval continues the run; a visitor can give it too.
+  const approve = () => {
+    if (beat.kind !== "wait") return;
+    setYou(true);
+    setPos(pos + 1);
+  };
   const status = (id: Id): Status => {
     const i = path.indexOf(id);
     if (i < 0) return "skipped";
@@ -367,42 +414,27 @@ export function WorkflowCanvas() {
   const current = NODES.find((n) => n.id === path[beat.at])!;
   const summary =
     beat.kind === "hold"
-      ? `Succeeded · 5 of 5 steps`
+      ? `Succeeded · ${took(route, you)}`
       : beat.kind === "wait"
-        ? "Waiting on Lena Okafor in Slack"
+        ? `Waiting on ${OWNER} in Slack`
         : `Running · ${current.title}`;
+  const stKey = beat.kind === "hold" ? "done" : beat.kind === "wait" ? "waiting" : "running";
 
   let tokenPath: string | undefined;
   if (beat.kind === "edge") tokenPath = paths[path[beat.at] + path[beat.at + 1]];
 
-  const nodeEl = (n: Node): ReactNode => {
+  // On a phone the graph is a list of steps, with the step in focus opened
+  // below it; at rest that is the decision the run turned on.
+  const focus: Id = beat.kind === "hold" ? (route === "high" ? "review" : "draft") : path[beat.at];
+
+  const ms = (n: Node) => (n.id === "review" && you ? "3 s" : n.ms);
+
+  const body = (n: Node) => {
     const st = status(n.id);
-    const on = st !== "skipped";
     return (
-      <li
-        key={n.id}
-        className={s.node}
-        data-node={n.id}
-        data-on={on || undefined}
-        data-st={st}
-        data-human={n.id === "review" || undefined}
-        aria-hidden={!on || undefined}
-      >
-        <div className={s.nHead}>
-          <span className={s.tiles}>
-            {n.icons.map((ic) => (
-              <Tile key={ic} icon={ic} />
-            ))}
-          </span>
-          <span className={s.nTitle}>
-            <b>{n.title}</b>
-            <small>
-              {n.app} · {n.op}
-            </small>
-          </span>
-        </div>
+      <>
         {n.id === "review" ? (
-          <Approval st={st} />
+          <Approval st={st} you={you} onApprove={approve} />
         ) : (
           <dl className={s.io}>
             {(n.io[route].length ? n.io[route] : n.io[n.route ?? route]).map(([k, v]) => (
@@ -425,13 +457,27 @@ export function WorkflowCanvas() {
             </span>
           </div>
         )}
-        <div className={s.nFoot}>
-          <span>{n.id === "trigger" ? "Trigger" : n.id === "review" ? "Human step" : "1 item"}</span>
-          <StatusMark st={st} ms={n.ms} />
-        </div>
-      </li>
+      </>
     );
   };
+
+  const head = (n: Node) => (
+    <div className={s.nHead}>
+      <span className={s.tiles}>
+        {n.icons.map((ic) => (
+          <Tile key={ic} icon={ic} />
+        ))}
+      </span>
+      <span className={s.nTitle}>
+        <b>{n.title}</b>
+        <small>
+          {n.app} · {n.op}
+        </small>
+      </span>
+    </div>
+  );
+
+  const focused = NODES.find((n) => n.id === focus)!;
 
   return (
     <div ref={wrap} className={s.wrap}>
@@ -440,21 +486,16 @@ export function WorkflowCanvas() {
           <span>Workflows</span>
           <i aria-hidden="true">/</i>
           <b>Inbound requests</b>
-          <span className={s.tag}>Example</span>
+          <span className={s.tag}>Test mode</span>
         </div>
         <div className={s.tools}>
           <span className={s.toolLabel} aria-hidden="true">
             Test with
           </span>
           <div className={s.switch} role="radiogroup" aria-label="Run the workflow with">
-            {(
-              [
-                ["high", "High-value lead"],
-                ["routine", "Routine question"],
-              ] as const
-            ).map(([v, label]) => (
+            {(["high", "routine"] as const).map((v) => (
               <button key={v} type="button" role="radio" aria-checked={route === v} onClick={() => pick(v)}>
-                {label}
+                {SAMPLE[v]}
               </button>
             ))}
           </div>
@@ -462,31 +503,108 @@ export function WorkflowCanvas() {
       </div>
 
       <div className={s.scroller}>
-        <div ref={canvas} className={s.canvas} data-route={route}>
-          <svg className={s.edges} aria-hidden="true">
-            {EDGES.map(([a, b, r]) => {
-              const d = paths[a + b];
-              if (!d) return null;
-              return <path key={a + b} d={d} className={s.edge} data-e={edgeOn(a, b)} data-route={r} />;
-            })}
-          </svg>
-          {tokenPath && <i key={`${run}-${pos}`} className={s.token} style={{ offsetPath: `path("${tokenPath}")` } as CSSProperties} aria-hidden="true" />}
-          <ol className={s.nodes} aria-label={`Workflow steps for a ${route === "high" ? "high-value lead" : "routine question"}`}>
-            {NODES.map(nodeEl)}
-          </ol>
+        <div className={s.canvas} data-route={route}>
+          <div ref={board} className={s.board} style={{ "--z": ZOOMS[zoom] } as CSSProperties}>
+            <p className={s.note} aria-hidden="true">
+              Every new Intercom conversation. Leads worth a call wait for the owner in Slack; questions are answered from the docs.
+            </p>
+            <svg className={s.edges} aria-hidden="true">
+              {EDGES.map(([a, b, r]) => {
+                const d = paths[a + b];
+                if (!d) return null;
+                return <path key={a + b} d={d} className={s.edge} data-e={edgeOn(a, b)} data-route={r} />;
+              })}
+            </svg>
+            {tokenPath && <i key={`${run}-${pos}`} className={s.token} style={{ offsetPath: `path("${tokenPath}")` } as CSSProperties} aria-hidden="true" />}
+            <ol className={s.nodes} aria-label={`Workflow steps for a ${route === "high" ? "high-value lead" : "routine question"}`}>
+              {NODES.map((n) => {
+                const st = status(n.id);
+                const on = st !== "skipped";
+                return (
+                  <li
+                    key={n.id}
+                    className={s.node}
+                    data-node={n.id}
+                    data-on={on || undefined}
+                    data-st={st}
+                    data-focus={n.id === focus || undefined}
+                    data-human={n.id === "review" || undefined}
+                    aria-hidden={!on || undefined}
+                  >
+                    {head(n)}
+                    {on && body(n)}
+                    <div className={s.nFoot}>
+                      <span>{n.id === "trigger" ? "Trigger" : n.id === "review" ? "Human step" : "1 item"}</span>
+                      <StatusMark st={st} ms={ms(n)} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className={s.zoom} role="group" aria-label="Zoom">
+            <button type="button" aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => Math.max(0, z - 1))}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 8h9" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Fit to view" disabled={zoom === 2} onClick={() => setZoom(2)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Zoom in" disabled={zoom === ZOOMS.length - 1} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 8h9M8 3.5v9" />
+              </svg>
+            </button>
+          </div>
+          <div className={s.minimap} aria-hidden="true">
+            {NODES.map((n) => (
+              <i
+                key={n.id}
+                data-st={status(n.id)}
+                style={{ left: `${MAP[n.id][0]}%`, top: `${(MAP[n.id][1] / BOARD_H) * 100}%` } as CSSProperties}
+              />
+            ))}
+            <b style={{ "--z": ZOOMS[zoom] } as CSSProperties} />
+          </div>
+
           <p className={s.skipNote} aria-hidden="true">
-            Other branch skipped on this run
+            {route === "high" ? "Answer from docs" : "Slack approval"} skipped on this run
           </p>
+          <div className={s.inspect} data-st={status(focus)}>
+            <div className={s.iHead}>
+              {head(focused)}
+              <StatusMark st={status(focus)} ms={ms(focused)} />
+            </div>
+            {body(focused)}
+          </div>
         </div>
       </div>
 
-      <div className={s.foot} aria-hidden="true">
-        <span className={s.exec}>
-          <b>Run {run}</b>
-          <span data-st={beat.kind === "hold" ? "done" : beat.kind === "wait" ? "waiting" : "running"}>{summary}</span>
-        </span>
-        <span>Errors retry up to 3 times, then go to the owner</span>
-        <span>Every run logged with the model&apos;s reasoning</span>
+      <div className={s.tray} aria-hidden="true">
+        <div className={s.trayHead}>
+          <b>Executions</b>
+          <span>Failed steps retry 3 times, then go to the owner</span>
+        </div>
+        <ol className={s.runs}>
+          <li data-st={stKey}>
+            <b>Run {run}</b>
+            <span>{SAMPLE[route]}</span>
+            <em>{summary}</em>
+          </li>
+          {past.map((r) => (
+            <li key={r.id} data-st={r.res}>
+              <b>Run {r.id}</b>
+              <span>{SAMPLE[r.route]}</span>
+              <em>
+                {r.res === "stop" ? "Stopped for a new test" : r.res === "retry" ? `Retried once · ${r.t}` : <><Check />{r.t}</>}
+              </em>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
