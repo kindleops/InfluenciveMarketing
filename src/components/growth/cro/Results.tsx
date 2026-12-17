@@ -10,7 +10,7 @@ import s from "./results.module.css";
  * Act three: the results, day by day. Variation B leads from the third day,
  * and the interval on the difference says how little that lead means yet:
  * it crosses zero, then narrows. By day 14 it clears zero, but the planned
- * sample is not in, so the call waits. At day 19 the sample is reached, the
+ * sample is not in, so the call waits. At day 21, three full weeks, the sample is reached, the
  * split held, the guardrails did not move, and B ships. The day can be
  * chosen by hand.
  */
@@ -20,7 +20,8 @@ export const RESULT_CUES = [null, "rs-day-1", "rs-day-2", "rs-day-3", null];
 
 const W = 520;
 const H = 230;
-const X = (d: number) => 36 + ((d - 1) / 18) * (W - 56);
+const LAST = TEST.days;
+const X = (d: number) => 36 + ((d - 1) / (LAST - 1)) * (W - 56);
 const Y = (v: number) => 12 + ((30 - v) / 45) * (H - 36);
 const fmt = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
 
@@ -43,7 +44,7 @@ export function ResultsAct({ beat: step, setBeat }: Stage) {
   const shipped = step >= 4;
   const r = READINGS[beat];
   const v = verdict(beat);
-  const shown = ((X(r.day) - X(1)) / (X(19) - X(1))) * 100;
+  const shown = ((X(r.day) - X(1)) / (X(LAST) - X(1))) * 100;
   return (
     <div className={s.app}>
       <header className={s.top}>
@@ -131,9 +132,9 @@ export function ResultsAct({ beat: step, setBeat }: Stage) {
               <polygon points={band} className={s.band} />
               <path d={mid} className={s.mid} />
             </g>
-            <path d={`M${X(19)} 8V${H - 22}`} className={s.plan} />
-            <text x={X(19)} y={H - 6} textAnchor="end" className={s.tick}>
-              Planned sample, day 19
+            <path d={`M${X(LAST)} 8V${H - 22}`} className={s.plan} />
+            <text x={X(LAST)} y={H - 6} textAnchor="end" className={s.tick}>
+              Planned sample, day {LAST}
             </text>
             <text x="36" y={H - 6} className={s.tick}>
               Day 1

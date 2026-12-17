@@ -47,7 +47,7 @@ export function ExperimentAct({ beat }: Stage) {
         </span>
         <b className={s.name}>{TEST.name}</b>
         <span className={s.status} data-running={running ? "" : undefined}>
-          {running ? "Running · day 1 of 19" : "Draft"}
+          {running ? `Running · day 1 of ${TEST.days}` : "Draft"}
         </span>
       </header>
       <div className={s.body}>
@@ -90,7 +90,7 @@ export function ExperimentAct({ beat }: Stage) {
                 <b>{n(TEST.perArm)}</b>
                 <span>visitors on each side</span>
                 <small>
-                  Enough to catch +{TEST.lift} orders per 1,000 from {TEST.baseline}. At {n(TEST.perDay)} a side a day: {TEST.days} days, read once at the end.
+                  Enough to catch +{TEST.lift} per 1,000 from {TEST.baseline}: {TEST.days} days at {n(TEST.perDay)} a side, read once at the end.
                 </small>
               </div>
             ) : (

@@ -27,7 +27,7 @@ export function Bag({ small }: { small?: boolean }) {
 export function Pdp({ shipping, picked = 1 }: { shipping: string; picked?: number }) {
   return (
     <div className={s.page}>
-      <div className={s.nav}>
+      <div className={s.nav} data-part="nav">
         <b>Quenby</b>
         <span>Shop</span>
         <span>Subscriptions</span>
@@ -65,7 +65,7 @@ export function Pdp({ shipping, picked = 1 }: { shipping: string; picked?: numbe
           <span className={s.add}>Add to cart</span>
         </div>
       </div>
-      <div className={s.table}>
+      <div className={s.table} data-part="table">
         <b>Shipping and returns</b>
         <span>Orders over $35</span>
         <span>Free</span>

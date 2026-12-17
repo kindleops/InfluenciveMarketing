@@ -180,7 +180,7 @@
 }
 .rage {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   animation: note 360ms ease both;
 }
 .rage i {
@@ -204,6 +204,21 @@
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+}
+/* Once the click map is read, the shipping note is picked out the way the
+   tool outlines an element: lifted above the overlays, on white, so the
+   finding stays readable whatever color lies over it. */
+.shot[data-focus] [data-ship] {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 3px;
+  background: #fff;
+  color: #3d342c;
+  outline: 2px solid var(--h-accent);
+  outline-offset: 1px;
 }
 .scroll {
   position: absolute;
@@ -271,12 +286,18 @@
   .filter {
     min-height: 32px;
   }
+  /* Once the scroll map is up, the panel keeps only the finding, so the
+     band only 41 in 100 reach has the room to show. */
+  .side[data-map="Scroll"] .filter {
+    display: none;
+  }
   .notes li {
     font-size: 12px;
   }
   /* On a phone the page is not shrunk to fit: it is shown at its own size,
-     cropped to the buying column, where the shipping note, the clicks on
-     it and the scroll bands are, so every word stays readable. */
+     cropped to the buying column (with its own left margin), from the
+     product name down to the band only 41 in 100 reach, so every word
+     stays readable. */
   .box {
     inset: 0;
     overflow: hidden;
@@ -284,8 +305,8 @@
     container-type: size;
   }
   .shot {
-    left: -296px;
-    top: -68px;
+    left: -284px;
+    top: -84px;
     border-radius: 0;
     transform: none;
   }
@@ -300,7 +321,7 @@
   }
   .band b {
     right: auto;
-    left: calc(296px + min(100cqw, 344px) - 10px);
+    left: calc(284px + min(100cqw, 356px) - 10px);
     transform: translateX(-100%);
     white-space: nowrap;
   }
