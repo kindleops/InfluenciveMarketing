@@ -31,6 +31,7 @@ export const hospitalityHub: IndustryHub = {
   title: ["Everything guests touch,", "built as one system."],
   lead: "Websites, search, paid media, AI agents, automation and lifecycle marketing for hotel groups, boutique hotels, restaurant groups, private clubs and luxury brands.",
   className: houseSerif.variable,
+  backdrop: "/industry-hub/hospitality/room-1600.webp",
   moments: [
     { id: "website", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "A hotel group\u2019s site: one search across every property, booked direct.", duration: 7400, view: <Website /> },
     { id: "search", label: "Search & AI answers", services: ["seo", "local-seo"], setting: "Search and AI answers that cite the hotel\u2019s own pages.", duration: 6800, view: <Search /> },

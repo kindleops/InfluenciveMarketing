@@ -48,13 +48,17 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
   return (
     <Page className={def.className}>
       <section className={s.hero} aria-labelledby="hub-title">
-        {/* Late light from a tall window, falling across the wall behind the stage. */}
+        {/* Late light from a tall window, falling across the room behind the stage. */}
         <div className={s.light} aria-hidden="true">
-          <div className={s.panes}>
-            {Array.from({ length: 8 }, (_, i) => (
-              <span key={i} />
-            ))}
-          </div>
+          {def.backdrop ? (
+            <div className={s.room} style={{ backgroundImage: `url(${def.backdrop})` }} />
+          ) : (
+            <div className={s.panes}>
+              {Array.from({ length: 8 }, (_, i) => (
+                <span key={i} />
+              ))}
+            </div>
+          )}
         </div>
         <div className={s.wrap}>
           <div className={s.intro}>

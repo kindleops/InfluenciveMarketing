@@ -56,6 +56,12 @@ export interface IndustryHub {
   offer: { title: string; lead: string; groups: HubOfferGroup[] };
   /** The page's close. */
   close: { title: string; body: string };
+  /**
+   * Optional picture of the room the hero stands in (a dark, rendered interior
+   * with its light falling across it), set behind the stage. Without one the
+   * hero has the drawn window light.
+   */
+  backdrop?: string;
   /** Optional class for the page (e.g. a font variable the moments use). */
   className?: string;
 }

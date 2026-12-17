@@ -99,6 +99,21 @@
   border-radius: 2px;
 }
 .panes span:nth-child(-n + 2) { background: rgb(240 212 166 / 0.08); }
+/*
+ * Or the room itself, rendered: the window's panes already lie across its
+ * back wall and floor, and the haze holds the light. It sits under the
+ * room's falloff, drifts a few pixels as the afternoon goes, and lags the
+ * page as it scrolls with the rest of the light.
+ */
+.room {
+  position: absolute;
+  z-index: -1;
+  inset: -3% -2% -6%;
+  background-position: 58% 40%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: afternoon 30s ease-in-out infinite alternate;
+}
 @keyframes afternoon {
   from { translate: 0 0; }
   to { translate: 26px 10px; }
@@ -460,6 +475,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .panes,
+  .room,
   .light { animation: none; }
 }
 
