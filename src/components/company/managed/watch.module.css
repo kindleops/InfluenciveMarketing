@@ -1,0 +1,389 @@
+/* /managed-services' scene: Sentry large on the left, Vercel's deployments
+   top right, n8n's executions under it, and the Slack note in front. */
+
+.figure {
+  margin: 0;
+}
+.scene {
+  position: relative;
+  height: 540px;
+  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* ---- Sentry ------------------------------------------------------------- */
+.sentry {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52%;
+  height: 440px;
+  z-index: 1;
+}
+.se {
+  height: 100%;
+  padding: 16px 18px;
+  color: #2b2233;
+  background: #fff;
+}
+.seHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+}
+.seHead b {
+  font-weight: 600;
+}
+.seHead span {
+  font-size: 12.5px;
+  color: #5d5466;
+}
+.issue {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #e0dce5;
+  transition: box-shadow 300ms var(--k-ease);
+}
+.issue[data-hot] {
+  box-shadow:
+    inset 3px 0 0 #c2253e,
+    inset 0 0 0 1px #e0dce5;
+}
+.issueTitle {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.issueTitle b {
+  margin-right: 4px;
+  color: #6c5fc7;
+}
+.issueWhere {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #5d5466;
+}
+.issueNums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.issueNums dt {
+  font-size: 12px;
+  color: #5d5466;
+}
+.issueNums dd {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.issueNums div:last-child dd {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  padding-top: 5px;
+}
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 92px;
+  padding-top: 6px;
+  border-bottom: 1px solid #e0dce5;
+}
+.spark i {
+  flex: 1;
+  height: calc(var(--v) * 100%);
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #8b7fd8;
+  transition: height 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.issueState {
+  font-size: 12.5px;
+  color: #a1192f;
+}
+.issueState[data-on] {
+  color: #1f6f43;
+}
+
+/* ---- Vercel ------------------------------------------------------------- */
+.vercel {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  width: 52%;
+  z-index: 2;
+}
+.n8n {
+  position: absolute;
+  right: 28px;
+  top: 262px;
+  width: 46%;
+  z-index: 3;
+}
+.ve,
+.ne {
+  padding: 14px 16px 16px;
+  color: #171717;
+  background: #fff;
+}
+.ne {
+  background: #fbfbfc;
+}
+.veHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+}
+.veHead b {
+  font-weight: 600;
+}
+.rollBtn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #171717;
+  box-shadow: inset 0 0 0 1px #d4d4d4;
+  transition:
+    background-color 220ms var(--k-ease),
+    color 220ms var(--k-ease);
+}
+.rollBtn[data-on] {
+  color: #fff;
+  background: #171717;
+  box-shadow: none;
+}
+.deploys,
+.runs {
+  display: grid;
+  margin-top: 10px;
+  border-top: 1px solid #ececec;
+}
+.deploys li,
+.runs li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #ececec;
+  font-size: 13px;
+}
+.deploys p,
+.runs p {
+  display: grid;
+  min-width: 0;
+}
+.deploys p b,
+.runs p b {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deploys p span,
+.runs p span {
+  font-size: 12px;
+  color: #5c5c5c;
+}
+.deploys em,
+.runs em {
+  font-size: 12px;
+  font-style: normal;
+  color: #5c5c5c;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1f9d55;
+}
+.deploys li[data-bad] .dot {
+  background: #d93036;
+}
+.deploys li[data-current] em {
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #0a4fa8;
+  background: #e5efff;
+}
+.neSum {
+  font-size: 12.5px;
+  color: #5c5c5c;
+}
+.runs {
+  --w-ok: #1f7a46;
+  --w-bad: #c42b31;
+}
+.runs li[data-s="fail"] em {
+  color: #a11d23;
+}
+.runs li[data-s="ok"] em {
+  color: #1f7a46;
+}
+
+/* ---- Slack -------------------------------------------------------------- */
+.slack {
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  width: 48%;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #1d1c1d;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 40px 80px -48px rgb(0 0 0 / 0.7);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 360ms var(--k-ease),
+    transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.slack[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.slackHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.msg {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 16px 14px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: #3f5a4a;
+}
+.msgWho {
+  font-size: 13.5px;
+}
+.msgWho b {
+  font-weight: 800;
+}
+.msgWho > span:last-child {
+  font-size: 12px;
+  color: #616061;
+}
+.app {
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5e5d60;
+  background: #e8e8e8;
+}
+.msgText {
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  color: var(--k-ink-2);
+}
+
+@media (max-width: 1100px) {
+  .sentry {
+    width: 56%;
+  }
+  .vercel {
+    width: 50%;
+  }
+  .n8n {
+    right: 0;
+    width: 50%;
+  }
+  .slack {
+    left: 0;
+    width: 56%;
+  }
+}
+/* Phone: Sentry, then the rollback, then the note over its foot. */
+@media (max-width: 760px) {
+  .scene {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .sentry,
+  .vercel,
+  .slack {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+  }
+  .n8n {
+    display: none;
+  }
+  .spark {
+    height: 56px;
+  }
+  .issueWhere {
+    display: none;
+  }
+  .vercel {
+    margin: -26px -2px 0 18px;
+  }
+  .deploys li:nth-child(3) {
+    display: none;
+  }
+  .slack {
+    margin: -30px 10px 0 -2px;
+  }
+  .slack:not([data-on]) {
+    display: none;
+  }
+  .caption {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    animation: none;
+  }
+  .spark i,
+  .slack,
+  .issue,
+  .rollBtn {
+    transition: none;
+  }
+}

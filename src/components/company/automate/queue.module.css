@@ -366,11 +366,15 @@
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 10px;
   padding: 12px 16px 14px;
-  opacity: 0.35;
-  transition: opacity 300ms var(--k-ease);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms var(--k-ease),
+    transform 360ms var(--k-ease);
 }
 .msg[data-on] {
   opacity: 1;
+  transform: none;
 }
 .msgAvatar {
   display: grid;

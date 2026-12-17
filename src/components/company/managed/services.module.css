@@ -1,0 +1,149 @@
+/* The managed services: a unit name over its services, each a paper card. */
+
+.units {
+  display: grid;
+  gap: 36px;
+}
+.unit {
+  display: grid;
+  gap: 14px;
+}
+.unitName {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: var(--k-ink-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+.service {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 22px 22px 20px;
+  border-radius: 14px;
+  color: #15161a;
+  background: linear-gradient(170deg, #f7f4ee, #f1ede4 60%, #ebe6db);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 24px 60px -32px rgb(0 0 0 / 0.6);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.head h3 {
+  font-size: 1.125rem;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.ready {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 560;
+  color: #12512f;
+  background: #dcefe2;
+}
+.ready[data-r="by_arrangement"] {
+  color: #6a4300;
+  background: #f6e6c4;
+}
+.ready[data-r="in_development"] {
+  color: #3c3f45;
+  background: #e4e2dc;
+}
+.summary {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #3b3d42;
+}
+.includes {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0 0;
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 0.875rem;
+  color: #2a2c31;
+}
+.includes li {
+  position: relative;
+  padding-left: 16px;
+}
+.includes li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.45em;
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid #2a2c31;
+  border-bottom: 1.5px solid #2a2c31;
+  transform: rotate(-45deg);
+}
+.watch {
+  padding-top: 12px;
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 0.875rem;
+}
+.watch dt {
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: #4a4c52;
+}
+.watch dd {
+  margin-top: 2px;
+  color: #2a2c31;
+}
+.depends {
+  font-size: 0.8125rem;
+  color: #4a4c52;
+}
+
+/* On a phone each unit's services sit side by side, to swipe through. */
+@media (max-width: 640px) {
+  .units {
+    gap: 28px;
+  }
+  .grid {
+    display: flex;
+    gap: 10px;
+    margin-right: calc(var(--k-gutter, 20px) * -1);
+    padding-right: var(--k-gutter, 20px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .service {
+    flex: 0 0 86%;
+    gap: 10px;
+    padding: 16px 16px 14px;
+    scroll-snap-align: start;
+  }
+  .includes {
+    gap: 3px;
+    padding-top: 10px;
+  }
+  .watch {
+    padding-top: 10px;
+  }
+  .grid > .service:only-child {
+    flex-basis: 100%;
+  }
+  .grid:focus-visible {
+    outline: 2px solid var(--brand-bright);
+    outline-offset: 4px;
+    border-radius: 14px;
+  }
+}
