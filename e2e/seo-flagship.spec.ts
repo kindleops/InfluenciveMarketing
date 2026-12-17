@@ -212,7 +212,7 @@ test.describe("seo benchmark", () => {
     await expect(d).toHaveAttribute("data-act", "crawl");
     await expect(panel(page, "crawl").locator('[data-state="fixed"]')).toHaveCount(ISSUES.flatMap((i) => i.nodes).length, { timeout: 10_000 });
     await panel(page, "crawl").getByText("/roof-replacement/cost", { exact: true }).first().hover();
-    const reading = panel(page, "crawl").locator("[class*='__reading']").first();
+    const reading = panel(page, "crawl").locator("[class*='_reading']").first();
     await expect(reading).toBeVisible();
     await expect(reading).toContainText("/roof-replacement/cost");
     await expect(reading).toContainText("Linked from /roof-replacement");
