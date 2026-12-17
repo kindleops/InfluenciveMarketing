@@ -187,34 +187,39 @@
 }
 
 /* ---- The site on a phone ---------------------------------------------- */
+/*
+ * One search row (the dates travel in the hold), two hotels, and the hold
+ * in the flow below them, so it never lands on a card or its Select.
+ */
 @container moment (max-width: 600px) {
+  .site { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   .nav { height: 44px; padding: 0 14px; }
   .menu { display: none; }
   .brand { font-size: 1.15rem; }
   .brand span { display: none; }
-  .search { grid-template-columns: 1fr 1fr; margin: 10px 12px 0; }
+  .search { grid-template-columns: minmax(0, 1fr) auto; margin: 10px 12px 0; }
   .field { padding: 6px 10px; }
-  .field:nth-child(2) { grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--wm-line); }
+  .field:nth-child(2),
   .field:nth-child(3) { display: none; }
   .go { grid-column: 2; grid-row: 1; justify-content: center; }
   .regions { width: 220px; }
   .results { padding: 10px 12px 0; }
   .sort { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+  .cards > li:nth-child(n + 3) { display: none; }
   .card { flex-direction: row; }
   .cardImg { flex: none; width: 92px; aspect-ratio: auto; }
-  .cardBody { flex: 1; padding: 8px 10px; }
+  .cardBody { flex: 1; padding: 10px 10px 10px 12px; }
   .cardName { font-size: 1.05rem; }
-  .cardFoot { margin-top: 4px; }
-  .tray { left: 10px; right: 10px; bottom: 10px; gap: 10px; padding: 10px 10px 10px 14px; }
+  .cardFoot { margin-top: 6px; }
+  .tray { position: relative; left: auto; right: auto; bottom: auto; margin: 12px; gap: 10px; padding: 10px 12px 10px 14px; }
   .trayText strong { font-size: 0.8125rem; }
   .trayText span { font-size: 0.75rem; }
   .trayTotal { font-size: 1.25rem; }
-  .trayGo, .hold { display: none; }
+  .hold { display: none; }
 }
 @container moment (max-width: 340px) {
   .cardPlace { display: none; }
   .cardImg { width: 76px; }
-  .cardBody { padding: 6px 10px; }
-  .cardFoot { margin-top: 2px; }
+  .trayGo { display: none; }
 }
