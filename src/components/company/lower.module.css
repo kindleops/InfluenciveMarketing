@@ -1,0 +1,394 @@
+/* The company pages' lower run. The sheet is the products' paper (as the
+   SEO benchmark's scope sheet); the track and the asks sit on the dark
+   ground in hairlines. Values from docs/creative/VISUAL-SYSTEM.md. */
+
+/* ---- sheet -------------------------------------------------------------- */
+.sheet {
+  --g-line: rgb(21 22 26 / 0.1);
+  --g-ink: #15161a;
+  --g-ink-2: #3a3c42;
+  --g-ink-3: #5c5e64;
+  border-radius: 14px;
+  color: var(--g-ink);
+  background: linear-gradient(158deg, #fbf9f4, #f4f1ea 40%, #ece7dc);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 44px 90px -50px rgb(0 0 0 / 0.65);
+}
+.sheetHead,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 96px;
+  gap: 8px 32px;
+  padding: 0 28px;
+}
+.sheet[data-three] .sheetHead,
+.sheet[data-three] .row {
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 1fr) 72px;
+}
+.sheetHead {
+  padding-top: 16px;
+  padding-bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--g-ink-3);
+  border-bottom: 1px solid var(--g-line);
+}
+.row {
+  position: relative;
+  align-items: baseline;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  transition: background-color 180ms var(--k-ease);
+}
+.row + .row {
+  border-top: 1px solid var(--g-line);
+}
+.rowTitle {
+  font-size: 1.0625rem;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  color: var(--g-ink);
+}
+.rowTitle a {
+  color: inherit;
+}
+.rowTitle a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.rowTitle a:focus-visible {
+  outline: none;
+}
+.row:has(a:focus-visible) {
+  outline: 2px solid #2f45c8;
+  outline-offset: -2px;
+}
+.rowText,
+.rowMore {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--g-ink-2);
+  text-wrap: pretty;
+}
+.rowMore {
+  color: var(--g-ink-3);
+}
+.rowGo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 540;
+  color: var(--g-ink-3);
+  transition:
+    color 180ms var(--k-ease),
+    transform 220ms var(--k-ease);
+}
+@media (hover: hover) {
+  .row:has(a):hover {
+    background: rgb(21 22 26 / 0.035);
+  }
+  .row:has(a):hover .rowGo {
+    color: #2f45c8;
+    transform: translateX(3px);
+  }
+}
+.sheetFoot {
+  padding: 14px 28px 16px;
+  border-top: 1px solid var(--g-line);
+  font-size: 0.875rem;
+  color: var(--g-ink-3);
+}
+.sheet[data-reveal] .row {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sheet[data-seen] .row {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms var(--k-ease),
+    transform 520ms var(--k-ease),
+    background-color 180ms var(--k-ease);
+  transition-delay: calc(var(--i) * 50ms), calc(var(--i) * 50ms), 0ms;
+}
+
+/* ---- track -------------------------------------------------------------- */
+.track {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0 28px;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 1px;
+  background: rgb(244 245 247 / 0.18);
+  transform-origin: left;
+}
+.track[data-reveal]::before {
+  transform: scaleX(0);
+}
+.track[data-seen]::before {
+  transform: none;
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.step {
+  position: relative;
+  padding-top: 30px;
+}
+.node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #0b0c0e;
+  box-shadow: inset 0 0 0 1.5px rgb(244 245 247 / 0.55);
+  transition:
+    background-color 200ms var(--k-ease),
+    box-shadow 200ms var(--k-ease),
+    transform 220ms var(--k-ease);
+}
+.step[data-open] .node {
+  background: var(--k-ink);
+  transform: scale(1.15);
+}
+.stepTitle {
+  font-size: 1.125rem;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  color: var(--k-ink);
+}
+.stepText {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
+}
+.track[data-reveal] .step {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.track[data-seen] .step {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms var(--k-ease),
+    transform 520ms var(--k-ease);
+  transition-delay: calc(140ms + var(--i) * 110ms);
+}
+
+/* ---- asks --------------------------------------------------------------- */
+.asks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: start;
+}
+.askList {
+  display: grid;
+}
+.ask {
+  position: relative;
+  min-height: 56px;
+  padding: 16px 0 16px 22px;
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-style: italic;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text-tone-solid);
+  border-top: 1px solid var(--k-line);
+  transition: color 200ms var(--k-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.ask:last-child {
+  border-bottom: 1px solid var(--k-line);
+}
+.ask::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--k-ink);
+  transform: scaleY(0);
+  transition: transform 260ms var(--k-ease);
+}
+.ask[aria-selected="true"] {
+  color: var(--k-ink);
+}
+.ask[aria-selected="true"]::before {
+  transform: none;
+}
+@media (hover: hover) {
+  .ask:hover {
+    color: var(--k-ink-2);
+  }
+  .ask[aria-selected="true"]:hover {
+    color: var(--k-ink);
+  }
+}
+.ask:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.answer {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  padding: 26px 28px 28px;
+  border-radius: 14px;
+  color: #15161a;
+  background: linear-gradient(158deg, #fbf9f4, #f4f1ea 40%, #ece7dc);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.answerLabel {
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: #5c5e64;
+}
+.answerText {
+  margin-top: 10px;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  color: #23252a;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .sheetHead {
+    display: none;
+  }
+  .row,
+  .sheet[data-three] .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+    padding: 16px 18px;
+  }
+  .rowTitle {
+    grid-column: 1;
+  }
+  .rowGo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .rowText,
+  .rowMore {
+    grid-column: 1 / -1;
+  }
+  .sheetFoot {
+    padding: 12px 18px 14px;
+  }
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: 28px;
+  }
+  .track::before {
+    left: 5px;
+    right: auto;
+    top: 6px;
+    bottom: 10px;
+    width: 1px;
+    height: auto;
+    transform-origin: top;
+  }
+  .track[data-reveal]::before {
+    transform: scaleY(0);
+  }
+  .step {
+    padding: 0 0 22px;
+  }
+  .node {
+    left: -28px;
+    top: 6px;
+  }
+  .asks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .answer {
+    position: static;
+    padding: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .rowMore {
+    display: none;
+  }
+  .row,
+  .sheet[data-three] .row {
+    gap: 4px 12px;
+    padding: 13px 16px;
+  }
+  .rowText {
+    font-size: 0.875rem;
+  }
+  /* The process becomes a row of cards you swipe through. */
+  .track {
+    display: flex;
+    gap: 10px;
+    margin-right: calc(var(--k-gutter, 20px) * -1);
+    padding: 0 var(--k-gutter, 20px) 4px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track::before,
+  .node {
+    display: none;
+  }
+  .step {
+    flex: 0 0 min(78vw, 300px);
+    padding: 18px 18px 20px;
+    border-radius: 14px;
+    background: rgb(244 245 247 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--k-line);
+    scroll-snap-align: start;
+  }
+  .stepTitle::before {
+    content: counter(list-item) " ";
+    font-variant-numeric: tabular-nums;
+    color: var(--text-tone-solid);
+  }
+  .stepText {
+    font-size: 0.9375rem;
+  }
+  .track:focus-visible {
+    outline: 2px solid var(--brand-bright);
+    outline-offset: 4px;
+    border-radius: 14px;
+  }
+  .ask {
+    font-size: 1.1875rem;
+    padding: 12px 0 12px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet .row,
+  .track .step,
+  .track::before {
+    transition: none !important;
+  }
+}

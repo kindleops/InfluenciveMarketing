@@ -186,14 +186,14 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       "Marketing sites":
         "Content is structured data rather than pasted HTML, so pages can be checked for substance, linked correctly and read by crawlers and language models alike.",
       Operate:
-        "After launch you get error alerts that reach a person, a release log you can read, and a short monthly note on what changed and what we would do next.",
+        "After launch you get error alerts that reach a person, a release log you can read, and a short written note on what changed and what we would do next.",
     },
     process: [
       { title: "Map", detail: "We walk through the work the software must support with the people who do it, list every system it touches and agree what done means. You get a written scope with the risky parts named." },
       { title: "Prototype", detail: "A working slice of the riskiest flow, on real data where we can get it. It exists to be wrong cheaply, before the expensive decisions are made." },
       { title: "Evaluate", detail: "Sessions with real users, an accessibility audit, load tests on the endpoints that matter and a review of the data model against the questions the business will ask of it." },
       { title: "Launch", detail: "A staged release behind feature flags, with redirects, monitoring and a rollback plan written before go-live rather than during it." },
-      { title: "Operate", detail: "Releases on a predictable cadence, dependency updates and a backlog ranked with you. The code and the accounts are yours from the first commit." },
+      { title: "Operate", detail: "Planned releases, dependency updates and a backlog ranked with you. The code and the accounts are yours from the first commit." },
     ],
     serviceNotes: {
       "/services/web-app-development": "When the product is the software: a SaaS app, a portal or an internal tool with real users and roles.",
@@ -245,7 +245,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "What happens after launch?",
-        a: "Either we operate it with you on a monthly arrangement covering releases, monitoring and updates, or we hand over with documentation, a recorded walkthrough and a period of support. Which one is agreed before work starts.",
+        a: "Either we operate it with you, covering releases, monitoring and updates, or we hand over with documentation, a recorded walkthrough and a period of support. Which one is agreed before work starts.",
       },
     ],
   },
@@ -292,7 +292,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     },
     questionAnswers: [
       "We'd find the system that should be the source of truth, then build one flow that writes from it to the other three, with a log of every write. Most of this is plain integration; a model, if any, reads the messy input.",
-      "We'd look for a task with clear inputs, a clear output and a person who checks it today. That is where an agent saves time from the first week, and where its mistakes are caught before anyone outside sees them.",
+      "We'd look for a task with clear inputs, a clear output and a person who checks it today. That is where an agent saves time early, and where its mistakes are caught before anyone outside sees them.",
       "We'd have a model read and sort every request as it arrives, draft the routine replies for approval, and route the rest to a named owner with a summary attached. Nothing waits for someone to open the inbox.",
     ],
     connects: {
@@ -371,7 +371,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       { title: "Prototype", detail: "A small, measurable bet where a change will count for the most: a page rebuilt around one query, a campaign with clean conversion tracking, or a single lifecycle sequence." },
       { title: "Evaluate", detail: "Results are read in your analytics against a baseline taken before the work, over a period long enough to separate signal from noise. Bets that don't hold up are stopped." },
       { title: "Launch", detail: "What worked is scaled into a program, with a content calendar, campaign structure or sequence library your team can see and edit." },
-      { title: "Operate", detail: "A monthly rhythm of reporting, tests and new content, with spend and effort moved toward what the data supports and away from what it doesn't." },
+      { title: "Operate", detail: "A steady rhythm of reporting, tests and new content, with spend and effort moved toward what the data supports and away from what it doesn't." },
     ],
     serviceNotes: {
       "/services/seo": "When you should be found for what you sell, not only for your name, and that now includes AI answers.",
@@ -413,7 +413,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "Do you manage ad budgets directly?",
-        a: "We run campaigns in accounts you own, so the history and the billing stay with you. Spend is set from what a customer is worth to you and reviewed monthly against results in your own analytics.",
+        a: "We run campaigns in accounts you own, so the history and the billing stay with you. Spend is set from what a customer is worth to you and reviewed against results in your own analytics.",
       },
       {
         q: "Can you work with our existing marketing team?",

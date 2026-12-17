@@ -1,0 +1,487 @@
+/* /grow's scene: the weekly report as the large surface on the left,
+   Google Ads' search terms over its top-right corner, and the HubSpot
+   lead card under that. Each product in its own colours; the report's four
+   channels in four quiet hues that print as distinct greys. */
+
+.figure {
+  margin: 0;
+}
+.scene {
+  position: relative;
+  height: 540px;
+  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* ---- Looker Studio ------------------------------------------------------ */
+.report {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56%;
+  height: 520px;
+  z-index: 1;
+}
+.rep {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 20px 16px;
+  color: #202124;
+  background: #fff;
+}
+.repHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.repHead p {
+  display: grid;
+  min-width: 0;
+}
+.repHead b {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.repHead span {
+  font-size: 12.5px;
+  color: #5f6368;
+}
+.repRange {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px !important;
+  color: #3c4043 !important;
+  box-shadow: inset 0 0 0 1px #dadce0;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+  border: 1px solid #e3e5e8;
+  border-radius: 8px;
+}
+.kpis > div {
+  min-width: 0;
+  padding: 10px 12px 11px;
+}
+.kpis > div + div {
+  border-left: 1px solid #e3e5e8;
+}
+.kpis dt {
+  font-size: 12px;
+  color: #5f6368;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kpis dd {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.kpis p {
+  font-size: 12px;
+  color: #5f6368;
+}
+.kpis p[data-up] {
+  color: #137333;
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+}
+.chartTitle {
+  font-size: 13px;
+  font-weight: 560;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px;
+  padding-bottom: 2px;
+  background: repeating-linear-gradient(to top, #eef0f2 0 1px, transparent 1px 25%) bottom / 100% calc(100% - 20px) no-repeat;
+}
+.col {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+}
+.stack {
+  align-self: end;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  height: calc(var(--h) * 100%);
+  transition: height 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stack i {
+  display: block;
+  min-height: 2px;
+  border-radius: 2px;
+}
+.col span {
+  font-size: 12px;
+  text-align: center;
+  color: #5f6368;
+  white-space: nowrap;
+}
+.col[data-last] span {
+  color: #202124;
+  font-weight: 560;
+}
+.chart [data-c="0"],
+.legend [data-c="0"] {
+  background: #1a5d9e;
+}
+.chart [data-c="1"],
+.legend [data-c="1"] {
+  background: #5d9be0;
+}
+.chart [data-c="2"],
+.legend [data-c="2"] {
+  background: #c9852b;
+}
+.chart [data-c="3"],
+.legend [data-c="3"] {
+  background: #b9bec5;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #3c4043;
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---- Google Ads --------------------------------------------------------- */
+.ads {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  width: 46%;
+  z-index: 2;
+}
+.ga {
+  padding: 14px 16px;
+  color: #202124;
+  background: #fff;
+}
+.gaHead {
+  display: grid;
+}
+.gaHead b {
+  font-size: 15px;
+  font-weight: 560;
+}
+.gaHead span {
+  font-size: 12.5px;
+  color: #5f6368;
+}
+.gaTable {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.gaTable th {
+  padding: 6px 6px 6px 0;
+  text-align: right;
+  font-weight: 500;
+  color: #5f6368;
+  border-bottom: 1px solid #dadce0;
+}
+.gaTable th:first-child,
+.gaTable td:first-child {
+  text-align: left;
+}
+.gaTable td {
+  padding: 7px 6px 7px 0;
+  text-align: right;
+  border-bottom: 1px solid #f1f3f4;
+  transition:
+    background-color 260ms var(--k-ease),
+    color 260ms var(--k-ease);
+}
+.gaTable tr[data-waste] td {
+  background: #fce8e6;
+  color: #a50e0e;
+}
+.gaTable tr[data-excluded] td {
+  background: #f8f9fa;
+  color: #5f6368;
+  text-decoration: line-through;
+  text-decoration-color: rgb(95 99 104 / 0.6);
+}
+.excluded {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 560;
+  color: #3c4043;
+  background: #e8eaed;
+  text-decoration: none;
+  animation: in 260ms var(--k-ease) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.budget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  box-shadow: inset 0 0 0 1px #e3e5e8;
+  transition:
+    background-color 300ms var(--k-ease),
+    box-shadow 300ms var(--k-ease);
+}
+.budget[data-on] {
+  background: #e8f0fe;
+  box-shadow: inset 0 0 0 1px #c6d7fb;
+}
+.budget p {
+  display: grid;
+  min-width: 0;
+  font-size: 12.5px;
+}
+.budget p span {
+  color: #3c4043;
+}
+.budgetValue {
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #174ea6;
+}
+
+/* ---- HubSpot ------------------------------------------------------------ */
+.crm {
+  position: absolute;
+  right: 36px;
+  bottom: 0;
+  width: 37%;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #213343;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 40px 80px -48px rgb(0 0 0 / 0.7);
+  font-size: 13px;
+  transform: translateY(10px);
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.crm[data-on] {
+  transform: none;
+}
+.crmHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eaf0f6;
+  background: #f5f8fa;
+}
+.crmHead b {
+  margin-right: auto;
+  font-weight: 600;
+}
+.crmHead > span:last-child {
+  font-size: 12px;
+  color: #516f90;
+}
+.crmBody {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 8px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 650;
+  color: #fff;
+  background: #516f90;
+}
+.crmText {
+  display: grid;
+  min-width: 0;
+}
+.crmText b {
+  font-weight: 600;
+}
+.crmText span {
+  font-size: 12.5px;
+  color: #33475b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.crm .crmSteps {
+  display: grid;
+  gap: 4px;
+  padding: 4px 14px 14px;
+  --w-ok: #00a38d;
+  --w-dim: #7c98b6;
+}
+.crmSteps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #516f90;
+}
+.crmSteps li[data-done] {
+  color: #213343;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  color: var(--k-ink-2);
+}
+
+@media (max-width: 1100px) {
+  .report {
+    width: 60%;
+  }
+  .kpiWide {
+    display: none;
+  }
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ads {
+    width: 46%;
+  }
+  .crm {
+    right: 0;
+    width: 42%;
+  }
+}
+/* Phone: the report, then the search terms rising over its foot. */
+@media (max-width: 760px) {
+  .scene {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .report {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .rep {
+    padding: 14px 14px 40px;
+  }
+  .chart {
+    flex: none;
+  }
+  .bars {
+    height: 132px;
+    flex: none;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 10px;
+  }
+  .kpis > div:nth-child(3) {
+    display: none;
+  }
+  .kpis dd {
+    font-size: 19px;
+  }
+  .bars {
+    gap: 8px;
+  }
+  .col span {
+    display: none;
+  }
+  .col[data-last] span,
+  .col:first-child span {
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: none;
+  }
+  .ads {
+    position: relative;
+    top: auto;
+    width: auto;
+    height: auto;
+    margin: -24px -2px 0 14px;
+  }
+  .gaTable th:nth-child(2),
+  .gaTable td:nth-child(2) {
+    display: none;
+  }
+  .crm {
+    display: none;
+  }
+  .caption {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .excluded {
+    animation: none;
+  }
+  .stack,
+  .crm,
+  .budget,
+  .gaTable td {
+    transition: none;
+  }
+}

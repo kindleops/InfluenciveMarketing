@@ -1,0 +1,529 @@
+/* /automate's scene: Zendesk's open view on the left; the agent's run, in
+   the dark of our own console, over its right edge; Slack's approval over
+   the run's corner. Light, dark, light, in depth. */
+
+.figure {
+  margin: 0;
+}
+.scene {
+  position: relative;
+  height: 540px;
+  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* ---- Zendesk ------------------------------------------------------------ */
+.desk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 47%;
+  height: 520px;
+  z-index: 1;
+}
+.zd {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  height: 100%;
+  background: #fff;
+  color: #2f3941;
+}
+.zdRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  background: #03363d;
+}
+.zdLogo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: #fff;
+}
+.zdRail i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.22);
+}
+.zdRail i[data-on] {
+  background: #fff;
+}
+.zdMain {
+  min-width: 0;
+  padding: 16px 0 0;
+}
+.zdHead {
+  display: grid;
+  gap: 6px;
+  padding: 0 18px 12px;
+  border-bottom: 1px solid #e8eaed;
+}
+.zdHead h3 {
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+.zdHead p {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #5c6970;
+}
+.zdHead b {
+  font-weight: 650;
+  color: #2f3941;
+}
+.tickets {
+  display: grid;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #eef0f2;
+  transition: background-color 260ms var(--k-ease);
+}
+.ticket[data-current] {
+  background: #eef6f6;
+  box-shadow: inset 3px 0 0 #17494d;
+}
+.tStatus {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #fff;
+  background: #c72a1c;
+  white-space: nowrap;
+  transition: background-color 260ms var(--k-ease);
+}
+.tStatus[data-s="Open"] {
+  background: #c72a1c;
+}
+.tStatus[data-s="New"] {
+  color: #3b2d00;
+  background: #ffd424;
+}
+.tStatus[data-s="Solved"] {
+  background: #5c6970;
+}
+.tStatus[data-s="With a person"] {
+  background: #1f73b7;
+}
+.tText {
+  display: grid;
+  min-width: 0;
+  font-size: 12.5px;
+}
+.tText b {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tText span {
+  color: #5c6970;
+}
+.ticket[data-solved] .tText b {
+  color: #5c6970;
+}
+.tTag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #17494d;
+  background: #dcecec;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 260ms var(--k-ease),
+    transform 320ms var(--k-ease);
+}
+.tTag[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- the agent's run (our console, dark) ------------------------------- */
+.run {
+  position: absolute;
+  left: 41%;
+  right: 0;
+  top: 22px;
+  height: 288px;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #e6edf3;
+  background: linear-gradient(170deg, #17191e, #101216);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1) inset,
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 40px 80px -48px rgb(0 0 0 / 0.7);
+  font-size: 13px;
+  font-feature-settings: "tnum" 1;
+}
+.runHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.runHead p {
+  display: grid;
+  min-width: 0;
+}
+.runHead b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.runHead span {
+  font-size: 12.5px;
+  color: #a2abb5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.runState {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px !important;
+  font-weight: 560;
+  color: #cdd5de !important;
+  background: rgb(255 255 255 / 0.08);
+}
+.runState[data-s="waiting"] {
+  color: #f6cf7d !important;
+  background: rgb(246 207 125 / 0.12);
+}
+.runState[data-s="done"] {
+  color: #7fe0a6 !important;
+  background: rgb(127 224 166 / 0.12);
+}
+.runState[data-s="handed"] {
+  color: #b9c4ff !important;
+  background: rgb(185 196 255 / 0.12);
+}
+.stepsView {
+  overflow: hidden;
+  height: calc(var(--vis) * var(--row) + 12px);
+}
+.run {
+  --vis: 4;
+  --row: 52px;
+}
+.steps {
+  display: grid;
+  padding: 6px 0;
+  transform: translateY(calc(max(0, var(--shown) - var(--vis)) * var(--row) * -1));
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --w-ok: #7fe0a6;
+  --w-dim: #f6cf7d;
+}
+.step {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  height: var(--row);
+  padding: 0 18px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms var(--k-ease),
+    transform 360ms var(--k-ease);
+}
+.step[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+.step[data-wait] {
+  background: rgb(246 207 125 / 0.06);
+}
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #f4f5f7;
+}
+.agentDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #15161a;
+  box-shadow: inset 0 0 0 3px #f4f5f7, 0 0 0 1.5px #15161a;
+}
+.stepText {
+  display: grid;
+  min-width: 0;
+}
+.stepText b {
+  font-weight: 560;
+  font-size: 13px;
+}
+.stepText span {
+  font-size: 12.5px;
+  color: #a2abb5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stepTool {
+  display: grid;
+  place-items: center;
+}
+.handoff {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  animation: in 360ms var(--k-ease) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.handTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+.handText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c3cad3;
+}
+.handFacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.handFacts div {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.handFacts dt {
+  font-size: 12px;
+  color: #a2abb5;
+}
+.handFacts dd {
+  font-size: 13px;
+  font-weight: 560;
+}
+
+/* ---- Slack -------------------------------------------------------------- */
+.slack {
+  position: absolute;
+  left: 55%;
+  right: 36px;
+  bottom: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #1d1c1d;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 40px 80px -48px rgb(0 0 0 / 0.7);
+  font-size: 13px;
+}
+.slHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.msg {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 16px 14px;
+  opacity: 0.35;
+  transition: opacity 300ms var(--k-ease);
+}
+.msg[data-on] {
+  opacity: 1;
+}
+.msgAvatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: #6b4f3a;
+}
+.msgBody {
+  min-width: 0;
+}
+.msgWho {
+  font-size: 13.5px;
+}
+.msgWho b {
+  font-weight: 800;
+}
+.app {
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5e5d60;
+  background: #e8e8e8;
+}
+.time {
+  font-size: 12px;
+  color: #616061;
+}
+.msgText {
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.msgActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.msgApprove,
+.msgBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.msgApprove {
+  color: #fff;
+  background: #007a5a;
+}
+.msgBtn {
+  color: #1d1c1d;
+  box-shadow: inset 0 0 0 1px #c9c9c9;
+}
+.msgDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #00603f;
+  background: #e3f4ec;
+  --w-ok: #007a5a;
+  animation: in 300ms var(--k-ease) both;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  color: var(--k-ink-2);
+}
+
+@media (max-width: 1100px) {
+  .desk {
+    width: 50%;
+  }
+  .ticket {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .run {
+    left: 44%;
+  }
+  .slack {
+    left: 46%;
+    right: 0;
+  }
+}
+/* Phone: the run on top, the approval rising over its foot; the queue is
+   left to the desktop. */
+@media (max-width: 760px) {
+  .scene {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .desk {
+    display: none;
+  }
+  .run {
+    position: relative;
+    left: 0;
+    top: 0;
+    height: 268px;
+  }
+  .run {
+    --vis: 3;
+    --row: 64px;
+  }
+  .stepText span {
+    white-space: normal;
+  }
+  .step {
+    padding: 0 14px;
+  }
+  .runHead {
+    padding: 12px 14px;
+  }
+  .slack {
+    position: relative;
+    left: auto;
+    right: auto;
+    margin: -28px -2px 0 14px;
+  }
+  .caption {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .handoff,
+  .msgDone {
+    animation: none;
+  }
+  .step,
+  .steps,
+  .tTag,
+  .msg {
+    transition: none;
+  }
+}
