@@ -325,13 +325,7 @@
   border-radius: 8px;
 }
 
-/* ---- beside the questions ---------------------------------------------- */
-.faqGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px 72px;
-  align-items: start;
-}
+/* ---- beside the questions (lower.module.css lays them out) ---------------------------------------------- */
 .fit {
   padding-top: 2px;
 }
@@ -386,12 +380,6 @@
   }
   .stack {
     max-width: 700px;
-  }
-  .faqGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .fit {
-    max-width: 560px;
   }
 }
 /* Phone: the stages become three keys, the chosen one's sentence under them,
