@@ -91,6 +91,7 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "📄",
         title: "Brief · Elmhaven Health",
+        space: "Sales",
         blocks: [
           "Opened 3 clinics in 2026; a new COO started in March.",
           "Hiring front-desk staff at every location.",
@@ -508,6 +509,7 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "⚖️",
         title: "Contract playbook · MSA",
+        space: "Legal",
         blocks: [
           "Liability cap: twelve months of fees, never unlimited.",
           "Auto-renewal: allowed with 60 days' notice.",
@@ -541,6 +543,7 @@ export const DESKS: Record<string, Desk[]> = {
         t: "doc",
         icon: "📘",
         title: "Expense policy",
+        space: "People & policies",
         blocks: [
           "4.1 Travel is booked through the travel desk.",
           "4.2 Home-office equipment up to $150 a year, with a receipt.",

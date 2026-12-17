@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import s from "./teams.module.css";
 import { useScrollEdges } from "./useScrollEdges";
 import { DESKS, type Desk } from "@/content/team-desks";
 import { ScreenWindow } from "@/components/flows/Screens";
-import { Director, scriptMs } from "@/components/flows/Director";
+import { Director, scriptMs, type Act } from "@/components/flows/Director";
+import type { Screen } from "@/content/flow-screens";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOGOS } from "@/content/logos";
@@ -35,7 +36,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Reads each inquiry, enriches the company, scores fit and books the right rep.",
         person: "Reps approve anything outside the rules.",
         items: [
-          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with AE West · Thu 10:30" },
+          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Jonah Pryce · Thu 10:30" },
           { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Jonah Pryce", hold: "Discount outside the rules" },
           { who: "Fennwyck Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
         ],
@@ -251,6 +252,13 @@ const TICK_MS = 820;
 const DESK_PACE = 0.8;
 const DESK_HOLD = 1800;
 const NO_DESK: Desk[] = [];
+/* A Slack approval that waits on a held row: posted, then it waits; once the
+   visitor approves the row, it shows their approval. */
+const WAITING: Act[] = [["wait", 400], ["fire", "post"], ["wait", 500]];
+const MINE: Act[] = [["wait", 150], ["fire", "post"], ["fire", "approve"]];
+const isAsk = (x: Screen) => x.t === "chat" && !!x.actions;
+/** A held row is the one a Slack request is about when the request names it. */
+const linked = (x: Screen, item: Item) => x.t === "chat" && item.who.split(" · ").some((w) => w.trim().length > 3 && x.text.includes(w.trim()));
 
 function DeskMark({ d }: { d: Desk }) {
   const { name, logo, mono } = d.sys;
@@ -300,6 +308,13 @@ export function TeamAgents() {
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const desk = DESKS[job.title] ?? NO_DESK;
+  // The Slack request in this job's tools, if any, and the same request as
+  // the visitor's approval leaves it (stable objects: Director deps).
+  const askAt = desk.findIndex((d) => isAsk(d.screen));
+  const mine = useMemo(() => (askAt >= 0 && desk[askAt].screen.t === "chat" ? ({ ...desk[askAt].screen, approved: "Approved by you" } as Screen) : null), [desk, askAt]);
+  const ask = askAt >= 0 ? desk[askAt].screen : null;
+  const askHeld = !!ask && rows.some((r) => r.item.hold && !r.approved && r.stage >= 3 && linked(ask, r.item));
+  const askYou = !!ask && rows.some((r) => r.item.hold && r.approved && linked(ask, r.item));
 
   // A new job starts from its own finished frame, counts from there, and plays.
   const reset = (t: number, j: number) => {
@@ -381,13 +396,15 @@ export function TeamAgents() {
   // plays its screen, holds, and gives way to the next.
   useEffect(() => {
     if (still || !visible || !playing || desk.length < 2) return;
-    const ms = (step === 0 ? 0 : scriptMs(desk[step % desk.length].screen, DESK_PACE)) + DESK_HOLD;
+    const i = step % desk.length;
+    const acts = i === askAt && (askHeld || askYou) ? (askYou ? MINE : WAITING) : undefined;
+    const ms = (step === 0 ? 0 : scriptMs(desk[i].screen, DESK_PACE, acts)) + DESK_HOLD;
     const t = setTimeout(() => {
       setLeaving(step);
       setStep(step + 1);
     }, ms);
     return () => clearTimeout(t);
-  }, [step, still, visible, playing, desk]);
+  }, [step, still, visible, playing, desk, askAt, askHeld, askYou]);
   useEffect(() => {
     if (leaving === null) return;
     const t = setTimeout(() => setLeaving(null), 700);
@@ -401,6 +418,15 @@ export function TeamAgents() {
       setCount(handled.current);
     }
     setRows((rs) => rs.map((r) => (r.key === key ? { ...r, approved: true, stage: still ? r.stage : Math.max(r.stage, 3) } : r)));
+    // The approval lands in Slack: its window comes up showing it.
+    const row = rows.find((r) => r.key === key);
+    if (row && askAt >= 0 && linked(desk[askAt].screen, row.item) && desk.length) {
+      const d = (askAt - (step % desk.length) + desk.length) % desk.length;
+      if (d) {
+        setLeaving(step);
+        setStep(step + d);
+      }
+    }
   };
 
   const pickTeam = (i: number) => {
@@ -426,6 +452,12 @@ export function TeamAgents() {
   const systems = [...new Set(desk.map((d) => (d.sys.name === "Terminal" ? "your CI" : d.sys.name)))];
   const up = desk.length ? step % desk.length : 0;
   const waiting = rows.filter((r) => r.item.hold && !r.approved && r.stage >= 3).length;
+  // Approve in the Slack window does what Approve in the queue does.
+  const onDesk = (e: MouseEvent) => {
+    if (!ask || !(e.target as HTMLElement).closest("[data-cue='approve']")) return;
+    const r = rows.find((x) => x.item.hold && !x.approved && x.stage >= 3 && linked(ask, x.item));
+    if (r) approve(r.key);
+  };
 
   return (
     <div className={s.wrap}>
@@ -533,9 +565,7 @@ export function TeamAgents() {
                 );
               })}
             </ol>
-            <p className={s.foot}>
-              Touches {systems.join(", ")}. {job.person}
-            </p>
+            <p className={s.foot}>Touches {systems.join(", ")}.</p>
           </div>
 
           <div className={s.desk} aria-hidden="true">
@@ -545,20 +575,26 @@ export function TeamAgents() {
                   <DeskMark d={d} />
                   <span>
                     <b>{d.sys.name}</b>
-                    <small data-live={(i === up && step > 0 && playing && !still) || undefined}>{i === up && step > 0 && playing && !still ? d.doing : d.done}</small>
+                    <small data-live={(i === up && step > 0 && playing && !still) || undefined}>
+                      {i === askAt && askYou ? "Approved by you" : i === askAt && askHeld ? "Waiting for approval" : i === up && step > 0 && playing && !still ? d.doing : d.done}
+                    </small>
                   </span>
                 </span>
               ))}
             </div>
-            <div className={s.stage}>
+            <div className={s.stage} onClick={onDesk}>
               {[leaving, step].map((n, i) => {
                 if (n === null || !desk.length) return null;
-                const d = desk[n % desk.length];
+                const k = n % desk.length;
+                const d = desk[k];
                 const out = i === 0;
+                const isAskUp = k === askAt && (askHeld || askYou);
+                const screen = isAskUp && askYou && mine ? mine : d.screen;
+                const acts = isAskUp ? (askYou ? MINE : WAITING) : undefined;
                 return (
-                  <div key={`${job.title}-${n}`} className={s.layer} data-role={out ? "out" : n === 0 ? "rest" : "in"}>
-                    <Director screen={d.screen} still={out || still || !playing || n === 0} pace={DESK_PACE}>
-                      <ScreenWindow sys={d.sys} screen={d.screen} />
+                  <div key={`${job.title}-${n}`} className={s.layer} data-role={out ? "out" : n === 0 ? "rest" : "in"} data-ask={(isAskUp && askHeld) || undefined}>
+                    <Director screen={screen} still={out || still || !playing || (n === 0 && !isAskUp)} pace={DESK_PACE} acts={acts}>
+                      <ScreenWindow sys={d.sys} screen={screen} />
                     </Director>
                   </div>
                 );
