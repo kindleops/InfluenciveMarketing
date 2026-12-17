@@ -59,7 +59,7 @@ const STEPS = [
   ["Prototype", "A working version on your real data, in front of the people who'll use it."],
   ["Evaluate", "A scored test set from your own cases, tuned until it clears the bar you set."],
   ["Launch", "Shipped to a small group first, behind approvals, with logs, alerts and a rollback."],
-  ["Operate", "Monitored and improved monthly, or handed over with the docs to run it."],
+  ["Operate", "Monitored and improved, or handed over with the docs to run it."],
 ];
 
 const FAQS = [
