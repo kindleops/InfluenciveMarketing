@@ -134,11 +134,10 @@ export function Stage({
     if (!still) setPlaying(true);
   };
 
-  const ended = !playing && index === scenes.length - 1 && elapsed.current >= scenes[index].duration - 1;
   const toggle = () => {
     touched.current = true;
     if (playing) return setPlaying(false);
-    if (ended || index === scenes.length - 1) {
+    if (index === scenes.length - 1) {
       setUntil(scenes.length - 1);
       show(index === scenes.length - 1 ? 0 : index);
       setPlaying(true);

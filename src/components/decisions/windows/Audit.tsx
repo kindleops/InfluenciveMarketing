@@ -24,6 +24,8 @@ export interface AuditRow {
   tone?: Tone;
   /** The words on the open status. */
   open?: string;
+  /** The state once handled (default: the audit's `done`). */
+  done?: string;
 }
 
 export function Audit({
@@ -35,6 +37,7 @@ export function Audit({
   rows,
   side,
   plain,
+  done = "Fixed",
 }: {
   scene: string;
   app: { name: string; mark: ReactNode; nav?: string[] };
@@ -45,6 +48,8 @@ export function Audit({
   side: { title: string; items: { k: string; v: ReactNode }[] };
   /** Rows name things rather than URLs: set in the interface face. */
   plain?: boolean;
+  /** What a handled row is called: "Fixed" unless the work is mapping, deciding or answering. */
+  done?: string;
 }) {
   const fixed = rows.filter((r) => r.at).length;
   return (
@@ -55,7 +60,7 @@ export function Audit({
           <div className={w.cardHead}>
             {title}
             <small>
-              {fixed} of {rows.length} fixed
+              {fixed} of {rows.length} {done.toLowerCase()}
             </small>
           </div>
           <ul className={s.rows} role="list">
@@ -87,7 +92,7 @@ export function Audit({
                       </Status>
                       <Status tone="good" className={`${s.done} ${m.pop}`} style={at(r.at + 80, 300)}>
                         <Icon name="check" size={11} stroke={2.2} />
-                        Fixed
+                        {r.done ?? done}
                       </Status>
                     </>
                   ) : (

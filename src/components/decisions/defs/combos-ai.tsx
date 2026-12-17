@@ -51,6 +51,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="documents"
+            done="Handled"
             plain
             app={{ name: "Matter documents", mark: <Icon name="inbox" size={16} />, nav: ["Open matters", "Requests", "Templates"] }}
             title="Outstanding client documents"
@@ -322,6 +323,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="catalog"
+            done="Drafted"
             plain
             app={{ name: "Catalog", mark: <Mark slug="shopify" size={16} />, nav: ["Products", "Attributes", "Drafts"] }}
             title="Products with gaps"

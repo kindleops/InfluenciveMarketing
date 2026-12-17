@@ -89,7 +89,7 @@ export default async function ComparePage({ params }: Props) {
         </Block>
 
         {p.slug === "seo-vs-ppc" && (
-          <Block id="model" paper title={<>What can you afford <em>to pay for a click?</em></>} lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
+          <Block id="model" title={<>What can you afford <em>to pay for a click?</em></>} lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
             <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark. The full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
             <p className={lower.modelLink}>
               <Link href="/research/paid-search-economics-high-ticket-services">Read the report behind the model</Link>

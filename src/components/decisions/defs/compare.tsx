@@ -354,6 +354,31 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
           />
         ),
       },
+      {
+        key: "skills",
+        label: "Skills",
+        caption: "Each skill, a route",
+        duration: 4600,
+        view: (
+          <Audit
+            scene="skills"
+            plain
+            done="Covered"
+            app={{ name: "Coverage plan", mark: <Mark slug="notion" size={16} />, nav: ["Skills", "Routes", "Costs"] }}
+            title="What the first year needs"
+            meta="Before a full team"
+            score={{ from: 0, to: 5, label: "Skills covered", max: 6 }}
+            rows={[
+              { path: "Positioning and plan", kind: "Strategy", issue: "Nobody owns it", fix: "Senior generalist, first hire", at: 900, open: "Gap" },
+              { path: "Paid search", kind: "Specialist", issue: "Too narrow for a hire", fix: "Agency or freelancer", at: 1350, open: "Gap" },
+              { path: "Design", kind: "Craft", issue: "Needed in bursts", fix: "Freelance designer", at: 1800, open: "Gap" },
+              { path: "Reporting", kind: "Analytics", issue: "Spreadsheets by hand", fix: "Set up once, then owned in-house", at: 2250, open: "Gap" },
+              { path: "Events and podcast", kind: "Channels", issue: "Nice to have", fix: "", tone: "warn", open: "Not this year" },
+            ]}
+            side={{ title: "Hire when", items: [{ k: "The work is weekly", v: "Hire" }, { k: "It comes in bursts", v: "Freelance" }, { k: "It needs depth", v: "Agency" }] }}
+          />
+        ),
+      },
     ],
   },
   "traditional-marketing-agency": {
@@ -376,6 +401,31 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
               { name: "In-house or freelance", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
             ]}
             side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
+          />
+        ),
+      },
+      {
+        key: "reasons",
+        label: "Reasons",
+        caption: "What a change should fix",
+        duration: 4600,
+        view: (
+          <Audit
+            scene="reasons"
+            plain
+            done="Addressed"
+            app={{ name: "Agency review", mark: <Mark slug="notion" size={16} />, nav: ["Reasons", "Routes", "Notes"] }}
+            title="What the next arrangement has to fix"
+            meta="Your own review"
+            score={{ from: 0, to: 4, label: "Reasons addressed", max: 5 }}
+            rows={[
+              { path: "Who does the work", kind: "People", issue: "You want to choose the practitioners", fix: "Specialist agency or freelancers", at: 900, open: "Reason" },
+              { path: "Who sets the plan", kind: "Leadership", issue: "Plan and budget need an owner inside", fix: "Fractional leader", at: 1350, open: "Reason" },
+              { path: "How results are read", kind: "Measurement", issue: "Measures should be yours", fix: "Your own reporting, set up once", at: 1800, open: "Reason" },
+              { path: "Small requests", kind: "Speed", issue: "Need same-day turnaround", fix: "In-house or a freelancer", at: 2250, open: "Reason" },
+              { path: "One point of contact", kind: "Coordination", issue: "Losing it is the cost", fix: "", tone: "warn", open: "Trade-off" },
+            ]}
+            side={{ title: "Routes", items: [{ k: "Specialist agency", v: "Depth" }, { k: "Fractional leader", v: "Direction" }, { k: "Freelancers", v: "Choice" }] }}
           />
         ),
       },
@@ -422,6 +472,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="limits"
+            done="Checked"
             plain
             app={{ name: "Site review", mark: <Icon name="eye" size={16} />, nav: ["Needs", "Limits", "Options"] }}
             title="What the business now needs"
@@ -470,16 +521,17 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="checks"
+            done="Passed"
             plain
             app={{ name: "Vetting", mark: <Mark slug="notion" size={16} />, nav: ["Checklist", "References", "Trials"] }}
             title="Before you hire directly"
             meta="One freelancer"
             score={{ from: 0, to: 5, label: "Checks passed", max: 5 }}
             rows={[
-              { path: "Work samples", kind: "Evidence", issue: "Asked for work like yours", fix: "Two relevant samples", at: 900, open: "Pass" },
-              { path: "References", kind: "Evidence", issue: "Two past clients called", fix: "Both would hire again", at: 1350, open: "Pass" },
-              { path: "Paid trial task", kind: "Trial", issue: "Small, real, paid", fix: "Delivered on time", at: 1800, open: "Pass" },
-              { path: "Contract and ownership", kind: "Terms", issue: "Work belongs to you", fix: "Written into the contract", at: 2250, open: "Pass" },
+              { path: "Work samples", kind: "Evidence", issue: "Asked for work like yours", fix: "Two relevant samples", at: 900, open: "To check" },
+              { path: "References", kind: "Evidence", issue: "Two past clients called", fix: "Both would hire again", at: 1350, open: "To check" },
+              { path: "Paid trial task", kind: "Trial", issue: "Small, real, paid", fix: "Delivered on time", at: 1800, open: "To check" },
+              { path: "Contract and ownership", kind: "Terms", issue: "Work belongs to you", fix: "Written into the contract", at: 2250, open: "To check" },
               { path: "Cover when they're away", kind: "Continuity", issue: "Agree a backup", fix: "", tone: "warn", open: "Ask" },
             ]}
             side={{ title: "Routes", items: [{ k: "Direct", v: "Most choice" }, { k: "Vetted network", v: "Less vetting" }, { k: "Agency", v: "Most cover" }] }}

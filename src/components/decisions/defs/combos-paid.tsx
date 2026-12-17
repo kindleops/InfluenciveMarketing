@@ -302,6 +302,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="claims"
+            done="Approved"
             plain
             app={{ name: "Claims library", mark: <Icon name="shield" size={16} />, nav: ["Claims", "Disclosures", "Platforms"] }}
             title="Ad claims, checked with compliance"

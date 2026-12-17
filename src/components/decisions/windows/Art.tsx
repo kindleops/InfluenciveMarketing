@@ -176,3 +176,19 @@ function shade(hex: string, amt: number) {
   const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(Math.max(0, Math.min(255, amt < 0 ? v * (1 + amt) : v + (255 - v) * amt))));
   return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
+
+/** Matched test regions as tiles: the treated ones filled, the held-out ones open. */
+export function Regions({ on, color = "#2459d1" }: { on: boolean; color?: string }) {
+  const cells = Array.from({ length: 24 }, (_, i) => i);
+  const treated = (i: number) => (i * 7 + 3) % 24 < 12;
+  return (
+    <svg viewBox="0 0 120 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      {cells.map((i) => {
+        const x = 6 + (i % 6) * 18.5;
+        const y = 6 + Math.floor(i / 6) * 18.5;
+        const mine = treated(i);
+        return <rect key={i} x={x} y={y} width="15" height="15" rx="3" fill={mine && on ? color : mine ? "#fff" : "#e7e6e1"} stroke={mine ? color : "#d6d5cf"} strokeWidth={mine && !on ? 1.4 : 0.8} strokeDasharray={mine && !on ? "3 2" : undefined} />;
+      })}
+    </svg>
+  );
+}

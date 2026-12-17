@@ -1,5 +1,5 @@
 import { Ads, SideList } from "../windows/Ads";
-import { ProductUI } from "../windows/Art";
+import { ProductUI, Regions } from "../windows/Art";
 import { Audit } from "../windows/Audit";
 import { Board } from "../windows/Board";
 import { Brand } from "../windows/Brand";
@@ -35,6 +35,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="audit"
+            done="Decided"
             plain
             app={crawl(["Pages", "Links", "Conversions"])}
             title="What the current site earns"
@@ -133,6 +134,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="diagnose"
+            done="Agreed"
             plain
             app={{ name: "Brand audit", mark: <Mark slug="notion" size={16} />, nav: ["Findings", "Interviews", "Competitors"] }}
             title="What people understand today"
@@ -362,8 +364,8 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             app={{ name: "Experiments", mark: <Icon name="split" size={16} />, nav: ["Tests", "Regions", "Results"] }}
             name="Geo holdout: retargeting off in 12 regions"
             meta="6 weeks · 24 matched regions"
-            a={{ label: "Retargeting on", art: <Icon name="eye" size={40} stroke={1.2} /> }}
-            b={{ label: "Retargeting off", art: <Icon name="x" size={40} stroke={1.2} /> }}
+            a={{ label: "Retargeting on", art: <Regions on color="#9a3412" /> }}
+            b={{ label: "Retargeting off", art: <Regions on={false} color="#9a3412" /> }}
             metric={{ label: "New customers per 10,000 households", a: 14.2, b: 13.9, decimals: 1, lowA: 13.1, highA: 15.3, lowB: 12.8, highB: 15.0, min: 11, max: 17 }}
             result={{ status: "No clear lift", text: "Turning retargeting off barely moved new customers. Its budget moves to prospecting tests.", at: 2400 }}
           />
@@ -438,8 +440,8 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             app={{ name: "Experiments", mark: <Icon name="split" size={16} />, nav: ["Tests", "Regions", "Results"] }}
             name="Geo test: paid social paused in 8 markets"
             meta="5 weeks · 16 matched markets"
-            a={{ label: "Paid social on", art: <Icon name="eye" size={40} stroke={1.2} /> }}
-            b={{ label: "Paid social off", art: <Icon name="x" size={40} stroke={1.2} /> }}
+            a={{ label: "Paid social on", art: <Regions on color="#5b4636" /> }}
+            b={{ label: "Paid social off", art: <Regions on={false} color="#5b4636" /> }}
             metric={{ label: "Revenue per 1,000 households", prefix: "$", a: 412, b: 351, lowA: 392, highA: 432, lowB: 331, highB: 371, min: 300, max: 460 }}
             result={{ status: "Clear lift", text: "Pausing paid social cost real revenue, more than last click credited. Its budget stays.", at: 2400 }}
           />

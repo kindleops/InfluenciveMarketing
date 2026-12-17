@@ -129,14 +129,15 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="map"
+            done="Mapped"
             app={crawl(["Redirects", "Benchmarks", "Staging"])}
             title="Redirect map, old platform to new"
             meta="9,412 URLs with traffic or links"
             score={{ from: 0, to: 9412, label: "URLs mapped", max: 9412 }}
             rows={[
-              { path: "/collections/tents-2-person", kind: "Collection", issue: "New path: /tents/2-person", fix: "301, one hop", at: 900, open: "Mapped" },
-              { path: "/products/ridgeline-pack-45l", kind: "Product", issue: "Handle changes on the new platform", fix: "301 to /packs/ridgeline-45", at: 1350, open: "Mapped" },
-              { path: "/blogs/news/how-to-layer", kind: "Guide", issue: "212 links from other sites", fix: "301 to /guides/layering", at: 1800, open: "Mapped" },
+              { path: "/collections/tents-2-person", kind: "Collection", issue: "New path: /tents/2-person", fix: "301, one hop", at: 900, open: "Changes" },
+              { path: "/products/ridgeline-pack-45l", kind: "Product", issue: "Handle changes on the new platform", fix: "301 to /packs/ridgeline-45", at: 1350, open: "Changes" },
+              { path: "/blogs/news/how-to-layer", kind: "Guide", issue: "212 links from other sites", fix: "301 to /guides/layering", at: 1800, open: "Changes" },
               { path: "/pages/old-sale-2019", kind: "Page", issue: "No traffic, no links", fix: "Allowed to return 410", at: 2250, open: "Retired" },
               { path: "/collections/*?filter=*", kind: "Filters", issue: "New filter parameters", fix: "", tone: "warn", open: "Testing" },
             ]}
@@ -335,6 +336,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="timeline"
+            done="Tested"
             plain
             app={crawl(["Timeline", "Hypotheses", "Evidence"])}
             title="What changed in the same week"
@@ -504,15 +506,16 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         view: (
           <Audit
             scene="handover"
+            done="Handed over"
             plain
             app={{ name: "Handover", mark: <Mark slug="notion" size={16} />, nav: ["Playbooks", "Sessions", "Access"] }}
             title="What stays with the team"
             meta="Paid search and reporting"
             score={{ from: 1, to: 6, label: "Playbooks handed over", max: 6 }}
             rows={[
-              { path: "Weekly paid search review", kind: "Playbook", issue: "Only the specialist ran it", fix: "Written; run together twice", at: 900, open: "Handed over" },
-              { path: "Rate-change campaign swap", kind: "Playbook", issue: "Needed a specialist each time", fix: "Template and checklist", at: 1350, open: "Handed over" },
-              { path: "Monthly board report", kind: "Report", issue: "Built by hand", fix: "Automated; team edits the notes", at: 1800, open: "Handed over" },
+              { path: "Weekly paid search review", kind: "Playbook", issue: "Only the specialist ran it", fix: "Written; run together twice", at: 900, open: "Specialist" },
+              { path: "Rate-change campaign swap", kind: "Playbook", issue: "Needed a specialist each time", fix: "Template and checklist", at: 1350, open: "Specialist" },
+              { path: "Monthly board report", kind: "Report", issue: "Built by hand", fix: "Automated; team edits the notes", at: 1800, open: "Specialist" },
               { path: "Account access", kind: "Access", issue: "Specialist owned two logins", fix: "Owned by the credit union", at: 2250, open: "Fixed" },
               { path: "Bid strategy changes", kind: "Judgment", issue: "Still reviewed with a specialist", fix: "", tone: "warn", open: "Shared" },
             ]}
