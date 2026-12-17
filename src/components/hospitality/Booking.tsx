@@ -26,6 +26,8 @@ export function Booking() {
   const [nights, setNights] = useState<number>(DEFAULT_STAY.nights);
   const [guests, setGuests] = useState<number>(DEFAULT_STAY.guests);
   const [said, setSaid] = useState("");
+  // Set by the visitor's first change: from then on states arrive with their staged motion.
+  const [moved, setMoved] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const id = useId();
 
@@ -38,6 +40,7 @@ export function Booking() {
 
   /** A click with no pointer behind it (detail 0) came from the keyboard. */
   const go = (next: Step, e: MouseEvent) => {
+    setMoved(true);
     setStep(next);
     if (next === "reserve") heldStay.set({ arrive, nights, guests });
     setSaid(next === "choose" ? "Choose your stay." : next === "reserve" ? `Reserved: the Garden Room, ${shortDate(arrive)} to ${shortDate(depart)}.` : `Arrival day: room 304, ${longDate(arrive)}.`);
@@ -54,7 +57,7 @@ export function Booking() {
 
   return (
     <div className={s.frame}>
-      <div ref={root} className={s.product} data-demo="" data-step={step}>
+      <div ref={root} className={s.product} data-demo="" data-step={step} data-moved={moved ? "" : undefined}>
         <p className={s.mark}>Wrenmoor House</p>
 
         <div className={s.photo}>
@@ -98,7 +101,10 @@ export function Booking() {
               <div className={s.fields}>
                 <div className={s.field}>
                   <label htmlFor={`${id}-arrive`}>Arrive</label>
-                  <select id={`${id}-arrive`} value={arrive} onChange={(e) => setArrive(Number(e.target.value))}>
+                  <select id={`${id}-arrive`} value={arrive} onChange={(e) => {
+                      setMoved(true);
+                      setArrive(Number(e.target.value));
+                    }}>
                     {Array.from({ length: ARRIVAL_DAYS }, (_, d) => (
                       <option key={d} value={d}>
                         {shortDate(d)}
@@ -108,7 +114,10 @@ export function Booking() {
                 </div>
                 <div className={s.field}>
                   <label htmlFor={`${id}-depart`}>Depart</label>
-                  <select id={`${id}-depart`} value={depart} onChange={(e) => setNights(Number(e.target.value) - arrive)}>
+                  <select id={`${id}-depart`} value={depart} onChange={(e) => {
+                      setMoved(true);
+                      setNights(Number(e.target.value) - arrive);
+                    }}>
                     {Array.from({ length: MAX_NIGHTS }, (_, n) => (
                       <option key={n} value={arrive + n + 1}>
                         {shortDate(arrive + n + 1)}
@@ -118,7 +127,10 @@ export function Booking() {
                 </div>
                 <div className={s.field}>
                   <label htmlFor={`${id}-guests`}>Guests</label>
-                  <select id={`${id}-guests`} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
+                  <select id={`${id}-guests`} value={guests} onChange={(e) => {
+                      setMoved(true);
+                      setGuests(Number(e.target.value));
+                    }}>
                     <option value={1}>1 guest</option>
                     <option value={2}>2 guests</option>
                   </select>
@@ -129,7 +141,11 @@ export function Booking() {
               </button>
             </div>
             <p className={s.total}>
-              {total} for {nightsLabel(nights)}. Pay at the house.
+              {/* Keyed on the stay, so a new total arrives with a short tick. */}
+              <span key={`${arrive}-${nights}`} className={s.tick}>
+                {total} for {nightsLabel(nights)}
+              </span>
+              . Pay at the house.
             </p>
           </div>
 

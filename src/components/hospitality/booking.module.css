@@ -39,7 +39,14 @@
   /* clip, not hidden: a clipping box that is not a scroll container, so
      scrolling a control into view never scrolls the card's own contents. */
   overflow: clip;
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
+  /* Paper with weight: a lit top edge, a hairline where it meets the
+     ground, a short contact shadow and the system's long soft one. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 3px rgb(0 0 0 / 0.28),
+    0 12px 24px -12px rgb(0 0 0 / 0.45),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
@@ -82,13 +89,26 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 58%;
+  transition:
+    opacity 320ms var(--w-ease),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* A soft vignette from the panel below, so the picture sits in the card rather than on it. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -1px 0 rgb(30 28 23 / 0.18);
+  pointer-events: none;
 }
 .key {
   object-position: 30% 50%;
   opacity: 0;
-  transition: opacity 320ms var(--w-ease);
+  transform: scale(1.05);
 }
-.product[data-step="arrive"] .key { opacity: 1; }
+/* On the day the room steps back and the key settles into place. */
+.product[data-step="arrive"] .shot:not(.key) { transform: scale(1.03); }
+.product[data-step="arrive"] .key { opacity: 1; transform: none; }
 
 /* The three states share one cell. */
 .panels {
@@ -121,6 +141,37 @@
 }
 /* A state takes focus when it arrives, so the keyboard stays in the frame; it is not a control. */
 .panel:focus-visible { outline: none; }
+
+/*
+ * Once the visitor has moved, a state arrives in a short staged sequence:
+ * heading, line, details, buttons, 40ms apart, 220ms each. At load nothing
+ * animates, so the first frame is complete.
+ */
+@keyframes wm-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.product[data-moved] .panel[data-on] { transform: none; }
+.product[data-moved] .panel[data-on] > *,
+.product[data-moved] .reserve[data-on] .facts > div {
+  animation: wm-rise 220ms var(--w-ease) both;
+  animation-delay: 40ms;
+}
+.product[data-moved] .panel[data-on] > :nth-child(2) { animation-delay: 80ms; }
+.product[data-moved] .panel[data-on] > :nth-child(3) { animation-delay: 120ms; }
+.product[data-moved] .panel[data-on] > :nth-child(n + 4) { animation-delay: 160ms; }
+.product[data-moved] .reserve[data-on] .facts { animation: none; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(1) { animation-delay: 120ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(2) { animation-delay: 150ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(3) { animation-delay: 180ms; }
+.product[data-moved] .reserve[data-on] .facts > :nth-child(4) { animation-delay: 210ms; }
+
+/* A new total arrives with a short tick. */
+@keyframes wm-tick {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+.product[data-moved] .tick { animation: wm-tick 200ms var(--w-ease); }
 
 .title,
 .room {
@@ -167,7 +218,7 @@
 .total {
   grid-area: total;
   margin: 7px 0 0;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 20px;
   text-align: right;
   white-space: nowrap;
@@ -194,6 +245,9 @@
   min-width: 0;
 }
 .field + .field { border-left: 1px solid var(--w-line); }
+.field { transition: background-color 160ms var(--w-ease); }
+.field:hover { background: rgb(255 255 255 / 0.55); }
+.field:first-child:hover { border-radius: 8px 0 0 8px; }
 .field label {
   position: absolute;
   top: 9px;
@@ -245,7 +299,10 @@
     transform 120ms var(--w-ease);
 }
 .primary:hover { background: var(--w-green-2); }
-.primary:active { background: #172d22; transform: translateY(1px); }
+.primary {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(20 30 24 / 0.3);
+}
+.primary:active { background: #172d22; transform: translateY(1px) scale(0.985); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3); }
 .primary:focus-visible { outline-offset: 3px; border-radius: 8px; }
 .quiet {
   display: inline-flex;
@@ -407,6 +464,7 @@
   .book .primary { min-height: 56px; }
   .total {
     margin-top: 12px;
+    font-size: 14px;
     text-align: left;
     white-space: normal;
   }
@@ -495,11 +553,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .key,
+  .shot,
+  .field,
   .panel,
   .panel[data-on],
   .primary,
   .quiet { transition: none; }
-  .panel { transform: none; }
+  .panel,
+  .key,
+  .product[data-step="arrive"] .shot:not(.key) { transform: none; }
+  .product[data-moved] .panel[data-on] > *,
+  .product[data-moved] .reserve[data-on] .facts > div,
+  .product[data-moved] .tick { animation: none; }
   .primary:active { transform: none; }
 }
