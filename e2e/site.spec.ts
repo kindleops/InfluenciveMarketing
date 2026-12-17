@@ -133,10 +133,10 @@ test.describe("home page", () => {
     await expect(tabs).toHaveCount(6);
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Triage and routing");
+    await expect(page.locator("#team-panel")).toContainText("Triage and routing");
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(2)).toBeFocused();
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Document intake");
+    await expect(page.locator("#team-panel")).toContainText("Document intake");
     await page.keyboard.press("End");
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
     // Each job opens a live work surface: example items arrive, are read and
@@ -414,10 +414,11 @@ test.describe("home page", () => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const stack = page.getByRole("list", { name: "Technologies we build with" });
-    await stack.scrollIntoViewIfNeeded();
+    // The strip's frame holds still while the names move inside it.
+    const marquee = stack.locator("xpath=..");
+    await marquee.scrollIntoViewIfNeeded();
     await expect(stack.getByRole("listitem")).toHaveCount(14);
     // The second copy that makes the loop seamless is hidden from assistive tech.
-    const marquee = stack.locator("xpath=..");
     await expect(marquee.locator("ul[aria-hidden='true']")).toHaveCount(1);
     const anim = () =>
       stack.evaluate((el) => {
