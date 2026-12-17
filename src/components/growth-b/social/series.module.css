@@ -20,10 +20,45 @@
     28px 48px 90px -44px rgb(0 0 0 / 0.7);
 }
 .head {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "avatar handle"
+    "avatar stats";
   align-items: center;
-  gap: 14px;
-  padding-bottom: 16px;
+  column-gap: 18px;
+  row-gap: 6px;
+}
+.avatar {
+  grid-area: avatar;
+}
+.handle {
+  grid-area: handle;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+}
+/* Posts, followers, following, the way the profile shows them. */
+.stats {
+  grid-area: stats;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+.stats dt {
+  font-size: 13px;
+  color: #3a3a3a;
 }
 .avatar {
   flex: none;
@@ -42,13 +77,15 @@
 }
 .who {
   display: grid;
-  gap: 3px;
+  gap: 2px;
+  margin: 12px 0 14px;
   font-size: 13px;
   line-height: 1.4;
   color: #3a3a3a;
 }
 .who b {
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 600;
   color: #111;
 }
 .grid {
@@ -207,6 +244,17 @@
 @media (max-width: 640px) {
   .set {
     gap: 22px;
+  }
+  .head {
+    column-gap: 14px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+  .stats {
+    gap: 14px;
   }
   .chip {
     padding: 0 14px;

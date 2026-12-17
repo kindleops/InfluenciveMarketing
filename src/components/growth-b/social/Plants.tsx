@@ -32,9 +32,30 @@ function Pot({ x = 50, w = 26, color = "#c4713f", y = 70 }: { x?: number; w?: nu
   );
 }
 
-export function Plant({ kind, wall, uid }: { kind: PlantKind; wall: Wall; uid: string }) {
+/* What each wall stands on, so the feed has more than one setting. */
+const SURFACE: Record<Wall, { top: string; edge: string; grain: string }> = {
+  sage: { top: "#c9a77c", edge: "#a98459", grain: "#b48f63" },
+  blush: { top: "#ece7e0", edge: "#d5cdc2", grain: "#ddd5ca" },
+  sand: { top: "#7a5638", edge: "#5f412a", grain: "#6c4a30" },
+  mist: { top: "#c3c1bb", edge: "#a9a69f", grain: "#b5b2ab" },
+  clay: { top: "#d8bd94", edge: "#bf9f73", grain: "#c9ab80" },
+  ink: { top: "#4a3a2e", edge: "#36291f", grain: "#3f3127" },
+};
+
+/** How the photographer framed the shot. */
+export type Crop = "wide" | "close" | "left" | "high";
+const CROPS: Record<Crop, string> = {
+  wide: "",
+  close: "translate(-30 -22) scale(1.6)",
+  left: "translate(-14 0) scale(1.18)",
+  high: "translate(-8 4) scale(1.16)",
+};
+
+export function Plant({ kind, wall, uid, crop = "wide" }: { kind: PlantKind; wall: Wall; uid: string; crop?: Crop }) {
   const [a, b] = WALLS[wall];
-  const g = `${uid}-${useId()}`;
+  const g = `${uid}-${useId().replace(/:/g, "")}`;
+  const sf = SURFACE[wall];
+  const dark = wall === "ink";
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -42,9 +63,45 @@ export function Plant({ kind, wall, uid }: { kind: PlantKind; wall: Wall; uid: s
           <stop offset="0" stopColor={a} />
           <stop offset="1" stopColor={b} />
         </linearGradient>
+        {/* Light from the upper right: each shape keeps a lit edge and a shaded one. */}
+        <filter id={`${g}-form`} x="-10%" y="-10%" width="120%" height="120%">
+          <feOffset in="SourceAlpha" dx="1.1" dy="-1.1" result="up" />
+          <feComposite in="SourceAlpha" in2="up" operator="out" result="shadeEdge" />
+          <feFlood floodColor="#000" floodOpacity="0.2" />
+          <feComposite in2="shadeEdge" operator="in" result="shade" />
+          <feOffset in="SourceAlpha" dx="-0.8" dy="0.8" result="down" />
+          <feComposite in="SourceAlpha" in2="down" operator="out" result="litEdge" />
+          <feFlood floodColor="#fff" floodOpacity="0.16" />
+          <feComposite in2="litEdge" operator="in" result="lit" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="shade" />
+            <feMergeNode in="lit" />
+          </feMerge>
+        </filter>
+        {/* The plant's shadow on the wall, soft as window light leaves it. */}
+        <filter id={`${g}-cast`} x="-20%" y="-20%" width="140%" height="140%">
+          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0" />
+          <feGaussianBlur stdDeviation="0.9" />
+        </filter>
+        {/* Film grain, so flat fills read as a photograph. */}
+        <filter id={`${g}-grain`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
       </defs>
       <rect width="100" height="100" fill={`url(#${g})`} />
-      <rect y="86" width="100" height="14" fill="rgb(0 0 0 / 0.06)" />
+      {/* Window light falling across the wall, split by the frame. */}
+      <path d="M52 0H100V58L78 66Z" fill="#fff" opacity={dark ? 0.06 : 0.16} />
+      <path d="M76 0L89 62M52 30L100 26" stroke={b} strokeWidth="1.4" opacity={dark ? 0.5 : 0.35} />
+      {/* The surface it stands on. */}
+      <rect y="86" width="100" height="14" fill={sf.top} />
+      <path d="M0 90.5C20 89.6 46 91.4 100 90.2M0 94C30 93.2 60 95 100 93.6M0 97.4C24 96.8 70 98.2 100 97" stroke={sf.grain} strokeWidth=".6" fill="none" />
+      <rect y="85.4" width="100" height="1.2" fill={sf.edge} />
+      <g transform={CROPS[crop]}>
+        <use href={`#${g}-subject`} transform="translate(7 1.5) skewX(-10)" filter={`url(#${g}-cast)`} />
+        <g id={`${g}-subject`} filter={`url(#${g}-form)`}>
       {kind === "monstera" && (
         <g>
           <path d="M50 70C49 56 46 46 40 38M50 70c2-14 8-24 16-30M50 70c0-16 0-26 2-36" stroke={LEAF3} strokeWidth="1.4" fill="none" />
@@ -186,6 +243,9 @@ export function Plant({ kind, wall, uid }: { kind: PlantKind; wall: Wall; uid: s
           </g>
         </g>
       )}
+        </g>
+      </g>
+      <rect width="100" height="100" filter={`url(#${g}-grain)`} />
     </svg>
   );
 }

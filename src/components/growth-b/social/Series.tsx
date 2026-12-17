@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reduced } from "@/components/bench/seo/motion";
-import { Plant, type PlantKind, type Wall } from "./Plants";
+import { Plant, type Crop, type PlantKind, type Wall } from "./Plants";
 import s from "./series.module.css";
 
 /*
@@ -21,16 +21,16 @@ const SERIES: { key: Key; name: string; color: string; what: string; format: str
   { key: "picks", name: "Staff picks", color: "#9a3b6a", what: "One plant, one person, one reason to choose it.", format: "Single images", made: "Written by whoever picked it" },
 ];
 
-const GRID: { key: Key; plant: PlantKind; wall: Wall; reel?: boolean }[] = [
-  { key: "doctor", plant: "monstera", wall: "sage", reel: true },
+const GRID: { key: Key; plant: PlantKind; wall: Wall; crop?: Crop; reel?: boolean }[] = [
+  { key: "doctor", plant: "monstera", wall: "sage", crop: "close", reel: true },
   { key: "arrivals", plant: "fiddle", wall: "sand" },
-  { key: "picks", plant: "snake", wall: "blush" },
-  { key: "repot", plant: "repot", wall: "clay", reel: true },
+  { key: "picks", plant: "snake", wall: "blush", crop: "left" },
+  { key: "repot", plant: "repot", wall: "clay", crop: "high", reel: true },
   { key: "doctor", plant: "pothos", wall: "mist", reel: true },
   { key: "arrivals", plant: "shelf", wall: "mist" },
-  { key: "picks", plant: "fern", wall: "sage" },
-  { key: "repot", plant: "pilea", wall: "sand", reel: true },
-  { key: "doctor", plant: "cactus", wall: "blush", reel: true },
+  { key: "picks", plant: "fern", wall: "ink", crop: "close" },
+  { key: "repot", plant: "pilea", wall: "sand", crop: "left", reel: true },
+  { key: "doctor", plant: "cactus", wall: "blush", crop: "high", reel: true },
 ];
 
 export function SeriesGrid() {
@@ -69,18 +69,33 @@ export function SeriesGrid() {
           <span className={s.avatar} aria-hidden="true">
             V
           </span>
-          <span className={s.who}>
-            <b>verdelleplantco</b>
-            <span>Verdelle Plant Co. · House plants, pots and care advice. Portland, Oregon.</span>
-          </span>
+          <b className={s.handle}>verdelleplantco</b>
+          <dl className={s.stats}>
+            <div>
+              <dt>posts</dt>
+              <dd>412</dd>
+            </div>
+            <div>
+              <dt>followers</dt>
+              <dd>18.6K</dd>
+            </div>
+            <div>
+              <dt>following</dt>
+              <dd>304</dd>
+            </div>
+          </dl>
         </div>
+        <p className={s.who}>
+          <b>Verdelle Plant Co.</b>
+          <span>House plants, pots and care advice. Portland, Oregon.</span>
+        </p>
         <ul className={s.grid} role="list" aria-label="Recent posts">
           {GRID.map((g, i) => {
             const series = SERIES.find((x) => x.key === g.key)!;
             const dim = on !== null && on !== g.key;
             return (
               <li key={i} className={s.tile} data-dim={dim ? "" : undefined} data-lift={on === g.key ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
-                <Plant kind={g.plant} wall={g.wall} uid={`sg-${i}`} />
+                <Plant kind={g.plant} wall={g.wall} crop={g.crop} uid={`sg-${i}`} />
                 {g.reel && <span className={s.reel} aria-hidden="true" />}
                 <span className="sr-only">{series.name}</span>
               </li>
