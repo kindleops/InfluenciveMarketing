@@ -107,7 +107,8 @@ test.describe("home page", () => {
     // Its stages show real records: the contact it read and the Slack
     // approval the email waited on.
     await stages.getByRole("button", { name: "Retrieve" }).click();
-    await expect(engine.getByText("Dana Ortiz")).toBeVisible();
+    // The contact is drawn in HubSpot's own window.
+    await expect(engine.locator("[data-app='HubSpot']").getByText("Dana Ortiz", { exact: true })).toBeVisible();
     await expect(engine.getByText("Mid-market fit: 50–500 staff, ops-heavy teams.")).toBeVisible();
     await stages.getByRole("button", { name: "Execute" }).click();
     await expect(engine.getByText("#sales-approvals")).toBeVisible();
