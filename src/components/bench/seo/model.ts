@@ -132,3 +132,9 @@ export const VISITS: number[][] = [
 ];
 
 export const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/**
+ * The lower page's plan can put the demonstration on the step a finding
+ * belongs to: it dispatches this event on window with the step as detail.
+ */
+export const STEP_EVENT = "seo-demo:step";

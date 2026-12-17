@@ -2,12 +2,20 @@
    right. On a phone the product comes straight after the sentence, so the
    whole demonstration and its keys are on the first screen; at 320 it comes
    straight after the headline. Scale from docs/creative/VISUAL-SYSTEM.md. */
+/* The house light (src/styles/lighting.css), placed above the product: the
+   source its top edge answers. */
+.hero[data-light] {
+  --lx: 70%;
+  --ly: 0%;
+  --la: 0.1;
+}
 .hero {
+  overflow: clip;
   padding: calc(var(--header-h) + clamp(28px, 3.6vw, 52px)) 0 clamp(36px, 4.4vw, 60px);
 }
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 416px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   grid-template-rows: 1fr auto auto auto 1fr auto;
   grid-template-areas:
     ".       product"
@@ -16,7 +24,7 @@
     "actions product"
     ".       product"
     ".       note";
-  column-gap: 40px;
+  column-gap: 44px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter);
@@ -73,6 +81,8 @@
 .product {
   grid-area: product;
   min-width: 0;
+  /* On a wide screen the product reaches past the column toward the header's edge. */
+  margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2, 96px));
 }
 .note {
   grid-area: note;
@@ -96,6 +106,7 @@
   .product {
     max-width: 760px;
     margin-top: 32px;
+    margin-right: 0;
   }
 }
 @media (max-width: 640px) {

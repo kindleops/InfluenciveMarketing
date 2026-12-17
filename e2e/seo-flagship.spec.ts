@@ -68,13 +68,27 @@ test.describe("seo benchmark", () => {
     for (const s of STEPS) expect(main).toContain(s);
     expect(main).toContain("Organic visits");
     // Below the hero: how the work runs, beside the plan the firm receives after its
-    // audit, grouped by the demonstration's three steps in the same months; then who it
-    // is not for, beside the questions.
+    // audit, staged as one sheet per demonstration step in the same months; then who it
+    // is not for, beside the questions. Every sheet is in the server HTML.
     expect(main).toContain("How the work runs");
-    expect(main).toContain("What we fix first, and why");
-    for (const [month, s] of [["February", STEPS[0]], ["May", STEPS[1]], ["September", STEPS[2]]]) expect(main).toMatch(new RegExp(`${month}</span> (<!-- -->)?${s}`));
+    expect(main.split('role="tabpanel"').length - 1).toBe(3);
+    for (const [month, s] of [["February", STEPS[0]], ["May", STEPS[1]], ["September", STEPS[2]]]) {
+      expect(main).toMatch(new RegExp(`Search plan · (<!-- -->)?${month}`));
+      expect(main).toContain(`>${s}</h3>`);
+    }
     expect(main).toContain("Citations");
+    expect(main).toContain("Show it in the search");
+    // No commercial terms the founder has not approved: no retainer lengths, minimum
+    // terms or guarantees in the page's own copy.
+    for (const term of [/retainer/i, /six months/i, /minimum term/i, /Guaranteed/]) expect(main).not.toMatch(term);
     expect(main).toContain("Not the right fit if you want");
+    // The questions are a query console: every answer is in the server HTML, behind its
+    // question; the close is set as a search result beside the firm's rank track.
+    expect(main).toContain("Search the questions");
+    for (const f of seo.faqs) expect(main).toContain(f.a.slice(0, 40).replace(/'/g, "&#x27;"));
+    expect(main).toContain("Find out what is holding your site back.");
+    expect(main).toContain("data-page-close");
+    expect(main).toMatch(/aria-label="Pennoway&#x27;s position for/);
     expect(main).toContain('href="/services/paid-media"');
     // One disclosure for the example, and no shared demo shell.
     expect(main.split("is a fictional company").length - 1).toBe(1);
@@ -198,6 +212,78 @@ test.describe("seo benchmark", () => {
   });
 });
 
+test.describe("seo benchmark · the plan", () => {
+  test("each stage brings its sheet forward, and shows its step in the search", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const how = page.locator("#how");
+    await how.scrollIntoViewIfNeeded();
+    const tabs = how.getByRole("tab");
+    await expect(tabs).toHaveCount(3);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    // Only the sheet in front is readable; the ones behind are paper.
+    await expect(how.getByRole("tabpanel")).toHaveCount(1);
+    await expect(how.getByRole("tabpanel")).toContainText(STEPS[0]);
+    await expect(how.getByRole("tabpanel")).toContainText("Home - Pennoway Accountants");
+    const height = (await how.boundingBox())?.height ?? 0;
+
+    await how.getByRole("tab", { name: /^Citations/ }).click();
+    await expect(how.getByRole("tab", { name: /^Citations/ })).toHaveAttribute("aria-selected", "true");
+    await expect(how.getByRole("tabpanel")).toContainText(STEPS[2]);
+    expect(Math.abs(((await how.boundingBox())?.height ?? 0) - height), "the section keeps its height").toBeLessThan(1);
+
+    // Arrow keys move between the stages.
+    await page.keyboard.press("ArrowUp");
+    await expect(how.getByRole("tab", { name: /^Answers/ })).toBeFocused();
+    await expect(how.getByRole("tabpanel")).toContainText(STEPS[1]);
+
+    // The finding's step, shown in the demonstration above.
+    await how.getByRole("button", { name: "Show it in the search" }).click();
+    await expect(demo(page)).toHaveAttribute("data-step", "2");
+    await expect(demo(page)).toBeInViewport();
+    expect(await clientPosition(page)).toBe(2);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+});
+
+test.describe("seo benchmark · the lower run", () => {
+  test("the questions can be searched, the index reads out its addresses, the close draws the rank track", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const faq = page.locator("#faq");
+    const questions = faq.locator("details:not([hidden])");
+    await expect(questions).toHaveCount(seo.faqs.length);
+    await expect(faq.getByRole("status")).toHaveText(`${seo.faqs.length} of ${seo.faqs.length}`);
+    // Typing narrows the questions to the ones that match, the match set bold.
+    const field = faq.getByRole("searchbox", { name: "Search the questions" });
+    await field.fill("audit");
+    await expect(questions).toHaveCount(1);
+    await expect(questions.first().locator("summary b")).toHaveText(/audit/i);
+    await questions.first().locator("summary").click();
+    await expect(questions.first().locator("p")).toBeVisible();
+    // Nothing matches: a way to ask instead.
+    await field.fill("zebra crossing");
+    await expect(questions).toHaveCount(0);
+    await expect(faq.getByRole("link", { name: "Ask us yours" })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
+    await field.fill("");
+    await expect(questions).toHaveCount(seo.faqs.length);
+
+    // The index reads out the address under the pointer.
+    const more = page.locator("#more");
+    const first = more.getByRole("link").first();
+    await first.hover();
+    await expect(more.locator("header p")).toHaveText((await first.getAttribute("href"))!);
+
+    // The close: one heading, the way in, and the firm's year for the query.
+    const close = page.locator("[data-page-close]");
+    await close.scrollIntoViewIfNeeded();
+    await expect(close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." })).toBeVisible();
+    await expect(close.getByRole("img", { name: /cited in the AI answer from September/ })).toBeVisible();
+    await expect(close.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+});
+
 test.describe("seo benchmark · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("nothing plays: it rests on the finished plan, and the steps still apply, at once", async ({ page }) => {
@@ -229,6 +315,8 @@ test.describe("seo benchmark · phone", () => {
   test("fits a phone: the demonstration in one screen, steps under the thumb", async ({ page }) => {
     await open(page);
     const d = demo(page);
+    // The frame settles out of a slight tilt on arrival; measure it once it has.
+    await d.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const box = await d.boundingBox();
     expect(box?.y ?? 9999, "the demonstration starts in the first screen").toBeLessThan(844);
     expect(box?.height ?? 9999, "and all of it fits one screen").toBeLessThanOrEqual(560);
@@ -263,6 +351,7 @@ test.describe("seo benchmark · phone", () => {
       const page = await context.newPage();
       await open(page);
       const d = demo(page);
+      await d.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
       const scrollY = await page.evaluate(() => window.scrollY);
       expect(scrollY).toBe(0);
       const box = await d.boundingBox();

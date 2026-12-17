@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SearchDemo } from "@/components/bench/seo/SearchDemo";
 import { Fit, Work } from "@/components/bench/seo/Work";
+import { Index, Queries } from "@/components/bench/seo/Lower";
+import { SeoClose } from "@/components/bench/seo/Close";
+import lower from "@/components/bench/seo/lower.module.css";
 import { CLIENT } from "@/components/bench/seo/model";
 import hero from "@/components/bench/seo/hero.module.css";
-import work from "@/components/bench/seo/work.module.css";
-import { Close, Disclosure, Faq, OnwardGroups, Page, Section } from "@/components/kit/Kit";
+import { Disclosure, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -15,9 +17,13 @@ import { pageMetadata } from "@/seo/site";
 
 /*
  * /services/seo, the SEO benchmark page (docs/creative/VISUAL-SYSTEM.md):
- * a hero whose demonstration is a search results page; how the work runs,
- * on paper, beside the plan the same fictional firm receives after its
- * audit; the questions with who this is not for; then the page kit.
+ * a hero whose demonstration is a search intelligence product for one
+ * query, lit by the house light; how the work runs, on paper, beside the
+ * plan the same fictional firm receives after its audit, staged as sheets
+ * that can put the demonstration on their step; the questions as a query
+ * console you can search, beside who this is not for; the onward index with
+ * an address readout; and the close, set as a search result. All of it in
+ * this page's own folder, so it does not share the kit's lower skeleton.
  *
  * This static segment takes precedence over [slug] for /services/seo only.
  * It has no children, so /services/seo/<industry> still resolves through
@@ -63,7 +69,7 @@ export default function SeoServicePage() {
       />
       <JsonLd data={faqLd(p.faqs)} />
       <Page>
-        <section className={hero.hero} aria-labelledby="seo-title">
+        <section className={hero.hero} aria-labelledby="seo-title" data-light="silver">
           <div className={hero.wrap}>
             <h1 id="seo-title" className={hero.h1}>
               Show up in search. <span>And in the answer.</span>
@@ -88,24 +94,30 @@ export default function SeoServicePage() {
 
         <Work id="how" />
 
-        <Section id="faq" title="Questions">
-          <div className={work.faqGrid}>
-            <Faq faqs={p.faqs} />
-            <Fit />
+        <section className={lower.faq} id="faq" aria-labelledby="faq-title" data-light="silver" data-light-at="left">
+          <div className={`${lower.wrap} ${lower.faqGrid}`}>
+            <div className={lower.faqSide}>
+              <h2 id="faq-title" className={lower.faqTitle}>
+                Questions
+              </h2>
+              <Fit />
+            </div>
+            <Queries faqs={p.faqs} ask={start} />
           </div>
-        </Section>
+        </section>
 
-        <Section id="more" title="Keep reading">
-          <OnwardGroups
-            groups={[
-              { label: "By industry", links: industries },
-              { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
-              { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
-            ]}
-          />
-        </Section>
+        <Index
+          id="more"
+          title="Keep reading"
+          here={path}
+          groups={[
+            { label: "By industry", links: industries },
+            { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
+            { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
+          ]}
+        />
 
-        <Close title="Find out what is holding your site back." body="Tell us about the site. We reply with where we would start." href={start} cta="Start a Project" />
+        <SeoClose href={start} />
       </Page>
     </>
   );

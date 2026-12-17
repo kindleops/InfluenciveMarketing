@@ -1,13 +1,21 @@
 /*
- * The search demonstration's own product surface: white, near-black ink,
- * one link blue used the way a results page uses it, and one green that
- * only ever means "gained". Radii 8 and 14, hairlines, the one frame shadow
- * (docs/creative/VISUAL-SYSTEM.md).
+ * The search demonstration's own product: a graphite instrument shell, lit
+ * from above, holding the results page as a light sheet (the AI answer its
+ * own surface on it) and an instrument rail. Its palette is its own: link
+ * blue on the sheet as a results page uses it, one warm band for the page
+ * being followed, and one green that only ever means "gained". Radii 8 and
+ * 14, hairlines, the one frame shadow (docs/creative/VISUAL-SYSTEM.md).
  */
 .frame {
+  --g-shell: #121418;
+  --g-line: rgb(255 255 255 / 0.08);
+  --g-ink: #eceef2;
+  --g-ink-2: rgb(236 238 242 / 0.72);
+  --g-ink-3: rgb(236 238 242 / 0.6);
+  --g-gain: #7fd1a5;
   --p-bg: #ffffff;
-  --p-panel: #f5f4ef;
-  --p-mine: #f9f6ea;
+  --p-panel: #f4f3ee;
+  --p-mine: #f8f3e3;
   --p-line: rgb(22 23 26 / 0.1);
   --p-ink: #16171a;
   --p-ink-2: #4d5057;
@@ -16,55 +24,93 @@
   --p-green: #0a7446;
   --p-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 264px;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
-    "results traffic"
-    "results plan";
-  background: var(--p-bg);
-  color: var(--p-ink);
+    "bar   bar"
+    "sheet rail";
+  background: var(--g-shell);
+  color: var(--g-ink);
   border-radius: 14px;
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
-  overflow: hidden;
+  /* The one frame shadow; the top edge catches the light from above. */
+  box-shadow:
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
   font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0;
   text-align: left;
-  color-scheme: light;
+  color-scheme: dark;
+  transform-origin: 50% 100%;
+  animation: rise 800ms var(--p-ease) backwards;
 }
 .frame ::selection {
-  background: rgb(27 75 201 / 0.18);
+  background: rgb(27 75 201 / 0.22);
   color: inherit;
 }
 .frame :focus-visible {
-  outline: 2px solid var(--p-blue);
+  outline: 2px solid var(--brand-bright);
   outline-offset: 2px;
 }
+/* On arrival the frame settles out of a slight tilt, its layers a beat apart. */
+@keyframes rise {
+  from {
+    transform: perspective(1800px) rotateX(7deg) translateY(18px);
+  }
+}
+@keyframes layer {
+  from {
+    transform: translateY(10px);
+  }
+}
 
-/* ---- results ----------------------------------------------------------- */
-.results {
-  grid-area: results;
-  min-width: 0;
-  padding: 14px 20px 6px;
-}
-.brief {
-  display: none;
-}
-.query {
+/* ---- the tool's bar ------------------------------------------------------ */
+.bar {
+  grid-area: bar;
   display: flex;
   align-items: center;
-  gap: 9px;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--p-line);
+  gap: 16px;
+  height: 48px;
+  padding: 0 12px 0 16px;
+}
+.client {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.clientName {
+  font-weight: 600;
+}
+.view {
+  color: var(--g-ink-3);
+}
+.view::before {
+  content: "/" / "";
+  margin-right: 8px;
+  color: rgb(236 238 242 / 0.28);
+}
+.query {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
   border-radius: 8px;
-  font-size: 14px;
-  color: var(--p-ink);
+  background: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  font-size: 13px;
+  color: var(--g-ink);
 }
 .query svg {
   flex: none;
-  color: var(--p-ink-3);
+  color: var(--g-ink-3);
 }
 .queryText {
   flex: 1;
@@ -75,15 +121,36 @@
 }
 .where {
   flex: none;
-  font-size: 12.5px;
-  color: var(--p-ink-3);
+  font-size: 12px;
+  color: var(--g-ink-3);
+}
+
+/* ---- the results page, as the searcher sees it --------------------------- */
+.sheet {
+  grid-area: sheet;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin: 0 0 8px 8px;
+  padding: 10px 12px 2px;
+  border-radius: 8px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  color-scheme: light;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06),
+    0 18px 36px -22px rgb(0 0 0 / 0.9);
+  animation: layer 800ms 60ms var(--p-ease) backwards;
+}
+.brief {
+  display: none;
 }
 
 .ai {
-  margin-top: 10px;
-  padding: 9px 14px 10px;
+  padding: 10px 12px 10px;
   border-radius: 8px;
   background: var(--p-panel);
+  box-shadow: inset 0 0 0 1px rgb(22 23 26 / 0.05);
 }
 .aiHead {
   display: flex;
@@ -94,7 +161,13 @@
   line-height: 16px;
 }
 .aiLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 620;
+}
+.aiLabel svg {
+  color: var(--p-ink-2);
 }
 .aiStatus {
   color: var(--p-ink-3);
@@ -103,7 +176,6 @@
 .aiStatus[data-cited] {
   color: var(--p-green);
   font-weight: 560;
-  animation: arrive 220ms var(--p-ease) both;
 }
 .aiText {
   margin-top: 4px;
@@ -115,7 +187,7 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  text-wrap: auto;
+  text-wrap: pretty;
 }
 .sources {
   display: flex;
@@ -123,25 +195,27 @@
   height: 24px;
   margin: 8px 0 0;
   padding: 0;
-  overflow: hidden;
 }
 .source {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   height: 24px;
   padding: 0 10px 0 4px;
-  border: 1px solid var(--p-line);
   border-radius: 999px;
   background: var(--p-bg);
+  box-shadow: inset 0 0 0 1px var(--p-line);
   font-size: 12.5px;
   white-space: nowrap;
 }
 .source[data-mine] {
-  border-color: rgb(10 116 70 / 0.5);
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 1px rgb(10 116 70 / 0.45),
+    0 6px 14px -8px rgb(10 116 70 / 0.5);
   color: var(--p-green);
   font-weight: 560;
-  animation: arrive 260ms var(--p-ease) both;
 }
 
 .mark {
@@ -161,32 +235,51 @@
   background: var(--p-ink);
   color: #fff;
 }
+.bar .mark[data-mine] {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  background: var(--g-ink);
+  color: var(--g-shell);
+}
 
 .list {
   position: relative;
   list-style: none;
-  margin: 6px -10px 0;
+  margin: 4px -6px 0;
   padding: 0;
 }
 .row {
   position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
-  padding: 8px 10px 9px;
+  padding: 8px 8px 8px;
   border-radius: 8px;
   background: var(--p-bg);
+  transition: background-color 160ms var(--p-ease);
 }
-/* The page being followed: a warm band that the eye can track as it moves. */
+@media (hover: hover) {
+  .row:not([data-mine]):hover {
+    background: #fafaf7;
+  }
+  .row:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+/* The page being followed: a warm band with an ink edge the eye can track as it moves. */
 .row[data-mine] {
   z-index: 1;
   background: var(--p-mine);
+  box-shadow: inset 2px 0 0 var(--p-ink);
 }
 .rank {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
-  padding-top: 1px;
+  padding: 1px 0 0 2px;
   font-size: 12.5px;
   line-height: 16px;
   color: var(--p-ink-3);
@@ -261,62 +354,133 @@
   font-weight: 620;
   color: var(--p-ink);
 }
-/* Text that changed with a step settles in rather than snapping. */
-.frame:not([data-step="0"]) .row[data-mine] .url,
-.frame:not([data-step="0"]) .row[data-mine] .title,
-.frame:not([data-step="0"]) .row[data-mine] .snippet {
-  animation: settle 320ms var(--p-ease) both;
+/* ---- the instrument rail -------------------------------------------------- */
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 14px 8px 16px;
 }
-@keyframes settle {
-  from { opacity: 0.25; }
-  to { opacity: 1; }
+.cells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--g-line);
+  animation: layer 800ms 120ms var(--p-ease) backwards;
 }
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: none; }
+.cell {
+  padding: 12px 0 12px;
+}
+.cell + .cell {
+  padding-left: 14px;
+  border-left: 1px solid var(--g-line);
+}
+.cellLabel {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--g-ink-3);
+}
+.cellValue {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 26px;
+  font-weight: 560;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  height: 32px;
+}
+.rollIn {
+  display: inline-block;
+}
+.delta {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0;
+  color: var(--g-gain);
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 220ms var(--p-ease),
+    transform 220ms var(--p-ease);
+}
+.delta[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.of {
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: var(--g-ink-3);
+}
+.meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: 6px;
+  width: 72px;
+}
+.meter i {
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.08);
+  transition: background-color 300ms var(--p-ease);
+}
+.meter i[data-on] {
+  background: rgb(255 255 255 / 0.32);
+}
+.meter i[data-mine] {
+  background: var(--g-gain);
+  transition-delay: 200ms;
 }
 
-/* ---- organic traffic --------------------------------------------------- */
+/* ---- organic traffic ------------------------------------------------------ */
 .traffic {
-  grid-area: traffic;
-  padding: 16px 20px 12px;
-  border-left: 1px solid var(--p-line);
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--g-line);
+  animation: layer 800ms 170ms var(--p-ease) backwards;
 }
 .trafficHead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 16px;
-  color: var(--p-ink-2);
+  color: var(--g-ink-3);
 }
 .legend {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--p-ink-3);
 }
 .legend i {
   width: 14px;
-  border-top: 1.5px dashed #a3a5ab;
+  border-top: 1.5px dashed rgb(236 238 242 / 0.4);
 }
 .trafficValue {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 2px;
 }
 .value {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 560;
-  line-height: 36px;
+  line-height: 32px;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 .gained {
   font-size: 13px;
   font-weight: 560;
-  color: var(--p-green);
+  color: var(--g-gain);
   font-variant-numeric: tabular-nums;
   opacity: 0;
   transition: opacity 200ms var(--p-ease);
@@ -325,6 +489,8 @@
   opacity: 1;
 }
 .chart {
+  display: block;
+  height: auto;
   margin-top: 8px;
   overflow: visible;
 }
@@ -333,137 +499,188 @@
   display: none;
 }
 .grid {
-  stroke: var(--p-line);
+  stroke: var(--g-line);
   stroke-width: 1;
 }
 .axis {
-  font-size: 12px;
-  fill: var(--p-ink-3);
+  font-size: 12.5px;
+  fill: var(--g-ink-3);
   font-variant-numeric: tabular-nums;
 }
+.monthTick {
+  font-size: 12px;
+  fill: rgb(236 238 242 / 0.4);
+  transition: fill 220ms var(--p-ease);
+}
+.monthTick[data-on] {
+  fill: var(--g-ink);
+  font-weight: 600;
+}
 .marker {
-  stroke: var(--p-ink);
+  stroke: var(--g-ink);
   stroke-width: 1;
   stroke-dasharray: 2 3;
   opacity: 0;
-  transition: opacity 200ms var(--p-ease);
+  transition: opacity 220ms var(--p-ease);
 }
 .marker[data-on] {
-  opacity: 0.32;
+  opacity: 0.34;
 }
 .area {
-  fill: var(--p-green);
-  fill-opacity: 0.14;
+  fill: var(--g-gain);
+  fill-opacity: 0.16;
 }
 .before {
   fill: none;
-  stroke: #a3a5ab;
+  stroke: rgb(236 238 242 / 0.4);
   stroke-width: 1.25;
   stroke-dasharray: 3 3;
 }
 .line {
   fill: none;
-  stroke: var(--p-ink);
+  stroke: var(--g-ink);
   stroke-width: 1.75;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+.ghost {
+  fill: none;
+  stroke: var(--g-gain);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 3;
+  opacity: 0;
+  transition: opacity 160ms var(--p-ease);
+}
+.ghost[data-on] {
+  opacity: 0.8;
+}
 .dot {
-  fill: var(--p-ink);
-  stroke: var(--p-bg);
-  stroke-width: 1.5;
+  fill: var(--g-ink);
+  stroke: var(--g-shell);
+  stroke-width: 2;
 }
 
-/* ---- plan --------------------------------------------------------------- */
+/* ---- the plan ------------------------------------------------------------- */
 .plan {
-  grid-area: plan;
-  padding: 12px 10px 12px;
-  border-left: 1px solid var(--p-line);
-  border-top: 1px solid var(--p-line);
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--g-line);
+  animation: layer 800ms 220ms var(--p-ease) backwards;
 }
 .planHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 16px;
-  color: var(--p-ink-2);
+  color: var(--g-ink-3);
 }
 .reset {
   margin: -14px -8px;
   padding: 14px 8px;
   border-radius: 8px;
-  font-size: 12.5px;
-  color: var(--p-blue);
-  transition: opacity 160ms var(--p-ease);
+  font-size: 12px;
+  color: var(--g-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(236 238 242 / 0.3);
+  text-underline-offset: 3px;
+  transition:
+    opacity 160ms var(--p-ease),
+    text-decoration-color 160ms var(--p-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .reset:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 .reset:disabled {
   opacity: 0;
   pointer-events: none;
 }
+/* The steps hang on one line that fills as each is applied. */
 .steps {
+  position: relative;
   display: grid;
-  gap: 2px;
-  margin: 6px 0 0;
+  gap: 0;
+  margin: 4px -8px 0;
   padding: 0;
 }
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 25px;
+  bottom: 25px;
+  width: 1.5px;
+  background: rgb(255 255 255 / 0.14);
+}
+.steps::after {
+  background: var(--g-ink);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--done, 0));
+  transition: transform 400ms var(--p-ease);
+}
 .step {
+  position: relative;
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr);
   gap: 10px;
-  align-items: start;
+  align-items: center;
   width: 100%;
-  min-height: 54px;
-  padding: 8px 10px;
+  height: 50px;
+  padding: 0 8px;
   border-radius: 8px;
   text-align: left;
-  transition: background-color 160ms var(--p-ease);
+  color: var(--g-ink);
+  transition:
+    background-color 160ms var(--p-ease),
+    transform 160ms var(--p-ease);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 .step[data-next] {
-  background: var(--p-panel);
+  background: rgb(255 255 255 / 0.05);
 }
 @media (hover: hover) {
   .step:hover {
-    background: var(--p-panel);
+    background: rgb(255 255 255 / 0.07);
+  }
+  .step:hover .tick {
+    border-color: var(--g-ink);
   }
 }
-/* Pressed: the panel darkens a step, in place of the browser's tap flash. */
+/* Pressed: the key gives a little under the finger, in place of the browser's tap flash. */
 .step:active {
-  background: #ebe9e1;
-  transition-duration: 0ms;
+  background: rgb(255 255 255 / 0.1);
+  transform: scale(0.985);
+  transition-duration: 60ms;
 }
 .month {
   display: none;
 }
 .tick {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 18px;
   height: 18px;
-  margin-top: 1px;
   border-radius: 999px;
-  border: 1.5px solid #b9bbc0;
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+  background: var(--g-shell);
   color: transparent;
   transition:
-    background-color 180ms var(--p-ease),
-    border-color 180ms var(--p-ease),
-    color 180ms var(--p-ease);
+    background-color 200ms var(--p-ease),
+    border-color 200ms var(--p-ease),
+    color 200ms var(--p-ease);
 }
 .step[data-next] .tick {
-  border-color: var(--p-ink);
+  border-color: var(--g-ink);
 }
 .step[aria-pressed="true"] .tick {
-  background: var(--p-ink);
-  border-color: var(--p-ink);
-  color: #fff;
+  background: var(--g-ink);
+  border-color: var(--g-ink);
+  color: var(--g-shell);
 }
 .stepText {
   display: grid;
@@ -471,53 +688,53 @@
   min-width: 0;
 }
 .stepLabel {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 560;
-  line-height: 19px;
+  line-height: 18px;
   letter-spacing: -0.005em;
-  color: var(--p-ink);
 }
 .short {
   display: none;
 }
 .stepNote {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 16px;
-  color: var(--p-ink-3);
-}
-/* The next step says what pressing it does. */
-.apply {
-  display: none;
-  color: var(--p-blue);
-  font-weight: 560;
-}
-.step[data-next] .apply {
-  display: inline;
+  color: var(--g-ink-3);
 }
 
-/* ---- phone: query, one-line answer, four results, the chart across the
-   frame, and the three steps as a row of keys under the thumb ----------- */
+/* ---- phone: the query in the bar, a one-line answer, four results, the
+   chart across the frame, and the three steps as a row of keys under the
+   thumb. The rail's cells stand down: the list shows the position. ------- */
 @media (max-width: 640px) {
   .frame {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas:
-      "results"
-      "traffic"
-      "plan";
+      "bar"
+      "sheet"
+      "rail";
   }
-  .results {
-    padding: 12px 14px 0;
+  .bar {
+    height: 46px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  .clientName,
+  .view {
+    display: none;
+  }
+  .bar .client {
+    padding-left: 4px;
   }
   .query {
-    height: 40px;
+    height: 32px;
+  }
+  .sheet {
+    margin: 0 6px;
+    padding: 8px 10px 2px;
   }
   .ai {
-    margin-top: 8px;
-    padding: 9px 12px;
+    padding: 8px 10px;
   }
   .aiText {
     margin-top: 3px;
@@ -536,11 +753,11 @@
     display: inline;
   }
   .list {
-    margin: 4px -8px 2px;
+    margin: 2px -6px 2px;
   }
   .row {
-    grid-template-columns: 20px minmax(0, 1fr);
-    padding: 7px 8px 8px;
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding: 7px 8px 7px;
   }
   .title {
     margin-top: 2px;
@@ -558,10 +775,15 @@
     display: none;
   }
 
+  .rail {
+    padding: 0;
+  }
+  .cells {
+    display: none;
+  }
   .traffic {
     padding: 10px 14px 8px;
-    border-left: 0;
-    border-top: 1px solid var(--p-line);
+    border-top: 0;
   }
   .trafficText {
     display: flex;
@@ -606,8 +828,8 @@
     height: 7px;
     margin-top: -3.5px;
     border-radius: 999px;
-    background: var(--p-ink);
-    box-shadow: 0 0 0 1.5px var(--p-bg);
+    background: var(--g-ink);
+    box-shadow: 0 0 0 2px var(--g-shell);
   }
   .wideTick {
     position: absolute;
@@ -617,7 +839,7 @@
     font-size: 12px;
     line-height: 14px;
     text-align: right;
-    color: var(--p-ink-3);
+    color: var(--g-ink-3);
     font-variant-numeric: tabular-nums;
   }
   .wideLegend {
@@ -629,11 +851,11 @@
     gap: 6px;
     font-size: 12px;
     line-height: 14px;
-    color: var(--p-ink-3);
+    color: var(--g-ink-3);
   }
   .wideLegend i {
     width: 14px;
-    border-top: 1.5px dashed #a3a5ab;
+    border-top: 1.5px dashed rgb(236 238 242 / 0.4);
   }
   .wideMonths {
     display: flex;
@@ -641,12 +863,13 @@
     margin: 3px 0 0 22px;
     font-size: 12px;
     line-height: 14px;
-    color: var(--p-ink-3);
+    color: var(--g-ink-3);
   }
 
   .plan {
+    margin: 0;
     padding: 0;
-    border-left: 0;
+    border-top: 1px solid var(--g-line);
   }
   .planHead {
     display: none;
@@ -656,8 +879,12 @@
     gap: 0;
     margin: 0;
   }
+  .steps::before,
+  .steps::after {
+    display: none;
+  }
   .steps > li + li {
-    border-left: 1px solid var(--p-line);
+    border-left: 1px solid var(--g-line);
   }
   /* Each key: its tick and month, then what it does. */
   .step {
@@ -666,11 +893,20 @@
       "tick month"
       "text text";
     gap: 4px 6px;
-    align-items: center;
     align-content: center;
+    height: auto;
     min-height: 56px;
     padding: 8px 10px;
     border-radius: 0;
+  }
+  .steps > li:last-child .step {
+    border-bottom-right-radius: 14px;
+  }
+  .steps > li:first-child .step {
+    border-bottom-left-radius: 14px;
+  }
+  .step:active {
+    transform: none;
   }
   .step:focus-visible {
     outline-offset: -3px;
@@ -679,14 +915,13 @@
     grid-area: tick;
     width: 16px;
     height: 16px;
-    margin-top: 0;
   }
   .month {
     grid-area: month;
     display: block;
     font-size: 12px;
     line-height: 16px;
-    color: var(--p-ink-3);
+    color: var(--g-ink-3);
   }
   .stepText {
     grid-area: text;
@@ -712,12 +947,11 @@
   }
 }
 
-/* The narrowest phones: names without addresses, the gain without its word,
+/* The narrowest phones: names without addresses, the visits without "a month",
    and keys with a little less inset so each label keeps its line. */
 @media (max-width: 360px) {
   .url,
-  .perMonth,
-  .gainedWord {
+  .perMonth {
     display: none;
   }
   .step {
@@ -726,17 +960,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aiStatus[data-cited],
-  .source[data-mine],
-  .frame:not([data-step="0"]) .row[data-mine] .url,
-  .frame:not([data-step="0"]) .row[data-mine] .title,
-  .frame:not([data-step="0"]) .row[data-mine] .snippet {
+  .frame,
+  .sheet,
+  .cells,
+  .traffic,
+  .plan {
     animation: none;
   }
   .gained,
+  .ghost,
+  .delta,
+  .meter i,
   .marker,
+  .monthTick,
+  .steps::after,
   .tick,
   .step,
+  .row,
   .reset {
     transition: none;
   }
