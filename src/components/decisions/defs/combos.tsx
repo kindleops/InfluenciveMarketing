@@ -1,3 +1,4 @@
+import { COMBOS_A } from "./combos-a";
 import { AI_DEMOS } from "./combos-ai";
 import { LOCAL_DEMOS } from "./combos-local";
 import { OTHER_DEMOS } from "./combos-other";
@@ -7,4 +8,4 @@ import { SEO_MORE } from "./combos-seo-more";
 import type { Demo } from "./types";
 
 /** Every published service-by-industry page's demonstration, by "service/industry". */
-export const COMBO_DEMOS: Record<string, Demo> = { ...SEO_DEMOS, ...SEO_MORE, ...PAID_DEMOS, ...LOCAL_DEMOS, ...OTHER_DEMOS, ...AI_DEMOS };
+export const COMBO_DEMOS: Record<string, Demo> = { ...SEO_DEMOS, ...SEO_MORE, ...PAID_DEMOS, ...LOCAL_DEMOS, ...OTHER_DEMOS, ...AI_DEMOS, ...COMBOS_A };
