@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useScrollEdges } from "./useScrollEdges";
 import s from "./teams.module.css";
 
 /*
@@ -79,6 +80,8 @@ export function TeamAgents() {
   // The sheet that was in front, kept while it is taken off the stack.
   const [prev, setPrev] = useState<Job | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const strip = useRef<HTMLDivElement>(null);
+  useScrollEdges(strip);
   const chooseTeam = (i: number) => {
     setActive(i);
     setPick(0);
@@ -101,7 +104,7 @@ export function TeamAgents() {
   };
   return (
     <div className={s.wrap}>
-      <div className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
+      <div ref={strip} className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
         {TEAMS.map((t, i) => (
           <button
             key={t.id}

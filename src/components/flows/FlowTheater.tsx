@@ -7,6 +7,7 @@ import type { Flow, FlowStep, FlowSystem } from "@/content/flows";
 import { SCREENS } from "@/content/flow-screens";
 import { ScreenWindow } from "./Screens";
 import { Director, scriptMs } from "./Director";
+import { useScrollEdges } from "@/components/home/useScrollEdges";
 import { PLAY_FLOW_EVENT } from "./play";
 import s from "./theater.module.css";
 
@@ -67,6 +68,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const bar = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  useScrollEdges(bar);
   const [f, setF] = useState(0);
   // SSR and reduced motion: the whole flow, complete.
   const [step, setStep] = useState(flows[0].steps.length);

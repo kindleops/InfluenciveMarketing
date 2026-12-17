@@ -22,6 +22,20 @@
 .tabs::-webkit-scrollbar {
   display: none;
 }
+/* More teams off to one side: that edge fades rather than cutting a name. */
+.tabs[data-edge-start],
+.tabs[data-edge-end] {
+  --l: 0px;
+  --r: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+}
+.tabs[data-edge-start] {
+  --l: 36px;
+}
+.tabs[data-edge-end] {
+  --r: 52px;
+}
 .tabs button {
   flex: none;
   padding: 0.55rem 1rem;
