@@ -7,6 +7,8 @@ import s from "./hub.module.css";
  * every growth system shares, in the essay's own words: paid media lands
  * there, search indexes it, sales sends prospects to it, the CRM depends on
  * what it captures, analytics on what it tracks, the brand on how it feels.
+ * All six systems and the site are there from the first frame; the movement
+ * only draws the lines that join each one to the site.
  */
 const LEFT = [
   { name: "Paid media", does: "lands here" },

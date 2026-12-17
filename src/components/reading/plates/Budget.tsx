@@ -5,8 +5,9 @@ import s from "./budget.module.css";
 
 /*
  * /research/anatomy-of-a-50k-month-acquisition-system: the report's
- * illustrative month as a planning sheet. The whole first, unallocated; then
- * split into the report's seven layers, in its own shares.
+ * example month as a planning sheet, split into the report's seven layers
+ * in its own shares. Every amount is there from the first frame; the
+ * movement only fills the bar, one layer at a time.
  */
 const PARTS: { label: string; value: number; layer: "media" | "make" | "run" }[] = [
   { label: "Demand capture media", value: 30, layer: "media" },
@@ -21,7 +22,7 @@ const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", c
 
 export function BudgetPlate({ bare }: { bare?: boolean }) {
   return (
-    <Plate label="An illustrative fifty thousand dollar month, split into seven layers" caption="The report’s example month. Media is only part of it; the rest is what makes the media work." bare={bare}>
+    <Plate label="An example fifty thousand dollar month, split into seven layers" caption="The report’s example month. Media is only part of it; the rest is what makes the media work." bare={bare}>
       <Win title="Monthly acquisition plan" meta="One month, by layer" glyph={<Glyph />}>
         <div className={s.body}>
           <p className={s.total}>
@@ -29,7 +30,6 @@ export function BudgetPlate({ bare }: { bare?: boolean }) {
             <b>$50,000</b>
           </p>
           <div className={s.bar} aria-hidden="true">
-            <span className={s.whole}>Unallocated</span>
             {PARTS.map((p, i) => (
               <span key={p.label} className={s.seg} data-layer={p.layer} style={{ flexGrow: p.value, "--i": i } as CSSProperties} />
             ))}

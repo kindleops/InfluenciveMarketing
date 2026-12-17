@@ -26,21 +26,9 @@
   background: var(--p-sunk);
   box-shadow: inset 0 0 0 1px var(--p-line);
 }
-.whole {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 560;
-  color: var(--p-ink-3);
-  opacity: 0;
-  transition: opacity 200ms var(--p-ease);
-}
 .seg {
   min-width: 0;
-  transform-origin: left;
-  transition: transform 480ms var(--p-ease) calc(var(--i) * 70ms);
+  transition: opacity 360ms var(--p-ease) calc(var(--i) * 90ms);
 }
 .seg[data-layer="media"],
 .key[data-layer="media"],
@@ -57,13 +45,10 @@
 .legend i[data-layer="run"] {
   background: var(--p-ink-2);
 }
+/* First frame: the split drawn in a light tint; then each layer fills. */
 [data-phase="a"] .seg,
 [data-phase="r"] .seg {
-  transform: scaleX(0);
-}
-[data-phase="a"] .whole,
-[data-phase="r"] .whole {
-  opacity: 1;
+  opacity: 0.22;
 }
 .rows {
   margin: 12px 0 0;
@@ -92,14 +77,6 @@
 .amt {
   font-weight: 560;
   font-variant-numeric: tabular-nums;
-  transition:
-    opacity 260ms var(--p-ease) calc(var(--i) * 70ms + 200ms),
-    transform 260ms var(--p-ease) calc(var(--i) * 70ms + 200ms);
-}
-[data-phase="a"] .amt,
-[data-phase="r"] .amt {
-  opacity: 0;
-  transform: translateX(4px);
 }
 .legend {
   display: flex;
