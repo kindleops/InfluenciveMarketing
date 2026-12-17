@@ -6,9 +6,9 @@ import s from "./search.module.css";
 
 /*
  * Search & shopping: the query a cook types before buying, with the AI
- * answer citing Quenby's own size guide, Quenby's product in the shopping
+ * answer citing Hartwold's own size guide, Hartwold's product in the shopping
  * results with its price, rating and stock, and its Brooklyn studio showing
- * the colorway in stock for pickup today. Quenby is fictional; the other
+ * the colorway in stock for pickup today. Hartwold is fictional; the other
  * listings are unnamed.
  */
 
@@ -38,7 +38,7 @@ export function Search() {
             <p className={`${s.answerText} ${m.rise}`} style={at(180)}>
               A 5.5 quart Dutch oven fits a whole chicken or a 2 lb loaf and suits most households of two to four.<span className={s.more}> Wider, shallower pots brown more at once; taller ones hold more liquid.</span>
               <span className={`${s.cite} ${m.mark}`} style={at(1100, 300, { "--mark-from": "#eceae6", "--mark-ink-from": "#47433d" })} {...cue(1100)}>
-                Quenby size guide
+                Hartwold size guide
               </span>
             </p>
           </div>
@@ -51,7 +51,7 @@ export function Search() {
               </span>
               <b>The Dutch Oven, 5.5 qt</b>
               <span className={s.pPrice}>$245</span>
-              <span className={s.pStore}>Quenby · ★ 4.8 (1,214)</span>
+              <span className={s.pStore}>Hartwold · ★ 4.8 (1,214)</span>
               <span className={s.pStock}>In stock · Free returns</span>
             </li>
             <li className={`${s.product} ${m.rise}`} style={at(600)}>
@@ -75,7 +75,7 @@ export function Search() {
           </ul>
 
           <div className={`${s.result} ${m.rise}`} style={at(820)}>
-            <p className={s.url}>quenby.example › journal › dutch-oven-sizes</p>
+            <p className={s.url}>hartwold.example › journal › dutch-oven-sizes</p>
             <p className={s.title}>Which size Dutch oven? A guide by quart, with what fits</p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export function Search() {
             <span className={`${s.pin} ${m.drop}`} style={{ ...at(1500), left: "56%", top: "34%" }} />
           </div>
           <div className={`${s.place} ${m.rise}`} style={at(1600)}>
-            <b>Quenby Studio</b>
+            <b>Hartwold Studio</b>
             <span>Atlantic Ave, Brooklyn · Open until 7 pm</span>
             <span className={s.inStock}>Juniper and Clay in stock</span>
             <span className={k.btn} {...cue(2400)}>

@@ -5,11 +5,11 @@ import { Logo } from "../../screen-kit/Logo";
 import s from "./returns.module.css";
 
 /*
- * Automation: a warranty request in Quenby's help desk, handled end to end.
+ * Automation: a warranty request in Hartwold's help desk, handled end to end.
  * The workflow reads the message and the photo, finds the order in the
  * store, checks the warranty, drafts a replacement at no charge and a
  * reply; a person approves the replacement before anything ships; then the
- * label and the reply go. Quenby and the customer are fictional.
+ * label and the reply go. Hartwold and the customer are fictional.
  */
 
 const STEPS = [
@@ -25,7 +25,7 @@ export function Returns() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Help desk</span>
-        <span className={k.soft}>Quenby · Warranty</span>
+        <span className={k.soft}>Hartwold · Warranty</span>
         <span className={`${k.chip} ${k.push}`}>
           <span className={k.stack}>
             <span className={m.out} style={at(2900, 160)}>Open</span>

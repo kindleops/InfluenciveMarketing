@@ -8,7 +8,7 @@ import s from "./flow.module.css";
  * platform's flow builder draws it. Three days after delivery, a first
  * recipe; a split on whether the customer has the care kit; for those who
  * don't, a text three weeks on. The pointer opens the text and the preview
- * changes from the email to the phone. Quenby is fictional.
+ * changes from the email to the phone. Hartwold is fictional.
  */
 
 export function Flow() {
@@ -54,15 +54,15 @@ export function Flow() {
 
         <div className={s.preview}>
           <div className={`${s.mail} ${m.out}`} style={at(1500, 200)} aria-hidden="true">
-            <p className={s.mailFrom}>Quenby</p>
+            <p className={s.mailFrom}>Hartwold</p>
             <p className={s.subject}>Your first braise</p>
             <span className={s.hero} />
             <p className={s.mailBody}>Brown the short ribs in the pot, add the wine, lid on, three hours at 300°F. That&rsquo;s the whole trick.</p>
             <span className={s.cta}>Read the recipe</span>
           </div>
           <div className={`${s.phone} ${m.swap}`} style={at(1600, 380)}>
-            <p className={s.sender}>Quenby</p>
-            <p className={s.bubble}>Quenby: three weeks in. A soft cloth and warm water keep the enamel bright; never a steel scrubber. Care kit, $28: quenby.example/care</p>
+            <p className={s.sender}>Hartwold</p>
+            <p className={s.bubble}>Hartwold: three weeks in. A soft cloth and warm water keep the enamel bright; never a steel scrubber. Care kit, $28: hartwold.example/care</p>
             <p className={s.when}>Sends 10:30 am, the customer&rsquo;s time</p>
           </div>
         </div>

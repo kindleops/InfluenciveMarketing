@@ -5,10 +5,10 @@ import { Braiser, DutchOven, Skillet } from "../Art";
 import s from "./social.module.css";
 
 /*
- * Social & creative: Quenby's short videos from last week, side by side
+ * Social & creative: Hartwold's short videos from last week, side by side
  * with how far people watched each one, and next week's calendar. The
  * pointer takes the opening that held people longest and gives it the
- * Thursday slot on both channels. Quenby is fictional.
+ * Thursday slot on both channels. Hartwold is fictional.
  */
 
 const CLIPS = [
@@ -23,7 +23,7 @@ export function Social() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Creative</span>
-        <span className={k.soft}>Quenby · short video · last 7 days</span>
+        <span className={k.soft}>Hartwold · short video · last 7 days</span>
         <span className={`${k.soft} ${k.push} ${s.range}`}>Watched past 3 seconds</span>
       </div>
       <div className={s.body}>

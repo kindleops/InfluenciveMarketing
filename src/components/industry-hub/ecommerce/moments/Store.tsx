@@ -5,11 +5,11 @@ import { DutchOven, Skillet } from "../Art";
 import s from "./store.module.css";
 
 /*
- * Storefront & checkout: Quenby's product page for its Dutch oven. The
+ * Storefront & checkout: Hartwold's product page for its Dutch oven. The
  * shopper picks a colorway (the photograph, the name of the color and the
  * shipping line change with it), adds it to the cart, and the cart opens
  * over the page with free shipping reached and the skillet that goes with
- * it added in one tap. Quenby is fictional.
+ * it added in one tap. Hartwold is fictional.
  */
 
 const SWATCHES = [
@@ -23,7 +23,7 @@ export function Store() {
   return (
     <div className={`${k.app} ${s.app}`}>
       <header className={k.top}>
-        <span className={s.word}>Quenby</span>
+        <span className={s.word}>Hartwold</span>
         <span className={s.menu}>
           <span>Cookware</span>
           <span>Bakeware</span>
@@ -34,7 +34,10 @@ export function Store() {
           Cart
           <span className={s.count}>
             <span className={m.out} style={at(1500, 140)}>0</span>
-            <span className={m.pop} style={at(1540)}>1</span>
+            <span className={m.out} style={at(2820, 140)}>
+              <span className={m.pop} style={at(1540)}>1</span>
+            </span>
+            <span className={m.pop} style={at(2880)}>2</span>
           </span>
         </span>
       </header>

@@ -6,10 +6,10 @@ import { DutchOven, ENAMEL } from "../Art";
 import s from "./brand.module.css";
 
 /*
- * Brand & content: Quenby's packaging system on the studio table (the box
+ * Brand & content: Hartwold's packaging system on the studio table (the box
  * takes the band of the colorway inside it), the four enamels as a palette,
  * and the journal recipe that the brand's photography and type carry into
- * content. The pointer changes the colorway and the box follows. Quenby is
+ * content. The pointer changes the colorway and the box follows. Hartwold is
  * fictional.
  */
 
@@ -20,11 +20,11 @@ export function Brand() {
     <div className={s.studio}>
       <div className={s.table}>
         {/* The box, three faces, lit from the left. */}
-        <div className={s.box} aria-label="A Quenby box for the Dutch Oven, with an Ink band." role="img">
+        <div className={s.box} aria-label="A Hartwold box for the Dutch Oven, with an Ink band." role="img">
           <span className={s.top} />
           <span className={s.side} />
           <span className={s.front}>
-            <span className={s.word}>Quenby</span>
+            <span className={s.word}>Hartwold</span>
             <span className={s.band} style={{ "--c": ENAMEL.juniper.base } as CSSProperties} />
             <span className={`${s.band} ${m.fade}`} style={{ ...at(1500, 360), "--c": ENAMEL.ink.base } as CSSProperties} />
             <span className={s.what}>

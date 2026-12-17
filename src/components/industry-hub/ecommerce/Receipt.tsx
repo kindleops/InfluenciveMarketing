@@ -11,7 +11,7 @@ import s from "./receipt.module.css";
  * almost nothing the second time, and the margin shows it.
  *
  * It waits below the fold and prints once when seen (about two seconds);
- * with reduced motion it is simply there. Quenby is fictional, and the
+ * with reduced motion it is simply there. Hartwold is fictional, and the
  * figures are a fictional store's working data.
  */
 
@@ -76,7 +76,7 @@ export function Receipt() {
   }, []);
 
   return (
-    <article ref={root} className={s.receipt} data-stage={state} aria-label="One Quenby customer's orders, read to the dollar">
+    <article ref={root} className={s.receipt} data-stage={state} aria-label="One Hartwold customer's orders, read to the dollar">
       <div className={s.tabs} role="group" aria-label="Which order">
         {(Object.keys(ORDERS) as Key[]).map((k) => (
           <button key={k} type="button" className={s.tab} aria-pressed={key === k} onClick={() => setKey(k)}>
@@ -85,7 +85,7 @@ export function Receipt() {
         ))}
       </div>
       <header className={s.head}>
-        <p className={s.word}>Quenby</p>
+        <p className={s.word}>Hartwold</p>
         <p className={s.meta}>
           {o.no} · {o.date}
         </p>

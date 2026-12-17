@@ -1,5 +1,5 @@
 import type { IndustryHub } from "../types";
-import { quenbyFace } from "./fonts";
+import { hartwoldFace } from "./fonts";
 import { Agent } from "./moments/Agent";
 import { Brand } from "./moments/Brand";
 import { Cro } from "./moments/Cro";
@@ -17,7 +17,7 @@ import t from "./theme.module.css";
 /*
  * Ecommerce, as an industry hub: direct-to-consumer brands, Shopify and
  * headless stores, retailers selling online and in a few stores of their
- * own. Every moment is set at Quenby, a fictional cookware brand selling
+ * own. Every moment is set at Hartwold, a fictional cookware brand selling
  * online, through stockists and from one studio in Brooklyn; its name stays
  * inside the screens. No figure here is a client's result.
  */
@@ -27,7 +27,7 @@ export const ecommerceHub: IndustryHub = {
   label: "Ecommerce",
   title: ["Every order, from search", "to the second one."],
   lead: "Storefronts, search, paid media, email and SMS, AI agents and the operations behind them, for brands that sell online.",
-  className: `${quenbyFace.variable} ${t.page}`,
+  className: `${hartwoldFace.variable} ${t.page}`,
   moments: [
     { id: "store", label: "Storefront & checkout", services: ["web-design", "frontend-development"], setting: "A product page and cart built to sell the pot and what goes with it.", duration: 7200, view: <Store /> },
     { id: "search", label: "Search & shopping", services: ["seo", "local-seo"], setting: "Search, AI answers and local stock, all leading to the brand\u2019s own store.", duration: 6800, view: <Search /> },
@@ -49,6 +49,7 @@ export const ecommerceHub: IndustryHub = {
   offer: {
     title: "The whole offer, for ecommerce.",
     lead: "Every service we sell, for a brand that sells online.",
+    hint: "Every service here is at work in the tour above, on one store\u2019s orders.",
     groups: [
       { title: "The store", line: "Where customers find the product, and buy it.", items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "cro" }, { service: "branding" }] },
       { title: "New customers", line: "Searches, ads and posts that end at checkout.", items: [{ service: "seo" }, { service: "local-seo" }, { service: "paid-media" }, { service: "social-media" }, { service: "content-marketing" }] },

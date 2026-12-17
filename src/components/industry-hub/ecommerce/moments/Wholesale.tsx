@@ -6,12 +6,12 @@ import { Braiser, DutchOven, Skillet } from "../Art";
 import s from "./wholesale.module.css";
 
 /*
- * Apps & platforms: the wholesale portal Quenby's stockists reorder from,
+ * Apps & platforms: the wholesale portal Hartwold's stockists reorder from,
  * and the service behind it. A kitchen shop adds a case and places the
  * order; on the right the back end does its work in order: stock reserved
  * at the warehouse, the invoice raised on terms in the accounting system,
  * the shipment requested, and the storefront's stock brought down so the
- * website never sells what the shop has taken. Quenby and Pell & Larch
+ * website never sells what the shop has taken. Hartwold and Corrowan
  * are fictional.
  */
 
@@ -22,7 +22,7 @@ const LINES = [
 ];
 
 const EVENTS = [
-  { t: "order.created", d: "Pell & Larch · 6 cases · $2,964", at: 1650 },
+  { t: "order.created", d: "Corrowan · 6 cases · $2,964", at: 1650 },
   { t: "stock.reserved", d: "Reno warehouse · 30 units held", at: 1900 },
   { t: "invoice.created", d: "Net 30 · due Jun 3", at: 2150, logo: "quickbooks" as const },
   { t: "shipment.requested", d: "Pickup Wed, May 5", at: 2400 },
@@ -34,8 +34,8 @@ export function Wholesale() {
     <div className={s.app}>
       <section className={s.portal}>
         <header className={s.pHead}>
-          <span className={s.word}>Quenby</span>
-          <span className={s.who}>Wholesale · Pell &amp; Larch Kitchen Supply</span>
+          <span className={s.word}>Hartwold</span>
+          <span className={s.who}>Wholesale · Corrowan Kitchen Supply</span>
         </header>
         <p className={s.pTitle}>Reorder</p>
         <ul className={s.lines} role="list">

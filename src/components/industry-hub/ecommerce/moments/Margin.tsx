@@ -5,7 +5,7 @@ import k from "../../screen-kit/kit.module.css";
 import s from "./margin.module.css";
 
 /*
- * Analytics: what an average Dutch oven order leaves Quenby, as a
+ * Analytics: what an average Dutch oven order leaves Hartwold, as a
  * waterfall from revenue down to contribution margin. The pointer switches
  * from first orders to repeat orders: product cost and shipping hold, the
  * cost of acquiring the customer all but goes, and the margin grows to
@@ -47,7 +47,7 @@ export function Margin() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Contribution margin per order</span>
-        <span className={k.soft}>Quenby · The Dutch Oven · this quarter</span>
+        <span className={k.soft}>Hartwold · The Dutch Oven · this quarter</span>
         <span className={`${s.seg} ${k.push}`}>
           <span>
             <i className={m.out} style={at(1500, 260)} aria-hidden="true" />

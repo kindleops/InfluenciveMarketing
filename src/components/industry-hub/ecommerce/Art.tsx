@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 
 /*
- * Quenby's cookware, drawn: an enameled cast-iron Dutch oven (with its
+ * Hartwold's cookware, drawn: an enameled cast-iron Dutch oven (with its
  * brass knob and cream interior), a carbon-steel skillet and a braiser, each
  * lit from the upper left on a soft studio sweep with a contact shadow. One
  * drawing per product; the enamel color is a prop, so a colorway change is
  * one property. Gradient ids are passed in (`id`), unique per use on a page.
- * Quenby is fictional.
+ * Hartwold is fictional.
  */
 
 export const ENAMEL = {

@@ -6,11 +6,11 @@ import { Braiser, DutchOven, Skillet } from "../Art";
 import s from "./paid.module.css";
 
 /*
- * Paid media for a store: Quenby's shopping campaign being set to bid on
+ * Paid media for a store: Hartwold's shopping campaign being set to bid on
  * what an order leaves after product cost and shipping rather than on its
  * revenue, so the budget follows the pots that pay for themselves and a
  * spare knob stops buying clicks. Nothing here has run: the moment is the
- * set-up. Quenby is fictional.
+ * set-up. Hartwold is fictional.
  */
 
 const ROWS = [
@@ -25,8 +25,8 @@ export function Paid() {
     <div className={`${k.app} ${s.app}`}>
       <div className={k.top}>
         <span className={k.brand}>
-          <span className={k.mark}>Q</span>
-          Quenby
+          <span className={k.mark}>H</span>
+          Hartwold
         </span>
         <span className={s.crumb}>Shopping · Cookware, all colors</span>
         <span className={`${k.chip} ${k.push}`}>Draft</span>
@@ -96,14 +96,14 @@ export function Paid() {
             <span className={s.shopText}>
               <b>The Dutch Oven, 5.5 qt</b>
               <span className={s.shopPrice}>$245</span>
-              <span>Quenby · Free returns</span>
+              <span>Hartwold · Free returns</span>
             </span>
           </div>
           <div className={s.feedAd}>
             <p className={s.adHead}>
-              <span className={k.mark}>Q</span>
+              <span className={k.mark}>H</span>
               <span>
-                <b>quenby</b>
+                <b>hartwold</b>
                 <small>Sponsored</small>
               </span>
             </p>

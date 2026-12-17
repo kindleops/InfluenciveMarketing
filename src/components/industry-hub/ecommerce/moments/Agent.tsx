@@ -5,11 +5,11 @@ import { DutchOven } from "../Art";
 import s from "./agent.module.css";
 
 /*
- * AI agents: the assistant on Quenby's product page. A shopper asks two
+ * AI agents: the assistant on Hartwold's product page. A shopper asks two
  * practical questions; the agent answers from the store's own product data,
  * stock and care guide (each source shown as it is read), offers the pot in
  * the color that ships soonest and adds it to the cart. Warranty claims and
- * anything it cannot answer go to a person. Quenby is fictional.
+ * anything it cannot answer go to a person. Hartwold is fictional.
  */
 
 const READS = [
@@ -22,7 +22,7 @@ export function Agent() {
   return (
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
-        <span className={s.word}>Quenby</span>
+        <span className={s.word}>Hartwold</span>
         <span className={k.soft}>The Dutch Oven, 5.5 qt</span>
       </div>
       <div className={s.body}>
@@ -36,7 +36,7 @@ export function Agent() {
 
         <section className={s.chat} aria-label="Shopping assistant">
           <p className={s.chatHead}>
-            Ask about this pot <span>Answers from Quenby&rsquo;s own guides</span>
+            Ask about this pot <span>Answers from Hartwold&rsquo;s own guides</span>
           </p>
           <div className={s.thread}>
             <p className={`${s.me} ${m.rise}`} style={at(150)}>

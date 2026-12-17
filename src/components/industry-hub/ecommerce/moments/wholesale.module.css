@@ -1,4 +1,4 @@
-/* Two surfaces side by side: the stockist's portal in Quenby's paper, the order service in graphite. */
+/* Two surfaces side by side: the stockist's portal in Hartwold's paper, the order service in graphite. */
 .app {
   position: absolute;
   inset: 0;
@@ -28,13 +28,13 @@
 
 .ops { display: flex; flex-direction: column; min-width: 0; padding: 0 16px 14px; background: #16181b; color: #e9eaec; }
 .oHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 48px; border-bottom: 1px solid rgb(255 255 255 / 0.08); font-weight: 600; white-space: nowrap; }
-.oHead span { font-size: 0.75rem; font-weight: 400; color: #a3a7ae; }
+.oHead span { font-size: 0.75rem; font-weight: 400; color: #b6bac1; }
 .events { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .event { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; padding: 7px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.06); }
 .event code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; color: #cfd3d9; }
 .event > span { grid-column: 1; font-size: 0.75rem; color: #a3a7ae; }
 .event > span:last-child:not(:nth-child(2)) { grid-column: 2; grid-row: 1 / 3; align-self: center; }
-.oFoot { margin-top: auto; padding-top: 10px; font-size: 0.75rem; color: #a3a7ae; }
+.oFoot { margin-top: auto; padding-top: 10px; font-size: 0.75rem; color: #c2c6cc; }
 
 @container moment (max-width: 600px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }

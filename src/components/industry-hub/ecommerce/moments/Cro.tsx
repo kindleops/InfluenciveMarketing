@@ -6,11 +6,11 @@ import { DutchOven } from "../Art";
 import s from "./cro.module.css";
 
 /*
- * Conversion: where phone shoppers leave Quenby's product page, read from
+ * Conversion: where phone shoppers leave Hartwold's product page, read from
  * the funnel by device, and the change designed for it: shipping and
  * returns moved up beside the price, on phones only. The test plan names
  * the figure that decides it and the guardrail; the pointer starts it.
- * There is no result here, only the design. Quenby is fictional.
+ * There is no result here, only the design. Hartwold is fictional.
  */
 
 const FUNNEL = [

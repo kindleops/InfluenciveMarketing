@@ -96,4 +96,6 @@
 @container moment (max-width: 340px) {
   .feedHead > span:last-child { display: none; }
   .table tr:nth-child(2) { display: none; }
+  /* The table ends on its excluded row; the previews wait for a wider frame. */
+  .side { display: none; }
 }
