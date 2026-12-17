@@ -64,8 +64,10 @@ test("the capability catalog is staff-only and carries authority, not unapproved
 });
 
 /* hospitality-luxury left the shared template for the industry hub (the
-   service map and the full offer); it is checked in hospitality.spec.ts. */
-const WORLDS = ["real-estate", "professional-services", "home-services", "b2b-saas", "ecommerce"];
+   service map and the full offer); it is checked in hospitality.spec.ts.
+   Professional services, home services, B2B SaaS and ecommerce followed it
+   to the hub and are checked in industries-a.spec.ts. */
+const WORLDS = ["real-estate"];
 
 test("each flagship industry has its own world: a bespoke hero and a system chapter", async ({ request }) => {
   for (const slug of WORLDS) {
