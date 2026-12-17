@@ -27,7 +27,7 @@ import { Website } from "./moments/Website";
 export const dentalHub: IndustryHub = {
   industry: "dental-medical-practices",
   label: "Dental & medical practices",
-  title: ["Fill the chair with the right visit.", "Then help them say yes to the plan."],
+  title: ["Fill the chair.", "Then help them say yes."],
   lead: "Websites, local search, paid media, AI agents, automation and recall email for dental and elective medical practices, measured on consults that show up and plans accepted.",
   className: t.dental,
   ambient: <Ambient kind="daylight" />,

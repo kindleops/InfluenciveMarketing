@@ -33,7 +33,7 @@ export function Week() {
   return (
     <article ref={ref} className={s.wk} data-stage={state} aria-label="The week's consults">
       <header className={s.head}>
-        <p className={s.house}>Marenhill Dental · week of Apr 26</p>
+        <p className={s.house}>Marenhill Dental · week of Apr 27</p>
         <p className={s.count} aria-live="polite">
           {on}: <b>{all.length}</b> visits · <b>{accepted}</b> plans accepted
         </p>

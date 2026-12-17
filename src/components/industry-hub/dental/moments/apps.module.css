@@ -12,7 +12,9 @@
 .op { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .time { font-size: 0.75rem; color: var(--u-soft); padding-top: 9px; font-variant-numeric: tabular-nums; }
 .slotWrap { display: grid; min-height: 52px; }
-.appt { display: flex; align-items: center; padding: 6px 9px; border-radius: 6px; background: #e8eeea; border-left: 3px solid #8fb3a4; font-size: 0.75rem; font-weight: 550; line-height: 1.3; }
+.appt { display: flex; flex-direction: column; justify-content: center; padding: 6px 9px; border-radius: 6px; background: #e8eeea; border-left: 3px solid #8fb3a4; font-size: 0.75rem; font-weight: 550; line-height: 1.3; }
+.appt > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt { font-weight: 400; }
 .appt[data-who="doc"] { background: #eaf0f6; border-left-color: #6f8fb3; }
 .new { background: #2f6f5e; color: #fff; border-left-color: #f0c987; box-shadow: 0 8px 18px -8px rgb(28 43 39 / 0.5); }
 .empty { display: flex; align-items: center; padding: 0 9px; border-radius: 6px; border: 1px dashed rgb(28 43 39 / 0.22); font-size: 0.75rem; color: var(--u-soft); }

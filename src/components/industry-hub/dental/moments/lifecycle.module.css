@@ -22,6 +22,12 @@
 .key { padding: 9px 10px; margin: 0 -4px; border-radius: 8px; border-top: 0; background: #eef5f1; }
 .key span { color: #1f4d40; }
 .note { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+.visit { color: var(--u-soft); font-size: 0.8125rem; line-height: 1.45; }
+.cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #1c2b27; color: #fff; font-weight: 600; font-size: 0.8125rem; }
+.by { display: grid; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgb(28 43 39 / 0.08); }
+.by p { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.by span { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8125rem; color: var(--u-soft); }
+.by b { color: var(--u-ink); font-variant-numeric: tabular-nums; }
 
 @container moment (max-width: 600px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
@@ -31,6 +37,6 @@
   .big { font-size: 1.1875rem; }
   .times span { min-height: 32px; }
   .side { border-left: 0; border-top: 1px solid rgb(28 43 39 / 0.1); padding: 8px 12px; flex-direction: row; gap: 10px; }
-  .sh, .note, .stat:not(.key) { display: none; }
+  .sh, .note, .stat:not(.key), .by, .visit, .cta { display: none; }
   .stat { flex: 1; }
 }

@@ -16,6 +16,8 @@ const ROWS = [
   { proc: "Aligners", consults: 44, accepted: 21, src: "Instagram, then referrals" },
   { proc: "Crowns and veneers", consults: 19, accepted: 12, src: "Existing patients" },
   { proc: "New patient exams", consults: 88, accepted: 74, src: "Maps, then the website" },
+  { proc: "Emergency visits", consults: 23, accepted: 15, src: "Calls from Maps" },
+  { proc: "Whitening", consults: 26, accepted: 18, src: "Existing patients" },
 ];
 
 export function Analytics() {
@@ -66,6 +68,16 @@ export function Analytics() {
             <b>4 fields</b>
             <span>Insurance confirmed by phone after</span>
             <small>54 of 100 who start, finish</small>
+          </div>
+          <div className={s.plan}>
+            <p>
+              <span>Starts so far</span>
+              <b>212 of 400 planned</b>
+            </p>
+            <span className={s.pTrack}>
+              <span style={{ width: `${(212 / 400) * 100}%` }} />
+            </span>
+            <small>Read at 400 starts, then keep the version with more finished bookings.</small>
           </div>
         </section>
       </div>

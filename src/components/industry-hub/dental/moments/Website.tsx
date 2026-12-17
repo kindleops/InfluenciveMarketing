@@ -1,4 +1,4 @@
-import { Done, Ic } from "../../shared-b/atoms";
+import { Done, Ic, Mono } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
@@ -7,11 +7,11 @@ import s from "./website.module.css";
 /*
  * Website for a dental practice: the implant consultation page, written
  * to say plainly what the first visit includes and what it costs, with no
- * promise about treatment. Booking slides up from the page and takes a
- * Saturday consult. Marenhill Dental is fictional.
+ * promise about treatment. The booking card beside it takes a Saturday
+ * consult. Marenhill Dental is fictional.
  */
 
-const SLOTS = ["Thu 8:00 am", "Fri 3:30 pm", "Sat 9:00 am", "Sat 10:30 am"];
+const SLOTS = ["Wed 4:15 pm", "Thu 8:00 am", "Fri 3:30 pm", "Sat 9:00 am", "Sat 10:30 am", "Sat 11:45 am"];
 
 export function Website() {
   return (
@@ -29,36 +29,54 @@ export function Website() {
         </span>
       </header>
       <div className={s.page}>
-        <p className={s.kicker}>Scottsdale · Implants</p>
-        <p className={s.h}>An implant consultation, start to finish</p>
-        <ol className={s.visit}>
-          <li>
-            <b>A 3D scan</b>
-            <span>Taken in the office, reviewed with you the same visit.</span>
-          </li>
-          <li>
-            <b>A written plan</b>
-            <span>Every step and every fee on paper before you decide.</span>
-          </li>
-          <li>
-            <b>No charge</b>
-            <span>The consultation and scan are free.</span>
-          </li>
-        </ol>
-      </div>
-      <section className={`${s.sheet} ${m.sheet}`} style={at(700)}>
-        <p className={s.sh}>Book a consultation · week of Apr 26</p>
-        <div className={s.slots}>
-          {SLOTS.map((t) => (
-            <span key={t} className={`${s.slot} ${t === "Sat 9:00 am" ? m.mark : ""}`} data-on={t === "Sat 9:00 am" ? "" : undefined} style={t === "Sat 9:00 am" ? at(1500, 300, { "--mark-from": "#fff", "--mark-ink-from": "#1c2b27", "--mark-line-from": "rgb(28 43 39 / 0.2)" }) : undefined} {...(t === "Sat 9:00 am" ? cue(1450) : {})}>
-              {t}
+        <div className={s.intro}>
+          <p className={s.kicker}>Scottsdale · Implants</p>
+          <p className={s.h}>An implant consultation, start to finish</p>
+          <ol className={s.visit}>
+            <li>
+              <b>A 3D scan</b>
+              <span>Taken in the office, reviewed with you the same visit.</span>
+            </li>
+            <li>
+              <b>A written plan</b>
+              <span>Every step and every fee on paper before you decide.</span>
+            </li>
+            <li>
+              <b>No charge</b>
+              <span>The consultation and scan are free.</span>
+            </li>
+          </ol>
+          <p className={s.doc}>
+            <Mono name="Ilse Moravec" tint="#e2ece7" ink="#2f6f5e" size={30} />
+            <span>
+              <b>Dr. Ilse Moravec</b>
+              <small>Implants and restorative · Scottsdale office</small>
             </span>
-          ))}
+          </p>
         </div>
-        <p className={`${s.ok} ${m.rise}`} style={at(2200)}>
-          <Done /> Booked for Sat, May 1, 9:00 am with Dr. Moravec. A text confirms it.
-        </p>
-      </section>
+        <section className={s.sheet}>
+          <p className={s.sh}>Book a consultation</p>
+          <p className={s.facts}>
+            <span>
+              <Ic n="clock" size={13} /> 45 minutes
+            </span>
+            <span>
+              <Ic n="pin" size={13} /> Scottsdale
+            </span>
+          </p>
+          <p className={s.week}>Week of Apr 27</p>
+          <div className={s.slots}>
+            {SLOTS.map((t) => (
+              <span key={t} className={`${s.slot} ${t === "Sat 9:00 am" ? m.mark : ""}`} data-on={t === "Sat 9:00 am" ? "" : undefined} style={t === "Sat 9:00 am" ? at(1500, 300, { "--mark-from": "#fff", "--mark-ink-from": "#1c2b27", "--mark-line-from": "rgb(28 43 39 / 0.2)" }) : undefined} {...(t === "Sat 9:00 am" ? cue(1450) : {})}>
+                {t}
+              </span>
+            ))}
+          </div>
+          <p className={`${s.ok} ${m.rise}`} style={at(2200)}>
+            <Done /> Booked for Sat, May 2, 9:00 am with Dr. Moravec. A text confirms it.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

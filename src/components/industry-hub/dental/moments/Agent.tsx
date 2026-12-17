@@ -35,7 +35,7 @@ export function Agent() {
       <section className={s.thread}>
         <header className={s.head}>
           <b>Carla M.</b>
-          <span>Tue, Apr 27 · 9:48 pm</span>
+          <span>Tue, Apr 28 · 9:48 pm</span>
         </header>
         <ol className={s.msgs}>
           <li className={`${s.them} ${m.rise}`} style={at(150)}>
@@ -51,7 +51,7 @@ export function Agent() {
             Saturday?
           </li>
           <li className={`${s.us} ${m.rise}`} style={at(2200)} {...cue(2600)}>
-            Sat, May 1 at 10:30 am is open with Dr. Moravec.
+            Sat, May 2 at 10:30 am is open with Dr. Moravec.
             <span className={`${s.confirm} ${m.mark}`} style={at(2650, 300, { "--mark-from": "#fff", "--mark-ink-from": "#1c2b27" })}>
               Book it
             </span>

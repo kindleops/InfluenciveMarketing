@@ -19,6 +19,17 @@ const OPS: { op: string; who: string; slots: (string | null)[] }[] = [
   { op: "Doctor · Dr. Moravec", who: "doc", slots: ["Crown seat · Nina P.", "Implant consult · Lou G.", "Aligner start · Kai W.", "drop", "Emergency hold"] },
 ];
 
+/** An appointment as the schedule sets it: the visit, then the patient on a line of their own. */
+function Appt({ v }: { v: string }) {
+  const [kind, who] = v.split(" · ");
+  return (
+    <>
+      <span>{kind}</span>
+      {who ? <span className={s.pt}>{who}</span> : null}
+    </>
+  );
+}
+
 export function Apps() {
   return (
     <div className={`${u.app} ${s.app}`}>
@@ -26,7 +37,7 @@ export function Apps() {
         <span className={u.brand}>
           <Ic n="cal" size={15} /> Schedule
         </span>
-        <span className={s.day}>Saturday, May 1</span>
+        <span className={s.day}>Saturday, May 2</span>
       </header>
       <div className={s.body}>
         <div className={s.board}>
@@ -45,7 +56,7 @@ export function Apps() {
                   return (
                     <span key={o.op} className={s.slotWrap}>
                       <span className={`${s.appt} ${s.new} ${m.drop}`} style={at(1500, 420)} {...cue(1500, 300)}>
-                        Implant consult · Carla M.
+                        <Appt v="Implant consult · Carla M." />
                       </span>
                     </span>
                   );
@@ -53,7 +64,7 @@ export function Apps() {
                   <span key={o.op} className={s.slotWrap}>
                     {v ? (
                       <span className={s.appt} data-who={o.who}>
-                        {v}
+                        <Appt v={v} />
                       </span>
                     ) : (
                       <span className={s.empty}>Open</span>

@@ -18,13 +18,20 @@ export function Brand() {
       <article className={s.guide}>
         <p className={s.logo}>Marenhill Dental · Guides</p>
         <p className={s.h}>Before your implant consult</p>
+        <p className={s.lead}>The first visit is a conversation and a scan. Nothing is decided that day.</p>
+        <p className={s.sub}>What to bring</p>
         <ul className={s.list}>
           <li>A list of the medicines you take</li>
           <li>Your insurance card, if you have one</li>
           <li>Any X-rays from the last two years</li>
         </ul>
+        <p className={s.sub}>What to ask</p>
+        <ul className={s.list}>
+          <li>Which steps does my plan need, and in what order?</li>
+          <li>What does each step cost, and what does insurance cover?</li>
+        </ul>
         <p className={s.by}>
-          <Mono name="Ilse Moravec" tint="#e2ece7" ink="#2f6f5e" size={22} /> Reviewed by Dr. Moravec · Apr 2027
+          <Mono name="Ilse Moravec" tint="#e2ece7" ink="#2f6f5e" size={22} /> Reviewed by Dr. Moravec · Apr 2026
         </p>
       </article>
       <section className={s.week}>
@@ -48,6 +55,16 @@ export function Brand() {
             </span>
             <figcaption>From the guide</figcaption>
           </figure>
+        </div>
+        <div className={s.kit}>
+          <span className={s.sw}>
+            {["#2F6F5E", "#F4ECE0", "#E7EEE9", "#1C2B27"].map((c) => (
+              <i key={c} style={{ background: c }} title={c} />
+            ))}
+          </span>
+          <span className={s.type}>
+            <b>Aa</b> Newsreader for the practice&rsquo;s voice, Inter for hours and facts
+          </span>
         </div>
         <p className={`${s.sched} ${m.rise}`} style={at(1800)}>
           <Ic n="cal" size={13} /> Instagram and Facebook · Mon, Wed and Fri at 8:00 am

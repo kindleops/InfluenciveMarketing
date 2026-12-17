@@ -44,7 +44,7 @@ export function Automation() {
                       {p.at}
                     </span>
                     <span className={`${s.bk} ${m.swap}`} style={at(1650)}>
-                      <Done /> Booked Mon, May 3
+                      <Done /> Booked Mon, May 4
                     </span>
                   </span>
                 ) : (
