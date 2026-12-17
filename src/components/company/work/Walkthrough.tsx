@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { WorkShot } from "@/content/work";
 import { Lightbox } from "@/components/work/Lightbox";
 import { Browser } from "../Parts";
@@ -24,6 +24,8 @@ export type WalkStep = {
  */
 export function Walkthrough({ steps, rail, url, all }: { steps: WalkStep[]; rail: string; url: string; all: WorkShot[] }) {
   const [at, setAt] = useState(0);
+  // The step buttons wait for hydration, so an early tap is never lost.
+  const live = useSyncExternalStore(noop, () => true, () => false);
   const [big, setBig] = useState<number | null>(null);
   const step = steps[at]!;
   const last = steps.length - 1;
@@ -75,12 +77,12 @@ export function Walkthrough({ steps, rail, url, all }: { steps: WalkStep[]; rail
           <p className={s.caption}>{step.caption}</p>
         </div>
         <div className={s.controls}>
-          <button type="button" className={s.arrow} onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous step">
+          <button type="button" className={s.arrow} onClick={() => go(at - 1)} disabled={!live || at === 0} aria-label="Previous step">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" />
             </svg>
           </button>
-          <button type="button" className={s.arrow} onClick={() => go(at + 1)} disabled={at === last} aria-label="Next step">
+          <button type="button" className={s.arrow} onClick={() => go(at + 1)} disabled={!live || at === last} aria-label="Next step">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
             </svg>
@@ -102,3 +104,5 @@ export function Walkthrough({ steps, rail, url, all }: { steps: WalkStep[]; rail
     </div>
   );
 }
+
+const noop = () => () => {};

@@ -880,7 +880,7 @@
 .theater[data-legible] .sys small {
   font-size: 12px;
 }
-.theater[data-legible] .screens :is(small, kbd, i, em, sup, [class*="badge"], [class*="When"], [class*="url"]),
+.theater[data-legible] .screens :is(small, kbd, i, em, sup, [class*="badge"], [class*="When"], [class*="url"], [class*="skApp"]),
 .theater[data-legible] .screens :is(span, b) small {
   font-size: 12px;
 }
