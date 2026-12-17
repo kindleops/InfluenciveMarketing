@@ -1,0 +1,99 @@
+/* An ad platform's campaign set-up: cool white, one working blue. */
+.app {
+  --p-bg: #f2f4f7;
+  --p-ink: #191c21;
+  --p-soft: #59606b;
+  --p-line: #e1e4e9;
+  --p-accent: #2457d6;
+}
+.crumb { color: var(--p-soft); overflow: hidden; text-overflow: ellipsis; }
+.crumb::before { content: "/"; margin-right: 14px; color: #a9afb9; }
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  min-height: 0;
+  overflow: hidden;
+}
+.main { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.goal { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; }
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: #e6e9ee;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.seg > span { position: relative; padding: 5px 11px; white-space: nowrap; }
+.seg i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+.seg > span { isolation: isolate; }
+.optOff { color: var(--p-soft); }
+.feed { padding: 10px 12px; min-height: 0; overflow: hidden; }
+.feedHead { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; }
+.table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 0.8125rem; }
+.table th { padding: 4px 6px 6px 0; text-align: left; font-size: 0.75rem; font-weight: 600; color: var(--p-soft); border-bottom: 1px solid var(--p-line); }
+.table th:nth-child(3) { color: var(--p-accent); }
+.table td { padding: 7px 6px 7px 0; border-bottom: 1px solid #eef0f3; white-space: nowrap; }
+.table td:first-child { max-width: 0; width: 46%; overflow: hidden; text-overflow: ellipsis; }
+.margin { font-weight: 600; }
+.table tr[data-out] td:first-child { text-decoration: line-through; text-decoration-color: #8a909a; }
+.group {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e8eefc;
+  color: #1d47b0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.group[data-g="Support"] { background: #eceff3; color: #3c434e; }
+.excluded { background: #f6e9e6; color: #93321f; }
+
+.side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shop {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--p-line);
+}
+.shopImg { display: block; height: 68px; border-radius: 6px; overflow: hidden; }
+.shopImg svg, .carousel svg { display: block; width: 100%; height: 100%; }
+.shopText { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 0.75rem; color: var(--p-soft); }
+.shopText b { color: var(--p-ink); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shopPrice { color: var(--p-ink); font-weight: 600; }
+.feedAd { border-radius: 10px; background: #fff; border: 1px solid var(--p-line); overflow: hidden; }
+.adHead { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.adHead > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
+.adHead small { font-size: 0.75rem; color: var(--p-soft); }
+.carousel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 10px 10px; }
+.carousel > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.carousel svg { height: 62px; border-radius: 6px; }
+.carousel small { font-size: 0.75rem; color: var(--p-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { font-size: 0.75rem; color: var(--p-soft); line-height: 1.45; }
+
+@container moment (max-width: 600px) {
+  .crumb { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .goal { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .table th:nth-child(2), .table td:nth-child(2) { display: none; }
+  .table td:first-child { width: 60%; }
+  .side > .label, .feedAd, .note { display: none; }
+  .shop { grid-template-columns: 72px minmax(0, 1fr); }
+  .shopImg { height: 52px; }
+}
+@container moment (max-width: 340px) {
+  .feedHead > span:last-child { display: none; }
+  .table tr:nth-child(2) { display: none; }
+}

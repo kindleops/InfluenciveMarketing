@@ -1,0 +1,27 @@
+/*
+ * The ecommerce hub's own light and accent, set from the page class over
+ * the shared hub (which keeps hospitality's warm lamplight as its
+ * default): a studio's cooler daylight behind the stage, and the offer
+ * card picked out in Quenby's clay rather than brass. Only colors change;
+ * the layout is the hub's.
+ */
+.page {
+  --t-accent: 228 172 148;
+}
+/* The offer card: clay for the course titles, the inner rule and the lit names. */
+.page :global(#offer) h3 { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry]::before { border-color: rgb(var(--t-accent) / 0.16); }
+.page :global(#offer) [data-entry] {
+  background:
+    radial-gradient(60% 70% at 50% -10%, rgb(var(--t-accent) / 0.12), rgb(var(--t-accent) / 0) 70%),
+    linear-gradient(180deg, #1b1a1b, #141416);
+}
+.page :global(#offer) h2 { color: #f4ebe4; }
+.page :global(#offer) a[data-service]::after { background: rgb(var(--t-accent) / 0.5); }
+.page :global(#offer) [data-entry] b { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry] button { border-color: rgb(var(--t-accent) / 0.3); color: #f4ebe4; }
+/* The card set in Quenby's own face, as its packaging is. */
+.page :global(#offer) h2,
+.page :global(#offer) h3 { font-family: var(--q-brand, var(--font-sans)); font-style: normal; font-stretch: 108%; }
+.page :global(#offer) h2 { font-weight: 600; letter-spacing: -0.02em; }
+.page :global(#offer) h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }

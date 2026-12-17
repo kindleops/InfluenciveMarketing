@@ -1,0 +1,91 @@
+/* A creative review tool: neutral grays so the footage carries the color. */
+.app {
+  --p-bg: #efefed;
+  --p-ink: #18191b;
+  --p-soft: #5a5d63;
+  --p-line: rgb(24 25 27 / 0.1);
+  --p-accent: #18191b;
+}
+.range { font-size: 0.75rem; }
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; min-height: 0; }
+.clip { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d8cdbd, #b9a78f);
+}
+.frame[data-scene="braise"] { background: linear-gradient(180deg, #c9c2b4, #8f8472); }
+.frame[data-scene="steel"] { background: linear-gradient(180deg, #b7b6b1, #7e7c76); }
+.clip[data-win] .frame { box-shadow: 0 0 0 2px #18191b; }
+.art { position: absolute; left: 2%; right: 2%; top: 20%; height: 36%; }
+.art svg { width: 100%; height: 100%; display: block; }
+/* The opening line burned into the clip, on its own dark band so it reads over any frame. */
+.hook {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgb(18 18 18 / 0.82);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.time { position: absolute; top: 8px; right: 8px; padding: 1px 6px; border-radius: 4px; background: rgb(18 18 18 / 0.78); color: #fff; font-size: 0.75rem; }
+.held { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--p-soft); }
+.clip[data-win] .held { color: var(--p-ink); font-weight: 600; }
+.bar { display: block; height: 4px; border-radius: 4px; background: rgb(24 25 27 / 0.1); }
+.bar span { display: block; width: calc(var(--w) * 100%); height: 100%; border-radius: 4px; background: #18191b; }
+
+.week { display: flex; flex-direction: column; padding: 12px; min-height: 0; }
+.weekHead { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.weekHead span { font-weight: 400; font-size: 0.75rem; }
+.days { display: grid; gap: 6px; margin-top: 10px; }
+.day { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 8px; }
+.day p { font-size: 0.75rem; color: var(--p-soft); }
+.post,
+.empty {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #f3f2ef;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot { display: grid; }
+.slot > * { grid-area: 1 / 1; }
+.empty { border: 1px dashed rgb(24 25 27 / 0.3); background: transparent; color: var(--p-soft); }
+.placed { background: #18191b; color: #fff; font-weight: 600; }
+.foot { margin-top: auto; padding-top: 10px; font-size: 0.75rem; color: var(--p-soft); }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2), .range { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 10px; gap: 10px; }
+  .clips { gap: 8px; }
+  .hook { font-size: 0.75rem; left: 5px; right: 5px; bottom: 5px; padding: 4px 6px; }
+  .time { display: none; }
+  .held > span:last-child { display: none; }
+  .day:nth-child(1), .day:nth-child(5), .foot { display: none; }
+  .days { margin-top: 6px; gap: 4px; }
+  .week { padding: 10px; }
+}
+@container moment (max-width: 340px) {
+  .clip:nth-child(3) { display: none; }
+  .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day:nth-child(2) { display: none; }
+}

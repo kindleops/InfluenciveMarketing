@@ -1,0 +1,56 @@
+/* A finance-minded report: ink on warm white, losses in a muted brick, the margin in the store's green. */
+.app {
+  --p-bg: #fbfaf7;
+  --p-ink: #1b1a18;
+  --p-soft: #5d5a54;
+  --p-line: #e6e3dc;
+}
+.seg { display: inline-flex; padding: 3px; border-radius: 9px; background: #eeebe4; font-size: 0.75rem; font-weight: 600; }
+.seg > span { position: relative; isolation: isolate; padding: 5px 11px; white-space: nowrap; }
+.seg i { position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.off { color: var(--p-soft); }
+.body { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 18px 22px 14px; min-height: 0; }
+.chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.col { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; min-width: 0; }
+.plot { position: relative; border-bottom: 1px solid var(--p-line); }
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  max-width: 64px;
+  top: calc(var(--t2) * 100%);
+  height: calc(var(--h2) * 100%);
+  min-height: 2px;
+  border-radius: 3px;
+  background: #3b3a37;
+  transform-origin: center bottom;
+}
+/* After the first draw, the bars move from first orders to repeat orders. */
+.bar { animation-name: grow, swing; animation-duration: var(--d, 600ms), 520ms; animation-delay: var(--at), var(--sw); animation-fill-mode: both; }
+@keyframes grow {
+  from { scale: 1 0; }
+}
+@keyframes swing {
+  from { top: calc(var(--t1) * 100%); height: calc(var(--h1) * 100%); }
+}
+.col[data-neg] .bar { background: #b9654c; }
+.col[data-total] .bar { background: #2c6b4b; }
+.value { font-size: 0.875rem; font-weight: 600; }
+.col[data-total] .value { color: #22553b; }
+.name { font-size: 0.75rem; color: var(--p-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--p-line); line-height: 1.45; }
+.note > span:last-child { font-size: 0.75rem; text-align: right; }
+
+@container moment (max-width: 600px) {
+  .top { flex-wrap: wrap; padding: 8px 12px; gap: 6px 10px; }
+  .top > span:nth-child(2) { display: none; }
+  .body { padding: 10px 12px; }
+  .chart { gap: 5px; }
+  .value { font-size: 0.75rem; }
+  .name { font-size: 0.75rem; writing-mode: vertical-rl; rotate: 180deg; justify-self: center; max-height: 86px; }
+  .note { flex-direction: column; gap: 2px; margin-top: 8px; font-size: 0.75rem; }
+  .note > span:last-child { display: none; }
+}
+@container moment (max-width: 340px) {
+  .value { font-size: 0.75rem; letter-spacing: -0.02em; }
+}

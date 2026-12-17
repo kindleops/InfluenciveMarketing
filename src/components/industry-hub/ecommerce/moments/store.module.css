@@ -1,0 +1,141 @@
+/* Quenby's own store: warm paper, the wide grotesque of the brand, ink buttons. */
+.app {
+  --p-bg: #f5f1ea;
+  --p-panel: #fbf9f5;
+  --p-top: #f5f1ea;
+  --p-ink: #1e1c19;
+  --p-soft: #5f5a52;
+  --p-line: rgb(30 28 25 / 0.12);
+  --p-accent: #1e1c19;
+  --p-accent-ink: #f5f1ea;
+}
+.word { font-family: var(--q-brand, var(--font-sans)); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.02em; font-stretch: 112%; }
+.menu { display: flex; gap: 18px; color: var(--p-soft); }
+.bag { display: inline-flex; align-items: center; gap: 6px; }
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--p-ink);
+  color: var(--p-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.count > * { grid-area: 1 / 1; }
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 26px;
+  padding: 18px 22px;
+  min-height: 0;
+}
+.gallery { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; }
+.photo { position: relative; border-radius: 10px; overflow: hidden; background: #ebe5db; min-height: 0; }
+.img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thumbs { display: flex; gap: 8px; }
+.thumbs span { width: 52px; height: 38px; border-radius: 6px; background: #e6dfd3; border: 1px solid var(--p-line); }
+.thumbs span[data-on] { border-color: var(--p-ink); }
+
+.info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-top: 4px; }
+.crumb { font-size: 0.75rem; color: var(--p-soft); }
+.name { margin-top: 4px; font-family: var(--q-brand, var(--font-sans)); font-size: 1.375rem; font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; }
+.meta { margin-top: 6px; font-size: 0.75rem; color: var(--p-soft); }
+.stars { color: #8a5a1c; letter-spacing: 1px; }
+.price { margin-top: 10px; font-size: 1.125rem; font-weight: 600; }
+.colorLine { margin-top: 14px; font-size: 0.8125rem; }
+.swatches { display: flex; gap: 10px; margin-top: 8px; }
+.swatch { position: relative; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.ring { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--p-ink); }
+.ship { margin-top: 14px; font-size: 0.8125rem; }
+.returns { color: var(--p-soft); }
+.add { margin-top: 16px; align-self: stretch; }
+.add > span { width: 100%; justify-content: center; text-align: center; min-height: 38px; font-size: 0.8125rem; }
+
+/* ---- The cart -------------------------------------------------------- */
+.cart {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #fbf9f5;
+  border-left: 1px solid var(--p-line);
+  box-shadow: -24px 0 48px -28px rgb(30 24 16 / 0.45);
+  animation: drawer var(--d) var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes drawer {
+  from { translate: calc(100% + 40px) 0; }
+}
+.cartHead { display: flex; justify-content: space-between; font-size: 0.9375rem; font-weight: 600; }
+.cartHead span { font-size: 0.75rem; font-weight: 400; }
+.line,
+.pair {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.pair { padding: 10px; border-radius: 10px; border: 1px solid var(--p-line); background: #fff; }
+.lineImg { display: block; width: 52px; height: 44px; border-radius: 6px; overflow: hidden; background: #ebe5db; }
+.lineImg svg { width: 100%; height: 100%; display: block; }
+.lineText { display: flex; flex-direction: column; min-width: 0; }
+.lineText b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lineText span { font-size: 0.75rem; color: var(--p-soft); }
+.free p { font-size: 0.75rem; font-weight: 600; color: #2f5a3f; }
+.track { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: rgb(30 28 25 / 0.1); overflow: hidden; }
+.track span { display: block; height: 100%; background: #2f5a3f; transform-origin: left center; }
+.sub { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--p-line); font-weight: 600; }
+.fine { font-size: 0.75rem; color: var(--p-soft); }
+.checkout { margin-top: 2px; }
+.checkout > span { width: 100%; min-height: 40px; justify-content: center; text-align: center; font-size: 0.8125rem; }
+.checkout > span > span { justify-self: center; }
+
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .thumbs { display: none; }
+  .gallery { grid-template-rows: minmax(0, 1fr); }
+}
+
+/* ---- The store on a phone: the photograph over the details, the cart a sheet from the bottom ---- */
+@container moment (max-width: 600px) {
+  .menu { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px auto; gap: 12px; padding: 12px; }
+  .gallery { grid-template-rows: minmax(0, 1fr); }
+  .thumbs { display: none; }
+  .crumb, .meta { display: none; }
+  .name { font-size: 1.125rem; margin-top: 0; }
+  .price { margin-top: 4px; }
+  .colorLine { margin-top: 8px; }
+  .ship { margin-top: 8px; }
+  .returns { display: none; }
+  .add { margin-top: 10px; }
+  .cart {
+    top: auto;
+    left: 0;
+    width: auto;
+    padding: 12px;
+    gap: 8px;
+    border-left: 0;
+    border-top: 1px solid var(--p-line);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -20px 40px -24px rgb(30 24 16 / 0.5);
+    animation-name: sheetUp;
+  }
+  .line, .fine { display: none; }
+  .sub { margin-top: 0; padding-top: 6px; }
+  .cartHead { font-size: 0.875rem; }
+}
+@keyframes sheetUp {
+  from { translate: 0 calc(100% + 40px); }
+}
+@container moment (max-width: 340px) {
+  .lineText span { display: none; }
+}

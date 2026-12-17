@@ -1,0 +1,113 @@
+/*
+ * The few parts every product moment in the ecommerce, B2B SaaS,
+ * healthcare, professional services and home services hubs is built from:
+ * the app's ground, its top bar, a panel, a button that gives under the
+ * pointer, a quiet chip and a stack where one state replaces another. Each
+ * moment sets its own product's palette through the --p-* properties, so
+ * the parts carry no color of their own.
+ */
+.app {
+  --p-bg: #f6f6f4;
+  --p-panel: #fff;
+  --p-ink: #17181b;
+  --p-soft: #5b5f68;
+  --p-line: rgb(23 24 27 / 0.1);
+  --p-accent: #1d4ed8;
+  --p-accent-ink: #fff;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--p-font, var(--font-sans));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--p-line);
+  background: var(--p-top, var(--p-panel));
+  white-space: nowrap;
+  min-width: 0;
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+/* In a narrow bar the words give way (with an ellipsis), never the controls. */
+.top > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.top > .chip,
+.top > .btn,
+.top > .ghost { flex: none; }
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.soft { color: var(--p-soft); }
+.push { margin-left: auto; }
+.panel {
+  min-width: 0;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  background: var(--p-panel);
+}
+.label { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+/* A button: the inner span takes the press, so the outer one can carry the cue. */
+.btn,
+.ghost { display: inline-flex; flex: none; border-radius: 8px; }
+.btn > span,
+.ghost > span {
+  display: inline-grid;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn > span { background: var(--p-accent); color: var(--p-accent-ink); }
+.ghost > span { border: 1px solid var(--p-line); background: var(--p-panel); color: var(--p-ink); }
+.btn > span > *,
+.ghost > span > * { grid-area: 1 / 1; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--p-chip, rgb(23 24 27 / 0.06));
+  color: var(--p-chip-ink, var(--p-ink));
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* One state over another in the same place: the leaving one fades (motion .out), the arriving one comes up (.swap). */
+.stack { display: inline-grid; }
+.stack > * { grid-area: 1 / 1; }
+.block { display: grid; }
+.block > * { grid-area: 1 / 1; }
+.num { font-variant-numeric: tabular-nums; }
+.initials {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--p-chip, rgb(23 24 27 / 0.08));
+  color: var(--p-ink);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
