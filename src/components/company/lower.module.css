@@ -119,6 +119,7 @@
 /* ---- track -------------------------------------------------------------- */
 .track {
   position: relative;
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));

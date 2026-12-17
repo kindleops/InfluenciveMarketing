@@ -1,0 +1,102 @@
+/* /capabilities' index: each layer as a ruled row, its question and output
+   at the side, its two capabilities with their scope. */
+
+.index {
+  border-top: 1px solid var(--k-line);
+}
+.layer {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px 48px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--k-line);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.side {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--k-ink-3);
+}
+.name {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  color: var(--k-ink);
+}
+.q {
+  font-size: 1rem;
+  color: var(--k-ink-2);
+}
+.out {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  color: var(--k-ink-2);
+}
+.out span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--k-ink-3);
+}
+.caps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.cap {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.capName {
+  font-size: 1.125rem;
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.capLine {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 4px;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--k-ink-2);
+}
+.scope li {
+  position: relative;
+  padding-left: 12px;
+}
+.scope li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--k-ink-3);
+}
+@media (max-width: 900px) {
+  .layer {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 0;
+  }
+}
+@media (max-width: 640px) {
+  .caps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .out {
+    display: none;
+  }
+}
