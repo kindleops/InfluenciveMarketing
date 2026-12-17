@@ -6,7 +6,7 @@
  *               brand-blue and violet light where the product sits
  *   .frame      a product frame with a light that travels its edge, a
  *               bloom under it, and a highlight that follows the pointer
- *   .rise       a heading line that comes into focus on load
+ *   .rise       a heading line that comes into focus on load (never starts hidden)
  *   [data-spot] any card: lit under the pointer (PointerLight sets --mx/--my)
  *
  * Everything settles to its finished state with reduced motion.
@@ -144,11 +144,12 @@
 
 /* ---- Heading rise -------------------------------------------------------- */
 .rise {
-  animation: pm-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--d, 0) * 110ms + 60ms);
+  /* Starts visible (the server-rendered first frame is complete) and comes into focus. */
+  animation: pm-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
 }
 @keyframes pm-rise {
-  from { opacity: 0; filter: blur(8px); transform: translateY(14px); }
+  from { opacity: 0.4; filter: blur(6px); transform: translateY(10px); }
   to { opacity: 1; filter: blur(0); transform: none; }
 }
 
