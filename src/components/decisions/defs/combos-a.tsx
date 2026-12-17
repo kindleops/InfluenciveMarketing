@@ -394,15 +394,15 @@ export const COMBOS_A: Record<string, Demo> = {
             site="kelderwick.example"
             tree={[
               { label: "Locations", status: "23" },
-              { label: "Germantown", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Midtown", depth: 1, on: true, status: "Draft", tone: "warn" },
               { label: "Bearden", depth: 1 },
               { label: "Highlands", depth: 1 },
               { label: "Services", status: "11" },
               { label: "Pet health", status: "40" },
             ]}
             page={{
-              kicker: "Nashville, Tennessee · Germantown",
-              title: "Kelderwick Veterinary, Germantown: sick visits, dentistry and surgery",
+              kicker: "Nashville, Tennessee · Midtown",
+              title: "Kelderwick Veterinary, Midtown: sick visits, dentistry and surgery",
               lines: [
                 "Three veterinarians and a surgical suite. Open until 8 PM on weekdays, with parking behind the building.",
                 "Formerly Marlbeck Animal Clinic: the same team, in the same building.",
@@ -410,7 +410,7 @@ export const COMBOS_A: Record<string, Demo> = {
               blocks: ["Veterinarians here", "Services at this hospital", "Hours and parking", "Nearby hospitals"],
             }}
             fields={[
-              { k: "URL", v: "/nashville/germantown", mono: true },
+              { k: "URL", v: "/nashville/midtown", mono: true },
               { k: "Services listed", v: "All 11", to: "8 offered here", at: 1400 },
               { k: "Veterinarians", v: "None", to: "3, from the roster", at: 2100 },
               { k: "Schema", v: "Organization", to: "VeterinaryCare, this hospital", at: 2800 },
@@ -421,7 +421,7 @@ export const COMBOS_A: Record<string, Demo> = {
         aside: (
           <Note
             app={{ name: "Location database", icon: "list", color: "#6a4a2c" }}
-            title="Germantown · fields feeding the page"
+            title="Midtown · fields feeding the page"
             lines={[
               { k: "Hours", v: "Mon to Fri 7 AM to 8 PM", at: 1000 },
               { k: "Exotics", v: "Not offered here", at: 1500 },
@@ -444,17 +444,17 @@ export const COMBOS_A: Record<string, Demo> = {
             widths={["minmax(0, 1fr)", "minmax(0, 1.4fr)", "minmax(0, 0.7fr)", "minmax(0, 0.9fr)"]}
             wide={[3]}
             rows={[
-              ["/", "Germantown", { v: "200", to: "301", at: 1000, tone: "good", cue: true }, "2,840"],
-              ["/dental", "Germantown dental", { v: "200", to: "301", at: 1500, tone: "good" }, "610"],
-              ["/our-vets", "Germantown vets", { v: "200", to: "301", at: 2000, tone: "good" }, "380"],
+              ["/", "Midtown", { v: "200", to: "301", at: 1000, tone: "good", cue: true }, "2,840"],
+              ["/dental", "Midtown dental", { v: "200", to: "301", at: 1500, tone: "good" }, "610"],
+              ["/our-vets", "Midtown vets", { v: "200", to: "301", at: 2000, tone: "good" }, "380"],
               ["/new-clients", "New clients", { v: "200", to: "301", at: 2500, tone: "good" }, "295"],
               ["/heartworm", "Heartworm guide", { v: "200", to: "301", at: 3000, tone: "good" }, "1,120"],
-              ["/specials", { v: "none", to: "Germantown", at: 3400 }, { v: "404", to: "301", at: 3400, tone: "good" }, "40"],
+              ["/specials", { v: "none", to: "Midtown", at: 3400 }, { v: "404", to: "301", at: 3400, tone: "good" }, "40"],
             ]}
             formulas={[
-              { cell: "B2", text: "kelderwick.example/nashville/germantown", at: 0 },
+              { cell: "B2", text: "kelderwick.example/nashville/midtown", at: 0 },
               { cell: "C2", text: "301 · permanent, page to page", at: 1000 },
-              { cell: "B3", text: "kelderwick.example/nashville/germantown#dentistry", at: 1500 },
+              { cell: "B3", text: "kelderwick.example/nashville/midtown#dentistry", at: 1500 },
               { cell: "B7", text: "Closest match, not the home page", at: 3400 },
             ]}
             tabs={["Marlbeck", "Bearden acquisition", "Closed sites"]}
@@ -501,7 +501,7 @@ export const COMBOS_A: Record<string, Demo> = {
             table={{
               head: ["Location page", "Requests", "Change"],
               rows: [
-                { label: "Nashville · Germantown", value: "312", delta: "+141" },
+                { label: "Nashville · Midtown", value: "312", delta: "+141" },
                 { label: "Louisville · Highlands", value: "268", delta: "+96" },
                 { label: "Knoxville · Bearden", value: "241", delta: "+118" },
               ],
