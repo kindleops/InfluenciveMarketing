@@ -110,7 +110,7 @@ export const paidSearchEconomics: Research = {
   ],
   faqs: [
     { q: "What is a good cost per lead for Google Ads in high-ticket services?", a: "There isn't a universal good figure, because a lead's worth depends on your deal size, margin and close rates. Work it out from the customer backwards: gross profit per customer, times the share you will spend to acquire one, times your lead-to-customer rate. That gives the most you can pay per lead, which is the number to manage to." },
-    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate. If a lead is worth up to $540 to you and one in twenty visitors becomes a lead, the ceiling is $27 per click on average. Treat it as a ceiling across the account, not a bid for every keyword." },
+    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate; the result is the most an average click can cost. Treat it as a ceiling across the account, not a bid for every keyword." },
     { q: "Should I optimize Google Ads for leads or for sales?", a: "Optimize for the deepest outcome you have enough volume to learn from. For most high-ticket services that is a qualified lead rather than a raw form fill, with won deals and their value imported as well. Optimizing on raw leads teaches bidding to find people who fill in forms, not people who buy." },
   ],
   related: {
