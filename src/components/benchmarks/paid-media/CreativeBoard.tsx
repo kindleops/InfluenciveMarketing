@@ -60,18 +60,23 @@ const cents = (n: number) => `$${n.toFixed(2)}`;
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** A figure that settles on its new value in under half a second. */
-function Settle({ value, format }: { value: number; format: (n: number) => string }) {
+/**
+ * A figure that settles on its new value. It waits `delay` ms, so it counts
+ * once its ad's new creative has landed rather than before, then eases in
+ * 300ms. Reduced motion: the new value at once.
+ */
+function Settle({ value, format, delay = 0 }: { value: number; format: (n: number) => string; delay?: number }) {
   const [shown, setShown] = useState(value);
   const from = useRef(value);
   useEffect(() => {
     const start = from.current;
     if (start === value) return;
-    const ms = reducedMotion() ? 0 : 420;
-    const t0 = performance.now();
+    const still = reducedMotion();
+    const ms = still ? 0 : 300;
+    const t0 = performance.now() + (still ? 0 : delay);
     let raf = 0;
     const tick = (now: number) => {
-      // The first frame's timestamp can precede t0; a negative p would run the figure backwards.
+      // Frames before t0 (the delay, or a first frame stamped before it) hold the start value; never run backwards.
       const p = ms === 0 ? 1 : Math.min(1, Math.max(0, (now - t0) / ms));
       const eased = 1 - Math.pow(1 - p, 3);
       const v = start + (value - start) * eased;
@@ -81,7 +86,7 @@ function Settle({ value, format }: { value: number; format: (n: number) => strin
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [value]);
+  }, [value, delay]);
   return <>{format(shown)}</>;
 }
 
@@ -187,8 +192,6 @@ export function CreativeBoard() {
 
       <fieldset className={s.stages} onPointerDown={() => (touched.current = true)} onKeyDown={() => (touched.current = true)}>
         <legend className="sr-only">Campaign week</legend>
-        {/* The filled week slides between dates rather than blinking from one to the next. */}
-        <span className={s.pill} aria-hidden="true" style={{ transform: `translateX(${STAGES.findIndex((x) => x.id === stage) * 100}%)` }} />
         {STAGES.map((x) => (
           <label key={x.id} className={s.stage}>
             <input
@@ -204,11 +207,24 @@ export function CreativeBoard() {
             <span>{x.label}</span>
           </label>
         ))}
+        {/*
+          The filled week: a dark copy of the control, clipped to one week and
+          sliding to the next. Each label is drawn on both layers, so whatever
+          part of a word the fill covers is light and the rest is dark, and no
+          label is ever blank mid-move.
+        */}
+        <span className={s.glide} aria-hidden="true" style={{ ["--i" as string]: STAGES.findIndex((x) => x.id === stage) }}>
+          {STAGES.map((x) => (
+            <span key={x.id}>{x.label}</span>
+          ))}
+        </span>
       </fieldset>
 
       <div className={s.ads}>
-        {SLOTS.map((slot) => {
+        {SLOTS.map((slot, i) => {
           const line = now.lines[slot.id];
+          // Each ad's figures count once its creative has landed, 40ms after the ad before it.
+          const delay = 100 + i * 40;
           return (
             <div key={slot.id} className={s.ad} data-slot={slot.id} data-shown={shown === slot.id ? "" : undefined} role="group" aria-label={slot.name}>
               <div className={s.frame}>
@@ -236,7 +252,7 @@ export function CreativeBoard() {
                     {slot.name}
                   </span>
                   <span className={s.spend}>
-                    <Settle value={line.spend} format={dollars} /> a day
+                    <Settle value={line.spend} format={dollars} delay={delay} /> a day
                   </span>
                 </p>
                 <p className={s.cost}>
@@ -245,7 +261,7 @@ export function CreativeBoard() {
                   ) : (
                     <span>
                       <b>
-                        <Settle value={line.cost} format={cents} />
+                        <Settle value={line.cost} format={cents} delay={delay} />
                       </b>{" "}
                       per purchase
                     </span>
@@ -263,8 +279,8 @@ export function CreativeBoard() {
             <label key={slot.id} className={s.thumb} data-slot={slot.id}>
               <input type="radio" name={`${uid}-shown`} value={slot.id} checked={shown === slot.id} onChange={() => setShown(slot.id)} aria-label={slot.name} />
               <span aria-hidden="true">
-                {slot.id === "story" && (newCut ? <StoryGolden uid={`${uid}d`} /> : <StoryStill uid={`${uid}e`} />)}
-                {slot.id === "feed" && <FeedTrio uid={`${uid}f`} />}
+                {slot.id === "story" && (newCut ? <StoryGolden uid={`${uid}d`} quiet /> : <StoryStill uid={`${uid}e`} quiet />)}
+                {slot.id === "feed" && <FeedTrio uid={`${uid}f`} quiet />}
                 {slot.id === "search" && <SearchThumb />}
               </span>
             </label>
@@ -283,16 +299,17 @@ export function CreativeBoard() {
           ))}
         </div>
         <span className={s.budgetSum}>
-          <Settle value={now.budget} format={dollars} /> a day
+          <Settle value={now.budget} format={dollars} delay={60} /> a day
         </span>
       </div>
 
       <p className={s.note} aria-live="polite">
-        {now.note}
+        {/* Keyed by week so the new sentence eases in with the rest of the change. */}
+        <span key={stage}>{now.note}</span>
       </p>
       <p className={s.total}>
         <span className="sr-only">All three ads: </span>
-        <Settle value={now.cost} format={cents} /> per purchase
+        <Settle value={now.cost} format={cents} delay={180} /> per purchase
       </p>
     </section>
   );

@@ -13,7 +13,9 @@ import { answersForService, publishedCombos, resolveRelated } from "@/seo/regist
  * accessibility violations and logs no errors. Plus what the page must keep
  * from the shared template: metadata, the three JSON-LD blocks, the registry
  * FAQ, the onward links, the intake link and the nested industry routes.
- * And the page's own lower half: the monthly account on the paper section.
+ * And the page's own lower half: the monthly account on the paper section,
+ * how an engagement runs beside the story ad's cuts on the lightbox, the
+ * questions with the index beside them, and the close staged with a proof.
  */
 
 const URL = "/services/paid-media";
@@ -78,6 +80,17 @@ test.describe("paid media benchmark", () => {
     expect(html).toMatch(/Ad platforms grade <span[^>]*>their own homework.<\/span>/);
     expect(html).toContain('aria-label="Hesper, paid media account for August"');
     for (const figure of ["$55,800", "2,790", "$20.00", "2,106", "$26.50", "684 claimed purchases were counted by both platforms"]) expect(html, figure).toContain(figure);
+    // How it runs: three moments beside three cuts of the story ad, the first moment chosen; plain words, not "the signal".
+    expect(html).toMatch(/<section[^>]*id="how"[^>]*aria-labelledby="how-title"/);
+    for (const t of ["Audit the account", "Count the right sales, then test", "Move the money"]) expect(html, t).toContain(t);
+    expect(html).not.toContain("Fix the signal");
+    expect(html).toContain('aria-pressed="true">Audit the account</button>');
+    for (const cut of ["Cut A", "Cut B", "Cut C"]) expect(html, cut).toContain(`>${cut}</span>`);
+    expect(html).toContain("$46.90 a purchase");
+    // The close is the page's own, staged with a proof, and the footer still steps aside for it.
+    expect(html).toMatch(/<section[^>]*aria-labelledby="close-title"[^>]*data-page-close=""/);
+    // The hero's table: next round's proofs under the board, hidden from assistive technology.
+    expect(html).toMatch(/>HESPER<\/span><span>Week 7<\/span>/);
     // The shared demo shell is gone from this page, and the example is disclosed once.
     expect(html.split('data-demo=""').length - 1).toBe(0);
     const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
@@ -175,6 +188,69 @@ test.describe("paid media benchmark", () => {
     await expect(stage(page, "Week 1")).toBeChecked();
     const box2 = await b.boundingBox();
     expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "board height is stable across stages").toBeLessThan(2);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  test("a week change never runs a figure backwards and never blanks a week label", async ({ page }) => {
+    await open(page);
+    await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
+    await page.waitForTimeout(800);
+    // Record every frame of the change from week 3 to week 6: each ad's daily spend only rises.
+    await page.evaluate(() => {
+      const w = window as unknown as { __frames: { spends: number[]; labels: string[] }[] };
+      w.__frames = [];
+      const t0 = performance.now();
+      const grab = () => {
+        const board = document.querySelector("[data-board]")!;
+        const spends = [...board.querySelectorAll('[role="group"][aria-label] p:first-child > span:last-child')].map((e) => Number(e.textContent!.replace(/[^0-9.]/g, "")));
+        const labels = [...board.querySelector("fieldset")!.querySelectorAll("label > span")].map((e) => getComputedStyle(e).color);
+        w.__frames.push({ spends, labels });
+        if (performance.now() - t0 < 900) requestAnimationFrame(grab);
+      };
+      requestAnimationFrame(grab);
+    });
+    await stage(page, "Week 6").check();
+    await page.waitForTimeout(1000);
+    const frames = await page.evaluate(() => (window as unknown as { __frames: { spends: number[]; labels: string[] }[] }).__frames);
+    expect(frames.length).toBeGreaterThan(10);
+    for (let i = 1; i < frames.length; i++) {
+      for (let k = 0; k < 3; k++) expect(frames[i].spends[k], `ad ${k}, frame ${i}`).toBeGreaterThanOrEqual(frames[i - 1].spends[k]);
+      // The week labels under the sliding fill stay in the board's dark ink throughout (resting or hovered): none fades toward the ground.
+      expect(frames[i].labels, `labels, frame ${i}`).toHaveLength(3);
+      for (const c of frames[i].labels) {
+        const [r, g, bl, alpha = 1] = c.match(/[\d.]+/g)!.map(Number);
+        expect(Math.max(r, g, bl), `label ink, frame ${i}: ${c}`).toBeLessThan(60);
+        expect(alpha, `label opacity, frame ${i}: ${c}`).toBeGreaterThanOrEqual(0.69);
+      }
+    }
+    expect(frames.at(-1)!.spends).toEqual([520, 860, 420]);
+  });
+
+  test("how it runs: choosing a moment marks its cuts and turns the slip to its figures", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const how = page.locator("#how");
+    await how.scrollIntoViewIfNeeded();
+    const marked = how.locator("[data-cut][data-marked]");
+    const slip = how.locator("dl[aria-live]");
+    await expect(marked).toHaveCount(1);
+    await expect(slip).toContainText("$46.90 a purchase");
+
+    const test = how.getByRole("button", { name: "Count the right sales, then test" });
+    await test.click();
+    await expect(test).toHaveAttribute("aria-pressed", "true");
+    await expect(how.getByRole("button", { name: "Audit the account" })).toHaveAttribute("aria-pressed", "false");
+    await expect(marked).toHaveCount(2);
+    await expect(slip).toContainText("$41.10 a purchase");
+    await expect(slip).toContainText("$26.30 a purchase");
+
+    // By keyboard, and the figures agree with the board: the new cut's budget from week 3 to week 6.
+    await how.getByRole("button", { name: "Move the money" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(marked).toHaveCount(1);
+    await expect(how.locator('[data-cut="c"]')).toHaveAttribute("data-marked", "");
+    await expect(slip).toContainText("$160 a day");
+    await expect(slip).toContainText("$520 a day");
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
@@ -302,6 +378,10 @@ test.describe("paid media benchmark · phone", () => {
         }
         const note = (await b.locator("p[aria-live]").boundingBox())!;
         expect(note.y + note.height, "the sentence inside the first screen").toBeLessThanOrEqual(844);
+        // The way in stays in the first screen too, above the board.
+        const cta = (await page.locator("main section").first().getByRole("link", { name: "Start a project" }).boundingBox())!;
+        expect(cta.y + cta.height, "Start a project inside the first screen").toBeLessThanOrEqual(844);
+        expect(cta.height, "Start a project target").toBeGreaterThanOrEqual(44);
       };
       await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
       await fits();

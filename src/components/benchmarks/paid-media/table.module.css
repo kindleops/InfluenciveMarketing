@@ -1,0 +1,126 @@
+/*
+ * The hero's working table (HeroTable.tsx): a warm studio lamp up and to the
+ * right lights a patch of the dark table; next round's proofs lie on it and
+ * the review board lies on the proofs. The light is a falloff on a surface
+ * (it has a direction and an edge), not a glow round the board, and it is
+ * what lets the board's shadow read on a dark page.
+ */
+.table {
+  --mx: 0;
+  --my: 0;
+  --t-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  isolation: isolate;
+}
+
+/* The lamp's pool on the table: brightest up and right of the board, falling off down and left. */
+.light {
+  position: absolute;
+  z-index: -2;
+  inset: -34% -30% -30% -26%;
+  background:
+    radial-gradient(40% 40% at 66% 36%, rgb(255 224 172 / 0.17), rgb(240 170 92 / 0.08) 50%, transparent 100%),
+    radial-gradient(58% 50% at 54% 60%, rgb(246 196 130 / 0.16), rgb(226 110 60 / 0.07) 55%, rgb(226 80 44 / 0.02) 80%, transparent 100%);
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * -2px), calc(var(--my) * -1.5px), 0);
+  transition: transform 900ms var(--t-ease);
+}
+
+/* Next round's proofs, under the board: offset up and right, turned a little. */
+.under {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translate3d(calc(20px + var(--mx) * -2px), calc(-16px + var(--my) * -1.5px), 0) rotate(1.6deg);
+  transform-origin: 50% 100%;
+  transition: transform 900ms var(--t-ease);
+}
+.sheet {
+  height: 100%;
+  padding: 10px 16px 16px;
+  border-radius: 4px;
+  background: linear-gradient(205deg, #fbf7ee, #eee7da 70%);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.4),
+    -14px 24px 40px -18px rgb(0 0 0 / 0.75);
+  color: #2c1730;
+  overflow: hidden;
+}
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+  color: rgb(44 23 48 / 0.62);
+}
+.sheetMark {
+  font-family: var(--s3-archivo), var(--font-sans);
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #2c1730;
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 10px;
+  margin-top: 10px;
+}
+.print {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(27 23 20 / 0.08);
+}
+.print i,
+.print b { position: absolute; display: block; }
+.print i { left: 18%; right: 18%; bottom: 22%; aspect-ratio: 1; border-radius: 50%; }
+.print b { left: 0; right: 0; bottom: 0; height: 24%; }
+
+/* The board: the nearest surface, so it moves the most. */
+.top {
+  position: relative;
+  transform: translate3d(calc(var(--mx) * -3px), calc(var(--my) * -2.5px), 0);
+  transition: transform 900ms var(--t-ease);
+}
+
+/*
+ * The entrance, once at load: the lamp comes up, the proofs settle, the board
+ * is set down on them (its ads follow 40ms apart, board.module.css). About
+ * 560ms in all, before the board's one automatic move. Without scripting or
+ * with reduced motion the first frame is the finished table.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .light { animation: lamp 600ms var(--t-ease) both; }
+  .sheet { animation: proofs-in 520ms var(--t-ease) 40ms both; }
+  .rise { animation: board-in 480ms var(--t-ease) both; }
+}
+@keyframes lamp {
+  from { opacity: 0; }
+}
+@keyframes proofs-in {
+  from { opacity: 0; transform: translate(-14px, 16px) rotate(-1.2deg); }
+}
+@keyframes board-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .under,
+  .top { transition: none; transform: none; }
+  .under { transform: translate(20px, -16px) rotate(1.6deg); }
+}
+
+/* Phones: the proofs show a sliver, inside the gutter. */
+@media (max-width: 640px) {
+  .light { inset: -18% -12% -16% -12%; }
+  .under,
+  .under:is(*) { transform: translate(7px, -8px) rotate(1deg); }
+  .sheet { padding: 6px 10px; }
+  .sheetHead { font-size: 0.625rem; }
+  .sheetMark { font-size: 0.6875rem; }
+}

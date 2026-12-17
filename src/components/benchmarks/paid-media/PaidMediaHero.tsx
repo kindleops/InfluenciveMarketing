@@ -3,9 +3,11 @@ import { Disclosure } from "@/components/kit/Kit";
 import { archivo } from "@/components/stage3/fonts";
 import { Button } from "@/components/ui/Button";
 import { CreativeBoard } from "./CreativeBoard";
+import { HeroTable } from "./HeroTable";
+import { Proofs } from "./Proofs";
 import s from "./hero.module.css";
 
-/** The paid media hero: the offer on the left, the ads themselves on the right. */
+/** The paid media hero: the offer on the left; on the right the ads themselves, on the review board, on the studio table. */
 export function PaidMediaHero({ start }: { start: string }) {
   return (
     <section className={`${s.hero} ${archivo.variable}`} aria-labelledby="paid-media-title">
@@ -25,7 +27,9 @@ export function PaidMediaHero({ start }: { start: string }) {
           </div>
         </div>
         <div className={s.demo}>
-          <CreativeBoard />
+          <HeroTable proofs={<Proofs />}>
+            <CreativeBoard />
+          </HeroTable>
           <Disclosure>Example data. Hesper is a fictional company.</Disclosure>
         </div>
       </div>

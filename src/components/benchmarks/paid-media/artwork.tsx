@@ -64,8 +64,11 @@ function CanDefs({ uid }: { uid: string }) {
   );
 }
 
-/** One can, `w` wide, standing with its base centre at (x, y). */
-function Can({ uid, flavour, x, y, w, tilt = 0 }: { uid: string; flavour: Flavour; x: number; y: number; w: number; tilt?: number }) {
+/**
+ * One can, `w` wide, standing with its base centre at (x, y). `quiet` leaves
+ * off the label's small print, for prints too small to read it.
+ */
+function Can({ uid, flavour, x, y, w, tilt = 0, quiet = false }: { uid: string; flavour: Flavour; x: number; y: number; w: number; tilt?: number; quiet?: boolean }) {
   const f = FLAVOUR[flavour];
   const k = w / 100;
   return (
@@ -78,15 +81,19 @@ function Can({ uid, flavour, x, y, w, tilt = 0 }: { uid: string; flavour: Flavou
         <text x="50" y="82" textAnchor="middle" className={s.canMark} fill={HESPER.dusk}>
           HESPER
         </text>
-        <text x="50" y="197" textAnchor="middle" className={s.canFlavour} fill={HESPER.cream}>
-          {f.name[0]}
-        </text>
-        <text x="50" y="208" textAnchor="middle" className={s.canSmall} fill={HESPER.cream} opacity="0.72">
-          {f.name[1]}
-        </text>
-        <text x="50" y="230" textAnchor="middle" className={s.canSmall} fill={HESPER.cream} opacity="0.5">
-          250 ml
-        </text>
+        {!quiet && (
+          <>
+            <text x="50" y="197" textAnchor="middle" className={s.canFlavour} fill={HESPER.cream}>
+              {f.name[0]}
+            </text>
+            <text x="50" y="208" textAnchor="middle" className={s.canSmall} fill={HESPER.cream} opacity="0.72">
+              {f.name[1]}
+            </text>
+            <text x="50" y="230" textAnchor="middle" className={s.canSmall} fill={HESPER.cream} opacity="0.5">
+              250 ml
+            </text>
+          </>
+        )}
         <rect width="100" height="250" fill={`url(#${uid}-wall)`} />
         <rect width="100" height="250" fill={`url(#${uid}-ends)`} />
         <rect x="19.5" y="36" width="1.8" height="184" rx="0.9" fill="#fff" fillOpacity="0.32" />
@@ -101,7 +108,7 @@ function Can({ uid, flavour, x, y, w, tilt = 0 }: { uid: string; flavour: Flavou
 }
 
 /** Story, first cut: the product on a plain ground. Competent and forgettable. */
-export function StoryStill({ uid }: { uid: string }) {
+export function StoryStill({ uid, quiet = false }: { uid: string; quiet?: boolean }) {
   return (
     <svg viewBox="0 0 270 480" role="img" aria-label="Story ad, first cut. A can of Hesper yuzu on a plain yellow ground. Sparkling yuzu water. No sugar." className={s.art}>
       <CanDefs uid={uid} />
@@ -110,7 +117,7 @@ export function StoryStill({ uid }: { uid: string }) {
         HESPER
       </text>
       <ellipse cx="139" cy="352" rx="58" ry="7" fill={HESPER.dusk} fillOpacity="0.16" />
-      <Can uid={uid} flavour="yuzu" x={135} y={352} w={92} />
+      <Can uid={uid} flavour="yuzu" x={135} y={352} w={92} quiet={quiet} />
       <text x="135" y="402" textAnchor="middle" className={s.adPlain} fill={HESPER.dusk}>
         Sparkling yuzu water
       </text>
@@ -125,8 +132,33 @@ export function StoryStill({ uid }: { uid: string }) {
   );
 }
 
+/** Story, a recut tested against the golden-hour cut: a headline on the product shot. Better than the first, not good enough. */
+export function StoryPink({ uid, quiet = false }: { uid: string; quiet?: boolean }) {
+  return (
+    <svg viewBox="0 0 270 480" role="img" aria-label="Story ad, recut. A can of Hesper pink grapefruit on a pale pink ground. No sugar. All sunset." className={s.art}>
+      <CanDefs uid={uid} />
+      <rect width="270" height="480" fill={HESPER.pinkPale} />
+      <rect y="300" width="270" height="180" fill={HESPER.pink} />
+      <text x="20" y="70" className={s.adHead} fill={HESPER.dusk}>
+        No sugar.
+      </text>
+      <text x="20" y="114" className={s.adHead} fill={HESPER.orangeDeep}>
+        All sunset.
+      </text>
+      <ellipse cx="139" cy="386" rx="54" ry="6" fill={HESPER.dusk} fillOpacity="0.2" />
+      <Can uid={uid} flavour="pink" x={135} y={386} w={96} quiet={quiet} />
+      <text x="20" y="456" className={s.adMarkSm} fill={HESPER.dusk}>
+        HESPER
+      </text>
+      <text x="250" y="456" textAnchor="end" className={s.adCta} fill={HESPER.dusk}>
+        Shop now →
+      </text>
+    </svg>
+  );
+}
+
 /** Story, second cut: the idea, not the product shot. */
-export function StoryGolden({ uid }: { uid: string }) {
+export function StoryGolden({ uid, quiet = false }: { uid: string; quiet?: boolean }) {
   return (
     <svg viewBox="0 0 270 480" role="img" aria-label="Story ad, new cut. A can of Hesper blood orange in front of a low sun. Golden hour, canned." className={s.art}>
       <CanDefs uid={uid} />
@@ -135,7 +167,7 @@ export function StoryGolden({ uid }: { uid: string }) {
       <path d="M0 372H270V480H0Z" fill={HESPER.orangeDeep} />
       {/* The can's own long shadow, thrown toward the viewer by the low sun. */}
       <path d="M90 376L26 480H174L186 376Z" fill={HESPER.dusk} fillOpacity="0.3" />
-      <Can uid={uid} flavour="orange" x={138} y={386} w={100} tilt={-4} />
+      <Can uid={uid} flavour="orange" x={138} y={386} w={100} tilt={-4} quiet={quiet} />
       <text x="20" y="70" className={s.adHead} fill={HESPER.cream}>
         Golden hour,
       </text>
@@ -153,7 +185,7 @@ export function StoryGolden({ uid }: { uid: string }) {
 }
 
 /** Feed post: the range. Three cans against the last of the light. */
-export function FeedTrio({ uid }: { uid: string }) {
+export function FeedTrio({ uid, quiet = false }: { uid: string; quiet?: boolean }) {
   return (
     <svg viewBox="0 0 400 500" role="img" aria-label="Feed ad. Three cans of Hesper, yuzu, blood orange and pink grapefruit, in front of a setting sun. Three citrus. One sunset." className={s.art}>
       <CanDefs uid={uid} />
@@ -162,9 +194,9 @@ export function FeedTrio({ uid }: { uid: string }) {
       <circle cx="200" cy="398" r="128" fill={HESPER.yuzu} />
       <path d="M0 398H400V500H0Z" fill="#1f0f22" />
       <ellipse cx="200" cy="404" rx="150" ry="9" fill="#000" fillOpacity="0.35" />
-      <Can uid={uid} flavour="yuzu" x={104} y={402} w={76} />
-      <Can uid={uid} flavour="pink" x={296} y={402} w={76} />
-      <Can uid={uid} flavour="orange" x={200} y={410} w={88} />
+      <Can uid={uid} flavour="yuzu" x={104} y={402} w={76} quiet={quiet} />
+      <Can uid={uid} flavour="pink" x={296} y={402} w={76} quiet={quiet} />
+      <Can uid={uid} flavour="orange" x={200} y={410} w={88} quiet={quiet} />
       <text x="28" y="66" className={s.adHead} fill={HESPER.cream}>
         Three citrus.
       </text>
