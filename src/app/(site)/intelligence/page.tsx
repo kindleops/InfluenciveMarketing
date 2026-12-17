@@ -12,6 +12,12 @@ const title = "Solutions Consultant: Find What to Build, Automate or Grow";
 const description =
   "Describe your business and what you want to change. The consultant recommends services from our published catalog, points you to working demonstrations, and turns the conversation into a project brief you review.";
 
+/** The opening turn, the same words the consultant opens with, rendered on the server. */
+const OPENING = {
+  text: `Hi. I can help you work out what to build, automate or grow, and whether ${brand.name} is the right fit. What does your business do, and what would you like to change?`,
+  suggestions: ["Our team does a lot of manual work", "We need a web app or portal", "I want AI agents for support", "Our website doesn't bring in leads"],
+};
+
 export const metadata: Metadata = pageMetadata({ title, description, path: "/intelligence" });
 
 /**
@@ -29,13 +35,13 @@ export default function IntelligencePage() {
           crumbs={[{ name: "Intelligence", path: "/intelligence" }]}
           label={`${brand.name} Intelligence`}
           title={["Tell us what’s in the way.", "We’ll show you what fits."]}
-          lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief — no sales sequence, no invented prices."
+          lead="Say what you want to change. The consultant recommends what fits from our published services and turns it into a brief you review."
           primary={{ label: "Plan with the Project Architect", href: "/architect" }}
           secondary={{ label: "How it works", href: "#how" }}
           light="matte"
         >
           <div id="consultant">
-            <ConsultantChat variant="page" />
+            <ConsultantChat variant="page" opening={OPENING} />
           </div>
         </Hero>
 

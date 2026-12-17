@@ -50,10 +50,21 @@ function save(v: State | null) {
   } catch {}
 }
 
-export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "panel" | "page"; initialPrompt?: string; onClose?: () => void }) {
+/** Optional opening turn, rendered on the server so the first frame is complete (used by /intelligence). */
+export type ConsultantOpening = { text: string; suggestions: string[] };
+
+function openingState(o: ConsultantOpening): State {
+  return {
+    turns: [{ role: "consultant", text: o.text }],
+    last: { text: o.text, recommendations: [], ask: null, ready: false, suggestions: o.suggestions, summary: null, need: "unsure", slots: { systems: [] } },
+    mode: "rules",
+  };
+}
+
+export function ConsultantChat({ variant, initialPrompt, onClose, opening }: { variant: "panel" | "page"; initialPrompt?: string; onClose?: () => void; opening?: ConsultantOpening }) {
   const page = usePathname() ?? "/";
   const router = useRouter();
-  const [state, setState] = useState<State>({ turns: [], last: null, mode: "rules" });
+  const [state, setState] = useState<State>(() => (opening ? openingState(opening) : { turns: [], last: null, mode: "rules" }));
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -101,8 +112,12 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
       if (initialPrompt) void ask([...prev.turns, { role: "visitor", text: initialPrompt }]);
       return;
     }
+    if (opening) {
+      if (initialPrompt) void ask([...openingState(opening).turns, { role: "visitor", text: initialPrompt }]);
+      return;
+    }
     void ask(initialPrompt ? [{ role: "visitor", text: initialPrompt }] : []);
-  }, [ask, initialPrompt]);
+  }, [ask, initialPrompt, opening]);
 
   // Bring the newest turn to the top of the conversation area (not the page):
   // a long reply plus its recommendations should read from its first line.
@@ -137,8 +152,12 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
 
   const restart = () => {
     save(null);
-    setState({ turns: [], last: null, mode: "rules" });
-    void ask([]);
+    if (opening) {
+      setState(openingState(opening));
+    } else {
+      setState({ turns: [], last: null, mode: "rules" });
+      void ask([]);
+    }
     input.current?.focus();
   };
 
@@ -175,6 +194,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
 
   // The summary card already carries the hand-off button; don't repeat it as a chip.
   const chips = (last?.suggestions ?? []).filter((x) => !(last?.ready && last.summary && x === "Continue to the project brief"));
+  const starters = variant === "page" && visitorTurns === 0 && chips.length > 0 && !busy;
 
   return (
     <div className={s.chat} data-variant={variant} aria-labelledby={titleId} role={variant === "panel" ? undefined : "region"}>
@@ -182,7 +202,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
         <span className={s.orb} aria-hidden="true" />
         <div className={s.headText}>
           <h2 id={titleId}>{brand.name} Intelligence</h2>
-          <p>Solutions consultant · {state.mode === "ai" ? "AI-assisted" : state.mode === "test" ? "test provider" : "guided"}</p>
+          {variant !== "page" && <p>Solutions consultant · {state.mode === "ai" ? "AI-assisted" : state.mode === "test" ? "test provider" : "guided"}</p>}
         </div>
         {visitorTurns > 0 && (
           <button type="button" className={s.ghost} onClick={restart}>
@@ -217,6 +237,20 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
           </li>
         )}
       </ol>
+
+      {/* The dedicated page opens on the common starting points, set out in the conversation. */}
+      {starters && (
+        <div className={s.starters} role="group" aria-label="Suggested replies">
+          {chips.map((x) => (
+            <button key={x} type="button" onClick={() => send(x)}>
+              {x}
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      )}
 
       {last && last.recommendations.length > 0 && !busy && (
         <section className={s.recs} aria-label="Recommended starting points">
@@ -264,7 +298,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
         </p>
       )}
 
-      {chips.length > 0 && !busy && (
+      {chips.length > 0 && !busy && !starters && (
         <div className={s.chips} role="group" aria-label="Suggested replies">
           {chips.map((x) => (
             <button key={x} type="button" onClick={() => send(x)}>
