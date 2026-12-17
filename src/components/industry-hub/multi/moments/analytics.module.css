@@ -25,7 +25,13 @@
 .v[data-on] { background: #e3f1f2; border-color: #9fcbcf; color: var(--u-ink); }
 .vName { font-weight: 600; color: var(--u-ink); }
 .v b { font-size: 1.125rem; }
-.tFoot { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+.tFoot { font-size: 0.75rem; color: var(--u-soft); }
+.wk { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.75rem; color: var(--u-soft); }
+.spend { display: grid; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--u-line); }
+.spend > p:not(.tH) { display: flex; justify-content: space-between; gap: 10px; font-size: 0.8125rem; }
+.spend > p span { color: var(--u-soft); }
+.spend b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.spendTotal { padding-top: 4px; border-top: 1px solid var(--u-line); }
 
 @container moment (max-width: 760px) {
   .vs { display: none; }
@@ -38,6 +44,6 @@
   .kpi b { font-size: 1.125rem; }
   .chart { padding: 8px 10px; }
   .test { padding: 8px 10px; gap: 6px; }
-  .v:not([data-on]), .tFoot { display: none; }
+  .v:not([data-on]), .tFoot, .spend, .wk { display: none; }
   .v { padding: 6px 10px; }
 }

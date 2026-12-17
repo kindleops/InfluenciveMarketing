@@ -25,7 +25,7 @@ import { Website } from "./moments/Website";
 export const multiHub: IndustryHub = {
   industry: "multi-location",
   label: "Multi-location & franchise",
-  title: ["One brand, sixty front doors.", "Each one wins its own street."],
+  title: ["One brand, sixty doors.", "Each wins its own street."],
   lead: "Location pages, Business Profiles, local paid media, AI agents, launch automation and owner reporting for multi-location brands and franchise systems, governed centrally and reported per location.",
   className: t.multi,
   ambient: <Ambient kind="hall" />,

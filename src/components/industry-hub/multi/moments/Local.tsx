@@ -19,10 +19,10 @@ const APR = [4, 3, 3, 4, 7, 3, 2, 1, 2, 4, 2, 1, 1, 1, 3, 3, 2, 1, 2, 5, 7, 4, 3
 const tone = (r: number) => (r <= 3 ? "top" : r <= 7 ? "mid" : "low");
 
 const ROWS = [
-  { name: "South Lamar", city: "Austin, TX", state: "Complete", t: "ok" },
-  { name: "Mueller", city: "Austin, TX", state: "Complete", t: "ok" },
-  { name: "Round Rock", city: "Round Rock, TX", state: "Duplicate found", t: "warn", dup: true },
-  { name: "Frisco", city: "Frisco, TX", state: "Complete", t: "ok" },
+  { name: "South Lamar", city: "Austin, TX", state: "Memorial Day hours set" },
+  { name: "Mueller", city: "Austin, TX", state: "New photos, Apr 12" },
+  { name: "Round Rock", city: "Round Rock, TX", state: "Duplicate found", dup: true },
+  { name: "Frisco", city: "Frisco, TX", state: "Owner replied to 3 reviews" },
 ];
 
 export function Local() {
@@ -52,9 +52,7 @@ export function Local() {
                   </span>
                 </span>
               ) : (
-                <span className={u.tag} data-t={r.t}>
-                  {r.state}
-                </span>
+                <span className={s.note}>{r.state}</span>
               )}
             </div>
           ))}

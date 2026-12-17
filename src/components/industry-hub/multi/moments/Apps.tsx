@@ -28,7 +28,7 @@ export function Apps() {
         <span className={u.brand}>
           <Ic n="grid" size={15} /> Schedule
         </span>
-        <span className={s.loc}>South Lamar · week of Apr 26 · seats of 6</span>
+        <span className={s.loc}>South Lamar · week of Apr 27 · seats of 6</span>
       </header>
       <div className={s.body}>
         <div className={s.grid}>

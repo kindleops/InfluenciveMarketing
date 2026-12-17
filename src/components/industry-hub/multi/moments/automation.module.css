@@ -19,8 +19,8 @@
 .when { font-size: 0.75rem; color: var(--u-soft); font-variant-numeric: tabular-nums; }
 .photos { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-height: 0; }
 .ph { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
-.photo { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; margin: 0; }
-.photo span { display: block; height: 44px; border-radius: 6px; }
+.photo { display: grid; gap: 4px; margin: 0; min-height: 0; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
 .photo figcaption { font-size: 0.75rem; line-height: 1.35; }
 
 @container moment (max-width: 760px) {

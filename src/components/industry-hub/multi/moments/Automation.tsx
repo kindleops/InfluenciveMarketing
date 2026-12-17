@@ -3,6 +3,7 @@ import u from "../../shared-b/ui.module.css";
 import { Tally } from "../../ServiceMap";
 import { at } from "../../cue";
 import m from "../../motion.module.css";
+import { Photo } from "../Photo";
 import s from "./automation.module.css";
 
 /*
@@ -14,12 +15,12 @@ import s from "./automation.module.css";
  */
 
 const TASKS = [
-  { what: "Business Profile created, verification requested", when: "Apr 26" },
-  { what: "Location page built from the template", when: "Apr 27" },
-  { what: "Owner\u2019s 24 photos captioned and filed", when: "Apr 27", ai: true },
-  { what: "Waitlist page and pre-opening ads live", when: "May 3" },
-  { what: "Founding families email, 3 parts", when: "May 10" },
-  { what: "Review requests after the first lessons", when: "Jun 12" },
+  { what: "Business Profile created, verification requested", when: "Apr 27" },
+  { what: "Location page built from the template", when: "Apr 28" },
+  { what: "Owner\u2019s 24 photos captioned and filed", when: "Apr 28", ai: true },
+  { what: "Waitlist page and pre-opening ads live", when: "May 4" },
+  { what: "Founding families email, 3 parts", when: "May 11" },
+  { what: "Review requests after the first lessons", when: "Jun 13" },
 ];
 
 export function Automation() {
@@ -29,7 +30,7 @@ export function Automation() {
         <span className={u.brand}>
           <Ic n="flag" size={15} /> Openings
         </span>
-        <span className={s.name}>Halcyra Cedar Park · opens Sat, Jun 5</span>
+        <span className={s.name}>Halcyra Cedar Park · opens Sat, Jun 6</span>
         <span className={`${u.push} ${s.prog}`}>
           <b>
             <Tally moment="automation" value={5} from={0} at={400} length={1800} />
@@ -61,13 +62,15 @@ export function Automation() {
         </ol>
         <div className={`${s.photos} ${m.rise}`} style={at(1300)}>
           <p className={s.ph}>Photos, captioned</p>
-          {[
-            ["Teaching pool, 4 lanes, heated to 90°F", "#3c9fb3"],
-            ["Family changing rooms", "#d9cfc2"],
-            ["Viewing gallery for parents", "#c4d6dc"],
-          ].map(([c, bg]) => (
+          {(
+            [
+              ["Teaching pool, heated to 90°F", "deck"],
+              ["The shallow end, lane by lane", "lane"],
+              ["Where parents watch from the deck", "side"],
+            ] as const
+          ).map(([c, shot]) => (
             <figure key={c} className={s.photo}>
-              <span style={{ background: bg }} />
+              <Photo shot={shot} />
               <figcaption>{c}</figcaption>
             </figure>
           ))}

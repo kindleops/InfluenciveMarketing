@@ -42,12 +42,16 @@ export function Analytics() {
             </div>
           ))}
           <div className={s.chart}>
-            <p className={s.ch}>Enrollments by week, from local search and ads</p>
+            <p className={s.ch}>Enrollments by week, from local search and ads, eight weeks</p>
             <div className={s.bars}>
               {WEEKS.map((w, i) => (
                 <span key={i} className={`${s.bar} ${m.growY}`} style={{ height: `${(w / 18) * 100}%`, ...at(500 + i * 70, 600) }} />
               ))}
             </div>
+            <p className={s.wk}>
+              <span>Mar 2</span>
+              <span>Apr 20</span>
+            </p>
           </div>
         </section>
         <section className={`${s.test} ${m.rise}`} style={at(1300, 460)}>
@@ -64,7 +68,22 @@ export function Analytics() {
               <b>3.4</b> trials per 100 visits
             </span>
           </div>
-          <p className={s.tFoot}>Rolled out to every pool on Mon, Apr 19.</p>
+          <p className={s.tFoot}>Rolled out to every pool on Mon, Apr 20.</p>
+          <div className={s.spend}>
+            <p className={s.tH}>What April&rsquo;s spend bought</p>
+            <p>
+              <span>Brand fund, system ads</span>
+              <b>$1,180</b>
+            </p>
+            <p>
+              <span>Local ads, this pool</span>
+              <b>$1,630</b>
+            </p>
+            <p className={s.spendTotal}>
+              <span>38 enrollments</span>
+              <b>$2,810</b>
+            </p>
+          </div>
         </section>
       </div>
     </div>

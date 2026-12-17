@@ -27,7 +27,7 @@ export function Agent() {
           <span className={s.live}>
             <Ic n="phone" size={13} /> Front desk · South Lamar
           </span>
-          <span className={s.time}>Sat, Apr 24 · 9:12 am</span>
+          <span className={s.time}>Sat, Apr 25 · 9:12 am</span>
         </header>
         <p className={s.why}>All coaches in the water; the agent answers.</p>
         <ol className={s.lines}>
@@ -70,7 +70,7 @@ export function Agent() {
         <div className={`${s.booked} ${m.rise}`} style={at(2400)} {...cue(2350)}>
           <Done />
           <span>
-            <b>Booked Wed, Apr 28, 5:30 pm</b>
+            <b>Booked Wed, Apr 29, 5:30 pm</b>
             <small>Text sent to the parent · Coach Bree&rsquo;s roster updated</small>
           </span>
         </div>

@@ -28,8 +28,16 @@ export function LocationRecord() {
     <article ref={ref} className={s.rec} data-stage={state} data-closed={closed ? "" : undefined} aria-label="A location's master record">
       <header className={s.head}>
         <p className={s.house}>Halcyra South Lamar · master record</p>
-        <p className={s.count}>
-          Read by <b>6</b> destinations
+        <p className={s.count} aria-live="polite">
+          {closed ? (
+            <>
+              <b>All six updated</b> 9:14 am
+            </>
+          ) : (
+            <>
+              Read by <b>6</b> destinations
+            </>
+          )}
         </p>
       </header>
       <div className={s.grid}>
@@ -43,7 +51,7 @@ export function LocationRecord() {
             <dd>Mon to Fri 3 to 8 pm · Sat and Sun 8 am to 2 pm</dd>
           </div>
           <div>
-            <dt>Mon, May 31</dt>
+            <dt>Mon, May 25</dt>
             <dd className={s.holiday}>{closed ? "Closed for Memorial Day" : "Regular hours"}</dd>
           </div>
           <div>
@@ -52,15 +60,14 @@ export function LocationRecord() {
           </div>
         </dl>
         <button type="button" className={s.btn} aria-pressed={closed} onClick={() => setClosed((c) => !c)}>
-          Close Mon, May 31 for Memorial Day
+          Close Mon, May 25 for Memorial Day
         </button>
       </div>
-      <ol className={s.dest} aria-live="polite">
+      <ol className={s.dest}>
         {DEST.map((d, i) => (
           <li key={d.where} style={{ "--i": i } as CSSProperties}>
             <span className={s.where}>{d.where}</span>
             <span className={s.what}>{d.what}</span>
-            <span className={s.state}>{closed ? "Updated" : "In sync"}</span>
           </li>
         ))}
       </ol>

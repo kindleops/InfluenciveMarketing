@@ -15,6 +15,7 @@
 .row[data-on] { background: #e3f1f2; }
 .row b { display: block; font-weight: 600; }
 .row small { font-size: 0.75rem; color: var(--u-soft); }
+.note { font-size: 0.75rem; color: var(--u-soft); text-align: right; }
 .merge { align-self: flex-start; margin-top: auto; }
 .gh { font-size: 0.8125rem; color: var(--u-soft); margin-bottom: 8px; }
 .gh b { color: var(--u-ink); font-weight: 600; }

@@ -2,7 +2,7 @@ import { Ic } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { Pool } from "../Pool";
+import { Photo } from "../Photo";
 import s from "./website.module.css";
 
 /*
@@ -45,8 +45,8 @@ export function Website() {
             <Ic n="pin" size={13} /> 78704
           </p>
           <ul className={s.near}>
-            {NEAR.map((n, i) => (
-              <li key={n.name} className={`${m.rise} ${n.on ? m.mark : ""}`} data-on={n.on ? "" : undefined} style={at(200 + i * 140, 360)} {...(n.on ? cue(800) : {})}>
+            {NEAR.map((n) => (
+              <li key={n.name} className={n.on ? m.mark : undefined} data-on={n.on ? "" : undefined} style={n.on ? at(800, 300) : undefined} {...(n.on ? cue(750) : {})}>
                 <b>{n.name}</b>
                 <span>{n.dist}</span>
                 <small>{n.open}</small>
@@ -55,8 +55,8 @@ export function Website() {
           </ul>
           <p className={s.all}>62 pools in 9 states</p>
         </div>
-        <section className={`${s.page} ${m.sheet}`} style={at(1000)}>
-          <Pool className={s.hero} kid />
+        <section className={s.page}>
+          <Photo className={s.hero} shot="deck" eager />
           <div className={s.pHead}>
             <span>
               <b>Halcyra South Lamar</b>

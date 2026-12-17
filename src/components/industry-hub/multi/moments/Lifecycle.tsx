@@ -2,7 +2,7 @@ import { Ic } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { Pool } from "../Pool";
+import { Photo } from "../Photo";
 import s from "./lifecycle.module.css";
 
 /*
@@ -27,11 +27,23 @@ export function Lifecycle() {
         <div className={`${s.block} ${s.local} ${m.mark}`} style={at(1500, 300, { "--mark-from": "#fff", "--mark-line-from": "rgb(13 47 63 / 0.14)" })} {...cue(1450)}>
           <Ic n="pin" size={12} /> Local: South Lamar news
         </div>
+        <p className={s.sh2}>Other pools&rsquo; local blocks this week</p>
+        <ul role="list" className={s.others}>
+          <li>
+            <b>Mueller</b> A new Saturday Minnows 2 class
+          </li>
+          <li>
+            <b>Frisco</b> Coach Ana joins on Tuesdays
+          </li>
+          <li>
+            <b>Round Rock</b> Waitlist families get first pick
+          </li>
+        </ul>
         <p className={s.sent}>Sends after every passed check, all 62 pools</p>
       </div>
       <section className={`${s.mail} ${m.rise}`} style={at(300, 460)}>
         <div className={s.sheet}>
-          <Pool className={s.hero} lanes={3} water="#2f8fa3" />
+          <Photo className={s.hero} shot="lane" />
           <p className={s.big}>Leo passed Minnows 1.</p>
           <ul className={s.skills}>
             <li>Floats on his back for 10 seconds</li>
@@ -41,7 +53,7 @@ export function Lifecycle() {
             Next: <b>Minnows 2</b>, Thursdays 4:30 pm. &ldquo;He&rsquo;s ready for face-in kicking.&rdquo; Coach Bree
           </p>
           <div className={`${s.news} ${m.rise}`} style={at(1700)}>
-            <b>South Lamar</b> Closed Mon, May 31 for Memorial Day. Make-ups open that week.
+            <b>South Lamar</b> Closed Mon, May 25 for Memorial Day. Make-ups open that week.
           </div>
         </div>
       </section>
