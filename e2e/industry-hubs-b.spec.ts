@@ -37,33 +37,33 @@ const HUBS: Hub[] = [
     slug: "fintech",
     title: "Trust is the conversion rate. Build every part to earn it.",
     moments: ["website", "search", "paid", "lifecycle", "agents", "automation", "analytics", "apps", "brand"],
-    business: /Ledgerwick/,
+    business: /Tolvane/,
     artefact: { name: "The approved claims library", group: "Where a claim is used", press: "Ads" },
   },
   {
     slug: "law-firms",
-    title: "People choose a lawyer in minutes. Be the firm that answers.",
+    title: "Clients choose in minutes. Be the firm that answers.",
     moments: ["website", "local", "paid", "agents", "automation", "lifecycle", "analytics", "apps", "brand"],
-    business: /Pellmont/,
+    business: /Orrindale/,
     artefact: { name: "The intake record", group: "Practice area", press: "Injury" },
   },
   {
     slug: "real-estate",
-    title: "A home search runs for months. Be the brokerage still there at the end.",
+    title: "Buyers look for months. Be there at the offer.",
     moments: ["website", "search", "paid", "agents", "automation", "lifecycle", "analytics", "apps", "brand"],
-    business: /Brackwater/,
+    business: /Vennholt/,
     artefact: { name: "One buyer's record", group: "Month", press: "Nov" },
   },
   {
     slug: "multi-location",
-    title: "One brand, sixty front doors. Each one wins its own street.",
+    title: "One brand, sixty doors. Each wins its own street.",
     moments: ["website", "local", "paid", "agents", "automation", "lifecycle", "analytics", "apps", "brand"],
     business: /Halcyra/,
-    artefact: { name: "A location's master record", press: "Close Mon, May 31 for Memorial Day" },
+    artefact: { name: "A location's master record", press: "Close Mon, May 25 for Memorial Day" },
   },
   {
     slug: "dental-medical-practices",
-    title: "Fill the chair with the right visit. Then help them say yes to the plan.",
+    title: "Fill the chair. Then help them say yes.",
     moments: ["website", "local", "paid", "agents", "automation", "lifecycle", "analytics", "apps", "brand"],
     business: /Marenhill/,
     artefact: { name: "The week's consults", group: "Procedure", press: "Aligners" },
@@ -80,8 +80,8 @@ const BRITISH = [/enquir/i, /colour/i, /\bcentre/i, /programme/i, /optimis/i, /f
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DATED = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat), (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(?:, (\d{4}))?/g;
-/** The stories run in spring 2027: a date without a year is in 2027. */
-const day = (m: RegExpMatchArray) => new Date(Date.UTC(Number(m[4] ?? 2027), MONTHS.indexOf(m[2]), Number(m[3])));
+/** The stories run in spring 2026: a date without a year is in 2026. */
+const day = (m: RegExpMatchArray) => new Date(Date.UTC(Number(m[4] ?? 2026), MONTHS.indexOf(m[2]), Number(m[3])));
 const wrongWeekdays = (text: string) => [...text.matchAll(DATED)].filter((m) => DAYS[day(m).getUTCDay()] !== m[1]).map((m) => m[0]);
 
 function watchConsole(page: Page) {
@@ -200,6 +200,9 @@ for (const hub of HUBS) {
       expect(main.match(new RegExp(`href="/start\\?from=/industries/${hub.slug}"`, "g"))?.length, "start links").toBeGreaterThanOrEqual(2);
       for (const e of resolveRelated(industry.related, URL)) if (e.kind !== "service") expect(main, e.path).toContain(`href="${e.path}"`);
       expect(main).toContain('href="/industries"');
+      // The key markets for this industry and, where the old page had it, the paid-search report stay linked.
+      for (const loc of published.locations.filter((l) => l.sectors.some((x) => x.industry === hub.slug))) expect(main, loc.slug).toContain(`href="/locations/${loc.slug}"`);
+      if (["law-firms", "dental-medical-practices", "real-estate"].includes(hub.slug)) expect(main).toContain('href="/research/paid-search-economics-high-ticket-services"');
       expect(html).not.toContain('aria-label="Breadcrumb"');
       expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toMatch(new RegExp(`/industries/${hub.slug}$`));
       expect(html).toContain(`<title>${esc(industry.metaTitle)}`);
@@ -349,8 +352,10 @@ test.describe("industries index", () => {
     expect(ld).toContain("CollectionPage");
     expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toMatch(/\/industries$/);
     expect(main).toContain('href="/start?from=/industries"');
-    // The index names no business in its previews: each industry's page tells its own story.
-    expect(text).not.toMatch(/Ledgerwick|Pellmont|Brackwater|Halcyra|Marenhill|Vellamy|Wrenmoor/);
+    // Below the map, every industry in one line each, and the same close as the hubs.
+    expect(text).toContain("Every industry, one line each.");
+    expect(text).toContain("Tell us about the business.");
+    expect(main).not.toMatch(/\(10\) START A PROJECT|01 \| Index/i);
     for (const r of BANNED) expect(text, String(r)).not.toMatch(r);
     for (const r of BRITISH) expect(text, String(r)).not.toMatch(r);
     expect(text).not.toMatch(/Example data|fictional|illustrative|simulat/i);
