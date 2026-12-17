@@ -810,3 +810,53 @@
     gap: 10px;
   }
 }
+
+/* Previous and next step: on phones the track shows one card at a time, so
+   every step can still be reached (the track also takes a swipe). */
+.track {
+  touch-action: pan-y;
+}
+.stepNav {
+  display: none;
+}
+@media (max-width: 720px) {
+  .play {
+    width: 44px;
+    height: 44px;
+  }
+  .stepNav {
+    position: absolute;
+    z-index: 2;
+    left: 6px;
+    right: 6px;
+    top: 472px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .theater[data-featured] .stepNav {
+    top: 560px;
+  }
+  .stepNav button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    background: rgb(14 15 18 / 0.86);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 6px 18px rgb(0 0 0 / 0.5);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 200ms;
+  }
+  .stepNav button:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .stepNav button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

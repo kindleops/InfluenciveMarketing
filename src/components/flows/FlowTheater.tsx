@@ -147,10 +147,11 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
     else setStep(i + 1);
   };
   const curKey = `${flow.id}:${shownIdx}`;
+  // Updated during render, not in an effect, so the screen that is leaving
+  // never drops out for a frame: it is the same element, still finished on
+  // its last state, that turns into the outgoing layer as the next comes in.
   const [layers, setLayers] = useState<{ cur: string; prev: string | null }>({ cur: curKey, prev: null });
-  useEffect(() => {
-    setLayers((l) => (l.cur === curKey ? l : { cur: curKey, prev: l.cur }));
-  }, [curKey]);
+  if (layers.cur !== curKey) setLayers({ cur: curKey, prev: layers.cur });
   const layerOf = (key: string) => {
     const [fid, i] = key.split(":");
     const fl = flows.find((x) => x.id === fid);
@@ -158,8 +159,22 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
     return fl && sc ? { sys: fl.steps[Number(i)].sys, sc } : null;
   };
   const base = Date.UTC(2026, 0, 1, 14, 2, 31, 218);
-  let t = 0;
-  const times = flow.steps.map((st) => (t += st.ms + 40));
+  const timesOf = (fl: Flow) => {
+    let t = 0;
+    return fl.steps.map((st) => (t += st.ms + 40));
+  };
+  const times = timesOf(flow);
+  // The log carries the previous run above this one (the loop's last flow,
+  // the first time), so it is never an empty box.
+  const prevFlow = flows[(f - 1 + flows.length) % flows.length];
+  const prevTimes = timesOf(prevFlow);
+  const logLines = [
+    ...(still || flows.length < 2 ? [] : prevFlow.steps.map((st, i) => ({ st, key: `${prevFlow.id}-${i}`, at: base - 60_000 + prevTimes[i] }))),
+    ...flow.steps.slice(0, still ? n : step).map((st, i) => ({ st, key: `${flow.id}-${i}`, at: base + times[i] })),
+  ].slice(-9);
+  const canPrev = !still && active > 0;
+  const canNext = !still && active < n - 1;
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const total = flow.steps.reduce((a, st) => a + st.ms, 0);
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
@@ -220,23 +235,56 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
           <span className={s.flowSummary}>{flow.summary}</span>
         </div>
         <div className={s.screens} aria-hidden="true">
-          {layers.prev && layers.prev !== layers.cur && layerOf(layers.prev) && (
-            <div className={s.layer} data-role="out" key={`out-${layers.prev}`}>
-              <Director screen={layerOf(layers.prev)!.sc} still pace={pace}>
-                <ScreenWindow sys={layerOf(layers.prev)!.sys} screen={layerOf(layers.prev)!.sc} />
-              </Director>
-            </div>
-          )}
-          {screens[shownIdx] && (
-            <div className={s.layer} data-role="in" key={`in-${curKey}`}>
-              <Director screen={screens[shownIdx]} still={still || !playing} pace={pace}>
-                <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} />
-              </Director>
-            </div>
-          )}
+          {[layers.prev, layers.cur].map((key) => {
+            const L = key && (key !== layers.cur || screens[shownIdx]) ? layerOf(key) : null;
+            if (!key || !L || (key === layers.prev && key === layers.cur)) return null;
+            const out = key !== layers.cur;
+            return (
+              <div className={s.layer} data-role={out ? "out" : "in"} key={key}>
+                <Director screen={L.sc} still={out || still || !playing} pace={pace}>
+                  <ScreenWindow sys={L.sys} screen={L.sc} />
+                </Director>
+              </div>
+            );
+          })}
           {!featured && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
-        <div className={s.track} style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties} key={flow.id} role="group" aria-label={`Steps of ${flow.title}`}>
+        {!still && (
+          <div className={s.stepNav}>
+            <button type="button" onClick={() => jump(active - 1)} disabled={!canPrev} aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 6 9 12l6 6" />
+              </svg>
+            </button>
+            <button type="button" onClick={() => jump(active + 1)} disabled={!canNext} aria-label="Next step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        )}
+        <div
+          className={s.track}
+          style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties}
+          key={flow.id}
+          role="group"
+          aria-label={`Steps of ${flow.title}`}
+          onPointerDown={(e) => {
+            if (e.pointerType !== "mouse") swipe.current = { x: e.clientX, y: e.clientY };
+          }}
+          onPointerUp={(e) => {
+            const from = swipe.current;
+            swipe.current = null;
+            if (!from || still) return;
+            const dx = e.clientX - from.x;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return;
+            if (dx < 0 && canNext) jump(active + 1);
+            if (dx > 0 && canPrev) jump(active - 1);
+          }}
+          onPointerCancel={() => {
+            swipe.current = null;
+          }}
+        >
           {flow.steps.map((st, i) => {
             const state = still || i < active || (done && i === active) ? "done" : i === active && step > 0 ? "active" : "idle";
             return (
@@ -298,9 +346,9 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
           {!featured && <span>Illustrative · every value is an example</span>}
         </div>
         <ol>
-          {flow.steps.slice(0, still ? n : step).map((st, i) => (
-            <li key={`${flow.id}-${i}`} data-kind={st.kind}>
-              <span className={s.ts}>{stamp(base, times[i])}</span>
+          {logLines.map(({ st, key, at }) => (
+            <li key={key} data-kind={st.kind}>
+              <span className={s.ts}>{stamp(at, 0)}</span>
               <span className={s.lsys} style={{ "--brand": brandOf(st.sys) } as CSSProperties}>
                 <Mark sys={st.sys} size={12} />
                 {st.sys.name.toLowerCase()}
