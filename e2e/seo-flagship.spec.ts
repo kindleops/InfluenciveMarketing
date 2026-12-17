@@ -72,7 +72,7 @@ test.describe("seo benchmark", () => {
     // is not for, beside the questions.
     expect(main).toContain("How the work runs");
     expect(main).toContain("What we fix first, and why");
-    for (const [month, s] of [["February", STEPS[0]], ["May", STEPS[1]], ["September", STEPS[2]]]) expect(main).toMatch(new RegExp(`${month}</span> ${s}`));
+    for (const [month, s] of [["February", STEPS[0]], ["May", STEPS[1]], ["September", STEPS[2]]]) expect(main).toMatch(new RegExp(`${month}</span> (<!-- -->)?${s}`));
     expect(main).toContain("Citations");
     expect(main).toContain("Not the right fit if you want");
     expect(main).toContain('href="/services/paid-media"');

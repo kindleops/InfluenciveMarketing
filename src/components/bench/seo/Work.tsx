@@ -126,7 +126,7 @@ export function Work({ id }: { id: string }) {
 /** Beside the questions: who the work is not for, and who does it. */
 export function Fit() {
   return (
-    <aside className={s.fit} aria-labelledby="fit-title">
+    <div className={s.fit}>
       <h3 id="fit-title" className={s.fitTitle}>
         Not the right fit if you want
       </h3>
@@ -138,6 +138,6 @@ export function Fit() {
         <li>Results without changes to your templates or hosting.</li>
       </ul>
       <p className={s.team}>An SEO lead runs each engagement, with a technical specialist, a content strategist and writers who know your field.</p>
-    </aside>
+    </div>
   );
 }
