@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import s from "./teams.module.css";
+import { useScrollEdges } from "./useScrollEdges";
 
 /*
  * Where agents and automations earn their keep, team by team. Each job
@@ -268,6 +269,8 @@ export function TeamAgents() {
   const [active, setActive] = useState(0);
   const [jobIdx, setJobIdx] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tablist = useRef<HTMLDivElement>(null);
+  useScrollEdges(tablist);
   const surface = useRef<HTMLDivElement>(null);
   const team = TEAMS[active];
   const job = team.jobs[jobIdx];
@@ -363,7 +366,7 @@ export function TeamAgents() {
 
   return (
     <div className={s.wrap}>
-      <div className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
+      <div ref={tablist} className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
         {TEAMS.map((t, i) => (
           <button
             key={t.id}

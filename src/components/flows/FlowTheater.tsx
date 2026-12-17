@@ -9,6 +9,7 @@ import { ScreenWindow } from "./Screens";
 import { Director, scriptMs } from "./Director";
 import { PLAY_FLOW_EVENT } from "./play";
 import { SlackMark } from "./SlackMark";
+import { useScrollEdges } from "@/components/home/useScrollEdges";
 import s from "./theater.module.css";
 
 /*
@@ -65,6 +66,7 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
   const [pick, setPick] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  useScrollEdges(bar);
   const [f, setF] = useState(0);
   // SSR and reduced motion: the whole flow, complete.
   const [step, setStep] = useState(flows[0].steps.length);

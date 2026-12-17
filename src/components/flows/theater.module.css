@@ -765,3 +765,19 @@
 .theater[data-featured][data-still] .screens {
   top: 0;
 }
+
+/* More flows off to one side of the scene bar: that edge fades rather than
+   cutting a title in half. */
+.scenes[data-edge-start],
+.scenes[data-edge-end] {
+  --l: 0px;
+  --r: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+}
+.scenes[data-edge-start] {
+  --l: 36px;
+}
+.scenes[data-edge-end] {
+  --r: 52px;
+}
