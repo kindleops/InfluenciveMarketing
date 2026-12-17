@@ -289,7 +289,7 @@ export const COMBOS_A: Record<string, Demo> = {
             app={{ name: "Fair housing review", icon: "shield", color: "#3b5a40" }}
             title="North End page · flagged phrases"
             lines={[
-              { k: "“Family-friendly streets”", v: "Replaced with lot sizes", tone: "good", at: 1300 },
+              { k: "“Family-friendly streets”", v: "Lot sizes instead", tone: "good", at: 1300 },
               { k: "“Great schools”", v: "Linked the district map", tone: "good", at: 1700 },
             ]}
             action={{ text: "Mark reviewed", at: 2900, done: "Reviewed by the broker" }}
@@ -381,7 +381,7 @@ export const COMBOS_A: Record<string, Demo> = {
   "seo/multi-location": {
     tagline: "Every location, findable.",
     label: "SEO demonstration: an animal hospital group's location page, an acquired hospital's redirect map and appointment requests by location",
-    identity: { mark: "K", name: "Kelderwick Animal Hospitals", line: "23 hospitals in Tennessee and Kentucky", color: "#6a4a2c" },
+    identity: { mark: "K", name: "Kelderwick Veterinary", line: "23 hospitals · TN and KY", color: "#6a4a2c" },
     scenes: [
       {
         key: "template",
@@ -395,14 +395,14 @@ export const COMBOS_A: Record<string, Demo> = {
             tree={[
               { label: "Locations", status: "23" },
               { label: "Tennessee", depth: 1, status: "14" },
-              { label: "Nashville · Germantown", depth: 2, on: true, status: "Draft", tone: "warn" },
-              { label: "Knoxville · Bearden", depth: 2 },
+              { label: "Germantown", depth: 2, on: true, status: "Draft", tone: "warn" },
+              { label: "Bearden", depth: 2 },
               { label: "Kentucky", depth: 1, status: "9" },
               { label: "Services", status: "11" },
             ]}
             page={{
               kicker: "Nashville, Tennessee · Germantown",
-              title: "Kelderwick Animal Hospital, Germantown: sick visits, dentistry and surgery",
+              title: "Kelderwick Veterinary, Germantown: sick visits, dentistry and surgery",
               lines: [
                 "Three veterinarians and a surgical suite. Open until 8 PM on weekdays, with parking behind the building.",
                 "Formerly Marlbeck Animal Clinic: the same team, in the same building.",
@@ -410,7 +410,7 @@ export const COMBOS_A: Record<string, Demo> = {
               blocks: ["Veterinarians here", "Services at this hospital", "Hours and parking", "Nearby hospitals"],
             }}
             fields={[
-              { k: "URL", v: "/locations/tn/nashville/germantown", mono: true },
+              { k: "URL", v: "/nashville/germantown", mono: true },
               { k: "Services listed", v: "All 11", to: "8 offered here", at: 1400 },
               { k: "Veterinarians", v: "None", to: "3, from the roster", at: 2100 },
               { k: "Schema", v: "Organization", to: "VeterinaryCare, this hospital", at: 2800 },
@@ -439,21 +439,22 @@ export const COMBOS_A: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Sheet
-            title="Marlbeck Animal Clinic · redirect map"
-            head={["Old URL", "New page", "Status", "Clicks, 90 days"]}
-            widths={["minmax(0, 1.3fr)", "minmax(0, 1.6fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)"]}
+            title="marlbeckvet.example · redirect map"
+            head={["Old URL", "Goes to", "Status", "Clicks, 90 days"]}
+            widths={["minmax(0, 1fr)", "minmax(0, 1.4fr)", "minmax(0, 0.7fr)", "minmax(0, 0.9fr)"]}
             wide={[3]}
             rows={[
-              ["marlbeckvet.example/", "/locations/tn/nashville/germantown", { v: "200", to: "301", at: 1000, tone: "good", cue: true }, "2,840"],
-              ["/dental-cleanings", "/locations/…/germantown#dentistry", { v: "200", to: "301", at: 1500, tone: "good" }, "610"],
-              ["/our-vets", "/locations/…/germantown#veterinarians", { v: "200", to: "301", at: 2000, tone: "good" }, "380"],
-              ["/new-clients", "/new-clients", { v: "200", to: "301", at: 2500, tone: "good" }, "295"],
-              ["/blog/heartworm", "/pet-health/heartworm", { v: "200", to: "301", at: 3000, tone: "good" }, "1,120"],
-              ["/specials", { v: "none", to: "/locations/…/germantown", at: 3400 }, { v: "404", to: "301", at: 3400, tone: "good" }, "40"],
+              ["/", "Germantown", { v: "200", to: "301", at: 1000, tone: "good", cue: true }, "2,840"],
+              ["/dental", "Germantown dental", { v: "200", to: "301", at: 1500, tone: "good" }, "610"],
+              ["/our-vets", "Germantown vets", { v: "200", to: "301", at: 2000, tone: "good" }, "380"],
+              ["/new-clients", "New clients", { v: "200", to: "301", at: 2500, tone: "good" }, "295"],
+              ["/heartworm", "Heartworm guide", { v: "200", to: "301", at: 3000, tone: "good" }, "1,120"],
+              ["/specials", { v: "none", to: "Germantown", at: 3400 }, { v: "404", to: "301", at: 3400, tone: "good" }, "40"],
             ]}
             formulas={[
-              { cell: "B2", text: "/locations/tn/nashville/germantown", at: 0 },
+              { cell: "B2", text: "kelderwick.example/nashville/germantown", at: 0 },
               { cell: "C2", text: "301 · permanent, page to page", at: 1000 },
+              { cell: "B3", text: "kelderwick.example/nashville/germantown#dentistry", at: 1500 },
               { cell: "B7", text: "Closest match, not the home page", at: 3400 },
             ]}
             tabs={["Marlbeck", "Bearden acquisition", "Closed sites"]}
@@ -461,11 +462,11 @@ export const COMBOS_A: Record<string, Demo> = {
         ),
         aside: (
           <Note
-            app={{ name: "Search Console · Change of address", icon: "search", color: "#1a73e8" }}
+            app={{ name: "Change of address", icon: "search", color: "#1a73e8" }}
             title="marlbeckvet.example → kelderwick.example"
             lines={[
               { k: "Redirects checked", v: "Sample passed", tone: "good", at: 3600 },
-              { k: "Business Profile", v: "Renamed when signs change", at: 3900 },
+              { k: "Profile name", v: "Changes with the signs", at: 3900 },
             ]}
             status={{ text: "Move started", tone: "good", at: 4200 }}
           />
@@ -534,6 +535,8 @@ export const COMBOS_A: Record<string, Demo> = {
               { kind: "p", runs: ["See what homes near you sold for, and get a pricing plan from a local agent. ", { ins: "Halsetter Realty, licensed Florida brokerage.", at: 2400 }] },
               { kind: "h2", runs: ["Buyer ad · Riverview"] },
               { kind: "p", runs: [{ del: "Exclusive community.", at: 3100 }, { ins: "New construction, community pool, about 20 minutes to downtown.", at: 3300 }] },
+              { kind: "h2", runs: ["Open house · Seminole Heights"] },
+              { kind: "p", runs: ["Open Saturday 11 to 2. Three bedrooms, two baths, 1,640 square feet. ", { hi: "Halsetter Realty · Equal Housing Opportunity", at: 3500 }] },
             ]}
             comments={[
               { who: "Broker", color: "#d3e3ea", role: "Reviewer", text: "“Young families” states a preference under the Fair Housing Act. Describe the house.", at: 800, resolve: 1900 },
@@ -564,8 +567,7 @@ export const COMBOS_A: Record<string, Demo> = {
               <SideList
                 title="Special ad category · Housing"
                 items={[
-                  { k: "Age", v: "18 to 65+, fixed" },
-                  { k: "Gender", v: "All, fixed" },
+                  { k: "Age and gender", v: "Locked" },
                   { k: "Location", v: "15-mile minimum radius", tone: "info", at: 1500 },
                   { k: "ZIP code targeting", v: "Not available", tone: "warn", at: 2000 },
                   { k: "Lookalike audiences", v: "Not available", tone: "warn", at: 2400 },
