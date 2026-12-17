@@ -54,23 +54,21 @@ export function HospitalityPage({ path, faqs, onward }: Props) {
     <Page className={houseSerif.variable}>
       <section className={s.hero} aria-labelledby="hosp-title">
         <div className={s.wrap}>
-          <div className={s.copy}>
-            <h1 id="hosp-title" className={s.h1}>
-              The stay begins <span>long before arrival.</span>
-            </h1>
-            <p className={s.lead}>Websites, direct booking and guest messaging for hotels, clubs and luxury brands, built so a small team can look after every guest.</p>
-            <div className={s.ctas}>
-              <Button href={start} size="lg" arrow>
-                Start a project
-              </Button>
-              <a href="#build" className={s.textLink}>
-                What we build
-              </a>
-            </div>
-          </div>
+          <h1 id="hosp-title" className={s.h1}>
+            The stay begins <span>long before arrival.</span>
+          </h1>
+          <p className={s.lead}>Websites, direct booking and guest messaging for hotels, clubs and luxury brands, built so a small team can look after every guest.</p>
           <div className={s.demo}>
             <Booking />
             <Disclosure>Example data. Wrenmoor House is a fictional hotel.</Disclosure>
+          </div>
+          <div className={s.ctas}>
+            <Button href={start} size="lg" arrow>
+              Start a project
+            </Button>
+            <a href="#build" className={s.textLink}>
+              What we build
+            </a>
           </div>
         </div>
       </section>
