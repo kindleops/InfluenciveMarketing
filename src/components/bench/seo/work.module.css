@@ -303,10 +303,10 @@
   color: var(--w-ink);
 }
 .stack[data-in] .sheet[data-depth="0"] .was del {
-  animation: strike 360ms var(--w-ease) 300ms both;
+  animation: strike 360ms var(--w-ease) 300ms backwards;
 }
 .stack[data-in] .sheet[data-depth="0"] .now ins {
-  animation: write 360ms var(--w-ease) 520ms both;
+  animation: write 360ms var(--w-ease) 520ms backwards;
 }
 @keyframes strike {
   from {
@@ -486,7 +486,7 @@
   }
   .activeBody p[data-on] {
     visibility: visible;
-    animation: write 260ms var(--w-ease) both;
+    animation: write 260ms var(--w-ease) backwards;
   }
   .stack {
     padding: 18px 14px 0 0;

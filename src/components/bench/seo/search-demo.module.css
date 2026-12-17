@@ -45,7 +45,7 @@
   text-align: left;
   color-scheme: dark;
   transform-origin: 50% 100%;
-  animation: rise 800ms var(--p-ease) both;
+  animation: rise 800ms var(--p-ease) backwards;
 }
 .frame ::selection {
   background: rgb(27 75 201 / 0.22);
@@ -140,7 +140,7 @@
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.06),
     0 18px 36px -22px rgb(0 0 0 / 0.9);
-  animation: layer 800ms 60ms var(--p-ease) both;
+  animation: layer 800ms 60ms var(--p-ease) backwards;
 }
 .brief {
   display: none;
@@ -176,7 +176,7 @@
 .aiStatus[data-cited] {
   color: var(--p-green);
   font-weight: 560;
-  animation: arrive 260ms 160ms var(--p-ease) both;
+  animation: arrive 260ms 160ms var(--p-ease) backwards;
 }
 .aiText {
   margin-top: 4px;
@@ -359,7 +359,7 @@
 .frame:not([data-step="0"]) .row[data-mine] .url,
 .frame:not([data-step="0"]) .row[data-mine] .title,
 .frame:not([data-step="0"]) .row[data-mine] .snippet {
-  animation: settle 360ms var(--p-ease) both;
+  animation: settle 360ms var(--p-ease) backwards;
 }
 @keyframes settle {
   from {
@@ -386,7 +386,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-top: 1px solid var(--g-line);
-  animation: layer 800ms 120ms var(--p-ease) both;
+  animation: layer 800ms 120ms var(--p-ease) backwards;
 }
 .cell {
   padding: 12px 0 12px;
@@ -418,7 +418,7 @@
 }
 .rollIn {
   display: inline-block;
-  animation: roll 340ms var(--p-ease) both;
+  animation: roll 340ms var(--p-ease) backwards;
 }
 @keyframes roll {
   from {
@@ -472,7 +472,7 @@
 .traffic {
   padding: 12px 0 10px;
   border-top: 1px solid var(--g-line);
-  animation: layer 800ms 170ms var(--p-ease) both;
+  animation: layer 800ms 170ms var(--p-ease) backwards;
 }
 .trafficHead {
   display: flex;
@@ -592,7 +592,7 @@
   margin-top: auto;
   padding-top: 8px;
   border-top: 1px solid var(--g-line);
-  animation: layer 800ms 220ms var(--p-ease) both;
+  animation: layer 800ms 220ms var(--p-ease) backwards;
 }
 .planHead {
   display: flex;
