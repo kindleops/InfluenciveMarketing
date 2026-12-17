@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { ProjectArchitect } from "@/components/architect/ProjectArchitect";
 import { AiArchitect } from "@/components/architect/AiArchitect";
-import { Chapter, Checks, PillLinks } from "@/components/landing/Landing";
-import { ArchitectHero } from "@/components/landing/heroes/ArchitectHero";
+import { Index } from "@/components/bench/seo/Lower";
+import { Page } from "@/components/kit/Kit";
+import { Band, Close, Head, Hero } from "@/components/company/Kit";
+import { Sheet } from "@/components/company/Lower";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";
@@ -40,53 +42,64 @@ export default function ArchitectPage() {
           provider: organization,
         }}
       />
-      <ArchitectHero
-        crumbs={[{ name: "Project Architect", path: "/architect" }]}
-        title={["Plan the project", "before the first call."]}
-        lead="Five questions, answered by a rules-based planner that is not an AI: your answers map to a blueprint we'd discuss on a first call — which pillar fits, the components we'd propose, the phases, the guardrails and the questions we'd ask."
-        primary={{ label: "Start planning", href: "#planner" }}
-        secondary={{ label: "Skip to the intake", href: "/start" }}
-      />
+      <Page>
+        <Hero
+          id="architect-title"
+          label="Project Architect"
+          title={["Plan the project", "before the first call."]}
+          lead={
+            <>
+              A rules-based planner — not an AI. Five questions map to a blueprint we&rsquo;d discuss on a first call: which pillar fits, the components we&rsquo;d propose, the phases, the guardrails and the questions we&rsquo;d ask. Nothing leaves this browser unless you send it.
+            </>
+          }
+          primary={{ label: "Skip to the intake", href: "/start" }}
+          secondary={{ label: "How it decides", href: "#how" }}
+          light="matte"
+        >
+          <div id="planner">
+            <ProjectArchitect />
+          </div>
+        </Hero>
 
-      <Chapter
-        id="planner"
-        flush
-        eyebrow="Rules-based planner"
-        title={["Five questions.", "One blueprint."]}
-        lead="A rules-based planner — not an AI. Your answers map to a blueprint we'd discuss on a first call. Nothing leaves this browser unless you send it."
-      >
-        <ProjectArchitect />
-      </Chapter>
+        <Band id="describe" label="describe-title" light="silver" at="right">
+          <Head
+            id="describe-title"
+            title={["Or describe it", "in your own words."]}
+            lead="Where it's switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labelled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
+          />
+          <AiArchitect />
+        </Band>
 
-      <Chapter
-        id="describe"
-        eyebrow="Project Architect 2.0"
-        title={["Or describe it", "in your own words."]}
-        lead="Where it's switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labelled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
-      >
-        <AiArchitect />
-      </Chapter>
+        <Band id="how" label="how-title">
+          <Head id="how-title" title={["Written rules,", "no guesswork."]} lead="The planner's rules are written out in full. Here is what decides each part of the blueprint." />
+          <Sheet
+            columns={["Part", "The rule"]}
+            rows={[
+              { title: "Pillars", text: "Each objective and team adds weight to Build, Automate or Grow. The leading pillar is recommended, plus any that scores at least half as much." },
+              { title: "Components", text: "Components come from fixed rules: connecting systems proposes a typed API, repetitive intake proposes an agent with a review step, a portal objective proposes a client portal." },
+              { title: "Guardrails", text: "Constraints add guardrails: sensitive data brings a data handling review, redaction and access logs; required approvals add a human approval step." },
+              { title: "Phases", text: "Phases always follow how we work: Map, Prototype, Evaluate, Launch, Operate." },
+              { title: "What it leaves out", text: "It never shows a price, a delivery date or a predicted result. Those need a conversation, not a form." },
+            ]}
+          />
+        </Band>
 
-      <Chapter id="how" eyebrow="How it decides" title={["Written rules,", "no guesswork."]} light tone="violet">
-        <Checks
-          items={[
-            "Each objective and team adds weight to Build, Automate or Grow. The leading pillar is recommended, plus any that scores at least half as much.",
-            "Components come from fixed rules: connecting systems proposes a typed API, repetitive intake proposes an agent with a review step, a portal objective proposes a client portal.",
-            "Constraints add guardrails: sensitive data brings a data handling review, redaction and access logs; required approvals add a human approval step.",
-            "Phases always follow how we work: Map, Prototype, Evaluate, Launch, Operate.",
-            "It never shows a price, a delivery date or a predicted result. Those need a conversation, not a form.",
+        <Index
+          id="next"
+          title="Where to go next"
+          groups={[
+            { label: "Start", links: [{ label: "Start a project", href: "/start" }, { label: "Automation examples", href: "/automations" }] },
+            { label: "Services", links: [{ label: "AI automation", href: "/services/ai-automation" }, { label: "Web app development", href: "/services/web-app-development" }] },
           ]}
         />
-        <PillLinks
-          label="Where to go next"
-          items={[
-            { label: "Start a project", href: "/start" },
-            { label: "Automation examples", href: "/automations" },
-            { label: "AI automation", href: "/services/ai-automation" },
-            { label: "Web app development", href: "/services/web-app-development" },
-          ]}
+
+        <Close
+          title="Tell us what you're planning."
+          lead="Send the blueprint with your inquiry, or skip it and describe the work in your own words."
+          primary={{ label: "Start a project", href: "/start" }}
+          secondary={{ label: "Back to the planner", href: "#planner" }}
         />
-      </Chapter>
+      </Page>
     </>
   );
 }
