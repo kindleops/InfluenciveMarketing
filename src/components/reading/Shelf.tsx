@@ -103,18 +103,16 @@ export function Contents({
   }[];
 }) {
   const live = groups.filter((g) => g.items.length);
-  const start = live.map((_, i) => live.slice(0, i).reduce((sum, g) => sum + g.items.length, 0));
   return (
     <nav className={s.contents} aria-label={title} data-grid={grid ? "" : undefined}>
       <p className={s.cTitle}>{title}</p>
-      {live.map((g, gi) => (
+      {live.map((g) => (
         <div key={g.title} className={s.cGroup}>
           <p className={s.cLabel}>{g.title}</p>
           <ol className={s.cList} role="list">
-            {g.items.map((it, i) => (
+            {g.items.map((it) => (
               <li key={it.href}>
                 <Link href={it.href} className={s.cRow}>
-                  <span className={s.cNo}>{String(start[gi] + i + 1).padStart(2, "0")}</span>
                   <span className={s.cName}>{it.title}</span>
                   <span className={s.cMeta}>{it.meta}</span>
                 </Link>

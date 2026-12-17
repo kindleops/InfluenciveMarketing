@@ -97,7 +97,7 @@
   overflow: hidden;
   height: 248px;
   padding: 24px 24px 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #15161a;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
   transition: transform 260ms var(--s-ease);
@@ -112,9 +112,25 @@
 .mountInner {
   min-width: 0;
 }
+/* Smaller cards: the figure is laid out at 380px and scaled whole into the
+   mount (to its width or its height, whichever is tighter), centered. The
+   ratio comes from the mount's size: tan(atan2(a, b)) is a / b as a number. */
+.card:not([data-lead]) .mount {
+  height: 288px;
+  padding: 0;
+  container-type: size;
+}
 .card:not([data-lead]) .mountInner {
-  width: 440px;
-  max-width: none;
+  position: absolute;
+  inset: 0;
+}
+.card:not([data-lead]) .mountInner > [data-cover] {
+  --k: min(1, tan(atan2(calc(100cqw - 40px), 380px)), tan(atan2(calc(100cqh - 36px), calc(var(--h) * 1px))));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 380px;
+  transform: translate(-50%, -50%) scale(var(--k));
 }
 .text {
   display: grid;
@@ -153,7 +169,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .link:focus-visible {
   outline: none;
@@ -270,9 +286,6 @@
   gap: 40px;
   align-items: center;
 }
-.items[data-n="1"] .card:not([data-lead]) .mountInner {
-  width: 100%;
-}
 @media (max-width: 960px) {
   .items[data-n="1"] .card:not([data-lead]) {
     grid-template-columns: minmax(0, 1fr);
@@ -313,8 +326,8 @@
 }
 .cRow {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: baseline;
   min-height: 44px;
   padding: 11px 12px;
@@ -329,11 +342,6 @@
 .cRow:focus-visible {
   outline: 2px solid #2f45c8;
   outline-offset: -2px;
-}
-.cNo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: #5e6066;
 }
 .cName {
   font-size: 14px;
@@ -361,6 +369,6 @@
 .contents[data-grid] .cRow {
   grid-template-columns: minmax(0, 1fr) auto;
 }
-.contents[data-grid] .cNo {
-  display: none;
+.items[data-n="1"] .card:not([data-lead]) .mount {
+  height: 340px;
 }
