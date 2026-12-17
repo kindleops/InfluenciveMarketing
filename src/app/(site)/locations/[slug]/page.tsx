@@ -61,22 +61,7 @@ export default async function MarketPage({ params }: Props) {
     rules: `What changes the marketing in ${p.region}`,
     services: `Services for ${short} companies`,
   };
-  const opening: ArticleBlock[] = [
-    { type: "h2", text: h.market },
-    ...p.market.body.map((text) => ({ type: "p" as const, text })),
-    { type: "h2", text: h.landscape },
-    ...p.landscape.flatMap((x) => [
-      { type: "h3" as const, text: x.title },
-      { type: "p" as const, text: x.detail },
-    ]),
-  ];
-  const rules: ArticleBlock[] = [
-    { type: "h2", text: h.rules },
-    ...p.rules.flatMap((x) => [
-      { type: "h3" as const, text: x.title },
-      { type: "p" as const, text: x.detail },
-    ]),
-  ];
+  const opening: ArticleBlock[] = [{ type: "h2", text: h.market }, ...p.market.body.map((text) => ({ type: "p" as const, text }))];
   const contents = [h.market, h.landscape, h.sectors, h.rules, ...(services.length ? [h.services] : [])].map((t) => ({ id: headingId(t), label: t }));
   contents[0] = { ...contents[0], label: "The market" };
 
@@ -109,6 +94,17 @@ export default async function MarketPage({ params }: Props) {
         <Sheet side={<Toc label={`In ${short}`} items={contents} />} label={`The ${short} market`}>
           <Prose blocks={opening} />
           <div className={`${r.prose} ${m.next}`}>
+            <h2 id={headingId(h.landscape)}>{h.landscape}</h2>
+            <div className={m.field}>
+              {p.landscape.map((x) => (
+                <section key={x.title} className={m.note}>
+                  <h3>{x.title}</h3>
+                  <p>{x.detail}</p>
+                </section>
+              ))}
+            </div>
+          </div>
+          <div className={`${r.prose} ${m.next}`}>
             <h2 id={headingId(h.sectors)}>{h.sectors}</h2>
             <div className={m.sectors}>
               {p.sectors.map((x) => (
@@ -121,8 +117,19 @@ export default async function MarketPage({ params }: Props) {
               ))}
             </div>
           </div>
-          <div className={m.next}>
-            <Prose blocks={rules} />
+          <div className={`${r.prose} ${m.next}`}>
+            <h2 id={headingId(h.rules)}>{h.rules}</h2>
+            <div className={m.rules}>
+              <p className={m.rulesBar} aria-hidden="true">
+                {p.region}
+              </p>
+              {p.rules.map((x) => (
+                <section key={x.title} className={m.rule}>
+                  <h3>{x.title}</h3>
+                  <p>{x.detail}</p>
+                </section>
+              ))}
+            </div>
           </div>
           {services.length > 0 && (
             <div className={`${r.prose} ${m.next}`}>
