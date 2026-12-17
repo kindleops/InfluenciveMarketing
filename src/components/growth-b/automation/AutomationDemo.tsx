@@ -63,7 +63,7 @@ export function AutomationDemo({ id }: { id: string }) {
               </svg>
             </span>
           }
-          host="Workflows › Site-assessment routing"
+          host="Workflows › Routing"
           tint="linear-gradient(160deg, #f4ad55, #e08a2a)"
           ink="#1d1206"
         />
