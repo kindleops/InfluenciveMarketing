@@ -774,9 +774,11 @@
   animation-play-state: paused;
 }
 
-/* Compact at rest (wide screens): the camera draws back so the whole flow
-   sits on the track, centred, every card whole; still in perspective. */
-@media (min-width: 1100px) {
+/* Compact at rest (tablet and wider): the camera draws back so the whole
+   flow sits on the track, centred, every card whole; still in perspective.
+   The fit is computed from the frame's width and the number of cards, never
+   from where the camera was. */
+@media (min-width: 721px) {
   .theater[data-compact] .track[data-rest] {
     --gap: 28px;
     --card: min(232px, calc((100cqw - 56px - (var(--n) - 1) * var(--gap)) / var(--n)));
@@ -837,31 +839,51 @@
   border-radius: 20px;
 }
 
-/* Compact on a phone: the tool's screen keeps its real layout and is shown
-   smaller, like a picture of the screen, instead of reflowing into a column
-   that clips. --ws is that scale, stepped by viewport width. */
+/* Compact on a small tablet: the tool's screen keeps its desktop layout,
+   shown slightly smaller (--ws). On a phone (520px and under) it is not
+   shrunk: the window takes the frame's width at full size and the screen
+   re-composes for that width (see screens.module.css, "phone"), keeping
+   the line that matters. --ww and --wh are the window's width and height. */
 @media (max-width: 720px) {
   .theater[data-compact] {
     --ws: 0.9;
+    --ww: 480px;
+    --wh: 330px;
   }
   .theater[data-compact]:not([data-still]) .stage {
-    height: calc(46px + 330px * var(--ws) + 14px + 122px + 10px + 38px + 14px);
+    height: calc(46px + var(--wh) * var(--ws) + 14px + 122px + 10px + 38px + 14px);
   }
   .theater[data-compact]:not([data-still]) .screens {
     top: 46px;
-    width: 480px;
-    height: 330px;
+    width: var(--ww);
+    height: var(--wh);
     scale: var(--ws);
   }
   .theater[data-compact]:not([data-still]) .track {
-    top: calc(46px + 330px * var(--ws) + 14px);
+    top: calc(46px + var(--wh) * var(--ws) + 14px);
+  }
+  /* Still, by hand: the screen holds its place and only the track scrolls,
+     so any card can be brought to the middle, under its screen (the shown
+     card is brought there when the screen changes). */
+  .theater[data-compact][data-still] .stage {
+    overflow: hidden;
+    overflow: clip;
+  }
+  .theater[data-compact][data-still] .track {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 8px;
+    padding-inline: max(1rem, calc(50cqw - var(--card) / 2));
+  }
+  .theater[data-compact][data-still] .track::-webkit-scrollbar {
+    display: none;
   }
   .theater[data-compact][data-still] .screens {
-    width: 480px;
-    height: 330px;
+    width: var(--ww);
+    height: var(--wh);
     scale: var(--ws);
     transform-origin: 0 0;
-    margin: 0 0 calc(330px * (var(--ws) - 1) + 24px) 12px;
+    margin: 0 0 calc(var(--wh) * (var(--ws) - 1) + 24px) 12px;
   }
   .theater[data-compact] .scene {
     min-height: 44px;
@@ -873,22 +895,9 @@
 }
 @media (max-width: 520px) {
   .theater[data-compact] {
-    --ws: 0.77;
-  }
-}
-@media (max-width: 429px) {
-  .theater[data-compact] {
-    --ws: 0.68;
-  }
-}
-@media (max-width: 384px) {
-  .theater[data-compact] {
-    --ws: 0.65;
-  }
-}
-@media (max-width: 339px) {
-  .theater[data-compact] {
-    --ws: 0.54;
+    --ws: 1;
+    --ww: calc(100cqw - 24px);
+    --wh: 262px;
   }
 }
 
@@ -951,14 +960,14 @@
   pointer-events: none;
   transition: opacity 420ms var(--ease-out);
 }
-@media (min-width: 1100px) {
-  .theater[data-resting] .stage::after {
+@media (min-width: 721px) {
+  .theater[data-fit] .stage::after {
     opacity: 0;
   }
 }
 @media (max-width: 720px) {
   .theater[data-compact]:not([data-still]) .stage::after {
-    top: calc(46px + 330px * var(--ws));
+    top: calc(46px + var(--wh) * var(--ws));
   }
   /* The outcome stays whole on one line at phone widths. */
   .theater[data-compact] .result {
@@ -973,9 +982,9 @@
   }
 }
 
-/* Compact, reduced motion, wide screens: the same whole-track fit as the
-   moving theater's rest, so every card sits beside the final screen. */
-@media (min-width: 1100px) {
+/* Compact, reduced motion, tablet and wider: the same whole-track fit as
+   the moving theater's rest, so every card sits beside the final screen. */
+@media (min-width: 721px) {
   .theater[data-compact][data-still] .track {
     --gap: 28px;
     --card: min(232px, calc((100cqw - 56px - (var(--n) - 1) * var(--gap)) / var(--n)));
@@ -988,7 +997,7 @@
    losing its end; the stage grows by that line. */
 @media (max-width: 384px) {
   .theater[data-compact]:not([data-still]) .stage {
-    height: calc(46px + 330px * var(--ws) + 14px + 122px + 10px + 56px + 14px);
+    height: calc(46px + var(--wh) * var(--ws) + 14px + 122px + 10px + 56px + 14px);
   }
   .theater[data-compact]:not([data-still]) .stage::after {
     bottom: 78px;
@@ -1003,4 +1012,103 @@
   .theater[data-compact] .result b {
     overflow: visible;
   }
+}
+
+/* ---- Compact: the stage never scrolls -----------------------------------
+   The stage only clips. As a scroll container (overflow: hidden) a browser
+   asked to bring a half-hidden card into view would scroll it, shifting
+   the screen and the track off centre for good. */
+.theater[data-compact] {
+  overflow: hidden;
+  overflow: clip;
+}
+.theater[data-compact]:not([data-still]) .stage {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* ---- Compact, tablet: the whole track fits at rest ----------------------
+   Between phone and desktop the cards are narrower, so the gap closes and
+   each card keeps only what reads at its width: below about 170px the
+   call is dropped; below about 128px the card is the tool's mark and name. */
+@media (min-width: 721px) and (max-width: 1099.98px) {
+  .theater[data-compact] .track[data-rest],
+  .theater[data-compact][data-still] .track {
+    --gap: 14px;
+    --card: calc((100cqw - 40px - (var(--n) - 1) * var(--gap)) / var(--n));
+  }
+}
+.theater[data-compact] .node {
+  container: card / inline-size;
+}
+.theater[data-compact] .action,
+.theater[data-compact] .says {
+  max-height: 4.2em;
+  transition:
+    opacity 240ms var(--ease-out),
+    max-height 320ms var(--ease-out),
+    margin 320ms var(--ease-out);
+}
+@container card (max-width: 170px) {
+  .theater[data-compact] .card {
+    gap: 6px;
+    padding: 10px;
+  }
+  /* The mark and the tick share the first line; the name has its own. */
+  .theater[data-compact] .cardHead {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .theater[data-compact] .sys {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .theater[data-compact] .sys small {
+    display: none;
+  }
+  .theater[data-compact] .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .theater[data-compact] .action {
+    max-height: 0;
+    margin-top: -6px;
+    opacity: 0;
+  }
+  .theater[data-compact] .says {
+    font-size: 0.8rem;
+  }
+}
+@container card (max-width: 128px) {
+  .theater[data-compact] .sys small {
+    display: block;
+  }
+  .theater[data-compact] .says {
+    max-height: 0;
+    margin-top: -6px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater[data-compact] .action,
+  .theater[data-compact] .says {
+    transition: none;
+  }
+}
+
+/* Compact: more flows off to one side of the scene bar: that edge fades
+   rather than cutting a title in half. */
+.theater[data-compact] .scenes[data-edge-start],
+.theater[data-compact] .scenes[data-edge-end] {
+  --l: 0px;
+  --r: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+}
+.theater[data-compact] .scenes[data-edge-start] {
+  --l: 36px;
+}
+.theater[data-compact] .scenes[data-edge-end] {
+  --r: 52px;
 }

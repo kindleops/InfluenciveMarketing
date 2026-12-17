@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type UIEvent } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOGOS } from "@/content/logos";
 import type { Flow, FlowStep, FlowSystem } from "@/content/flows";
 import { SCREENS } from "@/content/flow-screens";
 import { ScreenWindow } from "./Screens";
 import { Director, scriptMs } from "./Director";
+import { useScrollEdges } from "@/components/home/useScrollEdges";
 import { PLAY_FLOW_EVENT } from "./play";
 import s from "./theater.module.css";
 
@@ -65,6 +66,9 @@ const COMPACT_HUMAN_MS = 1100;
 export function FlowTheater({ flows, label = "Automation examples", compact = false }: { flows: Flow[]; label?: string; compact?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  useScrollEdges(bar);
   const [f, setF] = useState(0);
   // SSR and reduced motion: the whole flow, complete.
   const [step, setStep] = useState(flows[0].steps.length);
@@ -76,6 +80,11 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const done = step >= n;
   const resting = compact && done && !still;
   const running = playing && !resting;
+  // Held on a step (a card chosen, or paused): the visitor is looking, not
+  // watching. Like the rest, a held flow draws back to show every card (on
+  // tablets and wider), so any step can be chosen directly.
+  const held = compact && !still && !running && !done;
+  const fit = resting || held;
 
   useEffect(() => {
     if (reduced()) return;
@@ -156,6 +165,34 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
     setPlaying(false);
     setStep(i + 1);
   };
+  // Compact: a card reached with the keyboard holds the run (as a carousel
+  // pauses on focus) and is brought into view, without changing the step.
+  // Held, a wide frame shows every card; a phone pans to the focused one.
+  const [look, setLook] = useState<{ key: string; i: number } | null>(null);
+  const lookKey = `${flow.id}:${step}`;
+  const lookAt = look && look.key === lookKey ? look.i : null;
+  // The camera's position is always derived from the card it should show
+  // (the step, or the card in keyboard focus), never from where it was.
+  const camera = still ? (n - 1) / 2 : (lookAt ?? active);
+  // The stage clips; it must never scroll. A browser asked to bring a
+  // half-hidden card into view (focus, find in page, a test's click) would
+  // otherwise scroll the stage itself, and that offset would outlive the
+  // flow. The moving stage is `overflow: clip`; this resets any stray offset.
+  const unscroll = (e: UIEvent<HTMLDivElement>) => {
+    if (still) return;
+    const el = e.currentTarget;
+    if (el.scrollLeft || el.scrollTop) el.scrollTo(0, 0);
+  };
+  // Still (reduced motion), where the track scrolls by hand: bring the card
+  // whose screen is shown to the middle, measured from the card itself, so
+  // the track never rests on the first card under the last screen.
+  useLayoutEffect(() => {
+    const el = track.current;
+    if (!still || !compact || !el || !reduced()) return;
+    const node = el.querySelectorAll<HTMLElement>("[data-step]")[shownIdx];
+    if (!node || el.scrollWidth <= el.clientWidth) return;
+    el.scrollLeft = Math.max(0, node.offsetLeft + node.offsetWidth / 2 - el.clientWidth / 2);
+  }, [still, compact, shownIdx, flow.id]);
   const curKey = `${flow.id}:${shownIdx}`;
   const [layers, setLayers] = useState<{ cur: string; prev: string | null }>({ cur: curKey, prev: null });
   useEffect(() => {
@@ -176,7 +213,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-resting={resting || undefined} data-done={done || undefined} data-compact={compact || undefined} data-held={(compact && !still && !running && !done) || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-resting={resting || undefined} data-fit={fit || undefined} data-done={done || undefined} data-compact={compact || undefined} data-held={held || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -232,7 +269,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
       </div>
 
       {/* Stage: the camera follows the active system. */}
-      <div className={s.stage} aria-hidden={compact ? undefined : "true"}>
+      <div ref={stage} className={s.stage} aria-hidden={compact ? undefined : "true"} onScroll={compact ? unscroll : undefined}>
         <div className={s.floor} aria-hidden="true" />
         {/* Compact: the chosen scene button already names the flow. */}
         {!compact && (
@@ -260,10 +297,11 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           {!compact && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
         <div
+          ref={track}
           className={s.track}
-          style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties}
+          style={{ "--i": camera, "--n": n } as CSSProperties}
           key={flow.id}
-          data-rest={resting || undefined}
+          data-rest={fit || undefined}
           role={compact ? "group" : undefined}
           aria-label={compact ? `Steps of ${flow.title}` : undefined}
         >
@@ -271,7 +309,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
             const state = still || i < active || (done && i === active) ? "done" : i === active && step > 0 ? "active" : "idle";
             const Card = compact ? "button" : "div";
             return (
-              <div key={st.action + i} className={s.node} data-state={state} data-kind={st.kind} style={{ "--brand": brandOf(st.sys), "--k": i } as CSSProperties}>
+              <div key={st.action + i} className={s.node} data-step={i} data-state={state} data-kind={st.kind} style={{ "--brand": brandOf(st.sys), "--k": i } as CSSProperties}>
                 {i > 0 && (
                   <span className={s.wire} data-lit={i <= active || still || undefined}>
                     {i === active && !still && step > 0 && <i className={s.packet} key={`${flow.id}-${i}`} />}
@@ -283,6 +321,11 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
                     ? {
                         type: "button" as const,
                         onClick: () => revisit(i),
+                        onFocus: (e: FocusEvent<HTMLElement>) => {
+                          if (still || !e.currentTarget.matches(":focus-visible")) return;
+                          setPlaying(false);
+                          setLook({ key: lookKey, i });
+                        },
                         "aria-label": `Step ${i + 1}, ${st.sys.name}: ${st.says}`,
                         "aria-pressed": i === shownIdx && step > 0,
                       }

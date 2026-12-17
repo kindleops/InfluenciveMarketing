@@ -8,44 +8,54 @@ import s from "./engineering.module.css";
  * The budgets are targets we set, not measurements.
  */
 
+/** The queue on the front-end screen. Example rows from the page's own examples. */
+const REQUESTS: [what: string, who: string, status: string][] = [
+  ["Refund, order #1042", "Avery Lin", "Handled by agent"],
+  ["Where is my order?", "Sam Patel", "Reply sent"],
+  ["Demo request", "Dana Ortiz", "Booked Thu 10:30"],
+];
+
 export function FrontEndPanel() {
   return (
     <div className={s.panel} aria-hidden="true">
       <div className={s.browser}>
         <div className={s.bar}>
-          <span className={s.url}>app.yourcompany.com/overview</span>
+          <span className={s.url}>app.yourcompany.com/requests</span>
         </div>
         <div className={s.app}>
           <div className={s.appSide}>
             {["Overview", "Requests", "Customers", "Reports"].map((x, i) => (
-              <span key={x} data-on={i === 0 || undefined}>
+              <span key={x} data-on={i === 1 || undefined}>
                 {x}
               </span>
             ))}
           </div>
           <div className={s.appMain}>
             <div className={s.appHead}>
-              <b>Overview</b>
+              <b>Requests</b>
               <span className={s.seg}>
-                <i data-on="">Week</i>
-                <i>Month</i>
+                <i data-on="">Open</i>
+                <i>All</i>
               </span>
             </div>
-            <div className={s.cards}>
-              {[
-                "Open requests",
-                "Handled by agents",
-                "Waiting on review",
-              ].map((k, i) => (
-                <div key={k} className={s.card} style={{ "--i": i } as CSSProperties}>
-                  <span>{k}</span>
-                  <span className={s.bars}>
-                    {[42, 58, 50, 66, 61, 74, 80].map((h, j) => (
-                      <i key={j} style={{ height: `${h - i * 9}%`, "--j": j } as CSSProperties} />
-                    ))}
-                  </span>
+            {/* One real screen state: a queue of requests, the last one
+                changing as a reviewer signs it off. */}
+            <div className={s.reqs}>
+              {REQUESTS.map(([what, who, status], i) => (
+                <div key={what} className={s.req} style={{ "--i": i } as CSSProperties}>
+                  <span className={s.reqWhat}>{what}</span>
+                  <span className={s.reqWho}>{who}</span>
+                  <span className={s.reqStatus}>{status}</span>
                 </div>
               ))}
+              <div className={s.req} data-live="" style={{ "--i": REQUESTS.length } as CSSProperties}>
+                <span className={s.reqWhat}>Invoice INV-7710</span>
+                <span className={s.reqWho}>Acme Supply</span>
+                <span className={s.reqStatus}>
+                  <span className={s.before}>Waiting on review</span>
+                  <span className={s.after}>Approved</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -115,12 +125,13 @@ export function BackEndPanel() {
 
 const STAGES = ["Commit", "Lint", "Types", "Tests", "Preview", "Production"];
 
+/** One line, read left to right; only the release carries the tick. */
 export function Pipeline() {
   return (
     <ol className={s.pipe} data-reveal="fade" aria-label="Every change goes through: commit, lint, type checks, tests, a preview deploy, then production">
       {STAGES.map((x, i) => (
         <li key={x} style={{ "--i": i } as CSSProperties}>
-          <span className={s.tick} aria-hidden="true" />
+          {i === STAGES.length - 1 && <span className={s.tick} aria-hidden="true" />}
           {x}
         </li>
       ))}

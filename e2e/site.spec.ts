@@ -255,6 +255,97 @@ test.describe("home page", () => {
     await expect(theater.locator("[class*='lights']")).toHaveCount(0);
   });
 
+  /** Where the flows theater's parts sit, relative to its stage. */
+  async function flowsLayout(page: Page) {
+    return page.evaluate(() => {
+      const th = document.querySelector("section[aria-labelledby='flows-title'] [class*='theater']")!;
+      const stage = th.querySelector("[class*='stage']")!;
+      const s = stage.getBoundingClientRect();
+      const mid = s.left + s.width / 2;
+      const win = th.querySelector("[class*='layer'][data-role='in']")!.getBoundingClientRect();
+      const cards = [...th.querySelectorAll("button[aria-label^='Step']")].map((b) => b.getBoundingClientRect());
+      return {
+        scroll: stage.scrollLeft + th.scrollLeft,
+        screenOff: win.left + win.width / 2 - mid,
+        lefts: cards.map((c) => c.left - s.left),
+        rights: cards.map((c) => s.right - c.right),
+        trackOff: (cards[0].left + cards[cards.length - 1].right) / 2 - mid,
+      };
+    });
+  }
+
+  for (const width of [1440, 1024]) {
+    test(`flows at ${width}px: a step jump lands whole and centred, and the next flow rests fresh`, async ({ page }) => {
+      await skipIntro(page);
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/", { waitUntil: "networkidle" });
+      const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
+      await theater.scrollIntoViewIfNeeded();
+      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
+      const step = (i: number) => theater.getByRole("button", { name: new RegExp(`^Step ${i},`) });
+      // Jumps over one or more cards, forwards and back (each pair from a fresh
+      // choice), as a visitor clicking around the route would make them.
+      for (const [from, to] of [[1, 3], [1, 4], [2, 5], [6, 2]]) {
+        await step(from).click();
+        await step(to).click();
+        await expect(step(to)).toHaveAttribute("aria-pressed", "true");
+        await page.waitForTimeout(900);
+        const l = await flowsLayout(page);
+        const at = `${from} to ${to}`;
+        expect(l.scroll, `${at}: the stage never scrolls`).toBe(0);
+        expect(Math.abs(l.screenOff), `${at}: the app screen stays centred`).toBeLessThanOrEqual(2);
+        expect(Math.abs(l.trackOff), `${at}: the track is centred`).toBeLessThanOrEqual(6);
+        expect(Math.min(...l.lefts), `${at}: no card cut at the left`).toBeGreaterThanOrEqual(0);
+        expect(Math.min(...l.rights), `${at}: no card cut at the right`).toBeGreaterThanOrEqual(0);
+      }
+      // The next flow's rest is worked out afresh: centred, every card whole.
+      await theater.getByRole("group", { name: "Automation examples" }).getByRole("button", { name: /Lead to meeting/ }).click();
+      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
+      await page.waitForTimeout(900);
+      const rest = await flowsLayout(page);
+      expect(rest.scroll).toBe(0);
+      expect(Math.abs(rest.screenOff)).toBeLessThanOrEqual(2);
+      expect(Math.abs(rest.trackOff), "the rested track is centred").toBeLessThanOrEqual(6);
+      expect(Math.min(...rest.lefts)).toBeGreaterThanOrEqual(0);
+      expect(Math.min(...rest.rights)).toBeGreaterThanOrEqual(0);
+      // A browser bringing a card into view (focus, find in page) cannot pan the stage.
+      await step(1).evaluate((el) => el.scrollIntoView({ inline: "start" }));
+      expect((await flowsLayout(page)).scroll).toBe(0);
+    });
+  }
+
+  test("flows on a phone: the app screen is re-composed at reading size, and the strips show they scroll", async ({ page }) => {
+    await skipIntro(page);
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/", { waitUntil: "networkidle" });
+      const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
+      await theater.scrollIntoViewIfNeeded();
+      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
+      await page.waitForTimeout(600);
+      const sizes = await page.evaluate(() => {
+        const win = document.querySelector("section[aria-labelledby='flows-title'] [class*='layer'][data-role='in'] [class*='win']") as HTMLElement;
+        const scale = win.getBoundingClientRect().width / win.offsetWidth;
+        let min = 99;
+        for (const el of win.querySelectorAll("*")) {
+          if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || !el.getBoundingClientRect().width) continue;
+          min = Math.min(min, parseFloat(cs.fontSize));
+        }
+        const key = win.querySelector("[class*='msgText']")!;
+        // Sizes as set; the window is drawn at scale 1 (checked below), so they are the sizes seen.
+        return { scale, min, key: parseFloat(getComputedStyle(key).fontSize) };
+      });
+      expect(sizes.scale, `${width}: the screen is not shrunk`).toBeCloseTo(1, 2);
+      expect(sizes.min, `${width}: no screen text under 11px`).toBeGreaterThanOrEqual(11);
+      expect(sizes.key, `${width}: the posted message reads at 13px or more`).toBeGreaterThanOrEqual(13);
+      // Both sideways strips mark that there is more to the right (their edge fades).
+      await expect(theater.getByRole("group", { name: "Automation examples" })).toHaveAttribute("data-edge-end", "");
+      await expect(page.getByRole("tablist", { name: "Teams" })).toHaveAttribute("data-edge-end", "");
+    }
+  });
+
   test("first frames are complete, the page carries one disclosure, and the phone can step the hero run", async ({ page }) => {
     // The server's first frame is the objective, the state the run starts
     // from, so nothing jumps back to an empty panel when it begins.
@@ -453,6 +544,16 @@ test.describe("reduced motion", () => {
     // Nothing overflows sideways once motion is removed.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+
+    // On a phone, still, the track rests on the last card, under the last screen.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await theater.scrollIntoViewIfNeeded();
+    const last = theater.getByRole("button", { name: /^Step 6,/ });
+    const stage = (await theater.locator("[class*='stage']").boundingBox())!;
+    const lb = (await last.boundingBox())!;
+    expect(Math.abs(lb.x + lb.width / 2 - (stage.x + stage.width / 2)), "last card centred under the last screen").toBeLessThanOrEqual(4);
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // Nothing loops or travels: no infinite or long-running CSS animation.
     await page.waitForTimeout(1200);
