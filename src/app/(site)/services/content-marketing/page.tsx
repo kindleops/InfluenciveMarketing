@@ -28,11 +28,11 @@ export default function ContentMarketingPage() {
       page={{
         slug: SLUG,
         title: ["Say something", "worth reading."],
-        lead: "Then make sure it gets read. We build content from what your experts know, put each piece in front of the right buyers on purpose, and follow it into the deals it touches.",
+        lead: "We build content from what your experts know, put each piece in front of the right buyers on purpose so it gets read, and follow it into the deals it touches.",
         second: { label: "See one interview at work", href: "#interview" },
         product: <ContentDemo id="demo-content" />,
         middle: (
-          <Middle id="interview" stack title="One interview, many pieces." lead="Your experts talk for forty minutes; we do the writing. Pick a piece to see the lines it came from.">
+          <Middle id="interview" stack title="One interview, many pieces." lead="Your experts talk; we do the writing. Pick a piece to see the lines it came from.">
             <Interview />
           </Middle>
         ),

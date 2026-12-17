@@ -16,7 +16,7 @@ export type Area = { title: string; text: string; items: string[] };
 
 /**
  * `sheet` sets the areas as rows of the product's paper; `specimen` as a
- * numbered specimen sheet (branding); `contents` as a publication's
+ * ruled specimen sheet (branding); `contents` as a publication's
  * contents page (content marketing).
  */
 export type ScopeVariant = "sheet" | "specimen" | "contents";
@@ -46,7 +46,6 @@ export function Scope({ areas, label, variant = "sheet" }: { areas: Area[]; labe
     };
   }, []);
   if (variant !== "sheet") {
-    const num = (i: number) => String(i + 1).padStart(2, "0");
     return (
       <div
         ref={sheet}
@@ -59,11 +58,8 @@ export function Scope({ areas, label, variant = "sheet" }: { areas: Area[]; labe
           <span>{variant === "specimen" ? `${areas.length} parts` : "Contents"}</span>
         </p>
         <ol className={s.variantList} role="list">
-          {areas.map((a, i) => (
+          {areas.map((a) => (
             <li key={a.title} className={s.entry}>
-              <span className={s.entryNum} aria-hidden="true">
-                {num(i)}
-              </span>
               <h3 className={s.entryTitle}>{a.title}</h3>
               <p className={s.entryText}>{a.text}</p>
               {variant === "specimen" ? (
