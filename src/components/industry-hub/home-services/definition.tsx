@@ -1,6 +1,6 @@
 import type { IndustryHub } from "../types";
 import { DayBoard } from "./DayBoard";
-import { kettlerockFace } from "./fonts";
+import { kilnmoorFace } from "./fonts";
 import { Agent } from "./moments/Agent";
 import { Book } from "./moments/Book";
 import { Club } from "./moments/Club";
@@ -17,7 +17,7 @@ import t from "./theme.module.css";
 /*
  * Home services, as an industry hub: heating and cooling, plumbing,
  * electrical, roofing and the other trades that come to the house. Every
- * moment is set at Kettlerock, a fictional heating, cooling and plumbing
+ * moment is set at Kilnmoor, a fictional heating, cooling and plumbing
  * company in Columbus, Ohio; its name stays inside the screens. No figure
  * here is a client's result.
  */
@@ -27,7 +27,7 @@ export const homeServicesHub: IndustryHub = {
   label: "Home Services",
   title: ["From the first call", "to the truck in the driveway."],
   lead: "Websites, local search, paid media, AI call agents, automation and field apps, for heating, cooling, plumbing, electrical and the other trades.",
-  className: `${kettlerockFace.variable} ${t.page}`,
+  className: `${kilnmoorFace.variable} ${t.page}`,
   moments: [
     { id: "booking", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "Real arrival windows from the dispatch board, booked from a phone.", duration: 6800, view: <Book /> },
     { id: "local", label: "Local search", services: ["local-seo", "seo"], setting: "The map listing, a page for each suburb served, and a reply to every review.", duration: 6600, view: <Local /> },
@@ -49,6 +49,7 @@ export const homeServicesHub: IndustryHub = {
   offer: {
     title: "The whole offer, for home services.",
     lead: "Every service we sell, for a company that comes to the house.",
+    hint: "Every service here is at work in the tour above, from the call to the driveway.",
     groups: [
       { title: "The phone ringing", line: "Maps, search, ads and the trucks themselves.", items: [{ service: "local-seo" }, { service: "seo" }, { service: "paid-media" }, { service: "branding" }, { service: "social-media" }, { service: "content-marketing" }] },
       { title: "The job booked", line: "Online, on the phone or at 2 am.", items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "cro" }, { service: "ai-agent-development" }, { service: "custom-ai-development" }] },

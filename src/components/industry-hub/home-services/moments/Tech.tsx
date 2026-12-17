@@ -7,7 +7,7 @@ import s from "./tech.module.css";
  * in the customer's kitchen. Three options from the company's own price
  * book, explained plainly; the homeowner picks one and signs, and the
  * office board, the parts order and the invoice update without a call.
- * Kettlerock and its people are fictional; prices are its own.
+ * Kilnmoor and its people are fictional; prices are its own.
  */
 
 const OPTIONS = [

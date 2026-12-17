@@ -1,7 +1,7 @@
 /*
  * The home services hub's own light and accent, set from the page class over
  * the shared hub: a cold winter morning light in place of hospitality's lamplight,
- * and the offer card picked out in Kettlerock's safety orange.
+ * and the offer card picked out in Kilnmoor's safety orange.
  * Only colors and the offer's face change; the layout is the hub's.
  */
 .page {
@@ -18,7 +18,7 @@
 .page :global(#offer) a[data-service]::after { background: rgb(var(--t-accent) / 0.5); }
 .page :global(#offer) [data-entry] b { color: rgb(var(--t-accent)); }
 .page :global(#offer) [data-entry] button { border-color: rgb(var(--t-accent) / 0.3); color: #f6ece4; }
-/* The card set in Kettlerock's own face, as its trucks are. */
+/* The card set in Kilnmoor's own face, as its trucks are. */
 .page :global(#offer) h2,
 .page :global(#offer) h3 { font-family: var(--k-brand, var(--font-sans)); font-style: normal; font-stretch: 112%; }
 .page :global(#offer) h2 { font-weight: 650; letter-spacing: -0.02em; }

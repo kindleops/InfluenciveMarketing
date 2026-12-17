@@ -8,7 +8,7 @@ import s from "./paid.module.css";
  * this week, each marked booked or not, one disputed for being outside
  * the service area; and a rule that follows the weather, raising the
  * heating budget when the overnight low drops. The pointer switches the
- * rule on. Kettlerock is fictional; the figures are its working data.
+ * rule on. Kilnmoor is fictional; the figures are its working data.
  */
 
 const LEADS = [

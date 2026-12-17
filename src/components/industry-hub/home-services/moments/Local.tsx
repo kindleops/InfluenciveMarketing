@@ -8,7 +8,7 @@ import s from "./local.module.css";
  * repair search, where the company shows with its hours and its reviews,
  * and beside it the work that keeps it there: a page for each suburb it
  * serves, and a reply to every review. The pointer publishes the reply.
- * Kettlerock and its reviewer are fictional; the other company is unnamed.
+ * Kilnmoor and its reviewer are fictional; the other company is unnamed.
  */
 
 const AREAS = [
@@ -39,8 +39,8 @@ export function Local() {
             <span className={s.pin} style={{ left: "70%", top: "64%" }} />
           </div>
           <div className={s.listing}>
-            <b>Kettlerock Heating, Cooling &amp; Plumbing</b>
-            <span className={s.meta}>4.8 · 1,214 reviews · HVAC contractor</span>
+            <b>Kilnmoor Heating, Cooling &amp; Plumbing</b>
+            <span className={s.meta}>4.8 · 862 reviews · HVAC contractor</span>
             <span className={s.open}>Open 24 hours · Serves Columbus and suburbs</span>
           </div>
           <div className={s.listing}>

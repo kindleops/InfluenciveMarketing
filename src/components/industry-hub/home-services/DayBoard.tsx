@@ -8,7 +8,7 @@ import s from "./dayboard.module.css";
  * board. Every job on it came from somewhere, the map listing, an ad, the
  * call agent at night, a member's tune-up, and carries that source to the
  * invoice. The visitor picks a source and sees its jobs and what they
- * sold. Kettlerock and its technicians are fictional; the figures are its
+ * sold. Kilnmoor and its technicians are fictional; the figures are its
  * working data.
  */
 
@@ -37,7 +37,7 @@ export function DayBoard() {
   return (
     <article className={s.board} aria-label="One day's dispatch board, by where each job came from">
       <header className={s.head}>
-        <p className={s.word}>KETTLEROCK</p>
+        <p className={s.word}>KILNMOOR</p>
         <p className={s.meta}>Dispatch · Tue, Jan 18, 2028 · overnight low 7°F</p>
       </header>
       <div className={s.filters} role="group" aria-label="Where the job came from">

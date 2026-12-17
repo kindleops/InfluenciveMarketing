@@ -7,26 +7,40 @@ import s from "./social.module.css";
  * Social media for a home service company: the week's best job, from the
  * technician's own photos. The homeowner said yes to sharing it; the
  * street number and the plates are blurred before it is scheduled, and the
- * neighborhood is the caption. Kettlerock is fictional.
+ * neighborhood is the caption. Kilnmoor is fictional.
  */
 
 export function Social() {
   return (
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
-        <span className={k.brand}>Post from job #48113</span>
-        <span className={k.soft}>Photos by Luis · water heater swap</span>
+        <span className={k.brand}>Post from Luis’s photos</span>
+        <span className={k.soft}>Water heater swap · Clintonville</span>
       </div>
       <div className={s.body}>
         <div className={s.photos}>
-          <div className={s.photo} data-before="" aria-hidden="true">
-            <span className={s.tank} data-old="" />
-            <span className={s.tag}>Before</span>
-          </div>
-          <div className={s.photo} aria-hidden="true">
-            <span className={s.tank} />
-            <span className={s.tag}>After</span>
-          </div>
+          <figure className={s.photo}>
+            <img
+              src="/industry-hub/home-services/heater-before-640.webp"
+              alt="Before: an old, stained water heater on a basement floor."
+              width={640}
+              height={800}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className={s.tag}>Before</figcaption>
+          </figure>
+          <figure className={s.photo}>
+            <img
+              src="/industry-hub/home-services/heater-after-640.webp"
+              alt="After: a new water heater with an expansion tank, valves and a drain pan."
+              width={640}
+              height={800}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className={s.tag}>After</figcaption>
+          </figure>
         </div>
         <div className={s.side}>
           <p className={`${s.caption} ${m.rise}`} style={at(200)}>

@@ -8,7 +8,7 @@ import s from "./book.module.css";
  * the year, a homeowner with no heat books from her phone in under a
  * minute. She picks the problem, the site checks her ZIP code against the
  * service area, and shows real arrival windows from the dispatch board,
- * not a form that promises a call back. Kettlerock is fictional.
+ * not a form that promises a call back. Kilnmoor is fictional.
  */
 
 const ISSUES = ["No heat", "No cooling", "Water heater", "Drain or leak"];
@@ -22,7 +22,7 @@ export function Book() {
   return (
     <div className={`${k.app} ${s.app}`}>
       <header className={`${k.top} ${s.top}`}>
-        <span className={s.word}>KETTLEROCK</span>
+        <span className={s.word}>KILNMOOR</span>
         <span className={s.menu}>
           <span>Heating</span>
           <span>Cooling</span>
@@ -51,7 +51,7 @@ export function Book() {
           <p className={s.notes}>No heat calls in freezing weather go to the front of today&rsquo;s board.</p>
         </div>
 
-        <section className={`${s.right} ${m.rise}`} style={at(500)} aria-label="Arrival windows">
+        <section className={s.right} aria-label="Arrival windows">
           <p className={s.place}>Arrival windows</p>
           {WINDOWS.map((w) => (
             <span key={w.when} className={s.win} {...(w.when === "Today 2 to 4 pm" ? cue(1400) : {})}>

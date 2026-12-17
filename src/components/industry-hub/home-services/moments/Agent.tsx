@@ -8,7 +8,7 @@ import s from "./agent.module.css";
  * voice agent takes the call, walks the caller through the safe checks,
  * books the emergency visit inside the company's rules, and pages the
  * on-call technician with a summary; anything that sounds like gas goes
- * straight to a person. Kettlerock and its people are fictional.
+ * straight to a person. Kilnmoor and its people are fictional.
  */
 
 const LINES = [

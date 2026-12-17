@@ -8,7 +8,7 @@ import s from "./club.module.css";
  * maintenance plan. Members are reminded for the fall tune-up by the age
  * of the equipment on file, and the email shows the slots the dispatch
  * board actually has open in their area. The pointer sends the October
- * wave. Kettlerock is fictional; the figures are its working data.
+ * wave. Kilnmoor is fictional; the figures are its working data.
  */
 
 const WAVES = [
@@ -57,7 +57,7 @@ export function Club() {
           </span>
         </div>
         <div className={`${s.mail} ${m.sheet}`} style={at(500)}>
-          <p className={s.brand}>KETTLEROCK</p>
+          <p className={s.brand}>KILNMOOR</p>
           <p className={s.subject}>Your furnace is due for its fall tune-up</p>
           <p>It&rsquo;s included in your Comfort Club plan. Pick a time while there are openings near you:</p>
           <div className={s.slots}>
