@@ -48,11 +48,15 @@ async function axe(page: Page) {
   return result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => `${n.target.join(" ")} ${n.html.slice(0, 100)}`).slice(0, 3).join(", ")}`);
 }
 
-/** Visible copy in main, without the interactive paid search model (its inputs carry their own units). */
+/**
+ * Visible copy in main this family writes: without the interactive paid
+ * search model (its inputs carry their own units) and without the FAQ
+ * answers, which come unchanged from the content files.
+ */
 const copy = (page: Page) =>
   page.locator("main").evaluate((m) => {
     const c = m.cloneNode(true) as HTMLElement;
-    c.querySelectorAll("figure, script, style, [aria-hidden='true']").forEach((x) => x.remove());
+    c.querySelectorAll("figure, details, script, style, [aria-hidden='true']").forEach((x) => x.remove());
     return c.textContent ?? "";
   });
 
