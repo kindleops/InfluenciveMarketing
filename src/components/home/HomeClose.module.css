@@ -82,7 +82,9 @@
 
 .ask {
   width: 100%;
-  max-width: 52rem;
+  /* Wide enough that the eight answers sit on one line on a desktop,
+     instead of leaving the last one alone on a second row. */
+  max-width: 56rem;
   margin-top: var(--space-6);
   padding: clamp(1.5rem, 1rem + 1.4vw, 2rem);
   text-align: left;
@@ -101,7 +103,7 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  height: 42px;
+  height: 44px;
   padding: 0 18px;
   border-radius: var(--radius-pill);
   font-size: 0.925rem;
