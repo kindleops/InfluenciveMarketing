@@ -2,25 +2,26 @@ import path from "node:path";
 import { test, expect, type Page, type ConsoleMessage } from "@playwright/test";
 import { servicePages } from "@/content/commercial/services";
 import { answersForService, combosFor, resolveRelated } from "@/seo/registry";
-import { ISSUES, LEADS, NODES, QUERY, SITE, VISITS, fmt } from "@/components/bench/seo/model";
+import { HEALTH_START, ISSUES, NODES, QUERY, SITE, TRACKED, healthAt, top10, top3 } from "@/components/bench/seo/model";
 
 /*
  * /services/seo: the SEO benchmark page (docs/handoff/PHASE-II-DIRECTIVE.md §L).
- * Its hero is a search console played as a short film in three acts (the
- * crawl and its fixes; the results page and the AI Overview; the year), which
- * the visitor can take over: act tabs, pause, a month scrubber and hover
- * readings. Under it, "Check your own site" runs the public read-only audit
+ * Its hero is our search workspace played as a short film in three acts (the
+ * finished crawl and its fixes; the results page and its AI answer; a year of
+ * rankings), which the visitor can take over: act tabs, pause, a month
+ * scrubber and readings by pointer or by touch. Under it, "Check your own site" runs the public read-only audit
  * live through /api/seo-check (SEO_LIVE_CHECK=on in playwright.config.ts),
  * against the fixture site on 127.0.0.1:3199.
  *
- * The contract: server-rendered; plays by itself once and stops, without
- * moving the page; honours reduced motion (each act's finished state, still
- * navigable); fits a phone with the whole console on the first screen; no
+ * The contract: server-rendered on a complete first frame; plays by
+ * itself once, briskly, and stops, without moving the page; honours reduced motion (each act's finished state, still
+ * navigable); fits a phone with the way in and the console's top on the
+ * first screen; no
  * accessibility violations; no errors. Plus what the page must keep: the
  * registry FAQ as FAQPage, the breadcrumb markup, the industry, related and
  * answer links, the need on the way into /start, the #demo-aeo anchor. And
- * what it must not have: example-data captions, claimed client results,
- * commercial terms.
+ * what it must not have: example-data captions, claimed client results or
+ * business outcomes, any search engine's name, commercial terms.
  */
 
 const URL = "/services/seo";
@@ -29,7 +30,8 @@ const FIXTURE = "http://127.0.0.1:3199/";
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i, /was preloaded using link preload but not used/i];
 const seo = servicePages.find((p) => p.slug === "seo")!;
-/** A fresh visitor address for each API probe, so the per-address limit is the one under test. */
+/** A fresh visitor address for each API probe, so the per-address limit is the one under test.
+ *  Sent as the edge would send it (cf-connecting-ip), which the route reads first. */
 const visitor = () => `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
 
 function watchConsole(page: Page) {
@@ -49,30 +51,36 @@ async function open(page: Page, url = URL) {
 }
 
 const demo = (page: Page) => page.locator("#demo-aeo");
-const tab = (page: Page, name: "Crawl" | "Search" | "Growth") => demo(page).getByRole("tab", { name });
-const panel = (page: Page, key: "crawl" | "search" | "growth") => page.locator(`#demo-aeo-${key}`);
+const tab = (page: Page, name: "Crawl" | "Search" | "Tracking") => demo(page).getByRole("tab", { name });
+const panel = (page: Page, key: "crawl" | "search" | "tracking") => page.locator(`#demo-aeo-${key}`);
 const running = (page: Page) => demo(page).evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
-const scrubber = (page: Page) => panel(page, "growth").getByRole("slider", { name: "Month" });
+const scrubber = (page: Page) => panel(page, "tracking").getByRole("slider", { name: "Month" });
+const figure = (page: Page) => panel(page, "tracking").locator("[class*='_heroValue']");
+const FIXED_NODES = ISSUES.flatMap((i) => i.nodes).length;
 
 test.describe("seo benchmark", () => {
   test("server HTML carries the console, the live check, the FAQ and the page's links", async ({ request }) => {
     const html = await (await request.get(URL)).text();
     const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-    // The console, server-rendered at the start of the crawl, with all three acts.
+    // The workspace, server-rendered on the finished crawl with its problems flagged, all three acts present.
     expect(main).toContain('id="demo-aeo"');
     expect(main).toContain('data-act="crawl"');
     expect(main.split('role="tab"').length - 1).toBeGreaterThanOrEqual(3);
-    for (const key of ["crawl", "search", "growth"]) expect(main).toContain(`id="demo-aeo-${key}"`);
+    for (const key of ["crawl", "search", "tracking"]) expect(main).toContain(`id="demo-aeo-${key}"`);
+    expect(main.split('data-state="issue"').length - 1).toBe(FIXED_NODES);
+    expect(main).toContain(`${ISSUES.length} of ${ISSUES.length} problems open`);
+    expect(main).toMatch(new RegExp(`>${HEALTH_START}<`));
+    expect(main).not.toMatch(/0 of \d+ URLs read/);
     expect(main).toContain(SITE.name);
     expect(main).toContain(SITE.host);
     for (const n of NODES) expect(main).toContain(n.path.replace(/&/g, "&amp;"));
     expect(main).toContain(QUERY);
-    expect(main).toContain("AI Overview");
-    expect(main).toContain("Organic visits");
+    expect(main).toContain("AI answer");
+    expect(main).toContain("Keywords in the top 3");
     expect(main).toContain("Rank tracking");
-    // A US business, in US dollars and cities, with no example-data caption or claimed client.
+    // A US business, in US cities, with no example-data caption, no claimed client and no business outcomes.
     expect(main).toContain("Denver");
-    for (const banned of [/fictional/i, /Example data/i, /our client/i, /£/, /Pennoway/, /retainer/i, /six months/i, /minimum term/i, /Guaranteed/]) expect(main).not.toMatch(banned);
+    for (const banned of [/fictional/i, /Example data/i, /our client/i, /£/, /Pennoway/, /Larkspur/, /retainer/i, /six months/i, /minimum term/i, /Guaranteed/, /Organic visits/, /calls and forms/, /AI Overview/, /Google/, /Start a Project/]) expect(main).not.toMatch(banned);
     // Check your own site: server-rendered with the way into /start, so it works without script.
     expect(main).toContain('id="check"');
     expect(main).toContain("Check your own site.");
@@ -80,7 +88,12 @@ test.describe("seo benchmark", () => {
     // The questions: every answer in the server HTML, behind its question.
     expect(main).toContain("Search the questions");
     for (const f of seo.faqs) expect(main).toContain(f.a.slice(0, 40).replace(/'/g, "&#x27;"));
+    expect(main).toContain("What the work covers");
+    for (const area of ["Technical", "Architecture", "Content", "Local", "Authority", "Measurement"]) expect(main).toContain(`>${area}</h3>`);
     expect(main).toContain("Not the right fit if you want");
+    // Who the work is not for sits with what it covers, not under the questions.
+    const faqSection = main.slice(main.indexOf('id="faq"'));
+    expect(faqSection.slice(0, faqSection.indexOf("</section>"))).not.toContain("Not the right fit");
     expect(main).toContain('href="/services/paid-media"');
     expect(main).toContain("Find out what is holding your site back.");
     expect(main).toContain("data-page-close");
@@ -110,7 +123,7 @@ test.describe("seo benchmark", () => {
     for (const href of ["/services", "/answers"]) expect(main).toContain(`href="${href}"`);
   });
 
-  test("the film plays by itself through the three acts, then stops, without moving the page", async ({ page }) => {
+  test("the film opens complete, plays through the three acts briskly, then stops, without moving the page", async ({ page }) => {
     test.setTimeout(90_000);
     const problems = watchConsole(page);
     await page.addInitScript(() => {
@@ -118,6 +131,13 @@ test.describe("seo benchmark", () => {
       new PerformanceObserver((l) => {
         for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __shift: number }).__shift += e.value;
       }).observe({ type: "layout-shift", buffered: true });
+      // When the film starts and when it stops, for its running time.
+      const w = window as unknown as { __film: number[] };
+      w.__film = [];
+      new MutationObserver(() => {
+        const on = document.getElementById("demo-aeo")?.hasAttribute("data-playing") ?? false;
+        if (on !== (w.__film.length % 2 === 1)) w.__film.push(performance.now());
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-playing"] });
     });
     await open(page);
     const d = demo(page);
@@ -125,42 +145,57 @@ test.describe("seo benchmark", () => {
     await expect(d).toBeInViewport({ ratio: 1 });
     const height = await d.evaluate((el) => (el as HTMLElement).offsetHeight);
     expect(height).toBeLessThanOrEqual(560);
-    await expect(d).toHaveAttribute("data-playing", "");
 
-    // Act one: pages are read, problems light up, then every one is fixed.
+    // Act one opens on the finished crawl (the server HTML test holds its first frame); the fixes ship, biggest first.
     const crawl = panel(page, "crawl");
-    await expect.poll(() => crawl.locator('[data-state="issue"]').count(), { timeout: 6_000 }).toBeGreaterThan(0);
-    await expect(crawl.getByRole("list", { name: "Problems found" }).getByText(ISSUES[0].title)).toBeVisible();
-    await expect(crawl.locator('[data-state="fixed"]')).toHaveCount(ISSUES.flatMap((i) => i.nodes).length, { timeout: 10_000 });
+    await expect(d).toHaveAttribute("data-playing", "");
+    await expect(crawl.locator('[data-state="fixed"]')).toHaveCount(FIXED_NODES, { timeout: 4_000 });
     await expect(crawl.locator('[data-state="issue"]')).toHaveCount(0);
-    await expect(crawl.getByText("96", { exact: true })).toBeVisible();
+    await expect(crawl.getByText(String(healthAt(ISSUES.length)), { exact: true })).toBeVisible();
 
-    // Act two: the results page. From page two into the top three, then cited.
-    await expect(d).toHaveAttribute("data-act", "search", { timeout: 6_000 });
+    // Act two: the results page. Into the top three, then cited in the AI answer.
+    await expect(d).toHaveAttribute("data-act", "search", { timeout: 3_000 });
     const search = panel(page, "search");
-    await expect(search.locator('[data-serp="0"]')).toBeVisible();
-    await expect(search.getByRole("list", { name: "Results" }).locator('[data-row="ours"]')).toHaveCount(0);
-    await expect(search.getByText("Page 2")).toBeVisible();
-    await expect(search.locator('[data-serp="1"]')).toBeVisible({ timeout: 5_000 });
+    await expect(search.locator('[data-serp="1"]')).toBeVisible({ timeout: 2_000 });
     const rows = search.getByRole("list", { name: "Results" }).locator("> li");
     expect(await rows.evaluateAll((r) => r.findIndex((x) => x.hasAttribute("data-mine")) + 1)).toBe(3);
-    await expect(search.locator('[data-serp="2"]')).toBeVisible({ timeout: 5_000 });
+    await expect(search.locator('[data-serp="2"]')).toBeVisible({ timeout: 3_000 });
     await expect(search.getByRole("list", { name: "Sources" }).locator("> li").first()).toContainText(SITE.name);
     await expect(search.getByText("Cited", { exact: true })).toBeVisible();
+    await expect(search.getByText("Page 1, top 3")).toBeVisible();
 
     // Act three: the year plays to December, then the film stops and rests.
-    await expect(d).toHaveAttribute("data-act", "growth", { timeout: 6_000 });
-    await expect(scrubber(page)).toHaveValue("11", { timeout: 10_000 });
+    await expect(d).toHaveAttribute("data-act", "tracking", { timeout: 3_000 });
+    await expect(scrubber(page)).toHaveValue("11", { timeout: 4_000 });
     await expect(d).not.toHaveAttribute("data-playing", "");
+    const film = await page.evaluate(() => (window as unknown as { __film: number[] }).__film);
+    expect(film.length, "the film played once").toBe(2);
+    expect(film[1] - film[0], "the whole film runs in about ten seconds").toBeLessThan(11_000);
     await expect(demo(page).getByRole("button", { name: "Replay" })).toBeVisible();
     await page.waitForTimeout(1_500);
     expect(await running(page), "nothing is still animating").toBe(0);
-    await expect(panel(page, "growth").getByText(fmt(VISITS[11]), { exact: true }).first()).toBeVisible();
+    await expect(figure(page)).toHaveText(String(top3(11)));
 
     expect(await d.evaluate((el) => (el as HTMLElement).offsetHeight), "the console never changes height").toBe(height);
     const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
     expect(shift, "layout shift through the whole film").toBeLessThan(0.02);
     expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  test("the rank card's number and its page never disagree while it moves", async ({ page }) => {
+    await open(page);
+    await tab(page, "Search").click();
+    const card = panel(page, "search").getByRole("group", { name: "Rank tracking" });
+    const seen = new Set<string>();
+    const end = Date.now() + 2_500;
+    while (Date.now() < end) {
+      const [n, where] = await card.evaluate((el) => [el.querySelector("[class*='_tPos']")?.textContent ?? "", el.querySelector("[class*='_tPage'] span:last-child")?.textContent ?? ""]);
+      seen.add(`${n}|${where}`);
+      const v = Number(n);
+      expect(where, `position ${v}`).toBe(v > 10 ? "Page 2" : v <= 3 ? "Page 1, top 3" : "Page 1");
+      await page.waitForTimeout(40);
+    }
+    expect(seen.size).toBeGreaterThan(1);
   });
 
   test("the visitor takes over: act tabs, pause, the keyboard, hover readings and the month scrubber", async ({ page }) => {
@@ -172,23 +207,23 @@ test.describe("seo benchmark", () => {
     // Pause holds the film where it is.
     await d.getByRole("button", { name: "Pause" }).click();
     await expect(d).not.toHaveAttribute("data-playing", "");
-    const read = await panel(page, "crawl").locator('[data-state]:not([data-state="idle"])').count();
+    const fixed = await panel(page, "crawl").locator('[data-state="fixed"]').count();
     await page.waitForTimeout(1_000);
-    expect(await panel(page, "crawl").locator('[data-state]:not([data-state="idle"])').count()).toBe(read);
+    expect(await panel(page, "crawl").locator('[data-state="fixed"]').count()).toBe(fixed);
 
     // A tab plays that act and rests there.
     await tab(page, "Search").click();
     await expect(d).toHaveAttribute("data-act", "search");
     await expect(tab(page, "Search")).toHaveAttribute("aria-selected", "true");
-    await expect(panel(page, "search").locator('[data-serp="2"]')).toBeVisible({ timeout: 6_000 });
+    await expect(panel(page, "search").locator('[data-serp="2"]')).toBeVisible({ timeout: 3_000 });
     await page.waitForTimeout(2_500);
     await expect(d).toHaveAttribute("data-act", "search");
 
     // Arrow keys move between the acts.
     await tab(page, "Search").focus();
     await page.keyboard.press("ArrowRight");
-    await expect(tab(page, "Growth")).toBeFocused();
-    await expect(d).toHaveAttribute("data-act", "growth");
+    await expect(tab(page, "Tracking")).toBeFocused();
+    await expect(d).toHaveAttribute("data-act", "tracking");
 
     // The month axis is a slider: the keyboard steps it, and the figures follow.
     const slider = scrubber(page);
@@ -198,20 +233,20 @@ test.describe("seo benchmark", () => {
     await expect(d).not.toHaveAttribute("data-playing", "");
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
     await expect(slider).toHaveValue("5");
-    await expect(slider).toHaveAttribute("aria-valuetext", new RegExp(`^June: ${fmt(VISITS[5])} organic visits, ${LEADS[5]} leads`));
-    await expect(panel(page, "growth").locator("dd").first()).toContainText(fmt(VISITS[5]), { timeout: 2_000 });
+    await expect(slider).toHaveAttribute("aria-valuetext", `June: ${top3(5)} keywords in the top 3, ${top10(5)} in the top 10, of ${TRACKED} tracked`);
+    await expect(figure(page)).toHaveText(String(top3(5)), { timeout: 2_000 });
 
-    // Hovering the chart reads any month already drawn.
-    const chart = panel(page, "growth").locator("[class*='chart']").first();
+    // Pointing at the chart reads any month already drawn.
+    const chart = panel(page, "tracking").locator("[class*='_chart']").first();
     const box = (await chart.boundingBox())!;
     await page.mouse.move(box.x + (2 / 11) * box.width, box.y + box.height / 2);
-    await expect(chart).toContainText(`Mar · ${fmt(VISITS[2])} visits`);
+    await expect(chart).toContainText(`Mar · ${top3(2)} in the top 3`);
 
     // Back to the crawl: hovering a page that has been read opens its reading.
     await tab(page, "Crawl").click();
     await expect(d).toHaveAttribute("data-act", "crawl");
-    await expect(panel(page, "crawl").locator('[data-state="fixed"]')).toHaveCount(ISSUES.flatMap((i) => i.nodes).length, { timeout: 10_000 });
-    await panel(page, "crawl").getByText("/roof-replacement/cost", { exact: true }).first().hover();
+    await expect(panel(page, "crawl").locator('[data-state="fixed"]')).toHaveCount(FIXED_NODES, { timeout: 4_000 });
+    await panel(page, "crawl").locator('[data-node="cost"] [class*="_dot"]').hover();
     const reading = panel(page, "crawl").locator("[class*='_reading']").first();
     await expect(reading).toBeVisible();
     await expect(reading).toContainText("/roof-replacement/cost");
@@ -220,19 +255,38 @@ test.describe("seo benchmark", () => {
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
-  test("in-page links land: the anchor other pages use, the check, and the close's plates", async ({ page }) => {
+  test("in-page links land: the anchor other pages use, the check, and the close", async ({ page }) => {
     await open(page, `${URL}#demo-aeo`);
     await expect(demo(page)).toBeInViewport();
     await page.locator("main section").first().getByRole("link", { name: "Check your site" }).click();
     await expect(page).toHaveURL(/#check$/);
     await expect(page.getByRole("heading", { level: 2, name: "Check your own site." })).toBeInViewport();
-    // A plate in the close opens its act in the console.
     const close = page.locator("[data-page-close]");
-    await close.scrollIntoViewIfNeeded();
-    await close.getByRole("button", { name: /^Growth/ }).click();
-    await expect(demo(page)).toHaveAttribute("data-act", "growth");
-    await expect(demo(page)).toBeInViewport();
-    await expect(close.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", START);
+    await expect(close.getByRole("button")).toHaveCount(0);
+    await expect(close.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", START);
+    await expect(page.locator("main section").first().getByRole("link", { name: "Start a project" })).toHaveAttribute("href", START);
+  });
+
+  test("a phone reads a page of the map and a month of the year by tapping", async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await open(page);
+    await demo(page).getByRole("button", { name: "Pause" }).tap();
+    const node = (await panel(page, "crawl").locator('[data-node="financing"]').boundingBox())!;
+    await page.touchscreen.tap(node.x + 1, node.y + 1);
+    const reading = panel(page, "crawl").locator("[class*='_reading']");
+    await expect(reading).toBeVisible();
+    await expect(reading).toContainText("/financing-options");
+    await expect(reading).toContainText("404 Not found");
+    await page.touchscreen.tap(node.x + 1, node.y + 1);
+    await expect(reading).toHaveCount(0);
+    await tab(page, "Tracking").tap();
+    await expect(scrubber(page)).toHaveValue("11", { timeout: 5_000 });
+    const chart = (await panel(page, "tracking").locator("[class*='_chart']").first().boundingBox())!;
+    await page.touchscreen.tap(chart.x + (4 / 11) * chart.width, chart.y + chart.height / 2);
+    await expect(figure(page)).toHaveText(String(top3(4)));
+    await expect(panel(page, "tracking").locator("[class*='_bubble']")).toContainText(`May · ${top3(4)} in the top 3`);
+    await context.close();
   });
 });
 
@@ -250,7 +304,6 @@ test.describe("seo benchmark · check your own site", () => {
     const check = page.getByTestId("live-check");
     const field = check.getByLabel("Website address");
     await expect(field).toBeVisible();
-    const before = (await check.boundingBox())!.height;
     await field.fill(FIXTURE);
     await check.getByRole("button", { name: "Run the check" }).click();
     await expect(check).toHaveAttribute("data-phase", "done", { timeout: 20_000 });
@@ -263,6 +316,12 @@ test.describe("seo benchmark · check your own site", () => {
     // Findings by area, each with a severity and its evidence: the fixture has no description,
     // an image without alt text and no HTTPS.
     await expect(check.getByRole("region", { name: "Metadata" })).toContainText("No meta description");
+    // The count of findings is the sum of the counts by severity, notes included; none at zero is coloured.
+    const total = Number((await check.getByRole("tab", { name: /^Findings/ }).textContent())!.replace(/\D+/g, ""));
+    const counts = check.locator("[class*='_counts'] > span");
+    const parts = (await counts.allTextContents()).map((s) => Number(s.split(" ")[0]));
+    expect(parts.reduce((a, b) => a + b, 0)).toBe(total);
+    for (const s of await counts.all()) if ((await s.textContent())!.startsWith("0 ")) expect(await s.getAttribute("data-sev")).toBeNull();
     await expect(check.getByRole("region", { name: "Transport security" })).toContainText("High");
     await expect(check.locator("code").first()).not.toBeEmpty();
     await check.getByRole("tab", { name: /^Passed/ }).click();
@@ -270,7 +329,8 @@ test.describe("seo benchmark · check your own site", () => {
     await check.getByRole("tab", { name: /^Unknown/ }).click();
     await expect(check).toContainText("needs Search Console");
     await expect(check.getByRole("link", { name: "Go through it with us" })).toHaveAttribute("href", START);
-    expect(Math.abs((await check.boundingBox())!.height - before), "the frame keeps its height").toBeLessThan(1);
+    // The frame grows with the result: nothing in it scrolls inside the page.
+    expect(await check.evaluate((el) => [...el.querySelectorAll("*")].filter((e) => /(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1).length)).toBe(0);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
@@ -279,29 +339,29 @@ test.describe("seo benchmark · check your own site", () => {
     const check = page.getByTestId("live-check");
     await check.getByLabel("Website address").fill("http://localhost/");
     await check.getByRole("button", { name: "Run the check" }).click();
-    await expect(check.getByRole("alert")).toHaveText(/not a public website/);
+    await expect(check.getByRole("alert")).toHaveText(/can.t check that address/);
     await expect(check.getByRole("list", { name: "What was read" })).toContainText("Not read yet");
   });
 
   test("the API refuses private, invalid and cross-origin requests, and limits each address", async ({ request }) => {
-    const post = (url: unknown, headers: Record<string, string> = {}) => request.post("/api/seo-check", { data: { url }, headers: { "x-forwarded-for": visitor(), ...headers } });
+    const post = (url: unknown, headers: Record<string, string> = {}) => request.post("/api/seo-check", { data: { url }, headers: { "cf-connecting-ip": visitor(), ...headers } });
     for (const url of ["http://127.0.0.1/", "http://10.0.0.8/", "http://169.254.169.254/latest/meta-data/", "http://[::1]/", "http://127.0.0.1:3199.evil/", "http://printer.local/"]) {
       const r = await post(url);
       expect(r.status(), url).toBe(422);
-      expect((await r.json()).error, url).toMatch(/not_public|invalid_url/);
+      expect((await r.json()).error, url).toMatch(/cannot_check|invalid_url/);
     }
     for (const url of ["", "not a url", "ftp://example.com/", 42, "https://" + "a".repeat(400) + ".com"]) {
       const r = await post(url);
       expect(r.status(), String(url)).toBe(422);
     }
-    expect((await request.post("/api/seo-check", { data: "{nope", headers: { "content-type": "application/json", "x-forwarded-for": visitor() } })).status()).toBe(400);
+    expect((await request.post("/api/seo-check", { data: "{nope", headers: { "content-type": "application/json", "cf-connecting-ip": visitor() } })).status()).toBe(400);
     expect((await post(FIXTURE, { origin: "https://evil.example" })).status()).toBe(403);
-    expect((await request.post("/api/seo-check", { data: { url: FIXTURE, pad: "x".repeat(2000) }, headers: { "x-forwarded-for": visitor() } })).status()).toBe(413);
+    expect((await request.post("/api/seo-check", { data: { url: FIXTURE, pad: "x".repeat(2000) }, headers: { "cf-connecting-ip": visitor() } })).status()).toBe(413);
 
-    // One address: five checks in the window, then 429. Another address still gets in.
+    // One address: five checks in the window, then 429, whatever the forwarded chain claims. Another address still gets in.
     const ip = visitor();
     const statuses: number[] = [];
-    for (let i = 0; i < 6; i++) statuses.push((await post("http://10.9.9.9/", { "x-forwarded-for": ip })).status());
+    for (let i = 0; i < 6; i++) statuses.push((await post("http://10.9.9.9/", { "cf-connecting-ip": ip, "x-forwarded-for": visitor() })).status());
     expect(statuses.slice(0, 5)).toEqual([422, 422, 422, 422, 422]);
     expect(statuses[5]).toBe(429);
     const other = await post(FIXTURE);
@@ -367,7 +427,7 @@ test.describe("seo benchmark · reduced motion", () => {
     await expect(d.getByRole("button", { name: /Play|Pause|Replay/ })).toHaveCount(0);
     expect(await running(page), "no animation under reduced motion").toBe(0);
     const crawl = panel(page, "crawl");
-    await expect(crawl.locator('[data-state="fixed"]')).toHaveCount(ISSUES.flatMap((i) => i.nodes).length);
+    await expect(crawl.locator('[data-state="fixed"]')).toHaveCount(FIXED_NODES);
     await expect(crawl.getByRole("list", { name: "Problems found" }).getByText("Fixed", { exact: true })).toHaveCount(ISSUES.length);
     await page.waitForTimeout(1_500);
     await expect(d).toHaveAttribute("data-act", "crawl");
@@ -376,11 +436,11 @@ test.describe("seo benchmark · reduced motion", () => {
     await expect(panel(page, "search").locator('[data-serp="2"]')).toBeVisible();
     await page.waitForTimeout(400); // the tabs' 200ms colour change, nothing that moves
     expect(await running(page)).toBe(0);
-    await tab(page, "Growth").click();
+    await tab(page, "Tracking").click();
     await expect(scrubber(page)).toHaveValue("11");
     await scrubber(page).focus();
     await page.keyboard.press("Home");
-    await expect(panel(page, "growth").locator("dd").first()).toContainText(fmt(VISITS[0]));
+    await expect(figure(page)).toHaveText(String(top3(0)));
     await page.waitForTimeout(400);
     expect(await running(page)).toBe(0);
   });
@@ -388,7 +448,7 @@ test.describe("seo benchmark · reduced motion", () => {
 
 test.describe("seo benchmark · phone", () => {
   for (const width of [320, 375, 390, 430]) {
-    test(`at ${width}: the whole console is on the first screen, readable, under the thumb`, async ({ browser }) => {
+    test(`at ${width}: the way in and the console's top are on the first screen, readable, under the thumb`, async ({ browser }) => {
       const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
       const page = await context.newPage();
       await open(page);
@@ -397,17 +457,27 @@ test.describe("seo benchmark · phone", () => {
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
       const box = (await d.boundingBox())!;
       expect(box.y, "the console starts under the headline").toBeGreaterThan(0);
-      expect(box.y + box.height, "and ends inside the first screen").toBeLessThanOrEqual(844);
+      expect(box.y + 120, "and its top is on the first screen").toBeLessThanOrEqual(844);
       expect(box.height).toBeLessThanOrEqual(560);
+      const cta = (await page.locator("main section").first().getByRole("link", { name: "Start a project" }).boundingBox())!;
+      expect(cta.y + cta.height, "the way in is on the first screen, above the console").toBeLessThanOrEqual(box.y);
       expect(box.width).toBeLessThanOrEqual(width);
-      for (const name of ["Crawl", "Search", "Growth"] as const) {
+      for (const name of ["Crawl", "Search", "Tracking"] as const) {
         const b = (await tab(page, name).boundingBox())!;
         expect(b.height, `${name} is a thumb-sized target`).toBeGreaterThanOrEqual(44);
         expect(await tab(page, name).evaluate((el) => getComputedStyle(el).getPropertyValue("-webkit-tap-highlight-color"))).toBe("rgba(0, 0, 0, 0)");
       }
       // Every act: nothing a reader needs under 11px, nothing spilling out of the frame.
-      for (const name of ["Crawl", "Search", "Growth"] as const) {
+      for (const name of ["Crawl", "Search", "Tracking"] as const) {
         await tab(page, name).tap();
+        await page.waitForTimeout(260);
+        // Mid-change, the outgoing act never spills past the console's edges.
+        const spill = await d.evaluate((el) => {
+          const c = el.getBoundingClientRect();
+          const canvas = el.querySelector("[role=tabpanel]")!.parentElement!;
+          return getComputedStyle(canvas).overflow === "hidden" && canvas.getBoundingClientRect().right <= c.right + 0.5 && canvas.getBoundingClientRect().left >= c.left - 0.5;
+        });
+        expect(spill, `${name}: the change is clipped to the console`).toBe(true);
         await page.waitForTimeout(900);
         const small = await d.evaluate((el) =>
           [...el.querySelectorAll("*")]
@@ -447,9 +517,9 @@ test.describe("seo benchmark · accessibility", () => {
         await page.waitForTimeout(900);
         expect(await scan(), `at ${viewport.width}, as loaded`).toEqual([]);
         // Each act at rest, with the questions open.
-        for (const name of ["Search", "Growth"] as const) {
+        for (const name of ["Search", "Tracking"] as const) {
           await tab(page, name).click();
-          await page.waitForTimeout(reduced ? 300 : 6_000);
+          await page.waitForTimeout(reduced ? 300 : 3_500);
           expect(await scan(), `at ${viewport.width}, ${name}`).toEqual([]);
         }
         await page.evaluate(() => document.querySelectorAll("details").forEach((el) => (el.open = true)));
