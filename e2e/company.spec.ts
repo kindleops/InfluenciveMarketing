@@ -14,7 +14,7 @@ const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 /** Pages whose hero is a short film with a play/pause control. */
 const FILMS = ["/build", "/automate", "/grow", "/capabilities", "/managed-services", "/approach", "/about", "/work"];
 /** Every page in the family. */
-const PAGES = [...FILMS, "/automations", "/architect", "/intelligence", "/start"];
+const PAGES = [...FILMS, "/automations", "/architect", "/intelligence", "/start", "/work/signpro", "/work/the-relaunch", "/work/this-website"];
 
 async function skipIntro(page: Page) {
   await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
@@ -111,6 +111,69 @@ test.describe("company pages", () => {
       }
     });
   }
+
+  test("at 320px every page is at most nine phone screens, with no visible text under 12px", async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await skipIntro(page);
+    for (const path of PAGES) {
+      await page.goto(path);
+      await traverse(page);
+      const screens = await page.evaluate(() => document.documentElement.scrollHeight / 844);
+      expect(screens, `${path} phone screens`).toBeLessThanOrEqual(9);
+      const small = await page.evaluate(() => {
+        const out: string[] = [];
+        const walk = document.createTreeWalker(document.querySelector("main")!, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          const el = n.parentElement;
+          if (!el || !n.textContent?.trim()) continue;
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          if (r.width <= 1 || r.height <= 1 || cs.visibility === "hidden" || parseFloat(cs.fontSize) === 0) continue;
+          if (parseFloat(cs.fontSize) < 12) out.push(`${n.textContent.trim().slice(0, 30)} @${cs.fontSize}`);
+        }
+        return out;
+      });
+      expect(small, `${path} text under 12px`).toEqual([]);
+    }
+  });
+
+  test("concept case files carry no timeline, and a case file steps through its captures", async ({ page }) => {
+    await skipIntro(page);
+    for (const slug of ["the-relaunch", "the-growth-engine", "the-operating-layer", "the-product-surface"]) {
+      await page.goto(`/work/${slug}`);
+      const text = await page.locator("main").innerText();
+      expect(text, slug).not.toMatch(/Timeline|\bweeks?\b|quarterly/i);
+    }
+    await page.goto("/work/agntei", { waitUntil: "networkidle" });
+    const rail = page.getByRole("list", { name: "Chapters" });
+    const first = await rail.locator('[aria-current="step"]').innerText();
+    await page.getByRole("button", { name: "Next step" }).click();
+    await expect(rail.locator('[aria-current="step"]')).not.toHaveText(first);
+    await expect(page.getByText(/^2 of \d+$/)).toBeVisible();
+  });
+
+  test("the lower benches switch their piece in place", async ({ page }) => {
+    await skipIntro(page);
+    for (const path of ["/build", "/capabilities", "/approach", "/about"]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      const tabs = page.locator("main [role=tablist]").last().getByRole("tab");
+      const second = tabs.nth(1);
+      await second.scrollIntoViewIfNeeded();
+      await second.click();
+      await expect(second, path).toHaveAttribute("aria-selected", "true");
+      const panel = page.locator(`#${await second.getAttribute("aria-controls")}`);
+      await expect(panel, path).toBeVisible();
+    }
+  });
+
+  test("the consultant page opens on a complete first turn, in the server HTML", async ({ request }) => {
+    const html = await (await request.get("/intelligence")).text();
+    expect(html).toContain("What does your business do, and what would you like to change?");
+    expect(html).toContain("Our team does a lot of manual work");
+    expect(html).not.toMatch(/>CONSULTANT</);
+  });
 
   test("a film played through to its end also passes axe", async ({ page }) => {
     test.setTimeout(90_000);
