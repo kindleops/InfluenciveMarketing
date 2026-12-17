@@ -1,0 +1,83 @@
+/*
+ * Motion for the service map's moments. Every element's resting style is
+ * its finished state; the animation only supplies the way there, starting
+ * at --at (ms from the moment's start) and holding its first frame until
+ * then (fill both). So with reduced motion, where the map turns animation
+ * off, each moment simply shows its finished state.
+ */
+.rise,
+.fade,
+.pop,
+.out,
+.sheet,
+.grow,
+.growY,
+.draw,
+.press,
+.mark,
+.drop,
+.swap {
+  animation-duration: var(--d, 420ms);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-delay: var(--at, 0ms);
+  animation-fill-mode: both;
+}
+
+.rise { animation-name: rise; }
+@keyframes rise {
+  from { opacity: 0; translate: 0 10px; }
+}
+.fade { animation-name: fade; }
+@keyframes fade {
+  from { opacity: 0; }
+}
+.pop { animation-name: pop; animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes pop {
+  from { opacity: 0; scale: 0.92; }
+}
+/* Leaves at --at: its resting state is gone. */
+.out { opacity: 0; animation-name: out; --d: 260ms; }
+@keyframes out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+/* A sheet that comes up from the bottom edge. */
+.sheet { animation-name: sheet; --d: 460ms; }
+@keyframes sheet {
+  from { translate: 0 calc(100% + 32px); }
+}
+.drop { animation-name: drop; animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1); }
+@keyframes drop {
+  from { opacity: 0; translate: 0 -14px; }
+}
+/* Bars and rules that grow to their value. */
+.grow { transform-origin: left center; animation-name: grow; --d: 700ms; }
+@keyframes grow {
+  from { scale: 0 1; }
+}
+.growY { transform-origin: center bottom; animation-name: growY; --d: 700ms; }
+@keyframes growY {
+  from { scale: 1 0; }
+}
+/* A line that draws itself: the path needs pathLength="1". */
+.draw { stroke-dasharray: 1; animation-name: draw; --d: 1100ms; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* A press: the control gives under the pointer and comes back. */
+.press { animation-name: press; --d: 300ms; }
+@keyframes press {
+  0%, 100% { scale: 1; }
+  40% { scale: 0.95; }
+}
+/* Takes on its marked colors at --at (set --mark-from for where it starts). */
+.mark { animation-name: mark; --d: 320ms; }
+@keyframes mark {
+  from { background-color: var(--mark-from, transparent); color: var(--mark-ink-from, inherit); border-color: var(--mark-line-from, currentColor); }
+}
+/* Arrives in place of what .out removes, a touch later. */
+.swap { animation-name: swap; --d: 320ms; }
+@keyframes swap {
+  from { opacity: 0; translate: 0 6px; }
+}

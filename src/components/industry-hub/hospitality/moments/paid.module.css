@@ -1,0 +1,258 @@
+/* An ad platform's campaign set-up: cool grays, one working blue, the feed ad beside it. */
+.app {
+  --a-ink: #17191d;
+  --a-soft: #5a606b;
+  --a-line: #e4e6ea;
+  --a-blue: #2457d6;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f3f4f6;
+  color: var(--a-ink);
+  font-family: var(--font-sans);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 50px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--a-line);
+  font-size: 0.8125rem;
+}
+.account { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.mono {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #1f3b5a;
+  color: #f2e7d3;
+  font-family: var(--hub-serif), serif;
+  font-size: 0.9375rem;
+}
+.crumb { color: var(--a-soft); }
+.crumb::before { content: "/"; margin-right: 16px; color: #b8bdc6; }
+.range { margin-left: auto; color: var(--a-soft); }
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+.box {
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--a-line);
+  border-radius: 10px;
+}
+.boxHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--a-soft);
+}
+.boxHead span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.goal { display: flex; flex-direction: column; margin-top: 2px; font-size: 0.9375rem; font-weight: 600; }
+.goal span { font-size: 0.8125rem; font-weight: 400; color: var(--a-soft); }
+
+.audiences { display: grid; gap: 2px; margin: 6px 0 0; padding: 0; list-style: none; }
+.audiences li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.8125rem;
+}
+.check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #c9ced6;
+  background: #fff;
+}
+.check svg { opacity: 0; }
+.audiences li[data-on] .check { background: var(--a-blue); border-color: var(--a-blue); }
+.audiences li[data-on] .check svg { opacity: 1; }
+.audName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.audNote { font-size: 0.75rem; color: var(--a-soft); white-space: nowrap; }
+
+.budgets { min-height: 0; overflow: hidden; }
+.table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.table td { padding: 5px 0; border-top: 1px solid #f0f1f4; }
+.table tr:first-child td { border-top: 0; }
+.table td:nth-child(2) { color: var(--a-soft); font-size: 0.75rem; }
+.table td:last-child { text-align: right; font-weight: 600; }
+.edit { padding: 2px 6px; margin-right: -6px; border-radius: 5px; border: 1px solid var(--a-blue); background: #eef3ff; }
+
+/* The ad as it appears in a feed. */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ad {
+  background: #fff;
+  border: 1px solid var(--a-line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -16px rgb(20 24 30 / 0.4);
+}
+.adHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+}
+.adHead > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
+.adHead b { font-size: 0.8125rem; font-weight: 600; }
+.adHead small { font-size: 0.75rem; color: var(--a-soft); }
+.adImage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #222;
+}
+.adImage picture { position: absolute; inset: 0; }
+.adImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.adCopy {
+  display: grid;
+  padding: 9px 12px 4px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.adCopy > * { grid-area: 1 / 1; }
+.adPlace { display: grid; }
+.adPlace > * { grid-area: 1 / 1; }
+.adCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 12px 12px;
+  padding: 7px 7px 7px 10px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  font-size: 0.75rem;
+  color: var(--a-soft);
+}
+.adBtn {
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--a-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.thumbs {
+  --t-w: 64px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--t-w));
+  gap: 8px;
+}
+.thumb {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--a-line);
+}
+.thumb picture { display: contents; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ring {
+  position: absolute;
+  top: -3px;
+  left: calc(var(--t-w) + 8px - 3px);
+  width: calc(var(--t-w) + 6px);
+  height: 50px;
+  border: 2px solid var(--a-blue);
+  border-radius: 10px;
+  animation: ring var(--d) var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes ring {
+  from { translate: calc((var(--t-w) + 8px) * -1) 0; }
+}
+
+/* Sending the set-up for approval: a person signs off before anything spends. */
+.review { align-self: flex-start; }
+.review > span {
+  display: grid;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--a-ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.review > span > * { grid-area: 1 / 1; }
+
+@container moment (max-width: 600px) {
+  .top { height: 42px; padding: 0 12px; gap: 10px; }
+  .crumb { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 10px; gap: 10px; }
+  .main { gap: 8px; }
+  .box:first-child, .budgets { display: none; }
+  .audiences li:nth-child(n + 2):not(:last-child) { display: none; }
+  .audNote { display: none; }
+  .side { flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  .ad { flex: 1; min-width: 0; }
+  .adImage { aspect-ratio: 5 / 2; }
+  .adHead { padding: 7px 10px; }
+  .adCopy { font-size: 0.75rem; padding: 7px 10px 2px; }
+  .adCta { margin: 4px 10px 10px; }
+  .thumbs { --t-w: 52px; grid-template-columns: var(--t-w); grid-auto-rows: 44px; }
+  .ring { left: -3px; top: calc(44px + 8px - 3px); width: calc(var(--t-w) + 6px); animation-name: ringDown; }
+  .review { display: none; }
+}
+@keyframes ringDown {
+  from { translate: 0 -52px; }
+}
+
+@container moment (max-width: 340px) {
+  .adCopy { display: none; }
+}
+
+/* A short frame (a tablet, a narrow desktop column): fewer rows, a wider ad photograph. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .table tr:nth-child(n + 4) { display: none; }
+  .audiences li:nth-child(2) { display: none; }
+  .adImage { aspect-ratio: 5 / 2; }
+}
+/* Shorter still (the stage on a tablet): two budget rows. */
+@container moment (max-height: 440px) and (min-width: 601px) {
+  .table tr:nth-child(n + 3) { display: none; }
+}

@@ -1,0 +1,196 @@
+/* A social scheduling tool: warm white and ink, with each post's own picture. */
+.app {
+  --s-ink: #1c1a17;
+  --s-soft: #5f5a52;
+  --s-line: #e8e3da;
+  --s-gap: 8px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #faf8f4;
+  color: var(--s-ink);
+  font-family: var(--font-sans);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 50px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--s-line);
+  background: #fff;
+  font-size: 0.8125rem;
+}
+.brand { font-family: var(--hub-serif), serif; font-size: 1.125rem; }
+.filter { padding: 4px 10px; border: 1px solid var(--s-line); border-radius: 8px; color: var(--s-soft); white-space: nowrap; }
+.views {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f1ede6;
+  color: var(--s-soft);
+}
+.views span { padding: 4px 10px; border-radius: 6px; }
+.views [data-on] { background: #fff; color: var(--s-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.range { margin-left: auto; color: var(--s-soft); }
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  min-height: 0;
+}
+.week {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-gap);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.col { display: flex; flex-direction: column; min-width: 0; }
+.dayHead { font-size: 0.75rem; color: var(--s-soft); padding: 0 2px 8px; }
+.dayHead b { margin-left: 2px; font-size: 0.875rem; font-weight: 600; color: var(--s-ink); }
+.col[data-day="Thu"] .dayHead b { color: #8a3a1f; }
+.cell {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.7);
+  border: 1px dashed #e3ddd2;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--s-line);
+  box-shadow: 0 1px 2px rgb(30 25 20 / 0.06);
+}
+.card[data-on] { border-color: #8a3a1f; box-shadow: 0 0 0 1px #8a3a1f; }
+.thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #2a2420;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cardText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cardTitle { font-size: 0.8125rem; font-weight: 600; line-height: 1.25; }
+.cardMeta { font-size: 0.75rem; color: var(--s-soft); }
+
+/* The drag: Tuesday to Thursday, two columns, lifted on the way. */
+.drag {
+  position: relative;
+  z-index: 3;
+  animation: drag var(--d) var(--at) both cubic-bezier(0.45, 0, 0.2, 1);
+}
+@keyframes drag {
+  /* Two columns back: each is the card's width plus the cell's padding and border (14px) and the gap. */
+  0%, 10% { translate: calc(-200% - 2 * var(--s-gap) - 28px) 0; }
+  100% { translate: 0 0; }
+}
+.lift { border-radius: 8px; animation: lift var(--d) var(--at) both ease; }
+@keyframes lift {
+  0% { scale: 1; box-shadow: none; }
+  12%, 86% { scale: 1.05; box-shadow: 0 16px 30px -12px rgb(40 20 20 / 0.45); rotate: -1.5deg; }
+  100% { scale: 1; box-shadow: none; rotate: 0deg; }
+}
+
+.toast {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #1c1a17;
+  color: #f7f3ec;
+  font-size: 0.8125rem;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-left: 1px solid var(--s-line);
+  background: #f3efe8;
+}
+.phone {
+  width: 100%;
+  max-width: 216px;
+  border-radius: 18px;
+  background: #fff;
+  padding: 10px 10px 12px;
+  box-shadow: 0 18px 36px -20px rgb(30 20 10 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.handle { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; }
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2c3a2f;
+  color: #f4e7d7;
+  font-family: var(--hub-serif), serif;
+  font-size: 0.75rem;
+}
+.tile {
+  aspect-ratio: 4 / 5;
+  margin-top: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1a1512;
+}
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.caption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; }
+.caption b { font-weight: 600; }
+.when {
+  display: grid;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--s-line);
+  font-size: 0.75rem;
+  color: var(--s-soft);
+}
+.when > * { grid-area: 1 / 1; }
+
+/* A tablet: the whole week across the frame, without the post preview beside it. */
+@container moment (min-width: 601px) and (max-width: 820px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .preview { display: none; }
+}
+
+@container moment (max-width: 600px) {
+  .top { height: 42px; padding: 0 12px; gap: 12px; }
+  .range, .filter { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .preview { display: none; }
+  .week { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; }
+  .col:not([data-day="Tue"], [data-day="Wed"], [data-day="Thu"]) { display: none; }
+  /* Three narrow days: one post each, so the moved post and the note under it have the room. */
+  .col[data-day="Tue"] .cell > .card,
+  .col[data-day="Thu"] .cell > .card,
+  .col[data-day="Wed"] .cell > .card:nth-child(n + 2) { display: none; }
+  .toast { bottom: 12px; }
+}
+
+@container moment (max-width: 340px) {
+  .views { display: none; }
+  .toast { font-size: 0.75rem; }
+  .cardMeta { display: none; }
+}

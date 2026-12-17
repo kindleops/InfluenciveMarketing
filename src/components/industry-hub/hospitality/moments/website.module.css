@@ -1,0 +1,225 @@
+/* A hotel group's own site: warm paper, deep green, the house serif for the name. */
+.site {
+  --wm-ink: #1d2420;
+  --wm-soft: #5a615c;
+  --wm-green: #24392f;
+  --wm-line: rgb(29 36 32 / 0.12);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  background: #f7f3ea;
+  color: var(--wm-ink);
+  font-family: var(--font-sans);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 50px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--wm-line);
+}
+.brand {
+  font-family: var(--hub-serif), "Times New Roman", serif;
+  font-size: 1.3rem;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.brand span { font-size: 0.95rem; color: var(--wm-soft); }
+.menu { display: flex; gap: 20px; font-size: 0.8125rem; color: var(--wm-soft); white-space: nowrap; }
+.signin { font-size: 0.8125rem; color: var(--wm-green); }
+
+/* ---- The search -------------------------------------------------------- */
+.search {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr 0.8fr auto;
+  align-items: stretch;
+  margin: 16px 22px 0;
+  border: 1px solid var(--wm-line);
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px -18px rgb(20 24 20 / 0.35);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 8px 14px;
+  min-width: 0;
+}
+.field + .field { border-left: 1px solid var(--wm-line); }
+.label { font-size: 0.75rem; color: var(--wm-soft); }
+.value { display: grid; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+.value > *, .count > *, .resultsHead > span:first-child > * { grid-area: 1 / 1; }
+.go {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--wm-green);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.count { display: inline-grid; }
+
+/* The destination list: open between the click on the field and the choice. */
+.regions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 248px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 40px -18px rgb(20 24 20 / 0.45), 0 0 0 1px rgb(29 36 32 / 0.08);
+  opacity: 0;
+  animation: menu 760ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes menu {
+  0% { opacity: 0; translate: 0 -6px; }
+  16%, 82% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -2px; }
+}
+.region {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+.region span { color: var(--wm-soft); font-variant-numeric: tabular-nums; }
+.region[data-pick] { background: rgb(36 57 47 / 0.1); }
+
+/* ---- The results ------------------------------------------------------- */
+.results {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 22px 0;
+}
+.resultsHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.resultsHead > span:first-child { display: grid; }
+.sort { font-weight: 400; color: var(--wm-soft); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  min-height: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--wm-line);
+}
+.card[data-pick] { border-color: var(--wm-green); --mark-from: #fffdf8; }
+.cardImg { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #1b1d1b; }
+.cardImg picture { position: absolute; inset: 0; }
+.cardImg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cardBody { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
+.cardName { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.2rem; line-height: 1.15; }
+.cardPlace { font-size: 0.75rem; color: var(--wm-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardFoot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.price { font-size: 0.9375rem; font-weight: 600; }
+.select { display: inline-block; border-radius: 999px; color: var(--wm-green); }
+.select > span {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--wm-green);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+.card[data-pick] .select { background: var(--wm-green); color: #fff; --mark-from: transparent; --mark-ink-from: var(--wm-green); }
+
+/* ---- The hold ---------------------------------------------------------- */
+.tray {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 12px;
+  background: var(--wm-green);
+  color: #f7f3ea;
+  box-shadow: 0 18px 40px -16px rgb(10 20 14 / 0.6);
+}
+.trayText { display: flex; flex-direction: column; gap: 2px; margin-right: auto; min-width: 0; }
+.trayText strong { font-size: 0.875rem; font-weight: 600; }
+.trayText span { font-size: 0.8125rem; color: rgb(247 243 234 / 0.78); }
+.trayTotal { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.5rem; }
+.trayGo {
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #f7f3ea;
+  color: var(--wm-green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* A short frame (a tablet, a narrow desktop column): smaller pictures. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .cardImg { aspect-ratio: 5 / 2; }
+  .menu span:nth-child(3) { display: none; }
+}
+
+/* ---- The site on a phone ---------------------------------------------- */
+/*
+ * One search row (the dates travel in the hold), two hotels, and the hold
+ * in the flow below them, so it never lands on a card or its Select.
+ */
+@container moment (max-width: 600px) {
+  .site { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .nav { height: 44px; padding: 0 14px; }
+  .menu { display: none; }
+  .brand { font-size: 1.15rem; }
+  .brand span { display: none; }
+  .search { grid-template-columns: minmax(0, 1fr) auto; margin: 10px 12px 0; }
+  .field { padding: 6px 10px; }
+  .field:nth-child(2),
+  .field:nth-child(3) { display: none; }
+  .go { grid-column: 2; grid-row: 1; justify-content: center; }
+  .regions { width: 220px; }
+  .results { padding: 10px 12px 0; }
+  .sort { display: none; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+  .cards > li:nth-child(n + 3) { display: none; }
+  .card { flex-direction: row; }
+  .cardImg { flex: none; width: 92px; aspect-ratio: auto; }
+  .cardBody { flex: 1; padding: 10px 10px 10px 12px; }
+  .cardName { font-size: 1.05rem; }
+  .cardFoot { margin-top: 6px; }
+  .tray { position: relative; left: auto; right: auto; bottom: auto; margin: 12px; gap: 10px; padding: 10px 12px 10px 14px; }
+  .trayText strong { font-size: 0.8125rem; }
+  .trayText span { font-size: 0.75rem; }
+  .trayTotal { font-size: 1.25rem; }
+  .hold { display: none; }
+}
+@container moment (max-width: 340px) {
+  .cardPlace { display: none; }
+  .cardImg { width: 76px; }
+  .trayGo { display: none; }
+}

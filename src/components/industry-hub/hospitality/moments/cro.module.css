@@ -1,0 +1,163 @@
+/* An experimentation tool: white panels on cool gray, violet for the variant under test. */
+.app {
+  --c-ink: #17181c;
+  --c-soft: #595e68;
+  --c-line: #e3e5ea;
+  --c-lead: #5b3fd0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 0 0 16px;
+  background: #f2f3f6;
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--c-line);
+}
+.title { font-size: 0.875rem; font-weight: 600; }
+.status { display: grid; font-size: 0.8125rem; color: var(--c-soft); }
+.status > * { grid-area: 1 / 1; justify-self: end; white-space: nowrap; }
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 14px;
+  padding: 0 16px;
+  min-height: 0;
+}
+.variants {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+.variant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.variant[data-lead] { border-color: #cfc5f5; box-shadow: 0 0 0 1px #cfc5f5; }
+.vName { font-size: 0.75rem; font-weight: 600; color: var(--c-soft); }
+.variant[data-lead] .vName { color: var(--c-lead); }
+
+/* The booking panel as each visitor saw it. */
+.mock {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f7f3ea;
+  color: #1d2420;
+}
+.mockRoom { font-family: var(--hub-serif), serif; font-size: 1.125rem; }
+.mockPrice { margin-top: 4px; font-size: 0.8125rem; }
+.mockPrice b { font-family: var(--hub-serif), serif; font-size: 1.375rem; font-weight: 400; }
+.mockFine { font-size: 0.8125rem; color: #3f4641; }
+.mockBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  margin-top: 8px;
+  border-radius: 6px;
+  background: #24392f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.planHead { font-size: 0.75rem; font-weight: 600; color: var(--c-soft); }
+.planList { display: grid; gap: 0; margin-top: 6px; }
+.planList > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #eef0f3; }
+.planList > div:first-child { border-top: 0; }
+.planList dt { font-size: 0.8125rem; color: var(--c-soft); }
+.planList dd { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; }
+.seg { display: inline-flex; padding: 2px; border-radius: 8px; background: #f0f1f5; }
+.seg > span { padding: 3px 10px; border-radius: 6px; color: var(--c-soft); white-space: nowrap; }
+.seg > span[data-on] { background: #fff; color: var(--c-lead); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); --mark-from: transparent; }
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 16px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 12px;
+  background: #17181c;
+  color: #f3f2f8;
+}
+.resultText { display: grid; flex: 1; font-size: 0.8125rem; line-height: 1.4; }
+.resultText > * { grid-area: 1 / 1; }
+.ship > span {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #17181c;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A short frame (the desktop map's own frame among them): the panels drop the room name and tighten. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .app { gap: 12px; padding-bottom: 14px; }
+  .variant { padding: 10px 12px; gap: 6px; }
+  .mock { padding: 8px 12px; }
+  .mockRoom { display: none; }
+  .mockPrice { margin-top: 0; }
+  .mockBtn { height: 28px; margin-top: 6px; }
+}
+
+@container moment (max-width: 600px) {
+  .app { gap: 10px; padding-bottom: 10px; }
+  .top { padding: 10px 12px; }
+  .title { font-size: 0.8125rem; }
+  .status { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 0 10px; }
+  .variants { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+  .variant { padding: 8px; gap: 6px; }
+  .mock { padding: 8px 10px; }
+  .mockRoom { font-size: 0.9375rem; }
+  .mockPrice b { font-size: 1.125rem; }
+  .mockFine { font-size: 0.75rem; }
+  .mockBtn { height: 26px; font-size: 0.75rem; }
+  .plan { padding: 8px 12px; }
+  .planHead { display: none; }
+  .planList > div:first-child, .planList > div:nth-child(3), .planList > div:nth-child(4) { display: none; }
+  .planList > div { grid-template-columns: 80px minmax(0, 1fr); padding: 6px 0; }
+  .result { margin: 0 10px; padding: 8px 8px 8px 12px; gap: 8px; }
+  .resultText { font-size: 0.75rem; }
+  .ship > span { height: 32px; padding: 0 10px; font-size: 0.75rem; }
+}
+
+@container moment (max-width: 340px) {
+  .vName { display: none; }
+  .seg > span:first-child { display: none; }
+  .mockRoom { font-size: 0.8125rem; }
+  .mockPrice { font-size: 0.75rem; }
+  .mockPrice b { font-size: 1rem; }
+}

@@ -1,0 +1,135 @@
+/* A CRM's guest view: soft stone, ink, and the hotel's own green in the email. */
+.app {
+  --l-ink: #1b1d1f;
+  --l-soft: #5c6166;
+  --l-line: #e4e2dd;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  background: #f6f5f2;
+  color: var(--l-ink);
+  font-family: var(--font-sans);
+}
+.profile {
+  padding: 20px 18px;
+  border-right: 1px solid var(--l-line);
+  background: #fff;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #24392f;
+  color: #f1eadb;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.name { margin-top: 10px; font-size: 1rem; font-weight: 600; }
+.where { font-size: 0.75rem; color: var(--l-soft); }
+.facts { margin-top: 14px; }
+.facts > div { padding: 8px 0; border-top: 1px solid var(--l-line); }
+.facts dt { font-size: 0.75rem; color: var(--l-soft); }
+.facts dd { font-size: 0.8125rem; }
+
+.main {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 18px 20px;
+  min-width: 0;
+  gap: 10px;
+}
+.journeyHead { font-size: 0.875rem; font-weight: 600; }
+.journeyHead span { margin-left: 8px; font-weight: 400; font-size: 0.75rem; color: var(--l-soft); }
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--l-line);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-top: 1px solid #efede8;
+  font-size: 0.8125rem;
+}
+.row:first-child { border-top: 0; }
+.select {
+  position: absolute;
+  inset: 0;
+  background: #eef3ef;
+  box-shadow: inset 2px 0 0 #24392f;
+}
+.rowTitle, .rowWhen { position: relative; }
+.rowWhen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--l-soft);
+  white-space: nowrap;
+}
+.tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e5efe8;
+  color: #1f5236;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.preview {
+  position: relative;
+  display: grid;
+  min-height: 0;
+}
+.mail {
+  grid-area: 1 / 1;
+  align-self: start;
+  padding: 16px 18px;
+  background: #fffdf8;
+  border: 1px solid var(--l-line);
+  border-top: 3px solid #24392f;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px -22px rgb(20 30 25 / 0.5);
+}
+.from { font-size: 0.75rem; color: var(--l-soft); }
+.subject { font-family: var(--hub-serif), serif; font-size: 1.375rem; line-height: 1.1; color: #1d2420; }
+.body { margin-top: 8px; font-size: 0.8125rem; line-height: 1.55; color: #3b403c; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #24392f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .profile { display: none; }
+  .main { padding: 12px; gap: 8px; }
+  .row { padding: 8px 10px; font-size: 0.75rem; }
+  .row:first-child { display: none; }
+  .rowWhen { font-size: 0.75rem; }
+  .mail { padding: 12px 14px; }
+  .subject { font-size: 1.1875rem; }
+  .body { font-size: 0.75rem; }
+}
+
+@container moment (max-width: 340px) {
+  .row:nth-child(2) { display: none; }
+}

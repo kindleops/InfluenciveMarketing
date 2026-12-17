@@ -1,0 +1,158 @@
+/* A workflow tool's run view: white, slate type, one green for done and amber for a person's call. */
+.app {
+  --w-ink: #191c20;
+  --w-soft: #5b616b;
+  --w-line: #e5e7eb;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #fbfbfa;
+  color: var(--w-ink);
+  font-family: var(--font-sans);
+}
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 20px 13px;
+  border-bottom: 1px solid var(--w-line);
+  background: #fff;
+}
+.name { font-size: 0.875rem; font-weight: 600; }
+.flow { font-size: 0.8125rem; color: var(--w-soft); }
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 0;
+}
+.mail {
+  position: relative;
+  padding: 18px 20px;
+  border-right: 1px solid var(--w-line);
+  background: #f4f4f2;
+  overflow: hidden;
+}
+.mailHead { display: flex; flex-direction: column; gap: 2px; font-size: 0.8125rem; }
+.mailHead b { font-weight: 600; }
+.mailHead span { color: var(--w-soft); }
+.mailBody { margin-top: 10px; font-size: 0.8125rem; line-height: 1.55; color: #33373d; }
+
+/* The proposal, as a page laid over the email once drafted. */
+.doc {
+  position: absolute;
+  left: 28px;
+  right: 20px;
+  bottom: -8px;
+  padding: 16px 18px 20px;
+  background: #fff;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 -10px 30px -18px rgb(20 24 30 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.05);
+  rotate: -1.2deg;
+}
+.docTitle { font-family: var(--hub-serif), serif; font-size: 1.375rem; }
+.docSub { font-size: 0.75rem; color: var(--w-soft); }
+.docLines { margin-top: 10px; }
+.docLines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--w-line);
+  font-size: 0.75rem;
+}
+.docLines dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 14px;
+}
+/* The run's spine. */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 8.5px;
+  top: 22px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--w-line);
+}
+.state { position: relative; width: 18px; height: 18px; }
+.state > * { position: absolute; inset: 0; }
+.dot {
+  border-radius: 50%;
+  border: 1.5px solid #c3c8cf;
+  background: #fff;
+}
+.text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.system {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #eef0f3;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--w-soft);
+}
+.detail { font-size: 0.75rem; color: var(--w-soft); }
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 8px;
+  background: #fbf4e4;
+  border: 1px solid #ecd9a8;
+}
+.gateText { grid-area: 1 / 1; font-size: 0.8125rem; color: #6a4b10; }
+/* Once approved, the note takes the whole width the button gave up. */
+.gateDone { grid-area: 1 / 1 / 2 / 3; font-size: 0.8125rem; color: #6a4b10; }
+.gateBtn { grid-area: 1 / 2; }
+.gateBtn > span {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #191c20;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@container moment (max-width: 600px) {
+  .top { padding: 11px 12px 10px; flex-direction: column; gap: 0; }
+  .flow { font-size: 0.75rem; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .mail { display: none; }
+  .steps { padding: 12px; }
+  .step { padding-bottom: 11px; }
+}
+
+@container moment (max-width: 340px) {
+  .flow { display: none; }
+  .detail { font-size: 0.75rem; }
+  .step:nth-child(2) .detail, .step:nth-child(4) .detail { display: none; }
+  .step { padding-bottom: 9px; }
+  .gate { padding: 6px 8px; }
+}
