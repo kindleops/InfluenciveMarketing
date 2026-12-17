@@ -512,7 +512,10 @@
   .glide span { height: 44px; min-width: 0; font-size: 0.9375rem; }
 }
 @media (max-width: 360px) {
-  .board { --h: 200px; --rail: 44px; padding: 12px; gap: 10px; }
+  /* The ad a little shorter; the story's thumbnail is cropped to the others' shape, so the three still fit beside it. */
+  .board { --h: 182px; --rail: 44px; padding: 12px; gap: 10px; }
+  .thumb[data-slot="story"] span { aspect-ratio: 4 / 5; }
+  .thumb[data-slot="story"] svg { height: auto; }
   .note { min-height: 4.2em; }
   .desc { display: none; }
 }

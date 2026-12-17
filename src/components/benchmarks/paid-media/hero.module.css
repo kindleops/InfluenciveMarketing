@@ -69,9 +69,18 @@
   .lead { margin-top: 14px; }
   .actions { margin-top: 18px; }
 }
-/* Narrow phones: the headline keeps the two lines it has at 390 (sized to
-   the column), so "Start a project" stays above the board and the board
-   still ends inside the first screen. */
+/* Narrow phones: the headline keeps the system's 40px floor and is let
+   run to three lines; at 320 the room comes from the spacing round it and
+   a slightly shorter ad on the board (board.module.css), so
+   "Start a project" stays above the board and the board still ends inside
+   the first screen. */
 @media (max-width: 379px) {
-  .h1 { font-size: calc((100vw - 2 * var(--k-gutter)) * 0.117); }
+  .h1 { font-size: 2.5rem; }
+}
+@media (max-width: 359px) {
+  .hero { padding-top: calc(var(--header-h) + 6px); }
+  .h1 { line-height: 0.96; }
+  .wrap { gap: 14px; }
+  .lead { margin-top: 10px; }
+  .actions { margin-top: 12px; }
 }
