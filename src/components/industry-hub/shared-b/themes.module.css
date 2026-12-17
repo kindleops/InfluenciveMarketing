@@ -1,0 +1,42 @@
+/*
+ * Each hub's temperature: the hero's falloff and the offer card's lines
+ * (--hub-warm, an "r g b" triplet), the offer's group titles
+ * (--hub-accent) and its title and lit names (--hub-accent-ink), and the
+ * lamp over the paper section (--hub-lamp). Read by ../hub.module.css,
+ * which falls back to the hospitality hub's warm light without them.
+ */
+.fintech {
+  --hub-serif: var(--font-newsreader), Georgia, serif;
+  --hub-warm: 200 214 236;
+  --hub-accent: #c7d3e4;
+  --hub-accent-ink: #eef2f7;
+  --hub-lamp: 244 247 252;
+}
+.law {
+  --hub-serif: var(--font-newsreader), Georgia, serif;
+  --hub-warm: 232 200 150;
+  --hub-accent: #dcc39a;
+  --hub-accent-ink: #f2e8d6;
+  --hub-lamp: 255 240 214;
+}
+.realEstate {
+  --hub-serif: var(--font-editorial), "Times New Roman", serif;
+  --hub-warm: 214 200 186;
+  --hub-accent: #dfc8b2;
+  --hub-accent-ink: #f4ebe2;
+  --hub-lamp: 255 242 228;
+}
+.multi {
+  --hub-serif: var(--font-newsreader), Georgia, serif;
+  --hub-warm: 176 214 218;
+  --hub-accent: #b7dcdc;
+  --hub-accent-ink: #ecf6f6;
+  --hub-lamp: 236 248 248;
+}
+.dental {
+  --hub-serif: var(--font-newsreader), Georgia, serif;
+  --hub-warm: 206 226 218;
+  --hub-accent: #c4dccf;
+  --hub-accent-ink: #eef6f2;
+  --hub-lamp: 246 252 249;
+}

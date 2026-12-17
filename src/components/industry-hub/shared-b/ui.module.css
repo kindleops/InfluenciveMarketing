@@ -1,0 +1,148 @@
+/*
+ * The parts every light product screen in these hubs is made of: a frame
+ * filling the moment, a top bar, controls, fields, tags with words in
+ * them, tables. Each product sets its own identity through the variables
+ * (ground, ink, line, accent, radius, face) and adds its own layout in its
+ * moment's module, so a law firm's intake screen and a brokerage's search
+ * never look like the same app with the words swapped.
+ */
+.app {
+  --u-bg: #fff;
+  --u-panel: #fff;
+  --u-ink: #17191d;
+  --u-soft: #5b6068;
+  --u-line: rgb(23 25 29 / 0.1);
+  --u-accent: #1f4fd1;
+  --u-on-accent: #fff;
+  --u-r: 8px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  background: var(--u-bg);
+  color: var(--u-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+/* The product's top bar. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--u-line);
+  background: var(--u-panel);
+  white-space: nowrap;
+  min-width: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 0.9375rem;
+}
+.nav { display: flex; gap: 16px; color: var(--u-soft); min-width: 0; overflow: hidden; }
+.nav [data-on] { color: var(--u-ink); font-weight: 550; }
+.push { margin-left: auto; }
+
+/* Controls. */
+.btn,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--u-r);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.btn { background: var(--u-accent); color: var(--u-on-accent); }
+.ghost { border: 1px solid var(--u-line); background: var(--u-panel); color: var(--u-ink); }
+
+/* A field: its label over its value. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.label { font-size: 0.75rem; color: var(--u-soft); }
+.input {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--u-line);
+  border-radius: calc(var(--u-r) - 2px);
+  background: var(--u-panel);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A tag: a word on a tint, never a dot without a word. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  white-space: nowrap;
+  background: rgb(23 25 29 / 0.06);
+  color: var(--u-ink);
+}
+.tag[data-t="ok"] { background: #dcefe2; color: #17552f; }
+.tag[data-t="warn"] { background: #f8ead0; color: #6b4708; }
+.tag[data-t="info"] { background: #e1e8fb; color: #1d3c8f; }
+.tag[data-t="bad"] { background: #f8e0dc; color: #86251a; }
+
+/* A small section heading inside a product. */
+.h {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--u-soft);
+}
+
+/* Rows of a table drawn with grid (set the columns per table). */
+.rows { display: grid; }
+.rows > * {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 2px;
+  border-top: 1px solid var(--u-line);
+}
+.rows > *:first-child { border-top: 0; }
+.th { font-size: 0.75rem; color: var(--u-soft); font-weight: 550; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.soft { color: var(--u-soft); }
+.clip { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* Two states in one place: the one before and the one after (m.out / m.swap). */
+.stack { display: inline-grid; }
+.stack > * { grid-area: 1 / 1; }
+
+/* A check mark in a ring, for done work. */
+.done {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1f7a45;
+  color: #fff;
+}

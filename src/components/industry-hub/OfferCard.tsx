@@ -18,7 +18,7 @@ import s from "./hub.module.css";
 export type OfferWhere = Record<string, { id: string; label: string }>;
 export const HUB_SHOW = "hub:show";
 
-export function OfferCard({ where, children }: { where: OfferWhere; children: ReactNode }) {
+export function OfferCard({ where, hint: rest, children }: { where: OfferWhere; hint?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [entry, setEntry] = useState<"rest" | "armed" | "seen">("rest");
   const [hint, setHint] = useState<{ name: string; id: string; label: string } | null>(null);
@@ -65,7 +65,7 @@ export function OfferCard({ where, children }: { where: OfferWhere; children: Re
               {hint.name}: at work in the map above, in <b>{hint.label}</b>.
             </>
           ) : (
-            "Every course is at work in the map above."
+            (rest ?? "Every course is at work in the map above.")
           )}
         </p>
         <button type="button" className={s.cardShow} onClick={show}>

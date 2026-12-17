@@ -1,0 +1,99 @@
+/*
+ * The hero's light, per industry (Ambient.tsx). Each sits under the hub's
+ * own falloff (.light::before / ::after, tinted by --hub-warm), soft at the
+ * edges, and drifts by a few pixels over half a minute.
+ */
+.room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.panes {
+  position: absolute;
+  display: grid;
+  filter: blur(14px);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+.panes span { border-radius: 2px; }
+@keyframes drift {
+  from { translate: 0 0; }
+  to { translate: 24px 8px; }
+}
+
+/* A curtain wall: tall bars, cool, falling from the upper right across the back wall. */
+.room[data-kind="glass"] .panes {
+  top: -4%;
+  left: 30%;
+  width: 980px;
+  height: 900px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 34px;
+  transform: perspective(1400px) rotateY(24deg) skewX(16deg);
+  transform-origin: top right;
+}
+.room[data-kind="glass"] .panes span { background: linear-gradient(180deg, rgb(206 220 240 / 0.15), rgb(206 220 240 / 0.04)); }
+.room[data-kind="glass"] .panes span:nth-child(3n) { background: linear-gradient(180deg, rgb(206 220 240 / 0.09), rgb(206 220 240 / 0.02)); }
+
+/* Venetian blinds: thin warm slats, low and raking, the way late sun lies across a wall. */
+.room[data-kind="blinds"] .panes {
+  top: 14%;
+  left: 34%;
+  width: 760px;
+  height: 640px;
+  grid-template-rows: repeat(11, 1fr);
+  gap: 20px;
+  transform: perspective(1200px) rotateY(-30deg) skewY(-10deg);
+  transform-origin: top left;
+  filter: blur(10px);
+}
+.room[data-kind="blinds"] .panes span { background: linear-gradient(90deg, rgb(236 206 160 / 0.2), rgb(236 206 160 / 0.06)); }
+
+/* A picture window at blue hour: three wide panes over three, cool on the far wall. */
+.room[data-kind="dusk"] .panes {
+  top: 8%;
+  left: 38%;
+  width: 860px;
+  height: 620px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1.6fr 1fr;
+  gap: 26px;
+  transform: perspective(1300px) rotateY(-26deg) rotateZ(-6deg);
+  transform-origin: top left;
+}
+.room[data-kind="dusk"] .panes span { background: linear-gradient(170deg, rgb(178 196 228 / 0.16), rgb(220 196 170 / 0.07)); }
+
+/* Frosted north light: three tall, even panes, no sun in them. */
+.room[data-kind="daylight"] .panes {
+  top: -6%;
+  left: 44%;
+  width: 640px;
+  height: 760px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  transform: perspective(1200px) rotateY(-20deg);
+  transform-origin: top left;
+  filter: blur(22px);
+}
+.room[data-kind="daylight"] .panes span { background: linear-gradient(180deg, rgb(222 236 232 / 0.13), rgb(222 236 232 / 0.03)); }
+
+/* Light off the water, on the ceiling over the stage: a moving net, faint, masked to the room's upper half. */
+.caustic {
+  position: absolute;
+  top: -6%;
+  left: 18%;
+  width: 92%;
+  height: 70%;
+  opacity: 0.16;
+  transform: perspective(900px) rotateX(48deg);
+  transform-origin: top center;
+  filter: blur(1.2px);
+  mask-image: radial-gradient(60% 70% at 50% 20%, #000, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panes { animation: none; }
+}
+@media (max-width: 860px) {
+  .room[data-kind] .panes { left: -12%; top: 22%; width: 560px; height: 620px; }
+  .caustic { left: -20%; width: 140%; }
+}
