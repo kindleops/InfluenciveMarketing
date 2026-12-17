@@ -1,0 +1,37 @@
+/* A funnel and the variant planned from it. */
+.app {
+  --p-bg: #f6f6f4;
+  --p-ink: #1a1d21;
+  --p-soft: #575c63;
+  --p-line: #e0e0dc;
+  --p-accent: #24527a;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; padding: 18px 20px; min-height: 0; overflow: hidden; }
+.funnel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step { display: grid; grid-template-columns: 96px minmax(0, 1fr) 32px; gap: 12px; align-items: center; }
+.sName { font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.track { height: 22px; border-radius: 4px; background: #ebebe7; overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 4px; background: #7d8a96; }
+.step[data-drop] .fill { background: #b5542f; }
+.step[data-drop] .sName { color: #8d3a1c; }
+.sNum { justify-self: end; font-weight: 650; font-variant-numeric: tabular-nums; }
+.plan { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; }
+.pHead { font-weight: 650; }
+.order { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; list-style: decimal; font-size: 0.75rem; }
+.order li[data-moved] { color: #1d466a; font-weight: 600; }
+.goal { font-size: 0.75rem; display: flex; gap: 8px; flex-wrap: wrap; }
+.go { margin-top: auto; align-self: flex-start; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; gap: 10px; }
+  .funnel { gap: 6px; }
+  .step { grid-template-columns: 84px minmax(0, 1fr) 26px; gap: 8px; }
+  .track { height: 14px; }
+  .plan { padding: 10px 12px; gap: 6px; }
+  .goal { display: none; }
+  .order { gap: 2px; }
+}
+@container moment (max-width: 340px) {
+  .funnel > p:first-child { display: none; }
+}

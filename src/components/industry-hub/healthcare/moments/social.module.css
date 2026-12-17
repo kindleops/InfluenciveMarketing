@@ -1,0 +1,37 @@
+/* A social inbox: the post on the left, the comment and the saved reply on the right. */
+.app {
+  --p-bg: #f2f3f5;
+  --p-ink: #1b1e23;
+  --p-soft: #575d66;
+  --p-line: #dfe2e6;
+  --p-accent: #24527a;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.post { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); line-height: 1.45; min-width: 0; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.who small { font-size: 0.75rem; color: var(--p-soft); }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #24527a; color: #fff; font-family: var(--h-brand, serif); font-size: 1.125rem; }
+.photo { position: relative; flex: 1; min-height: 90px; border-radius: 8px; background: linear-gradient(180deg, #cfd9e2 0 62%, #b9b3a6 62%); overflow: hidden; }
+.door { position: absolute; left: 18%; bottom: 38%; width: 30%; height: 50%; background: linear-gradient(90deg, #8fa6b9, #a9bccb); border: 3px solid #1d466a; border-bottom: 0; }
+.hoursCard { position: absolute; right: 12%; top: 22%; padding: 6px 10px; border-radius: 4px; background: #fdfcf9; color: #1d466a; font-family: var(--h-brand, serif); font-size: 1rem; box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.3); }
+.thread { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.comment { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.initial { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e7e2d8; font-weight: 650; font-size: 0.75rem; }
+.commentBody { line-height: 1.45; min-width: 0; }
+.hidden { color: var(--p-soft); font-weight: 600; font-size: 0.75rem; align-self: center; }
+.flag { font-size: 0.75rem; font-weight: 600; color: #7a4a0c; padding: 6px 10px; border-radius: 6px; background: #fbf1e1; }
+.reply { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px dashed #aab6c2; line-height: 1.45; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .post { padding: 10px 12px; gap: 6px; font-size: 0.75rem; }
+  .post .who, .photo { display: none; }
+  .reply > p:first-child { display: none; }
+  .reply { font-size: 0.75rem; }
+}
+@container moment (max-width: 340px) {
+  .post { display: none; }
+}

@@ -1,0 +1,45 @@
+/* A search page with its map on the left; the locations manager on the right. */
+.app {
+  --p-bg: #ffffff;
+  --p-ink: #1d2126;
+  --p-soft: #5a6068;
+  --p-line: #e3e5e8;
+  --p-accent: #24527a;
+}
+.query { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid #dfe1e5; box-shadow: 0 1px 4px rgb(0 0 0 / 0.06); max-width: 460px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 14px 18px; min-height: 0; overflow: hidden; }
+.results { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.map { position: relative; height: 150px; border-radius: 10px; background: #e9eee8; overflow: hidden; }
+.road { position: absolute; left: -10%; right: -10%; height: 9px; background: #fff; }
+.roadV { position: absolute; top: -10%; bottom: -10%; left: 55%; width: 8px; background: #fff; rotate: 6deg; }
+.pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #b23a32; border: 2px solid #fff; translate: -50% -100%; }
+.pin[data-on] { width: 22px; height: 22px; background: #1d466a; }
+.pack { display: flex; flex-direction: column; }
+.pack li { display: flex; flex-direction: column; gap: 1px; padding: 9px 2px; border-bottom: 1px solid var(--p-line); line-height: 1.35; }
+.first b { color: #1a0dab; font-weight: 500; }
+.meta { font-size: 0.75rem; color: var(--p-soft); }
+.hours { font-size: 0.75rem; color: #8a3a0a; }
+.ok { color: #1e6a3a; font-weight: 600; }
+.manager { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #f6f7f8; border: 1px solid var(--p-line); min-width: 0; }
+.mHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.set { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); font-size: 0.75rem; }
+.set span { color: var(--p-soft); }
+.profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 4px 2px; }
+.profiles li { display: flex; justify-content: space-between; gap: 6px; font-size: 0.75rem; white-space: nowrap; }
+.profiles li > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.state { color: var(--p-soft); }
+.done { color: #1e6a3a; font-weight: 600; }
+.go { align-self: flex-end; margin-top: auto; }
+
+@container moment (max-width: 600px) {
+  .query { padding: 6px 12px; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .map { height: 70px; }
+  .pack li:nth-child(2) { display: none; }
+  .manager { padding: 10px 12px; gap: 6px; }
+  .set:nth-of-type(2) { display: none; }
+  .profiles li:nth-child(n + 5) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .map { display: none; }
+}

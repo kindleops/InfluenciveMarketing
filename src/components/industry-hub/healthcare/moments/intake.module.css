@@ -1,0 +1,35 @@
+/* A work queue: the scanned page, blurred as a thumbnail, and the fields read from it. */
+.app {
+  --p-bg: #f3f4f6;
+  --p-ink: #1b1f24;
+  --p-soft: #565c65;
+  --p-line: #dde0e5;
+  --p-accent: #24527a;
+}
+.body { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 16px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.scan { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 18px 16px; border-radius: 4px; background: #fbfbf9; box-shadow: 0 12px 24px -18px rgb(20 30 40 / 0.5), 0 0 0 1px rgb(20 30 40 / 0.06); filter: blur(0.6px); overflow: hidden; }
+.head { width: 45%; height: 12px; margin-bottom: 8px; border-radius: 2px; background: #9aa3ad; }
+.line { height: 6px; border-radius: 2px; background: #c9ced4; }
+.sig { width: 36%; height: 16px; margin-top: auto; border-bottom: 1.5px solid #8a929c; }
+.scanBar { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: linear-gradient(180deg, rgb(36 82 122 / 0) 0, rgb(36 82 122 / 0.08) 50%, rgb(36 82 122 / 0) 100%); }
+.read { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); }
+.field > span { font-size: 0.75rem; color: var(--p-soft); padding-top: 1px; }
+.field > b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checks { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.check { padding: 6px 10px; border-radius: 6px; background: #fbf1e1; color: #6a4410; font-size: 0.75rem; font-weight: 600; }
+.check[data-ok] { background: #e5f1ea; color: #1e5a36; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; }
+.status { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.ok { color: #1e5a36; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .scan { display: none; }
+  .field { grid-template-columns: 100px minmax(0, 1fr); padding: 6px 10px; }
+  .field:nth-child(3) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .field:nth-child(2) { display: none; }
+}

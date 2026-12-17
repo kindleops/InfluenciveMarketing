@@ -1,0 +1,37 @@
+/* A lifecycle journey: the steps, the email, and the text that follows. */
+.app {
+  --p-bg: #f4f4f1;
+  --p-ink: #1b1f24;
+  --p-soft: #566069;
+  --p-line: #dedfda;
+  --p-accent: #24527a;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 150px; gap: 14px; padding: 16px 18px; align-items: start; min-height: 0; overflow: hidden; }
+.journey { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.steps { display: flex; flex-direction: column; gap: 6px; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); line-height: 1.35; }
+.when { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.rule { padding: 8px 10px; border-radius: 8px; border: 1px dashed #aab6c2; font-size: 0.75rem; line-height: 1.45; color: #2f3a45; }
+.test { align-self: flex-start; }
+.mail { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); box-shadow: 0 12px 30px -20px rgb(20 40 60 / 0.35); line-height: 1.5; min-width: 0; }
+.from { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.subject { font-family: var(--h-brand, serif); font-size: 1.5rem; line-height: 1.1; color: #1d466a; }
+.cta { align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: #24527a; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.foot { font-size: 0.75rem; color: var(--p-soft); }
+.phone { display: flex; align-items: flex-end; height: 230px; padding: 12px 8px; border-radius: 22px; background: #1d2125; box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.6); }
+.bubble { padding: 8px 10px; border-radius: 12px; background: #e8eaed; color: #1b1f24; font-size: 0.75rem; line-height: 1.4; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .phone, .rule { display: none; }
+  .steps li:nth-child(3) { display: none; }
+  .steps li { padding: 6px 10px; }
+  .mail { padding: 10px 12px; gap: 6px; font-size: 0.75rem; }
+  .subject { font-size: 1.125rem; }
+  .foot { display: none; }
+  .journey { order: 2; }
+}
+@container moment (max-width: 340px) {
+  .steps { display: none; }
+}

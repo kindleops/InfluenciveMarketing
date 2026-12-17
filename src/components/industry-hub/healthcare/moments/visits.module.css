@@ -1,0 +1,35 @@
+/* A report table with a quiet heat behind each count. */
+.app {
+  --p-bg: #f5f6f8;
+  --p-ink: #1a1e24;
+  --p-soft: #565d67;
+  --p-line: #dfe2e7;
+}
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: #e8ebef; }
+.opt { position: relative; isolation: isolate; display: inline-grid; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; }
+.opt i { position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px 22px; min-height: 0; overflow: hidden; }
+.table { display: flex; flex-direction: column; gap: 6px; }
+.head, .row { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.head { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); padding: 0 0 4px; }
+.head > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clinic { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell { position: relative; isolation: isolate; display: grid; place-items: center; height: 52px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); font-size: 1.0625rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.heat { position: absolute; inset: 0; z-index: -1; border-radius: 8px; background: #24527a; }
+.hid { font-size: 0.75rem; font-weight: 500; color: var(--p-soft); }
+.foot { font-weight: 600; color: #1d466a; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .top { padding: 0 10px; }
+  .top > span:first-child { font-size: 0.75rem; }
+  .body { padding: 10px; gap: 10px; justify-content: flex-start; }
+  .head, .row { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .head > span:nth-child(5), .row > span:nth-child(5) { display: none; }
+  .cell { height: 44px; font-size: 0.875rem; }
+  .clinic { font-size: 0.75rem; white-space: normal; }
+  .foot { font-size: 0.75rem; }
+}
+@container moment (max-width: 340px) {
+  .top > span:first-child { display: none; }
+}

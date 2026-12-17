@@ -1,0 +1,39 @@
+/* A staff schedule board and the event log of the service under it. */
+.app {
+  --p-bg: #f3f5f7;
+  --p-ink: #1a1e24;
+  --p-soft: #555c66;
+  --p-line: #dce0e5;
+  --p-accent: #24527a;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; padding: 14px 16px; min-height: 0; overflow: hidden; }
+.grid { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gHead, .gRow { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.gHead { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.gRow { min-height: 80px; }
+.time { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.visit { display: flex; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: #e3ecf4; border-left: 3px solid #24527a; font-weight: 600; }
+.slot { display: grid; }
+.slot > span { display: grid; }
+.cancel { display: flex; align-items: flex-start; padding: 8px 10px; border-radius: 8px; border: 1.5px dashed #b5542f; background: #fcf3ee; color: #8d3a1c; font-size: 0.75rem; font-weight: 600; }
+.filled { background: #e3f0e8; border-left-color: #2f7a4c; }
+.side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.offer { display: flex; flex-direction: column; gap: 5px; padding: 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); line-height: 1.4; }
+.sms { padding: 6px 9px; border-radius: 10px; background: #eef0f3; font-size: 0.75rem; }
+.wait { font-size: 0.75rem; color: var(--p-soft); font-weight: 600; }
+.yes { font-size: 0.75rem; color: #1e5a36; font-weight: 600; }
+.log { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 8px; background: #1c2128; color: #d5dce4; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; }
+.log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view { align-self: flex-end; margin-top: auto; }
+
+@container moment (max-width: 600px) {
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .gRow { min-height: 44px; }
+  .gRow:nth-child(4) { display: none; }
+  .offer > p:nth-child(2), .view { display: none; }
+  .offer { padding: 10px 12px; }
+  .log p:nth-child(-n + 2) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .log { display: none; }
+}

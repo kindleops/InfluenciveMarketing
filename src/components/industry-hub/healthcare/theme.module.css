@@ -1,0 +1,25 @@
+/*
+ * The healthcare hub's own light and accent, set from the page class over
+ * the shared hub: a clean daylight blue in place of hospitality's lamplight,
+ * and the offer card picked out in Tollenby's harbor blue.
+ * Only colors and the offer's face change; the layout is the hub's.
+ */
+.page {
+  --t-accent: 158 192 222;
+}
+.page :global(#offer) h3 { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry]::before { border-color: rgb(var(--t-accent) / 0.16); }
+.page :global(#offer) [data-entry] {
+  background:
+    radial-gradient(60% 70% at 50% -10%, rgb(var(--t-accent) / 0.1), rgb(var(--t-accent) / 0) 70%),
+    linear-gradient(180deg, #161a1f, #111418);
+}
+.page :global(#offer) h2 { color: #ebf1f7; }
+.page :global(#offer) a[data-service]::after { background: rgb(var(--t-accent) / 0.5); }
+.page :global(#offer) [data-entry] b { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry] button { border-color: rgb(var(--t-accent) / 0.3); color: #ebf1f7; }
+/* The card set in Tollenby's own face, as its signs are. */
+.page :global(#offer) h2,
+.page :global(#offer) h3 { font-family: var(--h-brand, var(--font-sans)); font-style: normal; }
+.page :global(#offer) h2 { font-weight: 400; letter-spacing: -0.01em; }
+.page :global(#offer) h3 { font-size: 1.5rem; font-weight: 400; }
