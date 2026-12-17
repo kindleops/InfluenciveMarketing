@@ -351,3 +351,16 @@
     display: none;
   }
 }
+
+/* Short items in two columns: an index of topics. */
+.contents[data-grid] .cList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4px;
+}
+.contents[data-grid] .cRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.contents[data-grid] .cNo {
+  display: none;
+}

@@ -132,3 +132,28 @@
     font-size: 17px;
   }
 }
+
+/* The paper sheet an index sits on. */
+.paper {
+  position: relative;
+  background: #f4f1ea;
+  color: #15161a;
+  padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 7vw, 104px);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 0.7);
+}
+.paperWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 640px) {
+  .paperWrap {
+    padding: 0 20px;
+  }
+}

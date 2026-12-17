@@ -92,8 +92,11 @@ function Card({ item, lead }: { item: ShelfItem; lead: boolean }) {
 export function Contents({
   title,
   groups,
+  grid,
 }: {
   title: string;
+  /** Short items (topics) in two columns, unnumbered. */
+  grid?: boolean;
   groups: {
     title: string;
     items: { href: string; title: string; meta: string }[];
@@ -102,7 +105,7 @@ export function Contents({
   const live = groups.filter((g) => g.items.length);
   const start = live.map((_, i) => live.slice(0, i).reduce((sum, g) => sum + g.items.length, 0));
   return (
-    <nav className={s.contents} aria-label={title}>
+    <nav className={s.contents} aria-label={title} data-grid={grid ? "" : undefined}>
       <p className={s.cTitle}>{title}</p>
       {live.map((g, gi) => (
         <div key={g.title} className={s.cGroup}>
