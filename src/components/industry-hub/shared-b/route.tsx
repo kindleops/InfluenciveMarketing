@@ -4,7 +4,7 @@ import { IndustryHubPage } from "../IndustryHub";
 import type { IndustryHub } from "../types";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { answersForIndustry, industryBySlug, published, resolveRelated } from "@/seo/registry";
+import { answersForIndustry, industryBySlug, published, publishedCombos, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 /*
@@ -38,7 +38,12 @@ export function HubRoute({ slug, def }: { slug: string; def: IndustryHub }) {
   const p = industryBySlug(slug);
   if (!p) notFound();
   const path = `/industries/${p.slug}`;
-  const related = resolveRelated(p.related, path).filter((e) => e.kind !== "service");
+  const all = resolveRelated(p.related, path);
+  const related = all.filter((e) => e.kind !== "service");
+  // The offer links each service's page for this industry where one exists; the general service page the
+  // template also linked is kept in "More".
+  const offered = new Set(published.services.map((v) => (publishedCombos.some((c) => c.service === v.slug && c.industry === p.slug) ? `/services/${v.slug}/${p.slug}` : `/services/${v.slug}`)));
+  const services = all.filter((e) => e.kind === "service" && !offered.has(e.path)).map((e) => ({ label: sentence(e.title.split(":")[0]), href: e.path }));
   const of = (kinds: string[]) => related.filter((e) => kinds.includes(e.kind)).map((e) => ({ label: sentence(e.title.split(":")[0]), href: e.path }));
   const answers = answersForIndustry(p.slug)
     .map((a) => ({ label: a.question, href: `/answers/${a.slug}` }))
@@ -52,7 +57,7 @@ export function HubRoute({ slug, def }: { slug: string; def: IndustryHub }) {
     { label: "Guides", links: guides },
     { label: "Answers", links: [...of(["answer"]), ...answers] },
     { label: "Key markets", links: markets },
-    { label: "More", links: [...of(["compare", "alternative", "insight", "work", "industry", "location"]).filter((l) => !markets.some((m) => m.href === l.href)), { label: "All industries", href: "/industries" }] },
+    { label: "More", links: [...services, ...of(["compare", "alternative", "insight", "work", "industry", "location"]).filter((l) => !markets.some((m) => m.href === l.href)), { label: "All industries", href: "/industries" }] },
   ].filter((g) => g.links.length);
 
   return (
