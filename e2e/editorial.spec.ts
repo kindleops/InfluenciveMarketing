@@ -176,7 +176,7 @@ test.describe("answers index", () => {
     await open(page, "/answers");
     const search = page.getByRole("searchbox", { name: "Search the questions" });
     await search.fill("google ads");
-    const visible = page.locator("main a[href^='/answers/']:visible");
+    const visible = page.locator("[data-sheet] a[href^='/answers/']:visible");
     const n = await visible.count();
     expect(n).toBeGreaterThan(0);
     expect(n).toBeLessThan(published.answers.length);
