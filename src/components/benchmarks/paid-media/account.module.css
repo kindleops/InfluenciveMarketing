@@ -1,0 +1,168 @@
+/*
+ * The paper section of /services/paid-media: the argument on the left, the
+ * monthly account it produces on the right. Type and spacing from
+ * docs/creative/VISUAL-SYSTEM.md; the sheet uses the board's warm ink and
+ * the fictional brand's wordmark, so it reads as the same client's paperwork.
+ */
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 440fr) minmax(0, 600fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro doc"
+    "more doc";
+  column-gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.intro { grid-area: intro; }
+.doc { grid-area: doc; }
+.more { grid-area: more; }
+.h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.body {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--k-ink-2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.channels {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--k-line);
+}
+.channels > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--k-line);
+}
+.channels dt { font-weight: 560; color: var(--k-ink); }
+.channels dd { margin: 0; color: var(--k-ink-2); line-height: 1.5; }
+.honest {
+  margin-top: 24px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--k-ink);
+  max-width: 46ch;
+}
+
+/* The sheet: a document, not a dashboard. Flat paper on paper, one hairline. */
+.sheet {
+  --a-ink: #1b1714;
+  --a-ink-2: rgb(27 23 20 / 0.66);
+  --a-line: rgb(27 23 20 / 0.12);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1px var(--a-line);
+  color: var(--a-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.sheet p { margin: 0; }
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--a-ink);
+}
+.mark {
+  font-family: var(--s3-archivo), var(--font-sans);
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: #2c1730;
+}
+.meta {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  color: var(--a-ink-2);
+}
+.meta span:first-child { color: var(--a-ink); font-weight: 560; }
+.spend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--a-line);
+}
+.spend span:first-child { color: var(--a-ink-2); }
+.spend span:last-child { font-size: 1.25rem; font-weight: 560; letter-spacing: -0.01em; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+.table th,
+.table td {
+  padding: 0;
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.table thead th {
+  padding: 12px 0 6px;
+  color: var(--a-ink-2);
+  font-size: 0.8125rem;
+}
+.table thead th + th,
+.table td + td { padding-left: 24px; width: 1%; }
+.table tbody th { text-align: left; white-space: normal; }
+.group + .group { border-top: 1px solid var(--a-line); }
+.line th,
+.line td {
+  padding-top: 14px;
+  padding-bottom: 4px;
+  font-size: 1rem;
+}
+.sub th,
+.sub td {
+  padding-bottom: 4px;
+  color: var(--a-ink-2);
+}
+.sub th { padding-left: 14px; }
+.group .sub:last-child th,
+.group .sub:last-child td { padding-bottom: 14px; }
+/* The line the budget is steered by. */
+.group[data-strong] .line th,
+.group[data-strong] .line td { font-weight: 600; }
+.group:not([data-strong]) .line th,
+.group:not([data-strong]) .line td { color: var(--a-ink-2); }
+
+.foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--a-ink);
+  color: var(--a-ink-2);
+}
+
+@media (max-width: 900px) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "doc" "more";
+    row-gap: 28px;
+  }
+  .channels { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .channels > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  .head { flex-direction: column; gap: 10px; }
+  .meta { justify-items: start; text-align: left; }
+  .table thead th + th,
+  .table td + td { padding-left: 14px; }
+  .sub th { padding-left: 10px; }
+}
