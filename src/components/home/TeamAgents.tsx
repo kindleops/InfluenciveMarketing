@@ -3,18 +3,27 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import s from "./teams.module.css";
 import { useScrollEdges } from "./useScrollEdges";
+import { DESKS, type Desk } from "@/content/team-desks";
+import { ScreenWindow } from "@/components/flows/Screens";
+import { Director, scriptMs } from "@/components/flows/Director";
+import { SlackMark } from "@/components/flows/SlackMark";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { LOGOS } from "@/content/logos";
 
 /*
  * Where agents and automations earn their keep, team by team. Each job
- * opens a live work surface: example items arrive, the agent reads and
- * enriches them, decides, and routes them, and anything outside the rules
- * waits for a person, whose Approve button the visitor can press. These are
- * kinds of work we build for, shown on example items, not past projects.
+ * opens a live workspace: on one side the agent's queue, where example
+ * items arrive, are read and enriched, decided and routed, and anything
+ * outside the rules waits for a person, whose Approve button the visitor
+ * can press; on the other, the team's own tools as the agent works in them,
+ * one app window at a time with the rest of its stack in tabs, each saying
+ * what it is doing. These are kinds of work we build for, shown on example
+ * items, not past projects.
  */
 
 /** One piece of work on the surface. `hold` marks the ones a person signs off. */
 type Item = { who: string; what: string; facts: string; out: string; to: string; hold?: string };
-type Job = { title: string; does: string; person: string; systems: string; items: Item[] };
+type Job = { title: string; does: string; person: string; items: Item[] };
 
 const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   {
@@ -25,9 +34,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Inbound qualification",
         does: "Reads each inquiry, enriches the company, scores fit and books the right rep.",
         person: "Reps approve anything outside the rules.",
-        systems: "Forms · CRM · Calendar",
         items: [
-          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 120 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Priya, Midwest · Thu 10:30" },
+          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with AE West · Thu 10:30" },
           { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Marcus, West", hold: "Discount outside the rules" },
           { who: "Wrenfield Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
         ],
@@ -36,7 +44,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Research briefs",
         does: "Pulls a prospect's site, filings and news into a one-page brief before the call.",
         person: "The rep edits and owns the brief.",
-        systems: "Web · CRM · Docs",
         items: [
           { who: "Elmhaven Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
           { who: "Brennick Supply Co.", what: "Call today 2:30", facts: "10-K: margin pressure · ERP migration", out: "Brief: 1 page, 4 sources", to: "Saved to the deal in the CRM", hold: "Rep checks the talking points" },
@@ -47,7 +54,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Follow-up drafting",
         does: "Drafts the recap and next steps from call notes, in your tone, with sources.",
         person: "Nothing sends without the rep.",
-        systems: "Call notes · Email · CRM",
         items: [
           { who: "Bellweir Logistics", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
           { who: "Dellwyn Dental Group", what: "Demo · 45 min", facts: "2 objections · security review", out: "Recap + security pack", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
@@ -64,7 +70,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Triage and routing",
         does: "Classifies every ticket by intent and urgency and sends it to the right queue.",
         person: "Agents see why it was routed.",
-        systems: "Help desk · Slack",
         items: [
           { who: "Ticket #5521", what: "Where is my order?", facts: "Order #1042 · tracking stale 3 days", out: "Shipping · medium", to: "Tier 1 queue, with reason" },
           { who: "Ticket #5522", what: "Charged twice", facts: "2 charges · same card · 4 min apart", out: "Billing · high", to: "Billing queue, flagged urgent" },
@@ -75,7 +80,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Grounded answers",
         does: "Drafts replies from your policies and docs, citing the passage it used.",
         person: "Refunds and exceptions wait for approval.",
-        systems: "Help desk · Knowledge base",
         items: [
           { who: "Ticket #5521", what: "Where is my order?", facts: "Shipping policy §2 · 72-hour rule", out: "Reship offered · 1 citation", to: "Reship created · customer told", hold: "Reship needs a lead" },
           { who: "Ticket #5524", what: "Return window?", facts: "Returns policy §1", out: "30-day window · 1 citation", to: "Reply sent, logged" },
@@ -86,7 +90,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Account context",
         does: "Puts orders, plan and history next to the ticket before anyone opens it.",
         person: "Read-only until a person acts.",
-        systems: "Billing · Orders · CRM",
         items: [
           { who: "Ticket #5526", what: "Upgrade question", facts: "Pro plan · 3 seats · since 2024", out: "Context card added", to: "Ready for the agent" },
           { who: "Ticket #5527", what: "Damaged item", facts: "2 prior orders · VIP tier", out: "Context card added", to: "Ready for the agent" },
@@ -103,7 +106,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Document intake",
         does: "Extracts fields from forms, PDFs and email into your systems, schema-checked.",
         person: "Low-confidence fields go to review.",
-        systems: "Email · Storage · ERP",
         items: [
           { who: "W-9 · Ashgrove Works LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
           { who: "Bill of lading #88213", what: "Scanned PDF", facts: "Carrier, weight, 2 handwritten fields", out: "1 field low confidence", to: "Shipment record created", hold: "Ops checks one field" },
@@ -114,7 +116,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Scheduling and dispatch",
         does: "Matches jobs to people by skill, location and availability, and confirms them.",
         person: "Dispatch can override any match.",
-        systems: "Calendar · Field service · SMS",
         items: [
           { who: "HVAC repair · Austin, TX", what: "Today, any time", facts: "Needs EPA cert · 3 techs nearby", out: "Matched: Luis R., 12 min away", to: "Customer confirmed by text" },
           { who: "Install · Round Rock, TX", what: "Thu morning", facts: "2-person job · truck 4", out: "Matched: Dee + Sam", to: "Crew booked · customer confirmed", hold: "Overtime needs dispatch" },
@@ -125,7 +126,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Reconciliation",
         does: "Compares records across two systems nightly and flags every mismatch.",
         person: "Owners resolve; nothing is auto-corrected.",
-        systems: "Database · Spreadsheets · ERP",
         items: [
           { who: "Orders vs payouts", what: "Nightly · 1,873 rows", facts: "1,871 matched · 2 open", out: "2 partial refunds after cutoff", to: "Explained, no action" },
           { who: "Inventory vs ERP", what: "Nightly · 642 SKUs", facts: "1 SKU short by 4 units", out: "Count mismatch at Dallas DC", to: "Owner recounted · ERP updated", hold: "Owner confirms the count" },
@@ -142,7 +142,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Invoice matching",
         does: "Matches invoices to purchase orders and receipts, and explains each exception.",
         person: "Payment runs need sign-off.",
-        systems: "Accounting · Email",
         items: [
           { who: "INV-7710 · Kettleby Supply", what: "$3,180.00 · PO-4417", facts: "4 of 4 lines match", out: "Matched", to: "Bill booked, due in 30 days" },
           { who: "INV-2209 · Pendrel Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
@@ -153,18 +152,16 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Collections nudges",
         does: "Drafts reminders by account status and history, on the schedule you set.",
         person: "Sensitive accounts stay manual.",
-        systems: "Accounting · CRM · Email",
         items: [
-          { who: "Kilbride Builders", what: "$4,200 · 12 days late", facts: "Usually pays in 20 days", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
-          { who: "Thistlewood Clinic", what: "$9,800 · 45 days late", facts: "Flagged sensitive account", out: "Draft only, no send", to: "Sent with the controller's edits", hold: "Sensitive · controller reviews" },
-          { who: "Tolliver Cafe Group", what: "$1,150 · 3 days late", facts: "First late payment", out: "Gentle note drafted", to: "Queued for Friday" },
+          { who: "Pendrel Co.", what: "INV-3311 · $2,400 · 5 days late", facts: "Usually pays within a week", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
+          { who: "Tessaline", what: "INV-3302 · $11,200 · 41 days late", facts: "Open billing question", out: "Escalate, no reminder", to: "Call set with the account owner", hold: "Finance lead decides" },
+          { who: "Ashgrove Works", what: "INV-3307 · $4,800 · 12 days late", facts: "Paid on time 9 of last 10", out: "Firmer reminder drafted", to: "Reminder sent, logged" },
         ],
       },
       {
         title: "Close prep",
         does: "Assembles the month-end checklist, pulls balances and lists what's missing.",
         person: "The controller closes the books.",
-        systems: "Accounting · Bank feeds",
         items: [
           { who: "Bank reconciliation", what: "3 accounts", facts: "2 reconciled · 1 off by $112.40", out: "Missing card fee found", to: "Entry posted · account reconciled", hold: "Controller posts the entry" },
           { who: "Accruals", what: "Payroll, rent, utilities", facts: "Balances pulled", out: "Checklist 9 of 11", to: "2 owners nudged" },
@@ -181,7 +178,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Contract review",
         does: "Compares a draft against your playbook and lists deviations, with clause references.",
         person: "Counsel decides every change.",
-        systems: "Document storage · Email",
         items: [
           { who: "MSA · Bellweir Logistics", what: "Their paper · 18 pages", facts: "Liability cap, auto-renewal, venue", out: "3 deviations, clause refs", to: "Redline sent to their counsel", hold: "Counsel decides the changes" },
           { who: "NDA · Elmhaven Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
@@ -192,7 +188,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Policy questions",
         does: "Answers staff questions from your own policies, citing the section, or declines.",
         person: "Escalates anything not covered.",
-        systems: "Intranet · Chat",
         items: [
           { who: "From Jordan · #ask-hr", what: "Can I expense a laptop stand?", facts: "Expense policy §4.2", out: "Yes, up to $150 · cited", to: "Answered in thread" },
           { who: "From Ana · #ask-legal", what: "Can we use this logo in a deck?", facts: "Not covered by policy", out: "Declined to guess", to: "Counsel answered in thread", hold: "Escalated to counsel" },
@@ -203,7 +198,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Evidence collection",
         does: "Gathers logs and records for audits into one folder, with a manifest.",
         person: "Compliance reviews before sharing.",
-        systems: "Cloud · Ticketing · Storage",
         items: [
           { who: "SOC 2 · CC6.1", what: "Access reviews, Q4", facts: "3 exports · 2 tickets", out: "Folder + manifest built", to: "Shared with the auditor", hold: "Compliance approves sharing" },
           { who: "SOC 2 · CC7.2", what: "Incident log", facts: "4 incidents · all closed", out: "Folder + manifest built", to: "Ready for the auditor" },
@@ -220,7 +214,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Internal tools",
         does: "Admin panels and portals that replace spreadsheets and ad-hoc scripts.",
         person: "Your team owns the code.",
-        systems: "Postgres · APIs · Auth",
         items: [
           { who: "Refund request #318", what: "From the support portal", facts: "Order, payment, history loaded", out: "Within policy", to: "Refunded, logged" },
           { who: "Refund request #319", what: "From the support portal", facts: "$620 · over the $500 limit", out: "Over limit", to: "Refunded, approver logged", hold: "Manager approves the refund" },
@@ -231,7 +224,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "AI features in your product",
         does: "Search, summaries and assistants built on your data, with evals in CI.",
         person: "Releases ship behind flags.",
-        systems: "Your app · Model APIs",
         items: [
           { who: "PR #412 · summaries v2", what: "Prompt change", facts: "Eval set: 240 cases", out: "Passes 236 · 4 to review", to: "Flag widened to the team", hold: "Lead approves the rollout" },
           { who: "PR #415 · search", what: "New retriever", facts: "Eval set: 180 queries", out: "Passes all", to: "Shipped to the flag group" },
@@ -242,7 +234,6 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         title: "Integration layer",
         does: "Typed, monitored connections between the systems that run the business.",
         person: "Alerts go to a named owner.",
-        systems: "Webhooks · Queues · APIs",
         items: [
           { who: "orders/create", what: "Webhook · Shopify", facts: "Schema valid · idempotent", out: "Delivered to 3 systems", to: "Logged, 180 ms" },
           { who: "invoice.paid", what: "Webhook · Stripe", facts: "Retry 2 of 5 · ERP timeout", out: "Delivered on retry", to: "Logged, owner told" },
@@ -255,6 +246,20 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
 
 /* Stages: 0 arrived, 1 reading, 2 enriched, 3 decided (or held), 4 routed. */
 const TICK_MS = 820;
+
+/* The tools pane: each app plays its screen at this pace, then holds. */
+const DESK_PACE = 0.8;
+const DESK_HOLD = 1800;
+const NO_DESK: Desk[] = [];
+
+function DeskMark({ d }: { d: Desk }) {
+  const { name, logo, mono } = d.sys;
+  return (
+    <span className={s.dMark} style={logo ? { color: `#${LOGOS[logo].hex}` } : undefined}>
+      {name === "Slack" ? <SlackMark size={13} /> : logo ? <BrandLogo slug={logo} size={13} /> : <b>{mono}</b>}
+    </span>
+  );
+}
 
 type Row = { key: string; item: Item; stage: number; approved: boolean };
 
@@ -276,6 +281,7 @@ export function TeamAgents() {
   const tablist = useRef<HTMLDivElement>(null);
   useScrollEdges(tablist);
   const surface = useRef<HTMLDivElement>(null);
+  const space = useRef<HTMLDivElement>(null);
   const team = TEAMS[active];
   const job = team.jobs[jobIdx];
 
@@ -289,6 +295,11 @@ export function TeamAgents() {
   const [count, setCount] = useState(() => doneCount(job.items));
   const feed = useRef<HTMLOListElement>(null);
   const tops = useRef(new Map<string, number>());
+  // The tools pane: which app is up (counting up across loops) and the one
+  // leaving, kept for its exit.
+  const [step, setStep] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const desk = DESKS[job.title] ?? NO_DESK;
 
   // A new job starts from its own finished frame, counts from there, and plays.
   const reset = (t: number, j: number) => {
@@ -298,6 +309,8 @@ export function TeamAgents() {
     setCount(handled.current);
     setRows(finished(items, title));
     setPlaying(true);
+    setStep(0);
+    setLeaving(null);
   };
 
   // Rows that move down when an item arrives glide there (transform only, so
@@ -320,7 +333,9 @@ export function TeamAgents() {
 
   useEffect(() => {
     if (reduced()) return;
-    const el = surface.current;
+    // Watched as a whole, queue and tools together: on a phone the tools sit
+    // below the queue and keep playing while either is on screen.
+    const el = space.current;
     if (!el) return;
     let started = false;
     const io = new IntersectionObserver(
@@ -362,6 +377,23 @@ export function TeamAgents() {
     return () => clearTimeout(t);
   }, [rows, still, visible, playing, job]);
 
+  // The tools pane's clock: the first app holds finished; each next one
+  // plays its screen, holds, and gives way to the next.
+  useEffect(() => {
+    if (still || !visible || !playing || desk.length < 2) return;
+    const ms = (step === 0 ? 0 : scriptMs(desk[step % desk.length].screen, DESK_PACE)) + DESK_HOLD;
+    const t = setTimeout(() => {
+      setLeaving(step);
+      setStep(step + 1);
+    }, ms);
+    return () => clearTimeout(t);
+  }, [step, still, visible, playing, desk]);
+  useEffect(() => {
+    if (leaving === null) return;
+    const t = setTimeout(() => setLeaving(null), 700);
+    return () => clearTimeout(t);
+  }, [leaving]);
+
   const approve = (key: string) => {
     // A held row already at the end of the line counts as handled once approved.
     if (rows.some((r) => r.key === key && r.stage >= 4)) {
@@ -390,10 +422,9 @@ export function TeamAgents() {
     tabs.current[nx]?.focus();
   };
 
-  const systems = job.systems.split(" · ");
-  const lead = rows[0];
-  // The system lit on the strip follows the newest item's stage.
-  const lit = lead ? Math.min(systems.length - 1, Math.max(0, lead.stage - 1)) : -1;
+  // The foot names the tools in the pane beside the queue.
+  const systems = [...new Set(desk.map((d) => (d.sys.name === "Terminal" ? "your CI" : d.sys.name)))];
+  const up = desk.length ? step % desk.length : 0;
   const waiting = rows.filter((r) => r.item.hold && !r.approved && r.stage >= 3).length;
 
   return (
@@ -431,88 +462,109 @@ export function TeamAgents() {
           ))}
         </ul>
 
-        <div ref={surface} className={s.surface} data-still={still || undefined} aria-label={`Example work: ${job.title}`} role="region">
-          <div className={s.sHead}>
-            <span className={s.sTitle}>
-              <i className={s.live} data-on={(!still && playing && visible) || undefined} aria-hidden="true" />
-              {job.title}
-            </span>
-            <span className={s.sStats} aria-hidden="true">
-              <span>
-                <b>{count}</b> handled
+        <div ref={space} className={s.workspace}>
+          <div ref={surface} className={s.surface} data-still={still || undefined} aria-label={`Example work: ${job.title}`} role="region">
+            <div className={s.sHead}>
+              <span className={s.sTitle}>
+                <small>Agent queue</small>
+                {job.title}
               </span>
-              <span data-warn={waiting > 0 || undefined}>
-                <b>{waiting}</b> waiting for a person
+              <span className={s.sStats} aria-hidden="true">
+                <span>
+                  <b>{count}</b> handled
+                </span>
+                <span data-warn={waiting > 0 || undefined}>
+                  <b>{waiting}</b> waiting for a person
+                </span>
               </span>
-            </span>
-            {!still && (
-              <button type="button" className={s.pause} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the example" : "Play the example"}>
-                {playing ? (
-                  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
-                    <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
-                    <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
-                  </svg>
-                ) : (
-                  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
-                    <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
-                  </svg>
-                )}
-              </button>
-            )}
-          </div>
+              {!still && (
+                <button type="button" className={s.pause} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the example" : "Play the example"}>
+                  {playing ? (
+                    <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                      <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
+                      <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
+                    </svg>
+                  ) : (
+                    <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
+                    </svg>
+                  )}
+                </button>
+              )}
+            </div>
 
-          <div className={s.strip} aria-hidden="true">
-            <span className={s.stripAgent}>Agent</span>
-            {systems.map((sys, i) => (
-              <span key={sys} className={s.sys} data-lit={i === lit || undefined} data-done={(lit > i) || still || undefined}>
-                {sys}
-              </span>
-            ))}
-          </div>
-
-          <ol ref={feed} className={s.feed} role="list">
-            {rows.map((r) => {
-              const holding = !!r.item.hold && !r.approved && r.stage >= 3;
-              const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
-              return (
-                <li key={r.key} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
-                  <div className={s.rowMain}>
-                    <span className={s.who}>{r.item.who}</span>
-                    <span className={s.what}>{r.item.what}</span>
-                  </div>
-                  <div className={s.rowWork} aria-hidden={r.stage < 2 || undefined}>
-                    <span className={s.chip} data-k="facts" data-on={r.stage >= 2 || undefined}>
-                      {r.item.facts}
-                    </span>
-                    <span className={s.chip} data-k="out" data-on={r.stage >= 3 || undefined}>
-                      {r.item.out}
-                    </span>
-                  </div>
-                  <div className={s.rowEnd}>
-                    {holding ? (
-                      <>
-                        <span className={s.holdNote}>{r.item.hold}</span>
-                        <button type="button" className={s.approve} onClick={() => approve(r.key)}>
-                          Approve
-                        </button>
-                      </>
-                    ) : (
-                      <span className={s.status}>
-                        {r.approved && <svg className={s.tick} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-                        {r.stage >= 4 ? r.item.to : status}
+            <ol ref={feed} className={s.feed} role="list">
+              {rows.map((r) => {
+                const holding = !!r.item.hold && !r.approved && r.stage >= 3;
+                const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
+                return (
+                  <li key={r.key} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
+                    <div className={s.rowMain}>
+                      <span className={s.who}>{r.item.who}</span>
+                      <span className={s.what}>{r.item.what}</span>
+                    </div>
+                    <div className={s.rowWork} aria-hidden={r.stage < 2 || undefined}>
+                      <span className={s.chip} data-k="facts" data-on={r.stage >= 2 || undefined}>
+                        {r.item.facts}
                       </span>
-                    )}
-                  </div>
-                  <span className={s.bar} aria-hidden="true">
-                    <i style={{ "--p": r.stage / 4 } as CSSProperties} />
+                      <span className={s.chip} data-k="out" data-on={r.stage >= 3 || undefined}>
+                        {r.item.out}
+                      </span>
+                    </div>
+                    <div className={s.rowEnd}>
+                      {holding ? (
+                        <>
+                          <span className={s.holdNote}>{r.item.hold}</span>
+                          <button type="button" className={s.approve} onClick={() => approve(r.key)}>
+                            Approve
+                          </button>
+                        </>
+                      ) : (
+                        <span className={s.status}>
+                          {r.approved && <svg className={s.tick} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                          {r.stage >= 4 ? r.item.to : status}
+                        </span>
+                      )}
+                    </div>
+                    <span className={s.bar} aria-hidden="true">
+                      <i style={{ "--p": r.stage / 4 } as CSSProperties} />
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className={s.foot}>
+              Touches {systems.join(", ")}. {job.person}
+            </p>
+          </div>
+
+          <div className={s.desk} aria-hidden="true">
+            <div className={s.dTabs} style={{ "--n": desk.length } as CSSProperties}>
+              {desk.map((d, i) => (
+                <span key={i} className={s.dTab} data-up={i === up || undefined}>
+                  <DeskMark d={d} />
+                  <span>
+                    <b>{d.sys.name}</b>
+                    <small data-live={(i === up && step > 0 && playing && !still) || undefined}>{i === up && step > 0 && playing && !still ? d.doing : d.done}</small>
                   </span>
-                </li>
-              );
-            })}
-          </ol>
-          <p className={s.foot}>
-            Touches {systems.join(", ")}. {job.person}
-          </p>
+                </span>
+              ))}
+            </div>
+            <div className={s.stage}>
+              {[leaving, step].map((n, i) => {
+                if (n === null || !desk.length) return null;
+                const d = desk[n % desk.length];
+                const out = i === 0;
+                return (
+                  <div key={`${job.title}-${n}`} className={s.layer} data-role={out ? "out" : n === 0 ? "rest" : "in"}>
+                    <Director screen={d.screen} still={out || still || !playing || n === 0} pace={DESK_PACE}>
+                      <ScreenWindow sys={d.sys} screen={d.screen} />
+                    </Director>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </div>
