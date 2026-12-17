@@ -109,6 +109,14 @@ Recorded from the founder's written messages. Nothing here was clicked in a stud
 | Method | Four benchmarks first (homepage, SEO, paid media, hospitality), independent reviewers looking at renders and recordings, founder review of recordings **before** propagation. |
 | Boundaries | Functionality, SEO architecture, security, CRM, accessibility and Cloudflare compatibility preserved; changes isolated and reversible; no deployment; no interference with the Labs commercial branch. |
 
+## 17 Dec 2026 (after the account switch)
+| Topic | Decision |
+|---|---|
+| Visual direction | "Linear and Cursor style": a modern, elite, premium feel. Implemented as an opt-in premium layer in `src/components/premium/` (first applied on `prop/decisions`, commit a7d4974). |
+| Glow | **Allowed.** This reverses the "no neon, glow, blur glow" rule in directives L/M and the builder briefs for the premium layer. Demonstrations keep their light, realistic app windows. |
+| Component source | 21st.dev, used as a reference library; take structure and behavior, keep the site's own type, colors and identity. The free plan allows 2 component downloads a day; any paid plan needs the founder's approval. |
+| Service × industry pages | Every service gets its own page for every industry (11 × 18), tailored to the niche, built most-searched first in batches. Priority is judged from known query demand; no keyword tool or paid data is used. |
+
 ## Pending or awaiting the founder
 - Review of the four benchmark recordings (F-15D-CREATIVE §10), and confirmation that the restored homepage is the right original.
 - The old-account Creative Audit Studio archive (not received in this session).
