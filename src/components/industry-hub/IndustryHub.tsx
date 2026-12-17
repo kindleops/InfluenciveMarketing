@@ -1,0 +1,159 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { Faq, OnwardGroups, Page } from "@/components/kit/Kit";
+import { fullOffer, serviceLink } from "./links";
+import { ServiceMap } from "./ServiceMap";
+import type { IndustryHub } from "./types";
+import s from "./hub.module.css";
+
+/*
+ * An industry hub page: the company's whole offer for one industry.
+ *
+ *  1. The hero: what we do for the industry, then the service map, where
+ *     each service is shown applied to a business in the industry.
+ *  2. How the services connect, through the industry's own artefact.
+ *  3. The offer index: every published service, one line each for the
+ *     industry, each linking on (to the service-for-industry page where
+ *     one exists).
+ *  4. Questions and the onward index, then the close.
+ *
+ * Everything industry-specific comes from the definition (./types.ts);
+ * this file is shared by every industry that uses the hub.
+ */
+
+type Props = {
+  def: IndustryHub;
+  path: string;
+  faqs: { q: string; a: string }[];
+  onward: { label: string; links: { label: string; href: string }[] }[];
+};
+
+export function IndustryHubPage({ def, path, faqs, onward }: Props) {
+  const start = `/start?from=${path}`;
+  const moments = def.moments.map((mo) => ({
+    id: mo.id,
+    label: mo.label,
+    setting: mo.setting,
+    duration: mo.duration,
+    view: mo.view,
+    links: mo.services.map((svc) => serviceLink(svc, def.industry)).map((l) => ({ href: l.href, name: l.name })),
+  }));
+  const offer = fullOffer(def.offer.groups, def.industry);
+
+  return (
+    <Page className={def.className}>
+      <section className={s.hero} aria-labelledby="hub-title">
+        {/* Late light from a tall window, falling across the wall behind the stage. */}
+        <div className={s.light} aria-hidden="true">
+          <div className={s.panes}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </div>
+        </div>
+        <div className={s.wrap}>
+          <div className={s.intro}>
+            <div className={s.heading}>
+              <p className={s.label}>{def.label}</p>
+              <h1 id="hub-title" className={s.h1}>
+                {def.title[0]} <span>{def.title[1]}</span>
+              </h1>
+            </div>
+            <div className={s.aside}>
+              <p className={s.lead}>{def.lead}</p>
+              <div className={s.ctas}>
+                <Button href={start} size="lg" arrow>
+                  Start a project
+                </Button>
+                <a href="#offer" className={s.textLink}>
+                  Every service
+                </a>
+              </div>
+            </div>
+          </div>
+          <ServiceMap moments={moments} label={`Services for ${def.label.toLowerCase()}`} />
+          {/* On a phone the way in follows the map, so the map is in the first screen. */}
+          <div className={s.phoneCtas}>
+            <Button href={start} size="lg" arrow>
+              Start a project
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="connect" className={s.connect} aria-labelledby="connect-title">
+        <div className={s.connectWrap}>
+          <header className={s.connectHead}>
+            <h2 id="connect-title" className={s.h2}>
+              {def.connect.title}
+            </h2>
+            <p className={s.sectionLead}>{def.connect.lead}</p>
+          </header>
+          {def.connect.artefact}
+        </div>
+      </section>
+
+      <section id="offer" className={s.offer} aria-labelledby="offer-title">
+        <div className={s.wrap}>
+          <header className={s.offerHead}>
+            <h2 id="offer-title" className={s.h2}>
+              {def.offer.title}
+            </h2>
+            <p className={s.sectionLead}>{def.offer.lead}</p>
+          </header>
+          <div className={s.groups}>
+            {offer.map((g) => (
+              <div key={g.title} className={s.group}>
+                <h3 className={s.groupTitle}>{g.title}</h3>
+                <ul role="list" className={s.items}>
+                  {g.items.map((it) => (
+                    <li key={it.service}>
+                      <Link href={it.href} className={s.item} data-service={it.service}>
+                        <span className={s.itemName}>
+                          {it.name}
+                          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="M1 6h9.2M6.4 1.8 10.6 6l-4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        {it.line && <span className={s.itemLine}>{it.line}</span>}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="questions" className={s.questions} aria-labelledby="questions-title">
+        <div className={s.qWrap}>
+          <h2 id="questions-title" className={s.h2}>
+            Questions
+          </h2>
+          <div className={s.qList}>
+            <Faq faqs={faqs} />
+          </div>
+        </div>
+        <div className={`${s.qWrap} ${s.related}`}>
+          <h2 className={s.rTitle}>Related</h2>
+          <OnwardGroups groups={onward} />
+        </div>
+      </section>
+
+      <section className={s.close} aria-labelledby="close-title" data-page-close="">
+        <div className={s.closeWrap}>
+          <h2 id="close-title" className={s.closeTitle}>
+            {def.close.title}
+          </h2>
+          <p className={s.closeBody}>{def.close.body}</p>
+          <div className={s.ctas}>
+            <Button href={start} size="lg" arrow>
+              Start a project
+            </Button>
+          </div>
+        </div>
+      </section>
+    </Page>
+  );
+}

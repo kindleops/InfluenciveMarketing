@@ -1,0 +1,349 @@
+/*
+ * The industry hub page (IndustryHub.tsx). Values from
+ * docs/creative/VISUAL-SYSTEM.md: dark ground, one paper section, 8px base,
+ * 1200px container, hairlines, the one frame shadow.
+ */
+.wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.sectionLead {
+  margin-top: 14px;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--k-ink-2);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.28);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--k-ease);
+}
+.textLink:hover { text-decoration-color: currentColor; }
+.textLink:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 3px; border-radius: 4px; }
+
+/* ---- Hero ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(20px, 2.6vw, 36px)) 0 clamp(48px, 5vw, 72px);
+  overflow: clip;
+  isolation: isolate;
+}
+/*
+ * The light: a tall window's panes thrown across the wall behind the stage
+ * by a low sun from the upper left, soft at the edges. It drifts a little
+ * as the afternoon goes, very slowly.
+ */
+.light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.panes {
+  position: absolute;
+  top: 10%;
+  left: 38%;
+  width: 760px;
+  height: 820px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 22px;
+  transform: perspective(1200px) rotateY(-28deg) rotateZ(-14deg) skewX(-12deg);
+  transform-origin: top left;
+  filter: blur(14px);
+  opacity: 0.9;
+  animation: afternoon 26s ease-in-out infinite alternate;
+}
+.panes span {
+  background: rgb(240 212 166 / 0.095);
+  border-radius: 2px;
+}
+.panes span:nth-child(-n + 2) { background: rgb(240 212 166 / 0.045); }
+@keyframes afternoon {
+  from { translate: 0 0; }
+  to { translate: 26px 10px; }
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: end;
+  column-gap: 48px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.label {
+  font-size: 0.875rem;
+  color: var(--k-ink-3);
+  margin-bottom: 14px;
+}
+.h1 {
+  font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--k-ink);
+  text-wrap: balance;
+}
+.h1 span {
+  display: block;
+  color: rgb(244 245 247 / 0.5);
+}
+.lead {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
+}
+.phoneCtas { display: none; }
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+
+/* ---- How it connects (paper) ----------------------------------------- */
+.connect {
+  --k-line: rgb(21 22 26 / 0.1);
+  --k-ink: #15161a;
+  --k-ink-2: rgb(21 22 26 / 0.74);
+  --k-ink-3: rgb(21 22 26 / 0.62);
+  position: relative;
+  padding: clamp(64px, 7.6vw, 112px) 0;
+  background: #f4f1ea;
+  color: var(--k-ink);
+  overflow: clip;
+  isolation: isolate;
+}
+/* The reading lamp over the desk, upper right. */
+.connect::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -260px;
+  right: -120px;
+  width: 900px;
+  height: 760px;
+  background: radial-gradient(closest-side, rgb(255 244 222 / 0.9), rgb(255 244 222 / 0));
+}
+.connectWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+.connectHead { position: sticky; top: calc(var(--header-h) + 32px); }
+
+/* ---- The offer index -------------------------------------------------- */
+.offer {
+  padding: clamp(64px, 7.6vw, 112px) 0 clamp(56px, 6vw, 88px);
+}
+.offerHead { max-width: 720px; margin-bottom: clamp(32px, 4vw, 52px); }
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.group { min-width: 0; }
+.groupTitle {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(244 245 247 / 0.16);
+  font-size: 0.875rem;
+  font-weight: 560;
+  color: var(--k-ink-3);
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.items li { border-bottom: 1px solid var(--k-line); }
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0 15px;
+  color: var(--k-ink);
+  text-decoration: none;
+}
+.itemName {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+}
+.itemName svg {
+  flex: none;
+  opacity: 0.45;
+  transition: translate 220ms var(--k-ease), opacity 220ms var(--k-ease);
+}
+.itemLine {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--k-ink-3);
+  transition: color 220ms var(--k-ease);
+}
+.item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #f4f5f7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--k-ease);
+}
+.item:hover::after,
+.item:focus-visible::after { transform: scaleX(1); }
+.item:hover .itemName svg,
+.item:focus-visible .itemName svg { translate: 3px 0; opacity: 1; }
+.item:hover .itemLine { color: var(--k-ink-2); }
+.item:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- Questions and the onward index ----------------------------------- */
+.questions {
+  padding: clamp(56px, 6.4vw, 96px) 0 0;
+  border-top: 1px solid var(--k-line);
+}
+.qWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(32px, 4vw, 64px);
+}
+.qList { min-width: 0; }
+.qList > div { margin-top: -4px; }
+.related {
+  margin-top: clamp(48px, 5vw, 72px);
+  padding-top: 28px;
+  padding-bottom: 36px;
+  border-top: 1px solid var(--k-line);
+  max-width: none;
+}
+@media (min-width: 861px) {
+  .related {
+    max-width: 1200px;
+    border-top: 0;
+    position: relative;
+  }
+  .related::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--k-gutter);
+    right: var(--k-gutter);
+    height: 1px;
+    background: var(--k-line);
+  }
+}
+.rTitle {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--k-ink);
+}
+
+/* ---- The close -------------------------------------------------------- */
+.close {
+  position: relative;
+  padding: clamp(80px, 10vw, 148px) 0 clamp(72px, 9vw, 128px);
+  border-top: 1px solid var(--k-line);
+  overflow: clip;
+  isolation: isolate;
+}
+/* The same window's light, low on the wall now, at the end of the day. */
+.close::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -40%;
+  width: 1100px;
+  height: 520px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(240 212 166 / 0.09), rgb(240 212 166 / 0));
+}
+.closeWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.closeTitle {
+  max-width: 16ch;
+  font-size: clamp(2.375rem, 1.6rem + 3.2vw, 4.5rem);
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.closeBody {
+  margin-top: 20px;
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.close .ctas { margin-top: 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panes { animation: none; }
+}
+
+/* ---- Tablet ----------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+}
+@media (max-width: 960px) {
+  .intro { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .lead { max-width: 52ch; }
+}
+
+/* ---- Phone ------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .connectWrap,
+  .qWrap { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .connectHead { position: static; }
+  .panes { left: -10%; top: 24%; width: 520px; height: 600px; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: calc(var(--header-h) + 18px); }
+  .label { margin-bottom: 10px; }
+  .h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 2.75rem); }
+  .intro { margin-bottom: 16px; row-gap: 12px; }
+  .lead { font-size: 1rem; }
+  /* On a phone the way in comes after the map, so the map is in the first screen. */
+  .aside .ctas { display: none; }
+  .phoneCtas { display: flex; margin-top: 8px; }
+  .groups { grid-template-columns: minmax(0, 1fr); }
+}
