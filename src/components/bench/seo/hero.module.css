@@ -1,13 +1,14 @@
 /* The /services/seo hero: copy on the left, centred on the product on the
    right. On a phone the product comes straight after the sentence, so the
    whole demonstration and its keys are on the first screen; at 320 it comes
-   straight after the headline. Scale from docs/creative/VISUAL-SYSTEM.md. */
+   straight after the headline, with the way in under it. Scale from docs/creative/VISUAL-SYSTEM.md. */
 /* The house light (src/styles/lighting.css), placed above the product: the
-   source its top edge answers. */
+   source its top edge answers, spilling onto the ground behind it so the
+   frame's shadow has something to fall on. */
 .hero[data-light] {
   --lx: 70%;
-  --ly: 0%;
-  --la: 0.1;
+  --ly: 12%;
+  --la: 0.15;
 }
 .hero {
   overflow: clip;

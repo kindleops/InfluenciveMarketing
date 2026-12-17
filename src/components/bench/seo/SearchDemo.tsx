@@ -68,6 +68,52 @@ export function SearchDemo({ id }: { id: string }) {
     };
   }, []);
 
+  /*
+   * Desktop, with a mouse: the frame rests turned a little toward the copy
+   * (CSS). While the pointer is elsewhere in the hero it follows it by a
+   * degree or two, and the results sheet drifts a few pixels against the
+   * turn, so the layers read as layers. Over the frame it squares up, so it
+   * is flat to the eye while it is used. Set as custom properties; CSS eases
+   * them. Nothing under reduced motion.
+   */
+  useEffect(() => {
+    const el = frame.current;
+    const hero = el?.closest("section");
+    if (!el || !hero || reduced() || !window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1160px)").matches) return;
+    let raf = 0;
+    let x = 0;
+    let y = 0;
+    const apply = () => {
+      raf = 0;
+      const b = el.getBoundingClientRect();
+      const inside = x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+      const dx = inside ? 0 : Math.max(-1, Math.min(1, (x - (b.left + b.width / 2)) / b.width));
+      const dy = inside ? 0 : Math.max(-1, Math.min(1, (y - (b.top + b.height / 2)) / b.height));
+      el.style.setProperty("--tilt-y", inside ? "0deg" : `${(-3 + dx * 2).toFixed(2)}deg`);
+      el.style.setProperty("--tilt-x", inside ? "0deg" : `${(1.5 - dy * 1.4).toFixed(2)}deg`);
+      el.style.setProperty("--drift-x", (-dx * 4).toFixed(2));
+      el.style.setProperty("--drift-y", (-dy * 3).toFixed(2));
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    const leave = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      for (const k of ["--tilt-x", "--tilt-y", "--drift-x", "--drift-y"]) el.style.removeProperty(k);
+    };
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", leave);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   /* The plan further down the page can show the step a finding belongs to. */
   useEffect(() => {
     const on = (e: Event) => {

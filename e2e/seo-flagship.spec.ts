@@ -154,7 +154,10 @@ test.describe("seo benchmark", () => {
     await open(page);
     const d = demo(page);
     await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
-    const height = (await d.boundingBox())?.height ?? 0;
+    // Its laid-out height: on a desktop the frame turns slightly with the pointer, which
+    // changes its projected box but never its layout.
+    const layoutHeight = () => d.evaluate((el) => (el as HTMLElement).offsetHeight);
+    const height = await layoutHeight();
 
     // Step two: second place, a snippet that answers the question, more traffic.
     await stepButton(page, 2).click();
@@ -207,7 +210,7 @@ test.describe("seo benchmark", () => {
     await page.keyboard.press("Space");
     await expect(d).toHaveAttribute("data-step", "2");
 
-    expect(Math.abs(((await d.boundingBox())?.height ?? 0) - height), "the frame never changes height").toBeLessThan(1);
+    expect(Math.abs((await layoutHeight()) - height), "the frame never changes height").toBeLessThan(1);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
