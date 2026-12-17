@@ -316,6 +316,7 @@ test.describe("growth pages: hero, reading, phone text", () => {
     const panel = f.getByRole("tabpanel");
     await expect(panel).toContainText("Compliance status");
     await expect(panel).toContainText("meets Gmail’s sender requirements");
-    await expect(page.locator("main")).not.toContainText(/reputation/i);
+    // The shared FAQ copy may use the word in its general sense; the film must not.
+    await expect(f).not.toContainText(/reputation/i);
   });
 });
