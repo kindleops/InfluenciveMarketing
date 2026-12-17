@@ -11,7 +11,7 @@ import s from "./feature.module.css";
  * can resize. The layout changes at its breakpoints (columns, the filter
  * panel, the menu) and the readout says what the browser is given at that
  * width, worked out from the layout itself: columns, card width and the
- * photo size the image set serves at 2x density.
+ * photo size the image set serves at double pixel density.
  */
 
 const CABINS = [
