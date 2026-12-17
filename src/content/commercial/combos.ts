@@ -2,6 +2,7 @@ import type { ComboPage } from "./types";
 import { localSeoCombos } from "./local/local-seo-combos";
 import { engineeringCombos } from "./engineering/combos";
 import { combosA } from "./combos-combos-a";
+import { combosB } from "./combos-combos-b";
 
 /**
  * Service × industry pages. Only pairings with real search demand and
@@ -475,4 +476,5 @@ export const comboPages: ComboPage[] = [
   ...localSeoCombos,
   ...engineeringCombos,
   ...combosA,
+  ...combosB,
 ];
