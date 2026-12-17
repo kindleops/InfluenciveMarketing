@@ -220,6 +220,9 @@ test.describe("seo benchmark · the plan", () => {
     await how.scrollIntoViewIfNeeded();
     const tabs = how.getByRole("tab");
     await expect(tabs).toHaveCount(3);
+    // The stages are how the work runs, not a timeline: no months on them. The months
+    // belong to the fictional firm's own sheets ("Search plan · February").
+    for (const tab of await tabs.all()) await expect(tab).not.toContainText(/January|February|March|April|May|June|July|August|September|October|November|December/);
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
     // Only the sheet in front is readable; the ones behind are paper.
     await expect(how.getByRole("tabpanel")).toHaveCount(1);

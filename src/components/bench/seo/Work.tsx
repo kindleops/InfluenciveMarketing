@@ -151,10 +151,7 @@ export function Work({ id }: { id: string }) {
                 className={s.tab}
                 onClick={() => setActive(i)}
               >
-                <span className={s.tabHead}>
-                  <span className={s.term}>{st.term}</span>
-                  <span className={s.tabMonth}>{FULL_MONTH[MONTHS[STEPS[i].month]]}</span>
-                </span>
+                <span className={s.term}>{st.term}</span>
                 <span className={s.tabBody}>{st.body}</span>
               </button>
             ))}
