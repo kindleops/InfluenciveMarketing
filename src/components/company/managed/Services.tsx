@@ -35,6 +35,7 @@ const CADENCE: [RegExp, string][] = [
   [/, worked on every month\.$/, ", worked on continuously."],
   [/, done every month\.$/, ", done on a schedule."],
   [/^A steady cadence of properly sized experiments\.$/, "Properly sized experiments, run one after another."],
+  [/; a named owner is alerted\.$/, ", with alerts."],
 ];
 function plain(text: string) {
   let t = text;
@@ -45,51 +46,52 @@ function plain(text: string) {
 function Service({ m }: { m: ManagedService }) {
   return (
     <article className={s.service} id={m.slug} aria-labelledby={`${m.slug}-name`}>
-      <header className={s.head}>
-        <h3 id={`${m.slug}-name`}>{plain(m.name)}</h3>
-        <span className={s.ready} data-r={m.readiness}>
-          {READINESS_LABEL[m.readiness]}
-        </span>
-      </header>
-      <p className={s.summary}>{plain(m.summary)}</p>
-      <ul role="list" className={s.includes}>
-        {m.includes.map((x) => (
-          <li key={x}>{plain(x)}</li>
-        ))}
-      </ul>
-      <dl className={s.watch}>
-        <dt>What we watch</dt>
-        <dd>{m.watch}</dd>
-      </dl>
-      {m.dependsOn && <p className={s.depends}>{m.dependsOn}</p>}
+      <div className={s.name}>
+        <h4 id={`${m.slug}-name`}>{plain(m.name)}</h4>
+        {m.readiness !== "available" && <p className={s.ready}>{READINESS_LABEL[m.readiness]}</p>}
+      </div>
+      <div className={s.what}>
+        <p className={s.summary}>{plain(m.summary)}</p>
+        <p className={s.watch}>
+          <b>What we watch.</b> {plain(m.watch)}
+        </p>
+        {m.dependsOn && <p className={s.depends}>{m.dependsOn}</p>}
+      </div>
+      <details className={s.includes}>
+        <summary>What it includes</summary>
+        <ul role="list">
+          {m.includes.map((x) => (
+            <li key={x}>{plain(x)}</li>
+          ))}
+        </ul>
+      </details>
     </article>
   );
 }
 
+/** The fourteen services as one index: each rack a block, each service a row that uses the width. */
 export function ManagedServices() {
   return (
-    <>
-      {RACKS.map((r, i) => (
-        <Band key={r.id} id={r.id} label={`${r.id}-title`} light={i === 1 ? "silver" : undefined} at="right">
-          <Head id={`${r.id}-title`} title={r.title} lead={r.lead} side />
-          <div className={s.units}>
-            {r.units.map((id) => {
-              const d = DISCIPLINES.find((x) => x.id === id)!;
-              return (
-                <section key={id} className={s.unit} aria-label={plain(d.name)}>
-                  <p className={s.unitName}>{plain(d.name)}</p>
-                  <div className={s.grid} tabIndex={d.services.length > 1 ? 0 : undefined} role="group" aria-label={`${plain(d.name)}: services`}>
-                    {d.services.map((slug) => {
-                      const m = MANAGED.find((x) => x.slug === slug);
-                      return m ? <Service key={slug} m={m} /> : null;
-                    })}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
-        </Band>
-      ))}
-    </>
+    <Band id="services" label="services-title">
+      <Head id="services-title" title={["Fourteen services,", "in three racks."]} lead="Each says what it covers and what we watch. Open a row for everything it includes." side />
+      <div className={s.racks}>
+        {RACKS.map((r) => (
+          <section key={r.id} id={r.id} className={s.rack} aria-labelledby={`${r.id}-title`}>
+            <header className={s.rackHead}>
+              <h3 id={`${r.id}-title`}>
+                {r.title[0]} <span>{r.title[1]}</span>
+              </h3>
+              <p>{r.lead}</p>
+            </header>
+            <div className={s.rows}>
+              {r.units.flatMap((id) => DISCIPLINES.find((x) => x.id === id)!.services).map((slug) => {
+                const m = MANAGED.find((x) => x.slug === slug);
+                return m ? <Service key={slug} m={m} /> : null;
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </Band>
   );
 }

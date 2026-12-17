@@ -49,7 +49,7 @@ export const PILLARS: Pillar[] = [
       { name: "Back-end and APIs", detail: "Typed APIs, background jobs, queues and the integrations between your systems." },
       { name: "Data foundations", detail: "Schemas, pipelines and the warehouse tables agents and reports read from." },
       { name: "Marketing sites", detail: "Fast, structured sites that search engines and answer engines can read." },
-      { name: "Operate", detail: "Monitoring, error tracking, releases and a named team after launch." },
+      { name: "Operate", detail: "Monitoring, error tracking and releases after launch." },
     ],
     services: [
       { label: "Web app development", href: "/services/web-app-development" },
@@ -241,7 +241,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "How long does a Build project take?",
-        a: "A focused slice, such as one portal flow or one internal tool, is usually a matter of weeks. A full product takes longer and ships in releases, so something real is in users' hands early. We size it after the mapping step, not before.",
+        a: "It depends on the scope. A focused slice, such as one portal flow or one internal tool, is smaller than a full product, which ships in releases so something real is in users' hands early. We size it after the mapping step, not before.",
       },
       {
         q: "What happens after launch?",
@@ -299,7 +299,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       build:
         "Automate stands on what Build provides. An agent that calls a documented API with scoped credentials can be tested; one that scrapes a screen or edits a shared spreadsheet can't. Where that foundation is missing, we often build a thin, typed layer first so the automation has something dependable to call.",
       grow:
-        "Automate feeds Grow clean data and speed. When every lead is enriched, routed and answered within minutes, and every event lands in the CRM the same way, growth work can measure what happened instead of guessing. Follow-up speed is often where a campaign is won or lost.",
+        "Automate feeds Grow clean data and speed. When every lead is enriched, routed and answered promptly, and every event lands in the CRM the same way, growth work can measure what happened instead of guessing. Follow-up speed is often where a campaign is won or lost.",
     },
     links: [
       { label: "Watch example automations run", href: "/automations" },
@@ -409,7 +409,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     faqs: [
       {
         q: "How long before SEO shows results?",
-        a: "Technical fixes can show up within weeks of being crawled, while new content usually takes months to earn its place. We set expectations per query after the audit and report progress against the baseline, not against a promise.",
+        a: "Technical fixes can show up once the pages are crawled again, while new content usually takes longer to earn its place. We set expectations per query after the audit and report progress against the baseline, not against a promise.",
       },
       {
         q: "Do you manage ad budgets directly?",

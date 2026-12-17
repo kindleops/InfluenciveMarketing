@@ -1,149 +1,170 @@
-/* The managed services: a unit name over its services, each a paper card. */
+/* The managed services as one index on the dark ground: each rack a block
+   with its title on the left; each service a row across the width (name,
+   what it covers and watches, what it includes). Hairlines, no cards. */
 
-.units {
+.racks {
   display: grid;
-  gap: 36px;
+  gap: 56px;
+  margin-top: 48px;
 }
-.unit {
+.rack {
   display: grid;
-  gap: 14px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 40px;
+  align-items: start;
 }
-.unitName {
-  font-size: 0.9375rem;
-  font-weight: 560;
+.rackHead {
+  position: sticky;
+  top: calc(var(--header-h, 72px) + 24px);
+  display: grid;
+  gap: 10px;
+}
+.rackHead h3 {
+  font-size: 1.375rem;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--k-ink);
+}
+.rackHead h3 span {
+  display: block;
   color: var(--k-ink-2);
 }
-.grid {
+.rackHead p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+.rows {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 14px;
+  border-top: 1px solid var(--k-line);
 }
 .service {
   display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: 22px 22px 20px;
-  border-radius: 14px;
-  color: #15161a;
-  background: linear-gradient(170deg, #f7f4ee, #f1ede4 60%, #ebe6db);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    0 24px 60px -32px rgb(0 0 0 / 0.6);
-  scroll-margin-top: calc(var(--header-h) + 24px);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3.2fr);
+  gap: 28px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--k-line);
+  scroll-margin-top: calc(var(--header-h, 72px) + 24px);
 }
-.head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.head h3 {
-  font-size: 1.125rem;
+.name h4 {
+  font-size: 1.0625rem;
   font-weight: 580;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--k-ink);
 }
 .ready {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 560;
-  color: #12512f;
-  background: #dcefe2;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--k-ink-2);
 }
-.ready[data-r="by_arrangement"] {
-  color: #6a4300;
-  background: #f6e6c4;
-}
-.ready[data-r="in_development"] {
-  color: #3c3f45;
-  background: #e4e2dc;
+.what {
+  display: grid;
+  gap: 8px;
 }
 .summary {
   font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #3b3d42;
+  line-height: 1.55;
+  color: var(--k-ink);
 }
-.includes {
+.watch,
+.depends {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+.watch b {
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.includes summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: -12px;
+  font-size: 0.875rem;
+  color: var(--k-ink);
+  cursor: pointer;
+  list-style: none;
+}
+.includes summary::-webkit-details-marker {
+  display: none;
+}
+.includes summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms var(--k-ease);
+}
+.includes[open] summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.includes summary:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 2px;
+}
+.includes ul {
   display: grid;
   gap: 6px;
-  padding: 12px 0 0;
-  border-top: 1px solid rgb(21 22 26 / 0.1);
-  font-size: 0.875rem;
-  color: #2a2c31;
+  padding: 0;
+  list-style: none;
 }
 .includes li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 14px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--k-ink-2);
 }
 .includes li::before {
   content: "";
   position: absolute;
-  left: 1px;
-  top: 0.45em;
-  width: 7px;
-  height: 4px;
-  border-left: 1.5px solid #2a2c31;
-  border-bottom: 1.5px solid #2a2c31;
-  transform: rotate(-45deg);
-}
-.watch {
-  padding-top: 12px;
-  border-top: 1px solid rgb(21 22 26 / 0.1);
-  font-size: 0.875rem;
-}
-.watch dt {
-  font-size: 0.8125rem;
-  font-weight: 560;
-  color: #4a4c52;
-}
-.watch dd {
-  margin-top: 2px;
-  color: #2a2c31;
-}
-.depends {
-  font-size: 0.8125rem;
-  color: #4a4c52;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: currentColor;
 }
 
-/* On a phone each unit's services sit side by side, to swipe through. */
-@media (max-width: 640px) {
-  .units {
-    gap: 28px;
+@media (max-width: 1100px) {
+  .rack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
-  .grid {
-    display: flex;
-    gap: 10px;
-    margin-right: calc(var(--k-gutter, 20px) * -1);
-    padding-right: var(--k-gutter, 20px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .grid::-webkit-scrollbar {
-    display: none;
+  .rackHead {
+    position: static;
   }
   .service {
-    flex: 0 0 86%;
-    gap: 10px;
-    padding: 16px 16px 14px;
-    scroll-snap-align: start;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 4fr);
   }
   .includes {
-    gap: 3px;
-    padding-top: 10px;
+    grid-column: 2;
   }
-  .watch {
-    padding-top: 10px;
+}
+@media (max-width: 640px) {
+  .racks {
+    gap: 40px;
+    margin-top: 28px;
   }
-  .grid > .service:only-child {
-    flex-basis: 100%;
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 0 6px;
   }
-  .grid:focus-visible {
-    outline: 2px solid var(--brand-bright);
-    outline-offset: 4px;
-    border-radius: 14px;
+  .includes {
+    grid-column: auto;
+  }
+  .includes summary {
+    margin-top: 0;
+  }
+  .summary {
+    font-size: 0.875rem;
   }
 }
