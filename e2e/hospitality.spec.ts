@@ -147,8 +147,8 @@ test.describe("hospitality benchmark · server HTML", () => {
 
     // The retired template, the earlier flagship and the first benchmark's scenario tabs and rendered house are gone from this URL.
     for (const gone of ["So should the service.", "The numbers that matter", "Tonight at the house", "Play the stay", "Run the evening", "What you get", 'aria-label="Booking steps"', "door-night", "an open fire"]) expect(html, gone).not.toContain(gone);
-    // The page is in British English.
-    expect(main).not.toMatch(/optimiz/i);
+    // The page's words are in British English (link targets keep the guide's own URL).
+    expect(main.replace(/<[^>]+>/g, " ")).not.toMatch(/optimiz/i);
     // No regulation is asserted as fact, and nothing is claimed for the house.
     expect(main).not.toMatch(/Federal Trade Commission|in force since|by EU law|\bFTC\b|state law/);
     expect(main).not.toMatch(/\baward|\bfive-star|\b5-star|\brated\b|\breviews?\b/i);
@@ -257,6 +257,25 @@ test.describe("hospitality benchmark · the booking example", () => {
     await r.getByRole("button", { name: "Undo" }).click();
     await expect(r.getByRole("button", { name: "Approve" })).toBeVisible();
     await expect(r.getByText(/^Approved\./)).toHaveCount(0);
+  });
+
+  test("from the keyboard, focus follows the booking into each state", async ({ page }) => {
+    await open(page);
+    const d = demo(page);
+    const focused = () => page.evaluate(() => document.activeElement?.getAttribute("data-panel") ?? document.activeElement?.textContent?.trim());
+    await d.getByRole("button", { name: "Reserve", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(d).toHaveAttribute("data-step", "reserve");
+    await expect.poll(focused).toBe("reserve");
+    await page.keyboard.press("Tab");
+    await expect.poll(focused).toBe("See the day you arrive");
+    await page.keyboard.press("Enter");
+    await expect.poll(focused).toBe("arrive");
+    await page.keyboard.press("Tab");
+    await expect.poll(focused).toBe("Book another stay");
+    await page.keyboard.press("Enter");
+    await expect.poll(focused).toBe("choose");
+    expect(await page.evaluate(() => scrollY), "the keyboard path does not move the page").toBe(0);
   });
 
   test("a visitor who waits is never interrupted, whatever part of the frame is in view", async ({ page }) => {
