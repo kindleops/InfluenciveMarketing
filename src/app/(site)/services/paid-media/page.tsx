@@ -19,6 +19,9 @@ import { pageMetadata } from "@/seo/site";
  * so /services/paid-media/<industry> still resolves through
  * services/[slug]/[industry], unchanged.
  *
+ * The registry's engagement terms (retainer, initial term) are not shown:
+ * the page makes no commercial commitment.
+ *
  * Kept from the template, from the same registry entry: title, description
  * and canonical; the Service, BreadcrumbList and FAQPage JSON-LD; the FAQs,
  * word for word; /start?need=; and the links to the industry pages, the
@@ -45,7 +48,7 @@ const STEPS = [
     body: "We read the structure, tracking and creative history, and check what each platform claims against your orders.",
   },
   {
-    when: "First quarter",
+    when: "Then",
     title: "Fix the signal, then test",
     body: "We send the platforms the conversions that matter: qualified leads or margin. Our designers make the ads for each round of tests, and every result is logged.",
   },
@@ -122,7 +125,7 @@ export default function PaidMediaServicePage() {
           </div>
         </Section>
 
-        <Section id="how" title="How it runs" lead={`${p.engagement.model}. ${p.engagement.duration}.`}>
+        <Section id="how" title="How it runs">
           <Steps items={STEPS} />
         </Section>
 
