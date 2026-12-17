@@ -1,85 +1,366 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import s from "./teams.module.css";
 
 /*
- * Where agents and automations earn their keep, team by team. Each entry
- * names the work, what the system does with it, and where a person stays
- * in charge. These are kinds of work we build for, not past projects.
+ * Where agents and automations earn their keep, team by team. Each job
+ * opens a live work surface: example items arrive, the agent reads and
+ * enriches them, decides, and routes them, and anything outside the rules
+ * waits for a person, whose Approve button the visitor can press. These are
+ * kinds of work we build for, shown on example items, not past projects.
  */
 
-type Job = { title: string; does: string; person: string; systems: string };
+/** One piece of work on the surface. `hold` marks the ones a person signs off. */
+type Item = { who: string; what: string; facts: string; out: string; to: string; hold?: string };
+type Job = { title: string; does: string; person: string; systems: string; items: Item[] };
 
 const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
   {
     id: "sales",
     label: "Sales",
     jobs: [
-      { title: "Inbound qualification", does: "Reads each inquiry, enriches the company, scores fit and books the right rep.", person: "Reps approve anything outside the rules.", systems: "Forms · CRM · Calendar" },
-      { title: "Research briefs", does: "Pulls a prospect's site, filings and news into a one-page brief before the call.", person: "The rep edits and owns the brief.", systems: "Web · CRM · Docs" },
-      { title: "Follow-up drafting", does: "Drafts the recap and next steps from call notes, in your tone, with sources.", person: "Nothing sends without the rep.", systems: "Call notes · Email · CRM" },
+      {
+        title: "Inbound qualification",
+        does: "Reads each inquiry, enriches the company, scores fit and books the right rep.",
+        person: "Reps approve anything outside the rules.",
+        systems: "Forms · CRM · Calendar",
+        items: [
+          { who: "Harbor Freight Partners", what: "Demo request · website form", facts: "Logistics · 120 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Priya, Midwest · Thu 10:30" },
+          { who: "Mesa Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Dana, West", hold: "Discount outside the rules" },
+          { who: "Copperline Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
+        ],
+      },
+      {
+        title: "Research briefs",
+        does: "Pulls a prospect's site, filings and news into a one-page brief before the call.",
+        person: "The rep edits and owns the brief.",
+        systems: "Web · CRM · Docs",
+        items: [
+          { who: "Lakeshore Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
+          { who: "Granite Supply Co.", what: "Call today 2:30", facts: "10-K: margin pressure · ERP migration", out: "Brief: 1 page, 4 sources", to: "Saved to the deal in the CRM", hold: "Rep checks the talking points" },
+          { who: "Brightwater Labs", what: "Call Friday 11:00", facts: "Series B · hiring 12 in ops", out: "Brief: 1 page, 5 sources", to: "Saved to the deal in the CRM" },
+        ],
+      },
+      {
+        title: "Follow-up drafting",
+        does: "Drafts the recap and next steps from call notes, in your tone, with sources.",
+        person: "Nothing sends without the rep.",
+        systems: "Call notes · Email · CRM",
+        items: [
+          { who: "Harbor Freight Partners", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
+          { who: "Mesa Dental Group", what: "Demo · 45 min", facts: "2 objections · security review", out: "Recap + security pack", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
+          { who: "Lakeshore Health", what: "Check-in · 15 min", facts: "Decision next week", out: "Short note drafted", to: "Task set for Monday" },
+        ],
+      },
     ],
   },
   {
     id: "support",
     label: "Support",
     jobs: [
-      { title: "Triage and routing", does: "Classifies every ticket by intent and urgency and sends it to the right queue.", person: "Agents see why it was routed.", systems: "Help desk · Slack" },
-      { title: "Grounded answers", does: "Drafts replies from your policies and docs, citing the passage it used.", person: "Refunds and exceptions wait for approval.", systems: "Help desk · Knowledge base" },
-      { title: "Account context", does: "Puts orders, plan and history next to the ticket before anyone opens it.", person: "Read-only until a person acts.", systems: "Billing · Orders · CRM" },
+      {
+        title: "Triage and routing",
+        does: "Classifies every ticket by intent and urgency and sends it to the right queue.",
+        person: "Agents see why it was routed.",
+        systems: "Help desk · Slack",
+        items: [
+          { who: "Ticket #5521", what: "Where is my order?", facts: "Order #1042 · tracking stale 3 days", out: "Shipping · medium", to: "Tier 1 queue, with reason" },
+          { who: "Ticket #5522", what: "Charged twice", facts: "2 charges · same card · 4 min apart", out: "Billing · high", to: "Billing queue, flagged urgent" },
+          { who: "Ticket #5523", what: "Can't log in", facts: "SSO user · Okta error 400", out: "Access · high", to: "Tier 2, posted in #support" },
+        ],
+      },
+      {
+        title: "Grounded answers",
+        does: "Drafts replies from your policies and docs, citing the passage it used.",
+        person: "Refunds and exceptions wait for approval.",
+        systems: "Help desk · Knowledge base",
+        items: [
+          { who: "Ticket #5521", what: "Where is my order?", facts: "Shipping policy §2 · 72-hour rule", out: "Reship offered · 1 citation", to: "Reship created · customer told", hold: "Reship needs a lead" },
+          { who: "Ticket #5524", what: "Return window?", facts: "Returns policy §1", out: "30-day window · 1 citation", to: "Reply sent, logged" },
+          { who: "Ticket #5525", what: "Refund $240", facts: "Refunds over $200 need a lead", out: "Refund drafted · 2 citations", to: "Refund issued · logged", hold: "Refund needs a lead" },
+        ],
+      },
+      {
+        title: "Account context",
+        does: "Puts orders, plan and history next to the ticket before anyone opens it.",
+        person: "Read-only until a person acts.",
+        systems: "Billing · Orders · CRM",
+        items: [
+          { who: "Ticket #5526", what: "Upgrade question", facts: "Pro plan · 3 seats · since 2024", out: "Context card added", to: "Ready for the agent" },
+          { who: "Ticket #5527", what: "Damaged item", facts: "2 prior orders · VIP tier", out: "Context card added", to: "Ready for the agent" },
+          { who: "Ticket #5528", what: "Invoice copy", facts: "Net 30 · 1 open invoice", out: "Invoice attached", to: "Ready for the agent" },
+        ],
+      },
     ],
   },
   {
     id: "ops",
     label: "Operations",
     jobs: [
-      { title: "Document intake", does: "Extracts fields from forms, PDFs and email into your systems, schema-checked.", person: "Low-confidence fields go to review.", systems: "Email · Storage · ERP" },
-      { title: "Scheduling and dispatch", does: "Matches jobs to people by skill, location and availability, and confirms them.", person: "Dispatch can override any match.", systems: "Calendar · Field service · SMS" },
-      { title: "Reconciliation", does: "Compares records across two systems nightly and flags every mismatch.", person: "Owners resolve; nothing is auto-corrected.", systems: "Database · Spreadsheets · ERP" },
+      {
+        title: "Document intake",
+        does: "Extracts fields from forms, PDFs and email into your systems, schema-checked.",
+        person: "Low-confidence fields go to review.",
+        systems: "Email · Storage · ERP",
+        items: [
+          { who: "W-9 · Fieldworks LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
+          { who: "Bill of lading #88213", what: "Scanned PDF", facts: "Carrier, weight, 2 handwritten fields", out: "1 field low confidence", to: "Shipment record created", hold: "Ops checks one field" },
+          { who: "Change order #17", what: "Email attachment", facts: "Job #4410 · +$1,850", out: "Fields matched to job", to: "Job updated in ERP" },
+        ],
+      },
+      {
+        title: "Scheduling and dispatch",
+        does: "Matches jobs to people by skill, location and availability, and confirms them.",
+        person: "Dispatch can override any match.",
+        systems: "Calendar · Field service · SMS",
+        items: [
+          { who: "HVAC repair · Austin, TX", what: "Today, any time", facts: "Needs EPA cert · 3 techs nearby", out: "Matched: Luis R., 12 min away", to: "Customer confirmed by text" },
+          { who: "Install · Round Rock, TX", what: "Thu morning", facts: "2-person job · truck 4", out: "Matched: Dee + Sam", to: "Crew booked · customer confirmed", hold: "Overtime needs dispatch" },
+          { who: "Inspection · Cedar Park, TX", what: "Next week", facts: "Any certified tech", out: "Matched: Ana P., Tue 9:00", to: "Customer confirmed by text" },
+        ],
+      },
+      {
+        title: "Reconciliation",
+        does: "Compares records across two systems nightly and flags every mismatch.",
+        person: "Owners resolve; nothing is auto-corrected.",
+        systems: "Database · Spreadsheets · ERP",
+        items: [
+          { who: "Orders vs payouts", what: "Nightly · 1,873 rows", facts: "1,871 matched · 2 open", out: "2 partial refunds after cutoff", to: "Explained, no action" },
+          { who: "Inventory vs ERP", what: "Nightly · 642 SKUs", facts: "1 SKU short by 4 units", out: "Count mismatch at Dallas DC", to: "Owner recounted · ERP updated", hold: "Owner confirms the count" },
+          { who: "Payroll vs HRIS", what: "Biweekly · 88 staff", facts: "All matched", out: "No exceptions", to: "Report filed" },
+        ],
+      },
     ],
   },
   {
     id: "finance",
     label: "Finance",
     jobs: [
-      { title: "Invoice matching", does: "Matches invoices to purchase orders and receipts, and explains each exception.", person: "Payment runs need sign-off.", systems: "Accounting · Email" },
-      { title: "Collections nudges", does: "Drafts reminders by account status and history, on the schedule you set.", person: "Sensitive accounts stay manual.", systems: "Accounting · CRM · Email" },
-      { title: "Close prep", does: "Assembles the month-end checklist, pulls balances and lists what's missing.", person: "The controller closes the books.", systems: "Accounting · Bank feeds" },
+      {
+        title: "Invoice matching",
+        does: "Matches invoices to purchase orders and receipts, and explains each exception.",
+        person: "Payment runs need sign-off.",
+        systems: "Accounting · Email",
+        items: [
+          { who: "INV-7710 · Acme Supply", what: "$3,180.00 · PO-4417", facts: "4 of 4 lines match", out: "Matched", to: "Bill booked, due in 30 days" },
+          { who: "INV-2209 · Lumen Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
+          { who: "INV-551 · Brightline", what: "$640.00 · PO-4416", facts: "Receipt on file", out: "Matched", to: "Bill booked, due in 15 days" },
+        ],
+      },
+      {
+        title: "Collections nudges",
+        does: "Drafts reminders by account status and history, on the schedule you set.",
+        person: "Sensitive accounts stay manual.",
+        systems: "Accounting · CRM · Email",
+        items: [
+          { who: "Northgate Builders", what: "$4,200 · 12 days late", facts: "Usually pays in 20 days", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
+          { who: "Riverside Clinic", what: "$9,800 · 45 days late", facts: "Flagged sensitive account", out: "Draft only, no send", to: "Sent with the controller's edits", hold: "Sensitive · controller reviews" },
+          { who: "Summit Cafe Group", what: "$1,150 · 3 days late", facts: "First late payment", out: "Gentle note drafted", to: "Queued for Friday" },
+        ],
+      },
+      {
+        title: "Close prep",
+        does: "Assembles the month-end checklist, pulls balances and lists what's missing.",
+        person: "The controller closes the books.",
+        systems: "Accounting · Bank feeds",
+        items: [
+          { who: "Bank reconciliation", what: "3 accounts", facts: "2 reconciled · 1 off by $112.40", out: "Missing card fee found", to: "Entry posted · account reconciled", hold: "Controller posts the entry" },
+          { who: "Accruals", what: "Payroll, rent, utilities", facts: "Balances pulled", out: "Checklist 9 of 11", to: "2 owners nudged" },
+          { who: "Prepaids", what: "Insurance, software", facts: "Schedules up to date", out: "Ready for review", to: "Added to the close pack" },
+        ],
+      },
     ],
   },
   {
     id: "legal",
     label: "Legal & compliance",
     jobs: [
-      { title: "Contract review", does: "Compares a draft against your playbook and lists deviations, with clause references.", person: "Counsel decides every change.", systems: "Document storage · Email" },
-      { title: "Policy questions", does: "Answers staff questions from your own policies, citing the section, or declines.", person: "Escalates anything not covered.", systems: "Intranet · Chat" },
-      { title: "Evidence collection", does: "Gathers logs and records for audits into one folder, with a manifest.", person: "Compliance reviews before sharing.", systems: "Cloud · Ticketing · Storage" },
+      {
+        title: "Contract review",
+        does: "Compares a draft against your playbook and lists deviations, with clause references.",
+        person: "Counsel decides every change.",
+        systems: "Document storage · Email",
+        items: [
+          { who: "MSA · Harbor Freight", what: "Their paper · 18 pages", facts: "Liability cap, auto-renewal, venue", out: "3 deviations, clause refs", to: "Redline sent to their counsel", hold: "Counsel decides the changes" },
+          { who: "NDA · Lakeshore Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
+          { who: "DPA · Mesa Dental", what: "Their template", facts: "Sub-processor terms differ", out: "1 deviation", to: "Redline sent to their counsel", hold: "Counsel decides the change" },
+        ],
+      },
+      {
+        title: "Policy questions",
+        does: "Answers staff questions from your own policies, citing the section, or declines.",
+        person: "Escalates anything not covered.",
+        systems: "Intranet · Chat",
+        items: [
+          { who: "From Jordan · #ask-hr", what: "Can I expense a laptop stand?", facts: "Expense policy §4.2", out: "Yes, up to $150 · cited", to: "Answered in thread" },
+          { who: "From Ana · #ask-legal", what: "Can we use this logo in a deck?", facts: "Not covered by policy", out: "Declined to guess", to: "Counsel answered in thread", hold: "Escalated to counsel" },
+          { who: "From Sam · #ask-hr", what: "Remote work from another state?", facts: "Remote policy §2", out: "Needs approval · cited", to: "Answered with the form" },
+        ],
+      },
+      {
+        title: "Evidence collection",
+        does: "Gathers logs and records for audits into one folder, with a manifest.",
+        person: "Compliance reviews before sharing.",
+        systems: "Cloud · Ticketing · Storage",
+        items: [
+          { who: "SOC 2 · CC6.1", what: "Access reviews, Q4", facts: "3 exports · 2 tickets", out: "Folder + manifest built", to: "Shared with the auditor", hold: "Compliance approves sharing" },
+          { who: "SOC 2 · CC7.2", what: "Incident log", facts: "4 incidents · all closed", out: "Folder + manifest built", to: "Ready for the auditor" },
+          { who: "HIPAA · backups", what: "Restore tests", facts: "2 tests, both passed", out: "Evidence attached", to: "Ready for the auditor" },
+        ],
+      },
     ],
   },
   {
     id: "eng",
     label: "Engineering",
     jobs: [
-      { title: "Internal tools", does: "Admin panels and portals that replace spreadsheets and ad-hoc scripts.", person: "Your team owns the code.", systems: "Postgres · APIs · Auth" },
-      { title: "AI features in your product", does: "Search, summaries and assistants built on your data, with evals in CI.", person: "Releases ship behind flags.", systems: "Your app · Model APIs" },
-      { title: "Integration layer", does: "Typed, monitored connections between the systems that run the business.", person: "Alerts go to a named owner.", systems: "Webhooks · Queues · APIs" },
+      {
+        title: "Internal tools",
+        does: "Admin panels and portals that replace spreadsheets and ad-hoc scripts.",
+        person: "Your team owns the code.",
+        systems: "Postgres · APIs · Auth",
+        items: [
+          { who: "Refund request #318", what: "From the support portal", facts: "Order, payment, history loaded", out: "Within policy", to: "Refunded, logged" },
+          { who: "Refund request #319", what: "From the support portal", facts: "$620 · over the $500 limit", out: "Over limit", to: "Refunded, approver logged", hold: "Manager approves the refund" },
+          { who: "Account merge #77", what: "Duplicate customer", facts: "Same email, 2 records", out: "Safe to merge", to: "Merged, audit entry written" },
+        ],
+      },
+      {
+        title: "AI features in your product",
+        does: "Search, summaries and assistants built on your data, with evals in CI.",
+        person: "Releases ship behind flags.",
+        systems: "Your app · Model APIs",
+        items: [
+          { who: "PR #412 · summaries v2", what: "Prompt change", facts: "Eval set: 240 cases", out: "Passes 236 · 4 to review", to: "Flag widened to the team", hold: "Lead approves the rollout" },
+          { who: "PR #415 · search", what: "New retriever", facts: "Eval set: 180 queries", out: "Passes all", to: "Shipped to the flag group" },
+          { who: "PR #417 · assistant", what: "Tool added", facts: "Eval set: 96 cases", out: "Passes all", to: "Shipped to the flag group" },
+        ],
+      },
+      {
+        title: "Integration layer",
+        does: "Typed, monitored connections between the systems that run the business.",
+        person: "Alerts go to a named owner.",
+        systems: "Webhooks · Queues · APIs",
+        items: [
+          { who: "orders/create", what: "Webhook · Shopify", facts: "Schema valid · idempotent", out: "Delivered to 3 systems", to: "Logged, 180 ms" },
+          { who: "invoice.paid", what: "Webhook · Stripe", facts: "Retry 2 of 5 · ERP timeout", out: "Delivered on retry", to: "Logged, owner told" },
+          { who: "contact.update", what: "Webhook · HubSpot", facts: "Field removed upstream", out: "Schema mismatch", to: "Field mapped · events replayed", hold: "Paused · owner maps the field" },
+        ],
+      },
     ],
   },
 ];
 
+/* Stages: 0 arrived, 1 reading, 2 enriched, 3 decided (or held), 4 routed. */
+const TICK_MS = 820;
+const MAX_ROWS = 4;
+
+type Row = { key: number; item: Item; stage: number; approved: boolean };
+
+const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function finished(items: Item[]): Row[] {
+  return items.map((item, i) => ({ key: i, item, stage: 4, approved: false }));
+}
+
 export function TeamAgents() {
   const [active, setActive] = useState(0);
+  const [jobIdx, setJobIdx] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const surface = useRef<HTMLDivElement>(null);
+  const team = TEAMS[active];
+  const job = team.jobs[jobIdx];
+
+  // SSR and reduced motion: every example item, finished.
+  const [rows, setRows] = useState<Row[]>(() => finished(job.items));
+  const [still, setStill] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const next = useRef(0);
+  const handled = useRef(0);
+  const [count, setCount] = useState(0);
+
+  const reset = (t: number, j: number) => {
+    const items = TEAMS[t].jobs[j].items;
+    next.current = 0;
+    setRows(still ? finished(items) : []);
+  };
+
+  useEffect(() => {
+    if (reduced()) return;
+    const el = surface.current;
+    if (!el) return;
+    let started = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        // The first time it is seen, the finished example clears and plays live.
+        if (e.isIntersecting && !started) {
+          started = true;
+          setStill(false);
+          setRows([]);
+        }
+        setVisible(e.isIntersecting);
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // The clock: each row moves one stage; a new item arrives when the newest
+  // has been read; finished rows drop off the bottom.
+  useEffect(() => {
+    if (still || !visible || !playing) return;
+    const t = setTimeout(() => {
+      setRows((rs) => {
+        let out = rs.map((r) => (r.stage < 4 && !(r.stage === 3 && r.item.hold && !r.approved) ? { ...r, stage: r.stage + 1 } : r));
+        out.forEach((r, i) => {
+          if (r.stage === 4 && rs[i].stage === 3) handled.current += 1;
+        });
+        const newest = out[0];
+        if (!newest || newest.stage >= 2) {
+          const items = job.items;
+          const item = items[next.current % items.length];
+          next.current += 1;
+          out = [{ key: Date.now() + next.current, item, stage: 0, approved: false }, ...out].slice(0, MAX_ROWS);
+        }
+        return out;
+      });
+      setCount(handled.current);
+    }, TICK_MS);
+    return () => clearTimeout(t);
+  }, [rows, still, visible, playing, job]);
+
+  const approve = (key: number) => {
+    setRows((rs) => rs.map((r) => (r.key === key ? { ...r, approved: true, stage: still ? r.stage : Math.max(r.stage, 3) } : r)));
+  };
+
+  const pickTeam = (i: number) => {
+    setActive(i);
+    setJobIdx(0);
+    reset(i, 0);
+  };
+  const pickJob = (j: number) => {
+    setJobIdx(j);
+    reset(active, j);
+  };
+
   const onKey = (e: KeyboardEvent) => {
     const n = TEAMS.length;
-    const next = e.key === "ArrowRight" ? (active + 1) % n : e.key === "ArrowLeft" ? (active - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
-    if (next < 0) return;
+    const nx = e.key === "ArrowRight" ? (active + 1) % n : e.key === "ArrowLeft" ? (active - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+    if (nx < 0) return;
     e.preventDefault();
-    setActive(next);
-    tabs.current[next]?.focus();
+    pickTeam(nx);
+    tabs.current[nx]?.focus();
   };
-  const team = TEAMS[active];
+
+  const systems = job.systems.split(" · ");
+  const lead = rows[0];
+  // The system lit on the strip follows the newest item's stage.
+  const lit = lead ? Math.min(systems.length - 1, Math.max(0, lead.stage - 1)) : -1;
+  const waiting = rows.filter((r) => r.item.hold && !r.approved && r.stage >= 3).length;
+
   return (
     <div className={s.wrap}>
       <div className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
@@ -95,29 +376,109 @@ export function TeamAgents() {
             aria-selected={i === active}
             aria-controls="team-panel"
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={() => pickTeam(i)}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div id="team-panel" className={s.panel} role="tabpanel" aria-labelledby={`team-tab-${team.id}`} key={team.id}>
-        {team.jobs.map((j, i) => (
-          <article key={j.title} className={s.job} data-pointer-light="" style={{ "--i": i } as CSSProperties}>
-            <h3>{j.title}</h3>
-            <p>{j.does}</p>
-            <dl>
-              <div>
-                <dt>Person in the loop</dt>
-                <dd>{j.person}</dd>
-              </div>
-              <div>
-                <dt>Touches</dt>
-                <dd>{j.systems}</dd>
-              </div>
-            </dl>
-          </article>
-        ))}
+
+      <div id="team-panel" className={s.panel} role="tabpanel" aria-labelledby={`team-tab-${team.id}`}>
+        <ul className={s.jobs} role="list" key={team.id}>
+          {team.jobs.map((j, i) => (
+            <li key={j.title} style={{ "--i": i } as CSSProperties}>
+              <button type="button" className={s.job} aria-pressed={i === jobIdx} onClick={() => pickJob(i)}>
+                <span className={s.jobTitle}>{j.title}</span>
+                <span className={s.jobDoes}>{j.does}</span>
+                <span className={s.jobPerson}>{j.person}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div ref={surface} className={s.surface} data-still={still || undefined} aria-label={`Example work: ${job.title}`} role="region">
+          <div className={s.sHead}>
+            <span className={s.sTitle}>
+              <i className={s.live} data-on={(!still && playing && visible) || undefined} aria-hidden="true" />
+              {job.title}
+            </span>
+            <span className={s.sStats} aria-hidden="true">
+              <span>
+                <b>{still ? job.items.length : count}</b> handled
+              </span>
+              <span data-warn={waiting > 0 || undefined}>
+                <b>{waiting}</b> waiting for a person
+              </span>
+            </span>
+            {!still && (
+              <button type="button" className={s.pause} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the example" : "Play the example"}>
+                {playing ? (
+                  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                    <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
+                    <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
+                  </svg>
+                ) : (
+                  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
+                  </svg>
+                )}
+              </button>
+            )}
+          </div>
+
+          <div className={s.strip} aria-hidden="true">
+            <span className={s.stripAgent}>Agent</span>
+            {systems.map((sys, i) => (
+              <span key={sys} className={s.sys} data-lit={i === lit || undefined} data-done={(lit > i) || still || undefined}>
+                {sys}
+              </span>
+            ))}
+          </div>
+
+          <ol className={s.feed} role="list">
+            {rows.map((r) => {
+              const holding = !!r.item.hold && !r.approved && r.stage >= 3;
+              const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
+              return (
+                <li key={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
+                  <div className={s.rowMain}>
+                    <span className={s.who}>{r.item.who}</span>
+                    <span className={s.what}>{r.item.what}</span>
+                  </div>
+                  <div className={s.rowWork} aria-hidden={r.stage < 2 || undefined}>
+                    <span className={s.chip} data-on={r.stage >= 2 || undefined}>
+                      {r.item.facts}
+                    </span>
+                    <span className={s.chip} data-k="out" data-on={r.stage >= 3 || undefined}>
+                      {r.item.out}
+                    </span>
+                  </div>
+                  <div className={s.rowEnd}>
+                    {holding ? (
+                      <>
+                        <span className={s.holdNote}>{r.item.hold}</span>
+                        <button type="button" className={s.approve} onClick={() => approve(r.key)}>
+                          Approve
+                        </button>
+                      </>
+                    ) : (
+                      <span className={s.status}>
+                        {r.approved && <svg className={s.tick} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                        {r.stage >= 4 ? r.item.to : status}
+                      </span>
+                    )}
+                  </div>
+                  <span className={s.bar} aria-hidden="true">
+                    <i style={{ "--p": r.stage / 4 } as CSSProperties} />
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className={s.foot}>
+            Touches {systems.join(", ")}. {job.person}
+          </p>
+        </div>
       </div>
     </div>
   );
