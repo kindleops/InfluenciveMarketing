@@ -91,7 +91,7 @@ export function Tokens() {
 
       <div className={s.pages} aria-label="Three templates using the tokens">
         <figure className={`${s.page} ${s.home}`}>
-          <Scaled width={1280} height={980} initial={0.4} className={s.shot}>
+          <Scaled width={1280} height={980} initial={0.4} className={s.shot} fitWidth>
             <div className={s.shotInner} role="img" aria-label="Home page">
               <Site uid="tk-h" look={look} leadTime />
             </div>

@@ -32,7 +32,7 @@ export default function WebDesignPage() {
         second: { label: "Try the design system", href: "#tokens" },
         product: <WebDemo id="demo-web" />,
         middle: (
-          <Middle id="tokens" stack title="Change one token. Every page follows." lead="Type, color and shape live in one place, in the design file and in the code. Pick a different face, accent or corner and watch three templates change together.">
+          <Middle id="tokens" stack title="Change one token. Every page follows." lead="Type, color and shape live in one place, in the design file and in the code. Pick a face, accent or corner and watch three templates follow.">
             <Tokens />
           </Middle>
         ),

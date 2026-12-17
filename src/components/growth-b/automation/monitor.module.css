@@ -155,7 +155,13 @@
 }
 @media (max-width: 640px) {
   .register {
-    padding: 14px 14px 6px;
+    padding: 12px 14px 4px;
+  }
+  .title {
+    display: none;
+  }
+  .top {
+    margin-bottom: 4px;
   }
   .table thead th:nth-child(2),
   .table td:nth-child(2) {
@@ -163,7 +169,7 @@
   }
   .table th,
   .table td {
-    padding: 9px 6px;
+    padding: 7px 6px;
   }
   .opt {
     padding: 0 10px;

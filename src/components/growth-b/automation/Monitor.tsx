@@ -36,7 +36,7 @@ export function Monitor() {
         io.disconnect();
         t = window.setTimeout(() => !touched.current && setFixed(true), 2200);
       },
-      { threshold: 0.5 },
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => {

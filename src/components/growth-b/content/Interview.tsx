@@ -42,7 +42,7 @@ export function Interview() {
         io.disconnect();
         t = window.setTimeout(() => !touched.current && setOn("linkedin"), 1400);
       },
-      { threshold: 0.5 },
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => {

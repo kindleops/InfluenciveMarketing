@@ -144,10 +144,26 @@
     gap: 20px;
   }
   .panel {
-    padding: 14px;
+    padding: 4px 14px 14px;
+  }
+  .panelTitle {
+    display: none;
   }
   .group {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
     padding-top: 10px;
+  }
+  .opts {
+    margin-top: 0;
+  }
+  .home .shot {
+    aspect-ratio: 1280 / 760;
+  }
+  .page figcaption {
+    margin-top: 6px;
   }
   .pages {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

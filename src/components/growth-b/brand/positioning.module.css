@@ -185,7 +185,22 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 20px 18px 22px;
+    padding: 18px 18px 20px;
+  }
+  .top {
+    display: none;
+  }
+  .kicker {
+    margin-top: 0;
+  }
+  .tabs {
+    margin-top: 16px;
+  }
+  .cols {
+    margin-top: 16px;
+  }
+  .surface {
+    margin-top: 16px;
   }
   .core {
     font-size: 22px;

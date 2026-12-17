@@ -207,7 +207,7 @@
 }
 @media (max-width: 640px) {
   .middle {
-    padding: 64px 0;
+    padding: 40px 0;
   }
   .middleLead {
     font-size: 1rem;
@@ -378,7 +378,7 @@
 }
 @media (max-width: 640px) {
   .scope {
-    padding: 64px 0 48px;
+    padding: 48px 0 40px;
   }
   .scopeLead {
     font-size: 1rem;
@@ -418,7 +418,7 @@
 }
 @media (max-width: 640px) {
   .faq {
-    padding: 56px 0 48px;
+    padding: 40px 0 40px;
   }
 }
 
@@ -457,7 +457,7 @@
 }
 @media (max-width: 640px) {
   .close {
-    padding: 64px 0 56px;
+    padding: 48px 0 48px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
