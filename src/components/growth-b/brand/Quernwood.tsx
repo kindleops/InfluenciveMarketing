@@ -63,13 +63,17 @@ export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size
   const id = `qw${useId().replace(/:/g, "")}`;
   const small = size <= 24;
   const mid = !small && size <= 48;
-  const w = small ? 7.5 : Math.max(3.2, stroke * 1.5);
-  const masterPath = G.masters.map((m) => `M${f(m.p[0])} ${f(m.p[1])}L${f(m.p[0] + m.d[0] * 60)} ${f(m.p[1] + m.d[1] * 60)}`).join("");
+  const w = small ? 8.5 : Math.max(3.2, stroke * 1.5);
+  // Small sizes start each master clear of the eye, so the stone keeps a land around it and does not close into an aperture.
+  const from = small ? Math.sqrt(24 * 24 - RT * RT) : 0;
+  const masterPath = G.masters
+    .map((m) => `M${f(m.p[0] + m.d[0] * from)} ${f(m.p[1] + m.d[1] * from)}L${f(m.p[0] + m.d[0] * 60)} ${f(m.p[1] + m.d[1] * 60)}`)
+    .join("");
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
         <clipPath id={`${id}-in`}>
-          <circle cx="50" cy="50" r={small ? 39 : 41} />
+          <circle cx="50" cy="50" r={small ? 38 : 41} />
         </clipPath>
         {!small &&
           G.harps.map((h, i) => (
@@ -78,7 +82,7 @@ export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size
             </clipPath>
           ))}
       </defs>
-      <circle cx="50" cy="50" r={RIM} fill="none" stroke={color} strokeWidth={small ? 7 : w * 1.15} />
+      <circle cx="50" cy="50" r={small ? 45 : RIM} fill="none" stroke={color} strokeWidth={small ? 9 : w * 1.15} />
       <g clipPath={`url(#${id}-in)`} stroke={color} fill="none" strokeLinecap="butt">
         <path d={masterPath} strokeWidth={w} />
         {!small &&
@@ -88,7 +92,7 @@ export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size
             </g>
           ))}
       </g>
-      <circle cx="50" cy="50" r={small ? 12 : EYE} fill={color} />
+      <circle cx="50" cy="50" r={small ? 13 : EYE} fill={color} />
     </svg>
   );
 }

@@ -172,8 +172,7 @@ function TypeAct({ beat }: { beat: number }) {
               <span>
                 {tokens ? (
                   <>
-                    color.
-                    <wbr />
+                    <span className={s.tokPre}>color.</span>
                     {p.key}
                   </>
                 ) : (

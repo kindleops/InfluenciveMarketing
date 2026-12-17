@@ -410,12 +410,15 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 16px;
-  padding: 0 16px;
+  gap: 14px;
+  padding: 48px 16px 0;
 }
+/* Each bag sizes its own type: the wordmark and band always fit the bag. */
 .bag {
   position: relative;
-  width: 124px;
+  flex: 0 1 124px;
+  min-width: 0;
+  container-type: inline-size;
   transition:
     opacity 420ms var(--w-ease),
     transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
@@ -441,6 +444,7 @@
 }
 .bagBody {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 6px;
   height: 188px;
@@ -450,19 +454,22 @@
   text-align: center;
 }
 .bagWord {
+  max-width: 100%;
   font-family: var(--font-text);
-  font-size: 16px;
+  font-size: clamp(12px, calc((100cqi - 20px) / 8.4), 16px);
   font-weight: 500;
-  letter-spacing: 0.16em;
-  margin-right: -0.16em;
+  letter-spacing: 0.06em;
+  margin-right: -0.06em;
+  white-space: nowrap;
 }
 .bagBand {
-  align-self: center;
-  width: calc(100% + 20px);
-  padding: 7px 0;
+  justify-self: stretch;
+  margin: 0 -10px;
+  padding: 7px 4px;
+  font-size: clamp(12px, 11.5cqi, 15px);
+  white-space: nowrap;
   color: #f3ead9;
   font-family: var(--font-text);
-  font-size: 15px;
   font-style: italic;
 }
 .bagFoot {
@@ -730,7 +737,7 @@
     text-align: center;
   }
   .artboard[data-versions] .lockup {
-    transform: translateY(-46px) scale(0.62);
+    transform: translateY(-50px) scale(0.56);
   }
 
   .type {
@@ -781,6 +788,13 @@
   .grade {
     display: none;
   }
+  /* The failing pair keeps its warning on the phone. */
+  .pairs li[data-fail] {
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  }
+  .pairs li[data-fail] .grade {
+    display: block;
+  }
 
   .apps {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -792,39 +806,40 @@
     grid-row: auto;
     grid-column: 1 / 3;
   }
+  /* Two whole bags on a phone. */
   .bags {
-    gap: 8px;
-    padding: 0 8px;
+    gap: 12px;
+    padding: 44px 12px 0;
   }
   .bag {
-    width: 96px;
+    flex-basis: 118px;
   }
-  .bags {
-    justify-content: safe center;
-    padding-top: 44px;
-    padding-left: 14px;
+  .bag:nth-child(3) {
+    display: none;
   }
   .bagTop {
     height: 14px;
   }
+  .bagBody svg {
+    width: 28px;
+    height: 28px;
+  }
   .bagBody {
-    height: 124px;
+    height: 98px;
     padding: 10px 6px 8px;
     gap: 4px;
   }
-  .bagWord {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    margin-right: -0.06em;
+  .bagBody {
+    padding-inline: 8px;
   }
   .bagBand {
-    font-size: 12px;
+    margin: 0 -8px;
   }
   .bagFoot {
     display: none;
   }
   .apps:not([data-range]) .bag:first-child {
-    transform: translateX(104px);
+    transform: translateX(65px);
   }
   .talker {
     font-size: 13px;
@@ -874,7 +889,17 @@
   .display {
     font-size: 30px;
   }
+
   .talker svg {
     display: none;
+  }
+}
+/* Phone swatches name the token by its key, set in the code face. */
+@container canvas (max-width: 640px) {
+  .tokPre {
+    display: none;
+  }
+  .swatches[data-tokens] li > span {
+    font-family: var(--font-mono);
   }
 }
