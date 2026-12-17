@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import type { ArticleBlock } from "@/content/library/types";
+import { Queries } from "@/components/bench/seo/Lower";
 import { JsonLd } from "@/components/seo/blocks";
-import { Bento, Chapter, Convert, FaqList, Marquee, PillLinks, RelatedRail, Statement } from "@/components/landing/Landing";
-import { MarketHero } from "@/components/landing/heroes/MarketHero";
-import { Ledger, SectorCards } from "@/components/markets/MarketModules";
-import { SectionDock } from "@/components/landing/SectionDock";
-import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
+import { Button } from "@/components/ui/Button";
+import { MarketPlate } from "@/components/reading/MarketPlate";
+import { Onward } from "@/components/reading/Onward";
+import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "@/components/reading/Parts";
+import { Prose, fmtDate, headingId } from "@/components/reading/Prose";
+import { Toc } from "@/components/reading/Toc";
+import r from "@/components/reading/reading.module.css";
+import m from "@/components/reading/market.module.css";
+import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { industryBySlug, published, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { abs, pageMetadata, SITE } from "@/seo/site";
 
@@ -25,14 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/locations/${p.slug}` });
 }
 
-const TONE = { Northeast: "violet", South: "gold", Midwest: "teal", West: "blue" } as const;
-
-export default async function MarketLanding({ params }: Props) {
+export default async function MarketPage({ params }: Props) {
   const p = get((await params).slug);
   if (!p) notFound();
   const path = `/locations/${p.slug}`;
-  const tone = TONE[p.area as keyof typeof TONE] ?? "blue";
-  const start = { label: "Start a project", href: "/start" };
+  const short = p.city.split(/[–,]/)[0];
   const trail = [
     { name: "Markets", path: "/locations" },
     { name: p.city, path },
@@ -51,73 +54,100 @@ export default async function MarketLanding({ params }: Props) {
       : null;
   const services = p.services.map(serviceBySlug).filter((x): x is NonNullable<typeof x> => !!x);
 
+  const h = {
+    market: p.market.heading,
+    landscape: "How growth works in this market",
+    sectors: "The industries we focus on here",
+    rules: `What changes the marketing in ${p.region}`,
+    services: `Services for ${short} companies`,
+  };
+  const opening: ArticleBlock[] = [
+    { type: "h2", text: h.market },
+    ...p.market.body.map((text) => ({ type: "p" as const, text })),
+    { type: "h2", text: h.landscape },
+    ...p.landscape.flatMap((x) => [
+      { type: "h3" as const, text: x.title },
+      { type: "p" as const, text: x.detail },
+    ]),
+  ];
+  const rules: ArticleBlock[] = [
+    { type: "h2", text: h.rules },
+    ...p.rules.flatMap((x) => [
+      { type: "h3" as const, text: x.title },
+      { type: "p" as const, text: x.detail },
+    ]),
+  ];
+  const contents = [h.market, h.landscape, h.sectors, h.rules, ...(services.length ? [h.services] : [])].map((t) => ({ id: headingId(t), label: t }));
+  contents[0] = { ...contents[0], label: "The market" };
+
   return (
-    <>
+    <ReadingPage>
       <JsonLd data={serviceLd({ name: `Growth marketing for ${p.city} companies`, description: p.metaDescription, path, serviceType: "Marketing services", areaServed: { city: p.city, region: p.region, country: p.country } })} />
       {business && <JsonLd data={business} />}
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
+      {p.faqs.length > 0 && <JsonLd data={faqLd(p.faqs)} />}
 
-      <MarketHero
-        crumbs={trail}
-        title={p.hero.title}
-        lead={p.hero.lead}
-        primary={start}
-        secondary={{ label: `The ${p.city.split(/[–,]/)[0]} market`, href: "#market" }}
-        market={{
-          slug: p.slug,
-          city: p.city,
-          region: p.region,
-          regionCode: p.regionCode,
-          area: p.area,
-          tone,
-          timeZone: p.timeZone,
-          presence: p.presence,
-          updated: p.updated,
-          serviceArea: p.serviceArea,
-          sectors: p.sectors.map((x) => industryBySlug(x.industry)?.name ?? x.industry),
-          no: published.locations.findIndex((m) => m.slug === p.slug) + 1,
-          of: published.locations.length,
-        }}
-      />
-      <Marquee items={[p.city.split(/[–,]/)[0], ...p.serviceArea]} tone={tone} />
+      <article aria-labelledby="page-title">
+        <Masthead
+          trail={[{ name: "Home", path: "/" }, { name: "Markets", path: "/locations" }, { name: p.city }]}
+          kicker={[<b key="k">Market</b>, `${p.region} · ${p.area}`]}
+          title={
+            <>
+              {p.hero.title[0]} <span>{p.hero.title[1]}</span>
+            </>
+          }
+          titleSize={p.hero.title.join(" ").length > 56 ? "long" : undefined}
+          dek={p.hero.lead}
+          meta={[<time key="t" dateTime={p.updated}>Updated {fmtDate(p.updated)}</time>]}
+          actions={
+            <Button href="/start" arrow>
+              Start a project
+            </Button>
+          }
+          figure={<MarketPlate slug={p.slug} city={p.city} code={p.regionCode} timeZone={p.timeZone} covers={p.serviceArea} />}
+        />
+        <Sheet side={<Toc label={`In ${short}`} items={contents} />} label={`The ${short} market`}>
+          <Prose blocks={opening} />
+          <div className={`${r.prose} ${m.next}`}>
+            <h2 id={headingId(h.sectors)}>{h.sectors}</h2>
+            <div className={m.sectors}>
+              {p.sectors.map((x) => (
+                <div key={x.industry} className={m.sector}>
+                  <h3>
+                    <Link href={`/industries/${x.industry}`}>{industryBySlug(x.industry)?.name ?? x.industry}</Link>
+                  </h3>
+                  <p>{x.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={m.next}>
+            <Prose blocks={rules} />
+          </div>
+          {services.length > 0 && (
+            <div className={`${r.prose} ${m.next}`}>
+              <h2 id={headingId(h.services)}>{h.services}</h2>
+              <ul className={m.svc} role="list">
+                {services.map((x) => (
+                  <li key={x.slug}>
+                    <Link href={`/services/${x.slug}`} className={m.svcLink}>
+                      {x.name} <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Sheet>
+      </article>
 
-      <Chapter id="market" eyebrow={`${p.city} · ${p.regionCode}`} title={[p.market.heading, ""]}>
-        <Statement body={p.market.body} />
-      </Chapter>
-
-      <Chapter id="landscape" eyebrow="The landscape" title={["How growth works", "in this market."]} light tone={tone}>
-        <Bento items={p.landscape} />
-      </Chapter>
-
-      <Chapter id="sectors" eyebrow="Where the demand is" title={["The industries", "we focus on here."]}>
-        <SectorCards items={p.sectors.map((x) => ({ name: industryBySlug(x.industry)?.name ?? x.industry, note: x.note, href: `/industries/${x.industry}` }))} />
-      </Chapter>
-
-      <Chapter id="rules" eyebrow={`${p.region} rules`} title={["What changes", "the marketing here."]} light tone="violet" raised>
-        <Ledger region={p.region} code={p.regionCode} items={p.rules} />
-      </Chapter>
-
-      {p.howWeWork && (
-        <Chapter id="how-we-work" eyebrow="How we work" title={[p.howWeWork.heading, ""]}>
-          <Statement body={p.howWeWork.body} />
-          <PillLinks label={`Services for ${p.city} companies`} items={services.map((x) => ({ href: `/services/${x.slug}`, label: x.name }))} />
-        </Chapter>
+      {p.faqs.length > 0 && (
+        <Band id="faq" title={`Questions about ${short}`}>
+          <Queries faqs={p.faqs} ask="/start" />
+        </Band>
       )}
-
-      <Convert stepAside tone={tone} title={["Growing in", `${p.city.split(/[–,]/)[0]}?`]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view — on your hours." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
-      <FaqList faqs={p.faqs} />
-      <RelatedRail entries={resolveRelated({ ...p.related, services: p.services }, path).slice(0, 8)} />
-      <ProjectCTA />
-      <SectionDock
-        items={[
-          { id: "market", label: "Market" },
-          { id: "landscape", label: "Landscape" },
-          { id: "sectors", label: "Industries" },
-          { id: "rules", label: "Rules" },
-          { id: "faq", label: "FAQ" },
-        ]}
-        cta={start}
-      />
-    </>
+      <Onward entries={resolveRelated({ ...p.related, services: p.services }, path).slice(0, 8)} />
+      <ReadingClose title={`Growing in ${short}?`} lead="Tell us where things stand and what needs to change. We reply with what we would do first, and why." />
+    </ReadingPage>
   );
 }

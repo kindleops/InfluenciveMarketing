@@ -1,0 +1,52 @@
+.card {
+  border-radius: 14px;
+  background: #fcfbf8;
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.title {
+  padding: 16px 22px 12px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* Doubled: outranks the global reset for lists with role="list". */
+.list.list {
+  margin: 0;
+  padding: 2px 22px 6px;
+  list-style: none;
+}
+.zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 13px 0;
+}
+.zone + .zone {
+  border-top: 1px solid rgb(21 22 26 / 0.08);
+}
+.label {
+  font-size: 14px;
+  font-weight: 560;
+}
+.time {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #15161a;
+}
+.cities {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5e6066;
+}
+@media (max-width: 860px) {
+  .card {
+    display: none;
+  }
+}
