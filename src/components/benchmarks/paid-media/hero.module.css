@@ -1,5 +1,7 @@
 /* The paid media hero. Scale and rhythm from docs/creative/VISUAL-SYSTEM.md. */
 .hero {
+  /* The table's lamp light reaches past the board; it stops at the hero's edges. */
+  overflow: clip;
   padding: calc(var(--header-h) + clamp(28px, 4vw, 56px)) 0 clamp(48px, 6vw, 80px);
 }
 .wrap {
@@ -67,11 +69,9 @@
   .lead { margin-top: 14px; }
   .actions { margin-top: 18px; }
 }
-/* Narrow phones set the headline on three lines, so the buttons follow the
-   board instead of pushing it below the first screen. */
+/* Narrow phones: the headline keeps the two lines it has at 390 (sized to
+   the column), so "Start a project" stays above the board and the board
+   still ends inside the first screen. */
 @media (max-width: 379px) {
-  .wrap { gap: 0; }
-  .copy { display: contents; }
-  .demo { margin-top: 22px; }
-  .actions { order: 1; margin-top: 24px; }
+  .h1 { font-size: calc((100vw - 2 * var(--k-gutter)) * 0.117); }
 }
