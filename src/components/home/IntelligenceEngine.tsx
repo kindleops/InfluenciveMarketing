@@ -477,11 +477,13 @@ export function IntelligenceEngine() {
 
   const cur = STAGES[stage];
   const approved = stage > EXEC_I || (stage === EXEC_I && t >= APPROVE_AT);
-  const done = stage === STAGES.length - 1;
+  // The run completes once the last of its results has landed.
+  const LANDED_AT = 12;
+  const done = stage === STAGES.length - 1 && t >= LANDED_AT;
   const holding = stage === EXEC_I && !approved;
 
   const rowState = (i: number): "queued" | "running" | "hold" | "done" => {
-    if (i < stage || (i === stage && t >= STAGES[i].ticks - 1)) return "done";
+    if (i < stage || (i === stage && t >= (i === STAGES.length - 1 ? LANDED_AT : STAGES[i].ticks - 1))) return "done";
     if (i > stage) return "queued";
     return holding ? "hold" : "running";
   };
@@ -491,7 +493,7 @@ export function IntelligenceEngine() {
     if (t >= k.to) return "done";
     return k.hold ? "hold" : "running";
   };
-  const progress = (i: number) => (i < stage ? 1 : i > stage ? 0 : Math.min(1, (t + 1) / STAGES[i].ticks));
+  const progress = (i: number) => (i < stage ? 1 : i > stage ? 0 : Math.min(1, (t + 1) / (i === STAGES.length - 1 ? LANDED_AT : STAGES[i].ticks)));
   const kidProgress = (k: (typeof KIDS)[number]) => (stage > EXEC_I ? 1 : stage < EXEC_I || t < k.from ? 0 : Math.min(1, (t - k.from + 1) / Math.max(1, k.to - k.from)));
   const status = done ? "Completed · 1m 34s" : holding ? "Waiting for a person" : playing ? "Running" : "Paused";
 
