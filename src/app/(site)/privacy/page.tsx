@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
-import { LegalPage } from "@/components/layout/LegalPage";
+import { LegalSheet as LegalPage } from "@/components/reading/LegalSheet";
 
 export const metadata: Metadata = { title: "Privacy" };
 

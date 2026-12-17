@@ -24,7 +24,7 @@ export const boston: LocationPage = {
     eyebrow: "Boston · Massachusetts",
     title: ["Technical buyers, long decisions,", "and claims that must hold up."],
     lead:
-      "Greater Boston sells science, care and engineering to people who read closely. We help companies here explain complex work plainly and reach the committees that decide, with every technical claim checked by the experts who stand behind it.",
+      "Greater Boston sells science, care and engineering to people who read closely. We can help companies here explain complex work plainly and reach the committees that decide, with every technical claim checked by the experts who stand behind it.",
   },
   market: {
     heading: "An economy that grew out of its labs and teaching hospitals.",

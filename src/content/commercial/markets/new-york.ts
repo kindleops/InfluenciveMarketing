@@ -131,7 +131,7 @@ export const newYork: LocationPage = {
     },
     {
       q: "Do you only work with companies in Manhattan?",
-      a: "No. We work with companies across all five boroughs and the surrounding suburbs, and with businesses elsewhere that sell into New York.",
+      a: "No. We take on work for companies across all five boroughs and the surrounding suburbs, and for businesses elsewhere that sell into New York.",
     },
   ],
   related: {

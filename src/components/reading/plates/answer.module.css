@@ -1,0 +1,143 @@
+.win {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--p-paper);
+  color: var(--p-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.query {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--p-paper);
+  box-shadow:
+    0 0 0 1px var(--p-line-2),
+    0 4px 12px -6px rgb(0 0 0 / 0.18);
+  font-size: 14px;
+  color: var(--p-ink);
+}
+.query svg {
+  flex: none;
+  color: var(--p-ink-3);
+}
+.query span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.body {
+  padding: 0 16px 14px;
+}
+/* The answer opens above the links: its height grows from nothing. */
+.ai {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 560ms var(--p-ease);
+}
+.aiInner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 14px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--p-cobalt-tint);
+  transition:
+    opacity 360ms var(--p-ease) 200ms,
+    margin 560ms var(--p-ease),
+    padding 560ms var(--p-ease);
+}
+[data-phase="a"] .ai,
+[data-phase="r"] .ai {
+  grid-template-rows: 0fr;
+}
+[data-phase="a"] .aiInner,
+[data-phase="r"] .aiInner {
+  opacity: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  transition-delay: 0ms;
+}
+.aiLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p-cobalt);
+}
+.aiText {
+  margin: 4px 0 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--p-ink);
+}
+.cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px 0 4px;
+  border-radius: 999px;
+  background: var(--p-paper);
+  box-shadow: 0 0 0 1px var(--p-line);
+  font-size: 12px;
+  color: var(--p-ink-2);
+}
+.cite i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--p-sunk);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cite[data-own] {
+  box-shadow: 0 0 0 1.5px var(--p-cobalt);
+  color: var(--p-ink);
+}
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.results li {
+  display: grid;
+  gap: 1px;
+  padding: 10px 0;
+  border-top: 1px solid var(--p-line);
+}
+.site {
+  font-size: 12px;
+  color: var(--p-ink-3);
+}
+.title {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #2337a8;
+}
+.cited {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p-cobalt);
+  transition: opacity 260ms var(--p-ease) 600ms;
+}
+[data-phase="a"] .cited,
+[data-phase="r"] .cited {
+  opacity: 0;
+  transition-delay: 0ms;
+}

@@ -24,7 +24,7 @@ export const sanFrancisco: LocationPage = {
     eyebrow: "San Francisco Bay Area · California",
     title: ["Marketing for buyers", "who read the docs first."],
     lead:
-      "Bay Area companies sell to some of the most skeptical evaluators there are — engineers, finance leads, security reviewers. We work with software, fintech and AI teams here on positioning, search and paid programs judged by pipeline rather than impressions.",
+      "Bay Area companies sell to some of the most skeptical evaluators there are — engineers, finance leads, security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by pipeline rather than impressions.",
   },
   market: {
     heading: "Where software sells to software.",

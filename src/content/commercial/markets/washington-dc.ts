@@ -24,7 +24,7 @@ export const washingtonDc: LocationPage = {
     eyebrow: "Washington · District of Columbia",
     title: ["Selling to government", "and to everyone who surrounds it."],
     lead:
-      "In the capital region the buyer is often an agency, a member organization or a firm that advises both. We help contractors, associations and professional firms across the District, Northern Virginia and suburban Maryland get found, understood and shortlisted.",
+      "In the capital region the buyer is often an agency, a member organization or a firm that advises both. We build the marketing that helps contractors, associations and professional firms across the District, Northern Virginia and suburban Maryland get found, understood and shortlisted.",
   },
   market: {
     heading: "Where the largest customer is the federal government.",

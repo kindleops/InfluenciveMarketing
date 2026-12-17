@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { insights } from "@/content/insights";
-import { InsightsHero } from "@/components/pages/InsightsHero";
-import { InsightCards } from "@/components/insights/InsightCards";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { Section } from "@/components/ui/Surface";
-import { SectionHeading } from "@/components/ui/Typography";
-import { Cards } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/blocks";
+import { Onward } from "@/components/reading/Onward";
+import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { fmtDate } from "@/components/reading/Prose";
+import { Contents, Shelf } from "@/components/reading/Shelf";
+import { coverFor } from "@/components/reading/plates";
+import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 
 export const metadata: Metadata = {
@@ -13,34 +14,42 @@ export const metadata: Metadata = {
   description: "Point of view on connected systems, applied AI and the craft of building companies people choose.",
 };
 
+const lead = "Notes on systems, intelligence and experience — written for operators who have to make these decisions, not for search engines.";
+
 export default function InsightsPage() {
   const sorted = [...insights].sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <>
-      <InsightsHero
-        title={["Thinking,", "in public."]}
-        lead="Notes on systems, intelligence and experience — written for operators who have to make these decisions, not for search engines."
-        stories={sorted.map(({ slug, title, category, date, readingTime }) => ({ slug, title, category, date, readingTime }))}
-        primary={{ label: "Start a project", href: "/start" }}
-        secondary={{ label: "Read the essays", href: "#articles-title" }}
+    <ReadingPage>
+      <JsonLd data={collectionLd({ name: "Insights", description: lead, path: "/insights", items: sorted.map((a) => ({ name: a.title, path: `/insights/${a.slug}` })) })} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }])} />
+      <Masthead
+        trail={[{ name: "Home", path: "/" }, { name: "Insights" }]}
+        kicker={[<b key="k">Insights</b>]}
+        title="Thinking, in public."
+        dek={lead}
+        meta={[`${sorted.length} essays`]}
+        figure={<Contents title="The essays" groups={[{ title: "Newest first", items: sorted.map((a) => ({ href: `/insights/${a.slug}`, title: a.title, meta: a.category })) }]} />}
       />
-      <Section tone="dark" spacing="tight" labelledBy="articles-title">
-        <h2 id="articles-title" className="sr-only">
-          Articles
-        </h2>
-        <InsightCards items={sorted} />
-      </Section>
-      <Section tone="raised" labelledBy="library-title">
-        <SectionHeading
-          id="library-title"
-          eyebrow="The library"
-          layout="split"
-          title={["Guides and", <em key="a" className="t-accent">playbooks.</em>]}
-          lead="Where insights argue a point of view, the library shows the method: practical guides and the operating playbooks behind the work."
-        />
-        <Cards entries={allEntries().filter((e) => e.kind === "guide" || e.kind === "playbook")} label="Guides and playbooks" />
-      </Section>
-      <ProjectCTA />
-    </>
+      <Shelf
+        label="Every essay"
+        groups={[
+          {
+            id: "essays",
+            title: "Essays",
+            note: "Where the library shows the method, the essays argue the point of view behind it.",
+            items: sorted.map((a) => ({
+              href: `/insights/${a.slug}`,
+              title: a.title,
+              dek: a.dek,
+              meta: [a.category, `${a.readingTime} read`, fmtDate(a.date)],
+              cover: coverFor("insight", a.slug, true),
+              cta: "Read the essay",
+            })),
+          },
+        ]}
+      />
+      <Onward title="Guides and playbooks" id="library" entries={allEntries().filter((e) => e.kind === "guide" || e.kind === "playbook")} />
+      <ReadingClose title="Want to talk it through?" lead="Tell us what you are weighing. We reply with how we would think about it for your business." />
+    </ReadingPage>
   );
 }

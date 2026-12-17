@@ -24,7 +24,7 @@ export const phoenix: LocationPage = {
     eyebrow: "Phoenix · Arizona",
     title: ["A metro still being built,", "one subdivision at a time."],
     lead:
-      "Greater Phoenix keeps growing outward, and the businesses that serve it — builders, brokers, contractors, clinics, law firms — compete for buyers who are often new to the Valley. We work with them on the search, paid media and websites that turn that growth into booked work.",
+      "Greater Phoenix keeps growing outward, and the businesses that serve it — builders, brokers, contractors, clinics, law firms — compete for buyers who are often new to the Valley. We build the search, paid media and websites that turn that growth into booked work.",
   },
   market: {
     heading: "Growth, heat and newcomers.",

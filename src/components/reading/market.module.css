@@ -1,0 +1,347 @@
+.card {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  background: #fcfbf8;
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.1);
+  background: #f2f0ea;
+  font-size: 13px;
+}
+.barTitle {
+  font-weight: 600;
+}
+.time {
+  font-variant-numeric: tabular-nums;
+}
+.map {
+  position: relative;
+  aspect-ratio: 380 / 230;
+  border-bottom: 1px solid rgb(21 22 26 / 0.08);
+  overflow: hidden;
+}
+.map svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Land: one dot per grid unit, drawn as a dotted stroke along each row. */
+.dots {
+  fill: none;
+  stroke: rgb(21 22 26 / 0.26);
+  stroke-width: 0.4;
+  stroke-dasharray: 0 1;
+  stroke-linecap: round;
+}
+.coast {
+  fill: none;
+  stroke: rgb(21 22 26 / 0.18);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.borders {
+  fill: none;
+  stroke: rgb(21 22 26 / 0.42);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.place {
+  fill: #fcfbf8;
+  stroke: #15161a;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.ring {
+  fill: rgb(47 69 200 / 0.1);
+  stroke: #2f45c8;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.pin {
+  fill: #2f45c8;
+  stroke: #fcfbf8;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+/* Place names are type, not drawing: they keep their size as the map scales. */
+.label {
+  position: absolute;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: rgb(252 251 248 / 0.9);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #3b3d43;
+  white-space: nowrap;
+  transform: translate(9px, -50%);
+}
+.label[data-side="l"] {
+  transform: translate(calc(-100% - 9px), -50%);
+}
+.label[data-side="t"] {
+  transform: translate(-50%, calc(-100% - 9px));
+}
+.label[data-side="b"] {
+  transform: translate(-50%, 9px);
+}
+.pinLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #15161a;
+}
+.pinLabel[data-side="r"] {
+  transform: translate(16px, -50%);
+}
+.pinLabel[data-side="l"] {
+  transform: translate(calc(-100% - 16px), -50%);
+}
+.pinLabel[data-side="t"] {
+  transform: translate(-50%, calc(-100% - 16px));
+}
+.pinLabel[data-side="b"] {
+  transform: translate(-50%, 16px);
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 20px;
+  margin: 0;
+  padding: 4px 18px 8px;
+}
+.facts > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+}
+.facts .wide {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgb(21 22 26 / 0.08);
+}
+.facts dt {
+  font-size: 12px;
+  color: #5e6066;
+}
+.facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+/* Each place keeps its name whole, with its separator after it. */
+.covers {
+  white-space: nowrap;
+}
+.facts .coords {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .facts dd.coords {
+    font-size: 13px;
+  }
+  .label {
+    font-size: 12px;
+  }
+  .pinLabel {
+    font-size: 13px;
+  }
+  .facts {
+    padding: 2px 14px 6px;
+  }
+  .bar {
+    padding: 0 14px;
+  }
+}
+
+/* ---- in the reading column --------------------------------------------------- */
+.sectors {
+  display: grid;
+  margin-top: 0.8em;
+  border-top: 1px solid rgb(21 22 26 / 0.14);
+}
+.sector {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 4px 28px;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.14);
+}
+/* The whole row is the industry's link. */
+.sector h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+}
+.sector h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sector:hover h3 a {
+  text-decoration-thickness: 2px;
+}
+.sector h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.4;
+}
+.sector p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+/* Doubled: outranks the reading column's list style and the global reset. */
+.svc.svc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.8em;
+  padding: 0;
+  list-style: none;
+}
+.svc.svc > li {
+  margin: 0;
+  padding: 0;
+}
+.svc.svc > li::before {
+  content: none;
+}
+.svcLink.svcLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(21 22 26 / 0.22);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 540;
+  color: #15161a;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+.svcLink.svcLink:hover {
+  background: rgb(21 22 26 / 0.05);
+}
+@media (max-width: 640px) {
+  .sector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sector p {
+    font-size: 16px;
+  }
+}
+
+/* How growth works: four field notes on a sunk panel, two by two. */
+.field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.1em;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgb(21 22 26 / 0.12);
+  box-shadow: 0 0 0 1px rgb(21 22 26 / 0.12);
+}
+.note {
+  padding: 20px 22px 22px;
+  background: #efebe2;
+}
+.note.note h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.35;
+}
+.note.note p {
+  margin: 8px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+/* The state's rules: a light document card, one statute per row. */
+.rules {
+  margin-top: 1.1em;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fcfbf8;
+  box-shadow:
+    0 0 0 1px rgb(21 22 26 / 0.12),
+    0 18px 40px -30px rgb(21 22 26 / 0.45);
+}
+.rulesBar.rulesBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 11px 22px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.1);
+  background: #f2f0ea;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #15161a;
+}
+.rule.rule {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  gap: 6px 26px;
+  margin: 0;
+  padding: 18px 22px 20px;
+}
+.rule + .rule {
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+}
+.rule.rule h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 580;
+  line-height: 1.4;
+}
+.rule.rule p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+@media (max-width: 640px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note {
+    padding: 16px 16px 18px;
+  }
+  .rule.rule {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 16px 18px;
+  }
+  .rulesBar.rulesBar {
+    padding: 10px 16px;
+  }
+}
+
+/* The reading column continues across separately rendered parts. */
+.next {
+  margin-top: clamp(48px, 5vw, 64px);
+}

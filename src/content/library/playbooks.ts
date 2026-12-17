@@ -162,7 +162,7 @@ export const playbooks: Playbook[] = [
       { type: "p", text: "Publish the standards internally, and agree them with sales leadership before switching anything on. A target that the team didn't agree to becomes a number nobody owns." },
       { type: "h2", text: "Phase three: build the routing (weeks two to three)" },
       { type: "steps", items: [
-        { title: "Capture routing data at the form", detail: "Ask only for the fields that decide who owns the lead — region or postcode, company size, service line, existing customer or not. Everything else can be enriched or asked later." },
+        { title: "Capture routing data at the form", detail: "Ask only for the fields that decide who owns the lead — region or ZIP code, company size, service line, existing customer or not. Everything else can be enriched or asked later." },
         { title: "Enrich automatically", detail: "Use CRM or enrichment tools to fill in company details from an email domain, so forms can stay short and routing still has what it needs." },
         { title: "Match before you assign", detail: "Check whether the contact or company already exists. Leads from existing accounts or open deals should go to the current owner, not into a round-robin." },
         { title: "Route by rules", detail: "Assign by territory, segment or service line, then round-robin within the right team. Keep the rules few and documented; complex routing breaks in ways nobody notices." },

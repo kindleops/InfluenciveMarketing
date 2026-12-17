@@ -143,7 +143,7 @@ export const guides: Guide[] = [
       ] },
       { type: "callout", title: "Pick the launch window with care", text: "Launch early in the week, outside your peak season, with developers available for the days that follow. Freeze unrelated changes to the site for the first few weeks so any movement can be attributed to the migration." },
       { type: "h2", text: "After: monitor closely, then less closely" },
-      { type: "p", text: "Some fluctuation after a migration is normal while search engines recrawl and reprocess the site. The question isn't whether numbers move, but whether they settle — and whether any drop is concentrated somewhere that points to a fixable cause. We check daily for the first two weeks and weekly for the following three months." },
+      { type: "p", text: "Some fluctuation after a migration is normal while search engines recrawl and reprocess the site. The question isn't whether numbers move, but whether they settle — and whether any drop is concentrated somewhere that points to a fixable cause. Check daily for the first two weeks and weekly for the following three months." },
       { type: "table", caption: "What to watch after launch", columns: ["Signal", "Where to look", "What a problem looks like"], rows: [
         ["Errors on old URLs", "Search Console, server logs", "Rising 404s on URLs that should redirect — a gap in the map"],
         ["Indexation of new URLs", "Page indexing report, sitemap reports", "New URLs stuck as discovered or crawled but not indexed"],

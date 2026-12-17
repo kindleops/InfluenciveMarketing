@@ -1,122 +1,72 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
-import { MARKET_GEO } from "@/content/geo";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { Chapter } from "@/components/landing/Landing";
-import { LocalTime } from "@/components/markets/LocalTime";
-import { MarketMap } from "@/components/markets/MarketMap";
+import { MARKET_GEO, US_DOTS, US_VIEWBOX } from "@/content/geo";
 import { JsonLd } from "@/components/seo/blocks";
-import { LocationsHero, type GazetteerZone } from "@/components/pages/LocationsHero";
-import { Arrow } from "@/components/ui/Button";
+import { Atlas } from "@/components/reading/Atlas";
+import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Zones } from "@/components/reading/Zones";
+import h from "@/components/reading/hub.module.css";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { industryBySlug, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
-import s from "./markets.module.css";
-import m from "@/components/markets/markets.module.css";
 
 const description =
   "The US markets we work in — each page covers that market's economy, search landscape, key industries and the state rules that shape the marketing.";
 
 export const metadata: Metadata = pageMetadata({ title: "Markets", description, path: "/locations" });
 
-const AREAS = ["Northeast", "South", "Midwest", "West"] as const;
-const coord = (v: number, p: string, n: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? p : n}`;
+const AREAS = ["Northeast", "South", "Midwest", "West"];
 
 /** 404 until a market page is published. */
 export default function MarketsHub() {
   const markets = published.locations;
   if (!markets.length) notFound();
-  const zones = new Set(markets.map((x) => MARKET_GEO[x.slug]?.tz).filter(Boolean));
-  const sectorNames = (x: (typeof markets)[number]) => x.sectors.map((y) => industryBySlug(y.industry)?.name ?? y.industry);
-  // The gazetteer: markets by time zone, east to west.
-  const zoneOf = (x: (typeof markets)[number]) => x.timeZone.split(" (")[0];
+  const zones = new Set(markets.map((x) => x.timeZone.split(" (")[0]));
+  const industries = new Set(markets.flatMap((x) => x.sectors.map((y) => y.industry)));
+  // Zones east to west, each with its markets, the way the old gazetteer ran.
   const byEast = [...markets].sort((a, b) => (MARKET_GEO[b.slug]?.lon ?? 0) - (MARKET_GEO[a.slug]?.lon ?? 0));
-  const gazetteer: GazetteerZone[] = [...new Set(byEast.map(zoneOf))].map((label) => {
-    const list = byEast.filter((x) => zoneOf(x) === label);
-    const tz = MARKET_GEO[list[0].slug]?.tz ?? "America/New_York";
-    return {
-      label,
-      tz,
-      places: list.map((x) => {
-        const g = MARKET_GEO[x.slug];
-        const own = g && g.tz !== tz;
-        return { city: x.city, href: `/locations/${x.slug}`, coord: g ? `${coord(g.lat, "N", "S")} ${coord(g.lon, "E", "W")}` : x.regionCode, tz: own ? g.tz : undefined, note: own ? "no DST" : undefined };
-      }),
-    };
+  const zoneList = [...new Set(byEast.map((x) => x.timeZone))].map((label) => {
+    const list = byEast.filter((x) => x.timeZone === label);
+    return { label: label.replace(" (no daylight saving)", ", Arizona"), tz: MARKET_GEO[list[0].slug]?.tz ?? "America/New_York", cities: list.map((x) => x.city) };
   });
-
   return (
-    <>
+    <ReadingPage>
       <JsonLd data={collectionLd({ name: "Markets", description, path: "/locations", items: markets.map((x) => ({ name: x.city, path: `/locations/${x.slug}` })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Markets", path: "/locations" }])} />
-
-      <LocationsHero
-        title={["One team.", "Every major market."]}
-        lead="Working hours set to yours, wherever you are. Each market page covers how growth works there — the economy, the search landscape, the industries and the state rules that shape the marketing."
-        zones={gazetteer}
-        counts={[
-          { label: "markets", value: markets.length },
-          { label: "time zones", value: zones.size },
-          { label: "industries", value: new Set(markets.flatMap((x) => x.sectors.map((y) => y.industry))).size },
-        ]}
-        primary={{ label: "Start a project", href: "/start" }}
-        secondary={{ label: "Every market, by region", href: "#index" }}
+      <Masthead
+        trail={[{ name: "Home", path: "/" }, { name: "Markets" }]}
+        kicker={[<b key="k">Markets</b>]}
+        title="One team. Every major market."
+        dek="Each market page covers how growth works there — the economy, the search landscape, the industries and the state rules that shape the marketing."
+        meta={[`${markets.length} markets`, `${zones.size} time zones`, `${industries.size} industries`]}
+        figure={<Zones zones={zoneList} />}
       />
-
-      <Chapter id="index" eyebrow="Every market" title={["Pick your", "market."]} lead="Each page is written for its market — not a city name swapped into a template.">
-        <div className={s.mapWrap}>
-          <MarketMap markets={markets.map((x) => ({ slug: x.slug, city: x.city, region: x.region, area: x.area, sectors: sectorNames(x), href: `/locations/${x.slug}` }))} />
+      <section className={h.paper} aria-label="Every market, by region" data-sheet="" id="index">
+        <div className={h.paperWrap}>
+          <Atlas
+            dots={US_DOTS}
+            view={US_VIEWBOX}
+            areas={AREAS}
+            markets={markets
+              .filter((x) => MARKET_GEO[x.slug])
+              .map((x) => {
+                const g = MARKET_GEO[x.slug];
+                return {
+                  slug: x.slug,
+                  city: x.city,
+                  code: x.regionCode,
+                  area: x.area,
+                  tz: g.tz,
+                  x: g.x,
+                  y: g.y,
+                  sectors: x.sectors.slice(0, 3).map((y) => industryBySlug(y.industry)?.name ?? y.industry),
+                  href: `/locations/${x.slug}`,
+                };
+              })}
+          />
         </div>
-        <div className={s.regions}>
-          {AREAS.map((a) => {
-            const list = markets.filter((x) => x.area === a);
-            if (!list.length) return null;
-            return (
-              <section key={a} className={m.region} aria-labelledby={`area-${a}`}>
-                <div className={m.regionHead}>
-                  <h3 id={`area-${a}`}>{a}</h3>
-                  <span>{list.length} markets</span>
-                </div>
-                <ul className={m.cards} role="list">
-                  {list.map((x, i) => {
-                    const g = MARKET_GEO[x.slug];
-                    return (
-                      <li key={x.slug} data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>
-                        <Link href={`/locations/${x.slug}`} className={`glass ${m.mcard}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-                          <span className={m.mcardTop}>
-                            <span>
-                              {x.regionCode} · {x.timeZone.split(" (")[0]}
-                            </span>
-                            {g ? <LocalTime tz={g.tz} withZone={false} /> : <span />}
-                          </span>
-                          <span className={m.mcardCity}>{x.city}</span>
-                          {g && (
-                            <span className={m.mcardCoords}>
-                              {coord(g.lat, "N", "S")} · {coord(g.lon, "E", "W")}
-                            </span>
-                          )}
-                          <span className={m.mcardChips}>
-                            {sectorNames(x).map((n) => (
-                              <i key={n}>{n}</i>
-                            ))}
-                          </span>
-                          <span className={m.mcardGo}>
-                            Open the market <Arrow />
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      </Chapter>
-
-      <ProjectCTA />
-    </>
+      </section>
+      <ReadingClose title="Growing in one of these markets?" lead="Tell us where things stand and what needs to change. We reply with what we would do first, and why." />
+    </ReadingPage>
   );
 }
