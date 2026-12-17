@@ -4,6 +4,7 @@ import { LabsHeader } from "./LabsHeader";
 import { DISCOVER } from "./discover";
 import { RandomExperiment } from "./discovery/RandomExperiment";
 import s from "./chrome.module.css";
+import { Wordmark } from "@/components/brand/BrandMark";
 
 /* The Labs shell for every Labs page: the Labs header (mega-menu and search)
    and the Labs footer. The site's main header joins above it when the
@@ -28,7 +29,7 @@ function FullFooter() {
       <div className={s.footInner}>
         <div className={s.footLead}>
           <p className={s.footMark}>
-            Ascervon <span>Labs</span>
+            <Wordmark division="labs" size={32} />
           </p>
           <p className={s.footSay}>Original components, tools and brand studies. Free to use, with no account, no email and no payment.</p>
           <RandomExperiment className={s.footRandom} label="Open a random experiment" />
@@ -77,7 +78,7 @@ function CompactFooter() {
   return (
     <footer className={s.footCompact}>
       <Link href="/preview/labs" className={s.footMark}>
-        Ascervon <span>Labs</span>
+        <Wordmark division="labs" size={20} />
       </Link>
       <nav aria-label="Labs divisions">
         <ul>

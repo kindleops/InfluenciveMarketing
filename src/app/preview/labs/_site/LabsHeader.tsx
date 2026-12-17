@@ -11,6 +11,7 @@ import { MegaMenu, type MegaLink, type MegaSection } from "@/labs/ui/mega-menu/M
 import type { Division } from "./LabsChrome";
 import { displayTitle, isExperimental, licenceOf, lineOf, metaLine, statusTag } from "./discovery/catalog";
 import s from "./chrome.module.css";
+import { Wordmark } from "@/components/brand/BrandMark";
 import { labsFile } from "@/labs/static-path";
 
 /* The Labs header: the Founding Collection's own mega-menu and search, fed by
@@ -205,8 +206,8 @@ export function LabsHeader({ division }: { division: Division }) {
       <MegaMenu
         label="Labs"
         brand={
-          <Link href="/preview/labs" className={s.mark} aria-label="Ascervon Labs home">
-            Ascervon <span>Labs</span>
+          <Link href="/preview/labs" className={s.mark}>
+            <Wordmark division="labs" size={22} />
           </Link>
         }
         sections={sections}
