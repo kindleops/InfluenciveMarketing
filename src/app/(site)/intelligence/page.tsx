@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Chapter, Checks } from "@/components/landing/Landing";
-import { ConsultHero } from "@/components/landing/heroes/ConsultHero";
+import { Page } from "@/components/kit/Kit";
+import { Band, Close, Head, Hero } from "@/components/company/Kit";
+import { Sheet } from "@/components/company/Lower";
 import { ConsultantChat } from "@/components/consultant/ConsultantChat";
 import { JsonLd } from "@/components/seo/blocks";
 import { brand } from "@/config/brand";
@@ -22,26 +23,41 @@ export default function IntelligencePage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Intelligence", path: "/intelligence" }])} />
-      <ConsultHero
-        crumbs={[{ name: "Intelligence", path: "/intelligence" }]}
-        eyebrow={`${brand.name} Intelligence`}
-        title={["Tell us what’s in the way.", "We’ll show you what fits."]}
-        lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief — no sales sequence, no invented prices."
-        primary={{ label: "Start the conversation", href: "#consultant" }}
-        secondary={{ label: "Plan with the Project Architect", href: "/architect" }}
-      >
-        <ConsultantChat variant="page" />
-      </ConsultHero>
-      <Chapter id="how" eyebrow="How it works" title={["Useful first.", "Honest throughout."]} light>
-        <Checks
-          items={[
-            "It recommends services from our published catalog only, with the reason in your own words — and says so when nothing fits.",
-            "It never quotes a price it hasn’t been authorised to use. Pricing comes from a short scoped review with someone senior.",
-            "Your conversation stays in this browser tab. Nothing is stored or sent until you choose to continue to a project brief, which you review first.",
-            "It cannot book meetings, send messages or make commitments. A person reads every brief and replies personally.",
-          ]}
+      <Page>
+        <Hero
+          id="intelligence-title"
+          label={`${brand.name} Intelligence`}
+          title={["Tell us what’s in the way.", "We’ll show you what fits."]}
+          lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief — no sales sequence, no invented prices."
+          primary={{ label: "Plan with the Project Architect", href: "/architect" }}
+          secondary={{ label: "How it works", href: "#how" }}
+          light="matte"
+        >
+          <div id="consultant">
+            <ConsultantChat variant="page" />
+          </div>
+        </Hero>
+
+        <Band id="how" label="how-title" light="silver" at="right">
+          <Head id="how-title" title={["Useful first.", "Honest throughout."]} />
+          <Sheet
+            columns={["Rule", "What it means"]}
+            rows={[
+              { title: "Only what fits", text: "It recommends services from our published catalog only, with the reason in your own words — and says so when nothing fits." },
+              { title: "No invented prices", text: "It never quotes a price it hasn’t been authorized to use. Pricing needs a scoped conversation, not a chat." },
+              { title: "Yours until you send it", text: "Your conversation stays in this browser tab. Nothing is stored or sent until you choose to continue to a project brief, which you review first." },
+              { title: "It can’t commit", text: "It cannot book meetings, send messages or make commitments on our behalf." },
+            ]}
+          />
+        </Band>
+
+        <Close
+          title="Rather skip the chat?"
+          lead="Describe the work in your own words and send it as a brief, or plan it step by step with the Project Architect."
+          primary={{ label: "Start a project", href: "/start" }}
+          secondary={{ label: "Plan with the Project Architect", href: "/architect" }}
         />
-      </Chapter>
+      </Page>
     </>
   );
 }
