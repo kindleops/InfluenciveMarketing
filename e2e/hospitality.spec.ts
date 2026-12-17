@@ -52,8 +52,8 @@ const record = (page: Page): Locator => page.getByRole("article", { name: /guest
 type State = "choose" | "reserve" | "arrive";
 
 /**
- * Waits until the state on view has finished arriving (opacity 1, no
- * transform), as a person would before pressing its buttons. Pressing a
+ * Waits until the state on view has finished arriving (its staged parts and
+ * the photograph at rest), as a person would before pressing its buttons. Pressing a
  * button mid-transition lets the automated click scroll the page to reach
  * it, which a real pointer does not do.
  */
@@ -63,7 +63,8 @@ async function settle(page: Page) {
       const on = el.querySelector("[data-on]");
       if (!on) return false;
       const cs = getComputedStyle(on);
-      return cs.opacity === "1" && (cs.transform === "none" || cs.transform === "matrix(1, 0, 0, 1, 0, 0)");
+      const still = el.getAnimations({ subtree: true }).every((a) => a.playState !== "running");
+      return still && cs.opacity === "1" && (cs.transform === "none" || cs.transform === "matrix(1, 0, 0, 1, 0, 0)");
     }))
     .toBe(true);
 }
@@ -261,6 +262,8 @@ test.describe("hospitality benchmark · the booking example", () => {
     await open(page);
     const d = demo(page);
     const r = record(page);
+    // Below the fold it waits, then rises into place once when it is seen.
+    await expect(r).toHaveAttribute("data-stage", "armed");
     // At rest it shows the default stay, as the server rendered it.
     await expect(r.getByText(/Arriving Friday 14 May, about 9\.30 pm, 2 nights in the Garden Room\./)).toBeVisible();
     await expect(r.getByText("Before arrival, to send Thursday 13 May at 10 am")).toBeVisible();
@@ -275,6 +278,7 @@ test.describe("hospitality benchmark · the booking example", () => {
     // The one control is the visitor's, and it can be undone; focus stays on it.
     const approve = r.getByRole("button", { name: "Approve" });
     await approve.scrollIntoViewIfNeeded();
+    await expect(r).toHaveAttribute("data-stage", "seen");
     await approve.click();
     await expect(r.getByText("Approved. It goes on Sunday 16 May.")).toBeVisible();
     await expect(r.getByRole("button", { name: "Undo" })).toBeFocused();
@@ -322,6 +326,8 @@ test.describe("hospitality benchmark · reduced motion", () => {
     const d = demo(page);
     await page.waitForTimeout(3000);
     await expect(d).toHaveAttribute("data-step", "choose");
+    // The guest record below is simply there, never hidden for an entrance.
+    await expect(record(page)).toHaveAttribute("data-stage", "rest");
     await d.getByRole("button", { name: "Reserve", exact: true }).click();
     await expect(d.getByText("Your room is reserved.")).toBeVisible();
     await d.getByRole("button", { name: "See the day you arrive" }).click();
