@@ -156,6 +156,7 @@
 
 @container moment (max-width: 340px) {
   .vName { display: none; }
+  .seg > span:first-child { display: none; }
   .mockRoom { font-size: 0.8125rem; }
   .mockPrice { font-size: 0.75rem; }
   .mockPrice b { font-size: 1rem; }

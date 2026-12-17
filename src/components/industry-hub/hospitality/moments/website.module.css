@@ -215,4 +215,6 @@
 @container moment (max-width: 340px) {
   .cardPlace { display: none; }
   .cardImg { width: 76px; }
+  .cardBody { padding: 6px 10px; }
+  .cardFoot { margin-top: 2px; }
 }

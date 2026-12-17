@@ -163,7 +163,9 @@
   .head small { display: none; }
   .work { gap: 3px; }
   .guest, .reply { line-height: 1.4; padding: 8px 10px; }
-  .work .check:nth-child(2) { display: none; }
+  .work .check:nth-child(2),
+  .work .check:nth-child(3) { display: none; }
+  .messages { gap: 6px; }
   .why { font-size: 0.75rem; }
 }
 

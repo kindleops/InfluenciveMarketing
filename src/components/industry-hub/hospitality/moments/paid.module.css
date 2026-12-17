@@ -226,11 +226,11 @@
   .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 10px; gap: 10px; }
   .main { gap: 8px; }
   .box:first-child, .budgets { display: none; }
-  .audiences li:nth-child(n + 3):not(:last-child) { display: none; }
+  .audiences li:nth-child(n + 2):not(:last-child) { display: none; }
   .audNote { display: none; }
   .side { flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
   .ad { flex: 1; min-width: 0; }
-  .adImage { aspect-ratio: 2 / 1; }
+  .adImage { aspect-ratio: 5 / 2; }
   .adHead { padding: 7px 10px; }
   .adCopy { font-size: 0.75rem; padding: 7px 10px 2px; }
   .adCta { margin: 4px 10px 10px; }
@@ -251,4 +251,8 @@
   .table tr:nth-child(n + 4) { display: none; }
   .audiences li:nth-child(2) { display: none; }
   .adImage { aspect-ratio: 5 / 2; }
+}
+/* Shorter still (the stage on a tablet): two budget rows. */
+@container moment (max-height: 440px) and (min-width: 601px) {
+  .table tr:nth-child(n + 3) { display: none; }
 }

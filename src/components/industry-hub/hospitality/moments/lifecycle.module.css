@@ -129,3 +129,7 @@
   .subject { font-size: 1.1875rem; }
   .body { font-size: 0.75rem; }
 }
+
+@container moment (max-width: 340px) {
+  .row:nth-child(2) { display: none; }
+}
