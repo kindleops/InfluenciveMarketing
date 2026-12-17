@@ -63,8 +63,8 @@ test("the capability catalog is staff-only and carries authority, not unapproved
   expect(res.headers()["cache-control"]).toMatch(/no-store/);
 });
 
-/* hospitality-luxury left the shared template for its own benchmark page;
-   its hero and sections are checked in hospitality.spec.ts. */
+/* hospitality-luxury left the shared template for the industry hub (the
+   service map and the full offer); it is checked in hospitality.spec.ts. */
 const WORLDS = ["real-estate", "professional-services", "home-services", "b2b-saas", "ecommerce"];
 
 test("each flagship industry has its own world: a bespoke hero and a system chapter", async ({ request }) => {
