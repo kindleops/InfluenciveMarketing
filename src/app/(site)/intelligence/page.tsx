@@ -26,6 +26,7 @@ export default function IntelligencePage() {
       <Page>
         <Hero
           id="intelligence-title"
+          crumbs={[{ name: "Intelligence", path: "/intelligence" }]}
           label={`${brand.name} Intelligence`}
           title={["Tell us what’s in the way.", "We’ll show you what fits."]}
           lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief — no sales sequence, no invented prices."

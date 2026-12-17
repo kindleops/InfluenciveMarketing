@@ -22,7 +22,8 @@ export default function ManagedServicesPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Managed services", path: "/managed-services" }])} />
       <Page>
         <Hero
-          id="managed-title"
+          id="page-title"
+          crumbs={[{ name: "Managed services", path: "/managed-services" }]}
           label="Managed services"
           title={["What we build,", "kept working."]}
           lead="Most of what we build keeps earning only if someone watches it. Each managed service says what it includes and what we monitor. Terms, response times and price are set in your agreement."

@@ -47,6 +47,7 @@ export default function WorkPage() {
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
       <Hero
         id="work-title"
+        crumbs={[{ name: "Work", path: "/work" }]}
         label="Work"
         title={["What we build,", "labeled honestly."]}
         lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."

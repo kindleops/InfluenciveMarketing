@@ -45,6 +45,7 @@ export default function ArchitectPage() {
       <Page>
         <Hero
           id="architect-title"
+          crumbs={[{ name: "Project Architect", path: "/architect" }]}
           label="Project Architect"
           title={["Plan the project", "before the first call."]}
           lead={

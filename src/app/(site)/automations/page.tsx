@@ -33,6 +33,7 @@ export default function AutomationsPage() {
       <Page>
         <Hero
           id="automations-title"
+          crumbs={[{ name: "Automation examples", path: "/automations" }]}
           label="Automation examples"
           title={["The work, moving", "between your tools."]}
           lead={`${Count} flows of the kind we build, across ${tools} tools you probably already pay for: what triggers each one, where a model decides, where a person signs off and what lands in every tool. Every value on screen is an example.`}

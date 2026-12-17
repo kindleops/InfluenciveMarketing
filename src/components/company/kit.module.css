@@ -40,6 +40,36 @@
   font-size: 0.9375rem;
   color: var(--k-ink-2);
 }
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: -12px 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+.crumbs li + li::before {
+  content: "/";
+  margin: 0 0.5rem;
+  color: var(--k-ink-3, var(--k-ink-2));
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--k-ink-2);
+  transition: color 160ms var(--k-ease);
+}
+.crumbs a:hover {
+  color: var(--k-ink);
+}
+.crumbs [aria-current] {
+  color: var(--k-ink-2);
+}
 .h1 {
   font-size: clamp(2.5rem, 2.1rem + 1.7vw, 3.75rem);
   font-weight: 580;

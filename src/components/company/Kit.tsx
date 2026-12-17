@@ -24,9 +24,12 @@ export function Hero({
   children,
   light = "silver",
   wide = false,
+  crumbs,
 }: {
   id: string;
   label?: string;
+  /** The trail above the headline, ending at this page; replaces the label. */
+  crumbs?: { name: string; path: string }[];
   title: [string, string];
   lead: ReactNode;
   primary?: Action;
@@ -40,7 +43,20 @@ export function Hero({
     <section className={s.hero} aria-labelledby={id} data-light={light}>
       <div className={s.heroWrap}>
         <div className={s.heroHead}>
-          {label && <p className={s.label}>{label}</p>}
+          {crumbs ? (
+            <nav aria-label="Breadcrumb" className={s.label}>
+              <ol className={s.crumbs}>
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                {crumbs.map((c, i) => (
+                  <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.path}>{c.name}</Link>}</li>
+                ))}
+              </ol>
+            </nav>
+          ) : (
+            label && <p className={s.label}>{label}</p>
+          )}
           <h1 id={id} className={s.h1}>
             {title[0]} <span>{title[1]}</span>
           </h1>
