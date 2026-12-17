@@ -368,7 +368,7 @@ export const FLOWS: Flow[] = [
     steps: [
       { sys: S.twilio, kind: "trigger", action: "call.completed(no-answer)", says: "Missed call · texted back", payload: '{ "from": "(555) 014-2290", "reply": "sms" }', ms: 0 },
       { sys: S.agent, kind: "ai", action: "triage(job)", says: "Slow leak · book this week", payload: '{ "job": "leak", "urgency": "this week" }', ms: 620 },
-      { sys: S.calendar, kind: "action", action: "events.insert", says: "Visit booked Wed 9:00", payload: '{ "tech": "Route 2", "length": 60 }', ms: 290 },
+      { sys: S.calendar, kind: "action", action: "events.insert", says: "Visit booked Thu 9:00", payload: '{ "tech": "Route 2", "length": 60 }', ms: 290 },
       { sys: S.hubspot, kind: "action", action: "contacts.upsert", says: "Customer and job saved", payload: '{ "contact": 90533, "job": "leak under sink" }', ms: 230 },
       { sys: S.twilio, kind: "action", action: "messages.create", says: "Confirmation texted", payload: '{ "to": "(555) 014-2290", "template": "visit-booked" }', ms: 160 },
     ],

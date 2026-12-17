@@ -891,8 +891,11 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "calendar": {
       const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
       const col = Math.max(0, days.findIndex((dd) => x.day.startsWith(dd)));
-      const date = Number(x.day.split(" ")[1]) || 14;
+      const date = Number(x.day.split(" ")[1]) || 17;
       const start = date - col;
+      // Today is Wednesday, December 16, 2026 (the day of the order and the
+      // commits elsewhere on the page); the line marks it when it is in view.
+      const nowCol = 16 - start;
       return (
         <div className={a.gcal}>
           <header className={a.gcTop}>
@@ -955,7 +958,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                     {x.time} · {x.who.join(", ")}
                   </small>
                 </span>
-                <span className={a.gcNow} style={{ "--c": col } as CSSProperties} />
+                {nowCol >= 0 && nowCol < 5 && <span className={a.gcNow} style={{ "--c": nowCol } as CSSProperties} />}
               </div>
             </div>
           </div>

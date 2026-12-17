@@ -97,7 +97,7 @@ export const SCREENS: Record<string, Screen[]> = {
     { t: "form", title: "Book a demo", answers: [["Company", "Bellweir Logistics"], ["Team size", "50–200"], ["What are you hoping to automate?", "Support triage and order follow-ups"], ["Work email", "dana@bellweir.example"]] },
     { t: "crm", kind: "Contact", name: "Dana Ortiz", sub: "Head of Operations · Bellweir Logistics", props: [["Lifecycle stage", "Lead"], ["Source", "Demo form"], ["Company size", "50–200"], ["Owner", "Unassigned"]] },
     { t: "agent", task: "Qualify inbound lead", input: "Bellweir Logistics · 50–200 · ops lead · support + order automation", out: [["fit", "strong"], ["segment", "mid-market"], ["route", "AE · West"]], verdict: "Qualified · book discovery with AE", tone: "ok" },
-    { t: "calendar", day: "Thu 14", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "AE · West"] },
+    { t: "calendar", day: "Thu 17", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "AE · West"] },
     { t: "chat", channel: "sales-west", text: "New qualified demo: Bellweir Logistics booked Thu 10:30. Brief attached.", fields: [["Fit", "Strong"], ["Segment", "Mid-market"]] },
     { t: "crm", kind: "Deal", name: "Bellweir Logistics · Automation", sub: "Pipeline: New business", props: [["Owner", "AE · West"], ["Close date", "Next quarter"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 0 },
   ],
@@ -168,7 +168,7 @@ export const SCREENS: Record<string, Screen[]> = {
     },
     { t: "files", path: ["Shared drives", "Clients", "Bellweir Logistics"], files: [["Onboarding", "folder"], ["Master Services Agreement.pdf", "pdf"], ["Process map", "doc"], ["Access checklist", "sheet"]] },
     { t: "email", folder: "Drafts", from: "Account lead", to: "dana@bellweir…", subject: "Welcome aboard, Bellweir Logistics", body: ["Hi Dana, welcome aboard.", "Your onboarding folder and kickoff invite are on the way. Here's what the first two weeks look like."] },
-    { t: "calendar", day: "Mon 18", title: "Bellweir Logistics · Kickoff", time: "11:00 – 11:45", who: ["Dana Ortiz", "Account lead", "+3"] },
+    { t: "calendar", day: "Mon 21", title: "Bellweir Logistics · Kickoff", time: "11:00 – 11:45", who: ["Dana Ortiz", "Account lead", "+3"] },
   ],
   "nightly-reconciliation": [
     { t: "terminal", prompt: "recon=#", lines: ["SELECT count(*) FROM orders WHERE paid_at::date = current_date - 1;", " count ", "-------", "  1873", "(1 row)"] },
@@ -286,7 +286,7 @@ export const SCREENS: Record<string, Screen[]> = {
     { t: "agent", task: "Qualify buyer inquiry", input: "14 Alder Lane · “pre-approved … view it this week”", out: [["intent", "book a showing"], ["financing", "pre-approved (stated)"], ["timeline", "this week"]], verdict: "Qualified · offer showing times", tone: "ok" },
     { t: "crm", kind: "Contact", name: "Jamie Reyes", sub: "Buyer · 14 Alder Lane", props: [["Lifecycle stage", "Lead"], ["Source", "Listing portal"], ["Financing", "Pre-approved (stated)"], ["Owner", "Unassigned"]], assign: "Listing agent", toast: "Contact created" },
     { t: "email", folder: "Sent", from: "Tamsford Realty", to: "jamie@…", subject: "Re: 14 Alder Lane", body: ["Hi Jamie, yes, it's still available.", "Pick a time that suits you and the listing agent will meet you there."], sent: true },
-    { t: "calendar", day: "Fri 12", title: "Showing · 14 Alder Lane", time: "10:00 – 10:30", who: ["Jamie Reyes", "Listing agent"] },
+    { t: "calendar", day: "Fri 18", title: "Showing · 14 Alder Lane", time: "10:00 – 10:30", who: ["Jamie Reyes", "Listing agent"] },
     { t: "chat", channel: "showings", text: "Showing booked: 14 Alder Lane, Fri 10:00 with Jamie Reyes (pre-approved, stated). Confirm?", fields: [["Buyer", "Jamie Reyes"], ["Listing", "14 Alder Lane"]], actions: ["Confirm", "Reschedule"], approved: "Confirmed by listing agent" },
   ],
   "weekly-leadership-brief": [
@@ -459,7 +459,7 @@ export const SCREENS: Record<string, Screen[]> = {
   "missed-call-to-booking": [
     { t: "sms", contact: "New caller", number: "(555) 014-2290", event: "Missed call · 8:12 AM", thread: [], reply: "Sorry we missed your call! This is Oxbury Plumbing. What can we help with?", answer: "Kitchen sink is leaking underneath. Not flooding, just a slow drip." },
     { t: "agent", task: "Triage service request", input: "“leaking underneath … not flooding, just a slow drip”", out: [["job", "leak under kitchen sink"], ["urgency", "this week"], ["skill", "general plumbing"]], verdict: "Not an emergency · offer the next open visit", tone: "info" },
-    { t: "calendar", day: "Wed 13", title: "Visit · leak under sink", time: "9:00 – 10:00", who: ["Casey Morgan", "Tech · Route 2"] },
+    { t: "calendar", day: "Thu 17", title: "Visit · leak under sink", time: "9:00 – 10:00", who: ["Casey Morgan", "Tech · Route 2"] },
     { t: "crm", kind: "Contact", name: "Casey Morgan", sub: "Homeowner · 22 Birch St", props: [["Lifecycle stage", "Customer"], ["Source", "Missed call · text"], ["Job", "Leak under kitchen sink"], ["Owner", "Unassigned"]], assign: "Tech · Route 2" },
     {
       t: "sms",
@@ -470,7 +470,7 @@ export const SCREENS: Record<string, Screen[]> = {
         ["us", "Thanks! What's your name and address?"],
         ["them", "Casey Morgan, 22 Birch St."],
       ],
-      reply: "You're booked for Wed 9:00 – 10:00 at 22 Birch St. Reply C to confirm or R to reschedule.",
+      reply: "You're booked for Thu 9:00 – 10:00 at 22 Birch St. Reply C to confirm or R to reschedule.",
       answer: "C",
     },
   ],
