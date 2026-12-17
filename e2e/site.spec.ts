@@ -146,6 +146,15 @@ test.describe("home page", () => {
     const surface = panel.getByRole("region", { name: "Example work: Inbound qualification" });
     await surface.scrollIntoViewIfNeeded();
     await expect(surface.locator("li[data-stage='4']").first()).toBeVisible({ timeout: 15_000 });
+    // It opens on the finished example, never an empty panel, and as items
+    // arrive no company is ever on screen twice.
+    const names = () => surface.locator("li [class*='who']").allTextContents();
+    expect((await names()).length).toBe(3);
+    for (let i = 0; i < 4; i++) {
+      const now = await names();
+      expect(new Set(now).size, `distinct companies: ${now.join(", ")}`).toBe(now.length);
+      await page.waitForTimeout(1_200);
+    }
     // The held item waits on a person; approving it routes it.
     const approve = surface.getByRole("button", { name: "Approve" }).first();
     await expect(approve).toBeVisible({ timeout: 20_000 });
@@ -158,11 +167,24 @@ test.describe("home page", () => {
     await page.waitForTimeout(2_000);
     expect(await stages()).toBe(held);
     // Choosing another job swaps the surface, with the person it answers to.
+    // Paused or not, it opens on that job's finished example, counts from
+    // there, and plays.
     const brief = panel.getByRole("button", { name: /^Research briefs/ });
     await brief.click();
     await expect(brief).toHaveAttribute("aria-pressed", "true");
-    await expect(panel.getByRole("region", { name: "Example work: Research briefs" })).toContainText("The rep edits and owns the brief.");
+    const briefs = panel.getByRole("region", { name: "Example work: Research briefs" });
+    await expect(briefs).toContainText("The rep edits and owns the brief.");
     await expect(panel.getByRole("region")).toHaveCount(1);
+    await expect(briefs.getByRole("button", { name: "Pause the example" })).toBeVisible();
+    await expect(briefs.locator("li")).toHaveCount(3);
+    await expect(briefs.locator("[class*='sStats']")).toContainText("2 handled");
+    // A new team does the same, even straight after a pause.
+    await briefs.getByRole("button", { name: "Pause the example" }).click();
+    await tabs.nth(3).click();
+    const invoices = panel.getByRole("region", { name: "Example work: Invoice matching" });
+    await expect(invoices.locator("li")).toHaveCount(3);
+    await expect(invoices.getByRole("button", { name: "Pause the example" })).toBeVisible();
+    await expect.poll(() => invoices.locator("li").first().getAttribute("data-stage"), { timeout: 5_000 }).not.toBe("4");
   });
 
   for (const width of [320, 390]) {
@@ -201,6 +223,20 @@ test.describe("home page", () => {
         expect(row.h).toBeGreaterThanOrEqual(44);
         expect(row.x + row.w).toBeLessThanOrEqual(width - 19);
       }
+      // Nothing in the work surface is cut short or ellipsized, and its controls are 44px.
+      const cut = await panel.getByRole("region").evaluate((el) =>
+        [...el.querySelectorAll("*")]
+          .filter((n) => {
+            const cs = getComputedStyle(n);
+            if (cs.display === "none" || ![...n.childNodes].some((c) => c.nodeType === 3 && c.textContent!.trim())) return false;
+            return (cs.textOverflow === "ellipsis" || cs.overflow !== "visible") && n.scrollWidth > n.clientWidth + 1;
+          })
+          .map((n) => n.textContent),
+      );
+      expect(cut, "cut text in the team surface").toEqual([]);
+      for (const b of await panel.getByRole("region").getByRole("button").all()) {
+        expect(Math.round((await b.boundingBox())!.height), "team surface control height").toBeGreaterThanOrEqual(44);
+      }
       // The back-end code picture wraps its lines instead of cutting them at the edge.
       const code = page.locator("section[aria-labelledby='eng-title'] pre").first();
       const fits = await code.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
@@ -216,9 +252,11 @@ test.describe("home page", () => {
     await theater.scrollIntoViewIfNeeded();
     const scenes = theater.getByRole("group", { name: "Automation examples" });
     await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
-    // The run advances on its own: the log fills as events land…
+    // The run log is never an empty box: it carries the previous run…
     const log = theater.locator("[class*='log'] ol li");
-    await expect.poll(() => log.count(), { timeout: 15_000 }).toBeGreaterThan(2);
+    expect(await log.count()).toBeGreaterThan(2);
+    // …and the run advances on its own, its events landing in the log…
+    await expect(log.last()).toContainText("Order #1042 placed", { timeout: 15_000 });
     // …a cursor works the screens, as in a screen recording…
     await expect(theater.locator("[class*='cursor'][data-on]")).toHaveCount(1, { timeout: 10_000 });
     // …and when the flow ends the next one plays, without a click.
@@ -242,9 +280,9 @@ test.describe("home page", () => {
     await expect(track.locator("[data-mark='slack']")).toHaveCount(1);
     // Pause holds the frame.
     await theater.getByRole("button", { name: "Pause the examples" }).click();
-    const held = await log.count();
+    const held = await log.last().textContent();
     await page.waitForTimeout(2500);
-    expect(await log.count()).toBe(held);
+    expect(await log.last().textContent()).toBe(held);
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
     // Paused, a step card still brings its screen back and holds there.
     const second = track.getByRole("button", { name: /^Step 2,/ });
@@ -333,6 +371,17 @@ test.describe("home page", () => {
         expect(sizes.key, `${width}, screen ${i + 1}: a posted message reads at 13px or more`).toBeGreaterThanOrEqual(13);
         expect(sizes.right, `${width}, screen ${i + 1}: the screen fits the phone`).toBeLessThanOrEqual(width);
       }
+      // Previous and next reach every step card, though the track shows one at a time.
+      const next = theater.getByRole("button", { name: "Next step" });
+      const prevStep = theater.getByRole("button", { name: "Previous step" });
+      await cards.first().evaluate((b: HTMLElement) => b.click());
+      for (let i = 0; i < 12 && (await next.isEnabled()); i++) await next.click();
+      await expect(cards.last()).toHaveAttribute("aria-pressed", "true");
+      await prevStep.click();
+      await expect(cards.nth((await cards.count()) - 2)).toHaveAttribute("aria-pressed", "true");
+      for (const b of [next, prevStep, theater.getByRole("button", { name: /the examples$/ })]) {
+        expect(Math.round((await b.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+      }
       // Both sideways strips mark that there is more to the right (their edge fades).
       await expect(theater.getByRole("group", { name: "Automation examples" })).toHaveAttribute("data-edge-end", "");
       await expect(page.getByRole("tablist", { name: "Teams" })).toHaveAttribute("data-edge-end", "");
@@ -351,12 +400,26 @@ test.describe("home page", () => {
     const engine = page.getByRole("group", { name: /Example run/ });
     await expect(engine.locator("[class*='caret']")).toHaveCount(0);
     await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.");
-    // The run plays through once, in under eight seconds of stages, and rests on its outcome.
+    // The run loops at a readable pace: it reaches its outcome, holds there,
+    // then starts again from the objective, still playing.
     const stages = page.getByRole("list", { name: "Stages of the run" });
-    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 12_000 });
-    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible({ timeout: 5_000 });
+    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 30_000 });
     await page.waitForTimeout(1500);
     await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
+    await expect(stages.getByRole("button", { name: "Objective" })).toHaveAttribute("aria-current", "step", { timeout: 8_000 });
+    await expect(page.getByRole("button", { name: "Pause the example run" })).toBeVisible();
+    // At rest the back end shows a populated log, and the After portal is at
+    // full strength from its first frame.
+    const trace = page.locator("section[aria-labelledby='eng-title'] [class*='trace'] li");
+    await trace.first().scrollIntoViewIfNeeded();
+    expect(await trace.count()).toBeGreaterThanOrEqual(3);
+    await page.waitForTimeout(1_000);
+    expect(await trace.count()).toBeGreaterThanOrEqual(3);
+    const portal = page.locator("[class*='portal']").first();
+    await portal.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const dim = await portal.evaluate((el) => [...el.querySelectorAll("[data-zone]")].filter((z) => getComputedStyle(z).opacity !== "1").length);
+    expect(dim, "zones dimmed in the After portal").toBe(0);
     // No "example data" or "illustrative" captions under the demos, and no section numbers.
     const main = page.locator("main");
     await expect(main.getByText(/^Example data\./)).toHaveCount(0);
