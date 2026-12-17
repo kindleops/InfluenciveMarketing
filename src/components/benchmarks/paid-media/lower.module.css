@@ -1,7 +1,8 @@
 /*
  * The closing run of /services/paid-media: the questions with the onward
- * index set beside them as a margin column, then the close, staged on the
- * studio table with a printed Hesper proof under the hero's warm lamp.
+ * index set beside them as a margin column, then the close: the line across
+ * the top and the round's proof sheet across the width, under the review
+ * room's cool overhead light (CloseProof.tsx).
  */
 .qa {
   padding: clamp(56px, 7vw, 104px) 0 clamp(48px, 6vw, 88px);
@@ -54,97 +55,249 @@
   .indexTitle { margin-bottom: 8px; }
 }
 
-/* The close: the line on the left, the approved proof on the table on the right. */
+/*
+ * The close. Where the hero is a lamp-lit table seen from the side, this is
+ * the review room: one cool, daylight-balanced light straight overhead, so
+ * the sheet's shadow falls straight down, and a white proof paper rather
+ * than cream. The line and the way in sit across the top; the sheet runs
+ * the width of the page under them.
+ */
 .close {
+  --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* The artwork's display face, as on the board. */
+  --b-display: var(--s3-archivo), var(--font-sans);
   position: relative;
+  isolation: isolate;
   overflow: clip;
-  padding: clamp(48px, 6vw, 80px) 0 clamp(56px, 7vw, 96px);
+  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
   border-top: 1px solid var(--k-line);
+}
+/* The overhead light: a wide, soft, cool pool centred on the sheet, with no colour of its own beyond daylight. */
+.close::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78%;
+  background:
+    radial-gradient(48% 54% at 50% 58%, rgb(226 233 245 / 0.15), rgb(206 216 232 / 0.06) 55%, transparent 100%),
+    radial-gradient(80% 70% at 50% 62%, rgb(190 202 222 / 0.05), transparent 100%);
+  pointer-events: none;
 }
 .closeWrap {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: end;
 }
 .closeTitle {
-  font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem);
   font-weight: 580;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
-  max-width: 18ch;
+  letter-spacing: -0.035em;
+  line-height: 1;
   text-wrap: balance;
   color: var(--k-ink);
 }
 .closeBody {
-  margin-top: 14px;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.5;
   color: var(--k-ink-2);
   max-width: 40ch;
   text-wrap: pretty;
 }
-.closeActions { margin-top: 32px; }
+.closeActions { margin-top: 24px; }
 
-/* The same lamp as the hero, up and to the right, on the same dark table. */
-.proof {
-  /* The artwork's display face, as on the board. */
-  --b-display: var(--s3-archivo), var(--font-sans);
+/* The room: the sheet lies square in the page's column, flat under the light. */
+.room {
+  max-width: 1200px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  padding: 0 var(--k-gutter);
+}
+.sheet {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  padding: clamp(24px, 4vw, 48px) 0;
-}
-.proof::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -10% -12% -12% -12%;
-  background:
-    radial-gradient(42% 40% at 60% 38%, rgb(255 224 172 / 0.13), rgb(240 170 92 / 0.06) 50%, transparent 100%),
-    radial-gradient(54% 50% at 50% 54%, rgb(246 196 130 / 0.1), rgb(226 110 60 / 0.04) 55%, transparent 100%);
-  pointer-events: none;
-}
-.proofPrint {
-  width: min(100%, 300px);
-  padding: 10px 10px 0;
-  background: linear-gradient(205deg, #fffdf8, #f1ebdf);
-  transform: rotate(2.4deg);
+  padding: 14px clamp(16px, 2vw, 28px) 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f8f9fb, #eceef2 72%, #e4e7ec);
+  color: #1b1714;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    0 1px 1px rgb(0 0 0 / 0.45),
-    -10px 18px 28px -12px rgb(0 0 0 / 0.6),
-    -30px 52px 80px -30px rgb(0 0 0 / 0.8);
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 1px rgb(0 0 0 / 0.5),
+    0 18px 30px -16px rgb(0 0 0 / 0.7),
+    0 56px 90px -40px rgb(0 0 0 / 0.9);
 }
-.proofPrint svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
-.proofSlug {
+.sheetHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  color: rgb(27 23 20 / 0.62);
+}
+.sheetMark {
+  font-family: var(--b-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: #2c1730;
+}
+.prints {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+}
+/* The prints share the sheet's width in proportion to their shapes, so they stand one height and fill the row. */
+.prints {
+  --gap: clamp(14px, 2vw, 28px);
+  display: flex;
+  gap: var(--gap);
+  padding-bottom: 34px;
+}
+.print {
+  position: relative;
+  flex: 9 1 0;
+  min-width: 0;
   margin: 0;
-  text-align: right;
-  padding: 8px 2px 10px;
+}
+.print[data-shape="feed"] { flex-grow: 12.8; }
+.printArt {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(27 23 20 / 0.08), 0 6px 10px -6px rgb(20 26 38 / 0.35);
+  transition: transform 320ms var(--c-ease), box-shadow 320ms var(--c-ease);
+}
+.print[data-shape="story"] .printArt { aspect-ratio: 9 / 16; }
+.print[data-shape="feed"] .printArt { aspect-ratio: 4 / 5; }
+.printArt svg { display: block; width: 100%; height: 100%; }
+/* The two cuts that lost: printed, not chosen. */
+.print:not([data-approved]) .printArt { opacity: 0.62; filter: saturate(0.7); }
+.printName {
+  padding-top: 8px;
   font-size: 0.75rem;
   line-height: 1.2;
-  color: rgb(27 23 20 / 0.66);
+  color: rgb(27 23 20 / 0.62);
 }
-.proofSlug { color: #2c1730; font-weight: 600; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .close:hover .proofPrint { transform: rotate(1.4deg) translateY(-3px); }
+.print[data-approved] .printName { color: #1b1714; }
+/* One rule in the brand's dusk runs under the three approved prints, across the gaps between them. */
+.print[data-approved]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--gap));
+  bottom: -10px;
+  height: 2px;
+  background: #2c1730;
+  transform-origin: left center;
+}
+.print[data-approved]:has(+ .print:not([data-approved]))::after { right: 0; }
+/* The approval tab hangs from the rule's start: a printed label, put on by hand. */
+.tab {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 14px);
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: #2c1730;
+  color: #f8f1e1;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+  transform-origin: left top;
+}
+@media (hover: hover) and (pointer: fine) {
+  .print:hover .printArt { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(27 23 20 / 0.08), 0 18px 24px -14px rgb(20 26 38 / 0.55); }
 }
 
-@media (max-width: 760px) {
-  .closeWrap { grid-template-columns: minmax(0, 1fr) 132px; gap: 20px; align-items: start; }
-  .closeText { display: contents; }
-  .closeTitle { grid-column: 1; grid-row: 1; align-self: center; }
-  .proof { grid-column: 2; grid-row: 1; padding: 0; }
-  .closeBody,
-  .closeActions { grid-column: 1 / -1; }
-  .closeBody { margin-top: 0; }
-  .closeActions { margin-top: 8px; }
-  .proofPrint { padding: 5px 5px 0; }
-  .proofPrint { padding-bottom: 5px; }
-  .proofSlug { display: none; }
+/* The search ad, printed at the feed post's size. Its type is set in the card's own width. */
+.searchProof {
+  height: 100%;
+  padding: 9cqw 8cqw;
+  background: #fff;
+  font-size: 5.4cqw;
+  line-height: 1.4;
+  color: #3b3835;
+}
+.searchProof p { margin: 0; }
+.spQuery {
+  padding: 2.6cqw 5cqw;
+  margin-bottom: 7cqw !important;
+  border: 1px solid rgb(27 23 20 / 0.14);
+  border-radius: 999px;
+  color: #1b1714;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.spSponsored { font-weight: 650; color: #1b1714; }
+.spSite { display: flex; align-items: center; gap: 3cqw; margin: 3cqw 0 !important; }
+.spSite svg { flex: none; width: 8cqw; height: 8cqw; }
+.spSite span { display: grid; line-height: 1.25; }
+.spSite b { font-weight: 520; color: #1b1714; }
+.spSite i { font-style: normal; font-size: 4.6cqw; color: rgb(27 23 20 / 0.66); white-space: nowrap; }
+.spHeadline { font-size: 7cqw; line-height: 1.25; color: #1a3ea8; }
+.spDesc { margin-top: 3cqw !important; }
+
+/*
+ * First sight, with scripting and motion: the sheet is there from the start
+ * (its paper is opaque), the prints are laid on it 50ms apart, the tabs go
+ * on last. Then, while the close crosses the screen, the sheet drifts.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .print {
+    transition: opacity 280ms var(--c-ease), transform 420ms var(--c-ease);
+    transition-delay: calc(var(--n) * 50ms);
+  }
+  .print[data-approved]::after { transition: transform 360ms var(--c-ease) calc(300ms + var(--n) * 90ms); }
+  .tab { transition: opacity 180ms var(--c-ease) 620ms, transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1) 620ms; }
+  .sheet:not([data-seen]) .print { opacity: 0; transform: translateY(-12px) scale(1.015); }
+  .sheet:not([data-seen]) .print[data-approved]::after { transform: scaleX(0); }
+  .sheet:not([data-seen]) .tab { opacity: 0; transform: rotate(-1.5deg) scale(1.3); }
+  @supports (animation-timeline: view()) {
+    .sheet {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 30%;
+    }
+  }
+}
+@keyframes drift {
+  from { translate: 28px 0; }
+  to { translate: -28px 0; }
+}
+
+@media (max-width: 860px) {
+  .closeWrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .closeActions { margin-top: 20px; }
+}
+/* The phone: the sheet is wider than the screen and runs off its right edge; the drift carries it past. */
+@media (max-width: 640px) {
+  .closeTitle { font-size: 2.5rem; }
+  .room { margin-top: 36px; }
+  .sheet { width: max-content; padding: 10px 12px 14px; }
+  .prints { --gap: 14px; }
+  .print { flex: none; }
+  .printArt { height: 188px; }
+  .prints { padding-bottom: 30px; }
+  .printName { font-size: 0.6875rem; padding-top: 6px; }
+  .tab { padding: 2px 6px; font-size: 0.6875rem; top: calc(100% + 12px); }
+}
+@media (max-width: 640px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sheet {
+      animation-name: drift-phone;
+      animation-range: entry 10% exit 10%;
+    }
+  }
+}
+@keyframes drift-phone {
+  from { translate: 0 0; }
+  to { translate: calc(100vw - 100% - 2 * var(--k-gutter)) 0; }
 }
