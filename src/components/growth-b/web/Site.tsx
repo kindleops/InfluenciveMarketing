@@ -26,6 +26,7 @@ export function Site({
   leadTime = false,
   look = DEFAULT_LOOK,
   mark,
+  short = false,
   uid,
 }: {
   page?: "home" | "product" | "journal";
@@ -33,11 +34,13 @@ export function Site({
   leadTime?: boolean;
   look?: Look;
   mark?: "cards" | "spacing" | "hero";
+  /** A phone-height view: the hero keeps its headline and picture. */
+  short?: boolean;
   uid: string;
 }) {
   const style = { "--q-accent": look.accent, "--q-radius": `${look.radius}px` } as CSSProperties;
   return (
-    <div className={s.site} style={style} data-face={look.face} data-mark={mark}>
+    <div className={s.site} style={style} data-face={look.face} data-mark={mark} data-short={short ? "" : undefined}>
       <div className={s.inner}>
         <header className={s.nav}>
           <span className={s.word}>Tenonbury</span>

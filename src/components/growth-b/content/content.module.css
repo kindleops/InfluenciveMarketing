@@ -743,15 +743,20 @@
     line-height: 1.5;
     margin-bottom: 8px;
   }
-  .para:nth-of-type(n + 5) {
+  /* The phone shows the paragraph carrying the edit; the rail's three
+     states share one cell, so the rail is as tall as the tallest. */
+  .para + .para + .para {
     display: none;
   }
   .rail {
     position: relative;
+    display: grid;
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 10px 12px;
-    min-height: 118px;
+  }
+  .rail > * {
+    grid-area: 1 / 1;
   }
   .railBlock {
     transition: opacity 300ms var(--w-ease);
@@ -767,10 +772,7 @@
   }
   .comment,
   .checks {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    top: 10px;
+    position: static;
   }
   .draft[data-done] .comment {
     opacity: 0;
@@ -852,5 +854,16 @@
   }
   .card[data-moved] {
     animation: none;
+  }
+}
+/* The narrowest phones drop the brief's last row and the channel notes
+   rather than cut them at the panel edge. */
+@container canvas (max-width: 360px) {
+  .fields div:last-child {
+    display: none;
+  }
+  .chDetail,
+  .para + .para {
+    display: none;
   }
 }

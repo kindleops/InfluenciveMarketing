@@ -272,9 +272,12 @@
     margin-right: 8px;
   }
   .tab {
-    flex: 1;
+    flex: 1 1 auto;
     justify-items: center;
-    padding: 8px 6px 11px;
+    padding: 8px 4px 11px;
+  }
+  .tabLabel {
+    white-space: nowrap;
   }
 }
 

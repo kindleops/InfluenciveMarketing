@@ -891,6 +891,15 @@
   .body {
     font-size: 13px;
   }
+  /* Once Alicia replies, the sent email folds to its first lines so the
+     reply has the room. */
+  .seq[data-replied] .body {
+    flex: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .booked {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -926,5 +935,10 @@
   .log li,
   .stageNote {
     animation: none;
+  }
+}
+@container canvas (max-width: 320px) {
+  .seq[data-replied] .body {
+    -webkit-line-clamp: 1;
   }
 }

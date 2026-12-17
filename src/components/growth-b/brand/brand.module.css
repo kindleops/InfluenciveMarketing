@@ -400,6 +400,7 @@
 .shelf {
   grid-row: 1 / 3;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto auto;
   background:
     radial-gradient(90% 70% at 30% 10%, #e9e1d3, #d9cdb8 80%),
@@ -734,8 +735,13 @@
 
   .type {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
     padding: 12px;
+    gap: 10px;
+  }
+  .colors {
+    grid-template-rows: auto auto;
     gap: 10px;
   }
   .specimen {
@@ -750,11 +756,24 @@
   .scale {
     display: none;
   }
+  /* Five narrow swatches: the name, then the token once it is named;
+     the hex values stay in the desktop view. */
   .swatches {
-    min-height: 92px;
+    min-height: 68px;
   }
   .swatches li {
-    padding: 7px;
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
+  .swatches li > span {
+    display: none;
+  }
+  .swatches[data-tokens] li > b {
+    display: none;
+  }
+  .swatches[data-tokens] li > span {
+    display: block;
+    line-height: 1.25;
   }
   .pairs li {
     grid-template-columns: 36px minmax(0, 1fr) auto;
@@ -781,7 +800,9 @@
     width: 96px;
   }
   .bags {
+    justify-content: safe center;
     padding-top: 44px;
+    padding-left: 14px;
   }
   .bagTop {
     height: 14px;
@@ -792,7 +813,9 @@
     gap: 4px;
   }
   .bagWord {
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    margin-right: -0.06em;
   }
   .bagBand {
     font-size: 12px;
@@ -806,6 +829,8 @@
   .talker {
     font-size: 13px;
     padding: 8px 10px 10px;
+    text-align: center;
+    text-wrap: balance;
   }
   .signTile,
   .sackTile {
@@ -843,5 +868,13 @@
   .swatches li,
   .apps[data-range] .disc {
     animation: none;
+  }
+}
+@container canvas (max-width: 320px) {
+  .display {
+    font-size: 30px;
+  }
+  .talker svg {
+    display: none;
   }
 }

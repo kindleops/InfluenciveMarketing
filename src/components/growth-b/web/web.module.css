@@ -639,6 +639,17 @@
 
 /* ---- phone: one panel at a time ---------------------------------------------- */
 @container canvas (max-width: 640px) {
+  /* The publish toast sits in the browser bar, clear of the page. */
+  .toast {
+    top: 6px;
+    bottom: auto;
+    right: 10px;
+    padding: 5px 10px;
+    background: #14532d;
+  }
+  .toastWhere {
+    display: none;
+  }
   .design {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
@@ -712,6 +723,11 @@
   }
   .browser {
     order: -1;
+  }
+  /* The phone keeps the page legible and the publish flow; the vitals
+     stay in the desktop view. */
+  .vitals {
+    display: none;
   }
   .fieldMore,
   .editor,

@@ -164,11 +164,21 @@ function TypeAct({ beat }: { beat: number }) {
         </ol>
       </div>
       <div className={s.colors}>
-        <ul className={s.swatches} role="list" aria-label="Palette">
+        <ul className={s.swatches} role="list" aria-label="Palette" data-tokens={tokens ? "" : undefined}>
           {PALETTE.map((p, i) => (
             <li key={p.key} style={{ background: p.hex, color: p.ink, "--i": i } as CSSProperties}>
               <b>{p.name}</b>
-              <span>{tokens ? `color.${p.key}` : p.hex.toUpperCase()}</span>
+              <span>
+                {tokens ? (
+                  <>
+                    color.
+                    <wbr />
+                    {p.key}
+                  </>
+                ) : (
+                  p.hex.toUpperCase()
+                )}
+              </span>
             </li>
           ))}
         </ul>

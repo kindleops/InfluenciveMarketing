@@ -231,7 +231,11 @@ function Board({ card, lead, measure }: { card: boolean; lead: boolean; measure:
   const k = card ? k1 : k0;
   const x = card ? pad - ZOOM.x * k1 : (box.w - 1280 * k0) / 2;
   const y = card ? top - ZOOM.y * k1 : top;
-  const at = (dx: number, dy: number) => ({ left: x + dx * k, top: y + dy * k });
+  // Cursors stay inside the canvas with room for their name tags.
+  const at = (dx: number, dy: number) => ({
+    left: Math.min(Math.max(x + dx * k, 6), box.w - 72),
+    top: Math.min(Math.max(y + dy * k, 6), box.h - 44),
+  });
   return (
     <div ref={ref} className={s.board}>
       <p className={s.frameLabel} style={{ left: x, top: y - 22, width: 1280 * k }}>
@@ -385,14 +389,14 @@ function LiveAct({ beat }: { beat: number }) {
             tenonbury.example
           </span>
         </p>
-        <Scaled width={narrow ? 390 : 1280} height={narrow ? 900 : 1000} initial={0.6} fitWidth className={s.page}>
+        <Scaled width={narrow ? 320 : 1280} height={narrow ? 900 : 1000} initial={0.6} max={narrow ? 1.25 : 1} fitWidth className={s.page}>
           <div className={s.pageInner} role="img" aria-label={`Tenonbury home page, live. Headline: ${headline}`}>
-            <Site uid="wd-l" headline={headline} leadTime />
+            <Site uid="wd-l" headline={headline} leadTime short={narrow} />
           </div>
         </Scaled>
         {published && (
           <p className={s.toast} role="status">
-            Live on tenonbury.example
+            Live<span className={s.toastWhere}> on tenonbury.example</span>
           </p>
         )}
         <dl className={s.vitals} aria-label="Core Web Vitals, real visits, 75th percentile">

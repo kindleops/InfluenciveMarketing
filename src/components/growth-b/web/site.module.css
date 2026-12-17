@@ -465,3 +465,10 @@
     transition: none;
   }
 }
+
+/* A phone-height view drops the hero's supporting line and button, so the
+   viewport ends on the picture rather than mid-sentence. */
+.site[data-short] .sub,
+.site[data-short] .cta {
+  display: none;
+}
