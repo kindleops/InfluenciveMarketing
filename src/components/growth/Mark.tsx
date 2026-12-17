@@ -8,7 +8,7 @@ import { PLATFORM, type PlatformSlug } from "./platform-marks";
  * sizes a product's top bar uses. Each mark is a trademark of its owner.
  */
 
-export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google" | "star" | "flask" | "envelope";
+export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google" | "star" | "flask" | "envelope" | "chart";
 
 export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number; mono?: string }) {
   const box = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true as const, focusable: false as const };
@@ -55,6 +55,15 @@ export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number;
         <svg {...box}>
           <path d="M9 2.5h6M10 2.5v6.2L4.6 18.4A2.2 2.2 0 0 0 6.5 21.5h11a2.2 2.2 0 0 0 1.9-3.1L14 8.7V2.5" fill="none" stroke={mono ?? "#2f45c8"} strokeWidth="1.8" strokeLinejoin="round" />
           <path d="M6.4 15.5h11.2l1.8 2.9a2.2 2.2 0 0 1-1.9 3.1h-11a2.2 2.2 0 0 1-1.9-3.1z" fill={mono ?? "#2f45c8"} />
+        </svg>
+      );
+    case "chart":
+      return (
+        <svg {...box}>
+          <path d="M3.5 20.5h17" stroke={mono ?? "#3c4043"} strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="5" y="11" width="3.4" height="7" rx="1" fill={mono ?? "#1a73e8"} />
+          <rect x="10.3" y="6" width="3.4" height="12" rx="1" fill={mono ?? "#1a73e8"} />
+          <rect x="15.6" y="9" width="3.4" height="9" rx="1" fill={mono ?? "#188038"} />
         </svg>
       );
     case "envelope":
