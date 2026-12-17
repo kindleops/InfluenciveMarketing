@@ -3578,3 +3578,10 @@
   font-size: 11.5px;
   line-height: 1.45;
 }
+
+/* Slack on a phone-width window: the posted message at Slack's reading size. */
+@container win (max-width: 560px) {
+  .skMsg > div > p + p {
+    font-size: 13px;
+  }
+}
