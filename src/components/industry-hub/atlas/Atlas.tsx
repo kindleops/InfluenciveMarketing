@@ -29,7 +29,8 @@ const STOPS: { slug: string; setting: string; view: ReactNode; duration: number 
 export function Atlas({ lead }: { lead: string }) {
   const names = new Map(published.industries.map((p) => [p.slug, p.name]));
   const moments: MapMoment[] = STOPS.filter((x) => names.has(x.slug)).map((x) => {
-    const name = names.get(x.slug)!;
+    // Sentence case in the list, as the other stops are ("Professional Services" reads as a product name).
+    const name = names.get(x.slug)!.replace(/ Services$/, " services");
     return { id: x.slug, label: name, setting: x.setting, duration: x.duration, view: x.view, links: [{ href: `/industries/${x.slug}`, name: `Marketing for ${name.toLowerCase()}` }] };
   });
   return (
