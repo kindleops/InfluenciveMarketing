@@ -567,7 +567,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
     // An approved booking page, when one is configured; otherwise we reply with times (the manual path).
     const booking = /^https:\/\//.test(process.env.NEXT_PUBLIC_BOOKING_URL ?? "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : null;
     return (
-      <div className={`glass ${styles.done}`} data-level="3" role="status">
+      <div className={styles.done} role="status">
         <span className={styles.doneMark} aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 10 10" fill="none">
             <path d="M2 5.2 4.1 7.3 8 2.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -621,7 +621,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           ? "Our inquiry inbox isn't connected right now, so this form couldn't send. Nothing reached us."
           : "We couldn't confirm that your brief was delivered, so please don't assume it arrived.";
     return (
-      <div className={`glass ${styles.done}`} data-level="3" role="status" data-state="unsent">
+      <div className={styles.done} role="status" data-state="unsent">
         <span className={`${styles.doneMark} ${styles.warnMark}`} aria-hidden="true">
           !
         </span>
@@ -748,7 +748,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           </ol>
         </nav>
 
-        <form ref={formRef} className={`glass ${styles.panel}`} data-level="3" data-pointer-light="" onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
+        <form ref={formRef} className={styles.panel} onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
           <div className={styles.mobileProgress}>
             <span>
               <span className="sr-only">Step </span>

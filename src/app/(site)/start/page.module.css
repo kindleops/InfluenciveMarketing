@@ -1,50 +1,13 @@
-.page {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  min-height: 100svh;
-  padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vh, 6rem));
-  padding-bottom: var(--section-y-tight);
-}
-.head {
-  display: grid;
-  gap: var(--space-5);
-  margin-bottom: var(--space-8);
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-.eyebrow span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--light);
-  box-shadow: 0 0 12px var(--light);
-}
-.title {
-  max-width: 16ch;
-  color: var(--text-primary);
-}
-.title em {
-  display: block;
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-}
-.lead {
-  color: var(--text-secondary);
+/* /start: the intake sits in the company hero's product slot. */
+.intake {
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
 }
 .mail {
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-strong);
+  color: var(--k-ink, var(--text-primary));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 .fallback {
-  min-height: 640px;
+  min-height: 600px;
 }

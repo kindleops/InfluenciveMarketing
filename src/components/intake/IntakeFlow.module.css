@@ -34,8 +34,7 @@
   height: 100%;
   transform-origin: left;
   transform: scaleX(max(0.04, var(--progress)));
-  background: linear-gradient(90deg, var(--spectral-cyan), var(--light));
-  box-shadow: 0 0 10px var(--light);
+  background: var(--light);
   transition: transform 700ms var(--ease-out);
 }
 .rail ol {
@@ -97,8 +96,13 @@
   --g-radius: var(--radius-xl);
   display: flex;
   flex-direction: column;
-  min-height: min(640px, 76svh);
-  padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  min-height: min(600px, 72svh);
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+  border-radius: 14px;
+  background: #0f1115;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
 }
 .mobileProgress {
   display: flex;
@@ -149,8 +153,7 @@
 @keyframes step-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
-    filter: blur(4px);
+    transform: translate3d(0, 10px, 0);
   }
 }
 .stepIdx {
@@ -449,7 +452,12 @@
   max-width: 48rem;
   margin-inline: auto;
   padding: clamp(2rem, 1.5rem + 3vw, 4rem);
-  animation: step-in 900ms var(--ease-out) both;
+  border-radius: 14px;
+  background: #0f1115;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+  animation: step-in 700ms var(--ease-out) both;
 }
 .doneMark {
   display: grid;
@@ -459,7 +467,6 @@
   border-radius: 50%;
   background: var(--light);
   color: var(--text-inverse);
-  box-shadow: 0 0 40px rgb(255 255 255 / 0.3);
 }
 .doneTitle {
   font-size: var(--fs-display-3);
@@ -524,7 +531,6 @@
   margin-top: 0.55em;
   border-radius: 50%;
   background: #8f9bff;
-  box-shadow: 0 0 10px #8f9bff;
 }
 .noteLabel {
   color: var(--text-muted);
@@ -561,9 +567,7 @@
   gap: var(--space-3);
   padding: 1rem 1.1rem;
   border-radius: var(--radius-md);
-  background:
-    linear-gradient(180deg, rgb(143 155 255 / 0.06), rgb(143 155 255 / 0) 90px),
-    rgb(255 255 255 / 0.02);
+  background: rgb(255 255 255 / 0.02);
   box-shadow: inset 0 0 0 1px rgb(143 155 255 / 0.22);
 }
 .bpHead {
@@ -806,7 +810,6 @@
   background: var(--signal-warning);
   font-weight: 600;
   font-size: 1.4rem;
-  box-shadow: 0 0 40px rgb(240 196 122 / 0.25);
 }
 .mailLink {
   color: var(--text-primary);
@@ -866,4 +869,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+@media (max-width: 640px) {
+  .panel {
+    min-height: 0;
+  }
 }

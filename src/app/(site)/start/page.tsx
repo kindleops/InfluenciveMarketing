@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { brand } from "@/config/brand";
 import { IntakeFlow, type IntakeService } from "@/components/intake/IntakeFlow";
-import { AmbientGlow } from "@/components/ui/Surface";
-import { HEAD_FACE } from "@/components/ui/Typography";
+import { Page } from "@/components/kit/Kit";
+import { Hero } from "@/components/company/Kit";
 import { needs } from "@/content/intake";
 import { PILLARS } from "@/content/pillars";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -24,24 +24,16 @@ const SERVICES: IntakeService[] = published.services.map((s) => {
   return { slug: s.slug, name: s.name, need, pillar };
 });
 
+/** /start: the company hero, with the intake as the page's product. The intake itself is unchanged. */
 export default function StartPage() {
   return (
-    <section className={styles.page} aria-labelledby="start-title">
-      <AmbientGlow color="brand" size={1300} x="70%" y="0%" intensity={0.2} drift />
-      <AmbientGlow color="violet" size={700} x="5%" y="80%" intensity={0.06} />
-      <div className="container">
-        <header className={styles.head}>
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true" />
-            Start a project
-          </p>
-          {/* The statement voice (t-statement, Archivo) in solid ink: no lit
-              fill and no grey second tone; the second line is carried by
-              weight. */}
-          <h1 id="start-title" className={`t-display-2 t-statement ${HEAD_FACE} ${styles.title}`}>
-            Let’s build what <em>does the work.</em>
-          </h1>
-          <p className={styles.lead}>
+    <Page>
+      <Hero
+        id="start-title"
+        label="Start a project"
+        title={["Let’s build what", "does the work."]}
+        lead={
+          <>
             Six short questions, plus optional detail.{" "}
             {brand.email && (
               <>
@@ -57,12 +49,15 @@ export default function StartPage() {
               Project Architect
             </Link>
             .
-          </p>
-        </header>
-        <Suspense fallback={<div className={styles.fallback} />}>
-          <IntakeFlow services={SERVICES} />
-        </Suspense>
-      </div>
-    </section>
+          </>
+        }
+      >
+        <div className={styles.intake}>
+          <Suspense fallback={<div className={styles.fallback} />}>
+            <IntakeFlow services={SERVICES} />
+          </Suspense>
+        </div>
+      </Hero>
+    </Page>
   );
 }
