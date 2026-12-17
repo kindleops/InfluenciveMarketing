@@ -1,4 +1,3 @@
-import { Tally } from "../../ServiceMap";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
 import s from "./website.module.css";
@@ -6,9 +5,9 @@ import s from "./website.module.css";
 /*
  * Website & booking, at group scale: a hotel group's own site with one
  * search across every property (central reservations). The guest narrows
- * the destination, the results reprice for the dates, and one room is held
- * without leaving the group's site. Vellamy Hotels & Resorts and its
- * properties are fictional.
+ * the destination, the results narrow with it (each hotel's price for the
+ * dates stays as it was), and one room is held without leaving the group's
+ * site. Vellamy Hotels & Resorts and its properties are fictional.
  */
 
 const P = "/stage3/hospitality/";
@@ -22,12 +21,18 @@ const REGIONS = [
 ];
 
 const HOTELS = [
-  { name: "Wrenmoor House", place: "Charleston, South Carolina", img: "room-304", alt: "A guest room at Wrenmoor House: a wide bed, a fireplace and a tall window in evening light.", from: 455, to: 434, pick: true },
-  { name: "The Vellamy Savannah", place: "Savannah, Georgia", img: "door-night", alt: "The Vellamy Savannah at night: a lit stone portico between dark trees.", from: 412, to: 389 },
-  { name: "Sea Myrtle Hall", place: "Kiawah Island, South Carolina", img: "facade-land-dusk", alt: "Sea Myrtle Hall at dusk: a long reflecting pool before the house.", from: 640, to: 612 },
+  { name: "Wrenmoor House", place: "Charleston, South Carolina", img: "room-304", alt: "A guest room at Wrenmoor House: a wide bed, a fireplace and a tall window in evening light.", total: 868, pick: true },
+  { name: "The Vellamy Savannah", place: "Savannah, Georgia", img: "door-night", alt: "The Vellamy Savannah at night: a lit stone portico between dark trees.", total: 778 },
+  { name: "Sea Myrtle Hall", place: "Kiawah Island, South Carolina", src: "/industry-hub/hospitality/porch-800.webp", alt: "The porch at Sea Myrtle Hall at dusk: white columns, a blue ceiling and lanterns lit over the marsh.", total: 1224 },
 ];
 
-function Img({ name, alt }: { name: string; alt: string }) {
+function Img({ name, src, alt }: { name?: string; src?: string; alt: string }) {
+  if (src)
+    return (
+      <picture>
+        <img src={src} alt={alt} width={800} height={500} loading="lazy" decoding="async" />
+      </picture>
+    );
   return (
     <picture>
       <source type="image/avif" srcSet={`${P}${name}-1200.avif`} />
@@ -96,18 +101,16 @@ export function Website() {
           <span className={s.sort}>Total for 2 nights, taxes and fees included</span>
         </p>
         <ul className={s.cards} role="list">
-          {HOTELS.map((h, i) => (
+          {HOTELS.map((h) => (
             <li key={h.name} className={`${s.card} ${h.pick ? m.mark : ""}`} data-pick={h.pick ? "" : undefined} style={h.pick ? at(2050, 300, { "--mark-line-from": "rgb(29 36 32 / 0.12)" }) : undefined}>
               <span className={s.cardImg}>
-                <Img name={h.img} alt={h.alt} />
+                <Img name={h.img} src={h.src} alt={h.alt} />
               </span>
               <span className={s.cardBody}>
                 <span className={s.cardName}>{h.name}</span>
                 <span className={s.cardPlace}>{h.place}</span>
                 <span className={s.cardFoot}>
-                  <span className={s.price}>
-                    $<Tally moment="website" value={h.to * 2} from={h.from * 2} at={1300 + i * 80} length={600} format="money" />
-                  </span>
+                  <span className={s.price}>{`$${h.total.toLocaleString("en-US")}`}</span>
                   <span className={`${s.select} ${h.pick ? m.mark : ""}`} style={h.pick ? at(2000, 240) : undefined} {...(h.pick ? cue(1950) : {})}>
                     <span className={h.pick ? m.press : undefined} style={h.pick ? at(1950) : undefined}>
                       Select
