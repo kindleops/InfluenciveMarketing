@@ -71,7 +71,7 @@ export function Walkthrough({ steps, rail, url, all }: { steps: WalkStep[]; rail
           <p className={s.count}>
             {at + 1} of {steps.length}
           </p>
-          <h3 className={s.title}>{step.title}</h3>
+          <p className={s.title}>{step.title}</p>
           <p className={s.caption}>{step.caption}</p>
         </div>
         <div className={s.controls}>

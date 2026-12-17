@@ -146,7 +146,7 @@ export function ShipScene() {
             </div>
             <div className={s.main}>
               <div className={s.mainHead}>
-                <h3>Shipments</h3>
+                <p className={s.mainTitle}>Shipments</p>
                 <span className={s.env} data-live={merged || undefined}>
                   {merged ? "Live" : preview ? "Preview" : "Live"}
                 </span>

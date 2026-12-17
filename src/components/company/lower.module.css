@@ -210,7 +210,7 @@
   font-style: italic;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: var(--text-tone-solid);
+  color: var(--k-ink-3);
   border-top: 1px solid var(--k-line);
   transition: color 200ms var(--k-ease);
   -webkit-tap-highlight-color: transparent;
