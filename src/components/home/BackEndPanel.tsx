@@ -86,12 +86,12 @@ type Sim = { now: number; uid: number; seq: number; lines: Line[]; jobs: Job[]; 
 
 const TICK = 300;
 const MAX_LINES = 6;
-const COMPANIES = ["Harbor Freight Partners", "Mesa Dental Group", "Granite Supply Co.", "Lakeshore Health", "Summit Cafe Group", "Brightwater Labs"];
+const COMPANIES = ["Bellweir Logistics", "Dellwyn Dental Group", "Brennick Supply Co.", "Elmhaven Health", "Tolliver Cafe Group", "Fennimore Labs"];
 const LAT = [31, 27, 44, 29, 36, 33, 25, 40];
 
 /** The story the reduced-motion view and first paint show, already played. */
 const SNAPSHOT: Line[] = [
-  { id: 1, t: 2100, tag: "POST", text: "/api/requests · Mesa Dental Group", end: "202 · 27 ms", kind: "ok" },
+  { id: 1, t: 2100, tag: "POST", text: "/api/requests · Dellwyn Dental Group", end: "202 · 27 ms", kind: "ok" },
   { id: 2, t: 3300, tag: "CRM", text: "#1043 upsert deal", end: "503 · retry 2 of 5 in 1 s", kind: "warn" },
   { id: 3, t: 4500, tag: "CRM", text: "#1043 upsert deal", end: "503 · retry 3 of 5 in 2 s", kind: "warn" },
   { id: 4, t: 5100, tag: "POST", text: "/api/requests · same Idempotency-Key", end: "200 · replayed, no new row", kind: "info" },

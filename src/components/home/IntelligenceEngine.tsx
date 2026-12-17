@@ -47,7 +47,7 @@ const INTERPRET = [
 ];
 
 const SOURCES: { logo: LogoSlug; app: string; title: string; found: string }[] = [
-  { logo: "hubspot", app: "HubSpot", title: "Contact · Northwind", found: "120 staff · no open deal" },
+  { logo: "hubspot", app: "HubSpot", title: "Contact · Bellweir Logistics", found: "120 staff · no open deal" },
   { logo: "notion", app: "Notion", title: "Sales playbook › Qualification", found: "Fit rules for mid-market" },
   { logo: "googlecalendar", app: "Google Calendar", title: "AE West · availability", found: "3 open slots on Thursday" },
 ];

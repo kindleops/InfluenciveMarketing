@@ -13,26 +13,26 @@ import s from "./screens.module.css";
 type Look = { url: string; dark?: boolean; accent: string };
 
 const LOOK: Record<string, Look> = {
-  Shopify: { url: "admin.shopify.com/store/northwind/orders/1042", accent: "#008060" },
+  Shopify: { url: "admin.shopify.com/store/quillfern/orders/1042", accent: "#008060" },
   Stripe: { url: "dashboard.stripe.com/payments", accent: "#635bff" },
-  Agent: { url: "agents.northwind.app/runs", dark: true, accent: "#8f9bff" },
+  Agent: { url: "agents.quillfern.app/runs", dark: true, accent: "#8f9bff" },
   QuickBooks: { url: "qbo.intuit.com/app/transactions", accent: "#2ca01c" },
   Gmail: { url: "mail.google.com/mail/u/0", accent: "#c5221f" },
   Slack: { url: "app.slack.com/client", accent: "#4a154b" },
   Typeform: { url: "admin.typeform.com/responses", accent: "#262627" },
   HubSpot: { url: "app.hubspot.com/contacts", accent: "#ff5c35" },
   "Google Calendar": { url: "calendar.google.com/calendar/r/week", accent: "#1a73e8" },
-  Zendesk: { url: "northwind.zendesk.com/agent/tickets/5521", accent: "#03363d" },
-  Notion: { url: "notion.so/northwind/Shipping-policy", accent: "#37352f" },
+  Zendesk: { url: "quillfern.zendesk.com/agent/tickets/5521", accent: "#03363d" },
+  Notion: { url: "notion.so/quillfern/Shipping-policy", accent: "#37352f" },
   Airtable: { url: "airtable.com/app/purchase-orders", accent: "#166ee1" },
   "Google Sheets": { url: "docs.google.com/spreadsheets", accent: "#188038" },
-  Sentry: { url: "northwind.sentry.io/issues/4821", accent: "#6c5fc7" },
-  GitHub: { url: "github.com/northwind/checkout-api/commits", dark: true, accent: "#2f81f7" },
-  Linear: { url: "linear.app/northwind/issue/PAY-219", dark: true, accent: "#5e6ad2" },
-  PagerDuty: { url: "northwind.pagerduty.com/incidents", accent: "#048a24" },
-  Asana: { url: "app.asana.com/0/northwind-onboarding", accent: "#f06a6a" },
+  Sentry: { url: "quillfern.sentry.io/issues/4821", accent: "#6c5fc7" },
+  GitHub: { url: "github.com/quillfern/checkout-api/commits", dark: true, accent: "#2f81f7" },
+  Linear: { url: "linear.app/quillfern/issue/PAY-219", dark: true, accent: "#5e6ad2" },
+  PagerDuty: { url: "quillfern.pagerduty.com/incidents", accent: "#048a24" },
+  Asana: { url: "app.asana.com/0/quillfern-onboarding", accent: "#f06a6a" },
   "Google Drive": { url: "drive.google.com/drive/shared-drives", accent: "#1a73e8" },
-  "E-signature": { url: "sign.northwind.app/envelopes", accent: "#2b59c3" },
+  "E-signature": { url: "sign.quillfern.app/envelopes", accent: "#2b59c3" },
   PostgreSQL: { url: "psql · recon@db-primary", dark: true, accent: "#336791" },
   Snowflake: { url: "app.snowflake.com/worksheets", accent: "#1a8fd6" },
   Mailchimp: { url: "us1.admin.mailchimp.com/campaigns", accent: "#007c89" },
@@ -44,14 +44,14 @@ const LOOK: Record<string, Look> = {
 const REPORT_URL: Record<string, string> = {
   HubSpot: "app.hubspot.com/reports-dashboard",
   QuickBooks: "qbo.intuit.com/app/reportlist",
-  Zendesk: "northwind.zendesk.com/explore",
+  Zendesk: "quillfern.zendesk.com/explore",
   Mailchimp: "us1.admin.mailchimp.com/reports",
 };
 
 /** The address bar follows the record on screen, so ticket #5604 never shows ticket 5521's URL. */
 function urlFor(name: string, look: Look, x: Screen) {
   if (x.t === "ticket" || x.t === "order") return look.url.replace(/\d+$/, x.id.replace(/\D/g, ""));
-  if (x.t === "doc" && name === "Notion") return `notion.so/northwind/${x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+  if (x.t === "doc" && name === "Notion") return `notion.so/quillfern/${x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   if (x.t === "metrics") return REPORT_URL[name] ?? look.url;
   return look.url;
 }
@@ -301,7 +301,7 @@ function Body({ screen: x }: { screen: Screen }) {
       return (
         <div className={s.slack}>
           <div className={s.sSide}>
-            <b>Northwind</b>
+            <b>Quillfern</b>
             {["general", x.channel, "random"].map((c) => (
               <span key={c} data-on={c === x.channel || undefined}>
                 # {c}

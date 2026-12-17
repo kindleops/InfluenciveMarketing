@@ -27,9 +27,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Reps approve anything outside the rules.",
         systems: "Forms · CRM · Calendar",
         items: [
-          { who: "Harbor Freight Partners", what: "Demo request · website form", facts: "Logistics · 120 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Priya, Midwest · Thu 10:30" },
-          { who: "Mesa Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Dana, West", hold: "Discount outside the rules" },
-          { who: "Copperline Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
+          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 120 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Priya, Midwest · Thu 10:30" },
+          { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Marcus, West", hold: "Discount outside the rules" },
+          { who: "Wrenfield Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
         ],
       },
       {
@@ -38,9 +38,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "The rep edits and owns the brief.",
         systems: "Web · CRM · Docs",
         items: [
-          { who: "Lakeshore Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
-          { who: "Granite Supply Co.", what: "Call today 2:30", facts: "10-K: margin pressure · ERP migration", out: "Brief: 1 page, 4 sources", to: "Saved to the deal in the CRM", hold: "Rep checks the talking points" },
-          { who: "Brightwater Labs", what: "Call Friday 11:00", facts: "Series B · hiring 12 in ops", out: "Brief: 1 page, 5 sources", to: "Saved to the deal in the CRM" },
+          { who: "Elmhaven Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
+          { who: "Brennick Supply Co.", what: "Call today 2:30", facts: "10-K: margin pressure · ERP migration", out: "Brief: 1 page, 4 sources", to: "Saved to the deal in the CRM", hold: "Rep checks the talking points" },
+          { who: "Fennimore Labs", what: "Call Friday 11:00", facts: "Series B · hiring 12 in ops", out: "Brief: 1 page, 5 sources", to: "Saved to the deal in the CRM" },
         ],
       },
       {
@@ -49,9 +49,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Nothing sends without the rep.",
         systems: "Call notes · Email · CRM",
         items: [
-          { who: "Harbor Freight Partners", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
-          { who: "Mesa Dental Group", what: "Demo · 45 min", facts: "2 objections · security review", out: "Recap + security pack", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
-          { who: "Lakeshore Health", what: "Check-in · 15 min", facts: "Decision next week", out: "Short note drafted", to: "Task set for Monday" },
+          { who: "Bellweir Logistics", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
+          { who: "Dellwyn Dental Group", what: "Demo · 45 min", facts: "2 objections · security review", out: "Recap + security pack", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
+          { who: "Elmhaven Health", what: "Check-in · 15 min", facts: "Decision next week", out: "Short note drafted", to: "Task set for Monday" },
         ],
       },
     ],
@@ -105,7 +105,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Low-confidence fields go to review.",
         systems: "Email · Storage · ERP",
         items: [
-          { who: "W-9 · Fieldworks LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
+          { who: "W-9 · Ashgrove Works LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
           { who: "Bill of lading #88213", what: "Scanned PDF", facts: "Carrier, weight, 2 handwritten fields", out: "1 field low confidence", to: "Shipment record created", hold: "Ops checks one field" },
           { who: "Change order #17", what: "Email attachment", facts: "Job #4410 · +$1,850", out: "Fields matched to job", to: "Job updated in ERP" },
         ],
@@ -144,9 +144,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Payment runs need sign-off.",
         systems: "Accounting · Email",
         items: [
-          { who: "INV-7710 · Acme Supply", what: "$3,180.00 · PO-4417", facts: "4 of 4 lines match", out: "Matched", to: "Bill booked, due in 30 days" },
-          { who: "INV-2209 · Lumen Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
-          { who: "INV-551 · Brightline", what: "$640.00 · PO-4416", facts: "Receipt on file", out: "Matched", to: "Bill booked, due in 15 days" },
+          { who: "INV-7710 · Kettleby Supply", what: "$3,180.00 · PO-4417", facts: "4 of 4 lines match", out: "Matched", to: "Bill booked, due in 30 days" },
+          { who: "INV-2209 · Pendrel Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
+          { who: "INV-551 · Tessaline", what: "$640.00 · PO-4416", facts: "Receipt on file", out: "Matched", to: "Bill booked, due in 15 days" },
         ],
       },
       {
@@ -155,9 +155,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Sensitive accounts stay manual.",
         systems: "Accounting · CRM · Email",
         items: [
-          { who: "Northgate Builders", what: "$4,200 · 12 days late", facts: "Usually pays in 20 days", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
-          { who: "Riverside Clinic", what: "$9,800 · 45 days late", facts: "Flagged sensitive account", out: "Draft only, no send", to: "Sent with the controller's edits", hold: "Sensitive · controller reviews" },
-          { who: "Summit Cafe Group", what: "$1,150 · 3 days late", facts: "First late payment", out: "Gentle note drafted", to: "Queued for Friday" },
+          { who: "Kilbride Builders", what: "$4,200 · 12 days late", facts: "Usually pays in 20 days", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
+          { who: "Thistlewood Clinic", what: "$9,800 · 45 days late", facts: "Flagged sensitive account", out: "Draft only, no send", to: "Sent with the controller's edits", hold: "Sensitive · controller reviews" },
+          { who: "Tolliver Cafe Group", what: "$1,150 · 3 days late", facts: "First late payment", out: "Gentle note drafted", to: "Queued for Friday" },
         ],
       },
       {
@@ -183,9 +183,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Counsel decides every change.",
         systems: "Document storage · Email",
         items: [
-          { who: "MSA · Harbor Freight", what: "Their paper · 18 pages", facts: "Liability cap, auto-renewal, venue", out: "3 deviations, clause refs", to: "Redline sent to their counsel", hold: "Counsel decides the changes" },
-          { who: "NDA · Lakeshore Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
-          { who: "DPA · Mesa Dental", what: "Their template", facts: "Sub-processor terms differ", out: "1 deviation", to: "Redline sent to their counsel", hold: "Counsel decides the change" },
+          { who: "MSA · Bellweir Logistics", what: "Their paper · 18 pages", facts: "Liability cap, auto-renewal, venue", out: "3 deviations, clause refs", to: "Redline sent to their counsel", hold: "Counsel decides the changes" },
+          { who: "NDA · Elmhaven Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
+          { who: "DPA · Dellwyn Dental", what: "Their template", facts: "Sub-processor terms differ", out: "1 deviation", to: "Redline sent to their counsel", hold: "Counsel decides the change" },
         ],
       },
       {

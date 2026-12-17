@@ -32,17 +32,17 @@ const CARDS = [
 ] as const;
 
 const REQUESTS = [
-  ["Harbor Freight Partners", "Columbus, OH", "Routed", "PK"],
-  ["Mesa Dental Group", "Phoenix, AZ", "Needs review", "DW"],
-  ["Granite Supply Co.", "Denver, CO", "Qualified", "MR"],
-  ["Lakeshore Health", "Chicago, IL", "Routed", "PK"],
-  ["Summit Cafe Group", "Austin, TX", "New", "—"],
+  ["Bellweir Logistics", "Columbus, OH", "Routed", "PK"],
+  ["Dellwyn Dental Group", "Phoenix, AZ", "Needs review", "DW"],
+  ["Brennick Supply Co.", "Denver, CO", "Qualified", "MR"],
+  ["Elmhaven Health", "Chicago, IL", "Routed", "PK"],
+  ["Tolliver Cafe Group", "Austin, TX", "New", "—"],
 ];
 const CUSTOMERS = [
-  ["Brightwater Labs", "Boston, MA", "Annual", "$24,000"],
-  ["Northgate Builders", "Charlotte, NC", "Monthly", "$1,850"],
-  ["Riverside Clinic", "Sacramento, CA", "Annual", "$18,400"],
-  ["Copperline Studio", "Portland, OR", "Monthly", "$640"],
+  ["Fennimore Labs", "Boston, MA", "Annual", "$24,000"],
+  ["Kilbride Builders", "Charlotte, NC", "Monthly", "$1,850"],
+  ["Thistlewood Clinic", "Sacramento, CA", "Annual", "$18,400"],
+  ["Wrenfield Studio", "Portland, OR", "Monthly", "$640"],
 ];
 
 const TOUR_MS = 3600;

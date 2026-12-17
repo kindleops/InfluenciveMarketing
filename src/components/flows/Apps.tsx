@@ -116,7 +116,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </span>
             <span className={a.shStore}>
               <i>NH</i>
-              <span className={a.hideS}>Northwind Home</span>
+              <span className={a.hideS}>Quillfern Home</span>
             </span>
           </header>
           <div className={a.shBody}>
@@ -262,8 +262,8 @@ export function AppBody({ screen: x }: { screen: Screen }) {
           <div className={a.stMain}>
             <header className={a.stTop}>
               <span className={`${a.stAcct} ${a.hideS}`}>
-                <i>N</i>
-                <b>Northwind Home</b>
+                <i>Q</i>
+                <b>Quillfern Home</b>
               </span>
               <span className={a.stSearch}>
                 <Icon n="search" size={13} /> Search
@@ -577,7 +577,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 </div>
                 {store ? (
                   <div className={a.gmHtml} style={d(2)}>
-                    <p className={a.gmBrand}>NORTHWIND HOME</p>
+                    <p className={a.gmBrand}>QUILLFERN HOME</p>
                     <p className={a.gmBig}>Thanks for your order</p>
                     <p className={a.gmPara}>
                       <span data-type="body">{x.body[0]}</span> {x.body.slice(1).join(" ")}
@@ -661,7 +661,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </span>
           </aside>
           <aside className={a.skSide}>
-            <p className={a.skName}>Northwind</p>
+            <p className={a.skName}>Quillfern</p>
             <p className={a.skSec}>Channels</p>
             {["general", x.channel, "announcements", "random"].map((c) => (
               <span key={c} data-on={c === x.channel || undefined}>
@@ -1073,7 +1073,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
         <div className={a.notion}>
           <aside className={a.noSide}>
             <p className={a.noWs}>
-              <i>N</i> Northwind
+              <i>Q</i> Quillfern
             </p>
             <span>
               <Icon n="search" size={13} /> Search
@@ -1344,7 +1344,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
         <div className={a.linear}>
           <aside className={a.liSide}>
             <p className={a.liWs}>
-              <i>N</i> Northwind
+              <i>Q</i> Quillfern
             </p>
             <span>
               <Icon n="inbox" size={13} /> Inbox
