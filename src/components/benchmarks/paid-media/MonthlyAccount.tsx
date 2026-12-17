@@ -34,12 +34,16 @@ const n = (v: number) => v.toLocaleString("en-US");
 const each = (spend: number, purchases: number) => `$${(spend / purchases).toFixed(2)}`;
 const sum = (rows: Row[]) => rows.reduce((a, r) => ({ purchases: a.purchases + r.purchases, spend: a.spend + r.spend }), { purchases: 0, spend: 0 });
 
-function Group({ title, rows, strong }: { title: string; rows: Row[]; strong?: boolean }) {
+/** `title` is the head's first word and the rest; on a phone only the first word shows, and the rest is still read out. */
+function Group({ title, rows, strong }: { title: [string, string]; rows: Row[]; strong?: boolean }) {
   const t = sum(rows);
   return (
     <tbody className={s.group} data-strong={strong ? "" : undefined}>
       <tr className={s.line}>
-        <th scope="row">{title}</th>
+        <th scope="row">
+          {title[0]}
+          <span className={s.rest}>{title[1]}</span>
+        </th>
         <td>{n(t.purchases)}</td>
         <td>{each(t.spend, t.purchases)}</td>
       </tr>
@@ -115,8 +119,8 @@ export function MonthlyAccount() {
               <th scope="col">Cost each</th>
             </tr>
           </thead>
-          <Group title="Claimed by the platforms" rows={CLAIMED} />
-          <Group title="Found in your orders" rows={ORDERS} strong />
+          <Group title={["Claimed", " by the platforms"]} rows={CLAIMED} />
+          <Group title={["Found", " in your orders"]} rows={ORDERS} strong />
         </table>
 
         <p className={s.foot}>

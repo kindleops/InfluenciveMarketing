@@ -33,11 +33,13 @@ import { pageMetadata } from "@/seo/site";
  * related pages and the answers.
  *
  * Below the hero the page has its own shape, all of it from the same
- * client's studio: the monthly account on the paper section with the
- * argument beside it; how an engagement runs, beside the story ad's cuts on
- * the lightbox (choose a moment, the cuts it concerns are marked); the
+ * client's studio: the paper section opens on the argument and lays the
+ * monthly account across the page's width under it, with the channels as
+ * its foot; how an engagement runs, beside the story ad's cuts on the
+ * lightbox (choose a moment, the cuts it concerns are marked); the
  * questions with the onward index as their margin column; and the close,
- * back on the hero's lamp-lit table beside an approved proof.
+ * the line across the top and the round's proof sheet across the width
+ * under the review room's cool overhead light.
  *
  * Restore the template for this URL by deleting this folder.
  */
@@ -119,16 +121,14 @@ export default function PaidMediaServicePage() {
             <div className={a.doc}>
               <MonthlyAccount />
             </div>
-            <div className={a.more}>
-              <dl className={a.channels}>
-                {CHANNELS.map((c) => (
-                  <div key={c.name}>
-                    <dt>{c.name}</dt>
-                    <dd>{c.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <dl className={a.channels}>
+              {CHANNELS.map((c) => (
+                <div key={c.name}>
+                  <dt>{c.name}</dt>
+                  <dd>{c.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Section>
 
