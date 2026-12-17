@@ -1,0 +1,287 @@
+/* The search console's shell: a dark instrument lit from above and to the
+   left (its top edge catches the light; the sheen falls away across the
+   canvas), with a second plate behind it so it sits in space. The acts
+   share its palette: ivory ink, amber for a problem, a pale cobalt for a
+   fix and for the business's own line. Scale from docs/creative/VISUAL-SYSTEM.md. */
+.console {
+  --c-ground: #0d0e11;
+  --c-raise: #15171b;
+  --c-raise-2: #1b1d22;
+  --c-ink: #edece8;
+  --c-ink-2: rgb(237 236 232 / 0.7);
+  --c-ink-3: rgb(237 236 232 / 0.58);
+  --c-line: rgb(255 255 255 / 0.075);
+  --c-amber: #f3a95f;
+  --c-amber-soft: rgb(243 169 95 / 0.16);
+  --c-fix: #a9bcff;
+  --c-fix-soft: rgb(169 188 255 / 0.14);
+  --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 548px;
+  border-radius: 14px;
+  color: var(--c-ink);
+  background:
+    radial-gradient(110% 90% at 12% -20%, rgb(255 255 255 / 0.055), transparent 58%),
+    var(--c-ground);
+  border: 1px solid var(--c-line);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  isolation: isolate;
+  animation: arrive 900ms var(--c-ease) both;
+}
+/* The plate behind: the console stands on it, a few pixels up and in. */
+.console::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px 28px auto;
+  height: 40px;
+  border-radius: 14px 14px 0 0;
+  background: #121317;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) translateY(18px) rotateX(6deg);
+  }
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding: 0 14px 0 18px;
+  border-bottom: 1px solid var(--c-line);
+}
+.site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.favicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #c2681c, #8a4511);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff7ec;
+}
+.siteText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.siteName {
+  font-size: 13px;
+  font-weight: 560;
+}
+.siteHost {
+  font-size: 11.5px;
+  color: var(--c-ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid var(--c-line);
+}
+.tab {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+  min-width: 168px;
+  min-height: 44px;
+  padding: 6px 14px 8px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--c-ink-3);
+  transition:
+    background-color 200ms var(--c-ease),
+    color 200ms var(--c-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:hover {
+  color: var(--c-ink-2);
+}
+.tab[aria-selected="true"] {
+  color: var(--c-ink);
+  background: var(--c-raise-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 6px 14px -8px rgb(0 0 0 / 0.7);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+}
+.tabLabel {
+  font-size: 13px;
+  font-weight: 560;
+}
+.tabCaption {
+  font-size: 11px;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+.tabTrack {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.tabTrack span {
+  display: block;
+  height: 100%;
+  background: var(--c-fix);
+  transform-origin: left;
+  transition: transform 320ms var(--c-ease);
+}
+.console[data-still] .tabTrack {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.status {
+  font-size: 11.5px;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--c-ink-2);
+  transition:
+    background-color 180ms var(--c-ease),
+    color 180ms var(--c-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.play:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--c-ink);
+}
+.play:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: -2px;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0 0 13px 13px;
+  perspective: 1400px;
+}
+/* Each act fills the canvas. The one off screen keeps its place, unseen,
+   once the camera has left it. */
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 760ms;
+}
+.layer[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+@media (max-width: 1159px) {
+  .tab {
+    min-width: 0;
+  }
+  .tabCaption {
+    display: none;
+  }
+  .tabTrack {
+    bottom: 3px;
+  }
+}
+
+/* Phone: the site and the play button share the top line; the acts take a
+   row of their own, under the thumb's reach of the frame. */
+@media (max-width: 640px) {
+  .console {
+    height: 540px;
+    border-radius: 14px;
+  }
+  .console::before {
+    inset: -7px 18px auto;
+  }
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "site controls"
+      "tabs tabs";
+    gap: 6px 8px;
+    height: auto;
+    padding: 6px 6px 8px 12px;
+  }
+  .site {
+    grid-area: site;
+  }
+  .controls {
+    grid-area: controls;
+  }
+  .status {
+    display: none;
+  }
+  .tabs {
+    grid-area: tabs;
+    margin-right: 6px;
+  }
+  .tab {
+    flex: 1;
+    justify-items: center;
+    padding: 6px 8px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console {
+    animation: none;
+  }
+  .tabTrack span {
+    transition: none;
+  }
+}

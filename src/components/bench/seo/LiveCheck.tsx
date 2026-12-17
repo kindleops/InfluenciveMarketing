@@ -1,0 +1,279 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/Button";
+import type { CheckEvent, LiveCheckResult } from "@/server/seo-live-check";
+import type { AuditRead } from "@/server/audit";
+import s from "./livecheck.module.css";
+
+/*
+ * "Check your own site": the same console, pointed at the visitor's own
+ * address. A real check runs through /api/seo-check (the public, read-only
+ * audit): each of robots.txt, the homepage and the sitemap is shown as it is
+ * read, then the findings by area with their severity and evidence, what
+ * passed, and what a public read cannot see. Nothing is invented: a figure
+ * the check did not observe is not shown.
+ *
+ * When the check is off (SEO_LIVE_CHECK), or before the page knows, the
+ * console offers the check by way of /start instead. That is also what the
+ * server HTML carries, so the section works without script.
+ */
+
+type Phase = "idle" | "running" | "done";
+type Reads = Partial<Record<AuditRead["file"], AuditRead>>;
+const FILES: { file: AuditRead["file"]; label: string }[] = [
+  { file: "robots", label: "robots.txt" },
+  { file: "homepage", label: "Homepage" },
+  { file: "sitemap", label: "Sitemap" },
+];
+const SEVERITY = { high: "High", medium: "Medium", low: "Low", info: "Note" } as const;
+const ORDER = { high: 0, medium: 1, low: 2, info: 3 } as const;
+
+export function LiveCheck({ start }: { start: string }) {
+  const [live, setLive] = useState(false);
+  const [url, setUrl] = useState("");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [reads, setReads] = useState<Reads>({});
+  const [result, setResult] = useState<LiveCheckResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [view, setView] = useState<"findings" | "passed" | "unknown">("findings");
+  const fieldId = useId();
+  const out = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let gone = false;
+    fetch("/api/seo-check", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { live?: boolean }) => !gone && setLive(j.live === true))
+      .catch(() => {});
+    return () => {
+      gone = true;
+    };
+  }, []);
+
+  async function run(e: FormEvent) {
+    e.preventDefault();
+    if (phase === "running") return;
+    setPhase("running");
+    setReads({});
+    setResult(null);
+    setError(null);
+    setView("findings");
+    try {
+      const res = await fetch("/api/seo-check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
+      if (!res.ok || !res.body) {
+        const j = (await res.json().catch(() => ({}))) as { message?: string };
+        setError(j.message ?? "The check could not run.");
+        setPhase("idle");
+        return;
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let nl: number;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl).trim();
+          buf = buf.slice(nl + 1);
+          if (!line) continue;
+          const ev = JSON.parse(line) as CheckEvent;
+          if (ev.type === "read") setReads((r) => ({ ...r, [ev.read.file]: ev.read }));
+          else if (ev.type === "result") setResult(ev.result);
+          else setError(ev.message);
+        }
+      }
+      setPhase("done");
+      out.current?.scrollTo({ top: 0 });
+    } catch {
+      setError("The check could not run. Try again in a moment.");
+      setPhase("idle");
+    }
+  }
+
+  const findings = [...(result?.findings ?? [])].sort((a, b) => ORDER[a.severity] - ORDER[b.severity]);
+  const areas = [...new Set(findings.map((f) => f.area))];
+  const counts = { high: 0, medium: 0, low: 0, info: 0 };
+  for (const f of findings) counts[f.severity]++;
+
+  return (
+    <div className={s.frame} data-live={live ? "" : undefined} data-phase={phase} data-testid="live-check">
+      <div className={s.bar}>
+        {live ? (
+          <form className={s.form} onSubmit={run} noValidate>
+            <label htmlFor={fieldId} className={s.label}>
+              Website address
+            </label>
+            <div className={s.field}>
+              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                <circle cx="7.5" cy="7.5" r="6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M1.5 7.5h12M7.5 1.5c-2.2 2.4-2.2 9.6 0 12M7.5 1.5c2.2 2.4 2.2 9.6 0 12" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              <input
+                id={fieldId}
+                type="text"
+                inputMode="url"
+                autoComplete="url"
+                autoCapitalize="off"
+                spellCheck={false}
+                placeholder="yourcompany.com"
+                value={url}
+                maxLength={300}
+                onChange={(e) => setUrl(e.target.value)}
+                className={s.input}
+                required
+              />
+            </div>
+            <button type="submit" className={s.run} disabled={phase === "running" || !url.trim()}>
+              {phase === "running" ? "Checking" : "Run the check"}
+            </button>
+          </form>
+        ) : (
+          <div className={s.offer}>
+            <p>We read your robots.txt, homepage and sitemap and walk you through what we find.</p>
+            <Button href={start} arrow>
+              Check your site
+            </Button>
+          </div>
+        )}
+      </div>
+
+      <div className={s.body}>
+        <ol className={s.reads} role="list" aria-label="What was read">
+          {FILES.map(({ file, label }) => {
+            const r = reads[file];
+            const state = r ? (r.ok ? "ok" : "miss") : phase === "running" ? "reading" : "idle";
+            return (
+              <li key={file} className={s.read} data-state={state}>
+                <span className={s.readName}>{label}</span>
+                <span className={s.readValue}>{describe(file, r, result, phase)}</span>
+                {r && <span className={s.readMs}>{r.ms} ms</span>}
+              </li>
+            );
+          })}
+          {result && (
+            <li className={s.summary}>
+              <span className={s.readName}>{result.site}</span>
+              <span className={s.readValue}>
+                Read {new Date(result.checkedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}. Nothing was stored.
+              </span>
+            </li>
+          )}
+        </ol>
+
+        <div className={s.out} ref={out} aria-live="polite" aria-busy={phase === "running"}>
+          {error && (
+            <p className={s.error} role="alert">
+              {error}
+            </p>
+          )}
+          {!result && !error && (
+            <div className={s.empty}>
+              <p className={s.emptyHead}>{phase === "running" ? "Reading the site" : "Findings by area"}</p>
+              <ul role="list" className={s.ghost} aria-hidden="true">
+                {["Sitemap and indexability", "Metadata", "Structured data", "Mobile", "Accessibility signals"].map((a, i) => (
+                  <li key={a} style={{ animationDelay: `${i * 90}ms` }}>
+                    <span>{a}</span>
+                    <span />
+                  </li>
+                ))}
+              </ul>
+              {!live && <p className={s.emptyNote}>Severity, the evidence for each finding, what passed and what a public read cannot see.</p>}
+            </div>
+          )}
+          {result && (
+            <>
+              <div className={s.tally}>
+                <div className={s.views} role="tablist" aria-label="Results">
+                  {(
+                    [
+                      ["findings", `Findings ${findings.length}`],
+                      ["passed", `Passed ${result.passed.length}`],
+                      ["unknown", `Unknown ${result.unknown.length}`],
+                    ] as const
+                  ).map(([k, l]) => (
+                    <button key={k} type="button" role="tab" aria-selected={view === k} className={s.view} onClick={() => setView(k)}>
+                      {l}
+                    </button>
+                  ))}
+                </div>
+                <p className={s.counts}>
+                  {(["high", "medium", "low"] as const).map((k) => (
+                    <span key={k} data-sev={k}>
+                      {counts[k]} {SEVERITY[k].toLowerCase()}
+                    </span>
+                  ))}
+                </p>
+              </div>
+              {result.blocked && <p className={s.blocked}>{result.blocked}</p>}
+              {view === "findings" &&
+                (findings.length ? (
+                  areas.map((a) => (
+                    <section key={a} className={s.area} aria-label={a}>
+                      <h4 className={s.areaHead}>{a}</h4>
+                      <ul role="list">
+                        {findings
+                          .filter((f) => f.area === a)
+                          .map((f) => (
+                            <li key={f.id} className={s.finding}>
+                              <span className={s.sev} data-sev={f.severity}>
+                                {SEVERITY[f.severity]}
+                              </span>
+                              <div className={s.fText}>
+                                <p className={s.fTitle}>{f.title}</p>
+                                <code className={s.fEvidence}>{f.evidence}</code>
+                                <p className={s.fAction}>{f.action}</p>
+                              </div>
+                            </li>
+                          ))}
+                      </ul>
+                    </section>
+                  ))
+                ) : (
+                  <p className={s.clean}>Nothing to flag on what a public read can see.</p>
+                ))}
+              {view === "passed" && (
+                <ul role="list" className={s.list}>
+                  {result.passed.map((p) => (
+                    <li key={`${p.area}-${p.check}`}>
+                      <span className={s.pass}>{p.check}</span>
+                      <span className={s.listNote}>
+                        {p.area} · {p.evidence}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {view === "unknown" && (
+                <ul role="list" className={s.list}>
+                  {result.unknown.map((u) => (
+                    <li key={u}>
+                      <span>{u}</span>
+                    </li>
+                  ))}
+                  <li className={s.next}>
+                    <Link href={start}>Go through it with us</Link>
+                  </li>
+                </ul>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function describe(file: AuditRead["file"], r: AuditRead | undefined, result: LiveCheckResult | null, phase: Phase): string {
+  if (!r) return phase === "running" ? "Reading" : "Not read yet";
+  if (r.file === "robots") {
+    if (!r.ok) return r.status ? `Not found (${r.status})` : "Not found";
+    if (result && !result.read.robots.allowsCrawling) return "Found · blocks all crawlers";
+    return result ? `Found · allows crawling${result.read.robots.sitemapsDeclared ? " · declares a sitemap" : ""}` : "Found";
+  }
+  if (r.file === "homepage") return `${r.status ?? "No answer"}${r.ok ? " OK" : ""} · ${r.bytes < 1024 ? "under 1" : Math.round(r.bytes / 1024)} KB${result?.read.homepage?.https === false ? " · not HTTPS" : ""}`;
+  return r.ok ? `Found · ${r.urls ?? 0} URLs listed` : "Not found";
+}

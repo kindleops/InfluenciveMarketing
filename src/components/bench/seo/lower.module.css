@@ -1,7 +1,7 @@
 /*
  * The /services/seo lower run on the dark ground: the questions as a query
  * console in the demonstration's graphite material, the onward links as one
- * compact band, and the close beside the firm's rank track. Values from
+ * compact band, and the close beside the console's acts in miniature. Values from
  * docs/creative/VISUAL-SYSTEM.md.
  */
 .wrap {
@@ -155,6 +155,52 @@
   text-decoration-color: rgb(236 238 242 / 0.35);
 }
 
+/* ---- beside the questions: who this is not for ------------------------- */
+.fit {
+  padding-top: 2px;
+}
+.fitTitle {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--k-ink);
+}
+.fitList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fitList li {
+  padding: 10px 0;
+  border-top: 1px solid var(--k-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.fitList a {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.28);
+  text-underline-offset: 4px;
+}
+.fitList a:hover {
+  text-decoration-color: currentColor;
+}
+.fitList a:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.team {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--k-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--k-ink-3);
+}
+
 /* ---- the onward index: one compact band ------------------------------- */
 .index {
   padding: 36px 0 40px;
@@ -233,188 +279,9 @@
   border-radius: 4px;
 }
 
-/* ---- the close: the question, beside the firm's year ---------------------- */
-.close {
-  padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 112px);
-  border-top: 1px solid var(--k-line);
-}
-.result {
-  max-width: 520px;
-}
-.resultTitle {
-  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  max-width: 16ch;
-  text-wrap: balance;
-  color: var(--k-ink);
-}
-.resultSnippet {
-  margin-top: 16px;
-  max-width: 40ch;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  line-height: 1.5;
-  color: var(--k-ink-2);
-}
-.resultActions {
-  margin-top: 32px;
-}
-
-.closeGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-  gap: 48px 72px;
-  align-items: center;
-}
-
-/* The rank track: an instrument in the demonstration's graphite, lit from
-   above, set down with the one frame shadow. */
-.track {
-  --g-shell: #121418;
-  --g-line: rgb(255 255 255 / 0.08);
-  --g-ink: #eceef2;
-  --g-ink-2: rgb(236 238 242 / 0.74);
-  --g-ink-3: rgb(236 238 242 / 0.6);
-  --g-gain: #7fd1a5;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  margin: 0;
-  min-width: 0;
-  padding: 16px 20px 14px;
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 42%),
-    var(--g-shell);
-  color: var(--g-ink);
-  box-shadow:
-    0 24px 60px -28px rgb(0 0 0 / 0.6),
-    0 1px 2px rgb(0 0 0 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    inset 0 0 0 1px rgb(255 255 255 / 0.05);
-}
-.trackHead {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-  font-size: 0.8125rem;
-  line-height: 20px;
-  color: var(--g-ink-3);
-}
-.trackClient {
-  flex: none;
-  font-weight: 600;
-  color: var(--g-ink);
-}
-.trackQuery {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-/* The month under the pointer: its position and the step that moved it. */
-.trackRead {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--g-line);
-  font-size: 0.8125rem;
-  line-height: 28px;
-  color: var(--g-ink-3);
-  white-space: nowrap;
-}
-.trackMonth {
-  color: var(--g-ink-2);
-}
-.trackRank {
-  font-size: 1.5rem;
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  color: var(--g-ink);
-  font-variant-numeric: tabular-nums;
-}
-.trackStep {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.trackStep::before {
-  content: "·" / "";
-  margin-right: 10px;
-}
-.trackSvg {
-  grid-column: 1 / -1;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 6px;
-  overflow: visible;
-  cursor: crosshair;
-}
-.trackGrid {
-  stroke: var(--g-line);
-  stroke-width: 1;
-}
-.trackAxis {
-  font-size: 12px;
-  fill: rgb(236 238 242 / 0.56);
-  font-variant-numeric: tabular-nums;
-}
-.trackBefore {
-  stroke: rgb(236 238 242 / 0.35);
-  stroke-width: 1.25;
-  stroke-dasharray: 3 3;
-}
-/* From September the firm is in the answer: the months it is cited, faintly marked. */
-.trackCitedBand {
-  fill: rgb(127 209 165 / 0.06);
-}
-.trackLine {
-  fill: none;
-  stroke: var(--g-ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.trackDot {
-  fill: var(--g-ink);
-  stroke: var(--g-shell);
-  stroke-width: 2;
-}
-.trackCited {
-  fill: none;
-  stroke: var(--g-gain);
-  stroke-width: 1.5;
-}
-.trackNote {
-  font-size: 12px;
-  font-weight: 560;
-  fill: var(--g-gain);
-}
-.trackCursor line {
-  stroke: rgb(236 238 242 / 0.4);
-  stroke-width: 1;
-}
-.trackCursor circle {
-  fill: var(--g-shell);
-  stroke: var(--g-ink);
-  stroke-width: 2;
-}
-
 @media (max-width: 1023px) {
   .indexGrid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .closeGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .track {
-    max-width: 560px;
   }
   .faqGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -524,29 +391,6 @@
     padding: 0 12px 16px 12px;
     font-size: 0.9375rem;
   }
-  .close {
-    padding: 64px 0 56px;
-  }
-  .track {
-    padding: 14px 14px 12px;
-  }
-  /* The track is drawn smaller here, so its labels are set larger to read at 12px or
-     more (the track is shown from 370px wide, where it is drawn at about 0.66). */
-  .trackAxis,
-  .trackNote {
-    font-size: 18.5px;
-  }
-  /* At this size January would run into February; the axis starts at the edge. */
-  .trackStart {
-    display: none;
-  }
-}
-
-/* Too narrow for the track's labels to stay readable: the close stands alone. */
-@media (max-width: 369px) {
-  .track {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -555,5 +399,199 @@
   .groups a,
   .groupToggle svg {
     transition: none;
+  }
+}
+
+/* ---- the close: the question, beside the acts in miniature --------------- */
+.close {
+  padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 112px);
+  border-top: 1px solid var(--k-line);
+}
+.closeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+  gap: 40px 72px;
+  align-items: center;
+}
+.closeTitle {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 16ch;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.closeLead {
+  margin-top: 16px;
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.closeActions {
+  margin-top: 32px;
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+/* Three plates, set back in a shallow fan; the one under the pointer comes forward. */
+.plates li:nth-child(1) .plate {
+  transform: translateY(14px);
+}
+.plates li:nth-child(3) .plate {
+  transform: translateY(-14px);
+}
+.plate {
+  display: grid;
+  width: 100%;
+  padding: 10px 10px 14px;
+  border-radius: 14px;
+  text-align: left;
+  color: #edece8;
+  background:
+    radial-gradient(110% 90% at 12% -20%, rgb(255 255 255 / 0.06), transparent 58%),
+    #0f1013;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+  transition:
+    transform 260ms var(--k-ease),
+    border-color 260ms var(--k-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.plates li .plate:hover,
+.plates li .plate:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgb(169 188 255 / 0.35);
+}
+.plate:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
+.mini {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.02);
+}
+.plateLabel {
+  margin: 12px 4px 0;
+  font-size: 0.9375rem;
+  font-weight: 560;
+}
+.plateCaption {
+  margin: 2px 4px 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgb(237 236 232 / 0.62);
+}
+.miniEdges path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 1;
+}
+.miniNode,
+.miniIssue {
+  transition: fill 320ms var(--k-ease);
+}
+.miniNode {
+  fill: #edece8;
+}
+.miniIssue {
+  fill: #f3a95f;
+}
+.plate:hover .miniIssue,
+.plate:focus-visible .miniIssue {
+  fill: #a9bcff;
+}
+.miniSheet {
+  fill: #f6f6f4;
+}
+.miniBox {
+  fill: none;
+  stroke: #cfd2d8;
+}
+.miniTitle {
+  fill: #6a76d8;
+}
+.miniText {
+  fill: #c9ccd2;
+}
+.miniOurs {
+  transition: transform 360ms var(--k-ease);
+  transform: translateY(14px);
+}
+.miniOurs .miniTitle {
+  fill: #3a55d8;
+}
+.plate:hover .miniOurs,
+.plate:focus-visible .miniOurs {
+  transform: translateY(-28px);
+}
+.miniArea {
+  fill: rgb(237 236 232 / 0.08);
+}
+.miniLine {
+  fill: none;
+  stroke: #edece8;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms var(--k-ease);
+}
+.plate:hover .miniLine {
+  animation: redraw 800ms var(--k-ease);
+}
+@keyframes redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.miniBar {
+  fill: rgb(169 188 255 / 0.55);
+}
+
+@media (max-width: 1023px) {
+  .closeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plates {
+    max-width: 620px;
+  }
+}
+@media (max-width: 640px) {
+  .close {
+    padding: 64px 0 56px;
+  }
+  .plates {
+    gap: 8px;
+  }
+  .plates li .plate,
+  .plates li:nth-child(n) .plate {
+    transform: none;
+    padding: 6px 6px 10px;
+  }
+  .plateLabel {
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+  .plateCaption {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .miniOurs,
+  .miniNode,
+  .miniIssue {
+    transition: none;
+  }
+  .plate:hover .miniLine {
+    animation: none;
   }
 }
