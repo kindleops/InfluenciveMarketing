@@ -116,9 +116,13 @@ li[data-zero] .word {
   color: var(--p-ink);
 }
 @container (max-width: 420px) {
-  /* The models scroll sideways as one segmented row; none wraps. */
+  /* The models scroll sideways as one segmented row; none wraps. The far
+     edge fades so the row reads as one that continues. */
   .tabs {
+    padding-right: 28px;
     scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
   }
   .tab {
     padding: 0 8px;
@@ -136,4 +140,16 @@ li[data-zero] .word {
   .rule {
     font-size: 16px;
   }
+}
+
+/* As an index cover the plate is a scaled picture: the tab row is set
+   tighter so all five models fit, with no fade. */
+[data-cover] .tabs {
+  padding-right: 10px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+[data-cover] .tab {
+  padding: 0 5px;
+  font-size: 11.5px;
 }

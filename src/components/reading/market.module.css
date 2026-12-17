@@ -142,6 +142,10 @@
   font-size: 14px;
   line-height: 1.45;
 }
+/* Each place keeps its name whole, with its separator after it. */
+.covers {
+  white-space: nowrap;
+}
 .facts .coords {
   white-space: nowrap;
 }
@@ -170,11 +174,27 @@
   border-top: 1px solid rgb(21 22 26 / 0.14);
 }
 .sector {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
   gap: 4px 28px;
   padding: 16px 0 18px;
   border-bottom: 1px solid rgb(21 22 26 / 0.14);
+}
+/* The whole row is the industry's link. */
+.sector h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+}
+.sector h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sector:hover h3 a {
+  text-decoration-thickness: 2px;
 }
 .sector h3 {
   margin: 0;

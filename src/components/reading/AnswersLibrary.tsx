@@ -50,7 +50,7 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
           <label htmlFor={id} className="sr-only">
             Search the questions
           </label>
-          <input id={id} type="search" className={s.input} placeholder="Search, e.g. cost or Google Ads" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" spellCheck={false} />
+          <input id={id} type="search" className={s.input} placeholder="Search questions" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" spellCheck={false} />
           <span className={s.count} role="status">
             {filtering ? `${count} of ${items.length}` : `${items.length} questions`}
           </span>

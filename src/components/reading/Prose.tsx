@@ -13,6 +13,14 @@ export const headingId = (t: string) =>
 
 export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
+/** Typographer's quotes in running text: ' and " become ‘ ’ and “ ”. */
+export const curly = (t: string) =>
+  t
+    .replace(/(^|[\s(\[—–-])"/g, "$1\u201c")
+    .replace(/"/g, "\u201d")
+    .replace(/(^|[\s(\[—–-])'/g, "$1\u2018")
+    .replace(/'/g, "\u2019");
+
 /** Titles never break at a hyphen ("High-/Ticket"). */
 export const keepHyphens = (t: string) => t.replace(/(\w)-(\w)/g, "$1\u2011$2");
 
@@ -61,16 +69,16 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
 function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
   switch (b.type) {
     case "p":
-      return <p>{b.text}</p>;
+      return <p>{curly(b.text)}</p>;
     case "h2":
-      return <h2 id={headingId(b.text)}>{b.text}</h2>;
+      return <h2 id={headingId(b.text)}>{curly(b.text)}</h2>;
     case "h3":
-      return <h3>{b.text}</h3>;
+      return <h3>{curly(b.text)}</h3>;
     case "list":
       return (
         <ul>
           {b.items.map((x) => (
-            <li key={x}>{x}</li>
+            <li key={x}>{curly(x)}</li>
           ))}
         </ul>
       );
@@ -78,23 +86,23 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
       return (
         <ol>
           {b.items.map((x) => (
-            <li key={x}>{x}</li>
+            <li key={x}>{curly(x)}</li>
           ))}
         </ol>
       );
     case "quote":
-      return <blockquote>{b.text}</blockquote>;
+      return <blockquote>{curly(b.text)}</blockquote>;
     case "pullquote":
       return (
         <figure className={s.pull}>
-          <blockquote>{b.text}</blockquote>
+          <blockquote>{curly(b.text)}</blockquote>
         </figure>
       );
     case "callout":
       return (
         <div className={s.callout} role="note">
-          <strong>{b.title}</strong>
-          {b.text}
+          <strong>{curly(b.title)}</strong>
+          {curly(b.text)}
         </div>
       );
     case "checklist":
@@ -105,7 +113,7 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
               <span className={s.box}>
                 <Tick />
               </span>
-              {x}
+              {curly(x)}
             </li>
           ))}
         </ul>
@@ -116,8 +124,8 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
           {b.items.map((x) => (
             <li key={x.title}>
               <span>
-                <strong>{x.title}</strong>
-                {x.detail}
+                <strong>{curly(x.title)}</strong>
+                {curly(x.detail)}
               </span>
             </li>
           ))}

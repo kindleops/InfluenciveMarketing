@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { MARKET_GEO } from "@/content/geo";
 import { MARKET_WINDOWS } from "./marketWindows";
 import { ZoneClock } from "./ZoneClock";
@@ -63,7 +63,17 @@ export function MarketPlate({ slug, city, code, timeZone, covers }: { slug: stri
         )}
         <div className={s.wide}>
           <dt>This page covers</dt>
-          <dd>{covers.join(" · ")}</dd>
+          <dd>
+            {covers.map((c, i) => (
+              <Fragment key={c}>
+                {i > 0 && " "}
+                <span className={s.covers}>
+                  {c}
+                  {i < covers.length - 1 ? " ·" : ""}
+                </span>
+              </Fragment>
+            ))}
+          </dd>
         </div>
       </dl>
     </figure>

@@ -29,17 +29,37 @@ export function Model() {
   const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
   const initial = Object.fromEntries((Object.keys(DEFAULTS) as Key[]).map((k) => [k, fmt(DEFAULTS[k])])) as Record<Key, string>;
   const [raw, setRaw] = useState(initial);
+  // The last valid value of each field, inside its slider's range. The
+  // outputs always run on these, so an empty or half-typed field never
+  // shows a zero.
+  const [v, setV] = useState<Record<Key, number>>(DEFAULTS);
   const id = useId();
-  const parse = (x: string) => {
-    const n = Number(x.replace(/[^0-9.]/g, ""));
-    return Number.isFinite(n) ? n : 0;
-  };
-  const v = Object.fromEntries((Object.keys(raw) as Key[]).map((k) => [k, parse(raw[k])])) as Record<Key, number>;
-  // Rates are out of 100: anything above is corrected to 100 as it is typed.
-  const isRate = (k: Key) => !FIELDS.find((f) => f.key === k)?.money;
+  const spec = (k: Key) => FIELDS.find((f) => f.key === k)!;
+  const parse = (x: string) => (/\d/.test(x) ? Number(x.replace(/[^0-9.]/g, "")) : NaN);
+  // A deal can be worth more than the slider reaches; rates cannot leave theirs.
+  const top = (k: Key) => (spec(k).money ? Infinity : spec(k).max);
+  const clamp = (k: Key, n: number) => Math.min(top(k), Math.max(spec(k).min, n));
   const set = (k: Key, x: string) => {
-    const clean = x.replace(/[^0-9.,]/g, "");
-    setRaw((o) => ({ ...o, [k]: isRate(k) && parse(clean) > 100 ? "100" : clean }));
+    const f = spec(k);
+    let clean = x.replace(/[^0-9.,]/g, "");
+    const n = parse(clean);
+    // A rate above its range is corrected as it is typed.
+    if (!f.money && n > f.max) clean = fmt(f.max);
+    const m = parse(clean);
+    setRaw((o) => ({ ...o, [k]: clean }));
+    if (Number.isFinite(m) && m >= f.min && m <= top(k)) setV((o) => ({ ...o, [k]: m }));
+  };
+  // On leaving a field: an out-of-range number is brought into range; an
+  // empty or unreadable one goes back to the last valid value.
+  const commit = (k: Key) => {
+    const n = parse(raw[k]);
+    const next = Number.isFinite(n) ? clamp(k, n) : v[k];
+    setV((o) => ({ ...o, [k]: next }));
+    setRaw((o) => ({ ...o, [k]: fmt(next) }));
+  };
+  const slide = (k: Key, n: number) => {
+    setV((o) => ({ ...o, [k]: n }));
+    setRaw((o) => ({ ...o, [k]: fmt(n) }));
   };
 
   const gp = v.deal * (v.margin / 100);
@@ -79,7 +99,7 @@ export function Model() {
                   maxLength={f.money ? 9 : 5}
                   aria-describedby={f.money ? undefined : `${id}-${f.key}-of`}
                   onChange={(e) => set(f.key, e.target.value)}
-                  onBlur={() => set(f.key, fmt(v[f.key]))}
+                  onBlur={() => commit(f.key)}
                 />
                 {!f.money && <i id={`${id}-${f.key}-of`}>of 100</i>}
               </span>
@@ -90,7 +110,7 @@ export function Model() {
                 max={f.max}
                 step={f.step}
                 value={clamped}
-                onChange={(e) => set(f.key, fmt(Number(e.target.value)))}
+                onChange={(e) => slide(f.key, Number(e.target.value))}
                 aria-hidden="true"
                 tabIndex={-1}
                 style={{ "--p": `${((clamped - f.min) / (f.max - f.min)) * 100}%` } as CSSProperties}
@@ -114,12 +134,19 @@ export function Model() {
         <div className={s.answer}>
           <span>Allowable cost per click</span>
           <b>
-            <Count value={cpc} format={(n) => usd(n, cpc < 100)} />
+            <Count value={cpc} format={(n) => usd(n, cpc < 10)} />
           </b>
           <small>The most an average click can cost while each customer costs no more than your allowance.</small>
         </div>
         {changed && (
-          <button type="button" className={s.reset} onClick={() => setRaw(initial)}>
+          <button
+            type="button"
+            className={s.reset}
+            onClick={() => {
+              setRaw(initial);
+              setV(DEFAULTS);
+            }}
+          >
             Reset to the worked example
           </button>
         )}

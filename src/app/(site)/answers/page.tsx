@@ -4,6 +4,7 @@ import type { AnswerTopic } from "@/content/commercial/types";
 import { JsonLd } from "@/components/seo/blocks";
 import { AnswersLibrary } from "@/components/reading/AnswersLibrary";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Contents } from "@/components/reading/Shelf";
 import h from "@/components/reading/hub.module.css";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { published } from "@/seo/registry";
@@ -29,6 +30,7 @@ export default function AnswersHub() {
         title="Straight answers. Then the reasoning."
         dek="The questions buyers actually ask — about AI agents, automation, software, SEO, AI search, paid media and measurement. Each answered in the first paragraph, honestly, including when the answer is “it depends”."
         meta={[`${items.length} questions`, `${topics.length} topics`]}
+        figure={<Contents title="Start with these" groups={[{ title: "One from each of five topics", items: topics.slice(0, 5).map((t) => items.find((a) => a.topic === t)!).map((a) => ({ href: `/answers/${a.slug}`, title: a.question, meta: a.topic })) }]} />}
       />
       <section className={h.paper} aria-label="Every question" data-sheet="">
         <div className={h.paperWrap}>
