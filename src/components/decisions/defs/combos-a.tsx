@@ -394,11 +394,11 @@ export const COMBOS_A: Record<string, Demo> = {
             site="kelderwick.example"
             tree={[
               { label: "Locations", status: "23" },
-              { label: "Tennessee", depth: 1, status: "14" },
-              { label: "Germantown", depth: 2, on: true, status: "Draft", tone: "warn" },
-              { label: "Bearden", depth: 2 },
-              { label: "Kentucky", depth: 1, status: "9" },
+              { label: "Germantown", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Bearden", depth: 1 },
+              { label: "Highlands", depth: 1 },
               { label: "Services", status: "11" },
+              { label: "Pet health", status: "40" },
             ]}
             page={{
               kicker: "Nashville, Tennessee · Germantown",
