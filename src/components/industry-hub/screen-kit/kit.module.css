@@ -6,7 +6,8 @@
  * moment sets its own product's palette through the --p-* properties, so
  * the parts carry no color of their own.
  */
-.app {
+/* Defaults at zero specificity, so a moment's own .app values win whatever order the stylesheets load in. */
+:where(.app) {
   --p-bg: #f6f6f4;
   --p-panel: #fff;
   --p-ink: #17181b;
@@ -14,6 +15,8 @@
   --p-line: rgb(23 24 27 / 0.1);
   --p-accent: #1d4ed8;
   --p-accent-ink: #fff;
+}
+.app {
   position: absolute;
   inset: 0;
   display: grid;
