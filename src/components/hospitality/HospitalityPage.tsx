@@ -1,16 +1,19 @@
 import { Button } from "@/components/ui/Button";
-import { Close, Disclosure, Faq, OnwardGroups, Page, Section } from "@/components/kit/Kit";
+import { Disclosure, Faq, OnwardGroups, Page } from "@/components/kit/Kit";
 import { Booking } from "./Booking";
 import { GuestRecord } from "./GuestRecord";
 import { HeroDepth } from "./HeroDepth";
 import { houseSerif } from "./fonts";
+import { ThankYou } from "./ThankYou";
+import c from "./close.module.css";
 import s from "./page.module.css";
 
 /*
  * /industries/hospitality-luxury, the benchmark page: the hotel's own booking
  * experience as the hero, then the same stay from the house's side (its
- * guest record and the note drafted from it), then the kit
- * (docs/creative/VISUAL-SYSTEM.md). Wrenmoor House and its guest are
+ * guest record and the note drafted from it), then the closing run composed
+ * here from kit parts (the FAQ and the onward index) and the house's
+ * thank-you letter (docs/creative/VISUAL-SYSTEM.md). Wrenmoor House and its guest are
  * fictional; the rooms, dates, rate and record are example data.
  */
 
@@ -95,15 +98,49 @@ export function HospitalityPage({ path, faqs, onward }: Props) {
         </div>
       </section>
 
-      <Section id="questions" title="Questions">
-        <Faq faqs={faqs} />
-      </Section>
+      {/*
+        The closing run, the house at night: the questions beside their
+        heading, the onward index as one quiet band, then the close with the
+        last letter the house sends lying under the lamp.
+      */}
+      <section id="questions" className={c.questions} aria-labelledby="questions-title">
+        <div className={c.qWrap}>
+          <h2 id="questions-title" className={c.h2}>
+            Questions
+          </h2>
+          <div className={c.qList}>
+            <Faq faqs={faqs} />
+          </div>
+        </div>
+      </section>
 
-      <Section id="related" title="Related services and guides">
-        <OnwardGroups groups={onward} />
-      </Section>
+      <section id="related" className={c.related} aria-labelledby="related-title">
+        <div className={c.rWrap}>
+          <h2 id="related-title" className={c.rTitle}>
+            Related services and guides
+          </h2>
+          <OnwardGroups groups={onward} />
+        </div>
+      </section>
 
-      <Close title="Tell us about your property." body="A person reads every brief and replies with how we would approach it." href={start} />
+      <section className={c.close} aria-labelledby="close-title" data-page-close="">
+        <div className={c.cWrap}>
+          <div className={c.copy}>
+            <h2 id="close-title" className={c.closeTitle}>
+              Tell us about your property.
+            </h2>
+            <p className={c.closeLead}>A person reads every brief and replies with how we would approach it.</p>
+          </div>
+          <div className={c.object}>
+            <ThankYou />
+          </div>
+          <div className={c.closeCta}>
+            <Button href={start} size="lg" arrow>
+              Start a project
+            </Button>
+          </div>
+        </div>
+      </section>
     </Page>
   );
 }
