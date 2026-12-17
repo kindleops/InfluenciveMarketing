@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { Screen } from "@/content/flow-screens";
 import s from "./director.module.css";
 
@@ -70,14 +70,12 @@ export function scriptMs(screen: Screen) {
 }
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** Before paint in the browser, so a still screen is never seen unfinished. */
-const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Director({ screen, still, children }: { screen: Screen; still?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
 
-  useBeforePaint(() => {
+  useEffect(() => {
     const el = root.current;
     const cur = cursor.current;
     if (!el || !cur) return;

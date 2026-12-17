@@ -14,8 +14,8 @@ import { StreamFaqs } from "@/components/answers/Chat";
 import { JsonLd } from "@/components/seo/blocks";
 import { faqLd } from "@/seo/jsonld";
 import { HomeClose } from "@/components/home/HomeClose";
-import { PauseOffscreen } from "@/components/home/PauseOffscreen";
 import { Button, Arrow } from "@/components/ui/Button";
+import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
 import s from "@/components/home/home.module.css";
@@ -33,7 +33,8 @@ import { brand } from "@/config/brand";
  *   Product      What does it become?       scattered work → one system (real portal)
  *   Production   Will it hold up?           evals, guardrails, people, cost
  *   Cadence      How do you work?           five steps, one owner
- *   FAQ          What should I know?        answered in place, in schema, with every answer one link away
+ *   Questions    What should I know?        straight answers
+ *   FAQ          The last objections        answered, streamed, in schema
  */
 
 /** What we build with. A mark where the owner permits redistribution; the name alone otherwise. */
@@ -55,11 +56,11 @@ const STACK: [string, LogoSlug | null][] = [
 ];
 
 const STEPS = [
-  ["Map", "We sit with the people doing the work and write down the process as it really runs."],
-  ["Prototype", "A working version on your real data, in front of the people who'll use it."],
-  ["Evaluate", "A scored test set from your own cases, tuned until it clears the bar you set."],
-  ["Launch", "Shipped to a small group first, behind approvals, with logs, alerts and a rollback."],
-  ["Operate", "Monitored and improved, or handed over with the docs to run it."],
+  ["Map", "We sit with the people doing the work and write down the process as it really runs, with its exceptions and costs."],
+  ["Prototype", "A working version on your real data, in front of the people who'll use it, before anything is hardened."],
+  ["Evaluate", "A test set from your own cases, scored. We tune until it clears the bar you set, or tell you it won't."],
+  ["Launch", "Shipped behind approvals and limits, with logs, alerts and a rollback, to a small group first."],
+  ["Operate", "Monitored, measured against the baseline and improved, or handed over with the docs to run it."],
 ];
 
 const FAQS = [
@@ -89,23 +90,37 @@ const FAQS = [
   },
 ];
 
+const QUESTIONS = [
+  "what-is-an-ai-agent",
+  "how-much-does-it-cost-to-build-an-ai-agent",
+  "ai-agent-vs-chatbot",
+  "n8n-vs-zapier-vs-make",
+  "how-much-does-it-cost-to-build-a-web-app",
+  "front-end-vs-back-end-development",
+  "what-is-rag-in-ai",
+  "how-to-rank-in-ai-overviews",
+];
 
-function Head({ id, title, lead }: { id: string; title: [string, string]; lead?: string }) {
+function Head({ id, label, title, lead }: { id: string; label: string; title: [string, string]; lead: string }) {
   return (
     <header className={s.head}>
+      <p className={s.label} data-reveal="fade">
+        <i aria-hidden="true" />
+        {label}
+      </p>
       <h2 id={id} className={s.h2} data-reveal="up">
         {title[0]} <span>{title[1]}</span>
       </h2>
-      {lead && (
-        <p className={s.lead} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
-          {lead}
-        </p>
-      )}
+      <p className={s.lead} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
+        {lead}
+      </p>
     </header>
   );
 }
 
 export default function Home() {
+  const questions = QUESTIONS.map((slug) => published.answers.find((a) => a.slug === slug)).filter((a) => a !== undefined);
+
   return (
     <>
       {/* ---- Hero ---------------------------------------------------- */}
@@ -123,7 +138,7 @@ export default function Home() {
             <span>Software that holds it together.</span>
           </h1>
           <p className={s.heroLead} data-reveal="up" style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-            {brand.name} designs and engineers AI agents, workflow automation and the web apps around them, with the evaluation, guardrails and monitoring that production needs.
+            {brand.name} designs and engineers AI agents, workflow automation and the web apps around them, front end to back end, with the evaluation, guardrails and monitoring that production needs.
           </p>
           <div className={s.ctas} data-reveal="up" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <Button href="/start" size="lg" arrow magnetic>
@@ -143,27 +158,31 @@ export default function Home() {
             <span className="sr-only">
               An example run in nine stages: a person writes an objective; the system interprets it, looks up the contact, playbook and calendar, plans a workflow, selects four tools, checks permissions, executes and holds the customer email until a sales lead approves it, records every step, and lands the reply, the booked call and the new deal in the team&apos;s tools.
             </span>
-            <span aria-hidden="true">Example data. The runs and screens on this page are illustrations, not live systems.</span>
+            <span aria-hidden="true">Illustrative run · not a live system · every value shown is an example</span>
           </figcaption>
         </figure>
 
         <div className={s.stack}>
           <p className={s.stackLabel}>Built with</p>
-          <ul className={s.stackList} role="list" aria-label="Technologies we build with">
-            {STACK.map(([name, slug], i) => (
-              <li key={name} style={{ "--i": i } as CSSProperties}>
-                {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
-                {name}
-              </li>
+          <div className={s.marquee}>
+            {[0, 1].map((k) => (
+              <ul key={k} role="list" aria-label={k ? undefined : "Technologies we build with"} aria-hidden={k ? true : undefined}>
+                {STACK.map(([name, slug]) => (
+                  <li key={name}>
+                    {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
+                    {name}
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       {/* ---- Pillars ------------------------------------------------ */}
       <section id="build" className={s.section} aria-labelledby="build-title">
         <div className="container">
-          <Head id="build-title" title={["Build. Automate. Grow.", "Three pillars, one system."]} lead="Software holds the work, automation does it and growth brings in the demand, together or one pillar at a time." />
+          <Head id="build-title" label="What we do" title={["Build. Automate. Grow.", "Three pillars, one system."]} lead="Software gives the work somewhere solid to live, automation and agents do the work, and growth brings in the demand the system was built to handle. Engage one pillar or all three." />
           <PillarsMoment />
         </div>
       </section>
@@ -171,7 +190,7 @@ export default function Home() {
       {/* ---- Teams -------------------------------------------------- */}
       <section className={s.section} aria-labelledby="teams-title" data-light="matte">
         <div className="container">
-          <Head id="teams-title" title={["Every team has work", "a system should do."]} lead="The best first agent is rarely the flashiest: it's the repetitive, rules-heavy work that eats hours every week." />
+          <Head id="teams-title" label="Where it helps" title={["Every team has work", "a system should do."]} lead="The best first agent is rarely the flashiest. It's the repetitive, rules-heavy work that eats hours every week, with a clear place for a person to stay in charge." />
           <TeamAgents />
         </div>
       </section>
@@ -179,9 +198,10 @@ export default function Home() {
       {/* ---- Automation --------------------------------------------- */}
       <section className={s.section} aria-labelledby="flow-title" data-light="violet">
         <div className="container">
-          <Head id="flow-title" title={["The model decides the route.", "A person owns the fork."]} lead="Switch the request and the route changes; anything that matters waits for a named owner." />
+          <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, retry what can be retried and send the rest to a named owner, with the model's reasoning attached." />
           <figure className={s.wide} data-reveal="up">
             <WorkflowCanvas />
+            <figcaption className={s.caption}>Illustrative workflow · switch the request to see the route change</figcaption>
           </figure>
         </div>
       </section>
@@ -189,20 +209,20 @@ export default function Home() {
       {/* ---- Integrations ------------------------------------------- */}
       <section className={s.section} aria-labelledby="int-title" data-light="silver">
         <div className="container">
-          <Head id="int-title" title={["It works inside your stack,", "not next to it."]} lead="Agents read and act where the work already lives, through monitored integrations your team can see." />
+          <Head id="int-title" label="Integrations" title={["It works inside your stack,", "not next to it."]} lead="Agents are only useful if they can read and act where the work already lives. We connect to the systems you run, through typed, monitored integrations your team can see." />
           <div data-reveal="up">
             <Integrations />
           </div>
-          <p className={s.caption}>And anything else with an API or webhooks. Logos belong to their owners and show common integrations, not partnerships.</p>
+          <p className={s.caption}>And anything else with an API or webhooks. Logos and names belong to their owners and show common integration targets, not partnerships or endorsements.</p>
         </div>
       </section>
 
       {/* ---- Flows ------------------------------------------------- */}
       <section className={s.section} aria-labelledby="flows-title" data-light="cobalt">
         <div className="container">
-          <Head id="flows-title" title={["Watch the work move", "between your tools."]} lead="Five everyday flows, played end to end: what starts them, where the model decides and where a person signs off." />
+          <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
-            <FlowTheater compact flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
+            <FlowTheater flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
           </div>
           <p className={s.more}>
             <Link href="/automations">
@@ -215,13 +235,13 @@ export default function Home() {
       {/* ---- Engineering -------------------------------------------- */}
       <section className={s.section} aria-labelledby="eng-title" data-light="cobalt" data-light-at="left">
         <div className="container">
-          <Head id="eng-title" title={["Front end to back end.", "One team, one codebase."]} lead="We build the interfaces people use and the services behind them, typed end to end and tested on every change." />
+          <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build the interfaces people use and the services behind them, typed end to end and tested on every change." />
           <div className={s.engGrid}>
             <article className={s.engCard} data-pointer-light="" data-reveal="up">
               <div className={s.engText}>
                 <p className={s.pillarLabel}>Front end</p>
                 <h3>Fast, accessible interfaces your team can extend.</h3>
-                <p>React and Next.js on a design system, with performance and accessibility budgets agreed up front.</p>
+                <p>React and Next.js on a design system, with performance and accessibility budgets agreed before the first screen ships.</p>
               </div>
               <FrontEndPanel />
             </article>
@@ -229,7 +249,7 @@ export default function Home() {
               <div className={s.engText}>
                 <p className={s.pillarLabel}>Back end</p>
                 <h3>APIs, data and jobs that stay up when things go wrong.</h3>
-                <p>Typed APIs, Postgres, queues and background workers, with retries and tracing built in.</p>
+                <p>Typed APIs, Postgres, queues and background workers, with retries, idempotency and tracing built in from the first endpoint.</p>
               </div>
               <BackEndPanel />
             </article>
@@ -244,7 +264,7 @@ export default function Home() {
       {/* ---- Product ------------------------------------------------ */}
       <section className={s.section} aria-labelledby="product-title" data-light="ivory" data-light-at="right">
         <div className="container">
-          <Head id="product-title" title={["From scattered threads", "to one system people log into."]} lead="Work that lived in inbox threads, spreadsheets and status meetings gets one home, with decisions, approvals and progress in plain view." />
+          <Head id="product-title" label="Product transformation" title={["From scattered threads", "to one system people log into."]} lead="Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home, with the decisions, approvals and progress in plain view." />
           <ProductMoment />
         </div>
       </section>
@@ -252,7 +272,7 @@ export default function Home() {
       {/* ---- Production --------------------------------------------- */}
       <section className={s.section} aria-labelledby="prod-title" data-light="matte">
         <div className="container">
-          <Head id="prod-title" title={["Impressive in a meeting is easy.", "Reliable on a Tuesday is the work."]} lead="Six things every agent we ship has from day one." />
+          <Head id="prod-title" label="Production, not demos" title={["Impressive in a meeting is easy.", "Reliable on a Tuesday is the work."]} lead="Six things every agent we ship has from day one, because a confident wrong answer at scale costs more than the work it saved." />
           <Production />
         </div>
       </section>
@@ -260,10 +280,13 @@ export default function Home() {
       {/* ---- Cadence ------------------------------------------------- */}
       <section className={s.section} aria-labelledby="ship-title" data-light="matte">
         <div className="container">
-          <Head id="ship-title" title={["Small team, senior people,", "working software early."]} lead="One accountable lead, the people doing the work, and a working version in your hands long before launch." />
+          <Head id="ship-title" label="How we work" title={["Small team, senior people,", "working software early."]} lead="One accountable lead, the engineers and designers doing the work, and a working version in your hands long before a big launch." />
           <ol className={s.steps} role="list" data-stagger="">
             {STEPS.map(([t, d], i) => (
               <li key={t} style={{ "--i": i } as CSSProperties}>
+                <span className={s.stepNum} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </li>
@@ -272,22 +295,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---- Questions ---------------------------------------------- */}
+      {questions.length > 0 && (
+        <section className={s.section} aria-labelledby="q-title" data-light="silver" data-light-at="left">
+          <div className="container">
+            <Head id="q-title" label="Answers" title={["Straight answers", "to what buyers ask first."]} lead="What agents are, what they cost, which tools fit and how the software around them gets built, answered in the first paragraph." />
+            <ul className={s.questions} role="list" data-stagger="">
+              {questions.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/answers/${a.slug}`}>
+                    <span className={s.qTopic}>{a.topic}</span>
+                    <span className={s.qText}>{a.question}</span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className={s.more}>
+              <Link href="/answers">
+                All answers <Arrow />
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* ---- FAQ ----------------------------------------------------- */}
       <section className={s.section} aria-labelledby="faq-title" data-light="matte">
         <JsonLd data={faqLd(FAQS)} />
         <div className="container">
-          <Head id="faq-title" title={["Before you ask,", "here's the answer."]} />
-          <StreamFaqs faqs={FAQS} orb={false} />
-          <p className={s.more}>
-            <Link href="/answers">
-              All answers <Arrow />
-            </Link>
-          </p>
+          <Head id="faq-title" label="Questions" title={["Before you ask,", "here's the answer."]} lead="Open one and it answers itself." />
+          <StreamFaqs faqs={FAQS} />
         </div>
       </section>
 
       <HomeClose />
-      <PauseOffscreen />
     </>
   );
 }

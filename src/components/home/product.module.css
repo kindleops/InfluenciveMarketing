@@ -2,15 +2,16 @@
 
 .moment {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.4fr);
-  /* Top-aligned so "Before" and "After" share a line. */
-  align-items: start;
+  grid-template-columns: minmax(0, 0.7fr) auto minmax(0, 1.6fr);
+  align-items: center;
   gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
 }
 .tag {
   margin: 0 0 1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -49,9 +50,6 @@
   color: var(--text-muted);
 }
 
-.arrow {
-  align-self: center;
-}
 .arrow svg {
   display: block;
   width: 72px;
@@ -71,24 +69,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-}
-/* The wide crop is a detail of a larger screen: it fades out where the
-   screen carries on, rather than ending on a hard cut. */
-.wide {
-  -webkit-mask: linear-gradient(90deg, #000 88%, transparent);
-  mask: linear-gradient(90deg, #000 88%, transparent);
-}
-.narrow {
-  display: none;
-}
-@media (max-width: 640px) {
-  .wide {
-    display: none;
-  }
-  .narrow {
-    display: block;
-  }
+  border-radius: 16px;
 }
 .caption {
   margin-top: 0.9rem;
@@ -144,42 +125,5 @@
   }
   .before li:nth-child(n + 4) {
     display: none;
-  }
-}
-
-/* Phone: the scattered work as four small notes, then the system. */
-@media (max-width: 640px) {
-  .tag {
-    margin-bottom: 0.6rem;
-  }
-  .before ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .before li,
-  .before li:nth-child(n + 4) {
-    display: grid;
-    padding: 10px 12px;
-    rotate: none;
-  }
-  .before li:nth-child(n + 5) {
-    display: none;
-  }
-  .d {
-    display: none;
-  }
-  .arrow {
-    display: none;
-  }
-  .after {
-    margin-top: 1.25rem;
-  }
-  .caption {
-    margin-top: 0.6rem;
-  }
-  .points {
-    gap: 0.75rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
   }
 }

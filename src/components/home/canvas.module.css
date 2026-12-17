@@ -43,7 +43,7 @@
 .switch {
   display: inline-flex;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: rgb(255 255 255 / 0.04);
   box-shadow: inset 0 0 0 1px var(--w-line);
 }
@@ -69,7 +69,7 @@
 
 .canvas {
   position: relative;
-  height: 340px;
+  height: 400px;
   margin: 0;
   background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
   background-size: 22px 22px;
@@ -257,21 +257,5 @@
     animation: none;
     stroke-dasharray: none;
     opacity: 0.6;
-  }
-}
-
-/* Phone: the route as a short list; the three footnotes stay on larger screens. */
-@media (max-width: 640px) {
-  .canvas {
-    padding: 14px 14px 14px 30px;
-  }
-  .nodes {
-    gap: 8px;
-  }
-  .foot {
-    display: none;
-  }
-  .switch button {
-    min-height: 44px;
   }
 }

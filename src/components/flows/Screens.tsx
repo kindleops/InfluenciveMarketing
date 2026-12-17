@@ -63,24 +63,17 @@ const HOME_APP: Partial<Record<Screen["t"], FlowSystem>> = {
   ticket: { name: "Zendesk", logo: "zendesk" },
 };
 
-/**
- * `plain` (the homepage) drops the three window-control dots and keeps the
- * address bar; on a phone-width window the screen re-composes rather than
- * shrinking. Off by default.
- */
-export function ScreenWindow({ sys: actor, screen, plain = false }: { sys: FlowSystem; screen: Screen; plain?: boolean }) {
+export function ScreenWindow({ sys: actor, screen }: { sys: FlowSystem; screen: Screen }) {
   const sys = actor.name === "Agent" && screen.t !== "agent" ? (HOME_APP[screen.t] ?? actor) : actor;
   const look = LOOK[sys.name] ?? { url: sys.name.toLowerCase(), accent: "#8f9bff" };
   return (
-    <div className={s.win} data-dark={look.dark || undefined} data-plain={plain || undefined} style={{ "--acc": look.accent } as CSSProperties}>
+    <div className={s.win} data-dark={look.dark || undefined} style={{ "--acc": look.accent } as CSSProperties}>
       <div className={s.chrome}>
-        {!plain && (
-          <span className={s.lights}>
-            <i />
-            <i />
-            <i />
-          </span>
-        )}
+        <span className={s.lights}>
+          <i />
+          <i />
+          <i />
+        </span>
         <span className={s.url}>
           {sys.logo ? <BrandLogo slug={sys.logo} size={11} /> : <b>{sys.mono}</b>}
           {urlFor(sys.name, look, screen)}
