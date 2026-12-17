@@ -103,8 +103,9 @@
 }
 
 /* The play, once: lines arrive in order and the header's fields fill as the lines that noted them land. */
-.file[data-stage="armed"] .line,
-.file[data-stage="armed"] [data-fill] dd { opacity: 0; }
+.file[data-stage="armed"] .line { opacity: 0; }
+/* The header's values wait faint rather than blank, so the record never reads as empty. */
+.file[data-stage="armed"] [data-fill] dd { opacity: 0.35; }
 .file[data-stage="seen"] .line {
   animation: line 420ms var(--gf-ease) both;
   animation-delay: calc(var(--i) * 230ms);
@@ -117,7 +118,7 @@
   animation-delay: calc(var(--i) * 230ms + 260ms);
 }
 @keyframes fill {
-  from { opacity: 0; translate: -6px 0; color: #24392f; }
+  from { opacity: 0.35; translate: -6px 0; color: #24392f; }
 }
 
 @media (prefers-reduced-motion: reduce) {
