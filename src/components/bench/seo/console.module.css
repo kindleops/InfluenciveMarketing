@@ -1,20 +1,45 @@
-/* The search console's shell: a dark instrument lit from above and to the
-   left (its top edge catches the light; the sheen falls away across the
-   canvas), with a second plate behind it so it sits in space. The acts
-   share its palette: ivory ink, amber for a problem, a pale cobalt for a
-   fix and for the business's own line. Scale from docs/creative/VISUAL-SYSTEM.md. */
+/* The search workspace's shell: a paper product lit from above and to the
+   left (the near corner brighter, the far one a shade warmer), under an
+   ink-blue chrome that carries the site and the acts. It stands on a second,
+   older sheet, visibly offset and turned, so it sits in space. The acts
+   share its palette: ink on paper, vermilion for a problem, ultramarine for
+   a fix and for the site's own line. Radii, shadow and motion from
+   docs/creative/VISUAL-SYSTEM.md. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  animation: arrive 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.under {
+  position: absolute;
+  z-index: -1;
+  inset: -12px -14px 18px 26px;
+  border-radius: 14px;
+  background: linear-gradient(200deg, #e4ddcd, #d3cbb9 70%);
+  transform: rotate(0.9deg);
+  transform-origin: 30% 100%;
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 .console {
-  --c-ground: #0d0e11;
-  --c-raise: #15171b;
-  --c-raise-2: #1b1d22;
-  --c-ink: #edece8;
-  --c-ink-2: rgb(237 236 232 / 0.7);
-  --c-ink-3: rgb(237 236 232 / 0.58);
-  --c-line: rgb(255 255 255 / 0.075);
-  --c-amber: #f3a95f;
-  --c-amber-soft: rgb(243 169 95 / 0.16);
-  --c-fix: #a9bcff;
-  --c-fix-soft: rgb(169 188 255 / 0.14);
+  --c-paper: #f4f1ea;
+  --c-sheet: #fcfbf8;
+  --c-ink: #15161a;
+  --c-ink-2: #3a3c42;
+  --c-ink-3: #5f6167;
+  --c-line: rgb(21 22 26 / 0.13);
+  --c-line-2: rgb(21 22 26 / 0.07);
+  --c-warn: #b03f0e;
+  --c-warn-soft: rgb(176 63 14 / 0.1);
+  --c-fix: #2f45c8;
+  --c-fix-soft: rgb(47 69 200 / 0.09);
+  --c-chrome: #1c2230;
   --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   position: relative;
   display: flex;
@@ -22,52 +47,43 @@
   height: 548px;
   border-radius: 14px;
   color: var(--c-ink);
-  background:
-    radial-gradient(110% 90% at 12% -20%, rgb(255 255 255 / 0.055), transparent 58%),
-    var(--c-ground);
-  border: 1px solid var(--c-line);
+  background: linear-gradient(158deg, #fbf9f4 0%, var(--c-paper) 38%, #ebe5d9 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 1px rgb(0 0 0 / 0.35),
     0 24px 60px -28px rgb(0 0 0 / 0.6);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1, "cv11" 1;
-  isolation: isolate;
-  animation: arrive 900ms var(--c-ease) both;
-}
-/* The plate behind: the console stands on it, a few pixels up and in. */
-.console::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -9px 28px auto;
-  height: 40px;
-  border-radius: 14px 14px 0 0;
-  background: #121317;
-  border: 1px solid rgb(255 255 255 / 0.06);
-  border-bottom: 0;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: perspective(1600px) translateY(18px) rotateX(6deg);
-  }
 }
 
+/* The chrome: ink blue, catching the same light along its top edge. */
 .bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  height: 60px;
-  padding: 0 14px 0 18px;
-  border-bottom: 1px solid var(--c-line);
+  min-height: 64px;
+  padding: 8px 10px 8px 18px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(100deg, #283042, var(--c-chrome) 55%, #191e2a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #eef0f4;
 }
 .site {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
+}
+.product {
+  flex: none;
+  padding-right: 12px;
+  margin-right: 2px;
+  border-right: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #eef0f4;
 }
 .favicon {
   display: grid;
@@ -76,11 +92,11 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: linear-gradient(160deg, #c2681c, #8a4511);
+  background: linear-gradient(160deg, #4a5fe0, var(--c-fix));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
   font-size: 13px;
   font-weight: 650;
-  color: #fff7ec;
+  color: #fff;
 }
 .siteText {
   display: grid;
@@ -90,61 +106,68 @@
 .siteName {
   font-size: 13px;
   font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .siteHost {
-  font-size: 11.5px;
-  color: var(--c-ink-3);
+  font-size: 12px;
+  color: rgb(238 240 244 / 0.72);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* The acts: one segmented control, the current act lifted onto paper. */
 .tabs {
+  justify-self: center;
   display: flex;
   gap: 2px;
   padding: 3px;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.035);
-  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 .tab {
   position: relative;
   display: grid;
   justify-items: start;
   gap: 1px;
-  min-width: 168px;
+  min-width: 176px;
   min-height: 44px;
-  padding: 6px 14px 8px;
-  border-radius: 9px;
+  padding: 5px 14px 9px;
+  border-radius: 8px;
   text-align: left;
-  color: var(--c-ink-3);
+  color: rgb(238 240 244 / 0.74);
   transition:
     background-color 200ms var(--c-ease),
     color 200ms var(--c-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .tab:hover {
-  color: var(--c-ink-2);
+  color: #fff;
 }
 .tab[aria-selected="true"] {
   color: var(--c-ink);
-  background: var(--c-raise-2);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 6px 14px -8px rgb(0 0 0 / 0.7);
+  background: var(--c-paper);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.7);
 }
 .tab:focus-visible {
-  outline: 2px solid var(--brand-bright);
+  outline: 2px solid #8fa0ff;
   outline-offset: 2px;
 }
 .tabLabel {
   font-size: 13px;
-  font-weight: 560;
+  font-weight: 600;
 }
 .tabCaption {
-  font-size: 11px;
-  color: var(--c-ink-3);
+  font-size: 12px;
   white-space: nowrap;
+  opacity: 0.86;
+}
+.tab[aria-selected="true"] .tabCaption {
+  color: var(--c-ink-3);
+  opacity: 1;
 }
 .tabTrack {
   position: absolute;
@@ -152,16 +175,22 @@
   right: 14px;
   bottom: 4px;
   height: 2px;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 0.06);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
   overflow: hidden;
+}
+.tab[aria-selected="true"] .tabTrack {
+  background: var(--c-line-2);
 }
 .tabTrack span {
   display: block;
   height: 100%;
-  background: var(--c-fix);
+  background: #8fa0ff;
   transform-origin: left;
-  transition: transform 320ms var(--c-ease);
+  transition: transform 220ms var(--c-ease);
+}
+.tab[aria-selected="true"] .tabTrack span {
+  background: var(--c-fix);
 }
 .console[data-still] .tabTrack {
   display: none;
@@ -171,15 +200,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 10px;
   min-width: 0;
-}
-.status {
-  font-size: 11.5px;
-  color: var(--c-ink-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .play {
   display: grid;
@@ -188,18 +209,18 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  color: var(--c-ink-2);
+  color: rgb(238 240 244 / 0.8);
   transition:
     background-color 180ms var(--c-ease),
     color 180ms var(--c-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .play:hover {
-  background: rgb(255 255 255 / 0.06);
-  color: var(--c-ink);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
 }
 .play:focus-visible {
-  outline: 2px solid var(--brand-bright);
+  outline: 2px solid #8fa0ff;
   outline-offset: -2px;
 }
 
@@ -208,23 +229,17 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border-radius: 0 0 13px 13px;
-  perspective: 1400px;
+  border-radius: 0 0 14px 14px;
 }
-/* Each act fills the canvas. The one off screen keeps its place, unseen,
-   once the camera has left it. */
+/* Each act fills the canvas; between acts they slide, clipped to it. */
 .layer {
   position: absolute;
   inset: 0;
   contain: layout style;
-  opacity: 0;
   visibility: hidden;
-  transition: visibility 0s linear 760ms;
 }
 .layer[data-on] {
-  opacity: 1;
   visibility: visible;
-  transition: none;
 }
 
 @media (max-width: 1159px) {
@@ -234,29 +249,35 @@
   .tabCaption {
     display: none;
   }
+  .tab {
+    padding-top: 9px;
+    padding-bottom: 11px;
+  }
   .tabTrack {
     bottom: 3px;
+  }
+  .product {
+    display: none;
   }
 }
 
 /* Phone: the site and the play button share the top line; the acts take a
-   row of their own, under the thumb's reach of the frame. */
+   row of their own. The sheet under it steps in, so nothing leaves the page. */
 @media (max-width: 640px) {
-  .console {
-    height: 540px;
-    border-radius: 14px;
+  .under {
+    inset: -7px -2px 12px 16px;
+    transform: rotate(0.7deg);
   }
-  .console::before {
-    inset: -7px 18px auto;
+  .console {
+    height: 520px;
   }
   .bar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "site controls"
       "tabs tabs";
-    gap: 6px 8px;
-    height: auto;
-    padding: 6px 6px 8px 12px;
+    gap: 2px 8px;
+    padding: 4px 4px 8px 12px;
   }
   .site {
     grid-area: site;
@@ -264,26 +285,23 @@
   .controls {
     grid-area: controls;
   }
-  .status {
-    display: none;
-  }
   .tabs {
     grid-area: tabs;
-    margin-right: 6px;
+    justify-self: stretch;
+    margin-right: 8px;
   }
   .tab {
     flex: 1;
     justify-items: center;
-    padding: 6px 8px 9px;
+    padding: 8px 6px 11px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .console {
+  .stage {
     animation: none;
   }
-  .tabTrack span,
-  .layer {
+  .tabTrack span {
     transition: none;
   }
 }

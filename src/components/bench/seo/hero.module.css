@@ -1,7 +1,7 @@
 /* The /services/seo hero: the headline and the way in on one line, the
-   console under them at the container's full width, lit from above by the
-   house light so its shadow has a ground to fall on. On a phone the console
-   follows the sentence, its top on the first screen and all of it in one. */
+   workspace under them at the container's full width, lit from above by the
+   house light so its shadow has a ground to fall on. On a phone the way in
+   comes before the workspace, both on the first screen. */
 .hero[data-light] {
   --lx: 36%;
   --ly: 30%;
@@ -94,18 +94,11 @@
   .hero {
     padding-top: calc(var(--header-h) + 18px);
   }
-  .wrap {
-    grid-template-areas:
-      "h1"
-      "lead"
-      "product"
-      "actions";
-  }
   .lead {
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .actions {
-    margin-top: 14px;
+    margin-top: 12px;
   }
   .h1 {
     font-size: clamp(2.25rem, 1.6rem + 3vw, 2.75rem);
@@ -114,7 +107,7 @@
     font-size: 1rem;
   }
   .product {
-    margin: 18px -8px 0;
+    margin: 22px -6px 0;
   }
 }
 @media (max-width: 360px) {
