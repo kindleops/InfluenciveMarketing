@@ -1,4 +1,12 @@
-# Next actions (15 Dec 2026)
+# Next actions (updated 17 Dec 2026)
+
+## 17 Dec 2026: the current list is in `HANDOFF-2026-12-17.md` section 6
+
+In short: run the three page fixes (`../creative/briefs/FIX-BRIEFS.md`), re-review with
+independent reviewers and give the homepage its first review, verify in full, send the
+founder the recordings, and do not propagate until the founder confirms. The list below was
+written on 16 Dec; steps 1 and 3 have since been done once (all four pages merged; three
+reviewed, none passed cleanly).
 
 ## Creative reset: do this (supersedes the sections below where they conflict)
 

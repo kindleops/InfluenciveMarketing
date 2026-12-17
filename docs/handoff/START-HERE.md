@@ -1,17 +1,17 @@
-# START HERE: Ascervon handoff (updated 15 Dec 2026)
+# START HERE: Ascervon handoff (updated 17 Dec 2026)
 
-> **CREATIVE RESET, 15 Dec 2026 (late). Read this before anything below.**
-> The founder rejected the Phase II visual direction sitewide and stopped the rollout
-> (PHASE-II-DIRECTIVE §J, verbatim; FOUNDER-DECISIONS "Creative reset"). Where this folder
-> says "approved homepage", "Stage 3", "Wave 0 to 5" or "evolution of `/preview/home`",
-> treat it as history. What governs now:
-> 1. `PHASE-II-DIRECTIVE.md` §J and the founder's clarification under it.
-> 2. `../creative/VISUAL-SYSTEM.md` (the draft standard) and
->    `../creative/briefs/BENCHMARK-BUILDER-BRIEF.md` (how a benchmark page is built).
-> 3. `CURRENT-STATE.md` "Creative reset" and `NEXT-ACTIONS.md` "Creative reset: do this".
+> **17 Dec 2026: start with `HANDOFF-2026-12-17.md` in this folder.** It is the complete,
+> current handoff (creative reset, four benchmark pages, the independent review, what is
+> open). Where anything below disagrees with it, that file wins. Working branch:
+> `claude/festive-cerf-uiau60`. The founder holds a private bundle
+> (`ascervon-PRIVATE-handoff-2026-12-17.zip`); ask for it before starting, and never commit
+> anything from it.
 >
-> "/" is the **original** homepage again (the one live until 15 Dec), with the original
-> header and footer on every public page. Working branch: `claude/festive-cerf-uiau60`.
+> Background to that file: on 15 Dec the founder rejected the Phase II visual direction
+> sitewide and stopped the rollout (PHASE-II-DIRECTIVE §J, verbatim). Where this folder says
+> "approved homepage", "Stage 3", "Wave 0 to 5" or "evolution of `/preview/home`", treat it
+> as history. "/" is the **original** homepage again, refined, with the original header and
+> footer on every public page.
 
 You are continuing the Ascervon engagement from a previous Claude account. Everything needed
 to continue is in this folder, in `docs/phase-ii/`, in `docs/creative-phase-ii/` and in the

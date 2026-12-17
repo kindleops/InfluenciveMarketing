@@ -1,4 +1,36 @@
-# Current state (15 Dec 2026, third account, after Wave 0)
+# Current state (updated 17 Dec 2026, third account)
+
+## State at handoff, 17 Dec 2026 (read `HANDOFF-2026-12-17.md` first)
+
+**Code tip:** `07c3073` on `claude/festive-cerf-uiau60`; the handoff documents are the
+commit after it. All four benchmark pages are merged. No builder worktree holds anything
+that is not in the repository: the homepage refinement is merged (`06e35b2`), the SEO and
+paid media fix builders changed nothing, and the hospitality fix builder's partial work is
+`docs/handoff/wip/hospitality-fix-wip.patch`.
+
+**Verification on `07c3073`** (the documents commit changes no code):
+- Type check: clean.
+- Lint: 0 errors, 215 warnings (the known React Compiler hook rules; 213 at the last
+  handoff).
+- Domain tests: 27 of 27 files pass on SQLite and on Postgres. One earlier Postgres run,
+  started at the same moment as another job, reported one failure; it did not reproduce on
+  an immediate rerun and the failing file was not captured. Treat as unconfirmed, not as
+  clean.
+- Browser suite, Postgres: 236 passed, 1 skipped, 0 failed.
+- Browser suite, SQLite: run in full on `06e35b2`, 234 passed, 1 failed, 1 skipped, 1 not
+  run. The failure was `e2e/architect-ai.spec.ts:30`, a test left pointing at the first
+  graphic on the page, which since the original header came back is a hidden menu icon. It
+  is fixed in `07c3073` and that file then passed 2 of 2 on SQLite. The full SQLite suite
+  was not rerun after that one-line test change.
+- **Not run since the reset:** `npm run cf:build`.
+
+**Creative state:** three of four benchmarks independently reviewed on 16 Dec, none passed
+cleanly (`docs/creative/reviews/`); shared findings fixed in `140c04e`; page-specific fixes
+open (`docs/creative/briefs/FIX-BRIEFS.md`); the homepage not yet independently reviewed;
+nothing shown to the founder since the reset.
+
+The section below was written on 16 Dec, before the merges and the review. Its "In
+progress" list is now history.
 
 ## Creative reset (15 to 16 Dec 2026): the current state
 
