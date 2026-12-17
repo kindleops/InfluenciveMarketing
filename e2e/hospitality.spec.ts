@@ -378,6 +378,14 @@ test.describe("hospitality benchmark · hero light and the close", () => {
     await expect.poll(at).not.toMatch(/^(none|0px|0px 0px)$/);
     const moved = (await at()).split(" ").map(parseFloat);
     expect(Math.max(...moved.map(Math.abs)), "a few pixels, no more").toBeLessThanOrEqual(6);
+    // On the card it holds still, so its controls never drift under the pointer.
+    const reserve = demo(page).getByRole("button", { name: "Reserve", exact: true });
+    const rb = (await reserve.boundingBox())!;
+    await page.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2);
+    await page.waitForTimeout(100);
+    const held = await at();
+    await page.waitForTimeout(400);
+    expect(await at(), "the card holds still under the pointer").toBe(held);
     // Off the hero (onto the header's bar), and the card drifts back.
     await page.mouse.move(hero.x + hero.width / 2, 36);
     await expect.poll(async () => Math.max(...(await at()).split(" ").map((v) => Math.abs(parseFloat(v)) || 0))).toBeLessThan(0.2);
@@ -551,6 +559,8 @@ test.describe("hospitality benchmark · accessibility", () => {
       expect(await axe(page)).toEqual([]);
       await record(page).getByRole("button", { name: "Approve" }).click();
       await letter(page).getByRole("button", { name: "Sign", exact: true }).click();
+      // Judged at rest: the record's and the letter's entrances (opacity) have finished.
+      await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).every((a) => a.playState !== "running"))).toBe(true);
       expect(await axe(page)).toEqual([]);
     });
 

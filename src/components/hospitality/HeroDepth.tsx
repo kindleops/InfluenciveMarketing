@@ -8,7 +8,8 @@ import { useEffect, useRef } from "react";
  * evening light on the wall behind it moves less, the other way. It writes
  * two numbers (-1 to 1) to the hero as --hx and --hy; the stylesheet decides
  * what moves and how far. Nothing happens on touch, on narrow screens or with
- * reduced motion, and nothing moves until the pointer does.
+ * reduced motion, and nothing moves until the pointer does. With the pointer
+ * on the card nothing moves either, so a control never drifts under it.
  */
 export function HeroDepth() {
   const marker = useRef<HTMLSpanElement>(null);
@@ -36,6 +37,11 @@ export function HeroDepth() {
     };
     const move = (e: PointerEvent) => {
       if (!fits.matches || e.pointerType !== "mouse") return;
+      // Over the card the visitor is aiming at its controls: it holds still where it is.
+      if ((e.target as Element | null)?.closest?.("[data-card]")) {
+        aim(now.x, now.y);
+        return;
+      }
       const r = hero.getBoundingClientRect();
       aim(Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)), Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)));
     };
