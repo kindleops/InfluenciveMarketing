@@ -233,10 +233,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.yours[data-cited] {
-  color: var(--p-green);
-  animation: arrive 220ms var(--p-ease) both;
-}
 .title {
   margin-top: 3px;
   overflow: hidden;
@@ -332,9 +328,9 @@
   margin-top: 8px;
   overflow: visible;
 }
-.spark {
+/* The phone's full-width chart (below). */
+.wide {
   display: none;
-  overflow: visible;
 }
 .grid {
   stroke: var(--p-line);
@@ -401,6 +397,7 @@
   font-size: 12.5px;
   color: var(--p-blue);
   transition: opacity 160ms var(--p-ease);
+  -webkit-tap-highlight-color: transparent;
 }
 .reset:hover {
   text-decoration: underline;
@@ -427,6 +424,8 @@
   border-radius: 8px;
   text-align: left;
   transition: background-color 160ms var(--p-ease);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 .step[data-next] {
   background: var(--p-panel);
@@ -435,6 +434,14 @@
   .step:hover {
     background: var(--p-panel);
   }
+}
+/* Pressed: the panel darkens a step, in place of the browser's tap flash. */
+.step:active {
+  background: #ebe9e1;
+  transition-duration: 0ms;
+}
+.month {
+  display: none;
 }
 .tick {
   display: grid;
@@ -491,7 +498,8 @@
   display: inline;
 }
 
-/* ---- phone: query, one-line answer, four results, a strip, three keys --- */
+/* ---- phone: query, one-line answer, four results, the chart across the
+   frame, and the three steps as a row of keys under the thumb ----------- */
 @media (max-width: 640px) {
   .frame {
     grid-template-columns: minmax(0, 1fr);
@@ -528,38 +536,40 @@
     display: inline;
   }
   .list {
-    margin: 4px -8px 0;
-  }
-  /* Once cited, the label needs the room the address had. */
-  .url:has(+ .yours[data-cited]) {
-    display: none;
+    margin: 4px -8px 2px;
   }
   .row {
     grid-template-columns: 20px minmax(0, 1fr);
-    padding: 8px 8px 9px;
+    padding: 7px 8px 8px;
   }
   .title {
     margin-top: 2px;
     font-size: 14.5px;
     line-height: 19px;
   }
+  /* Only the page being followed keeps its snippet: it is the one that changes. */
   .snippet {
     height: 18px;
     display: block;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  .row:not([data-mine]) .snippet {
+    display: none;
+  }
 
   .traffic {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 9px 14px;
+    padding: 10px 14px 8px;
     border-left: 0;
     border-top: 1px solid var(--p-line);
   }
-  .legend {
+  .trafficText {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .trafficHead .legend {
     display: none;
   }
   .trafficValue {
@@ -577,9 +587,61 @@
   .chart {
     display: none;
   }
-  .spark {
+  .wide {
     display: block;
-    flex: none;
+    margin-top: 6px;
+  }
+  .widePlot {
+    position: relative;
+    margin-left: 22px;
+  }
+  .widePlot svg {
+    display: block;
+    overflow: visible;
+  }
+  .wideDot {
+    position: absolute;
+    right: -3px;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 999px;
+    background: var(--p-ink);
+    box-shadow: 0 0 0 1.5px var(--p-bg);
+  }
+  .wideTick {
+    position: absolute;
+    left: -22px;
+    width: 16px;
+    margin-top: -7px;
+    font-size: 12px;
+    line-height: 14px;
+    text-align: right;
+    color: var(--p-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .wideLegend {
+    position: absolute;
+    top: 9px;
+    left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--p-ink-3);
+  }
+  .wideLegend i {
+    width: 14px;
+    border-top: 1.5px dashed #a3a5ab;
+  }
+  .wideMonths {
+    display: flex;
+    justify-content: space-between;
+    margin: 3px 0 0 22px;
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--p-ink-3);
   }
 
   .plan {
@@ -597,25 +659,42 @@
   .steps > li + li {
     border-left: 1px solid var(--p-line);
   }
+  /* Each key: its tick and month, then what it does. */
   .step {
     grid-template-columns: 16px minmax(0, 1fr);
-    gap: 7px;
+    grid-template-areas:
+      "tick month"
+      "text text";
+    gap: 4px 6px;
     align-items: center;
-    min-height: 54px;
-    padding: 6px 8px 6px 10px;
+    align-content: center;
+    min-height: 56px;
+    padding: 8px 10px;
     border-radius: 0;
   }
   .step:focus-visible {
     outline-offset: -3px;
   }
   .tick {
+    grid-area: tick;
     width: 16px;
     height: 16px;
     margin-top: 0;
   }
+  .month {
+    grid-area: month;
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--p-ink-3);
+  }
+  .stepText {
+    grid-area: text;
+  }
   .stepLabel {
-    font-size: 12.5px;
-    line-height: 15px;
+    font-size: 13px;
+    line-height: 16px;
+    white-space: nowrap;
   }
   .long {
     position: absolute;
@@ -633,32 +712,21 @@
   }
 }
 
-/* The narrowest phones: names without addresses, and the three keys read
-   as a rail (a bar over each step that is done) instead of ticks. */
+/* The narrowest phones: names without addresses, the gain without its word,
+   and keys with a little less inset so each label keeps its line. */
 @media (max-width: 360px) {
   .url,
-  .perMonth {
+  .perMonth,
+  .gainedWord {
     display: none;
   }
   .step {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 6px 8px;
-    box-shadow: inset 0 2px 0 transparent;
-  }
-  .step[aria-pressed="true"] {
-    box-shadow: inset 0 2px 0 var(--p-ink);
-  }
-  .step[aria-pressed="false"]:not([data-next]) .stepLabel {
-    color: var(--p-ink-2);
-  }
-  .tick {
-    display: none;
+    padding: 8px 8px 8px 9px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aiStatus[data-cited],
-  .yours[data-cited],
   .source[data-mine],
   .frame:not([data-step="0"]) .row[data-mine] .url,
   .frame:not([data-step="0"]) .row[data-mine] .title,

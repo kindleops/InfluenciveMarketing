@@ -43,7 +43,7 @@ const NOTES: Result = {
   site: "Startup Notes",
   host: "startupnotes.example",
   crumbs: "money",
-  title: "What to ask before hiring an accountant",
+  title: "Before you hire an accountant",
   snippet: "Twelve questions that tell a good accountant from an expensive one, before you sign anything.",
   brief: "Twelve questions before you sign.",
 };
@@ -64,7 +64,7 @@ const CLIENT_RESULT: Result[] = [
     site: CLIENT,
     host: "pennoway.example",
     crumbs: "index.php?id=14",
-    title: "Home - Pennoway Accountants Ltd",
+    title: "Home - Pennoway Accountants",
     snippet: "Welcome to Pennoway. This site uses cookies to improve your experience. By continuing to browse you ...",
     brief: "This site uses cookies. Read more",
   },
@@ -72,8 +72,8 @@ const CLIENT_RESULT: Result[] = [
     id: "client",
     site: CLIENT,
     host: "pennoway.example",
-    crumbs: "small-business",
-    title: "Small business accountants | Pennoway",
+    crumbs: "services",
+    title: "Accountants for small business",
     snippet: "Pennoway looks after the books, payroll and tax for small businesses, for a fixed monthly fee.",
     brief: "Books, payroll and tax, one fee.",
   },
@@ -81,8 +81,8 @@ const CLIENT_RESULT: Result[] = [
     id: "client",
     site: CLIENT,
     host: "pennoway.example",
-    crumbs: "guides › choosing",
-    title: "How to choose an accountant: what to ask",
+    crumbs: "guides",
+    title: "Choosing an accountant: a guide",
     snippet: "To *choose an accountant*, start with one who knows businesses your size and quotes a *fixed fee*.",
     brief: "Start with size and a *fixed fee*.",
   },
@@ -111,10 +111,14 @@ export function sourcesAt(step: Step): { id: string; site: string }[] {
   return step === 3 ? [...base, { id: "client", site: CLIENT }] : base;
 }
 
+/**
+ * The plan. `short` is the label on a phone, where each key also shows its
+ * month; `note` is the month and what the step does, on a wider screen.
+ */
 export const STEPS: { label: string; short: string; note: string; month: number }[] = [
   { label: "Fix what blocks crawling", short: "Fix crawling", note: "Feb · up to third", month: 1 },
-  { label: "Answer the question", short: "Answer the question", note: "May · up to second", month: 4 },
-  { label: "Earn the citations", short: "Earn citations", note: "Sep · cited in the AI answer", month: 8 },
+  { label: "Answer the question", short: "Add answers", note: "May · up to second", month: 4 },
+  { label: "Earn the citations", short: "Get cited", note: "Sep · into the answer", month: 8 },
 ];
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
