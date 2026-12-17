@@ -245,6 +245,11 @@
   color: var(--wm-soft);
 }
 
+/* A short frame (a tablet, a narrow desktop column): the room's description gives way to the booking. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .copy { display: none; }
+}
+
 /* ---- The site on a phone ---------------------------------------------- */
 @container moment (max-width: 600px) {
   .nav { height: 44px; padding: 0 14px; }
@@ -259,9 +264,19 @@
   .fields { margin-top: 10px; }
   .calendar { right: 4px; top: 58px; }
   .sum { margin-top: 10px; }
+  .fine { display: none; }
   .reserve > span { height: 40px; }
   .done { padding: 16px 14px 14px; border-left: 0; }
   .doneTitle { font-size: 1.5rem; }
   .doneFacts { margin-top: 8px; }
   .doneFacts > div { padding: 7px 0; }
+}
+
+/* Most phones: dates and guests on one row. The narrowest: a shorter photograph instead. */
+@container moment (min-width: 330px) and (max-width: 600px) {
+  .fields { grid-template-columns: 1fr 1fr 1fr; }
+  .field:nth-child(3) { grid-column: auto; border-top: 0; border-left: 1px solid var(--wm-line); }
+}
+@container moment (max-width: 329px) {
+  .body { grid-template-rows: 92px minmax(0, 1fr); }
 }

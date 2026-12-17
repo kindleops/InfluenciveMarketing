@@ -19,7 +19,7 @@ const JOURNEY = [
 export function Lifecycle() {
   return (
     <div className={s.app}>
-      <aside className={s.profile}>
+      <div className={s.profile}>
         <p className={s.initials} aria-hidden="true">EH</p>
         <p className={s.name}>Eleanor Hart</p>
         <p className={s.where}>Atlanta, Georgia</p>
@@ -41,7 +41,7 @@ export function Lifecycle() {
             <dd>Email, about her stays</dd>
           </div>
         </dl>
-      </aside>
+      </div>
 
       <div className={s.main}>
         <p className={s.journeyHead}>

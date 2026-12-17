@@ -19,7 +19,7 @@ const CHECKS = [
 export function Agent() {
   return (
     <div className={s.app}>
-      <aside className={s.rail}>
+      <div className={s.rail}>
         <p className={s.railHead}>Guest messages</p>
         <ul role="list" className={s.threads}>
           <li data-on="">
@@ -39,7 +39,7 @@ export function Agent() {
             <span>Email · Shuttle times</span>
           </li>
         </ul>
-      </aside>
+      </div>
 
       <div className={s.thread}>
         <header className={s.head}>

@@ -172,6 +172,12 @@
 }
 .when > * { grid-area: 1 / 1; }
 
+/* A tablet: the whole week across the frame, without the post preview beside it. */
+@container moment (min-width: 601px) and (max-width: 820px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .preview { display: none; }
+}
+
 @container moment (max-width: 600px) {
   .top { height: 42px; padding: 0 12px; gap: 12px; }
   .range { display: none; }

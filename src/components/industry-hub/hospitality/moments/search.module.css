@@ -184,7 +184,7 @@
   .map { height: 84px; }
   .places { padding: 4px; }
   .place { padding: 6px 8px; }
-  .place:nth-child(3) { display: none; }
+  .place:nth-child(n + 2) { display: none; }
   .placeActions { margin-top: 4px; }
 }
 
@@ -194,4 +194,11 @@
   .answerText { font-size: 0.75rem; }
   .map { height: 56px; }
   .placeMeta { display: none; }
+}
+
+/* A short frame (a tablet, a narrow desktop column): one line of the answer, one result, two places. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .answerText + .answerText { display: none; }
+  .snippet { display: none; }
+  .place:nth-child(3) { display: none; }
 }

@@ -136,7 +136,7 @@
 .adHead small { font-size: 0.6875rem; color: var(--a-soft); }
 .adImage {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #222;
 }
@@ -228,7 +228,7 @@
   .chart, .table { display: none; }
   .side { flex-direction: row; gap: 10px; align-items: flex-start; }
   .ad { flex: 1; min-width: 0; }
-  .adImage { aspect-ratio: 16 / 9; }
+  .adImage { aspect-ratio: 2 / 1; }
   .adHead { padding: 7px 10px; }
   .adCopy { font-size: 0.75rem; padding: 7px 10px 2px; }
   .adCta { margin: 4px 10px 10px; }
@@ -242,4 +242,10 @@
 @container moment (max-width: 340px) {
   .adCopy { display: none; }
   .kpis dd { font-size: 1rem; }
+}
+
+/* A short frame (a tablet, a narrow desktop column): the two leading properties, a wider ad photograph. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .table tbody tr:nth-child(n + 3) { display: none; }
+  .adImage { aspect-ratio: 2 / 1; }
 }
