@@ -234,7 +234,21 @@ test.describe("seo benchmark", () => {
     await page.keyboard.press("Home");
     await expect(slider).toHaveValue("0");
     await expect(d).not.toHaveAttribute("data-playing", "");
-    for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+    // Each step moves every reading in the same frame as the scrubber: the figure, the dot and the bubble.
+    for (let i = 1; i <= 5; i++) {
+      await page.keyboard.press("ArrowRight");
+      const at = await panel(page, "tracking").evaluate((el) => {
+        const value = Number((el.querySelector("input[type=range]") as HTMLInputElement).value);
+        const cursor = el.querySelector("[class$='_cursor']") as HTMLElement;
+        const chart = cursor.parentElement!.getBoundingClientRect();
+        const dot = el.querySelector("[class$='_cursorDot']")!.getBoundingClientRect();
+        return { value, figure: el.querySelector("[class*='_heroValue']")!.textContent, bubble: el.querySelector("[class$='_bubble']")!.textContent, month: Math.round(((dot.left + dot.width / 2 - chart.left) / chart.width) * 11) };
+      });
+      expect(at.value).toBe(i);
+      expect(at.figure).toBe(String(top3(i)));
+      expect(at.bubble).toContain(`${top3(i)} in the top 3`);
+      expect(at.month, "the dot is on the scrubber's month").toBe(i);
+    }
     await expect(slider).toHaveValue("5");
     await expect(slider).toHaveAttribute("aria-valuetext", `June: ${top3(5)} keywords in the top 3, ${top10(5)} in the top 10, of ${TRACKED} tracked`);
     await expect(figure(page)).toHaveText(String(top3(5)), { timeout: 2_000 });
@@ -492,6 +506,25 @@ test.describe("seo benchmark · phone", () => {
         );
         expect(small, `${name}: text under 11px`).toEqual([]);
       }
+      // The crawl at rest: the "not linked" corner stays inside the map and keeps its name, the
+      // labels clear the next column, and the problem list shows whole rows only.
+      await tab(page, "Crawl").tap();
+      await expect(panel(page, "crawl").locator('[data-state="fixed"]')).toHaveCount(FIXED_NODES, { timeout: 5_000 });
+      await page.waitForTimeout(600);
+      const crawl = await panel(page, "crawl").evaluate((el) => {
+        const r = (q: string) => el.querySelector(q)!.getBoundingClientRect();
+        const list = el.querySelector("[class$='_issues']") as HTMLElement;
+        const rows = [...list.children].map((li) => li.getBoundingClientRect());
+        const top = list.getBoundingClientRect();
+        const cut = rows.filter((b) => b.bottom > top.top + 1 && b.top < top.bottom - 1 && (b.top < top.top - 1 || b.bottom > top.bottom + 1)).length;
+        return { apart: r("[class$='_apart']"), map: r("[class$='_map']"), name: (el.querySelector("[class$='_apart']") as HTMLElement).innerText.trim(), hail: r("[data-node='hail'] [class$='_label']"), cost: r("[data-node='cost'] [class$='_dot']"), cut };
+      });
+      expect(crawl.apart.bottom, "the not-linked corner ends inside the map").toBeLessThanOrEqual(crawl.map.bottom);
+      expect(crawl.apart.right).toBeLessThanOrEqual(crawl.map.right);
+      expect(crawl.name).toBe("Not linked");
+      expect(crawl.hail.right, "/hail-damage clears the next column").toBeLessThan(crawl.cost.left);
+      expect(crawl.hail.left).toBeGreaterThanOrEqual(crawl.map.left);
+      expect(crawl.cut, "no half-shown row in the problem list").toBe(0);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, "no horizontal page overflow").toBeLessThanOrEqual(1);
       await context.close();
