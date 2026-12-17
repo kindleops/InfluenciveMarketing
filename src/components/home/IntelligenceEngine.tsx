@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import type { LogoSlug } from "@/content/logos";
+import { LOGOS, type LogoSlug } from "@/content/logos";
+import { SlackMark } from "@/components/flows/SlackMark";
 import s from "./engine.module.css";
 import { brand } from "@/config/brand";
 
@@ -40,52 +41,67 @@ const STAGES: { id: StageId; name: string; plain: string; ticks: number }[] = [
 
 const OBJECTIVE = "When a demo request comes in, qualify it, reply with the right answer, and book a call if it's a fit.";
 
-const INTERPRET = [
-  ["Starts when", "A demo form is submitted"],
-  ["Done when", "Reply sent · call booked or declined"],
-  ["Rules", "No pricing promises · cite sources"],
-  ["Ask a person", "Before any email leaves"],
+/** What each stage's header says beside its name. */
+const META: Record<StageId, string> = {
+  objective: "Draft · plain language",
+  interpret: "Run spec",
+  retrieve: "3 sources · read only",
+  plan: "5 steps · 1 person",
+  tools: "4 of 8 connected",
+  permissions: "Policy · sales agent",
+  execute: "Trace",
+  record: "Audit log",
+  outcome: "Landed in 3 tools",
+};
+
+const INTERPRET: { k: string; v: string; logo?: LogoSlug; tone?: "ask" }[] = [
+  { k: "Starts when", v: "A demo form is submitted" },
+  { k: "Done when", v: "Reply sent · call booked or declined" },
+  { k: "Rules", v: "No pricing promises · cite sources" },
+  { k: "Ask a person", v: "Before any email leaves", tone: "ask" },
 ];
 
-const SOURCES: { logo: LogoSlug; app: string; title: string; found: string }[] = [
-  { logo: "hubspot", app: "HubSpot", title: "Contact · Bellweir Logistics", found: "120 staff · no open deal" },
-  { logo: "notion", app: "Notion", title: "Sales playbook › Qualification", found: "Fit rules for mid-market" },
-  { logo: "googlecalendar", app: "Google Calendar", title: "AE West · availability", found: "3 open slots on Thursday" },
+const PLAN: { k: "Model" | "Person" | "Action"; t: string; apps: (LogoSlug | "slack")[] }[] = [
+  { k: "Model", t: "Qualify against the playbook", apps: ["notion"] },
+  { k: "Model", t: "Draft a reply with sources", apps: ["gmail"] },
+  { k: "Person", t: "Sales lead approves the email", apps: ["slack"] },
+  { k: "Action", t: "Send · book the call", apps: ["gmail", "googlecalendar"] },
+  { k: "Action", t: "Log the deal · tell the rep", apps: ["hubspot", "slack"] },
 ];
 
-const PLAN = [
-  { k: "Model", t: "Qualify against the playbook" },
-  { k: "Model", t: "Draft a reply with sources" },
-  { k: "Person", t: "Sales lead approves the email" },
-  { k: "Action", t: "Send · book the call" },
-  { k: "Action", t: "Log the deal · tell the rep" },
+const TOOLS: { name: string; logo?: LogoSlug; slack?: boolean; scope: string; on: boolean }[] = [
+  { name: "HubSpot", logo: "hubspot", scope: "Contacts, deals", on: true },
+  { name: "Gmail", logo: "gmail", scope: "Drafts, send", on: true },
+  { name: "Google Calendar", logo: "googlecalendar", scope: "Events", on: true },
+  { name: "Slack", slack: true, scope: "#sales-approvals", on: true },
+  { name: "Stripe", logo: "stripe", scope: "Not needed", on: false },
+  { name: "QuickBooks", logo: "quickbooks", scope: "Not needed", on: false },
+  { name: "Zendesk", logo: "zendesk", scope: "Not needed", on: false },
+  { name: "Shopify", logo: "shopify", scope: "Not needed", on: false },
 ];
 
-const TOOLS: { name: string; logo?: LogoSlug; mono?: string; on: boolean }[] = [
-  { name: "HubSpot", logo: "hubspot", on: true },
-  { name: "Gmail", logo: "gmail", on: true },
-  { name: "Google Calendar", logo: "googlecalendar", on: true },
-  { name: "Slack", mono: "Sl", on: true },
-  { name: "Stripe", logo: "stripe", on: false },
-  { name: "QuickBooks", logo: "quickbooks", on: false },
-  { name: "Zendesk", logo: "zendesk", on: false },
-  { name: "Shopify", logo: "shopify", on: false },
+const PERMS: { scope: string; app: string; logo?: LogoSlug; verdict: "allow" | "ask" | "deny"; note: string }[] = [
+  { scope: "crm.contacts.read", app: "HubSpot", logo: "hubspot", verdict: "allow", note: "Allowed" },
+  { scope: "crm.deals.write", app: "HubSpot", logo: "hubspot", verdict: "allow", note: "Own pipeline only" },
+  { scope: "calendar.events.insert", app: "Calendar", logo: "googlecalendar", verdict: "allow", note: "Allowed" },
+  { scope: "email.send", app: "Gmail", logo: "gmail", verdict: "ask", note: "Needs a person" },
+  { scope: "billing.*", app: "Stripe", logo: "stripe", verdict: "deny", note: "Out of scope" },
 ];
 
-const PERMS: { scope: string; verdict: "allow" | "ask" | "deny"; note: string }[] = [
-  { scope: "crm.contacts.read", verdict: "allow", note: "Allowed" },
-  { scope: "crm.deals.write", verdict: "allow", note: "Own pipeline only" },
-  { scope: "calendar.events.insert", verdict: "allow", note: "Allowed" },
-  { scope: "email.send", verdict: "ask", note: "Needs a person" },
-  { scope: "billing.*", verdict: "deny", note: "Out of scope" },
+/* The trace: where each call starts and how long it runs, as a share of the
+   run's timeline (the email's bar is the wait for its approval). */
+const EXEC: { call: string; out: string; a: number; w: number; dur: string; hold?: boolean }[] = [
+  { call: "qualify(lead)", out: "Fit: strong · mid-market", a: 0, w: 4, dur: "1.4 s" },
+  { call: "reply.draft(cite = true)", out: "Draft ready · 2 sources", a: 4, w: 7, dur: "2.2 s" },
+  { call: "email.send", out: "Held for approval", a: 11, w: 76, dur: "1 m 29 s", hold: true },
+  { call: "calendar.events.insert", out: "Thu 10:30 · AE West", a: 88, w: 4, dur: "0.4 s" },
+  { call: "crm.deals.create", out: "Deal opened · Discovery", a: 93, w: 4, dur: "0.3 s" },
 ];
 
-const EXEC = [
-  { call: "qualify(lead)", out: "Fit: strong · mid-market" },
-  { call: "reply.draft(cite = true)", out: "Draft ready · 2 sources" },
-  { call: "email.send", out: "Held for approval", hold: true },
-  { call: "calendar.events.insert", out: "Thu 10:30 · AE West" },
-  { call: "crm.deals.create", out: "Deal opened · Discovery" },
+const RECENT = [
+  ["run_7e21c4", "Kettleby Supply", "Replied · not a fit yet", "13:48"],
+  ["run_7d90b2", "Pendrel Co.", "Call booked", "11:02"],
+  ["run_7c55f0", "Tessaline", "Held · pricing question", "09:37"],
 ];
 
 const LOG = [
@@ -97,6 +113,22 @@ const LOG = [
   ["14:03:40", "human", "approved by sales lead · 0 edits"],
   ["14:03:41", "write", "email sent · call booked · deal created"],
 ];
+
+function Mark({ logo, slack, size = 14 }: { logo?: LogoSlug; slack?: boolean; size?: number }) {
+  return (
+    <span className={s.mk} style={logo && !slack ? { color: `#${LOGOS[logo].hex}` } : undefined}>
+      {slack || !logo ? <SlackMark size={size} /> : <BrandLogo slug={logo} size={size} />}
+    </span>
+  );
+}
+
+function Check() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={s.ic}>
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+    </svg>
+  );
+}
 
 /** How far into a stage each element appears, in ticks. */
 const at = (t: number, k: number) => t >= k || undefined;
@@ -173,6 +205,7 @@ export function IntelligenceEngine() {
   const cur = STAGES[stage];
   const approved = stage > 6 || (stage === 6 && t >= APPROVE_AT);
   const done = stage === STAGES.length - 1;
+  const holding = stage === 6 && !approved;
   const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= execAt(i) && (i < 3 || approved)).length;
 
   return (
@@ -190,9 +223,20 @@ export function IntelligenceEngine() {
           <i>/</i>Runs<i>/</i>
           <span>Demo request → qualified call</span>
         </span>
-        <span className={s.status} data-state={done ? "done" : stage === 6 && !approved ? "hold" : "run"}>
-          <i />
-          {done ? "Complete" : stage === 6 && !approved ? "Waiting for a person" : "Running"}
+        <span className={s.chromeEnd}>
+          <code className={s.runId}>run_7f3a91</code>
+          <span className={s.status} data-state={done ? "done" : holding ? "hold" : playing ? "run" : "paused"}>
+            {done ? (
+              <Check />
+            ) : holding || !playing ? (
+              <svg viewBox="0 0 16 16" aria-hidden="true" className={s.ic}>
+                <path d="M6 4.5v7M10 4.5v7" />
+              </svg>
+            ) : (
+              <i className={s.spin} aria-hidden="true" />
+            )}
+            {done ? "Completed" : holding ? "Waiting for a person" : playing ? "Running" : "Paused"}
+          </span>
         </span>
       </div>
 
@@ -206,65 +250,176 @@ export function IntelligenceEngine() {
           </p>
           <div className={s.ctx} data-shown={stage >= 1 || undefined}>
             <p className={s.label}>Understood as</p>
-            <ul>
-              {INTERPRET.map(([k, v]) => (
-                <li key={k}>
-                  <span>{k}</span>
-                  {v}
-                </li>
+            <dl>
+              {INTERPRET.map((r) => (
+                <div key={r.k}>
+                  <dt>{r.k}</dt>
+                  <dd>{r.v}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </div>
 
         {/* The scene for the current stage. */}
         <div className={s.scene} aria-hidden="true" key={cur.id} data-stage={cur.id}>
-          <p className={s.sceneHead}>{cur.name}</p>
+          <div className={s.sceneTop}>
+            <p className={s.sceneHead}>{cur.name}</p>
+            <span className={s.sceneMeta}>{META[cur.id]}</span>
+          </div>
 
           {cur.id === "objective" && (
             <div className={s.composer}>
               <p className={s.composerText}>{OBJECTIVE}</p>
               <div className={s.composerFoot}>
-                <span>Plain language · no setup</span>
+                <span className={s.composerCtx}>
+                  <Mark logo="hubspot" />
+                  <Mark logo="notion" />
+                  <Mark logo="googlecalendar" />
+                  <em>Workspace context</em>
+                </span>
                 <span className={s.run} data-pressed={at(t, 8)}>
                   Plan it <kbd>↵</kbd>
                 </span>
               </div>
             </div>
           )}
+          {cur.id === "objective" && (
+            <div className={s.recent}>
+              <p className={s.label}>Recent runs of this agent</p>
+              <ol>
+                {RECENT.map(([id, who, result, time]) => (
+                  <li key={id}>
+                    <code>{id}</code>
+                    <span>{who}</span>
+                    <em>{result}</em>
+                    <time>{time}</time>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
 
           {cur.id === "interpret" && (
             <dl className={s.kv}>
-              {INTERPRET.map(([k, v], i) => (
-                <div key={k} data-shown={at(t, 2 + i * 4)}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
+              {INTERPRET.map((r, i) => (
+                <div key={r.k} data-shown={at(t, 2 + i * 4)} data-tone={r.tone}>
+                  <dt>{r.k}</dt>
+                  <dd>
+                    {r.logo && <Mark logo={r.logo} />}
+                    {r.v}
+                  </dd>
                 </div>
               ))}
             </dl>
           )}
 
+          {cur.id === "interpret" && (
+            <pre className={s.spec} data-shown={at(t, 18)}>
+              <code>
+                <span>trigger</span>  form.submitted(&quot;Book a demo&quot;){"\n"}
+                <span>done</span>     email.sent + (call.booked | lead.declined){"\n"}
+                <span>guards</span>   no_pricing, cite_sources{"\n"}
+                <span>approve</span>  email.send → sales lead
+              </code>
+            </pre>
+          )}
+
           {cur.id === "retrieve" && (
-            <ul className={s.sources}>
-              {SOURCES.map((src, i) => (
-                <li key={src.app} data-shown={at(t, 2 + i * 5)}>
-                  <BrandLogo slug={src.logo} size={18} className={s.logo} />
+            <div className={s.records}>
+              <article className={s.rec} data-app="hubspot" data-shown={at(t, 2)}>
+                <div className={s.cardHead}>
+                  <Mark logo="hubspot" />
+                  <b>HubSpot</b>
+                  <span>Contact</span>
+                  <em>Read</em>
+                </div>
+                <div className={s.contact}>
+                  <span className={s.hsAv}>DO</span>
                   <span>
-                    <b>{src.title}</b>
-                    <em>{src.app}</em>
+                    <b>Dana Ortiz</b>
+                    <small>Head of Operations · Bellweir Logistics</small>
                   </span>
-                  <span className={s.found}>{src.found}</span>
-                </li>
-              ))}
-            </ul>
+                </div>
+                <dl className={s.props}>
+                  <div>
+                    <dt>Lifecycle stage</dt>
+                    <dd>Lead</dd>
+                  </div>
+                  <div>
+                    <dt>Company size</dt>
+                    <dd>50–200</dd>
+                  </div>
+                  <div>
+                    <dt>Open deals</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Contact owner</dt>
+                    <dd>Unassigned</dd>
+                  </div>
+                </dl>
+              </article>
+              <article className={s.rec} data-app="notion" data-shown={at(t, 7)}>
+                <div className={s.cardHead}>
+                  <Mark logo="notion" />
+                  <b>Notion</b>
+                  <span>Sales playbook / Qualification</span>
+                  <em>Read</em>
+                </div>
+                <div className={s.page}>
+                  <b>Qualification</b>
+                  <p>
+                    <mark>Mid-market fit: 50–500 staff, ops-heavy teams.</mark>
+                  </p>
+                  <p>Never quote price before discovery.</p>
+                </div>
+              </article>
+              <article className={s.rec} data-app="calendar" data-shown={at(t, 12)}>
+                <div className={s.cardHead}>
+                  <Mark logo="googlecalendar" />
+                  <b>Calendar</b>
+                  <span>AE West · Thu 17</span>
+                  <em>Read</em>
+                </div>
+                <ol className={s.slots}>
+                  <li>
+                    <time>9:00</time>
+                    <span data-busy="">Pipeline review</span>
+                  </li>
+                  <li>
+                    <time>10:30</time>
+                    <span data-pick="">Free · 30 min</span>
+                  </li>
+                  <li>
+                    <time>13:00</time>
+                    <span>Free · 30 min</span>
+                  </li>
+                </ol>
+              </article>
+            </div>
           )}
 
           {cur.id === "plan" && (
             <ol className={s.plan}>
               {PLAN.map((p, i) => (
                 <li key={p.t} data-kind={p.k} data-shown={at(t, 2 + i * 4)}>
+                  <span className={s.planIc} aria-hidden="true">
+                    {p.k === "Person" ? "SL" : p.k === "Model" ? (
+                      <svg viewBox="0 0 16 16" className={s.ic}>
+                        <path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l1.6 1.6M10.2 10.2l1.6 1.6M11.8 4.2l-1.6 1.6M5.8 10.2l-1.6 1.6" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 16 16" className={s.ic}>
+                        <path d="M9 2 4 9h4l-1 5 5-7H8z" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className={s.planT}>{p.t}</span>
+                  <span className={s.planApps}>
+                    {p.apps.map((a) => (a === "slack" ? <Mark key={a} slack /> : <Mark key={a} logo={a} />))}
+                  </span>
                   <span className={s.planK}>{p.k}</span>
-                  {p.t}
                 </li>
               ))}
             </ol>
@@ -274,9 +429,12 @@ export function IntelligenceEngine() {
             <ul className={s.tools}>
               {TOOLS.map((tool, i) => (
                 <li key={tool.name} data-on={(tool.on && at(t, 3 + i * 2)) || undefined} data-off={(!tool.on && at(t, 12)) || undefined}>
-                  {tool.logo ? <BrandLogo slug={tool.logo} size={20} className={s.logo} /> : <span className={s.mono}>{tool.mono}</span>}
-                  <span>{tool.name}</span>
-                  <em>{tool.on ? "Selected" : "Not needed"}</em>
+                  <Mark logo={tool.logo} slack={tool.slack} size={16} />
+                  <span className={s.toolName}>
+                    <b>{tool.name}</b>
+                    <small>{tool.scope}</small>
+                  </span>
+                  <span className={s.toggle} />
                 </li>
               ))}
             </ul>
@@ -289,6 +447,10 @@ export function IntelligenceEngine() {
                   <tr key={p.scope} data-shown={at(t, 2 + i * 4)} data-verdict={p.verdict}>
                     <td>
                       <code>{p.scope}</code>
+                    </td>
+                    <td className={s.permApp}>
+                      <Mark logo={p.logo} />
+                      {p.app}
                     </td>
                     <td>
                       <span className={s.verdict}>{p.note}</span>
@@ -305,14 +467,26 @@ export function IntelligenceEngine() {
                 const shown = t >= execAt(i) && (i < 3 || approved);
                 const isHold = e.hold && !approved;
                 return (
-                  <li key={e.call} data-shown={shown || undefined} data-hold={(e.hold && shown && isHold) || undefined} data-ok={(shown && !isHold) || undefined}>
+                  <li
+                    key={e.call}
+                    data-shown={shown || undefined}
+                    data-hold={(e.hold && shown && isHold) || undefined}
+                    data-ok={(shown && !isHold) || undefined}
+                    style={{ "--a": e.a, "--w": e.w } as CSSProperties}
+                  >
                     <span className={s.tick} />
                     <code>{e.call}</code>
-                    <span className={s.out}>{e.hold && approved ? "Approved by sales lead · sent" : e.out}</span>
+                    <span className={s.bar}>
+                      <i />
+                    </span>
+                    <span className={s.out}>{e.hold ? (approved ? `Approved · ${e.dur}` : e.out) : `${e.out} · ${e.dur}`}</span>
                     {e.hold && shown && (
                       <span className={s.approval} data-approved={approved || undefined}>
-                        <span className={s.avatar}>SL</span>
-                        {approved ? "Approved" : "Approve email?"}
+                        <SlackMark size={13} />
+                        <span className={s.apText}>
+                          <b>#sales-approvals</b> Send the reply to Dana Ortiz?
+                        </span>
+                        <span className={s.apBtn}>{approved ? "Approved by sales lead" : "Approve"}</span>
                       </span>
                     )}
                   </li>
@@ -336,22 +510,47 @@ export function IntelligenceEngine() {
           {cur.id === "outcome" && (
             <div className={s.outcome}>
               <ul>
-                {[
-                  { logo: "gmail" as LogoSlug, t: "Reply sent", d: "Approved by the sales lead, 2 sources cited" },
-                  { logo: "googlecalendar" as LogoSlug, t: "Call booked", d: "Thursday 10:30 with AE West" },
-                  { logo: "hubspot" as LogoSlug, t: "Deal opened", d: "Discovery stage, full run attached" },
-                ].map((o, i) => (
-                  <li key={o.t} data-shown={at(t, 2 + i * 4)}>
-                    <BrandLogo slug={o.logo} size={20} className={s.logo} />
-                    <span>
-                      <b>{o.t}</b>
-                      {o.d}
-                    </span>
-                  </li>
-                ))}
+                <li data-shown={at(t, 2)} data-app="gmail">
+                  <div className={s.cardHead}>
+                    <Mark logo="gmail" />
+                    <b>Reply sent</b>
+                    <em>Gmail</em>
+                  </div>
+                  <p className={s.oMain}>Re: Demo request</p>
+                  <p className={s.oSnip}>Hi Dana, thanks for reaching out. Teams your size usually start with support triage…</p>
+                  <p>To Dana Ortiz · 2 sources · approved by the sales lead</p>
+                </li>
+                <li data-shown={at(t, 6)} data-app="calendar">
+                  <div className={s.cardHead}>
+                    <Mark logo="googlecalendar" />
+                    <b>Call booked</b>
+                    <em>Calendar</em>
+                  </div>
+                  <p className={s.oEvent}>
+                    <b>Bellweir Logistics · Discovery</b>
+                    Thu 17 · 10:30 – 11:00
+                  </p>
+                  <p className={s.oSnip}>Dana Ortiz, AE West · video link added</p>
+                  <p>Booked inside AE West&apos;s open hours</p>
+                </li>
+                <li data-shown={at(t, 10)} data-app="hubspot">
+                  <div className={s.cardHead}>
+                    <Mark logo="hubspot" />
+                    <b>Deal opened</b>
+                    <em>HubSpot</em>
+                  </div>
+                  <p className={s.oMain}>Bellweir Logistics</p>
+                  <ol className={s.pipe} aria-hidden="true">
+                    <li>Lead</li>
+                    <li data-on="">Discovery</li>
+                    <li>Proposal</li>
+                    <li>Closed</li>
+                  </ol>
+                  <p>Owner AE West · run attached to the deal</p>
+                </li>
               </ul>
               <p className={s.receipt} data-shown={at(t, 14)}>
-                7 steps · 1 approval · 0 policy exceptions
+                <Check />7 steps · 1 approval · 0 policy exceptions
               </p>
             </div>
           )}
@@ -375,6 +574,10 @@ export function IntelligenceEngine() {
             <div>
               <dt>Exceptions</dt>
               <dd>0</dd>
+            </div>
+            <div>
+              <dt>Started</dt>
+              <dd>14:02:07</dd>
             </div>
           </dl>
         </div>
