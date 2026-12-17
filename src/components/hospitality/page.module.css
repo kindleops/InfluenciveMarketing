@@ -2,6 +2,8 @@
    rest of the page is the kit (src/components/kit). */
 .hero {
   padding: calc(var(--header-h) + clamp(24px, 3.4vw, 48px)) 0 clamp(44px, 4.4vw, 60px);
+  /* The card's lamplight stays on the dark ground. */
+  overflow: clip;
 }
 
 /*
@@ -82,7 +84,16 @@
   border-radius: 4px;
 }
 
-.demo { grid-area: demo; align-self: center; min-width: 0; }
+.demo { position: relative; isolation: isolate; grid-area: demo; align-self: center; min-width: 0; }
+/* Lamplight: the card lies in a low, warm pool of light on the dark ground, the way a lit room spills onto a table. */
+.demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -34% -30% -26%;
+  background: radial-gradient(closest-side, rgb(206 164 104 / 0.2) 40%, rgb(206 164 104 / 0.08) 70%, transparent);
+  pointer-events: none;
+}
 .demo > p { margin-top: 14px; text-align: right; }
 
 /* A narrower desktop or a tablet held sideways: still side by side, the card a little narrower. */
