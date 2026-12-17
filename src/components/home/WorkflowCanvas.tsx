@@ -7,7 +7,7 @@ import s from "./canvas.module.css";
  * An automation as its owner sees it: one trigger, a few steps, and a fork
  * where the model's classification decides whether a person gets involved.
  * Pick the kind of request and the route through the graph lights up.
- * The graph is an example, labelled as such where it renders.
+ * The graph is an example, labeled as such where it renders.
  */
 
 type Node = { id: string; x: number; y: number; kind: string; title: string; meta: string; route?: "high" | "routine" };

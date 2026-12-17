@@ -1,7 +1,7 @@
 /*
  * What each step of an example flow looks like inside the tool it touches:
  * simplified recreations of familiar interfaces, filled with example data.
- * They are drawings, not screenshots, and are labelled as illustrative
+ * They are drawings, not screenshots, and are labeled as illustrative
  * wherever they render. One entry per step, in step order.
  */
 

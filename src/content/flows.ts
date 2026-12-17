@@ -3,7 +3,7 @@ import type { LogoSlug } from "./logos";
 /*
  * Example automations across real third-party systems — the kinds of flows
  * we build, not records of client work. Every value (order numbers, amounts,
- * timings, names) is illustrative and labelled as such wherever it renders.
+ * timings, names) is illustrative and labeled as such wherever it renders.
  *
  * A system is either a brand mark we may show, or a name with a monogram
  * for brands that don't permit redistribution of their mark.

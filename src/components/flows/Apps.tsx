@@ -9,7 +9,7 @@ import a from "./apps.module.css";
 /*
  * The tools a flow touches, drawn the way their owners draw them: each app's
  * own navigation, type scale, colors of state and primary action, so a
- * visitor recognises Shopify, Stripe, QuickBooks, Gmail, Slack and the rest
+ * visitor recognizes Shopify, Stripe, QuickBooks, Gmail, Slack and the rest
  * at a glance. Filled with the step's data. Cue attributes (data-cue,
  * data-after, data-before, data-type, data-scroll) are the Director's targets.
  * Marks belong to their owners and stand for integrations.
@@ -17,7 +17,7 @@ import a from "./apps.module.css";
 
 const d = (i: number) => ({ "--d": `${i * 70 + 120}ms` }) as CSSProperties;
 
-/** A mark in its owner's colour (or the colour given). */
+/** A mark in its owner's color (or the color given). */
 function Mark({ slug, size = 18, color }: { slug: LogoSlug; size?: number; color?: string }) {
   return (
     <span className={a.mark} style={{ color: color ?? `#${LOGOS[slug].hex}` }}>

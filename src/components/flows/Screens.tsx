@@ -7,7 +7,7 @@ import s from "./screens.module.css";
 /*
  * Simplified recreations of the tools a flow touches, each in its own
  * visual language (light or dark, accent, layout), filled with the step's
- * example data. Drawn, not captured; labelled illustrative by the theater.
+ * example data. Drawn, not captured, and never a real account.
  */
 
 type Look = { url: string; dark?: boolean; accent: string };

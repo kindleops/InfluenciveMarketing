@@ -17,7 +17,7 @@ import s from "./theater.module.css";
  * light carries the event along the wire, each card shows the payload as it
  * lands and the log underneath records it, line by line. Then the next flow.
  *
- * Every value is an example (labelled on screen). Plays only while visible,
+ * Every value is an example (fictional companies and amounts). Plays only while visible,
  * pauses on request, and with reduced motion shows each flow complete and
  * still, chosen by hand.
  */

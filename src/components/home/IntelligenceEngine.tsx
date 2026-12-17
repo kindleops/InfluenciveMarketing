@@ -13,7 +13,7 @@ import { brand } from "@/config/brand";
  * checks permissions, executes (holding where a person must decide),
  * records everything and lands the outcome in the tools the team uses.
  *
- * Every value is an example. It is not a live system and is labelled so.
+ * Every value is an example. It is not a live system and is labeled so.
  * It plays while on screen; a visitor can step through stages themselves.
  * Reduced motion shows each stage complete, starting from the outcome.
  */
