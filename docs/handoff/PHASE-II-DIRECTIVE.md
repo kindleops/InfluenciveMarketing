@@ -1021,3 +1021,22 @@ board"). Points, in the founder's order, paraphrased:
 **What this stops:** the round-3 benchmark pages are not approved and nothing propagates.
 **What it starts:** the homepage rebuilt from the original with the points above; new concepts
 for the SEO page and for the industry/solution pages, agreed with the founder before building.
+
+## M. 17 Dec 2026: founder review of the rebuilt homepage (governing; verbatim)
+
+> All right, the homepage is cleaner. What you need to do is make these like interfaces, like
+> especially in the hero, look way better. Less AI slop, more realistic, expensive, premium
+> components for that demonstration. Every team has work a system should do. That should show
+> like real examples, right? Real platform, real integrations, real interfaces as well. Like it
+> should show multiple things happening. The model decides the work, a person owns a fork. Yeah,
+> that whole little flow chart, again, it needs to feel way more intentional and way more
+> realistic. It needs to look better. It needs to look more premium, more expensive, and remove
+> the little AI slop, like the neons and all that from the bottom. We need to have high premium
+> materials and a design scheme. Watch the work move. Yeah, that does look better. That part
+> looks better. Yeah.
+
+**Reading:** "Watch the work move" is the approved standard for the homepage's demonstrations.
+The hero run console, the "Every team has work a system should do" surface and the "The model
+decides the route. A person owns the fork." flow chart are raised to it: real platforms and
+integrations drawn as their real interfaces, several things happening at once, premium
+materials and one coherent design scheme, no neon glows or decorative light effects.
