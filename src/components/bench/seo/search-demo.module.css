@@ -503,12 +503,12 @@
   stroke-width: 1;
 }
 .axis {
-  font-size: 11px;
+  font-size: 12.5px;
   fill: var(--g-ink-3);
   font-variant-numeric: tabular-nums;
 }
 .monthTick {
-  font-size: 10px;
+  font-size: 12px;
   fill: rgb(236 238 242 / 0.4);
   transition: fill 220ms var(--p-ease);
 }
