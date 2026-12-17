@@ -135,6 +135,15 @@ export function Director({
       return;
     }
 
+    // A run starts from the screen's first state, also when it replays
+    // with other actions (a request that turns out to wait on a person).
+    el.querySelectorAll<HTMLElement>("[data-shown], [data-gone], [data-clicked]").forEach((n) => {
+      n.removeAttribute("data-shown");
+      n.removeAttribute("data-gone");
+      n.removeAttribute("data-clicked");
+    });
+    el.removeAttribute("data-final");
+
     // Typing targets start empty and remember their text.
     const typed = Array.from(el.querySelectorAll<HTMLElement>("[data-type]"));
     typed.forEach((n) => {
