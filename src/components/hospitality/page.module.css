@@ -1,4 +1,4 @@
-/* The hospitality benchmark page: its hero and its one paper section. The
+/* The hospitality benchmark page: its hero and the house's own section. The
    rest of the page is the kit (src/components/kit). */
 .hero {
   padding: calc(var(--header-h) + clamp(24px, 3.4vw, 48px)) 0 clamp(44px, 4.4vw, 60px);
@@ -125,31 +125,58 @@
   .ctas { margin-top: 20px; }
 }
 
-/* What we build for a house: the facade and three short lines, on paper. */
+/*
+ * What we build for a house, on the page's one paper ground: the house's
+ * guest record beside three lines. The record sits on the left so this
+ * section does not repeat the hero's text-then-product shape.
+ */
 .build {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 72px);
+  --k-line: rgb(21 22 26 / 0.1);
+  --k-ink: #15161a;
+  --k-ink-2: rgb(21 22 26 / 0.74);
+  padding: clamp(56px, 7vw, 104px) 0;
+  background: #f4f1ea;
+  color: var(--k-ink);
 }
-.facade { display: block; }
-.facade img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: 78% 50%;
-  border-radius: 14px;
-  background: #1a1712;
+.buildWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    "record ."
+    "record head"
+    "record lines"
+    "record .";
+  column-gap: clamp(40px, 6vw, 88px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.buildHead { grid-area: head; min-width: 0; }
+.h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.buildLead {
+  margin-top: 14px;
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
 }
 .lines {
+  grid-area: lines;
   list-style: none;
-  margin: 0;
+  margin: 32px 0 0;
   padding: 0;
 }
 .lines li {
-  padding: 20px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--k-line);
 }
 .lines li:last-child { border-bottom: 1px solid var(--k-line); }
@@ -167,8 +194,19 @@
   color: var(--k-ink-2);
   text-wrap: pretty;
 }
-@media (max-width: 860px) {
-  .build { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .facade img { aspect-ratio: 16 / 10; }
+.record { grid-area: record; align-self: center; min-width: 0; }
+
+/* Stacked: the heading and its line first, then the record, then the three lines. */
+@media (max-width: 960px) {
+  .buildWrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "record" "lines";
+    max-width: 768px;
+  }
+  .record { margin-top: 32px; }
+}
+@media (max-width: 700px) {
+  .record { margin-top: 24px; }
   .lines li { padding: 16px 0; }
 }
