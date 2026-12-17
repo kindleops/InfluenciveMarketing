@@ -4,7 +4,7 @@ import { IndustryHubPage } from "../IndustryHub";
 import type { IndustryHub } from "../types";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { answersForIndustry, industryBySlug, resolveRelated } from "@/seo/registry";
+import { answersForIndustry, industryBySlug, published, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 /*
@@ -15,7 +15,9 @@ import { pageMetadata } from "@/seo/site";
  * Kept from the shared template each replaces: the metadata and canonical,
  * the Service, BreadcrumbList and FAQPage JSON-LD, the FAQ from the
  * industry entry, every related page, and the industry's answer pages (the
- * template's questions chapter), all in the onward index.
+ * template's questions chapter), all in the onward index, with the
+ * template's key markets (its city pages) and, where it ran the paid-search
+ * model, the report behind it.
  */
 
 export function hubMetadata(slug: string): Metadata {
@@ -24,8 +26,13 @@ export function hubMetadata(slug: string): Metadata {
   return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/industries/${p.slug}` });
 }
 
-// Labels in sentence case, as the rest of the page is: "Website Redesign" reads "Website redesign"; acronyms stay.
-const sentence = (t: string) => t.replace(/(?<=\s)([A-Z])([a-z]+)/g, (_, a: string, b: string) => a.toLowerCase() + b);
+// Labels in sentence case, as the rest of the page is: "Website Redesign" reads "Website redesign" and
+// "Go-to-Market" reads "Go-to-market". Only whole words in title case change, so "B2B SaaS" and "AI" stay.
+export const sentence = (t: string) => t.replace(/(?<=[\s-])[A-Z][a-z]+(?![A-Za-z0-9])/g, (w) => w.toLowerCase());
+
+// The template these pages replace ran its paid-search model on these industries, linking the report behind it.
+const MODEL_INDUSTRIES = new Set(["law-firms", "dental-medical-practices", "professional-services", "home-services", "real-estate"]);
+const MODEL_REPORT = { label: "The economics of paid search in high-ticket services", href: "/research/paid-search-economics-high-ticket-services" };
 
 export function HubRoute({ slug, def }: { slug: string; def: IndustryHub }) {
   const p = industryBySlug(slug);
@@ -36,11 +43,16 @@ export function HubRoute({ slug, def }: { slug: string; def: IndustryHub }) {
   const answers = answersForIndustry(p.slug)
     .map((a) => ({ label: a.question, href: `/answers/${a.slug}` }))
     .filter((a) => !related.some((r) => r.path === a.href));
+  // The key markets the template listed for the industry, each a city page.
+  const markets = published.locations.filter((m) => m.sectors.some((x) => x.industry === p.slug)).map((m) => ({ label: m.city, href: `/locations/${m.slug}` }));
+  const guides = of(["guide", "playbook", "research"]);
+  if (MODEL_INDUSTRIES.has(p.slug) && !guides.some((g) => g.href === MODEL_REPORT.href)) guides.push(MODEL_REPORT);
   const groups = [
     { label: "Solutions", links: of(["solution", "use-case"]) },
-    { label: "Guides", links: of(["guide", "playbook", "research"]) },
+    { label: "Guides", links: guides },
     { label: "Answers", links: [...of(["answer"]), ...answers] },
-    { label: "More", links: [...of(["compare", "alternative", "insight", "work", "industry", "location"]), { label: "All industries", href: "/industries" }] },
+    { label: "Key markets", links: markets },
+    { label: "More", links: [...of(["compare", "alternative", "insight", "work", "industry", "location"]).filter((l) => !markets.some((m) => m.href === l.href)), { label: "All industries", href: "/industries" }] },
   ].filter((g) => g.links.length);
 
   return (

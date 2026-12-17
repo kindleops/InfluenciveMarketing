@@ -28,7 +28,7 @@ export const multiHub: IndustryHub = {
   title: ["One brand, sixty front doors.", "Each one wins its own street."],
   lead: "Location pages, Business Profiles, local paid media, AI agents, launch automation and owner reporting for multi-location brands and franchise systems, governed centrally and reported per location.",
   className: t.multi,
-  ambient: <Ambient kind="pool" />,
+  ambient: <Ambient kind="hall" />,
   moments: [
     { id: "website", label: "Locator & location pages", services: ["web-design", "frontend-development"], setting: "A parent finds the nearest pool and its open classes this week.", duration: 6400, view: <Website /> },
     { id: "local", label: "Local search", services: ["local-seo", "seo"], setting: "Sixty-two profiles in one manager, and the map rank around one pool.", duration: 6600, view: <Local /> },

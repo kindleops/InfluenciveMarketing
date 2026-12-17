@@ -10,33 +10,33 @@
   --hub-warm: 200 214 236;
   --hub-accent: #c7d3e4;
   --hub-accent-ink: #eef2f7;
-  --hub-lamp: 244 247 252;
+  --hub-lamp: 246 243 237;
 }
 .law {
   --hub-serif: var(--font-newsreader), Georgia, serif;
   --hub-warm: 232 200 150;
   --hub-accent: #dcc39a;
   --hub-accent-ink: #f2e8d6;
-  --hub-lamp: 255 240 214;
+  --hub-lamp: 246 243 237;
 }
 .realEstate {
   --hub-serif: var(--font-editorial), "Times New Roman", serif;
   --hub-warm: 214 200 186;
   --hub-accent: #dfc8b2;
   --hub-accent-ink: #f4ebe2;
-  --hub-lamp: 255 242 228;
+  --hub-lamp: 246 243 237;
 }
 .multi {
   --hub-serif: var(--font-newsreader), Georgia, serif;
   --hub-warm: 176 214 218;
   --hub-accent: #b7dcdc;
   --hub-accent-ink: #ecf6f6;
-  --hub-lamp: 236 248 248;
+  --hub-lamp: 246 243 237;
 }
 .dental {
   --hub-serif: var(--font-newsreader), Georgia, serif;
   --hub-warm: 206 226 218;
   --hub-accent: #c4dccf;
   --hub-accent-ink: #eef6f2;
-  --hub-lamp: 246 252 249;
+  --hub-lamp: 246 243 237;
 }

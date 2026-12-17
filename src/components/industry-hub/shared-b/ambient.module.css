@@ -76,24 +76,23 @@
 }
 .room[data-kind="daylight"] .panes span { background: linear-gradient(180deg, rgb(222 236 232 / 0.13), rgb(222 236 232 / 0.03)); }
 
-/* Light off the water, on the ceiling over the stage: a moving net, faint, masked to the room's upper half. */
-.caustic {
-  position: absolute;
-  top: -6%;
-  left: 18%;
-  width: 92%;
-  height: 70%;
-  opacity: 0.16;
-  transform: perspective(900px) rotateX(48deg);
-  transform-origin: top center;
-  filter: blur(1.2px);
-  mask-image: radial-gradient(60% 70% at 50% 20%, #000, transparent 75%);
+/* A natatorium's clerestory: five tall, cool panes high on the far wall. */
+.room[data-kind="hall"] .panes {
+  top: -10%;
+  left: 40%;
+  width: 760px;
+  height: 640px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+  transform: perspective(1300px) rotateY(-24deg);
+  transform-origin: top left;
+  filter: blur(16px);
 }
+.room[data-kind="hall"] .panes span { background: linear-gradient(180deg, rgb(196 222 228 / 0.13), rgb(196 222 228 / 0.03)); }
 
 @media (prefers-reduced-motion: reduce) {
   .panes { animation: none; }
 }
 @media (max-width: 860px) {
   .room[data-kind] .panes { left: -12%; top: 22%; width: 560px; height: 620px; }
-  .caustic { left: -20%; width: 140%; }
 }
