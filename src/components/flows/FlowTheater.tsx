@@ -53,10 +53,15 @@ function stamp(base: number, offset: number) {
 /**
  * `compact` is the homepage's shorter stage: the same theater without the run
  * log, on a lower stage. Each screen appears in its finished state (no cursor,
- * no typing), a step takes about half a second, and the chosen flow plays once
- * and rests on its result instead of cycling through every flow.
- * It defaults to off, so every other page is unchanged.
+ * no typing) and holds long enough to be read (about three quarters of a
+ * second; longer where a person signs off). The chosen flow plays once and
+ * rests on its result, with the whole track drawn back into view, instead of
+ * cycling through every flow. Each step card is a button that brings its
+ * screen back. It defaults to off, so every other page is unchanged.
  */
+const COMPACT_FIRST_MS = 450;
+const COMPACT_STEP_MS = 720;
+const COMPACT_HUMAN_MS = 1100;
 export function FlowTheater({ flows, label = "Automation examples", compact = false }: { flows: Flow[]; label?: string; compact?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -92,10 +97,10 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
     const base = current.kind === "human" ? HUMAN_MS : STEP_MS;
     const wait = compact
       ? step === 0
-        ? 300
+        ? COMPACT_FIRST_MS
         : current.kind === "human"
-          ? 800
-          : 520
+          ? COMPACT_HUMAN_MS
+          : COMPACT_STEP_MS
       : step >= n
         ? END_MS
         : step === 0
@@ -144,8 +149,14 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
 
   const active = Math.min(Math.max(step - 1, 0), n - 1);
   // The window shows the tool the work is in; the one before recedes.
+  // Still (reduced motion) shows the last screen unless a step is chosen.
   const screens = SCREENS[flow.id] ?? [];
-  const shownIdx = still ? n - 1 : active;
+  const shownIdx = still ? Math.min(Math.max(step, 1), n) - 1 : active;
+  // Compact: a step card brings its screen back and holds there.
+  const revisit = (i: number) => {
+    setPlaying(false);
+    setStep(i + 1);
+  };
   const curKey = `${flow.id}:${shownIdx}`;
   const [layers, setLayers] = useState<{ cur: string; prev: string | null }>({ cur: curKey, prev: null });
   useEffect(() => {
@@ -164,7 +175,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-compact={compact || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-compact={compact || undefined} data-held={(compact && !still && !running && !done) || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -220,13 +231,16 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
       </div>
 
       {/* Stage: the camera follows the active system. */}
-      <div className={s.stage} aria-hidden="true">
-        <div className={s.floor} />
-        <div className={s.headline}>
-          <span className={s.flowTitle}>{flow.title}</span>
-          <span className={s.flowSummary}>{flow.summary}</span>
-        </div>
-        <div className={s.screens}>
+      <div className={s.stage} aria-hidden={compact ? undefined : "true"}>
+        <div className={s.floor} aria-hidden="true" />
+        {/* Compact: the chosen scene button already names the flow. */}
+        {!compact && (
+          <div className={s.headline}>
+            <span className={s.flowTitle}>{flow.title}</span>
+            <span className={s.flowSummary}>{flow.summary}</span>
+          </div>
+        )}
+        <div className={s.screens} aria-hidden="true">
           {layers.prev && layers.prev !== layers.cur && layerOf(layers.prev) && (
             <div className={s.layer} data-role="out" key={`out-${layers.prev}`}>
               <Director screen={layerOf(layers.prev)!.sc} still>
@@ -243,9 +257,17 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           )}
           {!compact && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
-        <div className={s.track} style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties} key={flow.id}>
+        <div
+          className={s.track}
+          style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties}
+          key={flow.id}
+          data-rest={resting || undefined}
+          role={compact ? "group" : undefined}
+          aria-label={compact ? `Steps of ${flow.title}` : undefined}
+        >
           {flow.steps.map((st, i) => {
             const state = still || i < active || (done && i === active) ? "done" : i === active && step > 0 ? "active" : "idle";
+            const Card = compact ? "button" : "div";
             return (
               <div key={st.action + i} className={s.node} data-state={state} data-kind={st.kind} style={{ "--brand": brandOf(st.sys), "--k": i } as CSSProperties}>
                 {i > 0 && (
@@ -253,8 +275,19 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
                     {i === active && !still && step > 0 && <i className={s.packet} key={`${flow.id}-${i}`} />}
                   </span>
                 )}
-                <div className={s.card}>
-                  <div className={s.cardHead}>
+                <Card
+                  className={s.card}
+                  {...(compact
+                    ? {
+                        type: "button" as const,
+                        onClick: () => revisit(i),
+                        "aria-label": `Step ${i + 1}, ${st.sys.name}: ${st.says}`,
+                        "aria-pressed": i === shownIdx && step > 0,
+                      }
+                    : {})}
+                >
+                  {/* The button's label carries the step; its face is a picture. */}
+                  <span className={s.cardHead} aria-hidden={compact || undefined}>
                     <span className={s.logo}>
                       <Mark sys={st.sys} />
                     </span>
@@ -263,16 +296,20 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
                       <small>{KIND[st.kind]}</small>
                     </span>
                     <span className={s.tick} />
-                  </div>
-                  <code className={s.action}>{st.action}</code>
-                  <p className={s.says}>{st.says}</p>
-                  {st.kind === "human" && <span className={s.approve}>{state === "active" ? "Waiting for approval" : "Approved"}</span>}
-                </div>
+                  </span>
+                  <code className={s.action} aria-hidden={compact || undefined}>
+                    {st.action}
+                  </code>
+                  <span className={s.says} aria-hidden={compact || undefined}>
+                    {st.says}
+                  </span>
+                  {st.kind === "human" && <span className={s.approve} aria-hidden={compact || undefined}>{state === "active" ? "Waiting for approval" : "Approved"}</span>}
+                </Card>
               </div>
             );
           })}
         </div>
-        <div className={s.result} data-on={done || undefined}>
+        <div className={s.result} data-on={done || undefined} aria-hidden="true">
           <span className={s.resultDot} />
           <b>{flow.outcome}</b>
           <span>
