@@ -60,10 +60,26 @@ function stamp(base: number, offset: number) {
  */
 const FEATURED_PACE = 0.72;
 
-export function FlowTheater({ flows, label = "Automation examples", featured = false }: { flows: Flow[]; label?: string; featured?: boolean }) {
+/**
+ * `openOnFirst` (opt-in, /automations): the server frame shows the first
+ * flow's first screen, the one the run starts on, instead of its last, so
+ * nothing changes under the visitor when the run begins. With reduced motion
+ * it still rests on the finished flow.
+ */
+export function FlowTheater({
+  flows,
+  label = "Automation examples",
+  featured = false,
+  openOnFirst = false,
+}: {
+  flows: Flow[];
+  label?: string;
+  featured?: boolean;
+  openOnFirst?: boolean;
+}) {
   const pace = featured ? FEATURED_PACE : 1;
   // A step chosen by hand while the theater is still (reduced motion).
-  const [pick, setPick] = useState<number | null>(null);
+  const [pick, setPick] = useState<number | null>(openOnFirst ? 0 : null);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   useScrollEdges(bar);
@@ -78,7 +94,10 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
   const done = step >= n;
 
   useEffect(() => {
-    if (reduced()) return;
+    if (reduced()) {
+      if (openOnFirst) setPick(null);
+      return;
+    }
     setStill(false);
     setStep(0);
     const el = root.current;
@@ -86,7 +105,7 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [openOnFirst]);
 
   // The clock: advance a step, hold on people and on the finish, then move on.
   useEffect(() => {

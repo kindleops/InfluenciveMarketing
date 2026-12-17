@@ -36,22 +36,22 @@ export default function AutomationsPage() {
           crumbs={[{ name: "Automation examples", path: "/automations" }]}
           label="Automation examples"
           title={["The work, moving", "between your tools."]}
-          lead={`${Count} flows of the kind we build, across ${tools} tools you probably already pay for: what triggers each one, where a model decides, where a person signs off and what lands in every tool. Every value on screen is an example.`}
+          lead={`${Count} flows of the kind we build, across ${tools} tools you probably already pay for. Every value on screen is an example.`}
           primary={{ label: "Automate something", href: "/start?need=automation" }}
           secondary={{ label: `See all ${count}`, href: "#library" }}
           light="matte"
           wide
         >
           <div id="theater">
-            <FlowTheater featured flows={FLOWS} label="Example automations" />
+            <FlowTheater featured openOnFirst flows={FLOWS} label="Example automations" />
           </div>
         </Hero>
 
         <Band id="library" label="library-title">
           <Head
             id="library-title"
-            title={[`${Count} flows,`, "step by step."]}
-            lead="Filter by department, industry, objective, tool or the problem you're trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
+            title={[`${Count} flows,`, "one index."]}
+            lead="Filter by department, industry, objective, tool or the problem you want gone. Open a row for its steps and where a person stays in charge."
           />
           <FlowLibrary flows={FLOWS} />
         </Band>

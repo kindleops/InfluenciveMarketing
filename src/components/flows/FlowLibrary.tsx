@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import { DEPARTMENTS, stackOf, type Flow } from "@/content/flows";
 import { PLAY_FLOW_EVENT } from "./play";
 import s from "./library.module.css";
 
 /*
- * Every example flow as a card: the chain of tools, the problem it answers,
- * what it does, where a person decides. Filters narrow the list by
+ * Every example flow as a row of one light index: its name, the tools it
+ * runs through and the way to start one like it; open a row for the
+ * problem it answers, its steps and where a person decides. Filters narrow the list by
  * department, industry, objective, tool and challenge; the choice is kept
  * in the query string (?department=finance) so a filtered view can be shared.
  * The server renders the full list; filters apply once the page is live.
@@ -161,49 +161,36 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
         </div>
       </div>
 
-      <ul className={s.grid} role="list" data-stagger="">
+      <ul className={s.grid} role="list">
         {shown.map((f) => {
-          const chain = f.steps.filter((st, i, a) => a.findIndex((x) => x.sys.name === st.sys.name) === i);
+          const chain = f.steps.filter((st, i, a) => a.findIndex((x) => x.sys.name === st.sys.name) === i).map((st) => st.sys.name);
           return (
             <li key={f.id} id={`flow-${f.id}`} className={s.card}>
-              <p className={s.team}>{f.department}</p>
-              <h3>{f.title}</h3>
-              <ol className={s.chain} aria-label={`Tools: ${chain.map((c) => c.sys.name).join(", ")}`}>
-                {chain.map((st, i) => (
-                  <li key={st.sys.name} style={{ "--i": i } as CSSProperties} data-ai={st.sys.mono === "AI" || undefined}>
-                    <span className={s.mark} aria-hidden="true">
-                      {st.sys.logo ? <BrandLogo slug={st.sys.logo} size={16} /> : <b>{st.sys.mono}</b>}
-                    </span>
-                    <span className={s.tip}>{st.sys.name}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className={s.challenge}>
-                <span>The problem</span>“{f.challenge}”
-              </p>
-              <p className={s.summary}>{f.summary}</p>
-              <ol className={s.steps}>
-                {f.steps.map((st, i) => (
-                  <li key={i} data-kind={st.kind}>
-                    <span>{st.sys.name}</span>
-                    {st.says}
-                  </li>
-                ))}
-              </ol>
-              <p className={s.person}>
-                <i aria-hidden="true" />
-                {f.person}
-              </p>
-              <dl className={s.facets}>
-                <div>
-                  <dt>Objective</dt>
-                  <dd>{f.objective}</dd>
+              <details className={s.more}>
+                <summary className={s.head}>
+                  <span className={s.lead}>
+                    <span className={s.team}>{f.department}</span>
+                    <h3>{f.title}</h3>
+                  </span>
+                  <span className={s.tools}>{chain.join(" → ")}</span>
+                  <span className={s.toggle} aria-hidden="true" />
+                </summary>
+                <div className={s.body}>
+                  <p className={s.challenge}>“{f.challenge}”</p>
+                  <p className={s.summary}>{f.summary}</p>
+                  <ol className={s.steps}>
+                    {f.steps.map((st, i) => (
+                      <li key={i} data-kind={st.kind}>
+                        <b>{st.sys.name}</b> {st.says}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className={s.person}>{f.person}</p>
+                  <p className={s.facets}>
+                    {f.objective}. Suits {f.industries.join(", ")}.
+                  </p>
                 </div>
-                <div>
-                  <dt>Suits</dt>
-                  <dd>{f.industries.join(", ")}</dd>
-                </div>
-              </dl>
+              </details>
               <div className={s.ctas}>
                 <Link className={s.cta} href={`/start?need=automation&flow=${f.id}`}>
                   Build a workflow like this<span className="sr-only">: {f.title}</span>
@@ -215,7 +202,8 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
                   <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
                   </svg>
-                  Watch it run<span className="sr-only">: {f.title}</span>
+                  <span className={s.watchText}>Watch it run</span>
+                  <span className="sr-only">: {f.title}</span>
                 </a>
               </div>
             </li>
