@@ -10,13 +10,14 @@ import s from "./automation.module.css";
  * they arrive; what matches is marked, what doesn't is explained, and the
  * customer is asked for the one document still needed, by an email the
  * workflow drafts. A person on the operations team makes the decision.
- * Ledgerwick and the applicant are fictional.
+ * Tolvane and the applicant are fictional.
  */
 
 const DOCS = [
   { doc: "Articles of organization", read: "Name and state match the application", ok: true, at: 300 },
-  { doc: "EIN confirmation letter", read: "Number matches the application", ok: true, at: 620 },
-  { doc: "Owner's driver's license", read: "Matches the selfie check", ok: true, at: 940 },
+  { doc: "EIN confirmation letter", read: "Number matches the application", ok: true, at: 540 },
+  { doc: "Owners", read: "Two owners listed; both IDs match their selfie checks", ok: true, at: 780 },
+  { doc: "Website and phone", read: "Site is live; the listed number reaches the business", ok: true, at: 1020 },
   { doc: "Proof of address", read: "Utility bill is from last October; a recent one is needed", ok: false, at: 1260 },
 ];
 
@@ -39,8 +40,8 @@ export function Automation() {
         <section className={s.case}>
           <div className={s.caseHead}>
             <span>
-              <b>Amara Okafor Design LLC</b>
-              <small>Single-member LLC · Austin, Texas · applied Mon, Apr 12</small>
+              <b>Tallgrass &amp; Ink Studio LLC</b>
+              <small>Multi-member LLC · Austin, Texas · <span className={s.nw}>applied Mon, Apr 13</span></small>
             </span>
             <span className={u.stack}>
               <span className={`${u.tag} ${m.out}`} data-t="info" style={at(1450, 160)}>
@@ -78,6 +79,9 @@ export function Automation() {
           </p>
           <p className={s.askSubject}>One more document and you&rsquo;re set</p>
           <p className={s.askBody}>Hi Amara, everything else checks out. We just need a bill or bank statement from the last 60 days showing the business address. You can upload it from your phone.</p>
+          <p className={s.attach}>
+            <Ic n="lock" size={12} /> Upload link for this case only
+          </p>
           <span className={`${u.btn} ${s.sendBtn}`} {...cue(2550)}>
             <span className={m.press} style={at(2550)}>
               <span className={u.stack}>

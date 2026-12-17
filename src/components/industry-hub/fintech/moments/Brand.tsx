@@ -7,7 +7,7 @@ import s from "./brand.module.css";
  * Brand & social for a fintech: the company's identity laid out as a
  * system (the mark, the colors with their names, the type, the card), and
  * the week's social posts set in it. A color is chosen for Tuesday's post
- * and the post takes it on before it is scheduled. Ledgerwick is fictional.
+ * and the post takes it on before it is scheduled. Tolvane is fictional.
  */
 
 const COLORS = [
@@ -24,7 +24,7 @@ export function Brand() {
       <section className={s.board}>
         <div className={s.mark}>
           <span className={s.glyph} aria-hidden="true" />
-          Ledgerwick
+          Tolvane
         </div>
         <div className={s.colors}>
           {COLORS.map((c) => (
@@ -43,7 +43,7 @@ export function Brand() {
         </div>
         <div className={s.cardWrap} aria-hidden="true">
           <span className={s.card}>
-            <span className={s.cardName}>Ledgerwick</span>
+            <span className={s.cardName}>Tolvane</span>
             <span className={s.chip} />
           </span>
         </div>
@@ -61,7 +61,7 @@ export function Brand() {
           <p className={s.postHead}>
             <span className={s.avatar} aria-hidden="true" />
             <span>
-              <b>Ledgerwick</b>
+              <b>Tolvane</b>
               <small>Business banking · 2,417 followers</small>
             </span>
           </p>
@@ -83,7 +83,7 @@ export function Brand() {
                 Schedule for Tuesday
               </span>
               <span className={m.swap} style={at(2300)}>
-                Scheduled · Tue, Apr 20, 9:00 am
+                Scheduled · Tue, Apr 21, 9:00 am
               </span>
             </span>
           </span>

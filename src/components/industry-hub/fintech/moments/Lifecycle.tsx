@@ -8,28 +8,28 @@ import s from "./lifecycle.module.css";
  * Email & lifecycle for a fintech: the onboarding messages, each sent by
  * what a new customer has or hasn't done yet. The step for people who are
  * verified but haven't funded is split by whether they have linked a bank,
- * the email changes with it, and the step goes live. Ledgerwick is fictional.
+ * the email changes with it, and the step goes live. Tolvane is fictional.
  */
 
 const STEPS = [
-  { when: "Signed up", what: "Welcome, and what happens next", state: "Live" },
-  { when: "Not verified after a day", what: "Finish verifying, from your phone", state: "Live" },
-  { when: "Verified, no deposit after 3 days", what: "Your account is ready", state: "Draft", on: true },
-  { when: "First deposit", what: "Set up your first payment", state: "Live" },
+  { when: "Signed up", what: "Welcome, and what happens next" },
+  { when: "Not verified after a day", what: "Finish verifying, from your phone" },
+  { when: "Verified, no deposit after 3 days", what: "Your account is ready", on: true },
+  { when: "First deposit", what: "Set up your first payment" },
 ];
 
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <div className={s.journey}>
-        <p className={s.head}>Onboarding</p>
+        <p className={s.head}>Onboarding · four steps, each sent by what the customer has done</p>
         <ol className={s.steps}>
           {STEPS.map((st) => (
             <li key={st.when} data-on={st.on ? "" : undefined}>
               <span className={s.when}>{st.when}</span>
               <span className={s.what}>{st.what}</span>
               {st.on ? (
-                <span className={u.stack}>
+                <span className={`${u.stack} ${s.state}`}>
                   <span className={`${u.tag} ${m.out}`} data-t="warn" style={at(2550, 160)}>
                     Draft
                   </span>
@@ -37,11 +37,7 @@ export function Lifecycle() {
                     Live
                   </span>
                 </span>
-              ) : (
-                <span className={u.tag} data-t="ok">
-                  {st.state}
-                </span>
-              )}
+              ) : null}
             </li>
           ))}
         </ol>
@@ -50,7 +46,7 @@ export function Lifecycle() {
       <section className={s.mail}>
         <div className={s.mailMeta}>
           <span>
-            <b>Ledgerwick</b> &lt;hello@ledgerwick.example&gt;
+            <b>Tolvane</b> &lt;hello@tolvane.example&gt;
           </span>
           <span className={s.subject}>
             <span className={u.stack}>
@@ -84,7 +80,7 @@ export function Lifecycle() {
               </span>
             </span>
           </span>
-          <p className={s.small}>You&rsquo;re getting this because you opened an account with Ledgerwick.</p>
+          <p className={s.small}>You&rsquo;re getting this because you opened an account with Tolvane.</p>
         </div>
       </section>
 

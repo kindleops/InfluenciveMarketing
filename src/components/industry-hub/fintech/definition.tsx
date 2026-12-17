@@ -18,9 +18,9 @@ import { Website } from "./moments/Website";
  * not sign-ups, and writing every claim to clear their own compliance
  * review.
  *
- * Every moment is set inside one fictional company, Ledgerwick (business
+ * Every moment is set inside one fictional company, Tolvane (business
  * checking, cards and bill pay for small businesses), and follows one
- * applicant, Amara Okafor Design LLC, from search to first payment. No
+ * applicant, Tallgrass & Ink Studio LLC, from search to first payment. No
  * real bank or processor is drawn, and no compliance claim is made: review
  * and sign-off belong to the company's own team. No figure here is a
  * result.

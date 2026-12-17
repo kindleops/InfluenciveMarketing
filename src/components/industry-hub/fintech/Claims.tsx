@@ -10,7 +10,7 @@ import s from "./claims.module.css";
  * where it is in use; the ads, the site, the emails and the app listing all
  * draw on the same lines, so a claim is reviewed once and changed in one
  * place. The visitor filters by channel. Sign-off belongs to the
- * company's own compliance team; the library keeps the record. Ledgerwick
+ * company's own compliance team; the library keeps the record. Tolvane
  * is fictional.
  */
 
@@ -18,10 +18,10 @@ type Channel = "Ads" | "Website" | "Email" | "App store" | "Agent";
 const CHANNELS: (Channel | "All")[] = ["All", "Ads", "Website", "Email", "App store", "Agent"];
 
 const CLAIMS: { text: string; status: "Approved" | "In review" | "Changes asked"; note: string; used: Channel[] }[] = [
-  { text: "No monthly fee.", status: "Approved", note: "Tue, Apr 6 · K. Brandt", used: ["Ads", "Website", "Email", "App store"] },
-  { text: "Pay your crew by ACH for free.", status: "Approved", note: "Tue, Apr 6 · K. Brandt", used: ["Ads", "Website"] },
-  { text: "Every fee is listed on one page.", status: "Approved", note: "Fri, Mar 26 · K. Brandt", used: ["Website", "Email", "Agent"] },
-  { text: "Held payments are checked by a person before release.", status: "Approved", note: "Mon, Mar 15 · L. Ortiz", used: ["Agent", "Website"] },
+  { text: "No monthly fee.", status: "Approved", note: "Tue, Apr 7 · K. Brandt", used: ["Ads", "Website", "Email", "App store"] },
+  { text: "Pay your crew by ACH for free.", status: "Approved", note: "Tue, Apr 7 · K. Brandt", used: ["Ads", "Website"] },
+  { text: "Every fee is listed on one page.", status: "Approved", note: "Fri, Mar 27 · K. Brandt", used: ["Website", "Email", "Agent"] },
+  { text: "Held payments are checked by a person before release.", status: "Approved", note: "Mon, Mar 16 · L. Ortiz", used: ["Agent", "Website"] },
   { text: "Open an account in ten minutes.", status: "In review", note: "Needs the median time from the product", used: ["Ads"] },
   { text: "The safest way to pay contractors.", status: "Changes asked", note: "Not supportable as written", used: [] },
 ];
@@ -32,7 +32,7 @@ export function Claims() {
   return (
     <article ref={ref} className={s.lib} data-stage={state} aria-label="The approved claims library">
       <header className={s.head}>
-        <p className={s.house}>Ledgerwick · Claims library</p>
+        <p className={s.house}>Tolvane · Claims library</p>
         <p className={s.count}>
           <b>4</b> approved · <b>1</b> in review · <b>1</b> sent back
         </p>

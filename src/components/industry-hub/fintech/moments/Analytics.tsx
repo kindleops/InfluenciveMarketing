@@ -21,10 +21,10 @@ const FUNNEL = [
   { step: "First deposit", n: 1388 },
 ];
 const CHANNELS = [
-  { name: "Partner referrals", cost: 92 },
-  { name: "Search", cost: 118 },
-  { name: "Social", cost: 164 },
-  { name: "Podcasts", cost: 210 },
+  { name: "Partner referrals", cost: 92, funded: 412 },
+  { name: "Search", cost: 118, funded: 538 },
+  { name: "Social", cost: 164, funded: 286 },
+  { name: "Podcasts", cost: 210, funded: 152 },
 ];
 
 export function Analytics() {
@@ -32,7 +32,7 @@ export function Analytics() {
     <div className={`${u.app} ${s.app}`}>
       <header className={s.head}>
         <span className={s.title}>Activation report</span>
-        <span className={s.range}>Apr 1 to Apr 18 · all channels</span>
+        <span className={s.range}>Apr 2 to Apr 19 · all channels</span>
       </header>
       <div className={s.body}>
         <section className={s.panel}>
@@ -50,6 +50,23 @@ export function Analytics() {
               </li>
             ))}
           </ul>
+          <div className={s.why}>
+            <p>Where they stopped, at linking a bank</p>
+            <ul role="list">
+              <li>
+                <span>Bank login screen</span>
+                <b>512</b>
+              </li>
+              <li>
+                <span>Chose a bank, then left</span>
+                <b>214</b>
+              </li>
+              <li>
+                <span>Error from the bank</span>
+                <b>136</b>
+              </li>
+            </ul>
+          </div>
           <div className={`${s.tip} ${m.pop}`} style={at(1450, 320)}>
             <b>862 stopped at linking a bank</b>
             <span>Most came from Social; most stopped on the bank login screen.</span>
@@ -61,7 +78,10 @@ export function Analytics() {
           <ul className={s.costs} role="list">
             {CHANNELS.map((c, i) => (
               <li key={c.name}>
-                <span>{c.name}</span>
+                <span className={s.ch}>
+                  {c.name}
+                  <small>{c.funded} funded</small>
+                </span>
                 <span className={s.costTrack}>
                   <span className={`${s.cost} ${m.grow}`} style={{ ...at(300 + i * 70, 600), width: `${(c.cost / 210) * 100}%` } as CSSProperties} />
                 </span>

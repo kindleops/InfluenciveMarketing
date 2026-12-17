@@ -30,6 +30,7 @@
 .askHead { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
 .askSubject { font-size: 0.9375rem; font-weight: 620; }
 .askBody { font-size: 0.8125rem; line-height: 1.55; }
+.attach { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); font-size: 0.75rem; color: var(--u-soft); }
 .sendBtn { align-self: flex-start; margin-top: auto; background: #c2461f; }
 
 @container moment (max-width: 760px) {
@@ -43,7 +44,9 @@
   .docs li { grid-template-columns: auto minmax(0, 1fr); padding: 6px 0; }
   .read { display: none; }
   .docs li:last-child .read { display: block; grid-column: 2; }
+  .docs li:nth-child(3), .docs li:nth-child(4) { display: none; }
   .decide { display: none; }
   .ask { padding: 10px 12px; gap: 6px; }
-  .askBody { display: none; }
+  .askBody, .attach { display: none; }
 }
+.nw { white-space: nowrap; }

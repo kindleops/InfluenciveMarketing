@@ -22,8 +22,15 @@
 .tip { margin-top: auto; padding: 10px 12px; border-radius: 8px; background: #1c1f24; color: #f2f3f5; box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.6); }
 .tip b { display: block; font-weight: 600; }
 .tip span { font-size: 0.75rem; color: #c9ccd2; }
-.costs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.costs li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
+.costs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ch { display: flex; flex-direction: column; }
+.ch small { font-size: 0.75rem; color: var(--u-soft); }
+.why { margin: 14px 0 12px; }
+.why p { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 4px; }
+.why ul { list-style: none; margin: 0; padding: 0; }
+.why li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--u-line); font-size: 0.8125rem; }
+.why b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.costs li { display: grid; grid-template-columns: 118px minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
 .costs b { text-align: right; font-variant-numeric: tabular-nums; }
 .costTrack { height: 8px; border-radius: 4px; background: #f1f2f4; overflow: hidden; }
 .cost { display: block; height: 100%; border-radius: 4px; background: #8a96ad; }
@@ -44,5 +51,5 @@
   .funnel { gap: 8px; }
   .funnel li { grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 8px; }
   .tip { margin-top: 10px; }
-  .testLine { display: none; }
+  .testLine, .why { display: none; }
 }

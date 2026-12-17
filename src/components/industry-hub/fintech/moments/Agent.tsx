@@ -8,7 +8,7 @@ import s from "./agent.module.css";
  * AI agents for a fintech: a support agent answers a customer whose
  * payment is on hold. It reads the account, finds why, and drafts a plain
  * answer; it never decides on the payment itself. That stays with the risk
- * team, and a person approves the reply before it goes. Ledgerwick and its
+ * team, and a person approves the reply before it goes. Tolvane and its
  * customers are fictional.
  */
 
@@ -25,7 +25,7 @@ export function Agent() {
         <p className={s.railHead}>Support · Open</p>
         <ul role="list" className={s.threads}>
           <li data-on="">
-            <b>Amara Okafor</b>
+            <b>Amara O.</b>
             <span>Payment on hold</span>
           </li>
           <li>
@@ -45,10 +45,10 @@ export function Agent() {
 
       <div className={s.thread}>
         <header className={s.head}>
-          <Mono name="Amara Okafor" tint="#f1e3dc" ink="#7a2d14" />
+          <Mono name="Amara O." tint="#f1e3dc" ink="#7a2d14" />
           <span>
-            <b>Amara Okafor</b>
-            <small>Amara Okafor Design LLC · in-app chat</small>
+            <b>Amara O.</b>
+            <small>Tallgrass &amp; Ink Studio LLC · in-app chat</small>
           </span>
         </header>
         <div className={s.messages}>

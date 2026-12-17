@@ -10,7 +10,7 @@ import s from "./paid.module.css";
  * platform. The goal moves from sign-ups to funded accounts (an event the
  * product sends back), the bid follows it, and the ad beside it is built
  * only from claims the company's compliance team has approved. Nothing has
- * run yet: this is the setup, not a result. Ledgerwick is fictional.
+ * run yet: this is the setup, not a result. Tolvane is fictional.
  */
 
 const GOALS = [
@@ -25,7 +25,7 @@ export function Paid() {
       <header className={`${u.bar} ${s.bar}`}>
         <span className={s.acct}>
           <span className={s.dot} aria-hidden="true">L</span>
-          Ledgerwick
+          Tolvane
         </span>
         <span className={s.crumb}>Campaigns › Search · Business checking · US</span>
         <span className={`${u.tag} ${u.push}`} data-t="ok">
@@ -90,25 +90,25 @@ export function Paid() {
           <p className={s.boxHead}>Ad preview</p>
           <div className={s.ad}>
             <p className={s.sponsored}>Sponsored</p>
-            <p className={s.adUrl}>ledgerwick.example/business-checking</p>
-            <p className={s.adTitle}>Business Checking With No Monthly Fee | Ledgerwick</p>
+            <p className={s.adUrl}>tolvane.example/business-checking</p>
+            <p className={s.adTitle}>No-Fee Business Checking | Tolvane</p>
             <p className={s.adBody}>Pay your crew by ACH for free. Every fee is listed on one page. Open an account online.</p>
           </div>
           <p className={s.boxHead}>Built from approved claims</p>
           <ul className={s.claims} role="list">
             <li>
               <Ic n="check" size={13} />
-              &ldquo;No monthly fee&rdquo;
-              <span>Approved Apr 6</span>
+              <b>&ldquo;No monthly fee&rdquo;</b>
+              <span>Approved Apr 7</span>
             </li>
             <li>
               <Ic n="check" size={13} />
-              &ldquo;Pay your crew by ACH for free&rdquo;
-              <span>Approved Apr 6</span>
+              <b>&ldquo;Pay your crew by ACH for free&rdquo;</b>
+              <span>Approved Apr 7</span>
             </li>
             <li className={m.rise} style={at(1900)}>
               <Ic n="clock" size={13} />
-              &ldquo;Open in ten minutes&rdquo;
+              <b>&ldquo;Open in ten minutes&rdquo;</b>
               <span className={s.held}>Held for review</span>
             </li>
           </ul>

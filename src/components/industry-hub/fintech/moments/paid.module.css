@@ -43,7 +43,9 @@
 .claims { list-style: none; margin: 0; padding: 0; }
 .claims li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--u-line); }
 .claims li svg { color: #1f7a45; }
-.claims li span { grid-column: 2; font-size: 0.75rem; color: var(--u-soft); }
+.claims li svg { grid-row: 1; }
+.claims li b { grid-column: 2; grid-row: 1; font-weight: 500; }
+.claims li span { grid-column: 2; grid-row: 2; font-size: 0.75rem; color: var(--u-soft); }
 .claims .held { color: #6b4708; }
 .claims li:last-child svg { color: #6b4708; }
 

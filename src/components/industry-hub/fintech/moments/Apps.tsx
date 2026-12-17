@@ -9,11 +9,11 @@ import s from "./apps.module.css";
  * over the business's own limit needs a second approver. The second owner
  * approves; the payment is scheduled, and beside it the platform's record
  * of what happened, written once and kept (the back end, in plain words).
- * Ledgerwick and its customers are fictional.
+ * Tolvane and its customers are fictional.
  */
 
 const EVENTS = [
-  { t: "10:42:07", what: "Approval recorded", who: "Jon Okafor, owner", at: 1550 },
+  { t: "10:42:07", what: "Approval recorded", who: "Jon R., co-owner", at: 1550 },
   { t: "10:42:07", what: "Limit rule satisfied", who: "Two of two approvers", at: 1700 },
   { t: "10:42:08", what: "Ledger entries posted", who: "Debit operating, credit payable", at: 1850 },
   { t: "10:42:08", what: "ACH batch queued", who: "Next cutoff 4:00 pm CT", at: 2000 },
@@ -25,7 +25,7 @@ export function Apps() {
       <nav className={s.side} aria-hidden="true">
         <span className={s.logo}>
           <span className={s.glyph} />
-          Ledgerwick
+          Tolvane
         </span>
         <span>
           <Ic n="home" size={14} /> Home
@@ -66,25 +66,25 @@ export function Apps() {
             </div>
             <div>
               <dt>Arrives</dt>
-              <dd>Thu, Apr 22</dd>
+              <dd>Thu, Apr 23</dd>
             </div>
             <div>
               <dt>Memo</dt>
-              <dd>Hollow Oak job, phase 2</dd>
+              <dd>Hollow Oak, phase 2</dd>
             </div>
           </dl>
           <div className={s.approvers}>
             <p className={u.h}>Over $5,000 needs two approvers</p>
             <p className={s.approver}>
               <Done />
-              Amara Okafor <span>approved 9:58 am</span>
+              Amara O. <span>approved 9:58 am</span>
             </p>
             <p className={s.approver}>
               <span className={u.stack}>
                 <span className={`${s.wait} ${m.out}`} style={at(1450, 160)} aria-hidden="true" />
                 <Done className={m.pop} style={at(1500, 300)} />
               </span>
-              Jon Okafor
+              Jon R.
               <span className={u.stack}>
                 <span className={m.out} style={at(1450, 160)}>
                   waiting
@@ -102,12 +102,29 @@ export function Apps() {
                   Approve payment
                 </span>
                 <span className={m.swap} style={at(1500)}>
-                  Scheduled for Thu, Apr 22
+                  Scheduled for Thu, Apr 23
                 </span>
               </span>
             </span>
           </span>
         </div>
+        <p className={s.qHead}>Also waiting</p>
+        <ul role="list" className={s.queue}>
+          <li>
+            <span>
+              <b>Lumber yard invoice 2231</b>
+              <small>Bill · due Fri, Apr 24</small>
+            </span>
+            <span>$2,140.00</span>
+          </li>
+          <li>
+            <span>
+              <b>Weekly crew pay</b>
+              <small>6 contractors · Fri, Apr 24</small>
+            </span>
+            <span>$11,480.00</span>
+          </li>
+        </ul>
       </section>
 
       <div className={s.log}>

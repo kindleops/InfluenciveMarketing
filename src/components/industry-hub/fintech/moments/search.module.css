@@ -42,7 +42,7 @@
 }
 .cited b { font-size: 1.125rem; font-weight: 650; }
 .cmsFoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; }
-.date { font-size: 0.75rem; color: #5c6069; }
+.date { font-size: 0.75rem; color: #5c6069; white-space: nowrap; }
 .update { min-height: 32px; }
 
 @container moment (max-width: 760px) {

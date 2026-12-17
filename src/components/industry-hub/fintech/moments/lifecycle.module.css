@@ -26,7 +26,7 @@
 .steps li[data-on]::before { background: var(--u-accent); }
 .when { grid-column: 1; font-size: 0.75rem; color: var(--u-soft); }
 .what { grid-column: 1; font-weight: 550; }
-.steps li > :last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.steps li > .state { grid-column: 2; grid-row: 1 / 3; align-self: center; }
 
 .mail { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px; background: #e9e8e4; }
 .mailMeta { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; font-size: 0.75rem; color: var(--u-soft); }

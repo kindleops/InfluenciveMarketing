@@ -9,7 +9,7 @@ import s from "./website.module.css";
  * customer opens an account. The applicant chooses what the business will
  * spend, continues, and the next step (identity) arrives with a plain line
  * on what it takes. Beside it, the card they are applying for and the fees,
- * written out. Ledgerwick and the applicant are fictional.
+ * written out. Tolvane and the applicant are fictional.
  */
 
 const SPEND = ["Under $10k", "$10k to $50k", "Over $50k"];
@@ -20,7 +20,7 @@ export function Website() {
       <header className={u.bar}>
         <span className={`${u.brand} ${s.brand}`}>
           <span className={s.glyph} aria-hidden="true" />
-          Ledgerwick
+          Tolvane
         </span>
         <span className={`${u.nav} ${s.nav}`}>
           <span>Checking</span>
@@ -46,11 +46,11 @@ export function Website() {
               <div className={s.row2}>
                 <span className={u.field}>
                   <span className={u.label}>Legal business name</span>
-                  <span className={u.input}>Amara Okafor Design LLC</span>
+                  <span className={u.input}>Tallgrass &amp; Ink Studio LLC</span>
                 </span>
                 <span className={u.field}>
                   <span className={u.label}>Business type</span>
-                  <span className={u.input}>Single-member LLC</span>
+                  <span className={u.input}>Multi-member LLC</span>
                 </span>
               </div>
               <span className={u.field}>
@@ -100,10 +100,10 @@ export function Website() {
 
         <div className={s.side}>
           <div className={s.card} aria-hidden="true">
-            <span className={s.cardName}>Ledgerwick</span>
+            <span className={s.cardName}>Tolvane</span>
             <span className={s.chip} />
             <span className={s.cardHolder}>
-              <span className={m.fade} style={at(200, 500)}>AMARA OKAFOR DESIGN LLC</span>
+              <span className={m.fade} style={at(200, 500)}>TALLGRASS &amp; INK STUDIO LLC</span>
             </span>
             <span className={s.cardKind}>Debit</span>
           </div>
