@@ -101,7 +101,7 @@ test.describe("home page", () => {
     // …and a visitor can jump to any stage, which pauses it there.
     await stages.getByRole("button", { name: "Permissions" }).click();
     const engine = page.getByRole("group", { name: /Example run/ });
-    await expect(engine.getByText("email.send")).toBeVisible();
+    await expect(engine.getByText("email.send", { exact: true })).toBeVisible();
     await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
     // Its stages show real records: the contact it read and the Slack
@@ -194,7 +194,9 @@ test.describe("home page", () => {
     await brief.click();
     await expect(brief).toHaveAttribute("aria-pressed", "true");
     const briefs = panel.getByRole("region", { name: "Example work: Research briefs" });
-    await expect(briefs).toContainText("The rep edits and owns the brief.");
+    await expect(briefs).toBeVisible();
+    // The person it answers to is named once, on the chosen job.
+    await expect(brief.getByText("The rep edits and owns the brief.")).toBeVisible();
     await expect(panel.getByRole("region")).toHaveCount(1);
     await expect(briefs.getByRole("button", { name: "Pause the example" })).toBeVisible();
     await expect(briefs.locator("li")).toHaveCount(3);
