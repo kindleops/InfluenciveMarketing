@@ -1,23 +1,23 @@
 /*
- * The paper section of /services/paid-media: the monthly account on the
- * left, the argument beside it. Type and spacing from
- * docs/creative/VISUAL-SYSTEM.md; the sheet uses the board's warm ink and
- * the fictional brand's wordmark, so it reads as the same client's paperwork.
+ * The paper section of /services/paid-media. Not a document beside a column
+ * of text: the argument opens the section across the top (the heading at
+ * the left, its sentence at the right), the month's account is laid across
+ * the page's width under it as a landscape sheet, and the channels are its
+ * foot. Type and spacing from docs/creative/VISUAL-SYSTEM.md; the sheet uses
+ * the board's warm ink and the fictional brand's wordmark, so it reads as
+ * the same client's paperwork.
  */
-/* The account leads, at the left, and the argument is set as its margin. */
 .spread {
   display: grid;
-  grid-template-columns: minmax(0, 620fr) minmax(0, 420fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "doc intro"
-    "doc more";
-  column-gap: clamp(40px, 6vw, 96px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(32px, 4vw, 56px);
 }
-.intro { grid-area: intro; }
-.doc { grid-area: doc; }
-.more { grid-area: more; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
 .h2 {
   font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
   font-weight: 560;
@@ -35,23 +35,26 @@
   letter-spacing: -0.012em;
 }
 .body {
-  margin-top: 16px;
+  margin-top: 0;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--k-ink-2);
   max-width: 46ch;
   text-wrap: pretty;
 }
+/* The sheet's foot: the two channels side by side, set under the account like its distribution note. */
 .channels {
-  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 6vw, 96px);
+  margin: 0;
+  padding-top: 18px;
   border-top: 1px solid var(--k-line);
 }
 .channels > div {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   gap: 4px 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--k-line);
 }
 .channels dt { font-weight: 560; color: var(--k-ink); }
 .channels dd { margin: 0; color: var(--k-ink-2); line-height: 1.5; }
@@ -134,6 +137,33 @@
 }
 .spend span:first-child { color: var(--a-ink-2); }
 .spend span:last-child { font-size: 1.25rem; font-weight: 560; letter-spacing: -0.01em; }
+
+/*
+ * Wide screens: the account is a landscape sheet. The month's figure, its
+ * bar and the note on the left; the two counts, line by line, on the right.
+ */
+@media (min-width: 901px) {
+  .sheet.sheetTop {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "head head"
+      "spend table"
+      "recon table"
+      "foot table";
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+  .sheetTop .head { grid-area: head; }
+  .sheetTop .spend { grid-area: spend; flex-direction: column; align-items: flex-start; gap: 2px; border-bottom: 0; padding-bottom: 6px; }
+  .sheetTop .spend span:last-child { font-size: 2.25rem; letter-spacing: -0.025em; line-height: 1.1; }
+  .sheetTop .recon { grid-area: recon; padding-bottom: 22px; }
+  .sheetTop .table { grid-area: table; align-self: start; margin-top: 8px; }
+  .sheetTop .foot { grid-area: foot; align-self: end; }
+  /* A wide sheet turns less for the same lift at its corner. */
+  .stage[data-seen] .under { transform: translate(16px, -14px) rotate(0.7deg); }
+  .sheet.sheetTop { transform: translateY(12px) rotate(-0.6deg); }
+}
 
 /*
  * The month in one bar. It opens at the platforms' claim (solid, full) and,
@@ -241,17 +271,27 @@
   .group { transition: none; }
 }
 
+@media (min-width: 901px) and ((scripting: none) or (prefers-reduced-motion: reduce)) {
+  .under { transform: translate(16px, -14px) rotate(0.7deg); }
+}
+
 @media (max-width: 900px) {
-  .spread {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: "intro" "doc" "more";
-    row-gap: 28px;
-  }
-  .channels { margin-top: 0; }
+  .spread { row-gap: 28px; }
+  .intro { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .channels { grid-template-columns: minmax(0, 1fr); padding-top: 0; border-top: 0; }
+  .channels > div { padding: 14px 0; border-bottom: 1px solid var(--k-line); }
+  .channels > div:first-child { border-top: 1px solid var(--k-line); }
 }
 @media (max-width: 640px) {
   .channels > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .head { flex-direction: column; gap: 10px; }
   .meta { justify-items: start; text-align: left; }
   .table thead th + th,
@@ -260,4 +300,13 @@
   .under { inset: 12px 12px 0 0; }
   .stage[data-seen] .under { transform: translate(10px, -10px) rotate(1.4deg); }
   .sub th { padding-left: 10px; }
+}
+/* Narrow phones: the sheet gives its margins to the figures, so no line wraps into a column of single words. */
+@media (max-width: 360px) {
+  .sheet { padding: 20px 16px; }
+  .table thead th + th,
+  .table td + td { padding-left: 10px; }
+  .sub th { padding-left: 8px; white-space: nowrap; }
+  .reconLabels { flex-wrap: wrap; gap: 2px 12px; }
+  .reconLabels span { white-space: nowrap; }
 }

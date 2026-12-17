@@ -11,13 +11,17 @@ import s from "./board.module.css";
  * the campaign show the work: equal budgets in week 1, the weak ad recut and
  * its money moved by week 3, the budget raised by week 6.
  *
- * The first frame (week 1) is complete in the server HTML. When the board is
- * first seen it moves once to week 3; after that the visitor is in control.
- * Reduced motion: the board rests on week 3 at once (the result, not the
- * starting point), nothing moves on its own and changes are immediate.
+ * `start` is the week the server HTML shows. The hero renders the board
+ * twice (HeroBoard.tsx): from week 1 for visitors who see motion, and from
+ * week 3 (the result, not the starting point) for reduced motion and no
+ * scripting, so each first frame is already the right one.
+ *
+ * From week 1, when the board is first seen it moves once to week 3; after
+ * that the visitor is in control. Reduced motion: nothing moves on its own
+ * and changes are immediate.
  */
 
-type Stage = "launch" | "learn" | "scale";
+export type Stage = "launch" | "learn" | "scale";
 type Slot = "story" | "feed" | "search";
 
 type Line = { spend: number; cost: number | null; tag?: string };
@@ -140,9 +144,9 @@ function SearchThumb() {
   );
 }
 
-export function CreativeBoard() {
+export function CreativeBoard({ start = "launch" }: { start?: Stage }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [stage, setStage] = useState<Stage>("launch");
+  const [stage, setStage] = useState<Stage>(start);
   const [shown, setShown] = useState<Slot>("story");
   const touched = useRef(false);
   const root = useRef<HTMLElement>(null);
