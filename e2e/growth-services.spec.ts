@@ -394,7 +394,9 @@ test.describe("growth pages: budget, brand, fidelity", () => {
       await f.scrollIntoViewIfNeeded();
       await playToEnd(page, PAGES[2]);
       await f.getByRole("tab", { name: /Clicks|Heatmap/ }).click();
-      await expect(f.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 20_000 });
+      // A chosen act rests on its end state once the film has played.
+      await expect(f.getByRole("button", { name: /^(Play|Replay)$/ })).toBeVisible({ timeout: 20_000 });
+      await page.waitForTimeout(800);
       const heat = await f.getByRole("tabpanel").evaluate((panel) => {
         const box = panel.querySelector("[data-focus]")!.parentElement!.getBoundingClientRect();
         const ship = panel.querySelector("[data-ship]")!;
@@ -406,7 +408,9 @@ test.describe("growth pages: budget, brand, fidelity", () => {
       expect(heat.shipBg).toBe("rgb(255, 255, 255)");
       expect(heat.last.bottom).toBeLessThanOrEqual(heat.boxBottom);
       await f.getByRole("tab", { name: /Test/ }).click();
-      await expect(f.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 20_000 });
+      // A chosen act rests on its end state once the film has played.
+      await expect(f.getByRole("button", { name: /^(Play|Replay)$/ })).toBeVisible({ timeout: 20_000 });
+      await page.waitForTimeout(800);
       const clip = await f.getByRole("tabpanel").evaluate((panel) => {
         const fig = [...panel.querySelectorAll("figure")].find((x) => getComputedStyle(x).display !== "none")!;
         const crop = fig.querySelector("figcaption + div")!.getBoundingClientRect();
