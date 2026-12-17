@@ -1,0 +1,50 @@
+/* The brokerage's guide on the left, nearer the viewer; the engine behind it on the right. */
+.wrap { background: #eceef1; }
+.serp { position: absolute; inset: 0 0 0 34%; border-left: 1px solid #e3e6ea; }
+.guide {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 20px;
+  bottom: 22px;
+  width: 38%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fbfaf7;
+  color: #1d2226;
+  box-shadow: 0 0 0 1px rgb(29 34 38 / 0.08), 0 24px 48px -24px rgb(29 34 38 / 0.45), 0 2px 6px rgb(29 34 38 / 0.08);
+}
+.photo { display: block; width: 100%; height: 34%; flex: none; }
+.gBody { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 14px; min-height: 0; flex: 1; }
+.kicker { font-size: 0.75rem; color: #59606a; }
+.gTitle { font-family: var(--font-editorial), Georgia, serif; font-size: 1.625rem; line-height: 1.05; }
+.facts { list-style: none; margin: 0; padding: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid rgb(29 34 38 / 0.08); font-size: 0.8125rem; }
+.facts span { color: #59606a; }
+.facts b { font-weight: 600; }
+.started { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding: 8px 10px; border-radius: 8px; background: #e6efe9; color: #1d3a32; font-size: 0.75rem; }
+.started b { font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.pack { margin-top: 14px; padding: 10px 12px; border-radius: 12px; box-shadow: 0 0 0 1px #e3e6ea; }
+.packH { font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
+.place { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #e3e6ea; }
+.place b { display: block; font-weight: 600; color: #1a46c4; font-size: 0.875rem; }
+.place:not([data-own]) b { color: #3d434c; }
+.place small { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: #555b64; }
+.place small svg { color: #b06d00; fill: #b06d00; }
+.dir { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #eef2fb; color: #1a46c4; flex: none; }
+
+@container moment (max-width: 600px) {
+  .wrap { display: flex; flex-direction: column; }
+  .serp { position: relative; inset: auto; flex: 1; border-left: 0; }
+  .guide { position: relative; inset: auto; width: auto; margin: 10px 10px 0; flex-direction: row; flex: none; }
+  .photo { width: 34%; height: auto; }
+  .gBody { padding: 8px 10px; gap: 4px; }
+  .gTitle { font-size: 1.25rem; }
+  .facts { display: none; }
+  .started { margin-top: 2px; padding: 6px 8px; }
+  .pack .place:not([data-own]), .packH { display: none; }
+  .pack { margin-top: 8px; padding: 2px 10px; }
+  .pack .place { border-top: 0; }
+}

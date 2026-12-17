@@ -1,0 +1,49 @@
+/* A CRM's workflow builder: a dotted canvas, steps as cards on a line, the run in a side panel. */
+.app {
+  --u-bg: #f6f6f3;
+  --u-ink: #1d2226;
+  --u-soft: #59606a;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.name { font-weight: 550; }
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); min-height: 0; }
+.canvas {
+  list-style: none;
+  margin: 0;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-image: radial-gradient(rgb(29 34 38 / 0.14) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.node { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid #24493f; background: #fff; }
+.node:not(:last-child)::after { content: ""; position: absolute; left: 25px; top: 100%; width: 1.5px; height: 12px; background: #8f969e; }
+.icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #e6efe9; color: #24493f; }
+.text b { display: block; font-weight: 600; }
+.text small { display: block; font-size: 0.75rem; color: var(--u-soft); }
+.tick { display: inline-flex; }
+.run { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-left: 1px solid rgb(29 34 38 / 0.08); background: #fff; min-width: 0; }
+.rh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.who b { display: block; font-size: 0.9375rem; font-weight: 650; }
+.who small { font-size: 0.75rem; color: var(--u-soft); }
+.read { margin: 0; }
+.read div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid rgb(29 34 38 / 0.08); }
+.read dt { color: var(--u-soft); }
+.read dd { margin: 0; font-weight: 550; }
+.sms { padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #f1f0ec; font-size: 0.8125rem; line-height: 1.45; }
+.next { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+
+@container moment (max-width: 600px) {
+  .name { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .canvas { padding: 10px 12px; gap: 8px; }
+  .node { padding: 5px 10px; }
+  .text small { display: none; }
+  .icon { width: 24px; height: 24px; }
+  .node:not(:last-child)::after { height: 8px; }
+  .run { border-left: 0; border-top: 1px solid rgb(29 34 38 / 0.08); padding: 10px 12px; gap: 6px; }
+  .rh, .read, .next { display: none; }
+}

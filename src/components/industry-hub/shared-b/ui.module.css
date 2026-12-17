@@ -132,7 +132,7 @@
 .mono { font-variant-numeric: tabular-nums; }
 
 /* Two states in one place: the one before and the one after (m.out / m.swap). */
-.stack { display: inline-grid; }
+.stack { display: inline-grid; justify-items: start; }
 .stack > * { grid-area: 1 / 1; }
 
 /* A check mark in a ring, for done work. */
