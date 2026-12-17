@@ -124,6 +124,9 @@
   container-type: inline-size;
   height: 748px;
   overflow: hidden;
+  /* Clipped, never scrolled: focusing a step card off to the side must not
+     pan the stage under the camera. */
+  overflow: clip;
   perspective: 1600px;
 }
 @media (max-width: 720px) {
@@ -704,4 +707,61 @@
   .layer[data-role="out"] {
     animation: none;
   }
+}
+
+/* ---- Step cards are buttons: a step brings its tool back on screen. ---- */
+.card {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  border: 0;
+}
+.card .says {
+  display: block;
+}
+.node[data-state="idle"] .card:hover {
+  opacity: 0.6;
+}
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Featured (the homepage): a larger window on the app --------------- */
+.theater[data-featured] .stage {
+  height: 868px;
+}
+.theater[data-featured] .screens {
+  top: 112px;
+  width: min(1000px, 86cqw);
+  height: 452px;
+}
+.theater[data-featured] .track {
+  top: 604px;
+}
+@media (max-width: 720px) {
+  .theater[data-featured] .stage {
+    height: 772px;
+  }
+  .theater[data-featured] .screens {
+    top: 60px;
+    width: calc(100cqw - 20px);
+    height: 450px;
+  }
+  .theater[data-featured] .track {
+    top: 540px;
+  }
+}
+.theater[data-featured] .flowSummary {
+  display: none;
+}
+.theater[data-featured][data-still] .stage {
+  height: auto;
+}
+.theater[data-featured][data-still] .screens {
+  top: 0;
 }

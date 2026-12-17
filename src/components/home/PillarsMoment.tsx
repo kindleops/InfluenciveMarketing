@@ -133,7 +133,6 @@ function Scene({ id }: { id: string }) {
           <line key={x} x1={x} x2={x} y1="0" y2="120" />
         ))}
       </svg>
-      <span className={s.growNote}>Illustrative curve · no data</span>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { SCREENS } from "@/content/flow-screens";
 import { ScreenWindow } from "./Screens";
 import { Director, scriptMs } from "./Director";
 import { PLAY_FLOW_EVENT } from "./play";
+import { SlackMark } from "./SlackMark";
 import s from "./theater.module.css";
 
 /*
@@ -35,6 +36,7 @@ function brandOf(sys: FlowSystem) {
 }
 
 function Mark({ sys, size = 22 }: { sys: FlowSystem; size?: number }) {
+  if (sys.name === "Slack") return <SlackMark size={size} />;
   if (sys.logo) return <BrandLogo slug={sys.logo} size={size} />;
   return (
     <span className={s.mono} data-ai={sys.mono === "AI" || undefined}>
@@ -50,7 +52,17 @@ function stamp(base: number, offset: number) {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}:${String(d.getUTCSeconds()).padStart(2, "0")}.${String(d.getUTCMilliseconds()).padStart(3, "0")}`;
 }
 
-export function FlowTheater({ flows, label = "Automation examples" }: { flows: Flow[]; label?: string }) {
+/**
+ * `featured` is the homepage's stage: a larger window on the app, a pace
+ * about 28 percent quicker than the library's, and no caption lines (the
+ * page carries its own context). Off by default, so other pages are as they were.
+ */
+const FEATURED_PACE = 0.72;
+
+export function FlowTheater({ flows, label = "Automation examples", featured = false }: { flows: Flow[]; label?: string; featured?: boolean }) {
+  const pace = featured ? FEATURED_PACE : 1;
+  // A step chosen by hand while the theater is still (reduced motion).
+  const [pick, setPick] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const [f, setF] = useState(0);
@@ -80,7 +92,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
     const current = flow.steps[Math.min(step, n - 1)];
     const sc = SCREENS[flow.id]?.[step - 1];
     const base = current.kind === "human" ? HUMAN_MS : STEP_MS;
-    const wait = step >= n ? END_MS : step === 0 ? 700 : Math.max(base, sc ? scriptMs(sc) : 0);
+    const wait = Math.round((step >= n ? END_MS : step === 0 ? 700 : Math.max(base, sc ? scriptMs(sc) : 0)) * pace);
     const t = setTimeout(() => {
       if (step >= n) {
         setF((x) => (x + 1) % flows.length);
@@ -88,11 +100,12 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
       } else setStep(step + 1);
     }, wait);
     return () => clearTimeout(t);
-  }, [step, playing, visible, still, flow, n, flows.length]);
+  }, [step, playing, visible, still, flow, n, flows.length, pace]);
 
   const choose = useCallback(
     (i: number) => {
       setF(i);
+      setPick(null);
       setStep(still ? flows[i].steps.length : 0);
     },
     [still, flows],
@@ -124,7 +137,13 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
   const active = Math.min(Math.max(step - 1, 0), n - 1);
   // The window shows the tool the work is in; the one before recedes.
   const screens = SCREENS[flow.id] ?? [];
-  const shownIdx = still ? n - 1 : active;
+  const shownIdx = still ? (pick ?? n - 1) : active;
+  // A step card brings its tool back on screen; while playing, the run
+  // carries on from there.
+  const jump = (i: number) => {
+    if (still) setPick(i);
+    else setStep(i + 1);
+  };
   const curKey = `${flow.id}:${shownIdx}`;
   const [layers, setLayers] = useState<{ cur: string; prev: string | null }>({ cur: curKey, prev: null });
   useEffect(() => {
@@ -143,7 +162,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-featured={featured || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -192,30 +211,30 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
       </div>
 
       {/* Stage: the camera follows the active system. */}
-      <div className={s.stage} aria-hidden="true">
-        <div className={s.floor} />
-        <div className={s.headline}>
+      <div className={s.stage}>
+        <div className={s.floor} aria-hidden="true" />
+        <div className={s.headline} aria-hidden="true">
           <span className={s.flowTitle}>{flow.title}</span>
           <span className={s.flowSummary}>{flow.summary}</span>
         </div>
-        <div className={s.screens}>
+        <div className={s.screens} aria-hidden="true">
           {layers.prev && layers.prev !== layers.cur && layerOf(layers.prev) && (
             <div className={s.layer} data-role="out" key={`out-${layers.prev}`}>
-              <Director screen={layerOf(layers.prev)!.sc} still>
+              <Director screen={layerOf(layers.prev)!.sc} still pace={pace}>
                 <ScreenWindow sys={layerOf(layers.prev)!.sys} screen={layerOf(layers.prev)!.sc} />
               </Director>
             </div>
           )}
           {screens[shownIdx] && (
             <div className={s.layer} data-role="in" key={`in-${curKey}`}>
-              <Director screen={screens[shownIdx]} still={still || !playing}>
+              <Director screen={screens[shownIdx]} still={still || !playing} pace={pace}>
                 <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} />
               </Director>
             </div>
           )}
-          <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>
+          {!featured && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
-        <div className={s.track} style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties} key={flow.id}>
+        <div className={s.track} style={{ "--i": still ? (n - 1) / 2 : active, "--n": n } as CSSProperties} key={flow.id} role="group" aria-label={`Steps of ${flow.title}`}>
           {flow.steps.map((st, i) => {
             const state = still || i < active || (done && i === active) ? "done" : i === active && step > 0 ? "active" : "idle";
             return (
@@ -225,8 +244,14 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
                     {i === active && !still && step > 0 && <i className={s.packet} key={`${flow.id}-${i}`} />}
                   </span>
                 )}
-                <div className={s.card}>
-                  <div className={s.cardHead}>
+                <button
+                  type="button"
+                  className={s.card}
+                  onClick={() => jump(i)}
+                  aria-label={`Step ${i + 1}, ${st.sys.name}: ${st.says}`}
+                  aria-pressed={i === shownIdx}
+                >
+                  <span className={s.cardHead} aria-hidden="true">
                     <span className={s.logo}>
                       <Mark sys={st.sys} />
                     </span>
@@ -235,22 +260,32 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
                       <small>{KIND[st.kind]}</small>
                     </span>
                     <span className={s.tick} />
-                  </div>
-                  <code className={s.action}>{st.action}</code>
-                  <p className={s.says}>{st.says}</p>
-                  {st.kind === "human" && <span className={s.approve}>{state === "active" ? "Waiting for approval" : "Approved"}</span>}
-                </div>
+                  </span>
+                  <code className={s.action} aria-hidden="true">
+                    {st.action}
+                  </code>
+                  <span className={s.says} aria-hidden="true">
+                    {st.says}
+                  </span>
+                  {st.kind === "human" && (
+                    <span className={s.approve} aria-hidden="true">
+                      {state === "active" ? "Waiting for approval" : "Approved"}
+                    </span>
+                  )}
+                </button>
               </div>
             );
           })}
         </div>
-        <div className={s.result} data-on={done || undefined}>
+        <div className={s.result} data-on={done || undefined} aria-hidden="true">
           <span className={s.resultDot} />
           <b>{flow.outcome}</b>
-          <span>
-            {n} steps · {people ? `${people} approval${people > 1 ? "s" : ""} · ` : ""}
-            {(total / 1000).toFixed(1)} s machine time
-          </span>
+          {!featured && (
+            <span>
+              {n} steps · {people ? `${people} approval${people > 1 ? "s" : ""} · ` : ""}
+              {(total / 1000).toFixed(1)} s machine time
+            </span>
+          )}
         </div>
       </div>
 
@@ -258,7 +293,7 @@ export function FlowTheater({ flows, label = "Automation examples" }: { flows: F
       <div className={s.log} aria-hidden="true">
         <div className={s.logHead}>
           <span>Run log</span>
-          <span>Illustrative · every value is an example</span>
+          {!featured && <span>Illustrative · every value is an example</span>}
         </div>
         <ol>
           {flow.steps.slice(0, still ? n : step).map((st, i) => (

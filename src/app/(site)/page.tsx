@@ -154,11 +154,10 @@ export default function Home() {
           <div className={s.frame}>
             <IntelligenceEngine />
           </div>
-          <figcaption className={s.caption}>
+          <figcaption className="sr-only">
             <span className="sr-only">
               An example run in nine stages: a person writes an objective; the system interprets it, looks up the contact, playbook and calendar, plans a workflow, selects four tools, checks permissions, executes and holds the customer email until a sales lead approves it, records every step, and lands the reply, the booked call and the new deal in the team&apos;s tools.
             </span>
-            <span aria-hidden="true">Illustrative run · not a live system · every value shown is an example</span>
           </figcaption>
         </figure>
 
@@ -201,7 +200,6 @@ export default function Home() {
           <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, retry what can be retried and send the rest to a named owner, with the model's reasoning attached." />
           <figure className={s.wide} data-reveal="up">
             <WorkflowCanvas />
-            <figcaption className={s.caption}>Illustrative workflow · switch the request to see the route change</figcaption>
           </figure>
         </div>
       </section>
@@ -222,7 +220,7 @@ export default function Home() {
         <div className="container">
           <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
-            <FlowTheater flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
+            <FlowTheater featured flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
           </div>
           <p className={s.more}>
             <Link href="/automations">
