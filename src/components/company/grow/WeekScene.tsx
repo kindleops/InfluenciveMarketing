@@ -82,28 +82,28 @@ export function WeekScene() {
                 <dd>
                   <Count value={leads} />
                 </dd>
-                <p data-up="">{closed ? "+8 on last week" : "+2 on last week"}</p>
+                <dd data-delta="" data-up="">{closed ? "+8 on last week" : "+2 on last week"}</dd>
               </div>
               <div>
                 <dt>Cost per qualified lead</dt>
                 <dd>
                   <Count value={closed ? 92 : 118} format={(n) => `$${Math.round(n)}`} />
                 </dd>
-                <p data-up="">{closed ? "−$26 on last week" : "−$4 on last week"}</p>
+                <dd data-delta="" data-up="">{closed ? "−$26 on last week" : "−$4 on last week"}</dd>
               </div>
               <div>
                 <dt>Booked jobs</dt>
                 <dd>
                   <Count value={closed ? 21 : 16} />
                 </dd>
-                <p>From the CRM</p>
+                <dd data-delta="">From the CRM</dd>
               </div>
               <div className={s.kpiWide}>
                 <dt>Pipeline</dt>
                 <dd>
                   <Count value={closed ? 84600 : 61200} format={(n) => `$${Math.round(n).toLocaleString("en-US")}`} />
                 </dd>
-                <p>Open estimates</p>
+                <dd data-delta="">Open estimates</dd>
               </div>
             </dl>
             <div className={s.chart}>

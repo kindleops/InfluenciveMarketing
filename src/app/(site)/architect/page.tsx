@@ -56,7 +56,10 @@ export default function ArchitectPage() {
           secondary={{ label: "How it decides", href: "#how" }}
           light="matte"
         >
-          <div id="planner">
+          <div id="planner" aria-labelledby="planner-title" role="region">
+            <h2 id="planner-title" className="sr-only">
+              Five questions. One blueprint.
+            </h2>
             <ProjectArchitect />
           </div>
         </Hero>

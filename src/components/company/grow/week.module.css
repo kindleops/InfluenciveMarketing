@@ -89,11 +89,14 @@
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.kpis p {
+.kpis dd[data-delta] {
+  margin-top: 0;
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: #5f6368;
 }
-.kpis p[data-up] {
+.kpis dd[data-up] {
   color: #137333;
 }
 .chart {
@@ -437,7 +440,7 @@
   .kpis > div:nth-child(3) {
     display: none;
   }
-  .kpis dd {
+  .kpis dd:not([data-delta]) {
     font-size: 19px;
   }
   .bars {

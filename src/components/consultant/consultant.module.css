@@ -483,3 +483,14 @@
 .chat[data-variant="page"] .send:disabled {
   color: rgb(244 245 247 / 0.62);
 }
+/* On a phone the page's conversation grows with the page instead of
+   scrolling inside its own box. */
+@media (max-width: 640px) {
+  .chat[data-variant="page"] {
+    height: auto;
+    min-height: min(64svh, 560px);
+  }
+  .chat[data-variant="page"] > .body {
+    overflow: visible;
+  }
+}

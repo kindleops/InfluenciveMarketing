@@ -60,7 +60,7 @@ test.describe("company pages", () => {
       await expect(control).toHaveAttribute("aria-label", "Pause", { timeout: 8000 });
       await control.click();
       await expect(control).toHaveAttribute("aria-label", "Play");
-      const figure = page.locator("main figure").filter({ has: control });
+      const figure = page.locator("main section").filter({ has: page.locator("[data-film-control]") }).first();
       const before = await figure.innerText();
       await page.waitForTimeout(3200);
       expect(await figure.innerText(), "a paused film does not move on").toBe(before);

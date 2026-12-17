@@ -63,9 +63,9 @@ export function ShipScene() {
         {/* ---- GitHub: the pull request -------------------------------- */}
         <Browser className={s.pr} url="github.com/brakemoor/portal/pull/214" mark="github">
           <div className={s.gh}>
-            <h3 className={s.ghTitle}>
+            <p className={s.ghTitle}>
               Add shipment approvals to the customer portal <span>#214</span>
-            </h3>
+            </p>
             <p className={s.ghMeta}>
               <span className={s.ghState} data-merged={merged || undefined}>
                 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
@@ -132,7 +132,7 @@ export function ShipScene() {
         {/* ---- The portal, on the preview and then live ------------------ */}
         <Browser className={s.portal} url={url} mono="B">
           <div className={s.app}>
-            <aside className={s.side}>
+            <div className={s.side}>
               <p className={s.logo}>
                 <span aria-hidden="true">B</span> Brakemoor
               </p>
@@ -146,7 +146,7 @@ export function ShipScene() {
                 Hollisford Paper Co.
                 <span>Shipper account</span>
               </p>
-            </aside>
+            </div>
             <div className={s.main}>
               <div className={s.mainHead}>
                 <h3>Shipments</h3>

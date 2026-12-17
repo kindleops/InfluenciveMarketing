@@ -85,7 +85,7 @@ export function QueueScene() {
             </nav>
             <div className={s.zdMain}>
               <div className={s.zdHead}>
-                <h3>Open tickets</h3>
+                <p className={s.zdTitle}>Open tickets</p>
                 <p>
                   <span>
                     <b>{solved}</b> solved by the agent
