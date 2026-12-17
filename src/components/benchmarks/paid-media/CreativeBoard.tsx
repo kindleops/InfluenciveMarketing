@@ -186,6 +186,8 @@ export function CreativeBoard() {
 
       <fieldset className={s.stages} onPointerDown={() => (touched.current = true)} onKeyDown={() => (touched.current = true)}>
         <legend className="sr-only">Campaign week</legend>
+        {/* The filled week slides between dates rather than blinking from one to the next. */}
+        <span className={s.pill} aria-hidden="true" style={{ transform: `translateX(${STAGES.findIndex((x) => x.id === stage) * 100}%)` }} />
         {STAGES.map((x) => (
           <label key={x.id} className={s.stage}>
             <input

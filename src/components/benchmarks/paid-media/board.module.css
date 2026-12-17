@@ -25,7 +25,8 @@
   border-radius: 14px;
   background: var(--b-ground);
   color: var(--b-ink);
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
+  /* The one product shadow, and the light catching the top edge of the material. */
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.7);
   font-size: 0.8125rem;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
@@ -60,6 +61,7 @@
 /* Weeks 1, 3 and 6: one bordered control, the current week filled. */
 .stages {
   grid-area: stages;
+  position: relative;
   display: flex;
   margin: 0;
   padding: 0;
@@ -68,10 +70,22 @@
   min-width: 0;
   justify-self: end;
 }
-.stage { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.stage { position: relative; z-index: 1; flex: 1 1 0; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pill {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: calc((100% + 2px) / 3);
+  border-radius: 8px;
+  background: var(--b-ink);
+  pointer-events: none;
+  transition: transform 220ms var(--b-ease);
+}
 .stage + .stage { border-left: 1px solid var(--b-line); }
 .stage input {
   position: absolute;
+  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -87,12 +101,11 @@
   padding: 0 14px;
   font-weight: 520;
   color: var(--b-ink-2);
-  transition: background-color 160ms var(--b-ease), color 160ms var(--b-ease);
+  transition: color 180ms var(--b-ease), transform 140ms var(--b-ease);
 }
-.stage:first-of-type span { border-radius: 7px 0 0 7px; }
-.stage:last-of-type span { border-radius: 0 7px 7px 0; }
 .stage:hover span { color: var(--b-ink); }
-.stage input:checked + span { background: var(--b-ink); color: var(--b-ground); }
+.stage input:checked + span { color: var(--b-ground); }
+.stage:active span { transform: scale(0.96); }
 .stage input:focus-visible + span { outline: 2px solid #3a4fd0; outline-offset: 2px; }
 
 /* The three ads, each in its real proportion, on one baseline of numbers. */
@@ -121,13 +134,25 @@
 .story { aspect-ratio: 9 / 16; }
 .feed { aspect-ratio: 4 / 5; }
 .art { display: block; width: 100%; height: 100%; overflow: hidden; }
+/* A cut changes like a cut: the outgoing frame pushes in as it fades, the new one settles. */
 .cut {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 280ms var(--b-ease);
+  transform: scale(1.045);
+  transition: opacity 300ms var(--b-ease), transform 480ms var(--b-ease);
 }
-.cut[data-on] { opacity: 1; }
+.cut[data-on] { opacity: 1; transform: none; }
+/* Printed edge and a little light on each creative. */
+.story::after,
+.feed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(27 23 20 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  pointer-events: none;
+}
 
 /* Type inside the artwork (SVG text, sized in each drawing's own units). */
 .canMark,
@@ -228,9 +253,10 @@
 .headline span {
   grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 240ms var(--b-ease);
+  transform: translateY(4px);
+  transition: opacity 220ms var(--b-ease), transform 220ms var(--b-ease);
 }
-.headline span[data-on] { opacity: 1; }
+.headline span[data-on] { opacity: 1; transform: none; }
 .desc { margin-top: 4px !important; }
 .sitelinks {
   display: grid;
@@ -328,7 +354,7 @@
  */
 @media (max-width: 640px) {
   .board {
-    --h: 236px;
+    --h: 224px;
     --rail: 48px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -338,6 +364,7 @@
       "note";
     gap: 12px;
     padding: 14px;
+    font-size: 0.875rem;
   }
   .brand,
   .total { display: none; }
@@ -375,11 +402,14 @@
     border: 0;
   }
   .thumb { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .thumb span { transition: transform 140ms var(--b-ease), outline-color 180ms var(--b-ease); }
+  .thumb:active span { transform: scale(0.95); }
   .thumb input {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    z-index: 2;
     margin: 0;
     opacity: 0;
     cursor: pointer;
@@ -389,6 +419,8 @@
     width: var(--rail);
     border-radius: 6px;
     overflow: hidden;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
   }
   .thumb[data-slot="story"] span { aspect-ratio: 9 / 16; }
   .thumb[data-slot="feed"] span,
@@ -408,7 +440,7 @@
   .stage span { height: 44px; min-width: 0; font-size: 0.9375rem; }
 }
 @media (max-width: 360px) {
-  .board { --h: 212px; --rail: 44px; padding: 12px; gap: 10px; }
+  .board { --h: 200px; --rail: 44px; padding: 12px; gap: 10px; }
   .note { min-height: 4.2em; }
   .desc { display: none; }
 }
@@ -418,5 +450,9 @@
   .headline span,
   .stack span,
   .stack i,
+  .pill,
+  .thumb span,
   .stage span { transition: none; }
+  .stage:active span,
+  .thumb:active span { transform: none; }
 }
