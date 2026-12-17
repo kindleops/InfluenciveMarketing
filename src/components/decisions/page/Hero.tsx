@@ -34,11 +34,7 @@ export function Hero({
       <Backdrop />
       <div className={s.heroWrap}>
         <div className={s.heroHead}>
-          <nav
-            aria-label="Breadcrumb"
-            className={`${s.crumbs} ${pm.rise}`}
-            style={d(0)}
-          >
+          <nav aria-label="Breadcrumb" className={s.crumbs}>
             <ol>
               <li>
                 <Link href="/">Home</Link>
@@ -59,15 +55,15 @@ export function Hero({
             className={s.h1}
             data-long={title[0].length + title[1].length > 58 ? "" : undefined}
           >
-            <span className={`${s.line} ${pm.rise} ${pm.ink}`} style={d(1)}>
+            <span className={`${s.line} ${pm.rise} ${pm.ink}`} style={d(0)}>
               {keepWhole(title[0])}
             </span>{" "}
-            <span className={`${pm.rise} ${pm.inkTone}`} style={d(2)}>
+            <span className={`${pm.rise} ${pm.inkTone}`} style={d(1)}>
               {title[1]}
             </span>
           </h1>
         </div>
-        <div className={`${s.heroAside} ${pm.rise}`} style={d(3)}>
+        <div className={`${s.heroAside} ${pm.rise}`} style={d(2)}>
           <p className={s.lead}>{lead}</p>
           <div className={s.actions}>
             <Button href={primary.href} arrow>
@@ -80,7 +76,7 @@ export function Hero({
             )}
           </div>
         </div>
-        <div className={`${s.product} ${pm.rise}`} style={d(4)}>
+        <div className={s.product}>
           <GlowFrame>{children}</GlowFrame>
         </div>
       </div>
