@@ -296,9 +296,12 @@
   .scopeHead {
     margin-bottom: 18px;
   }
-  .lead,
-  .scopeLead {
+  .lead {
     font-size: 1rem;
+  }
+  .scopeLead,
+  .fitMore {
+    display: none;
   }
   .area {
     gap: 2px;
