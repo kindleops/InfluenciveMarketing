@@ -165,8 +165,9 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
     setPlaying(false);
     setStep(i + 1);
   };
-  // Compact: a card reached with the keyboard is brought into view, without
-  // changing the step, until the run moves on or the flow changes.
+  // Compact: a card reached with the keyboard holds the run (as a carousel
+  // pauses on focus) and is brought into view, without changing the step.
+  // Held, a wide frame shows every card; a phone pans to the focused one.
   const [look, setLook] = useState<{ key: string; i: number } | null>(null);
   const lookKey = `${flow.id}:${step}`;
   const lookAt = look && look.key === lookKey ? look.i : null;
@@ -321,7 +322,9 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
                         type: "button" as const,
                         onClick: () => revisit(i),
                         onFocus: (e: FocusEvent<HTMLElement>) => {
-                          if (!still && e.currentTarget.matches(":focus-visible")) setLook({ key: lookKey, i });
+                          if (still || !e.currentTarget.matches(":focus-visible")) return;
+                          setPlaying(false);
+                          setLook({ key: lookKey, i });
                         },
                         "aria-label": `Step ${i + 1}, ${st.sys.name}: ${st.says}`,
                         "aria-pressed": i === shownIdx && step > 0,
