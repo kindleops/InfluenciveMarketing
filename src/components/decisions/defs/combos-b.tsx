@@ -254,7 +254,7 @@ export const COMBOS_B: Record<string, Demo> = {
             tree={[
               { label: "Home" },
               { label: "Practice areas", status: "6" },
-              { label: "Work permits", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Permits", depth: 1, on: true, status: "Draft", tone: "warn" },
               { label: "Family petitions", depth: 1 },
               { label: "Attorneys", status: "4" },
               { label: "Español", status: "Live", tone: "good" },
@@ -297,7 +297,7 @@ export const COMBOS_B: Record<string, Demo> = {
               ],
               added: { title: "Your attorney", cells: [{ k: "Admitted", v: "New York, 2011" }, { k: "Practice", v: "USCIS, immigration court", note: "Most cases" }, { k: "Languages", v: "English, Spanish" }] },
             }}
-            library={["Hero", "Attorney profile", "Language switcher", "Consultation form", "FAQ", "Disclaimers"]}
+            library={["Hero", "Attorney profile", "Languages", "Consultation form", "FAQ", "Disclaimers"]}
             drag={{ block: "Attorney profile", at: 1100 }}
             phoneAt={2400}
             settings={[{ k: "Template", v: "Practice page" }, { k: "Path", v: "/work-permits" }, { k: "Label", v: "Attorney Advertising" }]}
