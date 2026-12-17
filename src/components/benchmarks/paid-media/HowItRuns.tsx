@@ -101,7 +101,7 @@ export function HowItRuns({ steps }: { steps: Step[] }) {
                     <span className={h.name}>{name}</span>
                   </div>
                   <svg className={h.ring} viewBox="0 0 60 110" preserveAspectRatio="none" aria-hidden="true">
-                    <path pathLength={1} d="M9 6C26 0 50 1 56 12C61 26 60 82 55 98C49 110 13 110 5 98C-1 84 0 30 3 14C6 7 15 3 24 3" />
+                    <path pathLength={1} d="M9 6C26 0 50 1 56 12C61 26 61 86 58 102C55 110 40 109.5 22 109.5C10 109.5 2 108 1 100C-1 86 0 30 3 14C6 7 15 3 24 3" />
                   </svg>
                 </div>
               );
