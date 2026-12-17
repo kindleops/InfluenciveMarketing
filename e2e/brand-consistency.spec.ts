@@ -40,7 +40,7 @@ const ALLOW: Record<string, { max: number; why: string }> = {
 };
 
 /** Downloadable logo files: one accessible name each, under the old or new file name. */
-const ASSET = /^public\/brand\/(ascndix|ascervon)-(logo|logo-dark|logo-mono|mark|mark-dark|icon-\d+|email-header)\.(svg|png)$/;
+const ASSET = /^public\/brand\/(ascndix|ascervon)-(logo|logo-dark|logo-mono|mark|mark-dark|icon-\d+|email-header|(?:symbol|horizontal|horizontal-small)-(?:ivory|obsidian))\.(svg|png)$/;
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

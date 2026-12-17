@@ -468,6 +468,9 @@
     display: none;
   }
 }
+.search svg {
+  flex: none;
+}
 .search:hover {
   color: var(--text-primary);
   background: rgb(255 255 255 / 0.07);
@@ -646,4 +649,30 @@
 }
 .signIn svg {
   flex: none;
+}
+
+/* Small laptops (1081 to 1240px): the full bar is wider than the screen, which
+   clipped "Start a Project". Tighter link padding and an icon-only search
+   button keep every control in view; the search keeps its accessible name. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .link {
+    padding: 0 10px;
+  }
+  .searchKey {
+    display: none;
+  }
+  .search {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* The narrowest phones (under 360px): the Axis Text lockup at a 22px symbol
+   (above its 18px minimum) so the Menu button stays inside the screen. */
+@media (max-width: 359px) {
+  .brand svg {
+    width: auto;
+    height: 22px;
+  }
 }

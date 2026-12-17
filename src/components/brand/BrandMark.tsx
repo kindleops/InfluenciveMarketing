@@ -23,7 +23,7 @@ export function BrandMark({ size = 22, animate = false, className }: { size?: nu
  * The horizontal lockup, drawn as one outline so symbol and wordmark keep the
  * approved proportions. `size` is the symbol height in px. Under 40px it uses
  * the Axis Text cut, whose thin strokes are heavier so they survive small sizes.
- * `division="labs"` draws the Ascervon Labs division lockup (brand/GUIDELINES.md §8).
+ * `division="labs"` draws the Labs division lockup (brand/GUIDELINES.md §8).
  */
 export function Wordmark({
   animate = false,
