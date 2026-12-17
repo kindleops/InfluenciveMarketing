@@ -1,43 +1,139 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./product.module.css";
-import { brand } from "@/config/brand";
 
 /*
  * Signature moment four: product transformation. Work that lives in inbox
- * threads, spreadsheets and status meetings becomes one system people log
- * into. The "after" is real: the client portal built in this codebase,
- * captured from the running app on its demo data set (not a mock-up, and
- * not a client's account). The full command view is kept in
- * public/images/portal-command.webp; these are readable crops of it (wide)
- * and of the portal's phone layout (narrow).
+ * threads, spreadsheets, chat and status meetings moves, one piece at a
+ * time, into one system people log into. The portal is drawn after the
+ * client portal built in this codebase, on example data (a fictional
+ * company, not a client). Visitors can pick any scattered item to see where
+ * it lives now, and approve the decision waiting in the portal.
  */
 
-const BEFORE = [
-  { k: "Email", t: "Re: re: re: launch dates?", d: "14 replies · 5 people" },
-  { k: "Sheet", t: "Q4 tracker (FINAL v3)", d: "Last edited by someone" },
-  { k: "Chat", t: "can someone approve the ads", d: "Unanswered · 2 days" },
-  { k: "Drive", t: "Creative_round2_new.zip", d: "Which one is current?" },
-  { k: "Meeting", t: "Weekly status", d: "60 minutes to learn what changed" },
+type Zone = "time" | "work" | "ask" | "files" | "status";
+
+const BEFORE: { k: string; t: string; d: string; zone: Zone; now: string }[] = [
+  { k: "Email", t: "Re: re: re: launch dates?", d: "14 replies · 5 people", zone: "time", now: "A dated milestone on the timeline" },
+  { k: "Sheet", t: "Q4 tracker (FINAL v3)", d: "Last edited by someone", zone: "work", now: "Live progress on each workstream" },
+  { k: "Chat", t: "can someone approve the ads", d: "Unanswered · 2 days", zone: "ask", now: "An approval with context and a due date" },
+  { k: "Drive", t: "Creative_round2_new.zip", d: "Which one is current?", zone: "files", now: "One current version, attached to the decision" },
+  { k: "Meeting", t: "Weekly status", d: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work itself" },
 ];
 
-const AFTER = [
-  ["One timeline", "Every milestone and decision for the next fortnight."],
-  ["Approvals with context", "Each request says why it matters and what it unblocks."],
-  ["Live workstreams", "Progress comes from the work itself, not a status meeting."],
-];
+const DAYS = [
+  ["Today", 14],
+  ["Tue", 15],
+  ["Wed", 16],
+  ["Thu", 17],
+  ["Fri", 18],
+  ["Sat", 19],
+  ["Sun", 20],
+  ["Mon", 21],
+  ["Tue", 22],
+  ["Wed", 23],
+  ["Thu", 24],
+  ["Fri", 25],
+  ["Sat", 26],
+  ["Sun", 27],
+] as const;
+/* Markers per day index: n = needs you, m = team milestone, l = launch. */
+const MARKS: Record<number, string> = { 1: "n", 3: "nn", 4: "n", 7: "l", 8: "nm", 9: "l", 10: "m" };
+
+const STEP_MS = 1500;
+const HOLD_MS = 7000;
 
 export function ProductMoment() {
+  // How many scattered items have moved in. SSR and reduced motion: all five.
+  const [moved, setMoved] = useState(BEFORE.length);
+  const [focus, setFocus] = useState<Zone | null>(null);
+  const [approved, setApproved] = useState(false);
+  const [auto, setAuto] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = root.current;
+    if (!el) return;
+    let started = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !started) {
+          started = true;
+          setMoved(0);
+          setAuto(true);
+        }
+        setVisible(e.isIntersecting);
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Autoplay: one item every STEP_MS, then hold the finished portal and replay.
+  useEffect(() => {
+    if (!auto || !visible) return;
+    const done = moved >= BEFORE.length;
+    const t = setTimeout(
+      () => {
+        if (done) {
+          setMoved(0);
+          setApproved(false);
+          setFocus(null);
+        } else {
+          setMoved(moved + 1);
+          setFocus(BEFORE[moved].zone);
+        }
+      },
+      done ? HOLD_MS : moved === 0 ? 700 : STEP_MS,
+    );
+    return () => clearTimeout(t);
+  }, [auto, visible, moved]);
+
+  const pick = (i: number) => {
+    setAuto(false);
+    setMoved(BEFORE.length);
+    setFocus(BEFORE[i].zone);
+  };
+  const replay = () => {
+    setMoved(0);
+    setApproved(false);
+    setFocus(null);
+    setAuto(true);
+  };
+  const approve = () => {
+    setAuto(false);
+    setMoved(BEFORE.length);
+    setApproved(true);
+    setFocus("ask");
+  };
+
+  const has = (z: Zone) => BEFORE.findIndex((b) => b.zone === z) < moved;
+  const waiting = approved ? 5 : 6;
+
   return (
-    <div className={s.moment}>
-      <div className={s.before} aria-label="Before: work scattered across tools (typical example)">
-        <p className={s.tag}>Before</p>
+    <div className={s.moment} ref={root}>
+      <div className={s.before}>
+        <div className={s.beforeHead}>
+          <p className={s.tag}>Before</p>
+          <button type="button" className={s.replay} onClick={replay}>
+            Replay
+          </button>
+        </div>
         <ul role="list">
           {BEFORE.map((b, i) => (
             <li key={b.t} style={{ "--i": i } as CSSProperties}>
-              <span className={s.k}>{b.k}</span>
-              <b>{b.t}</b>
-              <span className={s.d}>{b.d}</span>
+              <button type="button" className={s.item} onClick={() => pick(i)} data-moved={i < moved || undefined} data-focus={(i < moved && focus === b.zone) || undefined} aria-label={`${b.k}: ${b.t}. Now: ${b.now}`}>
+                <span className={s.k}>{b.k}</span>
+                <b>{b.t}</b>
+                <span className={s.d}>{b.d}</span>
+                <span className={s.now} aria-hidden="true">
+                  Now: {b.now}
+                </span>
+              </button>
             </li>
           ))}
         </ul>
@@ -51,38 +147,137 @@ export function ProductMoment() {
 
       <figure className={s.after}>
         <p className={s.tag}>After</p>
-        {/* Shown at about its true size so it can be read: on a wide screen the
-            timeline and the decision waiting for the client; on a phone the
-            portal's own phone timeline. (The full command view was 7px text.) */}
-        <div className={`mat-optical ${s.shot}`}>
-          <Image
-            src="/images/portal-horizon.webp"
-            alt="The client portal: a fourteen-day timeline of milestones, the decisions waiting for the client, and the first approval with its context and a Review button."
-            width={1264}
-            height={1064}
-            sizes="(max-width: 900px) 92vw, 640px"
-            className={`${s.img} ${s.wide}`}
-          />
-          <Image
-            src="/images/portal-horizon-phone.webp"
-            alt="The client portal on a phone: a fourteen-day timeline of milestones and the decisions waiting for the client."
-            width={736}
-            height={812}
-            sizes="92vw"
-            className={`${s.img} ${s.narrow}`}
-          />
+        <div className={s.portal} data-focus={focus ?? undefined}>
+          <div className={s.pSide} aria-hidden="true">
+            <span className={s.pOrg}>
+              <i>HL</i>
+              <span>
+                Halden Light Co.
+                <small>Client portal</small>
+              </span>
+            </span>
+            <span className={s.pNav} data-on="">
+              Command <em>6 moving</em>
+            </span>
+            <span className={s.pNav}>Workstreams</span>
+            <span className={s.pNav}>
+              Approvals <em data-n="">{waiting}</em>
+            </span>
+            <span className={s.pNav}>Deliverables</span>
+            <span className={s.pNav}>
+              Messages <em data-n="">2</em>
+            </span>
+            <span className={s.pNav}>Reports</span>
+          </div>
+
+          <div className={s.pMain}>
+            <div className={s.pTop} aria-hidden="true">
+              <span>
+                Halden Light Co. <i>/</i> <b>Command</b>
+              </span>
+              <span className={s.pSearch}>Search or jump to…</span>
+            </div>
+            <p className={s.pHello} aria-hidden="true">
+              Good morning, Morgan · Monday, December 14
+            </p>
+            <p className={s.pStats} data-zone="status" data-in={has("status") || undefined}>
+              <span>
+                <i data-c="m" /> <b>6</b> workstreams moving
+              </span>
+              <span>
+                <i data-c="n" /> <b>{waiting}</b> decisions waiting on you
+              </span>
+              <span className={s.pUpd}>Updated from the work · 2 min ago</span>
+            </p>
+
+            <div className={s.pCard} data-zone="time" data-in={has("time") || undefined} aria-hidden="true">
+              <div className={s.pCardHead}>
+                <b>Next 14 days</b>
+                <span>12 milestones</span>
+              </div>
+              <div className={s.pDays}>
+                {DAYS.map(([d, n], i) => (
+                  <span key={i} data-today={i === 0 || undefined}>
+                    <span className={s.pDots}>
+                      {(MARKS[i] ?? "").split("").map((c, j) => (
+                        <i key={j} data-c={c === "n" && i === 1 && approved ? "done" : c} />
+                      ))}
+                    </span>
+                    {d}
+                    <small>{n}</small>
+                  </span>
+                ))}
+              </div>
+              <p className={s.pNext}>
+                <i data-c={approved ? "done" : "n"} /> Tomorrow · {approved ? "Confirmed" : "Needs you"} <b>Confirm holiday promotion dates</b>
+              </p>
+            </div>
+
+            <div className={s.pRow}>
+              <div className={s.pCard} data-zone="ask" data-in={has("ask") || undefined}>
+                <div className={s.pCardHead}>
+                  <b>Needs your attention</b>
+                  <span className={s.pCount}>{waiting}</span>
+                </div>
+                <div className={s.pAsk} data-approved={approved || undefined}>
+                  <b>Approve the holiday ad set</b>
+                  <span>Paid audiences and launch emails hang off this. Approving it unblocks the launch plan.</span>
+                  <span className={s.pFile} data-zone="files" data-in={has("files") || undefined}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M3 1.5h4l2.5 2.5v6.5H3z" fill="none" stroke="currentColor" strokeWidth="1.1" />
+                    </svg>
+                    Creative · round 2 <em>current</em>
+                  </span>
+                  <span className={s.pAskFoot}>
+                    {approved ? (
+                      <span className={s.pDone}>
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Approved by you · just now
+                      </span>
+                    ) : (
+                      <>
+                        <span className={s.pDue}>Due tomorrow · Avery Chen</span>
+                        <button type="button" onClick={approve}>
+                          Approve
+                        </button>
+                      </>
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              <div className={s.pCard} data-zone="work" data-in={has("work") || undefined} aria-hidden="true">
+                <div className={s.pCardHead}>
+                  <b>Active work</b>
+                  <span>6 workstreams</span>
+                </div>
+                {[
+                  ["Website redesign", 14, 18, "In progress"],
+                  ["Holiday launch", approved ? 7 : 5, 9, approved ? "Unblocked" : "Waiting on you"],
+                  ["Order intake agent", 4, 6, "In review"],
+                ].map(([t, a, b, st]) => (
+                  <div key={t as string} className={s.pWork}>
+                    <span>
+                      <b>{t}</b>
+                      <em data-st={st}>{st}</em>
+                    </span>
+                    <span className={s.pBar}>
+                      <i style={{ "--p": (a as number) / (b as number) } as CSSProperties} />
+                    </span>
+                    <small>
+                      {a} / {b} done
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-        <figcaption className={s.caption}>
-          The {brand.name} client portal, built in this codebase and shown on its demo data.
+        <figcaption className="sr-only">
+          A client portal: a two-week timeline, the decisions waiting on the client and progress on each workstream.
         </figcaption>
-        <ul className={s.points} role="list">
-          {AFTER.map(([t, d]) => (
-            <li key={t}>
-              <b>{t}</b>
-              {d}
-            </li>
-          ))}
-        </ul>
       </figure>
     </div>
   );

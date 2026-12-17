@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(4rem, 3rem + 2.4vw, 5rem) clamp(3.5rem, 3rem + 1.2vw, 4.25rem);
+  padding-block: clamp(7rem, 5rem + 6vw, 11rem) clamp(5rem, 4rem + 4vw, 8rem);
   background: linear-gradient(180deg, var(--color-background) 0%, var(--color-void) 25%);
 }
 :global(html.js) .cta {
@@ -25,9 +25,7 @@
   inset: 0;
   opacity: clamp(0, calc(var(--settle) * 1.6 - 0.6), 1);
   background:
-    radial-gradient(34% 30% at 50% 50%, rgb(var(--light-blue) / 0.16), transparent 72%),
-    radial-gradient(24% 22% at 60% 58%, rgb(var(--light-gold) / 0.12), transparent 72%),
-    radial-gradient(22% 20% at 40% 42%, rgb(var(--light-violet) / 0.06), transparent 72%);
+    radial-gradient(34% 30% at 50% 50%, rgb(236 238 244 / 0.07), transparent 72%);
 }
 .rays {
   position: absolute;
@@ -54,7 +52,7 @@
 .stageGap {
   position: relative;
   width: 100%;
-  height: clamp(0.5rem, 2vh, 1.25rem);
+  height: clamp(2.5rem, 6vh, 4.5rem);
 }
 
 
@@ -74,19 +72,17 @@
 /* The strongest type since the hero: the film ends at its opening scale. */
 .inner .title {
   max-width: 14ch;
-  font-size: clamp(2.6rem, 1.45rem + 3.6vw, 4.625rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  font-size: clamp(3.1rem, 0.9rem + 6.6vw, 8.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.062em;
   font-weight: 420;
 }
 
 .ask {
   width: 100%;
-  /* Wide enough that the eight answers sit on one line on a desktop,
-     instead of leaving the last one alone on a second row. */
-  max-width: 56rem;
-  margin-top: var(--space-6);
-  padding: clamp(1.5rem, 1rem + 1.4vw, 2rem);
+  max-width: 52rem;
+  margin-top: var(--space-7);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   text-align: left;
 }
 .askQ {
@@ -144,23 +140,4 @@
 }
 .askFoot span {
   max-width: 34ch;
-}
-
-/* Phone: the question sits close under the headline; chips are 44px targets. */
-@media (max-width: 640px) {
-  .cta {
-    padding-block: 3.5rem 3.25rem;
-  }
-  .inner {
-    gap: var(--space-4);
-  }
-  .stageGap {
-    display: none;
-  }
-  .ask {
-    margin-top: var(--space-4);
-  }
-  .chip {
-    height: 44px;
-  }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { Screen } from "@/content/flow-screens";
 import s from "./director.module.css";
 
@@ -18,25 +18,27 @@ import s from "./director.module.css";
  * With reduced motion (or a still theater) the screen shows its final state.
  */
 
-type Act =
+export type Act =
   | ["wait", number]
   | ["move", string]
   | ["hover", string]
   | ["click", string]
   | ["type", string]
   | ["fire", string]
-  | ["scroll", string, number];
+  | ["scroll", string, number]
+  /** Press on one cue, carry it to another and let go; fires the second cue. */
+  | ["drag", string, string];
 
 const SCRIPTS: Record<Screen["t"], Act[]> = {
-  order: [["wait", 500], ["fire", "arrive"], ["wait", 500], ["hover", "item0"], ["hover", "item2"], ["scroll", "pane", 40], ["hover", "risk"]],
+  order: [["wait", 500], ["fire", "arrive"], ["wait", 500], ["hover", "item0"], ["hover", "item1"], ["hover", "item2"], ["hover", "risk"], ["hover", "fulfill"]],
   payment: [["wait", 500], ["hover", "amount"], ["fire", "capture"], ["wait", 500], ["hover", "method"], ["hover", "risk"]],
-  agent: [["wait", 400], ["type", "input"], ["fire", "out"], ["wait", 1100], ["hover", "verdict"]],
+  agent: [["wait", 300], ["type", "input"], ["fire", "t1"], ["wait", 450], ["fire", "t2"], ["wait", 450], ["fire", "out"], ["wait", 700], ["hover", "verdict"]],
   receipt: [["wait", 500], ["hover", "line0"], ["hover", "line2"], ["click", "save"], ["wait", 500]],
-  email: [["wait", 400], ["type", "body"], ["hover", "attach"], ["click", "attach"], ["click", "send"], ["wait", 500]],
+  email: [["wait", 400], ["type", "body"], ["hover", "attach"], ["click", "attach"], ["scroll", "pane", 70], ["click", "send"], ["wait", 500]],
   chat: [["wait", 400], ["fire", "post"], ["wait", 700], ["click", "approve"], ["wait", 300], ["click", "react"], ["wait", 400]],
   form: [["wait", 500], ["hover", "a0"], ["scroll", "pane", 54], ["hover", "a3"]],
   crm: [["wait", 400], ["fire", "saved"], ["hover", "p0"], ["click", "advance"], ["click", "owner"], ["wait", 500]],
-  calendar: [["wait", 400], ["move", "slot"], ["click", "slot"], ["fire", "drop"], ["wait", 800]],
+  calendar: [["wait", 400], ["hover", "slot"], ["drag", "chip", "slot"], ["fire", "drop"], ["wait", 800]],
   ticket: [["wait", 400], ["hover", "message"], ["type", "draft"], ["click", "submit"], ["wait", 500]],
   doc: [["wait", 400], ["scroll", "pane", 30], ["fire", "hl"], ["hover", "hl"], ["wait", 600]],
   table: [["wait", 400], ["hover", "row0"], ["hover", "row1"], ["click", "match"], ["type", "cell"], ["wait", 500]],
@@ -55,33 +57,41 @@ const SCRIPTS: Record<Screen["t"], Act[]> = {
 
 const MOVE = 650;
 const TYPE_MS = 22;
+const DRAG = 900;
 
-/** How long a screen's choreography runs, so the theater can hold the step. */
-export function scriptMs(screen: Screen) {
+/**
+ * How long a screen's choreography runs, so the theater can hold the step.
+ * `pace` scales every wait and move (1 is the original speed; below 1 is faster).
+ */
+export function scriptMs(screen: Screen, pace = 1, acts?: Act[]) {
   let t = 0;
-  for (const a of SCRIPTS[screen.t]) {
+  for (const a of acts ?? SCRIPTS[screen.t]) {
     if (a[0] === "wait") t += a[1];
     else if (a[0] === "type") t += 900;
     else if (a[0] === "fire") t += 150;
     else if (a[0] === "scroll") t += 700;
+    else if (a[0] === "drag") t += MOVE + DRAG + 300;
     else t += MOVE + (a[0] === "click" ? 260 : 120);
   }
-  return t + 700;
+  return Math.round((t + 700) * pace);
 }
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** Before paint in the browser, so a still screen is never seen unfinished. */
-const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function Director({ screen, still, children }: { screen: Screen; still?: boolean; children: ReactNode }) {
+/**
+ * `acts` replaces the screen type's own script (a stable array: it is an
+ * effect dependency), for a screen that should do less, or wait on another.
+ */
+export function Director({ screen, still, pace = 1, acts, children }: { screen: Screen; still?: boolean; pace?: number; acts?: Act[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
 
-  useBeforePaint(() => {
+  useEffect(() => {
     const el = root.current;
     const cur = cursor.current;
     if (!el || !cur) return;
     const q = (sel: string) => el.querySelector<HTMLElement>(sel);
+    const script = acts ?? SCRIPTS[screen.t];
     const fire = (cue: string) => {
       el.querySelectorAll<HTMLElement>(`[data-after="${cue}"]`).forEach((n) => n.setAttribute("data-shown", ""));
       el.querySelectorAll<HTMLElement>(`[data-before="${cue}"]`).forEach((n) => n.setAttribute("data-gone", ""));
@@ -91,7 +101,13 @@ export function Director({ screen, still, children }: { screen: Screen; still?: 
         if (n.dataset.full !== undefined) n.textContent = n.dataset.full;
         n.removeAttribute("data-typing");
       });
-      for (const a of SCRIPTS[screen.t]) if (a[0] === "fire" || a[0] === "click") fire(a[1]);
+      for (const a of script) {
+        if (a[0] === "fire" || a[0] === "click") fire(a[1]);
+        if (a[0] === "drag") {
+          fire(a[2]);
+          q(`[data-cue="${a[1]}"]`)?.setAttribute("data-dropped", "");
+        }
+      }
       el.querySelectorAll<HTMLElement>("[data-cue='match'], [data-cue='advance'], [data-cue='c0']").forEach((n) => n.setAttribute("data-clicked", ""));
       el.setAttribute("data-final", "");
     };
@@ -110,15 +126,21 @@ export function Director({ screen, still, children }: { screen: Screen; still?: 
 
     let alive = true;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const sleep = (ms: number) => new Promise<void>((r) => timers.push(setTimeout(r, ms)));
+    const sleep = (ms: number) => new Promise<void>((r) => timers.push(setTimeout(r, ms * pace)));
     const pos = { x: el.clientWidth * 0.62, y: el.clientHeight * 0.82 };
     cur.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
 
-    const moveTo = async (n: HTMLElement) => {
+    // Positions are measured in the screen's own (unscaled) pixels, so the
+    // cursor lands on target even when the window is drawn scaled down.
+    const scale = () => el.getBoundingClientRect().width / Math.max(1, el.offsetWidth);
+    const pointOf = (n: HTMLElement) => {
       const R = el.getBoundingClientRect();
       const r = n.getBoundingClientRect();
-      pos.x = r.left - R.left + Math.min(r.width * 0.5, 60);
-      pos.y = r.top - R.top + r.height * 0.55;
+      const k = scale();
+      return { x: (r.left - R.left) / k + Math.min(r.width / k / 2, 60), y: (r.top - R.top) / k + (r.height / k) * 0.55 };
+    };
+    const moveTo = async (n: HTMLElement) => {
+      Object.assign(pos, pointOf(n));
       cur.setAttribute("data-on", "");
       cur.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
       await sleep(MOVE);
@@ -126,7 +148,7 @@ export function Director({ screen, still, children }: { screen: Screen; still?: 
 
     (async () => {
       await sleep(250);
-      for (const a of SCRIPTS[screen.t]) {
+      for (const a of script) {
         if (!alive) return;
         const [kind, cue] = a;
         if (kind === "wait") {
@@ -152,10 +174,40 @@ export function Director({ screen, still, children }: { screen: Screen; still?: 
           n.removeAttribute("data-typing");
           continue;
         }
+        if (kind === "drag") {
+          const from = q(`[data-cue="${cue}"]`);
+          const to = q(`[data-cue="${a[2]}"]`);
+          if (!from || !to) continue;
+          await moveTo(from);
+          cur.setAttribute("data-press", "");
+          from.setAttribute("data-dragging", "");
+          await sleep(160);
+          const start = { ...pos };
+          const end = pointOf(to);
+          cur.style.transitionDuration = `${DRAG * pace}ms`;
+          from.style.transition = `transform ${DRAG * pace}ms cubic-bezier(0.32, 0.08, 0.18, 1)`;
+          cur.style.transform = `translate(${end.x}px, ${end.y}px)`;
+          from.style.transform = `translate(${end.x - start.x}px, ${end.y - start.y}px)`;
+          await sleep(DRAG);
+          cur.style.transitionDuration = "";
+          cur.removeAttribute("data-press");
+          Object.assign(pos, end);
+          from.removeAttribute("data-dragging");
+          from.setAttribute("data-dropped", "");
+          fire(a[2]);
+          await sleep(140);
+          continue;
+        }
         if (kind === "scroll") {
           const n = q(`[data-scroll="${cue}"]`);
           if (!n) continue;
-          n.style.transform = `translateY(-${a[2]}px)`;
+          // Only as far as the pane runs past its frame: content that fits
+          // stays put, and the top is never pushed further out than needed.
+          // A bar docked over the bottom of the frame (data-dock) counts as covered.
+          const frame = n.parentElement;
+          const dock = frame?.querySelector<HTMLElement>("[data-dock]");
+          const over = frame ? Math.max(0, n.offsetTop + n.scrollHeight + (dock ? dock.offsetHeight + 12 : 0) - frame.clientHeight) : a[2];
+          n.style.transform = `translateY(-${Math.min(a[2], over)}px)`;
           await sleep(700);
           continue;
         }
@@ -188,10 +240,10 @@ export function Director({ screen, still, children }: { screen: Screen; still?: 
       alive = false;
       timers.forEach(clearTimeout);
     };
-  }, [screen, still]);
+  }, [screen, still, pace, acts]);
 
   return (
-    <div ref={root} className={s.director}>
+    <div ref={root} className={s.director} style={{ "--move": `${Math.round(MOVE * pace)}ms` } as CSSProperties}>
       {children}
       <span ref={cursor} className={s.cursor} aria-hidden="true">
         <svg width="18" height="22" viewBox="0 0 18 22">

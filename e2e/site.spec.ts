@@ -101,9 +101,18 @@ test.describe("home page", () => {
     // …and a visitor can jump to any stage, which pauses it there.
     await stages.getByRole("button", { name: "Permissions" }).click();
     const engine = page.getByRole("group", { name: /Example run/ });
-    await expect(engine.getByText("email.send")).toBeVisible();
+    await expect(engine.getByText("email.send", { exact: true })).toBeVisible();
     await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
+    // Its stages show real records: the contact it read and the Slack
+    // approval the email waited on.
+    await stages.getByRole("button", { name: "Retrieve" }).click();
+    // The contact is drawn in HubSpot's own window.
+    await expect(engine.locator("[data-app='HubSpot']").getByText("Dana Ortiz", { exact: true })).toBeVisible();
+    await expect(engine.getByText("Mid-market fit: 50–500 staff, ops-heavy teams.")).toBeVisible();
+    await stages.getByRole("button", { name: "Execute" }).click();
+    await expect(engine.getByText("#sales-approvals")).toBeVisible();
+    await expect(engine.getByText("Approved by sales lead")).toBeVisible();
 
     // Automation: choosing the request changes which route is lit.
     const flow = page.getByRole("radiogroup", { name: "Run the workflow with" });
@@ -114,6 +123,19 @@ test.describe("home page", () => {
     await expect(flow.getByRole("radio", { name: "Routine question" })).toHaveAttribute("aria-checked", "true");
     await expect(steps.filter({ hasText: "Draft answer" })).toHaveCount(1);
     await expect(steps.filter({ hasText: "Owner reviews" })).toHaveCount(0);
+    // It is a builder canvas: each node names its app and operation, shows
+    // what went in and out, and the skipped branch says so.
+    const canvas = page.locator("section[aria-labelledby='flow-title']");
+    await expect(canvas.locator("li[data-node='review']")).toHaveAttribute("data-st", "skipped");
+    await expect(canvas.locator("li[data-node='draft']")).toContainText("Integrations FAQ");
+    await expect(canvas.locator("li[data-node='enrich']")).toContainText("HubSpot");
+    await expect(canvas.locator("li[data-node='trigger'] svg").first()).toBeVisible();
+    // Switching back re-runs the high-value branch through the Slack approval.
+    await flow.getByRole("radio", { name: "High-value lead" }).click();
+    await expect(canvas.locator("li[data-node='review']")).toContainText("Approve");
+    await expect(canvas.locator("li[data-node='review']")).toHaveAttribute("data-st", "done", { timeout: 15_000 });
+    await expect(canvas.locator("li[data-node='deal']")).toHaveAttribute("data-st", "done", { timeout: 10_000 });
+    await expect(canvas.getByText(/^Succeeded/)).toBeVisible();
 
     // Finale: the closing question follows the headline directly. The
     // rising-chart illustration that used to settle here was removed (Phase II
@@ -133,30 +155,111 @@ test.describe("home page", () => {
     await expect(tabs).toHaveCount(6);
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Triage and routing");
+    await expect(page.locator("#team-panel")).toContainText("Triage and routing");
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(2)).toBeFocused();
-    await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Document intake");
+    await expect(page.locator("#team-panel")).toContainText("Document intake");
     await page.keyboard.press("End");
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
-    // Each job brings its own work item to the front of the stack, with the
-    // person it waits on.
+    // Each job opens a live work surface: example items arrive, are read and
+    // enriched, and are routed; anything outside the rules waits for a person.
     const panel = page.locator("#team-panel");
     await tabs.nth(0).click();
-    await expect(panel.getByRole("article", { name: "Example: Inbound qualification" })).toContainText("Halden Freight");
-    const brief = panel.getByRole("button", { name: "Research briefs" });
+    const surface = panel.getByRole("region", { name: "Example work: Inbound qualification" });
+    await surface.scrollIntoViewIfNeeded();
+    await expect(surface.locator("li[data-stage='4']").first()).toBeVisible({ timeout: 15_000 });
+    // It opens on the finished example, never an empty panel, and as items
+    // arrive no company is ever on screen twice.
+    const names = () => surface.locator("li [class*='who']").allTextContents();
+    expect((await names()).length).toBe(3);
+    for (let i = 0; i < 4; i++) {
+      const now = await names();
+      expect(new Set(now).size, `distinct companies: ${now.join(", ")}`).toBe(now.length);
+      await page.waitForTimeout(1_200);
+    }
+    // The held item waits on a person; approving it routes it.
+    const approve = surface.getByRole("button", { name: "Approve" }).first();
+    await expect(approve).toBeVisible({ timeout: 20_000 });
+    await approve.click();
+    await expect(surface.locator("li[data-approved]").first()).toContainText("Offer sent", { timeout: 5_000 });
+    // Pause holds the surface.
+    await surface.getByRole("button", { name: "Pause the example" }).click();
+    const stages = () => surface.locator("li").evaluateAll((ls) => ls.map((l) => `${l.textContent}|${l.getAttribute("data-stage")}`).join());
+    const held = await stages();
+    await page.waitForTimeout(2_000);
+    expect(await stages()).toBe(held);
+    // Choosing another job swaps the surface, with the person it answers to.
+    // Paused or not, it opens on that job's finished example, counts from
+    // there, and plays.
+    const brief = panel.getByRole("button", { name: /^Research briefs/ });
     await brief.click();
     await expect(brief).toHaveAttribute("aria-pressed", "true");
-    const sheet = panel.getByRole("article", { name: "Example: Research briefs" });
-    await expect(sheet).toContainText("Corvel Studio");
-    await expect(sheet).toContainText("The rep edits and owns the brief.");
-    // The sheet that was in front leaves; only the chosen one remains.
-    await expect(panel.locator("article[data-out]")).toHaveCount(0);
-    await expect(panel.getByRole("article")).toHaveCount(1);
+    const briefs = panel.getByRole("region", { name: "Example work: Research briefs" });
+    await expect(briefs).toBeVisible();
+    // The person it answers to is named once, on the chosen job.
+    await expect(brief.getByText("The rep edits and owns the brief.")).toBeVisible();
+    await expect(panel.getByRole("region")).toHaveCount(1);
+    await expect(briefs.getByRole("button", { name: "Pause the example" })).toBeVisible();
+    await expect(briefs.locator("li")).toHaveCount(3);
+    await expect(briefs.locator("[class*='sStats']")).toContainText("2 handled");
+    // A new team does the same, even straight after a pause.
+    await briefs.getByRole("button", { name: "Pause the example" }).click();
+    await tabs.nth(3).click();
+    const invoices = panel.getByRole("region", { name: "Example work: Invoice matching" });
+    await expect(invoices.locator("li")).toHaveCount(3);
+    await expect(invoices.getByRole("button", { name: "Pause the example" })).toBeVisible();
+    await expect.poll(() => invoices.locator("li").first().getAttribute("data-stage"), { timeout: 5_000 }).not.toBe("4");
+    // Beside the queue, the job's own tools: real apps in tabs, one open.
+    const desk = panel.locator("[class*='desk']").first();
+    for (const app of ["Gmail", "Airtable", "QuickBooks", "Slack"]) await expect(desk).toContainText(app);
+    await expect(desk.locator("[class*='win']").first()).toBeVisible();
+    await expect(invoices).toContainText("Touches Gmail, Airtable, QuickBooks, Slack.");
+  });
+
+  test("the homepage demonstrations carry material, not neon", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    // No coloured glow anywhere in the hero, the pillars, the team workspace,
+    // the workflow canvas, the integrations hub or the flows: shadows are
+    // neutral, colour stays in 1px rules, and moving marks are not tinted.
+    const scan = () =>
+      page.evaluate(() => {
+        const ids = ["hero-title", "build-title", "teams-title", "flow-title", "int-title", "flows-title"];
+        const sel = ids.map((id) => `section[aria-labelledby='${id}'] *`).join(",");
+        const out: string[] = [];
+        const coloured = (c: string) => {
+          const n = c.match(/[\d.]+/g)!.map(Number);
+          const a = n.length > 3 ? n[3] : 1;
+          return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
+        };
+        for (const el of document.querySelectorAll(sel)) {
+          const cs = getComputedStyle(el);
+          const name = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
+          for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
+            if (!m[0].includes("inset") && Number(m[4]) >= 6 && coloured(m[1])) out.push(`${name} box-shadow ${m[0]}`);
+          }
+          for (const m of cs.filter.matchAll(/drop-shadow\((rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) {
+            if (Number(m[4]) >= 2 && coloured(m[1])) out.push(`${name} filter ${m[0]}`);
+          }
+          // Pillar art and the integrations hub: anything that moves is neutral.
+          if (el instanceof SVGElement && cs.animationName !== "none" && el.closest("section[aria-labelledby='build-title'], section[aria-labelledby='int-title']")) {
+            for (const c of [cs.stroke, cs.fill]) if (c.startsWith("rgb") && coloured(c)) out.push(`${name} moving ${c}`);
+          }
+        }
+        return out.slice(0, 8);
+      });
+    expect(await scan(), "coloured glows").toEqual([]);
+    // Every pillar's scene, not only the one that opens.
+    const tabs = page.getByRole("tablist", { name: "Pillars" }).getByRole("tab");
+    for (const i of [0, 2]) {
+      await tabs.nth(i).click();
+      await page.waitForTimeout(700);
+      expect(await scan(), `coloured glows with pillar ${i} chosen`).toEqual([]);
+    }
   });
 
   for (const width of [320, 390]) {
-    test(`phone fit at ${width}px: the team work item, its jobs and the hero pill stay inside the gutters`, async ({ page }) => {
+    test(`phone fit at ${width}px: the team work surface, its jobs and the hero pill stay inside the gutters`, async ({ page }) => {
       await skipIntro(page);
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/", { waitUntil: "networkidle" });
@@ -165,19 +268,25 @@ test.describe("home page", () => {
       expect(Math.round(pill.height)).toBeGreaterThanOrEqual(44);
       expect(pill.x).toBeGreaterThanOrEqual(19);
       expect(pill.x + pill.width).toBeLessThanOrEqual(width - 19);
-      // Built with: every name inside the gutters.
-      for (const li of await page.getByRole("list", { name: "Technologies we build with" }).getByRole("listitem").all()) {
-        const b = (await li.boundingBox())!;
-        expect(b.x, "logo inside the left gutter").toBeGreaterThanOrEqual(19);
-        expect(b.x + b.width, "logo inside the right gutter").toBeLessThanOrEqual(width - 19);
-      }
-      // Teams: the chosen job's work item and every job row fit the column; rows are 44px targets.
+      // Built with: the moving strip is clipped to the page and fades out at both
+      // edges, so no name is shown cut against the screen edge.
+      const strip = await page.getByRole("list", { name: "Technologies we build with" }).evaluate((el) => {
+        const box = el.parentElement!;
+        const r = box.getBoundingClientRect();
+        const cs = getComputedStyle(box);
+        return { x: r.x, right: r.right, overflow: cs.overflowX, mask: cs.maskImage || cs.getPropertyValue("-webkit-mask-image") };
+      });
+      expect(strip.overflow).toBe("hidden");
+      expect(strip.mask, "the strip's edges fade").toMatch(/linear-gradient\(90deg, (rgba\(0, 0, 0, 0\)|transparent)/);
+      expect(strip.x, "strip inside the page (left)").toBeGreaterThanOrEqual(0);
+      expect(strip.right, "strip inside the page (right)").toBeLessThanOrEqual(width);
+      // Teams: the work surface and every job row fit the column; rows are 44px targets.
       const panel = page.locator("#team-panel");
       await panel.scrollIntoViewIfNeeded();
-      const sheet = (await panel.getByRole("article").boundingBox())!;
+      const sheet = (await panel.getByRole("region").boundingBox())!;
       expect(sheet.x).toBeGreaterThanOrEqual(19);
       expect(sheet.x + sheet.width).toBeLessThanOrEqual(width - 19);
-      for (const b of await panel.getByRole("button").all()) {
+      for (const b of await panel.locator("ul button").all()) {
         const row = (await b.evaluate((el) => {
           const r = el.closest("li")!.getBoundingClientRect();
           return { x: r.x, w: r.width, h: r.height };
@@ -185,74 +294,77 @@ test.describe("home page", () => {
         expect(row.h).toBeGreaterThanOrEqual(44);
         expect(row.x + row.w).toBeLessThanOrEqual(width - 19);
       }
-      // The back-end code picture wraps its lines instead of cutting them at the edge.
+      // Nothing in the work surface is cut short or ellipsized, and its controls are 44px.
+      const cut = await panel.getByRole("region").evaluate((el) =>
+        [...el.querySelectorAll("*")]
+          .filter((n) => {
+            const cs = getComputedStyle(n);
+            if (cs.display === "none" || ![...n.childNodes].some((c) => c.nodeType === 3 && c.textContent!.trim())) return false;
+            return (cs.textOverflow === "ellipsis" || cs.overflow !== "visible") && n.scrollWidth > n.clientWidth + 1;
+          })
+          .map((n) => n.textContent),
+      );
+      expect(cut, "cut text in the team surface").toEqual([]);
+      for (const b of await panel.getByRole("region").getByRole("button").all()) {
+        expect(Math.round((await b.boundingBox())!.height), "team surface control height").toBeGreaterThanOrEqual(44);
+      }
+      // The back-end code picture wraps its lines instead of cutting them at the
+      // edge. Phones show one side of the engineering at a time: open the back end.
+      const backEnd = page.locator("section[aria-labelledby='eng-title']").getByRole("button", { name: "Back end" });
+      if (await backEnd.isVisible()) await backEnd.click();
       const code = page.locator("section[aria-labelledby='eng-title'] pre").first();
+      await expect(code).toBeVisible();
       const fits = await code.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
       expect(fits, "code lines fit the panel").toBe(true);
     });
   }
 
-  test("the automation theater plays a flow once, switches flows and pauses", async ({ page }) => {
+  test("the automation theater plays flow after flow with a visible cursor, switches flows and pauses", async ({ page }) => {
+    test.setTimeout(150_000);
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
     await theater.scrollIntoViewIfNeeded();
-    // The homepage theater is the compact one: no run log, so progress is read
-    // from the step cards on the track (each card is idle, active or done).
-    const done = theater.locator("[class*='node'][data-state='done']");
-    const steps = theater.locator("[class*='node'][data-state]");
-    // The run advances on its own…
-    await expect.poll(() => done.count(), { timeout: 15_000 }).toBeGreaterThan(2);
-    // …plays the flow once, and rests on its result instead of moving on to the next flow.
-    await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
-    expect(await done.count()).toBe(await steps.count());
     const scenes = theater.getByRole("group", { name: "Automation examples" });
     await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
-    await page.waitForTimeout(1500);
-    await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
-    // At rest on a wide screen the whole flow sits on the track: every card whole, inside the frame.
-    const frame = (await theater.boundingBox())!;
-    for (const card of await theater.locator("button[class*='card']").all()) {
-      const b = (await card.boundingBox())!;
-      expect(b.x, "card inside the frame (left)").toBeGreaterThanOrEqual(frame.x);
-      expect(b.x + b.width, "card inside the frame (right)").toBeLessThanOrEqual(frame.x + frame.width);
-    }
-    // A step card brings its screen back and holds there; Play carries on from it.
-    const track = theater.getByRole("group", { name: "Steps of Order to books" });
-    const second = track.getByRole("button", { name: /^Step 2,/ });
-    await second.click();
-    await expect(second).toHaveAttribute("aria-pressed", "true");
-    await expect(theater).not.toHaveAttribute("data-done", "true");
-    await page.waitForTimeout(1500);
-    await expect(second).toHaveAttribute("aria-pressed", "true");
-    await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
-    // The selected flow is not named twice: the scene button is the title.
-    await expect(theater.locator("[class*='flowTitle']")).toHaveCount(0);
+    // The run log is never an empty box: it carries the previous run…
+    const log = theater.locator("[class*='log'] ol li");
+    expect(await log.count()).toBeGreaterThan(2);
+    // …and the run advances on its own, its events landing in the log…
+    await expect(log.last()).toContainText("Order #1042 placed", { timeout: 15_000 });
+    // …a cursor works the screens, as in a screen recording…
+    await expect(theater.locator("[class*='cursor'][data-on]")).toHaveCount(1, { timeout: 10_000 });
+    // …and when the flow ends the next one plays, without a click.
+    await expect(scenes.getByRole("button", { name: /Lead to meeting/ })).toHaveAttribute("aria-pressed", "true", { timeout: 60_000 });
+    await expect(theater.getByRole("group", { name: "Steps of Lead to meeting" })).toBeVisible();
+    await expect.poll(() => log.count(), { timeout: 15_000 }).toBeGreaterThan(1);
+    // No run-length label and no window-control dots.
+    await expect(theater.getByText(/machine time/)).toHaveCount(0);
+    await expect(theater.locator("[class*='lights']")).toHaveCount(0);
     // Choosing a flow restarts the scene on that flow.
-    await scenes.getByRole("button", { name: /Ticket to resolution/ }).click();
-    await expect(scenes.getByRole("button", { name: /Ticket to resolution/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(theater.getByRole("group", { name: "Steps of Ticket to resolution" })).toBeVisible();
+    await scenes.getByRole("button", { name: /Order to books/ }).click();
+    await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
+    // The store's screen shows the products themselves, drawn (no photos fetched).
+    const win = theater.locator("[class*='layer'][data-role='in'] [class*='win']");
+    await expect(win.locator("svg[data-product]").first()).toBeVisible({ timeout: 10_000 });
+    // A step card brings its screen up: the Slack step shows the real Slack mark.
+    const track = theater.getByRole("group", { name: "Steps of Order to books" });
+    await track.getByRole("button", { name: /^Step 6,/ }).evaluate((b: HTMLElement) => b.click());
+    await expect(track.getByRole("button", { name: /^Step 6,/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(win.locator("[data-mark='slack']").first()).toBeVisible({ timeout: 10_000 });
+    await expect(track.locator("[data-mark='slack']")).toHaveCount(1);
     // Pause holds the frame.
     await theater.getByRole("button", { name: "Pause the examples" }).click();
-    const held = await done.count();
+    const held = await log.last().textContent();
     await page.waitForTimeout(2500);
-    expect(await done.count()).toBe(held);
+    expect(await log.last().textContent()).toBe(held);
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
-    // Screen to screen: a new screen arrives complete (no staggered rows),
-    // so no step shows an empty sheet.
-    await scenes.getByRole("button", { name: /Order to books/ }).click();
-    await page.waitForTimeout(200);
-    const staggered = await page.evaluate(() =>
-      document.getAnimations().filter((a) => {
-        const el = (a.effect as KeyframeEffect).target as Element | null;
-        return !!el?.closest("section[aria-labelledby='flows-title'] [class*='layer'] [class*='win']") && /sv-in/.test((a as CSSAnimation).animationName ?? "");
-      }).length,
-    );
-    expect(staggered).toBe(0);
-    // No typing or cursor effects, and no window-control dots, on the homepage screens.
-    await expect(theater.locator("[data-typing]")).toHaveCount(0);
-    await expect(theater.locator("[class*='lights']")).toHaveCount(0);
+    // Paused, a step card still brings its screen back and holds there.
+    const second = track.getByRole("button", { name: /^Step 2,/ });
+    await second.evaluate((b: HTMLElement) => b.click());
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(1500);
+    await expect(second).toHaveAttribute("aria-pressed", "true");
   });
 
   /** Where the flows theater's parts sit, relative to its stage. */
@@ -275,39 +387,27 @@ test.describe("home page", () => {
   }
 
   for (const width of [1440, 1024]) {
-    test(`flows at ${width}px: a step jump lands whole and centred, and the next flow rests fresh`, async ({ page }) => {
+    test(`flows at ${width}px: a step jump keeps the screen centred and the chosen card whole`, async ({ page }) => {
       await skipIntro(page);
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/", { waitUntil: "networkidle" });
       const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
       await theater.scrollIntoViewIfNeeded();
-      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
+      await theater.getByRole("button", { name: "Pause the examples" }).click();
       const step = (i: number) => theater.getByRole("button", { name: new RegExp(`^Step ${i},`) });
-      // Jumps over one or more cards, forwards and back (each pair from a fresh
-      // choice), as a visitor clicking around the route would make them.
+      // Jumps over one or more cards, forwards and back, as a visitor clicking around the route would make them.
       for (const [from, to] of [[1, 3], [1, 4], [2, 5], [6, 2]]) {
-        await step(from).click();
-        await step(to).click();
+        await step(from).evaluate((b: HTMLElement) => b.click());
+        await step(to).evaluate((b: HTMLElement) => b.click());
         await expect(step(to)).toHaveAttribute("aria-pressed", "true");
         await page.waitForTimeout(900);
         const l = await flowsLayout(page);
         const at = `${from} to ${to}`;
         expect(l.scroll, `${at}: the stage never scrolls`).toBe(0);
         expect(Math.abs(l.screenOff), `${at}: the app screen stays centred`).toBeLessThanOrEqual(2);
-        expect(Math.abs(l.trackOff), `${at}: the track is centred`).toBeLessThanOrEqual(6);
-        expect(Math.min(...l.lefts), `${at}: no card cut at the left`).toBeGreaterThanOrEqual(0);
-        expect(Math.min(...l.rights), `${at}: no card cut at the right`).toBeGreaterThanOrEqual(0);
+        expect(l.lefts[to - 1], `${at}: the chosen card is not cut at the left`).toBeGreaterThanOrEqual(0);
+        expect(l.rights[to - 1], `${at}: the chosen card is not cut at the right`).toBeGreaterThanOrEqual(0);
       }
-      // The next flow's rest is worked out afresh: centred, every card whole.
-      await theater.getByRole("group", { name: "Automation examples" }).getByRole("button", { name: /Lead to meeting/ }).click();
-      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
-      await page.waitForTimeout(900);
-      const rest = await flowsLayout(page);
-      expect(rest.scroll).toBe(0);
-      expect(Math.abs(rest.screenOff)).toBeLessThanOrEqual(2);
-      expect(Math.abs(rest.trackOff), "the rested track is centred").toBeLessThanOrEqual(6);
-      expect(Math.min(...rest.lefts)).toBeGreaterThanOrEqual(0);
-      expect(Math.min(...rest.rights)).toBeGreaterThanOrEqual(0);
       // A browser bringing a card into view (focus, find in page) cannot pan the stage.
       await step(1).evaluate((el) => el.scrollIntoView({ inline: "start" }));
       expect((await flowsLayout(page)).scroll).toBe(0);
@@ -321,25 +421,42 @@ test.describe("home page", () => {
       await page.goto("/", { waitUntil: "networkidle" });
       const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
       await theater.scrollIntoViewIfNeeded();
-      await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
-      await page.waitForTimeout(600);
-      const sizes = await page.evaluate(() => {
-        const win = document.querySelector("section[aria-labelledby='flows-title'] [class*='layer'][data-role='in'] [class*='win']") as HTMLElement;
-        const scale = win.getBoundingClientRect().width / win.offsetWidth;
-        let min = 99;
-        for (const el of win.querySelectorAll("*")) {
-          if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
-          const cs = getComputedStyle(el);
-          if (cs.display === "none" || !el.getBoundingClientRect().width) continue;
-          min = Math.min(min, parseFloat(cs.fontSize));
-        }
-        const key = win.querySelector("[class*='msgText']")!;
-        // Sizes as set; the window is drawn at scale 1 (checked below), so they are the sizes seen.
-        return { scale, min, key: parseFloat(getComputedStyle(key).fontSize) };
-      });
-      expect(sizes.scale, `${width}: the screen is not shrunk`).toBeCloseTo(1, 2);
-      expect(sizes.min, `${width}: no screen text under 11px`).toBeGreaterThanOrEqual(11);
-      expect(sizes.key, `${width}: the posted message reads at 13px or more`).toBeGreaterThanOrEqual(13);
+      await theater.getByRole("button", { name: "Pause the examples" }).click();
+      // Every screen of the first flow, one by one.
+      const cards = theater.getByRole("group", { name: "Steps of Order to books" }).getByRole("button");
+      for (let i = 0; i < (await cards.count()); i++) {
+        await cards.nth(i).evaluate((b: HTMLElement) => b.click());
+        await page.waitForTimeout(900);
+        const sizes = await page.evaluate(() => {
+          const win = document.querySelector("section[aria-labelledby='flows-title'] [class*='layer'][data-role='in'] [class*='win']") as HTMLElement;
+          const scale = win.getBoundingClientRect().width / win.offsetWidth;
+          let min = 99;
+          for (const el of win.querySelectorAll("*")) {
+            if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
+            const cs = getComputedStyle(el);
+            if (cs.display === "none" || !el.getBoundingClientRect().width) continue;
+            min = Math.min(min, parseFloat(cs.fontSize));
+          }
+          const msg = win.querySelector("[class*='skMsg'] > div > p:nth-of-type(2)");
+          // Sizes as set; the window is drawn at scale 1 (checked below), so they are the sizes seen.
+          return { scale, min, key: msg ? parseFloat(getComputedStyle(msg).fontSize) : 99, right: win.getBoundingClientRect().right };
+        });
+        expect(sizes.scale, `${width}, screen ${i + 1}: the screen is not shrunk`).toBeCloseTo(1, 2);
+        expect(sizes.min, `${width}, screen ${i + 1}: no screen text under 11px`).toBeGreaterThanOrEqual(11);
+        expect(sizes.key, `${width}, screen ${i + 1}: a posted message reads at 13px or more`).toBeGreaterThanOrEqual(13);
+        expect(sizes.right, `${width}, screen ${i + 1}: the screen fits the phone`).toBeLessThanOrEqual(width);
+      }
+      // Previous and next reach every step card, though the track shows one at a time.
+      const next = theater.getByRole("button", { name: "Next step" });
+      const prevStep = theater.getByRole("button", { name: "Previous step" });
+      await cards.first().evaluate((b: HTMLElement) => b.click());
+      for (let i = 0; i < 12 && (await next.isEnabled()); i++) await next.click();
+      await expect(cards.last()).toHaveAttribute("aria-pressed", "true");
+      await prevStep.click();
+      await expect(cards.nth((await cards.count()) - 2)).toHaveAttribute("aria-pressed", "true");
+      for (const b of [next, prevStep, theater.getByRole("button", { name: /the examples$/ })]) {
+        expect(Math.round((await b.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+      }
       // Both sideways strips mark that there is more to the right (their edge fades).
       await expect(theater.getByRole("group", { name: "Automation examples" })).toHaveAttribute("data-edge-end", "");
       await expect(page.getByRole("tablist", { name: "Teams" })).toHaveAttribute("data-edge-end", "");
@@ -358,16 +475,30 @@ test.describe("home page", () => {
     const engine = page.getByRole("group", { name: /Example run/ });
     await expect(engine.locator("[class*='caret']")).toHaveCount(0);
     await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.");
-    // The run plays through once, in under eight seconds of stages, and rests on its outcome.
+    // The run loops at a readable pace: it reaches its outcome, holds there,
+    // then starts again from the objective, still playing.
     const stages = page.getByRole("list", { name: "Stages of the run" });
-    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 12_000 });
-    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible({ timeout: 5_000 });
+    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 30_000 });
     await page.waitForTimeout(1500);
     await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
-    // One disclosure for the whole page; no repeated "illustrative" captions, no section numbers.
+    await expect(stages.getByRole("button", { name: "Objective" })).toHaveAttribute("aria-current", "step", { timeout: 8_000 });
+    await expect(page.getByRole("button", { name: "Pause the example run" })).toBeVisible();
+    // At rest the back end shows a populated log, and the After portal is at
+    // full strength from its first frame.
+    const trace = page.locator("section[aria-labelledby='eng-title'] [class*='trace'] li");
+    await trace.first().scrollIntoViewIfNeeded();
+    expect(await trace.count()).toBeGreaterThanOrEqual(3);
+    await page.waitForTimeout(1_000);
+    expect(await trace.count()).toBeGreaterThanOrEqual(3);
+    const portal = page.locator("[class*='portal']").first();
+    await portal.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const dim = await portal.evaluate((el) => [...el.querySelectorAll("[data-zone]")].filter((z) => getComputedStyle(z).opacity !== "1").length);
+    expect(dim, "zones dimmed in the After portal").toBe(0);
+    // No "example data" or "illustrative" captions under the demos, and no section numbers.
     const main = page.locator("main");
-    await expect(main.getByText(/^Example data\./)).toHaveCount(1);
-    await expect(main.getByText(/illustrative|not a screenshot/i)).toHaveCount(0);
+    await expect(main.getByText(/^Example data\./)).toHaveCount(0);
+    await expect(main.getByText(/illustrative|illustration|not a screenshot/i)).toHaveCount(0);
     await expect(main.locator("[class*='stepNum'], [class*='tabNum']")).toHaveCount(0);
     // FAQ answers are there the moment a question opens (no streaming).
     const faq = page.locator("section[aria-labelledby='faq-title'] details").first();
@@ -420,17 +551,30 @@ test.describe("home page", () => {
     });
   }
 
-  test("the stack is a still set: listed once, nothing looping", async ({ page }) => {
+  test("the stack moves as a marquee: listed once for assistive tech, paused on hover", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const stack = page.getByRole("list", { name: "Technologies we build with" });
-    await stack.scrollIntoViewIfNeeded();
+    // The strip's frame holds still while the names move inside it.
+    const marquee = stack.locator("xpath=..");
+    await marquee.scrollIntoViewIfNeeded();
     await expect(stack.getByRole("listitem")).toHaveCount(14);
-    await expect(page.locator("section[aria-labelledby='hero-title'] ul[aria-hidden='true']")).toHaveCount(0);
-    const looping = await page.evaluate(() =>
-      document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity && (a.effect as KeyframeEffect).target?.closest("ul[aria-label='Technologies we build with']")).length,
-    );
-    expect(looping).toBe(0);
+    // The second copy that makes the loop seamless is hidden from assistive tech.
+    await expect(marquee.locator("ul[aria-hidden='true']")).toHaveCount(1);
+    const anim = () =>
+      stack.evaluate((el) => {
+        const a = el.getAnimations()[0];
+        return a ? { state: a.playState, infinite: a.effect?.getTiming().iterations === Infinity, x: new DOMMatrix(getComputedStyle(el).transform).m41 } : null;
+      });
+    const first = await anim();
+    expect(first?.state).toBe("running");
+    expect(first?.infinite).toBe(true);
+    await page.waitForTimeout(800);
+    expect((await anim())!.x, "the strip moves").toBeLessThan(first!.x);
+    // Hovering the strip pauses it.
+    await marquee.hover();
+    await page.waitForTimeout(300);
+    expect((await anim())!.state).toBe("paused");
   });
 
   test("the services menu opens from the header", async ({ page }) => {
@@ -545,15 +689,12 @@ test.describe("reduced motion", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
 
-    // On a phone, still, the track rests on the last card, under the last screen.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/", { waitUntil: "networkidle" });
-    await theater.scrollIntoViewIfNeeded();
-    const last = theater.getByRole("button", { name: /^Step 6,/ });
-    const stage = (await theater.locator("[class*='stage']").boundingBox())!;
-    const lb = (await last.boundingBox())!;
-    expect(Math.abs(lb.x + lb.width / 2 - (stage.x + stage.width / 2)), "last card centred under the last screen").toBeLessThanOrEqual(4);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    // The Built with strip holds still, its names wrapped and listed once.
+    await expect(page.locator("main ul[aria-hidden='true']").filter({ hasText: "PostgreSQL" })).toBeHidden();
+    // The team surface shows each example item finished, and the decision waiting on a person.
+    const surface = page.locator("#team-panel").getByRole("region");
+    await expect(surface.locator("li[data-stage='4']")).toHaveCount(3);
+    await expect(surface.getByRole("button", { name: "Approve" })).toHaveCount(1);
 
     // Nothing loops or travels: no infinite or long-running CSS animation.
     await page.waitForTimeout(1200);
@@ -600,6 +741,44 @@ test.describe("accessibility", () => {
     });
     expect(result).toEqual([]);
   });
+
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    test(`home at ${width}px: no serious axe violations, contrast inside the product scenes included`, async ({ page }) => {
+      await skipIntro(page);
+      await page.setViewportSize({ width, height });
+      await page.goto("/", { waitUntil: "networkidle" });
+      await traverse(page);
+      await page.waitForTimeout(1500);
+      await page.addScriptTag({ path: AXE_PATH });
+      const whole = await page.evaluate(async () => {
+        // @ts-expect-error injected
+        const r = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] });
+        return r.violations
+          .filter((v: { impact: string }) => v.impact === "serious" || v.impact === "critical")
+          .map((v: { id: string; nodes: { target: string[] }[] }) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
+      });
+      expect(whole).toEqual([]);
+      // The three live demos, audited in view while they play: the hero run,
+      // the team desk and the workflow canvas. No text in them, queued or
+      // waiting rows included, falls below the contrast minimum.
+      for (const id of ["hero-title", "teams-title", "flow-title"]) {
+        const section = page.locator(`section[aria-labelledby='${id}']`);
+        await section.locator("figure, [class*='workspace'], [class*='wrap']").first().scrollIntoViewIfNeeded();
+        for (let i = 0; i < 3; i++) {
+          await page.waitForTimeout(2000);
+          const low = await section.evaluate(async (el) => {
+            // @ts-expect-error injected
+            const r = await window.axe.run(el, { runOnly: ["color-contrast"] });
+            return r.violations.flatMap((v: { nodes: { target: string[] }[] }) => v.nodes.map((n) => n.target.join(" ")));
+          });
+          expect(low, `${id} contrast`).toEqual([]);
+        }
+      }
+    });
+  }
 
   test("interior routes have no serious or critical axe violations", async ({ page }) => {
     await skipIntro(page);

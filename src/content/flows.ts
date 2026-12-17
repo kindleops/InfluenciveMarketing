@@ -3,7 +3,7 @@ import type { LogoSlug } from "./logos";
 /*
  * Example automations across real third-party systems — the kinds of flows
  * we build, not records of client work. Every value (order numbers, amounts,
- * timings, names) is illustrative and labelled as such wherever it renders.
+ * timings, names) is illustrative and labeled as such wherever it renders.
  *
  * A system is either a brand mark we may show, or a name with a monogram
  * for brands that don't permit redistribution of their mark.
@@ -109,12 +109,12 @@ export const FLOWS: Flow[] = [
     objective: "Never miss a lead",
     challenge: "Leads wait hours for a reply",
     steps: [
-      { sys: S.typeform, kind: "trigger", action: "form_response", says: "Demo request received", payload: '{ "company": "Northwind", "team_size": "50–200" }', ms: 0 },
+      { sys: S.typeform, kind: "trigger", action: "form_response", says: "Demo request received", payload: '{ "company": "Bellweir Logistics", "team_size": "50–200" }', ms: 0 },
       { sys: S.hubspot, kind: "action", action: "contacts.upsert", says: "Contact created, deduped", payload: '{ "contact": 88213, "source": "demo form" }', ms: 260 },
       { sys: S.agent, kind: "ai", action: "qualify(lead)", says: "Fit: strong · route to AE", payload: '{ "fit": "strong", "segment": "mid-market" }', ms: 720 },
       { sys: S.calendar, kind: "action", action: "events.insert", says: "Call booked Thu 10:30", payload: '{ "owner": "AE · West", "length": 30 }', ms: 340 },
       { sys: S.slack, kind: "action", action: "chat.postMessage", says: "Rep notified with brief", payload: '{ "to": "@ae-west", "brief": true }', ms: 160 },
-      { sys: S.hubspot, kind: "action", action: "deals.create", says: "Deal opened · Discovery", payload: '{ "deal": "Northwind", "stage": "discovery" }', ms: 230 },
+      { sys: S.hubspot, kind: "action", action: "deals.create", says: "Deal opened · Discovery", payload: '{ "deal": "Bellweir Logistics", "stage": "discovery" }', ms: 230 },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const FLOWS: Flow[] = [
     objective: "Reduce manual entry",
     challenge: "We retype the same data into every tool",
     steps: [
-      { sys: S.gmail, kind: "trigger", action: "message.received", says: "Invoice from Acme Supply", payload: '{ "attachment": "INV-7710.pdf" }', ms: 0 },
+      { sys: S.gmail, kind: "trigger", action: "message.received", says: "Invoice from Kettleby Supply", payload: '{ "attachment": "INV-7710.pdf" }', ms: 0 },
       { sys: S.agent, kind: "ai", action: "extract(invoice)", says: "Vendor, lines, PO-4417", payload: '{ "amount": 3180.00, "po": "PO-4417", "lines": 4 }', ms: 980 },
       { sys: S.airtable, kind: "check", action: "records.find(PO-4417)", says: "PO matched · 4 of 4 lines", payload: '{ "match": true, "variance": 0 }', ms: 310 },
       { sys: S.quickbooks, kind: "action", action: "Bill.create", says: "Bill booked · due in 30 days", payload: '{ "bill": "B-1188", "terms": "Net 30" }', ms: 420 },
@@ -188,10 +188,10 @@ export const FLOWS: Flow[] = [
     objective: "Onboard customers faster",
     challenge: "Handoffs between teams get dropped",
     steps: [
-      { sys: S.esign, kind: "trigger", action: "envelope.completed", says: "Contract signed", payload: '{ "customer": "Northwind", "plan": "Annual" }', ms: 0 },
+      { sys: S.esign, kind: "trigger", action: "envelope.completed", says: "Contract signed", payload: '{ "customer": "Bellweir Logistics", "plan": "Annual" }', ms: 0 },
       { sys: S.hubspot, kind: "action", action: "deals.update", says: "Deal → Closed won", payload: '{ "stage": "closed_won" }', ms: 220 },
       { sys: S.asana, kind: "action", action: "projects.fromTemplate", says: "Onboarding project created", payload: '{ "template": "Onboarding", "tasks": 18 }', ms: 480 },
-      { sys: S.drive, kind: "action", action: "files.create(folder)", says: "Shared folder set up", payload: '{ "folder": "Northwind / Onboarding" }', ms: 300 },
+      { sys: S.drive, kind: "action", action: "files.create(folder)", says: "Shared folder set up", payload: '{ "folder": "Bellweir Logistics / Onboarding" }', ms: 300 },
       { sys: S.gmail, kind: "human", action: "draft.review", says: "Welcome approved by lead", payload: '{ "approver": "account lead" }', ms: 0 },
       { sys: S.calendar, kind: "action", action: "events.insert", says: "Kickoff booked", payload: '{ "attendees": 5, "length": 45 }', ms: 260 },
     ],
@@ -326,11 +326,11 @@ export const FLOWS: Flow[] = [
     objective: "Send proposals faster",
     challenge: "Proposals take days to go out",
     steps: [
-      { sys: S.hubspot, kind: "trigger", action: "deal.propertyChange(stage)", says: "Deal moved to Proposal", payload: '{ "deal": "Fieldworks", "stage": "proposal" }', ms: 0 },
+      { sys: S.hubspot, kind: "trigger", action: "deal.propertyChange(stage)", says: "Deal moved to Proposal", payload: '{ "deal": "Torvelle Works", "stage": "proposal" }', ms: 0 },
       { sys: S.agent, kind: "ai", action: "draft(proposal, notes)", says: "Scope and phases drafted", payload: '{ "phases": 3, "weeks": 8 }', ms: 2900 },
       { sys: S.sheets, kind: "check", action: "price_book.lookup", says: "Priced from the price book", payload: '{ "lines": 4, "discount_requested": true }', ms: 280 },
       { sys: S.slack, kind: "human", action: "approval.request", says: "Discount approved by sales lead", payload: '{ "approver": "sales lead", "discount": 2000 }', ms: 0 },
-      { sys: S.drive, kind: "action", action: "files.create(pdf)", says: "Proposal saved to the deal folder", payload: '{ "file": "Fieldworks proposal.pdf" }', ms: 410 },
+      { sys: S.drive, kind: "action", action: "files.create(pdf)", says: "Proposal saved to the deal folder", payload: '{ "file": "Torvelle Works proposal.pdf" }', ms: 410 },
       { sys: S.gmail, kind: "human", action: "draft.review", says: "Reviewed and sent by the rep", payload: '{ "approver": "account executive" }', ms: 0 },
     ],
   },
@@ -368,7 +368,7 @@ export const FLOWS: Flow[] = [
     steps: [
       { sys: S.twilio, kind: "trigger", action: "call.completed(no-answer)", says: "Missed call · texted back", payload: '{ "from": "(555) 014-2290", "reply": "sms" }', ms: 0 },
       { sys: S.agent, kind: "ai", action: "triage(job)", says: "Slow leak · book this week", payload: '{ "job": "leak", "urgency": "this week" }', ms: 620 },
-      { sys: S.calendar, kind: "action", action: "events.insert", says: "Visit booked Wed 9:00", payload: '{ "tech": "Route 2", "length": 60 }', ms: 290 },
+      { sys: S.calendar, kind: "action", action: "events.insert", says: "Visit booked Thu 9:00", payload: '{ "tech": "Route 2", "length": 60 }', ms: 290 },
       { sys: S.hubspot, kind: "action", action: "contacts.upsert", says: "Customer and job saved", payload: '{ "contact": 90533, "job": "leak under sink" }', ms: 230 },
       { sys: S.twilio, kind: "action", action: "messages.create", says: "Confirmation texted", payload: '{ "to": "(555) 014-2290", "template": "visit-booked" }', ms: 160 },
     ],

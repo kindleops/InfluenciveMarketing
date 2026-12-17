@@ -17,10 +17,11 @@
   --infobg: #e5e9ff;
   display: grid;
   grid-template-rows: auto 1fr;
+  container: win / inline-size;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -29,8 +30,8 @@
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.4),
     0 1px 0 rgb(255 255 255 / 0.4) inset,
-    0 50px 120px -30px rgb(0 0 0 / 0.95),
-    0 0 90px -20px color-mix(in srgb, var(--acc) 45%, transparent);
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 50px 120px -30px rgb(0 0 0 / 0.95);
   text-align: left;
 }
 .win[data-dark] {
@@ -52,10 +53,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 32px;
+  height: 34px;
   padding: 0 12px;
-  background: color-mix(in srgb, var(--bg2) 90%, #000 6%);
-  border-bottom: 1px solid var(--line);
+  background: #dfe1e5;
+  border-bottom: 1px solid #c9ccd1;
+}
+.win[data-dark] .chrome {
+  background: #202124;
+  border-bottom-color: #000;
+}
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f6368;
+}
+.win[data-dark] .nav {
+  color: #9aa0a6;
 }
 .lights {
   display: flex;
@@ -77,24 +91,27 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: 70%;
-  margin-inline: auto;
-  padding: 3px 12px;
-  border-radius: 7px;
-  font-size: 11px;
-  color: var(--dim);
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--line);
+  flex: 1;
+  max-width: 560px;
+  margin-right: auto;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  color: #3c4043;
+  background: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.win[data-dark] .url {
+  color: #bdc1c6;
+  background: #35363a;
+}
 .url svg {
   flex: none;
-  color: var(--acc);
 }
 .url b {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--acc);
 }
 .body {
@@ -306,9 +323,8 @@
   height: 20px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 34% 28%, #fff, transparent 30%),
-    radial-gradient(circle, #7fe0c4, #8f9bff 55%, #3a3480);
-  box-shadow: 0 0 16px rgb(143 155 255 / 0.8);
+    linear-gradient(180deg, #3a3d47, #22242b);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.14);
   animation: orb 1.4s ease-in-out infinite;
 }
 @keyframes orb {
@@ -1720,337 +1736,5 @@
 @media (prefers-reduced-motion: reduce) {
   .smsDots i {
     animation: none !important;
-  }
-}
-
-/* ---- Phone (the homepage's plain window, under 480px wide) ---------------
-   The screen is not shrunk; it re-composes for the width. Side panels and
-   context the card already names step aside, the line that matters gets
-   the room, and nothing a reader needs is set under 11px. */
-.win[data-plain] {
-  container: flowwin / inline-size;
-}
-@container flowwin (max-width: 479px) {
-  .body {
-    font-size: 13px;
-    line-height: 1.42;
-  }
-  .url b,
-  .pill,
-  .th,
-  .hubTop small,
-  .stages span,
-  .props small,
-  .calHead span,
-  .lSide small,
-  .tip,
-  .input span {
-    font-size: 11px;
-  }
-  .attach i,
-  .attach small,
-  .fields small,
-  .app,
-  .colL,
-  .from small,
-  .commit small,
-  .timeline small {
-    font-size: 11px;
-  }
-
-  /* Order: the items and the total; the side card, the thumbnails and
-     the arrival toast (the step card names the order) step aside. */
-  .shop {
-    padding: 12px;
-  }
-  .shopTop {
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .shop .toast,
-  .shop .thumb,
-  .shop .line .dim,
-  .cardR {
-    display: none;
-  }
-  .shopGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .shop .line {
-    padding: 6px 0;
-  }
-  .shop .grow,
-  .zd > *,
-  .zdMsg > div {
-    min-width: 0;
-  }
-  .totalRow {
-    font-size: 14px;
-  }
-
-  /* Payment: the amount, its state and who paid. */
-  .stripe {
-    padding: 14px 16px;
-  }
-  .amount {
-    font-size: 26px;
-  }
-  .kv {
-    gap: 5px 14px;
-  }
-  .stripe .timeline {
-    display: none;
-  }
-
-  /* Agent: the verdict first, then the structured answer behind it. */
-  .agent {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 14px 16px;
-  }
-  .agentHead .dim,
-  .agent .input {
-    display: none;
-  }
-  .verdict {
-    order: -1;
-  }
-  .agentHead {
-    order: -2;
-    margin-bottom: 10px;
-  }
-  .json {
-    flex: 0 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
-    align-self: stretch;
-    margin: 10px 0 0;
-    font-size: 11.5px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .verdict {
-    font-size: 14px;
-  }
-
-  /* Receipt and bill: the lines and the total (the column heads step aside). */
-  .qb {
-    padding: 12px 14px;
-  }
-  .qbTop {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-  .qbTable {
-    margin-top: 6px;
-  }
-  .qbTable .th {
-    display: none;
-  }
-  .qbRow span {
-    padding: 4px 6px;
-  }
-  .qbFoot {
-    margin-top: 8px;
-  }
-  .qbFoot {
-    font-size: 15px;
-  }
-
-  /* Email: the message itself; the folder list steps aside. */
-  .gmail {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gSide {
-    display: none;
-  }
-  .gMain {
-    margin: 8px;
-    padding: 12px 14px;
-  }
-  .subject {
-    margin-bottom: 10px;
-    font-size: 15px;
-    line-height: 1.3;
-  }
-
-  /* Chat: the channel and the message the automation posted. */
-  .slack {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sSide,
-  .msgOld {
-    display: none;
-  }
-  .msgText {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  /* Form: the answers. */
-  .tf {
-    padding: 12px 16px;
-  }
-  .tfTitle {
-    margin-bottom: 4px;
-  }
-  .qa {
-    padding: 5px 0;
-  }
-  .qa small {
-    font-size: 11.5px;
-  }
-
-  /* CRM record: the record, its stage and properties; the toast follows
-     them instead of covering them. */
-  .hub {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px;
-  }
-  .hubTop {
-    margin-bottom: 10px;
-  }
-  .hub .toast {
-    position: static;
-    order: 9;
-    align-self: flex-start;
-    margin-top: 8px;
-    padding: 5px 10px;
-  }
-  .stages {
-    margin-bottom: 8px;
-  }
-  .stages span {
-    padding: 5px 2px;
-  }
-  .props span {
-    padding: 5px 8px;
-  }
-
-  /* Calendar: the week's days and the booked meeting, at reading size. */
-  .calGrid {
-    display: block;
-    margin-top: 10px;
-  }
-  .hour,
-  .busy,
-  .slot {
-    display: none;
-  }
-  .event {
-    position: static;
-    width: auto;
-    height: auto;
-    gap: 2px;
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-  .event b {
-    font-size: 14px;
-  }
-
-  /* Ticket: once there is a reply, the reply; before that, the message. */
-  .zd {
-    gap: 8px;
-    padding: 12px 14px;
-  }
-  .zdMsg:has(+ .zdDraft) {
-    display: none;
-  }
-  .zdDraft small {
-    font-size: 11.5px;
-  }
-
-  /* Document: the passage. */
-  .notion {
-    padding: 12px 16px;
-  }
-  .nIcon {
-    font-size: 20px;
-  }
-  .nTitle {
-    margin: 2px 0 8px;
-    font-size: 17px;
-  }
-  .nCite {
-    font-size: 11.5px;
-  }
-
-  /* Error chart: the error and its spike. */
-  .sentry {
-    padding: 12px 14px;
-  }
-  .err {
-    overflow-wrap: anywhere;
-  }
-  .bars {
-    height: 84px;
-    margin: 22px 0 8px;
-  }
-
-  /* Issue: the title and body, with its fields in a row underneath. */
-  .linear {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  .lMain {
-    padding: 12px 14px 8px;
-  }
-  .lTitle {
-    margin: 4px 0 6px;
-    font-size: 16px;
-  }
-  .lSide {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    gap: 8px 18px;
-    padding: 10px 14px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  /* Tables: the vendor column steps aside so every amount reads whole
-     (the homepage's tables have four columns; the vendor is the second). */
-  .grid {
-    padding: 12px;
-  }
-  .sheet {
-    grid-template-columns: repeat(3, auto);
-  }
-  .sheet > :nth-child(4n + 2) {
-    display: none;
-  }
-  .td {
-    padding: 6px 8px;
-  }
-
-  /* Incident: what fired and who was paged. */
-  .pd {
-    padding: 14px 16px;
-  }
-  .pdTitle {
-    font-size: 16px;
-  }
-}
-
-/* The narrowest phones: one more layer of context steps aside. */
-@container flowwin (max-width: 300px) {
-  .hubTop .dim,
-  .nIcon,
-  .nCite,
-  .qa:nth-child(n + 4),
-  .lSide > span:last-child {
-    display: none;
-  }
-  .bars {
-    height: 60px;
-    margin-top: 18px;
   }
 }
