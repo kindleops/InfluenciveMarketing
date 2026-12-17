@@ -6,8 +6,8 @@ import s from "./automation.module.css";
  * Automation: a wedding room-block inquiry at a hotel, run from the first
  * email to a signed contract. The workflow reads the inquiry, holds rooms
  * in the property system and drafts the proposal; the sales manager
- * approves it; signature and the deposit invoice follow. The Calloway,
- * Savannah, and the couple are fictional.
+ * approves it; signature and the deposit invoice follow. The Vellamy
+ * Savannah and the couple are fictional.
  */
 
 const STEPS = [
@@ -23,7 +23,7 @@ export function Automation() {
     <div className={s.app}>
       <div className={s.top}>
         <span className={s.name}>Group sales</span>
-        <span className={s.flow}>Wedding and group blocks · The Calloway, Savannah</span>
+        <span className={s.flow}>Wedding and group blocks · The Vellamy Savannah</span>
       </div>
       <div className={s.body}>
         <div className={s.mail}>
@@ -72,10 +72,8 @@ export function Automation() {
                 <span className={s.detail}>{st.detail}</span>
                 {st.approval && (
                   <span className={s.gate}>
-                    <span className={s.gateText}>
-                      <span className={m.out} style={at(2500, 200)}>Rate below the season floor: needs the sales manager.</span>
-                      <span className={m.swap} style={at(2560)}>Approved by Jordan, sales manager.</span>
-                    </span>
+                    <span className={`${s.gateText} ${m.out}`} style={at(2500, 200)}>Rate below the season floor: needs the sales manager.</span>
+                    <span className={`${s.gateDone} ${m.swap}`} style={at(2560)}>Approved by Jordan, sales manager, at 10:42 am.</span>
                     <span className={`${s.gateBtn} ${m.out}`} style={at(2500, 200)} {...cue(2400)}>
                       <span className={m.press} style={at(2400)}>Approve</span>
                     </span>

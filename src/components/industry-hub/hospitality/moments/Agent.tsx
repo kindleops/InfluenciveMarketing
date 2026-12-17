@@ -3,40 +3,41 @@ import m from "../../motion.module.css";
 import s from "./agent.module.css";
 
 /*
- * AI agents: the hotel's guest-messaging inbox. A guest texts two requests;
- * the agent finds her reservation, checks what the house can do, holds a
- * table and drafts the reply, and a person at the front desk approves it
- * before it goes, because it commits the restaurant. Wrenmoor House and
- * its guests are fictional.
+ * AI agents, across a portfolio: one guest-messaging inbox for every
+ * property in the group. A guest texts two requests; the agent finds her
+ * reservation, checks what that hotel can do, holds a table and drafts the
+ * reply, and a person at that hotel's front desk approves it before it
+ * goes, because it commits the restaurant. Vellamy and its guests are
+ * fictional.
  */
 
 const CHECKS = [
-  { what: "Found the reservation", detail: "WH-27410 · Garden Room · Apr 16 to 18" },
+  { what: "Found the reservation", detail: "Courtyard King · Apr 16 to 18" },
   { what: "Crib available for the room", detail: "Housekeeping task drafted for Friday, 3 pm" },
-  { what: "Held a table for four", detail: "Saturday, 7:30 pm · Garden dining room" },
+  { what: "Held a table for four", detail: "Saturday, 7:30 pm · The Magnolia Room" },
 ];
 
 export function Agent() {
   return (
     <div className={s.app}>
       <div className={s.rail}>
-        <p className={s.railHead}>Guest messages</p>
+        <p className={s.railHead}>Guest messages · 18 properties</p>
         <ul role="list" className={s.threads}>
           <li data-on="">
             <b>Dana Whitfield</b>
-            <span>Text · Crib and dinner Saturday</span>
+            <span>The Vellamy Savannah · Text</span>
           </li>
           <li>
             <b>Marcus Lee</b>
-            <span>Email · Parking for a large SUV</span>
+            <span>Sea Myrtle Hall · Email</span>
           </li>
           <li>
             <b>Sofia Grant</b>
-            <span>Chat · Answered by the agent</span>
+            <span>Hemlock Rise Lodge · Answered</span>
           </li>
           <li>
             <b>Hollis &amp; Reed wedding</b>
-            <span>Email · Shuttle times</span>
+            <span>The Vellamy Austin · Email</span>
           </li>
         </ul>
       </div>
@@ -45,7 +46,9 @@ export function Agent() {
         <header className={s.head}>
           <span>
             <b>Dana Whitfield</b>
-            <small>Garden Room · Fri, Apr 16 to Sun, Apr 18 · 2 adults, 1 infant</small>
+            <small>
+              The Vellamy Savannah · Fri, Apr 16 to Sun, Apr 18<span className={s.party}> · 2 adults, 1 infant</span>
+            </small>
           </span>
           <span className={s.channel}>Text</span>
         </header>
@@ -72,7 +75,7 @@ export function Agent() {
 
           <div className={`${s.reply} ${m.rise}`} style={at(1900)}>
             <span className={`${s.replyEdge} ${m.out}`} style={at(3150, 240)} aria-hidden="true" />
-            <p>Welcome in advance, Dana. A crib will be set up in the Garden Room before you arrive, and we&rsquo;ve held a table for four at 7:30 on Saturday. Late arrival is no trouble; the front desk is open all night.</p>
+            <p>Welcome in advance, Dana. A crib will be set up in your room before you arrive, and we&rsquo;ve held a table for four at 7:30 on Saturday. Late arrival is no trouble; the front desk is open all night.</p>
             <p className={s.replyMeta}>
               <span className={m.out} style={at(3150, 200)}>Draft by the agent</span>
               <span className={m.swap} style={at(3220)}>Sent 4:12 pm · approved by Anna</span>

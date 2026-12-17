@@ -3,17 +3,18 @@ import m from "../../motion.module.css";
 import s from "./lifecycle.module.css";
 
 /*
- * Email & lifecycle: a returning guest in the hotel's CRM, with the
- * journey she is on and the messages it sends, each written from what the
- * record knows. The pointer opens the invitation that goes out eleven
- * months after her stay. Wrenmoor House and the guest are fictional.
+ * Email & lifecycle, for a hotel group: a member of its recognition program
+ * in the group's CRM, the journey she is on across its properties and the
+ * messages it sends, each written from what the record knows. The pointer
+ * opens the invitation to a property she has not stayed at yet, with her
+ * preferences carried over. Vellamy and the guest are fictional.
  */
 
 const JOURNEY = [
-  { title: "Booking confirmed", when: "Sent Mar 9", tag: "" },
-  { title: "Three days before: your room", when: "Sent Apr 13", tag: "Opened", tagAt: 500 },
-  { title: "The day after: thank you", when: "Sent Apr 19", tag: "Replied", tagAt: 900 },
-  { title: "Eleven months on: an invitation", when: "Scheduled Mar 12, 2028", tag: "" },
+  { title: "Welcome to the Circle", when: "Sent Oct 2, 2026", tag: "" },
+  { title: "Before Savannah: your room", when: "Sent Apr 13", tag: "Opened", tagAt: 500 },
+  { title: "After Savannah: thank you", when: "Sent Apr 19", tag: "Replied", tagAt: 900 },
+  { title: "Spring: a new coast", when: "Scheduled Feb 8, 2028", tag: "" },
 ];
 
 export function Lifecycle() {
@@ -25,12 +26,12 @@ export function Lifecycle() {
         <p className={s.where}>Atlanta, Georgia</p>
         <dl className={s.facts}>
           <div>
-            <dt>Stays</dt>
-            <dd>1, in April 2027</dd>
+            <dt>Circle</dt>
+            <dd>3 stays at 3 hotels</dd>
           </div>
           <div>
             <dt>Prefers</dt>
-            <dd>Garden side, late arrival</dd>
+            <dd>Quiet side, late arrival</dd>
           </div>
           <div>
             <dt>Dining</dt>
@@ -45,7 +46,7 @@ export function Lifecycle() {
 
       <div className={s.main}>
         <p className={s.journeyHead}>
-          Returning guests <span>4 messages</span>
+          Vellamy Circle <span>4 messages</span>
         </p>
         <ol className={s.journey}>
           {JOURNEY.map((j, i) => (
@@ -67,16 +68,16 @@ export function Lifecycle() {
 
         <div className={s.preview}>
           <div className={`${s.mail} ${m.out}`} style={at(1800, 200)} aria-hidden="true">
-            <p className={s.subject}>Thank you for the garden side, Eleanor</p>
-            <p className={s.body}>We hope Charleston treated you well. We&rsquo;ve kept your notes, so next time the garden side and a late supper without shellfish will be ready before you ask.</p>
+            <p className={s.subject}>Thank you for staying with us in Savannah</p>
+            <p className={s.body}>We hope Savannah treated you well. We&rsquo;ve kept your notes, so at any of our hotels a quiet room and a late supper without shellfish will be ready before you ask.</p>
           </div>
           <div className={`${s.mail} ${m.swap}`} style={at(1900, 380)}>
-            <p className={s.from}>Wrenmoor House, Charleston</p>
-            <p className={s.subject}>A year since the Garden Room</p>
+            <p className={s.from}>Vellamy Circle</p>
+            <p className={s.subject}>Spring on Kiawah Island, Eleanor</p>
             <p className={s.body}>
-              Eleanor, it&rsquo;s almost a year since your stay. The garden side is free the weekend of April 14, and supper will wait for a late arrival, as before.
+              Sea Myrtle Hall opens its spring season in March. Your notes travel with you: a quiet room on the marsh side, and supper kept for a late arrival.
             </p>
-            <span className={s.btn}>Hold those dates</span>
+            <span className={s.btn}>See spring weekends</span>
           </div>
         </div>
       </div>

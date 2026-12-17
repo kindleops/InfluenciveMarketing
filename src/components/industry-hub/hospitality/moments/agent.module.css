@@ -51,7 +51,7 @@
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--g-line);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--g-soft);
 }
 
@@ -85,7 +85,7 @@
   color: var(--g-ink);
 }
 .check svg { flex: none; margin-top: 1px; color: #8fc4a4; }
-.check small { display: block; color: var(--g-soft); font-size: 0.6875rem; }
+.check small { display: block; color: var(--g-soft); font-size: 0.75rem; }
 
 .reply {
   position: relative;
@@ -108,7 +108,7 @@
 .replyMeta {
   display: grid;
   margin-top: 6px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: #4f4b43;
 }
 .replyMeta > *,
@@ -127,7 +127,7 @@
 .why {
   display: grid;
   flex: 1;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--g-brass);
 }
 .btnQuiet,
@@ -148,11 +148,13 @@
   .app { grid-template-columns: minmax(0, 1fr); }
   .rail { display: none; }
   .head { padding: 10px 12px; }
-  .head small { font-size: 0.6875rem; }
+  .head small { font-size: 0.75rem; }
+  .party { display: none; }
   .channel { display: none; }
   .messages { padding: 10px 12px; gap: 8px; }
   .guest, .reply { max-width: 92%; font-size: 0.75rem; }
   .check small { display: none; }
+  .work .check:nth-child(2) { display: none; }
   .approve { margin: 0 10px 10px; padding: 8px 8px 8px 10px; }
   .btnQuiet { display: none; }
 }
@@ -162,7 +164,7 @@
   .work { gap: 3px; }
   .guest, .reply { line-height: 1.4; padding: 8px 10px; }
   .work .check:nth-child(2) { display: none; }
-  .why { font-size: 0.6875rem; }
+  .why { font-size: 0.75rem; }
 }
 
 /* A short frame (a tablet, a narrow desktop column): the checks keep their headline. */

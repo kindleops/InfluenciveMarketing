@@ -1,13 +1,13 @@
-/* Wrenmoor House's own site: cream paper, deep garden green, the house serif. */
+/* A hotel group's own site: warm paper, deep green, the house serif for the name. */
 .site {
   --wm-ink: #1d2420;
-  --wm-soft: #585f5a;
+  --wm-soft: #5a615c;
   --wm-green: #24392f;
   --wm-line: rgb(29 36 32 / 0.12);
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   background: #f7f3ea;
   color: var(--wm-ink);
   font-family: var(--font-sans);
@@ -16,238 +16,174 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 52px;
+  height: 50px;
   padding: 0 22px;
   border-bottom: 1px solid var(--wm-line);
 }
 .brand {
-  font-family: var(--wm-serif), "Times New Roman", serif;
+  font-family: var(--hub-serif), "Times New Roman", serif;
   font-size: 1.3rem;
-  letter-spacing: 0.005em;
   margin-right: auto;
+  white-space: nowrap;
 }
-.menu {
-  display: flex;
-  gap: 22px;
-  font-size: 0.8125rem;
-  color: var(--wm-soft);
-}
-.book {
-  font-size: 0.8125rem;
-  padding: 7px 14px;
-  border: 1px solid var(--wm-green);
-  border-radius: 999px;
-  color: var(--wm-green);
-}
+.brand span { font-size: 0.95rem; color: var(--wm-soft); }
+.menu { display: flex; gap: 20px; font-size: 0.8125rem; color: var(--wm-soft); white-space: nowrap; }
+.signin { font-size: 0.8125rem; color: var(--wm-green); }
 
-.body {
+/* ---- The search -------------------------------------------------------- */
+.search {
+  position: relative;
+  z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  min-height: 0;
-}
-.photo {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-}
-.photo picture {
-  position: absolute;
-  inset: 0;
-}
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 42% 50%;
-  /* The slow push of a camera into the room. */
-  animation: push 9s linear both;
-}
-@keyframes push {
-  from { scale: 1.06; }
-  to { scale: 1; }
-}
-.photoNote {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgb(18 20 18 / 0.62);
-  color: #f7f3ea;
-  font-size: 0.75rem;
-  backdrop-filter: blur(6px);
-}
-
-.panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 22px 24px 20px;
-  min-height: 0;
-  overflow: hidden;
-}
-.kicker {
-  font-size: 0.75rem;
-  color: var(--wm-soft);
-}
-.title {
-  margin-top: 2px;
-  font-family: var(--wm-serif), "Times New Roman", serif;
-  font-size: 2rem;
-  line-height: 1.05;
-}
-.copy {
-  margin-top: 8px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--wm-soft);
-}
-
-.fields {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 16px;
+  grid-template-columns: 1.1fr 1.4fr 0.8fr auto;
+  align-items: stretch;
+  margin: 16px 22px 0;
   border: 1px solid var(--wm-line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: #fffdf8;
+  box-shadow: 0 10px 24px -18px rgb(20 24 20 / 0.35);
 }
 .field {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   min-width: 0;
 }
-.field:nth-child(2) { border-left: 1px solid var(--wm-line); }
-.field:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--wm-line); }
-.fieldLabel { font-size: 0.6875rem; color: var(--wm-soft); }
-.fieldValue {
-  display: grid;
-  font-size: 0.875rem;
+.field + .field { border-left: 1px solid var(--wm-line); }
+.label { font-size: 0.75rem; color: var(--wm-soft); }
+.value { display: grid; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+.value > *, .count > *, .resultsHead > span:first-child > * { grid-area: 1 / 1; }
+.go {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--wm-green);
+  color: #fff;
+  font-size: 0.8125rem;
   font-weight: 500;
+  white-space: nowrap;
 }
-.fieldValue > *,
-.nights > * { grid-area: 1 / 1; }
-.nights { display: inline-grid; }
+.count { display: inline-grid; }
 
-/* The calendar: shown only between the click on the field and the click on the day. */
-.calendar {
+/* The destination list: open between the click on the field and the choice. */
+.regions {
   position: absolute;
-  z-index: 3;
-  top: 62px;
-  right: -4px;
-  width: 232px;
-  padding: 12px;
-  border-radius: 12px;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 248px;
+  padding: 6px;
+  border-radius: 10px;
   background: #fff;
   box-shadow: 0 18px 40px -18px rgb(20 24 20 / 0.45), 0 0 0 1px rgb(29 36 32 / 0.08);
   opacity: 0;
-  animation: calendar 820ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: menu 760ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@keyframes calendar {
+@keyframes menu {
   0% { opacity: 0; translate: 0 -6px; }
-  18%, 84% { opacity: 1; translate: 0 0; }
+  16%, 82% { opacity: 1; translate: 0 0; }
   100% { opacity: 0; translate: 0 -2px; }
 }
-.calHead { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 8px; }
-.calGrid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
-}
-.day {
-  display: grid;
-  place-items: center;
-  height: 26px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-.day[data-in] { background: rgb(36 57 47 / 0.12); }
-.day[data-pick] {
-  background: var(--wm-green);
-  color: #fff;
-  animation: pick 240ms 1380ms both;
-}
-@keyframes pick {
-  from { background: rgb(36 57 47 / 0); color: var(--wm-ink); }
-}
-
-.sum {
+.region {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-top: 14px;
-  font-size: 0.875rem;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
 }
-.total {
-  font-family: var(--wm-serif), "Times New Roman", serif;
-  font-size: 1.5rem;
-}
-.fine {
-  margin-top: 2px;
-  font-size: 0.75rem;
-  color: var(--wm-soft);
-}
-.reserve {
-  display: block;
-  margin-top: auto;
-  padding-top: 12px;
-}
-.reserve > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  border-radius: 8px;
-  background: var(--wm-green);
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
+.region span { color: var(--wm-soft); font-variant-numeric: tabular-nums; }
+.region[data-pick] { background: rgb(36 57 47 / 0.1); }
 
-/* The confirmation, over the booking panel. */
-.done {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
+/* ---- The results ------------------------------------------------------- */
+.results {
   display: flex;
   flex-direction: column;
-  padding: 26px 24px 22px;
-  background: #fffdf8;
-  border-left: 1px solid var(--wm-line);
-  box-shadow: 0 -12px 30px -22px rgb(20 24 20 / 0.4);
+  min-height: 0;
+  padding: 14px 22px 0;
 }
-.doneTitle {
-  font-family: var(--wm-serif), "Times New Roman", serif;
-  font-size: 2rem;
-  line-height: 1.05;
-}
-.doneFacts {
-  margin-top: 14px;
-  display: grid;
-}
-.doneFacts > div {
+.resultsHead {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 0;
-  border-top: 1px solid var(--wm-line);
   font-size: 0.8125rem;
+  font-weight: 600;
 }
-.doneFacts dt { color: var(--wm-soft); }
-.doneFacts dd { font-weight: 500; text-align: right; }
-.doneNote {
-  margin-top: auto;
+.resultsHead > span:first-child { display: grid; }
+.sort { font-weight: 400; color: var(--wm-soft); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  min-height: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--wm-line);
+}
+.card[data-pick] { border-color: var(--wm-green); --mark-from: #fffdf8; }
+.cardImg { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #1b1d1b; }
+.cardImg picture { position: absolute; inset: 0; }
+.cardImg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cardBody { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
+.cardName { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.2rem; line-height: 1.15; }
+.cardPlace { font-size: 0.75rem; color: var(--wm-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardFoot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.price { font-size: 0.9375rem; font-weight: 600; }
+.select { display: inline-block; border-radius: 999px; color: var(--wm-green); }
+.select > span {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--wm-green);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+.card[data-pick] .select { background: var(--wm-green); color: #fff; --mark-from: transparent; --mark-ink-from: var(--wm-green); }
+
+/* ---- The hold ---------------------------------------------------------- */
+.tray {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 12px;
+  background: var(--wm-green);
+  color: #f7f3ea;
+  box-shadow: 0 18px 40px -16px rgb(10 20 14 / 0.6);
+}
+.trayText { display: flex; flex-direction: column; gap: 2px; margin-right: auto; min-width: 0; }
+.trayText strong { font-size: 0.875rem; font-weight: 600; }
+.trayText span { font-size: 0.8125rem; color: rgb(247 243 234 / 0.78); }
+.trayTotal { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.5rem; }
+.trayGo {
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #f7f3ea;
+  color: var(--wm-green);
   font-size: 0.8125rem;
-  color: var(--wm-soft);
+  font-weight: 600;
 }
 
-/* A short frame (a tablet, a narrow desktop column): the room's description gives way to the booking. */
+/* A short frame (a tablet, a narrow desktop column): smaller pictures. */
 @container moment (max-height: 500px) and (min-width: 601px) {
-  .copy { display: none; }
+  .cardImg { aspect-ratio: 5 / 2; }
+  .menu span:nth-child(3) { display: none; }
 }
 
 /* ---- The site on a phone ---------------------------------------------- */
@@ -255,28 +191,28 @@
   .nav { height: 44px; padding: 0 14px; }
   .menu { display: none; }
   .brand { font-size: 1.15rem; }
-  .book { padding: 5px 11px; font-size: 0.75rem; }
-  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 128px minmax(0, 1fr); }
-  .photoNote { display: none; }
-  .panel { padding: 12px 14px 14px; }
-  .kicker, .copy { display: none; }
-  .title { font-size: 1.5rem; }
-  .fields { margin-top: 10px; }
-  .calendar { right: 4px; top: 58px; }
-  .sum { margin-top: 10px; }
-  .fine { display: none; }
-  .reserve > span { height: 40px; }
-  .done { padding: 16px 14px 14px; border-left: 0; }
-  .doneTitle { font-size: 1.5rem; }
-  .doneFacts { margin-top: 8px; }
-  .doneFacts > div { padding: 7px 0; }
+  .brand span { display: none; }
+  .search { grid-template-columns: 1fr 1fr; margin: 10px 12px 0; }
+  .field { padding: 6px 10px; }
+  .field:nth-child(2) { grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--wm-line); }
+  .field:nth-child(3) { display: none; }
+  .go { grid-column: 2; grid-row: 1; justify-content: center; }
+  .regions { width: 220px; }
+  .results { padding: 10px 12px 0; }
+  .sort { display: none; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+  .card { flex-direction: row; }
+  .cardImg { flex: none; width: 92px; aspect-ratio: auto; }
+  .cardBody { flex: 1; padding: 8px 10px; }
+  .cardName { font-size: 1.05rem; }
+  .cardFoot { margin-top: 4px; }
+  .tray { left: 10px; right: 10px; bottom: 10px; gap: 10px; padding: 10px 10px 10px 14px; }
+  .trayText strong { font-size: 0.8125rem; }
+  .trayText span { font-size: 0.75rem; }
+  .trayTotal { font-size: 1.25rem; }
+  .trayGo, .hold { display: none; }
 }
-
-/* Most phones: dates and guests on one row. The narrowest: a shorter photograph instead. */
-@container moment (min-width: 330px) and (max-width: 600px) {
-  .fields { grid-template-columns: 1fr 1fr 1fr; }
-  .field:nth-child(3) { grid-column: auto; border-top: 0; border-left: 1px solid var(--wm-line); }
-}
-@container moment (max-width: 329px) {
-  .body { grid-template-rows: 92px minmax(0, 1fr); }
+@container moment (max-width: 340px) {
+  .cardPlace { display: none; }
+  .cardImg { width: 76px; }
 }

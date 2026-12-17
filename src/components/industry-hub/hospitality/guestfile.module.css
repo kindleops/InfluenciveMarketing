@@ -29,7 +29,7 @@
 .house { font-size: 0.75rem; color: var(--gf-soft); }
 .name {
   margin-top: 2px;
-  font-family: var(--wm-serif), "Times New Roman", serif;
+  font-family: var(--hub-serif), "Times New Roman", serif;
   font-size: 2.125rem;
   line-height: 1;
 }
@@ -96,7 +96,7 @@
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--gf-line);
-  font-family: var(--wm-serif), "Times New Roman", serif;
+  font-family: var(--hub-serif), "Times New Roman", serif;
   font-style: italic;
   font-size: 1.0625rem;
   color: #3b4a40;

@@ -1,137 +1,148 @@
+import type { CSSProperties } from "react";
 import { Tally } from "../../ServiceMap";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
 import s from "./paid.module.css";
 
 /*
- * Paid media: a hotel group's spring campaign in its ad account, judged on
- * direct bookings and the revenue they bring, with the ad as guests see it.
- * The visitor's pointer tries the second creative. Calloway Hotels is a
- * fictional group of four US properties.
+ * Paid media, at portfolio scale: a hotel group's spring campaign being set
+ * up across its properties. It is bid on direct revenue after commission,
+ * audiences come from the group's own guest record, budgets are set by
+ * property, and the creative is chosen per destination. Nothing here has
+ * run yet: the moment is the work, not a result. Vellamy Hotels & Resorts
+ * is fictional.
  */
 
 const P = "/stage3/hospitality/";
-const ROWS = [
-  { place: "Charleston", spend: "$1,480", booked: 16, revenue: "$12,340", ret: "8.34" },
-  { place: "Savannah", spend: "$1,120", booked: 9, revenue: "$7,410", ret: "6.62" },
-  { place: "Asheville", spend: "$860", booked: 7, revenue: "$5,220", ret: "6.07" },
-  { place: "Nantucket", spend: "$660", booked: 6, revenue: "$4,290", ret: "6.50" },
+const AUDIENCES = [
+  { name: "Past guests, any property", note: "From the guest record", on: true },
+  { name: "Circle members due a stay", note: "Recognition program", on: true },
+  { name: "Travelers searching our cities", note: "Search and metasearch", on: true },
+  { name: "Guests like last spring\u2019s", note: "Built from direct stays", at: 900 },
 ];
+const BUDGETS = [
+  { place: "Sea Myrtle Hall", region: "Kiawah Island", from: 180, to: 240, cue: true },
+  { place: "Wrenmoor House", region: "Charleston", from: 150, to: 150 },
+  { place: "The Vellamy Savannah", region: "Savannah", from: 210, to: 210 },
+  { place: "Hemlock Rise Lodge", region: "Blue Ridge", from: 120, to: 120 },
+  { place: "The Vellamy Austin", region: "Texas Hill Country", from: 190, to: 190 },
+];
+
+function Img({ name, alt, cls, style }: { name: string; alt: string; cls?: string; style?: CSSProperties }) {
+  return (
+    <picture className={cls} style={style}>
+      <source type="image/avif" srcSet={`${P}${name}-1200.avif`} />
+      <img src={`${P}${name}.jpg`} alt={alt} width={1200} height={675} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
 
 export function Paid() {
   return (
     <div className={s.app}>
       <div className={s.top}>
         <span className={s.account}>
-          <span className={s.mono} aria-hidden="true">C</span>
-          Calloway Hotels
+          <span className={s.mono} aria-hidden="true">V</span>
+          Vellamy Hotels &amp; Resorts
         </span>
-        <span className={s.crumb}>Spring weekends, direct</span>
-        <span className={s.range}>Mar 1 – Mar 28</span>
+        <span className={s.crumb}>Spring weekends · 18 properties</span>
+        <span className={s.range}>Draft</span>
       </div>
 
       <div className={s.body}>
         <div className={s.main}>
-          <dl className={s.kpis}>
-            <div>
-              <dt>Spend</dt>
-              <dd>
-                $<Tally moment="paid" value={4120} at={200} />
-              </dd>
-            </div>
-            <div>
-              <dt>Direct bookings</dt>
-              <dd>
-                <Tally moment="paid" value={38} at={260} />
-              </dd>
-            </div>
-            <div>
-              <dt>Booking revenue</dt>
-              <dd>
-                $<Tally moment="paid" value={29260} at={320} />
-              </dd>
-            </div>
-            <div>
-              <dt>Return on ad spend</dt>
-              <dd>
-                <Tally moment="paid" value={7.1} at={380} format="dec2" />
-              </dd>
-            </div>
-          </dl>
+          <section className={s.box}>
+            <p className={s.boxHead}>Bid for</p>
+            <p className={s.goal}>
+              Direct revenue after commission
+              <span>Bookings on the group&rsquo;s own site, valued net of fees</span>
+            </p>
+          </section>
 
-          <div className={s.chart}>
-            <p className={s.chartHead}>
-              <span>Revenue by day</span>
-              <span className={s.key}>
-                <i data-k="rev" /> Revenue <i data-k="spend" /> Spend
+          <section className={s.box}>
+            <p className={s.boxHead}>Audiences</p>
+            <ul className={s.audiences} role="list">
+              {AUDIENCES.map((a) => (
+                <li key={a.name} data-on={a.on || a.at ? "" : undefined}>
+                  <span className={`${s.check} ${a.at ? m.mark : ""}`} style={a.at ? at(a.at, 260, { "--mark-from": "#fff", "--mark-line-from": "#c9ced6" }) : undefined} {...(a.at ? cue(a.at) : {})} aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2 4.1 7.2 8 2.8" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                  <span className={s.audName}>{a.name}</span>
+                  <span className={s.audNote}>{a.note}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={`${s.box} ${s.budgets}`}>
+            <p className={s.boxHead}>
+              Daily budget by property
+              <span>
+                $<Tally moment="paid" value={4180} from={4120} at={1560} length={500} /> a day across 18
               </span>
             </p>
-            <svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
-              <g stroke="#e6e8ec" strokeWidth="1">
-                <path d="M0 27.5h400M0 55h400M0 82.5h400" />
-              </g>
-              <path className={m.draw} style={at(500, 1300)} pathLength={1} d="M0 92 L30 86 L60 88 L90 74 L120 78 L150 62 L180 66 L210 50 L240 56 L270 40 L300 44 L330 30 L360 34 L400 18" fill="none" stroke="#2457d6" strokeWidth="2.2" strokeLinejoin="round" />
-              <path className={m.draw} style={at(600, 1300)} pathLength={1} d="M0 100 L40 99 L80 98 L120 97 L160 97 L200 96 L240 96 L280 95 L320 95 L360 94 L400 94" fill="none" stroke="#9aa3b2" strokeWidth="1.6" />
-            </svg>
-          </div>
-
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th>Property</th>
-                <th>Spend</th>
-                <th>Bookings</th>
-                <th>Revenue</th>
-                <th>Return</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r, i) => (
-                <tr key={r.place} className={m.rise} style={at(700 + i * 60)} data-top={i === 0 ? "" : undefined}>
-                  <td>{r.place}</td>
-                  <td>{r.spend}</td>
-                  <td>{r.booked}</td>
-                  <td>{r.revenue}</td>
-                  <td>{r.ret}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            <table className={s.table}>
+              <tbody>
+                {BUDGETS.map((b) => (
+                  <tr key={b.place}>
+                    <td>{b.place}</td>
+                    <td>{b.region}</td>
+                    <td {...(b.cue ? cue(1450) : {})}>
+                      <span className={b.cue ? `${s.edit} ${m.mark}` : undefined} style={b.cue ? at(1450, 300, { "--mark-from": "transparent", "--mark-line-from": "transparent" }) : undefined}>
+                        $<Tally moment="paid" value={b.to} from={b.from} at={1560} length={500} />
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
         </div>
 
         <div className={s.side}>
           <div className={s.ad}>
             <p className={s.adHead}>
-              <span className={s.mono} aria-hidden="true">C</span>
+              <span className={s.mono} aria-hidden="true">V</span>
               <span>
-                <b>Calloway Hotels</b>
+                <b>Vellamy Hotels &amp; Resorts</b>
                 <small>Sponsored</small>
               </span>
             </p>
             <div className={s.adImage}>
-              <img src={`${P}room-304.jpg`} alt="A garden-side room with a green headboard in evening light." width={1600} height={900} decoding="async" loading="lazy" />
-              <img className={`${s.adSecond} ${m.fade}`} style={at(2350, 420)} src={`${P}key-304.jpg`} alt="A brass room key on a welcome note." width={1600} height={900} decoding="async" loading="lazy" />
+              <Img name="facade-land-dusk" alt="Sea Myrtle Hall at dusk, across its long reflecting pool." />
+              <Img name="door-night" cls={`${s.adSecond} ${m.fade}`} style={at(2350, 420)} alt="The Vellamy Savannah at night, its portico lit." />
             </div>
             <p className={s.adCopy}>
-              <span className={m.out} style={at(2300, 200)}>Spring in Charleston. Breakfast and late check-out when you book with us.</span>
-              <span className={m.swap} style={at(2400)}>Your key is waiting in Charleston. Book with us for breakfast and late check-out.</span>
+              <span className={m.out} style={at(2300, 200)}>Spring weekends on the coast. Breakfast and late check-out when you book with us.</span>
+              <span className={m.swap} style={at(2400)}>Spring weekends in Savannah. Breakfast and late check-out when you book with us.</span>
             </p>
             <p className={s.adCta}>
-              <span>The Calloway, Charleston</span>
+              <span className={s.adPlace}>
+                <span className={m.out} style={at(2300, 200)}>Sea Myrtle Hall</span>
+                <span className={m.swap} style={at(2400)}>The Vellamy Savannah</span>
+              </span>
               <span className={s.adBtn}>Book now</span>
             </p>
           </div>
           <div className={s.thumbs}>
             <span className={s.thumb}>
-              <img src={`${P}room-304.jpg`} alt="" width={1600} height={900} loading="lazy" />
+              <Img name="facade-land-dusk" alt="" />
             </span>
             <span className={s.thumb} {...cue(2200)}>
-              <img src={`${P}key-304-close.jpg`} alt="" width={1320} height={600} loading="lazy" />
+              <Img name="door-night" alt="" />
             </span>
-            <span className={`${s.thumb} ${s.type}`}>Spring, direct</span>
-            {/* The selection moves from the first creative to the second. */}
+            <span className={s.thumb}>
+              <Img name="room-304" alt="" />
+            </span>
+            {/* The selection moves from the coast to the city. */}
             <span className={s.ring} style={at(2260, 380)} aria-hidden="true" />
           </div>
+          <span className={s.review} {...cue(3150)}>
+            <span className={m.press} style={at(3150)}>
+              <span className={m.out} style={at(3300, 160)}>Send for approval</span>
+              <span className={m.swap} style={at(3360)}>Sent to Jordan for approval</span>
+            </span>
+          </span>
         </div>
       </div>
     </div>

@@ -1,14 +1,14 @@
-/* A reporting tool at night: graphite, quiet labels, one mint for money kept. */
+/* A reporting tool at night: graphite, quiet labels, the system's blue for direct bookings. */
 .app {
-  --n-ink: #eef0ef;
-  --n-soft: #a3aaa7;
+  --n-ink: #eef0f4;
+  --n-soft: #a4a9b6;
   --n-line: rgb(255 255 255 / 0.08);
-  --n-mint: #7fd1ae;
+  --n-direct: #6f8cff;
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  background: #111416;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  background: #111318;
   color: var(--n-ink);
   font-family: var(--font-sans);
 }
@@ -20,7 +20,7 @@
   border-bottom: 1px solid var(--n-line);
 }
 .title { font-size: 0.9375rem; font-weight: 600; }
-.scope { font-size: 0.75rem; color: var(--n-soft); margin-right: auto; }
+.scope { font-size: 0.8125rem; color: var(--n-soft); margin-right: auto; }
 .toggle {
   position: relative;
   display: grid;
@@ -28,7 +28,7 @@
   padding: 3px;
   border-radius: 9px;
   background: rgb(255 255 255 / 0.06);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 .opt {
   position: relative;
@@ -53,46 +53,70 @@
   from { left: 3px; right: 50%; }
 }
 
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 16px;
+}
+.head {
+  padding: 14px 22px 0;
+  font-size: 0.75rem;
+  color: var(--n-soft);
+}
+.head > span:last-child { text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend > span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--ch); }
+
+.app [data-ch="0"] { --ch: var(--n-direct); }
+.app [data-ch="1"] { --ch: #c9ccd6; }
+.app [data-ch="2"] { --ch: #8b909e; }
+.app [data-ch="3"] { --ch: #545966; }
+
 .rows {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
-  padding: 20px 22px;
+  gap: 18px;
+  padding: 16px 22px;
   min-height: 0;
 }
-.row {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr) 72px;
-  align-items: center;
-  gap: 16px;
-}
-.name { font-size: 0.8125rem; color: var(--n-soft); }
+.name { display: grid; font-size: 0.875rem; }
+.name small { font-size: 0.75rem; color: var(--n-soft); }
+/* One stacked bar: each channel a share of the region's bookings; net of costs, the cost goes hatched. */
 .track {
-  position: relative;
-  height: 22px;
-  border-radius: 4px;
+  display: flex;
+  height: 26px;
+  border-radius: 5px;
+  overflow: hidden;
   background: rgb(255 255 255 / 0.03);
+  transform-origin: left center;
 }
-.gross,
-.net {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-radius: 4px;
+.seg {
+  flex: 0 0 calc(var(--n) * 1%);
+  background: var(--ch);
+  box-shadow: inset -1px 0 0 #111318;
+  animation: net 520ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.gross { background: rgb(255 255 255 / 0.13); }
-.net { background: var(--n-mint); }
-.row:first-child .net { background: #a8e6c9; }
+.cost {
+  flex: 1 1 0;
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 6px);
+  animation: cost 520ms var(--at) both;
+}
+@keyframes net {
+  from { flex-basis: calc(var(--b) * 1%); }
+}
+@keyframes cost {
+  from { opacity: 0; }
+}
 .value {
-  display: grid;
-  justify-items: end;
+  justify-self: end;
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.value > * { grid-area: 1 / 1; }
 
 .foot {
   display: flex;
@@ -101,23 +125,33 @@
   padding: 14px 22px 18px;
   border-top: 1px solid var(--n-line);
 }
-.note { font-size: 0.8125rem; line-height: 1.5; color: var(--n-soft); }
-.note b { color: var(--n-ink); font-weight: 600; }
+.note { display: grid; flex: 1; font-size: 0.8125rem; line-height: 1.5; color: var(--n-ink); }
+.note > * { grid-area: 1 / 1; }
+.updated { font-size: 0.75rem; color: var(--n-soft); white-space: nowrap; }
+
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .rows { gap: 12px; padding: 12px 22px; }
+  .updated { display: none; }
+}
 
 @container moment (max-width: 600px) {
   .top { flex-wrap: wrap; padding: 12px; gap: 4px 10px; }
-  .scope { order: 3; flex-basis: 100%; }
-  .rows { gap: 10px; padding: 12px; }
-  .row { grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 10px; }
-  .name { grid-column: 1 / -1; font-size: 0.75rem; }
-  .track { height: 16px; }
-  .value { font-size: 0.8125rem; }
+  .scope { order: 3; flex-basis: 100%; font-size: 0.75rem; }
+  .head { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 0; }
+  .head > span:first-child,
+  .head > span:last-child { display: none; }
+  .legend { gap: 4px 10px; }
+  .rows { gap: 10px; padding: 10px 12px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .name { display: flex; gap: 8px; align-items: baseline; font-size: 0.8125rem; }
+  .track { grid-column: 1 / -1; grid-row: 2; height: 16px; }
+  .value { grid-row: 1; grid-column: 2; font-size: 0.8125rem; }
   .foot { padding: 10px 12px 12px; }
   .note { font-size: 0.75rem; }
+  .updated { display: none; }
 }
 
 @container moment (max-width: 340px) {
-  .scope { display: none; }
-  .rows { gap: 6px; padding: 10px 12px; }
-  .row:nth-child(5) { display: none; }
+  .name small { display: none; }
+  .row:nth-child(4) { display: none; }
 }

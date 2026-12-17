@@ -1,4 +1,4 @@
-/* A private club's member app (navy and brass), and the systems behind it on a quiet grey. */
+/* A private club network's member app (navy and brass), and the systems behind it on a quiet gray. */
 .app {
   position: absolute;
   inset: 0;
@@ -21,35 +21,42 @@
   max-width: 270px;
   height: 100%;
   max-height: 420px;
-  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
   border-radius: 28px;
   background: #13233a;
   color: #f1ead9;
   box-shadow: 0 24px 50px -24px rgb(10 20 35 / 0.65), 0 0 0 6px #0b1524, 0 0 0 7px rgb(255 255 255 / 0.08);
   overflow: hidden;
 }
+.hero { position: relative; flex: none; height: 118px; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(19 35 58 / 0) 35%, #13233a); }
 .club {
-  font-family: var(--wm-serif), serif;
-  font-size: 1rem;
-  color: #d8bf86;
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  z-index: 1;
+  font-family: var(--hub-serif), serif;
+  font-size: 1.0625rem;
+  color: #e6cf98;
 }
-.hello { margin-top: 2px; font-size: 1.0625rem; font-weight: 600; }
-.tonight {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin-top: 12px;
-  padding: 11px 12px;
-  border-radius: 12px;
+.inner { position: relative; flex: 1; padding: 6px 16px 16px; min-height: 0; }
+.houses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 10px;
   background: rgb(255 255 255 / 0.07);
-  border: 1px solid rgb(216 191 134 / 0.25);
 }
-.small { font-size: 0.6875rem; color: #b8bcc6; }
-.big { font-size: 0.9375rem; font-weight: 600; }
-.section { margin-top: 14px; font-size: 0.6875rem; color: #b8bcc6; }
+.houses > span { padding: 5px 0; border-radius: 8px; text-align: center; font-size: 0.75rem; color: #c3c7d0; }
+.houses > span[data-on] { background: #d8bf86; color: #13233a; font-weight: 600; --mark-from: transparent; --mark-ink-from: #c3c7d0; }
+.hello { margin-top: 2px; font-size: 1.0625rem; font-weight: 600; }
 .list {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
 }
 .list li {
@@ -62,7 +69,7 @@
 }
 .list li > span:first-child { display: flex; flex-direction: column; min-width: 0; }
 .list b { font-size: 0.8125rem; font-weight: 600; }
-.list small { font-size: 0.6875rem; color: #b8bcc6; }
+.list small { font-size: 0.75rem; color: #b8bcc6; }
 .action { display: grid; justify-items: end; }
 .action > * { grid-area: 1 / 1; }
 .btn > span,
@@ -119,23 +126,35 @@
   border: 1px solid #e6e4df;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
-.time { grid-area: time; font-size: 0.6875rem; color: #5d6168; font-variant-numeric: tabular-nums; padding-top: 1px; }
-.sys { grid-area: sys; font-size: 0.6875rem; font-weight: 600; color: #13233a; }
+.time { grid-area: time; font-size: 0.75rem; color: #5d6168; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.sys { grid-area: sys; font-size: 0.75rem; font-weight: 600; color: #13233a; }
 .text { grid-area: text; font-size: 0.8125rem; color: #2a2d31; }
 
 @container moment (max-width: 600px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .stage { padding: 12px 12px 0; place-items: start center; }
-  .phone { max-width: none; max-height: none; border-radius: 18px; padding: 12px 14px; box-shadow: none; }
-  .tonight { margin-top: 8px; padding: 8px 10px; }
-  .section { margin-top: 8px; }
+  .phone { max-width: none; max-height: none; border-radius: 18px; box-shadow: none; }
+  .hero { height: 64px; }
+  .inner { padding: 4px 14px 10px; }
+  .hello { font-size: 0.9375rem; }
+  .houses { margin-top: 6px; }
   .list li { padding: 6px 0; }
-  .list li:nth-child(n + 2) { display: none; }
   .toast { display: none; }
   .systems { padding: 10px 12px 12px; border-left: 0; }
   .sysHead { display: none; }
   .events { margin: 0; gap: 6px; }
-  .events li { padding: 6px 10px; grid-template-columns: 48px minmax(0, 1fr); }
+  .events li { padding: 6px 10px; grid-template-columns: 52px minmax(0, 1fr); }
   .events li:nth-child(n + 3) { display: none; }
   .text { font-size: 0.75rem; }
+}
+
+/* A short frame: the app keeps the booking, the rail keeps three events. */
+@container moment (max-height: 500px) and (min-width: 601px) {
+  .hero { height: 96px; }
+  .events li { padding: 7px 10px; }
+}
+
+@container moment (max-width: 340px) {
+  .hero { display: none; }
+  .events li:nth-child(n + 2) { display: none; }
 }

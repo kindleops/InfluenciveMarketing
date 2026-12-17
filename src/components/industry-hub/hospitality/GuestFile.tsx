@@ -11,8 +11,8 @@ import s from "./guestfile.module.css";
  * guest's year to see which services act there.
  *
  * It waits below the fold and plays once when seen (about two seconds);
- * with reduced motion everything is simply there. Wrenmoor House and
- * Eleanor Hart are fictional.
+ * with reduced motion everything is simply there. Vellamy Hotels, its
+ * hotels and Eleanor Hart are fictional.
  */
 
 type Stage = "find" | "book" | "stay" | "return";
@@ -25,14 +25,14 @@ const STAGES: { id: Stage | "all"; label: string }[] = [
 ];
 
 const LINES: { date: string; stage: Stage; text: string; by: string[]; fills?: string }[] = [
-  { date: "Mar 2", stage: "find", text: "Searched for a Charleston hotel with a garden and read the Garden Room page.", by: ["SEO"] },
-  { date: "Mar 4", stage: "find", text: "Saw the spring weekend ad in her feed and came back to the site.", by: ["Paid media"] },
-  { date: "Mar 9", stage: "book", text: "Booked the Garden Room direct for Apr 16 to 18, $868 all in.", by: ["Website"] },
+  { date: "Mar 2", stage: "find", text: "Asked an AI assistant for a quiet Charleston hotel; it cited Wrenmoor House\u2019s own page.", by: ["SEO"] },
+  { date: "Mar 4", stage: "find", text: "Saw the spring weekends ad in her feed and came back to the group\u2019s site.", by: ["Paid media"] },
+  { date: "Mar 9", stage: "book", text: "Searched every Coastal South hotel and booked Wrenmoor House direct, $868 all in.", by: ["Website"] },
   { date: "Mar 9", stage: "book", text: "Asked for her arrival time in the confirmation; answered about 9:30 pm.", by: ["Automation"], fills: "arrive" },
-  { date: "Apr 13", stage: "stay", text: "Pre-arrival note sent, approved by Anna at the front desk.", by: ["Email"] },
   { date: "Apr 16", stage: "stay", text: "Texted for a late supper without shellfish; the agent held a table at 9:45 pm.", by: ["AI agent"], fills: "dining" },
-  { date: "Apr 19", stage: "return", text: "Thank-you sent. Garden side saved as her room preference.", by: ["Email", "CRM"], fills: "room" },
-  { date: "Mar 2028", stage: "return", text: "Invited back for the same weekend. Booked direct again.", by: ["Lifecycle", "Analytics"] },
+  { date: "Apr 19", stage: "return", text: "Thank-you sent. The quiet side saved as her room preference, at every hotel.", by: ["Email", "CRM"], fills: "room" },
+  { date: "Oct 8", stage: "stay", text: "Checked in at The Vellamy Savannah. The front desk app showed her notes.", by: ["Apps"] },
+  { date: "Feb 2028", stage: "return", text: "Invited to Sea Myrtle Hall for spring. Booked direct again.", by: ["Lifecycle", "Analytics"] },
 ];
 
 export function GuestFile() {
@@ -60,25 +60,25 @@ export function GuestFile() {
   }, []);
 
   return (
-    <article ref={root} className={s.file} data-stage={state} aria-label="A guest's record at Wrenmoor House">
+    <article ref={root} className={s.file} data-stage={state} aria-label="A guest's record across Vellamy Hotels">
       <header className={s.head}>
         <div className={s.who}>
-          <p className={s.house}>Wrenmoor House · Guest</p>
+          <p className={s.house}>Vellamy Hotels · Guest</p>
           <p className={s.name}>Eleanor Hart</p>
-          <p className={s.meta}>Atlanta, Georgia · first stay April 2027</p>
+          <p className={s.meta}>Atlanta, Georgia · 3 stays at 3 hotels</p>
         </div>
         <dl className={s.fields}>
           <div data-fill="arrive" style={{ "--i": 3 } as CSSProperties}>
             <dt>Arrives</dt>
             <dd>Late, about 9:30 pm</dd>
           </div>
-          <div data-fill="dining" style={{ "--i": 5 } as CSSProperties}>
+          <div data-fill="dining" style={{ "--i": 4 } as CSSProperties}>
             <dt>Dining</dt>
             <dd>Late supper, no shellfish</dd>
           </div>
-          <div data-fill="room" style={{ "--i": 6 } as CSSProperties}>
+          <div data-fill="room" style={{ "--i": 5 } as CSSProperties}>
             <dt>Room</dt>
-            <dd>Garden side</dd>
+            <dd>Quiet side</dd>
           </div>
         </dl>
       </header>
@@ -104,7 +104,7 @@ export function GuestFile() {
           </li>
         ))}
       </ol>
-      <p className={s.foot}>Noted once. Carried to every stay.</p>
+      <p className={s.foot}>Noted once. Carried to every hotel.</p>
     </article>
   );
 }

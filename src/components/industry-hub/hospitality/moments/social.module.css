@@ -1,4 +1,4 @@
-/* A social scheduling tool: warm white, ink, the restaurants' own colours on each post. */
+/* A social scheduling tool: warm white and ink, with each post's own picture. */
 .app {
   --s-ink: #1c1a17;
   --s-soft: #5f5a52;
@@ -22,7 +22,8 @@
   background: #fff;
   font-size: 0.8125rem;
 }
-.brand { font-family: var(--wm-serif), serif; font-size: 1.125rem; }
+.brand { font-family: var(--hub-serif), serif; font-size: 1.125rem; }
+.filter { padding: 4px 10px; border: 1px solid var(--s-line); border-radius: 8px; color: var(--s-soft); white-space: nowrap; }
 .views {
   display: flex;
   padding: 3px;
@@ -36,21 +37,21 @@
 
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 236px;
+  grid-template-columns: minmax(0, 1fr) 248px;
   min-height: 0;
 }
 .week {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--s-gap);
   padding: 14px 16px;
   min-width: 0;
 }
 .col { display: flex; flex-direction: column; min-width: 0; }
-.dayHead { font-size: 0.6875rem; color: var(--s-soft); padding: 0 2px 8px; }
+.dayHead { font-size: 0.75rem; color: var(--s-soft); padding: 0 2px 8px; }
 .dayHead b { margin-left: 2px; font-size: 0.875rem; font-weight: 600; color: var(--s-ink); }
-.col[data-day="Thu"] .dayHead b { color: #6e2430; }
+.col[data-day="Thu"] .dayHead b { color: #8a3a1f; }
 .cell {
   position: relative;
   flex: 1;
@@ -73,15 +74,18 @@
   border: 1px solid var(--s-line);
   box-shadow: 0 1px 2px rgb(30 25 20 / 0.06);
 }
-.card[data-on] { border-color: #6e2430; box-shadow: 0 0 0 1px #6e2430; }
-.swatch {
+.card[data-on] { border-color: #8a3a1f; box-shadow: 0 0 0 1px #8a3a1f; }
+.thumb {
   display: block;
-  height: 30px;
+  aspect-ratio: 16 / 10;
   border-radius: 5px;
+  overflow: hidden;
+  background: #2a2420;
 }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cardText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.cardTitle { font-size: 0.75rem; font-weight: 600; line-height: 1.25; }
-.cardMeta { font-size: 0.6875rem; color: var(--s-soft); }
+.cardTitle { font-size: 0.8125rem; font-weight: 600; line-height: 1.25; }
+.cardMeta { font-size: 0.75rem; color: var(--s-soft); }
 
 /* The drag: Tuesday to Thursday, two columns, lifted on the way. */
 .drag {
@@ -113,7 +117,7 @@
   border-radius: 10px;
   background: #1c1a17;
   color: #f7f3ec;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
 }
 
@@ -126,48 +130,40 @@
 }
 .phone {
   width: 100%;
-  max-width: 204px;
+  max-width: 216px;
   border-radius: 18px;
   background: #fff;
   padding: 10px 10px 12px;
   box-shadow: 0 18px 36px -20px rgb(30 20 10 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.05);
 }
-.handle { display: flex; align-items: center; gap: 6px; font-size: 0.6875rem; font-weight: 600; }
+.handle { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; }
 .avatar {
   display: inline-grid;
   place-items: center;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #6e2430;
+  background: #2c3a2f;
   color: #f4e7d7;
-  font-family: var(--wm-serif), serif;
+  font-family: var(--hub-serif), serif;
   font-size: 0.75rem;
 }
 .tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   margin-top: 8px;
-  padding: 12px;
   border-radius: 6px;
-  background:
-    radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.14), transparent 60%),
-    #6e2430;
-  color: #f6e9da;
+  overflow: hidden;
+  background: #1a1512;
 }
-.tileTop { font-size: 0.625rem; letter-spacing: 0.02em; opacity: 0.85; }
-.tileBig { font-family: var(--wm-serif), serif; font-size: 1.875rem; line-height: 0.95; }
-.tileFoot { font-size: 0.625rem; opacity: 0.9; }
-.caption { margin-top: 8px; font-size: 0.6875rem; line-height: 1.45; }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.caption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; }
 .caption b { font-weight: 600; }
 .when {
   display: grid;
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--s-line);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--s-soft);
 }
 .when > * { grid-area: 1 / 1; }
@@ -180,7 +176,7 @@
 
 @container moment (max-width: 600px) {
   .top { height: 42px; padding: 0 12px; gap: 12px; }
-  .range { display: none; }
+  .range, .filter { display: none; }
   .body { grid-template-columns: minmax(0, 1fr); }
   .preview { display: none; }
   .week { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; }
@@ -190,5 +186,6 @@
 
 @container moment (max-width: 340px) {
   .views { display: none; }
-  .toast { font-size: 0.6875rem; }
+  .toast { font-size: 0.75rem; }
+  .cardMeta { display: none; }
 }

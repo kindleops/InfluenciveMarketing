@@ -31,7 +31,7 @@
 .where { font-size: 0.75rem; color: var(--l-soft); }
 .facts { margin-top: 14px; }
 .facts > div { padding: 8px 0; border-top: 1px solid var(--l-line); }
-.facts dt { font-size: 0.6875rem; color: var(--l-soft); }
+.facts dt { font-size: 0.75rem; color: var(--l-soft); }
 .facts dd { font-size: 0.8125rem; }
 
 .main {
@@ -83,7 +83,7 @@
   border-radius: 999px;
   background: #e5efe8;
   color: #1f5236;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -102,8 +102,8 @@
   border-radius: 8px;
   box-shadow: 0 14px 30px -22px rgb(20 30 25 / 0.5);
 }
-.from { font-size: 0.6875rem; color: var(--l-soft); }
-.subject { font-family: var(--wm-serif), serif; font-size: 1.375rem; line-height: 1.1; color: #1d2420; }
+.from { font-size: 0.75rem; color: var(--l-soft); }
+.subject { font-family: var(--hub-serif), serif; font-size: 1.375rem; line-height: 1.1; color: #1d2420; }
 .body { margin-top: 8px; font-size: 0.8125rem; line-height: 1.55; color: #3b403c; }
 .btn {
   display: inline-flex;
@@ -124,7 +124,7 @@
   .main { padding: 12px; gap: 8px; }
   .row { padding: 8px 10px; font-size: 0.75rem; }
   .row:first-child { display: none; }
-  .rowWhen { font-size: 0.6875rem; }
+  .rowWhen { font-size: 0.75rem; }
   .mail { padding: 12px 14px; }
   .subject { font-size: 1.1875rem; }
   .body { font-size: 0.75rem; }

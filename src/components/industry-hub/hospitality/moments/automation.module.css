@@ -51,7 +51,7 @@
   box-shadow: 0 -10px 30px -18px rgb(20 24 30 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.05);
   rotate: -1.2deg;
 }
-.docTitle { font-family: var(--wm-serif), serif; font-size: 1.375rem; }
+.docTitle { font-family: var(--hub-serif), serif; font-size: 1.375rem; }
 .docSub { font-size: 0.75rem; color: var(--w-soft); }
 .docLines { margin-top: 10px; }
 .docLines > div {
@@ -108,13 +108,14 @@
   padding: 1px 7px;
   border-radius: 5px;
   background: #eef0f3;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--w-soft);
 }
 .detail { font-size: 0.75rem; color: var(--w-soft); }
 .gate {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   margin-top: 6px;
@@ -123,8 +124,10 @@
   background: #fbf4e4;
   border: 1px solid #ecd9a8;
 }
-.gateText { display: grid; flex: 1; font-size: 0.75rem; color: #6a4b10; }
-.gateText > * { grid-area: 1 / 1; }
+.gateText { grid-area: 1 / 1; font-size: 0.8125rem; color: #6a4b10; }
+/* Once approved, the note takes the whole width the button gave up. */
+.gateDone { grid-area: 1 / 1 / 2 / 3; font-size: 0.8125rem; color: #6a4b10; }
+.gateBtn { grid-area: 1 / 2; }
 .gateBtn > span {
   display: inline-flex;
   align-items: center;
@@ -148,7 +151,7 @@
 
 @container moment (max-width: 340px) {
   .flow { display: none; }
-  .detail { font-size: 0.6875rem; }
+  .detail { font-size: 0.75rem; }
   .step:nth-child(2) .detail, .step:nth-child(4) .detail { display: none; }
   .step { padding-bottom: 9px; }
   .gate { padding: 6px 8px; }

@@ -4,9 +4,9 @@ import s from "./search.module.css";
 
 /*
  * Search & AI answers: the search a traveler actually types, with the AI
- * answer that cites the hotel's own pages, the map pack and the organic
- * result, all leading to the hotel's site. The other hotels are fictional
- * too.
+ * answer that cites the hotel's page on its group's site, the map listing
+ * and the organic result, all leading to that site. Every hotel named is
+ * fictional.
  */
 
 export function Search() {
@@ -38,20 +38,20 @@ export function Search() {
               AI answer
             </p>
             <p className={`${s.answerText} ${m.rise}`} style={at(200)}>
-              <b>Wrenmoor House</b> is a 24-room hotel in a restored 1840s house on Legare Street, with a walled garden and a restaurant open to non-guests.
+              <b>Wrenmoor House</b> is a 24-room Vellamy hotel in a restored 1840s house on Legare Street, with a walled garden and a restaurant open to non-guests.
               <span className={`${s.cite} ${m.mark}`} style={at(1100, 320, { "--mark-from": "#eef0f3", "--mark-ink-from": "#3d434c" })} {...cue(1100)}>
-                wrenmoorhouse.com
+                Vellamy Hotels
               </span>
             </p>
             <p className={`${s.answerText} ${m.rise}`} style={at(480)}>
-              Rooms are listed from $385 a night on its own site, with breakfast included when booked direct.
+              Rooms are listed from $385 a night on the group’s site, with breakfast included when booked direct.
               <span className={s.citeQuiet}>Rooms &amp; rates</span>
             </p>
           </div>
 
           <div className={`${s.result} ${m.rise}`} style={at(760)}>
-            <p className={s.url}>wrenmoorhouse.com › rooms</p>
-            <p className={s.resultTitle}>Rooms at Wrenmoor House, a boutique hotel in Charleston</p>
+            <p className={s.url}>Vellamy Hotels &amp; Resorts › Charleston › Wrenmoor House</p>
+            <p className={s.resultTitle}>Wrenmoor House, a boutique hotel in Charleston</p>
             <p className={s.snippet}>Twenty-four rooms in the historic district, two blocks from King Street. Book direct for breakfast and late check-out.</p>
           </div>
         </div>
@@ -86,11 +86,11 @@ export function Search() {
               </span>
             </li>
             <li className={s.place}>
-              <span className={s.placeName}>The Bellweather Inn</span>
+              <span className={s.placeName}>Tansy Court Inn</span>
               <span className={s.placeMeta}>Inn · Church St · $412</span>
             </li>
             <li className={s.place}>
-              <span className={s.placeName}>Harrow &amp; Oak</span>
+              <span className={s.placeName}>Ostler House</span>
               <span className={s.placeMeta}>Hotel · Meeting St · $359</span>
             </li>
           </ul>

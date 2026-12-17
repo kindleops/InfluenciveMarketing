@@ -4,110 +4,132 @@ import m from "../../motion.module.css";
 import s from "./website.module.css";
 
 /*
- * Website & booking: the property's own site, with the booking on the room
- * page. The guest moves the check-out a night later, the all-in total
- * follows, and Reserve confirms the stay without leaving the site.
- * Wrenmoor House is a fictional boutique hotel in Charleston.
+ * Website & booking, at group scale: a hotel group's own site with one
+ * search across every property (central reservations). The guest narrows
+ * the destination, the results reprice for the dates, and one room is held
+ * without leaving the group's site. Vellamy Hotels & Resorts and its
+ * properties are fictional.
  */
 
 const P = "/stage3/hospitality/";
-const DAYS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+
+const REGIONS = [
+  { name: "All destinations", count: 18 },
+  { name: "Coastal South", count: 6, pick: true },
+  { name: "Blue Ridge", count: 4 },
+  { name: "Texas Hill Country", count: 3 },
+  { name: "Cities", count: 5 },
+];
+
+const HOTELS = [
+  { name: "Wrenmoor House", place: "Charleston, South Carolina", img: "room-304", alt: "A guest room at Wrenmoor House: a wide bed, a fireplace and a tall window in evening light.", from: 455, to: 434, pick: true },
+  { name: "The Vellamy Savannah", place: "Savannah, Georgia", img: "door-night", alt: "The Vellamy Savannah at night: a lit stone portico between dark trees.", from: 412, to: 389 },
+  { name: "Sea Myrtle Hall", place: "Kiawah Island, South Carolina", img: "facade-land-dusk", alt: "Sea Myrtle Hall at dusk: a long reflecting pool before the house.", from: 640, to: 612 },
+];
+
+function Img({ name, alt }: { name: string; alt: string }) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={`${P}${name}-1200.avif`} />
+      <img src={`${P}${name}.jpg`} alt={alt} width={1200} height={675} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
 
 export function Website() {
   return (
     <div className={s.site}>
       <header className={s.nav}>
-        <span className={s.brand}>Wrenmoor House</span>
-        <span className={s.menu}>
-          <span>Rooms</span>
-          <span>Dining</span>
-          <span>Weddings</span>
-          <span>Charleston</span>
+        <span className={s.brand}>
+          Vellamy <span>Hotels &amp; Resorts</span>
         </span>
-        <span className={s.book}>Book a stay</span>
+        <span className={s.menu}>
+          <span>Destinations</span>
+          <span>Offers</span>
+          <span>Meetings &amp; events</span>
+          <span>Vellamy Circle</span>
+        </span>
+        <span className={s.signin}>Sign in</span>
       </header>
 
-      <div className={s.body}>
-        <div className={s.photo}>
-          <picture>
-            <source type="image/avif" srcSet={`${P}room-304-1200.avif 1200w, ${P}room-304-2400.avif 2400w`} sizes="(max-width: 860px) 100vw, 560px" />
-            <img src={`${P}room-304.jpg`} alt="The Garden Room: a wide bed with a green headboard, a fireplace and a tall window in evening light." width={1600} height={900} decoding="async" />
-          </picture>
-          <span className={s.photoNote}>The Garden Room, second floor</span>
-        </div>
-
-        <div className={s.panel}>
-          <p className={s.kicker}>Rooms</p>
-          <p className={s.title}>The Garden Room</p>
-          <p className={s.copy}>A king bed, a working fireplace and a tall window over the walled garden, two blocks from King Street.</p>
-
-          <div className={s.fields}>
-            <span className={s.field}>
-              <span className={s.fieldLabel}>Check in</span>
-              <span className={s.fieldValue}>Fri, Apr 16</span>
-            </span>
-            <span className={s.field} {...cue(700)}>
-              <span className={s.fieldLabel}>Check out</span>
-              <span className={s.fieldValue}>
-                <span className={m.out} style={at(1500, 200)}>Sat, Apr 17</span>
-                <span className={m.swap} style={at(1560)}>Sun, Apr 18</span>
-              </span>
-            </span>
-            <span className={s.field}>
-              <span className={s.fieldLabel}>Guests</span>
-              <span className={s.fieldValue}>2 adults</span>
-            </span>
-
-            {/* The calendar opens under the field and closes when the night is chosen. */}
-            <span className={s.calendar} aria-hidden="true" style={at(760)}>
-              <span className={s.calHead}>April 2027</span>
-              <span className={s.calGrid}>
-                {DAYS.map((d) => (
-                  <span key={d} className={s.day} data-in={d >= 16 && d <= 17 ? "" : undefined} data-pick={d === 18 ? "" : undefined} {...(d === 18 ? cue(1380) : {})}>
-                    {d}
-                  </span>
-                ))}
-              </span>
-            </span>
-          </div>
-
-          <div className={s.sum}>
-            <span>
-              Total for <span className={s.nights}><span className={m.out} style={at(1500, 200)}>1 night</span><span className={m.swap} style={at(1560)}>2 nights</span></span>
-            </span>
-            <span className={s.total}>
-              $<Tally moment="website" value={868} from={434} at={1560} length={520} format="money" />
-            </span>
-          </div>
-          <p className={s.fine}>Taxes and fees included. Free cancellation until Apr 13.</p>
-          <span className={s.reserve} {...cue(2350)}>
-            <span className={m.press} style={at(2350)}>Reserve</span>
+      {/* One search across the portfolio. */}
+      <div className={s.search}>
+        <span className={s.field} {...cue(450)}>
+          <span className={s.label}>Destination</span>
+          <span className={s.value}>
+            <span className={m.out} style={at(1150, 160)}>All destinations</span>
+            <span className={m.swap} style={at(1200)}>Coastal South</span>
           </span>
+        </span>
+        <span className={s.field}>
+          <span className={s.label}>Dates</span>
+          <span className={s.value}>Fri, Apr 16 to Sun, Apr 18</span>
+        </span>
+        <span className={s.field}>
+          <span className={s.label}>Guests</span>
+          <span className={s.value}>2 adults</span>
+        </span>
+        <span className={s.go}>
+          Search{" "}
+          <span className={s.count}>
+            <span className={m.out} style={at(1150, 160)}>18 hotels</span>
+            <span className={m.swap} style={at(1200)}>6 hotels</span>
+          </span>
+        </span>
 
-          {/* The confirmation, on the same page. */}
-          <div className={`${s.done} ${m.sheet}`} style={at(2650)}>
-            <p className={`${s.doneTitle} ${m.rise}`} style={at(2950)}>You&rsquo;re booked.</p>
-            <dl className={s.doneFacts}>
-              <div className={m.rise} style={at(3030)}>
-                <dt>Room</dt>
-                <dd>Garden Room, 2 adults</dd>
-              </div>
-              <div className={m.rise} style={at(3090)}>
-                <dt>Dates</dt>
-                <dd>Fri, Apr 16 to Sun, Apr 18</dd>
-              </div>
-              <div className={m.rise} style={at(3150)}>
-                <dt>Paid direct</dt>
-                <dd>$868.00</dd>
-              </div>
-              <div className={m.rise} style={at(3210)}>
-                <dt>Confirmation</dt>
-                <dd>WH-27410</dd>
-              </div>
-            </dl>
-            <p className={`${s.doneNote} ${m.rise}`} style={at(3300)}>We&rsquo;ll text you on the day with your room number.</p>
-          </div>
-        </div>
+        <span className={s.regions} aria-hidden="true" style={at(520)}>
+          {REGIONS.map((r) => (
+            <span key={r.name} className={s.region} data-pick={r.pick ? "" : undefined} {...(r.pick ? cue(1000) : {})}>
+              {r.name}
+              <span>{r.count}</span>
+            </span>
+          ))}
+        </span>
+      </div>
+
+      <div className={s.results}>
+        <p className={s.resultsHead}>
+          <span>
+            <span className={m.out} style={at(1150, 160)}>18 hotels</span>
+            <span className={m.swap} style={at(1200)}>6 hotels in Coastal South</span>
+          </span>
+          <span className={s.sort}>Total for 2 nights, taxes and fees included</span>
+        </p>
+        <ul className={s.cards} role="list">
+          {HOTELS.map((h, i) => (
+            <li key={h.name} className={`${s.card} ${h.pick ? m.mark : ""}`} data-pick={h.pick ? "" : undefined} style={h.pick ? at(2050, 300, { "--mark-line-from": "rgb(29 36 32 / 0.12)" }) : undefined}>
+              <span className={s.cardImg}>
+                <Img name={h.img} alt={h.alt} />
+              </span>
+              <span className={s.cardBody}>
+                <span className={s.cardName}>{h.name}</span>
+                <span className={s.cardPlace}>{h.place}</span>
+                <span className={s.cardFoot}>
+                  <span className={s.price}>
+                    $<Tally moment="website" value={h.to * 2} from={h.from * 2} at={1300 + i * 80} length={600} format="money" />
+                  </span>
+                  <span className={`${s.select} ${h.pick ? m.mark : ""}`} style={h.pick ? at(2000, 240) : undefined} {...(h.pick ? cue(1950) : {})}>
+                    <span className={h.pick ? m.press : undefined} style={h.pick ? at(1950) : undefined}>
+                      Select
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* The room is held on the group's own site while the guest finishes. */}
+      <div className={`${s.tray} ${m.sheet}`} style={at(2200, 380)}>
+        <span className={s.trayText}>
+          <strong>Wrenmoor House, Garden Room</strong>
+          <span>
+            Fri, Apr 16 to Sun, Apr 18<span className={s.hold}> · held for 15 minutes</span>
+          </span>
+        </span>
+        <span className={s.trayTotal}>$868</span>
+        <span className={s.trayGo}>Continue</span>
       </div>
     </div>
   );
