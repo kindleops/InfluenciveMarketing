@@ -292,11 +292,20 @@
     opacity 220ms var(--ease-out),
     transform 220ms var(--ease-out);
 }
+/* Rows still to come wait in place, dimmed, so no stage opens on an empty
+   panel; the parts that would give the result away stay hidden. */
 .kv > div:not([data-shown]),
 .rec:not([data-shown]),
 .plan li:not([data-shown]),
 .perms tr:not([data-shown]),
-.exec li:not([data-shown]),
+.exec li:not([data-shown]) {
+  opacity: 0.3;
+}
+.perms tr:not([data-shown]) .verdict,
+.exec li:not([data-shown]) .out,
+.exec li:not([data-shown]) .bar i {
+  visibility: hidden;
+}
 .log li:not([data-shown]),
 .outcome > ul > li:not([data-shown]),
 .receipt:not([data-shown]) {
