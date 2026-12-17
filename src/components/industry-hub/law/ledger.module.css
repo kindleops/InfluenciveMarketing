@@ -1,0 +1,65 @@
+/* The intake record: a ruled register on heavy white stock, the firm's oxblood kept for its name and the signed rows. */
+.led {
+  --c-ink: #1f1a17;
+  --c-soft: #5d5650;
+  --c-line: rgb(31 26 23 / 0.1);
+  --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: 24px 26px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 26 23 / 0.06), -18px 30px 60px -32px rgb(60 40 30 / 0.4), -2px 4px 10px -4px rgb(60 40 30 / 0.12);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--c-line); }
+.house { font-family: var(--font-newsreader), Georgia, serif; font-size: 1.1875rem; color: #5b1f24; }
+.count { font-size: 0.8125rem; color: var(--c-soft); }
+.count b { color: var(--c-ink); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
+.filter {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(31 26 23 / 0.16);
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 200ms var(--c-ease), color 200ms var(--c-ease), border-color 200ms var(--c-ease);
+}
+.filter:hover { border-color: rgb(31 26 23 / 0.36); }
+.filter[aria-pressed="true"] { background: #5b1f24; border-color: #5b1f24; color: #fff; }
+.filter:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.cols, .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.9fr); gap: 4px 16px; }
+.cols { padding: 6px 0; font-size: 0.75rem; color: var(--c-soft); border-bottom: 1px solid var(--c-line); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { align-items: baseline; padding: 11px 0; border-top: 1px solid var(--c-line); font-size: 0.875rem; }
+.row:first-child { border-top: 0; }
+.row > * { transition: color 300ms var(--c-ease); }
+.who { font-weight: 600; }
+.who small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--c-soft); }
+.source { color: #3d3632; }
+.answered { font-variant-numeric: tabular-nums; color: #3d3632; }
+.status { font-weight: 600; font-size: 0.8125rem; color: #3d3632; }
+.row[data-status="Signed"] .status { color: #5b1f24; }
+.row[data-status="Consult booked"] .status { color: #17552f; }
+/* Filtered out: set back in gray, still readable. */
+.row[data-dim] > *, .row[data-dim] .who small { color: #6f6862; }
+.foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--c-line); font-family: var(--hub-serif, var(--font-sans)); font-style: italic; font-size: 1.0625rem; color: #3d3632; }
+
+.led[data-stage="armed"] .row { opacity: 0; }
+.led[data-stage="seen"] .row { animation: line 420ms var(--c-ease) both; animation-delay: calc(var(--i) * 120ms); }
+@keyframes line { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .led[data-stage] .row { animation: none; opacity: 1; }
+  .row > * { transition: none; }
+}
+@media (max-width: 640px) {
+  .led { padding: 18px 16px 16px; }
+  .filter { min-height: 44px; }
+  .cols { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; }
+  .source { grid-column: 1; grid-row: 2; font-size: 0.8125rem; }
+  .answered { grid-column: 2; grid-row: 2; text-align: right; font-size: 0.8125rem; }
+  .status { grid-column: 2; grid-row: 1; text-align: right; }
+}

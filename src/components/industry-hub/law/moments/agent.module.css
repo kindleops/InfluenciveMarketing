@@ -1,0 +1,42 @@
+/* The firm's night line: a dark call transcript, and the attorney's summary on warm white beside it. */
+.app {
+  --u-bg: #17181b;
+  --u-ink: #ecebe7;
+  --u-soft: #a8a6a1;
+  --u-line: rgb(255 255 255 / 0.08);
+  --u-accent: #7a2a30;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.call { display: flex; flex-direction: column; padding: 16px 18px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--u-line); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.time { font-size: 0.75rem; color: var(--u-soft); }
+.lines { list-style: none; margin: 0; padding: 14px 0 0; display: grid; gap: 12px; }
+.lines li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; font-size: 0.8125rem; line-height: 1.5; }
+.who { font-size: 0.75rem; color: var(--u-soft); padding-top: 1px; }
+.lines li[data-who="Agent"] span:last-child { color: #e9dccb; }
+.summary { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #f7f3ec; color: #1f1a17; min-width: 0; }
+.sh { font-size: 0.75rem; font-weight: 600; color: #5d5650; }
+.facts { margin: 0; display: grid; }
+.facts div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid rgb(31 26 23 / 0.1); }
+.facts dt { font-size: 0.75rem; color: #5d5650; }
+.facts dd { margin: 0; font-weight: 550; }
+.check { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgb(31 26 23 / 0.08); font-weight: 550; }
+.check small { display: block; font-size: 0.75rem; font-weight: 400; color: #5d5650; }
+.page { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgb(31 26 23 / 0.1); }
+.att { display: flex; flex-direction: column; }
+.att small { font-size: 0.75rem; color: #5d5650; }
+.callBtn { background: #5b1f24; }
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .call { padding: 10px 12px; }
+  .head { padding-bottom: 8px; }
+  .lines { padding-top: 8px; gap: 6px; }
+  .lines li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 0.75rem; }
+  .lines li:nth-child(2) { display: none; }
+  .who { display: none; }
+  .summary { padding: 10px 12px; gap: 6px; }
+  .facts div:nth-child(n + 3) { display: none; }
+  .check small { display: none; }
+}

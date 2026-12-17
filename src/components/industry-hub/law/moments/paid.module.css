@@ -1,0 +1,50 @@
+/* An ad account's table, set as the firm reads it: by practice area, ending at signed cases. */
+.app {
+  --u-ink: #1f2329;
+  --u-soft: #5a6069;
+  --u-line: #e2e5ea;
+  --u-accent: #1a5ad7;
+  --u-r: 6px;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f4f6f9;
+}
+.acct { font-weight: 600; }
+.range { color: var(--u-soft); }
+.body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; }
+.tableBox { display: flex; flex-direction: column; padding: 6px 14px 12px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-width: 0; }
+.table { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.7fr)) minmax(0, 1fr); }
+.th { padding: 10px 0 8px; font-size: 0.75rem; font-weight: 600; color: var(--u-soft); border-bottom: 1px solid var(--u-line); }
+.tr { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 44px; border-bottom: 1px solid var(--u-line); font-variant-numeric: tabular-nums; }
+.r { text-align: right; }
+.area { font-weight: 550; }
+.money { justify-self: end; padding: 2px 6px; border-radius: 4px; }
+.tr[data-up] .money { background: #e3f1e7; color: #17552f; }
+.tr[data-down] .money { background: #f8ead0; color: #6b4708; }
+.note { margin-top: auto; padding-top: 10px; font-size: 0.75rem; color: var(--u-soft); }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sugg, .terms { padding: 12px 14px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.sh { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 6px; }
+.st { font-size: 0.8125rem; line-height: 1.5; }
+.apply { margin-top: 10px; }
+.terms ul { list-style: none; margin: 0; padding: 0; }
+.term { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 6px; border-top: 1px solid var(--u-line); border-radius: 4px; }
+.term > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term[data-ex] { background: #f6f7f9; }
+.term > span:last-child { color: #1a4fb8; font-weight: 550; }
+.excluded { color: #5a6069 !important; }
+
+@container moment (max-width: 760px) {
+  .calls { display: none; }
+  .table { grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 1fr); }
+}
+@container moment (max-width: 600px) {
+  .bar > :nth-child(2), .bar > :nth-child(3) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding: 10px; gap: 10px; }
+  .tableBox { padding: 2px 10px 8px; }
+  .tr { min-height: 38px; font-size: 0.75rem; }
+  .note, .terms { display: none; }
+  .sugg { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; padding: 10px 12px; }
+  .sh { display: none; }
+  .st { font-size: 0.75rem; }
+  .apply { margin-top: 0; }
+}

@@ -1,0 +1,38 @@
+/* A report on white: a heat table in the firm's oxblood, a bar chart in ink, the evening in amber. */
+.app {
+  --u-bg: #f2f1ee;
+  --u-ink: #1f1d1b;
+  --u-soft: #5a5652;
+  --u-line: #e2dfda;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px 0; }
+.title { font-size: 1rem; font-weight: 640; letter-spacing: -0.015em; }
+.range { font-size: 0.75rem; color: var(--u-soft); }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 12px 18px 18px; min-height: 0; }
+.panel { position: relative; display: flex; flex-direction: column; padding: 14px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-width: 0; }
+.ph { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 10px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 5px; }
+.col { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); text-align: center; }
+.row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
+.src { font-weight: 500; }
+/* Deeper oxblood for more signed cases; the figure stays readable on both ends. */
+.cell { display: grid; place-items: center; height: 40px; border-radius: 6px; background: color-mix(in srgb, #5b1f24 var(--p), #f6efe9); color: #1f1a17; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell[data-dark] { color: #fff; }
+.chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-bottom: 2px; border-bottom: 1px solid var(--u-line); }
+.bar { flex: 1; border-radius: 3px 3px 0 0; background: #3a3f4a; }
+.bar[data-late] { background: #c9891c; }
+.axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.75rem; color: var(--u-soft); }
+.tip { margin-top: auto; padding: 10px 12px; border-radius: 8px; background: #1f1d1b; color: #f2f0ec; }
+.tip b { display: block; font-weight: 600; }
+.tip span { font-size: 0.75rem; color: #cfcbc4; }
+
+@container moment (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .panel:first-child { display: none; }
+}
+@container moment (max-width: 600px) {
+  .head { padding: 12px 12px 0; flex-direction: column; gap: 2px; }
+  .body { padding: 10px 12px 12px; }
+  .chart { height: 140px; }
+}

@@ -1,0 +1,39 @@
+/* The firm's client messages: a day's list on the left, the reminder on the firm's letter stock. */
+.app {
+  --u-bg: #f3f0ea;
+  --u-ink: #1f1a17;
+  --u-soft: #5d5650;
+  --u-line: rgb(31 26 23 / 0.1);
+  --u-accent: #5b1f24;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+}
+.list { display: flex; flex-direction: column; padding: 16px 14px; background: #fff; border-right: 1px solid var(--u-line); min-width: 0; }
+.lh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 8px; }
+.list ul { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 8px; border-radius: 8px; }
+.list li[data-on] { background: #f4ece6; }
+.time { font-size: 0.75rem; color: var(--u-soft); font-variant-numeric: tabular-nums; }
+.name { font-weight: 550; display: flex; flex-direction: column; }
+.name small { font-weight: 400; font-size: 0.75rem; color: var(--u-soft); }
+.send { align-self: flex-start; margin-top: auto; }
+.mail { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; min-width: 0; }
+.meta { font-size: 0.75rem; color: var(--u-soft); }
+.meta b { color: var(--u-ink); }
+.letter { flex: 1; padding: 18px 22px; border-radius: 6px; background: #fdfbf7; box-shadow: 0 0 0 1px rgb(31 26 23 / 0.07), 0 18px 34px -24px rgb(40 20 15 / 0.45); }
+.firm { font-family: var(--font-newsreader), Georgia, serif; font-size: 1rem; color: #5b1f24; padding-bottom: 10px; border-bottom: 1px solid var(--u-line); }
+.subject { margin-top: 12px; font-size: 1rem; font-weight: 620; }
+.p { margin-top: 8px; font-size: 0.8125rem; line-height: 1.55; }
+.bring { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.bring li { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; }
+.bring svg { color: #5b1f24; flex: none; }
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .list { order: 2; border-right: 0; border-top: 1px solid var(--u-line); padding: 10px 12px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .list ul, .lh { display: none; }
+  .send { margin-top: 0; }
+  .list::before { content: "5 consultations tomorrow"; font-size: 0.75rem; color: var(--u-soft); }
+  .mail { padding: 10px 12px; gap: 6px; }
+  .letter { padding: 12px 14px; }
+  .p:last-child { display: none; }
+}
