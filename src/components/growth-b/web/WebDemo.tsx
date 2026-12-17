@@ -41,7 +41,7 @@ export function WebDemo({ id }: { id: string }) {
       label={`${brand.name} web design workspace, demonstration: Tenonbury, Grand Rapids`}
       acts={ACTS}
       theme={s.theme}
-      bar={<BarLead product={brand.name} initial="T" name="Tenonbury website" host="tenonbury.example" tint="linear-gradient(160deg, #4a5a45, #2f3b2c)" />}
+      bar={<BarLead product={brand.name} initial="T" name="Tenonbury website" host="tenonbury.example" tint="linear-gradient(160deg, #4a5a45, #2e5236)" />}
     >
       {(film, api) => (
         <>
@@ -195,7 +195,7 @@ function DesignAct({ beat }: { beat: number }) {
               <div>
                 <dt>Radius</dt>
                 <dd>
-                  4 <span className={s.token}>radius/sm</span>
+                  8 <span className={s.token}>radius/sm</span>
                 </dd>
               </div>
             </dl>

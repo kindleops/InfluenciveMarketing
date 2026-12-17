@@ -20,18 +20,18 @@ const FACES = [
   { v: "sans", label: "Inter" },
 ] as const;
 const ACCENTS = [
-  { v: "#2f3b2c", label: "Forest" },
-  { v: "#6b3b22", label: "Walnut" },
-  { v: "#22304f", label: "Lake" },
+  { v: "#2e5236", label: "Forest" },
+  { v: "#a4471f", label: "Clay" },
+  { v: "#1f4e8c", label: "Lake" },
 ] as const;
 const RADII = [
   { v: 0, label: "Square" },
-  { v: 4, label: "Soft" },
-  { v: 14, label: "Round" },
+  { v: 8, label: "Soft" },
+  { v: 24, label: "Round" },
 ] as const;
 
 export function Tokens() {
-  const [look, setLook] = useState<Look>({ face: "serif", accent: "#2f3b2c", radius: 4 });
+  const [look, setLook] = useState<Look>({ face: "serif", accent: "#2e5236", radius: 8 });
   const root = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   useEffect(() => {
@@ -43,7 +43,7 @@ export function Tokens() {
         if (!e?.isIntersecting) return;
         io.disconnect();
         t = window.setTimeout(() => {
-          if (!touched.current) setLook((l) => ({ ...l, accent: "#6b3b22" }));
+          if (!touched.current) setLook((l) => ({ ...l, accent: "#a4471f" }));
         }, 900);
       },
       { threshold: 0.5 },

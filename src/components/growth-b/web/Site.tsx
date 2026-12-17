@@ -10,7 +10,7 @@ import s from "./site.module.css";
  */
 
 export type Look = { face: "serif" | "sans"; accent: string; radius: number };
-export const DEFAULT_LOOK: Look = { face: "serif", accent: "#2f3b2c", radius: 4 };
+export const DEFAULT_LOOK: Look = { face: "serif", accent: "#2e5236", radius: 8 };
 
 export const PRODUCTS: { name: string; kind: string; price: string; piece: Piece; tint: string }[] = [
   { name: "Ledger Dining Table", kind: "Walnut, seats eight", price: "$3,400", piece: "table", tint: "#e7dfd1" },
