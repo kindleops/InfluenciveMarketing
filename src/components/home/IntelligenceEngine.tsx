@@ -14,10 +14,11 @@ import { brand } from "@/config/brand";
  * records everything and lands the outcome in the tools the team uses.
  *
  * Every value is an example; the page says so once, under this panel.
- * The first frame is complete: the objective is already written. The run
- * plays through once when it is first seen, about a second and a half per
- * stage, then rests on the outcome. A visitor can replay it or pick a stage.
- * Reduced motion shows each stage complete, starting from the outcome.
+ * The first frame (server render included) is the objective, already
+ * written, so the run starts where the page starts and nothing jumps back
+ * when it begins. It plays through once when first seen, in under eight
+ * seconds, then rests on the outcome. A visitor can replay it or pick a
+ * stage. Reduced motion shows each stage complete, starting from the outcome.
  */
 
 const TICK = 100;
@@ -25,15 +26,15 @@ const TICK = 100;
 type StageId = "objective" | "interpret" | "retrieve" | "plan" | "tools" | "permissions" | "execute" | "record" | "outcome";
 
 const STAGES: { id: StageId; name: string; plain: string; ticks: number }[] = [
-  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 12 },
-  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 15 },
-  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 15 },
-  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 16 },
-  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 15 },
-  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 16 },
-  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 24 },
-  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 16 },
-  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 10 },
+  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 6 },
+  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 8 },
+  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 7 },
+  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 9 },
+  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 8 },
+  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 9 },
+  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 15 },
+  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 10 },
+  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 6 },
 ];
 
 const OBJECTIVE = "When a demo request comes in, qualify it, reply with the right answer, and book a call if it's a fit.";
@@ -99,16 +100,22 @@ const LOG = [
 /** How far into a stage each element appears, in ticks. */
 const at = (t: number, k: number) => t >= k || undefined;
 
+/** Execute: the first three calls arrive two ticks apart; the email then waits
+ *  for its approval, and the last two follow it. */
+const APPROVE_AT = 10;
+const execAt = (i: number) => (i < 3 ? i * 2 : APPROVE_AT + (i - 3) * 2);
+
 export function IntelligenceEngine() {
   const root = useRef<HTMLDivElement>(null);
-  // Server render and reduced motion: the outcome, complete.
-  const [stage, setStage] = useState(STAGES.length - 1);
-  const [t, setT] = useState(999);
+  // Server render and first frame: the objective, written, about to run.
+  // Reduced motion moves to the finished outcome instead.
+  const [stage, setStage] = useState(0);
+  const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [still, setStill] = useState(false);
   const visible = useRef(false);
   const played = useRef(false);
-  const state = useRef({ stage: STAGES.length - 1, t: 999 });
+  const state = useRef({ stage: 0, t: 0 });
 
   const go = useCallback((i: number, tick: number) => {
     state.current = { stage: i, t: tick };
@@ -120,6 +127,7 @@ export function IntelligenceEngine() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStill(true);
       setPlaying(false);
+      go(STAGES.length - 1, 999);
       return;
     }
     const el = root.current;
@@ -166,9 +174,9 @@ export function IntelligenceEngine() {
   };
 
   const cur = STAGES[stage];
-  const approved = stage > 6 || (stage === 6 && t >= 12);
+  const approved = stage > 6 || (stage === 6 && t >= APPROVE_AT);
   const done = stage === STAGES.length - 1;
-  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= i * 2 && (i < 3 || approved)).length;
+  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= execAt(i) && (i < 3 || approved)).length;
 
   return (
     <div
@@ -221,7 +229,7 @@ export function IntelligenceEngine() {
               <p className={s.composerText}>{OBJECTIVE}</p>
               <div className={s.composerFoot}>
                 <span>Plain language · no setup</span>
-                <span className={s.run} data-pressed={at(t, 7)}>
+                <span className={s.run} data-pressed={at(t, 3)}>
                   Plan it <kbd>↵</kbd>
                 </span>
               </div>
@@ -297,8 +305,7 @@ export function IntelligenceEngine() {
           {cur.id === "execute" && (
             <ol className={s.exec}>
               {EXEC.map((e, i) => {
-                const startAt = i * 2;
-                const shown = t >= startAt && (i < 3 || approved);
+                const shown = t >= execAt(i) && (i < 3 || approved);
                 const isHold = e.hold && !approved;
                 return (
                   <li key={e.call} data-shown={shown || undefined} data-hold={(e.hold && shown && isHold) || undefined} data-ok={(shown && !isHold) || undefined}>
@@ -403,7 +410,14 @@ export function IntelligenceEngine() {
             </li>
           ))}
         </ol>
-        {/* Phone only: the nine segments are too narrow to tap, so two full-size buttons step through the run. */}
+        {/* Phone only: the nine segments are too narrow to tap, so they become a
+            progress line (a picture, not controls) and two full-size buttons
+            step through the run. */}
+        <ol className={s.dots} aria-hidden="true">
+          {STAGES.map((st, i) => (
+            <li key={st.id} data-past={i < stage || undefined} style={{ "--p": i === stage ? Math.min(1, t / st.ticks) : i < stage ? 1 : 0 } as CSSProperties} />
+          ))}
+        </ol>
         <div className={s.stepper}>
           <button type="button" onClick={() => pick(Math.max(0, stage - 1))} disabled={stage === 0} aria-label="Previous stage">
             <svg viewBox="0 0 12 12" aria-hidden="true">
