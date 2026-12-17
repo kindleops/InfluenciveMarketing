@@ -270,6 +270,8 @@ test.describe("seo benchmark · phone", () => {
   test("fits a phone: the demonstration in one screen, steps under the thumb", async ({ page }) => {
     await open(page);
     const d = demo(page);
+    // The frame settles out of a slight tilt on arrival; measure it once it has.
+    await d.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const box = await d.boundingBox();
     expect(box?.y ?? 9999, "the demonstration starts in the first screen").toBeLessThan(844);
     expect(box?.height ?? 9999, "and all of it fits one screen").toBeLessThanOrEqual(560);
@@ -304,6 +306,7 @@ test.describe("seo benchmark · phone", () => {
       const page = await context.newPage();
       await open(page);
       const d = demo(page);
+      await d.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
       const scrollY = await page.evaluate(() => window.scrollY);
       expect(scrollY).toBe(0);
       const box = await d.boundingBox();
