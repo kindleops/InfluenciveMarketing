@@ -185,7 +185,7 @@ function TypeAct({ beat }: { beat: number }) {
         <ul className={s.pairs} role="list" aria-label="Contrast" data-on={checked ? "" : undefined}>
           {PAIRS.map((p, i) => (
             <li key={`${p.fg}-${p.bg}`} style={{ "--i": i } as CSSProperties} data-fail={p.grade === "Not for text" ? "" : undefined}>
-              <span className={s.sample} style={{ background: hex(p.bg), color: hex(p.fg) }}>
+              <span className={s.sample} aria-hidden="true" style={{ background: hex(p.bg), color: hex(p.fg) }}>
                 Aa
               </span>
               <span className={s.pairName}>

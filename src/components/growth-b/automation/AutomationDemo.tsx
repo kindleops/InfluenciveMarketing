@@ -191,7 +191,13 @@ function FlowAct({ beat }: { beat: number }) {
                 title="Small business list"
                 sub="Monthly savings email"
                 dim={routed}
-              />
+              >
+                {routed && (
+                  <span className={s.pill} data-skip="">
+                    Not taken
+                  </span>
+                )}
+              </Node>
             </div>
           </div>
         </div>
