@@ -574,10 +574,12 @@
     opacity: 0;
   }
 }
+/* Each line sits in a slot counted up from the bottom (--k, newest 0) and
+   moves between slots by transform, so the log scrolls without shifting
+   layout. */
 .trace {
-  display: grid;
-  align-content: end;
-  gap: 2px;
+  --slot: 24px;
+  position: relative;
   height: calc(6 * 22px + 5 * 2px);
   margin: 0;
   padding: 0;
@@ -587,11 +589,17 @@
   font-size: 11.5px;
 }
 .trace li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: grid;
   grid-template-columns: 58px 46px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   height: 22px;
+  transform: translateY(calc(var(--k) * var(--slot) * -1));
+  transition: transform 360ms var(--ease-out);
   padding: 0 6px;
   border-radius: 5px;
   white-space: nowrap;
@@ -672,21 +680,22 @@
   }
   /* Phones: the last three lines, wrapped in full rather than cut. */
   .trace {
-    align-content: start;
-    height: calc(3 * 52px + 2 * 2px);
+    --slot: 58px;
+    height: calc(3 * 58px - 2px);
   }
   .trace li {
     grid-template-columns: 46px minmax(0, 1fr);
     grid-template-rows: auto auto;
     row-gap: 1px;
-    height: auto;
+    align-content: start;
+    height: 56px;
     padding: 4px 6px;
     font-size: 11px;
     line-height: 1.45;
     white-space: normal;
   }
   .trace li:nth-last-child(n + 4) {
-    display: none;
+    visibility: hidden;
   }
   .trace time {
     display: none;
@@ -754,4 +763,24 @@
   .held i {
     animation: none;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace li {
+    transition: none;
+  }
+}
+
+/* Phones: the app's views scroll sideways; the edge with more fades. */
+.appSide[data-edge-start],
+.appSide[data-edge-end] {
+  --l: 0px;
+  --r: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+}
+.appSide[data-edge-start] {
+  --l: 28px;
+}
+.appSide[data-edge-end] {
+  --r: 40px;
 }

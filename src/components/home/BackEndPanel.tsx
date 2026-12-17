@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import s from "./engineering.module.css";
 
 /*
@@ -281,8 +281,8 @@ export function BackEndPanel() {
           ))}
         </div>
         <ol className={s.trace} aria-hidden="true">
-          {v.lines.map((l) => (
-            <li key={l.id} data-kind={l.kind}>
+          {v.lines.map((l, i) => (
+            <li key={l.id} data-kind={l.kind} style={{ "--k": v.lines.length - 1 - i } as CSSProperties}>
               <time>{clock(l.t)}</time>
               <b>{l.tag}</b>
               <span>{l.text}</span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./engineering.module.css";
+import { useScrollEdges } from "./useScrollEdges";
 
 /*
  * The front end as a small working app: an internal operations dashboard
@@ -67,6 +68,16 @@ export function FrontEndPanel() {
   const [tour, setTour] = useState(false);
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  // On a phone the views are a sideways strip: its edges fade where there is
+  // more, and the open view is scrolled into the strip (never the page).
+  const side = useRef<HTMLElement>(null);
+  useScrollEdges(side);
+  useEffect(() => {
+    const nav = side.current;
+    const on = nav?.querySelector<HTMLElement>("[aria-current='page']");
+    if (!nav || !on || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "smooth" });
+  }, [view]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -111,7 +122,7 @@ export function FrontEndPanel() {
           <span className={s.url}>app.yourcompany.com/{path}</span>
         </div>
         <div className={s.app}>
-          <nav className={s.appSide} aria-label="Example app">
+          <nav ref={side} className={s.appSide} aria-label="Example app">
             {VIEWS.map((x) => (
               <button key={x} type="button" data-on={x === view || undefined} aria-current={x === view ? "page" : undefined} onClick={() => go(x)}>
                 {x}
