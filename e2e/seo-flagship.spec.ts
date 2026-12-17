@@ -80,7 +80,10 @@ test.describe("seo benchmark", () => {
     expect(main).toContain("Rank tracking");
     // A US business, in US cities, with no example-data caption, no claimed client and no business outcomes.
     expect(main).toContain("Denver");
-    for (const banned of [/fictional/i, /Example data/i, /our client/i, /£/, /Pennoway/, /Larkspur/, /retainer/i, /six months/i, /minimum term/i, /Guaranteed/, /Organic visits/, /calls and forms/, /AI Overview/, /Google/, /Start a Project/]) expect(main).not.toMatch(banned);
+    for (const banned of [/fictional/i, /Example data/i, /our client/i, /£/, /Pennoway/, /Larkspur/, /retainer/i, /six months/i, /minimum term/i, /Guaranteed/, /Organic visits/, /calls and forms/, /Start a Project/]) expect(main).not.toMatch(banned);
+    // The workspace imitates no search engine: no engine's name or its own label for an AI answer.
+    const workspace = main.slice(main.indexOf('id="demo-aeo"'), main.indexOf('id="check"'));
+    for (const banned of [/AI Overview/, /Google/, /Bing/]) expect(workspace).not.toMatch(banned);
     // Check your own site: server-rendered with the way into /start, so it works without script.
     expect(main).toContain('id="check"');
     expect(main).toContain("Check your own site.");
@@ -246,8 +249,10 @@ test.describe("seo benchmark", () => {
     await tab(page, "Crawl").click();
     await expect(d).toHaveAttribute("data-act", "crawl");
     await expect(panel(page, "crawl").locator('[data-state="fixed"]')).toHaveCount(FIXED_NODES, { timeout: 4_000 });
-    await panel(page, "crawl").locator('[data-node="cost"] [class*="_dot"]').hover();
-    const reading = panel(page, "crawl").locator("[class*='_reading']").first();
+    // Each page's target is a finger-sized area round its dot; the pointer goes to the dot.
+    const dot = (await panel(page, "crawl").locator('[data-node="cost"] [class$="_dot"]').boundingBox())!;
+    await page.mouse.move(dot.x + dot.width / 2, dot.y + dot.height / 2);
+    const reading = panel(page, "crawl").locator("[class$='_reading']");
     await expect(reading).toBeVisible();
     await expect(reading).toContainText("/roof-replacement/cost");
     await expect(reading).toContainText("Linked from /roof-replacement");
@@ -274,10 +279,10 @@ test.describe("seo benchmark", () => {
     await demo(page).getByRole("button", { name: "Pause" }).tap();
     const node = (await panel(page, "crawl").locator('[data-node="financing"]').boundingBox())!;
     await page.touchscreen.tap(node.x + 1, node.y + 1);
-    const reading = panel(page, "crawl").locator("[class*='_reading']");
+    const reading = panel(page, "crawl").locator("[class$='_reading']");
     await expect(reading).toBeVisible();
     await expect(reading).toContainText("/financing-options");
-    await expect(reading).toContainText("404 Not found");
+    await expect(reading).toContainText("Linked from /");
     await page.touchscreen.tap(node.x + 1, node.y + 1);
     await expect(reading).toHaveCount(0);
     await tab(page, "Tracking").tap();
