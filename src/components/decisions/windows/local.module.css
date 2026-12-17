@@ -296,12 +296,19 @@
   .legend {
     margin: 0;
   }
+  /* The five rows always fit the map: each dot is as tall as its row allows, up to 30px. */
   .dots {
-    inset: 12px 10px;
+    inset: 10px 10px;
+    place-items: stretch;
+  }
+  .cell {
+    place-items: center;
+    min-height: 0;
   }
   .dot {
-    width: 30px;
-    height: 30px;
+    width: auto;
+    height: min(30px, 100%);
+    aspect-ratio: 1;
   }
   .review {
     order: -1;
@@ -318,7 +325,6 @@
 }
 @container scene (max-width: 380px) {
   .dot {
-    width: 27px;
-    height: 27px;
+    height: min(27px, 100%);
   }
 }

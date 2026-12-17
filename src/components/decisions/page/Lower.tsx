@@ -59,20 +59,22 @@ export function Editorial({ line, body }: { line: string; body: string[] }) {
   );
 }
 
-/** A scorecard: what is measured, as the rows of a light instrument. */
-export function Scorecard({ title, items, note }: { title: string; items: string[]; note?: string }) {
+/** Reasons as the cards of a team's retro board: each one a sticky card, dealt in on entry. */
+export function Retro({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className={s.score}>
-      <p className={s.scoreTitle}>{title}</p>
+    <div className={s.retro}>
+      <p className={s.retroHead}>
+        <span className={s.retroApp}>Retro board</span>
+        {title}
+        <span className={s.retroCount}>{items.length} cards</span>
+      </p>
       <ul role="list">
         {items.map((it, i) => (
-          <li key={it} style={{ "--i": i } as CSSProperties}>
-            <span className={s.scoreTick} aria-hidden="true" />
+          <li key={it} style={{ "--i": i } as CSSProperties} data-c={i % 3}>
             {it}
           </li>
         ))}
       </ul>
-      {note && <p className={s.scoreNote}>{note}</p>}
     </div>
   );
 }

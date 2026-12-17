@@ -1,6 +1,6 @@
 /*
  * The paid search model as a light working window on the dark ground:
- * white surface, one hairline bar with the title and a single badge, inputs
+ * white surface, one hairline bar with the title, inputs
  * at least 44px tall. No glow, no gradient, no text shadow.
  */
 .window {
@@ -24,15 +24,6 @@
 }
 .title {
   font-size: 0.9375rem;
-  font-weight: 600;
-}
-.badge {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #e8eefb;
-  color: #1d4ed8;
-  font-size: 0.75rem;
   font-weight: 600;
 }
 .body {

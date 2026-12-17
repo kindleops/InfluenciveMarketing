@@ -66,7 +66,7 @@ export default async function UseCaseLanding({ params }: Props) {
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
-        <Block id="situation" title={p.situation.heading}>
+        <Block id="situation" layout="split" title={p.situation.heading}>
           <Editorial line={line} body={[first.slice(line.length).trim(), ...more].filter(Boolean)} />
         </Block>
 
@@ -80,7 +80,7 @@ export default async function UseCaseLanding({ params }: Props) {
           />
         </Block>
 
-        <Block id="checklist" title={<>Before, during <em>and after.</em></>}>
+        <Block id="checklist" layout="split" title={<>Before, during <em>and after.</em></>}>
           <Checklist items={p.checklist} storageKey={`use-case:${p.slug}`} label="Checklist" done="done" />
         </Block>
 

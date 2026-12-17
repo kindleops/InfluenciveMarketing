@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ALTERNATIVE_DEMOS } from "@/components/decisions/defs/compare";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Checklist, Routes } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Questions, Scorecard } from "@/components/decisions/page/Lower";
+import { Block, Editorial, Questions, Retro } from "@/components/decisions/page/Lower";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close, Page } from "@/components/kit/Kit";
@@ -67,7 +67,7 @@ export default async function AlternativesPage({ params }: Props) {
         <Block id="replacing" title={p.replacing.heading}>
           <div className={lower.angle}>
             <Editorial line={line} body={[first.slice(line.length).trim(), ...more].filter(Boolean)} />
-            <Scorecard title="Why people look elsewhere" items={p.reasons} />
+            <Retro title="Why people look elsewhere" items={p.reasons} />
           </div>
         </Block>
 

@@ -73,15 +73,20 @@ export function Board({
                             )}
                             {(x.status || x.change) && (
                               <span className={s.state}>
-                                {x.status && (
-                                  <Status tone={x.status.tone ?? "plain"} className={x.change ? m.out : undefined} style={x.change ? at(x.change.at, 200) : undefined}>
-                                    {x.status.text}
-                                  </Status>
-                                )}
-                                {x.change && (
-                                  <Status tone={x.change.tone ?? "good"} className={m.pop} style={at(x.change.at + 80, 300)}>
-                                    {x.change.text}
-                                  </Status>
+                                {x.change ? (
+                                  // A state that changes is a field updating, not a pill that flips color.
+                                  <span className={s.field}>
+                                    {x.status && (
+                                      <span className={m.out} style={at(x.change.at, 200)}>
+                                        {x.status.text}
+                                      </span>
+                                    )}
+                                    <span className={m.swap} data-tone={x.change.tone ?? "good"} style={at(x.change.at + 80, 300)} {...cue(x.change.at - 60)}>
+                                      {x.change.text}
+                                    </span>
+                                  </span>
+                                ) : (
+                                  x.status && <Status tone={x.status.tone ?? "plain"}>{x.status.text}</Status>
                                 )}
                               </span>
                             )}

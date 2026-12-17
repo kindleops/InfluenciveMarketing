@@ -1,4 +1,5 @@
 import { Ads, FeedAd, SearchAd } from "../windows/Ads";
+import { Credit } from "../windows/Credit";
 import { PhoneApp, StillLife } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Doc } from "../windows/Doc";
@@ -7,7 +8,6 @@ import { Report } from "../windows/Report";
 import { Run } from "../windows/Run";
 import { Schedule } from "../windows/Schedule";
 import { Sheet } from "../windows/Sheet";
-import { Store } from "../windows/Store";
 import { Icon, Mark, Mono } from "../windows/ui";
 import { adsApp, runApp } from "./helpers";
 import { analytics } from "./combos-seo";
@@ -21,10 +21,10 @@ import type { Demo } from "./types";
  */
 
 export const PAID_DEMOS: Record<string, Demo> = {
-  /* A running-shoe store: labels in the feed, campaigns split by margin, the margin in the store's admin. */
+  /* A running-shoe store: labels in the feed, campaigns split by margin, then revenue read for new customers only. */
   "paid-media/ecommerce": {
     tagline: "Feed first, then bids.",
-    label: "Paid media demonstration: a shoe store's product feed, its campaigns and the margin in its admin",
+    label: "Paid media demonstration: a shoe store's product feed, its campaigns, and revenue by campaign type for new customers only",
     identity: { mark: "W", name: "Wendle", line: "wendle.example", color: "#c2410c" },
     scenes: [
       {
@@ -100,41 +100,41 @@ export const PAID_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "margin",
-        label: "Margin",
-        caption: "Margin after ads, in the admin",
-        duration: 4800,
+        key: "customers",
+        label: "New customers",
+        caption: "Which campaigns find new buyers",
+        duration: 5000,
         view: (
-          <Store
-            scene="margin"
-            store="Wendle"
-            title="Profit report"
-            range="Last 30 days"
-            kpis={[
-              { label: "Gross profit after ad spend", value: 186400, from: 128900, prefix: "$" },
-              { label: "Orders from paid", value: 4120, from: 4380 },
-              { label: "Returns from paid", value: 386, from: 640 },
+          <Credit
+            app={adsApp("Ads reporting", ["Campaigns", "Attribution", "Customers"])}
+            title="Revenue by campaign type, last 30 days"
+            models={{ from: "All purchases", to: "New customers only", at: 1300 }}
+            rows={[
+              { channel: "Shopping, non-brand", a: 310, b: 196, aLabel: "$310k", bLabel: "$196k" },
+              { channel: "Performance Max", a: 262, b: 104, aLabel: "$262k", bLabel: "$104k" },
+              { channel: "Brand search", a: 224, b: 38, aLabel: "$224k", bLabel: "$38k" },
+              { channel: "Retargeting", a: 181, b: 21, aLabel: "$181k", bLabel: "$21k" },
+              { channel: "Paid social, prospecting", a: 138, b: 117, aLabel: "$138k", bLabel: "$117k" },
             ]}
-            breakdown={{
-              title: "Gross profit by product group",
-              rows: [
-                { label: "Trail running", value: "$71,200", share: 0.86, at: 700, hot: true },
-                { label: "Road running", value: "$58,900", share: 0.71, at: 900 },
-                { label: "Court and lifestyle", value: "$21,300", share: 0.26, at: 1100 },
-                { label: "Clearance", value: "$9,800", share: 0.12, at: 1300 },
-              ],
-            }}
-            list={{
-              title: "Most returned, paid orders",
-              head: ["Product", "Returns"],
-              rows: [
-                { label: "Court Classic, white", sub: "Runs small", value: "61" },
-                { label: "Road Tempo 2, men's", sub: "Width", value: "34" },
-                { label: "Trail Runner 4, women's", value: "18" },
-              ],
-            }}
+            paths={[
+              { steps: ["Paid social", "Shopping", "Email"], outcome: "First order, $148" },
+              { steps: ["Brand search"], outcome: "Fourth order, $96" },
+              { steps: ["Shopping", "Retargeting"], outcome: "First order, $212" },
+            ]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Slack · #growth", icon: "chat", color: "#4a154b" }}
+            title="Budget moves on new-customer revenue"
+            lines={[
+              { k: "Brand and retargeting", v: "Capped", at: 2600 },
+              { k: "Shopping, non-brand", v: "Raised", tone: "good", at: 3000 },
+              { k: "Judged on", v: "Margin after ads" },
+            ]}
+          />
+        ),
+        asideAt: 2300,
       },
     ],
   },

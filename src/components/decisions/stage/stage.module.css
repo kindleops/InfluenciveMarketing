@@ -260,6 +260,49 @@
   }
 }
 /*
+ * Depth: from the second scene on, the app the work came from stays behind
+ * the one it was handed to, set back and a little dimmer, so each scene is
+ * two windows and a card rather than one window and a card. The window
+ * steps back as the next one arrives in front of it.
+ */
+.panel[data-behind] {
+  visibility: visible;
+}
+.panel[data-behind] .view *,
+.panel[data-behind] .view *::before,
+.panel[data-behind] .view *::after,
+.panel[data-behind] .view {
+  animation: none !important;
+}
+.panel[data-behind] .aside {
+  display: none;
+}
+.panel[data-behind] .main {
+  right: 14px;
+  translate: -6px -4px;
+  scale: 0.955;
+  transform-origin: 0 0;
+  filter: saturate(0.7) brightness(0.96);
+  box-shadow: 0 0 0 1px rgb(23 25 29 / 0.08);
+  transition:
+    translate 560ms var(--st-ease),
+    scale 560ms var(--st-ease),
+    filter 560ms var(--st-ease);
+}
+/* With a card on the right, the window behind stops where the one in front does. */
+.canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
+  right: calc(min(30%, 300px) - 22px);
+}
+.panel[data-stacked] .main {
+  top: 30px;
+  left: 30px;
+  box-shadow:
+    0 0 0 1px rgb(23 25 29 / 0.1),
+    0 -6px 24px -10px rgb(23 25 29 / 0.28),
+    0 18px 40px -16px rgb(23 25 29 / 0.45);
+}
+
+/*
  * Before the film starts (on the server, before hydration, and until the
  * stage is on screen) every scene shows its finished frame, so the first
  * paint is a complete picture rather than an empty window.
@@ -388,6 +431,13 @@
   }
 }
 @media (max-width: 720px) {
+  .panel[data-behind] {
+    visibility: hidden;
+  }
+  .panel[data-stacked] .main {
+    top: 8px;
+    left: 8px;
+  }
   .stage[data-bare] .bar {
     flex-wrap: nowrap;
     padding: 8px 4px 8px 8px;

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { MANAGED, READINESS_LABEL, SYSTEMS } from "@/content/offerings";
+import { serviceBySlug } from "@/seo/registry";
 import s from "./lower.module.css";
 
 /*
  * The ten business systems on /solutions, grouped by what they do. Each is
  * a compact entry: the problem in the buyer's words, the parts in build
- * order, an honest readiness label and the managed service that usually
- * follows. Anchored by slug (/solutions#customer-acquisition).
+ * order, the services it is built from (each linked to its page), an
+ * honest readiness label and the managed service that usually follows. Anchored by slug (/solutions#customer-acquisition).
  */
 const GROUPS = [
   { id: "build", label: "Build" },
@@ -39,6 +40,18 @@ export function Systems() {
                   <p className={s.sysParts}>
                     <span className="sr-only">Parts, in build order: </span>
                     {x.parts.map((p) => p.name).join(" · ")}
+                  </p>
+                  <p className={s.sysBuilt}>
+                    Built from{" "}
+                    {x.services
+                      .map((slug) => serviceBySlug(slug))
+                      .filter((v) => v !== undefined)
+                      .map((v, i, all) => (
+                        <span key={v.slug}>
+                          <Link href={`/services/${v.slug}`}>{v.name}</Link>
+                          {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : ""}
+                        </span>
+                      ))}
                   </p>
                   {next && (
                     <p className={s.sysNext}>

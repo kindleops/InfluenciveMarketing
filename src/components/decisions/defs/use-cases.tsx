@@ -1,7 +1,6 @@
 import { Ads, FeedAd } from "../windows/Ads";
 import { PhoneApp, StillLife } from "../windows/Art";
 import { Note, Stat } from "../windows/Aside";
-import { Audit } from "../windows/Audit";
 import { Board } from "../windows/Board";
 import { Chat } from "../windows/Chat";
 import { Console } from "../windows/Console";
@@ -10,7 +9,7 @@ import { Flow } from "../windows/Flow";
 import { Report } from "../windows/Report";
 import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
-import { analytics, crawl } from "./combos-seo";
+import { analytics } from "./combos-seo";
 import { adsApp } from "./helpers";
 import type { Demo } from "./types";
 
@@ -304,7 +303,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A recipe publisher: where it fell in Search Console, the hypotheses tested, then the recovery. */
+  /* A recipe publisher: where it fell in Search Console, each hypothesis tested in the team's channel, then the recovery. */
   "organic-traffic-drop": {
     tagline: "Find out why first.",
     label: "Traffic drop demonstration: a recipe site's fall located in Search Console, the causes tested and the recovery",
@@ -349,27 +348,22 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         asideAt: 1900,
       },
       {
-        key: "timeline",
-        label: "Timeline",
-        caption: "The hypotheses, tested",
-        duration: 4600,
+        key: "causes",
+        label: "Causes",
+        caption: "Each hypothesis, tested in the open",
+        duration: 5200,
         view: (
-          <Audit
-            scene="timeline"
-            done="Tested"
-            plain
-            app={crawl(["Timeline", "Hypotheses", "Evidence"])}
-            title="What changed in the same week"
-            meta="5 hypotheses"
-            score={{ from: 5, to: 1, label: "Hypotheses still open", max: 5 }}
-            rows={[
-              { path: "Search engine update", kind: "External", issue: "Same week; guides unaffected", fix: "Unlikely to be the whole story", at: 900, open: "Ruled out" },
-              { path: "Recipe template release", kind: "Release", issue: "Moved the recipe card below ads", fix: "Recipe card first again", at: 1350, open: "Confirmed" },
-              { path: "Structured data", kind: "Markup", issue: "Cook time removed in the release", fix: "Restored and validated", at: 1800, open: "Confirmed" },
-              { path: "Tracking change", kind: "Analytics", issue: "None; search console agrees", fix: "Drop is real", at: 2250, open: "Ruled out" },
-              { path: "New competitor app", kind: "Market", issue: "Too small to explain it", fix: "", tone: "warn", open: "Watch" },
+          <Chat
+            workspace="Hearthwick"
+            channel="traffic-drop"
+            channels={["general", "traffic-drop", "releases", "editorial"]}
+            topic="Recipes lost clicks from Oct 2. One hypothesis per thread, with its evidence."
+            msgs={[
+              { who: "SEO lead", color: "#f0dde2", role: "Hearthwick", when: "Mon 9:10 AM", text: "Search update the same week? Guides held steady through it, so not the whole story.", tag: { text: "Ruled out", tone: "plain" } },
+              { who: "Analytics", color: "#dfe6f0", role: "Hearthwick", when: "Mon 10:05 AM", text: "Tracking matches Search Console. The drop is real, not a tag change.", at: 900, tag: { text: "Ruled out", tone: "plain" } },
+              { who: "Developer", color: "#dde7e1", role: "Hearthwick", when: "Mon 11:40 AM", text: "Template v8 moved the recipe card below the ads and dropped cook time from the markup.", at: 1900, attach: { icon: "link", title: "Recipe template v8 · diff", sub: "Shipped Oct 2" }, tag: { text: "Confirmed", tone: "bad" } },
+              { who: "SEO lead", color: "#f0dde2", role: "Hearthwick", when: "Mon 2:15 PM", text: "Rolling the card back above the ads and restoring the markup. Validated on 40 sample pages first.", at: 3100, tag: { text: "Fix agreed", tone: "good" } },
             ]}
-            side={{ title: "Evidence", items: [{ k: "Release log", v: "Checked" }, { k: "Search console", v: "Checked" }, { k: "Rank tracker", v: "Checked" }, { k: "Page samples", v: "40" }] }}
           />
         ),
       },

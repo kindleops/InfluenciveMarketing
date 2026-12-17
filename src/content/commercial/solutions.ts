@@ -251,7 +251,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Measure on pipeline",
         detail:
-          "CRM reporting from source to opportunity to closed-won, reviewed with sales every month. Budget moves on what it shows, and programs that produce inquiries but not opportunities get fixed or cut.",
+          "CRM reporting from source to opportunity to closed-won, reviewed together with sales. Budget moves on what it shows, and programs that produce inquiries but not opportunities get fixed or cut.",
       },
     ],
     deliverables: [
@@ -286,7 +286,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "What do you need from our sales team?",
-        a: "Agreement on what a good lead looks like, honest feedback on the leads they get and reliable CRM updates. A short monthly review between marketing and sales does more for lead quality than any single campaign change.",
+        a: "Agreement on what a good lead looks like, honest feedback on the leads they get and reliable CRM updates. A short, regular review between marketing and sales does more for lead quality than any single campaign change.",
       },
       {
         q: "Should we gate our content?",

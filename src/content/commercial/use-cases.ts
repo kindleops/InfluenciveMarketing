@@ -683,7 +683,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Review the scope",
         detail:
-          "Each quarter, look at what the team can now do alone and adjust: scale support up for a big project, down as hires land, or hand an area back entirely.",
+          "As the team grows, look at what it can now do alone and adjust: scale support up for a big project, down as hires land, or hand an area back entirely.",
       },
     ],
     checklist: [

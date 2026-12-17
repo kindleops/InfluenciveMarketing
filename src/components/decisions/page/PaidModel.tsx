@@ -58,7 +58,6 @@ export function PaidModel() {
         <span id={`${id}-title`} className={s.title}>
           Allowable cost per lead and per click
         </span>
-        <span className={s.badge}>Interactive</span>
       </div>
       <div className={s.body}>
         <fieldset className={s.inputs}>

@@ -292,31 +292,12 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A foundation repair contractor: an area drawn from the jobs it wants, project pages that prove the work, then the profile's calls. */
+  /* A foundation repair contractor: a finished job published as a page, the service area it lifts, then the profile's calls. */
   "local-seo/home-services": {
     tagline: "Before the paid lead.",
-    label: "Local SEO demonstration: a foundation contractor's service area, a project page and profile performance",
+    label: "Local SEO demonstration: a foundation contractor's project page, its service area and profile performance",
     identity: { mark: "S", name: "Steadfoot Foundation Repair", line: "Kansas City metro", color: "#5a4632" },
     scenes: [
-      {
-        key: "area",
-        label: "Area",
-        caption: "Drawn from the jobs you want",
-        duration: 4400,
-        view: (
-          <RankGrid
-            scene="area"
-            app={localGrid()}
-            keyword="foundation repair"
-            area="Johnson County, Kansas"
-            before={ranks(13, 1.8, 9, 18)}
-            after={ranks(2, 1.4, 9, 18)}
-            at={700}
-            keywords={["foundation repair", "basement waterproofing", "pier installation", "bowed basement wall"]}
-            summary={{ label: "Grid points in the top three", from: 0, to: 15 }}
-          />
-        ),
-      },
       {
         key: "projects",
         label: "Projects",
@@ -346,6 +327,25 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
               { k: "Post to profile", v: "No", to: "Yes, as an update", at: 3100 },
             ]}
             publish={{ at: 3900 }}
+          />
+        ),
+      },
+      {
+        key: "area",
+        label: "Area",
+        caption: "Drawn from the jobs you want",
+        duration: 4400,
+        view: (
+          <RankGrid
+            scene="area"
+            app={localGrid()}
+            keyword="foundation repair"
+            area="Johnson County, Kansas"
+            before={ranks(13, 1.8, 9, 18)}
+            after={ranks(2, 1.4, 9, 18)}
+            at={700}
+            keywords={["foundation repair", "basement waterproofing", "pier installation", "bowed basement wall"]}
+            summary={{ label: "Grid points in the top three", from: 0, to: 15 }}
           />
         ),
       },

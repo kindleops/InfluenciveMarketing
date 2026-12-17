@@ -14,7 +14,8 @@ import s from "./stage.module.css";
  * (industry-hub/motion.module.css), paused on its first frame until the
  * stage is on screen (data-run). The film plays once, scene after scene,
  * then rests on its last scene with a replay control; choosing a scene
- * plays that scene and rests. A cursor walks each scene's cues (data-cue,
+ * plays that scene and rests, and choosing one already played brings it
+ * back as it ended rather than rebuilding it. A cursor walks each scene's cues (data-cue,
  * data-at) so the clicking is visible. Interactive scenes (data-live) take
  * the visitor's own clicks once they have played. With reduced motion
  * nothing plays: each scene shows its finished state.
@@ -38,8 +39,8 @@ export interface StageScene {
   asideAt?: number;
 }
 
-type Ctx = { active: string; run: boolean; still: boolean; token: number };
-const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0 });
+type Ctx = { active: string; run: boolean; still: boolean; token: number; rest: boolean };
+const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0, rest: false });
 export const useStage = () => useContext(StageContext);
 
 export function Stage({
@@ -62,6 +63,9 @@ export function Stage({
   const [seen, setSeen] = useState(false);
   const [token, setToken] = useState(0);
   const [shows, setShows] = useState(() => scenes.map(() => 0));
+  // Scenes that have played through once: chosen again, they come back as they ended instead of rebuilding.
+  const [played, setPlayed] = useState<number[]>([]);
+  const [rest, setRest] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -103,6 +107,7 @@ export function Stage({
   }, [seen]);
 
   const show = useCallback((next: number) => {
+    setRest(false);
     setIndex(next);
     elapsed.current = 0;
     setToken((t) => t + 1);
@@ -125,6 +130,7 @@ export function Stage({
       if (!held.current.hidden && !document.hidden) elapsed.current += dt;
       paint();
       if (elapsed.current >= scenes[index].duration) {
+        setPlayed((p) => (p.includes(index) ? p : [...p, index]));
         if (index < until) show(index + 1);
         else setPlaying(false);
         return;
@@ -137,6 +143,14 @@ export function Stage({
 
   const choose = (i: number) => {
     touched.current = true;
+    if (played.includes(i) && !still) {
+      // Back to a scene already seen: it returns in its finished state, with its bar full.
+      setPlaying(false);
+      setIndex(i);
+      setRest(true);
+      elapsed.current = scenes[i].duration;
+      return;
+    }
     setUntil(i);
     show(i);
     if (!still) setPlaying(true);
@@ -146,6 +160,7 @@ export function Stage({
     touched.current = true;
     if (playing) return setPlaying(false);
     if (index === scenes.length - 1) {
+      setPlayed([]);
       setUntil(scenes.length - 1);
       show(index === scenes.length - 1 ? 0 : index);
       setPlaying(true);
@@ -166,7 +181,7 @@ export function Stage({
   };
 
   const run = seen && !still;
-  const ctx: Ctx = { active: scenes[index].key, run, still, token };
+  const ctx: Ctx = { active: scenes[index].key, run, still, token, rest };
 
   return (
     <StageContext.Provider value={ctx}>
@@ -257,7 +272,10 @@ export function Stage({
                 className={s.panel}
                 data-scene={sc.key}
                 data-on={on ? "" : undefined}
+                data-behind={i === index - 1 ? "" : undefined}
+                data-stacked={on && index > 0 ? "" : undefined}
                 data-run={on && run && playing ? "" : undefined}
+                data-rest={on && rest ? "" : undefined}
                 aria-hidden={!on || undefined}
                 inert={!on || undefined}
               >
@@ -269,7 +287,7 @@ export function Stage({
                     </div>
                   )}
                 </div>
-                {on && run && <Cursor key={`c-${token}`} />}
+                {on && run && !rest && <Cursor key={`c-${token}`} />}
               </div>
             );
           })}
@@ -339,7 +357,7 @@ function Cursor() {
  * the value itself, so it is right without script and with reduced motion.
  */
 export function Tally({ scene, value, from = 0, at = 0, length = 800, decimals = 0, prefix = "", suffix = "" }: { scene: string; value: number; from?: number; at?: number; length?: number; decimals?: number; prefix?: string; suffix?: string }) {
-  const { active, run, still, token } = useStage();
+  const { active, run, still, token, rest } = useStage();
   const [tick, setTick] = useState<{ token: number; v: number } | null>(null);
   const playing = !still && active === scene && run;
   useEffect(() => {
@@ -354,7 +372,7 @@ export function Tally({ scene, value, from = 0, at = 0, length = 800, decimals =
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [playing, token, value, from, at, length]);
-  const shown = still || active !== scene || !run ? value : tick && tick.token === token ? tick.v : from;
+  const shown = still || rest || active !== scene || !run ? value : tick && tick.token === token ? tick.v : from;
   const text = shown.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
     <span className={s.tally}>

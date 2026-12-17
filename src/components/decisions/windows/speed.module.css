@@ -1,0 +1,191 @@
+.body {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px 14px;
+  min-height: 0;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: var(--soft);
+  border: 1px solid transparent;
+}
+.tab[data-on] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, #fff);
+  border-color: color-mix(in srgb, var(--accent) 30%, #fff);
+  font-weight: 600;
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+}
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.gauge {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  --c: #b3261e;
+}
+.gauge[data-band="warn"] {
+  --c: #b4580a;
+}
+.gauge[data-band="good"] {
+  --c: #1e7a46;
+}
+.gauge svg {
+  width: 58px;
+  height: 58px;
+  rotate: -90deg;
+}
+.track {
+  fill: color-mix(in srgb, var(--c) 9%, #fff);
+  stroke: color-mix(in srgb, var(--c) 16%, #fff);
+  stroke-width: 4;
+}
+.arc {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: var(--v) 100;
+  animation: arc var(--d, 900ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) both;
+}
+@keyframes arc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.score {
+  position: absolute;
+  top: 0;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+.gLabel {
+  font-size: 0.75rem;
+  color: var(--soft);
+  text-align: center;
+  line-height: 1.2;
+}
+.vitals {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.vitals div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+}
+.vitals dt {
+  color: var(--soft);
+}
+.vitals dd {
+  margin: 0;
+}
+.list {
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 0 0;
+}
+.lHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-2);
+}
+.lHead span {
+  font-weight: 400;
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line-2);
+}
+.list li:last-child {
+  border-bottom: 0;
+}
+.lText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lText b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.lText span {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+
+@container scene (max-width: 600px) {
+  .body {
+    padding: 10px;
+    gap: 8px;
+  }
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .vitals {
+    display: none;
+  }
+  .gauge svg {
+    width: 50px;
+    height: 50px;
+  }
+  .score {
+    height: 50px;
+    font-size: 0.9375rem;
+  }
+  .lHead span {
+    display: none;
+  }
+  .lText span {
+    display: none;
+  }
+  .list li {
+    padding: 9px 12px;
+  }
+}

@@ -51,7 +51,7 @@ export default function SolutionsHub() {
             ))}
           </ul>
         </Block>
-        <Close title="Not sure which system fits?" body="Describe the problem in your own words. The answer may be one part of a system, not all of it." href={start.href} />
+        <Close title="Not sure which system fits?" body="Describe the problem in your own words. The answer may be one part of a system, not all of it." href={start.href} secondary={{ label: "Ask Intelligence", href: "/intelligence" }} />
       </Page>
     </>
   );

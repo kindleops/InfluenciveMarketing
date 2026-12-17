@@ -1,7 +1,7 @@
 import { StillLife } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
-import { Audit } from "../windows/Audit";
 import { Call } from "../windows/Call";
+import { Cms } from "../windows/Cms";
 import { Desk } from "../windows/Chat";
 import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
@@ -113,16 +113,53 @@ export const AI_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A brokerage team: a first reply while the agent shows, a nurture that follows the person, then the lead record. */
+  /* A brokerage team: the lead answered mid-showing, the run behind that reply, then a nurture that follows the person. */
   "ai-automation/real-estate": {
     tagline: "Answered mid-showing.",
-    label: "AI automation demonstration: a brokerage team's first reply, nurture flow and lead record",
+    label: "AI automation demonstration: a brokerage team's lead record and text thread, the run behind the first reply, and the nurture flow",
     identity: { mark: "O", name: "Orlinde Realty", line: "Charlotte, North Carolina", color: "#2e5a4c" },
     scenes: [
       {
+        key: "lead",
+        label: "Lead",
+        caption: "Answered in 38 seconds, mid-showing",
+        duration: 5000,
+        view: (
+          <Record
+            app={{ name: "Follow Up Boss", mark: <Icon name="home" size={16} />, color: "#1f3d36" }}
+            person={{ name: "Buyer, Plaza Midwood", line: "3 bed · under $650K · portal inquiry", initials: "PM", color: "#2e5a4c" }}
+            props={[
+              { k: "Source", v: "Listing portal" },
+              { k: "First reply", v: "38 seconds" },
+              { k: "Agent", v: "Round robin", to: "Showing agent on duty", at: 1800 },
+              { k: "Stage", v: "New", to: "Showing set", at: 2800 },
+            ]}
+            timeline={[
+              { icon: "inbox", title: "Inquiry on 1218 Thomas Ave", when: "6:52 PM", body: "Is the backyard fenced? Can we see it this weekend?" },
+              { icon: "chat", title: "Text reply with the listing answers", when: "6:52 PM", tone: "good", tag: "38 s", body: "Fenced on three sides. Saturday 11 or 2?" },
+              { icon: "calendar", title: "Showing booked, Sat 11:00 AM", when: "7:03 PM", tone: "good", at: 2800 },
+              { icon: "user", title: "Agent notified with the conversation", when: "7:03 PM", tone: "info", at: 3300 },
+            ]}
+            deal={{ label: "Opportunity", name: "Plaza Midwood buyer", stage: "New lead", to: "Showing set", at: 2800, lines: [{ k: "Pre-approved", v: "Asked" }, { k: "Timeline", v: "Spring" }, { k: "Areas", v: "Plaza Midwood, NoDa" }] }}
+          />
+        ),
+        aside: (
+          <Phone
+            contact="Orlinde Realty"
+            sub="Text thread"
+            msgs={[
+              { text: "Fenced on three sides, and the gate is on the alley. Saturday 11 or 2?", at: 800 },
+              { me: true, text: "11 works. Can we also see the one on Belvedere?", at: 1900 },
+              { text: "Added. Your agent will meet you at Thomas Ave at 11.", at: 3000 },
+            ]}
+          />
+        ),
+        asideAt: 500,
+      },
+      {
         key: "reply",
-        label: "Reply",
-        caption: "First reply while the agent shows",
+        label: "Behind it",
+        caption: "The run that sent that reply",
         duration: 4800,
         view: (
           <Run
@@ -163,43 +200,6 @@ export const AI_DEMOS: Record<string, Demo> = {
             }}
           />
         ),
-      },
-      {
-        key: "lead",
-        label: "Lead",
-        caption: "From portal inquiry to a showing",
-        duration: 5000,
-        view: (
-          <Record
-            app={{ name: "Follow Up Boss", mark: <Icon name="home" size={16} />, color: "#1f3d36" }}
-            person={{ name: "Buyer, Plaza Midwood", line: "3 bed · under $650K · portal inquiry", initials: "PM", color: "#2e5a4c" }}
-            props={[
-              { k: "Source", v: "Listing portal" },
-              { k: "First reply", v: "38 seconds" },
-              { k: "Agent", v: "Round robin", to: "Showing agent on duty", at: 1800 },
-              { k: "Stage", v: "New", to: "Showing set", at: 2800 },
-            ]}
-            timeline={[
-              { icon: "inbox", title: "Inquiry on 1218 Thomas Ave", when: "6:52 PM", body: "Is the backyard fenced? Can we see it this weekend?" },
-              { icon: "chat", title: "Text reply with the listing answers", when: "6:52 PM", tone: "good", tag: "38 s", body: "Fenced on three sides. Saturday 11 or 2?" },
-              { icon: "calendar", title: "Showing booked, Sat 11:00 AM", when: "7:03 PM", tone: "good", at: 2800 },
-              { icon: "user", title: "Agent notified with the conversation", when: "7:03 PM", tone: "info", at: 3300 },
-            ]}
-            deal={{ label: "Opportunity", name: "Plaza Midwood buyer", stage: "New lead", to: "Showing set", at: 2800, lines: [{ k: "Pre-approved", v: "Asked" }, { k: "Timeline", v: "Spring" }, { k: "Areas", v: "Plaza Midwood, NoDa" }] }}
-          />
-        ),
-        aside: (
-          <Phone
-            contact="Orlinde Realty"
-            sub="Text thread"
-            msgs={[
-              { text: "Fenced on three sides, and the gate is on the alley. Saturday 11 or 2?", at: 800 },
-              { me: true, text: "11 works. Can we also see the one on Belvedere?", at: 1900 },
-              { text: "Added. Your agent will meet you at Thomas Ave at 11.", at: 3000 },
-            ]}
-          />
-        ),
-        asideAt: 500,
       },
     ],
   },
@@ -346,86 +346,48 @@ export const AI_DEMOS: Record<string, Demo> = {
       {
         key: "catalog",
         label: "Catalog",
-        caption: "Missing attributes, drafted",
-        duration: 4600,
+        caption: "A product page, drafted for approval",
+        duration: 4800,
         view: (
-          <Audit
-            scene="catalog"
-            done="Drafted"
-            plain
-            app={{ name: "Catalog", mark: <Mark slug="shopify" size={16} />, nav: ["Products", "Attributes", "Drafts"] }}
-            title="Products with gaps"
-            meta="2,180 products"
-            score={{ from: 412, to: 96, label: "Products with missing attributes", max: 412 }}
-            rows={[
-              { path: "Ridge fleece, women's", kind: "Attributes", issue: "No fabric weight or fit", fix: "Filled from the supplier sheet", at: 900, open: "Gap" },
-              { path: "Trail pant, 32 inseam", kind: "Sizing", issue: "No size chart linked", fix: "Chart linked by product type", at: 1350, open: "Gap" },
-              { path: "Down vest, kids'", kind: "Description", issue: "Supplier copy only", fix: "Draft written; awaiting approval", at: 1800, open: "Gap" },
-              { path: "Rain shell, men's", kind: "Reviews", issue: "12 reviews say it runs small", fix: "Fit note drafted for the page", at: 2250, open: "Insight" },
-              { path: "Wool socks, 3 pack", kind: "Images", issue: "One image for six colors", fix: "", tone: "warn", open: "Next" },
+          <Cms
+            app={{ name: "Shopify · Products", mark: <Mark slug="shopify" size={16} /> }}
+            site="fernwyke.example"
+            tree={[
+              { label: "Jackets", status: "64" },
+              { label: "Rain shell, men's", depth: 1, on: true, status: "Draft ready", tone: "info" },
+              { label: "Ridge fleece, women's", depth: 1, status: "Draft ready", tone: "info" },
+              { label: "Down vest, kids'", depth: 1, status: "Approved", tone: "good" },
+              { label: "Pants", status: "41" },
             ]}
-            side={{ title: "Drafts", items: [{ k: "Waiting approval", v: "64" }, { k: "Approved", v: "211" }, { k: "Rejected", v: "9" }, { k: "Approver", v: "Merchandising" }] }}
+            page={{
+              kicker: "Product · Rain shell, men's",
+              title: "Packable rain shell with pit zips",
+              lines: ["Fit note, from 12 reviews: runs small through the chest. Size up if you layer.", "Three-layer fabric, taped seams, hood adjusts one-handed."],
+              art: <StillLife kind="bag" bg="#e4e8de" accent="#4d5b3a" />,
+            }}
+            fields={[
+              { k: "Fabric weight", v: "Missing", to: "From the supplier sheet", at: 1200 },
+              { k: "Size chart", v: "None", to: "Linked by product type", at: 1900 },
+              { k: "Fit note", v: "None", to: "Drafted from reviews", at: 2600 },
+              { k: "Approver", v: "Merchandising" },
+            ]}
+            publish={{ at: 3500, label: "Send for approval", done: "Sent for approval" }}
           />
         ),
       },
     ],
   },
 
-  /* An electrical contractor: an emergency routed, an estimate followed up, then tomorrow's dispatch board. */
+  /* An electrical contractor: the dispatch board filled while crews worked, an estimate followed up into a job, then an emergency routed after hours. */
   "ai-automation/home-services": {
     tagline: "Answered from the job site.",
-    label: "AI automation demonstration: an electrician's phone agent, estimate follow-up and dispatch board",
+    label: "AI automation demonstration: an electrician's dispatch board, an estimate followed up into a job, and an after-hours emergency call",
     identity: { mark: "T", name: "Tarnby Electric", line: "Tampa and St. Petersburg", color: "#b45309" },
     scenes: [
       {
-        key: "call",
-        label: "Call",
-        caption: "An emergency, routed",
-        duration: 5000,
-        view: (
-          <Call
-            app={agentApp()}
-            line="After hours · 9:42 pm"
-            caller="Homeowner, Seminole Heights"
-            turns={[
-              { who: "caller", text: "A breaker keeps tripping and there's a burning smell by the panel.", at: 400 },
-              { who: "agent", text: "If you see smoke or flames, leave the house and call 911 now.", at: 1200 },
-              { who: "caller", text: "No smoke, just the smell.", at: 2000 },
-              { who: "agent", text: "Leave that breaker off. I'm paging our on-call electrician; he'll call you in a few minutes.", at: 2700 },
-            ]}
-            checks={[
-              { k: "Urgency", v: "Emergency", tone: "bad", at: 1000 },
-              { k: "Safety line", v: "Given", tone: "good", at: 1500 },
-              { k: "On-call tech", v: "Paged, acknowledged", tone: "good", at: 3300 },
-            ]}
-            rules={["Burning smell, sparks or water near power: emergency", "Never tells anyone to open the panel", "Prices come from a person"]}
-          />
-        ),
-      },
-      {
-        key: "estimate",
-        label: "Estimate",
-        caption: "An estimate, followed up",
-        duration: 4800,
-        view: (
-          <Run
-            app={runApp()}
-            meta="Runs on open estimates"
-            trigger={{ app: <Icon name="doc" size={15} />, label: "Open estimate", title: "Panel upgrade, 200 amp", from: "Sent 5 days ago, no reply", lines: ["$4,850 estimate", "Homeowner in Clearwater"] }}
-            steps={[
-              { icon: <Icon name="chat" size={14} />, label: "Text a follow-up", detail: "Asks if questions remain; offers a call", at: 700, done: "Sent" },
-              { icon: <Icon name="chat" size={14} />, label: "Read the reply", detail: "“Can you start Friday?”", at: 1400, done: "Ready to book" },
-              { icon: <Icon name="calendar" size={14} />, label: "Hold a slot", detail: "Friday, 8 am, two-person crew", at: 2000, done: "Held" },
-            ]}
-            result={{ app: <Icon name="list" size={14} />, label: "Field service", title: "Job #7716 · Panel upgrade", fields: [{ k: "Status", v: "Estimate accepted" }, { k: "Permit", v: "Requested" }, { k: "Crew", v: "Friday 8 am", at: 2500 }] }}
-            approve={{ who: "Dispatcher", action: "Confirm Friday", done: "Booked", rule: "Dispatch confirms every booking", at: 2900 }}
-          />
-        ),
-      },
-      {
         key: "board",
         label: "Board",
-        caption: "Booked while the crew worked",
+        caption: "Booked while the crews worked",
         duration: 5000,
         view: (
           <Schedule
@@ -463,19 +425,104 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
         asideAt: 2200,
       },
+      {
+        key: "job",
+        label: "Job",
+        caption: "An estimate, followed up into a job",
+        duration: 5000,
+        view: (
+          <Record
+            app={{ name: "Field service", mark: <Mono ch="T" color="#b45309" />, color: "#5c2d05" }}
+            nav={["Schedule", "Jobs", "Estimates", "Invoices"]}
+            navOn={1}
+            tabs={["Timeline", "Photos", "Materials", "Invoice"]}
+            person={{ name: "Panel upgrade, 200 amp", line: "Clearwater · homeowner · estimate $4,850", initials: "PU", color: "#b45309" }}
+            props={[
+              { k: "Estimate", v: "Sent, no reply", to: "Accepted", at: 2000 },
+              { k: "Permit", v: "Not started", to: "Requested", at: 2600 },
+              { k: "Crew", v: "Unassigned", to: "Panel crew, Fri 8 AM", at: 3200 },
+            ]}
+            timeline={[
+              { icon: "doc", title: "Estimate sent", when: "Aug 14", body: "Panel upgrade with a whole-home surge protector." },
+              { icon: "chat", title: "Follow-up text sent by the assistant", when: "Aug 19 · 10:02 AM", tone: "info", at: 700, body: "Any questions on the panel estimate? Happy to set up a call." },
+              { icon: "chat", title: "Reply read: ready to book", when: "Aug 19 · 10:31 AM", tone: "good", at: 1400, tag: "Can you start Friday?" },
+              { icon: "calendar", title: "Friday held; dispatcher confirmed", when: "Aug 19 · 10:40 AM", tone: "good", at: 3200 },
+            ]}
+            deal={{ label: "Job", name: "#7716 · Panel upgrade", stage: "Estimate", to: "Scheduled", at: 3200, lines: [{ k: "Crew", v: "Two people" }, { k: "Duration", v: "One day" }, { k: "Permit", v: "City of Clearwater" }] }}
+          />
+        ),
+        aside: (
+          <Phone
+            contact="Tarnby Electric"
+            sub="Text thread"
+            msgs={[
+              { text: "Any questions on the panel estimate? Happy to set up a call.", at: 600 },
+              { me: true, text: "No questions. Can you start Friday?", at: 1400 },
+              { text: "Friday at 8 AM is held for you. The office will confirm within the hour.", at: 2300 },
+            ]}
+          />
+        ),
+        asideAt: 400,
+      },
+      {
+        key: "call",
+        label: "After hours",
+        caption: "An emergency, routed to on-call",
+        duration: 5000,
+        view: (
+          <Call
+            app={agentApp()}
+            line="After hours · 9:42 pm"
+            caller="Homeowner, Seminole Heights"
+            turns={[
+              { who: "caller", text: "A breaker keeps tripping and there's a burning smell by the panel.", at: 400 },
+              { who: "agent", text: "If you see smoke or flames, leave the house and call 911 now.", at: 1200 },
+              { who: "caller", text: "No smoke, just the smell.", at: 2000 },
+              { who: "agent", text: "Leave that breaker off. I'm paging our on-call electrician; he'll call you in a few minutes.", at: 2700 },
+            ]}
+            checks={[
+              { k: "Urgency", v: "Emergency", tone: "bad", at: 1000 },
+              { k: "Safety line", v: "Given", tone: "good", at: 1500 },
+              { k: "On-call tech", v: "Paged, acknowledged", tone: "good", at: 3300 },
+            ]}
+            rules={["Burning smell, sparks or water near power: emergency", "Never tells anyone to open the panel", "Prices come from a person"]}
+          />
+        ),
+      },
     ],
   },
 
-  /* A pediatric practice: a sick visit booked, a message to the right queue, then the day's schedule. */
+  /* A pediatric practice: overnight messages sorted for the nurses, a sick visit booked, then the day's schedule. */
   "ai-agent-development/healthcare": {
     tagline: "Built to know its limits.",
-    label: "AI agent demonstration: a pediatric practice's phone agent, message routing and the day's schedule",
+    label: "AI agent demonstration: a pediatric practice's overnight messages sorted for nurses, a sick visit booked by phone, and the day's schedule",
     identity: { mark: "L", name: "Larkmoor Pediatrics", line: "Nashville, Tennessee", color: "#2f6d6a" },
     scenes: [
       {
+        key: "queue",
+        label: "Queue",
+        caption: "Overnight messages, sorted for the nurses",
+        duration: 5000,
+        view: (
+          <Desk
+            app={{ name: "Patient messages", mark: <Icon name="inbox" size={16} /> }}
+            queue={[
+              { subject: "Inhaler refill", who: "After-hours voicemail", tag: "New", on: true, to: "Refill queue", at: 3000 },
+              { subject: "Rash after new detergent", who: "Portal message", tag: "Nurse today", tone: "info" },
+              { subject: "School form for sports", who: "Portal message", tag: "Front desk", tone: "plain" },
+              { subject: "Fast breathing, 3 months", who: "Call at 6:12 AM", tag: "Sent to nurse line", tone: "bad" },
+            ]}
+            ticket="Inhaler refill"
+            thread={[{ who: "Parent, verified", color: "#dfe9e8", when: "11:48 PM", text: "Hi, we're almost out of his inhaler. Same pharmacy as last time. No rush tonight, he's fine." }]}
+            draft={{ label: "Reply drafted from the practice's refill rule", text: "We have your refill request. A nurse reviews refills in the morning and sends approved ones to the pharmacy on file. If breathing gets harder, call us or 911.", at: 1000, sent: 2700 }}
+            order={{ title: "Request", lines: [{ k: "Type", v: "Refill, routine" }, { k: "Pharmacy", v: "On file" }, { k: "Acts on it", v: "Nurse, then provider" }], items: ["Rescue inhaler · refill"] }}
+          />
+        ),
+      },
+      {
         key: "call",
         label: "Call",
-        caption: "A sick visit, booked",
+        caption: "At 8 AM, a sick visit booked",
         duration: 5000,
         view: (
           <Call
@@ -495,26 +542,6 @@ export const AI_DEMOS: Record<string, Demo> = {
             ]}
             slots={{ title: "Same-day sick visits", items: [{ t: "10:20", pick: 3400 }, { t: "11:40" }, { t: "2:15" }] }}
             rules={["No medical advice", "Breathing trouble or infants with fever go to a nurse now", "Verifies the guardian before any detail"]}
-          />
-        ),
-      },
-      {
-        key: "message",
-        label: "Message",
-        caption: "A message to the right queue",
-        duration: 4800,
-        view: (
-          <Run
-            app={runApp(["Messages", "Queues", "Rules"])}
-            meta="After-hours mode"
-            trigger={{ app: <Icon name="phone" size={15} />, label: "After-hours voicemail", title: "Refill request", from: "Parent, verified by date of birth", lines: ["Asks for an inhaler refill", "Pharmacy on file"] }}
-            steps={[
-              { icon: <Icon name="split" size={14} />, label: "Sort the message", detail: "Refill request, not urgent", at: 700, done: "Refills" },
-              { icon: <Icon name="inbox" size={14} />, label: "File to the queue", detail: "Nurse refill queue in the records system", at: 1300, done: "Filed" },
-              { icon: <Icon name="chat" size={14} />, label: "Confirm by text", detail: "Received; no medication named in the text", at: 1900, done: "Sent" },
-            ]}
-            result={{ app: <Icon name="list" size={14} />, label: "Nurse queue", title: "Refill request · morning review", fields: [{ k: "Priority", v: "Routine" }, { k: "Pharmacy", v: "On file" }, { k: "Callback", v: "If the nurse needs it", at: 2400 }] }}
-            approve={{ who: "Triage nurse", action: "Review", done: "Sent to provider", rule: "Only clinicians act on refills", at: 2900 }}
           />
         ),
       },

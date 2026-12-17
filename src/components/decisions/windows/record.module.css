@@ -137,13 +137,22 @@
   font-weight: 600;
   box-shadow: inset 0 -2px 0 #ff7a59;
 }
+/* Items that don't fit wrap into a hidden second column, so the list always ends on a whole item. */
 .timeline {
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
   gap: 8px;
   margin: 0;
   padding: 12px 0;
   list-style: none;
+}
+.timeline > li {
+  width: 100%;
 }
 .item {
   display: flex;

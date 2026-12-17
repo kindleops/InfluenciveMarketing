@@ -1,15 +1,17 @@
 import { Interior } from "../windows/Art";
 import { Note } from "../windows/Aside";
-import { Audit } from "../windows/Audit";
 import { Board, type BoardCard } from "../windows/Board";
 import { Builder } from "../windows/Builder";
 import { Chat } from "../windows/Chat";
 import { Console } from "../windows/Console";
 import { Credit } from "../windows/Credit";
 import { Doc } from "../windows/Doc";
+import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
+import { Schedule } from "../windows/Schedule";
 import { Serp } from "../windows/Serp";
 import { Sheet } from "../windows/Sheet";
+import { Speed } from "../windows/Speed";
 import { Icon, Mark } from "../windows/ui";
 import { analytics } from "./combos-seo";
 import type { Demo } from "./types";
@@ -18,8 +20,9 @@ import type { Demo } from "./types";
  * Comparisons and alternatives. These films name no business: they show
  * the same piece of work under each arrangement, in the tools it would be
  * run in (a project board, a team channel, a scope document, a capacity
- * sheet), so neither side is set up to lose. Figures inside the screens
- * are working data for the illustration, not findings.
+ * sheet, a calendar, a speed report), so neither side is set up to lose.
+ * Figures inside the screens are working data for the illustration, not
+ * findings.
  */
 
 const plan = (name = "Projects") => ({ name, mark: <Mark slug="asana" size={16} />, nav: ["Board", "Timeline", "People"] });
@@ -404,7 +407,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   "in-house-marketing-team": {
     tagline: "Coverage, without the org chart.",
-    label: "Alternatives demonstration: the year's marketing work mapped to who covers it, then each skill to a route",
+    label: "Alternatives demonstration: the year's marketing work mapped to who covers it, then a month of it on the calendar",
     scenes: [
       {
         key: "cover",
@@ -433,27 +436,34 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "skills",
-        label: "Skills",
-        caption: "Each skill, a route",
-        duration: 4600,
+        key: "month",
+        label: "A month",
+        caption: "The plan, on the calendar",
+        duration: 5000,
         view: (
-          <Audit
-            scene="skills"
-            plain
-            done="Covered"
-            app={{ name: "Coverage plan", mark: <Mark slug="notion" size={16} />, nav: ["Skills", "Routes", "Costs"] }}
-            title="What the first year needs"
-            meta="Before a full team"
-            score={{ from: 0, to: 5, label: "Skills covered", max: 6 }}
-            rows={[
-              { path: "Positioning and plan", kind: "Strategy", issue: "Nobody owns it", fix: "Senior generalist, first hire", at: 900, open: "Gap" },
-              { path: "Paid search", kind: "Specialist", issue: "Too narrow for a hire", fix: "Agency or freelancer", at: 1350, open: "Gap" },
-              { path: "Design", kind: "Craft", issue: "Needed in bursts", fix: "Freelance designer", at: 1800, open: "Gap" },
-              { path: "Reporting", kind: "Analytics", issue: "Spreadsheets by hand", fix: "Set up once, then owned in-house", at: 2250, open: "Gap" },
-              { path: "Events and podcast", kind: "Channels", issue: "Nice to have", fix: "", tone: "warn", open: "Not this year" },
+          <Schedule
+            scene="month"
+            app={{ name: "Marketing calendar", mark: <Icon name="calendar" size={16} />, color: "#3a4a8c" }}
+            day="A month of the first year"
+            views={["Week", "Month"]}
+            cols={[
+              { name: "First hire", sub: "In-house" },
+              { name: "Agency", sub: "Paid search" },
+              { name: "Freelancer", sub: "Bursts" },
+              { name: "Fractional", sub: "Plan, budget" },
             ]}
-            side={{ title: "Hire when", items: [{ k: "The work is steady", v: "Hire" }, { k: "It comes in bursts", v: "Freelance" }, { k: "It needs depth", v: "Agency" }] }}
+            hours={["Week 1", "Week 2", "Week 3", "Week 4"]}
+            slots={[
+              { col: 0, start: 0, len: 2, title: "Newsletter and blog", sub: "Steady, every week", c: 0 },
+              { col: 0, start: 2, len: 2, title: "Customer stories", sub: "Interviews, drafts", c: 0 },
+              { col: 0, start: 4, len: 4, title: "Launch emails", sub: "Owned in-house", c: 1, at: 800, cue: true },
+              { col: 1, start: 0, len: 8, title: "Search campaigns", sub: "Too narrow for a hire", c: 2, at: 1400 },
+              { col: 2, start: 2, len: 3, title: "Analytics setup", sub: "Once, then handed over", c: 3, at: 2000 },
+              { col: 2, start: 6, len: 2, title: "Launch page design", sub: "A burst with an end", c: 3, at: 2500 },
+              { col: 3, start: 0, len: 1, title: "Budget review", sub: "With the founder", c: 1, at: 3000 },
+              { col: 3, start: 5, len: 1, title: "Plan for next quarter", c: 1, at: 3400 },
+            ]}
+            open={{ label: "Work with no owner", from: 9, to: 0, decimals: 0 }}
           />
         ),
       },
@@ -462,27 +472,8 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
 
   "traditional-marketing-agency": {
     tagline: "Other shapes of help.",
-    label: "Alternatives demonstration: last year's agency work reassigned, then a review of what the next arrangement has to fix",
+    label: "Alternatives demonstration: a review of what the next arrangement has to fix, then last year's agency work reassigned",
     scenes: [
-      {
-        key: "split",
-        label: "Split",
-        caption: "The same work, other routes",
-        duration: 4600,
-        view: (
-          <Board
-            app={plan()}
-            title="Last year's agency work, reassigned"
-            meta="Same goals"
-            columns={[
-              { name: "Specialists", cards: [card("Paid media", "Specialists", THEM, { arrive: 1000 })] },
-              { name: "Fractional", cards: [card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
-              { name: "In-house", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
-            ]}
-            side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
-          />
-        ),
-      },
       {
         key: "review",
         label: "Review",
@@ -506,6 +497,25 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
               { who: "CFO", color: YOU, role: "Your company", text: "The second point is the one I care about.", at: 2100 },
               { who: "Marketing lead", color: THIRD, role: "Your company", text: "Each of these points to a different kind of help. Listing them next.", at: 3600 },
             ]}
+          />
+        ),
+      },
+      {
+        key: "split",
+        label: "Split",
+        caption: "The same work, other routes",
+        duration: 4600,
+        view: (
+          <Board
+            app={plan()}
+            title="Last year's agency work, reassigned"
+            meta="Same goals"
+            columns={[
+              { name: "Specialists", cards: [card("Paid media", "Specialists", THEM, { arrive: 1000 })] },
+              { name: "Fractional", cards: [card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
+              { name: "In-house", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
+            ]}
+            side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
           />
         ),
       },
@@ -548,25 +558,29 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
       {
         key: "limits",
         label: "Limits",
-        caption: "Where it runs out",
-        duration: 4600,
+        caption: "Where the builder runs out",
+        duration: 5000,
         view: (
-          <Audit
+          <Speed
             scene="limits"
-            done="Checked"
-            plain
-            app={{ name: "Site review", mark: <Icon name="eye" size={16} />, nav: ["Needs", "Limits", "Options"] }}
-            title="What the business now needs"
-            meta="Checked against the builder"
-            score={{ from: 0, to: 3, label: "Needs the builder can't meet", max: 6 }}
-            rows={[
-              { path: "Booking with deposits", kind: "Feature", issue: "Possible with an app", fix: "Stay: builder app", at: 900, open: "Fits" },
-              { path: "Client portal with files", kind: "Feature", issue: "Not supported", fix: "Custom build or headless", at: 1350, open: "Limit" },
-              { path: "Page speed on phones", kind: "Performance", issue: "Heavy theme scripts", fix: "Premium theme, tuned", at: 1800, open: "Partly" },
-              { path: "Multi-language pages", kind: "Content", issue: "Paid add-on, limited", fix: "Traditional CMS", at: 2250, open: "Limit" },
-              { path: "Owning the code", kind: "Ownership", issue: "Stays on the platform", fix: "", tone: "warn", open: "Decide" },
+            url="yourstudio.example"
+            gauges={[
+              { label: "Performance", value: 41 },
+              { label: "Accessibility", value: 88 },
+              { label: "Best practices", value: 78 },
+              { label: "SEO", value: 92 },
             ]}
-            side={{ title: "Routes", items: [{ k: "Stay, use it better", v: "Cheapest" }, { k: "Premium theme", v: "Middle" }, { k: "Custom build", v: "Most control" }] }}
+            vitals={[
+              { k: "Largest paint", v: "4.8 s", tone: "bad" },
+              { k: "Interaction", v: "310 ms", tone: "warn" },
+              { k: "Layout shift", v: "0.04", tone: "good" },
+            ]}
+            items={[
+              { title: "Compress gallery images", detail: "Upload smaller files", who: "Yes, in the builder", tone: "good", at: 1700 },
+              { title: "Reduce unused JavaScript", detail: "Template and app scripts load on every page", who: "No: the platform's code", tone: "bad", at: 2200 },
+              { title: "Third-party code blocks the page", detail: "The booking app's widget", who: "Partly: swap the app", tone: "warn", at: 2700 },
+              { title: "Serve a client portal", detail: "Logins and shared files", who: "Not supported", tone: "bad", at: 3200 },
+            ]}
           />
         ),
       },
@@ -601,24 +615,27 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         key: "checks",
         label: "Checks",
         caption: "Checks that replace ratings",
-        duration: 4600,
+        duration: 5000,
         view: (
-          <Audit
-            scene="checks"
-            done="Passed"
-            plain
-            app={{ name: "Vetting", mark: <Mark slug="notion" size={16} />, nav: ["Checklist", "References", "Trials"] }}
-            title="Before you hire directly"
-            meta="One freelancer"
-            score={{ from: 0, to: 5, label: "Checks passed", max: 5 }}
-            rows={[
-              { path: "Work samples", kind: "Evidence", issue: "Asked for work like yours", fix: "Two relevant samples", at: 900, open: "To check" },
-              { path: "References", kind: "Evidence", issue: "Two past clients called", fix: "Both would hire again", at: 1350, open: "To check" },
-              { path: "Paid trial task", kind: "Trial", issue: "Small, real, paid", fix: "Delivered on time", at: 1800, open: "To check" },
-              { path: "Contract and ownership", kind: "Terms", issue: "Work belongs to you", fix: "Written into the contract", at: 2250, open: "To check" },
-              { path: "Cover when they're away", kind: "Continuity", issue: "Agree a backup", fix: "", tone: "warn", open: "Ask" },
+          <Record
+            app={{ name: "Contractors", mark: <Mark slug="notion" size={16} />, color: "#2b2b2b" }}
+            nav={["People", "Projects", "Contracts", "Invoices"]}
+            navOn={0}
+            tabs={["Checks", "Work", "Notes", "Files"]}
+            person={{ name: "Designer, hired directly", line: "Found on the marketplace · first project with you", initials: "DS", color: "#5b6f8f" }}
+            props={[
+              { k: "Work like yours", v: "Asked", to: "Two relevant samples", at: 800 },
+              { k: "References", v: "Not called", to: "Both would hire again", at: 1500 },
+              { k: "Paid trial task", v: "Not set", to: "Delivered on time", at: 2200 },
+              { k: "Ownership", v: "Unclear", to: "Yours, in the contract", at: 2900 },
             ]}
-            side={{ title: "Routes", items: [{ k: "Direct", v: "Most choice" }, { k: "Vetted network", v: "Less vetting" }, { k: "Agency", v: "Most cover" }] }}
+            timeline={[
+              { icon: "image", title: "Samples reviewed", when: "Tue", body: "A launch page and an email system for a software company." },
+              { icon: "phone", title: "Two past clients called", when: "Wed", tone: "good", at: 1500 },
+              { icon: "doc", title: "Trial: one landing page section, paid", when: "Fri", tone: "good", at: 2200, tag: "On time" },
+              { icon: "lock", title: "Contract signed; files and access shared", when: "Mon", tone: "good", at: 2900 },
+            ]}
+            deal={{ label: "Engagement", name: "Launch page design", stage: "Vetting", to: "Hired directly", at: 3300, lines: [{ k: "Backup", v: "Ask who covers time off" }, { k: "Access", v: "Ends with the project" }, { k: "Brand files", v: "Shared, view only" }] }}
           />
         ),
       },

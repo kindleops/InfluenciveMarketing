@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Sheet } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Questions, Scorecard } from "@/components/decisions/page/Lower";
+import { Block, Editorial, Questions } from "@/components/decisions/page/Lower";
+import { Measure } from "@/components/decisions/page/Measure";
+import { measureItems } from "@/components/decisions/page/measures";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close, Page } from "@/components/kit/Kit";
@@ -22,7 +24,7 @@ import { pageMetadata } from "@/seo/site";
  *      itself as a short film in the software it is done in, set at a
  *      fictional business in the industry (components/decisions/defs/combos).
  *   2. Why the service changes here: the case in prose, and what gets
- *      measured as a scorecard.
+ *      measured, each measure shown in the tool it is read in.
  *   3. Where we start and what goes wrong, on one paper sheet with two views.
  *   4. Questions and the onward index; the close.
  *
@@ -69,7 +71,9 @@ export default async function ComboLanding({ params }: Props) {
   // One sentence of lead; a very short first sentence takes its pair with it, so it never reads as cut off.
   const first = firstSentence(c.lead);
   const lead = first.length < 60 ? `${first} ${firstSentence(c.lead.slice(first.length).trim())}`.trim() : first;
-  const angleLine = firstSentence(c.angle[0]);
+  // A short opening sentence that only sets up the next one is not pulled out on its own.
+  const angleFirst = firstSentence(c.angle[0]);
+  const angleLine = angleFirst.length < 60 ? `${angleFirst} ${firstSentence(c.angle[0].slice(angleFirst.length).trim())}`.trim() : angleFirst;
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);
 
@@ -98,7 +102,7 @@ export default async function ComboLanding({ params }: Props) {
         >
           <div className={lower.angle}>
             <Editorial line={angleLine} body={[c.angle[0].slice(angleLine.length).trim(), ...c.angle.slice(1)].filter(Boolean)} />
-            <Scorecard title="What we measure" items={c.measures} />
+            <Measure account={demo.identity?.name} items={measureItems(c.service, c.measures)} />
           </div>
         </Block>
 

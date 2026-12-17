@@ -312,7 +312,10 @@
     display: none;
   }
   .filter,
-  .tools > .btn {
+  .tools > :first-child {
+    display: none;
+  }
+  .tools:not(:has(.total)) {
     display: none;
   }
   .tools {
@@ -321,20 +324,76 @@
   .total {
     margin-left: 0;
   }
-  .name {
-    max-width: 180px;
-  }
-  .goalCell {
-    max-width: 150px;
-  }
   .fArt {
-    aspect-ratio: 2.6;
+    aspect-ratio: 3.4;
+  }
+  .fFoot {
+    display: none;
   }
   .preview {
     padding: 8px 10px 10px;
   }
-  .table tbody tr:nth-child(n + 4) {
+  /*
+   * On a phone each campaign is one stacked row (switch, name, goal), and the
+   * rows wrap into a hidden second column when they run out of room, so the
+   * table always ends on a whole row instead of a cut one.
+   */
+  .main {
+    flex: 1 1 auto;
+  }
+  .table {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .table thead {
     display: none;
+  }
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas:
+      "sw name"
+      "sw goal";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    width: 100%;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .table td:first-child {
+    grid-area: sw;
+  }
+  .table td:nth-child(2) {
+    grid-area: name;
+  }
+  .table .goalCell {
+    grid-area: goal;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .name {
+    max-width: 100%;
   }
   .note {
     margin: 8px 10px 10px;

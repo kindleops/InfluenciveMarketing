@@ -149,3 +149,27 @@
     display: none;
   }
 }
+
+/* A changing state reads as a field updating: the old word leaves, the new one arrives in place. */
+.field {
+  display: inline-grid;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--soft);
+}
+.field > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.field [data-tone="good"] {
+  color: #1e6b3f;
+}
+.field [data-tone="bad"] {
+  color: #a3261d;
+}
+.field [data-tone="info"] {
+  color: #1f4fbf;
+}
+.field [data-tone="warn"] {
+  color: #8a4b06;
+}

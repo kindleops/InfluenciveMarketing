@@ -1,20 +1,19 @@
 import { ProductUI, StillLife } from "../windows/Art";
 import { Note, Stat } from "../windows/Aside";
-import { Audit } from "../windows/Audit";
 import { Builder } from "../windows/Builder";
-import { Events } from "../windows/Chat";
+import { Chat, Events } from "../windows/Chat";
 import { Cms } from "../windows/Cms";
 import { Funnel, Test } from "../windows/Experiment";
 import { Flow } from "../windows/Flow";
-import { Store } from "../windows/Store";
-import { Icon, Mark, Mono } from "../windows/ui";
+import { Icon, Mono } from "../windows/ui";
 import { analytics } from "./combos-seo";
 import type { Demo } from "./types";
 
 /*
  * Web design for software, conversion work and email for online stores.
  * Each film ends where the team would check the result: the analytics
- * debug stream at launch, the store's admin after the tests and the flows.
+ * debug stream at launch, the channel where a test's decision is written
+ * down, and a holdout that shows what a flow adds.
  * Every business here is fictional.
  */
 
@@ -139,7 +138,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
   /* A kitchen and tableware store: the leak by device, a test on delivery cost, then the admin. */
   "cro/ecommerce": {
     tagline: "Evidence before fixes.",
-    label: "Conversion demonstration: a tableware store's funnel by device, a delivery cost test and its admin",
+    label: "Conversion demonstration: a tableware store's funnel by device, a delivery cost test, and the decision posted to the team",
     identity: { mark: "S", name: "Saltmere", line: "saltmere.example", color: "#6b4f3f" },
     scenes: [
       {
@@ -182,48 +181,44 @@ export const OTHER_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "checkout",
-        label: "Checkout",
-        caption: "Phone checkouts, in the admin",
-        duration: 4800,
+        key: "decision",
+        label: "Decision",
+        caption: "The result, written down and shipped",
+        duration: 5000,
         view: (
-          <Store
-            scene="checkout"
-            store="Saltmere"
-            range="Last 30 days vs. prior"
-            kpis={[
-              { label: "Sessions on phones", value: 61200, from: 59800 },
-              { label: "Checkouts completed on phones", value: 1720, from: 1180 },
-              { label: "Average order value", value: 84, from: 79, prefix: "$" },
+          <Chat
+            workspace="Saltmere"
+            channel="tests"
+            channels={["general", "tests", "merchandising", "support"]}
+            topic="Every test: what we changed, what happened, what we decided"
+            msgs={[
+              { who: "Experiments", color: "#e3e7f4", role: "App", when: "9:02 AM", text: "Free delivery threshold on the product page has finished: B wins on phones.", attach: { icon: "chart", title: "Revenue per visitor, phones", sub: "A $2.84 · B $3.21 · ranges don't overlap" } },
+              { who: "Ecommerce lead", color: "#ead9cf", role: "Saltmere", when: "9:20 AM", text: "Shipping B to every phone today. Desktop gets its own test; the gap there is smaller.", at: 1100, tag: { text: "Decided", tone: "good" } },
+              { who: "Developer", color: "#dde7e1", role: "Saltmere", when: "11:45 AM", text: "Live on phones. Checkout events checked in the debug view before and after.", at: 2300, attach: { icon: "link", title: "Product template · threshold block", sub: "Published" } },
+              { who: "Support", color: "#efe6d2", role: "Saltmere", when: "2:10 PM", text: "Fewer “how much is shipping?” chats since lunch. Will keep an eye on it.", at: 3300 },
             ]}
-            breakdown={{
-              title: "Where phone shoppers left",
-              rows: [
-                { label: "Product page", value: "41,300", share: 0.68 },
-                { label: "Cart", value: "6,120", share: 0.31, at: 700 },
-                { label: "Shipping step", value: "1,940", share: 0.12, at: 900, hot: true },
-                { label: "Payment step", value: "810", share: 0.06, at: 1100 },
-              ],
-            }}
-            list={{
-              title: "Shipped changes",
-              head: ["Change", "Status"],
-              rows: [
-                { label: "Delivery cost on the product page", value: "Live", at: 1500 },
-                { label: "Express wallets first on phones", value: "Live", at: 1700 },
-                { label: "Guest checkout as default", value: "Live", at: 1900 },
-              ],
-            }}
           />
         ),
+        aside: (
+          <Stat
+            scene="decision"
+            app="Shopify · Analytics"
+            title="Checkouts completed on phones"
+            value={1720}
+            from={1180}
+            label="Last 30 days"
+            spark={[38, 40, 37, 41, 39, 42, 47, 52, 55, 57, 58, 60]}
+          />
+        ),
+        asideAt: 1800,
       },
     ],
   },
 
-  /* A coffee roaster: a reorder flow by behavior, a list that reaches the inbox, then email sales in the admin. */
+  /* A coffee roaster: a reorder flow by behavior, then a holdout that shows what it adds, on a clean list. */
   "email-marketing/ecommerce": {
     tagline: "The channel you own.",
-    label: "Email demonstration: a coffee roaster's reorder flow, list health and email sales in the admin",
+    label: "Email demonstration: a coffee roaster's reorder flow and the holdout test that shows what it adds",
     identity: { mark: "O", name: "Okenfold Coffee", line: "okenfold.example", color: "#5b3a29" },
     scenes: [
       {
@@ -252,76 +247,34 @@ export const OTHER_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "list",
-        label: "List",
-        caption: "A list that reaches the inbox",
-        duration: 4600,
+        key: "holdout",
+        label: "Holdout",
+        caption: "What the flow adds, against a holdout",
+        duration: 5200,
         view: (
-          <Audit
-            scene="list"
-            plain
-            app={{ name: "Deliverability", mark: <Mark slug="mailchimp" size={16} />, nav: ["Domains", "Segments", "Sources"] }}
-            title="Sending health"
-            meta="38,400 subscribers"
-            score={{ from: 52, to: 90, label: "Sending health" }}
-            rows={[
-              { path: "mail.okenfold.example", kind: "Domain", issue: "No DMARC policy published", fix: "DMARC, SPF and DKIM aligned", at: 900, open: "Problem" },
-              { path: "Unengaged 180 days", kind: "Segment", issue: "9,800 still on every campaign", fix: "Sunset flow, then suppressed", at: 1350, open: "Problem" },
-              { path: "Checkout checkbox", kind: "Source", issue: "Pre-ticked consent", fix: "Unticked; consent logged", at: 1800, open: "Problem" },
-              { path: "Wholesale contacts", kind: "Segment", issue: "Getting retail sale emails", fix: "Own segment and calendar", at: 2250, open: "Problem" },
-              { path: "Spam complaints", kind: "Health", issue: "Watch after each campaign", fix: "", tone: "warn", open: "Watch" },
-            ]}
-            side={{ title: "List", items: [{ k: "Subscribers", v: "38,400" }, { k: "Engaged, 90 days", v: "21,700" }, { k: "Sources", v: "4, all consented" }, { k: "Complaints", v: "Under 1 in 1,000" }] }}
-          />
-        ),
-      },
-      {
-        key: "sales",
-        label: "Sales",
-        caption: "Reorders, by channel",
-        duration: 4800,
-        view: (
-          <Store
-            scene="sales"
-            store="Okenfold Coffee"
-            range="Last 90 days"
-            kpis={[
-              { label: "Orders from email", value: 3480, from: 2210 },
-              { label: "Repeat customers", value: 2915, from: 2040 },
-              { label: "Sales from flows", value: 97300, from: 58400, prefix: "$" },
-            ]}
-            breakdown={{
-              title: "Sales by channel",
-              rows: [
-                { label: "Email · flows", value: "$97,300", share: 0.74, at: 700, hot: true },
-                { label: "Direct", value: "$81,900", share: 0.62 },
-                { label: "Email · campaigns", value: "$38,600", share: 0.29, at: 900 },
-                { label: "Organic search", value: "$31,200", share: 0.24 },
-              ],
-            }}
-            list={{
-              title: "Flows by sales",
-              head: ["Flow", "Sales"],
-              rows: [
-                { label: "Reorder: whole bean, 12 oz", sub: "Timed to the bag running out", value: "$41,800", at: 1500 },
-                { label: "Welcome series", value: "$22,400", at: 1700 },
-                { label: "Cart abandonment", value: "$19,700", at: 1900 },
-              ],
-            }}
+          <Test
+            scene="holdout"
+            app={{ name: "Email flows", mark: <Icon name="mail" size={16} />, nav: ["Flows", "Experiments", "Segments"] }}
+            name="Reorder flow vs. a 1 in 10 holdout"
+            meta="90 days · 21,400 delivered orders"
+            a={{ label: "Held out: no reorder emails", art: <StillLife kind="bag" bg="#ece7e0" accent="#8a7f73" /> }}
+            b={{ label: "Got the reorder flow", art: <StillLife kind="bag" bg="#efe4d6" accent="#5b3a29" /> }}
+            metric={{ label: "Reordered within 45 days, per 100 customers", a: 29, b: 38, lowA: 26, highA: 32, lowB: 37, highB: 39, min: 20, max: 45 }}
+            result={{ status: "Flow adds orders", text: "About nine more reorders per 100 customers. The flow stays; the discount version is retired.", at: 2600 }}
           />
         ),
         aside: (
           <Note
-            app={{ name: "Klaviyo · holdout", icon: "split", color: "#232426" }}
-            title="Reorder flow vs. a 1 in 10 holdout"
+            app={{ name: "Klaviyo · sending health", icon: "shield", color: "#232426" }}
+            title="The list behind the result"
             lines={[
-              { k: "Reordered, got the flow", v: "38 in 100" },
-              { k: "Reordered, held out", v: "29 in 100" },
-              { k: "Read", v: "The flow adds orders", tone: "good", at: 2600 },
+              { k: "Domain", v: "DMARC, SPF, DKIM aligned", tone: "good" },
+              { k: "Unengaged 180 days", v: "Sunset, then suppressed", at: 3200 },
+              { k: "Consent at checkout", v: "Unticked, logged", at: 3600 },
             ]}
           />
         ),
-        asideAt: 1900,
+        asideAt: 3000,
       },
     ],
   },

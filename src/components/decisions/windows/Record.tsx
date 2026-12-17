@@ -19,6 +19,8 @@ export function Record({
   timeline,
   deal,
   tabs = ["Activity", "Notes", "Emails", "Calls"],
+  nav = ["Contacts", "Companies", "Deals", "Reports"],
+  navOn = 2,
 }: {
   scene?: string;
   app: { name: string; mark: ReactNode; color?: string };
@@ -27,6 +29,9 @@ export function Record({
   timeline: { icon: IconName; title: string; when: string; body?: string; at?: number; tone?: Tone; tag?: string }[];
   deal: { label: string; name: string; stage: string; to?: string; at?: number; tone?: Tone; lines: { k: string; v: string }[] };
   tabs?: string[];
+  /** The app's own sections, and which one is open (a CRM by default). */
+  nav?: string[];
+  navOn?: number;
 }) {
   return (
     <div className={w.app}>
@@ -36,10 +41,11 @@ export function Record({
           {app.name}
         </span>
         <span className={s.topNav} aria-hidden="true">
-          <span>Contacts</span>
-          <span>Companies</span>
-          <span data-on="">Deals</span>
-          <span>Reports</span>
+          {nav.map((n, i) => (
+            <span key={n} data-on={i === navOn ? "" : undefined}>
+              {n}
+            </span>
+          ))}
         </span>
         <span className={s.find}>
           <Icon name="search" size={13} />
