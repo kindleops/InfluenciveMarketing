@@ -8,19 +8,22 @@
  *     link-local (incl. 169.254.169.254 cloud metadata), CGNAT, multicast,
  *     reserved, documentation and benchmarking ranges for IPv4 and IPv6, and
  *     IPv4 embedded in IPv6 (mapped ::ffff:, NAT64 64:ff9b::, 6to4 2002::)
- *   - DNS rebinding: the address that was checked is the address connected
- *     to — resolution happens inside the socket's lookup hook, so there is no
- *     second, unchecked resolution between the check and the connection
  *   - total deadline (connect + headers + body), decompressed-size cap,
- *     limited redirects, text content types only
+ *     limited redirects, text content types only; optionally an abort signal
+ *     and a request budget shared by several calls
  *
- * Two transports, same guards:
- *   - Node (local, tests, any Node host): node:http with the guarded lookup
- *     above, so the checked address is the connected address.
- *   - Cloudflare Workers: the platform has no socket lookup hook, so names are
- *     resolved over DNS-over-HTTPS and every answer is checked before the
- *     request; Workers egress cannot reach private networks, which closes the
- *     rebinding window the Node transport closes with the lookup hook.
+ * Two transports. The syntactic and DNS checks are the same; what binds the
+ * checked address to the connection differs:
+ *   - Node (local, tests, any Node host): node:http, resolving inside the
+ *     socket's lookup hook, so the address that was checked is the address
+ *     connected to.
+ *   - Cloudflare Workers: there is no lookup hook. Names are resolved over
+ *     DNS-over-HTTPS and every answer is checked, then fetch() resolves the
+ *     name again, so this module alone does not bind the two. What keeps a
+ *     changed answer from reaching a private address is the platform:
+ *     global_fetch_strictly_public (wrangler.jsonc) and Workers egress having
+ *     no route to private, loopback or metadata addresses. Adding VPC, Tunnel
+ *     or other private egress to the worker would need this guard revisited.
  *
  * Retrieved content is data. Callers must never execute it or pass it to a
  * model as instructions.
@@ -126,7 +129,7 @@ export function allowedPrivateHosts(): string[] {
 export class UnsafeUrl extends Error {}
 
 /** Syntactic checks; DNS checks happen at connect time. */
-export function checkUrl(raw: string | URL): URL {
+export function checkUrl(raw: string | URL, privateHosts: string[] = allowedPrivateHosts()): URL {
   let url: URL;
   try {
     url = raw instanceof URL ? new URL(raw.toString()) : new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
@@ -135,7 +138,7 @@ export function checkUrl(raw: string | URL): URL {
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") throw new UnsafeUrl("Only http and https addresses can be audited.");
   if (url.username || url.password) throw new UnsafeUrl("Addresses with credentials are not audited.");
-  const allowed = allowedPrivateHosts().includes(url.host);
+  const allowed = privateHosts.includes(url.host);
   if (url.port && !["80", "443"].includes(url.port) && !allowed) throw new UnsafeUrl("Only standard web ports are audited.");
   const host = url.hostname.replace(/^\[|\]$/g, "");
   if (!allowed) {
@@ -160,7 +163,19 @@ function guardedLookup(dnsLookup: typeof import("node:dns").lookup, allowPrivate
 
 export type SafeResponse = { status: number; headers: Record<string, string>; body: string; url: URL; ms: number; bytes: number; truncated: boolean };
 
-export type SafeFetchOptions = { timeoutMs?: number; maxBytes?: number; maxRedirects?: number; accept?: string; userAgent?: string };
+export type SafeFetchOptions = {
+  timeoutMs?: number;
+  maxBytes?: number;
+  maxRedirects?: number;
+  accept?: string;
+  userAgent?: string;
+  /** Stops the request (and any redirect still to follow) when aborted. */
+  signal?: AbortSignal;
+  /** Requests left, shared across calls: every hop takes one, and none is made at zero. */
+  budget?: { left: number };
+  /** host:port pairs allowed despite being private. Defaults to allowedPrivateHosts(); pass [] to allow none. */
+  privateHosts?: string[];
+};
 
 const TEXT_TYPES = /^(text\/|application\/(xhtml\+xml|xml|rss\+xml|atom\+xml|ld\+json|json))/i;
 
@@ -169,12 +184,18 @@ export async function safeFetch(raw: string | URL, opts: SafeFetchOptions = {}):
   const maxBytes = opts.maxBytes ?? 2 * 1024 * 1024;
   const maxRedirects = opts.maxRedirects ?? 3;
   const started = Date.now();
-  let url = checkUrl(raw);
+  const priv = opts.privateHosts ?? allowedPrivateHosts();
+  let url = checkUrl(raw, priv);
   for (let hop = 0; ; hop++) {
-    const r = isWorkersRuntime() ? await onceFetch(url, deadline, maxBytes, opts) : await once(url, deadline, maxBytes, opts);
+    if (opts.signal?.aborted) throw new UnsafeUrl("The request was stopped.");
+    if (opts.budget) {
+      if (opts.budget.left <= 0) throw new UnsafeUrl("No requests left for this check.");
+      opts.budget.left--;
+    }
+    const r = isWorkersRuntime() ? await onceFetch(url, deadline, maxBytes, opts, priv) : await once(url, deadline, maxBytes, opts, priv);
     if (r.status >= 300 && r.status < 400 && r.location) {
       if (hop >= maxRedirects) throw new UnsafeUrl("Too many redirects.");
-      url = checkUrl(new URL(r.location, url));
+      url = checkUrl(new URL(r.location, url), priv);
       continue;
     }
     return { status: r.status, headers: r.headers, body: r.body, url, ms: Date.now() - started, bytes: r.bytes, truncated: r.truncated };
@@ -200,11 +221,11 @@ export async function resolveAll(host: string): Promise<string[]> {
   return out;
 }
 
-async function onceFetch(url: URL, deadline: number, maxBytes: number, opts: SafeFetchOptions): Promise<Hop> {
+async function onceFetch(url: URL, deadline: number, maxBytes: number, opts: SafeFetchOptions, priv: string[]): Promise<Hop> {
   const remaining = deadline - Date.now();
   if (remaining <= 0) throw new UnsafeUrl("The site took too long to respond.");
   const host = url.hostname.replace(/^\[|\]$/g, "");
-  if (!allowedPrivateHosts().includes(url.host) && !isIP(host)) {
+  if (!priv.includes(url.host) && !isIP(host)) {
     const addrs = await resolveAll(host);
     if (!addrs.length) throw new UnsafeUrl("That domain does not resolve.");
     if (addrs.some(isBlockedAddress)) throw new UnsafeUrl("That address is not public.");
@@ -214,7 +235,7 @@ async function onceFetch(url: URL, deadline: number, maxBytes: number, opts: Saf
     res = await fetch(url, {
       method: "GET",
       redirect: "manual",
-      signal: AbortSignal.timeout(remaining),
+      signal: opts.signal ? AbortSignal.any([AbortSignal.timeout(remaining), opts.signal]) : AbortSignal.timeout(remaining),
       headers: {
         "user-agent": opts.userAgent ?? "Mozilla/5.0 (compatible; PublicSiteAudit/1.0; read-only)",
         accept: opts.accept ?? "text/html,application/xhtml+xml,text/plain,application/xml;q=0.9",
@@ -258,12 +279,12 @@ async function onceFetch(url: URL, deadline: number, maxBytes: number, opts: Saf
   return { status: res.status, headers, body: new TextDecoder().decode(all), location: null, bytes: Math.min(bytes, maxBytes), truncated };
 }
 
-async function once(url: URL, deadline: number, maxBytes: number, opts: SafeFetchOptions): Promise<Hop> {
+async function once(url: URL, deadline: number, maxBytes: number, opts: SafeFetchOptions, priv: string[]): Promise<Hop> {
   const [{ lookup: dnsLookup }, http, https, zlib] = await Promise.all([import("node:dns"), import("node:http"), import("node:https"), import("node:zlib")]);
   return new Promise((resolve, reject) => {
     const remaining = deadline - Date.now();
     if (remaining <= 0) return reject(new UnsafeUrl("The site took too long to respond."));
-    const allowPrivate = allowedPrivateHosts().includes(url.host);
+    const allowPrivate = priv.includes(url.host);
     const mod = url.protocol === "https:" ? https : http;
     const req = mod.request(
       url,
@@ -312,6 +333,7 @@ async function once(url: URL, deadline: number, maxBytes: number, opts: SafeFetc
           if (done) return;
           done = true;
           clearTimeout(timer);
+          opts.signal?.removeEventListener("abort", onAbort);
           resolve({ status, headers, body: Buffer.concat(chunks).toString("utf8"), location: null, bytes: Math.min(bytes, maxBytes), truncated });
         };
         stream.on("end", finish);
@@ -320,10 +342,14 @@ async function once(url: URL, deadline: number, maxBytes: number, opts: SafeFetc
     );
     const fail = (e: Error) => {
       clearTimeout(timer);
+      opts.signal?.removeEventListener("abort", onAbort);
       req.destroy();
       reject(e instanceof UnsafeUrl ? e : new UnsafeUrl(/ENOTFOUND|EAI_AGAIN/.test(String((e as NodeJS.ErrnoException).code)) ? "That domain does not resolve." : e.message.slice(0, 160)));
     };
     const timer = setTimeout(() => fail(new UnsafeUrl("The site took too long to respond.")), remaining);
+    const onAbort = () => fail(new UnsafeUrl("The request was stopped."));
+    if (opts.signal?.aborted) return onAbort();
+    opts.signal?.addEventListener("abort", onAbort, { once: true });
     req.on("error", fail);
     req.end();
   });
