@@ -174,7 +174,8 @@ function step(m: Sim) {
 
 type View = { lines: Line[]; jobs: Job[]; crmDown: boolean; lit: Node | null };
 const view = (m: Sim): View => ({ lines: m.lines, jobs: m.jobs, crmDown: m.crmDown, lit: m.lit });
-const fresh = (): Sim => ({ now: 0, uid: 100, seq: 1042, lines: SNAPSHOT, jobs: [], crmDown: false, lit: null, n: 0, script: 0 });
+// The loop picks up after the snapshot, so the log is never empty and its clock runs on.
+const fresh = (): Sim => ({ now: 8100, uid: 100, seq: 1043, lines: SNAPSHOT, jobs: [], crmDown: false, lit: "Postgres", n: 0, script: 0 });
 
 export function BackEndPanel() {
   const [file, setFile] = useState(0);
@@ -212,7 +213,6 @@ export function BackEndPanel() {
       const runScript = auto && motion.current;
       if (!runScript && m.jobs.length === 0) return;
       if (runScript) {
-        if (m.lines === SNAPSHOT) m.lines = [];
         const to = m.script + TICK;
         for (const [at, act] of SCRIPT) {
           if (at >= m.script && at < to) {
@@ -232,7 +232,6 @@ export function BackEndPanel() {
   // A visitor's click takes over from the autoplay loop.
   const take = (fn: (m: Sim) => void, msg: string) => {
     const m = get();
-    if (m.lines === SNAPSHOT) m.lines = [];
     setAuto(false);
     fn(m);
     setSaid(msg);
@@ -246,7 +245,7 @@ export function BackEndPanel() {
     Queue: `${depth} waiting`,
     Workers: retrying ? `${retrying} retrying` : `${v.jobs.filter((j) => j.stage >= 2).length} running`,
     Models: "ok",
-    CRM: v.crmDown ? "503" : "ok",
+    CRM: v.crmDown ? (retrying ? `503 · ${retrying} held` : "503") : "ok",
     Postgres: "ok",
   };
 
@@ -271,6 +270,13 @@ export function BackEndPanel() {
             <span key={x} data-lit={v.lit === x || undefined} data-err={(x === "CRM" && v.crmDown) || undefined}>
               {x}
               <small>{sub[x]}</small>
+              {x === "CRM" && retrying > 0 && (
+                <b className={s.held}>
+                  {Array.from({ length: Math.min(retrying, 4) }, (_, i) => (
+                    <i key={i} />
+                  ))}
+                </b>
+              )}
             </span>
           ))}
         </div>

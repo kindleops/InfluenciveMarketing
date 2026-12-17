@@ -36,7 +36,7 @@ const REQUESTS = [
   ["Dellwyn Dental Group", "Phoenix, AZ", "Needs review", "DW"],
   ["Brennick Supply Co.", "Denver, CO", "Qualified", "MR"],
   ["Elmhaven Health", "Chicago, IL", "Routed", "PK"],
-  ["Tolliver Cafe Group", "Austin, TX", "New", "—"],
+  ["Tolliver Cafe Group", "Austin, TX", "New", "JT"],
 ];
 const CUSTOMERS = [
   ["Fennimore Labs", "Boston, MA", "Annual", "$24,000"],
