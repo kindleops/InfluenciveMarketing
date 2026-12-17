@@ -1,19 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import type { CheckEvent, LiveCheckResult } from "@/server/seo-live-check";
 import type { AuditRead } from "@/server/audit";
 import s from "./livecheck.module.css";
 
 /*
- * "Check your own site": the same console, pointed at the visitor's own
+ * "Check your own site": the same workspace, pointed at the visitor's own
  * address. A real check runs through /api/seo-check (the public, read-only
  * audit): each of robots.txt, the homepage and the sitemap is shown as it is
  * read, then the findings by area with their severity and evidence, what
  * passed, and what a public read cannot see. Nothing is invented: a figure
- * the check did not observe is not shown.
+ * the check did not observe is not shown. The frame grows with the result
+ * (no scroll inside the page's scroll), and the count of findings is the
+ * sum of the counts by severity, notes included.
  *
  * When the check is off (SEO_LIVE_CHECK), or before the page knows, the
  * console offers the check by way of /start instead. That is also what the
@@ -39,7 +41,6 @@ export function LiveCheck({ start }: { start: string }) {
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"findings" | "passed" | "unknown">("findings");
   const fieldId = useId();
-  const out = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let gone = false;
@@ -87,7 +88,6 @@ export function LiveCheck({ start }: { start: string }) {
         }
       }
       setPhase("done");
-      out.current?.scrollTo({ top: 0 });
     } catch {
       setError("The check could not run. Try again in a moment.");
       setPhase("idle");
@@ -164,7 +164,7 @@ export function LiveCheck({ start }: { start: string }) {
           )}
         </ol>
 
-        <div className={s.out} ref={out} aria-live="polite" aria-busy={phase === "running"}>
+        <div className={s.out} aria-live="polite" aria-busy={phase === "running"}>
           {error && (
             <p className={s.error} role="alert">
               {error}
@@ -201,11 +201,13 @@ export function LiveCheck({ start }: { start: string }) {
                   ))}
                 </div>
                 <p className={s.counts}>
-                  {(["high", "medium", "low"] as const).map((k) => (
-                    <span key={k} data-sev={k}>
-                      {counts[k]} {SEVERITY[k].toLowerCase()}
-                    </span>
-                  ))}
+                  {(["high", "medium", "low", "info"] as const)
+                    .filter((k) => k !== "info" || counts.info > 0)
+                    .map((k) => (
+                      <span key={k} data-sev={counts[k] > 0 ? k : undefined}>
+                        {counts[k]} {k === "info" ? (counts.info === 1 ? "note" : "notes") : SEVERITY[k].toLowerCase()}
+                      </span>
+                    ))}
                 </p>
               </div>
               {result.blocked && <p className={s.blocked}>{result.blocked}</p>}

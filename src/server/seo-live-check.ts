@@ -241,7 +241,7 @@ export async function runLiveCheck(url: URL, onRead: (r: AuditRead) => void = ()
       passed: (audit.passed ?? []).map((p) => ({ area: label(p.category), check: p.check, evidence: p.evidence })),
       unknown: [
         "Where the site ranks, and for which searches (needs Search Console).",
-        "Traffic, enquiries and sales from search (need analytics).",
+        "Traffic, inquiries and sales from search (need analytics).",
         "Whether AI answers cite the site (needs tracked queries over time).",
         "Speed for real visitors (needs field data; this was one request).",
         "Every page but the homepage (one page was read).",
