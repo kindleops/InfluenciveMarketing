@@ -116,7 +116,7 @@ export function RankGridAct({ beat, setBeat }: Stage) {
               </b>
             </span>
           </div>
-          <p className={s.packHead}>Map results near 24th St and Camelback</p>
+          <p className={s.packHead}>Map results near the shop</p>
           <ol className={s.pack}>
             {pack(snap).map((e, i) => (
               <li key={e.name} data-ours={e.ours ? "" : undefined}>

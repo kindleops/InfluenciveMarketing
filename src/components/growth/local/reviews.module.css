@@ -3,6 +3,7 @@
    ledger: each directory with its mark, the field that disagrees struck
    in red until it is corrected. */
 .app {
+  position: relative;
   --v-ink: #202124;
   --v-ink-2: #5f6368;
   --v-line: #dadce0;
@@ -208,9 +209,81 @@
   color: #137333;
 }
 
+/* Google Maps, lifted over the two panes once the answer is posted. */
+.maps {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  bottom: 18px;
+  width: min(360px, 46%);
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 24px 50px -14px rgb(0 0 0 / 0.42),
+    0 8px 18px -8px rgb(0 0 0 / 0.28);
+  animation: lift 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+.maps p {
+  margin: 0;
+}
+.mapsHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f3f4;
+  color: var(--v-ink-2);
+}
+.mapsName {
+  display: grid;
+  gap: 2px;
+}
+.mapsName b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.mapsName span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--v-ink-2);
+}
+.mapsName em {
+  color: #188038;
+  font-style: normal;
+}
+.mapsReply {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  color: var(--v-ink);
+  line-height: 1.4;
+}
+.mapsReply small {
+  color: var(--v-ink-2);
+  font-size: 12px;
+}
+
 @media (max-width: 900px) {
   .app {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+  .maps {
+    display: none;
   }
 }
 @media (max-width: 640px) {
@@ -248,6 +321,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .review[data-fresh],
+  .maps,
   .reply[data-on] {
     animation: none;
   }

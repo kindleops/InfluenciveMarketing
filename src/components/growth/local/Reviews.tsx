@@ -9,7 +9,10 @@ import s from "./reviews.module.css";
  * Act three: reviews and listings. The three-star review gets an owner's
  * answer, a new five-star review arrives, and the directories that disagree
  * with the Business Profile (an old phone number, a short name, missing
- * hours, a former suite) are corrected, two at a time.
+ * hours, a former suite) are corrected, two at a time. Once the answer
+ * is posted, Google Maps opens in front of the two, showing the profile as
+ * a searcher on a phone now sees it, with the owner's response under the
+ * review.
  */
 
 export const REVIEW_BEATS = [900, 900, 900, 900];
@@ -117,6 +120,25 @@ export function ReviewsAct({ beat }: Stage) {
           })}
         </ul>
       </section>
+
+      {beat >= 1 && (
+        <section className={s.maps} aria-label="Google Maps, as a searcher sees the profile">
+          <p className={s.mapsHead}>
+            <Mark name="pin" size={16} />
+            <span>water heater repair</span>
+          </p>
+          <p className={s.mapsName}>
+            <b>Tervale Plumbing &amp; Air</b>
+            <span>
+              4.8 <Stars n={5} /> ({beat >= 2 ? 298 : 297}) · Plumber · <em>Open 24 hours</em>
+            </span>
+          </p>
+          <p className={s.mapsReply}>
+            <small>Greg A. · Response from the owner</small>
+            We have added a second dispatcher in the mornings.
+          </p>
+        </section>
+      )}
     </div>
   );
 }

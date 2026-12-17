@@ -64,7 +64,7 @@ export function ProfileAct({ beat }: Stage) {
               </span>
             ))}
           </div>
-          <h3 className={s.name}>{ACCOUNT.name}</h3>
+          <p className={s.name}>{ACCOUNT.name}</p>
           <p className={s.rating}>
             <b>4.8</b> <Stars n={4.8} /> <span>297 Google reviews</span>
           </p>

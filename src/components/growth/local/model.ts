@@ -13,7 +13,7 @@
 
 export const ACCOUNT = { name: "Tervale Plumbing & Air", host: "tervale.example", initial: "T", tint: "#9a4a2c" };
 export const PHONE = "(602) 555-0148";
-export const ADDRESS = "4120 N 24th St, Suite 120, Phoenix, AZ 85016";
+export const ADDRESS = "4120 N Quillmar Pkwy, Suite 120, Phoenix, AZ 85016";
 
 /* ---- Business Profile ----------------------------------------------------- */
 
@@ -80,12 +80,12 @@ export const REVIEWS = [
   { name: "Priya S.", stars: 5, when: "1 week ago", text: "Quoted the AC repair before starting and stuck to it. Fast and tidy.", replied: true },
 ];
 
-export type Listing = { site: string; mark: "google" | "apple" | "bing" | "yelp" | "facebook" | "nextdoor"; field?: string; was?: string; now?: string; fix?: 1 | 2 };
+export type Listing = { site: string; mark: "google" | "apple" | "bing" | "yelp" | "facebook" | "house"; field?: string; was?: string; now?: string; fix?: 1 | 2 };
 export const LISTINGS: Listing[] = [
   { site: "Google Business Profile", mark: "google" },
   { site: "Apple Business Connect", mark: "apple", field: "Phone", was: "(602) 555-0119", now: PHONE, fix: 1 },
   { site: "Bing Places", mark: "bing", field: "Name", was: "Tervale Plumbing", now: "Tervale Plumbing & Air", fix: 1 },
   { site: "Yelp", mark: "yelp", field: "Hours", was: "Not listed", now: "Open 24 hours", fix: 2 },
   { site: "Facebook", mark: "facebook" },
-  { site: "Nextdoor", mark: "nextdoor", field: "Address", was: "Suite 104", now: "Suite 120", fix: 2 },
+  { site: "Nextdoor", mark: "house", field: "Address", was: "Suite 104", now: "Suite 120", fix: 2 },
 ];

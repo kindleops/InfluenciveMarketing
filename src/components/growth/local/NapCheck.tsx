@@ -15,8 +15,8 @@ import s from "./nap.module.css";
  */
 
 type Nap = { name: string; address: string; phone: string };
-const A: Nap = { name: "Tervale Plumbing & Air", address: "4120 N 24th St, Suite 120, Phoenix, AZ 85016", phone: "(602) 555-0148" };
-const B: Nap = { name: "Tervale Plumbing and Air LLC", address: "4120 North 24th Street #120, Phoenix AZ 85016", phone: "602.555.0119" };
+const A: Nap = { name: "Tervale Plumbing & Air", address: "4120 N Quillmar Pkwy, Suite 120, Phoenix, AZ 85016", phone: "(602) 555-0148" };
+const B: Nap = { name: "Tervale Plumbing and Air LLC", address: "4120 North Quillmar Parkway #120, Phoenix AZ 85016", phone: "602.555.0119" };
 
 const WORDS: Record<string, string> = {
   st: "street", str: "street", ave: "avenue", av: "avenue", rd: "road", blvd: "boulevard", dr: "drive", ln: "lane", ct: "court", pl: "place", pkwy: "parkway", hwy: "highway", cir: "circle", ter: "terrace",
