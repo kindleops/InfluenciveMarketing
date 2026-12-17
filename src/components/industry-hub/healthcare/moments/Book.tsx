@@ -43,7 +43,7 @@ export function Book() {
           </div>
           <ul className={s.clinics} role="list">
             {CLINICS.map((c, i) => (
-              <li key={c.name} className={`${s.clinic} ${m.rise}`} style={at(200 + i * 110)} data-on={i === 0 ? "" : undefined}>
+              <li key={c.name} className={s.clinic} data-on={i === 0 ? "" : undefined}>
                 <span className={s.cName}>
                   <b>{c.name}</b>
                   <small>{c.open}</small>
@@ -54,7 +54,7 @@ export function Book() {
           </ul>
         </div>
 
-        <section className={`${s.right} ${m.rise}`} style={at(600)} aria-label="Save a spot">
+        <section className={s.right} aria-label="Save a spot">
           <p className={s.place}>Urgent care · Cary</p>
           <p className={s.note}>Save a spot and wait at home; we text when the room is ready.</p>
           <div className={s.times}>

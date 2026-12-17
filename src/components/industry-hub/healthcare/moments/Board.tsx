@@ -5,7 +5,7 @@ import s from "./board.module.css";
 
 /*
  * Web apps & backend for clinics: the therapy schedule for one clinic and
- * the service behind it. A 2:00 pm visit is cancelled; the waitlist finds
+ * the service behind it. A 2:00 pm visit is canceled; the waitlist finds
  * someone who asked for an earlier time, a text offer goes out, and when
  * it is accepted the clinical system's appointment is updated through its
  * standard interface. The clinical system is generic; the clinic, staff
@@ -39,7 +39,7 @@ export function Board() {
                 <span className={s.slot}>
                   <span className={k.stack}>
                     <span className={`${s.cancel} ${m.out}`} style={at(2300, 200)}>
-                      Cancelled · offered to waitlist
+                      Canceled · offered to waitlist
                     </span>
                     <span className={`${s.visit} ${s.filled} ${m.swap}`} style={at(2380)}>
                       D. S. · from waitlist
@@ -65,7 +65,7 @@ export function Board() {
             </span>
           </div>
           <div className={`${s.log} ${m.rise}`} style={at(700)}>
-            <p>12:58 appointment.cancelled</p>
+            <p>12:58 appointment.canceled</p>
             <p>12:58 waitlist.match found</p>
             <p className={m.fade} style={at(2350)}>13:12 offer.accepted</p>
             <p className={m.fade} style={at(2500)}>13:12 clinical system: Appointment updated</p>

@@ -27,7 +27,7 @@ export function Agent() {
           </p>
           <p className={`${s.in} ${m.rise}`} style={at(1050)}>Wed 5:15. Also should I be icing it after?</p>
           <p className={`${s.outMsg} ${m.rise}`} style={at(1500)}>
-            Done: Wed, Oct 20 at 5:15 pm. Your Thursday visit is cancelled. The icing question is one for your therapist, so I&rsquo;ve passed it to the care team; they reply during clinic hours.
+            Done: Wed, Oct 20 at 5:15 pm. Your Thursday visit is canceled. The icing question is one for your therapist, so I&rsquo;ve passed it to the care team; they reply during clinic hours.
           </p>
         </div>
 

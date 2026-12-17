@@ -22,6 +22,7 @@
 .sent, .held { padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; }
 .sent { background: #e5f1ea; color: #1e5a36; font-weight: 600; }
 .held { background: #f1f2f4; color: #4c525b; text-decoration: line-through; text-decoration-color: rgb(76 82 91 / 0.6); }
+.rule { padding: 8px 10px; border-radius: 6px; background: #f4efe4; color: #4f3f1c; font-size: 0.75rem; line-height: 1.4; }
 .tag { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--p-line); font-size: 0.75rem; }
 .tag > span:first-child { flex: 1; min-width: 0; }
 .switch { position: relative; flex: none; width: 36px; height: 20px; border-radius: 999px; background: #c3c8cf; }
@@ -33,9 +34,8 @@
 @container moment (max-width: 600px) {
   .top > span:nth-child(2), .top > span:nth-child(3) { display: none; }
   .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
-  .col { gap: 8px; }
-  .ad { padding: 10px 12px; }
-  .desc, .box { display: none; }
+  /* The phone keeps the booking panel: what is sent, what never is, and who decides. */
+  .col { display: none; }
   .data { padding: 10px 12px; gap: 6px; }
 }
 @container moment (max-width: 340px) {

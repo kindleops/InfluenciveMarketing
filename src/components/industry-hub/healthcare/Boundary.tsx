@@ -16,7 +16,7 @@ const KINDS = ["Contact details", "Appointment time", "Clinic", "Reason for visi
 type Row = { name: string; by: string; sees: boolean[]; note: string };
 const ROWS: Row[] = [
   { name: "Website & booking", by: "Web design & development", sees: [true, true, true, false, false], note: "Takes the booking and hands it to the schedule. The reason for the visit is asked inside the clinic\u2019s own system." },
-  { name: "Ad platforms", by: "Paid media", sees: [false, false, false, false, false], note: "Told only that a booking happened, from the server, with a click ID. No page address, no visit type, no person." },
+  { name: "Ad platforms", by: "Paid media", sees: [false, false, false, false, false], note: "At most, that a booking happened, sent from the server, if the privacy officer allows it. No page address, no visit type, no person." },
   { name: "Email & texts", by: "Email & automation", sees: [true, true, true, false, false], note: "Reminders and recalls name a time and a place, never a reason or a specialty." },
   { name: "Text agent", by: "AI agents", sees: [true, true, true, false, false], note: "Moves appointments inside the clinic\u2019s rules. Anything about care goes to the care team, unanswered." },
   { name: "Reports", by: "Analytics", sees: [false, false, true, false, false], note: "Counts by clinic and source, never a person; any count under ten is hidden." },

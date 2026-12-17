@@ -39,7 +39,7 @@ export const healthcareHub: IndustryHub = {
     { id: "lifecycle", label: "Reminders & recalls", services: ["email-marketing", "marketing-automation"], setting: "The yearly visit recall, written so no message names a reason.", duration: 6400, view: <Recall /> },
     { id: "cro", label: "Conversion", services: ["cro"], setting: "A booking-flow test planned from where new patients leave.", duration: 6400, view: <Cro /> },
     { id: "analytics", label: "Analytics", services: ["marketing-analytics"], setting: "New patients by clinic and source, from the schedule, always in aggregate.", duration: 6400, view: <Visits /> },
-    { id: "apps", label: "Apps & platforms", services: ["web-app-development", "backend-development"], setting: "A cancelled slot filled from the waitlist, synced to the clinical system.", duration: 6800, view: <Board /> },
+    { id: "apps", label: "Apps & platforms", services: ["web-app-development", "backend-development"], setting: "A canceled slot filled from the waitlist, synced to the clinical system.", duration: 6800, view: <Board /> },
   ],
   connect: {
     title: "What each system is allowed to see.",
@@ -49,6 +49,7 @@ export const healthcareHub: IndustryHub = {
   offer: {
     title: "The whole offer, for healthcare.",
     lead: "Every service we sell, for a practice, clinic or outpatient group.",
+    hint: "Every service here is at work in the tour above, around one practice\u2019s front desk.",
     groups: [
       { title: "Being found", line: "Maps, search and the ads beside them.", items: [{ service: "local-seo" }, { service: "seo" }, { service: "paid-media" }, { service: "social-media" }, { service: "content-marketing" }] },
       { title: "Being chosen", line: "The site, the brand and the booking.", items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "branding" }, { service: "cro" }] },

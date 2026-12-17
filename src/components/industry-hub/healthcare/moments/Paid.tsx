@@ -6,13 +6,14 @@ import s from "./paid.module.css";
 /*
  * Paid media for clinics: a search campaign for physical therapy, with the
  * words it should never show for, and what the ad platform is told when a
- * visit is booked. The conversion is sent from the server with a count and
- * a click ID; the page, the visit type and the person are not. The pointer
- * turns off the browser tag that would have sent the page address.
+ * visit is booked. What may be sent is the practice privacy officer's
+ * call, not a default: here, a bare count from the server; the page, the
+ * visit type and the person never. The pointer turns off the browser tag
+ * that would have sent the page address.
  * Tollenby Health is fictional.
  */
 
-const SENT = ["Event: booking_confirmed", "Click ID", "Clinic region: Triangle"];
+const SENT = ["Event: booking_confirmed", "Clinic region: Triangle"];
 const HELD = ["Page address", "Visit type", "Name, email, phone"];
 
 export function Paid() {
@@ -21,7 +22,7 @@ export function Paid() {
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Physical therapy · Durham and Cary</span>
         <span className={k.soft}>Search campaign</span>
-        <span className={`${k.chip} ${k.push}`}>Health policy reviewed</span>
+        <span className={`${k.chip} ${k.push}`}>Pending privacy officer</span>
       </div>
       <div className={s.body}>
         <div className={s.col}>
@@ -44,7 +45,7 @@ export function Paid() {
 
         <section className={`${k.panel} ${s.data}`} aria-label="What a booked visit sends">
           <p className={s.dHead}>When a visit is booked</p>
-          <p className={k.label}>Sent from the server</p>
+          <p className={k.label}>Proposed, sent from the server</p>
           <ul className={s.list} role="list">
             {SENT.map((x, i) => (
               <li key={x} className={`${s.sent} ${m.rise}`} style={at(500 + i * 90)}>
@@ -60,6 +61,7 @@ export function Paid() {
               </li>
             ))}
           </ul>
+          <p className={s.rule}>The practice&rsquo;s privacy officer decides what, if anything, is sent. Nothing goes until they sign off.</p>
           <div className={s.tag}>
             <span>Browser ad tag on booking pages</span>
             <span className={s.switch} {...cue(1900)}>
