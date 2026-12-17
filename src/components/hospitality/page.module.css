@@ -85,14 +85,133 @@
 }
 
 .demo { position: relative; isolation: isolate; grid-area: demo; align-self: center; min-width: 0; }
-/* Lamplight: the card lies in a low, warm pool of light on the dark ground, the way a lit room spills onto a table. */
-.demo::before {
+
+/*
+ * The room's evening light, off the card and onto the dark wall behind it
+ * (VISUAL-SYSTEM.md, depth): the low sun comes through the photograph's sash
+ * window from the upper left, so its panes fall on the wall to the card's
+ * lower right, and the card, standing nearer, casts its shadow across them.
+ * A little of the same light spills from the window side of the card, and a
+ * soft reflection lies under it. On the day the guest arrives the sun has
+ * gone and a lamp takes over, in the brass and green of the key's photograph.
+ *
+ * Load: the card rises into place while the light comes up behind it, in
+ * about half a second. Every word is there from the first frame; only
+ * position and light move. With reduced motion nothing moves.
+ */
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  /* The wall is further away than the card: it moves less, the other way. */
+  translate: calc(var(--hx, 0) * -4px) calc(var(--hy, 0) * -3px);
+}
+.sun {
+  position: absolute;
+  left: -30%;
+  top: -2%;
+  width: 118%;
+  height: 112%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr)) 6px repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  transform: skewX(24deg) skewY(-4deg);
+  transform-origin: 0 0;
+  filter: blur(6px);
+  /* Brightest nearest the window, falling off across the wall. */
+  mask-image: radial-gradient(72% 68% at 42% 46%, #000 34%, rgb(0 0 0 / 0.45) 64%, transparent 94%);
+  transition:
+    opacity 420ms var(--k-ease),
+    filter 420ms var(--k-ease);
+  animation: hosp-sun 560ms cubic-bezier(0.16, 1, 0.3, 1) 90ms backwards;
+}
+.sun > span { background: rgb(250 196 128 / 0.34); border-radius: 3px; }
+/* Under the meeting rail between the two sashes. */
+.sun > span:nth-child(7) { grid-column: 1; grid-row: 4; }
+.sun > span:nth-child(8) { grid-column: 2; grid-row: 4; }
+.sun > span:nth-child(9) { grid-column: 3; grid-row: 4; }
+.sun > span:nth-child(10) { grid-column: 1; grid-row: 5; }
+.sun > span:nth-child(11) { grid-column: 2; grid-row: 5; }
+.sun > span:nth-child(12) { grid-column: 3; grid-row: 5; }
+.spill {
+  position: absolute;
+  right: 99%;
+  top: 6%;
+  width: 34%;
+  height: 58%;
+  background: linear-gradient(to left, rgb(232 172 100 / 0.13), rgb(232 172 100 / 0.04) 55%, transparent);
+  filter: blur(14px);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 62%, transparent);
+  transition: opacity 420ms var(--k-ease);
+  animation: hosp-glow 560ms var(--k-ease) 90ms backwards;
+}
+.lamp {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  top: 58%;
+  height: 70%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(226 184 100 / 0.36), rgb(96 128 84 / 0.16) 48%, transparent 76%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 420ms var(--k-ease);
+}
+/* On the day: the sun is down, the lamp is lit. */
+.hero:has([data-step="arrive"]) .sun { opacity: 0.22; filter: blur(9px); }
+.hero:has([data-step="arrive"]) .spill { opacity: 0.4; }
+.hero:has([data-step="arrive"]) .lamp { opacity: 1; }
+
+/* The card, nearest the eye: its shadow on the lit wall, a soft reflection under it. */
+.card {
+  position: relative;
+  translate: calc(var(--hx, 0) * 6px) calc(var(--hy, 0) * 4px);
+  animation: hosp-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.card::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -34% -30% -26%;
-  background: radial-gradient(closest-side, rgb(206 164 104 / 0.2) 40%, rgb(206 164 104 / 0.08) 70%, transparent);
+  inset: 0;
+  border-radius: 14px;
+  background: rgb(4 4 3 / 0.7);
+  filter: blur(16px);
+  transform: translate(30px, 34px);
+  /* Cast on the wall, so it stays with the wall while the card drifts. */
+  translate: calc(var(--hx, 0) * -9px) calc(var(--hy, 0) * -6px);
   pointer-events: none;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 8%;
+  top: calc(100% - 6px);
+  height: 46px;
+  background: radial-gradient(50% 50% at 50% 0%, rgb(236 196 140 / 0.14), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+@keyframes hosp-rise {
+  from { transform: translateY(18px) scale(0.985); }
+}
+@keyframes hosp-sun {
+  from { opacity: 0; transform: translate(-3%, -2%) skewX(24deg) skewY(-4deg); }
+}
+@keyframes hosp-glow {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .spill,
+  .card { animation: none; }
+  .sun,
+  .spill,
+  .lamp { transition: none; }
 }
 .demo > p { margin-top: 14px; text-align: right; }
 

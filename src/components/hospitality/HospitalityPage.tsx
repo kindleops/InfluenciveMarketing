@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Close, Disclosure, Faq, OnwardGroups, Page, Section } from "@/components/kit/Kit";
 import { Booking } from "./Booking";
 import { GuestRecord } from "./GuestRecord";
+import { HeroDepth } from "./HeroDepth";
 import { houseSerif } from "./fonts";
 import s from "./page.module.css";
 
@@ -39,13 +40,26 @@ export function HospitalityPage({ path, faqs, onward }: Props) {
   return (
     <Page className={houseSerif.variable}>
       <section className={s.hero} aria-labelledby="hosp-title">
+        <HeroDepth />
         <div className={s.wrap}>
           <h1 id="hosp-title" className={s.h1}>
             The stay begins <span>long before arrival.</span>
           </h1>
           <p className={s.lead}>Websites, direct booking and guest messaging for hotels, clubs and luxury brands, built so a small team can look after every guest.</p>
           <div className={s.demo}>
-            <Booking />
+            {/* The room's evening light, carried off the card onto the wall behind it: the sash window's panes, a spill from the window side and the lamp that takes over on the day. */}
+            <div className={s.light} aria-hidden="true">
+              <div className={s.sun} data-light="sun">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span key={i} />
+                ))}
+              </div>
+              <div className={s.spill} />
+              <div className={s.lamp} data-light="lamp" />
+            </div>
+            <div className={s.card} data-card="">
+              <Booking />
+            </div>
             <Disclosure>Example data. Wrenmoor House is a fictional hotel.</Disclosure>
           </div>
           <div className={s.ctas}>
