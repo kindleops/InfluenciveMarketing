@@ -26,7 +26,7 @@ const PAGES: GrowthPage[] = [
   { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?" },
   { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?" },
   { slug: "marketing-analytics", film: "Marketing analytics demonstration", account: "Arvenna Cycles", tabs: ["BigQuery", "Looker Studio", "Attribution"], tool: "Who gets the credit?" },
-  { slug: "email-marketing", film: "Email marketing demonstration", account: "Halvorne Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?" },
+  { slug: "email-marketing", film: "Email marketing demonstration", account: "Merrivane Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?" },
 ];
 
 function watchConsole(page: Page) {
@@ -318,5 +318,134 @@ test.describe("growth pages: hero, reading, phone text", () => {
     await expect(panel).toContainText("meets Gmail’s sender requirements");
     // The shared FAQ copy may use the word in its general sense; the film must not.
     await expect(f).not.toContainText(/reputation/i);
+  });
+});
+
+/* Round-three rules: the page stays inside its word budget whichever act
+   is showing; the film's tool names fit their tabs at 320; Kestova's ads
+   carry one brand system with Meta's video and carousel marks and open in
+   the preview pane; the CRO film obeys the page's own calculator and its
+   phone crops keep the change and the finding readable; Postmaster uses
+   Google's own rows and words with its list inset from the window; the
+   BigQuery act checks the model in Dataform, not in invented tabs. */
+test.describe("growth pages: budget, brand, fidelity", () => {
+  for (const p of PAGES) {
+    test(`${p.slug}: 700 words or fewer at 1440, whichever act is showing`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, `/services/${p.slug}`);
+      for (const tab of await film(page, p).getByRole("tab").all()) {
+        await tab.click();
+        await page.waitForTimeout(300);
+        const words = await page.evaluate(() => document.querySelector("main")!.innerText.split(/\s+/).filter(Boolean).length);
+        expect(words, await tab.innerText()).toBeLessThanOrEqual(700);
+      }
+    });
+
+    test(`${p.slug}: each tool's name fits its tab at 320`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await open(page, `/services/${p.slug}`);
+      const over = await film(page, p).evaluate((el) =>
+        [...el.querySelectorAll('[role="tab"]')].flatMap((t) => {
+          const box = t.getBoundingClientRect();
+          return [...t.querySelectorAll("span")].filter((s) => getComputedStyle(s).display !== "none" && s.getBoundingClientRect().width > 0 && s.getBoundingClientRect().right > box.right + 0.5).map((s) => s.textContent);
+        }),
+      );
+      expect(over).toEqual([]);
+    });
+  }
+
+  test("paid: every ad carries the Kestova wordmark; the video shows its length, the carousel its cards; the new ad opens in the preview pane", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/services/paid-media");
+    const f = film(page, PAGES[0]);
+    await f.getByRole("tab", { name: /Ads Manager/ }).click();
+    const panel = f.getByRole("tabpanel");
+    const cards = panel.getByRole("list", { name: "Ads, by creative" }).getByRole("listitem");
+    await expect(cards).toHaveCount(5);
+    for (const card of await cards.all()) await expect(card.locator("svg text", { hasText: "KESTOVA" })).toHaveCount(1);
+    await expect(cards.nth(1)).toContainText("0:15");
+    await expect(cards.nth(3).getByLabel("Carousel, card 1 of 4")).toBeVisible();
+    const preview = panel.getByRole("region", { name: "Ad preview" });
+    await expect(preview).toBeVisible();
+    expect((await preview.locator("svg").boundingBox())!.width).toBeGreaterThanOrEqual(260);
+    const [ring, frame] = await Promise.all([cards.nth(4).boundingBox(), panel.boundingBox()]);
+    expect(ring!.x + ring!.width + 2).toBeLessThanOrEqual(frame!.x + frame!.width);
+  });
+
+  test("cro: the film plans the sample the page's calculator gives, in full weeks", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/services/cro");
+    const f = film(page, PAGES[2]);
+    await f.getByRole("tab", { name: /Test plan/ }).click();
+    await expect(f.getByRole("tabpanel")).toContainText("26,500");
+    await expect(f.getByRole("tabpanel")).toContainText("21 days");
+    await f.getByRole("tab", { name: /Results/ }).click();
+    await expect(f.getByRole("button", { name: "Day 21" })).toBeVisible();
+    await expect(f.getByRole("tabpanel")).toContainText("Planned sample, day 21");
+  });
+
+  for (const width of [320, 390]) {
+    test(`cro at ${width}: the change stays in view, and the heatmap keeps its margin, its finding and its last band`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await open(page, "/services/cro");
+      const f = film(page, PAGES[2]);
+      await f.scrollIntoViewIfNeeded();
+      await playToEnd(page, PAGES[2]);
+      await f.getByRole("tab", { name: /Clicks|Heatmap/ }).click();
+      await expect(f.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 20_000 });
+      const heat = await f.getByRole("tabpanel").evaluate((panel) => {
+        const box = panel.querySelector("[data-focus]")!.parentElement!.getBoundingClientRect();
+        const ship = panel.querySelector("[data-ship]")!;
+        const bands = [...panel.querySelectorAll('[data-reach] b')].map((b) => b.getBoundingClientRect());
+        const crumb = [...panel.querySelectorAll("p")].find((x) => x.textContent === "Huila, Colombia")!.getBoundingClientRect();
+        return { margin: crumb.left - box.left, shipBg: getComputedStyle(ship).backgroundColor, last: bands[bands.length - 1], boxBottom: box.bottom };
+      });
+      expect(heat.margin).toBeGreaterThanOrEqual(8);
+      expect(heat.shipBg).toBe("rgb(255, 255, 255)");
+      expect(heat.last.bottom).toBeLessThanOrEqual(heat.boxBottom);
+      await f.getByRole("tab", { name: /Test/ }).click();
+      await expect(f.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 20_000 });
+      const clip = await f.getByRole("tabpanel").evaluate((panel) => {
+        const fig = [...panel.querySelectorAll("figure")].find((x) => getComputedStyle(x).display !== "none")!;
+        const crop = fig.querySelector("figcaption + div")!.getBoundingClientRect();
+        const ship = fig.querySelector("[data-ship]")!.getBoundingClientRect();
+        return { top: ship.top - crop.top, bottom: crop.bottom - ship.bottom };
+      });
+      expect(clip.top).toBeGreaterThanOrEqual(0);
+      expect(clip.bottom).toBeGreaterThanOrEqual(0);
+    });
+  }
+
+  for (const width of [1440, 390, 320]) {
+    test(`email at ${width}: Postmaster lists Google's own requirements and statuses, inset from the window`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/services/email-marketing");
+      const f = film(page, PAGES[4]);
+      await f.getByRole("tab", { name: /Deliverability|Inbox/ }).click();
+      const pm = f.getByRole("region", { name: "Postmaster Tools compliance status" });
+      const rows = await pm.getByRole("listitem").allInnerTexts();
+      expect(rows.map((r) => r.split("\n")[0].trim())).toEqual(["SPF and DKIM authentication", "DNS records", "Message formatting", "Encryption", "User-reported spam rate", "DMARC authentication", "One-click unsubscribe", "Honor-unsubscribe"]);
+      for (const r of rows) expect(["Compliant", "Needs work", "No data found"]).toContain(r.split("\n").at(-1)!.trim());
+      const edges = await pm.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return [...el.querySelectorAll("li")].map((li) => ({ left: li.firstElementChild!.getBoundingClientRect().left - box.left, right: box.right - li.lastElementChild!.getBoundingClientRect().right }));
+      });
+      for (const e of edges) {
+        expect(e.left).toBeGreaterThanOrEqual(10);
+        expect(e.right).toBeGreaterThanOrEqual(10);
+      }
+    });
+  }
+
+  test("analytics: the model is checked in Dataform, under BigQuery's own result tabs", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/services/marketing-analytics");
+    const panel = film(page, PAGES[3]).getByRole("tabpanel");
+    await expect(panel.getByRole("region", { name: "Dataform workflow execution" })).toContainText("revenue_matches_shopify");
+    await expect(panel).not.toContainText("Transfers");
+    await expect(panel).not.toContainText("Checks");
   });
 });
