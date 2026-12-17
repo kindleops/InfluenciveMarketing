@@ -30,7 +30,7 @@ import s from "./system.module.css";
  */
 
 const ACTS: ActDef[] = [
-  { key: "build", label: "Build", caption: "The portal cafés order in", beats: 5, delay: (b) => (b === 0 ? 900 : 1100) },
+  { key: "build", label: "Build", caption: "The portal cafés order in", beats: 5, delay: (b) => (b === 0 ? 450 : 1100) },
   { key: "automate", label: "Automate", caption: "Orders that come by email", beats: 6, delay: (b) => (b === 0 ? 800 : b === 4 ? 1400 : 1000) },
   { key: "grow", label: "Grow", caption: "How the next café finds it", beats: 5, delay: (b) => (b === 0 ? 800 : 1100) },
 ];

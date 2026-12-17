@@ -31,7 +31,7 @@ const PRESETS = [
 
 function layout(w: number) {
   const side = w >= 1024;
-  const cols = w >= 1200 ? 4 : w >= 640 ? 2 : 1;
+  const cols = w >= 1200 ? 3 : w >= 640 ? 2 : 1;
   const pad = w >= 640 ? 32 : 16;
   const gap = 16;
   const card = Math.round((w - pad * 2 - (side ? 240 + 24 : 0) - gap * (cols - 1)) / cols);
