@@ -32,7 +32,6 @@ export function Scaled({
   fitWidth?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  const [k, setK] = useState(initial);
   const [room, setRoom] = useState<{ w: number; h: number } | null>(null);
   useLayoutEffect(() => {
     const el = box.current;
@@ -43,11 +42,7 @@ export function Scaled({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  useLayoutEffect(() => {
-    if (!room || !room.w) return;
-    const next = Math.min(max, room.w / width, room.h && !fitWidth ? room.h / height : Infinity);
-    setK(next);
-  }, [room, width, height, max, fitWidth]);
+  const k = room && room.w ? Math.min(max, room.w / width, room.h && !fitWidth ? room.h / height : Infinity) : initial;
   const ease = transition ? "width 520ms cubic-bezier(0.65, 0, 0.35, 1), height 520ms cubic-bezier(0.65, 0, 0.35, 1), transform 520ms cubic-bezier(0.65, 0, 0.35, 1)" : undefined;
   return (
     <div ref={box} className={className} style={{ ...(className ? null : { position: "relative" as const }), minWidth: 0, minHeight: 0, ...style }}>
