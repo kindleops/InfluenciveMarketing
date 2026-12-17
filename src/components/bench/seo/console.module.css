@@ -281,7 +281,8 @@
   .console {
     animation: none;
   }
-  .tabTrack span {
+  .tabTrack span,
+  .layer {
     transition: none;
   }
 }

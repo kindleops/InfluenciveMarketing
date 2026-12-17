@@ -66,7 +66,7 @@ export function SearchAct({ serp }: { serp: 0 | 1 | 2 }) {
       <div className={s.sheet}>
         <div ref={page} className={s.page}>
         <div className={s.head}>
-          <span className={s.logo} aria-label="Google">
+          <span className={s.logo} role="img" aria-label="Google">
             {G.map(([c, col], i) => (
               <span key={i} style={{ color: col }} aria-hidden="true">
                 {c}
@@ -139,7 +139,7 @@ export function SearchAct({ serp }: { serp: 0 | 1 | 2 }) {
         </div>
       </div>
 
-      <aside className={s.tracker} aria-label="Rank tracking">
+      <div className={s.tracker} role="group" aria-label="Rank tracking">
         <p className={s.tLabel}>Rank tracking</p>
         <p className={s.tQuery}>{QUERY}</p>
         <div className={s.tRank}>
@@ -162,7 +162,7 @@ export function SearchAct({ serp }: { serp: 0 | 1 | 2 }) {
             <dd>/roof-replacement/cost</dd>
           </div>
         </dl>
-      </aside>
+      </div>
     </div>
   );
 }

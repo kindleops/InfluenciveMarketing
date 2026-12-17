@@ -126,6 +126,8 @@ export function GrowAct({ month, onMonth }: { month: number; onMonth: (m: number
             step={1}
             value={month}
             onChange={(e) => onMonth(Number(e.target.value))}
+            onPointerDown={() => onMonth(month)}
+            onKeyDown={() => onMonth(month)}
             aria-valuetext={`${MONTHS_FULL[month]}: ${fmt(VISITS[month])} organic visits, ${LEADS[month]} leads, ${BUCKETS[month][0]} keywords in the top 3`}
             className={s.range}
             style={{ ["--at" as string]: `${X(month)}%` }}
