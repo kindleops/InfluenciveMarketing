@@ -8,13 +8,13 @@ import { NapCheck } from "./NapCheck";
 export const LOCAL: GrowthDef = {
   slug: "local-seo",
   title: ["Found on the map.", "Chosen from the shortlist."],
-  lead: "We work on what decides who shows in the map results, and on the profile, reviews and pages that make searchers pick you.",
+  lead: "We work on what decides who shows in the map results, and on what makes searchers pick you.",
   film: <LocalFilm id="demo" />,
   toolLink: "Check your listings",
   tool: {
     title: "Do your listings agree?",
-    lead: "Put in your name, address and phone as your Business Profile shows them, then as a directory does. See what reads as a mismatch.",
-    note: "Directories copy from each other, so one wrong listing tends to spread.",
+    lead: "Enter your details as your Business Profile shows them, then as a directory does, and see what reads as a mismatch.",
+    note: "Directories copy each other, so one wrong listing spreads.",
     node: <NapCheck />,
   },
   scope: {
@@ -23,11 +23,11 @@ export const LOCAL: GrowthDef = {
     lead: "Six areas, for one location or a hundred, held to one standard.",
     areas: [
       { title: "Business Profile", text: "The listing searchers see first, complete and current.", tools: [{ mark: "google", name: "Business Profile" }], items: ["Categories", "Services", "Photos"] },
-      { title: "Reviews", text: "Recent reviews, asked for at the right moment, each answered.", tools: [{ mark: "google", name: "Google" }, { mark: "yelp", name: "Yelp" }], items: ["Review requests", "Replies", "Policy flags"] },
-      { title: "Listings", text: "Name, address and phone, the same everywhere.", tools: [{ mark: "apple", name: "Apple Business Connect" }, { mark: "facebook", name: "Facebook" }, { mark: "house", name: "Nextdoor" }], items: ["Data aggregators", "Key directories", "Duplicates", "Corrections"] },
-      { title: "Location pages", text: "A page for each place served, written for the people there.", tools: [{ mark: "google", name: "Search Console" }], items: ["Service-area pages", "Local markup", "Internal links"] },
+      { title: "Reviews", text: "Asked for at the right moment, each answered.", tools: [{ mark: "google", name: "Google" }, { mark: "yelp", name: "Yelp" }], items: ["Review requests", "Replies", "Policy flags"] },
+      { title: "Listings", text: "Name, address and phone, the same everywhere.", tools: [{ mark: "apple", name: "Apple Business Connect" }, { mark: "facebook", name: "Facebook" }, { mark: "house", name: "Nextdoor" }], items: ["Aggregators", "Duplicates", "Corrections"] },
+      { title: "Location pages", text: "A page for each place served, written for its people.", tools: [{ mark: "google", name: "Search Console" }], items: ["Service-area pages", "Local markup", "Internal links"] },
       { title: "Local links", text: "Mentions from the places your area already reads.", tools: [{ mark: "tile", name: "Ahrefs" }], items: ["Local press", "Sponsorships", "Associations"] },
-      { title: "Tracking", text: "Calls, directions and bookings traced to what earned them.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "tile", name: "CallRail" }], items: ["Call tracking", "Direction requests", "Rank grids", "Booked jobs"] },
+      { title: "Tracking", text: "Calls, directions and bookings traced to what earned them.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "tile", name: "CallRail" }], items: ["Call tracking", "Rank grids", "Booked jobs"] },
     ],
   },
   notFor: [

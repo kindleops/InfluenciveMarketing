@@ -53,8 +53,8 @@ function judge(field: keyof Nap, a: string, b: string): Verdict {
       field === "phone"
         ? "Same number, formatted differently. Fine as it is."
         : field === "name"
-          ? "Reads as the same business, but use the exact name from your profile everywhere, legal endings included or left off."
-          : "Same place, abbreviated differently. Search engines match it; one spelling everywhere is still tidier.";
+          ? "Reads as the same business. Use the exact name from your profile everywhere."
+          : "Same place, abbreviated differently. One spelling everywhere is tidier.";
     return { tone: "styled", label: "Same, written differently", why };
   }
   const why =

@@ -56,7 +56,7 @@ export function ReviewsAct({ beat }: Stage) {
         </header>
         <ul className={s.reviews} role="list">
           {shown.map((r) => {
-            const answered = r.replied || (r.reply && beat >= 1);
+            const answered = Boolean(r.reply) && beat >= 1;
             return (
               <li key={r.name} className={s.review} data-fresh={r.fresh ? "" : undefined}>
                 <p className={s.who}>
@@ -111,7 +111,7 @@ export function ReviewsAct({ beat }: Stage) {
                       {l.field}: {ok ? <span className={s.now}>{l.now}</span> : <span className={s.was}>{l.was}</span>}
                     </span>
                   ) : (
-                    <span className={s.diff}>Name, address, phone and hours</span>
+                    <span className={s.diff}>Every detail</span>
                   )}
                 </span>
                 <span className={s.state}>{ok ? (l.field ? "Updated" : "Matches") : "Differs"}</span>

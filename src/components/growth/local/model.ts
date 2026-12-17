@@ -76,8 +76,7 @@ export const OUR_REVIEWS = [212, 241, 268, 297];
 
 export const REVIEWS = [
   { name: "Marisol R.", stars: 5, when: "Just now", text: "Our water heater went out on a Sunday. They had a new one in by 2 pm and hauled the old tank away.", fresh: true },
-  { name: "Greg A.", stars: 3, when: "2 days ago", text: "The technician was great, but it took three calls to get on the schedule.", reply: "Thanks, Greg. Three calls is too many. We have added a second dispatcher in the mornings so you reach a person the first time." },
-  { name: "Priya S.", stars: 5, when: "1 week ago", text: "Quoted the AC repair before starting and stuck to it. Fast and tidy.", replied: true },
+  { name: "Greg A.", stars: 3, when: "2 days ago", text: "The technician was great, but it took three calls to get on the schedule.", reply: "Thanks, Greg. Three calls is too many. We have added a second dispatcher in the mornings." },
 ];
 
 export type Listing = { site: string; mark: "google" | "apple" | "bing" | "yelp" | "facebook" | "house"; field?: string; was?: string; now?: string; fix?: 1 | 2 };
