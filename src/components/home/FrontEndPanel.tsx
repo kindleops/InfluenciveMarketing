@@ -43,7 +43,7 @@ const CUSTOMERS = [
   ["Fennimore Labs", "Boston, MA", "Annual", "$24,000"],
   ["Kilbride Builders", "Charlotte, NC", "Monthly", "$1,850"],
   ["Thistlewood Clinic", "Sacramento, CA", "Annual", "$18,400"],
-  ["Wrenfield Studio", "Portland, OR", "Monthly", "$640"],
+  ["Fennwyck Studio", "Portland, OR", "Monthly", "$640"],
 ];
 
 const TOUR_MS = 3600;

@@ -29,13 +29,7 @@ const AFTER = [
 ];
 
 const DAYS = [
-  ["Today", 8],
-  ["Wed", 9],
-  ["Thu", 10],
-  ["Fri", 11],
-  ["Sat", 12],
-  ["Sun", 13],
-  ["Mon", 14],
+  ["Today", 14],
   ["Tue", 15],
   ["Wed", 16],
   ["Thu", 17],
@@ -43,9 +37,15 @@ const DAYS = [
   ["Sat", 19],
   ["Sun", 20],
   ["Mon", 21],
+  ["Tue", 22],
+  ["Wed", 23],
+  ["Thu", 24],
+  ["Fri", 25],
+  ["Sat", 26],
+  ["Sun", 27],
 ] as const;
 /* Markers per day index: n = needs you, m = team milestone, l = launch. */
-const MARKS: Record<number, string> = { 1: "n", 3: "nn", 5: "n", 6: "l", 8: "nm", 10: "m", 13: "l" };
+const MARKS: Record<number, string> = { 1: "n", 3: "nn", 4: "n", 7: "l", 8: "nm", 9: "l", 10: "m" };
 
 const STEP_MS = 1500;
 const HOLD_MS = 7000;
@@ -184,7 +184,7 @@ export function ProductMoment() {
               <span className={s.pSearch}>Search or jump to…</span>
             </div>
             <p className={s.pHello} aria-hidden="true">
-              Good morning, Morgan · Tuesday, December 8
+              Good morning, Morgan · Monday, December 14
             </p>
             <p className={s.pStats} data-zone="status" data-in={has("status") || undefined}>
               <span>

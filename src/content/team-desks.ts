@@ -74,11 +74,11 @@ export const DESKS: Record<string, Desk[]> = {
         channel: "sales-approvals",
         text: "Dellwyn Dental Group asks for a discount outside the rules. Offer the annual terms instead?",
         fields: [
-          ["Rep", "Marcus, West"],
+          ["Rep", "Jonah Pryce"],
           ["Fit", "Strong"],
         ],
         actions: ["Approve", "Edit"],
-        approved: "Approved by Marcus",
+        approved: "Approved by Jonah",
       },
       doing: "Asking a rep",
       done: "Approved",
@@ -198,7 +198,7 @@ export const DESKS: Record<string, Desk[]> = {
         t: "ticket",
         id: "#5522",
         subject: "Charged twice",
-        requester: "Morgan Diaz",
+        requester: "Renata Solis",
         message: "I see two charges for the same order, four minutes apart.",
         tags: ["billing", "urgent"],
       },
@@ -276,14 +276,14 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "email",
         folder: "Inbox",
-        from: "Ashgrove Works LLC",
+        from: "Torvelle Works LLC",
         to: "vendors@quillfern…",
         subject: "W-9 for vendor setup",
         body: [
           "Hi, attached is our W-9 as requested.",
           "Remit-to address is on page 1.",
         ],
-        attach: "W-9_Ashgrove.pdf",
+        attach: "W-9_Torvelle.pdf",
       },
       doing: "Reading the PDF",
       done: "Fields extracted",
@@ -297,8 +297,8 @@ export const DESKS: Record<string, Desk[]> = {
         cols: ["Vendor", "EIN", "Tax class", "Status"],
         rows: [
           ["Kettleby Supply", "••-•••4417", "C corp", "Active"],
-          ["Ashgrove Works LLC", "••-•••2290", "LLC", "Created"],
-          ["Pendrel Co.", "••-•••8812", "S corp", "Active"],
+          ["Torvelle Works LLC", "••-•••2290", "LLC", "Created"],
+          ["Mallowpine Co.", "••-•••8812", "S corp", "Active"],
         ],
         hl: 1,
       },
@@ -309,9 +309,9 @@ export const DESKS: Record<string, Desk[]> = {
       sys: DRIVE,
       screen: {
         t: "files",
-        path: ["Shared drives", "Vendors", "Ashgrove Works"],
+        path: ["Shared drives", "Vendors", "Torvelle Works"],
         files: [
-          ["W-9_Ashgrove.pdf", "pdf"],
+          ["W-9_Torvelle.pdf", "pdf"],
           ["Vendor setup", "doc"],
           ["Bank details check", "sheet"],
         ],
@@ -409,7 +409,7 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "chat",
         channel: "ap-approvals",
-        text: "INV-2209 from Pendrel Co. is $40 over PO-4415 for freight. Approve the variance?",
+        text: "INV-2209 from Mallowpine Co. is $40 over PO-4415 for freight. Approve the variance?",
         fields: [
           ["Invoice", "$1,960.00"],
           ["PO", "$1,920.00"],

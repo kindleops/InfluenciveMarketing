@@ -113,7 +113,7 @@ const NODES: Node[] = [
     io: {
       high: [
         ["deal", "Bellweir · Discovery"],
-        ["owner", "Marcus Reed"],
+        ["owner", "Lena Okafor"],
         ["event", "Thu 17 · 10:30"],
       ],
       routine: [],
@@ -270,7 +270,7 @@ function Approval({ st }: { st: Status }) {
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
         </svg>
-        Approved by Marcus Reed
+        Approved by Lena Okafor
       </p>
     </div>
   );
@@ -369,7 +369,7 @@ export function WorkflowCanvas() {
     beat.kind === "hold"
       ? `Succeeded · 5 of 5 steps`
       : beat.kind === "wait"
-        ? "Waiting on Marcus Reed in Slack"
+        ? "Waiting on Lena Okafor in Slack"
         : `Running · ${current.title}`;
 
   let tokenPath: string | undefined;

@@ -100,8 +100,8 @@ const EXEC: { call: string; out: string; a: number; w: number; dur: string; hold
 
 const RECENT = [
   ["run_7e21c4", "Kettleby Supply", "Replied · not a fit yet", "13:48"],
-  ["run_7d90b2", "Pendrel Co.", "Call booked", "11:02"],
-  ["run_7c55f0", "Tessaline", "Held · pricing question", "09:37"],
+  ["run_7d90b2", "Mallowpine Co.", "Call booked", "11:02"],
+  ["run_7c55f0", "Corvanne", "Held · pricing question", "09:37"],
 ];
 
 const LOG = [

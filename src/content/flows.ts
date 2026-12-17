@@ -326,11 +326,11 @@ export const FLOWS: Flow[] = [
     objective: "Send proposals faster",
     challenge: "Proposals take days to go out",
     steps: [
-      { sys: S.hubspot, kind: "trigger", action: "deal.propertyChange(stage)", says: "Deal moved to Proposal", payload: '{ "deal": "Ashgrove Works", "stage": "proposal" }', ms: 0 },
+      { sys: S.hubspot, kind: "trigger", action: "deal.propertyChange(stage)", says: "Deal moved to Proposal", payload: '{ "deal": "Torvelle Works", "stage": "proposal" }', ms: 0 },
       { sys: S.agent, kind: "ai", action: "draft(proposal, notes)", says: "Scope and phases drafted", payload: '{ "phases": 3, "weeks": 8 }', ms: 2900 },
       { sys: S.sheets, kind: "check", action: "price_book.lookup", says: "Priced from the price book", payload: '{ "lines": 4, "discount_requested": true }', ms: 280 },
       { sys: S.slack, kind: "human", action: "approval.request", says: "Discount approved by sales lead", payload: '{ "approver": "sales lead", "discount": 2000 }', ms: 0 },
-      { sys: S.drive, kind: "action", action: "files.create(pdf)", says: "Proposal saved to the deal folder", payload: '{ "file": "Ashgrove Works proposal.pdf" }', ms: 410 },
+      { sys: S.drive, kind: "action", action: "files.create(pdf)", says: "Proposal saved to the deal folder", payload: '{ "file": "Torvelle Works proposal.pdf" }', ms: 410 },
       { sys: S.gmail, kind: "human", action: "draft.review", says: "Reviewed and sent by the rep", payload: '{ "approver": "account executive" }', ms: 0 },
     ],
   },

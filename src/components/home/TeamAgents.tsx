@@ -36,8 +36,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Reps approve anything outside the rules.",
         items: [
           { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with AE West · Thu 10:30" },
-          { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Marcus, West", hold: "Discount outside the rules" },
-          { who: "Wrenfield Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
+          { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Jonah Pryce", hold: "Discount outside the rules" },
+          { who: "Fennwyck Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
         ],
       },
       {
@@ -107,7 +107,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Extracts fields from forms, PDFs and email into your systems, schema-checked.",
         person: "Low-confidence fields go to review.",
         items: [
-          { who: "W-9 · Ashgrove Works LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
+          { who: "W-9 · Torvelle Works LLC", what: "PDF · 4 pages", facts: "EIN, address, tax class", out: "All fields high confidence", to: "Vendor record created" },
           { who: "Bill of lading #88213", what: "Scanned PDF", facts: "Carrier, weight, 2 handwritten fields", out: "1 field low confidence", to: "Shipment record created", hold: "Ops checks one field" },
           { who: "Change order #17", what: "Email attachment", facts: "Job #4410 · +$1,850", out: "Fields matched to job", to: "Job updated in ERP" },
         ],
@@ -144,8 +144,8 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Payment runs need sign-off.",
         items: [
           { who: "INV-7710 · Kettleby Supply", what: "$3,180.00 · PO-4417", facts: "4 of 4 lines match", out: "Matched", to: "Bill booked, due in 30 days" },
-          { who: "INV-2209 · Pendrel Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
-          { who: "INV-551 · Tessaline", what: "$640.00 · PO-4416", facts: "Receipt on file", out: "Matched", to: "Bill booked, due in 15 days" },
+          { who: "INV-2209 · Mallowpine Co.", what: "$1,960.00 · PO-4415", facts: "Freight $40 over the PO", out: "1 exception, explained", to: "Bill booked, variance noted", hold: "AP approves the variance" },
+          { who: "INV-551 · Corvanne", what: "$640.00 · PO-4416", facts: "Receipt on file", out: "Matched", to: "Bill booked, due in 15 days" },
         ],
       },
       {
@@ -153,9 +153,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Drafts reminders by account status and history, on the schedule you set.",
         person: "Sensitive accounts stay manual.",
         items: [
-          { who: "Pendrel Co.", what: "INV-3311 · $2,400 · 5 days late", facts: "Usually pays within a week", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
-          { who: "Tessaline", what: "INV-3302 · $11,200 · 41 days late", facts: "Open billing question", out: "Escalate, no reminder", to: "Call set with the account owner", hold: "Finance lead decides" },
-          { who: "Ashgrove Works", what: "INV-3307 · $4,800 · 12 days late", facts: "Paid on time 9 of last 10", out: "Firmer reminder drafted", to: "Reminder sent, logged" },
+          { who: "Mallowpine Co.", what: "INV-3311 · $2,400 · 5 days late", facts: "Usually pays within a week", out: "Friendly reminder drafted", to: "Queued for tomorrow 9:00" },
+          { who: "Corvanne", what: "INV-3302 · $11,200 · 41 days late", facts: "Open billing question", out: "Escalate, no reminder", to: "Call set with the account owner", hold: "Finance lead decides" },
+          { who: "Torvelle Works", what: "INV-3307 · $4,800 · 12 days late", facts: "Paid on time 9 of last 10", out: "Firmer reminder drafted", to: "Reminder sent, logged" },
         ],
       },
       {
