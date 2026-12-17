@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { IndustriesHero, WALL_ORDER } from "@/components/hubs/IndustriesHero";
+import { Atlas } from "@/components/industry-hub/atlas/Atlas";
+import { Page } from "@/components/kit/Kit";
 import { Chapter } from "@/components/landing/Landing";
 import { Cards, JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
-import { allEntries, published } from "@/seo/registry";
+import { allEntries } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 const lead =
@@ -16,26 +17,24 @@ export const metadata: Metadata = pageMetadata({
   path: "/industries",
 });
 
-/* The hub's index, set under its own specimen-wall hero. */
+/*
+ * The hub's index, set as the industry hubs are (src/components/industry-hub):
+ * the hero and the map, each stop an industry shown through one product
+ * moment, then every page one line each. The breadcrumb trail is in the
+ * BreadcrumbList JSON-LD, as on the hubs.
+ */
 export default function IndustriesHub() {
   const entries = allEntries().filter((e) => e.kind === "industry");
-  const rank = (slug: string) => {
-    const k = WALL_ORDER.indexOf(slug);
-    return k < 0 ? WALL_ORDER.length : k;
-  };
-  const swatches = [...published.industries]
-    .sort((a, b) => rank(a.slug) - rank(b.slug))
-    .map((p) => ({ slug: p.slug, name: p.name, thesis: `${p.hero.title[0]} ${p.hero.title[1]}` }));
 
   return (
-    <>
+    <Page>
       <JsonLd data={collectionLd({ name: "Industries", description: lead, path: "/industries", items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }])} />
-      <IndustriesHero crumbs={[{ name: "Industries", path: "/industries" }]} title={["Same system.", "Different physics."]} lead={lead} swatches={swatches} indexHref="#index" />
+      <Atlas lead={lead} />
       <Chapter id="index" eyebrow="Index" title={["Every page,", "one line each."]} light tone="gold">
         <Cards entries={entries} label="Industries" />
       </Chapter>
       <ProjectCTA />
-    </>
+    </Page>
   );
 }
