@@ -18,7 +18,7 @@ import s from "./director.module.css";
  * With reduced motion (or a still theater) the screen shows its final state.
  */
 
-type Act =
+export type Act =
   | ["wait", number]
   | ["move", string]
   | ["hover", string]
@@ -63,9 +63,9 @@ const DRAG = 900;
  * How long a screen's choreography runs, so the theater can hold the step.
  * `pace` scales every wait and move (1 is the original speed; below 1 is faster).
  */
-export function scriptMs(screen: Screen, pace = 1) {
+export function scriptMs(screen: Screen, pace = 1, acts?: Act[]) {
   let t = 0;
-  for (const a of SCRIPTS[screen.t]) {
+  for (const a of acts ?? SCRIPTS[screen.t]) {
     if (a[0] === "wait") t += a[1];
     else if (a[0] === "type") t += 900;
     else if (a[0] === "fire") t += 150;
@@ -78,7 +78,11 @@ export function scriptMs(screen: Screen, pace = 1) {
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Director({ screen, still, pace = 1, children }: { screen: Screen; still?: boolean; pace?: number; children: ReactNode }) {
+/**
+ * `acts` replaces the screen type's own script (a stable array: it is an
+ * effect dependency), for a screen that should do less, or wait on another.
+ */
+export function Director({ screen, still, pace = 1, acts, children }: { screen: Screen; still?: boolean; pace?: number; acts?: Act[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
 
@@ -87,6 +91,7 @@ export function Director({ screen, still, pace = 1, children }: { screen: Screen
     const cur = cursor.current;
     if (!el || !cur) return;
     const q = (sel: string) => el.querySelector<HTMLElement>(sel);
+    const script = acts ?? SCRIPTS[screen.t];
     const fire = (cue: string) => {
       el.querySelectorAll<HTMLElement>(`[data-after="${cue}"]`).forEach((n) => n.setAttribute("data-shown", ""));
       el.querySelectorAll<HTMLElement>(`[data-before="${cue}"]`).forEach((n) => n.setAttribute("data-gone", ""));
@@ -96,7 +101,7 @@ export function Director({ screen, still, pace = 1, children }: { screen: Screen
         if (n.dataset.full !== undefined) n.textContent = n.dataset.full;
         n.removeAttribute("data-typing");
       });
-      for (const a of SCRIPTS[screen.t]) {
+      for (const a of script) {
         if (a[0] === "fire" || a[0] === "click") fire(a[1]);
         if (a[0] === "drag") {
           fire(a[2]);
@@ -143,7 +148,7 @@ export function Director({ screen, still, pace = 1, children }: { screen: Screen
 
     (async () => {
       await sleep(250);
-      for (const a of SCRIPTS[screen.t]) {
+      for (const a of script) {
         if (!alive) return;
         const [kind, cue] = a;
         if (kind === "wait") {
@@ -235,7 +240,7 @@ export function Director({ screen, still, pace = 1, children }: { screen: Screen
       alive = false;
       timers.forEach(clearTimeout);
     };
-  }, [screen, still, pace]);
+  }, [screen, still, pace, acts]);
 
   return (
     <div ref={root} className={s.director} style={{ "--move": `${Math.round(MOVE * pace)}ms` } as CSSProperties}>

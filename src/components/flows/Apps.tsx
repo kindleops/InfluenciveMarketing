@@ -1089,7 +1089,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               <Icon n="home" size={13} /> Home
             </span>
             <p className={a.noSec}>Teamspaces</p>
-            {["Support handbook", x.title, "Refunds", "Escalations"].map((p) => (
+            {[x.space ?? "Support handbook", x.title, ...(x.space ? ["Templates", "Archive"] : ["Refunds", "Escalations"])].map((p) => (
               <span key={p} data-on={p === x.title || undefined}>
                 <Icon n="doc" size={13} /> {p}
               </span>
@@ -1097,7 +1097,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
           </div>
           <div className={a.noMain}>
             <p className={a.noCrumb}>
-              Support handbook / <b>{x.title}</b>
+              {x.space ?? "Support handbook"} / <b>{x.title}</b>
               <span>Edited 2d ago · Share</span>
             </p>
             <div className={a.pane} data-scroll="pane">
@@ -1194,9 +1194,11 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </span>
           </header>
           <div className={a.atTables}>
-            <span data-on="">{x.title}</span>
-            <span>Vendors</span>
-            <span className={a.hideS}>Receiving</span>
+            {[x.title, ...["Purchase orders", "Vendors", "Receiving"].filter((tb) => tb !== x.title).slice(0, 2)].map((tb, i) => (
+              <span key={tb} data-on={i === 0 || undefined} className={i === 2 ? a.hideS : undefined}>
+                {tb}
+              </span>
+            ))}
           </div>
           <div className={a.atTools}>
             <span>

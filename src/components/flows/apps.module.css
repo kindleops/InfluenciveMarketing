@@ -1918,21 +1918,23 @@
   font-size: 11px;
   color: #516f90;
 }
+/* HubSpot's own toast: dark, at the bottom left, with a green check. */
 .hsToast {
   position: absolute;
-  top: 54px;
-  right: 14px;
+  left: 14px;
+  bottom: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  border-radius: 4px;
-  font-weight: 600;
+  padding: 9px 14px 9px 12px;
+  border-radius: 6px;
+  font-weight: 500;
   color: #fff;
-  background: #00bda5;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+  background: #33475b;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.24);
   opacity: 0;
-  translate: 0 -8px;
+  translate: 0 8px;
+  pointer-events: none;
   transition:
     opacity 300ms,
     translate 400ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1940,6 +1942,9 @@
 .hsToast[data-shown] {
   opacity: 1;
   translate: 0 0;
+}
+.hsToast svg {
+  color: #00bda5;
 }
 
 /* ======================================================================

@@ -53,6 +53,7 @@ function urlFor(name: string, look: Look, x: Screen) {
   if (x.t === "ticket" || x.t === "order") return look.url.replace(/\d+$/, x.id.replace(/\D/g, ""));
   if (x.t === "doc" && name === "Notion") return `notion.so/quillfern/${x.title.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   if (x.t === "metrics") return REPORT_URL[name] ?? look.url;
+  if (x.t === "table" && name === "Airtable") return `airtable.com/app/${x.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   return look.url;
 }
 

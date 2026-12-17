@@ -42,7 +42,8 @@ export type Screen =
     }
   | { t: "calendar"; day: string; title: string; time: string; who: string[] }
   | { t: "ticket"; id: string; subject: string; requester: string; message: string; draft?: string; tags: string[]; solved?: boolean }
-  | { t: "doc"; icon: string; title: string; blocks: string[]; hl: number[]; note?: string }
+  /** `space` is the Notion teamspace the page sits in (default: "Support handbook"). */
+  | { t: "doc"; icon: string; title: string; blocks: string[]; hl: number[]; note?: string; space?: string }
   | { t: "table"; app: "airtable" | "sheets" | "snowflake"; title: string; cols: string[]; rows: string[][]; hl: number; sql?: string }
   | { t: "chart"; issue: string; where: string; events: string; series: number[] }
   | { t: "commits"; repo: string; items: [string, string, string, boolean?][] }
@@ -192,7 +193,7 @@ export const SCREENS: Record<string, Screen[]> = {
     {
       t: "doc",
       icon: "📝",
-      title: "Brief · Spring buyer guide",
+      title: "Brief · Spring buyer guide", space: "Marketing",
       blocks: [
         "Audience: operations leads at companies of 20 to 200 people.",
         "Goal: help them choose a first workflow to automate.",
@@ -206,7 +207,7 @@ export const SCREENS: Record<string, Screen[]> = {
     {
       t: "doc",
       icon: "✍️",
-      title: "Draft · How to pick your first workflow",
+      title: "Draft · How to pick your first workflow", space: "Marketing",
       blocks: [
         "Start with the process you can measure, not the one that annoys you most.",
         "[Source needed] Status reporting takes up most of a manager's Monday.",
@@ -275,7 +276,7 @@ export const SCREENS: Record<string, Screen[]> = {
     {
       t: "doc",
       icon: "📊",
-      title: "Campaign reports · Week 14",
+      title: "Campaign reports · Week 14", space: "Marketing",
       blocks: ["Email: 3 campaigns, 912 clicks. Spring buyer guide led.", "Spend: $4,500 for 101 leads. Social cost per lead rose to $82.", "Next test: question-style subject lines, approved by the marketing lead.", "Owner: lifecycle marketer."],
       hl: [2],
       note: "Archived · shared in #marketing",
@@ -347,7 +348,7 @@ export const SCREENS: Record<string, Screen[]> = {
     {
       t: "doc",
       icon: "🗂️",
-      title: "Leadership briefs · Week 14",
+      title: "Leadership briefs · Week 14", space: "Leadership",
       blocks: ["Pipeline: $412k open across 38 deals. Mallowpine renewal at risk.", "Cash: $286k on hand. One invoice past 40 days.", "Support: 214 tickets. Refund requests rising, mostly shipping.", "Owners: renewal to AE West, invoice to the finance lead."],
       hl: [3],
       note: "Archived · linked from the sent brief",
