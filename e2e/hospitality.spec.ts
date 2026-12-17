@@ -7,7 +7,8 @@ import { resolveRelated } from "@/seo/registry";
  * /industries/hospitality-luxury: the hospitality benchmark page. One compact
  * page whose hero is a hotel's own booking flow (Wrenmoor House, fictional)
  * in three states: choose, reserve, arrive, then the same stay from the
- * house's side (its guest record and the note drafted from it). This spec
+ * house's side (its guest record and the note drafted from it), and a close
+ * with the house's thank-you letter after the stay. This spec
  * carries the contract the earlier flagship's spec held for its four demos:
  * server-rendered, a demo that rests on the booking without layout shift and
  * steps only under the visitor's control with its own buttons, reduced
@@ -44,11 +45,16 @@ async function open(page: Page) {
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(URL, { waitUntil: "networkidle" });
+  // The hero's half-second entrance (the card rising, the light coming up) has finished.
+  await expect
+    .poll(() => page.locator("#hosp-title").evaluate((h) => h.closest("section")!.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).every((a) => a.playState !== "running")))
+    .toBe(true);
 }
 
 const shift = (page: Page) => page.evaluate(() => (window as unknown as { __shift: number }).__shift);
 const demo = (page: Page): Locator => page.locator("[data-demo]");
 const record = (page: Page): Locator => page.getByRole("article", { name: /guest record/ });
+const letter = (page: Page): Locator => page.getByRole("article", { name: /thank-you letter/ });
 type State = "choose" | "reserve" | "arrive";
 
 /**
@@ -136,6 +142,26 @@ async function collisions(d: Locator) {
   });
 }
 
+/** On a phone each state is its own height: the space under the state on view is its padding, not an empty band. */
+async function band(d: Locator) {
+  return d.evaluate((el) => {
+    const frame = el.getBoundingClientRect();
+    const panel = el.querySelector("[data-on]")!;
+    const parts = [...panel.querySelectorAll("p, dd, button, select, blockquote footer")].filter((e) => e.getBoundingClientRect().height > 0);
+    return frame.bottom - Math.max(...parts.map((e) => e.getBoundingClientRect().bottom));
+  });
+}
+
+/** Every visible button in a region is at least 44px in both directions. */
+async function smallTargets(region: Locator) {
+  return region.evaluate((el) =>
+    [...el.querySelectorAll("button")]
+      .filter((b) => b.getBoundingClientRect().height > 0)
+      .filter((b) => b.offsetWidth < 44 || b.offsetHeight < 44)
+      .map((b) => `${b.textContent?.trim()}: ${b.offsetWidth}x${b.offsetHeight}`),
+  );
+}
+
 async function axe(page: Page) {
   await page.addScriptTag({ path: AXE_PATH });
   const result = await page.evaluate(async () => {
@@ -155,8 +181,9 @@ test.describe("hospitality benchmark · server HTML", () => {
     // One demonstration, with all three of its states rendered on the server.
     expect((html.match(/data-demo=""/g) ?? []).length, "demos in server HTML").toBe(1);
     expect(html).toContain('data-step="choose"');
-    for (const text of ["The stay begins", "long before arrival.", "Wrenmoor House", "The Garden Room", "Your room is reserved.", "Room 304", "The front desk", "What we build for a house", "Mrs E. Hart", "Late supper, no shellfish.", "Noted once, at the first enquiry. Carried to every stay.", "Dear Mrs Hart,", "Questions"]) {
-      expect(html, text).toContain(esc(text));
+    for (const text of ["The stay begins", "long before arrival.", "Wrenmoor House", "The Garden Room", "Your room is reserved.", "Room 304", "The front desk", "What we build for a house", "Mrs E. Hart", "Late supper, no shellfish.", "Noted once, at the first enquiry. Carried to every stay.", "Dear Mrs Hart,", "Questions", "Tell us about your property.", "After the stay, to send Monday 17 May", "Thank you for your two nights with us.", "Anna, front of house"]) {
+      // React marks the joins between text and values with empty comments; the words are read without them.
+      expect(html.replace(/<!-- -->/g, ""), text).toContain(esc(text));
     }
     // The dates are real controls with labels.
     for (const label of ["Arrive", "Depart", "Guests"]) expect(html).toMatch(new RegExp(`<label[^>]*>${label}</label><select`));
@@ -167,6 +194,10 @@ test.describe("hospitality benchmark · server HTML", () => {
     expect(main).not.toMatch(/illustrative|simulat/i);
 
     // The retired template, the earlier flagship and the first benchmark's scenario tabs and rendered house are gone from this URL.
+    // The page's close is its own, with the house's letter; the footer steps aside for it.
+    expect(main.match(/data-page-close=""/g)?.length, "one close").toBe(1);
+    // The hero's light is decoration, hidden from assistive technology.
+    expect(main).toMatch(/aria-hidden="true"><div[^>]*data-light="sun"/);
     for (const gone of ["So should the service.", "The numbers that matter", "Tonight at the house", "Play the stay", "Run the evening", "What you get", 'aria-label="Booking steps"', "door-night", "an open fire"]) expect(html, gone).not.toContain(gone);
     // The page's words are in British English (link targets keep the guide's own URL).
     expect(main.replace(/<[^>]+>/g, " ")).not.toMatch(/optimiz/i);
@@ -319,6 +350,77 @@ test.describe("hospitality benchmark · the booking example", () => {
   });
 });
 
+test.describe("hospitality benchmark · hero light and the close", () => {
+  test("the hero's light comes from the room: window light at rest, the lamp on the day; the first frame is complete", async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
+    await page.goto(URL, { waitUntil: "commit" });
+    // Every word of the card is there from the first paint: only position and light move at load.
+    await page.waitForSelector("[data-demo]");
+    expect(await demo(page).evaluate((el) => getComputedStyle(el.closest("[data-card]")!).opacity)).toBe("1");
+    await page.waitForLoadState("networkidle");
+    const opacity = (which: string) => page.locator(`[data-light="${which}"]`).evaluate((el) => Number(getComputedStyle(el).opacity));
+    await expect.poll(() => opacity("sun")).toBeGreaterThan(0.9);
+    expect(await opacity("lamp")).toBe(0);
+    await toState(page, "arrive");
+    await expect.poll(() => opacity("lamp")).toBe(1);
+    await expect.poll(() => opacity("sun")).toBeLessThan(0.5);
+    await toState(page, "choose");
+    await expect.poll(() => opacity("lamp")).toBe(0);
+  });
+
+  test("a slight parallax follows a desktop pointer, and the card comes back to rest", async ({ page }) => {
+    await open(page);
+    const card = page.locator("[data-card]");
+    const at = () => card.evaluate((el) => getComputedStyle(el).translate);
+    expect(["none", "0px", "0px 0px"]).toContain(await at());
+    const hero = (await page.locator("#hosp-title").evaluate((h) => h.closest("section")!.getBoundingClientRect().toJSON())) as DOMRect;
+    await page.mouse.move(hero.x + hero.width - 10, hero.y + hero.height - 10, { steps: 4 });
+    await expect.poll(at).not.toMatch(/^(none|0px|0px 0px)$/);
+    const moved = (await at()).split(" ").map(parseFloat);
+    expect(Math.max(...moved.map(Math.abs)), "a few pixels, no more").toBeLessThanOrEqual(6);
+    // Off the hero (onto the header's bar), and the card drifts back.
+    await page.mouse.move(hero.x + hero.width / 2, 36);
+    await expect.poll(async () => Math.max(...(await at()).split(" ").map((v) => Math.abs(parseFloat(v)) || 0))).toBeLessThan(0.2);
+  });
+
+  test("the close lays the house's thank-you letter beside the last line; it reads the stay and is signed by the visitor", async ({ page }) => {
+    await open(page);
+    const d = demo(page);
+    const l = letter(page);
+    // Below the fold it waits for its entrance.
+    await expect(l).toHaveAttribute("data-stage", "armed");
+    await expect(l.getByText("After the stay, to send Monday 17 May")).toBeVisible();
+    await d.getByLabel("Arrive", { exact: true }).selectOption({ label: "Mon 17 May" });
+    await d.getByLabel("Depart", { exact: true }).selectOption({ label: "Thu 20 May" });
+    await d.getByRole("button", { name: "Reserve", exact: true }).click();
+    await expect(l.getByText(/^Thank you for your three nights with us\./)).toBeVisible();
+    await expect(l.getByText("After the stay, to send Friday 21 May")).toBeVisible();
+
+    const sign = l.getByRole("button", { name: "Sign", exact: true });
+    await sign.scrollIntoViewIfNeeded();
+    await expect(l).toHaveAttribute("data-stage", "seen");
+    // Beside the close's line and its way in, not under them, on a wide screen.
+    const title = (await page.locator("#close-title").boundingBox())!;
+    const box = (await l.boundingBox())!;
+    expect(box.x, "the letter sits to the right of the close").toBeGreaterThan(title.x + title.width);
+    expect(box.y).toBeLessThan(title.y + title.height);
+    await expect(page.locator("#close-title").locator("xpath=ancestor::section[1]").getByRole("link", { name: /Start a project/ })).toBeVisible();
+
+    // Unsigned, the name is a line; signing writes it in, and it can be undone with focus kept.
+    const name = l.getByText("Anna", { exact: true });
+    const clip = () => name.evaluate((el) => getComputedStyle(el).clipPath);
+    expect(await clip()).toMatch(/inset\(0px 100%/);
+    await sign.click();
+    await expect.poll(clip).toMatch(/^inset\(0px( 0px)*\)$|^none$/);
+    await expect(l.getByText("Signed. It goes on Friday 21 May.")).toBeVisible();
+    await expect(l.getByRole("button", { name: "Undo" })).toBeFocused();
+    await expect(l.getByRole("status")).toHaveText("Signed. The letter goes on Friday 21 May.");
+    await l.getByRole("button", { name: "Undo" }).click();
+    await expect(l.getByRole("button", { name: "Sign", exact: true })).toBeVisible();
+    await expect(l.getByText(/^Signed\./)).toHaveCount(0);
+  });
+});
+
 test.describe("hospitality benchmark · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("nothing plays on its own; every control still steps", async ({ page }) => {
@@ -326,8 +428,10 @@ test.describe("hospitality benchmark · reduced motion", () => {
     const d = demo(page);
     await page.waitForTimeout(3000);
     await expect(d).toHaveAttribute("data-step", "choose");
-    // The guest record below is simply there, never hidden for an entrance.
+    // The guest record and the letter below are simply there, never hidden for an entrance; the hero does not move at load.
     await expect(record(page)).toHaveAttribute("data-stage", "rest");
+    await expect(letter(page)).toHaveAttribute("data-stage", "rest");
+    expect(await page.locator("[data-card]").evaluate((el) => el.getAnimations().length)).toBe(0);
     await d.getByRole("button", { name: "Reserve", exact: true }).click();
     await expect(d.getByText("Your room is reserved.")).toBeVisible();
     await d.getByRole("button", { name: "See the day you arrive" }).click();
@@ -335,6 +439,11 @@ test.describe("hospitality benchmark · reduced motion", () => {
     await expect(d.getByRole("img", { name: /brass key/ })).toHaveCSS("opacity", "1");
     await d.getByRole("button", { name: "Book another stay" }).click();
     await expect(d.getByText("The Garden Room", { exact: true })).toBeVisible();
+    // The total and the signature arrive without movement.
+    await d.getByLabel("Depart", { exact: true }).selectOption({ index: 6 });
+    await expect(d.getByText("£2,695 for 7 nights")).toBeVisible();
+    await letter(page).getByRole("button", { name: "Sign", exact: true }).click();
+    expect(await letter(page).getByText("Anna", { exact: true }).evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/^inset\(0px( 0px)*\)$|^none$/);
     expect(await shift(page)).toBeLessThan(0.02);
   });
 });
@@ -368,8 +477,20 @@ test.describe("hospitality benchmark · phone", () => {
       if (name === "reserve") await expect(d.getByRole("button", { name: "Change dates" })).toBeVisible();
       if (name === "arrive") await expect(d.getByRole("button", { name: "Book another stay" })).toBeVisible();
       expect(await collisions(d), name).toEqual([]);
+      expect(await band(d), `${name}: space under the state`).toBeLessThanOrEqual(24);
     }
     expect((await d.boundingBox())?.height, "the frame never changes size").toBe(box?.height);
+
+    // The guest note and the thank-you letter: every button a full fingertip in both directions, before and after.
+    for (const [region, press] of [[record(page), "Approve"], [letter(page), "Sign"]] as const) {
+      await region.getByRole("button", { name: press, exact: true }).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(900);
+      expect(await smallTargets(region), press).toEqual([]);
+      await region.getByRole("button", { name: press, exact: true }).tap();
+      expect(await smallTargets(region), `${press}, then Undo`).toEqual([]);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, "no horizontal page overflow with the letter signed").toBeLessThanOrEqual(1);
   });
 
   for (const width of [320, 360, 375, 390, 430]) {
@@ -388,6 +509,8 @@ test.describe("hospitality benchmark · phone", () => {
           await toState(page, state);
           await page.waitForTimeout(400);
           expect(await collisions(d), `${stay}, ${state}`).toEqual([]);
+          // No empty band under any state (the photograph takes the room instead).
+          expect(await band(d), `${stay}, ${state}: space under the state`).toBeLessThanOrEqual(24);
         }
         await toState(page, "choose");
       }
@@ -421,12 +544,13 @@ test.describe("hospitality benchmark · tablet", () => {
 
 test.describe("hospitality benchmark · accessibility", () => {
   for (const [label, viewport] of [["1440", { width: 1440, height: 900 }], ["390", { width: 390, height: 844 }]] as const) {
-    test(`no axe violations at ${label}, at rest and with the note approved`, async ({ page }) => {
+    test(`no axe violations at ${label}, at rest and with the note approved and the letter signed`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await open(page);
       await page.waitForTimeout(700);
       expect(await axe(page)).toEqual([]);
       await record(page).getByRole("button", { name: "Approve" }).click();
+      await letter(page).getByRole("button", { name: "Sign", exact: true }).click();
       expect(await axe(page)).toEqual([]);
     });
 
