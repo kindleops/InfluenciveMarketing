@@ -176,7 +176,7 @@ export const COMPARE_HUB: Demo = {
           rows={[
             ["Speed to start", "2", "2", "4", "4"],
             ["Channel depth", "3", "2", "4", "3"],
-            ["Knows the business", { v: "2", to: "5", at: 1500, cue: true, tone: "info" }, "5", "2", "2"],
+            ["Knows us", { v: "2", to: "5", at: 1500, cue: true, tone: "info" }, "5", "2", "2"],
             ["Cost to keep", "3", "4", "3", "4"],
             ["Cover for leave", "2", "1", "4", "2"],
           ]}

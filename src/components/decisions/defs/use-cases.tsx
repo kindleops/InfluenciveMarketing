@@ -42,7 +42,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             meta="Three waves"
             columns={[
               { name: "Wave 1: beta users", cards: [
-                { title: "In-app note and walkthrough", owner: "Product marketing", status: { text: "Sent" } },
+                { title: "In-app note and walkthrough", owner: "Product", status: { text: "Sent" } },
                 { title: "Feedback calls, 12 users", owner: "Product", status: { text: "Done" } },
               ] },
               { name: "Wave 2: all users", cards: [

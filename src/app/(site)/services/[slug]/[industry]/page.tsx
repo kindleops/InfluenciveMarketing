@@ -66,7 +66,9 @@ export default async function ComboLanding({ params }: Props) {
   const sameService = combosFor({ service: c.service }).filter((x) => x.industry !== c.industry);
   const sameIndustry = combosFor({ industry: c.industry }).filter((x) => x.service !== c.service);
   const related = resolveRelated({ services: [service.slug], industries: [ind.slug], ...pick(service.related, ind.related) }, path).slice(0, 8);
-  const lead = firstSentence(c.lead);
+  // One sentence of lead; a very short first sentence takes its pair with it, so it never reads as cut off.
+  const first = firstSentence(c.lead);
+  const lead = first.length < 60 ? `${first} ${firstSentence(c.lead.slice(first.length).trim())}`.trim() : first;
   const angleLine = firstSentence(c.angle[0]);
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);

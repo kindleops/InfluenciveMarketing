@@ -78,7 +78,7 @@ export function Mark({ slug, size = 14 }: { slug: LogoSlug; size?: number }) {
 /** A lettered square for a product or account with no mark of its own. */
 export function Mono({ ch, color = "#3a4a8c", size = 22 }: { ch: string; color?: string; size?: number }) {
   return (
-    <span className={w.mono} style={{ background: color, width: size, height: size, fontSize: size * 0.5 }} aria-hidden="true">
+    <span className={w.mono} style={{ background: color, width: size, height: size, fontSize: Math.max(12, size * 0.5) }} aria-hidden="true">
       {ch}
     </span>
   );

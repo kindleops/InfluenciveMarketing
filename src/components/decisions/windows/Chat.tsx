@@ -184,7 +184,7 @@ export function Desk({
             </span>
           </div>
         </div>
-        <aside className={s.cust}>
+        <div className={s.cust}>
           <span className={s.custHead}>{order.title}</span>
           <dl className={s.custLines}>
             {order.lines.map((l) => (
@@ -200,7 +200,7 @@ export function Desk({
               {it}
             </span>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

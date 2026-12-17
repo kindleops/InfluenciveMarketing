@@ -47,7 +47,7 @@ export function Hero({
               ))}
             </ol>
           </nav>
-          <h1 id={id} className={s.h1}>
+          <h1 id={id} className={s.h1} data-long={title[0].length + title[1].length > 58 ? "" : undefined}>
             {keepWhole(title[0])} <span>{title[1]}</span>
           </h1>
         </div>

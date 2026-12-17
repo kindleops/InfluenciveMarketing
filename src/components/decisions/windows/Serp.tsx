@@ -110,7 +110,7 @@ export function Serp({
           </ol>
         </div>
         {tracker && (
-          <aside className={`${s.tracker} ${m.rise}`} style={at(tracker.at ?? 300, 420)}>
+          <div className={`${s.tracker} ${m.rise}`} style={at(tracker.at ?? 300, 420)}>
             <p className={s.trLabel}>{tracker.label}</p>
             <p className={s.trQuery}>{query}</p>
             <div className={s.trPos}>
@@ -146,7 +146,7 @@ export function Serp({
                 </div>
               )}
             </dl>
-          </aside>
+          </div>
         )}
       </div>
     </div>

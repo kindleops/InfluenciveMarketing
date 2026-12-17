@@ -111,9 +111,7 @@
 .kLabel {
   color: #4a4a4a;
   font-size: 0.75rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
   text-decoration: underline dotted #b5b5b5;
   text-underline-offset: 3px;
 }

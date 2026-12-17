@@ -46,7 +46,7 @@ export function Record({
         </span>
       </div>
       <div className={s.body}>
-        <aside className={s.left}>
+        <div className={s.left}>
           <span className={s.avatar} style={person.color ? { background: person.color } : undefined} aria-hidden="true">
             {person.initials ?? person.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("")}
           </span>
@@ -80,7 +80,7 @@ export function Record({
               </div>
             ))}
           </dl>
-        </aside>
+        </div>
         <section className={s.center}>
           <div className={s.tabs} aria-hidden="true">
             {tabs.map((t, i) => (
@@ -107,7 +107,7 @@ export function Record({
             ))}
           </ol>
         </section>
-        <aside className={s.right}>
+        <div className={s.right}>
           <span className={s.cardLabel}>{deal.label}</span>
           <div className={s.deal}>
             <span className={s.dealName}>{deal.name}</span>
@@ -134,7 +134,7 @@ export function Record({
               ))}
             </dl>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

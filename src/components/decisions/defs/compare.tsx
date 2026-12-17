@@ -109,9 +109,9 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             title="Next quarter, in-house"
             meta="Team of two"
             columns={[
-              { name: "Doing now", cards: [card("Customer email program", "Marketing manager", YOU, { note: "Knows every segment" }), card("Sales enablement deck", "Marketing manager", YOU)] },
+              { name: "Doing now", cards: [card("Customer email program", "Marketer", YOU, { note: "Knows every segment" }), card("Sales enablement deck", "Marketer", YOU)] },
               { name: "Hiring for", cards: [card("Paid search", "Open role", YOU, { status: { text: "Interviewing", tone: "info" } }), card("Analytics setup", "Open role", YOU, { arrive: 1300, status: { text: "Not started", tone: "warn" } })] },
-              { name: "Waiting", cards: [card("Website refresh", "Marketing manager", YOU, { note: "After the hires" })] },
+              { name: "Waiting", cards: [card("Website refresh", "Marketer", YOU, { note: "After the hires" })] },
             ]}
             side={{ title: "Strong on", items: [{ k: "Business context", v: "Deep" }, { k: "Small requests", v: "Fast" }, { k: "Specialist skills", v: "One at a time" }] }}
           />
@@ -419,10 +419,10 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             wide={[1]}
             rows={[
               ["Content and email", "60", "Steady", { v: "Open", to: "First hire", at: 1100, tone: "good", cue: true }],
-              ["Paid search", "20", "Steady", { v: "Open", to: "Specialist agency", at: 1700 }],
+              ["Paid search", "20", "Steady", { v: "Open", to: "Agency", at: 1700 }],
               ["Website rebuild", "—", "Burst", { v: "Open", to: "Project", at: 2300 }],
               ["Analytics setup", "—", "Burst", { v: "Open", to: "Freelancer", at: 2900 }],
-              ["Strategy and budget", "8", "Steady", { v: "Open", to: "Fractional leader", at: 3500 }],
+              ["Strategy, budget", "8", "Steady", { v: "Open", to: "Fractional", at: 3500 }],
             ]}
             formulas={[
               { cell: "D2", text: "Steady and over 40 hours → hire", at: 1100 },
@@ -475,9 +475,9 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             title="Last year's agency work, reassigned"
             meta="Same goals"
             columns={[
-              { name: "Specialist agency", cards: [card("Paid media", "Specialist agency", THEM, { arrive: 1000 })] },
-              { name: "Fractional leader", cards: [card("Plan and budget", "Fractional leader", THIRD, { arrive: 1500 })] },
-              { name: "In-house or freelance", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
+              { name: "Specialists", cards: [card("Paid media", "Specialists", THEM, { arrive: 1000 })] },
+              { name: "Fractional", cards: [card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
+              { name: "In-house", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
             ]}
             side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
           />

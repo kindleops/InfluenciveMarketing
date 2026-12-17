@@ -189,3 +189,9 @@
     display: none;
   }
 }
+/* On a phone-width window the line chip gives way to the app's name. */
+@container scene (max-width: 420px) {
+  .live {
+    display: none;
+  }
+}

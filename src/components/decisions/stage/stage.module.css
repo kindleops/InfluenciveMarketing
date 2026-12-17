@@ -418,4 +418,12 @@
   .stage {
     --st-h: 440px;
   }
+  /* Four scene names still read whole on the narrowest phones. */
+  .tab {
+    padding: 0 3px 6px;
+  }
+  .tabLabel {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
 }
