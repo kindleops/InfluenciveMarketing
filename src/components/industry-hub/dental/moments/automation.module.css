@@ -1,0 +1,37 @@
+.app {
+  --u-bg: #f3f4f1;
+  --u-ink: #1c2b27;
+  --u-soft: #52605b;
+  --u-line: rgb(28 43 39 / 0.1);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.count { color: var(--u-soft); }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; }
+.table, .seq { display: flex; flex-direction: column; padding: 8px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-width: 0; min-height: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--u-line); }
+.row:first-child { border-top: 0; }
+.who b { display: block; font-weight: 600; }
+.who small { font-size: 0.75rem; color: var(--u-soft); }
+.at { font-size: 0.75rem; color: var(--u-soft); text-align: right; }
+.bk { display: inline-flex; align-items: center; gap: 6px; color: #1f4d40; font-weight: 600; }
+.seq { gap: 10px; padding: 12px 16px; }
+.sh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--u-line); }
+.steps li:first-child { border-top: 0; }
+.day { font-size: 0.75rem; font-weight: 600; color: #2f6f5e; padding-top: 1px; }
+.stop { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border-radius: 8px; background: #eef5f1; color: #1f4d40; }
+.stop svg { flex: none; margin-top: 2px; }
+.ai { display: flex; gap: 6px; align-items: flex-start; margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+.ai svg { flex: none; margin-top: 2px; }
+
+@container moment (max-width: 600px) {
+  .count { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding: 10px; gap: 10px; }
+  .table { padding: 4px 12px; }
+  .row { padding: 7px 0; }
+  .row:nth-child(n + 4) { display: none; }
+  .seq { padding: 8px 12px; gap: 6px; }
+  .sh, .steps, .ai { display: none; }
+  .stop { font-size: 0.8125rem; }
+}

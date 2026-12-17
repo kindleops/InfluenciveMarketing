@@ -1,0 +1,41 @@
+/* A practice site in daylight: warm white, a deep sage, one serif for the practice's voice. */
+.app {
+  --u-bg: #fbfaf6;
+  --u-panel: #fbfaf6;
+  --u-ink: #1c2b27;
+  --u-soft: #52605b;
+  --u-line: rgb(28 43 39 / 0.1);
+  --u-accent: #2f6f5e;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.logo { font-family: var(--font-newsreader), Georgia, serif; font-size: 1.1875rem; color: #2f6f5e; }
+.phone { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.page { padding: 18px 28px 0; min-height: 0; overflow: hidden; }
+.kicker { font-size: 0.75rem; color: var(--u-soft); }
+.h { margin: 4px 0 14px; font-family: var(--font-newsreader), Georgia, serif; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; }
+.visit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.visit li { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.visit b { font-weight: 650; }
+.visit span { color: var(--u-soft); line-height: 1.45; }
+.sheet { margin: 0 14px; padding: 14px 18px 16px; border-radius: 14px 14px 0 0; background: #fff; box-shadow: 0 -1px 0 var(--u-line), 0 -18px 40px -24px rgb(28 43 39 / 0.45); }
+.sh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.slots { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.slot { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid rgb(28 43 39 / 0.2); background: #fff; font-weight: 550; }
+.slot[data-on] { background: #2f6f5e; border-color: #2f6f5e; color: #fff; }
+.ok { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: #1f4d40; font-weight: 550; }
+
+@container moment (max-width: 760px) {
+  .nav { display: none; }
+}
+@container moment (max-width: 600px) {
+  .phone { display: none; }
+  .page { padding: 12px 14px 0; }
+  .h { font-size: 1.3125rem; margin-bottom: 10px; }
+  .visit { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .visit li { padding: 8px 10px; gap: 2px; }
+  .visit li:nth-child(1) span, .visit li:nth-child(2) span { display: none; }
+  .sheet { margin: 0 8px; padding: 10px 12px 12px; }
+  .slot { min-height: 30px; padding: 0 10px; }
+  .slots .slot:nth-child(-n + 1) { display: none; }
+  .ok { margin-top: 8px; font-size: 0.8125rem; align-items: flex-start; }
+}

@@ -1,0 +1,36 @@
+.app {
+  --u-bg: #f3f4f1;
+  --u-ink: #1c2b27;
+  --u-soft: #52605b;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+}
+.mail { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px; min-height: 0; }
+.meta { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--u-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet { display: flex; flex-direction: column; gap: 8px; padding: 16px 22px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(28 43 39 / 0.08), 0 12px 30px -18px rgb(28 43 39 / 0.4); min-height: 0; overflow: hidden; }
+.logo { font-family: var(--font-newsreader), Georgia, serif; font-size: 1.125rem; color: #2f6f5e; padding-bottom: 8px; border-bottom: 1px solid rgb(28 43 39 / 0.08); }
+.big { font-family: var(--font-newsreader), Georgia, serif; font-size: 1.5rem; line-height: 1.15; }
+.copy { color: var(--u-soft); }
+.times { display: grid; gap: 6px; }
+.times span { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid rgb(28 43 39 / 0.18); font-weight: 550; }
+.times span[data-on] { background: #2f6f5e; border-color: #2f6f5e; color: #fff; }
+.fine { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+.side { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: #fff; border-left: 1px solid rgb(28 43 39 / 0.1); }
+.sh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 4px; }
+.stat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid rgb(28 43 39 / 0.08); }
+.stat span { color: var(--u-soft); }
+.stat b { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.key { padding: 9px 10px; margin: 0 -4px; border-radius: 8px; border-top: 0; background: #eef5f1; }
+.key span { color: #1f4d40; }
+.note { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .mail { padding: 10px; }
+  .meta, .fine { display: none; }
+  .sheet { padding: 12px 14px; gap: 6px; }
+  .big { font-size: 1.1875rem; }
+  .times span { min-height: 32px; }
+  .side { border-left: 0; border-top: 1px solid rgb(28 43 39 / 0.1); padding: 8px 12px; flex-direction: row; gap: 10px; }
+  .sh, .note, .stat:not(.key) { display: none; }
+  .stat { flex: 1; }
+}

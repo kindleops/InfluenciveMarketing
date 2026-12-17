@@ -1,0 +1,55 @@
+/* The week's schedule on heavy white stock: one column a day, each visit a card with its source and outcome. */
+.wk {
+  --c-ink: #1c2b27;
+  --c-soft: #52605b;
+  --c-line: rgb(28 43 39 / 0.1);
+  --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: 24px 26px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(28 43 39 / 0.06), -18px 30px 60px -32px rgb(40 60 50 / 0.4), -2px 4px 10px -4px rgb(40 60 50 / 0.12);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--c-line); }
+.house { font-family: var(--font-newsreader), Georgia, serif; font-size: 1.1875rem; color: #2f6f5e; }
+.count { font-size: 0.8125rem; color: var(--c-soft); }
+.count b { color: var(--c-ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+.filter {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(28 43 39 / 0.16);
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 200ms var(--c-ease), color 200ms var(--c-ease), border-color 200ms var(--c-ease);
+}
+.filter:hover { border-color: rgb(28 43 39 / 0.36); }
+.filter[aria-pressed="true"] { background: #2f6f5e; border-color: #2f6f5e; color: #fff; }
+.filter:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.day { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dn { font-size: 0.75rem; font-weight: 600; color: var(--c-soft); padding-bottom: 4px; border-bottom: 1px solid var(--c-line); }
+.chip { display: grid; gap: 1px; padding: 8px 9px; border-radius: 8px; background: #eef5f1; border-left: 3px solid #2f6f5e; transition: background-color 300ms var(--c-ease), border-color 300ms var(--c-ease); }
+.chip b { font-size: 0.8125rem; font-weight: 600; }
+.chip small { font-size: 0.75rem; color: #1f4d40; }
+.chip[data-out="Thinking it over"] small { color: #6b4708; }
+.chip[data-dim] { background: #f6f6f3; border-left-color: #d3d6d1; }
+.chip[data-dim] b, .chip[data-dim] small { color: #676e6a; font-weight: 450; }
+.foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--c-line); font-family: var(--hub-serif, var(--font-sans)); font-style: italic; font-size: 1.0625rem; color: #2c3b37; }
+
+.wk[data-stage="armed"] .day { opacity: 0; }
+.wk[data-stage="seen"] .day { animation: line 420ms var(--c-ease) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes line { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .wk[data-stage] .day { animation: none; opacity: 1; }
+  .chip, .filter { transition: none; }
+}
+@media (max-width: 640px) {
+  .wk { padding: 18px 16px 16px; }
+  .filter { min-height: 44px; }
+  .days { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+}
