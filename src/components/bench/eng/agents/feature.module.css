@@ -1,0 +1,183 @@
+/* "Set the limits": a policy file beside its test run, on cool white. */
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 14px;
+  background: linear-gradient(158deg, #fbfcfd 0%, #f3f5f8 42%, #e8ebf0 100%);
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+  overflow: hidden;
+}
+.policy {
+  margin: 0;
+  padding: 22px 24px 26px;
+  border: 0;
+  min-width: 0;
+}
+.head {
+  float: left;
+  width: 100%;
+  padding: 0 0 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgb(16 22 34 / 0.12);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.tools.tools {
+  clear: both;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tool {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(16 22 34 / 0.065);
+  cursor: pointer;
+}
+.tool input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgb(16 22 34 / 0.2);
+  transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tool input:checked + .switch {
+  background: #15161a;
+}
+.tool input:checked + .switch::after {
+  transform: translateX(14px);
+}
+.tool input:focus-visible + .switch {
+  outline: 2px solid #2f45c8;
+  outline-offset: 2px;
+}
+.toolText {
+  display: grid;
+  line-height: 1.35;
+}
+.toolText code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-weight: 560;
+}
+.toolText span {
+  font-size: 0.875rem;
+  color: #4a4d55;
+}
+.limit {
+  margin-top: 22px;
+}
+
+.tests {
+  padding: 22px 24px 24px;
+  border-left: 1px solid rgb(16 22 34 / 0.1);
+  background: rgb(255 255 255 / 0.6);
+  min-width: 0;
+}
+.results.results {
+  clear: both;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.result {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(16 22 34 / 0.07);
+  transition: box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ask {
+  font-size: 0.9375rem;
+  font-weight: 520;
+}
+.outcome {
+  display: grid;
+  gap: 1px;
+  padding-left: 12px;
+  border-left: 3px solid #1f7a4a;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #3a3c42;
+  transition: border-color 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.outcome b {
+  color: #1f7a4a;
+  font-weight: 600;
+}
+.result[data-state="wait"] .outcome {
+  border-color: #2f45c8;
+}
+.result[data-state="wait"] .outcome b {
+  color: #2f45c8;
+}
+.result[data-state="person"] .outcome {
+  border-color: #9a4a06;
+}
+.result[data-state="person"] .outcome b {
+  color: #8a4205;
+}
+.result[data-state="blocked"] .outcome {
+  border-color: #a63a12;
+}
+.result[data-state="blocked"] .outcome b {
+  color: #a63a12;
+}
+@media (max-width: 860px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tests {
+    border-left: 0;
+    border-top: 1px solid rgb(16 22 34 / 0.1);
+  }
+}
+@media (max-width: 640px) {
+  .policy,
+  .tests {
+    padding: 16px 16px 18px;
+  }
+  .result {
+    padding: 10px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::after,
+  .outcome {
+    transition: none;
+  }
+}
