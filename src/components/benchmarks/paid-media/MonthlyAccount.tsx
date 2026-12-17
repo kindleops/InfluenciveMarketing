@@ -1,11 +1,14 @@
 import { brand } from "@/config/brand";
 import { archivo } from "@/components/stage3/fonts";
+import { AccountStage } from "./AccountStage";
 import s from "./account.module.css";
 
 /*
  * The lower page's one artefact: the monthly account a client receives, for
  * the same fictional brand as the board in the hero. Two lines that matter:
- * what the platforms claimed, and what the orders show.
+ * what the platforms claimed, and what the orders show. It is staged on
+ * the previous month's sheet, and its bar settles from the claim to the
+ * orders when first seen (AccountStage).
  *
  * The figures reconcile with the board's week 6 (an August at $1,800 a day):
  *   Meta: story $520 + feed $860 = $1,380 a day, $42,780 for the month
@@ -51,40 +54,75 @@ function Group({ title, rows, strong }: { title: string; rows: Row[]; strong?: b
   );
 }
 
-export function MonthlyAccount() {
-  const spend = sum(ORDERS).spend;
-  const gap = sum(CLAIMED).purchases - sum(ORDERS).purchases;
+/** Last month's sheet, under this month's: only its top edge shows. */
+function JulySheet() {
   return (
-    <article className={`${s.sheet} ${archivo.variable}`} aria-label="Hesper, paid media account for August">
-      <header className={s.head}>
+    <div className={`${s.sheet} ${s.sheetUnder}`}>
+      <div className={s.head}>
         <p className={s.mark}>HESPER</p>
         <p className={s.meta}>
-          <span>Paid media, August</span>
-          <span>Prepared by {brand.name}, 2 September</span>
+          <span>Paid media, July</span>
         </p>
-      </header>
+      </div>
+      <div className={s.ghost}>
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  );
+}
 
-      <p className={s.spend}>
-        <span>Spent</span>
-        <span>{`$${n(spend)}`}</span>
-      </p>
+export function MonthlyAccount() {
+  const spend = sum(ORDERS).spend;
+  const claimed = sum(CLAIMED).purchases;
+  const found = sum(ORDERS).purchases;
+  const gap = claimed - found;
+  return (
+    <AccountStage under={<JulySheet />}>
+      <article className={`${s.sheet} ${s.sheetTop} ${archivo.variable}`} aria-label="Hesper, paid media account for August">
+        <header className={s.head}>
+          <p className={s.mark}>HESPER</p>
+          <p className={s.meta}>
+            <span>Paid media, August</span>
+            <span>Prepared by {brand.name}, 2 September</span>
+          </p>
+        </header>
 
-      <table className={s.table}>
-        <caption className="sr-only">Purchases in August as the ad platforms counted them, and as the order data shows them</caption>
-        <thead>
-          <tr>
-            <td />
-            <th scope="col">Purchases</th>
-            <th scope="col">Cost each</th>
-          </tr>
-        </thead>
-        <Group title="Claimed by the platforms" rows={CLAIMED} />
-        <Group title="Found in your orders" rows={ORDERS} strong />
-      </table>
+        <p className={s.spend}>
+          <span>Spent</span>
+          <span>{`$${n(spend)}`}</span>
+        </p>
 
-      <p className={s.foot}>
-        {`${n(gap)} claimed purchases were counted by both platforms or had no order behind them. September’s budget is set from your orders.`}
-      </p>
-    </article>
+        <div className={s.recon} aria-hidden="true">
+          <div className={s.reconBar}>
+            <span className={s.reconClaim} />
+            <span className={s.reconFound} style={{ ["--found" as string]: (found / claimed).toFixed(4) }} />
+          </div>
+          <p className={s.reconLabels}>
+            <span>{`${n(found)} in your orders`}</span>
+            <span>{`${n(gap)} without an order`}</span>
+          </p>
+        </div>
+
+        <table className={s.table}>
+          <caption className="sr-only">Purchases in August as the ad platforms counted them, and as the order data shows them</caption>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">Purchases</th>
+              <th scope="col">Cost each</th>
+            </tr>
+          </thead>
+          <Group title="Claimed by the platforms" rows={CLAIMED} />
+          <Group title="Found in your orders" rows={ORDERS} strong />
+        </table>
+
+        <p className={s.foot}>
+          {`${n(gap)} claimed purchases were counted by both platforms or had no order behind them. September’s budget is set from your orders.`}
+        </p>
+      </article>
+    </AccountStage>
   );
 }

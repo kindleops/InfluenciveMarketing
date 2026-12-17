@@ -102,7 +102,7 @@ export default function PaidMediaServicePage() {
           <div className={a.spread}>
             <div className={a.intro}>
               <h2 id="account-title" className={a.h2}>
-                Ad platforms grade their own homework.
+                Ad platforms grade <span className={a.serif}>their own homework.</span>
               </h2>
               <p className={a.body}>
                 Each platform counts the sales it can claim, and one order is often claimed twice. We check every claim against your orders and steer by what is really there.
