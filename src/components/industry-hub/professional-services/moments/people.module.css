@@ -1,0 +1,39 @@
+/* The firm's site: paper white, oxblood, the reading serif for the word and the questions. */
+.app {
+  --p-bg: #faf8f4;
+  --p-ink: #221c1a;
+  --p-soft: #5f5753;
+  --p-line: #e4ded6;
+  --p-accent: #6e2a26;
+}
+.word { font-family: var(--w-brand, serif); font-size: 1.375rem; font-weight: 500; letter-spacing: 0.01em; color: #6e2a26; }
+.menu { display: flex; gap: 18px; color: var(--p-soft); }
+.body { display: flex; flex-direction: column; gap: 12px; padding: 18px 22px; min-height: 0; overflow: hidden; }
+.h { font-family: var(--w-brand, serif); font-size: 1.75rem; line-height: 1.1; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter { position: relative; isolation: isolate; display: inline-grid; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #cfc6bc; font-size: 0.75rem; font-weight: 600; }
+.filter i, .filter[data-on] { background: #f1e4e1; border-color: #b98a83; }
+.filter i { position: absolute; inset: -1px; z-index: -1; border-radius: 999px; border: 1px solid #b98a83; }
+.count { margin-left: 6px; font-size: 0.75rem; color: var(--p-soft); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); align-items: start; }
+.card[data-first] { border-color: #b98a83; }
+.portrait { display: grid; place-items: center; width: 52px; height: 60px; border-radius: 4px; background: linear-gradient(170deg, #d9cfc5, #b8aa9c); color: #3b302b; font-family: var(--w-brand, serif); font-size: 1.125rem; }
+.who { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; min-width: 0; }
+.who small { font-size: 0.75rem; color: var(--p-soft); }
+.line { margin-top: 4px; }
+.book { grid-column: 2; justify-self: start; margin-top: 2px; }
+
+@container moment (max-width: 600px) {
+  .menu { display: none; }
+  .body { padding: 10px 12px; gap: 8px; }
+  .h { font-size: 1.25rem; }
+  .count { display: none; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .card { grid-template-columns: 40px minmax(0, 1fr); padding: 9px 10px; gap: 10px; }
+  .portrait { width: 40px; height: 46px; font-size: 0.9375rem; }
+  .card:nth-child(n + 3) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .line { display: none; }
+}

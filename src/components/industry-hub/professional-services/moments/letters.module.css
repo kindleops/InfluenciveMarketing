@@ -1,0 +1,56 @@
+/* A desk: three documents fanned, the proposal on top, a spec card beside them. */
+.desk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  background: #e6e1d9;
+  color: #2b2421;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.fan { position: relative; height: 100%; min-height: 0; }
+.doc { position: absolute; display: flex; flex-direction: column; gap: 8px; width: 46%; aspect-ratio: 8.5 / 11; max-height: 92%; padding: 18px 18px; border-radius: 2px; background: #fdfbf7; box-shadow: 0 1px 0 #fff inset, 0 18px 34px -22px rgb(40 30 25 / 0.55), 0 2px 5px rgb(40 30 25 / 0.12); overflow: hidden; }
+.memo { left: 2%; top: 6%; rotate: -4deg; }
+.letter { left: 26%; top: 2%; rotate: 1.5deg; }
+.proposal { left: 50%; top: 8%; rotate: 4deg; padding: 0; background: #2b2421; color: #efe8de; }
+.lift { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 24px 20px; }
+.mark { font-family: var(--w-brand, serif); font-size: 1rem; font-weight: 500; color: #6e2a26; border-bottom: 1.5px solid #6e2a26; padding-bottom: 6px; }
+.markLight { font-family: var(--w-brand, serif); font-size: 1.125rem; font-weight: 500; color: #efe8de; }
+.kind { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6b605a; }
+.docTitle { font-family: var(--w-brand, serif); font-size: 1rem; line-height: 1.25; }
+.lines { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.lines span { height: 4px; border-radius: 2px; background: #e2dbd2; }
+.lines span:nth-child(odd) { width: 88%; }
+.sign { margin-top: auto; padding-top: 4px; border-top: 1px solid #8f847c; width: 60%; font-size: 0.75rem; color: #6b605a; }
+.rule { width: 40px; height: 2px; background: #c9776d; }
+.propTitle { font-family: var(--w-brand, serif); font-size: 1.5rem; line-height: 1.12; margin-top: auto; }
+.propFor { font-size: 0.75rem; color: #d9cfc4; }
+.spec { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 8px; background: #fdfbf7; box-shadow: 0 12px 26px -20px rgb(40 30 25 / 0.5); }
+.face { font-family: var(--w-brand, serif); font-size: 2rem; line-height: 1; }
+.specLine { font-size: 0.75rem; color: #5a504a; line-height: 1.45; }
+.swatches { display: flex; gap: 6px; }
+.swatches span { width: 34px; height: 34px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+
+@container moment (max-width: 600px) {
+  .desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+  .doc { width: 54%; padding: 12px; }
+  .memo { left: 0; }
+  .letter { left: 20%; }
+  .proposal { left: 44%; }
+  .lift { padding: 16px 14px; }
+  .propTitle { font-size: 1.125rem; }
+  .docTitle { font-size: 0.8125rem; }
+  .spec { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; gap: 6px 12px; }
+  .spec > p:first-child, .spec > p:last-child { display: none; }
+  .face { font-size: 1.25rem; }
+}
+@container moment (max-width: 340px) {
+  .memo { display: none; }
+  .letter { left: 0; }
+  .proposal { left: 40%; }
+  .specLine { display: none; }
+}

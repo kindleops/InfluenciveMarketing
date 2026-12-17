@@ -1,0 +1,32 @@
+/* An email tool: segments down the side, the version for the chosen one beside them. */
+.app {
+  --p-bg: #f4f3f1;
+  --p-ink: #241f1d;
+  --p-soft: #5e5651;
+  --p-line: #e0dbd4;
+}
+.body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.segments { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.seg { position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--p-line); font-weight: 600; }
+.seg i { position: absolute; inset: -1px; z-index: -1; border-radius: 8px; background: #fff; border: 1.5px solid #6e2a26; }
+.seg small { font-size: 0.75rem; font-weight: 500; color: var(--p-soft); white-space: nowrap; }
+.rule { margin-top: 6px; font-size: 0.75rem; color: var(--p-soft); line-height: 1.45; }
+.mail { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 10px; background: #fdfbf7; border: 1px solid var(--p-line); box-shadow: 0 12px 30px -20px rgb(40 30 25 / 0.35); line-height: 1.55; min-width: 0; }
+.from { font-family: var(--w-brand, serif); font-size: 1.125rem; font-weight: 500; color: #6e2a26; padding-bottom: 8px; border-bottom: 1.5px solid #6e2a26; }
+.version { display: flex; flex-direction: column; gap: 8px; }
+.subject { font-family: var(--w-brand, serif); font-size: 1.5rem; line-height: 1.15; }
+.sig { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .segments { flex-direction: row; flex-wrap: wrap; }
+  .segments > p { display: none; }
+  .seg { min-height: 34px; }
+  .seg small, .seg:nth-of-type(3) { display: none; }
+  .mail { padding: 12px 14px; gap: 6px; font-size: 0.75rem; }
+  .subject { font-size: 1.125rem; }
+}
+@container moment (max-width: 340px) {
+  .sig { display: none; }
+}

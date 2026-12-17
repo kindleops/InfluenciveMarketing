@@ -1,0 +1,39 @@
+/* An ad platform's search terms report, the live ad beneath. */
+.app {
+  --p-bg: #f5f6f8;
+  --p-ink: #1d2025;
+  --p-soft: #575d66;
+  --p-line: #dfe2e7;
+  --p-accent: #1f57c3;
+}
+.body { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px; min-height: 0; overflow: hidden; }
+.table { display: flex; flex-direction: column; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); overflow: hidden; }
+.head, .row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 70px 70px; gap: 10px; padding: 9px 14px; align-items: center; }
+.head { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); background: #f8f9fa; border-bottom: 1px solid var(--p-line); }
+.row { border-bottom: 1px solid var(--p-line); font-variant-numeric: tabular-nums; }
+.row > span:not(:first-child), .head > span:not(:first-child) { text-align: right; }
+.row[data-bad] { background: #fdf6f5; }
+.term { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.neg { padding: 1px 7px; border-radius: 5px; background: #8d2a22; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; }
+.note { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.ok { color: #1e5a36; }
+.ad { padding: 12px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); line-height: 1.4; }
+.sponsored { font-size: 0.75rem; font-weight: 600; color: #3b4048; }
+.headline { color: #1a0dab; font-size: 1rem; }
+.desc { color: #4a4f57; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { padding: 10px; gap: 8px; }
+  .head, .row { grid-template-columns: minmax(0, 1fr) 54px; padding: 7px 10px; }
+  .head > span:nth-child(2), .row > span:nth-child(2), .head > span:nth-child(3), .row > span:nth-child(3) { display: none; }
+  .term { white-space: normal; flex-wrap: wrap; gap: 2px 8px; }
+  .actions { padding: 8px 10px; }
+  .desc { display: none; }
+  .ad { padding: 9px 12px; }
+  .headline { font-size: 0.875rem; }
+}
+@container moment (max-width: 340px) {
+  .ad { display: none; }
+}

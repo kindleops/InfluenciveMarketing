@@ -1,0 +1,25 @@
+/*
+ * The professional services hub's own light and accent, set from the page class over
+ * the shared hub: a paper-white reading light in place of hospitality's lamplight,
+ * and the offer card picked out in Wexcombe's oxblood.
+ * Only colors and the offer's face change; the layout is the hub's.
+ */
+.page {
+  --t-accent: 222 160 150;
+}
+.page :global(#offer) h3 { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry]::before { border-color: rgb(var(--t-accent) / 0.16); }
+.page :global(#offer) [data-entry] {
+  background:
+    radial-gradient(60% 70% at 50% -10%, rgb(var(--t-accent) / 0.1), rgb(var(--t-accent) / 0) 70%),
+    linear-gradient(180deg, #1c1716, #141111);
+}
+.page :global(#offer) h2 { color: #f5ece8; }
+.page :global(#offer) a[data-service]::after { background: rgb(var(--t-accent) / 0.5); }
+.page :global(#offer) [data-entry] b { color: rgb(var(--t-accent)); }
+.page :global(#offer) [data-entry] button { border-color: rgb(var(--t-accent) / 0.3); color: #f5ece8; }
+/* The card set in Wexcombe's own face, as its letters are. */
+.page :global(#offer) h2,
+.page :global(#offer) h3 { font-family: var(--w-brand, var(--font-sans)); font-style: normal; }
+.page :global(#offer) h2 { font-weight: 400; letter-spacing: -0.01em; }
+.page :global(#offer) h3 { font-size: 1.5rem; font-weight: 400; }

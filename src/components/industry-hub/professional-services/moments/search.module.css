@@ -1,0 +1,37 @@
+/* A search page: the answer and the result on the left, the offices on the right. */
+.app {
+  --p-bg: #ffffff;
+  --p-ink: #1f2125;
+  --p-soft: #5b5f66;
+  --p-line: #e3e4e7;
+}
+.query { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid #dfe1e5; box-shadow: 0 1px 4px rgb(0 0 0 / 0.06); max-width: 520px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; padding: 14px 20px; min-height: 0; overflow: hidden; }
+.main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.answer { display: flex; flex-direction: column; gap: 7px; padding: 14px 16px; border-radius: 14px; background: #f4f5f7; line-height: 1.5; }
+.label { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.cite { display: inline-flex; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #6e2a26; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.result { display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
+.crumb { font-size: 0.75rem; color: #3c4043; }
+.title { color: #1a0dab; font-size: 1.0625rem; }
+.snip { color: #4d5156; }
+.offices { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.map { position: relative; height: 130px; border-radius: 10px; background: #e9ece6; overflow: hidden; }
+.river { position: absolute; left: 30%; top: -20%; width: 14px; height: 140%; background: #b9cfe0; rotate: 18deg; border-radius: 8px; }
+.pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #8a8f96; border: 2px solid #fff; translate: -50% -100%; }
+.pin[data-on] { width: 22px; height: 22px; background: #6e2a26; }
+.office { display: flex; flex-direction: column; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--p-line); line-height: 1.35; }
+.office span { font-size: 0.75rem; color: var(--p-soft); }
+.office[data-near] { border-color: #b98a83; background: #fbf5f3; }
+
+@container moment (max-width: 600px) {
+  .query { padding: 6px 12px; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .answer { padding: 10px 12px; font-size: 0.75rem; }
+  .answer > p:nth-child(2) { display: none; }
+  .snip, .map, .office:nth-of-type(n + 3) { display: none; }
+  .title { font-size: 0.9375rem; }
+}
+@container moment (max-width: 340px) {
+  .offices { display: none; }
+}

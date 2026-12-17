@@ -1,0 +1,46 @@
+/* A practice report: horizontal bars, the model switch in the bar above. */
+.app {
+  --p-bg: #f6f4f1;
+  --p-ink: #16191c;
+  --p-soft: #565c63;
+  --p-line: #dfe2e6;
+}
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: #e9ebee; }
+.opt { position: relative; isolation: isolate; display: inline-grid; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; }
+.opt i { position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 22px; min-height: 0; overflow: hidden; }
+.row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 58px; gap: 14px; align-items: center; }
+.name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plot { position: relative; height: 22px; }
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--w2) * 100%);
+  border-radius: 3px;
+  background: #8e959c;
+  transform-origin: left center;
+  animation-name: fgrow, fswing;
+  animation-duration: var(--d, 600ms), 600ms;
+  animation-delay: var(--at), var(--sw);
+  animation-fill-mode: both;
+}
+.bar[data-up] { background: #6e2a26; }
+@keyframes fgrow { from { scale: 0 1; } }
+@keyframes fswing { from { width: calc(var(--w1) * 100%); } }
+.value { justify-self: end; font-weight: 650; font-variant-numeric: tabular-nums; }
+.foot { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--p-line); font-weight: 600; color: #5a231f; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .top { padding: 0 10px; gap: 8px; }
+  .top > span:first-child { display: none; }
+  .seg { margin-left: 0; }
+  .body { padding: 12px; gap: 8px; justify-content: flex-start; }
+  .row { grid-template-columns: minmax(0, 1fr) 52px; grid-template-rows: auto auto; gap: 3px 10px; }
+  .plot { grid-column: 1; grid-row: 2; height: 12px; }
+  .value { grid-column: 2; grid-row: 1 / 3; }
+  .foot { font-size: 0.75rem; margin-top: 2px; padding-top: 8px; }
+}
+@container moment (max-width: 340px) {
+  .row:nth-child(5) { display: none; }
+}

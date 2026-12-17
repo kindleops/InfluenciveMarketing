@@ -1,0 +1,37 @@
+/* The client portal, in the firm's paper and oxblood, with the service's log beside it. */
+.app {
+  --p-bg: #faf8f4;
+  --p-ink: #241f1d;
+  --p-soft: #5e5651;
+  --p-line: #e4ded6;
+  --p-accent: #6e2a26;
+}
+.word { font-family: var(--w-brand, serif); font-size: 1.25rem; font-weight: 500; color: #6e2a26; }
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.reqs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.req { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.req:not([data-open]) { flex-direction: row; justify-content: space-between; align-items: center; }
+.req[data-open] { border-color: #b98a83; }
+.what { font-weight: 600; }
+.done { font-size: 0.75rem; color: #1e5a36; font-weight: 600; white-space: nowrap; }
+.drop { display: grid; place-items: center; min-height: 64px; border-radius: 8px; border: 1.5px dashed #b9aea4; background: #fbf8f4; font-size: 0.75rem; color: var(--p-soft); font-weight: 600; }
+.file { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 64px; padding: 0 12px; border-radius: 8px; background: #f5efe9; font-size: 0.75rem; font-weight: 600; }
+.bar { display: block; height: 5px; border-radius: 3px; background: #e5dcd2; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #6e2a26; }
+.closed { font-size: 0.75rem; font-weight: 600; color: #1e5a36; }
+.log { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 10px; background: #211c1b; color: #e3dbd3; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; min-width: 0; }
+.log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.logHead { color: #c7b9ad; margin-bottom: 4px; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .reqs > p:first-child, .req:nth-of-type(1) { display: none; }
+  .req { padding: 9px 12px; }
+  .drop, .file { min-height: 48px; }
+  .log { padding: 9px 12px; gap: 3px; }
+  .logHead, .log p:nth-child(-n + 3) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .log { display: none; }
+}
