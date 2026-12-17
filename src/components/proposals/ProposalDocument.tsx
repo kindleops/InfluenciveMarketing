@@ -3,6 +3,7 @@ import type { ProposalContent } from "@/server/proposals";
 import { MODULES, proposalTotal } from "@/server/proposals";
 import { brand } from "@/config/brand";
 import { Ascent } from "@/components/brand/Ascent";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { SectionIndex } from "./SectionIndex";
 import { CADENCE_LABEL, amount, longDate, paragraphs, visibleParts, type SectionId } from "./model";
 import s from "./document.module.css";
@@ -52,7 +53,7 @@ export function ProposalDocument({
 
       <header className={s.cover}>
         <div className={s.coverMotif} aria-hidden="true" data-noprint="">
-          <Ascent variant="mark" />
+          <BrandMark size={28} />
         </div>
         <p className={s.eyebrow}>
           <span>Proposal</span>

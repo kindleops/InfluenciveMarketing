@@ -12,6 +12,10 @@
 > "approved homepage", "Stage 3", "Wave 0 to 5" or "evolution of `/preview/home`", treat it
 > as history. "/" is the **original** homepage again, refined, with the original header and
 > footer on every public page.
+>
+> **16 Dec 2026: brand identity is final.** The founder approved Lumen Ray + Axis. See
+> `/HANDOFF.md` and `brand/GUIDELINES.md` before touching anything brand-related. Do not
+> reopen creative exploration.
 
 You are continuing the Ascervon engagement from a previous Claude account. Everything needed
 to continue is in this folder, in `docs/phase-ii/`, in `docs/creative-phase-ii/` and in the

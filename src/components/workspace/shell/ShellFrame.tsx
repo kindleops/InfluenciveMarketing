@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Ascent } from "@/components/brand/Ascent";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { Icon } from "@/components/portal/ui/Icon";
 import { Menu } from "@/components/portal/ui/Menu";
 import { Dialog } from "@/components/portal/ui/Dialog";
@@ -253,7 +253,7 @@ export function ShellFrame({
       <aside className={s.side} aria-label="Workspace">
         <div className={s.sideHead}>
           <Link href="/workspace" className={s.brand} aria-label={`${org} workspace home`}>
-            <Ascent variant="mark" className={s.mark} />
+            <BrandMark size={22} className={s.mark} />
             <span className={s.brandText}>
               {org}
               <small>Workspace</small>
@@ -279,7 +279,7 @@ export function ShellFrame({
       <div className={s.frame}>
         <header className={s.top}>
           <Link href="/workspace" className={s.topBrand} aria-label={`${org} workspace home`}>
-            <Ascent variant="mark" className={s.topMark} />
+            <BrandMark size={22} className={s.topMark} />
           </Link>
           <nav aria-label="Breadcrumb" className={s.crumbs}>
             <ol role="list">

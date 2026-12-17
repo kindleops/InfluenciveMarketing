@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/server/db";
 import { staffCount } from "@/server/auth/users";
 import { currentActor } from "@/server/next/auth";
-import { Ascent } from "@/components/brand/Ascent";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { AuthForm } from "@/components/workspace/AuthForm";
 import { signIn } from "../auth-actions";
 import { brand } from "@/config/brand";
@@ -22,7 +22,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <main className={s.page}>
       <div className={s.card}>
-        <Ascent variant="mark" className={s.mark} />
+        <BrandMark size={36} className={s.mark} />
         <div>
           <h1 className={s.title}>{brand.name} workspace</h1>
           <p className={s.lead}>Studio staff only. Clients sign in to the client portal.</p>

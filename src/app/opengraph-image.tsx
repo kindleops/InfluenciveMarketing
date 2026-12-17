@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/config/brand";
-import { MARK_PATHS } from "@/components/brand/mark";
+import { LOCKUP } from "@/components/brand/mark";
 import { BEAM, EXIT, RAYS, START, plane } from "@/components/brand/ascent-geometry";
 
 export const alt = `${brand.name} — ${brand.positioning}`;
@@ -24,13 +24,9 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 34, letterSpacing: -1.5, fontWeight: 500 }}>
-          <svg width="38" height="38" viewBox="0 0 24 24">
-            <path d={MARK_PATHS.rear} fill="#ece8e1" fillOpacity="0.45" />
-            <path d={MARK_PATHS.front} fill="#ece8e1" />
-          </svg>
-          {brand.name}
-        </div>
+        <svg width={Math.round((44 * Number(LOCKUP.viewBox.split(" ")[2])) / Number(LOCKUP.viewBox.split(" ")[3]))} height="44" viewBox={LOCKUP.viewBox}>
+          <path d={LOCKUP.d} fill="#ece8e1" fillRule="evenodd" />
+        </svg>
         {/* The Ascent: three planes, one refracted beam. */}
         <svg width="520" height="390" viewBox="0 0 400 300" style={{ position: "absolute", right: 40, top: 110 }}>
           <defs>

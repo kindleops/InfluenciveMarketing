@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { brand } from "@/config/brand";
-import { Ascent } from "@/components/brand/Ascent";
+import { Wordmark } from "@/components/brand/BrandMark";
 import "@/components/proposals/print.css";
 import s from "@/components/proposals/client.module.css";
 
@@ -31,8 +31,7 @@ export default async function ProposalRoot({ children }: { children: React.React
       </a>
       <header className={s.topbar}>
         <span className={s.brand}>
-          <Ascent variant="mark" className={s.brandMark} />
-          {brand.name}
+          <Wordmark size={24} />
         </span>
         <span className={s.private}>Private proposal</span>
       </header>
