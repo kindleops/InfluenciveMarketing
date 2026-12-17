@@ -7,6 +7,8 @@ import { emit } from "./events";
 import { assertStaff } from "./crm";
 import { deriveFindings } from "./audit-findings";
 import type { AuditFinding, PassedCheck } from "./audit-findings";
+import { SCAN_MAX_CHARS, linkRel, metaTag, scanHtml, tagsNamed, type ScannedPage } from "./html-scan";
+import { sameSite } from "./net/site";
 
 /**
  * Business audit — public digital presence only.
@@ -49,9 +51,9 @@ const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT = 10_000;
 
 /** Syntactic + DNS check used before queueing an audit. Connection-time checks happen in safeFetch. */
-export async function assertPublicUrl(raw: string): Promise<URL> {
-  const url = checkUrl(raw);
-  if (allowedPrivateHosts().includes(url.host)) return url;
+export async function assertPublicUrl(raw: string, privateHosts: string[] = allowedPrivateHosts()): Promise<URL> {
+  const url = checkUrl(raw, privateHosts);
+  if (privateHosts.includes(url.host)) return url;
   const host = url.hostname.replace(/^\[|\]$/g, "");
   if (isIP(host)) return url;
   const addrs = await resolveAll(host);
@@ -68,6 +70,18 @@ export async function assertPublicUrl(raw: string): Promise<URL> {
 export type AuditOptions = {
   timeoutMs?: number;
   maxBytes?: number;
+  /** Stops every read still to come or in flight. */
+  signal?: AbortSignal;
+  /** Requests the whole audit may make, redirects included. */
+  maxRequests?: number;
+  /** host:port pairs allowed despite being private (see safeFetch); defaults to allowedPrivateHosts(). */
+  privateHosts?: string[];
+  /**
+   * Read only the site itself: the homepage is "/" on the site's origin (after
+   * robots.txt's redirects, when they stay on the same site), and a sitemap
+   * declared in robots.txt is read only when it is on the same site.
+   */
+  sameSiteOnly?: boolean;
   /** Called after each of the three reads, in order, with what it found. */
   onRead?: (read: AuditRead) => void;
 };
@@ -77,17 +91,15 @@ export type AuditRead =
   | { file: "sitemap"; ok: boolean; ms: number; status: number | null; urls: number | null };
 
 /** One bounded, SSRF-guarded GET (see src/server/net/safeFetch.ts). */
-async function get(url: URL, o: AuditOptions = {}): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
-  const r = await safeFetch(url, { timeoutMs: o.timeoutMs ?? TIMEOUT, maxBytes: o.maxBytes ?? MAX_BYTES, userAgent: UA });
+async function get(url: URL, o: AuditOptions & { budget?: { left: number } } = {}): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
+  const r = await safeFetch(url, { timeoutMs: o.timeoutMs ?? TIMEOUT, maxBytes: o.maxBytes ?? MAX_BYTES, userAgent: UA, signal: o.signal, budget: o.budget, privateHosts: o.privateHosts });
   return { res: { status: r.status, ok: r.status >= 200 && r.status < 300, headers: new Headers(r.headers) }, body: r.body, url: r.url, ms: r.ms };
 }
 
-const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1] ?? null;
-const metaContent = (html: string, key: string) => {
-  const tag = html.match(new RegExp(`<meta[^>]+(?:name|property)\\s*=\\s*["']${key}["'][^>]*>`, "i"))?.[0];
-  return tag ? attr(tag, "content") : null;
+const metaContent = (doc: ScannedPage, key: string) => {
+  const t = metaTag(doc, key);
+  return t && "content" in t.attrs ? t.attrs.content : null;
 };
-const textOf = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 const TECH: { name: string; test: RegExp }[] = [
   { name: "Next.js", test: /\/_next\/|__NEXT_DATA__/ },
@@ -99,33 +111,37 @@ const TECH: { name: string; test: RegExp }[] = [
   { name: "HubSpot", test: /js\.hs-scripts\.com|hs-analytics|hsforms/ },
   { name: "Google Tag Manager", test: /googletagmanager\.com\/gtm\.js/ },
   { name: "Google Analytics", test: /google-analytics\.com|gtag\/js/ },
-  { name: "Meta Pixel", test: /connect\.facebook\.net\/[^"']*fbevents/ },
+  { name: "Meta Pixel", test: /connect\.facebook\.net\/[^"'\s<>]{0,200}fbevents/ },
   { name: "Intercom", test: /widget\.intercom\.io/ },
   { name: "Calendly", test: /calendly\.com/ },
   { name: "Stripe", test: /js\.stripe\.com/ },
   { name: "React", test: /react(-dom)?(\.production)?(\.min)?\.js|data-reactroot/ },
 ];
 
-export function analyze(requestedUrl: string, finalUrl: string, html: string, http: AuditResult["http"], robots: AuditResult["robots"], sitemap: AuditResult["sitemap"]): AuditResult {
-  const head = html.slice(0, 200_000);
+export function analyze(requestedUrl: string, finalUrl: string, fullHtml: string, http: AuditResult["http"], robots: AuditResult["robots"], sitemap: AuditResult["sitemap"]): AuditResult {
+  // Everything below reads the scanned page or a bounded prefix, so the work is linear in SCAN_MAX_CHARS at most.
+  const html = fullHtml.slice(0, SCAN_MAX_CHARS);
+  const doc = scanHtml(html);
   const host = new URL(finalUrl).host;
-  const title = textOf(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "") || null;
-  const description = metaContent(head, "description");
-  const canonicalTag = head.match(/<link[^>]+rel\s*=\s*["']canonical["'][^>]*>/i)?.[0];
-  const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => textOf(m[1])).filter(Boolean).slice(0, 5);
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const links = [...html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["']/gi)].map((m) => m[1]);
+  const title = doc.title?.text || null;
+  const description = metaContent(doc, "description");
+  const canonicalTag = linkRel(doc, "canonical");
+  const h1 = doc.headings.filter((h) => h.level === 1).map((h) => h.text).filter(Boolean).slice(0, 5);
+  const imgs = tagsNamed(doc, "img");
+  const links = doc.anchors.map((a) => (a.tag.attrs.href ?? "").trim()).filter((l) => l && !l.startsWith("#"));
   let internal = 0;
   let external = 0;
   for (const l of links) {
     try {
       const u = new URL(l, finalUrl);
-      if (u.protocol.startsWith("http")) u.host === host ? internal++ : external++;
+      if (!u.protocol.startsWith("http")) continue;
+      if (sameSite(u.host, host)) internal++;
+      else external++;
     } catch {}
   }
-  const jsonLdTypes = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].flatMap((m) => {
+  const jsonLdTypes = doc.ldJson.flatMap((m) => {
     try {
-      const v = JSON.parse(m[1]);
+      const v = JSON.parse(m.content);
       const arr = Array.isArray(v) ? v : v["@graph"] ?? [v];
       return arr.map((x: { "@type"?: string | string[] }) => [x["@type"]].flat()).flat().filter(Boolean) as string[];
     } catch {
@@ -135,23 +151,24 @@ export function analyze(requestedUrl: string, finalUrl: string, html: string, ht
   const page: AuditResult["page"] = {
     title,
     description,
-    canonical: canonicalTag ? attr(canonicalTag, "href") : null,
-    lang: head.match(/<html[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1] ?? null,
-    viewport: /<meta[^>]+name\s*=\s*["']viewport["']/i.test(head),
-    robotsMeta: metaContent(head, "robots"),
+    canonical: canonicalTag ? (canonicalTag.attrs.href ?? null) : null,
+    lang: doc.tags.find((t) => t.name === "html")?.attrs.lang?.trim() || null,
+    viewport: metaTag(doc, "viewport") !== null,
+    robotsMeta: metaContent(doc, "robots"),
     h1,
-    og: Boolean(metaContent(head, "og:title") || metaContent(head, "og:image")),
+    og: Boolean(metaContent(doc, "og:title") || metaContent(doc, "og:image")),
     jsonLdTypes: [...new Set(jsonLdTypes)],
     images: imgs.length,
-    imagesMissingAlt: imgs.filter((t) => !/\balt\s*=/i.test(t)).length,
-    forms: (html.match(/<form\b/gi) ?? []).length,
-    emailFields: (html.match(/<input[^>]+type\s*=\s*["']email["']/gi) ?? []).length,
-    phoneLinks: (html.match(/href\s*=\s*["']tel:/gi) ?? []).length,
+    // A bare or empty alt is valid: it marks a decorative image.
+    imagesMissingAlt: imgs.filter((t) => !("alt" in t.attrs)).length,
+    forms: tagsNamed(doc, "form").length,
+    emailFields: tagsNamed(doc, "input").filter((t) => (t.attrs.type ?? "").trim().toLowerCase() === "email").length,
+    phoneLinks: doc.tags.filter((t) => (t.attrs.href ?? "").trim().toLowerCase().startsWith("tel:")).length,
     links: { internal, external },
-    scripts: (html.match(/<script\b[^>]*\bsrc\s*=/gi) ?? []).length,
-    stylesheets: (html.match(/<link[^>]+rel\s*=\s*["']stylesheet["']/gi) ?? []).length,
+    scripts: tagsNamed(doc, "script").filter((t) => "src" in t.attrs).length,
+    stylesheets: doc.tags.filter((t) => t.name === "link" && (t.attrs.rel ?? "").toLowerCase().split(/\s+/).includes("stylesheet")).length,
   };
-  const generator = metaContent(head, "generator");
+  const generator = metaContent(doc, "generator");
   const technology = [
     ...TECH.filter((t) => t.test.test(html)).map((t) => ({ name: t.name, evidence: "Referenced in the page source" })),
     ...(generator ? [{ name: generator.split(/\s/)[0], evidence: `meta generator: ${generator}` }] : []),
@@ -175,7 +192,7 @@ export function analyze(requestedUrl: string, finalUrl: string, html: string, ht
   if (!page.viewport) add({ area: "experience", severity: "high", title: "No mobile viewport", observation: "No meta viewport.", evidence: "meta[name=viewport] missing", implication: "Phones render a shrunken desktop page.", recommendation: "Add a responsive viewport and test on phones.", confidence: "high" });
   if (!page.lang) add({ area: "accessibility", severity: "medium", title: "Page language not declared", observation: "<html> has no lang attribute.", evidence: "html[lang] missing", implication: "Screen readers may mispronounce content.", recommendation: "Set lang on the html element.", confidence: "high" });
   if (page.imagesMissingAlt > 0) add({ area: "accessibility", severity: page.imagesMissingAlt > 5 ? "medium" : "low", title: "Images without alt text", observation: `${page.imagesMissingAlt} of ${page.images} images have no alt attribute.`, evidence: "img elements without alt", implication: "Images are invisible to screen readers and search.", recommendation: "Describe meaningful images; mark decorative ones alt=\"\".", confidence: "high" });
-  if (page.forms === 0 && page.phoneLinks === 0 && !/calendly|book|schedule|contact|get started|request/i.test(textOf(html).slice(0, 50_000))) add({ area: "growth", severity: "medium", title: "No visible conversion path on the homepage", observation: "No form, phone link or contact/booking call to action found.", evidence: "No <form>, tel: link or common CTA wording", implication: "Interested visitors have no obvious next step.", recommendation: "Give the homepage one clear primary action.", confidence: "medium" });
+  if (page.forms === 0 && page.phoneLinks === 0 && !/calendly|book|schedule|contact|get started|request/i.test(doc.text.slice(0, 50_000))) add({ area: "growth", severity: "medium", title: "No visible conversion path on the homepage", observation: "No form, phone link or contact/booking call to action found.", evidence: "No <form>, tel: link or common CTA wording", implication: "Interested visitors have no obvious next step.", recommendation: "Give the homepage one clear primary action.", confidence: "medium" });
   if (http.ms > 1500) add({ area: "performance", severity: http.ms > 3000 ? "medium" : "low", title: "Slow server response", observation: `The homepage took ${(http.ms / 1000).toFixed(1)} s to download from our location.`, evidence: "Single request timing (lab, one sample)", implication: "Slow first byte delays everything else.", recommendation: "Check hosting, caching and a CDN. Confirm with field data.", confidence: "medium" });
   if (http.bytes > 1_000_000) add({ area: "performance", severity: "low", title: "Heavy HTML document", observation: `${Math.round(http.bytes / 1024)} KB of HTML.`, evidence: "Response size", implication: "Slower parsing, especially on phones.", recommendation: "Trim inline data and markup.", confidence: "high" });
   if (page.scripts > 25) add({ area: "performance", severity: "low", title: "Many script files", observation: `${page.scripts} external scripts.`, evidence: "script[src] count", implication: "More work on the main thread for every visit.", recommendation: "Audit third-party scripts and defer what isn't needed.", confidence: "medium" });
@@ -192,24 +209,35 @@ export function analyze(requestedUrl: string, finalUrl: string, html: string, ht
   const medium = F.filter((f) => f.severity === "medium").length;
   const summary = `Public read of ${finalUrl}: ${F.length} findings (${serious} high, ${medium} medium). ${technology.length ? `Publicly declared technology: ${technology.map((t) => t.name).join(", ")}.` : "No technology publicly declared."} One page, one sample; see unknowns.`;
   const fetchedAt = now();
-  const v2 = deriveFindings({ html, finalUrl, fetchedAt, http, robots, sitemap });
+  const v2 = deriveFindings({ html, scan: doc, finalUrl, fetchedAt, http, robots, sitemap });
   return { method: "public-v1", requestedUrl, finalUrl, fetchedAt, http, page, robots, sitemap, technology, findings: F, unknowns, summary, analysis: "audit-findings@2", detailed: v2.findings, passed: v2.passed };
 }
 
-export async function auditWebsite(rawUrl: string, o: AuditOptions = {}): Promise<AuditResult> {
-  const start = await assertPublicUrl(rawUrl);
-  const origin = `${start.protocol}//${start.host}`;
+/** robots.txt is read for a few lines; this is more than any real one needs (crawlers stop at about 500 KB). */
+const MAX_TEXT_FILE = 512 * 1024;
+
+export async function auditWebsite(rawUrl: string, options: AuditOptions = {}): Promise<AuditResult> {
+  const o = { ...options, budget: options.maxRequests ? { left: options.maxRequests } : undefined };
+  let start = await assertPublicUrl(rawUrl, o.privateHosts);
+  if (o.sameSiteOnly) start = new URL("/", start.origin);
+  let origin = `${start.protocol}//${start.host}`;
   const robots: AuditResult["robots"] = { found: false, disallowAll: false, sitemaps: [] };
   const t0 = Date.now();
   let robotsStatus: number | null = null;
   try {
     const r = await get(new URL("/robots.txt", origin), o);
     robotsStatus = r.res.status;
-    if (r.res.ok && !/<html/i.test(r.body.slice(0, 200))) {
+    // Where robots.txt redirected on the same site (http to https, to www) the rest of the reads start there.
+    if (o.sameSiteOnly && r.url.origin !== origin && sameSite(r.url.host, start.host)) {
+      origin = r.url.origin;
+      start = new URL("/", origin);
+    }
+    const body = r.body.slice(0, MAX_TEXT_FILE);
+    if (r.res.ok && !/<html/i.test(body.slice(0, 200))) {
       robots.found = true;
-      robots.sitemaps = [...r.body.matchAll(/^sitemap:\s*(\S+)/gim)].map((m) => m[1]).slice(0, 5);
-      const groups = r.body.split(/\n(?=user-agent:)/i);
-      robots.disallowAll = groups.some((g) => /user-agent:\s*\*/i.test(g) && /^disallow:\s*\/\s*$/im.test(g));
+      robots.sitemaps = [...body.matchAll(/^sitemap:[ \t]*(\S+)/gim)].map((m) => m[1]).slice(0, 5);
+      const groups = body.split(/\n(?=user-agent:)/i);
+      robots.disallowAll = groups.some((g) => /user-agent:[ \t]*\*/i.test(g) && /^disallow:[ \t]*\/[ \t]*\r?$/im.test(g));
     }
   } catch {}
   o.onRead?.({ file: "robots", ok: robots.found, ms: Date.now() - t0, status: robotsStatus });
@@ -226,7 +254,15 @@ export async function auditWebsite(rawUrl: string, o: AuditOptions = {}): Promis
     if (v) headers[k] = v.slice(0, 200);
   }
   const http = { status: home.res.status, ms: home.ms, bytes: Buffer.byteLength(home.body), https: home.url.protocol === "https:", headers };
-  const sitemap: AuditResult["sitemap"] = { found: false, url: robots.sitemaps[0] ?? new URL("/sitemap.xml", origin).toString(), urls: null };
+  const declared = robots.sitemaps.find((u) => {
+    if (!o.sameSiteOnly) return true;
+    try {
+      return sameSite(new URL(u).host, start.host);
+    } catch {
+      return false;
+    }
+  });
+  const sitemap: AuditResult["sitemap"] = { found: false, url: declared ?? new URL("/sitemap.xml", origin).toString(), urls: null };
   const t1 = Date.now();
   let sitemapStatus: number | null = null;
   try {
