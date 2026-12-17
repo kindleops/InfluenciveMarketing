@@ -14,7 +14,14 @@ import s from "./page.module.css";
 
 export type Area = { title: string; text: string; items: string[] };
 
-export function Scope({ areas, label }: { areas: Area[]; label: string }) {
+/**
+ * `sheet` sets the areas as rows of the product's paper; `specimen` as a
+ * numbered specimen sheet (branding); `contents` as a publication's
+ * contents page (content marketing).
+ */
+export type ScopeVariant = "sheet" | "specimen" | "contents";
+
+export function Scope({ areas, label, variant = "sheet" }: { areas: Area[]; label: string; variant?: ScopeVariant }) {
   const sheet = useRef<HTMLDivElement>(null);
   const [reveal, setReveal] = useState<"" | "waiting" | "seen">("");
   useEffect(() => {
@@ -38,6 +45,42 @@ export function Scope({ areas, label }: { areas: Area[]; label: string }) {
       window.clearTimeout(done);
     };
   }, []);
+  if (variant !== "sheet") {
+    const num = (i: number) => String(i + 1).padStart(2, "0");
+    return (
+      <div
+        ref={sheet}
+        className={variant === "specimen" ? s.specimen : s.contents}
+        data-reveal={reveal ? "" : undefined}
+        data-seen={reveal === "seen" ? "" : undefined}
+      >
+        <p className={s.variantHead} aria-hidden="true">
+          <span>{label}</span>
+          <span>{variant === "specimen" ? `${areas.length} parts` : "Contents"}</span>
+        </p>
+        <ol className={s.variantList} role="list">
+          {areas.map((a, i) => (
+            <li key={a.title} className={s.entry}>
+              <span className={s.entryNum} aria-hidden="true">
+                {num(i)}
+              </span>
+              <h3 className={s.entryTitle}>{a.title}</h3>
+              <p className={s.entryText}>{a.text}</p>
+              {variant === "specimen" ? (
+                <ul className={s.tags} role="list">
+                  {a.items.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={s.entryList}>{a.items.join("\u00a0· ")}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
   return (
     <div ref={sheet} className={s.sheet} data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
       <p className={s.sheetHead} aria-hidden="true">

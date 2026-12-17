@@ -39,7 +39,8 @@ export default function ContentMarketingPage() {
         scope: {
           title: "What the work covers",
           lead: "Six parts of one program, from what to say to whether it reached the people who buy.",
-          label: "Part",
+          label: "The program",
+          variant: "contents",
           areas: [
             { title: "Editorial strategy", text: "Audiences, themes and the positions you want to own, as a plan.", items: ["Audit", "Themes", "Editorial calendar"] },
             { title: "Expert interviews", text: "Your specialists recorded and turned into drafts, so they review rather than write.", items: ["Interview guides", "Transcripts", "Accuracy review"] },

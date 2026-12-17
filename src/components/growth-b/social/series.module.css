@@ -256,6 +256,10 @@
   .stats {
     gap: 14px;
   }
+  /* Two rows of the grid on a phone. */
+  .tile:nth-child(n + 7) {
+    display: none;
+  }
   .chip {
     padding: 0 14px;
   }

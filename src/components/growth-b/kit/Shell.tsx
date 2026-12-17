@@ -10,7 +10,7 @@ import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
-import { Fit, Scope, type Area } from "./Scope";
+import { Fit, Scope, type Area, type ScopeVariant } from "./Scope";
 import s from "./page.module.css";
 
 /*
@@ -34,7 +34,7 @@ export type GrowthPage = {
   product: ReactNode;
   /** The page's own middle section, whole. */
   middle: ReactNode;
-  scope: { title: string; lead: string; label: string; areas: Area[] };
+  scope: { title: string; lead: string; label: string; areas: Area[]; variant?: ScopeVariant };
   fit: Parameters<typeof Fit>[0]["items"];
   close: { title: string; lead: string };
   /** A class that sets the page's paper and accent on the lower sheets. */
@@ -105,7 +105,7 @@ export function GrowthShell({ page }: { page: GrowthPage }) {
               <p className={s.scopeLead}>{page.scope.lead}</p>
             </div>
             <div className={s.sheetStage}>
-              <Scope areas={page.scope.areas} label={page.scope.label} />
+              <Scope areas={page.scope.areas} label={page.scope.label} variant={page.scope.variant} />
             </div>
             <Fit items={page.fit} />
           </div>

@@ -41,6 +41,7 @@ export function WebDemo({ id }: { id: string }) {
       label={`${brand.name} web design workspace, demonstration: Tenonbury, Grand Rapids`}
       acts={ACTS}
       theme={s.theme}
+      chrome="light"
       bar={<BarLead product={brand.name} initial="T" name="Tenonbury website" host="tenonbury.example" tint="linear-gradient(160deg, #4a5a45, #2e5236)" />}
     >
       {(film, api) => (

@@ -39,7 +39,8 @@ export default function BrandingPage() {
         scope: {
           title: "What the work covers",
           lead: "Six parts of one system, from the argument to the files your team works in.",
-          label: "Part",
+          label: "Brand system",
+          variant: "specimen",
           areas: [
             { title: "Strategy", text: "Who the brand is for and the role it plays in the business plan.", items: ["Customer interviews", "Lost-deal reviews", "Competitor audit"] },
             { title: "Positioning", text: "The category, the real alternatives and why buyers should choose you.", items: ["Positioning statement", "Audience priorities", "Trade-offs"] },

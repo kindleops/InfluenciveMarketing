@@ -53,6 +53,7 @@ export function Workspace({
   acts,
   bar,
   theme,
+  chrome = "dark",
   height,
   children,
 }: {
@@ -63,6 +64,8 @@ export function Workspace({
   bar: ReactNode;
   /** A class on the root that sets the product's palette (see workspace.module.css). */
   theme?: string;
+  /** The product's own chrome: a dark app bar, a light design-tool bar, or a printed guidelines header. */
+  chrome?: "dark" | "light" | "paper";
   /** Optional per-product heights, desktop then phone. */
   height?: [number, number];
   children: (film: Film, api: FilmApi) => ReactNode;
@@ -200,6 +203,7 @@ export function Workspace({
         data-beat={film.beat}
         data-playing={playing ? "" : undefined}
         data-still={still ? "" : undefined}
+        data-chrome={chrome}
         aria-label={label}
         role="region"
       >

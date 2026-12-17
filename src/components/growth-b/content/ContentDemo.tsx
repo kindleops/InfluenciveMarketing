@@ -36,6 +36,7 @@ export function ContentDemo({ id }: { id: string }) {
       label={`${brand.name} content studio, demonstration: Marrowline, freight audit software, Chicago`}
       acts={ACTS}
       theme={s.theme}
+      chrome="light"
       bar={<BarLead product={brand.name} initial="M" name="Marrowline" host="Content studio" tint="linear-gradient(160deg, #2c7a63, #17483b)" />}
     >
       {(film) => (

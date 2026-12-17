@@ -32,6 +32,7 @@ export function BrandDemo({ id }: { id: string }) {
       label={`${brand.name} brand guidelines, demonstration: Quernwood Mill, Minneapolis`}
       acts={ACTS}
       theme={s.theme}
+      chrome="paper"
       bar={<BarLead product={brand.name} initial="Q" name="Quernwood Mill" host="Brand guidelines" tint="linear-gradient(160deg, #b85a32, #8a3a1a)" />}
     >
       {(film) => (
