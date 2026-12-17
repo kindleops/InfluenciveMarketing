@@ -212,3 +212,9 @@
   color: inherit;
   white-space: nowrap;
 }
+
+/* Premium layer: the headline's first line keeps the primary tone. */
+.h1 .line {
+  display: block;
+  color: var(--text-primary);
+}

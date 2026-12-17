@@ -52,7 +52,7 @@ export function Measure({
   };
 
   return (
-    <div className={s.measure}>
+    <div className={s.measure} data-spot="">
       <div className={s.mBar}>
         <span className={s.mTool} key={it.tool.name}>
           {it.tool.mark}

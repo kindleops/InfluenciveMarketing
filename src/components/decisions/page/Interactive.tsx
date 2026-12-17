@@ -32,7 +32,7 @@ export function Sheet({ views, label }: { views: { key: string; label: string; i
     document.getElementById(`${id}-t-${next}`)?.focus();
   };
   return (
-    <div className={s.sheet}>
+    <div className={s.sheet} data-spot="">
       <div className={s.seg} role="tablist" aria-label={label} onKeyDown={onKey}>
         {views.map((v, i) => (
           <button
