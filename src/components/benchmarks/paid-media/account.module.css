@@ -55,13 +55,6 @@
 }
 .channels dt { font-weight: 560; color: var(--k-ink); }
 .channels dd { margin: 0; color: var(--k-ink-2); line-height: 1.5; }
-.honest {
-  margin-top: 24px;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--k-ink);
-  max-width: 46ch;
-}
 
 /*
  * The desk: this month's sheet on last month's. The top sheet carries the

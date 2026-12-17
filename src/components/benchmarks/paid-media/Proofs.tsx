@@ -22,7 +22,7 @@ export function Proofs() {
     <div className={t.sheet}>
       <p className={t.sheetHead}>
         <span className={t.sheetMark}>HESPER</span>
-        <span>Proofs, week 7</span>
+        <span>Week 7</span>
       </p>
       <div className={t.frames}>
         {[...FRAMES, ...FRAMES.slice(3), ...FRAMES.slice(0, 5)].map((f, i) => (

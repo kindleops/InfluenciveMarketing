@@ -279,8 +279,8 @@ export function CreativeBoard() {
             <label key={slot.id} className={s.thumb} data-slot={slot.id}>
               <input type="radio" name={`${uid}-shown`} value={slot.id} checked={shown === slot.id} onChange={() => setShown(slot.id)} aria-label={slot.name} />
               <span aria-hidden="true">
-                {slot.id === "story" && (newCut ? <StoryGolden uid={`${uid}d`} /> : <StoryStill uid={`${uid}e`} />)}
-                {slot.id === "feed" && <FeedTrio uid={`${uid}f`} />}
+                {slot.id === "story" && (newCut ? <StoryGolden uid={`${uid}d`} quiet /> : <StoryStill uid={`${uid}e`} quiet />)}
+                {slot.id === "feed" && <FeedTrio uid={`${uid}f`} quiet />}
                 {slot.id === "search" && <SearchThumb />}
               </span>
             </label>

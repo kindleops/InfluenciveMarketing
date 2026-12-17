@@ -26,11 +26,8 @@ export function CloseProof({ title, body, href }: { title: string; body: string;
         </div>
         <div className={`${l.proof} ${archivo.variable}`} aria-hidden="true">
           <div className={l.proofPrint}>
-            <FeedTrio uid="close-feed" />
-            <p className={l.proofSlug}>
-              <span>Hesper, feed, 4:5</span>
-              <span>Approved</span>
-            </p>
+            <FeedTrio uid="close-feed" quiet />
+            <p className={l.proofSlug}>Approved</p>
           </div>
         </div>
       </div>

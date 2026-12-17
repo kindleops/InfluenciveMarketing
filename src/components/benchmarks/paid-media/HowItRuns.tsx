@@ -30,9 +30,9 @@ const CUTS = [
 
 /** Which cuts each moment marks, and its slip: label and figure pairs. */
 const MOMENTS: { marks: string[]; slip: [string, string][] }[] = [
-  { marks: ["a"], slip: [["Cut A, the platform’s count", "$31.20 a purchase"], ["Cut A, your orders", "$46.90 a purchase"]] },
-  { marks: ["b", "c"], slip: [["Cut B, tested", "$41.10 a purchase"], ["Cut C, tested", "$26.30 a purchase"]] },
-  { marks: ["c"], slip: [["Cut C, week 3", "$160 a day"], ["Cut C, week 6", "$520 a day"]] },
+  { marks: ["a"], slip: [["Platform’s count", "$31.20 a purchase"], ["Your orders", "$46.90 a purchase"]] },
+  { marks: ["b", "c"], slip: [["Cut B", "$41.10 a purchase"], ["Cut C", "$26.30 a purchase"]] },
+  { marks: ["c"], slip: [["Week 3", "$160 a day"], ["Week 6", "$520 a day"]] },
 ];
 
 export function HowItRuns({ steps }: { steps: Step[] }) {
@@ -96,7 +96,7 @@ export function HowItRuns({ steps }: { steps: Step[] }) {
                 >
                   <div className={h.mount}>
                     <div className={h.film}>
-                      <Art uid={`how-${id}`} />
+                      <Art uid={`how-${id}`} quiet />
                     </div>
                     <span className={h.name}>{name}</span>
                   </div>

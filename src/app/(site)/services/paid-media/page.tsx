@@ -45,20 +45,20 @@ import { pageMetadata } from "@/seo/site";
 const SLUG = "paid-media";
 
 const CHANNELS = [
-  { name: "Search and shopping", body: "Google Ads and Microsoft Ads, judged on new customers, not on people already searching for your name." },
-  { name: "Social", body: "Meta, TikTok and LinkedIn, chosen by where your buyers spend their attention." },
+  { name: "Search and shopping", body: "Google Ads and Microsoft Ads, judged on new customers, not on your own name." },
+  { name: "Social", body: "Meta, TikTok and LinkedIn, wherever your buyers spend their attention." },
 ];
 
 const STEPS = [
   {
     when: "At the start",
     title: "Audit the account",
-    body: "We read the structure, tracking and creative history, and check what each platform claims against your orders.",
+    body: "We read the structure, tracking and creative history, and check each platform’s claims against your orders.",
   },
   {
     when: "Then",
     title: "Count the right sales, then test",
-    body: "The platforms learn from the sales that matter: qualified leads or margin. Our designers make the ads for each round of tests, and every result is logged.",
+    body: "The platforms learn from the sales that matter: qualified leads or margin. Our designers make the ads for each round of tests.",
   },
   {
     when: "Every week after",
@@ -128,7 +128,6 @@ export default function PaidMediaServicePage() {
                   </div>
                 ))}
               </dl>
-              <p className={a.honest}>We judge spend by the orders it bought, not by what a platform claims, and we show you the difference.</p>
             </div>
           </div>
         </Section>
