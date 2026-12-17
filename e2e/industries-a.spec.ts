@@ -19,18 +19,18 @@ const HUBS: Hub[] = [
     slug: "ecommerce",
     moments: ["store", "search", "paid", "social", "brand", "agents", "automation", "lifecycle", "cro", "analytics", "apps"],
     title: "Every order, from search",
-    businesses: /Quenby|Pell & Larch/,
+    businesses: /Hartwold|Corrowan/,
     connect: "One order, read to the dollar.",
-    artefact: "One Quenby customer's orders, read to the dollar",
+    artefact: "One Hartwold customer's orders, read to the dollar",
     group: "Which order",
   },
   {
     slug: "b2b-saas",
     moments: ["website", "search", "paid", "content", "social", "agents", "automation", "lifecycle", "cro", "analytics", "apps"],
     title: "From the first search",
-    businesses: /Vantlow|Marrowby/,
+    businesses: /Trellicor|Pemberline/,
     connect: "One account, from first visit to renewal.",
-    artefact: "One Marrowby Foods account, from first visit to renewal",
+    artefact: "One Pemberline Foods account, from first visit to renewal",
     group: "Moments on the account",
   },
   {
@@ -55,7 +55,7 @@ const HUBS: Hub[] = [
     slug: "home-services",
     moments: ["booking", "local", "paid", "brand", "social", "agents", "automation", "lifecycle", "cro", "analytics", "apps"],
     title: "From the first call",
-    businesses: /Kettlerock/,
+    businesses: /Kilnmoor/,
     connect: "The day\u2019s board, by where each job came from.",
     artefact: "One day's dispatch board, by where each job came from",
     group: "Where the job came from",
@@ -209,8 +209,11 @@ for (const hub of HUBS) {
       expect(settings.length, "a line under every moment").toBe(hub.moments.length);
       for (const line of settings) expect(line, line).not.toMatch(hub.businesses);
 
-      // The offer is a set of names.
+      // The offer is a set of names, under this industry's own line, not hospitality's.
       const offer = main.slice(main.indexOf('id="offer"'), main.indexOf('id="questions"'));
+      const offerWords = decode(offer.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+      expect(offerWords).not.toContain("Every course is at work in the map above.");
+      expect(offerWords).toMatch(/Every service here is at work in the tour above/);
       for (const a of offer.matchAll(/<a[^>]*data-service="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
         expect(decode(a[2].replace(/<[^>]+>/g, "")).trim().split(/\s+/).length, `${a[1]}: a name`).toBeLessThanOrEqual(5);
       }
