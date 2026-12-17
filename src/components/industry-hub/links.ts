@@ -24,7 +24,7 @@ export function serviceLink(service: string, industry: string): ServiceLink {
 }
 
 /**
- * The offer index with every published service in it: the definition's
+ * The offer with every published service in it: the definition's
  * groups as written, then any service the definition does not mention (a
  * service added to the site later) in a closing group, so the hub always
  * presents the whole offer.
@@ -32,6 +32,6 @@ export function serviceLink(service: string, industry: string): ServiceLink {
 export function fullOffer(groups: HubOfferGroup[], industry: string) {
   const listed = new Set(groups.flatMap((g) => g.items.map((i) => i.service)));
   const rest = published.services.filter((p) => !listed.has(p.slug));
-  const all = rest.length ? [...groups, { title: "Also", items: rest.map((p) => ({ service: p.slug, line: "" })) }] : groups;
-  return all.map((g) => ({ title: g.title, items: g.items.map((i) => ({ ...serviceLink(i.service, industry), line: i.line })) }));
+  const all: HubOfferGroup[] = rest.length ? [...groups, { title: "Also", items: rest.map((p) => ({ service: p.slug })) }] : groups;
+  return all.map((g) => ({ title: g.title, line: g.line, items: g.items.map((i) => serviceLink(i.service, industry)) }));
 }

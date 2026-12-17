@@ -157,75 +157,127 @@
 }
 .connectHead { position: sticky; top: calc(var(--header-h) + 32px); }
 
-/* ---- The offer index -------------------------------------------------- */
+/* ---- The offer -------------------------------------------------------- */
+/*
+ * Set like a menu card under a low lamp: the title in the industry's serif
+ * (--hub-serif, set by the definition's class; the sans otherwise), four
+ * courses side by side, each a stage of the customer's year, and the
+ * services as plain names. A thin inner rule frames the card, as printed
+ * menus do.
+ */
 .offer {
+  position: relative;
   padding: clamp(64px, 7.6vw, 112px) 0 clamp(56px, 6vw, 88px);
+  isolation: isolate;
 }
-.offerHead { max-width: 720px; margin-bottom: clamp(32px, 4vw, 52px); }
+.card {
+  position: relative;
+  padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 64px) clamp(36px, 4.4vw, 60px);
+  border-radius: 6px;
+  background:
+    radial-gradient(60% 70% at 50% -10%, rgb(240 212 166 / 0.13), rgb(240 212 166 / 0) 70%),
+    radial-gradient(40% 50% at 85% 110%, rgb(240 212 166 / 0.05), rgb(240 212 166 / 0) 70%),
+    linear-gradient(180deg, #1b1a1c, #141416);
+  box-shadow: 0 0 0 1px rgb(244 245 247 / 0.08), 0 40px 80px -40px rgb(0 0 0 / 0.8);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(240 212 166 / 0.14);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.offerHead {
+  max-width: 640px;
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  text-align: center;
+}
+.offerTitle {
+  font-family: var(--hub-serif, var(--font-sans));
+  font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  text-wrap: balance;
+  color: #f3eadb;
+}
+.offerLead {
+  margin: 14px auto 0;
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
+}
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 28px;
 }
-.group { min-width: 0; }
+.group {
+  min-width: 0;
+  padding: 4px clamp(16px, 2vw, 28px) 0;
+  border-left: 1px solid rgb(244 245 247 / 0.09);
+}
+.group:first-child { border-left: 0; padding-left: 0; }
+.group:last-child { padding-right: 0; }
 .groupTitle {
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgb(244 245 247 / 0.16);
-  font-size: 0.875rem;
-  font-weight: 560;
-  color: var(--k-ink-3);
+  font-family: var(--hub-serif, var(--font-sans));
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #e9d5ae;
 }
-.items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.items li { border-bottom: 1px solid var(--k-line); }
-.item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 0 15px;
-  color: var(--k-ink);
-  text-decoration: none;
-}
-.itemName {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1rem;
-  font-weight: 540;
-  letter-spacing: -0.01em;
-}
-.itemName svg {
-  flex: none;
-  opacity: 0.45;
-  transition: translate 220ms var(--k-ease), opacity 220ms var(--k-ease);
-}
-.itemLine {
+.groupLine {
+  margin-top: 6px;
+  min-height: 2.9em;
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--k-ink-3);
-  transition: color 220ms var(--k-ease);
+  text-wrap: pretty;
+}
+.items {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--k-ink);
+  text-decoration: none;
+}
+.item svg {
+  flex: none;
+  opacity: 0;
+  translate: -4px 0;
+  transition: translate 220ms var(--k-ease), opacity 220ms var(--k-ease);
 }
 .item::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: 6px;
   height: 1px;
-  background: #f4f5f7;
+  background: rgb(240 212 166 / 0.5);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 320ms var(--k-ease);
 }
 .item:hover::after,
 .item:focus-visible::after { transform: scaleX(1); }
-.item:hover .itemName svg,
-.item:focus-visible .itemName svg { translate: 3px 0; opacity: 1; }
-.item:hover .itemLine { color: var(--k-ink-2); }
+.item:hover svg,
+.item:focus-visible svg { translate: 0 0; opacity: 0.8; }
 .item:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; border-radius: 4px; }
 
 /* ---- Questions and the onward index ----------------------------------- */
@@ -322,7 +374,9 @@
 
 /* ---- Tablet ----------------------------------------------------------- */
 @media (max-width: 1100px) {
-  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .group:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .group:nth-child(even) { padding-right: 0; }
 }
 @media (max-width: 960px) {
   .intro { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
@@ -345,5 +399,17 @@
   /* On a phone the way in comes after the map, so the map is in the first screen. */
   .aside .ctas { display: none; }
   .phoneCtas { display: flex; margin-top: 8px; }
-  .groups { grid-template-columns: minmax(0, 1fr); }
+  /* The offer on a phone: each course a heading over two columns of names, no lines. */
+  .card { padding: 36px 20px 24px; }
+  .card::before { inset: 8px; }
+  .offerHead { margin-bottom: 20px; }
+  .offerLead { font-size: 0.9375rem; }
+  .groups { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .group,
+  .group:nth-child(odd),
+  .group:nth-child(even) { padding: 16px 0 6px; border-left: 0; border-top: 1px solid rgb(244 245 247 / 0.09); }
+  .groupTitle { font-size: 1.25rem; }
+  .groupLine { display: none; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin-top: 4px; }
+  .item { font-size: 0.9375rem; line-height: 1.25; padding: 4px 0; }
 }

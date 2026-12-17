@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  * from two things:
  *
  *  - an industry definition (this file's IndustryHub): the words, the
- *    service map's moments, the offer index and the lower artefact;
+ *    service map's moments, the offer and the lower artefact;
  *  - per-service moments: each a product surface that shows one or more
  *    services applied to a business in that industry.
  *
@@ -23,7 +23,7 @@ export interface HubMoment {
   label: string;
   /** Service slugs this moment shows, first is the lead. Each is linked under the moment. */
   services: string[];
-  /** One line under the frame: the business it is set in, e.g. "A boutique hotel in Charleston". */
+  /** One plain line under the frame: what the service does in this scenario. No business names; those stay in the screen. */
   setting: string;
   /** How long the moment holds while the map plays on its own, in ms (its sequence plus a rest). */
   duration: number;
@@ -31,10 +31,12 @@ export interface HubMoment {
   view: ReactNode;
 }
 
-/** A group in the offer index: every service, each with one line for this industry. */
+/** A group in the offer: a stage of the customer's year, one line on it, and the services that serve it. */
 export interface HubOfferGroup {
   title: string;
-  items: { service: string; line: string }[];
+  /** One short line under the group's title. */
+  line?: string;
+  items: { service: string }[];
 }
 
 export interface IndustryHub {
@@ -50,7 +52,7 @@ export interface IndustryHub {
   moments: HubMoment[];
   /** The section after the hero that shows how the services connect, set by the industry. */
   connect: { title: string; lead: string; artefact: ReactNode };
-  /** The offer index: every published service, grouped. Missing services are added by the page. */
+  /** The offer: every published service, grouped. Missing services are added by the page. */
   offer: { title: string; lead: string; groups: HubOfferGroup[] };
   /** The page's close. */
   close: { title: string; body: string };

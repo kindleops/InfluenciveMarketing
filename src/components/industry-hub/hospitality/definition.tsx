@@ -17,11 +17,12 @@ import { Website } from "./moments/Website";
  * Hospitality & luxury, as an industry hub: US hotel and resort groups,
  * boutique hotels, restaurant groups, private clubs and luxury brands.
  *
- * The businesses in the moments are fictional: Wrenmoor House (a boutique
- * hotel in Charleston), Calloway Hotels (a group of four properties),
- * Larkspur & Wick (three restaurants in Nashville) and The Calder Club (a
- * private club in Chicago). Their figures belong to the demonstrations;
- * nothing here is a client or a result.
+ * The moments are set at group scale. The businesses in them are fictional:
+ * Vellamy Hotels & Resorts (eighteen properties, Wrenmoor House among them),
+ * Quillon & Ash (nine restaurants), The Tessaly Club (houses in Chicago, New
+ * York and Miami) and Corvane (a leather house). Their names stay inside the
+ * screens; the line under each frame says only what the service does. No
+ * figure here is a client's result.
  */
 
 export const hospitalityHub: IndustryHub = {
@@ -31,17 +32,17 @@ export const hospitalityHub: IndustryHub = {
   lead: "Websites, search, paid media, AI agents, automation and lifecycle marketing for hotel groups, boutique hotels, restaurant groups, private clubs and luxury brands.",
   className: houseSerif.variable,
   moments: [
-    { id: "website", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "Wrenmoor House, a boutique hotel in Charleston", duration: 7400, view: <Website /> },
-    { id: "search", label: "Search & AI answers", services: ["seo", "local-seo"], setting: "A traveler\u2019s search, answered from the hotel\u2019s own pages", duration: 6800, view: <Search /> },
-    { id: "paid", label: "Paid media", services: ["paid-media"], setting: "Calloway Hotels, a group of four properties", duration: 7000, view: <Paid /> },
-    { id: "social", label: "Social media", services: ["social-media"], setting: "Larkspur & Wick, three restaurants in Nashville", duration: 6600, view: <Social /> },
-    { id: "agents", label: "AI agents", services: ["ai-agent-development", "custom-ai-development"], setting: "Guest messages at Wrenmoor House, approved at the front desk", duration: 7600, view: <Agent /> },
-    { id: "automation", label: "Automation", services: ["workflow-automation", "ai-automation", "marketing-automation"], setting: "The Calloway, Savannah: a wedding block from inquiry to contract", duration: 7600, view: <Automation /> },
-    { id: "lifecycle", label: "Email & lifecycle", services: ["email-marketing"], setting: "A returning guest at Wrenmoor House", duration: 6600, view: <Lifecycle /> },
-    { id: "cro", label: "Conversion", services: ["cro"], setting: "A test on the Wrenmoor House booking panel", duration: 7000, view: <Cro /> },
-    { id: "analytics", label: "Analytics", services: ["marketing-analytics"], setting: "Calloway Hotels: revenue by channel, net of costs", duration: 6800, view: <Analytics /> },
-    { id: "apps", label: "Apps & platforms", services: ["web-app-development", "backend-development"], setting: "The Calder Club, a private club in Chicago", duration: 6600, view: <Apps /> },
-    { id: "brand", label: "Brand & content", services: ["branding", "content-marketing"], setting: "Wrenmoor House: the brand, and the journal set in it", duration: 6800, view: <Brand /> },
+    { id: "website", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "A hotel group\u2019s site: one search across every property, booked direct.", duration: 7400, view: <Website /> },
+    { id: "search", label: "Search & AI answers", services: ["seo", "local-seo"], setting: "Search and AI answers that cite the hotel\u2019s own pages.", duration: 6800, view: <Search /> },
+    { id: "paid", label: "Paid media", services: ["paid-media"], setting: "A portfolio campaign set up to bid on revenue after commission.", duration: 7000, view: <Paid /> },
+    { id: "social", label: "Social media", services: ["social-media"], setting: "A restaurant group\u2019s week of posts, planned across every venue.", duration: 6600, view: <Social /> },
+    { id: "agents", label: "AI agents", services: ["ai-agent-development", "custom-ai-development"], setting: "An agent answers guests across the portfolio; staff approve what matters.", duration: 7600, view: <Agent /> },
+    { id: "automation", label: "Automation", services: ["workflow-automation", "ai-automation", "marketing-automation"], setting: "A wedding block taken from inquiry to signed contract.", duration: 7600, view: <Automation /> },
+    { id: "lifecycle", label: "Email & lifecycle", services: ["email-marketing"], setting: "A recognition program that remembers a guest at every property.", duration: 6600, view: <Lifecycle /> },
+    { id: "cro", label: "Conversion", services: ["cro"], setting: "A booking-panel test, designed and scoped before it runs.", duration: 7000, view: <Cro /> },
+    { id: "analytics", label: "Analytics", services: ["marketing-analytics"], setting: "The board a group reads each morning: channel mix, net of costs.", duration: 6800, view: <Analytics /> },
+    { id: "apps", label: "Apps & platforms", services: ["web-app-development", "backend-development"], setting: "A private club\u2019s member app, one account at every house.", duration: 6600, view: <Apps /> },
+    { id: "brand", label: "Brand & content", services: ["branding", "content-marketing"], setting: "A luxury house\u2019s brand system, and the campaign set in it.", duration: 6800, view: <Brand /> },
   ],
   connect: {
     title: "One guest record under every service.",
@@ -50,45 +51,27 @@ export const hospitalityHub: IndustryHub = {
   },
   offer: {
     title: "The whole offer, for hospitality.",
-    lead: "Every service we sell works for a hotel, a restaurant group, a private club or a luxury brand.",
+    lead: "Every service we sell, for a hotel group, a restaurant group, a private club or a luxury brand.",
     groups: [
       {
-        title: "Build the place online",
-        items: [
-          { service: "web-design", line: "A site that sells the stay and books it direct." },
-          { service: "frontend-development", line: "Room, menu and event pages that load fast on any phone." },
-          { service: "web-app-development", line: "Guest, member and staff apps your team runs on." },
-          { service: "backend-development", line: "Booking engine, property system, POS and CRM, connected." },
-          { service: "branding", line: "A name, a voice and a look worthy of the place." },
-        ],
+        title: "The place, online",
+        line: "Where guests find you, and what they see.",
+        items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "branding" }, { service: "web-app-development" }, { service: "backend-development" }],
       },
       {
-        title: "Bring guests in",
-        items: [
-          { service: "seo", line: "Found for the searches guests make, and cited in AI answers." },
-          { service: "local-seo", line: "On the map in every city you operate." },
-          { service: "paid-media", line: "Search, metasearch and social, judged on revenue after commission." },
-          { service: "social-media", line: "Image-led posts and creators that fill rooms and tables." },
-          { service: "content-marketing", line: "City guides and pages for weddings, events and private hire." },
-        ],
+        title: "Guests coming in",
+        line: "Searches, ads and posts that end in a booking.",
+        items: [{ service: "seo" }, { service: "local-seo" }, { service: "paid-media" }, { service: "social-media" }, { service: "content-marketing" }],
       },
       {
-        title: "Run the operation",
-        items: [
-          { service: "ai-agent-development", line: "Agents that answer guests, with staff approving what matters." },
-          { service: "custom-ai-development", line: "AI built on your menus, rooms and house rules." },
-          { service: "ai-automation", line: "Requests, reviews and reports handled before the shift starts." },
-          { service: "workflow-automation", line: "Group and event inquiries, from first email to signed contract." },
-        ],
+        title: "The stay itself",
+        line: "Guest requests, weddings and buyouts, handled.",
+        items: [{ service: "ai-agent-development" }, { service: "custom-ai-development" }, { service: "ai-automation" }, { service: "workflow-automation" }],
       },
       {
-        title: "Bring them back",
-        items: [
-          { service: "email-marketing", line: "Pre-arrival, thank-you and anniversary messages from one record." },
-          { service: "marketing-automation", line: "Guest data connected, segmented and acted on." },
-          { service: "cro", line: "More visits end in a booking or a reservation." },
-          { service: "marketing-analytics", line: "Net revenue by channel, property and season, in one view." },
-        ],
+        title: "Guests coming back",
+        line: "One record, read before every message.",
+        items: [{ service: "email-marketing" }, { service: "marketing-automation" }, { service: "cro" }, { service: "marketing-analytics" }],
       },
     ],
   },

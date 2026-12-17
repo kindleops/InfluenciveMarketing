@@ -12,9 +12,9 @@ import s from "./hub.module.css";
  *  1. The hero: what we do for the industry, then the service map, where
  *     each service is shown applied to a business in the industry.
  *  2. How the services connect, through the industry's own artefact.
- *  3. The offer index: every published service, one line each for the
- *     industry, each linking on (to the service-for-industry page where
- *     one exists).
+ *  3. The offer: every published service, grouped by the stage of the
+ *     customer's year it serves, each linking on (to the
+ *     service-for-industry page where one exists).
  *  4. Questions and the onward index, then the close.
  *
  * Everything industry-specific comes from the definition (./types.ts);
@@ -95,33 +95,34 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
 
       <section id="offer" className={s.offer} aria-labelledby="offer-title">
         <div className={s.wrap}>
-          <header className={s.offerHead}>
-            <h2 id="offer-title" className={s.h2}>
-              {def.offer.title}
-            </h2>
-            <p className={s.sectionLead}>{def.offer.lead}</p>
-          </header>
-          <div className={s.groups}>
-            {offer.map((g) => (
-              <div key={g.title} className={s.group}>
-                <h3 className={s.groupTitle}>{g.title}</h3>
-                <ul role="list" className={s.items}>
-                  {g.items.map((it) => (
-                    <li key={it.service}>
-                      <Link href={it.href} className={s.item} data-service={it.service}>
-                        <span className={s.itemName}>
+          {/* The offer set like a menu card under a lamp: each course a stage of the customer's year. */}
+          <div className={s.card}>
+            <header className={s.offerHead}>
+              <h2 id="offer-title" className={s.offerTitle}>
+                {def.offer.title}
+              </h2>
+              <p className={s.offerLead}>{def.offer.lead}</p>
+            </header>
+            <div className={s.groups}>
+              {offer.map((g) => (
+                <div key={g.title} className={s.group}>
+                  <h3 className={s.groupTitle}>{g.title}</h3>
+                  {g.line && <p className={s.groupLine}>{g.line}</p>}
+                  <ul role="list" className={s.items}>
+                    {g.items.map((it) => (
+                      <li key={it.service}>
+                        <Link href={it.href} className={s.item} data-service={it.service}>
                           {it.name}
                           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                             <path d="M1 6h9.2M6.4 1.8 10.6 6l-4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
-                        </span>
-                        {it.line && <span className={s.itemLine}>{it.line}</span>}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
