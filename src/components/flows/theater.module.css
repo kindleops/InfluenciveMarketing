@@ -891,3 +891,116 @@
     --ws: 0.54;
   }
 }
+
+/* ---- Compact: screen to screen ------------------------------------------
+   The arriving screen is drawn complete (no staggered rows, no late
+   reveals) and laid over the leaving one, which holds until the new one is
+   nearly opaque. There is never an empty sheet between steps. */
+.theater[data-compact] .layer [style*="--d"],
+.theater[data-compact] .layer [data-shown],
+.theater[data-compact] .layer [data-shown] path {
+  animation: none !important;
+}
+.theater[data-compact] .layer[data-role="in"] {
+  animation: screen-cross-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.theater[data-compact] .layer[data-role="out"] {
+  animation: screen-cross-out 380ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes screen-cross-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px) translateZ(-60px) rotateY(-7deg);
+  }
+}
+@keyframes screen-cross-out {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-48px) translateZ(-80px) rotateY(7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater[data-compact] .layer[data-role="in"],
+  .theater[data-compact] .layer[data-role="out"] {
+    animation: none;
+  }
+}
+
+/* Compact, moving: the track's edges fall into the dark, so a card the
+   camera has half passed never shows as a stray fragment at the frame. At
+   rest on a wide screen every card is whole and the edges clear. */
+.theater[data-compact]:not([data-still]) .stage::after {
+  --fade: max(40px, calc(50cqw - var(--card) * 1.5 - var(--gap) - 8px));
+  content: "";
+  position: absolute;
+  inset: 318px 0 60px;
+  box-shadow:
+    inset 1px 0 0 rgb(255 255 255 / 0.09),
+    inset -1px 0 0 rgb(255 255 255 / 0.09);
+  background: linear-gradient(
+    90deg,
+    #090a0d calc(var(--fade) * 0.6),
+    rgb(9 10 13 / 0) var(--fade),
+    rgb(9 10 13 / 0) calc(100% - var(--fade)),
+    #090a0d calc(100% - var(--fade) * 0.6)
+  );
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-out);
+}
+@media (min-width: 1100px) {
+  .theater[data-resting] .stage::after {
+    opacity: 0;
+  }
+}
+@media (max-width: 720px) {
+  .theater[data-compact]:not([data-still]) .stage::after {
+    top: calc(46px + 330px * var(--ws));
+  }
+  /* The outcome stays whole on one line at phone widths. */
+  .theater[data-compact] .result {
+    gap: 8px;
+    padding-inline: 10px 12px;
+    font-size: 0.8rem;
+  }
+  .theater[data-compact] .result b {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Compact, reduced motion, wide screens: the same whole-track fit as the
+   moving theater's rest, so every card sits beside the final screen. */
+@media (min-width: 1100px) {
+  .theater[data-compact][data-still] .track {
+    --gap: 28px;
+    --card: min(232px, calc((100cqw - 56px - (var(--n) - 1) * var(--gap)) / var(--n)));
+    width: max-content;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+}
+/* The narrowest phones: the outcome wraps to a second line rather than
+   losing its end; the stage grows by that line. */
+@media (max-width: 384px) {
+  .theater[data-compact]:not([data-still]) .stage {
+    height: calc(46px + 330px * var(--ws) + 14px + 122px + 10px + 56px + 14px);
+  }
+  .theater[data-compact]:not([data-still]) .stage::after {
+    bottom: 78px;
+  }
+  .theater[data-compact] .result {
+    width: max-content;
+    border-radius: 16px;
+    line-height: 1.3;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .theater[data-compact] .result b {
+    overflow: visible;
+  }
+}

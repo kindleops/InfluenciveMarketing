@@ -150,7 +150,6 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const active = Math.min(Math.max(step - 1, 0), n - 1);
   // The window shows the tool the work is in; the one before recedes.
   // Still (reduced motion) shows the last screen unless a step is chosen.
-  const screens = SCREENS[flow.id] ?? [];
   const shownIdx = still ? Math.min(Math.max(step, 1), n) - 1 : active;
   // Compact: a step card brings its screen back and holds there.
   const revisit = (i: number) => {
@@ -162,6 +161,8 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   useEffect(() => {
     setLayers((l) => (l.cur === curKey ? l : { cur: curKey, prev: l.cur }));
   }, [curKey]);
+  // The screen leaving: known in the same render the new one arrives in.
+  const prevKey = layers.cur !== curKey ? layers.cur : layers.prev !== curKey ? layers.prev : null;
   const layerOf = (key: string) => {
     const [fid, i] = key.split(":");
     const fl = flows.find((x) => x.id === fid);
@@ -175,7 +176,7 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-compact={compact || undefined} data-held={(compact && !still && !running && !done) || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-resting={resting || undefined} data-done={done || undefined} data-compact={compact || undefined} data-held={(compact && !still && !running && !done) || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -241,20 +242,21 @@ export function FlowTheater({ flows, label = "Automation examples", compact = fa
           </div>
         )}
         <div className={s.screens} aria-hidden="true">
-          {layers.prev && layers.prev !== layers.cur && layerOf(layers.prev) && (
-            <div className={s.layer} data-role="out" key={`out-${layers.prev}`}>
-              <Director screen={layerOf(layers.prev)!.sc} still>
-                <ScreenWindow sys={layerOf(layers.prev)!.sys} screen={layerOf(layers.prev)!.sc} plain={compact} />
-              </Director>
-            </div>
-          )}
-          {screens[shownIdx] && (
-            <div className={s.layer} data-role="in" key={`in-${curKey}`}>
-              <Director screen={screens[shownIdx]} still={still || !playing || compact}>
-                <ScreenWindow sys={flow.steps[shownIdx].sys} screen={screens[shownIdx]} plain={compact} />
-              </Director>
-            </div>
-          )}
+          {/* Each screen keeps its own layer, keyed by the screen, so the one
+              leaving is the same painted element (never a fresh, empty copy)
+              and the one arriving is laid over it. */}
+          {(prevKey ? [prevKey, curKey] : [curKey]).map((key) => {
+            const L = layerOf(key);
+            if (!L) return null;
+            const out = key !== curKey;
+            return (
+              <div className={s.layer} data-role={out ? "out" : "in"} key={key}>
+                <Director screen={L.sc} still={out || still || !playing || compact}>
+                  <ScreenWindow sys={L.sys} screen={L.sc} plain={compact} />
+                </Director>
+              </div>
+            );
+          })}
           {!compact && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
         </div>
         <div
