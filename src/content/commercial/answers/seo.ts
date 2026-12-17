@@ -62,7 +62,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "How do you work out what SEO is worth to you?",
         body: [
           "Work backwards from customer value instead of forwards from a quote. Take a firm whose average new client is worth $8,000 in gross profit in the first year. If an SEO program costs $5,000 a month, or $60,000 a year, it breaks even at a little under eight new clients from organic search over that year.",
-          "Then test whether that is realistic. If one in fifty organic visitors enquires and one in four enquiries becomes a client, eight clients need about 1,600 additional qualified visits across the year. If the searches you can win don't carry that much demand, the budget is wrong, or SEO is the wrong channel for now.",
+          "Then test whether that is realistic. If one in fifty organic visitors inquires and one in four inquiries becomes a client, eight clients need about 1,600 additional qualified visits across the year. If the searches you can win don't carry that much demand, the budget is wrong, or SEO is the wrong channel for now.",
           "Allow for the lag. The first months are mostly spent on fixes and publishing, so judge the investment over a year or more, not a quarter.",
         ],
       },
@@ -140,7 +140,7 @@ export const seoAnswers: AnswerPage[] = [
           rows: [
             ["First weeks", "Audit, indexing fixes, redirects repaired", "More pages indexed in Search Console"],
             ["Months one to three", "New and improved pages get crawled", "Impressions rise on specific, long-tail searches"],
-            ["Months three to six", "Positions firm up on less competitive terms", "First organic enquiries or sales you can attribute"],
+            ["Months three to six", "Positions firm up on less competitive terms", "First organic inquiries or sales you can attribute"],
             ["Beyond six months", "Authority builds; broader terms become reachable", "Leads and revenue from organic grow month over month"],
           ],
         },
@@ -227,7 +227,7 @@ export const seoAnswers: AnswerPage[] = [
         body: [
           "Yes, with a different shape. Google's AI Overviews and assistants like ChatGPT now answer many simple informational questions directly, so fewer of those searches end in a click. Searches where someone wants to compare, buy, book or hire still lead people to websites.",
           "AI answers also draw on pages that are crawlable, clear and well regarded, which is what SEO has always built. A site that ranks and explains things plainly is the site those systems tend to cite.",
-          "The practical change is in what you measure. Track enquiries and sales from organic search, not total traffic, because the informational clicks that are disappearing were rarely the ones that paid.",
+          "The practical change is in what you measure. Track inquiries and sales from organic search, not total traffic, because the informational clicks that are disappearing were rarely the ones that paid.",
         ],
       },
       {
@@ -282,7 +282,7 @@ export const seoAnswers: AnswerPage[] = [
     keyPoints: [
       "The core work is technical fixes, keyword research, content, on-page changes, links and reporting.",
       "A specialist is one person; an agency combines strategy, technical, editorial and outreach roles.",
-      "Good agencies report on enquiries and revenue from organic search, not rankings alone.",
+      "Good agencies report on inquiries and revenue from organic search, not rankings alone.",
       "No agency controls Google's results, so promises of specific positions are a red flag.",
       "You still supply subject knowledge, approvals and access to your developers or CMS.",
     ],
@@ -299,7 +299,7 @@ export const seoAnswers: AnswerPage[] = [
           "Content: briefs, writing or editing, and updating pages that have gone stale.",
           "On-page work: titles, headings, internal links and copy on existing pages.",
           "Authority: digital PR and outreach that earn links and mentions from relevant sites.",
-          "Reporting: organic traffic, enquiries and revenue, with notes on what changed and why.",
+          "Reporting: organic traffic, inquiries and revenue, with notes on what changed and why.",
         ],
       },
       {
@@ -561,7 +561,7 @@ export const seoAnswers: AnswerPage[] = [
           caption: "Result types on Google's first page",
           columns: ["Result type", "Best suited to", "How you get there"],
           rows: [
-            ["Sponsored ads", "Anyone needing visibility now", "Google Ads bidding; labelled as sponsored"],
+            ["Sponsored ads", "Anyone needing visibility now", "Google Ads bidding; labeled as sponsored"],
             ["Map results", "Businesses serving a local area", "Google Business Profile, reviews, proximity and relevance"],
             ["Organic results", "Any site with a strong page for the search", "Relevant content, technical health, authority"],
             ["AI Overview sources", "Clear, well-structured, trusted pages", "The same fundamentals, written to be quotable"],

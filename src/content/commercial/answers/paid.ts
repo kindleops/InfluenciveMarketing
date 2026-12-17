@@ -29,7 +29,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "What makes up the monthly cost of Google Ads?",
         body: [
           "Google's invoice covers only the media. Search campaigns are normally charged per click, and over a month you won't be billed more than your average daily budget times the average number of days in a month. Individual days can run above the daily figure to catch busier periods, then even out.",
-          "Everything else sits outside that invoice. Someone has to build and tend the campaigns, the clicks need a page that turns visitors into enquiries, and you need tracking that tells you which searches produced customers. Leave those out and the media is the cheapest part of a failing account.",
+          "Everything else sits outside that invoice. Someone has to build and tend the campaigns, the clicks need a page that turns visitors into inquiries, and you need tracking that tells you which searches produced customers. Leave those out and the media is the cheapest part of a failing account.",
         ],
         table: {
           caption: "Where the money goes in a Google Ads program",
@@ -60,7 +60,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "How do you work out what you can afford per click?",
         body: [
           "Start from the customer and walk back through your funnel. Gross profit per customer, times the share you'll spend to win one, gives your allowable cost per customer. Multiply by the fraction of leads that become customers for a cost per lead, then by your landing page conversion rate for a cost per click.",
-          "Consider a roofing company where the average job leaves $4,800 of gross profit. If the owner will spend a quarter of that to win a job, each customer can cost $1,200. If one in six leads becomes a job, a lead is worth up to $200; if one in twelve visitors enquires, the ceiling is about $16.70 per click. When the keywords that matter cost more than that, fix the conversion or close rate, or narrow the keyword list, before raising the budget.",
+          "Consider a roofing company where the average job leaves $4,800 of gross profit. If the owner will spend a quarter of that to win a job, each customer can cost $1,200. If one in six leads becomes a job, a lead is worth up to $200; if one in twelve visitors inquires, the ceiling is about $16.70 per click. When the keywords that matter cost more than that, fix the conversion or close rate, or narrow the keyword list, before raising the budget.",
         ],
       },
     ],
@@ -118,7 +118,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "How do you calculate a starting Google Ads budget?",
         body: [
           "A budget built from a round number tends to be either too thin to learn from or too loose to control. Building it from your funnel ties spend to an outcome you can check.",
-          "Suppose an accounting practice wants four new clients a month from search. It closes one in five leads, so it needs twenty leads. If one in fifteen visitors enquires, that means 300 clicks. At an estimated $9 per click, the media budget is $2,700 a month, about $89 a day, and each client costs around $675 in media. If a client's first-year gross profit comfortably exceeds that, the plan is sound; if not, the funnel needs work before the budget does.",
+          "Suppose an accounting practice wants four new clients a month from search. It closes one in five leads, so it needs twenty leads. If one in fifteen visitors inquires, that means 300 clicks. At an estimated $9 per click, the media budget is $2,700 a month, about $89 a day, and each client costs around $675 in media. If a client's first-year gross profit comfortably exceeds that, the plan is sound; if not, the funnel needs work before the budget does.",
         ],
         list: [
           "Decide how many new customers you want from search each month.",
@@ -206,7 +206,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "When does Google Ads pay off?",
         body: [
           "Search ads work best for needs people act on by searching: an emergency repair, a legal problem, a product they've already chosen to buy. The searcher has told you what they want, which is rare in advertising.",
-          "The economics come down to a few conditions. The more of the left-hand column you recognise, the better your odds.",
+          "The economics come down to a few conditions. The more of the left-hand column you recognize, the better your odds.",
         ],
         table: {
           caption: "Signals that Google Ads is likely to be worth it, or not",
@@ -256,7 +256,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "How long does it take to know if Google Ads is working?",
-        a: "Expect one to three months, depending on budget and sales cycle. Early weeks show whether the searches and leads are relevant; customer and revenue numbers take longer, especially when deals close weeks after the first enquiry.",
+        a: "Expect one to three months, depending on budget and sales cycle. Early weeks show whether the searches and leads are relevant; customer and revenue numbers take longer, especially when deals close weeks after the first inquiry.",
       },
     ],
     related: {
@@ -344,7 +344,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "What's the difference between cost per lead and cost per acquisition?",
-        a: "Cost per lead measures the price of an enquiry; cost per acquisition usually measures the price of a customer or sale. Because only some leads become customers, cost per acquisition is always the higher figure and the one closer to profit.",
+        a: "Cost per lead measures the price of an inquiry; cost per acquisition usually measures the price of a customer or sale. Because only some leads become customers, cost per acquisition is always the higher figure and the one closer to profit.",
       },
     ],
     related: {

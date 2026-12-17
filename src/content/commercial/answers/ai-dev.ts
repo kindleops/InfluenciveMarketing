@@ -150,7 +150,7 @@ export const aiDevAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "Is ChatGPT a chatbot or an AI agent?",
-        a: "In a normal conversation, it's a chatbot or assistant built on a language model. With tools switched on, such as browsing, code execution or connected apps, it can work through multi-step tasks, which is agent behaviour. The same is true of Claude and Gemini.",
+        a: "In a normal conversation, it's a chatbot or assistant built on a language model. With tools switched on, such as browsing, code execution or connected apps, it can work through multi-step tasks, which is agent behavior. The same is true of Claude and Gemini.",
       },
       {
         q: "Can a chatbot be turned into an AI agent?",
@@ -220,7 +220,7 @@ export const aiDevAnswers: AnswerPage[] = [
         heading: "Is it an agentic workflow or an agent?",
         body: [
           "A useful line, drawn in Anthropic's published guidance on building agents, separates workflows from agents. In a workflow, developers fix the path in code and call a model at certain points. In an agent, the model directs its own process and decides which tools to use and when.",
-          "Most systems people call agentic AI are workflows, and that's usually the right call. A predictable path is cheaper to run and far easier to test. Common workflow patterns include chaining one model step into the next, routing each input to a specialised handler, running several model calls in parallel and combining them, and having one model check and improve another's output.",
+          "Most systems people call agentic AI are workflows, and that's usually the right call. A predictable path is cheaper to run and far easier to test. Common workflow patterns include chaining one model step into the next, routing each input to a specialized handler, running several model calls in parallel and combining them, and having one model check and improve another's output.",
           "Reach for a true agent when the path genuinely can't be known in advance, such as a research task where each finding changes what to look up next.",
         ],
       },
@@ -591,7 +591,7 @@ export const aiDevAnswers: AnswerPage[] = [
             ["Answers from documents that change often", "RAG", "Update the index, not the model"],
             ["Answers that must cite a source", "RAG", "The retrieved passages are the citations"],
             ["Different users may see different documents", "RAG", "Retrieval can filter by permission"],
-            ["A consistent tone, format or output structure", "Fine-tuning, or strong prompting", "Behaviour is taught by example"],
+            ["A consistent tone, format or output structure", "Fine-tuning, or strong prompting", "Behavior is taught by example"],
             ["A narrow, repetitive task at high volume", "Fine-tuning a smaller model", "Can lower cost and delay per call"],
             ["A small, stable body of reference material", "Put it straight in the prompt", "Long context windows make retrieval unnecessary"],
           ],
@@ -687,7 +687,7 @@ export const aiDevAnswers: AnswerPage[] = [
         heading: "How does pricing differ between n8n, Zapier and Make?",
         body: [
           "Sticker prices change often and plans get reshuffled, so compare the unit each tool charges for, using your own volume. The units are where the real difference lies.",
-          "For example, a workflow with a trigger and ten action steps that runs 1,000 times a month uses roughly 10,000 Zapier tasks, roughly 11,000 Make module runs because Make also counts the trigger, and 1,000 executions on n8n Cloud. Long workflows favour n8n's model; short, simple ones narrow the gap.",
+          "For example, a workflow with a trigger and ten action steps that runs 1,000 times a month uses roughly 10,000 Zapier tasks, roughly 11,000 Make module runs because Make also counts the trigger, and 1,000 executions on n8n Cloud. Long workflows favor n8n's model; short, simple ones narrow the gap.",
           "Self-hosted n8n has no per-execution charge from n8n, but it isn't free to run. You pay for the server and database, and for the time to patch, back up and monitor it.",
         ],
       },
@@ -885,7 +885,7 @@ export const aiDevAnswers: AnswerPage[] = [
           "On data privacy: business and API offerings from the major model providers generally don't train on customer data by default, but terms differ. Read the retention terms, sign a data processing agreement, and for health information use only vendors that will sign a business associate agreement.",
         ],
         list: [
-          "When the logic is fixed, such as a tax calculation or routing by postcode. Ordinary code is cheaper and never improvises.",
+          "When the logic is fixed, such as a tax calculation or routing by ZIP code. Ordinary code is cheaper and never improvises.",
           "When a wrong answer is expensive and nobody will review it, such as legal or medical advice to the public, or approving payments.",
           "When the task is rare, so the setup never pays back.",
           "When the data can't leave your control and no suitable private deployment is available.",
