@@ -165,7 +165,7 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
         {shown.map((f) => {
           const chain = f.steps.filter((st, i, a) => a.findIndex((x) => x.sys.name === st.sys.name) === i);
           return (
-            <li key={f.id} id={`flow-${f.id}`} className={s.card} data-pointer-light="">
+            <li key={f.id} id={`flow-${f.id}`} className={s.card}>
               <p className={s.team}>{f.department}</p>
               <h3>{f.title}</h3>
               <ol className={s.chain} aria-label={`Tools: ${chain.map((c) => c.sys.name).join(", ")}`}>
