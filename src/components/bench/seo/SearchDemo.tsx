@@ -22,7 +22,7 @@ import s from "./search-demo.module.css";
  * rests on the finished plan, and every step still works, at once.
  */
 
-const MOVE_MS = 420;
+const MOVE_MS = 380;
 const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 const LIFT = "0 14px 28px -12px rgb(20 22 28 / 0.35), 0 0 0 1px rgb(20 22 28 / 0.06)";
 const FLAT = "0 0 0 0 rgb(20 22 28 / 0), 0 0 0 0 rgb(20 22 28 / 0)";
@@ -108,7 +108,7 @@ export function SearchDemo({ id }: { id: string }) {
             { transform: `translateY(${dy * 0.45}px) scale(1.02)`, boxShadow: LIFT, offset: 0.5 },
             { transform: "translateY(0) scale(1)", boxShadow: FLAT },
           ],
-          { duration: MOVE_MS + 60, easing: EASE },
+          { duration: MOVE_MS + 40, easing: EASE },
         );
       } else {
         li.animate([{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], { duration: MOVE_MS, easing: EASE });
@@ -378,7 +378,7 @@ function useTween(target: number[]) {
   useEffect(() => {
     const from = shown.current;
     if (from === target) return;
-    const ms = reduced() ? 0 : MOVE_MS + 120;
+    const ms = reduced() ? 0 : MOVE_MS + 60;
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {

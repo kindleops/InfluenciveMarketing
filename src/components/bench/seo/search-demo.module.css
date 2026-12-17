@@ -45,7 +45,7 @@
   text-align: left;
   color-scheme: dark;
   transform-origin: 50% 100%;
-  animation: rise 900ms var(--p-ease) both;
+  animation: rise 800ms var(--p-ease) both;
 }
 .frame ::selection {
   background: rgb(27 75 201 / 0.22);
