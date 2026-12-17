@@ -154,7 +154,7 @@ export function ProductMoment() {
       <figure className={s.after}>
         <p className={s.tag}>After</p>
         <div className={s.portal} data-focus={focus ?? undefined}>
-          <aside className={s.pSide} aria-hidden="true">
+          <div className={s.pSide} aria-hidden="true">
             <span className={s.pOrg}>
               <i>HL</i>
               <span>
@@ -174,7 +174,7 @@ export function ProductMoment() {
               Messages <em data-n="">2</em>
             </span>
             <span className={s.pNav}>Reports</span>
-          </aside>
+          </div>
 
           <div className={s.pMain}>
             <div className={s.pTop} aria-hidden="true">

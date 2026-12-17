@@ -350,7 +350,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "agent":
       return (
         <div className={a.agent}>
-          <aside className={a.agSide}>
+          <div className={a.agSide}>
             <p className={a.agApp}>
               <span className={a.agOrb} /> Agents
             </p>
@@ -362,7 +362,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 <small>{i === 0 ? "now" : `${i * 3}m`}</small>
               </span>
             ))}
-          </aside>
+          </div>
           <div className={a.agMain}>
             <header className={a.agHead} style={d(0)}>
               <b>{x.task}</b>
@@ -542,7 +542,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             <span className={a.gmMe}>{initials(x.folder === "Inbox" ? "Accounts Payable" : x.from)}</span>
           </header>
           <div className={a.gmBody}>
-            <aside className={a.gmSide}>
+            <div className={a.gmSide}>
               <span className={a.gmCompose}>
                 <Icon n="doc" size={15} /> Compose
               </span>
@@ -561,7 +561,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                   {c && <em>{c}</em>}
                 </span>
               ))}
-            </aside>
+            </div>
             <div className={a.gmMain}>
               <div className={a.pane} {...(store ? { "data-scroll": "pane" } : {})}>
                 <p className={a.gmSubject} style={d(0)}>
@@ -645,7 +645,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "chat":
       return (
         <div className={a.slack}>
-          <aside className={a.skRail}>
+          <div className={a.skRail}>
             <span className={a.skWs}>N</span>
             <span data-on="">
               <Icon n="home" size={15} />
@@ -659,8 +659,8 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               <Icon n="bell" size={15} />
               <small>Activity</small>
             </span>
-          </aside>
-          <aside className={a.skSide}>
+          </div>
+          <div className={a.skSide}>
             <p className={a.skName}>Quillfern</p>
             <p className={a.skSec}>Channels</p>
             {["general", x.channel, "announcements", "random"].map((c) => (
@@ -672,7 +672,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             <span>
               <i className={a.skBotDot} /> Automations
             </span>
-          </aside>
+          </div>
           <div className={a.skMain}>
             <header className={a.skHead}>
               <b># {x.channel}</b>
@@ -771,14 +771,14 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </span>
           </div>
           <div className={a.tfBody}>
-            <aside className={a.tfList}>
+            <div className={a.tfList}>
               {["Dana Ortiz · now", "Marcus Webb · 2h", "Priya Shah · 1d"].map((r, i) => (
                 <span key={r} data-on={i === 0 || undefined}>
                   <b>{r.split(" · ")[0]}</b>
                   <small>{r.split(" · ")[1]}</small>
                 </span>
               ))}
-            </aside>
+            </div>
             <div className={a.tfMain}>
               <div className={a.pane} data-scroll="pane">
                 {x.answers.map(([q, ans], i) => (
@@ -808,7 +808,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             <span className={a.hsUp}>Upgrade</span>
           </header>
           <div className={a.hsBody}>
-            <aside className={a.hsLeft}>
+            <div className={a.hsLeft}>
               <p className={a.hsBack}>
                 <Icon n="back" size={12} /> {x.kind === "Deal" ? "Deals" : "Contacts"}
               </p>
@@ -827,7 +827,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                   </span>
                 ))}
               </div>
-            </aside>
+            </div>
             <div className={a.hsMain}>
               <div className={a.hsTabs}>
                 <span data-on="">Overview</span>
@@ -906,7 +906,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             <span className={a.gcView}>Week ▾</span>
           </header>
           <div className={a.gcBody}>
-            <aside className={a.gcSide}>
+            <div className={a.gcSide}>
               <span className={a.gcCreate}>
                 <Icon n="plus" size={16} /> Create
               </span>
@@ -922,7 +922,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 <b>{x.title}</b>
                 <small>{x.time}</small>
               </span>
-            </aside>
+            </div>
             <div className={a.gcWeek}>
               <div className={a.gcDays}>
                 <span />
@@ -967,13 +967,13 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "ticket":
       return (
         <div className={a.zendesk}>
-          <aside className={a.zdRail}>
+          <div className={a.zdRail}>
             <Mark slug="zendesk" size={16} color="#fff" />
             <Icon n="home" size={15} />
             <Icon n="list" size={15} />
             <Icon n="user" size={15} />
             <Icon n="chart" size={15} />
-          </aside>
+          </div>
           <div className={a.zdMain}>
             <header className={a.zdTabs}>
               <span data-on="">
@@ -982,7 +982,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               <span className={a.hideS}>+ Add</span>
             </header>
             <div className={a.zdBody}>
-              <aside className={`${a.zdProps} ${a.hideS}`}>
+              <div className={`${a.zdProps} ${a.hideS}`}>
                 <label>
                   <small>Requester</small>
                   <span>{x.requester}</span>
@@ -1007,7 +1007,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                   <small>Priority</small>
                   <span>Normal</span>
                 </label>
-              </aside>
+              </div>
               <div className={a.zdConvo}>
                 <p className={a.zdSubject} style={d(0)}>
                   {x.subject}
@@ -1071,7 +1071,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "doc":
       return (
         <div className={a.notion}>
-          <aside className={a.noSide}>
+          <div className={a.noSide}>
             <p className={a.noWs}>
               <i>Q</i> Quillfern
             </p>
@@ -1087,7 +1087,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 <Icon n="doc" size={13} /> {p}
               </span>
             ))}
-          </aside>
+          </div>
           <div className={a.noMain}>
             <p className={a.noCrumb}>
               Support handbook / <b>{x.title}</b>
@@ -1236,13 +1236,13 @@ export function AppBody({ screen: x }: { screen: Screen }) {
       const [type, ...rest] = x.issue.split(": ");
       return (
         <div className={a.sentry}>
-          <aside className={a.seSide}>
+          <div className={a.seSide}>
             <Mark slug="sentry" size={18} color="#fff" />
             <Icon n="list" size={15} />
             <Icon n="bolt" size={15} />
             <Icon n="chart" size={15} />
             <Icon n="bell" size={15} />
-          </aside>
+          </div>
           <div className={a.seMain}>
             <p className={a.seCrumb}>Issues › checkout-api</p>
             <div className={a.seHead} style={d(0)}>
@@ -1342,7 +1342,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     case "issue":
       return (
         <div className={a.linear}>
-          <aside className={a.liSide}>
+          <div className={a.liSide}>
             <p className={a.liWs}>
               <i>Q</i> Quillfern
             </p>
@@ -1358,7 +1358,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </span>
             <span className={a.liIndent}>Issues</span>
             <span className={a.liIndent}>Cycles</span>
-          </aside>
+          </div>
           <div className={a.liMain}>
             <p className={a.liCrumb}>
               {x.team} › {x.key}

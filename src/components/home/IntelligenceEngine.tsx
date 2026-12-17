@@ -201,7 +201,7 @@ export function IntelligenceEngine() {
 
       <div className={s.body}>
         {/* Objective: always visible, the sentence everything comes from. */}
-        <aside className={s.objective} aria-hidden="true">
+        <div className={s.objective} aria-hidden="true">
           <p className={s.label}>Objective</p>
           <p className={s.objText}>{OBJECTIVE}</p>
           <p className={s.by}>
@@ -218,7 +218,7 @@ export function IntelligenceEngine() {
               ))}
             </ul>
           </div>
-        </aside>
+        </div>
 
         {/* The scene for the current stage. */}
         <div className={s.scene} aria-hidden="true" key={cur.id} data-stage={cur.id}>
@@ -361,7 +361,7 @@ export function IntelligenceEngine() {
         </div>
 
         {/* Plain English: what is happening, for anyone. */}
-        <aside className={s.plain}>
+        <div className={s.plain}>
           <p className={s.label}>In plain English</p>
           <p className={s.plainText} aria-live={playing ? "off" : "polite"}>
             {cur.plain}
@@ -380,7 +380,7 @@ export function IntelligenceEngine() {
               <dd>0</dd>
             </div>
           </dl>
-        </aside>
+        </div>
       </div>
 
       <div className={s.rail}>
