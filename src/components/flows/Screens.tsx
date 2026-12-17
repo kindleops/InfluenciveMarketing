@@ -63,12 +63,16 @@ const HOME_APP: Partial<Record<Screen["t"], FlowSystem>> = {
   ticket: { name: "Zendesk", logo: "zendesk" },
 };
 
-/** `plain` drops the three window-control dots and keeps the address bar. Off by default. */
+/**
+ * `plain` (the homepage) drops the three window-control dots and keeps the
+ * address bar; on a phone-width window the screen re-composes rather than
+ * shrinking. Off by default.
+ */
 export function ScreenWindow({ sys: actor, screen, plain = false }: { sys: FlowSystem; screen: Screen; plain?: boolean }) {
   const sys = actor.name === "Agent" && screen.t !== "agent" ? (HOME_APP[screen.t] ?? actor) : actor;
   const look = LOOK[sys.name] ?? { url: sys.name.toLowerCase(), accent: "#8f9bff" };
   return (
-    <div className={s.win} data-dark={look.dark || undefined} style={{ "--acc": look.accent } as CSSProperties}>
+    <div className={s.win} data-dark={look.dark || undefined} data-plain={plain || undefined} style={{ "--acc": look.accent } as CSSProperties}>
       <div className={s.chrome}>
         {!plain && (
           <span className={s.lights}>
