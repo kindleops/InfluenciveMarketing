@@ -17,7 +17,7 @@ export const REVIEW_CUES = [null, "rv-reply", null, "ls-fix-1", "ls-fix-2"];
 
 function Stars({ n }: { n: number }) {
   return (
-    <span className={s.stars} aria-label={`${n} stars`}>
+    <span className={s.stars} role="img" aria-label={`${n} stars`}>
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} width="13" height="13" viewBox="0 0 12 12" aria-hidden="true">
           <path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z" fill={i < n ? "#fbbc04" : "#dadce0"} />

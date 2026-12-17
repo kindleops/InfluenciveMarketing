@@ -12,6 +12,9 @@ type Props = { params: Promise<{ industry: string }> };
 
 const withSlug = async (params: Props["params"]) => ({ slug: "marketing-analytics", industry: (await params).industry });
 
+/** Only published industry pages exist; anything else is a 404, as it was on the shared route. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return publishedCombos.filter((c) => c.service === "marketing-analytics").map((c) => ({ industry: c.industry }));
 }

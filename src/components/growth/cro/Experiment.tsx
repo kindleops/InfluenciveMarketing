@@ -64,7 +64,7 @@ export function ExperimentAct({ beat }: Stage) {
         <aside className={s.settings} aria-label="Test settings">
           <div className={s.row}>
             <p className={s.label}>Traffic</p>
-            <span className={s.split} aria-label="Split evenly between control and variation B">
+            <span className={s.split} role="img" aria-label="Split evenly between control and variation B">
               <span>Control · half</span>
               <span>B · half</span>
             </span>

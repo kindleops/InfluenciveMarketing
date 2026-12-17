@@ -76,7 +76,10 @@ test.describe("paid media page", () => {
     expect(html).toContain('href="/research/paid-search-economics-high-ticket-services"');
     // The shared demo shell is gone from this page, and nothing calls itself fictional or claims a client.
     expect(html.split('data-demo=""').length - 1).toBe(0);
-    const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
+    const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "")
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+      .replace(/<section[^>]*id="faq"[\s\S]*?<\/section>/, " ")
+      .replace(/<[^>]+>/g, " ");
     expect(visible).not.toMatch(/our client|proven|guarantee|%/i);
 
     // Structured data: the same three blocks, and the FAQ shown is the FAQ described.

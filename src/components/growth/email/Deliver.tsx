@@ -46,7 +46,7 @@ export function DeliverAct({ beat }: Stage) {
         <ul className={s.records} role="list">
           {rows.map((r) => (
             <li key={r.key} data-ok={r.ok ? "" : undefined} data-cue={r.cue}>
-              <span className={s.state} aria-label={r.ok ? "Passes" : "Fails"} />
+              <span className={s.state} role="img" aria-label={r.ok ? "Passes" : "Fails"} />
               <span className={s.recordName}>
                 <b>{r.name}</b>
                 <small>{r.host}</small>
