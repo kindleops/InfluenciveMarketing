@@ -68,7 +68,7 @@
   border-radius: 8px;
   background: rgb(21 22 26 / 0.025);
 }
-.apart span {
+.apart > span {
   position: absolute;
   left: 12px;
   bottom: 8px;
@@ -271,12 +271,13 @@
   min-height: 0;
   overflow: hidden;
 }
+/* Every row is one line high, so the list keeps one rhythm while it changes. */
 .issue {
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
   gap: 10px;
   align-items: baseline;
-  padding: 7px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--c-line-2);
 }
 .issue:last-child {
@@ -301,8 +302,11 @@
 .issueTitle,
 .issueFix {
   grid-area: 1 / 1;
+  overflow: hidden;
   font-size: 13px;
   line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   transition:
     opacity 200ms var(--c-ease),
     transform 200ms var(--c-ease);
@@ -323,7 +327,7 @@
 
 @media (max-width: 1159px) {
   .act {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
   .field {
     inset: 70px 36px 50px 24px;
@@ -359,8 +363,21 @@
   .label {
     font-size: 12px;
   }
-  .apart span {
+  /* The corner stays inside the map, above the panel, and keeps a short name. */
+  .apart {
+    right: -26px;
+    bottom: -10px;
+  }
+  .apart > span {
+    left: 8px;
+    bottom: 6px;
+  }
+  .apartMore {
     display: none;
+  }
+  .node[data-over] .label {
+    left: 0;
+    transform: translateX(-50%);
   }
   .reading,
   .reading[data-left],

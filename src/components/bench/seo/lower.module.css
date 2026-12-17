@@ -150,7 +150,7 @@
   text-decoration-color: rgb(21 22 26 / 0.35);
 }
 
-/* ---- beside the questions: who this is not for ------------------------- */
+/* ---- under the scope sheet: who this is not for ------------------------ */
 .fit {
   padding-top: 2px;
 }
@@ -186,14 +186,6 @@
   outline: 2px solid var(--brand-bright);
   outline-offset: 3px;
   border-radius: 8px;
-}
-.team {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--k-line);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--k-ink-3);
 }
 
 /* ---- the onward index: one compact band ------------------------------- */
@@ -459,204 +451,148 @@
   color: var(--k-ink-2);
   text-wrap: pretty;
 }
-/* The sheet: the workspace's paper, lit from the same side, on its offset under-sheet. */
+/* The sheet: the workspace's paper, lit from the same side, its depth its
+   own shadow. A ruled table, an area to a row. */
 .sheetStage {
-  position: relative;
-  isolation: isolate;
   margin-top: clamp(32px, 4vw, 48px);
 }
-.sheetStage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 14px -12px -12px 22px;
-  border-radius: 14px;
-  background: linear-gradient(200deg, #e4ddcd, #d3cbb9 70%);
-  transform: rotate(-0.6deg);
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6);
-}
-.areas.areas {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
+.sheet {
+  --row: minmax(0, 168px) minmax(0, 1fr) minmax(0, 1.15fr);
   border-radius: 14px;
   background: linear-gradient(158deg, #fbf9f4 0%, #f4f1ea 38%, #ebe5d9 100%);
   color: #15161a;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 1px 0 0 rgb(255 255 255 / 0.35),
     0 1px 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-  overflow: hidden;
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+}
+.sheetHead {
+  display: grid;
+  grid-template-columns: var(--row);
+  gap: 32px;
+  padding: 16px 32px 12px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.13);
+  font-size: 0.75rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  color: #5f6167;
+}
+.areas.areas {
+  margin: 0;
+  padding: 0;
 }
 .area {
-  position: relative;
-  padding: 26px 28px 28px;
-  box-shadow:
-    inset -1px 0 0 rgb(21 22 26 / 0.09),
-    inset 0 -1px 0 rgb(21 22 26 / 0.09);
+  display: grid;
+  grid-template-columns: var(--row);
+  gap: 4px 32px;
+  align-items: baseline;
+  padding: 18px 32px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.07);
   transition: background-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.area:nth-child(3n) {
-  box-shadow: inset 0 -1px 0 rgb(21 22 26 / 0.09);
-}
-.area:nth-child(n + 4) {
-  box-shadow: inset -1px 0 0 rgb(21 22 26 / 0.09);
-}
-.area:nth-child(6) {
-  box-shadow: none;
-}
-.areaGlyph {
-  display: block;
-  width: 40px;
-  height: 28px;
-  color: #3a3c42;
-  transition: color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.areaGlyph * {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.areaGlyph .warm {
-  stroke: #b03f0e;
-}
 .areaTitle {
-  margin-top: 18px;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 .areaText {
-  margin-top: 6px;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: #3a3c42;
   text-wrap: pretty;
 }
-.areaList.areaList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 14px 0 0;
-  padding: 0;
+.areaList {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #5f6167;
+  text-wrap: pretty;
 }
-.areaList li {
-  padding: 3px 10px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(21 22 26 / 0.14);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: #3a3c42;
-  transition:
-    box-shadow 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+.sheetFoot {
+  padding: 16px 32px 18px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #5f6167;
 }
 @media (hover: hover) {
   .area:hover {
-    background: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.45);
   }
-  .area:hover .areaGlyph {
+  .area:hover .areaTitle {
     color: #2f45c8;
   }
-  .area:hover .areaList li {
-    box-shadow: inset 0 0 0 1px rgb(47 69 200 / 0.35);
-    color: #15161a;
-  }
 }
-/* The areas settle in one after another as the sheet comes into view. */
-.areas[data-reveal] .area {
+/* The rows settle in one after another as the sheet comes into view. */
+.sheet[data-reveal] .area {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   transition:
     opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
     background-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.areas[data-reveal][data-seen] .area {
+.sheet[data-reveal][data-seen] .area {
   opacity: 1;
   transform: none;
 }
-.areas[data-reveal][data-seen] .area:nth-child(2) { transition-delay: 60ms; }
-.areas[data-reveal][data-seen] .area:nth-child(3) { transition-delay: 120ms; }
-.areas[data-reveal][data-seen] .area:nth-child(4) { transition-delay: 180ms; }
-.areas[data-reveal][data-seen] .area:nth-child(5) { transition-delay: 240ms; }
-.areas[data-reveal][data-seen] .area:nth-child(6) { transition-delay: 300ms; }
+.sheet[data-reveal][data-seen] .area:nth-child(2) { transition-delay: 50ms; }
+.sheet[data-reveal][data-seen] .area:nth-child(3) { transition-delay: 100ms; }
+.sheet[data-reveal][data-seen] .area:nth-child(4) { transition-delay: 150ms; }
+.sheet[data-reveal][data-seen] .area:nth-child(5) { transition-delay: 200ms; }
+.sheet[data-reveal][data-seen] .area:nth-child(6) { transition-delay: 250ms; }
 
-/* Under the sheet: who the work is not for, and who does it. */
+/* Under the sheet: who the work is not for. */
 .scopeFoot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px 56px;
+  max-width: 560px;
   margin-top: clamp(40px, 5vw, 64px);
-}
-.scopeFoot .team {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-  align-self: start;
-  padding-top: 36px;
-  max-width: 46ch;
 }
 
 @media (max-width: 1023px) {
   .scopeHead {
     grid-template-columns: minmax(0, 1fr);
   }
-  .areas.areas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sheet {
+    --row: minmax(0, 140px) minmax(0, 1fr) minmax(0, 1fr);
   }
-  .area,
-  .area:nth-child(n) {
-    box-shadow:
-      inset -1px 0 0 rgb(21 22 26 / 0.09),
-      inset 0 -1px 0 rgb(21 22 26 / 0.09);
+  .sheetHead,
+  .area {
+    column-gap: 24px;
+    padding-inline: 24px;
   }
-  .area:nth-child(2n) {
-    box-shadow: inset 0 -1px 0 rgb(21 22 26 / 0.09);
-  }
-  .area:nth-child(5) {
-    box-shadow: inset -1px 0 0 rgb(21 22 26 / 0.09);
-  }
-  .area:nth-child(6) {
-    box-shadow: none;
+  .sheetFoot {
+    padding-inline: 24px;
   }
 }
+/* Phone: an area to a line and what it includes under it; the sentence is
+   the desktop's, the list says the same in fewer lines. */
 @media (max-width: 640px) {
   .scope {
     padding: 64px 0 48px;
   }
-  .sheetStage::before {
-    inset: 10px -4px -8px 12px;
+  .sheetHead,
+  .areaText {
+    display: none;
   }
-  .areas.areas {
+  .area {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .area,
-  .area:nth-child(n) {
-    padding: 20px 18px 22px;
-    box-shadow: inset 0 -1px 0 rgb(21 22 26 / 0.09);
-  }
-  .area:nth-child(6) {
-    box-shadow: none;
+    padding: 13px 18px 14px;
   }
   .areaTitle {
-    margin-top: 12px;
+    font-size: 1rem;
   }
-  .scopeFoot {
-    grid-template-columns: minmax(0, 1fr);
+  .areaList {
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
-  .scopeFoot .team {
-    padding-top: 0;
+  .sheetFoot {
+    padding: 13px 18px 15px;
+    font-size: 0.8125rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .area,
-  .areaGlyph,
-  .areaList li,
-  .areas[data-reveal] .area {
+  .sheet[data-reveal] .area {
     transition: none;
   }
 }

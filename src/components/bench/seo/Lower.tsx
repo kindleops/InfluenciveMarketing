@@ -6,7 +6,7 @@ import s from "./lower.module.css";
 
 /*
  * The /services/seo lower run, in the page's own world: what an engagement
- * covers, as six areas on a sheet of the workspace's paper; the questions as
+ * covers, as six rows on one sheet of the workspace's paper; the questions as
  * a query console you can search (matches set bold, as a results page sets
  * them); and the onward index as one compact band. Every area, question,
  * answer and link is in the server HTML; the search only hides what does
@@ -127,52 +127,6 @@ function IndexGroup({ group }: { group: Group }) {
   );
 }
 
-/* Each area's mark, drawn in the workspace's line: what that part of the work looks at. */
-const GLYPHS: Record<string, ReactNode> = {
-  technical: (
-    <>
-      <path d="M4 22V6h22v16z" />
-      <path d="M4 10h22M9 15l3 2.5L9 20M15 20h5" />
-      <circle className={s.warm} cx="32" cy="8" r="2.5" />
-    </>
-  ),
-  architecture: (
-    <>
-      <circle cx="5" cy="14" r="2.5" />
-      <circle cx="20" cy="5" r="2.5" />
-      <circle cx="20" cy="14" r="2.5" />
-      <circle cx="20" cy="23" r="2.5" />
-      <circle cx="35" cy="9" r="2.5" />
-      <path d="M7.5 14H17.5M7 12.5 17.8 6M7 15.5 17.8 22M22.3 6l10.4 2.2" />
-    </>
-  ),
-  content: (
-    <>
-      <path d="M6 3h16l6 6v16H6z" />
-      <path d="M22 3v6h6M10 13h14M10 17h14M10 21h9" />
-    </>
-  ),
-  local: (
-    <>
-      <path d="M20 25s-8-7.3-8-13a8 8 0 0 1 16 0c0 5.7-8 13-8 13z" />
-      <circle cx="20" cy="12" r="2.8" />
-    </>
-  ),
-  authority: (
-    <>
-      <path d="M15.5 17.5a5 5 0 0 0 7 0l4.5-4.5a5 5 0 0 0-7-7l-1.5 1.5" />
-      <path d="M24.5 10.5a5 5 0 0 0-7 0L13 15a5 5 0 0 0 7 7l1.5-1.5" />
-    </>
-  ),
-  measurement: (
-    <>
-      <path d="M4 24h32" />
-      <path d="M5 20l7-5 6 3 8-9 9-4" />
-      <circle cx="26" cy="9" r="2" />
-    </>
-  ),
-};
-
 const AREAS = [
   { id: "technical", title: "Technical", text: "What lets a search engine reach, read and trust every page.", items: ["Crawling and indexing", "Redirects and status codes", "Page speed", "Structured data"] },
   { id: "architecture", title: "Architecture", text: "How the pages link, so the ones that matter are found and understood.", items: ["Internal links", "URL structure", "Canonicals", "Orphaned pages"] },
@@ -182,9 +136,13 @@ const AREAS = [
   { id: "measurement", title: "Measurement", text: "Positions, citations and inquiries, read together in one place.", items: ["Rank tracking", "AI answer citations", "Search Console", "Analytics"] },
 ];
 
-/** What an engagement covers: six areas on one sheet, settling in as it comes into view. */
+/**
+ * What an engagement covers, set as one sheet of the workspace's paper: a
+ * ruled table, an area to a row (what it is for, then what it includes), and
+ * who does the work along its foot. The rows settle in as it comes into view.
+ */
 export function Scope() {
-  const sheet = useRef<HTMLUListElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const [reveal, setReveal] = useState<"" | "waiting" | "seen">("");
   useEffect(() => {
     const el = sheet.current;
@@ -196,7 +154,7 @@ export function Scope() {
         if (!e?.isIntersecting) return;
         io.disconnect();
         setReveal("seen");
-        // Once settled, the areas answer the pointer without the reveal's stagger.
+        // Once settled, the rows answer the pointer without the reveal's stagger.
         done = window.setTimeout(() => setReveal(""), 900);
       },
       { threshold: 0.2 },
@@ -209,26 +167,27 @@ export function Scope() {
     };
   }, []);
   return (
-    <ul ref={sheet} className={s.areas} role="list" data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
-      {AREAS.map((a) => (
-        <li key={a.id} className={s.area}>
-          <svg className={s.areaGlyph} viewBox="0 0 40 28" aria-hidden="true">
-            {GLYPHS[a.id]}
-          </svg>
-          <h3 className={s.areaTitle}>{a.title}</h3>
-          <p className={s.areaText}>{a.text}</p>
-          <ul className={s.areaList} role="list">
-            {a.items.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ul>
+    <div ref={sheet} className={s.sheet} data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
+      <p className={s.sheetHead} aria-hidden="true">
+        <span>Area</span>
+        <span>What it is for</span>
+        <span>What it includes</span>
+      </p>
+      <ul className={s.areas} role="list">
+        {AREAS.map((a) => (
+          <li key={a.id} className={s.area}>
+            <h3 className={s.areaTitle}>{a.title}</h3>
+            <p className={s.areaText}>{a.text}</p>
+            <p className={s.areaList}>{a.items.join("\u00a0· ")}</p>
+          </li>
+        ))}
+      </ul>
+      <p className={s.sheetFoot}>An SEO lead runs each engagement, with a technical specialist, a content strategist and writers who know your field.</p>
+    </div>
   );
 }
 
-/** Under the areas: who the work is not for, and who does it. */
+/** Under the sheet: who the work is not for. */
 export function Fit() {
   return (
     <div className={s.scopeFoot}>
@@ -242,7 +201,6 @@ export function Fit() {
           <li>Results without changes to your templates or hosting.</li>
         </ul>
       </div>
-      <p className={s.team}>An SEO lead runs each engagement, with a technical specialist, a content strategist and writers who know your field.</p>
     </div>
   );
 }

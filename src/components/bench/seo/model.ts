@@ -32,6 +32,8 @@ export type Node = {
   ms: number;
   /** On a narrow screen, the map labels only these. */
   key?: boolean;
+  /** On a phone, the label is centered over the dot, clear of the next column. */
+  over?: boolean;
 };
 
 /*
@@ -42,7 +44,7 @@ export type Node = {
 export const NODES: Node[] = [
   { id: "home", path: "/", label: "/", x: 2, y: 50, from: [], status: 200, ms: 610, key: true },
   { id: "replace", path: "/roof-replacement", label: "/roof-replacement", x: 21, y: 12, from: ["home"], status: 200, ms: 720 },
-  { id: "hail", path: "/hail-damage", label: "/hail-damage", x: 21, y: 33, from: ["home"], status: 301, ms: 1840, key: true },
+  { id: "hail", path: "/hail-damage", label: "/hail-damage", x: 21, y: 33, from: ["home"], status: 301, ms: 1840, key: true, over: true },
   { id: "locations", path: "/locations", label: "/locations", x: 21, y: 54, from: ["home"], status: 200, ms: 540 },
   { id: "financing", path: "/financing-options", label: "/financing-options", x: 21, y: 74, from: ["home"], status: 404, ms: 210 },
   { id: "blog", path: "/blog", label: "/blog", x: 21, y: 94, from: ["home"], status: 200, ms: 650 },
@@ -60,14 +62,14 @@ export const NODES: Node[] = [
 
 /** Biggest problem first: the order the fixes ship in. */
 export const ISSUES: Issue[] = [
-  { id: "noindex", severity: "High", title: "Cost guide blocked from search", fix: "Removed a noindex tag left over from staging", nodes: ["cost"], gain: 9 },
-  { id: "404", severity: "High", title: "Financing page returns 404", fix: "Page restored; 11 internal links updated", nodes: ["financing"], gain: 8 },
-  { id: "chain", severity: "Medium", title: "Three redirects before hail damage loads", fix: "One permanent redirect to the final address", nodes: ["hail"], gain: 5 },
-  { id: "titles", severity: "Medium", title: "Same title on three location pages", fix: "A title and local details for each city", nodes: ["aurora", "lakewood", "littleton"], gain: 6 },
-  { id: "schema", severity: "Medium", title: "No LocalBusiness markup", fix: "LocalBusiness, service area and reviews marked up", nodes: ["home"], gain: 4 },
-  { id: "slow", severity: "Medium", title: "Metal roofing takes 4.8 s on phones", fix: "Images resized; loads in 1.6 s", nodes: ["metal"], gain: 3 },
+  { id: "noindex", severity: "High", title: "Cost guide blocked from search", fix: "Staging noindex tag removed", nodes: ["cost"], gain: 9 },
+  { id: "404", severity: "High", title: "Financing page returns 404", fix: "Page restored; 11 links updated", nodes: ["financing"], gain: 8 },
+  { id: "chain", severity: "Medium", title: "Three redirects to hail damage", fix: "One 301 to the final address", nodes: ["hail"], gain: 5 },
+  { id: "titles", severity: "Medium", title: "One title on three city pages", fix: "Own title and details per city", nodes: ["aurora", "lakewood", "littleton"], gain: 6 },
+  { id: "schema", severity: "Medium", title: "No LocalBusiness markup", fix: "Business and reviews marked up", nodes: ["home"], gain: 4 },
+  { id: "slow", severity: "Medium", title: "Metal roofing: 4.8 s on phones", fix: "Images resized; loads in 1.6 s", nodes: ["metal"], gain: 3 },
   { id: "dupe", severity: "Low", title: "Blog page 2 duplicates the blog", fix: "Canonical points to the series", nodes: ["page2"], gain: 2 },
-  { id: "orphan", severity: "Low", title: "Old specials page linked from nowhere", fix: "Redirected to financing", nodes: ["specials"], gain: 1 },
+  { id: "orphan", severity: "Low", title: "Orphaned 2023 specials page", fix: "Redirected to financing", nodes: ["specials"], gain: 1 },
 ];
 
 export const HEALTH_START = 58;
@@ -125,36 +127,45 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const TRACKED = 40;
 
-/** Tracked keywords by position each month: top three, 4 to 10, 11 to 20, below 20. */
+/**
+ * Tracked keywords by position each month: top three, 4 to 10, 11 to 20,
+ * below 20. Not a straight line: the count climbs with the crawl fixes and
+ * the cost guide, slips for two months after a template change drops the
+ * location pages' internal links, and recovers once they are restored.
+ */
 export const BUCKETS: [number, number, number, number][] = [
   [2, 5, 11, 22],
   [3, 6, 12, 19],
-  [4, 8, 12, 16],
-  [6, 9, 11, 14],
-  [8, 10, 10, 12],
-  [10, 11, 9, 10],
-  [12, 12, 8, 8],
-  [14, 12, 7, 7],
-  [16, 12, 6, 6],
-  [18, 12, 5, 5],
-  [19, 13, 4, 4],
-  [21, 12, 4, 3],
+  [3, 7, 13, 17],
+  [5, 8, 12, 15],
+  [6, 9, 12, 13],
+  [8, 9, 11, 12],
+  [7, 9, 12, 12],
+  [6, 10, 12, 12],
+  [8, 10, 11, 11],
+  [10, 10, 10, 10],
+  [11, 11, 9, 9],
+  [12, 11, 9, 8],
 ];
 export const top3 = (m: number) => BUCKETS[m][0];
 export const top10 = (m: number) => BUCKETS[m][0] + BUCKETS[m][1];
 
-/** Each tracked query's position, and the month an AI answer for it first cited the site (null: not yet). */
+/**
+ * Each tracked query's position, and the month an AI answer for it first
+ * cited the site (null: not yet). Some climb, one stalls on page two, one
+ * slips back after the template change and stays there.
+ */
 export const KEYWORDS: { q: string; ranks: number[]; cited: number | null }[] = [
-  { q: QUERY, ranks: [14, 13, 9, 7, 5, 4, 3, 3, 3, 3, 3, 3], cited: 6 },
-  { q: "hail damage roof repair denver", ranks: [9, 8, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1], cited: 8 },
-  { q: "roof inspection aurora co", ranks: [12, 10, 8, 6, 4, 3, 3, 2, 2, 2, 2, 2], cited: null },
-  { q: "denver roofing company", ranks: [23, 21, 18, 15, 12, 10, 9, 8, 7, 6, 6, 5], cited: null },
-  { q: "metal roof cost colorado", ranks: [31, 28, 22, 17, 14, 11, 9, 8, 6, 5, 5, 4], cited: 10 },
+  { q: QUERY, ranks: [14, 14, 13, 9, 7, 5, 4, 3, 3, 4, 3, 3], cited: 6 },
+  { q: "hail damage roof repair denver", ranks: [9, 8, 7, 6, 5, 5, 5, 6, 5, 4, 4, 4], cited: 9 },
+  { q: "roof inspection aurora co", ranks: [12, 11, 10, 8, 7, 6, 9, 10, 7, 6, 6, 5], cited: null },
+  { q: "denver roofing company", ranks: [23, 22, 22, 21, 19, 18, 18, 19, 18, 17, 17, 17], cited: null },
+  { q: "metal roof cost colorado", ranks: [31, 26, 19, 14, 12, 11, 12, 16, 15, 14, 14, 14], cited: null },
 ];
 
 /** What shipped, on the month it shipped. */
 export const EVENTS: { month: number; label: string }[] = [
-  { month: 1, label: "Crawl fixes live" },
+  { month: 1, label: "Crawl fixes shipped" },
   { month: 3, label: "Cost guide published" },
-  { month: 6, label: "Cited in an AI answer" },
+  { month: 6, label: "Site template changed" },
 ];

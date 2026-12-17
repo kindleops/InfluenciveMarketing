@@ -21,7 +21,7 @@ import s from "./console.module.css";
  *             month by month; then the visitor can scrub it.
  *
  * Server-rendered on a complete first frame (the finished crawl, problems
- * flagged). It plays once when seen, in about eight seconds, and stops at
+ * flagged). It plays once when seen, in about ten seconds, and stops at
  * the end; there is a pause button throughout. Choosing an act plays that
  * act and rests. Under reduced motion nothing plays: each act shows its
  * finished state, and the tabs and the month scrubber still work.
@@ -51,7 +51,8 @@ function next(f: Film, until: Act): { delay: number; film: Film } | null {
     if (f.serp < 2) return { delay: f.serp === 0 ? 350 : 1200, film: { ...f, serp: (f.serp + 1) as 1 | 2 } };
     return until > 1 ? { delay: 1400, film: startOf(2, f) } : null;
   }
-  if (f.month < 11) return { delay: f.month === 0 ? 400 : 170, film: { ...f, month: f.month + 1 } };
+  // The months start once the act's slide (SLIDE, 520ms) has landed.
+  if (f.month < 11) return { delay: f.month === 0 ? 640 : 170, film: { ...f, month: f.month + 1 } };
   return null;
 }
 
@@ -170,7 +171,6 @@ export function Console({ id }: { id: string }) {
 
   return (
     <div className={s.stage}>
-      <div className={s.under} aria-hidden="true" />
       <div
         ref={root}
         id={id}

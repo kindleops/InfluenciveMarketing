@@ -2,7 +2,6 @@
 
 import { useId, useState, type PointerEvent } from "react";
 import { EVENTS, KEYWORDS, MONTHS, MONTHS_FULL, TRACKED, top10, top3 } from "./model";
-import { Count } from "./motion";
 import s from "./track.module.css";
 
 /*
@@ -10,7 +9,9 @@ import s from "./track.module.css";
  * many of the tracked keywords are in the top three. Under it, the same
  * count drawn across the year with the top ten beside it, and what shipped
  * flagged on the month it shipped. Beside it, the queries that matter most:
- * their position and whether an AI answer cites the site yet. The month axis
+ * their position, its change from the month before, and whether an AI
+ * answer cites the site yet. Every reading (figure, line, dot, bubble,
+ * table) moves in the same frame as the scrubber. The month axis
  * is the scrubber: drag it, step it with the arrow keys, or point at (or
  * tap) the chart to read any month already drawn.
  */
@@ -50,9 +51,7 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
         <div className={s.hero}>
           <p className={s.heroLabel}>Keywords in the top 3</p>
           <p className={s.heroFigure}>
-            <span className={s.heroValue}>
-              <Count value={top3(m)} />
-            </span>
+            <span className={s.heroValue}>{top3(m)}</span>
             <span className={s.heroOf}>of {TRACKED} tracked</span>
           </p>
           <p className={s.heroNote}>
@@ -141,17 +140,16 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
           </thead>
           <tbody>
             {KEYWORDS.map((k) => {
-              const up = k.ranks[0] - k.ranks[m];
+              // The change from the month before: up, down or held.
+              const up = m ? k.ranks[m - 1] - k.ranks[m] : 0;
               const cited = k.cited !== null && k.cited <= m;
               return (
                 <tr key={k.q}>
                   <td>{k.q}</td>
                   <td>
-                    <span className={s.pos}>
-                      <Count value={k.ranks[m]} />
-                    </span>
-                    <span className={s.move} data-up={up > 0 ? "" : undefined}>
-                      {up > 0 ? `▲ ${up}` : "–"}
+                    <span className={s.pos}>{k.ranks[m]}</span>
+                    <span className={s.move} data-up={up > 0 ? "" : undefined} data-down={up < 0 ? "" : undefined}>
+                      {up > 0 ? `▲ ${up}` : up < 0 ? `▼ ${-up}` : "–"}
                     </span>
                   </td>
                   <td className={s.cite} data-on={cited ? "" : undefined}>

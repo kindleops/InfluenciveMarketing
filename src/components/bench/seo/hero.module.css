@@ -1,11 +1,22 @@
 /* The /services/seo hero: the headline and the way in on one line, the
-   workspace under them at the container's full width, lit from above by the
-   house light so its shadow has a ground to fall on. On a phone the way in
-   comes before the workspace, both on the first screen. */
+   workspace under them at the container's full width. One light, neutral
+   and soft, falls from above and to the left across the dark ground: it is
+   brightest behind the headline, catches the workspace's near corner and
+   fades toward the far one, where the workspace's shadow falls. On a phone
+   the way in comes before the workspace, both on the first screen. */
 .hero[data-light] {
-  --lx: 36%;
-  --ly: 30%;
-  --la: 0.12;
+  --la: 0;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 62% at 14% -6%, rgb(228 225 219 / 0.13), rgb(228 225 219 / 0.04) 55%, transparent 80%),
+    linear-gradient(156deg, rgb(228 225 219 / 0.05) 0%, transparent 46%),
+    linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.28) 100%);
 }
 .hero {
   overflow: clip;

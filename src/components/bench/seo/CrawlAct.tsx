@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { ISSUES, NODES, URLS_CRAWLED, healthAt, issueOn, type Node } from "./model";
 import { Count, reduced } from "./motion";
 import s from "./crawl.module.css";
@@ -32,14 +32,33 @@ export function CrawlAct({ fixed }: { fixed: number }) {
   const health = healthAt(fixed);
   const open = ISSUES.length - fixed;
 
-  /* Where the list is taller than its room (a phone), it keeps the latest fix in view. */
+  /* Where the list is taller than its room (a phone), it shows whole rows only... */
+  useLayoutEffect(() => {
+    const l = list.current;
+    if (!l) return;
+    const fit = () => {
+      l.style.height = "";
+      l.style.flex = "";
+      const row = l.children[0]?.getBoundingClientRect().height ?? 0;
+      if (!row || l.scrollHeight <= l.clientHeight + 1) return;
+      l.style.height = `${Math.ceil(Math.max(1, Math.floor(l.clientHeight / row)) * row)}px`;
+      l.style.flex = "none";
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(l.parentElement!);
+    return () => ro.disconnect();
+  }, []);
+  /* ...and keeps the latest fix in view, scrolled by whole rows. */
   useEffect(() => {
     const l = list.current;
     if (!l || l.scrollHeight <= l.clientHeight + 1) return;
-    const row = l.children[Math.max(0, fixed - 1)] as HTMLElement | undefined;
-    if (!row) return;
-    const top = Math.max(0, row.offsetTop + row.offsetHeight - l.clientHeight + 8);
-    l.scrollTo({ top: fixed === 0 ? 0 : top, behavior: reduced() ? "auto" : "smooth" });
+    const rows = [...l.children] as HTMLElement[];
+    const last = rows[Math.max(0, fixed - 1)];
+    if (!last) return;
+    const bottom = last.offsetTop + last.offsetHeight - rows[0].offsetTop;
+    const first = rows.find((r) => bottom - (r.offsetTop - rows[0].offsetTop) <= l.clientHeight + 1) ?? last;
+    l.scrollTo({ top: fixed === 0 ? 0 : first.offsetTop - rows[0].offsetTop, behavior: reduced() ? "auto" : "smooth" });
   }, [fixed]);
 
   /* A mouse reads by pointing; a finger or a pen by tapping, and tapping again puts it away. */
@@ -68,7 +87,9 @@ export function CrawlAct({ fixed }: { fixed: number }) {
         <div className={s.field}>
           {ORPHAN && (
             <div className={s.apart} style={{ left: `${ORPHAN.x - 4}%`, top: `${ORPHAN.y - 22}%` }} aria-hidden="true">
-              <span>Not linked from any page</span>
+              <span>
+                Not linked<span className={s.apartMore}> from any page</span>
+              </span>
             </div>
           )}
           <svg className={s.edges} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -88,6 +109,7 @@ export function CrawlAct({ fixed }: { fixed: number }) {
                   data-node={n.id}
                   data-state={st}
                   data-key={n.key ? "" : undefined}
+                  data-over={n.over ? "" : undefined}
                   data-end={n.x > 70 ? "" : undefined}
                   data-peek={peek === n.id ? "" : undefined}
                   onPointerEnter={point(n.id)}
