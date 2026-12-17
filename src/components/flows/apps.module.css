@@ -1509,6 +1509,12 @@
 .skAv[data-c="bot"] {
   background: #2eb67d;
 }
+.skAv[data-c="t"] {
+  background: #3f6fb5;
+}
+.skAv[data-c="i"] {
+  background: #8a4f9e;
+}
 .skApp {
   padding: 0 3px;
   border-radius: 3px;
@@ -1576,7 +1582,7 @@
   margin: 0 12px 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  color: #868686;
+  color: #696969;
   box-shadow: inset 0 0 0 1px #c6c6c6;
 }
 .skCompose span {
@@ -2182,7 +2188,7 @@
   position: absolute;
   left: calc(48px + var(--c) * (100% - 48px) / 5);
   width: calc((100% - 48px) / 5);
-  top: calc(var(--row) * 1.2);
+  top: calc(var(--row) * var(--now, 1.2));
   height: 2px;
   background: #ea4335;
 }
@@ -3530,6 +3536,13 @@
     left: calc(36px + var(--c) * (100% - 36px) / 5 + 2px);
     width: calc((100% - 36px) / 5 * 2 - 4px);
   }
+  /* On the week's last day there is no room to widen it: it keeps its column. */
+  .gcEv[data-c="new"][data-last] {
+    width: calc((100% - 36px) / 5 - 4px);
+  }
+  .gcEv[data-last] .gcEnd {
+    display: none;
+  }
   .gcNow {
     left: calc(36px + var(--c) * (100% - 36px) / 5);
     width: calc((100% - 36px) / 5);
@@ -3624,6 +3637,41 @@
   display: block;
   font-size: 11.5px;
   line-height: 1.45;
+}
+
+/* Narrower still: Google's 3-day view, so the booked day keeps its words. */
+@container win (max-width: 360px) {
+  .gcMonth {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .gcDays {
+    grid-template-columns: 36px repeat(3, 1fr);
+  }
+  .gcDays span[data-out],
+  .gcEv[data-out],
+  .gcNow[data-out] {
+    display: none;
+  }
+  .gcGrid {
+    background-size:
+      100% var(--row),
+      calc((100% - 36px) / 3) 100%;
+    background-position:
+      0 0,
+      36px 0;
+  }
+  .gcEv,
+  .gcSlot,
+  .gcEv[data-c="new"],
+  .gcEv[data-c="new"][data-last] {
+    left: calc(36px + (var(--c) - var(--first)) * (100% - 36px) / 3 + 2px);
+    width: calc((100% - 36px) / 3 - 4px);
+  }
+  .gcNow {
+    left: calc(36px + (var(--c) - var(--first)) * (100% - 36px) / 3);
+    width: calc((100% - 36px) / 3);
+  }
 }
 
 /* Slack on a phone-width window: the posted message at Slack's reading size. */

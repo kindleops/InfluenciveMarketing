@@ -82,9 +82,28 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
  * `acts` replaces the screen type's own script (a stable array: it is an
  * effect dependency), for a screen that should do less, or wait on another.
  */
-export function Director({ screen, still, pace = 1, acts, children }: { screen: Screen; still?: boolean; pace?: number; acts?: Act[]; children: ReactNode }) {
+export function Director({
+  screen,
+  still,
+  pace = 1,
+  acts,
+  onDone,
+  children,
+}: {
+  screen: Screen;
+  still?: boolean;
+  pace?: number;
+  acts?: Act[];
+  /** Called once the script's last action lands (its trailing waits not counted). */
+  onDone?: () => void;
+  children: ReactNode;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLSpanElement>(null);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const el = root.current;
@@ -146,9 +165,17 @@ export function Director({ screen, still, pace = 1, acts, children }: { screen: 
       await sleep(MOVE);
     };
 
+    // The last action that does something: once it lands the work is done.
+    let last = script.length - 1;
+    while (last > 0 && script[last][0] === "wait") last--;
+    const landed = (k: number) => {
+      if (k === last && alive) done.current?.();
+    };
+
     (async () => {
       await sleep(250);
-      for (const a of script) {
+      for (const [k, a] of script.entries()) {
+        landed(k - 1);
         if (!alive) return;
         const [kind, cue] = a;
         if (kind === "wait") {
@@ -230,6 +257,7 @@ export function Director({ screen, still, pace = 1, acts, children }: { screen: 
           await sleep(100);
         }
       }
+      landed(script.length - 1 === last ? last : -1);
       if (alive) {
         cur.removeAttribute("data-on");
         typed.forEach((n) => (n.textContent = n.dataset.full ?? ""));
