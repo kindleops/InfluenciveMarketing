@@ -55,7 +55,7 @@ const STEPS = [
   {
     when: "Every week after",
     title: "Move the money",
-    body: "Budget moves toward what holds up. You get pacing every week and, each month, an account like the one above.",
+    body: "Budget moves toward what holds up, and you see it in an account like the one above.",
   },
 ];
 

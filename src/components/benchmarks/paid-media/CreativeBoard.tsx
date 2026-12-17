@@ -71,7 +71,8 @@ function Settle({ value, format }: { value: number; format: (n: number) => strin
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = ms === 0 ? 1 : Math.min(1, (now - t0) / ms);
+      // The first frame's timestamp can precede t0; a negative p would run the figure backwards.
+      const p = ms === 0 ? 1 : Math.min(1, Math.max(0, (now - t0) / ms));
       const eased = 1 - Math.pow(1 - p, 3);
       const v = start + (value - start) * eased;
       from.current = v;
