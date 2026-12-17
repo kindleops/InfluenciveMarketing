@@ -84,7 +84,7 @@ export function Phone({ className, children, style }: { className?: string; chil
 /** The scene's one control: pause, play or replay. */
 export function PlayButton({ playing, ended, onClick, className }: { playing: boolean; ended: boolean; onClick: () => void; className?: string }) {
   return (
-    <button type="button" className={[s.play, className].filter(Boolean).join(" ")} onClick={onClick} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>
+    <button type="button" className={[s.play, className].filter(Boolean).join(" ")} onClick={onClick} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"} data-film-control="">
       {playing ? (
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
           <path d="M3.5 2.5v7M8.5 2.5v7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
