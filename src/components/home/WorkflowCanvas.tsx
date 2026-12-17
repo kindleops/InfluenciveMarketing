@@ -42,13 +42,13 @@ const NODES: Node[] = [
     io: {
       high: [
         ["company", "Bellweir Logistics"],
-        ["size", "50–200"],
         ["ask", "Book a demo"],
+        ["size", "50–200"],
       ],
       routine: [
         ["company", "Kettleby Supply"],
-        ["size", "10–50"],
         ["ask", "Do you sync with QuickBooks?"],
+        ["size", "10–50"],
       ],
     },
   },
