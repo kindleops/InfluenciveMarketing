@@ -43,7 +43,7 @@ export default function AutomationsPage() {
           wide
         >
           <div id="theater">
-            <FlowTheater featured openOnFirst flows={FLOWS} label="Example automations" />
+            <FlowTheater featured openOnFirst legible flows={FLOWS} label="Example automations" />
           </div>
         </Hero>
 

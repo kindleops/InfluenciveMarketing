@@ -8,7 +8,7 @@ import s from "./week.module.css";
 
 /*
  * /grow: one week of a home-services company's growth, read in one place.
- * Three surfaces at once: the weekly report in Looker Studio (qualified
+ * Three surfaces at once: the report in Looker Studio (qualified
  * leads by channel, cost per qualified lead, booked jobs), Google Ads'
  * search terms (a term that spends and never converts is excluded, and
  * budget moves to the campaign that books jobs), and HubSpot, where a
@@ -64,15 +64,15 @@ export function WeekScene() {
         className={s.scene}
         data-beat={b}
         role="img"
-        aria-label="One week of a heating and air company's growth: in Google Ads a search term that spends and never converts is excluded and budget moves to the heat pump campaign; in HubSpot a lead from an organic page books an estimate; the weekly report in Looker Studio takes the new week, with more qualified leads at a lower cost each."
+        aria-label="One week of a heating and air company's growth: in Google Ads a search term that spends and never converts is excluded and budget moves to the heat pump campaign; in HubSpot a lead from an organic page books an estimate; the report in Looker Studio takes the new week, with more qualified leads at a lower cost each."
       >
-        {/* ---- Looker Studio: the weekly report ------------------------- */}
-        <Browser className={s.report} url="lookerstudio.google.com/reporting/gorsewell-weekly" mono="L">
+        {/* ---- Looker Studio: the report ------------------------- */}
+        <Browser className={s.report} url="lookerstudio.google.com/reporting/gorsewell-growth" mono="L">
           <div className={s.rep}>
             <div className={s.repHead}>
               <p>
                 <b>Gorsewell Heating &amp; Air</b>
-                <span>Weekly growth review · {closed ? "Dec 8 to 14" : "Dec 1 to 7"}</span>
+                <span>Growth review · {closed ? "Dec 8 to 14" : "Dec 1 to 7"}</span>
               </p>
               <span className={s.repRange}>Last 8 weeks</span>
             </div>

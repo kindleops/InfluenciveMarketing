@@ -71,11 +71,14 @@ export function FlowTheater({
   label = "Automation examples",
   featured = false,
   openOnFirst = false,
+  legible = false,
 }: {
   flows: Flow[];
   label?: string;
   featured?: boolean;
   openOnFirst?: boolean;
+  /** Opt-in: no text under 12px in the theater's chrome and the screens' small meta. */
+  legible?: boolean;
 }) {
   const pace = featured ? FEATURED_PACE : 1;
   // A step chosen by hand while the theater is still (reduced motion).
@@ -198,7 +201,7 @@ export function FlowTheater({
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-featured={featured || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-featured={featured || undefined} data-legible={legible || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>

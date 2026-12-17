@@ -21,7 +21,7 @@ export function Mark({ slug, size = 14, mono }: { slug?: LogoSlug | "slack"; siz
       </span>
     );
   return (
-    <b className={s.monoMark} style={{ width: size + 2, height: size + 2, fontSize: Math.round(size * 0.62) }}>
+    <b className={s.monoMark} style={{ width: Math.max(size + 2, 16), height: Math.max(size + 2, 16), fontSize: Math.max(12, Math.round(size * 0.62)) }}>
       {mono}
     </b>
   );

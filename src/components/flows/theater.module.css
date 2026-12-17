@@ -867,3 +867,20 @@
     outline-offset: 2px;
   }
 }
+
+/* Opt-in (/automations): no text in the theater's own chrome under 12px,
+   and the recreated screens' smallest meta lifted to 12px. */
+.theater[data-legible] .sceneTeam,
+.theater[data-legible] .action,
+.theater[data-legible] .lsys,
+.theater[data-legible] .lact {
+  font-size: 12px;
+}
+.theater[data-legible] .lsys .mono,
+.theater[data-legible] .sys small {
+  font-size: 12px;
+}
+.theater[data-legible] .screens :is(small, kbd, i, em, sup, [class*="badge"], [class*="When"], [class*="url"]),
+.theater[data-legible] .screens :is(span, b) small {
+  font-size: 12px;
+}

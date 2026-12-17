@@ -479,6 +479,7 @@
   box-shadow: inset 0 0 0 6px #0f1115, inset 0 0 0 7px #e9ebef;
 }
 .chat[data-variant="page"] .who {
+  font-size: 12px;
   position: absolute;
   width: 1px;
   height: 1px;
