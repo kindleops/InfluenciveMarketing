@@ -1,0 +1,158 @@
+import type { CSSProperties, ReactNode } from "react";
+import { at, cue } from "@/components/industry-hub/cue";
+import m from "@/components/industry-hub/motion.module.css";
+import { Icon, type Tone } from "./ui";
+import w from "./win.module.css";
+import s from "./sheet.module.css";
+
+/*
+ * A spreadsheet as a team really works in one: the file's name and menus,
+ * the formula bar showing what the selected cell is made of, lettered
+ * columns and numbered rows, and the sheet tabs. Cells can change at a
+ * moment (a value replaced, a cell marked) while the formula bar follows
+ * the pointer.
+ */
+
+export type Cell = string | { v: string; to?: string; at?: number; tone?: Tone; bold?: boolean; cue?: boolean };
+
+export function Sheet({
+  title,
+  head,
+  widths,
+  rows,
+  formulas,
+  tabs = ["Sheet1"],
+  total,
+  wide,
+}: {
+  scene?: string;
+  title: string;
+  /** Header row (row 1). */
+  head: string[];
+  /** Grid column widths, e.g. ["1.6fr", "1fr"]. */
+  widths?: string[];
+  rows: Cell[][];
+  /** What the formula bar shows, in order, with the cell it belongs to. */
+  formulas: { cell: string; text: string; at: number }[];
+  tabs?: string[];
+  /** A last row in bold (totals). */
+  total?: Cell[];
+  /** Columns that hide on a narrow window (indexes), so the rest keeps its width. */
+  wide?: number[];
+}) {
+  const cols = widths ?? head.map((_, i) => (i === 0 ? "minmax(0, 1.7fr)" : "minmax(0, 1fr)"));
+  const letters = "ABCDEFGH";
+  const hide = new Set(wide ?? []);
+  const grid = { "--cols": cols.join(" "), "--cols-narrow": cols.filter((_, i) => !hide.has(i)).join(" ") } as CSSProperties;
+  const cell = (c: Cell, i: number, key: string): ReactNode => {
+    const o = typeof c === "string" ? { v: c } : c;
+    const cls = [s.cell, i > 0 ? s.n : "", hide.has(i) ? s.wide : "", o.bold ? s.b : ""].filter(Boolean).join(" ");
+    if (o.to !== undefined && o.at !== undefined) {
+      return (
+        <span key={key} className={`${cls} ${m.mark}`} data-tone={o.tone ?? "info"} style={at(o.at, 600, { "--mark-from": "transparent" })} {...(o.cue ? cue(o.at - 250) : {})}>
+          <span className={s.swapBox}>
+            <span className={`${s.was} ${m.out}`} style={at(o.at)}>
+              {o.v}
+            </span>
+            <span className={m.swap} style={at(o.at + 60)}>
+              {o.to}
+            </span>
+          </span>
+        </span>
+      );
+    }
+    return (
+      <span key={key} className={o.at !== undefined ? `${cls} ${m.mark}` : cls} data-tone={o.at !== undefined ? (o.tone ?? "info") : undefined} style={o.at !== undefined ? at(o.at, 600, { "--mark-from": "transparent" }) : undefined} {...(o.cue && o.at !== undefined ? cue(o.at - 250) : {})}>
+        {o.v}
+      </span>
+    );
+  };
+  return (
+    <div className={w.app}>
+      <div className={s.top}>
+        <span className={s.file}>
+          <span className={s.glyph} aria-hidden="true">
+            <Icon name="grid" size={13} stroke={2} />
+          </span>
+          <span className={s.fileText}>
+            <span className={s.name}>{title}</span>
+            <span className={s.menu} aria-hidden="true">
+              File&nbsp;&nbsp; Edit&nbsp;&nbsp; View&nbsp;&nbsp; Insert&nbsp;&nbsp; Format&nbsp;&nbsp; Data
+            </span>
+          </span>
+        </span>
+      </div>
+      <div className={s.body}>
+        <div className={s.fx} aria-hidden="true">
+          <span className={s.ref}>
+            {formulas.map((f, i) => (
+              <span key={f.cell + i} className={i ? m.swap : undefined} style={i ? at(f.at) : undefined} data-layer={i}>
+                {f.cell}
+              </span>
+            ))}
+          </span>
+          <span className={s.fxMark}>fx</span>
+          <span className={s.fxText}>
+            {formulas.map((f, i) => (
+              <span key={f.text + i} className={i ? m.swap : undefined} style={i ? at(f.at) : undefined} data-layer={i}>
+                {f.text}
+              </span>
+            ))}
+          </span>
+        </div>
+        <div className={s.sheet} role="table" aria-label={title} style={grid}>
+          <div className={s.letters} aria-hidden="true">
+            <span className={s.rn} />
+            {head.map((_, i) => (
+              <span key={i} className={hide.has(i) ? s.wide : undefined}>
+                {letters[i]}
+              </span>
+            ))}
+          </div>
+          <div className={s.row} role="row">
+            <span className={s.rn} aria-hidden="true">
+              1
+            </span>
+            {head.map((h, i) => (
+              <span key={h} role="columnheader" className={[s.cell, s.h, i > 0 ? s.n : "", hide.has(i) ? s.wide : ""].join(" ")}>
+                {h}
+              </span>
+            ))}
+          </div>
+          {rows.map((r, ri) => (
+            <div key={ri} className={s.row} role="row">
+              <span className={s.rn} aria-hidden="true">
+                {ri + 2}
+              </span>
+              {r.map((c, ci) => (
+                <span key={ci} role="cell" className={s.slot} data-wide={hide.has(ci) ? "" : undefined}>
+                  {cell(c, ci, `${ri}-${ci}`)}
+                </span>
+              ))}
+            </div>
+          ))}
+          {total && (
+            <div className={s.row} data-total="" role="row">
+              <span className={s.rn} aria-hidden="true">
+                {rows.length + 2}
+              </span>
+              {total.map((c, ci) => (
+                <span key={ci} role="cell" className={s.slot} data-wide={hide.has(ci) ? "" : undefined}>
+                  {cell(typeof c === "string" ? { v: c, bold: true } : { ...c, bold: true }, ci, `t-${ci}`)}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={s.tabs} aria-hidden="true">
+          <Icon name="plus" size={13} />
+          {tabs.map((t, i) => (
+            <span key={t} data-on={i === 0 ? "" : undefined}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Close, Page } from "@/components/kit/Kit";
+import { SOLUTIONS_HUB } from "@/components/decisions/defs/hubs";
+import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Block } from "@/components/decisions/page/Lower";
+import { Systems } from "@/components/decisions/page/Systems";
+import s from "@/components/decisions/page/lower.module.css";
+import { Stage } from "@/components/decisions/stage/Stage";
 import { JsonLd } from "@/components/seo/blocks";
-import { breadcrumbLd } from "@/seo/jsonld";
-import { Chapter, Convert, PillLinks } from "@/components/landing/Landing";
-import { SectionDock } from "@/components/landing/SectionDock";
-import { SystemEntry } from "@/components/offerings/Systems";
-import { SystemsArchitecture } from "@/components/offerings/SystemsArchitecture";
-import s from "@/components/offerings/offerings.module.css";
-import { SYSTEMS } from "@/content/offerings";
+import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
@@ -16,53 +18,41 @@ export const metadata: Metadata = pageMetadata({
   path: "/solutions",
 });
 
-const GROUPS = [
-  { id: "build", eyebrow: "Register A · Build", title: ["Software shaped", "to how you work."] as [string, string] },
-  { id: "automate", eyebrow: "Register B · Automate", title: ["Work that runs", "without anyone pushing it."] as [string, string] },
-  { id: "grow", eyebrow: "Register C · Grow", title: ["Demand you can", "measure and repeat."] as [string, string] },
-] as const;
+const LEAD = "Each of the ten is assembled from services you can inspect, and says what it fixes, what it is made of, and whether it is available now or by arrangement.";
 
+/*
+ * The Solutions index, in the decision family's form: its own film (an
+ * inquiry matched to a system, then that system's outline), the ten
+ * systems grouped by what they do, the six outcome pages, and the close.
+ */
 export default function SolutionsHub() {
   const outcomes = allEntries().filter((e) => e.kind === "solution");
-  const start = { label: "Start a project", href: "/start" };
-  let n = 0;
+  const start = { label: "Start a project", href: "/start?from=/solutions" };
   return (
     <>
+      <JsonLd data={collectionLd({ name: "Solutions", description: LEAD, path: "/solutions", items: outcomes.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }])} />
-      <SystemsArchitecture
-        crumbs={[{ name: "Solutions", path: "/solutions" }]}
-        lead="Each system below is built from services you can inspect and demonstrations you can run. It says what it fixes, how it is built, who it fits, and what keeps it running afterwards. It also says plainly what is available now and what starts by arrangement."
-        primary={start}
-        secondary={{ label: "Managed services", href: "/managed-services" }}
-      />
-      {GROUPS.map((g) => (
-        <section key={g.id} id={g.id} className={s.reg} aria-labelledby={`${g.id}-title`}>
-          <div className="container">
-            <header className={s.regHead}>
-              <p>{g.eyebrow}</p>
-              <h2 id={`${g.id}-title`}>
-                {g.title[0]} <em>{g.title[1]}</em>
-              </h2>
-            </header>
-            {SYSTEMS.filter((x) => x.pillar === g.id).map((x) => (
-              <SystemEntry key={x.slug} system={x} index={n++} />
+      <Page>
+        <Hero id="page-title" crumbs={[{ name: "Solutions", path: "/solutions" }]} title={["Business systems,", "built and run."]} lead={LEAD} primary={{ label: "See the systems", href: "#systems" }} secondary={{ label: "Managed services", href: "/managed-services" }}>
+          <Stage id="demo" scenes={SOLUTIONS_HUB.scenes} label={SOLUTIONS_HUB.label} />
+        </Hero>
+        <Block id="systems" paper title={<>Ten systems, <em>by what they fix.</em></>}>
+          <Systems />
+        </Block>
+        <Block id="outcomes" title={<>Or start from <em>a single result.</em></>}>
+          <ul className={s.outcomes}>
+            {outcomes.map((e) => (
+              <li key={e.slug}>
+                <Link href={e.path} className={s.outcomeLink}>
+                  <b>{e.title}</b>
+                  <span>{firstSentence(e.summary)}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
-      ))}
-      <Chapter id="outcomes" eyebrow="By outcome" title={["Or start from", "a single result."]} light>
-        <PillLinks label="Outcomes" items={outcomes.map((e) => ({ href: e.path, label: e.title }))} />
-      </Chapter>
-      <Convert title={["Not sure which system", "fits? Describe the problem."]} text="A senior person reads every brief and replies with a first view, before anyone talks scope or price." primary={start} secondary={{ label: "Ask Intelligence", href: "/intelligence" }} />
-      <SectionDock
-        items={[
-          { id: "build", label: "Build" },
-          { id: "automate", label: "Automate" },
-          { id: "grow", label: "Grow" },
-          { id: "outcomes", label: "Outcomes" },
-        ]}
-        cta={start}
-      />
+          </ul>
+        </Block>
+        <Close title="Not sure which system fits?" body="Describe the problem in your own words. The answer may be one part of a system, not all of it." href={start.href} />
+      </Page>
     </>
   );
 }

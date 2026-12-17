@@ -45,9 +45,11 @@ export function Block({
 
 /** The editorial case: one line set large in the serif, the reasoning under it. */
 export function Editorial({ line, body }: { line: string; body: string[] }) {
+  // A long first sentence reads as the paragraph's opening, not a serif pull quote.
+  const long = line.length > 110;
   return (
     <div className={s.editorial}>
-      <p className={s.pull}>{line}</p>
+      <p className={long ? s.lede : s.pull}>{line}</p>
       <div className={s.prose}>
         {body.map((p) => (
           <p key={p.slice(0, 40)}>{p}</p>
@@ -108,7 +110,7 @@ export function Questions({ faqs, groups }: { faqs: { q: string; a: string }[]; 
           <Faq faqs={faqs} />
         </div>
       </div>
-      <div className={`${s.wrap} ${s.qGrid} ${s.related}`}>
+      <div className={`${s.wrap} ${s.related}`}>
         <h2 className={s.rTitle}>Keep reading</h2>
         <OnwardGroups groups={groups} />
       </div>

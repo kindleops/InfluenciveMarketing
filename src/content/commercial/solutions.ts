@@ -364,7 +364,7 @@ export const solutionPages: SolutionPage[] = [
       "Conversion audit with prioritized fixes for the main paths",
       "Revised channel mix and budget allocation",
       "Organic and lifecycle roadmap to reduce paid dependence",
-      "Monthly efficiency report with a log of decisions made",
+      "Efficiency report with a log of decisions made",
     ],
     measures: [
       "Blended customer acquisition cost",
@@ -451,9 +451,9 @@ export const solutionPages: SolutionPage[] = [
           "Holdouts, geo experiments and platform lift studies on the largest channels, so the model's claims are checked against controlled evidence rather than taken on trust.",
       },
       {
-        title: "Turn it into a decision cadence",
+        title: "Turn it into decisions",
         detail:
-          "A monthly or quarterly review where the numbers are read together and budget changes are agreed and logged — so measurement changes what the team does, not just what it reports.",
+          "A standing review where the numbers are read together and budget changes are agreed and logged — so measurement changes what the team does, not just what it reports.",
       },
     ],
     deliverables: [
@@ -464,14 +464,14 @@ export const solutionPages: SolutionPage[] = [
       "Self-reported attribution on key conversion forms",
       "Incrementality test designs and readouts",
       "Executive dashboard reconciled with finance",
-      "Decision log and review cadence",
+      "Decision log: each budget change and the evidence behind it",
     ],
     measures: [
       "Share of conversions with a known source",
       "Agreement between CRM, analytics and finance totals",
       "Revenue and pipeline by channel and program",
       "Incremental lift measured in controlled tests",
-      "Budget changes made on the evidence each quarter",
+      "Budget changes made on the evidence",
     ],
     faqs: [
       {
@@ -557,7 +557,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Launch, learn and adjust",
         detail:
-          "Run the first programs, review results against the agreed success criteria on a set cadence, and decide what to scale, change or stop.",
+          "Run the first programs, review results against the agreed success criteria, and decide what to scale, change or stop.",
       },
     ],
     deliverables: [
@@ -568,7 +568,7 @@ export const solutionPages: SolutionPage[] = [
       "Channel test plan with success criteria",
       "Launch website pages and sales narrative",
       "Sales enablement materials",
-      "Go-to-market scorecard and review cadence",
+      "Go-to-market scorecard with success criteria",
     ],
     measures: [
       "Qualified pipeline or sign-ups from the target segment",

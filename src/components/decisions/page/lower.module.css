@@ -93,6 +93,13 @@
 .editorial {
   max-width: 680px;
 }
+.lede {
+  margin: 0 0 14px;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--l-ink);
+}
 .pull {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
@@ -690,6 +697,8 @@
   min-width: 0;
 }
 .related {
+  display: grid;
+  gap: 16px;
   margin-top: clamp(48px, 5vw, 72px);
   padding-top: 28px;
   border-top: 1px solid rgb(244 245 247 / 0.08);
@@ -870,23 +879,28 @@
   }
 }
 
-/* A family index: numbered rows, each a link to one page. */
+/* A family index: a grid of pages, each a link with its first sentence. */
 .index {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--l-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
 }
 .index li {
-  border-bottom: 1px solid var(--l-line);
+  display: flex;
+  border: 1px solid var(--l-line);
+  border-radius: 10px;
+  background: #faf8f3;
 }
 .indexLink {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 32px;
-  align-items: baseline;
-  gap: 16px;
+  grid-template-rows: 1fr auto;
+  gap: 18px;
+  width: 100%;
   min-height: 44px;
-  padding: 22px 4px;
+  padding: 24px 24px 20px;
   color: var(--l-ink);
   text-decoration: none;
   transition: background-color 200ms var(--l-ease);
@@ -896,19 +910,15 @@
 }
 .indexLink:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.indexNum {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--l-ink-2);
+  outline-offset: -4px;
 }
 .indexText {
   display: grid;
-  gap: 4px;
+  align-content: start;
+  gap: 6px;
 }
 .indexText b {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 560;
   letter-spacing: -0.015em;
 }
@@ -917,7 +927,6 @@
   line-height: 1.5;
 }
 .indexGo {
-  justify-self: end;
   color: var(--l-ink-2);
   transition: translate 200ms var(--l-ease);
 }
@@ -925,12 +934,166 @@
   translate: 4px 0;
 }
 @media (max-width: 720px) {
+  .index {
+    gap: 8px;
+  }
   .indexLink {
-    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-rows: auto;
+    align-items: center;
     gap: 10px;
-    padding: 18px 0;
+    padding: 16px 14px;
   }
   .indexText b {
     font-size: 1.0625rem;
+  }
+}
+
+
+/* /solutions: the ten systems, grouped, as compact entries. */
+.sysGroups {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+}
+.sysGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  gap: 12px 32px;
+  align-items: start;
+}
+.sysGroupLabel {
+  margin: 0;
+  padding-top: 20px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--l-ink-2);
+}
+.sysList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+.sys {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--l-line);
+  border-radius: 10px;
+  background: #faf8f3;
+}
+.sysHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.sysHead h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+.sysReady {
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: #1f5e3a;
+  white-space: nowrap;
+}
+.sysReady[data-r="by_arrangement"] {
+  color: #7a4a0c;
+}
+.sysProblem {
+  margin: 0;
+  color: var(--l-ink-2);
+  line-height: 1.5;
+}
+.sysDepends {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--l-ink-3);
+  line-height: 1.45;
+}
+.sysParts {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--l-ink);
+}
+.sysNext {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--l-ink-2);
+}
+.sysNext a {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+  color: var(--l-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 720px) {
+  .sysGroup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .sysGroupLabel {
+    padding-top: 0;
+  }
+  .sys {
+    padding: 16px 14px 18px;
+  }
+  .sysProblem {
+    font-size: 0.9375rem;
+  }
+}
+
+/* /solutions: the six outcome pages, as plain rows on the dark ground. */
+.outcomes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+.outcomes li {
+  border-top: 1px solid var(--l-line);
+}
+.outcomeLink {
+  display: grid;
+  gap: 4px;
+  min-height: 44px;
+  padding: 16px 0 18px;
+  color: var(--l-ink);
+  text-decoration: none;
+}
+.outcomeLink b {
+  font-weight: 560;
+  font-size: 1.0625rem;
+}
+.outcomeLink span {
+  color: var(--l-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.outcomeLink:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outcomeLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outcomeLink span {
+    display: none;
   }
 }

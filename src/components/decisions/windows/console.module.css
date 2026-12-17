@@ -1,0 +1,336 @@
+/* Search Console, drawn in the decision pages' material. */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.product {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: #fff;
+}
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  max-width: 420px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #f1f3f4;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.body {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  min-height: 0;
+  background: #fff;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-right: 1px solid var(--line-2);
+}
+.property {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 0 16px 16px 0;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.navItem[data-on] {
+  background: #e8f0fe;
+  color: #174ea6;
+  font-weight: 560;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 18px;
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  color: #3c4043;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.chip[data-set] {
+  background: #e8f0fe;
+  border-color: #e8f0fe;
+  color: #174ea6;
+  font-weight: 560;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.metrics[data-two] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #fff;
+}
+.metric[data-c="clicks"] { background: #1a73e8; }
+.metric[data-c="impr"] { background: #5e35b1; }
+.metric[data-c="pos"] { background: #b45309; }
+.metric[data-c="pages"] { background: #00796b; }
+.metric[data-c="no"] { background: #5f6368; }
+.metric[data-c="ok"] { background: #137333; }
+.mLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mValue {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.chart {
+  position: relative;
+  height: 96px;
+  flex: none;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grid {
+  stroke: #eceff1;
+  stroke-width: 1;
+}
+.lineA,
+.lineB {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.lineA { stroke: #1a73e8; }
+.lineB { stroke: #5e35b1; }
+.rule {
+  stroke: #3c4043;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.note {
+  position: absolute;
+  top: -2px;
+  translate: 6px 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #202124;
+  color: #fff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.wipe {
+  animation: wipe var(--d, 1400ms) cubic-bezier(0.4, 0, 0.2, 1) var(--at, 0ms) both;
+}
+@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 560;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tabs span {
+  padding: 6px 0;
+}
+.tabs span[data-on] {
+  color: #174ea6;
+  box-shadow: inset 0 -2px 0 #1a73e8;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px 92px;
+  gap: 12px;
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid var(--line-2);
+}
+.row[data-r] {
+  grid-template-columns: minmax(0, 1fr) 120px 92px;
+}
+.row[data-head] {
+  min-height: 28px;
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.row > span:not(:first-child) {
+  text-align: right;
+  justify-self: end;
+}
+.soft {
+  color: var(--soft);
+}
+.delta {
+  font-size: 0.75rem;
+}
+.count {
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.count[data-tone="good"] {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 70px;
+  flex: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 1px;
+}
+.barNo,
+.barOk {
+  display: block;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+.barNo { background: #9aa0a6; }
+.barOk { background: #137333; }
+
+@container scene (max-width: 640px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail,
+  .search {
+    display: none;
+  }
+  .main {
+    padding: 12px;
+    gap: 8px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) 84px;
+  }
+  .row[data-r] {
+    grid-template-columns: minmax(0, 1fr) 76px;
+  }
+  .impr {
+    display: none !important;
+  }
+  .metrics {
+    gap: 6px;
+  }
+  .metric {
+    padding: 7px 9px;
+  }
+  .mValue {
+    font-size: 1.125rem;
+  }
+}
+@container scene (max-width: 380px) {
+  .metrics:not([data-two]) .metric:nth-child(3) {
+    display: none;
+  }
+  .metrics:not([data-two]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wipe {
+    animation: none;
+  }
+}

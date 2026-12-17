@@ -23,11 +23,12 @@
 }
 .heroWrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  /* The headline has the container's full width, so it sets in two lines; the lead and the way in sit under it. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "head aside"
-    "product product";
-  column-gap: 56px;
+    "head"
+    "aside"
+    "product";
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter, 24px);
@@ -73,7 +74,7 @@
   color: rgb(244 245 247 / 0.86);
 }
 .h1 {
-  font-size: clamp(2.5rem, 2.05rem + 1.8vw, 3.75rem);
+  font-size: clamp(2.25rem, 1.7rem + 1.6vw, 3.125rem);
   font-weight: 580;
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -86,7 +87,20 @@
 }
 .heroAside {
   grid-area: aside;
-  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-top: 18px;
+}
+.heroAside .lead {
+  flex: 1 1 420px;
+  max-width: 62ch;
+}
+.heroAside .actions {
+  flex: none;
+  margin-top: 0;
 }
 .lead {
   font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
@@ -136,7 +150,9 @@
   }
   .lead {
     max-width: 46ch;
-    margin-top: 16px;
+  }
+  .heroAside {
+    margin-top: 14px;
   }
 }
 @media (max-width: 640px) {
@@ -151,11 +167,18 @@
     margin-bottom: 12px;
   }
   .h1 {
-    font-size: clamp(2.125rem, 1.6rem + 2.6vw, 2.625rem);
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.25rem);
+    letter-spacing: -0.03em;
+  }
+  /* On a phone the two tones run on as one sentence, so a headline takes two or three lines, not five. */
+  .h1 span {
+    display: inline;
   }
   .lead {
-    margin-top: 10px;
     font-size: 1rem;
+  }
+  .heroAside {
+    margin-top: 10px;
   }
   .actions {
     margin-top: 12px;
@@ -166,9 +189,14 @@
 }
 @media (max-width: 360px) {
   .h1 {
-    font-size: 1.9375rem;
+    font-size: 1.625rem;
   }
   .lead {
     font-size: 0.9375rem;
   }
+}
+.h1 .whole {
+  display: inline;
+  color: inherit;
+  white-space: nowrap;
 }

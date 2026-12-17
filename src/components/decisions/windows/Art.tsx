@@ -192,3 +192,39 @@ export function Regions({ on, color = "#2459d1" }: { on: boolean; color?: string
     </svg>
   );
 }
+
+/** A furnished small living room, drawn flat: a window with daylight, a sofa, a rug, a floor lamp, a plant and shelves. */
+export function Interior({ wall = "#e8dccb", sofa = "#5b4636", accent = "#b8743f" }: { wall?: string; sofa?: string; accent?: string }) {
+  return (
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
+      <rect width="320" height="200" fill={wall} />
+      <rect y="150" width="320" height="50" fill="#c9b08f" />
+      <path d="M0 150 H320" stroke="#b79b78" strokeWidth="2" />
+      <rect x="34" y="26" width="86" height="92" rx="2" fill="#f7f1e6" stroke="#cdbda5" strokeWidth="4" />
+      <path d="M77 26 V118 M34 72 H120" stroke="#cdbda5" strokeWidth="3" />
+      <rect x="40" y="32" width="30" height="34" fill="#dfe9ec" />
+      <rect x="84" y="78" width="30" height="34" fill="#dfe9ec" />
+      <rect x="196" y="40" width="90" height="6" rx="2" fill="#a88a66" />
+      <rect x="196" y="72" width="90" height="6" rx="2" fill="#a88a66" />
+      <rect x="204" y="22" width="10" height="18" fill={accent} />
+      <rect x="218" y="26" width="8" height="14" fill="#6e7f6a" />
+      <rect x="230" y="20" width="12" height="20" fill="#d9c7ad" />
+      <circle cx="268" cy="62" r="9" fill="#7f9a72" />
+      <rect x="262" y="62" width="12" height="10" fill="#c27c55" />
+      <rect x="208" y="56" width="22" height="16" fill="#efe6d6" />
+      <ellipse cx="170" cy="176" rx="118" ry="16" fill="#e7d6bd" />
+      <rect x="96" y="112" width="148" height="40" rx="12" fill={sofa} />
+      <rect x="88" y="104" width="164" height="22" rx="10" fill={sofa} opacity="0.92" />
+      <rect x="104" y="96" width="58" height="26" rx="8" fill="#6e5643" />
+      <rect x="168" y="96" width="58" height="26" rx="8" fill="#6e5643" />
+      <rect x="112" y="100" width="20" height="16" rx="4" fill={accent} />
+      <rect x="100" y="152" width="6" height="10" fill="#3e3026" />
+      <rect x="234" y="152" width="6" height="10" fill="#3e3026" />
+      <path d="M44 162 V84" stroke="#3e3a34" strokeWidth="3" />
+      <path d="M30 84 H58 L52 66 H36 Z" fill="#f2dfb5" />
+      <ellipse cx="44" cy="164" rx="12" ry="3" fill="#3e3a34" />
+      <rect x="276" y="136" width="22" height="24" rx="3" fill="#c27c55" />
+      <path d="M287 136 C276 118 268 112 266 100 M287 136 C290 116 298 108 304 98 M287 136 C284 120 288 110 286 96" stroke="#5f7d55" strokeWidth="5" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}

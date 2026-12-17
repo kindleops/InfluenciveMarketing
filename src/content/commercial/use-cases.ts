@@ -337,7 +337,7 @@ export const useCasePages: UseCasePage[] = [
       "Testing budget separated from scaling budget",
       "A steady cadence of new creative concepts, not just variants",
       "Landing pages reviewed for visitors with no prior context",
-      "Frequency and creative fatigue read weekly",
+      "Frequency and creative fatigue read as spend rises",
       "An incrementality test planned for the largest channel",
     ],
     faqs: [
@@ -696,7 +696,7 @@ export const useCasePages: UseCasePage[] = [
       "Shared project board and communication channel",
       "A documentation standard for anything built or changed",
       "Pairing or training plan for skills you want in-house",
-      "Quarterly review of scope against what the team can now do alone",
+      "Scope reviewed against what the team can now do alone",
     ],
     faqs: [
       {

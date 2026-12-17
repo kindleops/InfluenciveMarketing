@@ -1,22 +1,26 @@
-import { Audit } from "../windows/Audit";
+import { HouseDusk } from "../windows/Art";
+import { Invite, Note, Phone } from "../windows/Aside";
+import { Cms } from "../windows/Cms";
 import { Listing, RankGrid } from "../windows/Local";
-import { Report } from "../windows/Report";
-import { Icon } from "../windows/ui";
-import { analytics, crawl } from "./combos-seo";
+import { Perf } from "../windows/Perf";
+import { Record } from "../windows/Record";
+import { Sheet } from "../windows/Sheet";
+import { Icon, Mono } from "../windows/ui";
 import { localGrid, profileApp, ranks } from "./helpers";
 import type { Demo } from "./types";
 
 /*
- * Local SEO for a law firm, a dental practice, a multi-location auto
- * service chain and a foundation repair company. Every business here is
- * fictional; the street plans under the grids are drawn, not real places.
+ * Local SEO for four kinds of business, each closing in the place its owner
+ * would check: the intake system for a law firm, Business Profile
+ * Performance for a practice, a franchise and a contractor. Every business
+ * here is fictional.
  */
 
 export const LOCAL_DEMOS: Record<string, Demo> = {
-  /* A personal injury firm with two offices: categories by practice, replies that disclose nothing. */
+  /* A personal injury firm with two offices: the county grid, a careful review reply, then the consult in intake. */
   "local-seo/law-firms": {
     tagline: "On the shortlist.",
-    label: "Local SEO demonstration: a personal injury firm's map visibility, its profile and its consultations by office",
+    label: "Local SEO demonstration: a law firm's map visibility, its profile and a consultation in intake",
     identity: { mark: "V", name: "Vantreece & Orme", line: "Personal injury · Atlanta and Marietta", color: "#4a2f2a" },
     scenes: [
       {
@@ -64,47 +68,40 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
       {
         key: "consults",
         label: "Consults",
-        caption: "Consultations by office",
-        duration: 4200,
+        caption: "A map call, logged in intake",
+        duration: 5000,
         view: (
-          <Report
-            scene="consults"
-            app={analytics(["Intake", "Offices"])}
-            title="Consultations from local search, as intake recorded them"
-            range="Last 6 months"
-            filters={["Map and organic", "Qualified by intake"]}
-            kpis={[
-              { label: "Consultation calls and forms", value: 412, from: 238, delta: "+174" },
-              { label: "Signed matters", value: 63, from: 34, delta: "+29" },
-              { label: "Median reply to reviews", value: 2, from: 9, suffix: " days", delta: "−7 days", tone: "good" },
+          <Record
+            app={{ name: "Intake", mark: <Mono ch="V" color="#4a2f2a" />, color: "#3a2622" }}
+            person={{ name: "Caller ending 0147", line: "Truck collision · Cobb County", initials: "07", color: "#7a5a52" }}
+            props={[
+              { k: "Source", v: "Google Business Profile · call" },
+              { k: "Office", v: "Marietta" },
+              { k: "Conflict check", v: "Pending", to: "Clear", at: 2000 },
+              { k: "Consult", v: "Not booked", to: "Thu 10:00 AM", at: 2900 },
             ]}
-            chart={{
-              label: "Consultations per month",
-              series: [38, 40, 44, 52, 61, 68, 72, 77],
-              compare: [37, 39, 38, 40, 39, 41, 40, 42],
-              compareLabel: "Prior period",
-              xs: ["Jun", "Aug", "Oct", "Dec"],
-              mark: { i: 2, text: "Marietta profile split out" },
-            }}
-            table={{
-              head: ["Practice area", "Consults", "Signed"],
-              rows: [
-                { label: "Truck accidents", value: "121", delta: "22" },
-                { label: "Car accidents", value: "198", delta: "29" },
-                { label: "Wrongful death", value: "41", delta: "8" },
-              ],
-            }}
+            timeline={[
+              { icon: "phone", title: "Call from the Marietta profile", when: "9:12 AM", body: "Searched “truck accident lawyer marietta”, called from the map result." },
+              { icon: "doc", title: "Intake questions completed", when: "9:26 AM", tone: "info", at: 1100 },
+              { icon: "shield", title: "Conflict check cleared", when: "9:40 AM", tone: "good", tag: "Clear", at: 2000 },
+              { icon: "calendar", title: "Consultation booked with an attorney", when: "9:44 AM", tone: "good", at: 2900 },
+            ]}
+            deal={{ label: "Matter", name: "Truck collision · Cobb County", stage: "New inquiry", to: "Consult booked", at: 2900, lines: [{ k: "Office", v: "Marietta" }, { k: "Source", v: "Local search" }, { k: "Statute check", v: "Done" }] }}
           />
         ),
+        aside: (
+          <Invite title="Consultation · truck collision" when="Thu, Oct 8 · 10:00 to 10:45 AM" where="Marietta office" who={["Attorney on intake", "Paralegal"]} at={3300} />
+        ),
+        asideAt: 2700,
       },
     ],
   },
 
-  /* A dental practice: categories that match the chairs, a page for implants, insurance facts everywhere. */
+  /* A dental practice: categories that match the chairs, implants visible on the grid, then calls and bookings from the profile. */
   "local-seo/dental-medical-practices": {
     tagline: "Checkups and implants.",
-    label: "Local SEO demonstration: a dental practice's profile, its procedure pages and new-patient bookings",
-    identity: { mark: "W", name: "Wrenfield Dental", line: "North Park, San Diego", color: "#2c6e8f" },
+    label: "Local SEO demonstration: a dental practice's profile, implant visibility on the grid and profile performance",
+    identity: { mark: "M", name: "Mirabeck Dental", line: "North Park, San Diego", color: "#2c6e8f" },
     scenes: [
       {
         key: "profile",
@@ -114,7 +111,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
         view: (
           <Listing
             app={profileApp()}
-            business={{ name: "Wrenfield Dental", rating: "4.9", reviews: "512", address: "30th Street, North Park", hours: "Open today 7 am to 6 pm", phone: "(619) 555-0127" }}
+            business={{ name: "Mirabeck Dental", rating: "4.9", reviews: "512", address: "30th Street, North Park", hours: "Open today 7 am to 6 pm", phone: "(619) 555-0127" }}
             categories={["Dentist", "Cosmetic dentist"]}
             add={{ label: "Dental implants periodontist", at: 900 }}
             fields={[
@@ -129,30 +126,6 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
               checks: ["No treatment details repeated", "No confirmation they are a patient", "Signed by the office"],
               at: 2300,
             }}
-          />
-        ),
-      },
-      {
-        key: "pages",
-        label: "Pages",
-        caption: "A page for each treatment",
-        duration: 4600,
-        view: (
-          <Audit
-            scene="pages"
-            plain
-            app={crawl(["Treatments", "Dentists", "Insurance"])}
-            title="Treatment and dentist pages"
-            meta="58 pages read"
-            score={{ from: 36, to: 81, label: "Treatments with a page" }}
-            rows={[
-              { path: "Full-arch implants", kind: "Treatment", issue: "One line on the services page", fix: "Candidates, stages, consult, financing", at: 900, open: "Gap" },
-              { path: "Clear aligners", kind: "Treatment", issue: "Copy from the manufacturer", fix: "Written by the practice, with cases", at: 1350, open: "Problem" },
-              { path: "Dentist bios", kind: "People", issue: "A dentist who left is still listed", fix: "Synced to the roster", at: 1800, open: "Problem" },
-              { path: "Insurance we accept", kind: "Practical", issue: "PDF, last updated two years ago", fix: "A page, matching the profile", at: 2250, open: "Problem" },
-              { path: "Emergency appointments", kind: "Treatment", issue: "No same-day booking path", fix: "", tone: "warn", open: "Next" },
-            ]}
-            side={{ title: "Practice", items: [{ k: "Chairs", v: "7" }, { k: "Dentists", v: "3" }, { k: "Hygienists", v: "4" }, { k: "Treatments", v: "18" }] }}
           />
         ),
       },
@@ -175,38 +148,95 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
           />
         ),
       },
+      {
+        key: "calls",
+        label: "Calls",
+        caption: "Calls and bookings from the profile",
+        duration: 4800,
+        view: (
+          <Perf
+            scene="calls"
+            name="Mirabeck Dental"
+            range="Last 6 months"
+            total={{ label: "Profile interactions", value: 2486, from: 1312 }}
+            splits={[
+              { icon: "phone", label: "Calls", value: 1142, from: 610, on: true },
+              { icon: "calendar", label: "Bookings", value: 318, from: 96 },
+              { icon: "pin", label: "Directions", value: 704, from: 455 },
+              { icon: "globe", label: "Website", value: 322, from: 151 },
+            ]}
+            bars={[{ v: 120 }, { v: 134 }, { v: 151 }, { v: 189 }, { v: 236 }, { v: 312 }]}
+            months={["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"]}
+            searches={[
+              { term: "dentist north park", count: "4,210" },
+              { term: "dental implants san diego", count: "1,880", at: 1600 },
+              { term: "emergency dentist near me", count: "1,240", at: 1800 },
+              { term: "invisalign north park", count: "690", at: 2000 },
+            ]}
+          />
+        ),
+        aside: (
+          <Note
+            app={{ name: "Practice schedule", icon: "calendar", color: "#2c6e8f" }}
+            title="New patient booked from Google"
+            lines={[
+              { k: "Visit", v: "Implant consult" },
+              { k: "When", v: "Fri 2:30 PM, Op 3" },
+              { k: "Source", v: "Business Profile · Book", tone: "good" },
+            ]}
+            status={{ text: "Confirmed", tone: "good", at: 2600 }}
+          />
+        ),
+        asideAt: 2100,
+      },
     ],
   },
 
-  /* A fourteen-location auto service chain: one source of truth, every listing checked, per-market grids. */
+  /* Fourteen auto service shops: one source of truth for location data, the grid for one market, then every location's actions. */
   "local-seo/multi-location": {
-    tagline: "Fourteen sites, one truth.",
-    label: "Local SEO demonstration: a fourteen-location auto service chain's listings, a market grid and actions per location",
+    tagline: "Fourteen shops, one truth.",
+    label: "Local SEO demonstration: an auto service chain's location data, a market grid and performance by location",
     identity: { mark: "G", name: "Gearloft Auto Service", line: "14 shops across Texas", color: "#3d4a5c" },
     scenes: [
       {
         key: "listings",
         label: "Listings",
-        caption: "Every location, checked",
-        duration: 4600,
+        caption: "One sheet, pushed to every profile",
+        duration: 5000,
         view: (
-          <Audit
-            scene="listings"
-            plain
-            app={{ name: "Locations", mark: <Icon name="layers" size={16} />, nav: ["All locations", "Changes", "Owners"] }}
-            title="Location data, against the source of truth"
-            meta="14 locations · 6 directories"
-            score={{ from: 9, to: 14, label: "Locations complete and verified", max: 14 }}
+          <Sheet
+            title="Gearloft locations · source of truth"
+            head={["Shop", "Hours (Sat)", "Primary category", "Phone"]}
+            widths={["minmax(0, 1.4fr)", "minmax(0, 1fr)", "minmax(0, 1.3fr)", "minmax(0, 1fr)"]}
+            wide={[3]}
             rows={[
-              { path: "Round Rock", kind: "Profile", issue: "Duplicate listing from a past owner", fix: "Merged; reviews kept", at: 900, open: "Problem" },
-              { path: "Pflugerville", kind: "Hours", issue: "Saturday hours wrong on 3 directories", fix: "Pushed from the location sheet", at: 1350, open: "Problem" },
-              { path: "Katy", kind: "Page", issue: "No location page on the site", fix: "Page with services, bays and staff", at: 1800, open: "Gap" },
-              { path: "San Marcos", kind: "Opening", issue: "Opens next month; no listing yet", fix: "On the opening checklist", at: 2250, open: "Planned" },
-              { path: "Temple", kind: "Reviews", issue: "Replies average 12 days", fix: "", tone: "warn", open: "Next" },
+              ["Austin · Burnet Rd", "8 AM–4 PM", "Auto repair shop", "(512) 555-0114"],
+              ["Austin · South Lamar", { v: "Closed", to: "8 AM–4 PM", at: 1100, cue: true }, "Auto repair shop", "(512) 555-0126"],
+              ["Round Rock", "8 AM–2 PM", { v: "Car dealer", to: "Brake shop", at: 1700, tone: "good" }, "(512) 555-0131"],
+              ["San Marcos", "8 AM–4 PM", "Auto repair shop", { v: "(800) 555-0100", to: "(512) 555-0142", at: 2300 }],
+              ["Houston · Heights", "8 AM–4 PM", "Auto repair shop", "(713) 555-0157"],
+              ["Houston · Katy", { v: "8 AM–6 PM", to: "8 AM–4 PM", at: 2900 }, "Oil change service", "(281) 555-0163"],
             ]}
-            side={{ title: "Markets", items: [{ k: "Austin", v: "6" }, { k: "Houston", v: "5" }, { k: "Central Texas", v: "3" }, { k: "Owners", v: "Regional managers" }] }}
+            formulas={[
+              { cell: "B3", text: "8 AM–4 PM", at: 1100 },
+              { cell: "C4", text: "Brake shop", at: 1700 },
+              { cell: "D5", text: "(512) 555-0142  · local number, not the call center", at: 2300 },
+            ]}
+            tabs={["Locations", "Holiday hours", "Change log"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Business Profile · bulk update", icon: "pin", color: "#1e8e3e" }}
+            title="14 profiles synced from the sheet"
+            lines={[
+              { k: "Fields changed", v: "9", at: 3000 },
+              { k: "Edits by others", v: "2 reverted", at: 3300 },
+            ]}
+            status={{ text: "Published", tone: "good", at: 3600 }}
+          />
+        ),
+        asideAt: 2600,
       },
       {
         key: "grid",
@@ -230,34 +260,30 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
       {
         key: "locations",
         label: "Locations",
-        caption: "Actions per location",
-        duration: 4200,
+        caption: "Every shop's calls and directions",
+        duration: 4800,
         view: (
-          <Report
+          <Perf
             scene="locations"
-            app={analytics(["Locations", "Markets"])}
-            title="Profile actions per location"
-            range="Last 12 weeks"
-            filters={["All 14 locations", "Calls, directions, site clicks"]}
-            kpis={[
-              { label: "Profile actions", value: 21840, from: 15120, delta: "+6,720" },
-              { label: "Complete and verified", value: 14, from: 9, suffix: " of 14" },
-              { label: "Open duplicates", value: 0, from: 7, delta: "−7", tone: "good" },
+            name="Gearloft Auto Service · 14 locations"
+            range="Last 3 months"
+            total={{ label: "Profile interactions, all locations", value: 18420, from: 12760 }}
+            splits={[
+              { icon: "phone", label: "Calls", value: 7120, from: 4980, on: true },
+              { icon: "pin", label: "Directions", value: 8460, from: 6120 },
+              { icon: "globe", label: "Website", value: 2190, from: 1410 },
+              { icon: "calendar", label: "Bookings", value: 650, from: 250 },
             ]}
-            chart={{
-              label: "Profile actions per week, all locations",
-              series: [1210, 1250, 1230, 1300, 1420, 1560, 1690, 1760, 1810, 1850, 1880, 1910],
-              compare: [1200, 1210, 1230, 1220, 1240, 1230, 1250, 1260, 1240, 1250, 1270, 1260],
-              compareLabel: "Same weeks last year",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Duplicates merged" },
-            }}
-            table={{
-              head: ["Location", "Actions", "Change"],
+            bars={[{ v: 3900 }, { v: 4100 }, { v: 4300 }, { v: 4900 }, { v: 5400 }, { v: 5900 }]}
+            months={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
+            locations={{
+              head: ["Shop", "Calls", "Directions"],
               rows: [
-                { label: "Round Rock", value: "2,240", delta: "+910" },
-                { label: "Cedar Park", value: "1,980", delta: "+640" },
-                { label: "Katy", value: "1,760", delta: "+820" },
+                { name: "Austin · South Lamar", a: "612", b: "540", to: "781", at: 1800 },
+                { name: "Round Rock", a: "588", b: "702" },
+                { name: "San Marcos", a: "431", b: "390", to: "512", at: 2400 },
+                { name: "Houston · Katy", a: "702", b: "866" },
+                { name: "Houston · Heights", a: "655", b: "731" },
               ],
             }}
           />
@@ -266,10 +292,10 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A foundation repair company: a service area drawn from the jobs it wants, project pages that prove the work. */
+  /* A foundation repair contractor: an area drawn from the jobs it wants, project pages that prove the work, then the profile's calls. */
   "local-seo/home-services": {
     tagline: "Before the paid lead.",
-    label: "Local SEO demonstration: a foundation repair company's service area, its project pages and booked jobs by town",
+    label: "Local SEO demonstration: a foundation contractor's service area, a project page and profile performance",
     identity: { mark: "S", name: "Steadfoot Foundation Repair", line: "Kansas City metro", color: "#5a4632" },
     scenes: [
       {
@@ -294,62 +320,73 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
       {
         key: "projects",
         label: "Projects",
-        caption: "Project pages that prove the work",
-        duration: 4600,
+        caption: "A finished job, as a page",
+        duration: 5000,
         view: (
-          <Audit
-            scene="projects"
-            plain
-            app={crawl(["Projects", "Services", "Towns"])}
-            title="Project and town pages"
-            meta="92 pages read"
-            score={{ from: 18, to: 72, label: "Towns with a finished project" }}
-            rows={[
-              { path: "Overland Park: 1962 ranch", kind: "Project", issue: "Photos only, no write-up", fix: "Cause, piers used, before and after", at: 900, open: "Problem" },
-              { path: "Olathe", kind: "Town", issue: "No page; 31 jobs there last year", fix: "Page from those jobs and soils", at: 1350, open: "Gap" },
-              { path: "Bowed basement walls", kind: "Service", issue: "Merged into waterproofing", fix: "Its own page with wall anchors", at: 1800, open: "Problem" },
-              { path: "Spring thaw checklist", kind: "Seasonal", issue: "Published after the rains", fix: "Scheduled for February", at: 2250, open: "Problem" },
-              { path: "Lee's Summit", kind: "Town", issue: "Ranks, but books few jobs", fix: "", tone: "warn", open: "Review" },
+          <Cms
+            app={{ name: "WordPress", mark: <Icon name="globe" size={16} /> }}
+            site="steadfoot.example"
+            tree={[
+              { label: "Services", status: "6" },
+              { label: "Projects", status: "38" },
+              { label: "Overland Park, pier install", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Lee's Summit, wall bracing", depth: 1 },
+              { label: "Olathe, crawl space", depth: 1 },
             ]}
-            side={{ title: "Jobs last year", items: [{ k: "Overland Park", v: "48" }, { k: "Olathe", v: "31" }, { k: "Lenexa", v: "22" }, { k: "Shawnee", v: "19" }] }}
+            page={{
+              kicker: "Project · Overland Park, Kansas",
+              title: "Settling corner on a 1978 split-level, stabilized with 11 steel piers",
+              lines: ["Cracks over the garage door and a sticking back door. Piers driven to load-bearing strata, then the corner lifted back toward level.", "Crew of four, permit pulled with the city, done in three days."],
+              art: <HouseDusk glow="#e9b866" />,
+            }}
+            fields={[
+              { k: "URL", v: "/projects/overland-park-piers", mono: true },
+              { k: "Linked from", v: "None", to: "/overland-park, /services/piers", at: 1500 },
+              { k: "Photos", v: "0", to: "6, with alt text", at: 2300 },
+              { k: "Post to profile", v: "No", to: "Yes, as an update", at: 3100 },
+            ]}
+            publish={{ at: 3900 }}
           />
         ),
       },
       {
-        key: "jobs",
-        label: "Jobs",
-        caption: "Organic and ads on one sheet",
-        duration: 4200,
+        key: "calls",
+        label: "Calls",
+        caption: "Calls from the profile, not a lead seller",
+        duration: 4800,
         view: (
-          <Report
-            scene="jobs"
-            app={analytics(["Jobs", "Sources"])}
-            title="Booked jobs by source and town"
+          <Perf
+            scene="calls"
+            name="Steadfoot Foundation Repair"
             range="Last 6 months"
-            filters={["Organic, map and Local Services", "From the job log"]}
-            kpis={[
-              { label: "Booked jobs from organic", value: 94, from: 52, delta: "+42" },
-              { label: "Average ticket", value: 11800, from: 10400, prefix: "$", delta: "+$1,400" },
-              { label: "Reviews per completed job", value: 0.6, from: 0.2, decimals: 1, delta: "+0.4" },
+            total={{ label: "Profile interactions", value: 1384, from: 702 }}
+            splits={[
+              { icon: "phone", label: "Calls", value: 611, from: 284, on: true },
+              { icon: "globe", label: "Website", value: 402, from: 210 },
+              { icon: "chat", label: "Messages", value: 96, from: 31 },
+              { icon: "pin", label: "Directions", value: 275, from: 177 },
             ]}
-            chart={{
-              label: "Booked jobs per month, organic",
-              series: [8, 9, 11, 13, 15, 17, 18, 20],
-              compare: [9, 10, 11, 12, 12, 13, 12, 13],
-              compareLabel: "Local Services Ads",
-              xs: ["Jun", "Aug", "Oct", "Dec"],
-              mark: { i: 2, text: "Project pages live" },
-            }}
-            table={{
-              head: ["Town", "Organic jobs", "Ads jobs"],
-              rows: [
-                { label: "Overland Park", value: "29", delta: "14" },
-                { label: "Olathe", value: "21", delta: "11" },
-                { label: "Lenexa", value: "13", delta: "9" },
-              ],
-            }}
+            bars={[{ v: 58 }, { v: 66 }, { v: 81 }, { v: 97 }, { v: 133 }, { v: 176 }]}
+            months={["Apr", "May", "Jun", "Jul", "Aug", "Sep"]}
+            searches={[
+              { term: "foundation repair overland park", count: "2,310" },
+              { term: "foundation repair near me", count: "1,960" },
+              { term: "basement wall cracks kansas city", count: "880", at: 1700 },
+              { term: "pier and beam repair", count: "540", at: 1900 },
+            ]}
           />
         ),
+        aside: (
+          <Phone
+            contact="Homeowner, Olathe"
+            sub="Message from Google"
+            msgs={[
+              { text: "Saw your Overland Park pier project. Our garage corner is doing the same thing. Can someone look?", at: 1500 },
+              { me: true, text: "Yes. We can inspect Thursday morning. What's the address?", at: 2700 },
+            ]}
+          />
+        ),
+        asideAt: 1200,
       },
     ],
   },

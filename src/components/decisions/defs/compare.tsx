@@ -1,18 +1,24 @@
-import { ProductUI } from "../windows/Art";
+import { Interior } from "../windows/Art";
+import { Note } from "../windows/Aside";
 import { Audit } from "../windows/Audit";
 import { Board, type BoardCard } from "../windows/Board";
 import { Builder } from "../windows/Builder";
+import { Chat } from "../windows/Chat";
+import { Console } from "../windows/Console";
 import { Credit } from "../windows/Credit";
+import { Doc } from "../windows/Doc";
 import { Report } from "../windows/Report";
 import { Serp } from "../windows/Serp";
+import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
 import { analytics } from "./combos-seo";
 import type { Demo } from "./types";
 
 /*
  * Comparisons and alternatives. These films name no business: they show
- * the same piece of work under each arrangement, as the reader's own plan
- * would look, so neither side is set up to lose. Figures inside the screens
+ * the same piece of work under each arrangement, in the tools it would be
+ * run in (a project board, a team channel, a scope document, a capacity
+ * sheet), so neither side is set up to lose. Figures inside the screens
  * are working data for the illustration, not findings.
  */
 
@@ -41,7 +47,6 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               { site: "Your ad", crumb: "yourstore.example › compact-desks", title: "Compact Standing Desks | Ships This Week", snippet: "Desks from 36 inches wide. Free delivery and 30-night trial.", target: true },
               { site: "Furniture retailer", crumb: "furniture.example › desks", title: "Standing Desks on Sale", snippet: "Shop electric and manual desks." },
             ]}
-            adsOut={2600}
             results={[
               { site: "Home office reviews", crumb: "homeofficereviews.example › desks", title: "The best small standing desks", snippet: "Seven desks under 48 inches, tested for wobble." },
               { site: "Your site", crumb: "yourstore.example › guides › small-standing-desks", title: "How to fit a standing desk in a small room", snippet: "Measurements, cable routing and the three widths that work.", target: true },
@@ -61,14 +66,14 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             app={analytics(["Acquisition", "Channels"])}
             title="Clicks by channel, before and after a budget pause"
             range="12 weeks"
-            filters={["Paid search and organic", "Working example"]}
+            filters={["Paid search and organic"]}
             kpis={[
-              { label: "Paid clicks, last week", value: 0, from: 4200, delta: "Budget paused", tone: "warn" },
-              { label: "Organic clicks, last week", value: 3300, from: 2900, delta: "+400" },
+              { label: "Paid clicks, after the pause", value: 0, from: 4200, delta: "Budget paused", tone: "warn" },
+              { label: "Organic clicks, after the pause", value: 3300, from: 2900, delta: "+400" },
               { label: "Pages ranking", value: 64, from: 52, delta: "+12" },
             ]}
             chart={{
-              label: "Paid clicks per week",
+              label: "Paid clicks",
               series: [41, 42, 43, 42, 44, 43, 42, 0, 0, 0, 0, 0],
               compare: [26, 26, 27, 27, 28, 28, 29, 30, 31, 31, 32, 33],
               compareLabel: "Organic clicks",
@@ -91,7 +96,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
   "agency-vs-in-house": {
     tagline: "Context, or breadth.",
-    label: "Agency and in-house demonstration: the same quarter's plan run by a hired team and by an agency",
+    label: "Agency and in-house demonstration: the same quarter planned with an in-house team, then run with an agency in a shared channel",
     scenes: [
       {
         key: "inhouse",
@@ -115,47 +120,76 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
       {
         key: "agency",
         label: "Agency",
-        caption: "Breadth now, context to build",
-        duration: 4600,
+        caption: "Specialists in one shared channel",
+        duration: 5200,
         view: (
-          <Board
-            app={plan()}
-            title="Next quarter, with an agency"
-            meta="One lead, several specialists"
-            columns={[
-              { name: "Doing now", cards: [card("Paid search", "Agency specialist", THEM), card("Analytics setup", "Agency specialist", THEM), card("Website refresh", "Agency team", THEM)] },
-              { name: "Needs you", cards: [card("Approve offers and claims", "Marketing manager", YOU, { arrive: 1300 }), card("Product briefing", "Marketing manager", YOU, { note: "Context the agency lacks" })] },
-              { name: "Your team keeps", cards: [card("Customer email program", "Marketing manager", YOU)] },
+          <Chat
+            workspace="Your company"
+            channel="ext-agency"
+            channels={["general", "marketing", "ext-agency", "sales"]}
+            topic="Shared with the agency team"
+            msgs={[
+              { who: "Agency lead", color: THEM, role: "Agency", when: "9:02 AM", text: "Paid search specialist and analytics specialist are both on this channel now. Analytics setup starts today." },
+              { who: "Analytics specialist", color: THEM, role: "Agency", when: "11:40 AM", text: "Conversion tracking is live on the demo form. Need a yes on which CRM stage counts as qualified.", at: 1300, attach: { icon: "doc", title: "Tracking plan v2", sub: "Doc · 3 open questions" } },
+              { who: "You", color: YOU, role: "Marketing manager", when: "12:15 PM", text: "Qualified is “meeting held”. Sales agreed this morning.", at: 2400 },
+              { who: "Paid search specialist", color: THEM, role: "Agency", when: "2:30 PM", text: "Campaigns will optimize to that stage. Brand terms stay separate.", at: 3400, tag: { text: "Decided", tone: "good" } },
             ]}
-            side={{ title: "Strong on", items: [{ k: "Breadth of skills", v: "From week one" }, { k: "Outside view", v: "Yes" }, { k: "Context", v: "Has to be built" }] }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Context to build", icon: "users", color: "#17191d" }}
+            title="What the agency still needs from you"
+            lines={[
+              { k: "Which customers are best", v: "You" },
+              { k: "What sales hears", v: "You" },
+              { k: "Final calls on budget", v: "You", at: 2600 },
+            ]}
+          />
+        ),
+        asideAt: 2000,
       },
     ],
   },
 
   "agency-vs-freelancers": {
     tagline: "Who holds the handoffs.",
-    label: "Agency and freelancers demonstration: one campaign run by three freelancers and by an agency",
+    label: "Agency and freelancer demonstration: the same campaign coordinated by you across freelancers, then by one agency lead",
     scenes: [
       {
         key: "freelancers",
         label: "Freelancers",
-        caption: "Chosen people, you coordinate",
-        duration: 4600,
+        caption: "Chosen people, you hold the handoffs",
+        duration: 5200,
         view: (
-          <Board
-            app={plan()}
-            title="Spring campaign, freelancers"
-            meta="Three freelancers"
-            columns={[
-              { name: "In progress", cards: [card("Landing page copy", "Freelance writer", THIRD, { status: { text: "Drafting", tone: "info" }, change: { at: 1200, text: "Done" } }), card("Ad designs", "Freelance designer", THEM)] },
-              { name: "Handoffs", cards: [card("Copy to designer", "You", YOU, { arrive: 1400, note: "You pass it on" }), card("Designs to developer", "You", YOU, { arrive: 2000, note: "You check the specs" })] },
-              { name: "Next", cards: [card("Build the page", "Freelance developer", "#d6e6d6")] },
+          <Sheet
+            title="Spring campaign · freelancer tracker"
+            head={["Piece", "Who", "Waiting on", "Status"]}
+            widths={["minmax(0, 1.3fr)", "minmax(0, 1fr)", "minmax(0, 1.2fr)", "minmax(0, 0.9fr)"]}
+            wide={[1]}
+            rows={[
+              ["Campaign copy", "Copywriter", "Your brief", { v: "Done", tone: "good" }],
+              ["Ad designs", "Designer", { v: "Final copy", to: "Your approval", at: 1200, cue: true }, { v: "Waiting", to: "In review", at: 1400, tone: "info" }],
+              ["Landing page build", "Developer", { v: "Designs", to: "Designs, then you", at: 2000 }, { v: "Not started", tone: "warn" }],
+              ["Ads setup", "Paid specialist", "Page URL and tracking", { v: "Not started", tone: "warn" }],
+              ["Cover if one is out", { v: "—", to: "You", at: 2800, tone: "warn" }, "", ""],
             ]}
-            side={{ title: "Strong on", items: [{ k: "Choice of who", v: "Yours" }, { k: "Cost per hour", v: "Often lower" }, { k: "Coordination", v: "Yours too" }] }}
+            formulas={[
+              { cell: "C3", text: "Copy is final; designer needs your approval to export", at: 1200 },
+              { cell: "B6", text: "No one else holds this in a freelancer setup", at: 2800 },
+            ]}
+            tabs={["Tracker", "Contacts", "Invoices"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Inbox", icon: "mail", color: "#17191d" }}
+            title="Developer: out next week, can we shift?"
+            body="Happy to start the page the week after. Or I can recommend someone."
+            status={{ text: "Needs you", tone: "warn", at: 3100 }}
+          />
+        ),
+        asideAt: 2900,
       },
       {
         key: "agency",
@@ -181,41 +215,44 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
   "full-service-vs-specialist-agency": {
     tagline: "Depth, or the whole picture.",
-    label: "Full-service and specialist demonstration: one channel reported in depth, then every channel read together",
+    label: "Full-service and specialist demonstration: one channel worked in depth, then every channel read together",
     scenes: [
       {
         key: "specialist",
         label: "Specialist",
         caption: "One channel, in depth",
-        duration: 4200,
+        duration: 5000,
         view: (
-          <Report
+          <Console
             scene="specialist"
-            app={{ name: "Paid search report", mark: <Icon name="bolt" size={16} />, nav: ["Campaigns", "Search terms", "Bids"] }}
-            title="Paid search, in depth"
-            range="Last 12 weeks"
-            filters={["Paid search only", "Working example"]}
-            kpis={[
-              { label: "Cost per lead", value: 62, from: 88, prefix: "$", delta: "−$26", tone: "good" },
-              { label: "Search terms reviewed", value: 4120, from: 0, delta: "Weekly" },
-              { label: "Wasted spend cut", value: 9400, from: 0, prefix: "$", delta: "Negatives added" },
+            site="yourcompany.example"
+            mode="performance"
+            filter="Query: contains “pricing”"
+            metrics={[
+              { label: "Total clicks", value: 4120, from: 1960, color: "clicks" },
+              { label: "Total impressions", value: 96000, from: 71000, color: "impr" },
+              { label: "Average position", value: 5.3, from: 12.7, decimals: 1, color: "pos" },
             ]}
-            chart={{
-              label: "Cost per lead, weekly",
-              series: [88, 86, 84, 80, 76, 73, 70, 68, 66, 64, 63, 62],
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Match types rebuilt" },
-            }}
-            table={{
-              head: ["Campaign", "Leads", "Cost each"],
-              rows: [
-                { label: "High intent", value: "412", delta: "$48" },
-                { label: "Competitor", value: "96", delta: "$91" },
-                { label: "Brand", value: "288", delta: "$12" },
-              ],
-            }}
+            chart={{ a: [10, 11, 11, 12, 14, 17, 21, 24, 26, 27, 29, 30], b: [40, 41, 42, 42, 45, 49, 53, 56, 58, 59, 61, 62], mark: { i: 4, text: "Pricing pages rebuilt", at: 1500 } }}
+            rows={[
+              { label: "invoice software pricing", clicks: "1,310", impr: "21,400", delta: "+880" },
+              { label: "pricing for small business invoicing", clicks: "760", impr: "14,200", delta: "+530" },
+              { label: "free vs paid invoicing tools", clicks: "420", impr: "18,900", delta: "+260" },
+            ]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Specialist's notes", icon: "doc", color: "#17191d" }}
+            title="Outside this engagement"
+            lines={[
+              { k: "Paid search", v: "Another team" },
+              { k: "Email", v: "Another team" },
+              { k: "How they fit", v: "You join them", at: 2600 },
+            ]}
+          />
+        ),
+        asideAt: 2200,
       },
       {
         key: "full",
@@ -245,22 +282,31 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
   "retainer-vs-project": {
     tagline: "A finish line, or a flow.",
-    label: "Retainer and project demonstration: a project board with a finish line beside a retainer's changing priorities",
+    label: "Retainer and project demonstration: a scoped project meeting a change request, then a retainer's hours re-planned",
     scenes: [
       {
         key: "project",
         label: "Project",
-        caption: "Scoped, with a finish line",
-        duration: 4600,
+        caption: "A fixed scope meets a change",
+        duration: 5400,
         view: (
-          <Board
-            app={plan()}
-            title="Project: website rebuild"
-            meta="Fixed scope"
-            columns={[
-              { name: "Scoped", cards: [card("Templates: 9 page types", "Studio", THEM), card("Content migration", "Studio", THEM)] },
-              { name: "In progress", cards: [card("Design system", "Studio", THEM, { status: { text: "Review", tone: "info" }, change: { at: 1400, text: "Approved" } })] },
-              { name: "Finish line", cards: [card("Launch", "Both", YOU, { arrive: 2000, note: "Done means done" }), card("New idea: pricing page", "You", YOU, { note: "Needs a change request", status: { text: "Out of scope", tone: "warn" } })] },
+          <Doc
+            title="Scope of work · website rebuild"
+            share="Share"
+            blocks={[
+              { kind: "h1", runs: ["Website rebuild: scope"] },
+              { kind: "h2", runs: ["In scope"] },
+              { kind: "li", runs: ["Home, product, solutions (3), about, contact"] },
+              { kind: "li", runs: ["Redirect map for every existing URL"] },
+              { kind: "h2", runs: ["Out of scope"] },
+              { kind: "li", runs: ["Blog migration beyond the top 40 posts"] },
+              { kind: "h2", runs: ["Change request 1"] },
+              { kind: "p", runs: [{ ins: "Add a pricing page with a plan comparison table. Estimated 24 hours of design and build. Changes the launch date unless another page moves out.", at: 1400 }] },
+              { kind: "p", runs: [{ hi: "Decision: swap it for the third solutions page", at: 3200 }] },
+            ]}
+            comments={[
+              { who: "Project lead", color: THEM, role: "Delivery", text: "Pricing page wasn't in the signed scope. Here are the two ways to add it.", at: 1000 },
+              { who: "You", color: YOU, role: "Client", text: "Swap it for the third solutions page. Same launch.", at: 2500, resolve: 3600 },
             ]}
           />
         ),
@@ -268,42 +314,67 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
       {
         key: "retainer",
         label: "Retainer",
-        caption: "Priorities that move",
-        duration: 4600,
+        caption: "The same hours, re-planned",
+        duration: 5200,
         view: (
-          <Board
-            app={plan()}
-            title="Retainer: this month's priorities"
-            meta="Set together each month"
-            columns={[
-              { name: "This month", cards: [card("Paid search tests", "Agency", THEM), card("Pricing page test", "Agency", THEM, { arrive: 1300, note: "Moved up after sales call" })] },
-              { name: "Next month", cards: [card("Email welcome series", "Agency", THEM), card("Pricing page test", "Agency", THEM, { leave: 1200 })] },
-              { name: "Ongoing", cards: [card("Weekly reporting", "Agency", THEM), card("SEO content", "Agency", THEM, { note: "Compounds over time" })] },
+          <Sheet
+            title="Retainer · hours plan, this cycle"
+            head={["Work", "Planned hours", "Re-planned", "Why"]}
+            widths={["minmax(0, 1.3fr)", "minmax(0, 0.8fr)", "minmax(0, 0.8fr)", "minmax(0, 1.5fr)"]}
+            wide={[3]}
+            rows={[
+              ["Search content", "30", { v: "30", to: "18", at: 1300, cue: true, tone: "warn" }, { v: "", to: "Two articles wait", at: 1500 }],
+              ["Pricing page test", "0", { v: "0", to: "16", at: 2000, tone: "good" }, { v: "", to: "Sales asked; quick to learn from", at: 2200 }],
+              ["Paid search", "24", "24", "No change"],
+              ["Conversion fixes", "14", { v: "14", to: "10", at: 2800 }, { v: "", to: "Form fix ships first", at: 3000 }],
+              ["Analysis", "12", { v: "12", to: "12", at: 3400 }, "No change"],
             ]}
+            total={["Total", "80", { v: "80", to: "80", at: 3600, tone: "info" }, "Same hours, new order"]}
+            formulas={[
+              { cell: "C3", text: "=B3 − 12  · moved to the pricing test", at: 1300 },
+              { cell: "C7", text: "=SUM(C2:C6)", at: 3600 },
+            ]}
+            tabs={["This cycle", "Next cycle", "Done"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Slack · #marketing", icon: "chat", color: "#4a154b" }}
+            who={{ name: "Head of sales", color: YOU, when: "10:14 AM" }}
+            title="Prospects keep asking how pricing compares"
+            body="Can we test a pricing page before the next round of articles?"
+          />
+        ),
+        asideAt: 600,
       },
     ],
   },
 
   "fractional-cmo-vs-agency": {
     tagline: "Who decides, who does.",
-    label: "Fractional CMO and agency demonstration: the decisions a fractional leader owns beside the work an agency runs",
+    label: "Fractional CMO and agency demonstration: a leader's decisions in a plan document, then an agency's work on a board",
     scenes: [
       {
         key: "cmo",
         label: "Fractional CMO",
-        caption: "Decisions and people",
-        duration: 4600,
+        caption: "Decisions, written down",
+        duration: 5200,
         view: (
-          <Board
-            app={plan("Leadership")}
-            title="Fractional CMO: this quarter"
-            meta="Part-time, inside the team"
-            columns={[
-              { name: "Decide", cards: [card("Budget split across channels", "Fractional CMO", THIRD, { status: { text: "Proposed", tone: "info" }, change: { at: 1400, text: "Approved" } }), card("Positioning for the new tier", "Fractional CMO", THIRD)] },
-              { name: "Hire and manage", cards: [card("Content marketer hire", "Fractional CMO", THIRD, { arrive: 1700 }), card("Weekly one-to-ones", "Fractional CMO", THIRD)] },
-              { name: "Needs doing", cards: [card("Campaigns and pages", "Not covered", YOU, { note: "Someone has to execute", status: { text: "Open", tone: "warn" } })] },
+          <Doc
+            title="Marketing plan · next two quarters"
+            share="Share"
+            blocks={[
+              { kind: "meta", runs: ["Drafted by the fractional CMO · for the CEO and sales lead"] },
+              { kind: "h1", runs: ["Where we focus"] },
+              { kind: "p", runs: ["Mid-market manufacturers first. ", { del: "Enterprise in parallel.", at: 1200 }, { ins: "Enterprise waits until two reference customers exist.", at: 1400 }] },
+              { kind: "h2", runs: ["Budget"] },
+              { kind: "p", runs: [{ hi: "Most of it to search and partner co-marketing", at: 2400 }, "; events cut to one trade show."] },
+              { kind: "h2", runs: ["People"] },
+              { kind: "p", runs: [{ ins: "Hire a content marketer. Keep an agency for paid search.", at: 3200 }] },
+            ]}
+            comments={[
+              { who: "CEO", color: YOU, role: "Your company", text: "Agreed on enterprise waiting. Sales will push back; I'll take that.", at: 1800, resolve: 2800 },
+              { who: "Fractional CMO", color: THIRD, role: "Part-time", text: "I'll write the content role and interview with you.", at: 3600 },
             ]}
           />
         ),
@@ -320,7 +391,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             meta="Several specialists"
             columns={[
               { name: "Running", cards: [card("Paid search and social", "Agency team", THEM), card("Landing pages", "Agency team", THEM, { status: { text: "Building", tone: "info" }, change: { at: 1500, text: "Live" } })] },
-              { name: "Reporting", cards: [card("Monthly results", "Agency lead", THEM, { arrive: 1800 })] },
+              { name: "Reporting", cards: [card("Results read-out", "Agency lead", THEM, { arrive: 1800 })] },
               { name: "Needs a leader", cards: [card("Budget split", "Your CEO", YOU, { note: "The agency advises; you decide", status: { text: "Open", tone: "warn" } })] },
             ]}
           />
@@ -333,24 +404,31 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   "in-house-marketing-team": {
     tagline: "Coverage, without the org chart.",
-    label: "Alternatives demonstration: marketing work covered without a full in-house team",
+    label: "Alternatives demonstration: the year's marketing work mapped to who covers it, then each skill to a route",
     scenes: [
       {
         key: "cover",
         label: "Coverage",
         caption: "The work, and who covers it",
-        duration: 4600,
+        duration: 5200,
         view: (
-          <Board
-            app={plan()}
-            title="Marketing work, covered"
-            meta="Before a full team"
-            columns={[
-              { name: "First hire", cards: [card("Strategy and customer email", "Senior generalist", YOU), card("Sales materials", "Senior generalist", YOU)] },
-              { name: "Brought in", cards: [card("Paid search", "Agency or freelancer", THEM, { arrive: 1100 }), card("Design", "Freelance designer", THIRD, { arrive: 1600 })] },
-              { name: "Not this year", cards: [card("Podcast", "Nobody", YOU, { note: "Done less, deliberately" }), card("Trade shows", "Nobody", YOU, { leave: 2200 })] },
+          <Sheet
+            title="Marketing coverage plan · first year"
+            head={["Work", "Hours a month", "Steady or bursts", "Covered by"]}
+            widths={["minmax(0, 1.4fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)", "minmax(0, 1.2fr)"]}
+            wide={[1]}
+            rows={[
+              ["Content and email", "60", "Steady", { v: "Open", to: "First hire", at: 1100, tone: "good", cue: true }],
+              ["Paid search", "20", "Steady", { v: "Open", to: "Specialist agency", at: 1700 }],
+              ["Website rebuild", "—", "Burst", { v: "Open", to: "Project", at: 2300 }],
+              ["Analytics setup", "—", "Burst", { v: "Open", to: "Freelancer", at: 2900 }],
+              ["Strategy and budget", "8", "Steady", { v: "Open", to: "Fractional leader", at: 3500 }],
             ]}
-            side={{ title: "Routes", items: [{ k: "Senior generalist", v: "First" }, { k: "Fractional leader", v: "Option" }, { k: "Agency", v: "For depth" }] }}
+            formulas={[
+              { cell: "D2", text: "Steady and over 40 hours → hire", at: 1100 },
+              { cell: "D4", text: "Burst with an end → project", at: 2300 },
+            ]}
+            tabs={["Coverage", "Costs", "Hiring"]}
           />
         ),
       },
@@ -375,15 +453,16 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
               { path: "Reporting", kind: "Analytics", issue: "Spreadsheets by hand", fix: "Set up once, then owned in-house", at: 2250, open: "Gap" },
               { path: "Events and podcast", kind: "Channels", issue: "Nice to have", fix: "", tone: "warn", open: "Not this year" },
             ]}
-            side={{ title: "Hire when", items: [{ k: "The work is weekly", v: "Hire" }, { k: "It comes in bursts", v: "Freelance" }, { k: "It needs depth", v: "Agency" }] }}
+            side={{ title: "Hire when", items: [{ k: "The work is steady", v: "Hire" }, { k: "It comes in bursts", v: "Freelance" }, { k: "It needs depth", v: "Agency" }] }}
           />
         ),
       },
     ],
   },
+
   "traditional-marketing-agency": {
     tagline: "Other shapes of help.",
-    label: "Alternatives demonstration: the work a traditional agency did, split across other routes",
+    label: "Alternatives demonstration: last year's agency work reassigned, then a review of what the next arrangement has to fix",
     scenes: [
       {
         key: "split",
@@ -405,35 +484,37 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "reasons",
-        label: "Reasons",
-        caption: "What a change should fix",
-        duration: 4600,
+        key: "review",
+        label: "Review",
+        caption: "What the change has to fix",
+        duration: 5200,
         view: (
-          <Audit
-            scene="reasons"
-            plain
-            done="Addressed"
-            app={{ name: "Agency review", mark: <Mark slug="notion" size={16} />, nav: ["Reasons", "Routes", "Notes"] }}
-            title="What the next arrangement has to fix"
-            meta="Your own review"
-            score={{ from: 0, to: 4, label: "Reasons addressed", max: 5 }}
-            rows={[
-              { path: "Who does the work", kind: "People", issue: "You want to choose the practitioners", fix: "Specialist agency or freelancers", at: 900, open: "Reason" },
-              { path: "Who sets the plan", kind: "Leadership", issue: "Plan and budget need an owner inside", fix: "Fractional leader", at: 1350, open: "Reason" },
-              { path: "How results are read", kind: "Measurement", issue: "Measures should be yours", fix: "Your own reporting, set up once", at: 1800, open: "Reason" },
-              { path: "Small requests", kind: "Speed", issue: "Need same-day turnaround", fix: "In-house or a freelancer", at: 2250, open: "Reason" },
-              { path: "One point of contact", kind: "Coordination", issue: "Losing it is the cost", fix: "", tone: "warn", open: "Trade-off" },
+          <Doc
+            title="Agency review · what we need next"
+            share="Share"
+            blocks={[
+              { kind: "h1", runs: ["What frustrated us, specifically"] },
+              { kind: "li", runs: [{ hi: "Senior people at the pitch, juniors on the work", at: 1000 }] },
+              { kind: "li", runs: [{ hi: "Reports on clicks; nobody tied them to sales", at: 1600 }] },
+              { kind: "li", runs: ["Three teams who didn't talk to each other"] },
+              { kind: "h2", runs: ["What the next arrangement has to do"] },
+              { kind: "li", runs: [{ ins: "Name who does the work, in the contract", at: 2400 }] },
+              { kind: "li", runs: [{ ins: "Report pipeline from our CRM, not platform numbers", at: 2900 }] },
+              { kind: "li", runs: [{ ins: "One owner across channels, ours or theirs", at: 3400 }] },
             ]}
-            side={{ title: "Routes", items: [{ k: "Specialist agency", v: "Depth" }, { k: "Fractional leader", v: "Direction" }, { k: "Freelancers", v: "Choice" }] }}
+            comments={[
+              { who: "CFO", color: YOU, role: "Your company", text: "The second point is the one I care about.", at: 2100 },
+              { who: "Marketing lead", color: THIRD, role: "Your company", text: "Each of these points to a different kind of help. Listing them next.", at: 3600 },
+            ]}
           />
         ),
       },
     ],
   },
+
   "diy-website-builders": {
     tagline: "When the builder runs out.",
-    label: "Alternatives demonstration: a site builder's editor and the limits that push a team past it",
+    label: "Alternatives demonstration: a studio site built well in a hosted builder, then where it runs out",
     scenes: [
       {
         key: "builder",
@@ -449,7 +530,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
               h1: "Interior design for small spaces",
               sub: "Room plans, sourcing and installation.",
               cta: "Book a consult",
-              visual: <ProductUI color="#5b4636" />,
+              visual: <Interior />,
               blocks: [
                 { title: "Room plans", body: "Measured, drawn, priced." },
                 { title: "Sourcing", body: "Trade pricing, one order." },
@@ -491,24 +572,27 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
       },
     ],
   },
+
   "freelance-marketplaces": {
     tagline: "Beyond the marketplace.",
-    label: "Alternatives demonstration: a roster of direct freelancers and the checks that replace marketplace ratings",
+    label: "Alternatives demonstration: freelancers from a marketplace coordinated in one channel, then the checks that replace ratings",
     scenes: [
       {
         key: "roster",
         label: "Roster",
-        caption: "A roster you trust",
-        duration: 4600,
+        caption: "Good people, connected by you",
+        duration: 5200,
         view: (
-          <Board
-            app={plan("People")}
-            title="Freelance roster"
-            meta="Direct relationships"
-            columns={[
-              { name: "Trusted", cards: [card("Copywriter, B2B", "Direct", THIRD, { note: "Three projects together" }), card("Designer, brand", "Direct", THIRD)] },
-              { name: "Trial project", cards: [card("Paid search specialist", "Vetted network", THEM, { arrive: 1100, status: { text: "Trial", tone: "info" }, change: { at: 2200, text: "Trusted" } })] },
-              { name: "Too big for one person", cards: [card("Site rebuild", "Agency or studio", "#d6e6d6", { note: "Several skills at once" })] },
+          <Chat
+            workspace="Your company"
+            channel="freelance-roster"
+            channels={["general", "freelance-roster", "launch", "design"]}
+            topic="Three marketplace hires, one channel"
+            msgs={[
+              { who: "You", color: YOU, role: "Marketing lead", when: "9:00 AM", text: "Welcome all three. Writer drafts, designer lays out, developer builds. I approve between each step." },
+              { who: "Writer", color: THEM, role: "Marketplace, 4 projects with you", when: "1:20 PM", text: "Draft is in the doc. Where do the screenshots come from?", at: 1300, attach: { icon: "doc", title: "Launch page copy", sub: "Doc · ready for review" } },
+              { who: "Designer", color: THIRD, role: "Marketplace, first project", when: "3:05 PM", text: "I can't start until the copy is approved, and I don't have the brand files.", at: 2400, tag: { text: "Blocked", tone: "warn" } },
+              { who: "You", color: YOU, role: "Marketing lead", when: "3:40 PM", text: "Approving now. Brand files shared. Screenshots from product by Thursday.", at: 3400 },
             ]}
           />
         ),

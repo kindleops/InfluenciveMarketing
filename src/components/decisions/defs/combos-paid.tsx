@@ -1,48 +1,71 @@
 import { Ads, FeedAd, SearchAd } from "../windows/Ads";
 import { PhoneApp, StillLife } from "../windows/Art";
-import { Audit } from "../windows/Audit";
+import { Note, Phone } from "../windows/Aside";
+import { Doc } from "../windows/Doc";
+import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
 import { Run } from "../windows/Run";
-import { Icon, Mark } from "../windows/ui";
-import { analytics } from "./combos-seo";
+import { Schedule } from "../windows/Schedule";
+import { Sheet } from "../windows/Sheet";
+import { Store } from "../windows/Store";
+import { Icon, Mark, Mono } from "../windows/ui";
 import { adsApp, runApp } from "./helpers";
+import { analytics } from "./combos-seo";
 import type { Demo } from "./types";
 
 /*
- * Paid media for a store, a software company, a heating and air company
- * and a banking app. Every business here is fictional.
+ * Paid media for four industries, each in the tools the work really runs
+ * through: the product feed and the store's admin for retail, the CRM for
+ * software, the dispatch board for a contractor, the compliance review for
+ * a financial product. Every business here is fictional.
  */
 
 export const PAID_DEMOS: Record<string, Demo> = {
-  /* A running shoe brand: the feed decides what the ads can say; campaigns split by margin. */
+  /* A running-shoe store: labels in the feed, campaigns split by margin, the margin in the store's admin. */
   "paid-media/ecommerce": {
-    tagline: "Built from the catalog.",
-    label: "Paid media demonstration: a running shoe brand's product feed, its campaigns and margin after ad spend",
+    tagline: "Feed first, then bids.",
+    label: "Paid media demonstration: a shoe store's product feed, its campaigns and the margin in its admin",
     identity: { mark: "W", name: "Wendle", line: "wendle.example", color: "#c2410c" },
     scenes: [
       {
         key: "feed",
         label: "Feed",
-        caption: "Fix the feed before the bids",
-        duration: 4600,
+        caption: "Margin and returns, as labels",
+        duration: 5000,
         view: (
-          <Audit
-            scene="feed"
-            plain
-            app={{ name: "Merchant Center", mark: <Icon name="cart" size={16} />, nav: ["Products", "Diagnostics", "Feeds"] }}
-            title="Product feed diagnostics"
-            meta="1,312 products"
-            score={{ from: 61, to: 93, label: "Products eligible" }}
+          <Sheet
+            title="Wendle product feed · supplemental"
+            head={["Product", "Margin band", "Return rate", "custom_label_0"]}
+            widths={["minmax(0, 1.7fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
+            wide={[2]}
             rows={[
-              { path: "Trail Runner 4, women's", kind: "Title", issue: "No gender, size range or use", fix: "Brand, model, gender, terrain, drop", at: 900, open: "Problem" },
-              { path: "41 colorways", kind: "Disapproved", issue: "Missing product identifiers", fix: "Codes mapped from the warehouse", at: 1350, open: "Problem" },
-              { path: "Road Tempo 2", kind: "Price", issue: "Sale price differs from the page", fix: "Feed reads the live price", at: 1800, open: "Problem" },
-              { path: "Sizes 13 and 14", kind: "Availability", issue: "Advertised while out of stock", fix: "Stock synced each hour", at: 2250, open: "Problem" },
-              { path: "Lifestyle images", kind: "Images", issue: "Only white-background shots", fix: "", tone: "warn", open: "Next" },
+              ["Trail Runner 4, women's", "High", "Low", { v: "", to: "push", at: 1100, tone: "good", cue: true }],
+              ["Road Tempo 2, men's", "High", "Medium", { v: "", to: "push", at: 1500, tone: "good" }],
+              ["Court Classic, white", "Low", "High", { v: "", to: "hold", at: 1900, tone: "warn" }],
+              ["Trail Runner 3, clearance", "Low", "Low", { v: "", to: "clear", at: 2300 }],
+              ["Recovery Slide", "Medium", "Low", { v: "", to: "steady", at: 2700 }],
+              ["Road Tempo 2, wide", "High", "Low", { v: "", to: "push", at: 3100, tone: "good" }],
             ]}
-            side={{ title: "This feed", items: [{ k: "Products", v: "1,312" }, { k: "Eligible", v: "1,220" }, { k: "Margin label", v: "Added" }, { k: "Returns label", v: "Added" }] }}
+            formulas={[
+              { cell: "D2", text: '=IF(AND(B2="High", C2<>"High"), "push", …)', at: 0 },
+              { cell: "D4", text: '=IF(C4="High", "hold", …)', at: 1900 },
+            ]}
+            tabs={["Labels", "Margin by SKU", "Returns"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Merchant Center", icon: "cart", color: "#1a73e8" }}
+            title="Supplemental feed processed"
+            lines={[
+              { k: "Products updated", v: "1,312", at: 2400 },
+              { k: "custom_label_0", v: "4 values", at: 2700 },
+              { k: "Disapproved", v: "0", tone: "good", at: 3000 },
+            ]}
+            status={{ text: "Processed", tone: "good", at: 3400 }}
+          />
+        ),
+        asideAt: 1800,
       },
       {
         key: "campaigns",
@@ -55,7 +78,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
             app={adsApp()}
             account="Wendle · US"
             columns={["Goal", "Purchases", "Margin"]}
-            total={{ label: "Margin after ads, this week", value: 48600, from: 31200, prefix: "$", at: 2200 }}
+            total={{ label: "Margin after ads", value: 48600, from: 31200, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Shopping: high-margin road", type: "Shopping", on: true, budget: "$1,800/day", goal: "Margin", result: "1,140", cost: "$22,400" },
               { name: "Performance Max: core", type: "Performance Max", on: true, budget: "$2,400/day", goal: "Revenue", result: "1,602", cost: "$19,100", edit: { at: 1100, field: "goal", to: "Margin after returns" }, note: "Goal now counts margin after expected returns, from the feed's labels." },
@@ -79,34 +102,35 @@ export const PAID_DEMOS: Record<string, Demo> = {
       {
         key: "margin",
         label: "Margin",
-        caption: "Judged on margin, not clicks",
-        duration: 4200,
+        caption: "Margin after ads, in the admin",
+        duration: 4800,
         view: (
-          <Report
+          <Store
             scene="margin"
-            app={analytics(["Margin", "Customers"])}
-            title="Contribution margin after ad spend"
-            range="Last 12 weeks"
-            filters={["All paid channels", "Non-brand"]}
+            store="Wendle"
+            title="Profit report"
+            range="Last 30 days"
             kpis={[
-              { label: "Margin after ads", value: 412000, from: 268000, prefix: "$", delta: "+$144,000" },
-              { label: "New-customer cost", value: 38, from: 54, prefix: "$", delta: "−$16", tone: "good" },
-              { label: "Revenue per ad dollar", value: 4.6, from: 3.3, decimals: 1, prefix: "$", delta: "+$1.30" },
+              { label: "Gross profit after ad spend", value: 186400, from: 128900, prefix: "$" },
+              { label: "Orders from paid", value: 4120, from: 4380 },
+              { label: "Returns from paid", value: 386, from: 640 },
             ]}
-            chart={{
-              label: "Weekly margin after ads",
-              series: [22, 23, 22, 25, 28, 31, 33, 35, 36, 37, 38, 39],
-              compare: [22, 22, 23, 22, 23, 23, 22, 24, 23, 23, 24, 24],
-              compareLabel: "Before the restructure",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Margin goal live" },
-            }}
-            table={{
-              head: ["Campaign role", "Margin", "Change"],
+            breakdown={{
+              title: "Gross profit by product group",
               rows: [
-                { label: "Prospecting", value: "$188,000", delta: "+$79,000" },
-                { label: "Shopping", value: "$142,000", delta: "+$51,000" },
-                { label: "Retargeting", value: "$82,000", delta: "+$14,000" },
+                { label: "Trail running", value: "$71,200", share: 0.86, at: 700, hot: true },
+                { label: "Road running", value: "$58,900", share: 0.71, at: 900 },
+                { label: "Court and lifestyle", value: "$21,300", share: 0.26, at: 1100 },
+                { label: "Clearance", value: "$9,800", share: 0.12, at: 1300 },
+              ],
+            }}
+            list={{
+              title: "Most returned, paid orders",
+              head: ["Product", "Returns"],
+              rows: [
+                { label: "Court Classic, white", sub: "Runs small", value: "61" },
+                { label: "Road Tempo 2, men's", sub: "Width", value: "34" },
+                { label: "Trail Runner 4, women's", value: "18" },
               ],
             }}
           />
@@ -115,10 +139,10 @@ export const PAID_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* Freight-audit software: the platforms learn from opportunities in the CRM, not form fills. */
+  /* Freight audit software: CRM stages back to the platforms, campaigns bid on opportunities, then the deal record. */
   "paid-media/b2b-saas": {
     tagline: "Optimized to the deal.",
-    label: "Paid media demonstration: a freight software company's CRM stages sent back to the ad platforms",
+    label: "Paid media demonstration: a software company's CRM signals, campaigns and an opportunity record",
     identity: { mark: "S", name: "Stackmoor", line: "stackmoor.example", color: "#334e9e" },
     scenes: [
       {
@@ -166,46 +190,47 @@ export const PAID_DEMOS: Record<string, Demo> = {
       {
         key: "pipeline",
         label: "Pipeline",
-        caption: "Pipeline, not leads",
-        duration: 4200,
+        caption: "The ad click, on the opportunity",
+        duration: 5000,
         view: (
-          <Report
-            scene="pipeline"
-            app={analytics(["Pipeline", "Channels"])}
-            title="Pipeline created from paid"
-            range="Two quarters"
-            filters={["Paid search and LinkedIn", "From the CRM"]}
-            kpis={[
-              { label: "Paid pipeline", value: 2140000, from: 1180000, prefix: "$", delta: "+$960,000" },
-              { label: "Cost per qualified opp.", value: 1240, from: 2210, prefix: "$", delta: "−$970", tone: "good" },
-              { label: "Paid-sourced deals won", value: 19, from: 9, delta: "+10" },
+          <Record
+            app={{ name: "Salesforce", mark: <Icon name="globe" size={16} />, color: "#0b5cab" }}
+            person={{ name: "Theo R.", line: "VP Logistics · regional grocer, 14 DCs", initials: "TR", color: "#3e5c8a" }}
+            props={[
+              { k: "Lead source", v: "Paid search" },
+              { k: "Campaign", v: "Search: freight audit software" },
+              { k: "Click ID", v: "Captured" },
+              { k: "Stage", v: "Discovery", to: "Qualified opportunity", at: 2400 },
             ]}
-            chart={{
-              label: "Paid pipeline per month",
-              series: [15, 16, 15, 18, 22, 26, 29, 31],
-              compare: [15, 15, 16, 15, 16, 15, 16, 16],
-              compareLabel: "Prior two quarters",
-              xs: ["Jan", "Mar", "May", "Jul"],
-              mark: { i: 3, text: "Stage signals live" },
-            }}
-            table={{
-              head: ["Channel", "Pipeline", "Change"],
-              rows: [
-                { label: "High-intent search", value: "$1,120,000", delta: "+$540,000" },
-                { label: "LinkedIn target accounts", value: "$690,000", delta: "+$330,000" },
-                { label: "Comparison search", value: "$330,000", delta: "+$90,000" },
-              ],
-            }}
+            timeline={[
+              { icon: "search", title: "Clicked a search ad", when: "Feb 11", body: "freight audit software → /freight-audit" },
+              { icon: "doc", title: "Downloaded the carrier invoice checklist", when: "Feb 11" },
+              { icon: "calendar", title: "Discovery call held", when: "Feb 19", tone: "info", tag: "Meeting", at: 1200 },
+              { icon: "bolt", title: "Stage sent back to the ad platforms", when: "Feb 19", tone: "good", tag: "Offline conversion", at: 2900 },
+            ]}
+            deal={{ label: "Opportunity", name: "Regional grocer · freight audit", stage: "Discovery", to: "Qualified", at: 2400, lines: [{ k: "Locations", v: "14 DCs" }, { k: "Source", v: "Paid search" }, { k: "Close date", v: "May 15" }] }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Google Ads · Conversions", icon: "bolt", color: "#1a73e8" }}
+            title="Offline conversion imported"
+            lines={[
+              { k: "Action", v: "Qualified opportunity", at: 3100 },
+              { k: "Matched click", v: "Yes", tone: "good", at: 3300 },
+            ]}
+            status={{ text: "Recorded", tone: "good", at: 3500 }}
+          />
+        ),
+        asideAt: 2700,
       },
     ],
   },
 
-  /* A heating and air company: repair and replacement split, calls tied to booked jobs. */
+  /* An HVAC company: repair and replacement apart, every call matched, then the dispatch board. */
   "paid-media/home-services": {
     tagline: "Paid by the booked job.",
-    label: "Paid media demonstration: a heating and air company's search campaigns, its calls matched to jobs and cost per booked job",
+    label: "Paid media demonstration: an HVAC company's campaigns, call matching and tomorrow's dispatch board",
     identity: { mark: "C", name: "Corbel Heating & Air", line: "Raleigh and Durham, North Carolina", color: "#a3361f" },
     scenes: [
       {
@@ -252,70 +277,76 @@ export const PAID_DEMOS: Record<string, Demo> = {
       {
         key: "jobs",
         label: "Jobs",
-        caption: "Cost per booked job",
-        duration: 4200,
+        caption: "Ad calls, on the board",
+        duration: 5000,
         view: (
-          <Report
+          <Schedule
             scene="jobs"
-            app={analytics(["Jobs", "Calls"])}
-            title="Paid search, matched to booked jobs"
-            range="Last 12 weeks"
-            filters={["Paid search and Local Services", "Booked jobs only"]}
-            kpis={[
-              { label: "Booked jobs from paid", value: 618, from: 402, delta: "+216" },
-              { label: "Cost per booked job", value: 71, from: 104, prefix: "$", delta: "−$33", tone: "good" },
-              { label: "Paid calls answered", value: 1312, from: 1118, suffix: " of 1,380" },
+            app={{ name: "Dispatch board", mark: <Mono ch="C" color="#a3361f" />, color: "#a3361f" }}
+            day="Tomorrow · Tue, Jul 14"
+            cols={[
+              { name: "Marcus L.", sub: "Raleigh · repair" },
+              { name: "Dee W.", sub: "Durham · repair" },
+              { name: "Install crew 1", sub: "Replacement" },
+              { name: "Sam K.", sub: "Cary · repair" },
             ]}
-            chart={{
-              label: "Booked jobs per week",
-              series: [32, 33, 35, 34, 41, 47, 52, 55, 57, 58, 60, 61],
-              compare: [32, 31, 33, 34, 33, 35, 34, 35, 33, 34, 35, 34],
-              compareLabel: "Same weeks last year",
-              xs: ["Jun", "Jul", "Aug"],
-              mark: { i: 4, text: "Goal moved to booked jobs" },
-            }}
-            table={{
-              head: ["Service", "Cost per job", "Change"],
-              rows: [
-                { label: "AC repair", value: "$58", delta: "−$29" },
-                { label: "New AC system estimate", value: "$154", delta: "−$61" },
-                { label: "Maintenance", value: "$41", delta: "−$12" },
-              ],
-            }}
+            hours={["7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM"]}
+            slots={[
+              { col: 0, start: 0, len: 3, title: "AC not cooling", sub: "Ad call · Search: AC repair", c: 2, at: 1000, cue: true },
+              { col: 1, start: 1, len: 2, title: "Maintenance", sub: "Member plan", c: 0 },
+              { col: 2, start: 0, len: 10, title: "Heat pump replacement", sub: "Ad call · Replacement · North Hills", c: 2, at: 1800 },
+              { col: 3, start: 2, len: 3, title: "Thermostat wiring", sub: "Referral", c: 0 },
+              { col: 0, start: 4, len: 3, title: "Refrigerant leak", sub: "Google Profile", c: 1 },
+              { col: 1, start: 4, len: 3, title: "AC not cooling", sub: "Ad call · Local Services", c: 2, at: 2600 },
+              { col: 3, start: 6, len: 3, title: "Replacement estimate", sub: "Ad form · Cary", c: 2, at: 3300 },
+            ]}
+            open={{ label: "Open tech hours", from: 17, to: 5.5, decimals: 1 }}
           />
         ),
+        aside: (
+          <Phone
+            contact="Corbel Heating & Air"
+            sub="Appointment text"
+            msgs={[
+              { text: "Marcus will arrive between 7 and 9 AM for your AC repair. Reply C to confirm.", at: 1400 },
+              { me: true, text: "C", at: 2300 },
+            ]}
+          />
+        ),
+        asideAt: 1200,
       },
     ],
   },
 
-  /* A small-business banking app: what each platform allows, approved claims, funded accounts as the goal. */
+  /* A business checking app: claims reviewed with compliance, campaigns on funded accounts, then the cohorts. */
   "paid-media/fintech": {
     tagline: "Growth inside the lines.",
-    label: "Paid media demonstration: a business banking app's approved claims, its campaigns and cost per funded account",
+    label: "Paid media demonstration: a business banking app's ad copy in compliance review, campaigns and cohorts",
     identity: { mark: "P", name: "Penmoss", line: "penmoss.example", color: "#1f4f46" },
     scenes: [
       {
         key: "claims",
         label: "Claims",
-        caption: "An approved claims library",
-        duration: 4600,
+        caption: "Ad copy, through compliance",
+        duration: 5200,
         view: (
-          <Audit
-            scene="claims"
-            done="Approved"
-            plain
-            app={{ name: "Claims library", mark: <Icon name="shield" size={16} />, nav: ["Claims", "Disclosures", "Platforms"] }}
-            title="Ad claims, checked with compliance"
-            meta="64 claims reviewed"
-            score={{ from: 22, to: 58, label: "Claims approved for use" }}
-            rows={[
-              { path: "“No fees, ever”", kind: "Fees", issue: "Untrue: wires and cash deposits cost", fix: "“No monthly fees” with fee schedule link", at: 900, open: "Rejected" },
-              { path: "“FDIC insured”", kind: "Banking", issue: "The app is not a bank", fix: "Banking by our partner bank, Member FDIC", at: 1350, open: "Rejected" },
-              { path: "“Open an account in minutes”", kind: "Speed", issue: "True only when no documents are needed", fix: "“Apply in minutes”", at: 1800, open: "Changed" },
-              { path: "Financial services verification", kind: "Platform", issue: "Not completed for two states", fix: "Filed; campaigns held there", at: 2250, open: "Pending" },
-              { path: "“Earn more on idle cash”", kind: "Yield", issue: "Needs the rate and its terms", fix: "", tone: "warn", open: "Next" },
+          <Doc
+            title="Q3 ad copy · paid social and search"
+            share="Share"
+            blocks={[
+              { kind: "meta", runs: ["For review by compliance · partner bank disclosures attached"] },
+              { kind: "h2", runs: ["Headline A"] },
+              { kind: "p", runs: [{ del: "No fees, ever.", at: 1200 }, { ins: "No monthly fees.", at: 1400 }, " Fee schedule in the app."] },
+              { kind: "h2", runs: ["Headline B"] },
+              { kind: "p", runs: ["Business checking ", { del: "that's FDIC insured", at: 2100 }, { ins: "with banking by our partner bank, Member FDIC", at: 2300 }, "."] },
+              { kind: "h2", runs: ["Primary text"] },
+              { kind: "p", runs: [{ del: "Open an account in minutes.", at: 3000 }, { ins: "Apply in minutes.", at: 3200 }, " Approval depends on verification."] },
             ]}
-            side={{ title: "By platform", items: [{ k: "Search", v: "Verified" }, { k: "Paid social", v: "Verified" }, { k: "LinkedIn", v: "Verified" }, { k: "App stores", v: "In review" }] }}
+            comments={[
+              { who: "Compliance", color: "#d7e6df", role: "Reviewer", text: "Wires and cash deposits carry fees, so “no fees, ever” is untrue. Monthly is accurate.", at: 900, resolve: 1900 },
+              { who: "Compliance", color: "#d7e6df", role: "Reviewer", text: "The app is not a bank. Name the partner bank and keep Member FDIC.", at: 2000, resolve: 2900 },
+              { who: "Compliance", color: "#d7e6df", role: "Reviewer", text: "Approved with these edits for search and paid social.", at: 3600 },
+            ]}
           />
         ),
       },
@@ -367,7 +398,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
               { label: "Ads disapproved", value: 6, from: 41, delta: "−35", tone: "good" },
             ]}
             chart={{
-              label: "Funded accounts per week",
+              label: "Funded accounts",
               series: [58, 60, 59, 63, 70, 78, 84, 88, 91, 95, 97, 99],
               compare: [58, 57, 59, 58, 60, 59, 61, 60, 59, 61, 60, 62],
               compareLabel: "Before the change",

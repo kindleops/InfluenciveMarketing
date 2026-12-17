@@ -1,0 +1,291 @@
+/* A CRM record, drawn in the decision pages' material. */
+.top {
+  --rc: #2d3e50;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  padding: 0 16px;
+  background: var(--rc);
+  color: #fff;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.topNav {
+  display: flex;
+  gap: 16px;
+  color: rgb(255 255 255 / 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.topNav span[data-on] {
+  color: #fff;
+  font-weight: 600;
+}
+.find {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+}
+.body {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 220px;
+  min-height: 0;
+  background: #f5f8fa;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 14px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #516f90;
+  color: #fff;
+  font-weight: 600;
+}
+.person {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+.line {
+  color: var(--soft);
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.actions span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--soft);
+}
+.props {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+}
+.prop dt {
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.prop dd {
+  margin: 0;
+  font-weight: 500;
+}
+.swapBox {
+  display: inline-grid;
+}
+.swapBox > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+.changed {
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: #fff3cd;
+}
+.center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 16px;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tabs span {
+  padding: 11px 0 9px;
+}
+.tabs span[data-on] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #ff7a59;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #eaf0f6;
+  color: #33475b;
+}
+.dot[data-tone="good"] {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.dot[data-tone="info"] {
+  background: var(--info-bg);
+  color: var(--info);
+}
+.dot[data-tone="warn"] {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.itemTitle {
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.when {
+  margin-left: auto;
+  flex: none;
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.itemBody {
+  color: var(--soft);
+  line-height: 1.45;
+}
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+.cardLabel {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.deal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.dealName {
+  font-weight: 600;
+}
+.stageRow {
+  display: flex;
+}
+.dealLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.dealLines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dealLines dt {
+  color: var(--soft);
+}
+.dealLines dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+@container scene (max-width: 860px) {
+  .body {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .right {
+    display: none;
+  }
+}
+@container scene (max-width: 560px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .left {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .avatar {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .actions,
+  .props,
+  .topNav {
+    display: none;
+  }
+  .center {
+    padding: 0 10px;
+  }
+  .tabs span:nth-child(n + 3) {
+    display: none;
+  }
+}

@@ -1,0 +1,230 @@
+/* The layered second app: small windows in the decision pages' material. */
+.phone,
+.note,
+.stat,
+.invite {
+  --soft: #5a5f69;
+  --line: #e3e2dd;
+  --good: #1d6b45;
+  --good-bg: #e6f2eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #17191d;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sub {
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.phone {
+  padding: 0;
+  gap: 0;
+  background: #f6f6f8;
+}
+.phoneHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  color: #3c4043;
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+.bubble {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 7px 11px;
+  border-radius: 16px 16px 16px 4px;
+  background: #e9e9eb;
+  line-height: 1.4;
+}
+.bubble[data-me] {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: #1f6feb;
+  color: #fff;
+}
+.when {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+.noteApp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.noteGlyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #fff;
+}
+.appName {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.noteStatus {
+  margin-left: auto;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.noteTitle {
+  font-weight: 650;
+}
+.body {
+  color: #2b2d31;
+  line-height: 1.45;
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lines dt {
+  color: var(--soft);
+  white-space: nowrap;
+}
+.lines dd {
+  margin: 0;
+  font-weight: 560;
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lines dd[data-tone="good"] {
+  color: var(--good);
+}
+.actionBox {
+  display: inline-grid;
+  justify-self: start;
+  align-self: flex-start;
+}
+.actionBox > span {
+  grid-area: 1 / 1;
+}
+.action,
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.action {
+  background: #17191d;
+  color: #fff;
+}
+.done {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.statTitle {
+  color: #2b2d31;
+}
+.statRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.big {
+  color: #2459d1;
+  font-size: 2rem;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.spark {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+.sparkLine {
+  fill: none;
+  stroke: #2459d1;
+  stroke-width: 1.8;
+}
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-left: 3px solid #1a73e8;
+  border-radius: 4px;
+  background: #e8f0fe;
+}
+.eventTitle {
+  font-weight: 650;
+}
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container scene (max-width: 250px) {
+  .lines div:nth-child(n + 3),
+  .people .person:nth-child(n + 2),
+  .spark {
+    display: none;
+  }
+  .phone .bubble:nth-child(-n + 1):not(:last-child) {
+    display: none;
+  }
+}

@@ -1,54 +1,65 @@
 import { Ads, SideList } from "../windows/Ads";
 import { ProductUI, Regions } from "../windows/Art";
-import { Audit } from "../windows/Audit";
+import { Invite, Note } from "../windows/Aside";
 import { Board } from "../windows/Board";
 import { Brand } from "../windows/Brand";
 import { Builder } from "../windows/Builder";
+import { Events } from "../windows/Chat";
+import { Console } from "../windows/Console";
 import { Credit } from "../windows/Credit";
+import { Doc } from "../windows/Doc";
 import { Test } from "../windows/Experiment";
+import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
 import { Run } from "../windows/Run";
+import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
-import { analytics, crawl } from "./combos-seo";
+import { analytics } from "./combos-seo";
 import { adsApp, runApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
- * The six solutions, each set in one fictional business: what the work
- * looks like in the tools it happens in. Every business is fictional.
+ * The six solutions, each as a film of the work in the tools it is done
+ * in: a content inventory and Search Console for a redesign, the identity
+ * and the messaging document for a rebrand, the CRM for lead generation,
+ * the finance model for acquisition cost, the analytics debug stream for
+ * attribution, the positioning document for go-to-market. Every business
+ * here is fictional.
  */
 
 const tracker = (nav = ["Board", "Timeline", "Docs"]) => ({ name: "Projects", mark: <Mark slug="linear" size={16} />, nav });
 
 export const SOLUTION_DEMOS: Record<string, Demo> = {
-  /* An industrial pump maker: keep what the old site earns, rebuild as a system, launch and watch. */
+  /* An industrial pump maker: what the old site earns, a page system, then the index after launch. */
   "website-redesign": {
     tagline: "Keep what it earns.",
-    label: "Website redesign demonstration: a pump manufacturer's old site audited, the new templates built and the launch measured",
+    label: "Website redesign demonstration: an industrial company's content inventory, page system and index after launch",
     identity: { mark: "V", name: "Velloran Pumps", line: "velloran.example", color: "#1e4f7a" },
     scenes: [
       {
-        key: "audit",
-        label: "Audit",
-        caption: "What the current site earns",
-        duration: 4600,
+        key: "inventory",
+        label: "Inventory",
+        caption: "What the old site earns, kept",
+        duration: 5000,
         view: (
-          <Audit
-            scene="audit"
-            done="Decided"
-            plain
-            app={crawl(["Pages", "Links", "Conversions"])}
-            title="What the current site earns"
-            meta="1,940 URLs · 12 months of data"
-            score={{ from: 0, to: 312, label: "Pages that must survive", max: 400 }}
+          <Sheet
+            title="Velloran content inventory · 1,140 URLs"
+            head={["Old URL", "Clicks (12 mo)", "Quote requests", "Decision"]}
+            widths={["minmax(0, 1.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
+            wide={[1]}
             rows={[
-              { path: "Pump selection guide", kind: "Guide", issue: "Brings 1 in 5 quote requests", fix: "Kept; rebuilt as a selector", at: 900, open: "Earns" },
-              { path: "Model spec sheets (PDF)", kind: "Downloads", issue: "180 sites link to them", fix: "Kept at the same URLs", at: 1350, open: "Earns" },
-              { path: "News archive, 2011 to 2018", kind: "Content", issue: "No visits, no links", fix: "Retired, with redirects", at: 1800, open: "Retire" },
-              { path: "Request a quote", kind: "Form", issue: "14 fields; half abandon", fix: "Five fields; the rest after contact", at: 2250, open: "Fix" },
-              { path: "Distributor locator", kind: "Tool", issue: "Heavily used; slow on phones", fix: "", tone: "warn", open: "Next" },
+              ["/products/centrifugal/vx-400", "8,412", "61", { v: "", to: "Keep, rebuild", at: 900, tone: "good", cue: true }],
+              ["/products/datasheets/vx-400.pdf", "3,960", "9", { v: "", to: "Keep as page", at: 1400, tone: "good" }],
+              ["/news/2014-trade-show", "12", "0", { v: "", to: "Retire, redirect", at: 1900, tone: "warn" }],
+              ["/applications/wastewater", "5,230", "38", { v: "", to: "Keep, expand", at: 2400, tone: "good" }],
+              ["/products/legacy/vx-300", "2,110", "14", { v: "", to: "Merge into VX-400", at: 2900 }],
+              ["/about/history", "640", "0", { v: "", to: "Keep", at: 3300 }],
             ]}
-            side={{ title: "Inventory", items: [{ k: "Pages", v: "1,940" }, { k: "With links", v: "286" }, { k: "With conversions", v: "71" }, { k: "Page types", v: "9" }] }}
+            formulas={[
+              { cell: "D2", text: '=IF(OR(B2>500, C2>5), "Keep", "Review")', at: 0 },
+              { cell: "D6", text: "Merge into VX-400 · 301 to /pumps/vx-400", at: 2900 },
+            ]}
+            tabs={["Inventory", "Redirects", "Templates"]}
           />
         ),
       },
@@ -84,73 +95,55 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
       {
         key: "launch",
         label: "Launch",
-        caption: "After launch, measured",
-        duration: 4200,
+        caption: "Indexed and redirected, checked",
+        duration: 4800,
         view: (
-          <Report
+          <Console
             scene="launch"
-            app={analytics(["Launch", "Pages"])}
-            title="Eight weeks either side of launch"
-            range="16 weeks"
-            filters={["All traffic", "Quote requests"]}
-            kpis={[
-              { label: "Quote requests", value: 412, from: 266, delta: "+146" },
-              { label: "Organic visits", value: 38400, from: 37100, delta: "Held through launch" },
-              { label: "Broken links found", value: 0, from: 214, delta: "−214", tone: "good" },
+            site="velloran.example"
+            mode="indexing"
+            indexed={{ from: 620, to: 1010 }}
+            excluded={{ from: 1840, to: 310 }}
+            bars={[
+              { ok: 60, no: 180 },
+              { ok: 61, no: 182 },
+              { ok: 62, no: 184 },
+              { ok: 50, no: 150 },
+              { ok: 74, no: 90 },
+              { ok: 88, no: 52 },
+              { ok: 96, no: 38 },
+              { ok: 101, no: 31 },
             ]}
-            chart={{
-              label: "Quote requests per week",
-              series: [32, 33, 34, 33, 34, 33, 35, 34, 41, 46, 49, 52, 54, 55, 57, 58],
-              compare: [32, 33, 33, 34, 33, 34, 33, 34, 34, 33, 34, 35, 34, 34, 35, 34],
-              compareLabel: "Same weeks last year",
-              xs: ["Aug", "Sep", "Oct", "Nov"],
-              mark: { i: 8, text: "New site live" },
-            }}
-            table={{
-              head: ["Page type", "Quote requests", "Change"],
-              rows: [
-                { label: "Product range", value: "188", delta: "+71" },
-                { label: "Selector", value: "126", delta: "+52" },
-                { label: "Industry pages", value: "98", delta: "+23" },
-              ],
-            }}
+            reasons={[
+              { reason: "Page with redirect (old URLs, on purpose)", source: "Website", from: 0, to: 262, at: 1100 },
+              { reason: "Not found (404)", source: "Website", from: 1210, to: 9, at: 1700, tone: "good" },
+              { reason: "Duplicate, Google chose different canonical", source: "Google systems", from: 430, to: 22, at: 2300, tone: "good" },
+              { reason: "Blocked by robots.txt (staging)", source: "Website", from: 200, to: 17, at: 2900, tone: "good" },
+            ]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Inbox · sales", icon: "mail", color: "#1e4f7a" }}
+            title="Quote request: VX-400 for a lift station"
+            lines={[
+              { k: "Landing page", v: "/pumps/vx-400" },
+              { k: "Came from", v: "Google · old datasheet URL", tone: "good" },
+            ]}
+            status={{ text: "New", tone: "info" }}
+          />
+        ),
+        asideAt: 2600,
       },
     ],
   },
 
-  /* A regional insurer: positioning first, then the identity, then a rollout across every touchpoint. */
+  /* A mutual insurer: the identity leads, the messaging is rewritten with the people who say it, then the rollout. */
   rebrand: {
     tagline: "Then what they see.",
-    label: "Rebrand demonstration: a regional insurer's positioning, its new identity and the rollout",
-    identity: { mark: "M", name: "Marrowby Mutual", line: "Home and auto insurance", color: "#21463d" },
+    label: "Rebrand demonstration: an insurer's new identity, its messaging in review and the rollout",
+    identity: { mark: "C", name: "Cradwell Mutual", line: "Home and auto insurance", color: "#21463d" },
     scenes: [
-      {
-        key: "diagnose",
-        label: "Diagnose",
-        caption: "What needs to change",
-        duration: 4600,
-        view: (
-          <Audit
-            scene="diagnose"
-            done="Agreed"
-            plain
-            app={{ name: "Brand audit", mark: <Mark slug="notion" size={16} />, nav: ["Findings", "Interviews", "Competitors"] }}
-            title="What people understand today"
-            meta="24 interviews · 6 competitors"
-            score={{ from: 0, to: 5, label: "Decisions agreed", max: 5 }}
-            rows={[
-              { path: "“Old-fashioned, but they pay claims”", kind: "Customers", issue: "Trust is high; relevance is low", fix: "Keep the trust; say why it's earned", at: 900, open: "Finding" },
-              { path: "Agents describe it six ways", kind: "Agents", issue: "No shared story", fix: "One narrative, three proof points", at: 1350, open: "Finding" },
-              { path: "Name is fine; the mark isn't", kind: "Identity", issue: "Unreadable at app-icon size", fix: "Keep the name; redraw the mark", at: 1800, open: "Decision" },
-              { path: "Competitors all use blue", kind: "Market", issue: "Category sameness", fix: "A green that's ours", at: 2250, open: "Decision" },
-              { path: "Claims letters", kind: "Voice", issue: "Read like legal notices", fix: "", tone: "warn", open: "Next" },
-            ]}
-            side={{ title: "Heard from", items: [{ k: "Policyholders", v: "12" }, { k: "Agents", v: "8" }, { k: "Staff", v: "4" }, { k: "Competitors read", v: "6" }] }}
-          />
-        ),
-      },
       {
         key: "identity",
         label: "Identity",
@@ -159,11 +152,36 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         view: (
           <Brand
             app={{ name: "Brand system", mark: <Icon name="layers" size={16} />, nav: ["Identity", "Components", "Guidelines"] }}
-            before={{ name: "MARROWBY MUTUAL", color: "#22407a", serif: true, palette: ["#22407a", "#8a96ad", "#c9cfda", "#f2f2f2"], type: "Times, Arial" }}
-            after={{ name: "Marrowby", color: "#21463d", palette: ["#21463d", "#7fb08f", "#e9dcc4", "#f7f4ee"], type: "One sans family, two weights" }}
+            before={{ name: "CRADWELL MUTUAL", color: "#22407a", serif: true, palette: ["#22407a", "#8a96ad", "#c9cfda", "#f2f2f2"], type: "Times, Arial" }}
+            after={{ name: "Cradwell", color: "#21463d", palette: ["#21463d", "#7fb08f", "#e9dcc4", "#f7f4ee"], type: "One sans family, two weights" }}
             line="Insurance from neighbors who pay what they promise."
             at={700}
             touch={["Website header", "App icon", "Agent's card", "Social profile"]}
+          />
+        ),
+      },
+      {
+        key: "voice",
+        label: "Voice",
+        caption: "The message, said the new way",
+        duration: 5200,
+        view: (
+          <Doc
+            title="Cradwell messaging · agent talk track"
+            share="Share"
+            blocks={[
+              { kind: "meta", runs: ["Positioning: owned by members, priced for the long run"] },
+              { kind: "h1", runs: ["What we say when someone asks why Cradwell"] },
+              { kind: "p", runs: [{ del: "We're the low-cost leader in home and auto.", at: 1200 }, { ins: "We're owned by the people we insure, so we price for keeping you, not for this year's quote.", at: 1400 }] },
+              { kind: "h2", runs: ["On a claim"] },
+              { kind: "p", runs: ["One adjuster from first call to check, ", { hi: "and a person answers the phone", at: 2600 }, "."] },
+              { kind: "h2", runs: ["What we no longer say"] },
+              { kind: "li", runs: [{ del: "“Cheapest rates in the state”", at: 3200 }] },
+            ]}
+            comments={[
+              { who: "Agent council", color: "#d7e3dc", role: "12 agents", text: "We lose on price to the national carriers every time we lead with it. Members stay because claims are handled well.", at: 800, resolve: 2000 },
+              { who: "Claims lead", color: "#e9dcc4", role: "Reviewer", text: "True for home and auto. Keep it to those lines.", at: 2400, reply: { who: "Brand lead", color: "#e4e2dc", text: "Scoped to home and auto.", at: 3400 } },
+            ]}
           />
         ),
       },
@@ -198,10 +216,10 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* HR software: qualification agreed with sales, routing in the CRM, pipeline as the measure. */
+  /* HR software: qualified, then routed, then the record sales works from. */
   "lead-generation": {
     tagline: "More become pipeline.",
-    label: "Lead generation demonstration: an HR software company's lead routing, its pipeline board and pipeline by program",
+    label: "Lead generation demonstration: an HR software company's routing, a deal record and pipeline by program",
     identity: { mark: "C", name: "Cindral", line: "cindral.example", color: "#7c3aed" },
     scenes: [
       {
@@ -225,31 +243,31 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "pipeline",
-        label: "Pipeline",
-        caption: "Leads that move",
-        duration: 4600,
+        key: "deal",
+        label: "Deal",
+        caption: "The context sales needs, on the record",
+        duration: 5000,
         view: (
-          <Board
-            app={{ name: "Deals", mark: <Mark slug="hubspot" size={16} />, nav: ["Pipeline", "Forecast", "Reports"] }}
-            title="New business pipeline"
-            meta="This quarter"
-            columns={[
-              { name: "Meeting booked", note: "$410,000", cards: [
-                { title: "Logistics company, Ohio", note: "420 employees", owner: "Midwest AE", arrive: 900 },
-                { title: "Dental group, Arizona", note: "180 employees", owner: "West AE" },
-              ] },
-              { name: "Qualified", note: "$620,000", cards: [
-                { title: "Credit union, Georgia", note: "260 employees", owner: "South AE" },
-                { title: "Food distributor, Iowa", note: "540 employees", owner: "Midwest AE", leave: 1700 },
-              ] },
-              { name: "Proposal", note: "$380,000", cards: [
-                { title: "Food distributor, Iowa", note: "540 employees", owner: "Midwest AE", arrive: 1800, status: { text: "Sent", tone: "info" } },
-                { title: "Hotel group, Florida", note: "900 employees", owner: "South AE", status: { text: "Sent", tone: "info" }, change: { at: 2600, text: "Signed" } },
-              ] },
+          <Record
+            app={{ name: "HubSpot", mark: <Mark slug="hubspot" size={16} />, color: "#2d3e50" }}
+            person={{ name: "Head of People", line: "Logistics company · 420 employees", initials: "HP", color: "#7c3aed" }}
+            props={[
+              { k: "Fit", v: "Ideal: 200–1,000 staff" },
+              { k: "Program", v: "Search: PTO policy software" },
+              { k: "Routed to", v: "Queue", to: "Mid-market AE, Central", at: 1500 },
+              { k: "Lifecycle", v: "MQL", to: "Sales accepted", at: 2700 },
             ]}
+            timeline={[
+              { icon: "search", title: "Read the PTO accrual guide", when: "Tue", body: "From search, then the pricing page twice." },
+              { icon: "doc", title: "Demo request with a real question", when: "Wed 9:10 AM", body: "We run three shift patterns. Can accrual differ by site?", tone: "info" },
+              { icon: "calendar", title: "Meeting booked from the request", when: "Wed 9:52 AM", tone: "good", tag: "Booked", at: 1500 },
+              { icon: "check", title: "Accepted by sales after the call", when: "Fri", tone: "good", at: 2700 },
+            ]}
+            deal={{ label: "Deal", name: "Logistics company · 420 seats", stage: "Meeting booked", to: "Qualified", at: 2900, lines: [{ k: "Program", v: "Search" }, { k: "Seats", v: "420" }, { k: "Next step", v: "Pilot at one site" }] }}
           />
         ),
+        aside: <Invite title="Cindral demo · shift-based accrual" when="Wed · 2:00 to 2:30 PM" who={["Head of People", "Mid-market AE"]} at={1900} />,
+        asideAt: 1400,
       },
       {
         key: "programs",
@@ -269,7 +287,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               { label: "Pipeline", value: 3100000, from: 1700000, prefix: "$", delta: "+$1,400,000" },
             ]}
             chart={{
-              label: "Sales-accepted leads per month",
+              label: "Sales-accepted leads",
               series: [24, 26, 25, 31, 38, 44, 49, 52],
               compare: [25, 24, 26, 25, 27, 26, 27, 28],
               compareLabel: "Prior two quarters",
@@ -290,47 +308,46 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A meal-kit company: the real number first, waste found, a holdout before more spend. */
+  /* A mattress brand: the real number in finance's model, spend that adds nothing, then a holdout. */
   "lower-acquisition-cost": {
     tagline: "Without starving growth.",
-    label: "Acquisition cost demonstration: a meal-kit company's blended cost per customer, the waste in its spend and a holdout test",
+    label: "Acquisition cost demonstration: a direct-to-consumer brand's cost model, wasted spend and a holdout test",
     identity: { mark: "T", name: "Thimbleway", line: "thimbleway.example", color: "#9a3412" },
     scenes: [
       {
         key: "number",
         label: "Number",
-        caption: "The real number, agreed",
-        duration: 4200,
+        caption: "The real number, in finance's model",
+        duration: 5000,
         view: (
-          <Report
-            scene="number"
-            app={analytics(["Acquisition", "Payback"])}
-            title="Blended cost per new customer, agreed with finance"
-            range="Last 6 months"
-            filters={["All spend, incl. discounts", "First orders only"]}
-            kpis={[
-              { label: "Blended cost per customer", value: 118, from: 64, prefix: "$", delta: "Platforms said $64", tone: "warn" },
-              { label: "Months to pay back", value: 7.5, from: 3, decimals: 1, delta: "Target: 5", tone: "warn" },
-              { label: "New customers", value: 9840, from: 9840, delta: "Last 6 months" },
+          <Sheet
+            title="Acquisition cost · agreed with finance"
+            head={["Channel", "Spend", "New customers", "Cost each"]}
+            widths={["minmax(0, 1.4fr)", "minmax(0, 1fr)", "minmax(0, 1fr)", "minmax(0, 1fr)"]}
+            rows={[
+              ["Paid social", "$412,000", "2,060", "$200"],
+              ["Search: non-brand", "$188,000", "1,210", "$155"],
+              ["Search: brand", "$96,000", { v: "1,840", to: "310", at: 1300, tone: "warn", cue: true }, { v: "$52", to: "$310", at: 1500, tone: "warn" }],
+              ["Retargeting", "$140,000", { v: "1,120", to: "190", at: 2100, tone: "warn" }, { v: "$125", to: "$737", at: 2300, tone: "bad" }],
+              ["Affiliates", "$64,000", "540", "$119"],
             ]}
-            chart={{
-              label: "Blended cost per customer, monthly",
-              series: [96, 101, 107, 112, 116, 118],
-              compare: [62, 63, 64, 63, 65, 64],
-              compareLabel: "What the platforms report",
-              xs: ["Jun", "Aug", "Oct"],
-              mark: { i: 3, text: "First-order discount raised" },
-            }}
-            table={{
-              head: ["Cost line", "Per customer", "Share"],
-              rows: [
-                { label: "Paid media", value: "$71", delta: "Largest" },
-                { label: "First-order discount", value: "$34", delta: "Rising" },
-                { label: "Affiliates and creators", value: "$13", delta: "Flat" },
-              ],
-            }}
+            total={["Blended, new customers only", "$900,000", { v: "6,770", to: "4,310", at: 2900 }, { v: "$133", to: "$209", at: 3100, tone: "info" }]}
+            formulas={[
+              { cell: "C4", text: "=NewCustomers(brand) − returning − would-have-bought", at: 1300 },
+              { cell: "E7", text: "=B7 / C7", at: 3100 },
+            ]}
+            tabs={["By channel", "Payback", "Assumptions"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Slack · #finance", icon: "chat", color: "#4a154b" }}
+            who={{ name: "Controller", color: "#e9dcc4", when: "4:18 PM" }}
+            title="$209 is the number we'll plan on"
+            body="Brand search and retargeting were counting returning customers as new. Agreed."
+          />
+        ),
+        asideAt: 3200,
       },
       {
         key: "waste",
@@ -374,35 +391,50 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A furniture brand with stores and a site: tracking fixed, credit redrawn, causality tested. */
+  /* A furniture retailer online and in nine stores: events checked as they fire, credit redrawn, then a geo test. */
   "marketing-attribution": {
     tagline: "Enough to move budget.",
-    label: "Attribution demonstration: a furniture brand's tracking audit, credit by channel under two models and a holdout test",
+    label: "Attribution demonstration: a furniture retailer's tracking checked in the debug stream, credit by model and a geo test",
     identity: { mark: "T", name: "Tamsell Home", line: "Furniture · online and 9 stores", color: "#5b4636" },
     scenes: [
       {
         key: "tracking",
         label: "Tracking",
-        caption: "The data, before the model",
-        duration: 4600,
+        caption: "Each event checked as it fires",
+        duration: 5000,
         view: (
-          <Audit
-            scene="tracking"
-            plain
-            app={{ name: "Measurement audit", mark: <Mark slug="googlesheets" size={16} />, nav: ["Tags", "Campaign links", "Consent"] }}
-            title="Tracking, checked end to end"
-            meta="42 checks"
-            score={{ from: 19, to: 39, label: "Checks passing", max: 42 }}
-            rows={[
-              { path: "Purchase event", kind: "Analytics", issue: "Fires twice on the thank-you page", fix: "Deduplicated by order ID", at: 900, open: "Problem" },
-              { path: "Campaign links", kind: "Links", issue: "31 spellings of “paid social”", fix: "One naming convention, enforced", at: 1350, open: "Problem" },
-              { path: "Consent banner", kind: "Consent", issue: "Tags load before a choice", fix: "Tags wait for consent", at: 1800, open: "Problem" },
-              { path: "Store sales", kind: "Offline", issue: "Not joined to online journeys", fix: "Loyalty ID joins them", at: 2250, open: "Problem" },
-              { path: "Design consultations", kind: "CRM", issue: "Booked by phone; no source", fix: "", tone: "warn", open: "Next" },
+          <Events
+            device="iPhone · Safari · Dallas"
+            events={[
+              { name: "page_view", when: "0:00", note: "/sofas/marlow-sectional", at: 300 },
+              { name: "view_item", when: "0:04", note: "Marlow sectional, oat", at: 800 },
+              { name: "store_appointment", when: "0:52", key: true, note: "Key event · Dallas store", at: 1500 },
+              { name: "purchase", when: "—", tone: "bad", note: "Missing: in-store sales not imported", at: 2200 },
             ]}
-            side={{ title: "Sources", items: [{ k: "Site analytics", v: "Fixed" }, { k: "Ad platforms", v: "3" }, { k: "Store sales", v: "Joined" }, { k: "CRM", v: "In progress" }] }}
+            params={{
+              title: "store_appointment · parameters",
+              at: 1700,
+              rows: [
+                { k: "store_id", v: "DAL-02" },
+                { k: "consent", v: "granted" },
+                { k: "crm_lead_id", v: "Passed to CRM", tone: "good", at: 2400 },
+                { k: "gclid / fbclid", v: "Kept", tone: "good", at: 2900 },
+              ],
+            }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Point of sale import", icon: "card", color: "#5b4636" }}
+            title="In-store sales, matched to leads"
+            lines={[
+              { k: "Matched by", v: "CRM lead and email" },
+              { k: "Last 90 days", v: "1,284 sales", at: 3200 },
+            ]}
+            status={{ text: "Connected", tone: "good", at: 3500 }}
+          />
+        ),
+        asideAt: 2800,
       },
       {
         key: "credit",
@@ -450,34 +482,36 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* Construction finance software entering a new segment: choices made, a plan the teams can run, the launch read weekly. */
+  /* Construction finance software entering a new segment: the positioning document, the plan, then the first read. */
   "go-to-market-strategy": {
     tagline: "Run from the first week.",
-    label: "Go-to-market demonstration: a construction finance product's core choices, its launch plan and the first weeks' results",
+    label: "Go-to-market demonstration: a software company's positioning document, launch plan and first read",
     identity: { mark: "L", name: "Ledgerpine", line: "ledgerpine.example", color: "#166534" },
     scenes: [
       {
-        key: "choices",
-        label: "Choices",
-        caption: "The core choices, made",
-        duration: 4600,
+        key: "position",
+        label: "Position",
+        caption: "Who, what and against whom, decided",
+        duration: 5200,
         view: (
-          <Board
-            app={{ name: "Strategy", mark: <Mark slug="notion" size={16} />, nav: ["Choices", "Evidence", "Plan"] }}
-            title="Go-to-market choices"
-            meta="Specialty subcontractors"
-            columns={[
-              { name: "Open", cards: [
-                { title: "Which segment first?", note: "Electrical, mechanical or concrete", owner: "CEO", leave: 1100 },
-                { title: "Sell to owners or controllers?", owner: "Sales lead", leave: 1700 },
-              ] },
-              { name: "Decided", cards: [
-                { title: "Electrical subs, 20 to 150 staff", note: "Most retainage pain in interviews", owner: "CEO", arrive: 1200, status: { text: "Decided", tone: "good" } },
-                { title: "Controller buys; owner signs", note: "Demo for the controller first", owner: "Sales lead", arrive: 1800, status: { text: "Decided", tone: "good" } },
-                { title: "Price per active project", owner: "Finance", status: { text: "Decided", tone: "good" } },
-              ] },
+          <Doc
+            title="Positioning · electrical subcontractors"
+            share="Share"
+            blocks={[
+              { kind: "h1", runs: ["Ledgerpine for electrical subcontractors"] },
+              { kind: "h2", runs: ["Who it is for"] },
+              { kind: "p", runs: ["Electrical subs with 20 to 150 field staff ", { del: "in any trade", at: 1100 }, { ins: "doing commercial work with retainage", at: 1300 }, "."] },
+              { kind: "h2", runs: ["What they use today"] },
+              { kind: "p", runs: ["Spreadsheets for pay applications and a general accounting package."] },
+              { kind: "h2", runs: ["Why switch"] },
+              { kind: "p", runs: [{ hi: "Retainage tracked per job and released on time", at: 2400 }, ", without a second spreadsheet."] },
+              { kind: "h2", runs: ["Price"] },
+              { kind: "p", runs: [{ del: "Per user", at: 3200 }, { ins: "Per active project", at: 3400 }] },
             ]}
-            side={{ title: "Evidence", items: [{ k: "Buyer interviews", v: "31" }, { k: "Win and loss reviews", v: "18" }, { k: "Competitors read", v: "7" }] }}
+            comments={[
+              { who: "Head of sales", color: "#dbe8dd", role: "Sales", text: "Residential subs never closed in the pilot. Commercial with retainage did, all eight.", at: 800, resolve: 1900 },
+              { who: "CFO", color: "#e9dcc4", role: "Finance", text: "Per project matches how they bid. Seat pricing punished field staff.", at: 2800, resolve: 3800 },
+            ]}
           />
         ),
       },
@@ -510,7 +544,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
       {
         key: "read",
         label: "Read",
-        caption: "Read weekly, adjusted",
+        caption: "Read early, adjusted",
         duration: 4200,
         view: (
           <Report
@@ -525,7 +559,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               { label: "Paying customers", value: 11, from: 0, delta: "Target 8" },
             ]}
             chart={{
-              label: "Demos held per week",
+              label: "Demos held",
               series: [2, 4, 5, 7, 9, 11, 12, 14],
               compare: [5, 5, 6, 6, 7, 7, 7, 7],
               compareLabel: "Plan",

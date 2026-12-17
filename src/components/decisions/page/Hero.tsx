@@ -48,7 +48,7 @@ export function Hero({
             </ol>
           </nav>
           <h1 id={id} className={s.h1}>
-            {title[0]} <span>{title[1]}</span>
+            {keepWhole(title[0])} <span>{title[1]}</span>
           </h1>
         </div>
         <div className={s.heroAside}>
@@ -68,6 +68,11 @@ export function Hero({
       </div>
     </section>
   );
+}
+
+/** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
+function keepWhole(t: string): ReactNode {
+  return t.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className={s.whole}>{part}</span> : part));
 }
 
 /** The first sentence of a passage, for a lead that must stay short. */

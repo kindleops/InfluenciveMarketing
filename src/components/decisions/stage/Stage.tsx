@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import s from "./stage.module.css";
 
 /*
@@ -28,6 +28,14 @@ export interface StageScene {
   /** How long the scene holds while the film plays, in ms (its sequence plus a rest). */
   duration: number;
   view: ReactNode;
+  /**
+   * A second app layered over the first, from another product in the same
+   * workflow (a phone, a message, a calendar, a record): it comes forward
+   * while the main window works, so two things move at once.
+   */
+  aside?: ReactNode;
+  /** When the layered app comes forward, in ms from the scene's start. */
+  asideAt?: number;
 }
 
 type Ctx = { active: string; run: boolean; still: boolean; token: number };
@@ -171,6 +179,8 @@ export function Stage({
         data-stage=""
         data-playing={playing && !still ? "" : undefined}
         data-still={still ? "" : undefined}
+        data-started={seen ? "" : undefined}
+        data-bare={identity ? undefined : ""}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") held.current.hover = true;
         }}
@@ -251,8 +261,13 @@ export function Stage({
                 aria-hidden={!on || undefined}
                 inert={!on || undefined}
               >
-                <div key={`v-${shows[i]}`} className={s.view}>
-                  {sc.view}
+                <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined}>
+                  <div className={s.main}>{sc.view}</div>
+                  {sc.aside && (
+                    <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
+                      {sc.aside}
+                    </div>
+                  )}
                 </div>
                 {on && run && <Cursor key={`c-${token}`} />}
               </div>
@@ -339,7 +354,7 @@ export function Tally({ scene, value, from = 0, at = 0, length = 800, decimals =
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [playing, token, value, from, at, length]);
-  const shown = still || active !== scene ? value : !run ? from : tick && tick.token === token ? tick.v : from;
+  const shown = still || active !== scene || !run ? value : tick && tick.token === token ? tick.v : from;
   const text = shown.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
     <span className={s.tally}>

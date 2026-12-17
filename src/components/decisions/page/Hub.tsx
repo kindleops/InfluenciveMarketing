@@ -11,9 +11,9 @@ import s from "./lower.module.css";
 
 /*
  * The index of a decision family (/use-cases, /compare, /alternatives). The
- * hero's film is made of each page's own opening scene, one tab per page,
- * so the index shows what every page holds; below it, every page with its
- * summary, and the close.
+ * hero's film is the index's own (defs/hubs.tsx): the decision the family
+ * helps with, not a reel of the pages' first scenes. Below it, every page
+ * with its first sentence, and the close.
  */
 export function DecisionsHub({
   path,
@@ -21,9 +21,7 @@ export function DecisionsHub({
   title,
   lead,
   entries,
-  demos,
-  label,
-  short,
+  demo,
   close,
 }: {
   path: string;
@@ -31,32 +29,23 @@ export function DecisionsHub({
   title: [string, string];
   lead: string;
   entries: Entry[];
-  demos: Record<string, Demo>;
-  label: string;
-  /** A short tab name for each page. */
-  short: (e: Entry) => string;
+  /** The index's own film. */
+  demo: Demo;
   close: { title: string; body: string; href: string; cta?: string };
 }) {
-  const scenes = entries
-    .filter((e) => demos[e.slug])
-    .map((e) => {
-      const first = demos[e.slug].scenes[0];
-      return { ...first, key: e.slug, label: short(e), caption: demos[e.slug].tagline };
-    });
   return (
     <>
       <JsonLd data={collectionLd({ name, description: lead, path, items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name, path }])} />
       <Page>
         <Hero crumbs={[{ name, path }]} title={title} lead={lead} primary={{ label: "See every page", href: "#index" }} secondary={{ label: "Start a project", href: close.href }}>
-          <Stage id="demo" scenes={scenes} label={label} />
+          <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
         <Block id="index" paper title={<>Every page, <em>and what it covers.</em></>}>
-          <ol className={s.index}>
-            {entries.map((e, i) => (
+          <ul className={s.index}>
+            {entries.map((e) => (
               <li key={e.slug}>
                 <Link href={e.path} className={s.indexLink}>
-                  <span className={s.indexNum}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.indexText}>
                     <b>{e.title}</b>
                     <span>{firstSentence(e.summary)}</span>
@@ -67,7 +56,7 @@ export function DecisionsHub({
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </Block>
         <Close title={close.title} body={close.body} href={close.href} cta={close.cta} />
       </Page>

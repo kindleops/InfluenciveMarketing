@@ -1,27 +1,34 @@
 import { Ads, FeedAd } from "../windows/Ads";
 import { PhoneApp, StillLife } from "../windows/Art";
+import { Note, Stat } from "../windows/Aside";
 import { Audit } from "../windows/Audit";
 import { Board } from "../windows/Board";
+import { Chat } from "../windows/Chat";
+import { Console } from "../windows/Console";
+import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
 import { Report } from "../windows/Report";
+import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
 import { analytics, crawl } from "./combos-seo";
 import { adsApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
- * The six use cases, each set in one fictional business at the moment the
- * page describes. Every business is fictional.
+ * The six use cases, each as a film in the tools the situation is handled
+ * in: the launch channel, the redirect map and Search Console, the ad
+ * account, the finance model, the handover runbook. Every business here is
+ * fictional.
  */
 
 const tracker = (nav = ["Board", "Timeline", "Docs"]) => ({ name: "Projects", mark: <Mark slug="asana" size={16} />, nav });
 
 export const USE_CASE_DEMOS: Record<string, Demo> = {
-  /* A smart-home app shipping a new feature: waves, not a single day; adoption at week six. */
+  /* A home energy app's new feature: launched in waves, wave two by behavior, then the read in the launch channel. */
   "product-launch": {
     tagline: "Week six is what counts.",
-    label: "Product launch demonstration: a home energy app's launch waves, the email to early users and adoption after launch",
-    identity: { mark: "K", name: "Kestova", line: "Home energy app · kestova.example", color: "#0f766e" },
+    label: "Product launch demonstration: a home energy app's launch waves, its email and the launch channel's read",
+    identity: { mark: "O", name: "Ondrel", line: "Home energy app · ondrel.example", color: "#0f766e" },
     scenes: [
       {
         key: "waves",
@@ -47,7 +54,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
                 { title: "Launch post and press", owner: "Comms", note: "Holds until adoption is clear" },
               ] },
             ]}
-            side={{ title: "Launch question", items: [{ k: "Not", v: "How loud?" }, { k: "But", v: "Who uses it weekly?" }, { k: "Read at", v: "Week six" }] }}
+            side={{ title: "Launch question", items: [{ k: "Not", v: "How loud?" }, { k: "But", v: "Who keeps using it?" }, { k: "Read at", v: "Week six" }] }}
           />
         ),
       },
@@ -67,7 +74,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             yes={{ title: "Tip: set a charging window", note: "The second useful step" }}
             no={{ title: "What the forecast shows", note: "One screen, their own roof" }}
             preview={{
-              from: "Kestova",
+              from: "Ondrel",
               subject: "Tomorrow looks sunny on your roof",
               art: <PhoneApp color="#0f766e" rows={3} />,
               lines: ["Your panels should make most of their power between 11 and 3.", "Run the dishwasher then and use your own power."],
@@ -77,71 +84,71 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "adoption",
-        label: "Adoption",
-        caption: "Adoption, not attention",
-        duration: 4200,
+        key: "read",
+        label: "Read",
+        caption: "Who uses it, and why",
+        duration: 5200,
         view: (
-          <Report
-            scene="adoption"
-            app={analytics(["Features", "Cohorts"])}
-            title="Solar forecast, six weeks after launch"
-            range="6 weeks"
-            filters={["Users with panels", "Weekly active"]}
-            kpis={[
-              { label: "Used it in week six", value: 21800, from: 0, delta: "of 62,400" },
-              { label: "Set a charging window", value: 9400, from: 0, delta: "Second step" },
-              { label: "Support tickets", value: 140, from: 0, delta: "Mostly setup", tone: "warn" },
+          <Chat
+            workspace="Ondrel"
+            channel="launch-solar-forecast"
+            channels={["general", "launch-solar-forecast", "support", "growth"]}
+            topic="Solar forecast · after launch"
+            msgs={[
+              { who: "Product analyst", color: "#d3ebe7", when: "9:05 AM", text: "Six weeks in. The people still using it are the ones who set a charging window, not the ones who opened the forecast once.", attach: { icon: "chart", title: "Retention by first action", sub: "Set a window vs. viewed only" } },
+              { who: "Support lead", color: "#e9dcc4", when: "9:12 AM", text: "Matches tickets. Most questions are “why did it pick 1 PM”, so they care about the window.", at: 1300 },
+              { who: "Lifecycle", color: "#dde3f0", when: "9:20 AM", text: "Changing wave three's email to lead with setting a window, not the forecast chart.", at: 2300, tag: { text: "Changed", tone: "good" } },
+              { who: "Product lead", color: "#e4e2dc", when: "9:24 AM", text: "Agreed. Paid stays off until the window step holds.", at: 3300 },
             ]}
-            chart={{
-              label: "Weekly users of the forecast",
-              series: [2, 9, 16, 19, 20, 21.8],
-              compare: [40, 18, 12, 10, 9, 9],
-              compareLabel: "Last launch: spike, then fade",
-              xs: ["Week 1", "Week 3", "Week 6"],
-              mark: { i: 1, text: "Wave 2 sent" },
-            }}
-            table={{
-              head: ["Segment", "Week six users", "Change"],
-              rows: [
-                { label: "Battery owners", value: "8,900", delta: "+1,200" },
-                { label: "Panels only", value: "10,400", delta: "+900" },
-                { label: "New this month", value: "2,500", delta: "+600" },
-              ],
-            }}
+            compose={{ text: "Shipping the new onboarding step to wave three", at: 3800 }}
           />
         ),
+        aside: (
+          <Stat
+            scene="read"
+            app="Product analytics"
+            title="Set a charging window"
+            value={41}
+            from={18}
+            suffix=" in 100"
+            label="Wave two users, week six"
+            spark={[12, 18, 22, 27, 33, 37, 41]}
+          />
+        ),
+        asideAt: 700,
       },
     ],
   },
 
-  /* An outdoor gear store moving platforms: benchmark, redirect map, monitored launch. */
+  /* An outdoor gear store moving platforms: every URL mapped, staging checked, then Search Console after launch. */
   "website-migration": {
     tagline: "Keep the traffic.",
-    label: "Website migration demonstration: an outdoor store's redirect map, staging checks and traffic through launch",
+    label: "Website migration demonstration: an outdoor store's redirect map, staging checks and Search Console after launch",
     identity: { mark: "F", name: "Fenlowe Outdoor", line: "fenlowe.example", color: "#365314" },
     scenes: [
       {
         key: "map",
         label: "Map",
-        caption: "Every URL, mapped",
-        duration: 4600,
+        caption: "Every URL, one to one",
+        duration: 5000,
         view: (
-          <Audit
-            scene="map"
-            done="Mapped"
-            app={crawl(["Redirects", "Benchmarks", "Staging"])}
-            title="Redirect map, old platform to new"
-            meta="9,412 URLs with traffic or links"
-            score={{ from: 0, to: 9412, label: "URLs mapped", max: 9412 }}
+          <Sheet
+            title="Redirect map · old platform to new"
+            head={["Old URL", "New URL", "Clicks (12 mo)", "Status"]}
+            widths={["minmax(0, 1.5fr)", "minmax(0, 1.5fr)", "minmax(0, 0.8fr)", "minmax(0, 0.8fr)"]}
+            wide={[2]}
             rows={[
-              { path: "/collections/tents-2-person", kind: "Collection", issue: "New path: /tents/2-person", fix: "301, one hop", at: 900, open: "Changes" },
-              { path: "/products/ridgeline-pack-45l", kind: "Product", issue: "Handle changes on the new platform", fix: "301 to /packs/ridgeline-45", at: 1350, open: "Changes" },
-              { path: "/blogs/news/how-to-layer", kind: "Guide", issue: "212 links from other sites", fix: "301 to /guides/layering", at: 1800, open: "Changes" },
-              { path: "/pages/old-sale-2019", kind: "Page", issue: "No traffic, no links", fix: "Allowed to return 410", at: 2250, open: "Retired" },
-              { path: "/collections/*?filter=*", kind: "Filters", issue: "New filter parameters", fix: "", tone: "warn", open: "Testing" },
+              ["/c/tents-2-person", "/collections/2-person-tents", "14,220", { v: "301", tone: "good", at: 600 }],
+              ["/p/ridgeback-2p-tent", "/products/ridgeback-2p", "6,840", { v: "301", tone: "good", at: 900 }],
+              ["/c/sleeping-bags?temp=20", { v: "(none)", to: "/collections/20-degree-bags", at: 1500, cue: true }, "2,310", { v: "Missing", to: "301", at: 1700, tone: "good" }],
+              ["/blog/how-to-layer", { v: "/", to: "/guides/layering", at: 2300 }, "9,060", { v: "To home", to: "301", at: 2500, tone: "good" }],
+              ["/p/trailhead-pack-old", "/products/trailhead-35", "1,120", { v: "Chain", to: "301", at: 3100, tone: "good" }],
             ]}
-            side={{ title: "Benchmark", items: [{ k: "Organic visits/week", v: "48,200" }, { k: "Ranking pages", v: "3,140" }, { k: "Linked pages", v: "1,026" }, { k: "Frozen on", v: "Launch minus 2 wks" }] }}
+            formulas={[
+              { cell: "B4", text: "=XLOOKUP(A4, Products!old, Products!new)", at: 0 },
+              { cell: "B5", text: "/guides/layering · not the home page", at: 2300 },
+            ]}
+            tabs={["Redirects", "Templates", "Benchmark"]}
           />
         ),
       },
@@ -172,48 +179,50 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "monitor",
-        label: "Monitor",
-        caption: "Watched after launch",
-        duration: 4200,
+        key: "after",
+        label: "After",
+        caption: "Clicks held through the switch",
+        duration: 4800,
         view: (
-          <Report
-            scene="monitor"
-            app={analytics(["Organic", "Errors"])}
-            title="Organic traffic through the migration"
-            range="6 weeks before and after"
-            filters={["Organic search", "All pages"]}
-            kpis={[
-              { label: "Organic visits, week 6 after", value: 49100, from: 48200, delta: "+900" },
-              { label: "Not-found errors", value: 12, from: 340, delta: "Fixed daily", tone: "good" },
-              { label: "Ranking pages", value: 3188, from: 3140, delta: "+48" },
+          <Console
+            scene="after"
+            site="fenlowe.example"
+            mode="performance"
+            range="Date: Compare 6 weeks"
+            metrics={[
+              { label: "Total clicks", value: 61400, from: 58200, color: "clicks" },
+              { label: "Total impressions", value: 1820000, from: 1790000, color: "impr" },
+              { label: "Average position", value: 8.4, from: 8.9, decimals: 1, color: "pos" },
             ]}
-            chart={{
-              label: "Organic visits per week",
-              series: [48, 47, 49, 48, 48, 48, 44, 46, 47, 48, 49, 49],
-              compare: [48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48],
-              compareLabel: "Benchmark",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 6, text: "New platform live" },
-            }}
-            table={{
-              head: ["Page type", "Visits", "Change"],
-              rows: [
-                { label: "Collections", value: "22,400", delta: "+600" },
-                { label: "Products", value: "17,300", delta: "+100" },
-                { label: "Guides", value: "9,400", delta: "+200" },
-              ],
-            }}
+            chart={{ a: [40, 41, 42, 41, 43, 38, 40, 43, 44, 45, 46, 46], b: [60, 61, 62, 61, 63, 58, 60, 63, 64, 66, 66, 67], mark: { i: 5, text: "New platform live", at: 1500 } }}
+            tab="Pages"
+            rows={[
+              { label: "/collections/2-person-tents", clicks: "4,910", impr: "88,200", delta: "+340" },
+              { label: "/guides/layering", clicks: "2,980", impr: "61,400", delta: "+120" },
+              { label: "/collections/20-degree-bags", clicks: "1,210", impr: "30,900", delta: "+80" },
+            ]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Crawl monitor", icon: "search", color: "#365314" }}
+            title="Day 3 after launch"
+            lines={[
+              { k: "Old URLs checked", v: "11,240" },
+              { k: "Redirecting in one hop", v: "11,232", tone: "good", at: 2200 },
+              { k: "Not found", v: "8, fixed", at: 2600 },
+            ]}
+          />
+        ),
+        asideAt: 1900,
       },
     ],
   },
 
-  /* An eyewear brand: guardrails, better signals, creative volume, budget raised in steps. */
+  /* An eyewear brand: budget raised in steps, then the marginal cost guardrail. */
   "scaling-paid-media": {
     tagline: "Better inputs are.",
-    label: "Scaling demonstration: an eyewear brand's budget raised in steps against a cost guardrail, with new creative",
+    label: "Scaling demonstration: an eyewear brand's ad account raised in steps and its cost guardrail",
     identity: { mark: "T", name: "Trovella", line: "trovella.example", color: "#1e3a8a" },
     scenes: [
       {
@@ -227,7 +236,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             app={adsApp()}
             account="Trovella · US"
             columns={["Goal", "New customers", "Cost each"]}
-            total={{ label: "New customers this week", value: 1240, from: 910, at: 2000 }}
+            total={{ label: "New customers", value: 1240, from: 910, at: 2000 }}
             campaigns={[
               { name: "Prospecting: try-at-home", type: "Paid social", on: true, budget: "$4,000/day", goal: "New customers", result: "620", cost: "$41", edit: { at: 1000, field: "budget", to: "$4,800/day" }, note: "Raised in a step under the guardrail; next step only if cost stays under $48." },
               { name: "Search: prescription glasses online", type: "Search", on: true, budget: "$1,800/day", goal: "New customers", result: "380", cost: "$37", edit: { at: 1600, field: "budget", to: "$2,100/day" } },
@@ -260,12 +269,12 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             range="Last 10 weeks"
             filters={["Paid social and search", "New customers only"]}
             kpis={[
-              { label: "Weekly spend", value: 62000, from: 38000, prefix: "$", delta: "+$24,000" },
+              { label: "Spend", value: 62000, from: 38000, prefix: "$", delta: "+$24,000" },
               { label: "Cost per new customer", value: 44, from: 39, prefix: "$", delta: "Guardrail $48", tone: "warn" },
               { label: "Ads in rotation", value: 46, from: 9, delta: "+37" },
             ]}
             chart={{
-              label: "Cost per new customer, weekly",
+              label: "Cost per new customer",
               series: [39, 40, 40, 41, 42, 42, 43, 44, 44, 44],
               compare: [48, 48, 48, 48, 48, 48, 48, 48, 48, 48],
               compareLabel: "Guardrail",
@@ -282,51 +291,62 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Slack · #growth", icon: "chat", color: "#4a154b" }}
+            who={{ name: "CFO", color: "#dfe7d6", when: "11:02 AM" }}
+            title="Step 4 waits"
+            body="The next customer costs $44 against the $48 line. Hold here until the new creative has run."
+          />
+        ),
+        asideAt: 2600,
       },
     ],
   },
 
-  /* A recipe publisher: confirm the drop, locate it, line up the timeline, fix and watch. */
+  /* A recipe publisher: where it fell in Search Console, the hypotheses tested, then the recovery. */
   "organic-traffic-drop": {
     tagline: "Find out why first.",
-    label: "Traffic drop demonstration: a recipe site's drop located by section, the timeline of causes and the recovery",
+    label: "Traffic drop demonstration: a recipe site's fall located in Search Console, the causes tested and the recovery",
     identity: { mark: "H", name: "Hearthwick", line: "Recipes · hearthwick.example", color: "#9f1239" },
     scenes: [
       {
         key: "locate",
         label: "Locate",
-        caption: "Where it fell",
-        duration: 4200,
+        caption: "One section, one date",
+        duration: 5000,
         view: (
-          <Report
+          <Console
             scene="locate"
-            app={{ name: "Search performance", mark: <Icon name="search" size={16} />, nav: ["Pages", "Queries", "Devices"] }}
-            title="Clicks from search, by section"
-            range="Last 16 weeks"
-            filters={["Web search", "All devices"]}
-            kpis={[
-              { label: "Weekly clicks", value: 212000, from: 318000, delta: "−106,000", tone: "bad" },
-              { label: "Section that fell", value: 1, from: 1, delta: "Recipes only", tone: "warn" },
-              { label: "Pages that lost clicks", value: 1840, from: 1840, delta: "of 6,200" },
+            site="hearthwick.example"
+            mode="performance"
+            range="Date: Compare 28 days"
+            filter="Page: /recipes/"
+            metrics={[
+              { label: "Total clicks", value: 212000, from: 388000, color: "clicks" },
+              { label: "Total impressions", value: 9100000, from: 9600000, color: "impr" },
+              { label: "Average position", value: 11.8, from: 6.1, decimals: 1, color: "pos" },
             ]}
-            chart={{
-              label: "Weekly clicks, thousands",
-              series: [318, 320, 316, 319, 317, 290, 244, 221, 214, 212, 213, 212, 214, 212, 213, 212],
-              compare: [96, 97, 95, 98, 96, 97, 96, 97, 98, 97, 96, 97, 98, 97, 96, 97],
-              compareLabel: "Guides section",
-              xs: ["Jul", "Aug", "Sep", "Oct"],
-              mark: { i: 5, text: "Drop starts" },
-            }}
-            table={{
-              head: ["Section", "Weekly clicks", "Change"],
-              rows: [
-                { label: "Recipes", value: "116,000", delta: "−104,000", tone: "bad" },
-                { label: "Guides", value: "97,000", delta: "+1,000" },
-                { label: "Collections", value: "21,000", delta: "−3,000", tone: "warn" },
-              ],
-            }}
+            chart={{ a: [70, 71, 72, 70, 71, 52, 40, 38, 37, 38, 37, 38], b: [80, 81, 80, 81, 82, 79, 78, 78, 79, 78, 79, 79], mark: { i: 5, text: "Template change shipped", at: 1600 } }}
+            tab="Pages"
+            rows={[
+              { label: "/recipes/ (all)", clicks: "212,000", impr: "9.1M", delta: "−176,000", tone: "bad" },
+              { label: "/guides/ (all)", clicks: "61,300", impr: "1.9M", delta: "+800" },
+              { label: "/collections/ (all)", clicks: "18,400", impr: "0.7M", delta: "−300", tone: "plain" },
+            ]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "GitHub · deploys", mark: <Mark slug="github" size={12} />, color: "#fff" }}
+            title="Recipe template v8 deployed, Oct 2"
+            lines={[
+              { k: "Recipe schema", v: "Moved to client-side", tone: "good" },
+              { k: "Same day as the drop", v: "Yes", at: 2400 },
+            ]}
+          />
+        ),
+        asideAt: 1900,
       },
       {
         key: "timeline",
@@ -366,12 +386,12 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             range="Last 10 weeks"
             filters={["Web search", "Recipes only"]}
             kpis={[
-              { label: "Weekly clicks, recipes", value: 204000, from: 116000, delta: "+88,000" },
+              { label: "Clicks, recipes", value: 204000, from: 116000, delta: "+88,000" },
               { label: "Recipe rich results", value: 5810, from: 1120, delta: "+4,690" },
               { label: "Pages still down", value: 210, from: 1840, delta: "−1,630", tone: "good" },
             ]}
             chart={{
-              label: "Weekly clicks to recipes, thousands",
+              label: "Clicks to recipes, thousands",
               series: [116, 117, 121, 139, 162, 181, 193, 199, 202, 204],
               compare: [220, 220, 220, 220, 220, 220, 220, 220, 220, 220],
               compareLabel: "Before the drop",
@@ -392,10 +412,10 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A payroll API company after a round: baseline, measurement, structured tests, then scale what earned it. */
+  /* A payroll API after its Series A: channels tested, then payback in finance's model. */
   "post-funding-growth": {
     tagline: "Build what repeats.",
-    label: "Post-funding growth demonstration: a payroll API company's channel tests and the payback of each",
+    label: "Post-funding demonstration: a payroll API's channel tests and payback by channel in the finance model",
     identity: { mark: "N", name: "Nimbrel", line: "Payroll API · nimbrel.example", color: "#4338ca" },
     scenes: [
       {
@@ -429,46 +449,46 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
       {
         key: "payback",
         label: "Payback",
-        caption: "What repeats, measured",
-        duration: 4200,
+        caption: "What repeats, in months to pay back",
+        duration: 5200,
         view: (
-          <Report
-            scene="payback"
-            app={analytics(["Channels", "Cohorts"])}
-            title="New paying accounts and payback, by channel"
-            range="Since the round"
-            filters={["Paying accounts", "From billing"]}
-            kpis={[
-              { label: "New paying accounts", value: 146, from: 52, delta: "+94" },
-              { label: "Months to pay back", value: 9, from: 14, delta: "−5", tone: "good" },
-              { label: "Channels scaled", value: 2, from: 0, delta: "of 6 tested" },
+          <Sheet
+            title="Nimbrel · payback by channel"
+            head={["Channel", "New paying accounts", "Cost each", "Months to pay back"]}
+            widths={["minmax(0, 1.5fr)", "minmax(0, 1fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
+            wide={[1]}
+            rows={[
+              ["Developer docs search", "142", "$610", { v: "5.8", tone: "good", at: 800, cue: true }],
+              ["Partner integrations", "61", "$1,140", { v: "9.4", tone: "good", at: 1400 }],
+              ["Paid search: payroll API", "38", "$2,950", { v: "21.0", tone: "bad", at: 2000 }],
+              ["Sponsored newsletters", "17", "$3,400", { v: "26.5", tone: "bad", at: 2600 }],
+              ["Founder-led outbound", "24", "$1,980", { v: "13.1", tone: "warn", at: 3100 }],
             ]}
-            chart={{
-              label: "New paying accounts per month",
-              series: [9, 10, 12, 14, 17, 21, 26, 37],
-              compare: [9, 9, 10, 9, 10, 10, 11, 10],
-              compareLabel: "Before the round",
-              xs: ["Feb", "Apr", "Jun", "Aug"],
-              mark: { i: 4, text: "Docs search scaled" },
-            }}
-            table={{
-              head: ["Channel", "Accounts", "Payback"],
-              rows: [
-                { label: "Partner listings", value: "58", delta: "6 months" },
-                { label: "Developer docs search", value: "47", delta: "8 months" },
-                { label: "LinkedIn", value: "6", delta: "Stopped" },
-              ],
-            }}
+            total={["Plan for the next two quarters", "", "", { v: "Docs and partners", at: 3600, tone: "info" }]}
+            formulas={[
+              { cell: "D2", text: "=C2 / (MonthlyRevenue × GrossMargin)", at: 0 },
+              { cell: "D4", text: "21.0 months · above the 12-month limit set with the board", at: 2000 },
+            ]}
+            tabs={["Payback", "Cohorts", "Assumptions"]}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Slack · #leadership", icon: "chat", color: "#4a154b" }}
+            who={{ name: "CEO", color: "#dde3f0", when: "5:02 PM" }}
+            title="Moving the paid search budget to partner integrations"
+            body="Docs and partners pay back inside a year. The rest waits until they stop scaling."
+          />
+        ),
+        asideAt: 3200,
       },
     ],
   },
 
-  /* A credit union's in-house team: gaps mapped, specialists embedded, skills handed over. */
+  /* A credit union's team of four: gaps mapped, then the runbook handed over. */
   "in-house-team-support": {
     tagline: "The team you already have.",
-    label: "Team support demonstration: a credit union's marketing gaps mapped, specialists embedded and skills handed back",
+    label: "Team support demonstration: a credit union's coverage map and a runbook handed over to the team",
     identity: { mark: "Q", name: "Quenlow Credit Union", line: "Marketing team of four", color: "#0e7490" },
     scenes: [
       {
@@ -501,25 +521,26 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
       {
         key: "handover",
         label: "Handover",
-        caption: "Capability transferred",
-        duration: 4600,
+        caption: "A runbook the team owns",
+        duration: 5200,
         view: (
-          <Audit
-            scene="handover"
-            done="Handed over"
-            plain
-            app={{ name: "Handover", mark: <Mark slug="notion" size={16} />, nav: ["Playbooks", "Sessions", "Access"] }}
-            title="What stays with the team"
-            meta="Paid search and reporting"
-            score={{ from: 1, to: 6, label: "Playbooks handed over", max: 6 }}
-            rows={[
-              { path: "Weekly paid search review", kind: "Playbook", issue: "Only the specialist ran it", fix: "Written; run together twice", at: 900, open: "Specialist" },
-              { path: "Rate-change campaign swap", kind: "Playbook", issue: "Needed a specialist each time", fix: "Template and checklist", at: 1350, open: "Specialist" },
-              { path: "Monthly board report", kind: "Report", issue: "Built by hand", fix: "Automated; team edits the notes", at: 1800, open: "Specialist" },
-              { path: "Account access", kind: "Access", issue: "Specialist owned two logins", fix: "Owned by the credit union", at: 2250, open: "Fixed" },
-              { path: "Bid strategy changes", kind: "Judgment", issue: "Still reviewed with a specialist", fix: "", tone: "warn", open: "Shared" },
+          <Doc
+            title="Runbook · paid search for auto loans"
+            share="Share"
+            blocks={[
+              { kind: "meta", runs: ["Owner: Quenlow marketing team · written together"] },
+              { kind: "h1", runs: ["Running the auto loan campaigns"] },
+              { kind: "h2", runs: ["When rates change"] },
+              { kind: "li", runs: ["Update the rate asset and the landing page ", { hi: "on the same day", at: 1200 }] },
+              { kind: "li", runs: ["Compliance reviews any new rate claim before it runs"] },
+              { kind: "h2", runs: ["What to check, and where"] },
+              { kind: "li", runs: ["Applications started and funded, in the loan system, not the ad platform"] },
+              { kind: "li", runs: [{ ins: "Search terms with “refinance” go to the refi campaign", at: 2400 }] },
             ]}
-            side={{ title: "Sessions", items: [{ k: "Working sessions", v: "9" }, { k: "Recorded", v: "All" }, { k: "Owner", v: "Marketing manager" }] }}
+            comments={[
+              { who: "Team lead", color: "#d3e8ee", role: "Quenlow", text: "We ran the last rate change ourselves with this. Took an hour.", at: 900, resolve: 2000 },
+              { who: "Marketing coordinator", color: "#e9dcc4", role: "Quenlow", text: "Added the refi rule from Tuesday's session.", at: 2600, reply: { who: "Specialist", color: "#e4e2dc", text: "Good. That one's yours now.", at: 3500 } },
+            ]}
           />
         ),
       },

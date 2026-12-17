@@ -13,11 +13,13 @@
 }
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
 }
 .title {
+  flex: 1 1 180px;
   font-size: 0.9375rem;
   font-weight: 600;
   min-width: 0;

@@ -6,10 +6,10 @@ import { Icon, Mark, Mono } from "../windows/ui";
  * the rank grid's numbers (worked out, so each page's grid differs).
  */
 
-export const localGrid = (nav = ["Grid", "Keywords", "Competitors"]) => ({ name: `${brand.name} local grid`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
+export const localGrid = (nav = ["Grid", "Keywords", "Competitors"]) => ({ name: "Local rank grid", mark: <Icon name="grid" size={16} />, nav });
 export const profileApp = (nav = ["Profile", "Reviews", "Posts"]) => ({ name: "Business Profile", mark: <Icon name="pin" size={16} />, nav });
 export const adsApp = (name = "Ads Manager", nav = ["Campaigns", "Assets", "Goals"]) => ({ name, mark: <Icon name="bolt" size={16} />, nav });
-export const runApp = (nav = ["Runs", "Workflows", "Rules"]) => ({ name: `${brand.name} workflows`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
+export const runApp = (nav = ["Runs", "Workflows", "Rules"]) => ({ name: "n8n", mark: <Mark slug="n8n" size={16} />, nav });
 export const agentApp = (nav = ["Calls", "Scripts", "Handoffs"]) => ({ name: `${brand.name} voice agent`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
 export const crmApp = (name: string) => ({ name, mark: <Mark slug="hubspot" size={16} />, nav: ["Contacts", "Deals", "Reports"] });
 

@@ -58,13 +58,13 @@ export default async function SolutionLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }}>
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
         <Block id="outcome" title={<>What changes <em>when it&rsquo;s done.</em></>}>
           <div className={lower.angle}>
-            <Editorial line={p.outcome} body={[p.hero.lead.slice(firstSentence(p.hero.lead).length).trim()].filter(Boolean)} />
+            <Editorial line={firstSentence(p.outcome)} body={[p.outcome.slice(firstSentence(p.outcome).length).trim()].filter(Boolean)} />
             <Checklist items={p.signs} storageKey={`solution-signs:${p.slug}`} label="Signs you need this" done="apply to you" />
           </div>
         </Block>

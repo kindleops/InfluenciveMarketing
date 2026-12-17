@@ -1,26 +1,30 @@
 import { StillLife } from "../windows/Art";
+import { Note, Phone } from "../windows/Aside";
 import { Audit } from "../windows/Audit";
 import { Call } from "../windows/Call";
+import { Desk } from "../windows/Chat";
+import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
-import { Report } from "../windows/Report";
+import { Record } from "../windows/Record";
 import { Run } from "../windows/Run";
-import { Icon, Mark } from "../windows/ui";
-import { analytics } from "./combos-seo";
+import { Schedule } from "../windows/Schedule";
+import { Icon, Mark, Mono } from "../windows/ui";
 import { agentApp, runApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
- * AI automation for a law firm, a brokerage, a dental practice, a store and
- * an electrician, and a voice agent for a pediatric practice. Every
- * business, person and record here is fictional. A person approves
- * everything that carries legal, clinical or financial weight.
+ * AI automation and agents for six industries. Each film works in the
+ * systems the business already runs (intake and documents for a firm, the
+ * CRM and texts for an agent, the practice schedule for a dentist, the
+ * support desk for a store, dispatch for a contractor) with a person
+ * signing off where it matters. Every business here is fictional.
  */
 
 export const AI_DEMOS: Record<string, Demo> = {
-  /* An estate planning firm: intake and conflicts, document chasing, attorney sign-off. */
+  /* An estate planning firm: intake to cleared conflicts, the engagement letter drafted for review, then the matter record. */
   "ai-automation/law-firms": {
     tagline: "Around the lawyering.",
-    label: "AI automation demonstration: an estate planning firm's intake, its document follow-up and admin hours per matter",
+    label: "AI automation demonstration: an estate planning firm's intake, a drafted engagement letter and the matter record",
     identity: { mark: "Q", name: "Quorrel Estate Law", line: "Portland, Oregon", color: "#3f3a5a" },
     scenes: [
       {
@@ -44,73 +48,75 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "documents",
-        label: "Documents",
-        caption: "Client documents, chased politely",
-        duration: 4600,
+        key: "letter",
+        label: "Letter",
+        caption: "Drafted from intake, signed by an attorney",
+        duration: 5200,
         view: (
-          <Audit
-            scene="documents"
-            done="Handled"
-            plain
-            app={{ name: "Matter documents", mark: <Icon name="inbox" size={16} />, nav: ["Open matters", "Requests", "Templates"] }}
-            title="Outstanding client documents"
-            meta="37 open matters"
-            score={{ from: 61, to: 17, label: "Documents outstanding", max: 61 }}
-            rows={[
-              { path: "Trust · blended family", kind: "Deed", issue: "Rental property deed not received", fix: "Portal request with where to find it", at: 900, open: "Waiting" },
-              { path: "Will update · widowed client", kind: "Beneficiaries", issue: "Retirement account forms missing", fix: "Reminder sent, second of three", at: 1350, open: "Waiting" },
-              { path: "Probate · sibling estate", kind: "Certificate", issue: "Death certificate copies", fix: "Received; filed to the matter", at: 1800, open: "Waiting" },
-              { path: "Trust funding · couple", kind: "Accounts", issue: "Brokerage statements", fix: "Received; summary drafted for review", at: 2250, open: "Waiting" },
-              { path: "Guardianship · minor", kind: "Court", issue: "Needs the attorney's call", fix: "", tone: "warn", open: "Attorney" },
+          <Doc
+            title="Engagement letter · trust for a blended family"
+            app="Docs · drafted from the intake form"
+            blocks={[
+              { kind: "meta", runs: ["Draft for attorney review · not sent"] },
+              { kind: "h1", runs: ["Engagement letter"] },
+              { kind: "p", runs: ["You have asked us to prepare a revocable living trust, pour-over wills and powers of attorney for ", { hi: "both spouses", at: 1100 }, ", with provisions for children from prior marriages."] },
+              { kind: "h2", runs: ["Scope"] },
+              { kind: "li", runs: ["Trust, two wills, two durable powers of attorney, two health care directives"] },
+              { kind: "li", runs: ["Funding instructions for the house ", { del: "and retirement accounts", at: 2300 }, { ins: "only; retirement accounts are handled by beneficiary designation", at: 2500 }] },
+              { kind: "h2", runs: ["Joint representation"] },
+              { kind: "p", runs: [{ hi: "Disclosure of joint representation and its limits", at: 3200, c: 1 }, " attached for both signatures."] },
             ]}
-            side={{ title: "Rules", items: [{ k: "Reminders", v: "Three, then a person" }, { k: "Tone", v: "Firm template" }, { k: "Legal advice", v: "Never" }, { k: "Drafts", v: "Attorney signs" }] }}
+            comments={[
+              { who: "Drafting agent", color: "#e1def0", role: "From the intake form", text: "Two prior marriages noted on intake. Joint representation disclosure added from the firm's template.", at: 800 },
+              { who: "Attorney", color: "#d9d4ca", role: "Reviewer", text: "Retirement accounts pass by designation. Narrow the funding scope, then send.", at: 2000, resolve: 3000, reply: { who: "Drafting agent", color: "#e1def0", text: "Narrowed. Ready for your signature.", at: 3500 } },
+            ]}
           />
         ),
       },
       {
-        key: "hours",
-        label: "Hours",
-        caption: "Admin hours per matter",
-        duration: 4200,
+        key: "matter",
+        label: "Matter",
+        caption: "Opened, with nothing retyped",
+        duration: 4800,
         view: (
-          <Report
-            scene="hours"
-            app={analytics(["Matters", "Time"])}
-            title="Non-billable admin, sampled before and after"
-            range="Two 8-week samples"
-            filters={["All estate matters", "From time entries"]}
-            kpis={[
-              { label: "Admin hours per matter", value: 3.1, from: 6.8, decimals: 1, delta: "−3.7 h", tone: "good" },
-              { label: "Days to a booked consult", value: 2, from: 6, delta: "−4 days", tone: "good" },
-              { label: "Attorney edits per draft", value: 4, from: 11, delta: "−7", tone: "good" },
+          <Record
+            app={{ name: "Practice management", mark: <Mono ch="Q" color="#3f3a5a" />, color: "#2f2b45" }}
+            person={{ name: "Client couple, Beaverton", line: "Estate plan · blended family", initials: "BF", color: "#6b6590" }}
+            props={[
+              { k: "Matter type", v: "Estate planning" },
+              { k: "Conflicts", v: "Cleared" },
+              { k: "Engagement letter", v: "Draft", to: "Signed by both", at: 2200 },
+              { k: "Status", v: "Pending", to: "Open", at: 3000 },
             ]}
-            chart={{
-              label: "Outstanding documents per open matter",
-              series: [1.7, 1.8, 1.6, 1.5, 1.2, 0.9, 0.8, 0.7, 0.6, 0.5, 0.5, 0.5],
-              compare: [1.7, 1.7, 1.8, 1.7, 1.6, 1.7, 1.8, 1.7, 1.7, 1.6, 1.7, 1.7],
-              compareLabel: "Before",
-              xs: ["Aug", "Sep", "Oct"],
-              mark: { i: 4, text: "Reminders live" },
-            }}
-            table={{
-              head: ["Error caught in review", "Count", "Fixed at source"],
-              rows: [
-                { label: "Wrong party name", value: "6", delta: "Intake form" },
-                { label: "Outdated clause", value: "4", delta: "Template" },
-                { label: "Missed asset", value: "2", delta: "Questionnaire" },
-              ],
-            }}
+            timeline={[
+              { icon: "doc", title: "Intake form received", when: "Mon 8:14 AM", body: "Fields mapped to the matter. Nothing retyped." },
+              { icon: "shield", title: "Conflict check cleared", when: "Mon 8:20 AM", tone: "good" },
+              { icon: "mail", title: "Letter sent for e-signature", when: "Mon 2:05 PM", tone: "info", at: 1200 },
+              { icon: "check", title: "Signed by both clients", when: "Tue 9:31 AM", tone: "good", tag: "Signed", at: 2200 },
+            ]}
+            deal={{ label: "Matter", name: "Estate plan · blended family", stage: "Intake", to: "Open", at: 3000, lines: [{ k: "Attorney", v: "Assigned" }, { k: "Documents", v: "4 requested" }, { k: "Admin entries", v: "Automatic" }] }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Client portal", icon: "lock", color: "#3f3a5a" }}
+            title="Document request sent"
+            lines={[
+              { k: "Deed to the house", v: "Requested", at: 3200 },
+              { k: "Prior trust, if any", v: "Requested", at: 3400 },
+            ]}
+            status={{ text: "Secure link", tone: "info" }}
+          />
+        ),
+        asideAt: 2800,
       },
     ],
   },
 
-  /* A brokerage: replies while the agent is in a showing, nurture that follows what each person asked for. */
+  /* A brokerage team: a first reply while the agent shows, a nurture that follows the person, then the lead record. */
   "ai-automation/real-estate": {
     tagline: "Answered mid-showing.",
-    label: "AI automation demonstration: a brokerage's first replies, its nurture flow and time to first reply",
+    label: "AI automation demonstration: a brokerage team's first reply, nurture flow and lead record",
     identity: { mark: "O", name: "Orlinde Realty", line: "Charlotte, North Carolina", color: "#2e5a4c" },
     scenes: [
       {
@@ -147,7 +153,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             wait="Wait for a new match"
             split={{ label: "Viewed a listing this week?", at: 1400 }}
             yes={{ title: "Agent text, drafted", note: "Agent reviews before it sends" }}
-            no={{ title: "Monthly neighborhood note", note: "Sales near their saved search" }}
+            no={{ title: "Neighborhood sales note", note: "Sales near their saved search" }}
             preview={{
               from: "Your agent at Orlinde Realty",
               subject: "Two new homes in NoDa under your budget",
@@ -159,48 +165,49 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "speed",
-        label: "Speed",
-        caption: "Time to first reply",
-        duration: 4200,
+        key: "lead",
+        label: "Lead",
+        caption: "From portal inquiry to a showing",
+        duration: 5000,
         view: (
-          <Report
-            scene="speed"
-            app={analytics(["Leads", "Sources"])}
-            title="Inquiries and first replies"
-            range="Last 12 weeks"
-            filters={["All sources", "From the CRM"]}
-            kpis={[
-              { label: "Median first reply", value: 1, from: 47, suffix: " min", delta: "−46 min", tone: "good" },
-              { label: "Booked appointments", value: 188, from: 121, delta: "+67" },
-              { label: "Contacts who replied", value: 612, from: 284, delta: "+328" },
+          <Record
+            app={{ name: "Follow Up Boss", mark: <Icon name="home" size={16} />, color: "#1f3d36" }}
+            person={{ name: "Buyer, Plaza Midwood", line: "3 bed · under $650K · portal inquiry", initials: "PM", color: "#2e5a4c" }}
+            props={[
+              { k: "Source", v: "Listing portal" },
+              { k: "First reply", v: "38 seconds" },
+              { k: "Agent", v: "Round robin", to: "Showing agent on duty", at: 1800 },
+              { k: "Stage", v: "New", to: "Showing set", at: 2800 },
             ]}
-            chart={{
-              label: "Appointments booked per week",
-              series: [10, 11, 10, 12, 14, 16, 17, 18, 18, 19, 20, 21],
-              compare: [10, 10, 11, 10, 11, 10, 11, 11, 10, 11, 11, 11],
-              compareLabel: "Before",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Text replies live" },
-            }}
-            table={{
-              head: ["Source", "Appointments", "Signed"],
-              rows: [
-                { label: "Listing portals", value: "96", delta: "14" },
-                { label: "Website", value: "54", delta: "9" },
-                { label: "Database replies", value: "38", delta: "7" },
-              ],
-            }}
+            timeline={[
+              { icon: "inbox", title: "Inquiry on 1218 Thomas Ave", when: "6:52 PM", body: "Is the backyard fenced? Can we see it this weekend?" },
+              { icon: "chat", title: "Text reply with the listing answers", when: "6:52 PM", tone: "good", tag: "38 s", body: "Fenced on three sides. Saturday 11 or 2?" },
+              { icon: "calendar", title: "Showing booked, Sat 11:00 AM", when: "7:03 PM", tone: "good", at: 2800 },
+              { icon: "user", title: "Agent notified with the conversation", when: "7:03 PM", tone: "info", at: 3300 },
+            ]}
+            deal={{ label: "Opportunity", name: "Plaza Midwood buyer", stage: "New lead", to: "Showing set", at: 2800, lines: [{ k: "Pre-approved", v: "Asked" }, { k: "Timeline", v: "Spring" }, { k: "Areas", v: "Plaza Midwood, NoDa" }] }}
           />
         ),
+        aside: (
+          <Phone
+            contact="Orlinde Realty"
+            sub="Text thread"
+            msgs={[
+              { text: "Fenced on three sides, and the gate is on the alley. Saturday 11 or 2?", at: 800 },
+              { me: true, text: "11 works. Can we also see the one on Belvedere?", at: 1900 },
+              { text: "Added. Your agent will meet you at Thomas Ave at 11.", at: 3000 },
+            ]}
+          />
+        ),
+        asideAt: 500,
       },
     ],
   },
 
-  /* A dental practice: routine calls answered, eligibility checked overnight. */
+  /* A dental office: a routine call handled, tomorrow's insurance checked tonight, then the schedule with its holes filled. */
   "ai-automation/dental-medical-practices": {
     tagline: "Back to the patient.",
-    label: "AI automation demonstration: a dental practice's phone assistant, its insurance checks and the calls it answered",
+    label: "AI automation demonstration: a dental office's phone agent, overnight eligibility and tomorrow's schedule",
     identity: { mark: "O", name: "Ovenden Dental", line: "Plano, Texas", color: "#2f6f8f" },
     scenes: [
       {
@@ -251,69 +258,90 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "calls",
-        label: "Calls",
-        caption: "Calls answered at the peaks",
-        duration: 4200,
+        key: "schedule",
+        label: "Schedule",
+        caption: "Cancellations refilled before 8 AM",
+        duration: 5200,
         view: (
-          <Report
-            scene="calls"
-            app={analytics(["Calls", "Schedule"])}
-            title="Phones and schedule"
-            range="Last 8 weeks"
-            filters={["Main line", "Assistant and staff"]}
-            kpis={[
-              { label: "Calls abandoned at peaks", value: 14, from: 96, delta: "−82", tone: "good" },
-              { label: "Cancelled hours refilled", value: 41, from: 12, delta: "+29" },
-              { label: "Desk hours on insurance", value: 6, from: 19, suffix: " a week", delta: "−13", tone: "good" },
+          <Schedule
+            scene="schedule"
+            app={{ name: "Practice schedule", mark: <Icon name="calendar" size={16} />, color: "#2f6f8f" }}
+            day="Tomorrow · Wed, Mar 11"
+            cols={[
+              { name: "Op 1", sub: "Doctor" },
+              { name: "Op 2", sub: "Hygiene · Lena" },
+              { name: "Op 3", sub: "Hygiene · Marco" },
+              { name: "Op 4", sub: "Restorative" },
             ]}
-            chart={{
-              label: "Calls answered per week",
-              series: [610, 620, 615, 640, 690, 720, 735, 744],
-              compare: [560, 555, 570, 565, 560, 575, 570, 568],
-              compareLabel: "Before",
-              xs: ["Oct", "Nov"],
-              mark: { i: 3, text: "Assistant on the main line" },
-            }}
-            table={{
-              head: ["Transferred to staff", "Calls", "Why"],
-              rows: [
-                { label: "Tooth pain", value: "38", delta: "Clinical" },
-                { label: "Billing question", value: "27", delta: "Money" },
-                { label: "Asked for a person", value: "19", delta: "Choice" },
-              ],
-            }}
+            hours={["8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM"]}
+            slots={[
+              { col: 0, start: 0, len: 2, title: "Crown seat", sub: "Insurance verified", c: 0 },
+              { col: 1, start: 0, len: 2, title: "Cleaning", sub: "Verified", c: 0 },
+              { col: 1, start: 2, len: 2, title: "Cleaning", sub: "Refilled from waitlist", c: 1, at: 1000, cue: true },
+              { col: 2, start: 1, len: 2, title: "New patient exam", sub: "Booked by phone agent", c: 1, at: 1700 },
+              { col: 2, start: 4, len: 2, title: "Perio maintenance", sub: "Verified", c: 0 },
+              { col: 3, start: 0, len: 4, title: "Two fillings", sub: "Verified", c: 0 },
+              { col: 1, start: 6, len: 2, title: "Cleaning", sub: "Refilled from waitlist", c: 1, at: 2500 },
+              { col: 3, start: 6, len: 3, title: "Root canal", sub: "Benefits flagged for desk", c: 3 },
+              { col: 0, start: 8, len: 2, title: "Emergency", sub: "Held for same-day", c: 2 },
+            ]}
+            open={{ label: "Open chair hours", from: 6, to: 1.5, decimals: 1 }}
           />
         ),
+        aside: (
+          <Phone
+            contact="Ovenden Dental"
+            sub="Waitlist text"
+            msgs={[
+              { text: "A 10 AM cleaning opened tomorrow with Lena. Want it? Reply YES.", at: 500 },
+              { me: true, text: "YES", at: 900 },
+              { text: "You're booked. See you at 10.", at: 1200 },
+            ]}
+          />
+        ),
+        asideAt: 200,
       },
     ],
   },
 
-  /* An outdoor apparel store: order lookups from real data, exchanges inside policy, refunds to a person. */
+  /* An outdoor apparel store: an exchange handled inside policy, catalog gaps drafted, then the desk's queue. */
   "ai-automation/ecommerce": {
     tagline: "The repeats, handled.",
-    label: "AI automation demonstration: an outdoor apparel store's support triage, its catalog fixes and tickets resolved",
-    identity: { mark: "H", name: "Halvery Outfitters", line: "halvery.example", color: "#4d5b3a" },
+    label: "AI automation demonstration: an outdoor store's support desk, an exchange workflow and catalog drafts",
+    identity: { mark: "F", name: "Fernwyke Outfitters", line: "fernwyke.example", color: "#4d5b3a" },
     scenes: [
       {
-        key: "ticket",
-        label: "Ticket",
-        caption: "An exchange, inside policy",
-        duration: 4800,
+        key: "desk",
+        label: "Desk",
+        caption: "An exchange, drafted from the order",
+        duration: 5000,
         view: (
-          <Run
-            app={runApp()}
-            meta="Runs on each new ticket"
-            trigger={{ app: <Mark slug="zendesk" size={16} />, label: "New ticket", title: "Jacket too small, can I swap?", from: "Customer, order #20418", lines: ["Ordered a men's medium rain shell", "Would like a large instead", "Tags still on"] }}
-            steps={[
-              { icon: <Mark slug="shopify" size={14} />, label: "Look up the order", detail: "Delivered 9 days ago; within 30-day policy", at: 800, done: "Eligible" },
-              { icon: <Icon name="box" size={14} />, label: "Check stock", detail: "Large in the same color: 14 in stock", at: 1400, done: "In stock" },
-              { icon: <Icon name="mail" size={14} />, label: "Reply with a label", detail: "Exchange created; prepaid label attached", at: 2000, done: "Sent" },
+          <Desk
+            app={{ name: "Support desk", mark: <Mark slug="zendesk" size={16} /> }}
+            queue={[
+              { subject: "Jacket too small, can I swap?", who: "Order #48213", tag: "Open", on: true, to: "Solved", at: 3600 },
+              { subject: "Where is my order?", who: "Order #48190", tag: "Solved", tone: "good" },
+              { subject: "Does the Ridge pant run long?", who: "Pre-sale", tag: "Solved", tone: "good" },
+              { subject: "Refund to a different card", who: "Order #47988", tag: "Needs a person", tone: "warn" },
             ]}
-            result={{ app: <Mark slug="shopify" size={14} />, label: "Store", title: "Exchange #EX-3307", fields: [{ k: "Out", v: "Rain shell, men's L" }, { k: "Back", v: "Rain shell, men's M" }, { k: "Refund", v: "None; same price", at: 2500 }] }}
-            approve={{ who: "Support lead", action: "Spot-check", done: "Checked", rule: "Refunds over $150 always go to a person", at: 2900 }}
+            ticket="Jacket too small, can I swap?"
+            thread={[{ who: "Customer", color: "#e3e7dc", when: "8:02 AM", text: "The Ridgeline shell in medium is tight in the shoulders. Can I swap it for a large? Same color." }]}
+            draft={{ label: "Drafted from order #48213 and the returns policy", text: "Yes. Day 9 of 30, unworn, so it's an even exchange. A large in Spruce is in stock; here is your prepaid label. We ship the large as soon as the label is scanned.", at: 1000, sent: 3200 }}
+            order={{ title: "Order #48213", lines: [{ k: "Delivered", v: "Mar 2" }, { k: "Policy window", v: "Day 9 of 30" }, { k: "Large in Spruce", v: "In stock" }], items: ["Ridgeline shell · M · Spruce"] }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Shopify · exchange", mark: <Mark slug="shopify" size={12} />, color: "#fff" }}
+            title="Exchange created"
+            lines={[
+              { k: "Return", v: "Ridgeline shell · M", at: 3400 },
+              { k: "Send", v: "Ridgeline shell · L", at: 3600 },
+              { k: "Charge", v: "None", tone: "good", at: 3800 },
+            ]}
+          />
+        ),
+        asideAt: 3200,
       },
       {
         key: "catalog",
@@ -336,53 +364,17 @@ export const AI_DEMOS: Record<string, Demo> = {
               { path: "Rain shell, men's", kind: "Reviews", issue: "12 reviews say it runs small", fix: "Fit note drafted for the page", at: 2250, open: "Insight" },
               { path: "Wool socks, 3 pack", kind: "Images", issue: "One image for six colors", fix: "", tone: "warn", open: "Next" },
             ]}
-            side={{ title: "Drafts", items: [{ k: "Waiting approval", v: "64" }, { k: "Approved this week", v: "211" }, { k: "Rejected", v: "9" }, { k: "Approver", v: "Merchandising" }] }}
-          />
-        ),
-      },
-      {
-        key: "support",
-        label: "Support",
-        caption: "Resolved, and stayed resolved",
-        duration: 4200,
-        view: (
-          <Report
-            scene="support"
-            app={{ name: "Support analytics", mark: <Mark slug="zendesk" size={16} />, nav: ["Tickets", "Quality"] }}
-            title="Tickets resolved without a person"
-            range="Last 8 weeks"
-            filters={["Order status, returns, sizing", "Checked against reopens"]}
-            kpis={[
-              { label: "Resolved without a person", value: 3410, from: 0, delta: "of 5,960" },
-              { label: "Reopened", value: 71, from: 0, suffix: " tickets", tone: "warn" },
-              { label: "First response", value: 2, from: 340, suffix: " min", delta: "−338 min", tone: "good" },
-            ]}
-            chart={{
-              label: "Tickets waiting at day's end",
-              series: [210, 220, 205, 190, 150, 110, 80, 64],
-              compare: [212, 215, 220, 218, 221, 219, 224, 222],
-              compareLabel: "Before",
-              xs: ["Oct", "Nov"],
-              mark: { i: 3, text: "Order lookups live" },
-            }}
-            table={{
-              head: ["Ticket type", "Automated", "Satisfaction"],
-              rows: [
-                { label: "Where is my order", value: "1,940", delta: "4.6 of 5" },
-                { label: "Exchanges", value: "820", delta: "4.5 of 5" },
-                { label: "Sizing questions", value: "650", delta: "4.4 of 5" },
-              ],
-            }}
+            side={{ title: "Drafts", items: [{ k: "Waiting approval", v: "64" }, { k: "Approved", v: "211" }, { k: "Rejected", v: "9" }, { k: "Approver", v: "Merchandising" }] }}
           />
         ),
       },
     ],
   },
 
-  /* An electrician: the after-hours call answered and routed, estimates followed up. */
+  /* An electrical contractor: an emergency routed, an estimate followed up, then tomorrow's dispatch board. */
   "ai-automation/home-services": {
     tagline: "Answered from the job site.",
-    label: "AI automation demonstration: an electrician's after-hours call, an estimate follow-up and calls answered by hour",
+    label: "AI automation demonstration: an electrician's phone agent, estimate follow-up and dispatch board",
     identity: { mark: "T", name: "Tarnby Electric", line: "Tampa and St. Petersburg", color: "#b45309" },
     scenes: [
       {
@@ -418,7 +410,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         view: (
           <Run
             app={runApp()}
-            meta="Runs daily on open estimates"
+            meta="Runs on open estimates"
             trigger={{ app: <Icon name="doc" size={15} />, label: "Open estimate", title: "Panel upgrade, 200 amp", from: "Sent 5 days ago, no reply", lines: ["$4,850 estimate", "Homeowner in Clearwater"] }}
             steps={[
               { icon: <Icon name="chat" size={14} />, label: "Text a follow-up", detail: "Asks if questions remain; offers a call", at: 700, done: "Sent" },
@@ -431,48 +423,53 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "hours",
-        label: "Hours",
-        caption: "Calls answered by hour",
-        duration: 4200,
+        key: "board",
+        label: "Board",
+        caption: "Booked while the crew worked",
+        duration: 5000,
         view: (
-          <Report
-            scene="hours"
-            app={analytics(["Calls", "Jobs"])}
-            title="Calls answered, and what they became"
-            range="Last 8 weeks"
-            filters={["Main line", "Person or assistant"]}
-            kpis={[
-              { label: "Calls to voicemail", value: 22, from: 318, delta: "−296", tone: "good" },
-              { label: "Jobs booked from those calls", value: 146, from: 0, delta: "New" },
-              { label: "Estimates accepted", value: 61, from: 38, delta: "+23" },
+          <Schedule
+            scene="board"
+            app={{ name: "Dispatch", mark: <Mono ch="T" color="#b45309" />, color: "#b45309" }}
+            day="Thu, Aug 20"
+            cols={[
+              { name: "Andre B.", sub: "Tampa" },
+              { name: "Lucia F.", sub: "St. Petersburg" },
+              { name: "Panel crew", sub: "Upgrades" },
+              { name: "Nate S.", sub: "Service" },
             ]}
-            chart={{
-              label: "Calls answered per week",
-              series: [180, 182, 179, 205, 224, 231, 236, 240],
-              compare: [180, 178, 181, 179, 182, 180, 179, 181],
-              compareLabel: "Before",
-              xs: ["Oct", "Nov"],
-              mark: { i: 3, text: "Assistant on overflow" },
-            }}
-            table={{
-              head: ["Hour", "Answered", "Booked"],
-              rows: [
-                { label: "7 to 9 am", value: "212", delta: "48" },
-                { label: "Noon to 2 pm", value: "164", delta: "37" },
-                { label: "After 6 pm", value: "139", delta: "41" },
-              ],
-            }}
+            hours={["7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM"]}
+            slots={[
+              { col: 0, start: 0, len: 3, title: "Breaker trips", sub: "Booked by phone agent, 6:41 AM", c: 1, at: 900, cue: true },
+              { col: 1, start: 0, len: 2, title: "Outlet install", sub: "Repeat customer", c: 0 },
+              { col: 2, start: 0, len: 12, title: "Panel upgrade, 200 amp", sub: "Estimate accepted after follow-up", c: 2, at: 1700 },
+              { col: 3, start: 1, len: 2, title: "Ceiling fan", sub: "Web form", c: 0 },
+              { col: 1, start: 3, len: 3, title: "Burning smell, kitchen", sub: "Emergency · routed to on-call", c: 3, at: 2500 },
+              { col: 0, start: 5, len: 3, title: "EV charger quote", sub: "Booked by phone agent", c: 1, at: 3200 },
+              { col: 3, start: 5, len: 2, title: "GFCI repair", sub: "Text booking", c: 1, at: 3700 },
+            ]}
+            open={{ label: "Unbooked hours", from: 15, to: 4, decimals: 0 }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Owner's phone", icon: "bell", color: "#b45309" }}
+            title="3 jobs booked while you were on site"
+            lines={[
+              { k: "Missed calls", v: "0", tone: "good" },
+              { k: "Emergency", v: "Sent to on-call", at: 2700 },
+            ]}
+          />
+        ),
+        asideAt: 2200,
       },
     ],
   },
 
-  /* A pediatric practice's voice agent: books against real availability, escalates what it must not handle. */
+  /* A pediatric practice: a sick visit booked, a message to the right queue, then the day's schedule. */
   "ai-agent-development/healthcare": {
     tagline: "Built to know its limits.",
-    label: "AI agent demonstration: a pediatric practice's phone agent booking a sick visit, routing a message and its call results",
+    label: "AI agent demonstration: a pediatric practice's phone agent, message routing and the day's schedule",
     identity: { mark: "L", name: "Larkmoor Pediatrics", line: "Nashville, Tennessee", color: "#2f6d6a" },
     scenes: [
       {
@@ -522,40 +519,43 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "results",
-        label: "Results",
-        caption: "Holds, handoffs and misses",
-        duration: 4200,
+        key: "day",
+        label: "Day",
+        caption: "Sick visits booked, nurses kept for nurses",
+        duration: 5000,
         view: (
-          <Report
-            scene="results"
-            app={analytics(["Calls", "Reviews"])}
-            title="The phone agent, sampled and reviewed"
-            range="Last 8 weeks"
-            filters={["Main line", "Weekly call review"]}
-            kpis={[
-              { label: "Average time to answer", value: 4, from: 162, suffix: " s", delta: "−158 s", tone: "good" },
-              { label: "Calls abandoned", value: 31, from: 412, delta: "−381", tone: "good" },
-              { label: "Escalations missed", value: 0, from: 0, delta: "In sampled calls" },
+          <Schedule
+            scene="day"
+            app={{ name: "Practice schedule", mark: <Icon name="calendar" size={16} />, color: "#2f6d6a" }}
+            day="Today · Mon, Jan 12"
+            cols={[
+              { name: "Sick visits", sub: "Two providers" },
+              { name: "Well visits", sub: "Two providers" },
+              { name: "Nurse line", sub: "Callbacks" },
             ]}
-            chart={{
-              label: "Calls handled fully by the agent, per week",
-              series: [120, 180, 240, 290, 330, 350, 362, 371],
-              compare: [0, 0, 0, 0, 0, 0, 0, 0],
-              compareLabel: "Before",
-              xs: ["Oct", "Nov"],
-              mark: { i: 2, text: "Booking opened to the agent" },
-            }}
-            table={{
-              head: ["Handed to staff", "Calls", "Reason"],
-              rows: [
-                { label: "Nurse line", value: "214", delta: "Symptoms" },
-                { label: "Billing", value: "96", delta: "Money" },
-                { label: "Asked for a person", value: "88", delta: "Choice" },
-              ],
-            }}
+            hours={["8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM"]}
+            slots={[
+              { col: 0, start: 0, len: 1, title: "Ear pain, age 4", sub: "Booked by agent", c: 1, at: 700, cue: true },
+              { col: 0, start: 1, len: 1, title: "Fever, age 2", sub: "Booked by agent", c: 1, at: 1200 },
+              { col: 0, start: 3, len: 1, title: "Rash, age 7", sub: "Booked by agent", c: 1, at: 1800 },
+              { col: 1, start: 0, len: 2, title: "Well visit, 12 mo", c: 0 },
+              { col: 1, start: 3, len: 2, title: "Sports physical", c: 0 },
+              { col: 2, start: 1, len: 1, title: "Breathing question", sub: "Sent to nurse, not booked", c: 3, at: 2400 },
+              { col: 2, start: 4, len: 1, title: "Refill request", sub: "Queued for provider", c: 0, at: 3000 },
+              { col: 0, start: 6, len: 1, title: "Sore throat, age 9", sub: "Booked by agent", c: 1, at: 3500 },
+            ]}
+            open={{ label: "Sick slots open", from: 9, to: 4, decimals: 0 }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Agent review", icon: "shield", color: "#2f6d6a" }}
+            title="Handed to a nurse, by rule"
+            body="Caller described fast breathing in a 3-month-old. The agent did not book or advise; it transferred to the nurse line."
+            status={{ text: "Correct handoff", tone: "good", at: 2900 }}
+          />
+        ),
+        asideAt: 2300,
       },
     ],
   },

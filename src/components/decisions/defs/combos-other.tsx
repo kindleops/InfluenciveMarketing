@@ -1,46 +1,61 @@
 import { ProductUI, StillLife } from "../windows/Art";
+import { Note, Stat } from "../windows/Aside";
 import { Audit } from "../windows/Audit";
 import { Builder } from "../windows/Builder";
+import { Events } from "../windows/Chat";
+import { Cms } from "../windows/Cms";
 import { Funnel, Test } from "../windows/Experiment";
 import { Flow } from "../windows/Flow";
-import { Report } from "../windows/Report";
-import { Icon, Mark } from "../windows/ui";
-import { analytics, crawl } from "./combos-seo";
+import { Store } from "../windows/Store";
+import { Icon, Mark, Mono } from "../windows/ui";
+import { analytics } from "./combos-seo";
 import type { Demo } from "./types";
 
 /*
- * Web design for a software company, conversion work for a skincare store
- * and email for a coffee roaster. Every business here is fictional.
+ * Web design for software, conversion work and email for online stores.
+ * Each film ends where the team would check the result: the analytics
+ * debug stream at launch, the store's admin after the tests and the flows.
+ * Every business here is fictional.
  */
 
 export const OTHER_DEMOS: Record<string, Demo> = {
-  /* A data pipeline product: messaging before layouts, product visuals that stay current, templates marketing runs. */
+  /* A product analytics company: pages marketing can edit, a landing page without an engineer, then launch with its events verified. */
   "web-design/b2b-saas": {
     tagline: "The product, made legible.",
-    label: "Web design demonstration: a data pipeline company's site, its page templates and how fast it loads",
+    label: "Web design demonstration: a software company's page system, a landing page build and launch tracking",
     identity: { mark: "G", name: "Gantrywise", line: "gantrywise.example", color: "#4338ca" },
     scenes: [
       {
         key: "pages",
         label: "Pages",
-        caption: "Messaging before layouts",
-        duration: 4600,
+        caption: "Components marketing can publish",
+        duration: 5000,
         view: (
-          <Audit
-            scene="pages"
-            plain
-            app={crawl(["Messages", "Pages", "Templates"])}
-            title="What each page has to say"
-            meta="Home, pricing, 3 audiences"
-            score={{ from: 3, to: 11, label: "Pages with one clear job", max: 12 }}
-            rows={[
-              { path: "Home", kind: "Message", issue: "Leads with features, not the job", fix: "The job, the proof, then the product", at: 900, open: "Problem" },
-              { path: "Pricing", kind: "Message", issue: "Doesn't say what counts as a row", fix: "Usage explained with three examples", at: 1350, open: "Problem" },
-              { path: "Product screenshots", kind: "Visuals", issue: "Two releases out of date", fix: "Coded from the product's components", at: 1800, open: "Problem" },
-              { path: "Landing pages", kind: "Publishing", issue: "Each one needs an engineer", fix: "Templates marketing can publish", at: 2250, open: "Problem" },
-              { path: "Security page", kind: "Message", issue: "Buyers ask for it on every call", fix: "", tone: "warn", open: "Next" },
+          <Cms
+            app={{ name: "Site CMS", mark: <Mono ch="G" color="#4338ca" /> }}
+            site="gantrywise.example"
+            tree={[
+              { label: "Product", status: "5" },
+              { label: "Solutions", status: "4" },
+              { label: "For finance teams", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "For RevOps", depth: 1 },
+              { label: "Customers", status: "12" },
+              { label: "Pricing" },
             ]}
-            side={{ title: "Audiences", items: [{ k: "Data engineers", v: "Evaluate" }, { k: "Analytics leads", v: "Champion" }, { k: "Finance", v: "Approve" }, { k: "Security", v: "Review" }] }}
+            page={{
+              kicker: "Solutions · Finance",
+              title: "See where revenue leaks between the product and the invoice",
+              lines: ["Usage, plans and billing in one model, so finance stops reconciling three exports at month end."],
+              art: <ProductUI color="#4338ca" />,
+              blocks: ["Hero", "Product tour", "Proof", "Integrations", "Demo form"],
+            }}
+            fields={[
+              { k: "Template", v: "Solution page", mono: true },
+              { k: "Product tour", v: "Static image", to: "Interactive tour, 4 steps", at: 1500 },
+              { k: "Form", v: "Contact us", to: "Demo request · routed by team size", at: 2400 },
+              { k: "Needs an engineer", v: "Yes", to: "No", at: 3200 },
+            ]}
+            publish={{ at: 4000 }}
           />
         ),
       },
@@ -76,46 +91,55 @@ export const OTHER_DEMOS: Record<string, Demo> = {
       {
         key: "launch",
         label: "Launch",
-        caption: "Fast pages, more trials",
-        duration: 4200,
+        caption: "Demo requests, tracked on day one",
+        duration: 5000,
         view: (
-          <Report
-            scene="launch"
-            app={analytics(["Pages", "Web vitals"])}
-            title="The site after relaunch"
-            range="8 weeks before and after"
-            filters={["All traffic", "75th percentile, phones"]}
-            kpis={[
-              { label: "Largest paint", value: 1.9, from: 4.1, decimals: 1, suffix: " s", delta: "−2.2 s", tone: "good" },
-              { label: "Interaction delay", value: 140, from: 380, suffix: " ms", delta: "−240 ms", tone: "good" },
-              { label: "Days to publish a page", value: 1, from: 9, delta: "−8", tone: "good" },
+          <Events
+            device="Desktop · Chrome · Chicago"
+            events={[
+              { name: "page_view", when: "0:00", note: "/solutions/finance", at: 300 },
+              { name: "tour_step", when: "0:18", note: "step 3 of 4", at: 900 },
+              { name: "form_start", when: "0:41", note: "demo_request", at: 1500 },
+              { name: "generate_lead", when: "1:06", key: true, note: "Key event", at: 2100 },
             ]}
-            chart={{
-              label: "Trials started per week",
-              series: [41, 43, 40, 44, 42, 45, 58, 63, 66, 70, 72, 74],
-              compare: [41, 42, 41, 43, 42, 43, 44, 43, 45, 44, 45, 46],
-              compareLabel: "Same weeks last year",
-              xs: ["Aug", "Sep", "Oct"],
-              mark: { i: 6, text: "New site live" },
-            }}
-            table={{
-              head: ["Page type", "Trials", "Change"],
+            params={{
+              title: "generate_lead · parameters",
+              at: 2300,
               rows: [
-                { label: "Integration pages", value: "212", delta: "+118" },
-                { label: "Pricing", value: "164", delta: "+57" },
-                { label: "Home", value: "131", delta: "+22" },
+                { k: "form_id", v: "demo_request" },
+                { k: "team_size", v: "51–200" },
+                { k: "page_template", v: "solution" },
+                { k: "crm_sync", v: "Sent to HubSpot", tone: "good", at: 2900 },
               ],
             }}
           />
         ),
+        aside: (
+          <Stat
+            scene="launch"
+            app="PageSpeed · mobile"
+            title="/solutions/finance after launch"
+            value={1.9}
+            from={4.6}
+            decimals={1}
+            suffix=" s"
+            label="Largest paint"
+            spark={[4.6, 4.5, 4.4, 3.1, 2.2, 2.0, 1.9]}
+            lines={[
+              { k: "Interaction delay", v: "90 ms" },
+              { k: "Layout shift", v: "0.02" },
+            ]}
+          />
+        ),
+        asideAt: 1000,
       },
     ],
   },
 
-  /* A skincare store: find the leak by device, test the fix, judge on revenue. */
+  /* A kitchen and tableware store: the leak by device, a test on delivery cost, then the admin. */
   "cro/ecommerce": {
     tagline: "Evidence before fixes.",
-    label: "Conversion demonstration: a skincare store's funnel by device, a test on its product page and revenue per visitor",
+    label: "Conversion demonstration: a tableware store's funnel by device, a delivery cost test and its admin",
     identity: { mark: "S", name: "Saltmere", line: "saltmere.example", color: "#6b4f3f" },
     scenes: [
       {
@@ -158,36 +182,36 @@ export const OTHER_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "revenue",
-        label: "Revenue",
-        caption: "Judged on revenue per visitor",
-        duration: 4200,
+        key: "checkout",
+        label: "Checkout",
+        caption: "Phone checkouts, in the admin",
+        duration: 4800,
         view: (
-          <Report
-            scene="revenue"
-            app={analytics(["Revenue", "Tests"])}
-            title="Store results after three shipped tests"
-            range="Last 12 weeks"
-            filters={["All traffic", "Net of returns"]}
+          <Store
+            scene="checkout"
+            store="Saltmere"
+            range="Last 30 days vs. prior"
             kpis={[
-              { label: "Revenue per visitor", value: 3.18, from: 2.79, decimals: 2, prefix: "$", delta: "+$0.39" },
-              { label: "Phone checkouts completed", value: 6120, from: 4380, delta: "+1,740" },
-              { label: "Tests with a clear result", value: 5, from: 1, suffix: " of 7" },
+              { label: "Sessions on phones", value: 61200, from: 59800 },
+              { label: "Checkouts completed on phones", value: 1720, from: 1180 },
+              { label: "Average order value", value: 84, from: 79, prefix: "$" },
             ]}
-            chart={{
-              label: "Revenue per visitor, weekly",
-              series: [2.78, 2.8, 2.79, 2.83, 2.95, 3.02, 3.04, 3.1, 3.13, 3.15, 3.17, 3.19],
-              compare: [2.77, 2.79, 2.78, 2.8, 2.79, 2.81, 2.8, 2.79, 2.81, 2.8, 2.82, 2.81],
-              compareLabel: "Before testing",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 4, text: "Threshold shipped" },
-            }}
-            table={{
-              head: ["Shipped test", "Revenue per visitor", "Change"],
+            breakdown={{
+              title: "Where phone shoppers left",
               rows: [
-                { label: "Delivery threshold", value: "$3.21", delta: "+$0.37" },
-                { label: "Ingredient tab first", value: "$3.04", delta: "+$0.11" },
-                { label: "Guest checkout default", value: "$3.12", delta: "+$0.16" },
+                { label: "Product page", value: "41,300", share: 0.68 },
+                { label: "Cart", value: "6,120", share: 0.31, at: 700 },
+                { label: "Shipping step", value: "1,940", share: 0.12, at: 900, hot: true },
+                { label: "Payment step", value: "810", share: 0.06, at: 1100 },
+              ],
+            }}
+            list={{
+              title: "Shipped changes",
+              head: ["Change", "Status"],
+              rows: [
+                { label: "Delivery cost on the product page", value: "Live", at: 1500 },
+                { label: "Express wallets first on phones", value: "Live", at: 1700 },
+                { label: "Guest checkout as default", value: "Live", at: 1900 },
               ],
             }}
           />
@@ -196,10 +220,10 @@ export const OTHER_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A coffee roaster: flows triggered by what customers do, a healthy list, revenue measured against holdouts. */
+  /* A coffee roaster: a reorder flow by behavior, a list that reaches the inbox, then email sales in the admin. */
   "email-marketing/ecommerce": {
     tagline: "The channel you own.",
-    label: "Email demonstration: a coffee roaster's reorder flow, its list health and revenue against a holdout",
+    label: "Email demonstration: a coffee roaster's reorder flow, list health and email sales in the admin",
     identity: { mark: "O", name: "Okenfold Coffee", line: "okenfold.example", color: "#5b3a29" },
     scenes: [
       {
@@ -252,40 +276,52 @@ export const OTHER_DEMOS: Record<string, Demo> = {
         ),
       },
       {
-        key: "revenue",
-        label: "Revenue",
-        caption: "Measured against a holdout",
-        duration: 4200,
+        key: "sales",
+        label: "Sales",
+        caption: "Reorders, by channel",
+        duration: 4800,
         view: (
-          <Report
-            scene="revenue"
-            app={analytics(["Flows", "Holdouts"])}
-            title="Email revenue, against a holdout group"
-            range="Last 12 weeks"
-            filters={["Flows and campaigns", "Holdout: 1 in 10 subscribers"]}
+          <Store
+            scene="sales"
+            store="Okenfold Coffee"
+            range="Last 90 days"
             kpis={[
-              { label: "Revenue per recipient", value: 0.42, from: 0.27, decimals: 2, prefix: "$", delta: "+$0.15" },
-              { label: "Incremental revenue", value: 61800, from: 0, prefix: "$", delta: "Over holdout" },
-              { label: "Repeat buyers, subscribed", value: 4120, from: 3010, delta: "+1,110" },
+              { label: "Orders from email", value: 3480, from: 2210 },
+              { label: "Repeat customers", value: 2915, from: 2040 },
+              { label: "Sales from flows", value: 97300, from: 58400, prefix: "$" },
             ]}
-            chart={{
-              label: "Flow revenue per week",
-              series: [9, 9, 10, 10, 12, 14, 15, 16, 17, 17, 18, 18],
-              compare: [9, 9, 9, 10, 9, 10, 10, 9, 10, 10, 10, 10],
-              compareLabel: "Holdout, scaled",
-              xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 4, text: "Reorder flow branched" },
-            }}
-            table={{
-              head: ["Flow", "Per recipient", "Change"],
+            breakdown={{
+              title: "Sales by channel",
               rows: [
-                { label: "Reorder", value: "$1.12", delta: "+$0.48" },
-                { label: "Welcome", value: "$0.86", delta: "+$0.21" },
-                { label: "Browse abandon", value: "$0.31", delta: "+$0.09" },
+                { label: "Email · flows", value: "$97,300", share: 0.74, at: 700, hot: true },
+                { label: "Direct", value: "$81,900", share: 0.62 },
+                { label: "Email · campaigns", value: "$38,600", share: 0.29, at: 900 },
+                { label: "Organic search", value: "$31,200", share: 0.24 },
+              ],
+            }}
+            list={{
+              title: "Flows by sales",
+              head: ["Flow", "Sales"],
+              rows: [
+                { label: "Reorder: whole bean, 12 oz", sub: "Timed to the bag running out", value: "$41,800", at: 1500 },
+                { label: "Welcome series", value: "$22,400", at: 1700 },
+                { label: "Cart abandonment", value: "$19,700", at: 1900 },
               ],
             }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Klaviyo · holdout", icon: "split", color: "#232426" }}
+            title="Reorder flow vs. a 1 in 10 holdout"
+            lines={[
+              { k: "Reordered, got the flow", v: "38 in 100" },
+              { k: "Reordered, held out", v: "29 in 100" },
+              { k: "Read", v: "The flow adds orders", tone: "good", at: 2600 },
+            ]}
+          />
+        ),
+        asideAt: 1900,
       },
     ],
   },

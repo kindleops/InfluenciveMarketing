@@ -26,6 +26,7 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   background: var(--ground);
   color: var(--ink);
@@ -207,5 +208,17 @@
 @container scene (min-width: 601px) {
   .narrow {
     display: none !important;
+  }
+}
+/* A phone-width window keeps its name and its status; the tab row goes first. */
+@container scene (max-width: 420px) {
+  .appbar .nav {
+    display: none;
+  }
+  .appName {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

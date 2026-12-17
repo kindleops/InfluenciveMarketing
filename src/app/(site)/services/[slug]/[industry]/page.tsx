@@ -67,7 +67,7 @@ export default async function ComboLanding({ params }: Props) {
   const sameIndustry = combosFor({ industry: c.industry }).filter((x) => x.service !== c.service);
   const related = resolveRelated({ services: [service.slug], industries: [ind.slug], ...pick(service.related, ind.related) }, path).slice(0, 8);
   const lead = firstSentence(c.lead);
-  const rest = c.lead.slice(lead.length).trim();
+  const angleLine = firstSentence(c.angle[0]);
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);
 
@@ -95,7 +95,7 @@ export default async function ComboLanding({ params }: Props) {
           }
         >
           <div className={lower.angle}>
-            <Editorial line={rest || firstSentence(c.angle[0])} body={rest ? c.angle : [c.angle[0].slice(firstSentence(c.angle[0]).length).trim(), ...c.angle.slice(1)].filter(Boolean)} />
+            <Editorial line={angleLine} body={[c.angle[0].slice(angleLine.length).trim(), ...c.angle.slice(1)].filter(Boolean)} />
             <Scorecard title="What we measure" items={c.measures} />
           </div>
         </Block>

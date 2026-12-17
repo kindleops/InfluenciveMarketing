@@ -5,9 +5,9 @@ import { COMPARE_DEMOS } from "@/components/decisions/defs/compare";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Versus } from "@/components/decisions/page/Interactive";
 import { Block, Editorial, Pair, Questions } from "@/components/decisions/page/Lower";
+import { PaidModel } from "@/components/decisions/page/PaidModel";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Figure } from "@/components/editorial/Figure";
 import { Close, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
@@ -90,7 +90,7 @@ export default async function ComparePage({ params }: Props) {
 
         {p.slug === "seo-vs-ppc" && (
           <Block id="model" title={<>What can you afford <em>to pay for a click?</em></>} lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
-            <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark. The full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
+            <PaidModel />
             <p className={lower.modelLink}>
               <Link href="/research/paid-search-economics-high-ticket-services">Read the report behind the model</Link>
             </p>
