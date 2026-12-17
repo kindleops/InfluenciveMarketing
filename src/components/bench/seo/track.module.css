@@ -1,0 +1,417 @@
+/* Act three: a year of rankings. One figure leads, the year drawn under it
+   with the month axis as the scrubber, the tracked queries beside.
+   Palette from console.module.css. */
+.act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  height: 100%;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 26px 14px 24px;
+}
+
+/* ---- the one figure ---------------------------------------------------- */
+.hero {
+  display: grid;
+  gap: 2px;
+}
+.heroLabel {
+  font-size: 13px;
+  font-weight: 560;
+}
+.heroFigure {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.heroValue {
+  font-size: 64px;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--c-fix);
+}
+.heroOf {
+  font-size: 15px;
+  color: var(--c-ink-2);
+}
+.heroNote {
+  font-size: 13px;
+  color: var(--c-ink-3);
+}
+
+/* ---- the year --------------------------------------------------------- */
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 18px 0 12px 26px;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Gridlines at 10, 20 and 30 keywords, each with its figure in the margin. */
+.grid span {
+  position: absolute;
+  left: -26px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(var(--c-line-2), var(--c-line-2)) 26px 0 / calc(100% - 26px) 1px no-repeat;
+  font-size: 12px;
+  line-height: 1px;
+  color: var(--c-ink-3);
+}
+.plot {
+  position: absolute;
+  inset: 0;
+}
+.plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot path {
+  vector-effect: non-scaling-stroke;
+}
+.three {
+  fill: none;
+  stroke: var(--c-fix);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.ten {
+  fill: none;
+  stroke: rgb(21 22 26 / 0.38);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.key {
+  position: absolute;
+  font-size: 12px;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+  transform: translate(8px, -130%);
+}
+.key[data-end] {
+  transform: translate(calc(-100% - 8px), -130%);
+}
+.event {
+  position: absolute;
+  top: -6px;
+  bottom: 0;
+  border-left: 1px dashed rgb(21 22 26 / 0.26);
+  animation: flag 220ms var(--c-ease) both;
+}
+.event span {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  font-size: 12px;
+  color: var(--c-ink-2);
+  white-space: nowrap;
+}
+.event[data-right] span {
+  left: auto;
+  right: 6px;
+}
+@keyframes flag {
+  from {
+    opacity: 0;
+  }
+}
+.cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid rgb(21 22 26 / 0.18);
+  pointer-events: none;
+}
+.cursorDot {
+  position: absolute;
+  left: -5.5px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--c-fix);
+  box-shadow: 0 0 0 3px var(--c-paper);
+}
+.bubble {
+  position: absolute;
+  left: 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--c-chrome);
+  color: #eef0f4;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translate(14px, -50%);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
+}
+.bubble[data-right] {
+  transform: translate(calc(-100% - 14px), -50%);
+}
+
+/* ---- the month axis, a slider ----------------------------------------- */
+.scrub {
+  position: relative;
+  height: 46px;
+  margin-left: 26px;
+  --at: 0%;
+}
+.scrub::before,
+.scrub::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 2px;
+  border-radius: 999px;
+}
+.scrub::before {
+  right: 0;
+  background: var(--c-line);
+}
+.scrub::after {
+  width: var(--at);
+  background: var(--c-fix);
+}
+.range {
+  position: absolute;
+  z-index: 1;
+  left: -11px;
+  top: -9px;
+  width: calc(100% + 22px);
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.range::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+}
+.range::-moz-range-track {
+  height: 44px;
+  background: transparent;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: var(--c-sheet);
+  border: 5px solid var(--c-fix);
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.5);
+  transition: transform 160ms var(--c-ease);
+}
+.range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-sheet);
+  border: 5px solid var(--c-fix);
+}
+.range:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(47 69 200 / 0.35);
+}
+.months {
+  position: absolute;
+  inset: 24px 0 0;
+}
+.months li {
+  position: absolute;
+  font-size: 12px;
+  color: var(--c-ink-3);
+  transform: translateX(-50%);
+  transition: color 180ms var(--c-ease);
+}
+.months li[data-on] {
+  color: var(--c-ink-2);
+}
+.months li[data-at] {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+.mShort {
+  display: none;
+}
+
+/* ---- beside: the tracked queries -------------------------------------- */
+.side {
+  min-height: 0;
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.2));
+  box-shadow: inset 1px 0 0 var(--c-line);
+  overflow: hidden;
+}
+.sideHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.sideHead span:last-child {
+  font-weight: 400;
+  color: var(--c-ink-3);
+}
+.kw {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.kw th {
+  padding: 0 0 7px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--c-ink-3);
+  border-bottom: 1px solid var(--c-line);
+}
+.kw th:nth-child(2) {
+  width: 76px;
+}
+.kw th:nth-child(3) {
+  width: 70px;
+  text-align: right;
+}
+.kw td {
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.35;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--c-line-2);
+}
+.kw td:first-child {
+  padding-right: 10px;
+  color: var(--c-ink-2);
+}
+.pos {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 600;
+}
+.move {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--c-ink-3);
+}
+.move[data-up] {
+  color: var(--c-fix);
+}
+.move[data-down] {
+  color: var(--c-warn);
+}
+.kw td.cite {
+  text-align: right;
+  font-size: 12px;
+  color: var(--c-ink-3);
+}
+.kw td.cite[data-on] {
+  color: var(--c-fix);
+  font-weight: 600;
+}
+
+@media (max-width: 1159px) {
+  .act {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .heroValue {
+    font-size: 56px;
+  }
+}
+
+/* Phone: the figure, the year and its scrubber, then the first queries. */
+@media (max-width: 640px) {
+  .bubbleMore {
+    display: none;
+  }
+  .act {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .main {
+    padding: 12px 16px 6px 14px;
+  }
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+  }
+  .heroFigure {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+  .heroLabel,
+  .heroNote {
+    grid-column: 2;
+  }
+  .heroValue {
+    font-size: 44px;
+  }
+  .heroOf {
+    display: none;
+  }
+  .chart {
+    margin: 12px 0 8px 22px;
+  }
+  .grid span {
+    left: -22px;
+    background-position: 22px 0;
+    background-size: calc(100% - 22px) 1px;
+  }
+  .event span {
+    display: none;
+  }
+  .scrub {
+    margin-left: 22px;
+    height: 40px;
+  }
+  .mLong {
+    display: none;
+  }
+  .mShort {
+    display: inline;
+  }
+  .side {
+    padding: 8px 14px 6px;
+    box-shadow: inset 0 1px 0 var(--c-line);
+  }
+  .sideHead {
+    display: none;
+  }
+  .kw {
+    margin-top: 0;
+  }
+  .kw td {
+    padding: 7px 0;
+  }
+  .kw tbody tr:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .months li {
+    transition: none;
+  }
+  .event {
+    animation: none;
+  }
+}

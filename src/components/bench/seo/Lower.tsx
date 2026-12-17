@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode, type SyntheticEvent } from "react";
-import { MONTHS, STEPS } from "./model";
+import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import s from "./lower.module.css";
 
 /*
- * The /services/seo lower run, in the page's own world: the questions are a
- * query console you can search (matches set bold, as a results page sets
- * them), and the onward index is one compact band. Every question, answer
- * and link is in the server HTML; the search only hides what does not match.
+ * The /services/seo lower run, in the page's own world: what an engagement
+ * covers, as six rows on one sheet of the workspace's paper; the questions as
+ * a query console you can search (matches set bold, as a results page sets
+ * them); and the onward index as one compact band. Every area, question,
+ * answer and link is in the server HTML; the search only hides what does
+ * not match.
  */
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -126,128 +127,80 @@ function IndexGroup({ group }: { group: Group }) {
   );
 }
 
-/* ---- beside the close: the firm's year for one query ---------------------- */
-
-/** Pennoway's position for the demonstration's query, month by month, through the plan. */
-const RANKS = [4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2];
-/** The month it entered the AI answer: the plan's last step. */
-const CITED = STEPS[2].month;
-const T = { w: 460, h: 196, l: 30, r: 14, t: 30, b: 30 };
-const tx = (i: number) => T.l + (i / 11) * (T.w - T.l - T.r);
-const ty = (rank: number) => T.t + ((rank - 1) / 3) * (T.h - T.t - T.b);
-/* A step line: across at the old position, then up at the month it moved. */
-const TRACK = RANKS.map((r, i) => (i ? `H${tx(i).toFixed(1)}V${ty(r).toFixed(1)}` : `M${tx(0).toFixed(1)} ${ty(r).toFixed(1)}`)).join("");
-const ORDINAL = ["", "1st", "2nd", "3rd", "4th"];
-const FULL_MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-/** What the track says about one month: its position, and the step that moved it there. */
-function reading(i: number) {
-  const step = STEPS.find((st) => st.month === i);
-  return { month: FULL_MONTH[i], rank: ORDINAL[RANKS[i]], note: step ? step.label : i > CITED ? "Cited in the AI answer" : i === 0 ? "Before the plan" : "" };
-}
+const AREAS = [
+  { id: "technical", title: "Technical", text: "What lets a search engine reach, read and trust every page.", items: ["Crawling and indexing", "Redirects and status codes", "Page speed", "Structured data"] },
+  { id: "architecture", title: "Architecture", text: "How the pages link, so the ones that matter are found and understood.", items: ["Internal links", "URL structure", "Canonicals", "Orphaned pages"] },
+  { id: "content", title: "Content", text: "Pages that answer what buyers search for, clearly enough to be quoted.", items: ["Query research", "Page briefs", "Rewrites", "Answers AI can cite"] },
+  { id: "local", title: "Local", text: "Where you work, stated the same way everywhere a search engine looks.", items: ["Business profile", "Location pages", "Listings", "Review markup"] },
+  { id: "authority", title: "Authority", text: "Mentions and links from sites your buyers already read.", items: ["Digital PR", "Partner links", "Unlinked mentions", "Lost links reclaimed"] },
+  { id: "measurement", title: "Measurement", text: "Positions, citations and inquiries, read together in one place.", items: ["Rank tracking", "AI answer citations", "Search Console", "Analytics"] },
+];
 
 /**
- * The close's artefact: the fictional firm's position for the
- * demonstration's query across the year of its plan, drawn as a rank track
- * in the demonstration's graphite, with the month it entered the AI answer.
- * It draws itself once, the first time it is seen (the server HTML has it
- * whole), and then answers the pointer (or a tap on a phone): the month
- * under it, the position that month and the step that moved it.
+ * What an engagement covers, set as one sheet of the workspace's paper: a
+ * ruled table, an area to a row (what it is for, then what it includes), and
+ * who does the work along its foot. The rows settle in as it comes into view.
  */
-export function RankTrack({ client, query }: { client: string; query: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const [at, setAt] = useState<number | null>(null);
+export function Scope() {
+  const sheet = useRef<HTMLDivElement>(null);
+  const [reveal, setReveal] = useState<"" | "waiting" | "seen">("");
   useEffect(() => {
-    const svg = ref.current;
-    if (!svg || reduced()) return;
+    const el = sheet.current;
+    if (!el || reduced() || el.getBoundingClientRect().top < window.innerHeight) return;
+    let done = 0;
+    const raf = requestAnimationFrame(() => setReveal("waiting"));
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
+      ([e]) => {
+        if (!e?.isIntersecting) return;
         io.disconnect();
-        const ease = "cubic-bezier(0.2, 0.7, 0.2, 1)";
-        const path = svg.querySelector<SVGPathElement>("[data-track]");
-        if (path) {
-          const len = path.getTotalLength();
-          path.animate([{ strokeDasharray: `${len}`, strokeDashoffset: `${len}` }, { strokeDasharray: `${len}`, strokeDashoffset: "0" }], { duration: 900, easing: ease });
-        }
-        svg.querySelectorAll<SVGElement>("[data-mark]").forEach((m) =>
-          m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 140 + Number(m.dataset.mark) * 70, easing: ease, fill: "backwards" }),
-        );
+        setReveal("seen");
+        // Once settled, the rows answer the pointer without the reveal's stagger.
+        done = window.setTimeout(() => setReveal(""), 900);
       },
-      { threshold: 0.6 },
+      { threshold: 0.2 },
     );
-    io.observe(svg);
-    return () => io.disconnect();
+    io.observe(el);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.clearTimeout(done);
+    };
   }, []);
-
-  const point = (e: PointerEvent<SVGSVGElement>) => {
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * T.w;
-    setAt(Math.max(0, Math.min(11, Math.round(((x - T.l) / (T.w - T.l - T.r)) * 11))));
-  };
-  /* At rest it reads the latest month; the steps are named as the pointer finds them. */
-  const r = at === null ? { ...reading(11), note: "" } : reading(at);
-
   return (
-    <figure className={s.track}>
-      <figcaption className={s.trackHead}>
-        <span className={s.trackClient}>{client}</span>
-        <span className={s.trackQuery}>“{query}”</span>
-      </figcaption>
-      <p className={s.trackRead} aria-hidden="true" data-on={at !== null ? "" : undefined}>
-        <span className={s.trackRank}>{r.rank}</span>
-        <span className={s.trackMonth}>in {r.month}</span>
-        {r.note && <span className={s.trackStep}>{r.note}</span>}
+    <div ref={sheet} className={s.sheet} data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
+      <p className={s.sheetHead} aria-hidden="true">
+        <span>Area</span>
+        <span>What it is for</span>
+        <span>What it includes</span>
       </p>
-      <svg
-        ref={ref}
-        className={s.trackSvg}
-        viewBox={`0 0 ${T.w} ${T.h}`}
-        role="img"
-        aria-label={`${client}'s position for “${query}” through the year of its plan: fourth in January, third from February, second from May, and cited in the AI answer from September.`}
-        onPointerMove={(e) => e.pointerType === "mouse" && point(e)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setAt(null)}
-        onPointerDown={(e) => e.pointerType !== "mouse" && point(e)}
-      >
-        {[1, 2, 3, 4].map((n) => (
-          <g key={n}>
-            <line className={s.trackGrid} x1={T.l} x2={T.w - T.r} y1={ty(n)} y2={ty(n)} />
-            <text className={s.trackAxis} x={T.l - 14} y={ty(n) + 4} textAnchor="end">
-              {n}
-            </text>
-          </g>
+      <ul className={s.areas} role="list">
+        {AREAS.map((a) => (
+          <li key={a.id} className={s.area}>
+            <h3 className={s.areaTitle}>{a.title}</h3>
+            <p className={s.areaText}>{a.text}</p>
+            <p className={s.areaList}>{a.items.join("\u00a0· ")}</p>
+          </li>
         ))}
-        <line className={s.trackBefore} x1={T.l} x2={T.w - T.r} y1={ty(4)} y2={ty(4)} />
-        <rect className={s.trackCitedBand} x={tx(CITED)} y={T.t - 4} width={tx(11) - tx(CITED)} height={T.h - T.t - T.b + 8} rx="4" />
-        <path className={s.trackLine} data-track="" d={TRACK} />
-        {STEPS.map((st, k) => (
-          <g key={st.label} data-mark={k}>
-            <circle className={s.trackDot} cx={tx(st.month)} cy={ty(RANKS[st.month])} r="3.5" />
-            <text className={s.trackAxis} x={tx(st.month)} y={T.h - 8} textAnchor="middle">
-              {MONTHS[st.month]}
-            </text>
-          </g>
-        ))}
-        <g data-mark={3}>
-          <circle className={s.trackCited} cx={tx(CITED)} cy={ty(2)} r="8" />
-          <text className={s.trackNote} x={tx(CITED)} y={ty(2) - 16} textAnchor="middle">
-            Cited in the AI answer
-          </text>
-        </g>
-        <text className={`${s.trackAxis} ${s.trackStart}`} x={tx(0)} y={T.h - 8} textAnchor="middle">
-          Jan
-        </text>
-        <text className={s.trackAxis} x={tx(11)} y={T.h - 8} textAnchor="middle">
-          Dec
-        </text>
-        {at !== null && (
-          <g className={s.trackCursor}>
-            <line x1={tx(at)} x2={tx(at)} y1={T.t - 6} y2={T.h - T.b + 4} />
-            <circle cx={tx(at)} cy={ty(RANKS[at])} r="4.5" />
-          </g>
-        )}
-        <rect x={T.l - 16} y={0} width={T.w - T.l + 16} height={T.h} fill="transparent" />
-      </svg>
-    </figure>
+      </ul>
+      <p className={s.sheetFoot}>An SEO lead runs each engagement, with a technical specialist, a content strategist and writers who know your field.</p>
+    </div>
+  );
+}
+
+/** Under the sheet: who the work is not for. */
+export function Fit() {
+  return (
+    <div className={s.scopeFoot}>
+      <div className={s.fit}>
+        <h3 className={s.fitTitle}>Not the right fit if you want</h3>
+        <ul className={s.fitList} role="list">
+          <li>Promised rankings, or a set number of links.</li>
+          <li>
+            Traffic next week. That is <Link href="/services/paid-media">paid media</Link>.
+          </li>
+          <li>Results without changes to your templates or hosting.</li>
+        </ul>
+      </div>
+    </div>
   );
 }

@@ -1,38 +1,43 @@
-/* The /services/seo hero: copy on the left, centred on the product on the
-   right. On a phone the product comes straight after the sentence, so the
-   whole demonstration and its keys are on the first screen; at 320 it comes
-   straight after the headline, with the way in under it. Scale from docs/creative/VISUAL-SYSTEM.md. */
-/* The house light (src/styles/lighting.css), placed above the product: the
-   source its top edge answers, spilling onto the ground behind it so the
-   frame's shadow has something to fall on. */
+/* The /services/seo hero: the headline and the way in on one line, the
+   workspace under them at the container's full width. One light, neutral
+   and soft, falls from above and to the left across the dark ground: it is
+   brightest behind the headline, catches the workspace's near corner and
+   fades toward the far one, where the workspace's shadow falls. On a phone
+   the way in comes before the workspace, both on the first screen. */
 .hero[data-light] {
-  --lx: 70%;
-  --ly: 12%;
-  --la: 0.15;
+  --la: 0;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 62% at 14% -6%, rgb(228 225 219 / 0.13), rgb(228 225 219 / 0.04) 55%, transparent 80%),
+    linear-gradient(156deg, rgb(228 225 219 / 0.05) 0%, transparent 46%),
+    linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.28) 100%);
 }
 .hero {
   overflow: clip;
-  padding: calc(var(--header-h) + clamp(28px, 3.6vw, 52px)) 0 clamp(36px, 4.4vw, 60px);
+  padding: calc(var(--header-h) + clamp(24px, 3vw, 40px)) 0 clamp(48px, 5vw, 72px);
 }
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
   grid-template-areas:
-    ".       product"
-    "h1      product"
-    "lead    product"
-    "actions product"
-    ".       product"
-    ".       note";
-  column-gap: 44px;
+    "h1 lead"
+    "h1 actions"
+    "product product";
+  column-gap: 56px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
 .h1 {
   grid-area: h1;
-  font-size: clamp(2.5rem, 2.22rem + 1.14vw, 3.25rem);
+  align-self: end;
+  font-size: clamp(2.5rem, 2.1rem + 1.7vw, 3.75rem);
   font-weight: 580;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -45,20 +50,18 @@
 }
 .lead {
   grid-area: lead;
-  margin-top: 20px;
-  max-width: 34ch;
-  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
   line-height: 1.5;
   color: var(--k-ink-2);
   text-wrap: pretty;
 }
 .actions {
   grid-area: actions;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  margin-top: 28px;
+  gap: 10px 24px;
 }
 .link {
   display: inline-flex;
@@ -81,83 +84,48 @@
 }
 .product {
   grid-area: product;
-  min-width: 0;
-  /* On a wide screen the product reaches past the column toward the header's edge. */
-  margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2, 96px));
-}
-.note {
-  grid-area: note;
-  margin-top: 12px;
+  margin-top: clamp(32px, 3.4vw, 44px);
 }
 
-@media (max-width: 1159px) {
+@media (max-width: 900px) {
   .wrap {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
     grid-template-areas:
       "h1"
       "lead"
       "actions"
-      "product"
-      "note";
+      "product";
   }
   .lead {
     max-width: 46ch;
-  }
-  .product {
-    max-width: 760px;
-    margin-top: 32px;
-    margin-right: 0;
+    margin-top: 18px;
   }
 }
 @media (max-width: 640px) {
   .hero {
-    padding-top: calc(var(--header-h) + 20px);
-  }
-  .wrap {
-    grid-template-areas:
-      "h1"
-      "lead"
-      "product"
-      "actions"
-      "note";
+    padding-top: calc(var(--header-h) + 18px);
   }
   .lead {
-    margin-top: 12px;
-  }
-  .product {
-    margin-top: 18px;
+    margin-top: 10px;
   }
   .actions {
-    margin-top: 16px;
+    margin-top: 12px;
   }
-  .note {
-    margin-top: 16px;
+  .h1 {
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 2.75rem);
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .product {
+    margin: 22px -6px 0;
   }
 }
-/* 320: each tone keeps its own lines, the product follows the headline and
-   the way in follows the product, so both are on the first screen; the
-   sentence comes after. From 360 the headline keeps two lines and the
-   phone order fits as it is. */
-@media (max-width: 359px) {
-  .hero {
-    padding-top: calc(var(--header-h) + 12px);
-  }
-  .wrap {
-    grid-template-areas:
-      "h1"
-      "product"
-      "actions"
-      "lead"
-      "note";
-  }
-  .product {
-    margin-top: 14px;
-  }
-  .actions {
-    margin-top: 12px;
+@media (max-width: 360px) {
+  .h1 {
+    font-size: 2rem;
   }
   .lead {
-    margin-top: 20px;
+    font-size: 0.9375rem;
   }
 }

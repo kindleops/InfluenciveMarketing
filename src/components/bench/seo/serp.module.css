@@ -1,0 +1,491 @@
+/* Act two: a results page as a searcher sees it, a white sheet lifted off
+   the workspace (its own plain type and colour, no engine's trade dress),
+   under the workspace's rank card. The page moves as a camera would: down
+   to the results while the site climbs, back up to the AI answer when it
+   is cited. */
+.act {
+  position: relative;
+  height: 100%;
+  padding: 22px 0 0 28px;
+  background: radial-gradient(70% 90% at 30% -10%, rgb(255 255 255 / 0.6), transparent 70%);
+}
+.sheet {
+  position: relative;
+  height: 100%;
+  margin-right: 196px;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  color: #1f1f1f;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(21 22 26 / 0.08),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-feature-settings: normal;
+}
+/* The page's foot fades out, as a viewport edge would. */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 36px;
+  background: linear-gradient(rgb(255 255 255 / 0), #fff);
+  pointer-events: none;
+}
+.page {
+  transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.act[data-serp="1"] .page {
+  transform: translateY(var(--down, -220px));
+}
+
+.head {
+  padding: 16px 24px 14px;
+  border-bottom: 1px solid #ececec;
+}
+.box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #d9d9d9;
+  color: #555;
+}
+.box svg {
+  flex: none;
+}
+.q {
+  min-width: 0;
+  font-size: 15px;
+  color: #1f1f1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The right of the page stays clear where the rank card lies over it. */
+.body {
+  padding: 14px 76px 60px 24px;
+}
+
+/* The AI answer: the generated text beside its sources. */
+.answer {
+  padding: 12px 14px 14px;
+  border-radius: 8px;
+  background: #f5f4f1;
+}
+.answerHead {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+.answerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 18px;
+  margin-top: 8px;
+}
+.answerText p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #333;
+}
+.answerText p + p {
+  margin-top: 6px;
+}
+.cited {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cited[data-on] {
+  max-height: 90px;
+  opacity: 1;
+}
+.answerText .cited {
+  margin-top: 0;
+}
+.answerText .cited[data-on] {
+  margin-top: 6px;
+  color: #1f1f1f;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  padding: 1px 9px 1px 2px;
+  border-radius: 999px;
+  background: rgb(47 69 200 / 0.1);
+  color: #2f45c8;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sources {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.source {
+  display: grid;
+  gap: 4px;
+  padding: 7px 10px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e4e2dc;
+  transition: box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.source[data-mine] {
+  box-shadow: 0 0 0 1.5px #2f45c8;
+}
+.srcTitle {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #1f1f1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.srcSite {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: #5c5c5c;
+  white-space: nowrap;
+}
+
+.results {
+  max-width: 600px;
+  margin-top: 10px;
+}
+.row {
+  position: relative;
+  padding: 11px 0;
+}
+.row[data-mine] {
+  margin: 0 -12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgb(47 69 200 / 0.09), rgb(47 69 200 / 0.02));
+  box-shadow: inset 2px 0 0 #2f45c8;
+}
+.rowSite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rowSite .mark {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+.rowSiteText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.rowName {
+  font-size: 13px;
+  color: #1f1f1f;
+}
+.rowUrl {
+  font-size: 12px;
+  color: #5c5c5c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(47 69 200 / 0.45);
+  color: #2f45c8;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.rowTitle {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #23336e;
+}
+.rowSnippet {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4a4a4a;
+}
+
+/* ---- the workspace's rank card, over the sheet's edge ------------------ */
+.tracker {
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  width: 238px;
+  padding: 14px 16px 10px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #fefdfb, var(--c-sheet) 50%, #f3f0e9);
+  color: var(--c-ink);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px var(--c-line),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.tLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-ink-3);
+}
+.tQuery {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.tRank {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.tPos {
+  min-width: 1.3ch;
+  font-size: 48px;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  transition: color 240ms var(--c-ease);
+}
+.tracker[data-up] .tPos {
+  color: var(--c-fix);
+}
+.tPage {
+  display: grid;
+  padding-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--c-ink-3);
+}
+.tPage span:last-child {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--c-ink);
+}
+.spark {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 12px;
+  overflow: visible;
+}
+.sparkFold {
+  stroke: var(--c-line);
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.sparkFlat {
+  fill: none;
+  stroke: var(--c-ink-3);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 240ms var(--c-ease);
+}
+.spark[data-on] .sparkFlat {
+  opacity: 0;
+}
+.sparkLine {
+  fill: none;
+  stroke: var(--c-fix);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 700ms var(--c-ease),
+    opacity 120ms linear;
+}
+.spark[data-on] .sparkLine {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.tRows {
+  margin-top: 10px;
+}
+.tRows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--c-line-2);
+  font-size: 12px;
+}
+.tRows dt {
+  color: var(--c-ink-3);
+}
+.tRows dd {
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 240ms var(--c-ease);
+}
+.tRows dd[data-on] {
+  color: var(--c-fix);
+}
+
+@media (max-width: 1159px) {
+  .act {
+    padding-left: 20px;
+  }
+  .sheet {
+    margin-right: 176px;
+  }
+  .tracker {
+    width: 214px;
+    right: 14px;
+  }
+  .head {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .body {
+    padding-left: 18px;
+    padding-right: 64px;
+  }
+  .answerGrid {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+}
+
+/* Phone: the page as a phone shows it, full width; the rank card rides
+   along its foot as one strip. */
+@media (max-width: 640px) {
+  .act {
+    padding: 10px 10px 0;
+  }
+  .sheet {
+    margin-right: 0;
+  }
+  .head {
+    padding: 10px 12px 8px;
+  }
+  .box {
+    height: 36px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .q {
+    font-size: 13.5px;
+  }
+  .body {
+    padding: 10px 12px 120px;
+  }
+  .answer {
+    padding: 10px 10px 12px;
+  }
+  .answerGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .answerText p {
+    font-size: 13px;
+  }
+  .answerText p:nth-child(2) {
+    display: none;
+  }
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .source {
+    padding: 4px 9px 4px 4px;
+    border-radius: 999px;
+  }
+  .srcTitle {
+    display: none;
+  }
+  .rowTitle {
+    font-size: 15px;
+  }
+  .rowSnippet {
+    display: none;
+  }
+  .tracker {
+    top: auto;
+    left: 18px;
+    right: 18px;
+    bottom: 12px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .tLabel,
+  .tQuery,
+  .spark {
+    display: none;
+  }
+  .tRank {
+    margin: 0;
+    gap: 8px;
+    align-items: center;
+  }
+  .tPos {
+    font-size: 34px;
+  }
+  .tRows {
+    margin: 0;
+  }
+  .tRows div {
+    display: grid;
+    justify-items: end;
+    gap: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tRows div:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .cited,
+  .source,
+  .sparkFlat,
+  .sparkLine,
+  .tPos,
+  .tRows dd {
+    transition: none;
+  }
+}

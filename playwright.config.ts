@@ -36,8 +36,9 @@ export default defineConfig({
       // production deployment; see src/portal/source/index.ts). Phase III
       // suites use a dedicated SQLite file, the labelled test adapters and a
       // fictional company site for the public audit. None of these flags is
-      // ever set on a real deployment.
-      command: `E2E_RUN_ID=${RUN_ID} PORTAL_DATA=fixtures DATABASE_URL=${E2E_DB} INQUIRY_WEBHOOK_URL=http://127.0.0.1:3199/hook-fail MFA_ENFORCEMENT=off AI_PROVIDER=test ALLOW_DEV_SEED=1 AUDIT_TEST_MODE=1 AUDIT_ALLOW_PRIVATE_HOSTS=127.0.0.1:3199 AGREEMENT_TEST_ADAPTER=1 WORKFORCE_ADAPTER=test INSECURE_COOKIES=1 npx next start -p ${PORT}`,
+      // ever set on a real deployment. SEO_LIVE_CHECK=on is a real switch (the
+      // live check on /services/seo); the suite runs with it on.
+      command: `E2E_RUN_ID=${RUN_ID} PORTAL_DATA=fixtures DATABASE_URL=${E2E_DB} INQUIRY_WEBHOOK_URL=http://127.0.0.1:3199/hook-fail MFA_ENFORCEMENT=off AI_PROVIDER=test ALLOW_DEV_SEED=1 AUDIT_TEST_MODE=1 AUDIT_ALLOW_PRIVATE_HOSTS=127.0.0.1:3199 SEO_LIVE_CHECK=on SEO_CHECK_E2E_HOSTS=127.0.0.1:3199 AGREEMENT_TEST_ADAPTER=1 WORKFORCE_ADAPTER=test INSECURE_COOKIES=1 npx next start -p ${PORT}`,
       url: `http://localhost:${PORT}/api/health`,
       reuseExistingServer: false,
       timeout: 120_000,
