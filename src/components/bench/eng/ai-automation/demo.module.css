@@ -1,0 +1,813 @@
+/* /services/ai-automation hero acts, on the frame's warm paper. Colour means
+   something here: the inbox's own red for its mark only; green for what
+   passed a check and for QuickBooks; amber-brown for what goes to a person.
+   Ink on paper otherwise. */
+.inbox,
+.check,
+.approve {
+  --ok: #1f7a4a;
+  --ok-soft: rgb(31 122 74 / 0.1);
+  --hold: #9a4a06;
+  --hold-soft: rgb(154 74 6 / 0.1);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  height: 100%;
+}
+.hideS {
+  display: inline;
+}
+
+/* ---- act one: the inbox ---------------------------------------------------- */
+.inbox {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 0;
+}
+.mailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 52px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--f-line);
+}
+.app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+}
+.addr {
+  font-size: 13px;
+  color: var(--f-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tally {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--f-ink-3);
+  white-space: nowrap;
+}
+.tally b {
+  font-weight: 600;
+  color: var(--f-ink);
+}
+.mail.mail {
+  flex: 1;
+  margin: 0;
+  padding: 6px 12px;
+  list-style: none;
+}
+.msg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 128px 64px;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 11px 12px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background-color 220ms var(--ease);
+}
+.msg + .msg {
+  border-top: 1px solid var(--f-line-2);
+}
+.msg[data-reading] {
+  background: rgb(255 255 255 / 0.66);
+  box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.35);
+}
+.from {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subject {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subject b {
+  font-weight: 560;
+}
+.snippet {
+  color: var(--f-ink-3);
+}
+.file {
+  justify-self: start;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--f-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file:not(:empty) {
+  padding: 1px 8px;
+  border: 1px solid var(--f-line);
+  border-radius: 999px;
+}
+.time {
+  justify-self: end;
+  font-size: 12px;
+  color: var(--f-ink-3);
+}
+/* What the run decided, under the message: settles in as it is read. */
+.verdict {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    height 260ms var(--ease),
+    margin-top 260ms var(--ease),
+    opacity 220ms var(--ease),
+    transform 260ms var(--ease);
+}
+.msg[data-done] .verdict {
+  height: 22px;
+  margin-top: 6px;
+  opacity: 1;
+  transform: none;
+}
+.kind {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--f-ink);
+  color: #f4f1ea;
+  font-size: 12px;
+  font-weight: 560;
+}
+.kind[data-k="Question"] {
+  background: var(--hold);
+}
+.by {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--f-ink-2);
+}
+.by::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 1px;
+  background: var(--f-ink-3);
+  vertical-align: 1px;
+}
+.by[data-by="Model"]::before {
+  border-radius: 50%;
+  background: var(--f-accent);
+}
+.to {
+  font-size: 12px;
+  color: var(--f-ink-3);
+}
+.to::before {
+  content: "→ ";
+}
+.inboxFoot {
+  margin: 0 24px 16px;
+  font-size: 13px;
+  color: var(--f-ink-3);
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+.inboxFoot[data-on] {
+  opacity: 1;
+}
+
+/* ---- act two: the invoice and its checks --------------------------------- */
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.pdfWrap {
+  display: grid;
+  place-items: center;
+  padding: 22px 28px;
+  border-right: 1px solid var(--f-line);
+  background: rgb(21 22 26 / 0.035);
+}
+.pdf {
+  width: 100%;
+  max-width: 470px;
+  padding: 22px 24px 18px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 14px 30px -18px rgb(0 0 0 / 0.4);
+  font-size: 12px;
+  color: #22242a;
+}
+.pdfHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #22242a;
+}
+.pdfVendor {
+  display: grid;
+  gap: 2px;
+}
+.pdfVendor b {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.pdfVendor span,
+.pdfMeta span {
+  color: #55575d;
+}
+.pdfMeta {
+  display: grid;
+  gap: 1px;
+  justify-items: end;
+  text-align: right;
+}
+.pdfMeta b {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.pdfTable {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+.pdfTable th {
+  padding: 5px 0;
+  border-bottom: 1px solid #d9d9dc;
+  font-weight: 600;
+  text-align: left;
+}
+.pdfTable th:not(:first-child),
+.pdfTable td:not(:first-child) {
+  text-align: right;
+  padding-left: 12px;
+  white-space: nowrap;
+}
+.pdfTable td {
+  padding: 5px 0;
+  border-bottom: 1px solid #ededf0;
+}
+.freight td {
+  transition: background-color 260ms var(--ease);
+}
+.freight[data-flag] td {
+  background: var(--hold-soft);
+  color: #6f3504;
+  font-weight: 600;
+}
+.pdfTotal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+/* What the reader is looking at: an outline drawn round it, then gone. */
+.check [data-hl] {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--f-accent);
+  background-color: rgb(47 69 200 / 0.06);
+  transition:
+    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease);
+}
+.pdfVendor,
+.pdfMeta span,
+.pdfTable,
+.pdfTotal {
+  transition:
+    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 24px 20px;
+  min-width: 0;
+}
+.fieldsHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--f-line);
+  font-size: 13px;
+  font-weight: 560;
+}
+.qb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  color: var(--f-ink-3);
+}
+.fieldList.fieldList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.field {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--f-line-2);
+  font-size: 14px;
+}
+.fLabel {
+  font-size: 12px;
+  color: var(--f-ink-3);
+}
+.fRead {
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fCheck {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ok);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease);
+}
+.fCheck svg {
+  flex: none;
+  align-self: center;
+}
+.field:not([data-ok]) .fCheck {
+  color: var(--hold);
+  font-weight: 560;
+}
+.field[data-on] .fCheck {
+  opacity: 1;
+  transform: none;
+}
+.route {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--hold-soft);
+  color: #6f3504;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 260ms var(--ease),
+    transform 260ms var(--ease);
+}
+.route b {
+  font-size: 14px;
+}
+.route[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- act three: approval and the bill ------------------------------------ */
+.approve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 18px 22px;
+  padding: 22px 24px 18px;
+}
+.slack {
+  min-width: 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--f-line-2),
+    0 14px 30px -20px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+.slackTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid #ececee;
+  font-size: 14px;
+}
+.post {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+.bot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #2a2f38;
+  color: #fff;
+  font-weight: 650;
+}
+.postWho {
+  font-size: 14px;
+}
+.appTag {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #ececee;
+  font-size: 12px;
+  color: #55575d;
+}
+.postTime {
+  font-size: 12px;
+  color: #616166;
+}
+.postText {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.postFacts {
+  display: flex;
+  gap: 22px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid #d6d6da;
+  font-size: 13px;
+}
+.postFacts dt {
+  font-size: 12px;
+  color: #616166;
+}
+.postFacts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn,
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d4;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    color 220ms var(--ease),
+    transform 160ms var(--ease);
+}
+.btnPrimary {
+  border-color: #007a5a;
+  background: #007a5a;
+  color: #fff;
+}
+.buttons[data-approved] .btnPrimary {
+  border-color: #d0d0d4;
+  background: #f1f1f3;
+  color: #1f7a4a;
+}
+.who {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #3a3c42;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+}
+.who[data-on] {
+  opacity: 1;
+}
+
+.bill {
+  min-width: 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--f-line-2),
+    0 14px 30px -20px rgb(0 0 0 / 0.45);
+  padding: 14px 18px 14px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 360ms var(--ease),
+    transform 360ms var(--ease);
+}
+.bill[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.billTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #2ca01c;
+  font-size: 15px;
+}
+.billState {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef0ee;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3a3c42;
+}
+.bill[data-on] .billState {
+  background: #e3f3e1;
+  color: #1d6b14;
+}
+.billGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+}
+.billGrid dt {
+  font-size: 12px;
+  color: #616166;
+}
+.billGrid dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 560;
+}
+.billLines {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.billLines td {
+  padding: 6px 0;
+  border-top: 1px solid #ececee;
+}
+.billLines td:last-child {
+  text-align: right;
+}
+.billTotal td {
+  font-weight: 650;
+}
+.attach {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #616166;
+}
+.run {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgb(21 22 26 / 0.05);
+  font-size: 13px;
+  color: var(--f-ink-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+.run b {
+  color: var(--f-ink);
+}
+.run[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.cost {
+  margin-left: auto;
+}
+
+/* ---- tablet and phone ----------------------------------------------------- */
+@media (max-width: 960px) {
+  .msg {
+    grid-template-columns: 140px minmax(0, 1fr) 56px;
+  }
+  .file {
+    display: none;
+  }
+  .pdfWrap {
+    padding: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .hideS {
+    display: none;
+  }
+  .mailTop {
+    height: 44px;
+    padding: 0 14px;
+  }
+  .addr {
+    display: none;
+  }
+  .mail.mail {
+    padding: 2px 4px;
+  }
+  .msg {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 10px 9px;
+    font-size: 13px;
+  }
+  .subject {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .snippet {
+    display: none;
+  }
+  .verdict {
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+  .msg[data-done] .verdict {
+    height: 20px;
+    margin-top: 4px;
+  }
+  .to {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inboxFoot {
+    display: none;
+  }
+
+  .check {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .pdfWrap {
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--f-line);
+  }
+  .pdf {
+    padding: 10px 12px 8px;
+    font-size: 12px;
+  }
+  .pdfTable thead,
+  .pdfTable tbody tr:not(.freight) {
+    display: none;
+  }
+  .pdfTable {
+    margin-top: 6px;
+  }
+  .pdfHead {
+    padding-bottom: 8px;
+  }
+  .pdfVendor span:not(:first-child),
+  .pdfMeta span:nth-of-type(2) {
+    display: none;
+  }
+  .pdfTotal {
+    margin-top: 6px;
+  }
+  .fields {
+    padding: 10px 12px 12px;
+  }
+  .fieldsHead {
+    padding-bottom: 8px;
+  }
+  .fieldsHead > span:first-child {
+    display: none;
+  }
+  .field {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+  .fCheck {
+    grid-column: 2;
+    font-size: 12px;
+  }
+  .route {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .route b {
+    font-size: 13px;
+  }
+
+  .approve {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 10px;
+    padding: 12px;
+  }
+  .slackTop {
+    height: 34px;
+    padding: 0 12px;
+  }
+  .post {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .bot {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .postText {
+    font-size: 13px;
+  }
+  .postFacts {
+    display: none;
+  }
+  .buttons {
+    margin-top: 8px;
+  }
+  .btn:last-child {
+    display: none;
+  }
+  .who {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .bill {
+    padding: 10px 12px;
+  }
+  .billTop {
+    padding-bottom: 6px;
+    font-size: 14px;
+  }
+  .billGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px 10px;
+    margin-top: 8px;
+  }
+  .billGrid div:nth-child(3) {
+    display: none;
+  }
+  .billGrid dd {
+    font-size: 13px;
+  }
+  .billLines tr:not(.billTotal),
+  .attach {
+    display: none;
+  }
+  .billLines {
+    margin-top: 6px;
+  }
+  .run {
+    gap: 2px 14px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .cost {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg,
+  .verdict,
+  .inboxFoot,
+  .fCheck,
+  .route,
+  .btn,
+  .btnPrimary,
+  .who,
+  .bill,
+  .run,
+  .check [data-hl] {
+    transition: none;
+  }
+}
