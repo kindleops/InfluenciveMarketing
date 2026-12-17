@@ -1,0 +1,140 @@
+/* The bench: the products' paper, an index on the left and the chosen piece
+   on the right. On phones the index becomes a wrapping row of 44px choices
+   above the piece. Values from docs/creative/VISUAL-SYSTEM.md. */
+
+.bench {
+  --b-line: rgb(21 22 26 / 0.1);
+  --b-ink: #15161a;
+  --b-ink-2: #3a3c42;
+  --b-ink-3: #5c5e64;
+  --b-on: #15161a;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  border-radius: 14px;
+  color: var(--b-ink);
+  background: linear-gradient(158deg, #fbf9f4, #f4f1ea 40%, #ece7dc);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    24px 44px 90px -50px rgb(0 0 0 / 0.65);
+}
+.index {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-right: 1px solid var(--b-line);
+}
+.choice {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  text-align: left;
+  color: var(--b-ink-2);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--k-ease, ease),
+    color 160ms var(--k-ease, ease);
+}
+.choice:hover {
+  color: var(--b-ink);
+  background: rgb(21 22 26 / 0.04);
+}
+.choice[aria-selected="true"] {
+  color: #f4f5f7;
+  background: var(--b-on);
+}
+.choice:focus-visible {
+  outline: 2px solid #2f45c8;
+  outline-offset: 2px;
+}
+.name {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.note {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--b-ink-3);
+}
+.choice[aria-selected="true"] .note {
+  color: rgb(244 245 247 / 0.74);
+}
+.panel {
+  min-width: 0;
+  padding: 28px 32px 32px;
+  outline: none;
+}
+.panel:focus-visible {
+  box-shadow: inset 0 0 0 2px #2f45c8;
+  border-radius: 0 14px 14px 0;
+}
+.panel:not([hidden]) {
+  animation: in 260ms var(--k-ease, ease) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel:not([hidden]) {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .index {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--b-line);
+  }
+  .choice {
+    padding: 0 14px;
+    align-content: center;
+    border: 1px solid var(--b-line);
+  }
+  .choice[aria-selected="true"] {
+    border-color: var(--b-on);
+  }
+  .note {
+    display: none;
+  }
+  .panel {
+    padding: 20px 18px 22px;
+  }
+  .panel:focus-visible {
+    border-radius: 0 0 14px 14px;
+  }
+}
+
+/* Common pieces inside a panel. */
+.panel h3,
+.panel h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  line-height: 1.25;
+  color: var(--b-ink);
+}
+.panel p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--b-ink-2);
+  text-wrap: pretty;
+}
+.panel p + p {
+  margin-top: 10px;
+}

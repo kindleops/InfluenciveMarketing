@@ -135,7 +135,8 @@ type WorkBase = {
   archetype: string;
   engagement: string;
   disciplines: string[];
-  duration: string;
+  /** Where it stands in time (products and internal builds). Concepts carry none: no timeline is promised. */
+  duration?: string;
   summary: string;
   challenge: string;
   approach: { step: string; detail: string }[];
@@ -357,7 +358,6 @@ export const allWork: WorkItem[] = [
     archetype: "Venture-backed B2B software, post-Series A",
     engagement: "Brand + Web system",
     disciplines: ["Brand", "Web", "Content", "Conversion"],
-    duration: "10–14 weeks",
     summary:
       "For companies whose product has outgrown its brand. We rebuild positioning, identity and the marketing site as one system — so the story sales tells is the story the market sees.",
     challenge:
@@ -389,20 +389,19 @@ export const allWork: WorkItem[] = [
     archetype: "Subscription or DTC business scaling paid spend",
     engagement: "Acquisition + Conversion + Analytics",
     disciplines: ["Growth", "Performance", "Conversion", "Analytics"],
-    duration: "Ongoing · quarterly programs",
     summary:
-      "For companies spending more to grow less. We rebuild measurement first, then connect acquisition, landing experience and lifecycle into one system that learns every week.",
+      "For companies spending more to grow less. We rebuild measurement first, then connect acquisition, landing experience and lifecycle into one system that keeps learning.",
     challenge:
       "Acquisition costs are rising, attribution disagrees with itself, and landing pages are rebuilt for every campaign. Each channel is optimized in isolation, so the whole underperforms.",
     approach: [
       { step: "Diagnose", detail: "Tracking audit, cohort economics and a channel-by-channel contribution model." },
       { step: "Architect", detail: "Measurement plan, server-side tracking and a unified attribution view." },
       { step: "Design", detail: "Modular landing system and offer architecture per audience and intent." },
-      { step: "Optimize", detail: "A weekly experimentation cadence across creative, page and lifecycle." },
+      { step: "Optimize", detail: "A steady run of experiments across creative, page and lifecycle." },
     ],
     system: [
       { name: "Measurement layer", detail: "Server-side events, clean conversion signals and one source of truth." },
-      { name: "Landing system", detail: "A component library for launching tested pages in hours, not weeks." },
+      { name: "Landing system", detail: "A component library for launching tested pages quickly." },
       { name: "Experiment engine", detail: "Hypothesis backlog, prioritization and a shared results library." },
       { name: "Lifecycle flows", detail: "Onboarding, activation and win-back sequences tied to behavior." },
     ],
@@ -421,7 +420,6 @@ export const allWork: WorkItem[] = [
     archetype: "Services firm or marketplace running on manual operations",
     engagement: "Automation + AI + Intelligence",
     disciplines: ["Automation", "AI", "Analytics", "Intelligence"],
-    duration: "3–10 week sprints",
     summary:
       "For companies whose growth is capped by manual work. We design the workflows, AI systems and dashboards that let the same team handle multiples of the volume.",
     challenge:
@@ -429,7 +427,7 @@ export const allWork: WorkItem[] = [
     approach: [
       { step: "Diagnose", detail: "Process mapping, time studies and a ranked automation opportunity map." },
       { step: "Architect", detail: "System design with human checkpoints, fallbacks and audit trails." },
-      { step: "Build", detail: "Workflows, integrations and AI components shipped in weekly increments." },
+      { step: "Build", detail: "Workflows, integrations and AI components shipped in small, tested increments." },
       { step: "Scale", detail: "Monitoring, evaluation and a roadmap for the next layer of automation." },
     ],
     system: [
@@ -438,7 +436,7 @@ export const allWork: WorkItem[] = [
       { name: "Internal copilot", detail: "Answers grounded in company knowledge, with sources." },
       { name: "Live operations view", detail: "Pipeline, capacity and throughput in one dashboard." },
     ],
-    signals: ["Speed to lead", "Hours returned per week", "Qualification accuracy", "Forecast confidence"],
+    signals: ["Speed to lead", "Hours returned to the team", "Qualification accuracy", "Forecast confidence"],
     evidence: [CONCEPT_EVIDENCE],
     visual: "operations",
     accent: "violet",
@@ -451,7 +449,6 @@ export const allWork: WorkItem[] = [
     archetype: "B2B platform with complex workflows",
     engagement: "Product + Design system",
     disciplines: ["Product", "Brand", "Web"],
-    duration: "12–20 weeks",
     summary:
       "For software that has grown feature by feature. We re-architect the experience, build the design system and ship the front-end — so the product feels as considered as the company behind it.",
     challenge:

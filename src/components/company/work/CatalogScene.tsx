@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from "react";
 import type { WorkShot } from "@/content/work";
 import { ShotImg } from "@/components/work/Shot";
 import { useFilm } from "../film";
-import { Browser, PlayButton } from "../Parts";
+import { Browser, PlayButton, Tick } from "../Parts";
 import s from "./catalog.module.css";
 
 /*
@@ -30,7 +30,7 @@ export type CatalogEntry = {
   shot?: WorkShot;
 };
 
-const DELAYS = [2600, 2600, 2600, 2600] as const;
+const DELAYS = [1400, 1400, 1400, 1400] as const;
 
 export function CatalogScene({ entries }: { entries: CatalogEntry[] }) {
   const { beat, last, playing, still, ended, ref, toggle: play, seek } = useFilm(DELAYS);
@@ -60,7 +60,6 @@ export function CatalogScene({ entries }: { entries: CatalogEntry[] }) {
               {entries.map((x, i) => (
                 <li key={x.slug}>
                   <button type="button" className={s.row} aria-pressed={i === at} onClick={() => choose(i)}>
-                    <span className={s.no}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={s.name}>{x.name}</span>
                     <span className={s.kind} data-look={x.look}>
                       {x.kind}
@@ -80,6 +79,18 @@ export function CatalogScene({ entries }: { entries: CatalogEntry[] }) {
             {e.shot ? (
               <div className={s.capture}>
                 <ShotImg shot={e.shot} sizes="(min-width: 1100px) 640px, 92vw" eager={at === 0} className={s.img} />
+              </div>
+            ) : e.look === "built" ? (
+              <div className={s.parts} data-look="checks">
+                <p className={s.partsLabel}>Checks that run against it</p>
+                <ul role="list">
+                  {e.measures.slice(0, 6).map((p, i) => (
+                    <li key={p} style={{ "--i": i } as CSSProperties}>
+                      <Tick done />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : (
               <div className={s.parts} data-look={e.look}>

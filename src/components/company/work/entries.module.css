@@ -75,6 +75,9 @@
   color: var(--k-ink);
 }
 .title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: transparent;

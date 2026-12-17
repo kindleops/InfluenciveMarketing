@@ -33,7 +33,7 @@ export default function WorkPage() {
       name: workName(w),
       kind: WORK_KIND[w.kind].label,
       look: w.kind === "concept" ? "concept" : "built",
-      stage: w.kind === "concept" ? "No client named" : w.duration,
+      stage: w.kind === "concept" ? "No client named" : (w.duration ?? w.stageLabel ?? "In use"),
       archetype: w.archetype,
       parts: w.system.slice(0, 5).map((x) => x.name),
       measures: w.signals,
@@ -50,7 +50,7 @@ export default function WorkPage() {
         crumbs={[{ name: "Work", path: "/work" }]}
         label="Work"
         title={["What we build,", "labeled honestly."]}
-        lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."
+        lead="Our own products, internal builds and engagement concepts. Each entry says what kind it is, where it stands and how it was checked."
         primary={{ label: "Start a project", href: "/start" }}
         secondary={{ label: "Every entry", href: `#work-${groups[0]?.kind ?? "product"}` }}
       >
@@ -61,7 +61,7 @@ export default function WorkPage() {
         const id = `work-${g.kind}`;
         return (
           <Band key={g.kind} id={`group-${g.kind}`} label={id} tight={i > 0}>
-            <Head id={id} title={`${HEADING[g.kind]} · ${String(g.items.length).padStart(2, "0")}`} lead={WORK_KIND[g.kind].note} side />
+            <Head id={id} title={HEADING[g.kind]} lead={WORK_KIND[g.kind].note} side />
             <Entries items={g.items} />
           </Band>
         );
