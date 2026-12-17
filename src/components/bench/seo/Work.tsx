@@ -137,9 +137,15 @@ export function Work({ id }: { id: string }) {
               </button>
             ))}
           </div>
-          <p className={s.activeBody} aria-hidden="true">
-            {STAGES[active].body}
-          </p>
+          {/* On a phone the chosen stage's sentence sits under the keys; all three share one
+              place, so the plan below never moves when the stage changes. */}
+          <div className={s.activeBody} aria-hidden="true">
+            {STAGES.map((st, i) => (
+              <p key={st.term} data-on={active === i ? "" : undefined}>
+                {st.body}
+              </p>
+            ))}
+          </div>
         </div>
 
         <div ref={stack} className={s.stack} data-in={seen ? "" : undefined}>
@@ -148,7 +154,7 @@ export function Work({ id }: { id: string }) {
             const front = depth === 0;
             const step = STEPS[i];
             return (
-              <article
+              <div
                 key={st.term}
                 id={`${id}-sheet-${i}`}
                 role="tabpanel"
@@ -208,7 +214,7 @@ export function Work({ id }: { id: string }) {
                     </svg>
                   </button>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

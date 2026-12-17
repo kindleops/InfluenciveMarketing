@@ -140,8 +140,8 @@
     0 28px 48px -30px rgb(21 22 26 / 0.45);
   transform-origin: 30% 100%;
   transition:
-    transform 480ms var(--w-ease),
-    background-color 480ms var(--w-ease);
+    transform 420ms var(--w-ease),
+    background-color 420ms var(--w-ease);
 }
 .sheet[data-depth="0"] {
   z-index: 3;
@@ -165,7 +165,7 @@
 }
 /* The sheet that comes forward rises a little as it does. */
 .stack[data-in] .sheet[data-depth="0"] {
-  animation: forward 480ms var(--w-ease);
+  animation: forward 420ms var(--w-ease);
 }
 @keyframes forward {
   from {
@@ -288,36 +288,28 @@
   line-height: 1.45;
 }
 .was del {
-  position: relative;
   text-decoration: none;
   color: var(--w-ink-3);
-}
-.was del::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 52%;
-  height: 1.5px;
-  background: var(--w-red);
-  transform-origin: 0 50%;
+  /* The editor's line, drawn as a background so it follows the text across a wrap. */
+  background: linear-gradient(var(--w-red), var(--w-red)) no-repeat 0 58% / 100% 1.5px;
 }
 .now ins {
+  display: inline-block;
   text-decoration: underline;
   text-decoration-color: rgb(179 56 31 / 0.55);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   color: var(--w-ink);
 }
-.stack[data-in] .sheet[data-depth="0"] .was del::after {
-  animation: strike 340ms var(--w-ease) 300ms both;
+.stack[data-in] .sheet[data-depth="0"] .was del {
+  animation: strike 360ms var(--w-ease) 300ms both;
 }
 .stack[data-in] .sheet[data-depth="0"] .now ins {
   animation: write 360ms var(--w-ease) 520ms both;
 }
 @keyframes strike {
   from {
-    transform: scaleX(0);
+    background-size: 0 1.5px;
   }
 }
 @keyframes write {
@@ -326,9 +318,7 @@
     transform: translateY(4px);
   }
 }
-.now ins {
-  display: inline-block;
-}
+
 .show {
   align-self: flex-start;
   display: inline-flex;
@@ -482,12 +472,20 @@
     display: none;
   }
   .activeBody {
-    display: block;
+    display: grid;
     margin-top: 4px;
     font-size: 0.9375rem;
     line-height: 1.55;
     color: var(--w-ink-2);
     text-wrap: pretty;
+  }
+  .activeBody p {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .activeBody p[data-on] {
+    visibility: visible;
+    animation: write 260ms var(--w-ease) both;
   }
   .stack {
     padding: 18px 14px 0 0;
@@ -563,7 +561,8 @@
     transition: none !important;
   }
   .stack[data-in] .sheet[data-depth="0"],
-  .stack[data-in] .sheet[data-depth="0"] .was del::after,
+  .stack[data-in] .sheet[data-depth="0"] .was del,
+  .activeBody p[data-on],
   .stack[data-in] .sheet[data-depth="0"] .now ins {
     animation: none;
   }
