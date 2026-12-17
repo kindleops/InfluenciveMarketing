@@ -7,11 +7,13 @@ import { answersForService, publishedCombos, resolveRelated } from "@/seo/regist
  * /services/paid-media: the benchmark page and its creative review board,
  * held to the same contract as the service demonstrations in demos.spec.ts
  * (which covered this page's shell demo until the benchmark replaced it):
- * server-rendered, plays once in view without moving the page, honours
- * reduced motion, steps by pointer and keyboard, fits a phone, has no
+ * server-rendered, plays once in view without moving the page, rests on
+ * the result with reduced motion, steps by pointer and keyboard, fits a
+ * phone's first screen with its control and sentence, has no
  * accessibility violations and logs no errors. Plus what the page must keep
  * from the shared template: metadata, the three JSON-LD blocks, the registry
  * FAQ, the onward links, the intake link and the nested industry routes.
+ * And the page's own lower half: the monthly account on the paper section.
  */
 
 const URL = "/services/paid-media";
@@ -37,7 +39,7 @@ async function open(page: Page) {
 }
 
 const board = (page: Page) => page.getByRole("region", { name: "Creative review for Hesper" });
-const stage = (page: Page, name: string) => board(page).getByRole("group", { name: "Campaign stage" }).getByRole("radio", { name });
+const stage = (page: Page, name: string) => board(page).getByRole("group", { name: "Campaign week" }).getByRole("radio", { name });
 
 async function axeViolations(page: Page) {
   // Contrast is judged on the resting colours, not on a frame part-way through a control's colour change.
@@ -51,7 +53,7 @@ async function axeViolations(page: Page) {
 }
 
 test.describe("paid media benchmark", () => {
-  test("server HTML carries the page, the board at launch, the FAQ, the structured data and the links", async ({ request }) => {
+  test("server HTML carries the page, the board at week 1, the account, the FAQ, the structured data and the links", async ({ request }) => {
     const res = await request.get(URL);
     expect(res.status()).toBe(200);
     const html = await res.text();
@@ -69,6 +71,13 @@ test.describe("paid media benchmark", () => {
     for (const figure of ["$46.90", "$24.60", "$29.50", "$31.25"]) expect(html, figure).toContain(figure);
     expect(html).toContain("Golden hour,");
     expect(html).toContain("Hesper Sparkling Citrus | No Sugar, Real Peel");
+    // The control reads as dates in a product, not as a process.
+    for (const week of ["Week 1", "Week 3", "Week 6"]) expect(html, week).toContain(`<span>${week}</span>`);
+    for (const word of [">Launch<", ">Learn<", ">Scale<"]) expect(html, word).not.toContain(word);
+    // The lower page's artefact: the month's account, platforms' claims against the orders, and the sums agree.
+    expect(html).toMatch(/Ad platforms grade <span[^>]*>their own homework.<\/span>/);
+    expect(html).toContain('aria-label="Hesper, paid media account for August"');
+    for (const figure of ["$55,800", "2,790", "$20.00", "2,106", "$26.50", "684 claimed purchases were counted by both platforms"]) expect(html, figure).toContain(figure);
     // The shared demo shell is gone from this page, and the example is disclosed once.
     expect(html.split('data-demo=""').length - 1).toBe(0);
     const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
@@ -100,7 +109,7 @@ test.describe("paid media benchmark", () => {
     expect((await request.get("/services/paid-media/not-an-industry")).status()).toBe(404);
   });
 
-  test("the board moves once from Launch to Learn in view, without layout shift, and logs no errors", async ({ page }) => {
+  test("the board moves once from week 1 to week 3 in view, without layout shift, and logs no errors", async ({ page }) => {
     const problems = watchConsole(page);
     await page.addInitScript(() => {
       (window as unknown as { __shift: number }).__shift = 0;
@@ -113,14 +122,14 @@ test.describe("paid media benchmark", () => {
     await expect(b).toBeInViewport();
     const box1 = await b.boundingBox();
     // Seen: the weakest ad gives up budget and a new cut replaces it.
-    await expect(stage(page, "Learn")).toBeChecked({ timeout: 4000 });
+    await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$160 a day");
     await expect(b.getByRole("group", { name: "Story" })).toContainText("Still learning");
     await expect(b.getByRole("group", { name: "Feed post" })).toContainText("$640 a day");
     await expect(b.getByRole("img", { name: /^Story ad, new cut/ })).toBeVisible();
     // It rests there: nothing loops.
     await page.waitForTimeout(2500);
-    await expect(stage(page, "Learn")).toBeChecked();
+    await expect(stage(page, "Week 3")).toBeChecked();
     const box2 = await b.boundingBox();
     expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "board height is stable while it plays").toBeLessThan(2);
     const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
@@ -134,7 +143,7 @@ test.describe("paid media benchmark", () => {
     const b = board(page);
     const box1 = await b.boundingBox();
 
-    await stage(page, "Scale").check();
+    await stage(page, "Week 6").check();
     await expect(b).toHaveAttribute("data-stage", "scale");
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$520 a day");
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$26.30 per purchase");
@@ -142,31 +151,52 @@ test.describe("paid media benchmark", () => {
     await expect(b.getByRole("group", { name: "Search ad" })).toContainText("New headline");
     await expect(b.getByText("$1,800 a day")).toBeVisible();
     await expect(b.getByText("$26.50 per purchase")).toBeVisible();
+    // The day's budget is one bar split three ways: the shares follow the spend and fill the bar.
+    await page.waitForTimeout(700);
+    const shares = await b.locator('[aria-hidden="true"] > span[data-slot]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    const track = await b.locator('[aria-hidden="true"]:has(> span[data-slot])').evaluate((e) => e.getBoundingClientRect().width);
+    expect(shares).toHaveLength(3);
+    expect(Math.abs(shares.reduce((x, y) => x + y, 0) - track), "the shares fill the bar").toBeLessThanOrEqual(3);
+    expect(Math.abs(shares[1] / track - 860 / 1800), "the feed post's share").toBeLessThan(0.02);
 
     // Arrow keys move between stages, as in any radio group.
-    await stage(page, "Scale").focus();
+    await stage(page, "Week 6").focus();
     await page.keyboard.press("ArrowLeft");
-    await expect(stage(page, "Learn")).toBeChecked();
+    await expect(stage(page, "Week 3")).toBeChecked();
     await expect(b.getByRole("group", { name: "Story" })).toContainText("Still learning");
     await page.keyboard.press("ArrowLeft");
-    await expect(stage(page, "Launch")).toBeChecked();
+    await expect(stage(page, "Week 1")).toBeChecked();
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$46.90 per purchase");
     await expect(b.getByRole("img", { name: /^Story ad, first cut/ })).toBeVisible();
     await expect(b.getByText("$31.25 per purchase")).toBeVisible();
 
     // Chosen by the visitor, it stays chosen: the opening sequence does not take over.
     await page.waitForTimeout(1500);
-    await expect(stage(page, "Launch")).toBeChecked();
+    await expect(stage(page, "Week 1")).toBeChecked();
     const box2 = await b.boundingBox();
     expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "board height is stable across stages").toBeLessThan(2);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
+  test("the account settles when seen: the platforms' claim shrinks to the purchases found in the orders", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const found = page.locator('#account [style*="--found"]');
+    const ratio = () => found.evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);
+    await page.locator("#account").scrollIntoViewIfNeeded();
+    await page.locator('#account article[aria-label^="Hesper"]').evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await expect.poll(ratio, { timeout: 3000 }).toBeCloseTo(2106 / 2790, 2);
+    // Pointing at the orders line quiets the claim.
+    await page.locator("#account tbody").nth(1).hover();
+    await expect.poll(() => page.locator("#account tbody").first().evaluate((e) => Number(getComputedStyle(e).opacity))).toBeLessThan(0.6);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
   test("no accessibility violations in the page body, in every stage", async ({ page }) => {
     await open(page);
-    await expect(stage(page, "Learn")).toBeChecked({ timeout: 4000 });
+    await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
     expect(await axeViolations(page)).toEqual([]);
-    await stage(page, "Scale").check();
+    await stage(page, "Week 6").check();
     await page.waitForTimeout(700);
     expect(await axeViolations(page)).toEqual([]);
   });
@@ -174,17 +204,26 @@ test.describe("paid media benchmark", () => {
 
 test.describe("paid media benchmark · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  test("nothing plays on its own; the stages still work and change at once", async ({ page }) => {
+  test("the board rests on the result at once, nothing plays, and the weeks change at once", async ({ page }) => {
     await open(page);
     const b = board(page);
+    // The result, not the starting point: week 3, with the recut live and the budget moved.
+    await expect(stage(page, "Week 3")).toBeChecked({ timeout: 500 });
+    await expect(b.getByRole("group", { name: "Feed post" })).toContainText("$640 a day");
+    await expect(b.getByRole("img", { name: /^Story ad, new cut/ })).toBeVisible();
     await page.waitForTimeout(1800);
-    await expect(stage(page, "Launch")).toBeChecked();
-    await expect(b.getByRole("group", { name: "Story" })).toContainText("$46.90 per purchase");
+    await expect(stage(page, "Week 3")).toBeChecked();
     expect(await axeViolations(page)).toEqual([]);
-    await stage(page, "Scale").check();
+    await stage(page, "Week 1").check();
+    await expect(b.getByRole("group", { name: "Story" })).toContainText("$46.90 per purchase", { timeout: 300 });
+    await stage(page, "Week 6").check();
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$26.30 per purchase", { timeout: 300 });
     await expect(b.getByRole("img", { name: /^Story ad, new cut/ })).toBeVisible();
     expect(await axeViolations(page)).toEqual([]);
+    // The account is already settled, before it is ever seen.
+    const found = page.locator('#account [style*="--found"]');
+    const ratio = await found.evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);
+    expect(ratio).toBeCloseTo(2106 / 2790, 2);
   });
 });
 
@@ -210,9 +249,12 @@ test.describe("paid media benchmark · phone", () => {
     await expect(b.getByRole("group", { name: "Story" })).toBeHidden();
     await shown.getByRole("radio", { name: "Search ad" }).check();
     await expect(b.getByRole("group", { name: "Search ad" })).toContainText("Sponsored");
+    // The search ad keeps its query on a phone, and its thumbnail is a results card, not a lone icon.
+    await expect(b.getByRole("group", { name: "Search ad" }).getByText("sparkling water no sugar")).toBeVisible();
+    await expect(shown.locator('[data-slot="search"] svg rect')).not.toHaveCount(0);
 
     // Controls are thumb-sized and still step the board.
-    for (const name of ["Launch", "Learn", "Scale"]) {
+    for (const name of ["Week 1", "Week 3", "Week 6"]) {
       const r = (await stage(page, name).boundingBox())!;
       expect(Math.min(r.width, r.height), `${name} target`).toBeGreaterThanOrEqual(44);
     }
@@ -220,7 +262,7 @@ test.describe("paid media benchmark · phone", () => {
       const r = (await shown.getByRole("radio", { name }).boundingBox())!;
       expect(Math.min(r.width, r.height), `${name} thumbnail target`).toBeGreaterThanOrEqual(44);
     }
-    await stage(page, "Scale").check();
+    await stage(page, "Week 6").check();
     await expect(b.getByRole("group", { name: "Search ad" })).toContainText("$420 a day");
     expect((await b.boundingBox())!.height, "board height is stable across ads and stages").toBeLessThanOrEqual(560);
     expect(problems, problems.join("\n")).toEqual([]);
@@ -228,7 +270,7 @@ test.describe("paid media benchmark · phone", () => {
 
   test("no accessibility violations on a phone", async ({ page }) => {
     await open(page);
-    await expect(stage(page, "Learn")).toBeChecked({ timeout: 4000 });
+    await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
     expect(await axeViolations(page)).toEqual([]);
   });
 
@@ -239,6 +281,40 @@ test.describe("paid media benchmark · phone", () => {
       await open(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
       expect((await board(page).boundingBox())!.height).toBeLessThanOrEqual(560);
+      await ctx.close();
+    });
+  }
+
+  // The whole demonstration, its week control and its sentence included, is on the first screen.
+  for (const width of [320, 375, 390, 430]) {
+    test(`the board, its control and its sentence sit in the first screen at ${width}px`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+      const page = await ctx.newPage();
+      await open(page);
+      const b = board(page);
+      const fits = async () => {
+        const box = (await b.boundingBox())!;
+        expect(box.y, "board top").toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height, "board bottom inside 844px").toBeLessThanOrEqual(844);
+        for (const name of ["Week 1", "Week 3", "Week 6"]) {
+          const r = (await stage(page, name).boundingBox())!;
+          expect(r.y + r.height, `${name} control inside the first screen`).toBeLessThanOrEqual(844);
+        }
+        const note = (await b.locator("p[aria-live]").boundingBox())!;
+        expect(note.y + note.height, "the sentence inside the first screen").toBeLessThanOrEqual(844);
+      };
+      await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
+      await fits();
+      // Every ad and every week keeps the same footprint.
+      const shown = b.getByRole("group", { name: "Ad shown" });
+      for (const ad of ["Feed post", "Search ad"]) {
+        await shown.getByRole("radio", { name: ad }).check();
+        for (const week of ["Week 1", "Week 6"]) {
+          await stage(page, week).check();
+          await fits();
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
       await ctx.close();
     });
   }

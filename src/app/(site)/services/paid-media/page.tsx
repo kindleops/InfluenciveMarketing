@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { MonthlyAccount } from "@/components/benchmarks/paid-media/MonthlyAccount";
 import { PaidMediaHero } from "@/components/benchmarks/paid-media/PaidMediaHero";
-import { Close, Faq, OnwardGroups, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
+import a from "@/components/benchmarks/paid-media/account.module.css";
+import { Close, Faq, Onward, OnwardGroups, Page, Section, Steps } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
@@ -17,48 +19,52 @@ import { pageMetadata } from "@/seo/site";
  * so /services/paid-media/<industry> still resolves through
  * services/[slug]/[industry], unchanged.
  *
+ * The registry's engagement terms (retainer, initial term) are not shown:
+ * the page makes no commercial commitment.
+ *
  * Kept from the template, from the same registry entry: title, description
  * and canonical; the Service, BreadcrumbList and FAQPage JSON-LD; the FAQs,
  * word for word; /start?need=; and the links to the industry pages, the
  * related pages and the answers.
+ *
+ * Below the hero the page has its own shape: the argument on the paper
+ * section beside the monthly account it produces, then how an engagement
+ * runs, the questions and the onward index.
  *
  * Restore the template for this URL by deleting this folder.
  */
 
 const SLUG = "paid-media";
 
-const OUTCOMES = [
-  {
-    title: "Ads people stop for",
-    body: "A standing supply of concepts, hooks and formats, made by our designers or briefed to your team, so a fresh ad is ready before the current one tires.",
-  },
-  {
-    title: "Spend you can trace",
-    body: "What the platforms claim is checked against your CRM or order data. The number you steer by is revenue you can find in your own books.",
-  },
-  {
-    title: "Tests that build on each other",
-    body: "Every round starts with a written guess and ends in a shared log. The next test starts from what the last one settled, not from a hunch.",
-  },
+const CHANNELS = [
+  { name: "Search and shopping", body: "Google Ads and Microsoft Ads, judged on new customers, not on people already searching for your name." },
+  { name: "Social", body: "Meta, TikTok and LinkedIn, chosen by where your buyers spend their attention." },
 ];
 
 const STEPS = [
   {
     when: "At the start",
     title: "Audit the account",
-    body: "We read the structure, tracking and creative history, then reconcile platform conversions against your CRM so everyone knows how far the numbers disagree.",
+    body: "We read the structure, tracking and creative history, and check what each platform claims against your orders.",
   },
   {
-    when: "First quarter",
+    when: "Then",
     title: "Fix the signal, then test",
-    body: "Platforms are sent the conversions that matter, qualified leads or margin. Creative and audience tests run in planned rounds, with holdouts where volume allows.",
+    body: "We send the platforms the conversions that matter: qualified leads or margin. Our designers make the ads for each round of tests, and every result is logged.",
   },
   {
     when: "Every week after",
     title: "Move the money",
-    body: "Budget shifts toward what holds up under testing. You get pacing weekly and, each month, a plain account of what the spend bought.",
+    body: "Budget moves toward what holds up. You get pacing every week and, each month, an account like the one above.",
   },
 ];
+
+/** Registry titles mix title case and sentence case; the index reads in sentence case. Acronyms and brand forms stay. */
+const sentence = (t: string) =>
+  t
+    .split(" ")
+    .map((w, i) => (i === 0 ? w : w.split("-").map((p) => (/^[A-Z][a-z]+$/.test(p) ? p.toLowerCase() : p)).join("-")))
+    .join(" ");
 
 export function generateMetadata(): Metadata {
   const p = serviceBySlug(SLUG);
@@ -77,10 +83,10 @@ export default function PaidMediaServicePage() {
   const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${encodeURIComponent(path)}`;
   const linked = resolveRelated(p.related, path);
   const industries = [
-    ...combosFor({ service: p.slug }).map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: `${p.name} for ${industryBySlug(c.industry)!.name}` })),
-    ...linked.filter((e) => e.kind === "industry").map((e) => ({ href: e.path, label: `${e.title} overview` })),
+    ...combosFor({ service: p.slug }).map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: sentence(`${p.name} for ${industryBySlug(c.industry)!.name}`) })),
+    ...linked.filter((e) => e.kind === "industry").map((e) => ({ href: e.path, label: sentence(`${e.title} overview`) })),
   ];
-  const related = linked.filter((e) => e.kind !== "industry").map((e) => ({ href: e.path, label: e.title }));
+  const related = linked.filter((e) => e.kind !== "industry").map((e) => ({ href: e.path, label: sentence(e.title) }));
   const answers = answersForService(p.slug).map((a) => ({ href: `/answers/${a.slug}`, label: a.question }));
 
   return (
@@ -92,19 +98,43 @@ export default function PaidMediaServicePage() {
       <Page>
         <PaidMediaHero start={start} />
 
-        <Section id="outcomes" title="What you get">
-          <Outcomes items={OUTCOMES} />
+        <Section id="account" paper>
+          <div className={a.spread}>
+            <div className={a.intro}>
+              <h2 id="account-title" className={a.h2}>
+                Ad platforms grade <span className={a.serif}>their own homework.</span>
+              </h2>
+              <p className={a.body}>
+                Each platform counts the sales it can claim, and one order is often claimed twice. We check every claim against your orders and steer by what is really there.
+              </p>
+            </div>
+            <div className={a.doc}>
+              <MonthlyAccount />
+            </div>
+            <div className={a.more}>
+              <dl className={a.channels}>
+                {CHANNELS.map((c) => (
+                  <div key={c.name}>
+                    <dt>{c.name}</dt>
+                    <dd>{c.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={a.honest}>We won’t write a return on ad spend into a contract. We will show you, every month, what the spend bought.</p>
+            </div>
+          </div>
         </Section>
 
-        <Section id="how" title="How it runs" paper lead={`${p.engagement.model}. ${p.engagement.duration}.`}>
+        <Section id="how" title="How it runs">
           <Steps items={STEPS} />
         </Section>
 
         <Section id="faq" title="Questions">
           <Faq faqs={p.faqs} />
+          <Onward links={[{ label: "Work out the most you can pay for a click", href: "/research/paid-search-economics-high-ticket-services" }]} />
         </Section>
 
-        <Section id="more" title="Keep reading">
+        <Section id="more" title="More on paid media">
           <OnwardGroups
             groups={[
               { label: "By industry", links: industries },
