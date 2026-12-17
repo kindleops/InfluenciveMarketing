@@ -13,11 +13,6 @@ export function FrontEndPanel() {
     <div className={s.panel} aria-hidden="true">
       <div className={s.browser}>
         <div className={s.bar}>
-          <span className={s.lights}>
-            <i />
-            <i />
-            <i />
-          </span>
           <span className={s.url}>app.yourcompany.com/overview</span>
         </div>
         <div className={s.app}>
@@ -38,10 +33,10 @@ export function FrontEndPanel() {
             </div>
             <div className={s.cards}>
               {[
-                ["Open requests", "Example"],
-                ["Handled by agents", "Example"],
-                ["Waiting on review", "Example"],
-              ].map(([k, v], i) => (
+                "Open requests",
+                "Handled by agents",
+                "Waiting on review",
+              ].map((k, i) => (
                 <div key={k} className={s.card} style={{ "--i": i } as CSSProperties}>
                   <span>{k}</span>
                   <span className={s.bars}>
@@ -49,7 +44,6 @@ export function FrontEndPanel() {
                       <i key={j} style={{ height: `${h - i * 9}%`, "--j": j } as CSSProperties} />
                     ))}
                   </span>
-                  <small>{v}</small>
                 </div>
               ))}
             </div>

@@ -13,13 +13,10 @@ import styles from "./HomeClose.module.css";
  */
 export function HomeClose() {
   return (
-    <section className={styles.cta} aria-labelledby="cta-title" data-chapter="10|Start a project">
+    <section className={styles.cta} aria-labelledby="cta-title">
 
       <div className="container">
         <div className={styles.inner}>
-          <p className={styles.eyebrow} data-reveal="fade">
-            Start a project
-          </p>
           <SplitText
             as="h2"
             id="cta-title"
@@ -49,7 +46,7 @@ export function HomeClose() {
               ))}
             </ul>
             <div className={styles.askFoot}>
-              <span>About three minutes — and everything we need for a genuinely useful first conversation.</span>
+              <span>About three minutes, and we have what we need for a useful first conversation.</span>
               <Button href="/start" arrow magnetic>
                 Start a Project
               </Button>

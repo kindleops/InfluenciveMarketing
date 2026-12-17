@@ -157,18 +157,22 @@ export function AnswerChat({
   );
 }
 
-/** Related questions: open one and its full answer is there at once. */
-export function StreamFaqs({ faqs }: { faqs: { q: string; a: string }[] }) {
+/**
+ * Related questions: open one and its full answer is there at once.
+ * `orb` (default on) shows the animated orb beside each answer; the homepage
+ * turns it off and shows the answer as plain text.
+ */
+export function StreamFaqs({ faqs, orb = true }: { faqs: { q: string; a: string }[]; orb?: boolean }) {
   return (
     <ul className={s.faqs} role="list">
       {faqs.map((f) => (
-        <StreamFaq key={f.q} q={f.q} a={f.a} />
+        <StreamFaq key={f.q} q={f.q} a={f.a} orb={orb} />
       ))}
     </ul>
   );
 }
 
-function StreamFaq({ q, a }: { q: string; a: string }) {
+function StreamFaq({ q, a, orb }: { q: string; a: string; orb: boolean }) {
   return (
     <li>
       <details className={`glass ${s.faq}`} data-level="2" data-liquid="">
@@ -176,8 +180,8 @@ function StreamFaq({ q, a }: { q: string; a: string }) {
           <span className={s.faqQ}>{q}</span>
           <i aria-hidden="true" />
         </summary>
-        <div className={s.faqA}>
-          <Orb size={26} />
+        <div className={s.faqA} data-plain={orb ? undefined : ""}>
+          {orb && <Orb size={26} />}
           <p>{a}</p>
         </div>
       </details>

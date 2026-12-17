@@ -141,25 +141,80 @@ test.describe("home page", () => {
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
   });
 
-  test("the automation theater plays, switches flows and pauses", async ({ page }) => {
+  test("the automation theater plays a flow once, switches flows and pauses", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
     await theater.scrollIntoViewIfNeeded();
-    const log = theater.locator("[class*='log'] ol li");
-    // The run advances on its own: the log fills as events land.
-    await expect.poll(() => log.count(), { timeout: 15_000 }).toBeGreaterThan(2);
-    // Choosing a flow restarts the scene on that flow.
+    // The homepage theater is the compact one: no run log, so progress is read
+    // from the step cards on the track (each card is idle, active or done).
+    const done = theater.locator("[class*='node'][data-state='done']");
+    const steps = theater.locator("[class*='node'][data-state]");
+    // The run advances on its own…
+    await expect.poll(() => done.count(), { timeout: 15_000 }).toBeGreaterThan(2);
+    // …plays the flow once, and rests on its result instead of moving on to the next flow.
+    await expect(theater).toHaveAttribute("data-done", "true", { timeout: 15_000 });
+    expect(await done.count()).toBe(await steps.count());
     const scenes = theater.getByRole("group", { name: "Automation examples" });
+    await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
+    // Choosing a flow restarts the scene on that flow.
     await scenes.getByRole("button", { name: /Ticket to resolution/ }).click();
     await expect(scenes.getByRole("button", { name: /Ticket to resolution/ })).toHaveAttribute("aria-pressed", "true");
     await expect(theater.locator("[class*='flowTitle']")).toHaveText("Ticket to resolution");
     // Pause holds the frame.
     await theater.getByRole("button", { name: "Pause the examples" }).click();
-    const held = await log.count();
+    const held = await done.count();
     await page.waitForTimeout(2500);
-    expect(await log.count()).toBe(held);
+    expect(await done.count()).toBe(held);
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
+    // No typing or cursor effects, and no window-control dots, on the homepage screens.
+    await expect(theater.locator("[data-typing]")).toHaveCount(0);
+    await expect(theater.locator("[class*='lights']")).toHaveCount(0);
+  });
+
+  test("first frames are complete, the page carries one disclosure, and the phone can step the hero run", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    // The hero run starts with its objective already written: nothing types itself.
+    const engine = page.getByRole("group", { name: /Example run/ });
+    await expect(engine.locator("[class*='caret']")).toHaveCount(0);
+    await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.");
+    // The run plays through once and rests on its outcome.
+    const stages = page.getByRole("list", { name: "Stages of the run" });
+    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 25_000 });
+    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible({ timeout: 5_000 });
+    await page.waitForTimeout(1500);
+    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
+    // One disclosure for the whole page; no repeated "illustrative" captions, no section numbers.
+    const main = page.locator("main");
+    await expect(main.getByText(/^Example data\./)).toHaveCount(1);
+    await expect(main.getByText(/illustrative|not a screenshot/i)).toHaveCount(0);
+    await expect(main.locator("[class*='stepNum'], [class*='tabNum']")).toHaveCount(0);
+    // FAQ answers are there the moment a question opens (no streaming).
+    const faq = page.locator("section[aria-labelledby='faq-title'] details").first();
+    await faq.locator("summary").click();
+    await expect(faq.locator("p")).toContainText("AI agents that work inside your tools");
+
+    // On a phone the nine stage segments give way to two full-size step buttons.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const next = page.getByRole("button", { name: "Next stage" });
+    const prev = page.getByRole("button", { name: "Previous stage" });
+    await next.scrollIntoViewIfNeeded();
+    await expect(next).toBeVisible();
+    await page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Permissions" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
+    await next.click();
+    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Execute" })).toHaveAttribute("aria-current", "step");
+    await prev.click();
+    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Permissions" })).toHaveAttribute("aria-current", "step");
+    const box = await next.boundingBox();
+    expect(Math.round(box!.width)).toBeGreaterThanOrEqual(44);
+    expect(Math.round(box!.height)).toBeGreaterThanOrEqual(40); // 44px, less the frame's scroll-linked scale while it rises
   });
 
   test("the services menu opens from the header", async ({ page }) => {
