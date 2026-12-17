@@ -89,11 +89,11 @@ function Nets({ nets }: { nets: Net[] }) {
   );
 }
 
-function PostCard({ p, uid, state }: { p: Post; uid: string; state?: "new" | "pending" | "ok" }) {
+function PostCard({ p, state }: { p: Post; state?: "new" | "pending" | "ok" }) {
   return (
     <div className={s.post} style={{ "--series": SERIES[p.series].color } as React.CSSProperties} data-state={state}>
       <span className={s.thumb}>
-        <Plant kind={p.plant} wall={p.wall} uid={uid} />
+        <Plant kind={p.plant} wall={p.wall} />
       </span>
       <span className={s.postText}>
         <span className={s.postTime}>{p.time}</span>
@@ -118,13 +118,13 @@ function CalendarAct({ beat }: { beat: number }) {
           Ideas <span>{dropped ? 2 : 3}</span>
         </p>
         <div className={s.idea} data-gone={beat >= 1 ? "" : undefined}>
-          <PostCard p={{ ...DRAGGED, time: "Draft" }} uid="sc-i0" />
+          <PostCard p={{ ...DRAGGED, time: "Draft" }} />
         </div>
         <div className={s.idea}>
-          <PostCard p={{ day: 0, time: "Draft", series: "arrivals", plant: "cactus", wall: "sand", nets: ["instagram"], title: "Desert shelf restock" }} uid="sc-i1" />
+          <PostCard p={{ day: 0, time: "Draft", series: "arrivals", plant: "cactus", wall: "sand", nets: ["instagram"], title: "Desert shelf restock" }} />
         </div>
         <div className={s.idea}>
-          <PostCard p={{ day: 0, time: "Draft", series: "repot", plant: "shelf", wall: "mist", nets: ["tiktok"], title: "Shop tour, one take" }} uid="sc-i2" />
+          <PostCard p={{ day: 0, time: "Draft", series: "repot", plant: "shelf", wall: "mist", nets: ["tiktok"], title: "Shop tour, one take" }} />
         </div>
         <ul className={s.legend} role="list" aria-label="Series">
           {(Object.keys(SERIES) as Series[]).map((k) => (
@@ -146,11 +146,11 @@ function CalendarAct({ beat }: { beat: number }) {
             <div key={d} className={s.day} data-today={i === 3 ? "" : undefined}>
               <p className={s.dayName}>{d}</p>
               {WEEK.filter((p) => p.day === i).map((p) => (
-                <PostCard key={p.title} p={p} uid={`sc-w${i}`} state={p.pending ? (approved ? "ok" : "pending") : undefined} />
+                <PostCard key={p.title} p={p} state={p.pending ? (approved ? "ok" : "pending") : undefined} />
               ))}
               {i === 3 && (
                 <div className={s.slot} data-filled={dropped ? "" : undefined} data-over={dragging ? "" : undefined}>
-                  {dropped ? <PostCard p={DRAGGED} uid="sc-drop" state="new" /> : <span>11:30 AM · best time</span>}
+                  {dropped ? <PostCard p={DRAGGED} state="new" /> : <span>11:30 AM · best time</span>}
                 </div>
               )}
             </div>
@@ -158,7 +158,7 @@ function CalendarAct({ beat }: { beat: number }) {
         </div>
       </div>
       <div className={s.ghost} data-on={dragging ? "" : undefined} aria-hidden="true">
-        <PostCard p={{ ...DRAGGED, time: "Draft" }} uid="sc-ghost" />
+        <PostCard p={{ ...DRAGGED, time: "Draft" }} />
         <svg className={s.hand} width="16" height="18" viewBox="0 0 16 18">
           <path d="M1.5 1.5v13.2l3.6-3.3 2.4 5.3 2.4-1.1-2.4-5.2h5z" fill="#1b1b1d" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
         </svg>
@@ -199,7 +199,7 @@ function ComposeAct({ beat }: { beat: number }) {
         </div>
         <div className={s.media}>
           <span className={s.mediaTile}>
-            <Plant kind="monstera" wall="sage" uid="sc-m" />
+            <Plant kind="monstera" wall="sage" />
             <em>0:28</em>
           </span>
           <span className={s.mediaMeta}>
@@ -275,7 +275,7 @@ function InstagramPreview() {
         <span className={s.igMore}>···</span>
       </p>
       <span className={s.igMedia}>
-        <Plant kind="monstera" wall="sage" uid="sc-ig" />
+        <Plant kind="monstera" wall="sage" />
         <span className={s.reel} />
       </span>
       <p className={s.igActions}>
@@ -302,7 +302,7 @@ function InstagramPreview() {
 function TikTokPreview() {
   return (
     <div className={s.tt} key="tt">
-      <Plant kind="monstera" wall="ink" uid="sc-tt" />
+      <Plant kind="monstera" wall="ink" />
       <p className={s.ttTop}>
         <span>Following</span>
         <b>For You</b>

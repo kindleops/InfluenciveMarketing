@@ -95,7 +95,7 @@ export function SeriesGrid() {
             const dim = on !== null && on !== g.key;
             return (
               <li key={i} className={s.tile} data-dim={dim ? "" : undefined} data-lift={on === g.key ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
-                <Plant kind={g.plant} wall={g.wall} crop={g.crop} uid={`sg-${i}`} />
+                <Plant kind={g.plant} wall={g.wall} crop={g.crop} />
                 {g.reel && <span className={s.reel} aria-hidden="true" />}
                 <span className="sr-only">{series.name}</span>
               </li>
