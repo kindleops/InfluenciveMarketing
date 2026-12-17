@@ -437,7 +437,13 @@ test.describe("paid media benchmark · phone", () => {
       await open(page);
       const sheet = page.locator('#account article[aria-label^="Hesper"]');
       await sheet.scrollIntoViewIfNeeded();
-      const heads = await sheet.locator("tbody th").evaluateAll((els) => els.map((e) => [e.textContent, e.getBoundingClientRect().height, parseFloat(getComputedStyle(e).lineHeight) || 20] as const));
+      // The height of each head's text, padding aside, against its line height.
+      const heads = await sheet.locator("tbody th").evaluateAll((els) =>
+        els.map((e) => {
+          const cs = getComputedStyle(e);
+          return [e.textContent, e.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), parseFloat(cs.lineHeight) || 20] as const;
+        }),
+      );
       expect(heads).toHaveLength(6);
       for (const [text, h, lh] of heads) expect(h, `${text}: one line`).toBeLessThan(lh * 1.6);
       // The two heads still read in full to assistive technology.
