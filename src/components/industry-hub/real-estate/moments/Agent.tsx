@@ -22,7 +22,7 @@ export function Agent() {
           <p className={s.lPrice}>$849,000</p>
           <p className={s.lFacts}>3 bd · 3 ba · 2,020 sq ft · Forest St, Park Hill</p>
           <p className={s.lAgent}>
-            <Mono name="Maya Lindqvist" tint="#dfe9e4" ink="#24493f" size={22} /> Listed by Maya Lindqvist
+            <Mono name="Maya Brandvold" tint="#dfe9e4" ink="#24493f" size={22} /> Listed by Maya Brandvold
           </p>
         </div>
       </section>

@@ -35,7 +35,7 @@ export function Apps() {
         <span className={s.logo}>Brackwater</span>
         <span className={s.deal}>Forest St · Jordan K., buyer</span>
         <span className={`${u.push} ${s.people}`}>
-          <Mono name="Maya Lindqvist" tint="#dfe9e4" ink="#24493f" size={24} />
+          <Mono name="Maya Brandvold" tint="#dfe9e4" ink="#24493f" size={24} />
           <Mono name="Jordan K" tint="#efe7dc" ink="#5a3b2e" size={24} />
           <Mono name="Theo Vance" tint="#e4e7ee" ink="#2d3a55" size={24} />
         </span>

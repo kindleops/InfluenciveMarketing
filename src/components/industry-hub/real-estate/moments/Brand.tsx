@@ -30,7 +30,7 @@ export function Brand() {
             <span className={s.word}>Brackwater</span>
             <span className={s.rule} />
             <span className={s.forSale}>For sale</span>
-            <span className={s.agent}>Maya Lindqvist · (720) 555-0182</span>
+            <span className={s.agent}>Maya Brandvold · (720) 555-0182</span>
           </span>
         </div>
         <div className={s.swatches}>

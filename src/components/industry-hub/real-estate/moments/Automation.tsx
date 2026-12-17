@@ -15,7 +15,7 @@ import s from "./automation.module.css";
 const STEPS = [
   { icon: "mail" as const, title: "New inquiry", detail: "Contact form · Krameria St listing" },
   { icon: "spark" as const, title: "Read the message", detail: "First home · 6 to 9 months · Park Hill or Congress Park" },
-  { icon: "user" as const, title: "Route to an agent", detail: "Covers Park Hill · Maya Lindqvist" },
+  { icon: "user" as const, title: "Route to an agent", detail: "Covers Park Hill · Maya Brandvold" },
   { icon: "phone" as const, title: "Text from Maya\u2019s number", detail: "Sent in 2 minutes" },
   { icon: "cal" as const, title: "Nine-month plan", detail: "Listing alerts · monthly market note · a call every six weeks" },
 ];

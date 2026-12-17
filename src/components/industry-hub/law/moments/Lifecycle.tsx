@@ -57,7 +57,7 @@ export function Lifecycle() {
         <div className={s.letter}>
           <p className={s.firm}>Pellmont Law Group</p>
           <p className={s.subject}>Your meeting tomorrow at 9:00 am</p>
-          <p className={s.p}>We&rsquo;ll meet at 400 E Broad St, Columbus, with Teresa Vandermeer. If you have them, please bring:</p>
+          <p className={s.p}>We&rsquo;ll meet at our office on E Broad St in Columbus, with Teresa Vandermeer. If you have them, please bring:</p>
           <ul className={s.bring} role="list">
             {["The police report or its number", "Photos of the cars and your injuries", "Letters from any insurance company", "A list of the doctors you've seen"].map((b, i) => (
               <li key={b} className={m.rise} style={at(400 + i * 120)}>

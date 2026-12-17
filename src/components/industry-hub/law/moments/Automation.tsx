@@ -32,11 +32,11 @@ export function Automation() {
               Consult held <span>3</span>
             </p>
             <div className={`${s.card} ${s.dragged}`} style={at(1700, 700)} {...cue(1650, 700)}>
-              <b>Hannah Price</b>
+              <b>Hannah P.</b>
               <span>Family · custody · Dayton</span>
             </div>
             <div className={s.card}>
-              <b>Omar Haddad</b>
+              <b>Omar H.</b>
               <span>Injury · slip and fall · Columbus</span>
             </div>
           </section>
@@ -46,7 +46,7 @@ export function Automation() {
             </p>
             <div className={s.slot} aria-hidden="true" />
             <div className={`${s.card} ${s.leaving}`} style={at(700, 460)}>
-              <b>Derek Nolan</b>
+              <b>Derek N.</b>
               <span>Injury · car accident · Columbus</span>
               <span className={`${u.tag} ${m.fade}`} data-t="ok" style={at(350)}>
                 Signed 3:14 pm
@@ -58,11 +58,11 @@ export function Automation() {
               Signed <span>5</span>
             </p>
             <div className={`${s.card} ${s.arriving}`} style={at(900, 460)}>
-              <b>Derek Nolan</b>
+              <b>Derek N.</b>
               <span>Injury · car accident · Columbus</span>
             </div>
             <div className={s.card}>
-              <b>Lena Ortiz</b>
+              <b>Lena O.</b>
               <span>Estate · will and trust · Cincinnati</span>
             </div>
           </section>
@@ -73,7 +73,7 @@ export function Automation() {
             ["Matter opened in Clio", "Injury · Nolan · from the intake record", 1100],
             ["Signed letter filed to the matter", "Engagement and fee terms", 1300],
             ["Welcome email sent", "With the case manager's direct line", 1500],
-            ["Case manager assigned", "Priya, injury team", 1700],
+            ["Case manager assigned", "Ines, injury team", 1700],
           ].map(([a, b, t]) => (
             <p key={a as string} className={`${s.step} ${m.rise}`} style={at(t as number)}>
               <Done />

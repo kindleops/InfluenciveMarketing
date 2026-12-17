@@ -26,7 +26,7 @@ export function Apps() {
         <span className={s.firm}>Pellmont</span>
         <span className={s.portal}>Client portal</span>
         <span className={`${u.push} ${s.me}`}>
-          <Mono name="Derek Nolan" tint="#e9e1d8" ink="#5b1f24" size={24} /> Derek
+          <Mono name="Derek N." tint="#e9e1d8" ink="#5b1f24" size={24} /> Derek
         </span>
       </header>
       <div className={s.body}>
@@ -44,9 +44,9 @@ export function Apps() {
             ))}
           </ol>
           <div className={s.msg}>
-            <Mono name="Priya Raman" tint="#e3ece6" ink="#24503a" size={26} />
+            <Mono name="Ines T." tint="#e3ece6" ink="#24503a" size={26} />
             <p>
-              <b>Priya, your case manager</b>
+              <b>Ines, your case manager</b>
               We have your hospital records. Could you upload the physical therapy bills when you have them?
             </p>
           </div>
@@ -90,7 +90,7 @@ export function Apps() {
             </span>
           </span>
           <p className={`${s.filed} ${m.rise}`} style={at(2300)}>
-            Filed to the matter and shared with Priya, Tue, Apr 13, 4:05 pm.
+            Filed to the matter and shared with Ines, Tue, Apr 13, 4:05 pm.
           </p>
         </section>
       </div>
