@@ -160,17 +160,11 @@
   padding: 30px 36px 28px;
   font-size: 0.875rem;
   line-height: 1.45;
-  /* The sheet coming forward is on top at once, so its text can arrive with it. */
-  transition:
-    opacity 200ms var(--w-ease) 40ms,
-    visibility 0s linear 0s;
 }
+/* The sheet coming forward is on top at once and carries its text with it,
+   so the front sheet is never blank; the ones behind are paper only. */
 .sheet:not([data-depth="0"]) .sheetInner {
   visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 120ms var(--w-ease),
-    visibility 0s linear 120ms;
 }
 .mast {
   display: flex;

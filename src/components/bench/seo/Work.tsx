@@ -98,8 +98,8 @@ export function Work({ id }: { id: string }) {
     if (!front) return;
     const ease = "cubic-bezier(0.2, 0.7, 0.2, 1)";
     if (!first) front.animate([{ transform: "translate(18px, -16px) rotate(1.2deg)" }, { transform: "none" }], { duration: 420, easing: ease });
-    front.querySelector("del")?.animate([{ backgroundSize: "0 1.5px" }, { backgroundSize: "100% 1.5px" }], { duration: 360, delay: 300, easing: ease, fill: "backwards" });
-    front.querySelector("ins")?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 520, easing: ease, fill: "backwards" });
+    front.querySelector("del")?.animate([{ backgroundSize: "0 1.5px" }, { backgroundSize: "100% 1.5px" }], { duration: 300, delay: first ? 300 : 140, easing: ease, fill: "backwards" });
+    front.querySelector("ins")?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: first ? 520 : 300, easing: ease, fill: "backwards" });
     if (!first) copy.current?.querySelector("[data-on]")?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: ease });
   }, [active, seen]);
 
