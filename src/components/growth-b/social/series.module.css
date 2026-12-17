@@ -1,0 +1,226 @@
+/* The profile as followers see it, in the network's own white, set on the
+   dark ground with the frame shadow; the series beside it as a short stack
+   of controls and one card. */
+.set {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  min-width: 0;
+}
+.profile {
+  padding: 18px 18px 18px;
+  border-radius: 14px;
+  background: #fff;
+  color: #111;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: #2f5537;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 650;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #d6246e;
+}
+.who {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3a3a3a;
+}
+.who b {
+  font-size: 15px;
+  color: #111;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0 -18px -18px;
+  padding: 0;
+  list-style: none;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  transition:
+    opacity 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.tile[data-dim] {
+  opacity: 0.3;
+  filter: saturate(0.4);
+  transform: scale(0.97);
+}
+.tile[data-lift] {
+  transform: scale(1.015);
+}
+.reel {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1.6px solid #fff;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));
+}
+
+.side {
+  display: grid;
+  gap: 18px;
+  padding-top: 6px;
+  min-width: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  --c: var(--k-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  color: var(--k-ink-2);
+  box-shadow: inset 0 0 0 1px rgb(244 245 247 / 0.16);
+  transition:
+    background-color 180ms var(--k-ease),
+    color 180ms var(--k-ease),
+    box-shadow 180ms var(--k-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:hover {
+  color: var(--k-ink);
+  box-shadow: inset 0 0 0 1px rgb(244 245 247 / 0.32);
+}
+.chip[aria-checked="true"] {
+  background: #f4f1ea;
+  color: #15161a;
+  box-shadow: none;
+}
+.chip[style]::before {
+  content: "";
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
+.card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(158deg, #fbf9f4, #f4f1ea 40%, #ece7dc);
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+  animation: settle 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.cardName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cardName[style]::before {
+  content: "";
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c);
+}
+.cardWhat {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #3a3c42;
+}
+.facts {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 0;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 0.9375rem;
+}
+.facts dt {
+  color: #5c5e64;
+}
+.facts dd {
+  margin: 0;
+  color: #15161a;
+}
+@media (max-width: 1100px) {
+  .set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile {
+    max-width: 460px;
+  }
+}
+@media (max-width: 640px) {
+  .set {
+    gap: 22px;
+  }
+  .chip {
+    padding: 0 14px;
+  }
+  .card {
+    padding: 16px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .chip {
+    transition: none;
+  }
+  .card {
+    animation: none;
+  }
+}
