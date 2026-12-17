@@ -523,7 +523,7 @@
   .gateList li {
     grid-template-columns: 58px minmax(0, 1fr) auto;
     gap: 8px;
-    padding: 8px 2px;
+    padding: 6px 2px;
     font-size: 13px;
   }
   .gateRule {
@@ -550,7 +550,7 @@
   .evalTable tbody th,
   .evalTable td,
   .evalTable thead th {
-    padding: 8px 4px;
+    padding: 6px 4px;
   }
   .evalTable td:nth-child(2),
   .evalTable thead th:nth-child(2) {
