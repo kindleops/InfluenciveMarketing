@@ -18,7 +18,7 @@ const AREAS: (Area | "All")[] = ["All", "Injury", "Family", "Criminal", "Estate"
 
 const ROWS: { who: string; area: Area; source: string; answered: string; status: "Signed" | "Consult booked" | "Referred out" | "Conflict" }[] = [
   { who: "D. Nolan", area: "Injury", source: "Search · injury guide", answered: "4 min", status: "Signed" },
-  { who: "H. Price", area: "Injury", source: "Ads · Columbus", answered: "2 min", status: "Signed" },
+  { who: "G. Price", area: "Injury", source: "Ads · Columbus", answered: "2 min", status: "Signed" },
   { who: "R. Castillo", area: "Criminal", source: "After-hours line", answered: "Under 1 min", status: "Consult booked" },
   { who: "K. Brennan", area: "Family", source: "Search · custody guide", answered: "9 min", status: "Consult booked" },
   { who: "M. Abernathy", area: "Estate", source: "Business Profile · Dayton", answered: "11 min", status: "Consult booked" },

@@ -18,7 +18,7 @@
 .body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); min-height: 0; }
 .list { list-style: none; margin: 0; padding: 14px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; overflow: hidden; }
 .home { position: relative; display: grid; gap: 1px; min-width: 0; }
-.photo { display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 6px; margin-bottom: 6px; }
+.photo { display: block; width: 100%; aspect-ratio: 5 / 2; border-radius: 6px; margin-bottom: 6px; }
 .heart { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #59606a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); }
 .heart svg { fill: none; }
 .saved { color: #24493f; }

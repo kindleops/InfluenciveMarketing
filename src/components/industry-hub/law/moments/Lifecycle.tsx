@@ -23,7 +23,7 @@ const CONSULTS = [
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.list}>
+      <div className={s.list}>
         <p className={s.lh}>Consultations · Tue, Apr 20</p>
         <ul role="list">
           {CONSULTS.map((c) => (
@@ -49,7 +49,7 @@ export function Lifecycle() {
             Send 5 reminders
           </span>
         </span>
-      </aside>
+      </div>
       <section className={s.mail}>
         <p className={s.meta}>
           <b>Pellmont Law Group</b> · to Ana R. · Injury reminder

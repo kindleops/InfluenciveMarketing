@@ -52,7 +52,7 @@ export function Website() {
           </dl>
         </article>
 
-        <aside className={s.intake}>
+        <div className={s.intake}>
           <p className={s.ih}>Tell us what happened</p>
           <div className={s.pages}>
             <div className={`${s.p} ${m.out}`} style={at(1500, 200)}>
@@ -90,7 +90,7 @@ export function Website() {
             </div>
           </div>
           <p className={s.fine}>Sending this doesn&rsquo;t make us your lawyers. Please don&rsquo;t include anything confidential yet.</p>
-        </aside>
+        </div>
       </div>
     </div>
   );

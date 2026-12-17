@@ -58,4 +58,5 @@
   .wrap { display: flex; flex-direction: column; }
   .serp { position: relative; inset: auto; flex: none; }
   .cms { position: relative; inset: auto; flex: 1; min-height: 0; margin: 0 12px 12px; }
+  .cited { display: none; }
 }

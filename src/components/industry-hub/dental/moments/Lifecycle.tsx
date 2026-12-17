@@ -33,7 +33,7 @@ export function Lifecycle() {
           <p className={s.fine}>Reply STOP to texts to opt out · N Scottsdale Rd, Scottsdale, AZ</p>
         </div>
       </section>
-      <aside className={s.side}>
+      <div className={s.side}>
         <p className={s.sh}>Recall · this week</p>
         <div className={s.stat}>
           <span>Due or overdue</span>
@@ -52,7 +52,7 @@ export function Lifecycle() {
           </b>
         </div>
         <p className={s.note}>Bookings land on the hygiene schedule directly.</p>
-      </aside>
+      </div>
     </div>
   );
 }

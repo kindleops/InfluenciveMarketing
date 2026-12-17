@@ -64,7 +64,7 @@ export function Apps() {
             </div>
           ))}
         </div>
-        <aside className={s.side}>
+        <div className={s.side}>
           <p className={s.sh}>Requests</p>
           <span className={`${s.req} ${m.out}`} style={at(1450, 200)} {...cue(900, 500)}>
             <b>Implant consult · Carla M.</b>
@@ -77,7 +77,7 @@ export function Apps() {
               </li>
             ))}
           </ol>
-        </aside>
+        </div>
       </div>
     </div>
   );

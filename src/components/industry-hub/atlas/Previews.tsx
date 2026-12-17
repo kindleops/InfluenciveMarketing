@@ -29,7 +29,7 @@ export function Ecommerce() {
           </span>
         </div>
       </section>
-      <aside className={`${s.cart} ${m.sheet}`} style={at(950)}>
+      <div className={`${s.cart} ${m.sheet}`} style={at(950)}>
         <p className={s.cH}>Your cart · 2 items</p>
         <p className={s.cRow}>
           <span>Stoneware mug × 2</span>
@@ -42,7 +42,7 @@ export function Ecommerce() {
         <p className={`${s.up} ${m.rise}`} style={at(1900)}>
           Add the matching saucer, $9
         </p>
-      </aside>
+      </div>
     </div>
   );
 }
@@ -134,7 +134,7 @@ export function Professional() {
           <span className={s.sigName}>Signed by the client&rsquo;s CFO</span>
         </div>
       </section>
-      <aside className={s.trail}>
+      <div className={s.trail}>
         <p className={s.tH}>Activity</p>
         {["Read the case study twice", "Opened the proposal, 3 views", "Forwarded to the CFO", "Signed"].map((x, i) => (
           <p key={x} className={`${s.tRow} ${m.rise}`} style={at(200 + i * 450)}>
@@ -142,7 +142,7 @@ export function Professional() {
             {x}
           </p>
         ))}
-      </aside>
+      </div>
     </div>
   );
 }
@@ -199,7 +199,7 @@ export function Fintech() {
           <Ic n="lock" size={13} /> Continue on your phone with your ID
         </span>
       </section>
-      <aside className={s.fees}>
+      <div className={s.fees}>
         <p className={s.sK}>Every fee</p>
         {[
           ["Monthly fee", "$0"],
@@ -212,7 +212,7 @@ export function Fintech() {
             <b>{b}</b>
           </p>
         ))}
-      </aside>
+      </div>
     </div>
   );
 }
@@ -265,7 +265,7 @@ export function RealEstate() {
           </div>
         ))}
       </section>
-      <aside className={`${s.reAlert} ${m.sheet}`} style={at(900)}>
+      <div className={`${s.reAlert} ${m.sheet}`} style={at(900)}>
         <p className={s.reK}>
           <Ic n="mail" size={13} /> New listing alert · 7:00 am
         </p>
@@ -277,7 +277,7 @@ export function RealEstate() {
             Book a tour
           </span>
         </span>
-      </aside>
+      </div>
     </div>
   );
 }

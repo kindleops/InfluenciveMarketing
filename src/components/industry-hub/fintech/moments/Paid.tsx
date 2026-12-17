@@ -86,7 +86,7 @@ export function Paid() {
           </span>
         </div>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <p className={s.boxHead}>Ad preview</p>
           <div className={s.ad}>
             <p className={s.sponsored}>Sponsored</p>
@@ -112,7 +112,7 @@ export function Paid() {
               <span className={s.held}>Held for review</span>
             </li>
           </ul>
-        </aside>
+        </div>
       </div>
     </div>
   );

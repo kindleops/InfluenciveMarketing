@@ -45,7 +45,10 @@ export function Paid() {
         <section className={s.table}>
           <div className={s.th}>
             <span>Pool</span>
-            <span>Open seats, next 14 days</span>
+            <span>
+              <span className={s.long}>Open seats, next 14 days</span>
+              <span className={s.short}>Seats</span>
+            </span>
             <span>Daily budget</span>
           </div>
           {ROWS.map((r, i) => (

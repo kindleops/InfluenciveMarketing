@@ -59,7 +59,7 @@ export function Automation() {
             </li>
           ))}
         </ol>
-        <aside className={`${s.photos} ${m.rise}`} style={at(1300)}>
+        <div className={`${s.photos} ${m.rise}`} style={at(1300)}>
           <p className={s.ph}>Photos, captioned</p>
           {[
             ["Teaching pool, 4 lanes, heated to 90°F", "#3c9fb3"],
@@ -71,7 +71,7 @@ export function Automation() {
               <figcaption>{c}</figcaption>
             </figure>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

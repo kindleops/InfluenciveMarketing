@@ -21,7 +21,7 @@ const THREADS = [
 export function Agent() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.list}>
+      <div className={s.list}>
         <p className={s.lh}>
           <Ic n="mail" size={13} /> Text line · after hours
         </p>
@@ -31,7 +31,7 @@ export function Agent() {
             <small>{t.last}</small>
           </div>
         ))}
-      </aside>
+      </div>
       <section className={s.thread}>
         <header className={s.head}>
           <b>Carla M.</b>

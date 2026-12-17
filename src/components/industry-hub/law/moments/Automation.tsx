@@ -67,7 +67,7 @@ export function Automation() {
             </div>
           </section>
         </div>
-        <aside className={s.log}>
+        <div className={s.log}>
           <p className={s.lh}>When an engagement is signed</p>
           {[
             ["Matter opened in Clio", "Injury · Nolan · from the intake record", 1100],
@@ -83,7 +83,7 @@ export function Automation() {
               </span>
             </p>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

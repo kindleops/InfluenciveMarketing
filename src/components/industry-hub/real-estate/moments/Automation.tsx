@@ -49,7 +49,7 @@ export function Automation() {
             </li>
           ))}
         </ol>
-        <aside className={s.run}>
+        <div className={s.run}>
           <p className={s.rh}>This run</p>
           <p className={s.who}>
             <b>Sam R.</b>
@@ -75,7 +75,7 @@ export function Automation() {
           <p className={`${s.next} ${m.rise}`} style={at(2500)}>
             Next touch: market note, Sat, May 1
           </p>
-        </aside>
+        </div>
       </div>
     </div>
   );

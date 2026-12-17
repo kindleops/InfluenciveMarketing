@@ -44,7 +44,7 @@ export function Agent() {
         </ol>
       </section>
 
-      <aside className={s.summary}>
+      <div className={s.summary}>
         <p className={s.sh}>For the on-call attorney</p>
         <dl className={s.facts}>
           {FACTS.map(([k, v], i) => (
@@ -78,7 +78,7 @@ export function Agent() {
             </span>
           </span>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }

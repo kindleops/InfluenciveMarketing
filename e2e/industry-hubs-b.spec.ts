@@ -140,6 +140,14 @@ async function clipped(page: Page) {
       const y = (Math.max(r.top, f.top) + Math.min(r.bottom, f.bottom)) / 2;
       const top = x > f.left && x < f.right && y > f.top && y < f.bottom ? document.elementFromPoint(x, y) : null;
       if (top && !el.contains(top) && !top.contains(el)) continue;
+      // Text wholly hidden by a clipping box inside the frame (a carousel's off-screen slide) is not cropped by the frame.
+      let hidden = false;
+      for (let a = el.parentElement; a && a !== frame && !hidden; a = a.parentElement) {
+        if (getComputedStyle(a).overflow === "visible") continue;
+        const c = a.getBoundingClientRect();
+        hidden = r.right <= c.left || r.left >= c.right || r.bottom <= c.top || r.top >= c.bottom;
+      }
+      if (hidden) continue;
       if (r.left < f.left - 1 || r.right > f.right + 1 || r.top < f.top - 1 || r.bottom > f.bottom + 1) out.push(`${el.textContent!.trim().slice(0, 40)} [${Math.round(r.left - f.left)}, ${Math.round(r.right - f.right)}, ${Math.round(r.bottom - f.bottom)}]`);
     }
     return out;
@@ -208,7 +216,9 @@ for (const hub of HUBS) {
       expect(text).not.toMatch(/Example data|fictional|illustrative|simulat/i);
       for (const r of BRITISH) expect(text, String(r)).not.toMatch(r);
       for (const r of BANNED) expect(text, String(r)).not.toMatch(r);
-      expect(text).not.toMatch(/\btestimonial|\bour client|\bclients include|\baward/i);
+      // The FAQ may discuss testimonials as a topic; the screens and the copy around them never show one.
+      const demo = words(main.slice(main.indexOf("data-map"), main.indexOf('id="questions"')));
+      expect(demo).not.toMatch(/\btestimonial|\bour client|\bclients include|\baward/i);
       expect(text).not.toMatch(/\bretainer|\bminimum term|\bper month\b|\/mo\b|\bwithin \d+ (days|weeks)|\bin \d+ weeks\b|\bfixed fee/i);
       // Example addresses only.
       for (const m of text.matchAll(/\b([a-z0-9-]+\.(?:com|net|org|io|co))\b/gi)) expect(m[1], "a real-looking domain").toBe("");

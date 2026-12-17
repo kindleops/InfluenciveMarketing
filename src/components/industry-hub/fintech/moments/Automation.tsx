@@ -72,7 +72,7 @@ export function Automation() {
           </div>
         </section>
 
-        <aside className={`${s.ask} ${m.rise}`} style={at(1650, 460)}>
+        <div className={`${s.ask} ${m.rise}`} style={at(1650, 460)}>
           <p className={s.askHead}>
             <Ic n="mail" size={14} /> Drafted for the applicant
           </p>
@@ -90,7 +90,7 @@ export function Automation() {
               </span>
             </span>
           </span>
-        </aside>
+        </div>
       </div>
     </div>
   );

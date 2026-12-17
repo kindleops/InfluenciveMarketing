@@ -52,7 +52,7 @@ export function LocationRecord() {
           </div>
         </dl>
         <button type="button" className={s.btn} aria-pressed={closed} onClick={() => setClosed((c) => !c)}>
-          {closed ? "Undo the closure" : "Close Mon, May 31 for Memorial Day"}
+          Close Mon, May 31 for Memorial Day
         </button>
       </div>
       <ol className={s.dest} aria-live="polite">

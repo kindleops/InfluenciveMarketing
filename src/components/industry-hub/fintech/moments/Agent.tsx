@@ -21,7 +21,7 @@ const READ = [
 export function Agent() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.rail}>
+      <div className={s.rail}>
         <p className={s.railHead}>Support · Open</p>
         <ul role="list" className={s.threads}>
           <li data-on="">
@@ -41,7 +41,7 @@ export function Agent() {
             <span>Wire cutoff time</span>
           </li>
         </ul>
-      </aside>
+      </div>
 
       <div className={s.thread}>
         <header className={s.head}>

@@ -77,7 +77,7 @@ export function Mono({ name, tint = "#e8e4dc", ink = "#3a3a36", size = 26 }: { n
   return (
     <span
       aria-hidden="true"
-      style={{ display: "inline-grid", placeItems: "center", flex: "none", width: size, height: size, borderRadius: "50%", background: tint, color: ink, fontSize: size * 0.4, fontWeight: 600, letterSpacing: "0.02em" }}
+      style={{ display: "inline-grid", placeItems: "center", flex: "none", width: size, height: size, borderRadius: "50%", background: tint, color: ink, fontSize: Math.max(12, size * 0.44), fontWeight: 600, letterSpacing: "0.02em" }}
     >
       {t}
     </span>

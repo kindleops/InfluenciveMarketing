@@ -98,7 +98,7 @@ export function Website() {
           </p>
         </section>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <div className={s.card} aria-hidden="true">
             <span className={s.cardName}>Ledgerwick</span>
             <span className={s.chip} />
@@ -130,7 +130,7 @@ export function Website() {
               <dd>$2.50</dd>
             </div>
           </dl>
-        </aside>
+        </div>
       </div>
     </div>
   );

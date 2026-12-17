@@ -21,7 +21,7 @@ const STEPS = [
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.journey}>
+      <div className={s.journey}>
         <p className={s.head}>Onboarding</p>
         <ol className={s.steps}>
           {STEPS.map((st) => (
@@ -45,7 +45,7 @@ export function Lifecycle() {
             </li>
           ))}
         </ol>
-      </aside>
+      </div>
 
       <section className={s.mail}>
         <div className={s.mailMeta}>
@@ -88,7 +88,7 @@ export function Lifecycle() {
         </div>
       </section>
 
-      <aside className={s.who}>
+      <div className={s.who}>
         <p className={s.head}>Who gets it today</p>
         <p className={s.big}>
           <Tally moment="lifecycle" value={1284} from={1284} />
@@ -111,7 +111,7 @@ export function Lifecycle() {
             Turn on this step
           </span>
         </span>
-      </aside>
+      </div>
     </div>
   );
 }

@@ -40,7 +40,7 @@ export function Website() {
         <span className={`${u.btn} ${u.push} ${s.trial}`}>Book a trial</span>
       </header>
       <div className={s.body}>
-        <aside className={s.locator}>
+        <div className={s.locator}>
           <p className={s.zip}>
             <Ic n="pin" size={13} /> 78704
           </p>
@@ -54,7 +54,7 @@ export function Website() {
             ))}
           </ul>
           <p className={s.all}>62 pools in 9 states</p>
-        </aside>
+        </div>
         <section className={`${s.page} ${m.sheet}`} style={at(1000)}>
           <Pool className={s.hero} kid />
           <div className={s.pHead}>

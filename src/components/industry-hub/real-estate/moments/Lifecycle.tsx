@@ -17,7 +17,7 @@ import s from "./lifecycle.module.css";
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.side}>
+      <div className={s.side}>
         <p className={s.sh}>Today&rsquo;s alerts · Tue, Apr 20</p>
         <div className={`${s.alert} ${m.mark}`} data-on="" style={at(300, 300, { "--mark-from": "#fff" })}>
           <span className={s.aT}>
@@ -54,7 +54,7 @@ export function Lifecycle() {
             </span>
           </span>
         </span>
-      </aside>
+      </div>
       <section className={`${s.mail} ${m.rise}`} style={at(700, 460)}>
         <p className={s.meta}>
           <Ic n="mail" size={13} /> Brackwater Realty · New in Park Hill, 3 bd on Forest St

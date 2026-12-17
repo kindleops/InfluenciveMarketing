@@ -110,7 +110,7 @@ export function Apps() {
         </div>
       </section>
 
-      <aside className={s.log}>
+      <div className={s.log}>
         <p className={s.logHead}>What the platform recorded</p>
         <ol className={s.events}>
           {EVENTS.map((e) => (
@@ -124,7 +124,7 @@ export function Apps() {
           ))}
         </ol>
         <p className={s.logFoot}>Each entry is written once and never edited; a correction is a new entry.</p>
-      </aside>
+      </div>
     </div>
   );
 }

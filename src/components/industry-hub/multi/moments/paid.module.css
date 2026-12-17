@@ -19,7 +19,8 @@
 .table { padding: 6px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
 .th, .row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) 96px; gap: 14px; align-items: center; }
 .th { padding: 8px 0; font-size: 0.75rem; color: var(--u-soft); border-bottom: 1px solid var(--u-line); }
-.th span:last-child, .budget { text-align: right; justify-self: end; }
+.short { display: none; }
+.th > span:last-child, .budget { text-align: right; justify-self: end; }
 .row { padding: 10px 0; border-top: 1px solid var(--u-line); }
 .row:nth-child(2) { border-top: 0; }
 .name { font-weight: 600; }
@@ -40,8 +41,8 @@
   .rule small { display: none; }
   .table { padding: 4px 10px; }
   .th, .row { grid-template-columns: minmax(0, 1fr) 60px 64px; gap: 8px; }
-  .th span:nth-child(2) { font-size: 0; }
-  .th span:nth-child(2)::after { content: "Seats"; font-size: 0.75rem; }
+  .long { display: none; }
+  .short { display: inline; }
   .track { display: none; }
   .row { padding: 8px 0; }
 }

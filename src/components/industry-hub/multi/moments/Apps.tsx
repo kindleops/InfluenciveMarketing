@@ -65,7 +65,7 @@ export function Apps() {
             </div>
           ))}
         </div>
-        <aside className={s.log}>
+        <div className={s.log}>
           <p className={s.lh}>Sat 9:30 Minnows 1 filled · 2:41 pm</p>
           {SYNC.map((x, i) => (
             <p key={x} className={`${s.ev} ${m.rise}`} style={at(1400 + i * 300)}>
@@ -73,7 +73,7 @@ export function Apps() {
               {x}
             </p>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

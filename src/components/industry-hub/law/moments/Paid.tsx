@@ -56,7 +56,7 @@ export function Paid() {
           <p className={s.note}>Signed cases come back from intake each night, by the ad and search term that started them.</p>
         </section>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <div className={s.sugg}>
             <p className={s.sh}>
               <Ic n="spark" size={13} /> Suggestion
@@ -95,7 +95,7 @@ export function Paid() {
               </li>
             </ul>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

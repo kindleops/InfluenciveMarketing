@@ -16,7 +16,7 @@ import s from "./lifecycle.module.css";
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
-      <aside className={s.side}>
+      <div className={s.side}>
         <p className={s.sh}>Skill check passed · template</p>
         <div className={s.block}>
           <Ic n="lock" size={12} /> Brand: header, progress, footer
@@ -28,7 +28,7 @@ export function Lifecycle() {
           <Ic n="pin" size={12} /> Local: South Lamar news
         </div>
         <p className={s.sent}>Sends after every passed check, all 62 pools</p>
-      </aside>
+      </div>
       <section className={`${s.mail} ${m.rise}`} style={at(300, 460)}>
         <div className={s.sheet}>
           <Pool className={s.hero} lanes={3} water="#2f8fa3" />
