@@ -1,0 +1,269 @@
+/* The growth pages' instruments: one light frame under a graphite title bar
+   (the hero film's chrome, smaller), fields on the left, the answer on the
+   right, set in the same paper and ink as the scope sheet. Every number is
+   worked out in the page from the visitor's own inputs. */
+.frame {
+  --t-ink: #15161a;
+  --t-ink-2: #3a3c42;
+  --t-ink-3: #5f6167;
+  --t-line: rgb(21 22 26 / 0.11);
+  --t-accent: #2f45c8;
+  --t-warn: #a8380d;
+  --t-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 14px;
+  color: var(--t-ink);
+  background: linear-gradient(158deg, #fdfcf9 0%, #f4f2ec 42%, #ebe7de 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+  font-feature-settings: "tnum" 1;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(100deg, #2a2d34, #1d2026 55%, #191b20);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #eef0f4;
+  font-size: 13px;
+}
+.barTitle {
+  font-weight: 600;
+}
+.barNote {
+  margin-left: auto;
+  color: rgb(238 240 244 / 0.72);
+  font-size: 12px;
+}
+.reset {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: rgb(238 240 244 / 0.86);
+  font-size: 12.5px;
+  transition: background-color 160ms var(--t-ease);
+}
+.reset:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.reset:focus-visible {
+  outline: 2px solid #8fa0ff;
+  outline-offset: 1px;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+}
+.fields {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 22px 20px;
+  border-right: 1px solid var(--t-line);
+}
+.out {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 22px 20px;
+}
+
+/* A field: its label and value on one line, the slider under them. */
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 8px 0 2px;
+}
+.field + .field {
+  border-top: 1px solid var(--t-line);
+}
+.label {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--t-ink-2);
+}
+.value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--t-ink);
+}
+.range {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  accent-color: var(--t-ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--t-ink) var(--fill, 50%), rgb(21 22 26 / 0.14) var(--fill, 50%));
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(21 22 26 / 0.14);
+}
+.range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--t-ink);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(21 22 26 / 0.25),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  transition: transform 140ms var(--t-ease);
+}
+.range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(21 22 26 / 0.25),
+    0 2px 6px rgb(0 0 0 / 0.25);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.range:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* The answer. */
+.kicker {
+  font-size: 0.875rem;
+  color: var(--t-ink-3);
+}
+.answer {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.answerValue {
+  font-size: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--t-ink);
+}
+.answerUnit {
+  font-size: 1rem;
+  color: var(--t-ink-2);
+}
+.sentence {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--t-ink-2);
+  text-wrap: pretty;
+}
+.sentence b {
+  color: var(--t-ink);
+  font-weight: 600;
+}
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--t-line);
+}
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--t-line);
+  font-size: 0.875rem;
+  color: var(--t-ink-2);
+}
+.rows li b {
+  font-weight: 600;
+  color: var(--t-ink);
+}
+.cta {
+  margin-top: auto;
+  font-size: 0.9375rem;
+}
+.cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--t-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(21 22 26 / 0.3);
+  text-underline-offset: 4px;
+}
+.cta a:hover {
+  text-decoration-color: currentColor;
+}
+.cta a:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reset {
+    min-height: 44px;
+    margin-block: -4px;
+  }
+  .fields {
+    border-right: 0;
+    border-bottom: 1px solid var(--t-line);
+    padding: 6px 16px 8px;
+  }
+  .field {
+    padding-top: 6px;
+  }
+  .out {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .bar {
+    min-height: 44px;
+    padding: 4px 8px 4px 14px;
+  }
+  .answerValue {
+    font-size: 2.25rem;
+  }
+  .barNote {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .range::-webkit-slider-thumb {
+    transition: none;
+  }
+}

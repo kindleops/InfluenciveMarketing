@@ -1,0 +1,331 @@
+/* Reviews in the Business Profile's own style (Google's white, yellow
+   stars, the owner's response set in a gray well), beside the listings
+   ledger: each directory with its mark, the field that disagrees struck
+   in red until it is corrected. */
+.app {
+  position: relative;
+  --v-ink: #202124;
+  --v-ink-2: #5f6368;
+  --v-line: #dadce0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  height: 100%;
+  background: #fff;
+  color: var(--v-ink);
+  font-size: 13px;
+}
+.inbox,
+.listings {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.listings {
+  border-left: 1px solid var(--v-line);
+  background: #f8f9fa;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  flex: none;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--v-line);
+}
+.head b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--v-ink-2);
+}
+.stars {
+  display: inline-flex;
+  gap: 1px;
+}
+.reviews[role="list"] {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  list-style: none;
+}
+.reviews > .review {
+  margin: 0 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ebebeb;
+}
+.review[data-fresh] {
+  animation: drop 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #5e6b8a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.who b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.when {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--v-ink-2);
+}
+.new {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f4ea;
+  color: #137333;
+  font-size: 12px;
+  font-weight: 500;
+}
+.text {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.reply {
+  margin-top: 8px;
+}
+.reply[data-on] {
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f1f3f4;
+  line-height: 1.45;
+  animation: drop 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.replyHead {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v-ink-2);
+}
+.replyButton {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line);
+  color: #1a73e8;
+  font-weight: 500;
+}
+
+.agree {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fce8e6;
+  color: #a50e0e;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.agree[data-all] {
+  background: #e6f4ea;
+  color: #137333;
+}
+.sites[role="list"] {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  padding: 6px 14px;
+  list-style: none;
+}
+.site {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--v-line);
+  transition: background-color 300ms ease;
+}
+.site:not([data-ok]) {
+  background: #fff;
+}
+.siteMark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.letter {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0c7c59;
+}
+.siteText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+.siteText b {
+  font-weight: 500;
+}
+.diff {
+  font-size: 12px;
+  color: var(--v-ink-2);
+}
+.was {
+  color: #a50e0e;
+  text-decoration: line-through;
+}
+.now {
+  color: #137333;
+  font-weight: 500;
+}
+.state {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a50e0e;
+}
+.site[data-ok] .state {
+  color: #137333;
+}
+
+/* Google Maps, lifted over the two panes once the answer is posted. */
+.maps {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  bottom: 18px;
+  width: min(430px, 74%);
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 24px 50px -14px rgb(0 0 0 / 0.42),
+    0 8px 18px -8px rgb(0 0 0 / 0.28);
+  animation: lift 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+.maps p {
+  margin: 0;
+}
+.mapsHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f1f3f4;
+  color: var(--v-ink-2);
+}
+.mapsName {
+  display: grid;
+  gap: 2px;
+}
+.mapsName b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.mapsName span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--v-ink-2);
+}
+.mapsName em {
+  color: #188038;
+  font-style: normal;
+}
+.mapsReply {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  color: var(--v-ink);
+  line-height: 1.4;
+}
+.mapsReply small {
+  color: var(--v-ink-2);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+  .maps {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .inbox {
+    max-height: 210px;
+  }
+  .review:not(:first-child) {
+    display: none;
+  }
+  .review {
+    padding: 8px 0;
+  }
+  .listings {
+    border-left: 0;
+    border-top: 1px solid var(--v-line);
+  }
+  .head {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .reviews[role="list"] {
+    padding: 0 12px;
+  }
+  .sites[role="list"] {
+    padding: 2px 8px;
+  }
+  .site {
+    padding: 6px 4px;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review[data-fresh],
+  .maps,
+  .reply[data-on] {
+    animation: none;
+  }
+}

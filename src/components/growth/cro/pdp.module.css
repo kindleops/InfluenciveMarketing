@@ -1,0 +1,150 @@
+/* The roaster's own shop: warm paper, a deep green bag, a serif name.
+   Laid out at 640 by 480 and scaled to fit by the act that holds it. */
+.page {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+  background: #faf7f2;
+  color: #2a2420;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 44px;
+  padding: 0 28px;
+  border-bottom: 1px solid #e8e0d4;
+  color: #5d5249;
+}
+.nav b {
+  margin-right: 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2a2420;
+}
+.cart {
+  margin-left: auto;
+}
+.main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  padding: 22px 28px 0;
+}
+.photo {
+  height: 280px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bag {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bagSmall {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.buy p {
+  margin: 0;
+}
+.crumb {
+  color: #8a7d71;
+  font-size: 12px;
+}
+.name {
+  margin-top: 4px !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.notes {
+  margin-top: 4px !important;
+  color: #5d5249;
+}
+.price {
+  margin-top: 12px !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ship {
+  margin-top: 4px !important;
+  color: #6f645a;
+  font-size: 13px;
+}
+.ship[data-new] {
+  color: #2f4a3c;
+  font-weight: 600;
+}
+.optLabel {
+  margin-top: 14px !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6f645a;
+}
+.grinds {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.grinds span {
+  padding: 8px 12px;
+  border: 1px solid #d7ccbd;
+  border-radius: 6px;
+  background: #fff;
+}
+.grinds span[data-on] {
+  border-color: #2a2420;
+  box-shadow: inset 0 0 0 1px #2a2420;
+}
+.plans {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.plans span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plans i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #8a7d71;
+  border-radius: 50%;
+}
+.plans [data-on] i {
+  border: 4px solid #2a2420;
+}
+.add {
+  display: grid;
+  place-items: center;
+  width: 260px;
+  height: 44px;
+  margin-top: 16px;
+  border-radius: 6px;
+  background: #2f4a3c;
+  color: #fff;
+  font-weight: 600;
+}
+.table {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  width: 316px;
+  margin: 26px 0 0 296px;
+  padding-top: 12px;
+  border-top: 1px solid #e8e0d4;
+  color: #5d5249;
+}
+.table b {
+  grid-column: 1 / -1;
+  color: #2a2420;
+}

@@ -182,6 +182,10 @@ const NO_BREADCRUMB_ROW = new Set([
   "/services/web-app-development",
   "/services/frontend-development",
   "/services/backend-development",
+  "/services/local-seo",
+  "/services/cro",
+  "/services/marketing-analytics",
+  "/services/email-marketing",
 ]);
 
 test.describe("seo rendering", () => {
