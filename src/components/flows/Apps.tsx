@@ -563,7 +563,9 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               ))}
             </div>
             <div className={a.gmMain}>
-              <div className={a.pane} {...(store ? { "data-scroll": "pane" } : {})}>
+              {/* The store's email keeps its subject and sender in view; only the
+                  message body below them scrolls. */}
+              <div className={store ? a.gmFixed : a.pane}>
                 <p className={a.gmSubject} style={d(0)}>
                   {x.subject} <span className={a.gmChip}>{x.folder}</span>
                 </p>
@@ -576,7 +578,8 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                   <small className={a.dim}>2:03 PM (0 minutes ago)</small>
                 </div>
                 {store ? (
-                  <div className={a.gmHtml} style={d(2)}>
+                  <div className={a.gmClip}>
+                    <div className={`${a.gmHtml} ${a.pane}`} data-scroll="pane" style={d(2)}>
                     <p className={a.gmBrand}>QUILLFERN HOME</p>
                     <p className={a.gmBig}>Thanks for your order</p>
                     <p className={a.gmPara}>
@@ -596,6 +599,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                           <b>{p}</b>
                         </span>
                       ))}
+                    </div>
                     </div>
                   </div>
                 ) : (
@@ -626,7 +630,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 )}
               </div>
               {x.folder !== "Inbox" && (
-                <div className={a.gmActions}>
+                <div className={a.gmActions} data-dock="">
                   <span className={a.gmSend} data-cue="send" data-before="send">
                     Send
                   </span>

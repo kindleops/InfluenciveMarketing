@@ -196,7 +196,13 @@ export function Director({ screen, still, pace = 1, children }: { screen: Screen
         if (kind === "scroll") {
           const n = q(`[data-scroll="${cue}"]`);
           if (!n) continue;
-          n.style.transform = `translateY(-${a[2]}px)`;
+          // Only as far as the pane runs past its frame: content that fits
+          // stays put, and the top is never pushed further out than needed.
+          // A bar docked over the bottom of the frame (data-dock) counts as covered.
+          const frame = n.parentElement;
+          const dock = frame?.querySelector<HTMLElement>("[data-dock]");
+          const over = frame ? Math.max(0, n.offsetTop + n.scrollHeight + (dock ? dock.offsetHeight + 12 : 0) - frame.clientHeight) : a[2];
+          n.style.transform = `translateY(-${Math.min(a[2], over)}px)`;
           await sleep(700);
           continue;
         }

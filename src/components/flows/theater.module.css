@@ -566,9 +566,18 @@
   color: var(--human);
 }
 @media (max-width: 720px) {
+  /* Phones: the marker, the system and the call, wrapped in full. */
   .log li {
-    grid-template-columns: 70px 110px minmax(0, 1fr);
-    font-size: 10.5px;
+    grid-template-columns: 10px 104px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 11px;
+    white-space: normal;
+  }
+  .lact {
+    overflow-wrap: anywhere;
+  }
+  .log ol {
+    height: 118px;
   }
   .ts {
     font-size: 0;

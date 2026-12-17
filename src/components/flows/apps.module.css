@@ -1225,6 +1225,19 @@
   margin-bottom: 8px;
   line-height: 1.5;
 }
+.gmFixed {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.gmClip {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 -4px 50px;
+  padding: 0 4px;
+  overflow: hidden;
+}
 .gmHtml {
   max-width: 460px;
   padding: 14px 16px;
@@ -3374,8 +3387,21 @@
   .stCols {
     grid-template-columns: 1fr;
   }
+  /* Customer and payment method side by side, in full; the update time
+     (on the timeline below as well) gives way. */
+  .stMeta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
   .stMeta > span {
     padding: 0 10px;
+  }
+  .stMeta > span:first-child {
+    display: none;
+  }
+  .stMeta > span:nth-child(2) {
+    padding-left: 0;
+    border-left: 0;
   }
   .agMain {
     padding: 12px;
@@ -3448,8 +3474,17 @@
     grid-template-columns: 1fr;
     gap: 4px;
   }
+  /* Each stage takes the room its name needs and wraps rather than cutting. */
   .hsStages span {
+    flex: 1 1 auto;
+    min-width: min-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 4px 4px 9px;
     font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
   }
   .gcLogo {
     width: auto;
@@ -3512,19 +3547,26 @@
   .noCrumb span {
     display: none;
   }
+  /* Columns are at least as wide as their longest word; names wrap. */
   .gsGrid {
-    grid-template-columns: 28px repeat(var(--cols), minmax(0, 1fr));
+    grid-template-columns: 28px repeat(var(--cols), minmax(min-content, auto));
+    grid-auto-rows: minmax(28px, auto);
   }
   .gsGrid > span {
-    padding: 0 5px;
+    padding: 3px 5px;
     font-size: 11px;
+    line-height: 1.2;
+    white-space: normal;
   }
   .atGrid {
-    grid-template-columns: 26px repeat(var(--cols), minmax(0, 1fr));
+    grid-template-columns: 26px repeat(var(--cols), minmax(min-content, auto));
+    grid-auto-rows: minmax(32px, auto);
   }
   .atGrid > span {
-    padding: 0 6px;
+    padding: 3px 6px;
     font-size: 11px;
+    line-height: 1.2;
+    white-space: normal;
   }
   .atSql {
     display: none;
