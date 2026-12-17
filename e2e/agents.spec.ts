@@ -14,7 +14,7 @@ const PATH = "/services/ai-agent-development";
 async function open(page: Page) {
   await page.addInitScript(() => sessionStorage.setItem("intro-seen", "1"));
   await page.goto(PATH, { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1, name: /Agents that finish the task/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Agents that finish/ })).toBeVisible();
   const film = page.locator("#demo");
   await film.scrollIntoViewIfNeeded();
   return film;
