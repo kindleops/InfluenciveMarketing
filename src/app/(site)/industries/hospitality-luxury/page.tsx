@@ -16,8 +16,8 @@ import { pageMetadata } from "@/seo/site";
  *
  * Kept from the page it replaces: the metadata and canonical, the Service,
  * BreadcrumbList and FAQPage JSON-LD, the FAQ from the sector entry and the
- * related links (services are all in the offer index; the rest are in the
- * onward index).
+ * related links (services are all in the offer; the rest are in the onward
+ * index).
  *
  * Restore the shared template for this URL by deleting this folder.
  */
@@ -39,7 +39,9 @@ export default function HospitalityLuxury() {
   if (!p) notFound();
   const path = `/industries/${p.slug}`;
   const related = resolveRelated(p.related, path).filter((e) => e.kind !== "service");
-  const of = (kinds: string[]) => related.filter((e) => kinds.includes(e.kind)).map((e) => ({ label: e.title.split(":")[0], href: e.path }));
+  // Labels in sentence case, as the rest of the page is: "Website Redesign" reads "Website redesign"; acronyms stay.
+  const sentence = (t: string) => t.replace(/(?<=\s)([A-Z])([a-z]+)/g, (_, a: string, b: string) => a.toLowerCase() + b);
+  const of = (kinds: string[]) => related.filter((e) => kinds.includes(e.kind)).map((e) => ({ label: sentence(e.title.split(":")[0]), href: e.path }));
   const trail = [
     { name: "Industries", path: "/industries" },
     { name: p.name, path },
@@ -63,8 +65,8 @@ export default function HospitalityLuxury() {
         path={path}
         faqs={p.faqs}
         onward={[
-          { label: "Solutions", links: of(["solution"]) },
-          { label: "Guides", links: of(["guide", "playbook", "use-case"]) },
+          { label: "Solutions", links: of(["solution", "use-case"]) },
+          { label: "Guides", links: of(["guide", "playbook"]) },
           { label: "More", links: [...of(["compare", "alternative", "answer", "research", "insight", "work", "industry", "location"]), { label: "All industries", href: "/industries" }] },
         ]}
       />

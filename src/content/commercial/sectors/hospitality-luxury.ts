@@ -54,7 +54,7 @@ export const hospitalityLuxury: IndustryPage = {
     {
       title: "Inquiries that wait too long",
       detail:
-        "Weddings, private hire, long itineraries and membership applications start as inquiries. A reply that takes two days loses to whoever answered the same evening.",
+        "Weddings, buyouts, long itineraries and membership applications start as inquiries. A reply that takes two days loses to whoever answered the same evening.",
     },
   ],
   channels: [
@@ -62,7 +62,7 @@ export const hospitalityLuxury: IndustryPage = {
     { channel: "Guest profiles and CRM", role: "One record per guest holding consented contact details, stays, spend and preferences, so the team and every message can use what is already known." },
     { channel: "Pre-arrival and post-stay email", role: "Arrival details, requests and itineraries before the stay; a personal thank-you, a reason to return and a private offer after it." },
     { channel: "Metasearch and brand search", role: "Visible with a direct rate where travelers compare prices, and present on searches for the property's own name so agencies do not collect that demand." },
-    { channel: "Organic search and editorial content", role: "Destination guides, seasonal stories and pages for weddings, events and private hire that answer what planners and travelers actually search for." },
+    { channel: "Organic search and editorial content", role: "Destination guides, seasonal stories and pages for weddings, private events and buyouts that answer what planners and travelers actually search for." },
     { channel: "Paid social and partnerships", role: "Image-led creative to reach new guests who resemble the best existing ones, plus collaborations with aligned brands and writers rather than mass reach." },
     { channel: "Online travel agencies", role: "Kept as distribution where they fill rooms the direct channel cannot, judged on net revenue after commission rather than on volume alone." },
   ],
