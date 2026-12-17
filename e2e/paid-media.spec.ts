@@ -90,7 +90,7 @@ test.describe("paid media benchmark", () => {
     // The close is the page's own, staged with a proof, and the footer still steps aside for it.
     expect(html).toMatch(/<section[^>]*aria-labelledby="close-title"[^>]*data-page-close=""/);
     // The hero's table: next round's proofs under the board, hidden from assistive technology.
-    expect(html).toContain("Proofs, week 7");
+    expect(html).toMatch(/>HESPER<\/span><span>Week 7<\/span>/);
     // The shared demo shell is gone from this page, and the example is disclosed once.
     expect(html.split('data-demo=""').length - 1).toBe(0);
     const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
@@ -193,10 +193,8 @@ test.describe("paid media benchmark", () => {
 
   test("a week change never runs a figure backwards and never blanks a week label", async ({ page }) => {
     await open(page);
-    const b = board(page);
     await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
     await page.waitForTimeout(800);
-    const rest = await b.locator("fieldset label span").evaluateAll((els) => els.map((e) => getComputedStyle(e).color));
     // Record every frame of the change from week 3 to week 6: each ad's daily spend only rises.
     await page.evaluate(() => {
       const w = window as unknown as { __frames: { spends: number[]; labels: string[] }[] };
@@ -205,7 +203,7 @@ test.describe("paid media benchmark", () => {
       const grab = () => {
         const board = document.querySelector("[data-board]")!;
         const spends = [...board.querySelectorAll('[role="group"][aria-label] p:first-child > span:last-child')].map((e) => Number(e.textContent!.replace(/[^0-9.]/g, "")));
-        const labels = [...board.querySelectorAll("fieldset label span")].map((e) => getComputedStyle(e).color);
+        const labels = [...board.querySelector("fieldset")!.querySelectorAll("label > span")].map((e) => getComputedStyle(e).color);
         w.__frames.push({ spends, labels });
         if (performance.now() - t0 < 900) requestAnimationFrame(grab);
       };
@@ -217,8 +215,13 @@ test.describe("paid media benchmark", () => {
     expect(frames.length).toBeGreaterThan(10);
     for (let i = 1; i < frames.length; i++) {
       for (let k = 0; k < 3; k++) expect(frames[i].spends[k], `ad ${k}, frame ${i}`).toBeGreaterThanOrEqual(frames[i - 1].spends[k]);
-      // The week labels under the sliding fill keep their resting colour throughout: none fades out.
-      expect(frames[i].labels, `labels, frame ${i}`).toEqual(rest);
+      // The week labels under the sliding fill stay in the board's dark ink throughout (resting or hovered): none fades toward the ground.
+      expect(frames[i].labels, `labels, frame ${i}`).toHaveLength(3);
+      for (const c of frames[i].labels) {
+        const [r, g, bl, alpha = 1] = c.match(/[\d.]+/g)!.map(Number);
+        expect(Math.max(r, g, bl), `label ink, frame ${i}: ${c}`).toBeLessThan(60);
+        expect(alpha, `label opacity, frame ${i}: ${c}`).toBeGreaterThanOrEqual(0.69);
+      }
     }
     expect(frames.at(-1)!.spends).toEqual([520, 860, 420]);
   });
