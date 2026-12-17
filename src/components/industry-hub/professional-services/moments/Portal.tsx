@@ -8,7 +8,7 @@ import s from "./portal.module.css";
  * files what arrives. A client drops the missing 1099s on the request; the
  * file is checked, named, and put in the year's workpapers in the practice
  * system, and the request closes itself. Wexcombe is fictional; the
- * client is shown only by number.
+ * client is shown by trade and town.
  */
 
 const REQS = [
@@ -22,7 +22,7 @@ export function Portal() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={s.word}>Wexcombe</span>
-        <span className={k.soft}>Client portal · Client 2041</span>
+        <span className={k.soft}>Client portal · Tool and die shop, Blaine</span>
         <span className={`${k.chip} ${k.push}`}>2026 return</span>
       </div>
       <div className={s.body}>

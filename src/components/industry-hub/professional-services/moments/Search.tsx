@@ -35,18 +35,24 @@ export function Search() {
             <p className={s.label}>AI answer</p>
             <p className={m.rise} style={at(200)}>
               Often, if the shop designs or improves products, tooling or processes and keeps records of how. Minnesota has its own credit alongside the federal one.
-            </p>
-            <p className={m.rise} style={at(450)}>
-              A CPA firm can review which projects and costs count.
               <span className={`${s.cite} ${m.mark}`} style={at(1200, 300, { "--mark-from": "#ece8e3", "--mark-ink-from": "#4a3f3a" })} {...cue(1200)}>
                 Wexcombe · R&amp;D credit guide
               </span>
+            </p>
+            <p className={m.rise} style={at(450)}>
+              A CPA firm can review which projects and costs count.
             </p>
           </div>
           <div className={`${s.result} ${m.rise}`} style={at(800)}>
             <p className={s.crumb}>wexcombe.example › insights › rd-credit-manufacturers</p>
             <p className={s.title}>The R&amp;D credit for Minnesota manufacturers: what counts</p>
             <p className={s.snip}>By Mira Castell, Partner · Updated Jan 2027 · Which shop-floor projects qualify, the records to keep, and how the state credit stacks.</p>
+          </div>
+          <div className={s.ask}>
+            <p className={s.askHead}>People also ask</p>
+            <p className={s.askQ}>What records do I need for the R&amp;D credit?</p>
+            <p className={s.askQ}>Can a small manufacturer use the credit against payroll tax?</p>
+            <p className={s.askQ}>Does Minnesota have its own research credit?</p>
           </div>
         </div>
         <div className={s.offices}>

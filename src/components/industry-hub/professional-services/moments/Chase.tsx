@@ -8,8 +8,8 @@ import s from "./chase.module.css";
  * The agent reads what a client has uploaded against the year's request
  * list, ticks off what arrived, drafts the reminder for what hasn't, and
  * flags what a partner should ask about. The partner approves the
- * reminder before it goes. The client is shown only by number; Wexcombe
- * is fictional.
+ * reminder before it goes. The client is shown by trade and town;
+ * Wexcombe is fictional.
  */
 
 const LIST = [
@@ -23,8 +23,8 @@ export function Chase() {
   return (
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
-        <span className={k.brand}>Client 2041 · 2026 business return</span>
-        <span className={k.soft}>S corporation · manufacturing</span>
+        <span className={k.brand}>Tool and die shop, Blaine</span>
+        <span className={k.soft}>2026 business return · S corporation</span>
         <span className={`${k.chip} ${k.push}`}>Due Mar 15</span>
       </div>
       <div className={s.body}>

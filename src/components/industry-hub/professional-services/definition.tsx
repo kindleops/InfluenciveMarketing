@@ -25,7 +25,7 @@ import t from "./theme.module.css";
 export const professionalHub: IndustryHub = {
   industry: "professional-services",
   label: "Professional Services",
-  title: ["Clients choose people.", "Make the right ones easy to find."],
+  title: ["Clients choose people.", "Make yours easy to find."],
   lead: "Websites, search, content, paid media, AI agents, automation and client portals, for accounting, law, consulting and advisory firms.",
   className: `${wexcombeFace.variable} ${t.page}`,
   moments: [
@@ -49,6 +49,7 @@ export const professionalHub: IndustryHub = {
   offer: {
     title: "The whole offer, for professional services.",
     lead: "Every service we sell, for an accounting, law, consulting or advisory firm.",
+    hint: "Every service here is at work in the tour above, for one firm and its partners.",
     groups: [
       { title: "Reputation", line: "What clients read before they call.", items: [{ service: "content-marketing" }, { service: "seo" }, { service: "local-seo" }, { service: "social-media" }, { service: "branding" }] },
       { title: "The first call", line: "Where they find the right person and book.", items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "paid-media" }, { service: "cro" }] },

@@ -12,7 +12,18 @@
 .seg small { font-size: 0.75rem; font-weight: 500; color: var(--p-soft); white-space: nowrap; }
 .rule { margin-top: 6px; font-size: 0.75rem; color: var(--p-soft); line-height: 1.45; }
 .mail { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 10px; background: #fdfbf7; border: 1px solid var(--p-line); box-shadow: 0 12px 30px -20px rgb(40 30 25 / 0.35); line-height: 1.55; min-width: 0; }
-.from { font-family: var(--w-brand, serif); font-size: 1.125rem; font-weight: 500; color: #6e2a26; padding-bottom: 8px; border-bottom: 1.5px solid #6e2a26; }
+.from { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--w-brand, serif); font-size: 1.125rem; font-weight: 500; color: #6e2a26; padding-bottom: 8px; border-bottom: 1.5px solid #6e2a26; }
+.from span { font-family: var(--font-sans); font-size: 0.75rem; color: var(--p-soft); }
+.checks { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding: 0; list-style: none; font-size: 0.75rem; }
+.checks li { position: relative; padding: 6px 10px 6px 26px; border-radius: 6px; background: #e8f2eb; color: #1e5a36; font-weight: 600; }
+.checks li::before { content: ""; position: absolute; left: 10px; top: 50%; width: 5px; height: 9px; margin-top: -6px; border: solid #1e5a36; border-width: 0 2px 2px 0; rotate: 45deg; }
+.list { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; counter-reset: d; }
+.list li { counter-increment: d; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--p-line); }
+.list b { display: block; font-weight: 600; }
+.list small { display: block; font-size: 0.75rem; color: var(--p-soft); }
+.list li::before { content: counter(d); font-family: var(--w-brand, serif); font-size: 1.125rem; line-height: 1.2; color: #6e2a26; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.cta { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 6px; background: #6e2a26; color: #fff; font-size: 0.8125rem; font-weight: 600; }
 .version { display: flex; flex-direction: column; gap: 8px; }
 .subject { font-family: var(--w-brand, serif); font-size: 1.5rem; line-height: 1.15; }
 .sig { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
@@ -23,10 +34,13 @@
   .segments { flex-direction: row; flex-wrap: wrap; }
   .segments > p { display: none; }
   .seg { min-height: 34px; }
-  .seg small, .seg:nth-of-type(3) { display: none; }
+  .seg small, .seg:nth-of-type(3), .rule, .checks, .sig { display: none; }
+  .list { gap: 3px; }
+  .list small { display: none; }
+  .list li { padding-bottom: 3px; }
   .mail { padding: 12px 14px; gap: 6px; font-size: 0.75rem; }
   .subject { font-size: 1.125rem; }
 }
 @container moment (max-width: 340px) {
-  .sig { display: none; }
+  .list li:nth-child(3) { display: none; }
 }

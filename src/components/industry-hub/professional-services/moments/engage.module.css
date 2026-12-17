@@ -10,11 +10,18 @@
 .col { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; background: #eae9e5; min-width: 0; }
 .colHead { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); padding: 2px 4px; }
 .card { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); line-height: 1.3; min-width: 0; }
-.card span { font-size: 0.75rem; color: var(--p-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card b { font-size: 0.8125rem; line-height: 1.25; }
+.cardFoot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; color: var(--p-soft); min-width: 0; }
+.cardFoot > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.by { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #efe6e3; color: #5a2420; font-size: 0.75rem; font-weight: 700; }
 .moving { box-shadow: 0 0 0 1.5px #6e2a26; }
 .landed { box-shadow: 0 0 0 1.5px #2f7a4c, 0 6px 14px -8px rgb(0 0 0 / 0.3); }
 .run { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; }
 .runHead { font-weight: 650; margin-bottom: 2px; }
+.read { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px; padding: 9px 10px; border-radius: 8px; background: #f6f1ef; font-size: 0.75rem; }
+.read div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.read dt { color: var(--p-soft); }
+.read dd { font-weight: 600; }
 .step { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid var(--p-line); line-height: 1.35; }
 .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #2f7a4c; box-shadow: inset 0 0 0 4px #e1efe6; }
 
@@ -22,7 +29,7 @@
   .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
   .top > span:nth-child(2) { display: none; }
   .board { grid-template-columns: 1fr 1fr; }
-  .col:nth-child(3) { display: none; }
+  .col:nth-child(3), .col > .card:not(.moving):not(.landed), .read { display: none; }
   .run { padding: 10px 12px; gap: 3px; font-size: 0.75rem; }
   .step { padding: 4px 0; }
 }
