@@ -277,7 +277,7 @@
   .closeWrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .closeActions { margin-top: 20px; }
 }
-/* The phone: the sheet is wider than the screen and runs off its right edge; the drift carries it past. */
+/* The phone: the sheet is wider than the screen and runs off its right edge; as it leaves, the drift carries it past. */
 @media (max-width: 640px) {
   .closeTitle { font-size: 2.5rem; }
   .room { margin-top: 36px; }
@@ -292,8 +292,9 @@
 @media (max-width: 640px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .sheet {
+      /* Still while it comes up the screen, so the approved three are read first; it drifts only as it leaves. */
       animation-name: drift-phone;
-      animation-range: entry 10% exit 10%;
+      animation-range: cover 45% cover 100%;
     }
   }
 }
