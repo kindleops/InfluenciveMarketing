@@ -280,7 +280,7 @@ export function Workspace({
 }
 
 /** The chrome's left side: the product's name, then what it is open on. */
-export function BarLead({ product, initial, name, host, tint }: { product: string; initial: string; name: string; host: string; tint: string }) {
+export function BarLead({ product, initial, name, host, tint }: { product: string; initial: string; name: string; host: ReactNode; tint: string }) {
   return (
     <>
       <span className={s.product}>{product}</span>

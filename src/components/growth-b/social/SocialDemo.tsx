@@ -57,7 +57,15 @@ export function SocialDemo({ id }: { id: string }) {
       label={`${brand.name} social publishing, demonstration: Verdelle Plant Co., Portland`}
       acts={ACTS}
       theme={s.theme}
-      bar={<BarLead product={brand.name} initial="V" name="Verdelle Plant Co." host="Instagram · TikTok · Pinterest · Facebook" tint="linear-gradient(160deg, #5b8a57, #2f5537)" />}
+      bar={<BarLead product={brand.name} initial="V" name="Verdelle Plant Co." host={
+            <span className={s.hostNets}>
+              {(["instagram", "tiktok", "pinterest", "facebook"] as Net[]).map((n) => (
+                <NetMark key={n} net={n} size={14} />
+              ))}
+              <span aria-hidden="true">4 accounts</span>
+              <span className="sr-only">Instagram, TikTok, Pinterest and Facebook</span>
+            </span>
+          } tint="linear-gradient(160deg, #5b8a57, #2f5537)" />}
     >
       {(film) => (
         <>
@@ -182,7 +190,7 @@ function ComposeAct({ beat }: { beat: number }) {
             return (
               <span key={n} role="listitem" className={s.account} data-on={on ? "" : undefined} data-active={n === net ? "" : undefined}>
                 <NetMark net={n} size={16} />
-                <span>{NET_NAME[n]}</span>
+                <span className={s.accName}>{NET_NAME[n]}</span>
                 <span className="sr-only">{on ? ", selected" : ", not selected"}</span>
               </span>
             );
@@ -231,7 +239,10 @@ function ComposeAct({ beat }: { beat: number }) {
             <span className={s.avatar} aria-hidden="true">
               MO
             </span>
-            {approved ? "Approved by Mara" : "Waiting for Mara"}
+            <span>
+              {approved ? "Approved" : "Waiting"}
+              <span className={s.who}>{approved ? " by Mara" : " for Mara"}</span>
+            </span>
           </span>
           <span className={s.schedule} data-on={scheduled ? "" : undefined}>
             {scheduled ? "Scheduled · Thu 11:30 AM" : "Schedule"}

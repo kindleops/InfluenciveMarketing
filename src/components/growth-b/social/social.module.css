@@ -21,6 +21,19 @@
   gap: 3px;
 }
 
+/* The workspace bar names the four accounts by their marks. */
+.hostNets {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hostNets > svg {
+  flex: none;
+}
+.hostNets > span[aria-hidden] {
+  margin-left: 3px;
+}
+
 /* ---- calendar ---------------------------------------------------------------- */
 .cal {
   position: relative;
@@ -48,14 +61,19 @@
   font-weight: 500;
   color: var(--ink-3);
 }
+/* A lifted idea leaves a dashed empty slot, not a faded card. */
 .idea {
-  transition:
-    opacity 260ms var(--w-ease),
-    transform 260ms var(--w-ease);
+  border-radius: 8px;
+  transition: outline-color 260ms var(--w-ease);
+  outline: 1.5px dashed transparent;
+  outline-offset: -1px;
 }
 .idea[data-gone] {
-  opacity: 0.32;
-  transform: scale(0.97);
+  outline-color: #9a958e;
+  background: #f1eee9;
+}
+.idea[data-gone] > * {
+  visibility: hidden;
 }
 .idea .post {
   grid-template-columns: 44px minmax(0, 1fr);
@@ -313,17 +331,24 @@
   padding: 6px 10px;
   border-radius: 999px;
   font-size: 12px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   box-shadow: inset 0 0 0 1px var(--line);
-  opacity: 0.75;
   transition:
     box-shadow 200ms var(--w-ease),
     background-color 200ms var(--w-ease);
 }
 .account[data-on] {
-  opacity: 1;
   color: var(--ink);
   background: #f7f5f2;
+}
+/* Not selected: a dashed outline and a grey mark, the name at full contrast. */
+.account:not([data-on]) {
+  box-shadow: none;
+  outline: 1px dashed #9a958e;
+  outline-offset: -1px;
+}
+.account:not([data-on]) svg {
+  filter: grayscale(1);
 }
 .account[data-active] {
   box-shadow: inset 0 0 0 1.5px var(--ink);
@@ -907,65 +932,74 @@
     gap: 2px;
   }
 
+  /* Phone compose: chips, caption, a cropped native preview, then the
+     schedule bar, each with the panel's inset. */
   .compose {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    background: #fff;
   }
   .editor {
     display: contents;
   }
   .edHead,
   .media,
-  .caption,
   .details {
     display: none;
   }
   .accounts {
-    padding: 10px 12px 0;
-    background: #fff;
+    order: 1;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 12px 12px 0;
+  }
+  .account {
+    padding: 5px 9px;
   }
   .account:not([data-on]) {
+    padding: 5px;
+  }
+  .account:not([data-on]) .accName {
     display: none;
   }
+  .caption {
+    order: 2;
+    margin: 10px 12px 0;
+    padding: 10px 12px;
+  }
+  .capText {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .preview {
-    padding-top: 10px;
+    order: 3;
+    margin-top: 12px;
+    padding: 12px 12px 0;
   }
   .pvTabs {
     display: none;
   }
   .phone {
-    width: 220px;
+    width: min(220px, 100%);
   }
-  .details {
-  flex: 1;
-  margin: 0;
-  display: grid;
-  align-content: start;
-  animation: settle 300ms var(--w-ease);
-}
-.details div {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 12px;
-  padding: 8px 2px;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}
-.details dt {
-  color: var(--ink-3);
-}
-.details dd {
-  margin: 0;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.edFoot {
-    order: 3;
+  .edFoot {
+    order: 4;
     padding: 10px 12px;
     background: #fff;
     border-top: 1px solid var(--line);
+  }
+  .who {
+    display: none;
+  }
+  .schedule {
+    padding: 9px 12px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .inbox {
@@ -989,6 +1023,7 @@
     display: none;
   }
   .threadHead {
+    display: none;
     padding: 10px 12px;
   }
   .msgs {
@@ -999,6 +1034,9 @@
   }
   .reply {
     margin: 0 10px 10px;
+  }
+  .reply[data-sent] .replyTools {
+    display: none;
   }
   .replyText {
     display: -webkit-box;
@@ -1020,5 +1058,10 @@
   .us,
   .replyText {
     animation: none;
+  }
+}
+@container canvas (max-width: 320px) {
+  .byline {
+    display: none;
   }
 }
