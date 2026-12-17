@@ -28,21 +28,15 @@ export const ROWS = [
   { id: "40870", at: "2026-09-28 19:17", revenue: "89.50", source: "(direct) / (none)" },
   { id: "40869", at: "2026-09-28 18:55", revenue: "214.00", source: "instagram / paid" },
   { id: "40868", at: "2026-09-28 18:31", revenue: "48.00", source: "newsletter / email" },
-  { id: "40867", at: "2026-09-28 18:09", revenue: "131.00", source: "google / organic" },
 ];
 
-export const TRANSFERS = [
-  { name: "GA4 daily export", at: "6:02 AM" },
-  { name: "Google Ads", at: "6:10 AM" },
-  { name: "Meta Ads", at: "6:14 AM" },
-  { name: "Shopify orders", at: "6:20 AM" },
-];
-
-export const CHECKS = [
-  { test: "unique", target: "order_id" },
-  { test: "not_null", target: "revenue" },
-  { test: "matches_shop", target: "revenue, Sep 28: $6,412.50" },
-  { test: "no_rows", target: "sessions from staging hosts" },
+/** The Dataform workflow that builds the model: the table, then the assertions that guard it. */
+export const ACTIONS = [
+  { name: "marts.orders_attributed", kind: "Table" },
+  { name: "orders_attributed_assertions_uniqueKey_0", kind: "Assertion" },
+  { name: "orders_attributed_assertions_nonNull", kind: "Assertion" },
+  { name: "revenue_matches_shopify", kind: "Assertion" },
+  { name: "no_staging_sessions", kind: "Assertion" },
 ];
 
 /* ---- Report --------------------------------------------------------------- */

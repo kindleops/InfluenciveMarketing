@@ -2,20 +2,21 @@
 
 import { Mark } from "../Mark";
 import type { Stage } from "../film/Film";
-import { CHECKS, DATASETS, PROJECT, ROWS, TRANSFERS } from "./model";
+import { ACTIONS, DATASETS, PROJECT, ROWS } from "./model";
 import s from "./warehouse.module.css";
 
 /*
  * Act one: the warehouse, in BigQuery. The model that joins each order in
  * the shop to the session that led to it is run, and its rows come back.
- * Then the morning's loads (GA4's export, both ad platforms, the shop)
- * report in, and the checks that guard the model pass: one row per order,
- * no missing revenue, revenue equal to the shop's own total, no sessions
- * from the staging site.
+ * Then Dataform opens over it, with the morning's workflow execution that
+ * builds the model and runs the assertions that guard it: one row per
+ * order, no missing revenue, revenue equal to the shop's own total, no
+ * sessions from the staging site. The table builds, then each assertion
+ * passes.
  */
 
 export const WAREHOUSE_BEATS = [900, 1000, 1000];
-export const WAREHOUSE_CUES = [null, "bq-run", "bq-transfers", "bq-checks"];
+export const WAREHOUSE_CUES = [null, "bq-run", "bq-dataform", null];
 
 const SQL: [string, string][][] = [
   [["c", "-- marts/orders_attributed.sql"]],
@@ -30,13 +31,16 @@ const SQL: [string, string][][] = [
 ];
 
 export function WarehouseAct({ beat }: Stage) {
-  const tab = beat >= 3 ? "Checks" : beat >= 2 ? "Transfers" : "Results";
   return (
     <div className={s.app}>
       <header className={s.top}>
         <Mark name="googlebigquery" size={20} />
         <b>BigQuery</b>
         <span className={s.project}>{PROJECT}</span>
+        <span className={s.pages} aria-hidden="true">
+          <span data-on="">Studio</span>
+          <span data-cue="bq-dataform">Dataform</span>
+        </span>
       </header>
       <div className={s.body}>
         <nav className={s.explorer} aria-label="Explorer">
@@ -86,66 +90,59 @@ export function WarehouseAct({ beat }: Stage) {
           </pre>
           <div className={s.panel}>
             <div className={s.tabs} role="presentation">
-              <span data-on={tab === "Results" ? "" : undefined}>Results</span>
-              <span data-on={tab === "Transfers" ? "" : undefined} data-cue="bq-transfers">
-                Transfers
-              </span>
-              <span data-on={tab === "Checks" ? "" : undefined} data-cue="bq-checks">
-                Checks
-              </span>
+              <span>Job information</span>
+              <span data-on="">Results</span>
+              <span>JSON</span>
             </div>
-            {tab === "Results" &&
-              (beat >= 1 ? (
-                <table className={s.rows} key="rows">
-                  <thead>
-                    <tr>
-                      <th scope="col">order_id</th>
-                      <th scope="col">created_at</th>
-                      <th scope="col">revenue</th>
-                      <th scope="col">source</th>
+            {beat >= 1 ? (
+              <table className={s.rows} key="rows">
+                <thead>
+                  <tr>
+                    <th scope="col">order_id</th>
+                    <th scope="col">created_at</th>
+                    <th scope="col">revenue</th>
+                    <th scope="col">source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ROWS.map((r) => (
+                    <tr key={r.id}>
+                      <td>{r.id}</td>
+                      <td>{r.at}</td>
+                      <td>{r.revenue}</td>
+                      <td>{r.source}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {ROWS.map((r) => (
-                      <tr key={r.id}>
-                        <td>{r.id}</td>
-                        <td>{r.at}</td>
-                        <td>{r.revenue}</td>
-                        <td>{r.source}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p className={s.empty}>Run the query to see its results.</p>
-              ))}
-            {tab === "Transfers" && (
-              <ul className={s.list} role="list" key="transfers">
-                {TRANSFERS.map((t, i) => (
-                  <li key={t.name} style={{ animationDelay: `${i * 140}ms` }}>
-                    <span className={s.ok} aria-hidden="true" />
-                    <b>{t.name}</b>
-                    <span>Succeeded</span>
-                    <span className={s.at}>Today, {t.at}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {tab === "Checks" && (
-              <ul className={s.list} role="list" key="checks">
-                {CHECKS.map((c, i) => (
-                  <li key={c.test} style={{ animationDelay: `${i * 140}ms` }}>
-                    <span className={s.ok} aria-hidden="true" />
-                    <b className={s.mono}>{c.test}</b>
-                    <span>{c.target}</span>
-                    <span className={s.at}>Pass</span>
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className={s.empty}>Run the query to see its results.</p>
             )}
           </div>
         </section>
       </div>
+
+      {beat >= 2 && (
+        <section className={s.layer} aria-label="Dataform workflow execution">
+          <header className={s.layerHead}>
+            <Mark name="tile" label="Dataform" size={16} />
+            <b>Dataform</b>
+            <span>{beat >= 3 ? "Workflow execution · Succeeded" : "Workflow execution · Running"}</span>
+          </header>
+          <ul className={s.list} role="list">
+            {ACTIONS.map((a, i) => {
+              const done = beat >= 3 || i === 0;
+              return (
+                <li key={a.name} data-done={done ? "" : undefined}>
+                  <span className={s.ok} role="img" aria-label={done ? "Succeeded" : "Running"} />
+                  <b className={s.mono}>{a.name}</b>
+                  <span>{a.kind}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
