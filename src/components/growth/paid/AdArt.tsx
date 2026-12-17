@@ -52,8 +52,9 @@ export function AdArt({ art, bare = false }: { art: Art; bare?: boolean }) {
           <Mug x={50} y={80} s={1.35} />
           <path d="M45 56c-2 3 2 5 0 8M51 54c-2 3 2 5 0 8M57 56c-2 3 2 5 0 8" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="1.2" strokeLinecap="round" />
           {!bare && (
-            <text x="8" y="19" fontSize="9.5" fontWeight="700" fill="#2a2231" fontFamily="var(--font-sans), sans-serif" letterSpacing="-0.3">
-              Morning, sorted.
+            <text x="8" y="17" fontSize="10.5" fontWeight="700" fill="#2a2231" fontFamily="var(--font-sans), sans-serif" letterSpacing="-0.3">
+              <tspan x="8">Morning,</tspan>
+              <tspan x="8" dy="11">sorted.</tspan>
             </text>
           )}
         </>
@@ -68,8 +69,8 @@ export function AdArt({ art, bare = false }: { art: Art; bare?: boolean }) {
           <Pot x={50} y={35} w={26} h={13} body="#b7553a" />
           <ellipse cx="50" cy="81" rx="25" ry="2.4" fill="#000" opacity="0.18" />
           {!bare && (
-            <text x="8" y="16" fontSize="8.4" fontWeight="700" fill="#22312a" fontFamily="var(--font-sans), sans-serif" letterSpacing="-0.2">
-              Three pots. One footprint.
+            <text x="8" y="16" fontSize="10.5" fontWeight="700" fill="#22312a" fontFamily="var(--font-sans), sans-serif" letterSpacing="-0.2">
+              Three pots.
             </text>
           )}
         </>
@@ -89,8 +90,8 @@ export function AdArt({ art, bare = false }: { art: Art; bare?: boolean }) {
           <Mug x={80} y={80} s={1} body="#2c5d57" rim="#e9e3d6" />
           {!bare && (
             <>
-              <rect x="7" y="9" width="47" height="13" rx="6.5" fill="#fff" />
-              <text x="12" y="18" fontSize="7" fontWeight="650" fill="#1d1d1f" fontFamily="var(--font-sans), sans-serif">
+              <rect x="7" y="8" width="72" height="15" rx="7.5" fill="#fff" />
+              <text x="12.5" y="18.4" fontSize="8.2" fontWeight="650" fill="#1d1d1f" fontFamily="var(--font-sans), sans-serif">
                 breakfast at 6am
               </text>
             </>
@@ -107,7 +108,7 @@ export function AdArt({ art, bare = false }: { art: Art; bare?: boolean }) {
           <circle cx="70" cy="74" r="13" fill="#2a2e33" />
           <path d="M82 70l12-5" stroke="#2a2e33" strokeWidth="3.4" strokeLinecap="round" />
           {!bare && (
-            <text x="54" y="16" fontSize="7.6" fontWeight="700" fill="#1f3b5a" fontFamily="var(--font-sans), sans-serif">
+            <text x="44" y="16" fontSize="8.8" fontWeight="700" fill="#1f3b5a" fontFamily="var(--font-sans), sans-serif">
               The full kit
             </text>
           )}
@@ -128,8 +129,9 @@ export function AdArt({ art, bare = false }: { art: Art; bare?: boolean }) {
           <path d="M4 86l36-4M8 82l32 6" stroke="#3a2a22" strokeWidth="3.4" strokeLinecap="round" />
           <Mug x={64} y={78} s={1.4} body="#c2473a" rim="#f0e6d6" />
           {!bare && (
-            <text x="8" y="19" fontSize="8.4" fontWeight="700" fill="#f4ead9" fontFamily="var(--font-sans), sans-serif">
-              Last pour of the night.
+            <text x="8" y="17" fontSize="10.5" fontWeight="700" fill="#f4ead9" fontFamily="var(--font-sans), sans-serif">
+              <tspan x="8">Last pour</tspan>
+              <tspan x="8" dy="11">of the night.</tspan>
             </text>
           )}
         </>

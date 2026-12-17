@@ -3,26 +3,28 @@
 import { Count } from "@/components/bench/seo/motion";
 import { Mark } from "../Mark";
 import type { Stage } from "../film/Film";
-import { EVENTS, MINUTES, RECONCILE, USERS_NOW } from "./model";
+import { ACQUISITION, EVENTS, MINUTES, RECONCILE, USERS_NOW } from "./model";
 import s from "./analytics.module.css";
 
 /*
- * Act three: GA4. Purchases arrive in realtime, each with the source that
- * brought it. Beside them, an exploration of the month's paid purchases:
- * what each ad platform reported, what GA4 recorded, and then, once the
- * store's orders are added, how many sales there really were. Budget
- * follows the last column.
+ * Act three: GA4, then a Looker Studio report over it. In GA4, purchases
+ * arrive in realtime, each with the source that brought it, beside GA4's
+ * own traffic acquisition report for the month. Then the report that
+ * blends the three sources GA4 cannot hold alone opens in front: what each
+ * ad platform reported, what GA4 recorded, and, once the store's orders
+ * are added, how many sales there really were. Budget follows the orders.
  */
 
-export const GA4_BEATS = [700, 700, 700, 1000];
-export const GA4_CUES = [null, null, null, null, "ga4-add-orders"];
+export const GA4_BEATS = [700, 700, 700, 900, 1000];
+export const GA4_CUES = [null, null, null, null, null, "lk-orders"];
 
 const total = (k: "claimed" | "ga4" | "orders") => RECONCILE.reduce((a, r) => a + r[k], 0);
 const MAX = total("claimed");
 
 export function AnalyticsAct({ beat }: Stage) {
   const events = EVENTS.slice(0, Math.min(beat, 3) + 1).reverse();
-  const withOrders = beat >= 4;
+  const report = beat >= 4;
+  const withOrders = beat >= 5;
   return (
     <div className={s.app}>
       <header className={s.top}>
@@ -34,7 +36,6 @@ export function AnalyticsAct({ beat }: Stage) {
           <small>All accounts › Kestova</small>
           <b>Kestova Outfitters</b>
         </span>
-        <span className={s.search}>Try searching “purchases by source”</span>
       </header>
       <div className={s.body}>
         <nav className={s.rail} aria-hidden="true">
@@ -74,24 +75,72 @@ export function AnalyticsAct({ beat }: Stage) {
           </ul>
         </section>
 
-        <section className={s.explore} aria-label="Exploration">
+        <section className={s.explore} aria-label="Traffic acquisition">
           <div className={s.exploreHead}>
-            <p className={s.cardTitle}>Paid purchases, November</p>
-            <span className={s.add} data-cue="ga4-add-orders" data-on={withOrders ? "" : undefined}>
-              {withOrders ? "✓" : "+"} Orders (imported from Shopify)
-            </span>
+            <p className={s.cardTitle}>Traffic acquisition: Session source / medium</p>
+            <span className={s.range}>Nov 1 – 30</span>
           </div>
+          <div className={s.table} role="table" aria-label="Paid sessions and purchases by source">
+            <div className={s.tr} role="row" data-head="" data-cols="3">
+              <span role="columnheader">Session source / medium</span>
+              <span role="columnheader" className={s.num}>
+                Sessions
+              </span>
+              <span role="columnheader" className={s.num}>
+                Purchases
+              </span>
+            </div>
+            {ACQUISITION.map((r) => (
+              <div key={r.source} className={s.tr} role="row" data-cols="3">
+                <span role="cell" className={s.src}>
+                  {r.source}
+                </span>
+                <span role="cell" className={s.num}>
+                  {r.sessions.toLocaleString("en-US")}
+                </span>
+                <span role="cell" className={s.num}>
+                  {r.purchases}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {report && (
+        <section className={s.looker} aria-label="Looker Studio report">
+          <header className={s.lookerHead}>
+            <Mark name="studio" size={20} />
+            <b>Paid purchases, November</b>
+            <span className={s.sources}>
+              <span>
+                <Mark name="ads" size={13} />
+                Google Ads
+              </span>
+              <span>
+                <Mark name="meta" size={13} />
+                Meta
+              </span>
+              <span>
+                <Mark name="ga4" size={13} />
+                GA4
+              </span>
+              <span className={s.add} data-cue="lk-orders" data-on={withOrders ? "" : undefined}>
+                {withOrders ? "✓" : "+"} Shopify orders
+              </span>
+            </span>
+          </header>
           <div className={s.table} role="table" aria-label="Paid purchases by platform">
             <div className={s.tr} role="row" data-head="">
-              <span role="columnheader">Source</span>
+              <span role="columnheader">Platform</span>
               <span role="columnheader" className={s.num}>
                 Platform reported
               </span>
               <span role="columnheader" className={s.num}>
-                GA4 purchases
+                GA4
               </span>
               <span role="columnheader" className={s.num} data-col="orders" data-on={withOrders ? "" : undefined}>
-                Orders
+                Store orders
               </span>
             </div>
             {RECONCILE.map((r) => (
@@ -112,13 +161,12 @@ export function AnalyticsAct({ beat }: Stage) {
               </div>
             ))}
           </div>
-
           <div className={s.compare} aria-hidden="true">
             {(
               [
                 ["Platforms reported", total("claimed"), "claimed"],
                 ["GA4 recorded", total("ga4"), "ga4"],
-                ["Orders in the store", total("orders"), "orders"],
+                ["Store orders", total("orders"), "orders"],
               ] as const
             ).map(([label, v, k]) => (
               <div key={k} className={s.bar} data-k={k} data-on={k !== "orders" || withOrders ? "" : undefined}>
@@ -131,10 +179,10 @@ export function AnalyticsAct({ beat }: Stage) {
             ))}
           </div>
           <p className={s.note} data-on={withOrders ? "" : undefined}>
-            {withOrders ? `${total("claimed") - total("orders")} claimed purchases have no order behind them. Next week’s budget follows the orders.` : "Add the store’s orders to see what really sold."}
+            {withOrders ? `${total("claimed") - total("orders")} claimed purchases have no order behind them. Budget moves on the orders.` : "Ad platforms grade their own homework. Add the store’s orders."}
           </p>
         </section>
-      </div>
+      )}
     </div>
   );
 }

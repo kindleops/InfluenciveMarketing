@@ -75,7 +75,7 @@ export function GoogleAdsAct({ beat }: Stage) {
         </nav>
         <div className={s.main}>
           <div className={s.head}>
-            <h3 className={s.title}>Campaigns</h3>
+            <p className={s.title}>Campaigns</p>
             <span className={s.chip}>Campaign status: All but removed</span>
             <span className={s.range}>{MONTH}</span>
           </div>

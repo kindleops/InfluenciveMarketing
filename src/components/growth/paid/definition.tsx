@@ -14,19 +14,20 @@ export const PAID: GrowthDef = {
   tool: {
     title: "What can you pay for a click?",
     lead: "Put in your own numbers. The answer is the most a click can cost before each new customer loses you money.",
-    note: "Auction prices decide whether that is enough to win the click. This tells you where to stop.",
+    note: "Auction prices decide whether you win the click. This says where to stop.",
     node: <BidCeiling guide="/research/paid-search-economics-high-ticket-services" />,
   },
   scope: {
     title: "What the work covers",
-    lead: "Six areas, run as one budget. Each is judged on the sales it causes, not the sales a platform claims.",
+    layout: "cards",
+    lead: "Six areas, run as one budget. Ad platforms grade their own homework, so each is judged on your orders.",
     areas: [
-      { title: "Search", text: "Intent-led campaigns, with brand, non-brand and competitor terms judged apart.", tools: [{ mark: "ads", name: "Google Ads" }], items: ["Account structure", "Search terms", "Bidding", "Negative keywords"] },
-      { title: "Social", text: "Prospecting and retargeting where your buyers spend their attention, measured apart.", tools: [{ mark: "meta", name: "Meta" }, { mark: "tiktok", name: "TikTok" }], items: ["Audiences", "Placements", "Frequency", "Pacing"] },
-      { title: "Shopping", text: "Product feeds organized around margin and stock, so spend goes to products worth selling.", tools: [{ mark: "google", name: "Merchant Center" }], items: ["Product titles", "Custom labels", "Performance Max", "Feed fixes"] },
-      { title: "Creative", text: "A steady supply of new ads, each round of tests asking one question.", tools: [{ mark: "meta", name: "Ads Manager" }], items: ["Concepts and hooks", "Static and video", "Test rounds", "Fatigue checks"] },
-      { title: "Measurement", text: "The sales that matter passed back to each platform, and every claim checked against your orders.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "googletagmanager", name: "Tag Manager" }], items: ["Conversion tracking", "Offline conversions", "Reconciliation", "Holdout tests"] },
-      { title: "Budget", text: "Money moved toward what holds up, with the cost of each extra sale in view.", tools: [{ mark: "ads", name: "Google Ads" }, { mark: "meta", name: "Meta" }], items: ["Pacing", "Marginal cost", "Channel mix", "Forecasts"] },
+      { title: "Search", text: "Brand, non-brand and competitor terms, judged apart.", tools: [{ mark: "ads", name: "Google Ads" }], items: ["Search terms", "Bidding", "Negative keywords"] },
+      { title: "Social", text: "Prospecting and retargeting where your buyers look, measured apart.", tools: [{ mark: "meta", name: "Meta" }, { mark: "tiktok", name: "TikTok" }], items: ["Audiences", "Placements", "Frequency"] },
+      { title: "Shopping", text: "Feeds organized around margin and stock.", tools: [{ mark: "google", name: "Merchant Center" }], items: ["Product titles", "Custom labels", "Performance Max"] },
+      { title: "Creative", text: "New ads in steady supply, each test asking one question.", tools: [{ mark: "meta", name: "Ads Manager" }], items: ["Hooks", "Static and video", "Fatigue checks"] },
+      { title: "Measurement", text: "Sales passed back to each platform, and every claim checked against orders.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "googletagmanager", name: "Tag Manager" }], items: ["Conversion tracking", "Reconciliation", "Holdout tests"] },
+      { title: "Budget", text: "Money moved toward what holds up.", tools: [{ mark: "ads", name: "Google Ads" }, { mark: "meta", name: "Meta" }], items: ["Marginal cost", "Channel mix", "Forecasts"] },
     ],
   },
   notFor: [

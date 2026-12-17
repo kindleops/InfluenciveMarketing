@@ -2,8 +2,8 @@
  * /services/paid-media: one month of a camp-cookware brand's paid accounts,
  * followed through the three tools the work happens in. Google Ads, where
  * budgets and bids move; Ads Manager, where a tired ad is switched off and
- * a new cut goes into learning; and GA4, where what the platforms claim is
- * checked against the orders.
+ * a new cut goes into learning; and GA4, with a Looker Studio report over
+ * it where what the platforms claim is checked against the store's orders.
  *
  * Every figure is a working figure inside the client's own tools (spend,
  * conversions, frequency), never a result claimed for the studio. The brand
@@ -62,7 +62,13 @@ export const EVENTS = [
   { item: "Full camp kit", value: 186, source: "google / cpc" },
   { item: "Cast pan, 10 in", value: 62, source: "facebook / paid" },
 ];
-/** The month's paid purchases, three ways. */
+/** GA4's own traffic acquisition report: paid sessions and purchases by session source / medium. */
+export const ACQUISITION = [
+  { source: "google / cpc", sessions: 18406, purchases: 488 },
+  { source: "facebook / paid", sessions: 6120, purchases: 129 },
+  { source: "instagram / paid", sessions: 4388, purchases: 82 },
+];
+/** The month's paid purchases, three ways: as each platform reports them, as GA4 records them, as the store's orders show them. */
 export const RECONCILE = [
   { source: "Google Ads", claimed: 612, ga4: 488, orders: 471 },
   { source: "Meta", claimed: 329, ga4: 211, orders: 193 },
