@@ -18,7 +18,7 @@ export const SEGMENT_BEATS = [900, 900, 900, 900];
 export const SEGMENT_CUES = [null, "sg-add", "sg-add", "sg-add", "sg-add"];
 
 const n = (x: number) => Math.round(x).toLocaleString("en-US");
-const STEPS = ["All profiles", "Ordered twice or more", "Opened in 90 days", "In the United States", "Can receive email"];
+const STEPS = ["All profiles", "Ordered twice or more", "Clicked in 90 days", "In the United States", "Can receive email"];
 
 export function SegmentAct({ beat }: Stage) {
   const shown = CONDITIONS.slice(0, beat);

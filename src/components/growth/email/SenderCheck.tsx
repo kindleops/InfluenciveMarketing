@@ -71,9 +71,11 @@ export function SenderCheck({ guide }: { guide: string }) {
               ? warn
                 ? "Everything required is in place. Your spam rate is under the limit but above 1 per 1,000, where Gmail suggests staying."
                 : "Everything required is in place, and your spam rate is well under the limit."
-              : bulk
-                ? `At ${n0(v.daily)} a day you are a bulk sender to Gmail. Until these are fixed, expect mail to be filtered or turned away.`
-                : "Under 5,000 a day, fewer rules apply. These still stand between you and the inbox."}
+              : `${
+                  bulk
+                    ? `At ${n0(v.daily)} a day you are a bulk sender to Gmail. Until these are fixed, expect mail to be filtered or turned away.`
+                    : "Under 5,000 a day, fewer rules apply. These still stand between you and the inbox."
+                }${warn ? " Your spam rate is also above 1 per 1,000, where Gmail suggests staying." : ""}`}
           </p>
           {!ready && (
             <ol className={s.fixes}>

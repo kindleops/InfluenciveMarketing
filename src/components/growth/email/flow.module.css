@@ -1,8 +1,8 @@
-/* Klaviyo's flow builder: a dotted canvas with white step cards on a
-   single wire, each card's kind marked by a colored edge (the trigger in
-   ink, a delay in gray, a split in amber, an email in blue), the selected
-   card outlined, and the side panel showing that step, or the email as an
-   inbox shows it. */
+/* Klaviyo's flow builder: a dotted canvas with white step cards on a wire
+   that branches at the split, each card's kind marked by a colored edge
+   (the trigger in ink, a delay in gray, a split in amber, an email in
+   blue) and carrying its counts; the selected card outlined, and the side
+   panel showing that step, or the email as an inbox shows it. */
 .app {
   --f-ink: #232426;
   --f-ink-2: #5c5f66;
@@ -41,32 +41,33 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  color: var(--f-ink-2);
+  color: #136c3a;
   font-weight: 500;
 }
 .status i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #9aa0a6;
-}
-.status[data-live] {
-  color: #136c3a;
-}
-.status[data-live] i {
   background: #1e8e3e;
 }
-.update {
+.save {
   flex: none;
+  min-width: 64px;
   padding: 7px 12px;
   border-radius: 6px;
   background: var(--f-ink);
   color: #fff;
   font-weight: 600;
+  text-align: center;
+  transition: background-color 200ms ease;
+}
+.save[data-done] {
+  background: #e8f3ec;
+  color: #136c3a;
 }
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   flex: 1;
   min-height: 0;
 }
@@ -74,22 +75,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 18px 16px;
+  padding: 14px 16px;
   background-color: #f6f6f4;
   background-image: radial-gradient(#d6d7d2 1px, transparent 1px);
   background-size: 16px 16px;
   overflow: hidden;
 }
 .node {
+  position: relative;
   display: grid;
-  gap: 2px;
-  width: 260px;
-  padding: 9px 12px 9px 14px;
+  gap: 1px;
+  width: 320px;
+  max-width: 100%;
+  padding: 6px 12px 7px 14px;
   border: 1px solid var(--f-line);
   border-left: 4px solid var(--f-ink);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  transition: box-shadow 200ms ease;
 }
 .node small {
   color: var(--f-ink-2);
@@ -98,24 +102,41 @@
 .node b {
   font-weight: 600;
 }
-.node span {
+.node > span {
   color: var(--f-ink-2);
+}
+.count {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--f-ink-2);
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
 }
 .node[data-kind="delay"] {
   border-left-color: #9aa0a6;
 }
 .node[data-kind="split"] {
+  width: 420px;
   border-left-color: #c98a00;
 }
 .node[data-kind="email"] {
-  width: 200px;
+  width: 100%;
   border-left-color: var(--f-blue);
 }
 .node[data-picked] {
   box-shadow: 0 0 0 2px var(--f-blue);
 }
-.node[data-fresh] {
-  animation: drop 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.days {
+  display: inline-block;
+  animation: tick 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 @keyframes drop {
   from {
@@ -124,62 +145,102 @@
   }
 }
 .wire {
+  flex: none;
   width: 2px;
-  height: 22px;
+  height: 12px;
   background: #b9bbb5;
 }
-.add {
-  padding: 7px 14px;
-  border: 1px dashed #a9aba5;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--f-ink-2);
-  font-weight: 500;
-}
 .branches {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  width: 100%;
-  max-width: 520px;
-  margin-top: 0;
-  padding-top: 22px;
-  border-top: 2px solid #b9bbb5;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 12px;
+  padding-top: 12px;
 }
+/* The wire from the split down to each branch. */
 .branches::before {
   content: "";
   position: absolute;
-  top: -2px;
-  left: 25%;
-  right: 25%;
-  height: 0;
+  top: -12px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: #b9bbb5;
+}
+.branches::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30.8%;
+  right: 19%;
+  height: 2px;
+  background: #b9bbb5;
 }
 .branch {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 .label {
   padding: 2px 8px;
   border-radius: 999px;
   background: #eceee8;
-  color: var(--f-ink-2);
+  color: var(--f-ink);
   font-size: 12px;
   font-weight: 600;
 }
+.label em {
+  margin-left: 4px;
+  color: var(--f-ink-2);
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--f-line);
+}
+.stats div {
+  display: grid;
+}
+.stats dt {
+  color: var(--f-ink-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.stats dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .exit {
-  padding: 6px 14px;
-  border-radius: 999px;
+  display: grid;
+  justify-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
   border: 1px solid var(--f-line);
   background: #fff;
   color: var(--f-ink-2);
+  text-align: center;
+}
+.exit b {
+  color: var(--f-ink);
 }
 
 .panel {
   min-height: 0;
-  padding: 16px 18px;
+  padding: 14px 18px;
   border-left: 1px solid var(--f-line);
   overflow: hidden;
 }
@@ -201,28 +262,78 @@
 }
 .detail p {
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--f-ink-2);
 }
+.detail .why {
+  margin-top: 6px;
+  color: var(--f-ink);
+  font-weight: 500;
+}
 .field {
-  display: grid;
-  gap: 2px;
-  margin-top: 8px;
-  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 8px 12px;
   border: 1px solid var(--f-line);
   border-radius: 8px;
+  font-weight: 600;
+  transition: box-shadow 200ms ease;
+}
+.field[data-edited] {
+  box-shadow: 0 0 0 2px var(--f-blue);
 }
 .field em {
   color: var(--f-ink-2);
   font-size: 12px;
   font-style: normal;
+  font-weight: 500;
+}
+.field span {
+  animation: tick 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.reorder {
+  margin: 0;
+}
+.reorder svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bar {
+  fill: #c9cdd8;
+}
+.barBefore {
+  fill: #8d96b3;
+}
+.median {
+  stroke: var(--f-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.axis {
+  fill: var(--f-ink-2);
+  font-size: 12px;
+}
+.sendMark {
+  transition: transform 480ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sendMark path {
+  stroke: var(--f-blue);
+  stroke-width: 2.5;
+}
+.sendMark text {
+  fill: var(--f-blue);
+  font-size: 12px;
+  font-weight: 600;
 }
 .mail {
   display: flex;
   flex-direction: column;
   gap: 10px;
   height: 100%;
-  animation: drop 320ms ease both;
 }
 .inbox {
   display: grid;
@@ -247,7 +358,7 @@
   gap: 8px;
   flex: 1;
   min-height: 0;
-  padding: 14px 18px;
+  padding: 12px 18px;
   border-radius: 8px;
   background: #fbfaf6;
   text-align: center;
@@ -282,6 +393,14 @@
   font-weight: 600;
 }
 
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    display: none;
+  }
+}
 @media (max-width: 640px) {
   .top {
     height: 46px;
@@ -289,52 +408,60 @@
     padding: 0 12px;
   }
   .crumb,
-  .name,
-  .update {
+  .name {
     display: none;
-  }
-  .body {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
   }
   .canvas {
-    padding: 10px;
+    padding: 8px 10px;
   }
   .node {
-    width: 240px;
-    padding: 6px 10px 6px 12px;
+    width: 100%;
   }
-  .node span {
+  .window {
     display: none;
   }
-  .node[data-kind="email"] {
-    width: 140px;
-  }
-  .wire {
-    height: 12px;
+  .wire,
+  .branches::before {
+    height: 8px;
   }
   .branches {
-    gap: 8px;
-    padding-top: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
   }
-  .panel {
-    padding: 10px 12px;
-    border-left: 0;
-    border-top: 1px solid var(--f-line);
+  .branches::before {
+    top: -8px;
   }
-  .panel:has(.detail),
-  .letter,
-  .inbox .preview {
+  .branches::after {
+    left: 34%;
+    right: 12%;
+  }
+  .stats {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 2px 18px;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  .stats div:nth-child(2),
+  .stats div:nth-child(4) {
     display: none;
   }
-  .letter {
-    padding: 10px;
+  .node {
+    padding: 5px 10px 6px 12px;
+  }
+  .exit {
+    max-width: 104px;
+    padding: 6px 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .node[data-fresh],
+  .days,
+  .field span,
   .detail,
-  .mail {
+  .sendMark {
     animation: none;
+    transition: none;
   }
 }

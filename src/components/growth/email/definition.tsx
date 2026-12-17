@@ -7,7 +7,7 @@ import { SenderCheck } from "./SenderCheck";
 
 export const EMAIL: GrowthDef = {
   slug: "email-marketing",
-  title: ["The right message at the right moment.", "Written for the person reading it."],
+  title: ["Email worth opening.", "Delivered to the inbox."],
   lead: "We build the flows that follow what customers do, send campaigns to the people likely to want them, and keep the mail out of spam.",
   film: <EmailFilm id="demo" />,
   toolLink: "Check your sender setup",
@@ -19,14 +19,15 @@ export const EMAIL: GrowthDef = {
   },
   scope: {
     title: "What the work covers",
+    layout: "spine",
     lead: "Six areas, from the domain records to the words in the subject line. Each flow and campaign is written for the person who receives it.",
     areas: [
       { title: "Flows", text: "Messages triggered by what someone does, timed to when it helps.", tools: [{ mark: "flow", name: "Klaviyo flows" }], items: ["Welcome", "Abandoned cart", "Post-purchase", "Replenishment"] },
       { title: "Campaigns", text: "Sends planned around the product calendar, each to the segment it suits.", tools: [{ mark: "envelope", name: "Klaviyo campaigns" }], items: ["Calendar", "Copy and design", "Send times", "A/B tests"] },
-      { title: "Segments", text: "Audiences built from orders and engagement, kept current automatically.", tools: [{ mark: "segment", name: "Segments" }], items: ["Engagement tiers", "Purchase history", "Sunset rules", "Suppression"] },
-      { title: "Deliverability", text: "Authenticated domains, clean lists and complaint rates kept low.", tools: [{ mark: "google", name: "Postmaster Tools" }, { mark: "envelope", name: "DNS records" }], items: ["SPF, DKIM, DMARC", "One-click unsubscribe", "Warm-up", "List hygiene"] },
+      { title: "Segments", text: "Audiences built from orders and engagement, kept current automatically.", tools: [{ mark: "segment", name: "Klaviyo segments" }], items: ["Engagement tiers", "Purchase history", "Sunset rules", "Suppression"] },
+      { title: "Deliverability", text: "Authenticated domains, clean lists and complaint rates kept low.", tools: [{ mark: "google", name: "Postmaster Tools" }, { mark: "tile", name: "Yahoo Sender Hub" }], items: ["SPF, DKIM, DMARC", "One-click unsubscribe", "Warm-up", "List hygiene"] },
       { title: "Sign-up", text: "Forms that ask at the right moment and say what subscribers will get.", tools: [{ mark: "segment", name: "Klaviyo forms" }], items: ["Forms and pop-ups", "Consent records", "SMS opt-in", "Preference center"] },
-      { title: "Measurement", text: "Revenue from email checked against a holdout, not only the platform's own count.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "flask", name: "Holdout tests" }], items: ["Flow reporting", "Holdout groups", "Attribution windows", "Cohorts"] },
+      { title: "Measurement", text: "Revenue from email checked against a holdout, not only the platform's own count.", tools: [{ mark: "ga4", name: "GA4" }, { mark: "tile", name: "Shopify" }], items: ["Flow reporting", "Holdout groups", "Attribution windows", "Cohorts"] },
     ],
   },
   notFor: [

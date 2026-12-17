@@ -1,8 +1,9 @@
 /* Deliverability: the domain's records as a checklist in a monospaced
-   ledger (red until it passes, then green), and Google Postmaster Tools
-   beside it in Google's own white and blue, Gmail's limit drawn as a red
-   rule across the spam-rate chart. */
+   ledger (red until it passes, then green), Google Postmaster Tools'
+   compliance status beside it in Google's own white, a pass or a fail per
+   requirement, and the DNS editor lifted over both while a record goes in. */
 .app {
+  position: relative;
   --d-ink: #202124;
   --d-ink-2: #5f6368;
   --d-line: #dadce0;
@@ -36,8 +37,7 @@
 .head b {
   font-weight: 500;
 }
-.domain,
-.range {
+.domain {
   margin-left: auto;
   padding: 4px 10px;
   border: 1px solid var(--d-line);
@@ -102,119 +102,212 @@
   background: #fce8e6;
   color: #a50e0e;
 }
-.rule {
-  margin: auto 16px 14px;
-  padding: 10px 12px;
-  border-left: 3px solid #bdc1c6;
-  border-radius: 0 8px 8px 0;
-  background: #f8f9fa;
-  color: var(--d-ink-2);
-  line-height: 1.45;
-}
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 14px 16px 0;
-}
-.stats span {
-  display: grid;
-  gap: 2px;
-}
-.stats small {
+.updated {
+  flex: none;
   color: var(--d-ink-2);
   font-size: 12px;
 }
-.stats b {
-  font-size: 22px;
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 16px 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fce8e6;
+  color: #a50e0e;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  transition: background-color 300ms ease, color 300ms ease;
 }
-.stats b[data-rep="high"] {
+.verdict[data-ok] {
+  background: #e6f4ea;
   color: #137333;
 }
-.stats b[data-rep="medium"] {
-  color: #b06000;
+.verdict[data-ok] .state,
+.checks li[data-ok] .state {
+  background: #188038
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.5 2.5 5-5.2' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-.chart {
-  flex: 1;
-  min-height: 0;
+.state {
+  flex: none;
+}
+.checks {
+  display: grid;
   margin: 0;
-  padding: 8px 16px 12px;
+  padding: 0 16px;
+  list-style: none;
 }
-.chart svg {
-  width: 100%;
-  height: 100%;
+.checks li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "state name verdict"
+    "state note verdict";
+  align-items: center;
+  column-gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f1f3f4;
 }
-.grid {
-  stroke: #eef0f2;
-  stroke-width: 1;
+.checks .state {
+  grid-area: state;
 }
-.limit {
-  stroke: #d93025;
-  stroke-width: 1.4;
-  stroke-dasharray: 5 4;
+.checks b {
+  grid-area: name;
+  font-weight: 500;
 }
-.limitText {
-  fill: #c5221f;
+.checks small {
+  grid-area: note;
+  color: var(--d-ink-2);
   font-size: 12px;
-  font-weight: 600;
 }
-.tick {
-  fill: var(--d-ink-2);
+.checks em {
+  grid-area: verdict;
+  color: #a50e0e;
   font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
 }
-.line {
-  fill: none;
-  stroke: #1a73e8;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-.dot {
-  fill: #1a73e8;
-  stroke: #fff;
-  stroke-width: 2;
+.checks li[data-ok] em {
+  color: #137333;
 }
 
-@media (max-width: 640px) {
+/* The DNS editor, lifted over the other two while the record goes in. */
+.dns {
+  position: absolute;
+  z-index: 2;
+  left: 9%;
+  right: 22%;
+  bottom: 22px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d1f23;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 22px 50px -12px rgb(0 0 0 / 0.45),
+    0 8px 18px -8px rgb(0 0 0 / 0.3);
+  animation: lift 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+.dnsHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e6e7ea;
+  background: #f7f7f8;
+}
+.dnsHead b {
+  font-weight: 600;
+}
+.dnsHead span {
+  margin-left: auto;
+  color: #5f6368;
+  font-size: 12px;
+}
+.dnsTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+.dnsTable th {
+  padding: 8px 14px 6px;
+  color: #5f6368;
+  font-weight: 500;
+  text-align: left;
+}
+.dnsTable th:first-child {
+  width: 64px;
+}
+.dnsTable th:nth-child(2) {
+  width: 150px;
+}
+.dnsTable td {
+  overflow: hidden;
+  padding: 7px 14px;
+  border-top: 1px solid #f0f1f2;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dnsTable tr[data-new] td {
+  background: #eef3fe;
+  color: #1a3f9e;
+}
+.dnsFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid #e6e7ea;
+  color: #5f6368;
+  font-size: 12px;
+}
+.dnsSave {
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
   .app {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .auth {
+    display: none;
   }
   .postmaster {
     border-left: 0;
-    border-top: 1px solid var(--d-line);
   }
+  .dns {
+    left: 12px;
+    right: 12px;
+  }
+}
+@media (max-width: 640px) {
   .head {
-    height: 44px;
+    height: 46px;
     padding: 0 12px;
   }
-  .domain,
-  .rule,
-  .recordName small,
-  .value {
+  .head .domain {
     display: none;
   }
-  .records li {
-    grid-template-columns: 18px minmax(0, 1fr);
-    padding: 8px 12px;
+  .updated {
+    margin-left: auto;
   }
-  .stats {
-    padding: 8px 12px 0;
+  .verdict {
+    margin: 10px 12px 4px;
   }
-  .stats b {
-    font-size: 18px;
+  .checks {
+    padding: 0 12px;
   }
-  .chart {
-    padding: 4px 12px 8px;
+  .checks li {
+    padding: 5px 0;
   }
-  .tick,
-  .limitText {
-    font-size: 16px;
+  .dnsTable th:nth-child(2) {
+    width: 84px;
+  }
+  .dnsTable th:first-child {
+    width: 52px;
+  }
+  .dnsTable td,
+  .dnsTable th {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .records li {
-    transition: none;
+  .dns {
+    animation: none;
   }
 }
