@@ -163,18 +163,14 @@ export default function Home() {
 
         <div className={s.stack}>
           <p className={s.stackLabel}>Built with</p>
-          <div className={s.marquee}>
-            {[0, 1].map((k) => (
-              <ul key={k} role="list" aria-label={k ? undefined : "Technologies we build with"} aria-hidden={k ? true : undefined}>
-                {STACK.map(([name, slug]) => (
-                  <li key={name}>
-                    {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
-                    {name}
-                  </li>
-                ))}
-              </ul>
+          <ul className={s.stackList} role="list" aria-label="Technologies we build with">
+            {STACK.map(([name, slug], i) => (
+              <li key={name} style={{ "--i": i } as CSSProperties}>
+                {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
+                {name}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

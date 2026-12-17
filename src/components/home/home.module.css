@@ -226,7 +226,9 @@
   }
 }
 
-/* Built with: a slow marquee of the stack, faded at both edges. */
+/* Built with: the stack as one still, centred set. It does not loop: each
+   name settles into place once as the set rises into view, scroll-linked
+   and lightly staggered from the centre out. */
 .stack {
   display: grid;
   justify-items: center;
@@ -237,23 +239,17 @@
   font-size: 0.8rem;
   color: var(--text-faint);
 }
-.marquee {
+.stackList {
   display: flex;
-  width: min(100%, 1100px);
-  overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marquee ul {
-  display: flex;
-  flex: none;
-  gap: 3rem;
-  padding: 0 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 2.5rem;
+  width: min(100%, 980px);
   margin: 0;
+  padding: 0;
   list-style: none;
-  animation: marquee 48s linear infinite;
 }
-.marquee li {
+.stackList li {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -264,7 +260,7 @@
   white-space: nowrap;
   transition: color 250ms;
 }
-.marquee li:hover {
+.stackList li:hover {
   color: #f4f5f7;
 }
 .logo {
@@ -272,12 +268,22 @@
   color: rgb(244 245 247 / 0.7);
   transition: color 250ms;
 }
-.marquee li:hover .logo {
+.stackList li:hover .logo {
   color: var(--brand);
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
+@supports (animation-timeline: view()) {
+  .stackList li {
+    --d: max(var(--i) - 6.5, 6.5 - var(--i));
+    animation: stack-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(10% + var(--d) * 4%) cover calc(22% + var(--d) * 3%);
+  }
+  @keyframes stack-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      filter: blur(5px);
+    }
   }
 }
 
@@ -894,7 +900,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee ul,
+  .stackList li,
   :global(html.js) [data-inview] .artAgents span,
   :global(html.js) [data-inview] .artFlow span,
   :global(html.js) [data-inview] .trace span {
@@ -902,18 +908,6 @@
   }
   .frame {
     animation: none;
-  }
-  .marquee {
-    justify-content: center;
-  }
-  .marquee ul + ul {
-    display: none;
-  }
-  .marquee ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem 2rem;
-    flex: 1;
   }
 }
 
@@ -941,9 +935,6 @@
 .cell:hover::after,
 .engCard:hover::after {
   opacity: 1;
-}
-.marquee:hover ul {
-  animation-play-state: paused;
 }
 
 /* Small screens: the hero pill stays on one line. */
@@ -976,7 +967,6 @@
 :global(html.js) .hero[data-above] [data-reveal] {
   animation-duration: 420ms;
 }
-.hero[data-offscreen] .marquee ul,
 .section[data-offscreen] *,
 .section[data-offscreen] *::before,
 .section[data-offscreen] *::after {
@@ -1035,6 +1025,12 @@
   }
   .stack {
     margin-top: 1.75rem;
+  }
+  .stackList {
+    gap: 0.6rem 1.5rem;
+  }
+  .stackList li {
+    font-size: 0.95rem;
   }
   .caption {
     font-size: 0.78rem;
