@@ -98,9 +98,6 @@ export function ShipScene() {
                 <p className={s.checksHead}>
                   <Tick done={passed === CHECKS.length} />
                   {passed === CHECKS.length ? "All checks have passed" : "Some checks haven’t completed yet"}
-                  <span>
-                    {passed} of {CHECKS.length}
-                  </span>
                 </p>
                 <ul role="list">
                   {CHECKS.map((c, i) => (
@@ -182,7 +179,6 @@ export function ShipScene() {
                     <th>Load</th>
                     <th>Lane</th>
                     <th>Status</th>
-                    <th>Pickup</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -197,7 +193,6 @@ export function ShipScene() {
                           {l.status}
                         </span>
                       </td>
-                      <td>{l.when}</td>
                     </tr>
                   ))}
                 </tbody>

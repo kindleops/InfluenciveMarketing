@@ -553,13 +553,13 @@
 /* Phone: the pull request on top, the phone rising from under it. */
 @media (max-width: 760px) {
   .scene {
-    height: 548px;
+    height: 572px;
     clip-path: inset(-60px -40px 0 -40px);
   }
   .pr {
     position: relative;
     width: 100%;
-    height: 330px;
+    height: 354px;
   }
   .diff,
   .merge {
@@ -578,6 +578,12 @@
     display: none;
   }
   .portal {
+    display: none;
+  }
+  .checks li {
+    grid-template-columns: 14px minmax(0, 1fr);
+  }
+  .checks li span {
     display: none;
   }
   .phone {
