@@ -60,6 +60,8 @@ test.describe("company pages", () => {
       await expect(control).toHaveAttribute("aria-label", "Pause", { timeout: 8000 });
       await control.click();
       await expect(control).toHaveAttribute("aria-label", "Play");
+      // Let a number already running to its value settle (useTween, under a second).
+      await page.waitForTimeout(900);
       const figure = page.locator("main section").filter({ has: page.locator("[data-film-control]") }).first();
       const before = await figure.innerText();
       await page.waitForTimeout(3200);
