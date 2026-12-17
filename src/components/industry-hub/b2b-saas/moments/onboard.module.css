@@ -1,0 +1,36 @@
+/* A lifecycle tool: the account's events and the rule on the left, the email it sends on the right. */
+.app {
+  --p-bg: #f3f4f6;
+  --p-ink: #17191c;
+  --p-soft: #575c64;
+  --p-line: #dfe1e5;
+  --p-accent: #1f4d43;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.journey { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.events { display: flex; flex-direction: column; gap: 6px; }
+.events li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); }
+.events li[data-gap] { border-color: #e2b46b; background: #fdf6ea; }
+.day { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); }
+.events li[data-gap] .day { color: #7a4a0c; }
+.rule { padding: 10px 12px; border-radius: 8px; border: 1px dashed #b7bcc4; font-size: 0.75rem; line-height: 1.45; color: #30343a; }
+.ruleHead { font-weight: 600; color: var(--p-ink); margin-bottom: 2px; }
+.status { font-size: 0.75rem; font-weight: 600; color: #1d4d3c; }
+.mail { display: flex; flex-direction: column; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); box-shadow: 0 10px 30px -18px rgb(20 30 40 / 0.35); min-width: 0; overflow: hidden; }
+.mailHead { padding: 12px 16px; border-bottom: 1px solid var(--p-line); line-height: 1.4; }
+.soft { color: var(--p-soft); font-size: 0.75rem; }
+.subject { font-weight: 650; font-size: 0.9375rem; font-family: var(--v-brand, var(--font-sans)); }
+.mailBody { display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; line-height: 1.5; }
+.cta { align-self: flex-start; margin-top: 2px; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .journey > p:first-child, .rule, .events li:nth-child(-n + 2) { display: none; }
+  .mailHead { padding: 9px 12px; }
+  .mailBody { padding: 10px 12px; gap: 7px; font-size: 0.75rem; }
+  .mailBody > p:nth-child(3) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .soft { display: none; }
+}

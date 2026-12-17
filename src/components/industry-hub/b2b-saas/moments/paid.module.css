@@ -1,0 +1,51 @@
+/* A professional network's ad manager: soft gray ground, white panels, its own working blue. */
+.app {
+  --p-bg: #f3f2ef;
+  --p-ink: #1b1d20;
+  --p-soft: #595e66;
+  --p-line: #e0dfdb;
+  --p-accent: #0a5fb4;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.box { padding: 10px 12px; }
+.radios { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.radios li { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.radio { position: relative; display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #8b9099; }
+.radio > span { width: 8px; height: 8px; border-radius: 50%; background: var(--p-accent); }
+.radios li:first-child .radio { border-color: #8b9099; }
+.radios li:last-child .radio { border-color: var(--p-accent); }
+.list { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-width: 0; }
+.list .soft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips > span:not(.add) { background: #e8f0f9; color: #0b4a8b; }
+.add { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; border: 1px dashed #8b9099; font-size: 0.75rem; color: var(--p-soft); }
+.money p:last-child { margin-top: 4px; }
+
+.ad { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; align-self: start; }
+.adHead { display: flex; align-items: center; gap: 8px; }
+.adHead > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
+.adHead small { font-size: 0.75rem; color: var(--p-soft); }
+.adMark { width: 30px; height: 30px; border-radius: 6px; background: #1f4d43; box-shadow: inset 0 0 0 6px #1f4d43, inset 0 0 0 9px #e7efec, inset 0 0 0 15px #1f4d43; }
+.adCopy { line-height: 1.45; }
+.doc { padding: 14px; border-radius: 8px; background: linear-gradient(160deg, #1f4d43, #173a33); color: #eef4f1; }
+.docKicker { font-size: 0.75rem; color: #b9d0c8; }
+.docTitle { margin-top: 4px; font-family: var(--v-brand, var(--font-sans)); font-size: 1.125rem; font-weight: 700; line-height: 1.15; }
+.docLines { display: grid; gap: 5px; margin-top: 12px; }
+.docLines i { display: block; height: 6px; border-radius: 3px; background: rgb(238 244 241 / 0.22); }
+.docLines i:nth-child(2) { width: 80%; }
+.docLines i:nth-child(3) { width: 60%; }
+.adFoot { font-size: 0.75rem; color: var(--p-soft); }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .money, .adCopy, .adFoot, .docLines { display: none; }
+  .note { display: none; }
+  .list .soft { display: none; }
+  .doc { padding: 10px; }
+}
+@container moment (max-width: 340px) {
+  .chips > span:nth-child(2) { display: none; }
+}

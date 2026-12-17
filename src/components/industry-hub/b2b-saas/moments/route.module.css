@@ -1,0 +1,38 @@
+/* An automation run log on the left, the team's chat on the right. */
+.app {
+  --p-bg: #f5f5f3;
+  --p-ink: #191a1c;
+  --p-soft: #5a5d63;
+  --p-line: #e1e1dd;
+  --p-accent: #1f4d43;
+}
+.live { --p-chip: #e3efe9; --p-chip-ink: #1d4d3c; }
+.body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.steps { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 0; list-style: none; }
+.step { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0 12px; }
+.step:not([data-last])::after { content: ""; position: absolute; left: 8px; top: 26px; bottom: -6px; width: 1px; background: var(--p-line); }
+.tick { width: 18px; height: 18px; border-radius: 50%; background: #1f4d43; box-shadow: inset 0 0 0 5px #e3efe9; }
+.stepText { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.stepText > span { color: var(--p-soft); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slack { display: flex; flex-direction: column; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; overflow: hidden; }
+.channel { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--p-line); font-weight: 600; }
+.message { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 12px 14px; }
+.bot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: #1f4d43; color: #fff; font-weight: 700; font-size: 0.8125rem; }
+.messageBody { display: flex; flex-direction: column; gap: 6px; line-height: 1.45; min-width: 0; }
+.time { font-size: 0.75rem; color: var(--p-soft); }
+.fit { padding: 6px 10px; border-left: 3px solid #1f4d43; background: #f2f5f4; font-size: 0.75rem; color: #2b3835; }
+.claimRow { padding-top: 2px; }
+.claimed { display: inline-flex; align-items: center; min-height: 30px; font-size: 0.75rem; font-weight: 600; color: #1d4d3c; white-space: nowrap; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .step { padding: 3px 0 5px; }
+  .step:nth-child(1), .step:nth-child(3) { display: none; }
+  .step:not([data-last])::after { display: none; }
+  .message { padding: 10px 12px; }
+  .fit { display: none; }
+}
+@container moment (max-width: 340px) {
+  .step:nth-child(2) { display: none; }
+}

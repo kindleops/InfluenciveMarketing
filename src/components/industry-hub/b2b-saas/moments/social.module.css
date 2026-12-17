@@ -1,0 +1,39 @@
+/* A social scheduling tool: a warm gray ground, the post as it will look in the feed, the queue beside it. */
+.app {
+  --p-bg: #f1f1ee;
+  --p-ink: #1b1d1f;
+  --p-soft: #5a5d62;
+  --p-line: #e0e0dc;
+  --p-accent: #1f4d43;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.post { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; min-height: 0; }
+.author { display: flex; align-items: center; gap: 10px; }
+.author > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.author small { font-size: 0.75rem; color: var(--p-soft); }
+.text { line-height: 1.5; }
+.image { display: flex; align-items: flex-end; gap: 5px; height: 110px; padding: 12px 14px 0; border-radius: 8px; background: #f6f6f2; border-bottom: 2px solid #1f4d43; }
+.image span { flex: 1; border-radius: 2px 2px 0 0; background: #1f4d43; }
+.image span[data-hot] { background: #d98f2b; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.state { font-size: 0.75rem; font-weight: 600; color: #1f5a46; }
+.queue { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.item { padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.qWho { display: flex; align-items: center; gap: 8px; }
+.qWho > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.qWho small { font-size: 0.75rem; color: var(--p-soft); }
+.qText { margin-top: 6px; line-height: 1.4; }
+.qWhen { margin-top: 4px; font-size: 0.75rem; color: var(--p-soft); }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .post { padding: 10px; gap: 8px; }
+  .text { font-size: 0.75rem; }
+  .image { height: 64px; }
+  .queue > p, .item + .item, .qWhen { display: none; }
+  .item { padding: 8px 10px; }
+}
+@container moment (max-width: 340px) {
+  .image { display: none; }
+}
