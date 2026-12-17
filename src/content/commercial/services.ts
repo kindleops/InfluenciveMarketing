@@ -263,7 +263,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Do you produce the ad creative?",
-        a: "We write the creative strategy and briefs, and our design team can produce static, motion and short-form video. If you have an in-house team or work with creators, we brief them and run the testing. Either way, the testing plan and the learning log stay with us.",
+        a: "We write the creative strategy and briefs, and our design team can produce static, motion and short-form video. If you have an in-house team or work with creators, we brief them and run the testing. Either way, we plan the tests and read the results with you.",
       },
       {
         q: "Can you take over our existing ad accounts?",
