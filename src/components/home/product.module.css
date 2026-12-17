@@ -73,8 +73,16 @@
   outline: 2px solid var(--page-accent, #8fa8ff);
   outline-offset: 2px;
 }
+/* A moved item reads as done with: struck through and quieter, but its words
+   stay legible (no fading of the whole card). */
 .item[data-moved] {
-  opacity: 0.55;
+  background: transparent;
+}
+.item[data-moved] .k {
+  color: rgb(244 245 247 / 0.58);
+}
+.item[data-moved] b {
+  color: rgb(244 245 247 / 0.62);
 }
 .item[data-focus] {
   opacity: 1;
@@ -92,7 +100,7 @@
 }
 .item[data-moved] b {
   text-decoration: line-through;
-  text-decoration-color: rgb(244 245 247 / 0.35);
+  text-decoration-color: rgb(244 245 247 / 0.45);
 }
 .k {
   font-size: 0.75rem;

@@ -50,13 +50,14 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "email",
         folder: "Drafts",
-        from: "AE · West",
+        from: "Jonah Pryce",
         to: "dana@bellweir…",
         subject: "Re: Demo request",
         body: [
           "Hi Dana, thanks for reaching out.",
-          "Teams your size usually start with support triage. Does Thursday at 10:30 work for a 30-minute call?",
+          "Teams your size usually start with support triage. Does Friday at 10:30 work for a 30-minute call?",
         ],
+        time: "9:12 AM",
       },
       doing: "Writing the reply",
       done: "Reply sent",
@@ -65,7 +66,7 @@ export const DESKS: Record<string, Desk[]> = {
       sys: CAL,
       screen: at("lead-to-meeting", 3),
       doing: "Booking the slot",
-      done: "Thu 10:30 booked",
+      done: "Fri 10:30 booked",
     },
     {
       sys: SLACK,
@@ -79,6 +80,8 @@ export const DESKS: Record<string, Desk[]> = {
         ],
         actions: ["Approve", "Edit"],
         approved: "Approved by Jonah",
+        time: "9:20 AM",
+        before: "8:47 AM",
       },
       doing: "Asking a rep",
       done: "Approved",
@@ -90,7 +93,7 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "doc",
         icon: "📄",
-        title: "Brief · Elmhaven Health",
+        title: "Brief · Brindlecove Health",
         space: "Sales",
         blocks: [
           "Opened 3 clinics in 2026; a new COO started in March.",
@@ -108,11 +111,11 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "crm",
         kind: "Company",
-        name: "Elmhaven Health",
+        name: "Brindlecove Health",
         sub: "Prospect · Healthcare",
         props: [
           ["Locations", "3 clinics"],
-          ["Next meeting", "Thu 9:00"],
+          ["Next meeting", "Fri 9:00"],
           ["Owner", "AE · East"],
           ["Brief", "Attached"],
         ],
@@ -125,10 +128,12 @@ export const DESKS: Record<string, Desk[]> = {
       sys: CAL,
       screen: {
         t: "calendar",
-        day: "Thu 17",
-        title: "Elmhaven Health · Intro",
+        day: "Fri 18",
+        title: "Brindlecove Health · Intro",
         time: "9:00 – 9:30",
-        who: ["AE · East", "COO · Elmhaven"],
+        who: ["AE · East", "COO · Brindlecove"],
+        today: "Thu 17",
+        now: 0.4,
       },
       doing: "Adding prep notes",
       done: "Brief on the invite",
@@ -140,7 +145,7 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "chat",
         channel: "sales-west",
-        text: "Recap for Bellweir Logistics is drafted. It sends when you approve it.",
+        text: "Recap for Tolliver Cafe Group is drafted. It sends when you approve it.",
         fields: [
           ["Next steps", "3"],
           ["Pilot", "Q1"],
@@ -156,11 +161,11 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "email",
         folder: "Drafts",
-        from: "AE · West",
-        to: "dana@bellweir…",
+        from: "Jonah Pryce",
+        to: "marisol@tolliver…",
         subject: "Recap: discovery call and next steps",
         body: [
-          "Hi Dana, thanks for the time today.",
+          "Hi Marisol, thanks for the time today.",
           "Next steps: two sample tickets from your team, a security review, and a pilot plan for Q1.",
         ],
       },
@@ -172,10 +177,10 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "crm",
         kind: "Deal",
-        name: "Bellweir Logistics · Automation",
+        name: "Tolliver Cafe Group · Automation",
         sub: "Pipeline: New business",
         props: [
-          ["Owner", "AE · West"],
+          ["Owner", "Jonah Pryce"],
           ["Next step", "Pilot plan in Q1"],
         ],
         stage: ["Discovery", "Demo", "Proposal", "Closed won"],

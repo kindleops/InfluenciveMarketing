@@ -25,8 +25,10 @@ export type Screen =
   | { t: "payment"; amount: string; customer: string; method: string; risk: string; events: string[]; label?: string; riskLabel?: string }
   | { t: "agent"; task: string; input: string; out: [string, string][]; verdict: string; tone: Tone }
   | { t: "receipt"; doc: string; party: string; lines: [string, string][]; total: string; badge: string }
-  | { t: "email"; folder: string; from: string; to: string; subject: string; body: string[]; attach?: string; attachNote?: string; sent?: boolean }
-  | { t: "chat"; channel: string; text: string; fields?: [string, string][]; actions?: string[]; approved?: string }
+  /** `time` is when the message was written (default: "2:03 PM"). */
+  | { t: "email"; folder: string; from: string; to: string; subject: string; body: string[]; attach?: string; attachNote?: string; sent?: boolean; time?: string }
+  /** `time` is when the bot posted (default: "2:02 PM"); `before` when the earlier message in the channel was (default: "1:48 PM"). */
+  | { t: "chat"; channel: string; text: string; fields?: [string, string][]; actions?: string[]; approved?: string; time?: string; before?: string }
   | { t: "form"; title: string; answers: [string, string][] }
   | {
       t: "crm";
@@ -39,8 +41,11 @@ export type Screen =
       /** Who an "Unassigned" owner becomes (default: "AE · West"). */
       assign?: string;
       toast?: string;
+      /** When the activity in the feed happened (default: "Today 2:02 PM"). */
+      when?: string;
     }
-  | { t: "calendar"; day: string; title: string; time: string; who: string[] }
+  /** `today` is the day the current-time line is drawn in, `now` how many hours past 9 AM it sits (default: Wednesday 16, a little after 10). */
+  | { t: "calendar"; day: string; title: string; time: string; who: string[]; today?: string; now?: number }
   | { t: "ticket"; id: string; subject: string; requester: string; message: string; draft?: string; tags: string[]; solved?: boolean }
   /** `space` is the Notion teamspace the page sits in (default: "Support handbook"). */
   | { t: "doc"; icon: string; title: string; blocks: string[]; hl: number[]; note?: string; space?: string }
@@ -96,11 +101,11 @@ export const SCREENS: Record<string, Screen[]> = {
   ],
   "lead-to-meeting": [
     { t: "form", title: "Book a demo", answers: [["Company", "Bellweir Logistics"], ["Team size", "50–200"], ["What are you hoping to automate?", "Support triage and order follow-ups"], ["Work email", "dana@bellweir.example"]] },
-    { t: "crm", kind: "Contact", name: "Dana Ortiz", sub: "Head of Operations · Bellweir Logistics", props: [["Lifecycle stage", "Lead"], ["Source", "Demo form"], ["Company size", "50–200"], ["Owner", "Unassigned"]] },
-    { t: "agent", task: "Qualify inbound lead", input: "Bellweir Logistics · 50–200 · ops lead · support + order automation", out: [["fit", "strong"], ["segment", "mid-market"], ["route", "AE · West"]], verdict: "Qualified · book discovery with AE", tone: "ok" },
-    { t: "calendar", day: "Thu 17", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "AE · West"] },
-    { t: "chat", channel: "sales-west", text: "New qualified demo: Bellweir Logistics booked Thu 10:30. Brief attached.", fields: [["Fit", "Strong"], ["Segment", "Mid-market"]] },
-    { t: "crm", kind: "Deal", name: "Bellweir Logistics · Automation", sub: "Pipeline: New business", props: [["Owner", "AE · West"], ["Close date", "Next quarter"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 0 },
+    { t: "crm", kind: "Contact", name: "Dana Ortiz", sub: "Head of Operations · Bellweir Logistics", props: [["Lifecycle stage", "Lead"], ["Source", "Demo form"], ["Company size", "50–200"], ["Owner", "Unassigned"]], assign: "Jonah Pryce", when: "Today 9:12 AM" },
+    { t: "agent", task: "Qualify inbound lead", input: "Bellweir Logistics · 50–200 · ops lead · support + order automation", out: [["fit", "strong"], ["segment", "mid-market"], ["route", "Jonah Pryce"]], verdict: "Qualified · book discovery with Jonah", tone: "ok" },
+    { t: "calendar", day: "Fri 18", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "Jonah Pryce"], today: "Thu 17", now: 0.2 },
+    { t: "chat", channel: "sales-west", text: "New qualified demo: Bellweir Logistics booked Fri 10:30. Brief attached.", fields: [["Fit", "Strong"], ["Segment", "Mid-market"]], time: "9:13 AM", before: "8:47 AM" },
+    { t: "crm", kind: "Deal", name: "Bellweir Logistics · Automation", sub: "Pipeline: New business", props: [["Owner", "Jonah Pryce"], ["Close date", "Next quarter"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 0, when: "Today 9:13 AM" },
   ],
   "ticket-to-resolution": [
     { t: "ticket", id: "#5521", subject: "Where is my order?", requester: "Sam Patel", message: "My order was due Monday and the tracking hasn't moved in three days.", tags: ["email", "new"] },
@@ -158,7 +163,7 @@ export const SCREENS: Record<string, Screen[]> = {
   ],
   "signed-to-kickoff": [
     { t: "esign", doc: "Bellweir Logistics · Master Services Agreement", signers: [["Dana Ortiz · Bellweir Logistics", "Signed"], ["Account lead", "Signed"]] },
-    { t: "crm", kind: "Deal", name: "Bellweir Logistics · Automation", sub: "Pipeline: New business", props: [["Owner", "AE · West"], ["Contract", "Annual"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 3 },
+    { t: "crm", kind: "Deal", name: "Bellweir Logistics · Automation", sub: "Pipeline: New business", props: [["Owner", "Jonah Pryce"], ["Contract", "Annual"]], stage: ["Discovery", "Demo", "Proposal", "Closed won"], at: 3 },
     {
       t: "tasks",
       project: "Bellweir Logistics · Onboarding",

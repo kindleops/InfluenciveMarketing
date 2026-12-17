@@ -325,7 +325,7 @@ export default function Home() {
         <JsonLd data={faqLd(FAQS)} />
         <div className="container">
           <Head id="faq-title" label="Questions" title={["Before you ask,", "here's the answer."]} lead="Open one and it answers itself." />
-          <StreamFaqs faqs={FAQS} />
+          <StreamFaqs faqs={FAQS} quiet />
         </div>
       </section>
 

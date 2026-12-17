@@ -36,9 +36,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Reads each inquiry, enriches the company, scores fit and books the right rep.",
         person: "Reps approve anything outside the rules.",
         items: [
-          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Jonah Pryce · Thu 10:30" },
+          { who: "Bellweir Logistics", what: "Demo request · website form", facts: "Logistics · 50–200 staff · Columbus, OH", out: "Fit: strong", to: "Booked with Jonah Pryce · Fri 10:30" },
           { who: "Dellwyn Dental Group", what: "Pricing question · chat", facts: "Healthcare · 14 clinics · Phoenix, AZ", out: "Fit: strong · asks for a discount", to: "Offer sent · booked with Jonah Pryce", hold: "Discount outside the rules" },
-          { who: "Fennwyck Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
+          { who: "Sallowmere Studio", what: "Contact form", facts: "Design studio · 6 staff · Portland, OR", out: "Fit: low · under size", to: "Sent the self-serve guide" },
         ],
       },
       {
@@ -46,7 +46,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Pulls a prospect's site, filings and news into a one-page brief before the call.",
         person: "The rep edits and owns the brief.",
         items: [
-          { who: "Elmhaven Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
+          { who: "Brindlecove Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
           { who: "Brennick Supply Co.", what: "Call today 2:30", facts: "10-K: margin pressure · ERP migration", out: "Brief: 1 page, 4 sources", to: "Saved to the deal in the CRM", hold: "Rep checks the talking points" },
           { who: "Fennimore Labs", what: "Call Friday 11:00", facts: "Series B · hiring 12 in ops", out: "Brief: 1 page, 5 sources", to: "Saved to the deal in the CRM" },
         ],
@@ -56,9 +56,9 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         does: "Drafts the recap and next steps from call notes, in your tone, with sources.",
         person: "Nothing sends without the rep.",
         items: [
-          { who: "Bellweir Logistics", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
+          { who: "Tolliver Cafe Group", what: "Discovery call · 32 min", facts: "3 next steps · pilot in Q1", out: "Recap drafted in your tone", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
           { who: "Dellwyn Dental Group", what: "Demo · 45 min", facts: "2 objections · security review", out: "Recap + security pack", to: "Sent by the rep · CRM updated", hold: "Rep reviews and sends" },
-          { who: "Elmhaven Health", what: "Check-in · 15 min", facts: "Decision next week", out: "Short note drafted", to: "Task set for Monday" },
+          { who: "Kilbride Builders", what: "Check-in · 15 min", facts: "Decision next week", out: "Short note drafted", to: "Task set for Monday" },
         ],
       },
     ],
@@ -181,7 +181,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         person: "Counsel decides every change.",
         items: [
           { who: "MSA · Bellweir Logistics", what: "Their paper · 18 pages", facts: "Liability cap, auto-renewal, venue", out: "3 deviations, clause refs", to: "Redline sent to their counsel", hold: "Counsel decides the changes" },
-          { who: "NDA · Elmhaven Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
+          { who: "NDA · Brindlecove Health", what: "Mutual · 3 pages", facts: "Matches the playbook", out: "No deviations", to: "Ready to sign" },
           { who: "DPA · Dellwyn Dental", what: "Their template", facts: "Sub-processor terms differ", out: "1 deviation", to: "Redline sent to their counsel", hold: "Counsel decides the change" },
         ],
       },
@@ -271,6 +271,34 @@ function DeskMark({ d }: { d: Desk }) {
 
 type Row = { key: string; item: Item; stage: number; approved: boolean };
 
+/* The CRM window shows the company the queue is enriching, as a HubSpot
+   company record (one stable object per company: Director deps). */
+const ENRICHED = new Map<string, Screen>();
+const enriched = (it: Item): Screen => {
+  let sc = ENRICHED.get(it.who);
+  if (!sc) {
+    sc = {
+      t: "crm",
+      kind: "Company",
+      name: it.who,
+      sub: it.what,
+      props: [
+        ["Profile", it.facts],
+        ["Fit", it.out.replace(/^Fit: /, "")],
+        ["Owner", /low/.test(it.out) ? "Self-serve" : "Jonah Pryce"],
+      ],
+      toast: "Company enriched",
+      when: "Today 9:24 AM",
+    };
+    ENRICHED.set(it.who, sc);
+  }
+  return sc;
+};
+
+/* The item a CRM step shows as a company record: any but the one its own
+   contact screen already tells. */
+const enrichedNow = (d: Desk, it: Item | undefined) => (d.sys.name === "HubSpot" && d.doing === "Enriching contact" && it && it.who !== "Bellweir Logistics" ? it : undefined);
+
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Every example item, finished: the first frame, and all reduced motion shows.
@@ -307,6 +335,11 @@ export function TeamAgents() {
   // leaving, kept for its exit.
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
+  // The step whose window has finished its work (its tab then reads done).
+  const [settled, setSettled] = useState<number | null>(null);
+  // Which company each step's CRM window shows, picked as the step comes up.
+  const [subjects, setSubjects] = useState<Record<number, Item>>({});
+  const rowsNow = useRef<Row[]>([]);
   const desk = DESKS[job.title] ?? NO_DESK;
   // The Slack request in this job's tools, if any, and the same request as
   // the visitor's approval leaves it (stable objects: Director deps).
@@ -326,6 +359,7 @@ export function TeamAgents() {
     setPlaying(true);
     setStep(0);
     setLeaving(null);
+    setSubjects({});
   };
 
   // Rows that move down when an item arrives glide there (transform only, so
@@ -394,17 +428,28 @@ export function TeamAgents() {
 
   // The tools pane's clock: the first app holds finished; each next one
   // plays its screen, holds, and gives way to the next.
+  // The window reports when its work has landed; the step then holds and
+  // gives way (the script's length is the fallback). Only the approval's
+  // state for the app that is up can restart the clock.
+  const upNow = desk.length ? step % desk.length : 0;
+  const askNow = upNow === askAt ? (askYou ? 2 : askHeld ? 1 : 0) : 0;
   useEffect(() => {
     if (still || !visible || !playing || desk.length < 2) return;
     const i = step % desk.length;
-    const acts = i === askAt && (askHeld || askYou) ? (askYou ? MINE : WAITING) : undefined;
-    const ms = (step === 0 ? 0 : scriptMs(desk[i].screen, DESK_PACE, acts)) + DESK_HOLD;
+    const acts = askNow ? (askNow === 2 ? MINE : WAITING) : undefined;
+    const ready = step === 0 || settled === step;
     const t = setTimeout(() => {
+      const rs = rowsNow.current;
+      const subject = rs.find((r) => r.stage === 2) ?? rs.find((r) => r.stage >= 1 && r.stage < 4);
+      if (subject) setSubjects((m) => ({ [step + 1]: subject.item, [step]: m[step] }));
       setLeaving(step);
       setStep(step + 1);
-    }, ms);
+    }, (ready ? 0 : scriptMs(desk[i].screen, DESK_PACE, acts)) + DESK_HOLD);
     return () => clearTimeout(t);
-  }, [step, still, visible, playing, desk, askAt, askHeld, askYou]);
+  }, [step, settled, still, visible, playing, desk, askNow]);
+  useEffect(() => {
+    rowsNow.current = rows;
+  }, [rows]);
   useEffect(() => {
     if (leaving === null) return;
     const t = setTimeout(() => setLeaving(null), 700);
@@ -570,17 +615,22 @@ export function TeamAgents() {
 
           <div className={s.desk} aria-hidden="true">
             <div className={s.dTabs} style={{ "--n": desk.length } as CSSProperties}>
-              {desk.map((d, i) => (
-                <span key={i} className={s.dTab} data-up={i === up || undefined}>
-                  <DeskMark d={d} />
-                  <span>
-                    <b>{d.sys.name}</b>
-                    <small data-live={(i === up && step > 0 && playing && !still) || undefined}>
-                      {i === askAt && askYou ? "Approved by you" : i === askAt && askHeld ? "Waiting for approval" : i === up && step > 0 && playing && !still ? d.doing : d.done}
-                    </small>
+              {desk.map((d, i) => {
+                const live = i === up && step > 0 && playing && !still && settled !== step;
+                // The CRM window on a company record reads as one.
+                const co = i === up && enrichedNow(d, subjects[step]);
+                return (
+                  <span key={i} className={s.dTab} data-up={i === up || undefined}>
+                    <DeskMark d={d} />
+                    <span>
+                      <b>{d.sys.name}</b>
+                      <small data-live={live || undefined}>
+                        {i === askAt && askYou ? "Approved by you" : i === askAt && askHeld ? "Waiting for approval" : live ? (co ? "Enriching the company" : d.doing) : co ? "Company enriched" : d.done}
+                      </small>
+                    </span>
                   </span>
-                </span>
-              ))}
+                );
+              })}
             </div>
             <div className={s.stage} onClick={onDesk}>
               {[leaving, step].map((n, i) => {
@@ -589,11 +639,12 @@ export function TeamAgents() {
                 const d = desk[k];
                 const out = i === 0;
                 const isAskUp = k === askAt && (askHeld || askYou);
-                const screen = isAskUp && askYou && mine ? mine : d.screen;
+                const who = enrichedNow(d, subjects[n]);
+                const screen = isAskUp && askYou && mine ? mine : who ? enriched(who) : d.screen;
                 const acts = isAskUp ? (askYou ? MINE : WAITING) : undefined;
                 return (
                   <div key={`${job.title}-${n}`} className={s.layer} data-role={out ? "out" : n === 0 ? "rest" : "in"} data-ask={(isAskUp && askHeld) || undefined}>
-                    <Director screen={screen} still={out || still || !playing || (n === 0 && !isAskUp)} pace={DESK_PACE} acts={acts}>
+                    <Director screen={screen} still={out || still || !playing || (n === 0 && !isAskUp)} pace={DESK_PACE} acts={acts} onDone={out ? undefined : () => setSettled(n)}>
                       <ScreenWindow sys={d.sys} screen={screen} />
                     </Director>
                   </div>

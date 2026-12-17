@@ -40,7 +40,7 @@ const STAGES: { id: StageId; name: string; meta: string; ticks: number; span: [n
   { id: "tools", name: "Tools", meta: "4 of 8 connected", ticks: 14, span: [2.38, 2.46], marks: [], dur: "80 ms" },
   { id: "permissions", name: "Permissions", meta: "Policy · sales agent", ticks: 18, span: [2.46, 2.52], marks: [], dur: "60 ms" },
   { id: "execute", name: "Execute", meta: "Gmail · Slack", ticks: 56, span: [2.52, 94.1], marks: ["gmail", "slack"], dur: "1m 32s" },
-  { id: "record", name: "Record", meta: "Audit log · 9 entries", ticks: 16, span: [94.1, 94.2], marks: [], dur: "0.1 s" },
+  { id: "record", name: "Record", meta: "Audit log · 7 entries", ticks: 16, span: [94.1, 94.2], marks: [], dur: "0.1 s" },
   { id: "outcome", name: "Outcome", meta: "Landed in 3 tools", ticks: 56, span: [94.2, 94.2], marks: [], dur: "1m 34s" },
 ];
 const EXEC_I = 6;
@@ -57,7 +57,7 @@ const KIDS: { name: string; marks: Mk[]; span: [number, number]; dur: string; fr
 
 /** The trace's time axis: the first five seconds take most of the width; the
  *  wait for a person is drawn after a break. */
-const x = (sec: number) => (sec <= 5 ? (sec / 5) * 0.62 : 0.66 + ((sec - 5) / 90) * 0.34);
+const x = (sec: number) => (sec <= 5 ? (sec / 5) * 0.56 : 0.62 + ((sec - 5) / 90) * 0.38);
 const AXIS: [string, number][] = [
   ["0", 0],
   ["2 s", 2],
@@ -102,19 +102,19 @@ const PERMS: { scope: string; app: string; mk: Mk; verdict: "allow" | "ask" | "d
 ];
 
 const RECENT = [
-  ["run_7e21c4", "Kettleby Supply", "Replied · not a fit yet", "13:48"],
-  ["run_7d90b2", "Mallowpine Co.", "Call booked", "11:02"],
-  ["run_7c55f0", "Corvanne", "Held · pricing question", "09:37"],
+  ["run_7e21c4", "Kettleby Supply", "Replied · not a fit yet", "08:54"],
+  ["run_7d90b2", "Mallowpine Co.", "Call booked", "Wed 16:02"],
+  ["run_7c55f0", "Corvanne", "Held · pricing question", "Wed 11:37"],
 ];
 
 const LOG: [string, string, string][] = [
-  ["14:02:07", "trigger", "form.submitted · demo request from Bellweir Logistics"],
-  ["14:02:08", "read", "HubSpot contact · Notion playbook · Calendar"],
-  ["14:02:09", "model", "qualify → strong fit, mid-market"],
-  ["14:02:11", "model", "draft → 2 citations · checks passed"],
-  ["14:02:11", "hold", "email.send → waiting for the sales lead"],
-  ["14:03:40", "person", "approved in Slack by the sales lead · 0 edits"],
-  ["14:03:41", "write", "email sent · call booked · deal opened"],
+  ["09:12:07", "trigger", "form.submitted · demo request from Bellweir Logistics"],
+  ["09:12:08", "read", "HubSpot contact · Notion playbook · Calendar"],
+  ["09:12:09", "model", "qualify → strong fit, mid-market"],
+  ["09:12:11", "model", "draft → 2 citations · checks passed"],
+  ["09:12:11", "hold", "email.send → waiting for the sales lead"],
+  ["09:13:40", "person", "approved in Slack by the sales lead · 0 edits"],
+  ["09:13:41", "write", "email sent · call booked · deal opened"],
 ];
 
 /* ---- The team's tools, as the flows draw them ------------------------------ */
@@ -124,7 +124,7 @@ const CAL: FlowSystem = { name: "Google Calendar", logo: "googlecalendar" };
 const NOTION: FlowSystem = { name: "Notion", logo: "notion" };
 const SLACK: FlowSystem = { name: "Slack" };
 
-const BODY = ["Hi Dana, thanks for reaching out. Teams your size usually start with support triage.", "Does Thursday at 10:30 work for a 30-minute call with me?"];
+const BODY = ["Hi Dana, thanks for reaching out. Teams your size usually start with support triage.", "Does Friday at 10:30 work for a 30-minute call with me?"];
 const SC: Record<string, Screen> = {
   contact: {
     t: "crm",
@@ -137,8 +137,11 @@ const SC: Record<string, Screen> = {
       ["Source", "Demo form"],
       ["Owner", "Unassigned"],
     ],
+    assign: "Jonah Pryce",
+    when: "Today 9:12 AM",
   },
-  slots: { t: "calendar", day: "Thu 17", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "Jonah Pryce"] },
+  // Today is Thursday the 17th, a little after 9:12; the call is the next morning.
+  slots: { t: "calendar", day: "Fri 18", title: "Bellweir · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "Jonah Pryce"], today: "Thu 17", now: 0.2 },
   playbook: {
     t: "doc",
     icon: "📘",
@@ -148,19 +151,21 @@ const SC: Record<string, Screen> = {
     hl: [0],
     note: "Used to qualify Bellweir Logistics",
   },
-  draft: { t: "email", folder: "Drafts", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY },
+  draft: { t: "email", folder: "Drafts", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY, time: "9:12 AM" },
   approval: {
     t: "chat",
     channel: "sales-approvals",
-    text: "The reply to Dana Ortiz at Bellweir Logistics is ready, with 2 sources. Send it and book Thu 10:30?",
+    text: "The reply to Dana Ortiz at Bellweir Logistics is ready, with 2 sources. Send it and book Fri 10:30?",
     fields: [
       ["Fit", "Strong · mid-market"],
       ["Rep", "Jonah Pryce"],
     ],
     actions: ["Approve", "Edit"],
     approved: "Approved by sales lead",
+    time: "9:12 AM",
+    before: "8:47 AM",
   },
-  sent: { t: "email", folder: "Sent", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY, sent: true },
+  sent: { t: "email", folder: "Sent", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY, sent: true, time: "9:13 AM" },
   deal: {
     t: "crm",
     kind: "Deal",
@@ -173,6 +178,7 @@ const SC: Record<string, Screen> = {
     ],
     stage: ["Discovery", "Demo", "Proposal", "Closed won"],
     at: 0,
+    when: "Today 9:13 AM",
   },
 };
 
@@ -548,7 +554,7 @@ export function IntelligenceEngine() {
         <div className={s.trace}>
           <div className={s.traceHead}>
             <span className={s.root}>
-              <b>Trigger</b> Demo form · Bellweir Logistics <time>14:02:07</time>
+              <b>Trigger</b> Demo form · Bellweir Logistics <time>09:12:07</time>
             </span>
             {playBtn(s.playSm)}
           </div>
@@ -560,7 +566,7 @@ export function IntelligenceEngine() {
                   {label}
                 </span>
               ))}
-              <em className={s.axisBreak} style={{ "--x": 0.64 } as CSSProperties} />
+              <em className={s.axisBreak} style={{ "--x": 0.59 } as CSSProperties} />
             </span>
             <span className={s.dur}>Time</span>
           </div>
