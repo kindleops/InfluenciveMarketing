@@ -1,15 +1,21 @@
 /*
  * How the work runs, on the paper ground, beside the plan a client receives
- * after the audit. The plan is set as a document, not an interface: a white
- * sheet, a printed rule under the column heads, one serif title. Values from
- * docs/creative/VISUAL-SYSTEM.md.
+ * after the audit, staged as three sheets on a desk. The sheets are paper
+ * with weight: white stock, a contact shadow and a long soft one, the ones
+ * behind turned a little as a pile is. The edit each stage makes is marked
+ * up in an editor's red, the one colour here, and it only ever means "edit".
+ * Values from docs/creative/VISUAL-SYSTEM.md.
  */
 .section {
   --w-ink: #15161a;
   --w-ink-2: rgb(21 22 26 / 0.74);
   --w-ink-3: rgb(21 22 26 / 0.62);
   --w-line: rgb(21 22 26 / 0.1);
-  padding: clamp(56px, 7vw, 104px) 0;
+  --w-red: #b3381f;
+  --w-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: clip;
+  padding: clamp(56px, 7.2vw, 112px) 0 clamp(64px, 8vw, 120px);
   background: #f4f1ea;
   color: var(--w-ink);
 }
@@ -18,9 +24,9 @@
 }
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 392px) minmax(0, 1fr);
-  gap: 48px 72px;
-  align-items: start;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 48px 96px;
+  align-items: center;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter);
@@ -42,35 +48,147 @@
   color: var(--w-ink-2);
   text-wrap: pretty;
 }
-.list {
-  margin: 32px 0 0;
+
+/* ---- the stages --------------------------------------------------------- */
+.tabs {
+  display: grid;
+  margin-top: 32px;
+  border-bottom: 1px solid var(--w-line);
 }
-.list > div {
-  padding: 16px 0 18px;
+.tab {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 16px 0 18px 18px;
   border-top: 1px solid var(--w-line);
+  text-align: left;
+  color: var(--w-ink-3);
+  transition: color 180ms var(--w-ease);
+  -webkit-tap-highlight-color: transparent;
 }
-.list dt {
+/* The chosen stage carries an ink rule that grows into place. */
+.tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 20px;
+  width: 2px;
+  background: var(--w-ink);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 320ms var(--w-ease);
+}
+.tab[aria-selected="true"] {
+  color: var(--w-ink);
+}
+.tab[aria-selected="true"]::before {
+  transform: none;
+}
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--w-ink);
+  }
+}
+.tab:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.tabHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.term {
   font-size: 1rem;
   font-weight: 560;
   letter-spacing: -0.01em;
   line-height: 1.4;
 }
-.list dd {
-  margin: 4px 0 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--w-ink-2);
+.tabMonth {
+  font-size: 0.8125rem;
+  color: var(--w-ink-3);
+}
+.tabBody {
+  font-size: 0.9375rem;
+  line-height: 1.55;
   text-wrap: pretty;
 }
+.tab[aria-selected="true"] .tabBody {
+  color: var(--w-ink-2);
+}
+.activeBody {
+  display: none;
+}
 
-/* ---- the plan --------------------------------------------------------- */
-.doc {
+/* ---- the plan, three sheets on a desk ----------------------------------- */
+.stack {
+  display: grid;
   min-width: 0;
-  padding: 32px 40px 30px;
+  padding: 44px 52px 0 0;
+}
+.sheet {
+  grid-area: 1 / 1;
+  min-width: 0;
   background: #fff;
-  border: 1px solid var(--w-line);
-  font-size: 13.5px;
+  box-shadow:
+    0 1px 1px rgb(21 22 26 / 0.06),
+    0 2px 6px -2px rgb(21 22 26 / 0.08),
+    0 28px 48px -30px rgb(21 22 26 / 0.45);
+  transform-origin: 30% 100%;
+  transition:
+    transform 480ms var(--w-ease),
+    background-color 480ms var(--w-ease);
+}
+.sheet[data-depth="0"] {
+  z-index: 3;
+}
+.sheet[data-depth="1"] {
+  z-index: 2;
+  background: #fbfaf6;
+}
+.sheet[data-depth="2"] {
+  z-index: 1;
+  background: #f7f5ef;
+}
+/* Fanned once seen: the pile turns out from under the sheet in front. */
+.stack[data-in] .sheet[data-depth="1"] {
+  transform: translate(24px, -22px) rotate(1.6deg);
+  transition-delay: 40ms;
+}
+.stack[data-in] .sheet[data-depth="2"] {
+  transform: translate(46px, -42px) rotate(3.2deg);
+  transition-delay: 90ms;
+}
+/* The sheet that comes forward rises a little as it does. */
+.stack[data-in] .sheet[data-depth="0"] {
+  animation: forward 480ms var(--w-ease);
+}
+@keyframes forward {
+  from {
+    transform: translate(18px, -16px) rotate(1.2deg);
+  }
+}
+.sheetInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px 36px 28px;
+  font-size: 0.875rem;
   line-height: 1.45;
+  transition:
+    opacity 220ms var(--w-ease) 120ms,
+    visibility 0s linear 0s;
+}
+.sheet:not([data-depth="0"]) .sheetInner {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 120ms var(--w-ease),
+    visibility 0s linear 120ms;
 }
 .mast {
   display: flex;
@@ -79,7 +197,7 @@
   gap: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--w-line);
-  font-size: 12.5px;
+  font-size: 0.8125rem;
   line-height: 18px;
   color: var(--w-ink-3);
 }
@@ -103,21 +221,16 @@
   line-height: 1;
 }
 .docTitle {
-  margin-top: 26px;
+  margin-top: 22px;
   font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 420;
   letter-spacing: -0.015em;
-  line-height: 1.12;
-}
-.docMeta {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--w-ink-3);
+  line-height: 1.1;
 }
 .table {
   width: 100%;
-  margin-top: 24px;
+  margin: 20px 0 28px;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
@@ -131,25 +244,15 @@
 .table thead th {
   padding-bottom: 7px;
   border-bottom: 1px solid var(--w-ink);
-  font-size: 12px;
-  color: var(--w-ink-3);
-}
-.group th {
-  padding: 18px 0 6px;
-  font-weight: 600;
-}
-.when {
-  display: inline-block;
-  min-width: 84px;
-  font-weight: 400;
+  font-size: 0.8125rem;
   color: var(--w-ink-3);
 }
 .table td {
-  padding: 8px 0 9px;
+  padding: 9px 0 10px;
   border-top: 1px solid var(--w-line);
 }
-.group + tr td {
-  border-top-color: transparent;
+.table tbody tr:first-child td {
+  border-top: 0;
 }
 .what {
   padding-right: 20px !important;
@@ -162,12 +265,99 @@
   width: 128px;
   color: var(--w-ink-2);
 }
-.docFoot {
-  margin-top: 22px;
-  padding-top: 12px;
-  border-top: 1px solid var(--w-line);
-  font-size: 13px;
+
+/* The edit this stage makes to the firm's result, marked up as it arrives. */
+.edit {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 2px 16px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--w-ink);
+}
+.editLabel {
+  grid-row: span 2;
+  line-height: 1.6;
+  font-size: 0.8125rem;
   color: var(--w-ink-3);
+}
+.was,
+.now {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.was del {
+  position: relative;
+  text-decoration: none;
+  color: var(--w-ink-3);
+}
+.was del::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 1.5px;
+  background: var(--w-red);
+  transform-origin: 0 50%;
+}
+.now ins {
+  text-decoration: underline;
+  text-decoration-color: rgb(179 56 31 / 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  color: var(--w-ink);
+}
+.stack[data-in] .sheet[data-depth="0"] .was del::after {
+  animation: strike 340ms var(--w-ease) 300ms both;
+}
+.stack[data-in] .sheet[data-depth="0"] .now ins {
+  animation: write 360ms var(--w-ease) 520ms both;
+}
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes write {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.now ins {
+  display: inline-block;
+}
+.show {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 10px 0 -12px;
+  font-size: 0.875rem;
+  font-weight: 560;
+  color: var(--w-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(21 22 26 / 0.25);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--w-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.show svg {
+  transition: transform 200ms var(--w-ease);
+}
+.show:hover {
+  text-decoration-color: currentColor;
+}
+.show:hover svg {
+  transform: translateY(-2px);
+}
+.show:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 
 /* ---- beside the questions ---------------------------------------------- */
@@ -229,8 +419,8 @@
   .copy {
     max-width: 640px;
   }
-  .doc {
-    max-width: 680px;
+  .stack {
+    max-width: 700px;
   }
   .faqGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -239,17 +429,81 @@
     max-width: 560px;
   }
 }
+/* Phone: the stages become three keys, the chosen one's sentence under them,
+   and the pile sits tighter. */
 @media (max-width: 640px) {
-  .list {
-    margin-top: 24px;
+  .section {
+    padding: 48px 0 56px;
   }
-  .doc {
-    padding: 20px 18px 18px;
-    margin: 0 -4px;
+  .wrap {
+    gap: 28px;
+  }
+  .lead {
+    margin-top: 10px;
+  }
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 20px;
+    border-bottom: 0;
+    border-top: 1px solid var(--w-line);
+  }
+  .tab {
+    align-content: start;
+    gap: 0;
+    min-height: 56px;
+    padding: 10px 0 10px;
+    border-top: 0;
+  }
+  .tab + .tab {
+    padding-left: 12px;
+    border-left: 1px solid var(--w-line);
+  }
+  .tab::before {
+    left: 0;
+    right: 0;
+    top: -1px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .tab + .tab::before {
+    left: -1px;
+  }
+  .tab[aria-selected="true"]::before {
+    transform: none;
+  }
+  .tabHead {
+    display: grid;
+    gap: 0;
+  }
+  .tabBody {
+    display: none;
+  }
+  .activeBody {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--w-ink-2);
+    text-wrap: pretty;
+  }
+  .stack {
+    padding: 18px 14px 0 0;
+  }
+  .stack[data-in] .sheet[data-depth="1"] {
+    transform: translate(8px, -9px) rotate(1deg);
+  }
+  .stack[data-in] .sheet[data-depth="2"] {
+    transform: translate(15px, -17px) rotate(2deg);
+  }
+  .sheetInner {
+    padding: 18px 18px 16px;
   }
   .docTitle {
-    margin-top: 20px;
-    font-size: 25px;
+    margin-top: 16px;
+    font-size: 24px;
   }
   /* The plan's rows: the finding, then its scope and owner under it. */
   .table thead {
@@ -260,16 +514,16 @@
     clip-path: inset(50%);
   }
   .table {
-    margin-top: 10px;
+    margin: 8px 0 16px;
   }
-  .table tbody tr:not(.group) {
+  .table tbody tr {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     border-top: 1px solid var(--w-line);
     padding: 8px 0 9px;
   }
-  .group + tr {
-    border-top-color: transparent !important;
+  .table tbody tr:first-child {
+    border-top: 0;
   }
   .table td {
     padding: 0;
@@ -283,19 +537,34 @@
   .owner {
     width: auto;
     margin-top: 2px;
-    font-size: 12.5px;
+    font-size: 0.8125rem;
     color: var(--w-ink-3);
   }
   .owner::before {
     content: "·" / "";
     padding: 0 6px;
   }
-  .group th {
-    display: block;
-    padding: 16px 0 4px;
+  .edit {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 10px;
+    padding-top: 10px;
   }
-  .when {
-    min-width: 0;
-    margin-right: 6px;
+  .editLabel {
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab::before,
+  .sheet,
+  .sheetInner,
+  .show svg {
+    transition: none !important;
+  }
+  .stack[data-in] .sheet[data-depth="0"],
+  .stack[data-in] .sheet[data-depth="0"] .was del::after,
+  .stack[data-in] .sheet[data-depth="0"] .now ins {
+    animation: none;
   }
 }
