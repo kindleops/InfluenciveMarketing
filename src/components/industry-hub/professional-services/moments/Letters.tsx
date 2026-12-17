@@ -47,7 +47,7 @@ export function Letters() {
           </div>
         </div>
       </div>
-      <aside className={`${s.spec} ${m.rise}`} style={at(700)}>
+      <div className={`${s.spec} ${m.rise}`} style={at(700)}>
         <p className={k.label}>The system</p>
         <p className={s.face}>Newsreader</p>
         <p className={s.specLine}>One serif for letters, memos and the site</p>
@@ -57,7 +57,7 @@ export function Letters() {
           <span style={{ background: "#efe8de" }} />
         </span>
         <p className={s.specLine}>Oxblood for the rule and the name, never for body text</p>
-      </aside>
+      </div>
     </div>
   );
 }

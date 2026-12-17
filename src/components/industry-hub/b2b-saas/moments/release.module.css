@@ -42,7 +42,8 @@
 .stage { position: relative; isolation: isolate; padding: 7px 4px; border-radius: 6px; background: #eef1ef; text-align: center; font-size: 0.75rem; font-weight: 600; color: #3c4844; white-space: nowrap; overflow: hidden; }
 .stage[data-on], .stage i { background: #1f4d43; color: #fff; }
 .stage i { position: absolute; inset: 0; z-index: -1; border-radius: 6px; }
-.stage .lit { color: #fff; }
+/* The lit label carries its own fill, so its white text always sits on the green. */
+.stage .lit { display: block; margin: -7px -4px; padding: 7px 4px; background: #1f4d43; color: #fff; }
 .health { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .health div { padding: 8px 10px; border-radius: 8px; background: #f4f6f5; }
 .health dt { font-size: 0.75rem; color: #56625e; }

@@ -17,6 +17,7 @@
 .radios li:first-child .radio { border-color: #8b9099; }
 .radios li:last-child .radio { border-color: var(--p-accent); }
 .list { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-width: 0; }
+.list b { flex-shrink: 0; white-space: nowrap; }
 .list .soft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chips > span:not(.add) { background: #e8f0f9; color: #0b4a8b; }
@@ -45,7 +46,10 @@
   .note { display: none; }
   .list .soft { display: none; }
   .doc { padding: 10px; }
+  /* The job-title button moves to the panel's corner, so the chips keep two rows. */
+  .box { position: relative; }
+  .add { position: absolute; top: 8px; right: 10px; }
 }
 @container moment (max-width: 340px) {
-  .chips > span:nth-child(2) { display: none; }
+  .chips > span:nth-child(2), .chips > span:nth-child(3), .adHead { display: none; }
 }

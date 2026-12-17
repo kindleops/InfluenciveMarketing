@@ -36,7 +36,7 @@ export function Search() {
           <div className={s.answer}>
             <p className={s.answerLabel}>AI answer</p>
             <p className={`${s.answerText} ${m.rise}`} style={at(180)}>
-              A 5.5 quart Dutch oven fits a whole chicken or a 2 lb loaf and suits most households of two to four. Wider, shallower pots brown more at once; taller ones hold more liquid.
+              A 5.5 quart Dutch oven fits a whole chicken or a 2 lb loaf and suits most households of two to four.<span className={s.more}> Wider, shallower pots brown more at once; taller ones hold more liquid.</span>
               <span className={`${s.cite} ${m.mark}`} style={at(1100, 300, { "--mark-from": "#eceae6", "--mark-ink-from": "#47433d" })} {...cue(1100)}>
                 Quenby size guide
               </span>
@@ -61,7 +61,7 @@ export function Search() {
               <b>Enameled cast iron, 6 qt</b>
               <span className={s.pPrice}>$189</span>
               <span className={s.pStore}>Home goods retailer</span>
-              <span className={s.pStock}>Ships in 2 weeks</span>
+              <span className={s.pStock}>Backordered to Jun 1</span>
             </li>
             <li className={`${s.product} ${m.rise}`} style={at(680)}>
               <span className={s.pImg}>
@@ -80,7 +80,7 @@ export function Search() {
           </div>
         </div>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <p className={s.sectionHead}>In stock nearby</p>
           <div className={s.map} aria-hidden="true">
             <svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid slice">
@@ -104,7 +104,7 @@ export function Search() {
               </span>
             </span>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

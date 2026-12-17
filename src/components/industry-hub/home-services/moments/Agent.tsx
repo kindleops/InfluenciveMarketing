@@ -34,7 +34,7 @@ export function Agent() {
             </p>
           ))}
         </div>
-        <aside className={s.side}>
+        <div className={s.side}>
           <div className={`${s.summary} ${m.rise}`} style={at(1700)}>
             <p className={k.label}>Booked</p>
             <p>
@@ -60,7 +60,7 @@ export function Agent() {
               Listen to call
             </span>
           </span>
-        </aside>
+        </div>
       </div>
     </div>
   );

@@ -57,7 +57,7 @@ export function Search() {
           </div>
         </div>
 
-        <aside className={`${s.panel} ${m.rise}`} style={at(1500)}>
+        <div className={`${s.panel} ${m.rise}`} style={at(1500)}>
           <p className={s.pName}>Vantlow</p>
           <p className={s.pKind}>Software company in Chicago, Illinois</p>
           <p className={s.pText}>Maintenance and inspection software for multi-site grocery, retail and cold storage.</p>
@@ -76,7 +76,7 @@ export function Search() {
               Book a demo
             </span>
           </span>
-        </aside>
+        </div>
       </div>
     </div>
   );

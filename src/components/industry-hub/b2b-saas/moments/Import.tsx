@@ -65,7 +65,7 @@ export function Import() {
           </div>
         </div>
 
-        <aside className={s.agent} aria-label="Import assistant">
+        <div className={s.agent}>
           <p className={s.agentHead}>Assistant</p>
           <p className={`${s.msg} ${m.rise}`} style={at(500)}>
             I read 1,312 rows across 40 stores and mapped your columns:
@@ -92,7 +92,7 @@ export function Import() {
               </span>
             </span>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

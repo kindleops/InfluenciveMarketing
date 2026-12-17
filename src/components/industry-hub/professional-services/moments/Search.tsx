@@ -49,7 +49,7 @@ export function Search() {
             <p className={s.snip}>By Mira Castell, Partner · Updated Jan 2027 · Which shop-floor projects qualify, the records to keep, and how the state credit stacks.</p>
           </div>
         </div>
-        <aside className={s.offices}>
+        <div className={s.offices}>
           <div className={s.map} aria-hidden="true">
             <span className={s.river} />
             <span className={s.pin} style={{ left: "38%", top: "40%" }} data-on="" />
@@ -63,7 +63,7 @@ export function Search() {
               </span>
             </p>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

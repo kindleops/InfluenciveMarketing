@@ -88,7 +88,7 @@ export function Store() {
       </div>
 
       {/* The cart, over the page. */}
-      <aside className={s.cart} style={at(1600, 420)}>
+      <div className={s.cart} style={at(1600, 420)}>
         <p className={s.cartHead}>
           Your cart{" "}
           <span className={`${k.soft} ${k.stack}`}>
@@ -141,7 +141,7 @@ export function Store() {
             <span className={m.swap} style={at(2940)}>Checkout · $340</span>
           </span>
         </span>
-      </aside>
+      </div>
     </div>
   );
 }

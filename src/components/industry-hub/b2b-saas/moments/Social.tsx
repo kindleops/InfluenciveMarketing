@@ -55,7 +55,7 @@ export function Social() {
           </div>
         </article>
 
-        <aside className={s.queue}>
+        <div className={s.queue}>
           <p className={k.label}>Also this week</p>
           {QUEUE.map((q, i) => (
             <div key={q.who} className={`${s.item} ${m.rise}`} style={at(300 + i * 120)}>
@@ -70,7 +70,7 @@ export function Social() {
               <p className={s.qWhen}>{q.when} · waiting for approval</p>
             </div>
           ))}
-        </aside>
+        </div>
       </div>
     </div>
   );

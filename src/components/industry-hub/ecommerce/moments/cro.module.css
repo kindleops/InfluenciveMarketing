@@ -58,4 +58,6 @@
 }
 @container moment (max-width: 340px) {
   .finding { display: none; }
+  /* The narrowest frames keep the measure that decides the test. */
+  .plan div:nth-child(2) { display: none; }
 }

@@ -97,4 +97,5 @@
 @container moment (max-width: 340px) {
   .inStock { display: none; }
   .pImg { height: 40px; }
+  .more { display: none; }
 }

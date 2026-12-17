@@ -49,7 +49,7 @@ export function Paid() {
             <p className={s.list}>
               <Logo slug="hubspot" size={13} />
               <b>Target accounts</b>
-              <span className={k.soft}>412 grocery and cold-storage companies, synced from HubSpot</span>
+              <span className={`${k.soft} ${s.soft}`}>412 grocery and cold-storage companies, synced from HubSpot</span>
             </p>
             <div className={s.chips}>
               {TITLES.map((t, i) => (
@@ -70,7 +70,7 @@ export function Paid() {
           </section>
         </div>
 
-        <aside className={s.ad}>
+        <div className={s.ad}>
           <p className={s.adHead}>
             <span className={s.adMark} aria-hidden="true" />
             <span>
@@ -89,7 +89,7 @@ export function Paid() {
             </span>
           </div>
           <p className={s.adFoot}>Read in the feed · Download with a work email</p>
-        </aside>
+        </div>
       </div>
     </div>
   );

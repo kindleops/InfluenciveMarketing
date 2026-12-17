@@ -31,7 +31,7 @@ export function Agent() {
           </p>
         </div>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <p className={k.label}>What the agent did</p>
           <ul className={s.log} role="list">
             <li className={m.rise} style={at(700)}>Offered 3 open slots, therapy, Cary</li>
@@ -54,7 +54,7 @@ export function Agent() {
               </span>
             </span>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

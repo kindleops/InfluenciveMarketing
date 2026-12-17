@@ -87,7 +87,7 @@ export function Paid() {
           </section>
         </div>
 
-        <aside className={s.side}>
+        <div className={s.side}>
           <p className={k.label}>Previews</p>
           <div className={s.shop}>
             <span className={s.shopImg}>
@@ -125,7 +125,7 @@ export function Paid() {
           <p className={`${s.note} ${m.rise}`} style={at(2300)}>
             Spare parts stay in search for people who ask for them, not in ads.
           </p>
-        </aside>
+        </div>
       </div>
     </div>
   );
