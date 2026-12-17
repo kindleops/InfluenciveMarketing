@@ -29,7 +29,7 @@ export const homeServicesHub: IndustryHub = {
   lead: "Websites, local search, paid media, AI call agents, automation and field apps, for heating, cooling, plumbing, electrical and the other trades.",
   className: `${kettlerockFace.variable} ${t.page}`,
   moments: [
-    { id: "booking", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "Real arrival windows from the dispatch board, booked from a phone in under a minute.", duration: 6800, view: <Book /> },
+    { id: "booking", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "Real arrival windows from the dispatch board, booked from a phone.", duration: 6800, view: <Book /> },
     { id: "local", label: "Local search", services: ["local-seo", "seo"], setting: "The map listing, a page for each suburb served, and a reply to every review.", duration: 6600, view: <Local /> },
     { id: "paid", label: "Paid media", services: ["paid-media"], setting: "Local ads read to the booked job, and a budget that follows the overnight low.", duration: 6600, view: <Paid /> },
     { id: "brand", label: "Brand & content", services: ["branding", "content-marketing"], setting: "One look from the truck to the yard sign to the guide a homeowner reads first.", duration: 6000, view: <Truck /> },
