@@ -34,7 +34,7 @@ export type GrowthPage = {
   product: ReactNode;
   /** The page's own middle section, whole. */
   middle: ReactNode;
-  scope: { title: string; lead: string; label: string; areas: Area[]; variant?: ScopeVariant };
+  scope: { title: string; lead: string; label: string; areas: Area[]; variant?: ScopeVariant; columns?: string[] };
   fit: Parameters<typeof Fit>[0]["items"];
   close: { title: string; lead: string };
   /** A class that sets the page's paper and accent on the lower sheets. */
@@ -105,7 +105,7 @@ export function GrowthShell({ page }: { page: GrowthPage }) {
               <p className={s.scopeLead}>{page.scope.lead}</p>
             </div>
             <div className={s.sheetStage}>
-              <Scope areas={page.scope.areas} label={page.scope.label} variant={page.scope.variant} />
+              <Scope areas={page.scope.areas} label={page.scope.label} variant={page.scope.variant} columns={page.scope.columns} />
             </div>
             <Fit items={page.fit} />
           </div>

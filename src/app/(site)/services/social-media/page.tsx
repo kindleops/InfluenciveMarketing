@@ -39,6 +39,8 @@ export default function SocialMediaPage() {
           title: "What the work covers",
           lead: "Six parts of one program. Each network gets a job, and organic and paid are planned together.",
           label: "Part",
+          variant: "board",
+          columns: ["Plan", "Make", "Run"],
           areas: [
             { title: "Channels", text: "Which networks matter for your buyers, and the job each one does.", items: ["Audience research", "Channel roles", "What to stop"] },
             { title: "Content system", text: "Series a small team can keep making, cut natively for each feed.", items: ["Formats", "Batch production", "Approvals", "Calendar"] },

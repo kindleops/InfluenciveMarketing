@@ -465,6 +465,310 @@
   color: #5c5e64;
 }
 
+/* Workflow: the areas as a CRM workflow's actions on its light canvas, one
+   card to an action, joined by the connector the editor draws. */
+.workflow {
+  border-radius: 14px;
+  background: #f5f8fa;
+  color: #213343;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+}
+.workflow .variantHead {
+  border-bottom-color: #dfe3eb;
+  color: #425b76;
+}
+.workflow .variantList {
+  display: grid;
+  justify-items: center;
+  padding: 28px 32px 36px;
+}
+.workflow .entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 340px);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+  width: min(100%, 780px);
+  padding: 14px 18px 14px 14px;
+  border: 1px solid #cbd6e2;
+  border-left: 4px solid #0b6e70;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(33 51 67 / 0.08);
+}
+.workflow .entry + .entry {
+  margin-top: 34px;
+}
+.workflow .entry + .entry::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1px);
+  width: 2px;
+  height: 33px;
+  margin-left: -1px;
+  background:
+    linear-gradient(#7c98b6, #7c98b6) top / 2px calc(100% - 6px) no-repeat;
+}
+.workflow .entry + .entry::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1px);
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 6px solid #7c98b6;
+  border-bottom: 0;
+}
+.glyph {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #e5f3f3;
+  color: #0b5b5d;
+}
+.workflow .entryTitle {
+  font-size: 1rem;
+  color: #213343;
+}
+.workflow .entryText {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: #425b76;
+}
+.workflow .tags {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  justify-content: flex-end;
+  margin: 0;
+}
+.workflow .tags li {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #eaf0f6;
+  box-shadow: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #33475b;
+}
+
+/* Board: the areas as cards on a publishing tool's planning board, two to
+   a column, each card's tags set as the tool's labels. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ece8e2;
+  color: #1b1b1d;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+}
+.column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 12px 10px 10px;
+  border-radius: 10px;
+  background: #f6f4f1;
+}
+.columnHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #444349;
+}
+.columnHead::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--col, #a8264f);
+}
+.column:nth-child(1) { --col: #3f6b45; }
+.column:nth-child(2) { --col: #b4602e; }
+.column:nth-child(3) { --col: #4a5fa8; }
+.board .variantList {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.board .entry {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    inset 3px 0 0 var(--col),
+    0 0 0 1px #e4e0da,
+    0 1px 2px rgb(27 27 29 / 0.06);
+}
+.board .entryTitle {
+  font-size: 1.0625rem;
+}
+.board .entryText {
+  font-size: 0.875rem;
+  color: #444349;
+}
+.board .tags li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f8eaef;
+  box-shadow: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #7d1c3b;
+}
+.cardColumn {
+  display: none;
+}
+.workflow[data-reveal] .entry,
+.board[data-reveal] .entry {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.workflow[data-reveal][data-seen] .entry,
+.board[data-reveal][data-seen] .entry {
+  opacity: 1;
+  transform: none;
+}
+.workflow[data-reveal][data-seen] .entry:nth-child(2) { transition-delay: 60ms; }
+.workflow[data-reveal][data-seen] .entry:nth-child(3) { transition-delay: 120ms; }
+.workflow[data-reveal][data-seen] .entry:nth-child(4) { transition-delay: 180ms; }
+.workflow[data-reveal][data-seen] .entry:nth-child(5) { transition-delay: 240ms; }
+.workflow[data-reveal][data-seen] .entry:nth-child(6) { transition-delay: 300ms; }
+@media (max-width: 1023px) {
+  .workflow .entry {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .workflow .tags {
+    grid-column: 2;
+    grid-row: auto;
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board .variantList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .workflow .variantHead {
+    display: none;
+  }
+  .workflow .variantList {
+    padding: 12px 12px 14px;
+  }
+  .workflow .entry {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 10px 12px 11px 10px;
+  }
+  .workflow .entry + .entry {
+    margin-top: 14px;
+  }
+  .workflow .entry + .entry::before {
+    height: 13px;
+  }
+  .glyph {
+    grid-row: 1;
+    width: 26px;
+    height: 26px;
+  }
+  .glyph svg {
+    width: 15px;
+    height: 15px;
+  }
+  .workflow .tags {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+  /* One column at a time is the phone board's own view; here the columns
+     run on, each card naming its column. */
+  .board {
+    gap: 8px;
+    padding: 8px;
+  }
+  .column {
+    padding: 0;
+    background: none;
+  }
+  .columnHead {
+    display: none;
+  }
+  .board .variantList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .board .entry {
+    position: relative;
+    gap: 4px;
+    padding: 11px 14px 12px;
+  }
+  .cardColumn {
+    position: absolute;
+    top: 13px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #5e5d63;
+  }
+  .cardColumn::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--col);
+  }
+  .board .entryTitle {
+    font-size: 1rem;
+  }
+  .workflow .tags,
+  .board .tags {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: #425b76;
+  }
+  .board .tags {
+    color: #5e5d63;
+  }
+  .workflow .tags li,
+  .board .tags li {
+    display: inline;
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    font-weight: 400;
+    color: inherit;
+  }
+}
+
 .fit {
   max-width: 560px;
   margin-top: clamp(40px, 5vw, 64px);

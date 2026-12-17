@@ -39,7 +39,8 @@ export default function MarketingAutomationPage() {
         scope: {
           title: "What the work covers",
           lead: "Six parts of one system, from the data it runs on to the alerts that say when it stops.",
-          label: "Part",
+          label: "Revenue system",
+          variant: "workflow",
           areas: [
             { title: "CRM architecture", text: "Objects, properties, lifecycle stages and deduplication, so data means what it says.", items: ["HubSpot", "Salesforce", "Properties", "Deduplication"] },
             { title: "Capture and routing", text: "Forms, enrichment and owner rules, with fallbacks so nothing sits unassigned.", items: ["Forms", "Enrichment", "Territories", "Fallbacks"] },
