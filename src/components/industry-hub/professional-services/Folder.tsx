@@ -184,18 +184,20 @@ export function Folder() {
         </p>
         <FeeLine pick={pick} />
       </div>
-      <ol className={s.entries} role="group" aria-label="Section of the file">
-        {ENTRIES.map((e, i) => (
-          <li key={e.date + e.title} className={s.entry} data-open={i === pick ? "" : undefined}>
-            <button type="button" className={s.row} aria-pressed={i === pick} onClick={() => setPick(i)}>
-              <span className={s.date}>{e.date}</span>
-              <span className={s.title}>{e.title}</span>
-              <span className={s.by}>{e.by}</span>
-            </button>
-            {i === pick && <div className={s.detail}>{e.detail}</div>}
-          </li>
-        ))}
-      </ol>
+      <div role="group" aria-label="Section of the file">
+        <ol className={s.entries}>
+          {ENTRIES.map((e, i) => (
+            <li key={e.date + e.title} className={s.entry} data-open={i === pick ? "" : undefined}>
+              <button type="button" className={s.row} aria-pressed={i === pick} onClick={() => setPick(i)}>
+                <span className={s.date}>{e.date}</span>
+                <span className={s.title}>{e.title}</span>
+                <span className={s.by}>{e.by}</span>
+              </button>
+              {i === pick && <div className={s.detail}>{e.detail}</div>}
+            </li>
+          ))}
+        </ol>
+      </div>
     </article>
   );
 }

@@ -26,8 +26,6 @@ const ROWS = [
   { store: "Store 31 · Lima", asset: "Ice machine", model: "IM-500", last: "Feb 27" },
   { store: "Store 31 · Lima", asset: "Walk-in freezer", model: "WF-640", last: "Apr 4" },
   { store: "Store 38 · Findlay", asset: "Rooftop unit", model: "RTU-30", last: "Mar 22" },
-  { store: "Store 38 · Findlay", asset: "Dairy case", model: "DC-8", last: "Apr 6" },
-  { store: "Store 41 · Kokomo", asset: "Walk-in cooler", model: "WC-810", last: "Mar 30" },
 ];
 const HELD = [
   { line: "Row 412", what: "Walk-in cooler · WC-610", why: "\u201cOld Main St\u201d matches two stores" },

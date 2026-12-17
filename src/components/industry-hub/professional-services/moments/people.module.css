@@ -47,12 +47,12 @@
   .body { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; gap: 8px; }
   .h { font-size: 1.25rem; }
   .count, .line, .bio, .wrote, .cal > .label { display: none; }
-  .card:nth-child(n + 3) { display: none; }
+  .card:nth-child(n + 2) { display: none; }
   .profile { padding: 10px 12px; gap: 8px; }
   .pPortrait { width: 40px; height: 46px; font-size: 0.9375rem; }
   .pHead { display: none; }
 }
 @container moment (max-width: 340px) {
-  .day:nth-child(4) { display: none; }
+  .day:nth-child(4), .cards { display: none; }
   .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
