@@ -731,6 +731,25 @@
   color: var(--ink);
 }
 
+/* ---- tablet ------------------------------------------------------------------- */
+@container canvas (max-width: 960px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+  .split {
+    gap: 12px;
+  }
+  .arm .nodeText span {
+    display: none;
+  }
+  .seq {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .steps {
+    display: none;
+  }
+}
+
 /* ---- phone -------------------------------------------------------------------- */
 @container canvas (max-width: 640px) {
   .flow {
