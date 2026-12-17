@@ -217,20 +217,20 @@ test.describe("phones", () => {
 });
 
 test.describe("accessibility", () => {
+  const pages = [...new Set([...INDEXES, ...ONE_EACH, ...ARTICLES])];
   for (const [label, width, height] of [
     ["1440", 1440, 900],
     ["390", 390, 844],
   ] as const) {
-    test(`no serious axe violations at ${label}, with plates at their end state`, async ({ page }) => {
-      test.setTimeout(240_000);
-      await page.setViewportSize({ width, height });
-      for (const url of [...INDEXES, ...ONE_EACH, ...ARTICLES]) {
+    for (const url of pages) {
+      test(`no serious axe violations on ${url} at ${label}, with plates at their end state`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
         await open(page, url);
         await readThrough(page);
-        for (const p of await page.locator("[data-plate]").all()) await expect(p, url).toHaveAttribute("data-phase", "b", { timeout: 5000 });
+        for (const p of await page.locator("[data-plate]").all()) await expect(p).toHaveAttribute("data-phase", "b", { timeout: 5000 });
         await page.waitForTimeout(900);
-        expect(await axe(page), url).toEqual([]);
-      }
-    });
+        expect(await axe(page)).toEqual([]);
+      });
+    }
   }
 });
