@@ -3,12 +3,12 @@
  *
  * The visual system, interaction system and content architecture are built
  * to be identity-agnostic. To rebrand, change the values here (and swap the
- * mark in `components/brand/BrandMark.tsx`, `app/icon.svg` and
- * `public/brand/`). Nothing else in the codebase
+ * mark in `components/brand/mark.ts` (generated from `brand/source/`),
+ * `app/icon.svg`, `app/apple-icon.png` and `public/brand/`). Nothing else in the codebase
  * references the company name directly.
  */
 export const brand = {
-  /** The company name as written in running text ("Ascervon"). The header wordmark styles it (BrandMark.module.css) until the definitive identity replaces the mark. */
+  /** The company name as written in running text ("Ascervon"). The logo itself is the approved Lumen Ray + Axis lockup (components/brand/mark.ts, brand/). */
   name: "Ascervon",
   /**
    * Legal entity, used in the footer, legal pages and agreements. Mirrors the

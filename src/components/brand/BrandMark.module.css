@@ -1,40 +1,26 @@
-.mark {
+/* Ascervon identity in the interface. Geometry lives in ./mark.ts; rules in
+   brand/GUIDELINES.md (clear space, minimum sizes, colour). */
+.mark,
+.wordmark {
+  display: block;
   flex: none;
-  color: var(--light);
   overflow: visible;
 }
 
+.mark {
+  color: var(--light);
+}
+
 .wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   color: var(--text-primary);
 }
 
-/* Set lowercase and tight, with the weight of the display type, so the name
-   reads as one shape beside the mark. */
-.name {
-  font-size: 1.14rem;
-  font-weight: 520;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-transform: lowercase;
-  /* Optical alignment: lowercase x-height sits against the mark's body. */
-  translate: 0 -0.04em;
-}
-
-/* Ascent: the glass slab rises into place, then the solid one follows it
-   up to the peak. */
-.mark[data-animate] .rear,
-.mark[data-animate] .front {
+/* First paint: the mark rises into place once. */
+.mark[data-animate],
+.wordmark[data-animate] {
   opacity: 0;
-  transform: translateY(5px);
-}
-.mark[data-animate] .rear {
+  transform: translateY(4px);
   animation: rise 900ms var(--ease-emphasized) 150ms forwards;
-}
-.mark[data-animate] .front {
-  animation: rise 1000ms var(--ease-emphasized) 420ms forwards;
 }
 
 @keyframes rise {
@@ -45,8 +31,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark[data-animate] .rear,
-  .mark[data-animate] .front {
+  .mark[data-animate],
+  .wordmark[data-animate] {
     opacity: 1;
     transform: none;
     animation: none;
