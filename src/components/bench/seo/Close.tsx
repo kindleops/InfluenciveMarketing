@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { getLenis } from "@/components/system/SmoothScroll";
 import { ACT_EVENT, reduced } from "./motion";
 import s from "./lower.module.css";
 
@@ -20,7 +21,13 @@ const PLATES = [
 export function SeoClose({ href }: { href: string }) {
   const open = (n: number) => {
     window.dispatchEvent(new CustomEvent(ACT_EVENT, { detail: n }));
-    document.getElementById("demo-aeo")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+    const el = document.getElementById("demo-aeo");
+    if (!el) return;
+    // The site's inertial scroll owns the page on desktop; a native smooth
+    // scroll would fight it (after an anchor jump it stops part way).
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(el, { offset: Math.min(-88, -(window.innerHeight - el.offsetHeight) / 2), duration: 1.2 });
+    else el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
   };
   return (
     <section className={s.close} aria-labelledby="close-title" data-page-close="" data-light="cobalt" data-light-at="right">

@@ -216,6 +216,7 @@
 .layer {
   position: absolute;
   inset: 0;
+  contain: layout style;
   opacity: 0;
   visibility: hidden;
   transition: visibility 0s linear 760ms;
