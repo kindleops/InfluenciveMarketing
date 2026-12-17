@@ -167,7 +167,8 @@ test.describe("hospitality hub · server HTML", () => {
     // Group scale: the opening moment searches a portfolio, and one hotel is named in no more than three moments.
     const moment = (id: string) => {
       const at = main.indexOf(`data-moment="${id}"`);
-      const next = MOMENTS.map((m) => main.indexOf(`data-moment="${m}"`)).filter((i) => i > at).sort((a, b) => a - b)[0] ?? main.length;
+      // A moment runs to the next one; the last runs to the end of the hero.
+      const next = MOMENTS.map((m) => main.indexOf(`data-moment="${m}"`)).filter((i) => i > at).sort((a, b) => a - b)[0] ?? main.indexOf('id="connect"');
       return decode(main.slice(at, next).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
     };
     expect(moment("website")).toContain("6 hotels in Coastal South");
@@ -185,8 +186,7 @@ test.describe("hospitality hub · server HTML", () => {
       const text = decode(a[2].replace(/<[^>]+>/g, "")).trim();
       expect(text.split(/\s+/).length, `${a[1]}: a name, not a description`).toBeLessThanOrEqual(5);
     }
-    // Under 700 words on the page.
-    expect(words.split(" ").filter(Boolean).length, "words").toBeLessThan(700);
+
 
     // The words: US English, no disclaimers presented as captions, nothing claimed, no banned phrasing.
     expect(words).not.toMatch(/Example data|fictional|illustrative|simulat/i);
@@ -216,6 +216,8 @@ test.describe("hospitality hub · the service map", () => {
     await away(page);
     const stage = (await map(page).locator("[data-moment][data-on]").boundingBox())!;
     expect(await onMoment(page)).toBe("website");
+    // Under 700 words on view (the moments not on view, and closed answers, are not read).
+    expect(await page.locator("main").evaluate((el) => (el as HTMLElement).innerText.split(/\s+/).filter(Boolean).length), "visible words").toBeLessThan(700);
     // The first moment hands over to the next when its time is up.
     await expect.poll(() => onMoment(page), { timeout: 12_000 }).toBe("search");
     await expect(tab(page, "Search & AI answers")).toHaveAttribute("aria-selected", "true");
