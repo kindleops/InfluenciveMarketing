@@ -216,19 +216,19 @@ const WINDOWS = [
 ];
 
 export function StackScene() {
-  const film = useFilm(DELAYS);
-  const b = film.beat;
+  const { beat, ended, playing, ref, seek, still, toggle } = useFilm(DELAYS);
+  const b = beat;
 
   const body = (i: number) =>
     [<BrandBoard key="b" />, <Site key="s" />, <Results key="r" />, <VisitForm key="f" />, <Workflow key="w" />, <Report key="i" />][i];
 
   return (
-    <figure className={s.figure} ref={film.ref}>
+    <figure className={s.figure} ref={ref}>
       <div className={s.scene}>
         <ol className={s.layers} aria-label="The six layers">
           {capabilityLayers.map((l, i) => (
             <li key={l.id}>
-              <button type="button" className={s.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => film.seek(i, false)}>
+              <button type="button" className={s.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => seek(i, false)}>
                 <span className={s.layerIdx}>{l.index}</span>
                 <span className={s.layerName}>{l.layer}</span>
                 <span className={s.layerQ}>{l.question}</span>
@@ -254,7 +254,7 @@ export function StackScene() {
       </div>
       <figcaption className={s.caption}>
         <span>Six layers of one landscape company&rsquo;s growth, each built to feed the next.</span>
-        {!film.still && <PlayButton playing={film.playing} ended={film.ended} onClick={film.toggle} />}
+        {!still && <PlayButton playing={playing} ended={ended} onClick={toggle} />}
       </figcaption>
     </figure>
   );

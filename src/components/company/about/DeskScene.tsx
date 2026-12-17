@@ -119,15 +119,15 @@ const WINDOWS = [
 ];
 
 export function DeskScene() {
-  const film = useFilm(DELAYS);
-  const b = film.beat;
+  const { beat, ended, playing, ref, seek, still, toggle } = useFilm(DELAYS);
+  const b = beat;
   return (
-    <figure className={st.figure} ref={film.ref}>
+    <figure className={st.figure} ref={ref}>
       <div className={st.scene}>
         <ol className={st.layers} aria-label="Three crafts">
           {NATURE.map((n, i) => (
             <li key={n.word}>
-              <button type="button" className={st.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => film.seek(i, false)}>
+              <button type="button" className={st.layer} aria-pressed={i === b} data-past={i < b || undefined} onClick={() => seek(i, false)}>
                 <span className={st.layerIdx}>0{i + 1}</span>
                 <span className={st.layerName}>{n.word}</span>
                 <span className={st.layerQ}>{n.line}</span>
@@ -152,7 +152,7 @@ export function DeskScene() {
       </div>
       <figcaption className={st.caption}>
         <span>Three crafts on the one project we can show in full, this website: its brand, its principles and the tests that hold its pages to them.</span>
-        {!film.still && <PlayButton playing={film.playing} ended={film.ended} onClick={film.toggle} />}
+        {!still && <PlayButton playing={playing} ended={ended} onClick={toggle} />}
       </figcaption>
     </figure>
   );

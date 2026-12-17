@@ -28,13 +28,13 @@ const DOCS: Doc[] = [
 ];
 
 export function ProjectScene() {
-  const film = useFilm(DELAYS);
-  const b = film.beat;
+  const { beat, ended, playing, ref, seek, still, toggle } = useFilm(DELAYS);
+  const b = beat;
   const stage = plainStage(process[b]);
   const doc = DOCS[b];
 
   return (
-    <figure className={s.figure} ref={film.ref}>
+    <figure className={s.figure} ref={ref}>
       <div className={s.scene}>
         <Browser className={s.tracker} url="linear.app/brenhallow/project/online-booking" mark="linear">
           <div className={s.li}>
@@ -48,7 +48,7 @@ export function ProjectScene() {
             <ol className={s.stages} aria-label="The seven stages">
               {process.map((p, i) => (
                 <li key={p.index}>
-                  <button type="button" className={s.stage} aria-pressed={i === b} data-done={i < b || undefined} onClick={() => film.seek(i, false)}>
+                  <button type="button" className={s.stage} aria-pressed={i === b} data-done={i < b || undefined} onClick={() => seek(i, false)}>
                     <i aria-hidden="true">{i < b ? <Tick done /> : p.index}</i>
                     <span>{p.name}</span>
                   </button>
@@ -90,7 +90,7 @@ export function ProjectScene() {
       </div>
       <figcaption className={s.caption}>
         <span>One clinic group&rsquo;s booking rebuild, stage by stage, with what each stage hands over. Pick a stage to open it.</span>
-        {!film.still && <PlayButton playing={film.playing} ended={film.ended} onClick={film.toggle} />}
+        {!still && <PlayButton playing={playing} ended={ended} onClick={toggle} />}
       </figcaption>
     </figure>
   );
