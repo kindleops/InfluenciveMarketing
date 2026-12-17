@@ -37,7 +37,7 @@ function useRolled(target: number) {
     const start = performance.now();
     let frame = 0;
     const step = (t: number) => {
-      const k = length ? Math.min(1, (t - start) / length) : 1;
+      const k = length ? Math.min(1, Math.max(0, (t - start) / length)) : 1;
       const v = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
       now.current = v;
       setShown(v);

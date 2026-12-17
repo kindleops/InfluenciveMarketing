@@ -195,6 +195,9 @@
   pointer-events: none;
 }
 
+/* The example-data line sits above the card's cast shadow, at full contrast. */
+.card ~ * { position: relative; z-index: 1; }
+
 @keyframes hosp-rise {
   from { transform: translateY(18px) scale(0.985); }
 }
