@@ -9,7 +9,7 @@ import s from "./paid.module.css";
  * manager, aimed at the people who own maintenance at the accounts sales
  * has chosen, and set to optimize for opportunities the CRM reports back
  * rather than for form fills. The ad is a document readers can open in
- * the feed. Nothing here has run. Vantlow is fictional.
+ * the feed. Nothing here has run. Trellicor is fictional.
  */
 
 const TITLES = ["Director of Facilities", "VP Store Operations", "Maintenance Manager", "Refrigeration Lead"];
@@ -19,10 +19,10 @@ export function Paid() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>
-          <span className={k.mark}>V</span>
+          <span className={k.mark}>T</span>
           Campaign manager
         </span>
-        <span className={k.soft}>Vantlow · Grocery accounts · Q2</span>
+        <span className={k.soft}>Trellicor · Grocery accounts · Q2</span>
         <span className={`${k.chip} ${k.push}`}>Draft</span>
       </div>
       <div className={s.body}>
@@ -74,7 +74,7 @@ export function Paid() {
           <p className={s.adHead}>
             <span className={s.adMark} aria-hidden="true" />
             <span>
-              <b>Vantlow</b>
+              <b>Trellicor</b>
               <small>Promoted</small>
             </span>
           </p>

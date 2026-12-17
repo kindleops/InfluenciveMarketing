@@ -37,10 +37,18 @@
 .facts div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; font-size: 0.75rem; }
 .facts dt { color: var(--p-soft); }
 
+.forum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid var(--p-line); }
+.forumHead { grid-column: 1 / -1; font-weight: 650; }
+.thread { display: flex; flex-direction: column; padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); line-height: 1.35; }
+.thread span { font-size: 0.75rem; color: var(--p-soft); }
+.thread b { font-weight: 600; font-size: 0.8125rem; }
+.profiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.profiles span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--p-line); font-size: 0.75rem; font-weight: 600; }
+
 @container moment (max-width: 600px) {
   .query { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .body { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; gap: 10px; }
-  .points li:first-child, .sources, .result + .result, .snippet, .pText, .facts { display: none; }
+  .points li:first-child, .sources, .result + .result, .snippet, .pText, .facts, .forum, .profiles { display: none; }
   .points { padding-left: 0; list-style: none; }
   .panel { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 10px 12px; }
   .panel > span:last-child { margin-left: auto; }

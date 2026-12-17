@@ -4,11 +4,12 @@ import k from "../../screen-kit/kit.module.css";
 import s from "./demo.module.css";
 
 /*
- * Website & demo: Vantlow's site, where a facilities director books a demo.
- * She gives a work email; the form fills in what it can find (company,
- * industry, how many sites) instead of asking, routes her to the rep for
- * her region, and shows that rep's open times. The pointer takes one and
- * the meeting is booked without leaving the page. Vantlow, Marrowby Foods
+ * Website & demo: Trellicor's site, where a facilities director books a demo.
+ * She has given a work email; the form has filled in what it could find
+ * (company, industry, how many sites) instead of asking, routed her to the
+ * rep for her region and shown that rep's open times. The first frame is
+ * that whole state; the pointer takes a time and the meeting is booked
+ * without leaving the page. Trellicor, Pemberline Foods
  * and the people are fictional.
  */
 
@@ -20,7 +21,7 @@ export function Demo() {
       <header className={`${k.top} ${s.top}`}>
         <span className={s.word}>
           <span className={s.glyph} aria-hidden="true" />
-          Vantlow
+          Trellicor
         </span>
         <span className={s.menu}>
           <span>Product</span>
@@ -48,33 +49,33 @@ export function Demo() {
           <p className={s.formHead}>Book a demo</p>
           <div className={s.field}>
             <span>Work email</span>
-            <span className={s.input}>dana.reyes@marrowby.example</span>
+            <span className={s.input}>dana.reyes@pemberline.example</span>
           </div>
-          <div className={`${s.found} ${m.rise}`} style={at(500)}>
-            <span className={s.logo} aria-hidden="true">M</span>
+          <div className={s.found}>
+            <span className={s.logo} aria-hidden="true">P</span>
             <span>
-              <b>Marrowby Foods</b>
+              <b>Pemberline Foods</b>
               <small>Grocery · 62 stores · Ohio and Indiana</small>
             </span>
           </div>
-          <p className={`${s.rep} ${m.rise}`} style={at(850)}>
+          <p className={s.rep}>
             <span className={k.initials}>EP</span>
             <span>
               Meet <b>Elena Park</b>, who works with Midwest grocers
             </span>
           </p>
-          <div className={`${s.slots} ${m.rise}`} style={at(1050)}>
+          <div className={s.slots}>
             {SLOTS.map((t) => (
-              <span key={t} className={s.slot} data-pick={t === "Thu 10:30 am" ? "" : undefined} {...(t === "Thu 10:30 am" ? cue(1700) : {})}>
+              <span key={t} className={s.slot} data-pick={t === "Thu 10:30 am" ? "" : undefined} {...(t === "Thu 10:30 am" ? cue(500) : {})}>
                 {t}
-                {t === "Thu 10:30 am" && <span className={`${s.ring} ${m.fade}`} style={at(1800, 240)} aria-hidden="true" />}
+                {t === "Thu 10:30 am" && <span className={`${s.ring} ${m.fade}`} style={at(600, 240)} aria-hidden="true" />}
               </span>
             ))}
           </div>
-          <span className={`${k.btn} ${s.go}`} {...cue(2350)}>
-            <span className={m.press} style={at(2350)}>
-              <span className={m.out} style={at(2470, 140)}>Book Thu 10:30 am</span>
-              <span className={m.swap} style={at(2530)}>Booked · invite sent</span>
+          <span className={`${k.btn} ${s.go}`} {...cue(1150)}>
+            <span className={m.press} style={at(1150)}>
+              <span className={m.out} style={at(1270, 140)}>Book Thu 10:30 am</span>
+              <span className={m.swap} style={at(1330)}>Booked · invite sent</span>
             </span>
           </span>
         </section>

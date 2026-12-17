@@ -1,4 +1,4 @@
-/* Vantlow's own app: spruce on a cool white, the assistant docked at the right. */
+/* Trellicor's own app: spruce on a cool white, the assistant docked at the right. */
 .app {
   --p-bg: #f4f6f5;
   --p-ink: #14201d;
@@ -8,12 +8,18 @@
   --p-font: var(--v-brand, var(--font-sans));
 }
 .body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 0; }
-.table { display: flex; flex-direction: column; padding: 14px 16px; gap: 2px; min-width: 0; overflow: hidden; }
-.head, .row { display: grid; grid-template-columns: 1.35fr 1.1fr 0.8fr 0.8fr; gap: 10px; padding: 8px 10px; }
+.table { display: flex; flex-direction: column; padding: 12px 16px; gap: 2px; min-width: 0; overflow: hidden; }
+.head, .row { display: grid; grid-template-columns: 1.35fr 1.1fr 0.8fr 0.8fr; gap: 10px; padding: 6px 10px; }
 .head { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); border-bottom: 1px solid var(--p-line); }
 .row { border-radius: 6px; background: #fff; border: 1px solid var(--p-line); }
 .row > span, .head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.progress { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 12px; font-size: 0.75rem; font-weight: 600; color: #22453c; }
+.held { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fbf4e6; border: 1px solid #ecdcb8; font-size: 0.75rem; }
+.heldHead { font-weight: 650; color: #6a4410; }
+.heldRow { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; }
+.heldRow > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.heldLine { font-variant-numeric: tabular-nums; color: #5c4a2c; }
+.why { color: #5c4a2c; }
+.progress { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 10px; font-size: 0.75rem; font-weight: 600; color: #22453c; }
 .track { display: block; height: 6px; border-radius: 3px; background: #dfe6e3; overflow: hidden; }
 .fill { display: block; height: 100%; width: 100%; background: #1f4d43; transform-origin: left center; }
 .agent { display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; border-left: 1px solid var(--p-line); background: #fff; min-width: 0; overflow: hidden; }
@@ -32,7 +38,7 @@
   .head > span:nth-child(n + 3), .row > span:nth-child(n + 3) { display: none; }
   .row:nth-child(n + 5) { display: none; }
   .agent { border-left: 0; border-bottom: 1px solid var(--p-line); padding: 10px 12px; gap: 7px; }
-  .map { display: none; }
+  .map, .held { display: none; }
 }
 @container moment (max-width: 340px) {
   .agent > .msg:first-of-type { display: none; }

@@ -5,9 +5,9 @@ import s from "./account.module.css";
 
 /*
  * How the services connect, shown as what they share: one account, from a
- * first search to its renewal. The line is the number of Marrowby stores
- * on Vantlow; each mark is a moment one of the services made, and the
- * visitor can step through them. Marrowby, Vantlow and the figures are
+ * first search to its renewal. The line is the number of Pemberline stores
+ * on Trellicor; each mark is a moment one of the services made, and the
+ * visitor can step through them. Pemberline, Trellicor and the figures are
  * fictional working data.
  */
 
@@ -42,14 +42,14 @@ export function Account() {
   d += ` H${X(1)}`;
 
   return (
-    <article className={s.sheet} aria-label="One Marrowby Foods account, from first visit to renewal">
+    <article className={s.sheet} aria-label="One Pemberline Foods account, from first visit to renewal">
       <header className={s.head}>
-        <p className={s.word}>Marrowby Foods</p>
+        <p className={s.word}>Pemberline Foods</p>
         <p className={s.meta}>Grocery · 62 stores · Ohio and Indiana · Account owner Elena Park</p>
       </header>
 
       <div className={s.chart}>
-        <p className={s.axis}>Stores on Vantlow: {p.stores}</p>
+        <p className={s.axis}>Stores on Trellicor: {p.stores}</p>
         <svg viewBox={`0 0 ${W} ${H}`} className={s.svg} aria-hidden="true">
           {[0, 40, 62].map((n) => (
             <path key={n} d={`M${X(0)} ${y(n)} H${X(1)}`} className={s.grid} />

@@ -58,6 +58,9 @@
   .where, .photo, .checks li:nth-child(-n + 2) { display: none; }
   .rollout { padding: 10px 12px; gap: 8px; }
   .health, .log { display: none; }
+  /* The status goes under the title, so the title keeps its line. */
+  .tabTop { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .tabTop b { white-space: nowrap; }
 }
 @container moment (max-width: 340px) {
   .checks li:nth-child(3) { display: none; }

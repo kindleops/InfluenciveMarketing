@@ -8,7 +8,7 @@ import s from "./social.module.css";
  * listen to, the founder, the head of customer success and a field
  * engineer, each in their own voice and each from the field report. A
  * person approves every post before it is scheduled; the pointer schedules
- * the founder's. Vantlow and its people are fictional.
+ * the founder's. Trellicor and its people are fictional.
  */
 
 const QUEUE = [
@@ -21,7 +21,7 @@ export function Social() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Posts this week</span>
-        <span className={k.soft}>Vantlow · people, not the logo</span>
+        <span className={k.soft}>Trellicor · people, not the logo</span>
       </div>
       <div className={s.body}>
         <article className={s.post}>
@@ -29,7 +29,7 @@ export function Social() {
             <span className={k.initials}>AL</span>
             <span>
               <b>Avery Lund</b>
-              <small>Founder, Vantlow</small>
+              <small>Founder, Trellicor</small>
             </span>
           </p>
           <p className={s.text}>

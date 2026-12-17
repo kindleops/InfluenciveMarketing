@@ -10,15 +10,21 @@ import s from "./route.module.css";
  * enriches the company, a model reads the note she wrote and says what it
  * found, the request is routed to the rep for her region and industry, and
  * the rep claims it in Slack; the deal is in the CRM before anyone has
- * typed. Vantlow, Marrowby Foods and the people are fictional.
+ * typed. Trellicor, Pemberline Foods and the people are fictional.
  */
 
 const STEPS = [
-  { name: "Demo request", note: "dana.reyes@marrowby.example · Book a demo form" },
-  { name: "Enrich", note: "Marrowby Foods · grocery · 62 stores · Ohio, Indiana" },
+  { name: "Demo request", note: "dana.reyes@pemberline.example · Book a demo form" },
+  { name: "Enrich", note: "Pemberline Foods · grocery · 62 stores · Ohio, Indiana" },
   { name: "Read the note", note: "\u201cReplacing spreadsheets before summer\u201d \u2192 timing this quarter" },
   { name: "Route", note: "Midwest grocery \u2192 Elena Park" },
-  { name: "Create deal", note: "HubSpot · Marrowby Foods · Demo booked" },
+  { name: "Create deal", note: "HubSpot · Pemberline Foods · Demo booked" },
+];
+
+const EARLIER = [
+  { who: "Cold storage, 3 sites", to: "Avery Lund", when: "8:51 am" },
+  { who: "Convenience, 140 stores", to: "Rafa Molina", when: "8:17 am" },
+  { who: "Grocery, 9 stores", to: "Nurture list", when: "7:58 am" },
 ];
 
 export function Route() {
@@ -26,13 +32,14 @@ export function Route() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Inbound routing</span>
-        <span className={k.soft}>Run 4,118 · Thu 9:42 am</span>
+        <span className={k.soft}>Thu 9:42 am</span>
         <span className={`${k.chip} ${k.push} ${s.live}`}>Live</span>
       </div>
       <div className={s.body}>
+        <div className={s.left}>
         <ol className={s.steps}>
           {STEPS.map((st, i) => (
-            <li key={st.name} className={`${s.step} ${m.rise}`} style={at(150 + i * 260)} data-last={i === STEPS.length - 1 ? "" : undefined}>
+            <li key={st.name} className={s.step} data-last={i === STEPS.length - 1 ? "" : undefined}>
               <span className={`${s.tick} ${m.pop}`} style={at(i === 4 ? 2700 : 320 + i * 260, 260)} aria-hidden="true" />
               <span className={s.stepText}>
                 <b>{st.name}</b>
@@ -42,19 +49,31 @@ export function Route() {
             </li>
           ))}
         </ol>
+          <div className={s.earlier}>
+            <p className={k.label}>Earlier today</p>
+            {EARLIER.map((e) => (
+              <p key={e.who} className={s.prior}>
+                <span>{e.who}</span>
+                <span>{e.to}</span>
+                <span className={s.when}>{e.when}</span>
+              </p>
+            ))}
+          </div>
+        </div>
 
-        <div className={`${s.slack} ${m.rise}`} style={at(1250)}>
+        <div className={s.right}>
+        <div className={s.slack}>
           <p className={s.channel}>
             <SlackMark size={14} />
             <span># demo-requests</span>
           </p>
           <div className={s.message}>
-            <span className={s.bot} aria-hidden="true">V</span>
+            <span className={s.bot} aria-hidden="true">T</span>
             <div className={s.messageBody}>
               <p>
                 <b>Routing</b> <span className={s.time}>9:42 am</span>
               </p>
-              <p>New demo request for <b>@Elena Park</b>: Marrowby Foods, 62 grocery stores in Ohio and Indiana. Replacing spreadsheets before summer.</p>
+              <p>New demo request for <b>@Elena Park</b>: Pemberline Foods, 62 grocery stores in Ohio and Indiana. Replacing spreadsheets before summer.</p>
               <p className={s.fit}>Fit: multi-site grocery, 40+ stores, timing this quarter</p>
               <div className={s.claimRow}>
                 <span className={k.stack}>
@@ -70,6 +89,42 @@ export function Route() {
               </div>
             </div>
           </div>
+          <div className={`${s.message} ${s.reply} ${m.rise}`} style={at(2700)}>
+            <span className={k.initials}>EP</span>
+            <div className={s.messageBody}>
+              <p>
+                <b>Elena Park</b> <span className={s.time}>9:44 am</span>
+              </p>
+              <p>On it. She&rsquo;s booked for Thu 10:30; I&rsquo;ll send the walk-in checklist before.</p>
+            </div>
+          </div>
+        </div>
+        <div className={s.deal}>
+          <p className={s.dealHead}>
+            <Logo slug="hubspot" size={14} color="#c2532f" />
+            <b>Pemberline Foods</b>
+            <span className={s.stage}>Demo booked</span>
+          </p>
+          <dl className={s.dealRows}>
+            <div>
+              <dt>Owner</dt>
+              <dd>
+                <span className={k.stack}>
+                  <span className={m.out} style={at(2480, 160)}>Unassigned</span>
+                  <span className={m.swap} style={at(2540)}>Elena Park</span>
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Stores</dt>
+              <dd>62</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>Search · field report</dd>
+            </div>
+          </dl>
+        </div>
         </div>
       </div>
     </div>

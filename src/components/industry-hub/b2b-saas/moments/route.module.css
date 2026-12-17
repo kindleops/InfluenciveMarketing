@@ -24,6 +24,19 @@
 .claimRow { padding-top: 2px; }
 .claimed { display: inline-flex; align-items: center; min-height: 30px; font-size: 0.75rem; font-weight: 600; color: #1d4d3c; white-space: nowrap; }
 
+.left, .right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.earlier { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--p-line); }
+.prior { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 8px; font-size: 0.75rem; padding: 3px 0; }
+.prior > span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.when { color: var(--p-soft); font-variant-numeric: tabular-nums; }
+.reply { margin-top: 2px; }
+.deal { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.dealHead { display: flex; align-items: center; gap: 8px; }
+.stage { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #e3efe9; color: #1d4d3c; font-size: 0.75rem; font-weight: 600; }
+.dealRows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.dealRows dt { font-size: 0.75rem; color: var(--p-soft); }
+.dealRows dd { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 @container moment (max-width: 600px) {
   .top > span:nth-child(2) { display: none; }
   .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
@@ -31,7 +44,7 @@
   .step:nth-child(1), .step:nth-child(3) { display: none; }
   .step:not([data-last])::after { display: none; }
   .message { padding: 10px 12px; }
-  .fit { display: none; }
+  .fit, .earlier, .reply, .deal { display: none; }
 }
 @container moment (max-width: 340px) {
   .step:nth-child(2) { display: none; }

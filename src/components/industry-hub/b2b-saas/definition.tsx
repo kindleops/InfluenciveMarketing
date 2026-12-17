@@ -1,6 +1,6 @@
 import type { IndustryHub } from "../types";
 import { Account } from "./Account";
-import { vantlowFace } from "./fonts";
+import { trellicorFace } from "./fonts";
 import { Cro } from "./moments/Cro";
 import { Demo } from "./moments/Demo";
 import { Import } from "./moments/Import";
@@ -16,9 +16,9 @@ import t from "./theme.module.css";
 
 /*
  * B2B SaaS, as an industry hub: software companies selling to businesses,
- * from the first search to the renewal. Every moment is set at Vantlow, a
+ * from the first search to the renewal. Every moment is set at Trellicor, a
  * fictional maintenance and inspection platform for multi-site grocers,
- * and one prospect, Marrowby Foods, also fictional; their names stay
+ * and one prospect, Pemberline Foods, also fictional; their names stay
  * inside the screens. No figure here is a client's result.
  */
 
@@ -27,7 +27,7 @@ export const saasHub: IndustryHub = {
   label: "B2B SaaS",
   title: ["From the first search", "to the renewal."],
   lead: "Websites, search, paid media, content, AI agents, automation and the product itself, for software companies that sell to businesses.",
-  className: `${vantlowFace.variable} ${t.page}`,
+  className: `${trellicorFace.variable} ${t.page}`,
   moments: [
     { id: "website", label: "Website & demo", services: ["web-design", "frontend-development"], setting: "A demo form that looks the company up instead of asking, and books the right rep.", duration: 7000, view: <Demo /> },
     { id: "search", label: "Search & AI answers", services: ["seo", "local-seo"], setting: "The question a buyer asks before there is a shortlist, answered from the right pages.", duration: 6800, view: <Search /> },
@@ -49,6 +49,7 @@ export const saasHub: IndustryHub = {
   offer: {
     title: "The whole offer, for B2B SaaS.",
     lead: "Every service we sell, for a software company that sells to businesses.",
+    hint: "Every service here is at work in the tour above, on one account\u2019s year.",
     groups: [
       { title: "Demand", line: "Where buyers find the product before they talk to anyone.", items: [{ service: "seo" }, { service: "local-seo" }, { service: "paid-media" }, { service: "content-marketing" }, { service: "social-media" }] },
       { title: "The site & the brand", line: "Where they decide to book the demo.", items: [{ service: "web-design" }, { service: "frontend-development" }, { service: "branding" }, { service: "cro" }] },

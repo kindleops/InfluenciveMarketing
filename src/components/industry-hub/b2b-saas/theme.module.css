@@ -1,7 +1,7 @@
 /*
  * The B2B SaaS hub's own light and accent, set from the page class over
  * the shared hub: a cooler, greener light than hospitality's lamplight,
- * and the offer card picked out in Vantlow's spruce and safety amber.
+ * and the offer card picked out in Trellicor's spruce and safety amber.
  * Only colors and the offer's face change; the layout is the hub's.
  */
 .page {
@@ -18,7 +18,7 @@
 .page :global(#offer) a[data-service]::after { background: rgb(var(--t-accent) / 0.5); }
 .page :global(#offer) [data-entry] b { color: rgb(var(--t-accent)); }
 .page :global(#offer) [data-entry] button { border-color: rgb(var(--t-accent) / 0.3); color: #eaf2ee; }
-/* The card set in Vantlow's own face, as its product is. */
+/* The card set in Trellicor's own face, as its product is. */
 .page :global(#offer) h2,
 .page :global(#offer) h3 { font-family: var(--v-brand, var(--font-sans)); font-style: normal; }
 .page :global(#offer) h2 { font-weight: 650; letter-spacing: -0.02em; }

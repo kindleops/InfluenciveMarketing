@@ -8,8 +8,21 @@
 .model { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: #e9ebee; }
 .option { position: relative; isolation: isolate; display: inline-grid; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; }
 .option i { position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
-.body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 22px; min-height: 0; overflow: hidden; }
-.row { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 58px; gap: 14px; align-items: center; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 18px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.bars { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
+.deals { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; font-size: 0.75rem; }
+.dHead, .deal { display: grid; grid-template-columns: minmax(0, 1fr) 42px repeat(5, 42px); align-items: center; gap: 2px; }
+.dHead { padding-bottom: 5px; border-bottom: 1px solid var(--p-line); font-weight: 600; color: var(--p-soft); }
+.deal { min-height: 24px; border-bottom: 1px solid #eef0f2; }
+.deal:last-child { border-bottom: 0; }
+.who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k { text-align: right; padding-right: 6px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.dHead .k { font-weight: 600; }
+.col, .cell { text-align: center; }
+.cell { display: grid; place-items: center; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa1a8; }
+.dot.content { background: #1f4d43; }
+.row { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 50px; gap: 10px; align-items: center; }
 .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plot { position: relative; height: 22px; }
 .bar {
@@ -35,7 +48,9 @@
   .top { padding: 0 10px; gap: 8px; }
   .top > span:first-child { display: none; }
   .model { margin-left: 0; }
-  .body { padding: 12px; gap: 8px; justify-content: flex-start; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 8px; }
+  .bars { justify-content: flex-start; gap: 8px; }
+  .deals { display: none; }
   .row { grid-template-columns: minmax(0, 1fr) 52px; grid-template-rows: auto auto; gap: 3px 10px; }
   .plot { grid-column: 1; grid-row: 2; height: 12px; }
   .value { grid-column: 2; grid-row: 1 / 3; }

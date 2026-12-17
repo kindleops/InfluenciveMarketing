@@ -4,11 +4,11 @@ import k from "../../screen-kit/kit.module.css";
 import s from "./report.module.css";
 
 /*
- * Brand & content: Vantlow's annual field report, laid out in its brand
+ * Brand & content: Trellicor's annual field report, laid out in its brand
  * system (the face, the spruce and the safety amber, the chart style), and
  * the pieces cut from it. The pointer turns the spread to its chart, and
  * the chart is the one the posts and the sales deck reuse. The data is
- * Vantlow's own fictional working data.
+ * Trellicor's own fictional working data.
  */
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -20,9 +20,9 @@ export function Report() {
     <div className={s.desk}>
       <div className={s.spread}>
         <div className={s.left}>
-          <p className={s.kicker}>Vantlow Field Report 2027</p>
+          <p className={s.kicker}>Trellicor Field Report 2027</p>
           <p className={s.title}>When the coolers go down</p>
-          <p className={s.dek}>Refrigeration service calls across 1,900 grocery stores on Vantlow, month by month, and what the stores with the fewest did first.</p>
+          <p className={s.dek}>Refrigeration service calls across 1,900 grocery stores on Trellicor, month by month, and what the stores with the fewest did first.</p>
           <p className={s.by}>Chapter 2 · Summer is the season</p>
         </div>
         <div className={s.right}>

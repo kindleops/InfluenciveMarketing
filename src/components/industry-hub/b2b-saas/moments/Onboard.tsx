@@ -5,7 +5,7 @@ import s from "./onboard.module.css";
 
 /*
  * Email & marketing automation for a trial: the account's own events
- * decide the next message, not a calendar. Marrowby has imported its
+ * decide the next message, not a calendar. Pemberline has imported its
  * stores and run a first inspection, but no store manager has been invited
  * by day five; that is the one thing that predicts whether a trial sticks,
  * so the email that goes is about exactly that, from the rep who ran the
@@ -23,7 +23,7 @@ export function Onboard() {
     <div className={`${k.app} ${s.app}`}>
       <div className={`${k.top} ${s.top}`}>
         <span className={k.brand}>Trial journey</span>
-        <span className={k.soft}>Marrowby Foods · day 5 of 21</span>
+        <span className={k.soft}>Pemberline Foods · day 5 of 21</span>
       </div>
       <div className={s.body}>
         <div className={s.journey}>
@@ -51,7 +51,7 @@ export function Onboard() {
         <div className={`${s.mail} ${m.sheet}`} style={at(1150)}>
           <div className={s.mailHead}>
             <p>
-              <b>Elena Park</b> <span className={s.soft}>elena@vantlow.example</span>
+              <b>Elena Park</b> <span className={s.soft}>elena@trellicor.example</span>
             </p>
             <p className={s.subject}>Bring your store managers in</p>
           </div>

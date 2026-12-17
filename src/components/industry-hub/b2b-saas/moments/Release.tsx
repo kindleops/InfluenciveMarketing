@@ -8,7 +8,7 @@ import s from "./release.module.css";
  * tablet runs an inspection in a walk-in with no signal; the checks save
  * on the device and sync when it is back. Beside it, the release that made
  * offline mode is rolled out behind a flag, ten stores first, then fifty,
- * with errors watched before anyone widens it. Vantlow and its stores are
+ * with errors watched before anyone widens it. Trellicor and its stores are
  * fictional.
  */
 
