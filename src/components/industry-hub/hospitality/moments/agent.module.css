@@ -1,0 +1,166 @@
+/* The front desk's inbox: a calm dark interface, warm brass for what needs a person. */
+.app {
+  --g-ink: #eceae6;
+  --g-soft: #a7a49d;
+  --g-line: rgb(255 255 255 / 0.08);
+  --g-brass: #d9b779;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  background: #15171a;
+  color: var(--g-ink);
+  font-family: var(--font-sans);
+}
+.rail {
+  padding: 16px 10px;
+  border-right: 1px solid var(--g-line);
+  background: #121417;
+}
+.railHead { padding: 0 8px 10px; font-size: 0.75rem; font-weight: 600; color: var(--g-soft); }
+.threads { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.threads li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: var(--g-soft);
+}
+.threads li b { font-size: 0.8125rem; font-weight: 600; color: var(--g-ink); }
+.threads li[data-on] { background: rgb(255 255 255 / 0.06); }
+
+.thread {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--g-line);
+}
+.head > span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.head b { font-size: 0.875rem; font-weight: 600; }
+.head small { font-size: 0.75rem; color: var(--g-soft); }
+.channel {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--g-line);
+  font-size: 0.6875rem;
+  color: var(--g-soft);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  min-height: 0;
+  overflow: hidden;
+}
+.guest {
+  align-self: flex-start;
+  max-width: 78%;
+  padding: 10px 13px;
+  border-radius: 14px 14px 14px 4px;
+  background: #2a2d32;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.work {
+  display: grid;
+  gap: 6px;
+  padding-left: 2px;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--g-ink);
+}
+.check svg { flex: none; margin-top: 1px; color: #8fc4a4; }
+.check small { display: block; color: var(--g-soft); font-size: 0.6875rem; }
+
+.reply {
+  position: relative;
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 10px 13px 8px;
+  border-radius: 14px 14px 4px 14px;
+  background: #e9e2d3;
+  color: #1d1c19;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+/* While it is a draft, a dashed brass edge; it goes when the reply is sent. */
+.replyEdge {
+  position: absolute;
+  inset: -4px;
+  border: 1.5px dashed var(--g-brass);
+  border-radius: 17px 17px 7px 17px;
+}
+.replyMeta {
+  display: grid;
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  color: #4f4b43;
+}
+.replyMeta > *,
+.why > * { grid-area: 1 / 1; }
+
+.approve {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 14px 14px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  background: #1d2024;
+  border: 1px solid rgb(217 183 121 / 0.35);
+}
+.why {
+  display: grid;
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--g-brass);
+}
+.btnQuiet,
+.btn > span {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btnQuiet { border: 1px solid var(--g-line); color: var(--g-ink); }
+.btn > span { background: var(--g-brass); color: #1a1712; }
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .head { padding: 10px 12px; }
+  .head small { font-size: 0.6875rem; }
+  .channel { display: none; }
+  .messages { padding: 10px 12px; gap: 8px; }
+  .guest, .reply { max-width: 92%; font-size: 0.75rem; }
+  .check small { display: none; }
+  .approve { margin: 0 10px 10px; padding: 8px 8px 8px 10px; }
+  .btnQuiet { display: none; }
+}
+
+@container moment (max-width: 340px) {
+  .head small { display: none; }
+  .work { gap: 3px; }
+  .guest, .reply { line-height: 1.4; padding: 8px 10px; }
+  .work .check:nth-child(2) { display: none; }
+  .why { font-size: 0.6875rem; }
+}

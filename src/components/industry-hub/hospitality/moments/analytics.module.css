@@ -1,0 +1,123 @@
+/* A reporting tool at night: graphite, quiet labels, one mint for money kept. */
+.app {
+  --n-ink: #eef0ef;
+  --n-soft: #a3aaa7;
+  --n-line: rgb(255 255 255 / 0.08);
+  --n-mint: #7fd1ae;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #111416;
+  color: var(--n-ink);
+  font-family: var(--font-sans);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--n-line);
+}
+.title { font-size: 0.9375rem; font-weight: 600; }
+.scope { font-size: 0.75rem; color: var(--n-soft); margin-right: auto; }
+.toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 0.75rem;
+}
+.opt {
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+.opt:first-of-type { color: var(--n-soft); }
+/* The knob slides from Booked to Net. */
+.knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 50%;
+  right: 3px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.14);
+  animation: knob var(--d) var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes knob {
+  from { left: 3px; right: 50%; }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 22px;
+  min-height: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 16px;
+}
+.name { font-size: 0.8125rem; color: var(--n-soft); }
+.track {
+  position: relative;
+  height: 22px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.03);
+}
+.gross,
+.net {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+}
+.gross { background: rgb(255 255 255 / 0.13); }
+.net { background: var(--n-mint); }
+.row:first-child .net { background: #a8e6c9; }
+.value {
+  display: grid;
+  justify-items: end;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.value > * { grid-area: 1 / 1; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--n-line);
+}
+.note { font-size: 0.8125rem; line-height: 1.5; color: var(--n-soft); }
+.note b { color: var(--n-ink); font-weight: 600; }
+
+@container moment (max-width: 600px) {
+  .top { flex-wrap: wrap; padding: 12px; gap: 4px 10px; }
+  .scope { order: 3; flex-basis: 100%; }
+  .rows { gap: 10px; padding: 12px; }
+  .row { grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 10px; }
+  .name { grid-column: 1 / -1; font-size: 0.75rem; }
+  .track { height: 16px; }
+  .value { font-size: 0.8125rem; }
+  .foot { padding: 10px 12px 12px; }
+  .note { font-size: 0.75rem; }
+}
+
+@container moment (max-width: 340px) {
+  .scope { display: none; }
+  .rows { gap: 6px; padding: 10px 12px; }
+  .row:nth-child(5) { display: none; }
+}
