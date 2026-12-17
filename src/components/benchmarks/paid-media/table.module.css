@@ -46,10 +46,12 @@
   color: #2c1730;
   overflow: hidden;
 }
+/* The sheet's head reads from the left, so the board (lying over its right side) never cuts a word. */
 .sheetHead {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
+  gap: 10px;
   margin: 0;
   font-size: 0.6875rem;
   letter-spacing: 0.01em;
@@ -79,6 +81,13 @@
 .print b { position: absolute; display: block; }
 .print i { left: 18%; right: 18%; bottom: 22%; aspect-ratio: 1; border-radius: 50%; }
 .print b { left: 0; right: 0; bottom: 0; height: 24%; }
+
+/* Before scripting decides (HeroBoard.tsx): the board from week 1 for motion, the resting board for reduced motion or no scripting. */
+.resting { display: none; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .moving { display: none; }
+  .resting { display: block; }
+}
 
 /* The board: the nearest surface, so it moves the most. */
 .top {
@@ -121,7 +130,8 @@
   .light { inset: -18% -12% -16% -12%; }
   .under,
   .under:is(*) { transform: translate(7px, -8px) rotate(1deg); }
+  /* Only a sliver shows past the board: frames, no words to clip. */
   .sheet { padding: 6px 10px; }
-  .sheetHead { font-size: 0.625rem; }
-  .sheetMark { font-size: 0.6875rem; }
+  .sheetHead { display: none; }
+  .frames { margin-top: 0; }
 }

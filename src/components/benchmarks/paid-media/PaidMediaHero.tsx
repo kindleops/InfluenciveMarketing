@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Disclosure } from "@/components/kit/Kit";
 import { archivo } from "@/components/stage3/fonts";
 import { Button } from "@/components/ui/Button";
-import { CreativeBoard } from "./CreativeBoard";
+import { HeroBoard } from "./HeroBoard";
 import { HeroTable } from "./HeroTable";
 import { Proofs } from "./Proofs";
 import s from "./hero.module.css";
@@ -28,7 +28,7 @@ export function PaidMediaHero({ start }: { start: string }) {
         </div>
         <div className={s.demo}>
           <HeroTable proofs={<Proofs />}>
-            <CreativeBoard />
+            <HeroBoard />
           </HeroTable>
           <Disclosure>Example data. Hesper is a fictional company.</Disclosure>
         </div>
