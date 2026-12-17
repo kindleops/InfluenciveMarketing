@@ -218,7 +218,7 @@ export default function Home() {
       {/* ---- Flows ------------------------------------------------- */}
       <section className={s.section} aria-labelledby="flows-title" data-light="cobalt">
         <div className="container">
-          <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="Real systems, real events, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
+          <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="The systems you already use, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
             <FlowTheater featured flows={HOME_FLOWS.map((id) => FLOWS.find((f) => f.id === id)!)} />
           </div>
