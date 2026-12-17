@@ -7,6 +7,7 @@
   --m-ink-2: #465a69;
   --m-line: #dfe3e8;
   --m-soft: #f5f6f7;
+  position: relative;
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
   height: 100%;
@@ -109,7 +110,7 @@
   font-weight: 600;
 }
 
-.cards {
+.cards[role="list"] {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
@@ -191,10 +192,173 @@
   border-radius: 6px;
   transition: opacity 260ms ease;
 }
+.art {
+  position: relative;
+  container-type: inline-size;
+}
 .art svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+/* The wordmark and call to action are small print: below this size the
+   drawing keeps its headline, product and sun mark, and drops the words. */
+@container (max-width: 170px) {
+  .art [data-fine] text,
+  .art text[data-fine] {
+    display: none;
+  }
+}
+/* Meta's own marks on a creative: running time on a video, and the
+   position strip on a carousel. */
+.badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.dots {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.38);
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+}
+.dots i[data-on] {
+  background: #fff;
+}
+
+/* The preview pane: the new ad as a feed shows it, at full size. */
+.preview {
+  position: absolute;
+  top: 10px;
+  left: 66px;
+  z-index: 2;
+  width: 290px;
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  background: var(--m-soft);
+  box-shadow:
+    0 18px 40px rgb(0 0 0 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.12);
+  animation: lift 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+.pvHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--m-line);
+}
+.pvHead b {
+  font-weight: 600;
+}
+.pvHead span {
+  padding: 3px 8px;
+  border: 1px solid var(--m-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--m-ink-2);
+  font-size: 12px;
+}
+.post {
+  margin: 6px 8px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--m-line);
+  overflow: hidden;
+}
+.postHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px 2px;
+}
+.postHead > span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+.postHead b {
+  font-weight: 600;
+}
+.postHead small {
+  color: var(--m-ink-2);
+  font-size: 12px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2c5d57;
+  color: #f2e9d8;
+  font-size: 13px;
+  font-weight: 700;
+}
+.postCopy {
+  margin: 0;
+  padding: 2px 10px 6px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.postArt {
+  display: block;
+  aspect-ratio: 1;
+}
+.postFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 10px;
+  background: var(--m-soft);
+}
+.postFoot > span:first-child {
+  display: grid;
+  line-height: 1.25;
+}
+.postFoot small {
+  color: var(--m-ink-2);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.postFoot b {
+  font-weight: 600;
+}
+.shop {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #e4e6eb;
+  font-weight: 600;
 }
 .delivery {
   display: flex;
@@ -276,11 +440,14 @@
   .app {
     grid-template-columns: minmax(0, 1fr);
   }
+  .preview {
+    display: none;
+  }
   .rail,
   .crumbs span:last-child {
     display: none;
   }
-  .cards {
+  .cards[role="list"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .cards > :nth-child(3),
@@ -299,7 +466,7 @@
   .tools {
     display: none;
   }
-  .cards {
+  .cards[role="list"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     padding: 12px;
@@ -319,7 +486,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card[data-fresh] {
+  .card[data-fresh],
+  .preview {
     animation: none;
   }
 }

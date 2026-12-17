@@ -40,14 +40,18 @@ export type Ad = {
   spent: [number, number];
   freq: [number, number];
   copy: string;
+  /** Running time, for a video. */
+  length?: string;
+  /** Cards, for a carousel. */
+  cards?: number;
 };
 
 /** [at the start of the act, after a day's delivery] */
 export const ADS: Ad[] = [
   { id: "pour", name: "Morning pour", format: "Image", art: "pour", results: [84, 85], spent: [2638, 3281], freq: [3.6, 4.2], copy: "Coffee before the sun clears the ridge. Enamel, 12 oz, built for a pack." },
-  { id: "nest", name: "Nesting set · 15s", format: "Video", art: "nest", results: [118, 126], spent: [3092, 3290], freq: [2.1, 2.2], copy: "Three pots, one footprint. The set packs inside the largest." },
-  { id: "breakfast", name: "Camp breakfast · creator", format: "Video", art: "breakfast", results: [74, 80], spent: [2449, 2601], freq: [1.8, 1.9], copy: "Eggs, coffee and a pan that cleans with a rinse." },
-  { id: "kit", name: "Full kit · carousel", format: "Carousel", art: "kit", results: [41, 43], spent: [1595, 1672], freq: [1.6, 1.6], copy: "Mug, pots, pan and plates. Swipe through the full kit." },
+  { id: "nest", name: "Nesting set · 15s", format: "Video", art: "nest", results: [118, 126], spent: [3092, 3290], freq: [2.1, 2.2], copy: "Three pots, one footprint. The set packs inside the largest.", length: "0:15" },
+  { id: "breakfast", name: "Camp breakfast · creator", format: "Video", art: "breakfast", results: [74, 80], spent: [2449, 2601], freq: [1.8, 1.9], copy: "Eggs, coffee and a pan that cleans with a rinse.", length: "0:22" },
+  { id: "kit", name: "Full kit · carousel", format: "Carousel", art: "kit", results: [41, 43], spent: [1595, 1672], freq: [1.6, 1.6], copy: "Mug, pots, pan and plates. Swipe through the full kit.", cards: 4 },
 ];
 export const NEW_AD: Ad = { id: "fireside", name: "Fireside pour · new hook", format: "Image", art: "fireside", results: [0, 9], spent: [0, 212], freq: [0, 1.1], copy: "The last pour of the night, from enamel. New colors for winter." };
 

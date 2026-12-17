@@ -13,7 +13,7 @@ import s from "./adsmanager.module.css";
  * lands; the oldest image has been seen four times by the same people and
  * its cost per purchase has climbed, so it is switched off, and a new cut
  * on a different hook goes into the empty slot, through review into
- * learning.
+ * learning, and opens in the preview pane at the size a feed shows it.
  */
 
 export const META_BEATS = [900, 800, 900, 900];
@@ -34,6 +34,21 @@ function Card({ ad, beat, off, delivery, fresh }: { ad: Ad; beat: number; off: b
       </p>
       <span className={s.art}>
         <AdArt art={ad.art} />
+        {ad.length && (
+          <span className={s.badge}>
+            <svg width="9" height="10" viewBox="0 0 9 10" aria-hidden="true">
+              <path d="M1 1l7 4-7 4z" fill="currentColor" />
+            </svg>
+            {ad.length}
+          </span>
+        )}
+        {ad.cards && (
+          <span className={s.dots} aria-label={`Carousel, card 1 of ${ad.cards}`}>
+            {Array.from({ length: ad.cards }, (_, i) => (
+              <i key={i} data-on={i === 0 ? "" : undefined} />
+            ))}
+          </span>
+        )}
       </span>
       <p className={s.delivery} data-state={delivery}>
         <i aria-hidden="true" />
@@ -105,6 +120,36 @@ export function AdsManagerAct({ beat }: Stage) {
           )}
         </ul>
       </div>
+      {beat >= 4 && (
+        <section className={s.preview} aria-label="Ad preview">
+          <header className={s.pvHead}>
+            <b>Ad preview</b>
+            <span>Facebook Feed</span>
+          </header>
+          <div className={s.post}>
+            <p className={s.postHead}>
+              <span className={s.avatar} aria-hidden="true">
+                K
+              </span>
+              <span>
+                <b>Kestova Outfitters</b>
+                <small>Sponsored</small>
+              </span>
+            </p>
+            <p className={s.postCopy}>{NEW_AD.copy}</p>
+            <span className={s.postArt}>
+              <AdArt art={NEW_AD.art} />
+            </span>
+            <p className={s.postFoot}>
+              <span>
+                <small>kestova.example</small>
+                <b>Enamel mug, ember</b>
+              </span>
+              <span className={s.shop}>Shop now</span>
+            </p>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

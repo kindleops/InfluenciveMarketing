@@ -111,6 +111,7 @@ export function AnalyticsAct({ beat }: Stage) {
         <section className={s.looker} aria-label="Looker Studio report">
           <header className={s.lookerHead}>
             <Mark name="studio" size={20} />
+            <span className={s.product}>Looker Studio</span>
             <b>Paid purchases, November</b>
             <span className={s.sources}>
               <span>
