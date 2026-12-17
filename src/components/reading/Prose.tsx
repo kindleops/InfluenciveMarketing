@@ -92,10 +92,10 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
       );
     case "callout":
       return (
-        <aside className={s.callout}>
+        <div className={s.callout} role="note">
           <strong>{b.title}</strong>
           {b.text}
-        </aside>
+        </div>
       );
     case "checklist":
       return (

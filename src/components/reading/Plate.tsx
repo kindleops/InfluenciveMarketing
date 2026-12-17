@@ -50,7 +50,10 @@ export function Plate({
     (from: "a" | "r") => {
       window.clearTimeout(timer.current);
       setPhase(from);
-      timer.current = window.setTimeout(() => setPhase("b"), from === "r" ? 60 : delay);
+      const play = () => (timer.current = window.setTimeout(() => setPhase("b"), delay));
+      // A replay snaps back without transitions, shows the first state, then plays.
+      if (from === "r") timer.current = window.setTimeout(() => (setPhase("a"), play()), 60);
+      else play();
     },
     [delay],
   );

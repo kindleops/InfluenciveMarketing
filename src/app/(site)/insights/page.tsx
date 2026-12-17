@@ -30,7 +30,7 @@ export default function InsightsPage() {
         figure={<Contents title="The essays" groups={[{ title: "Newest first", items: sorted.map((a) => ({ href: `/insights/${a.slug}`, title: a.title, meta: a.category })) }]} />}
       />
       <Shelf
-        label="Essays"
+        label="Every essay"
         groups={[
           {
             id: "essays",

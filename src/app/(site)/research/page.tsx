@@ -69,7 +69,7 @@ export default function ResearchHub() {
         figure={reports.length > 0 ? <Contents title="In this collection" groups={[{ title: "Reports", items: ordered.map((r) => ({ href: `/research/${r.slug}`, title: keepHyphens(r.title), meta: FORMAT_LABEL[r.format] })) }]} /> : undefined}
       />
 
-      {reports.length > 0 && <Shelf label="Reports" groups={[{ id: "reports", title: "Reports", note: "Each says what kind of piece it is and what it rests on.", items }]} />}
+      {reports.length > 0 && <Shelf label="All reports" groups={[{ id: "reports", title: "Reports", note: "Each says what kind of piece it is and what it rests on.", items }]} />}
       {reports.length === 0 && (
         <Band id="reports-empty" title="Nothing published yet.">
           <p className={h.empty}>We only publish what we can stand behind. Until then, our guides and playbooks set out how we work.</p>

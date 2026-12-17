@@ -33,7 +33,7 @@ export default function PlaybooksHub() {
         figure={<Contents title="In the playbooks" groups={[{ title: "Playbooks", items: playbooks.map((p) => ({ href: `/playbooks/${p.slug}`, title: p.title, meta: `${minutes(p)} min` })) }]} />}
       />
       <Shelf
-        label="Playbooks"
+        label="Every playbook"
         groups={[
           {
             id: "index",
