@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { BarLead, Workspace, type ActDef } from "../kit/Workspace";
-import { Mark, PALETTE, Wordmark } from "./Halvorn";
+import { Mark, PALETTE, Wordmark } from "./Quernwood";
 import s from "./brand.module.css";
 
 /*
@@ -29,10 +29,10 @@ export function BrandDemo({ id }: { id: string }) {
   return (
     <Workspace
       id={id}
-      label={`${brand.name} brand guidelines, demonstration: Halvorn Mill, Minneapolis`}
+      label={`${brand.name} brand guidelines, demonstration: Quernwood Mill, Minneapolis`}
       acts={ACTS}
       theme={s.theme}
-      bar={<BarLead product={brand.name} initial="H" name="Halvorn Mill" host="Brand guidelines" tint="linear-gradient(160deg, #b85a32, #8a3a1a)" />}
+      bar={<BarLead product={brand.name} initial="Q" name="Quernwood Mill" host="Brand guidelines" tint="linear-gradient(160deg, #b85a32, #8a3a1a)" />}
     >
       {(film) => (
         <>
@@ -52,7 +52,7 @@ function IdentityAct({ beat }: { beat: number }) {
   return (
     <div className={s.identity}>
       <div className={s.artboard} data-versions={versions ? "" : undefined}>
-        <div className={s.lockup} role="img" aria-label="Halvorn Mill lockup: the millstone mark over the wordmark">
+        <div className={s.lockup} role="img" aria-label="Quernwood Mill lockup: the millstone mark over the wordmark">
           <span className={s.markBox} data-build={build ? "" : undefined}>
             <Mark size={116} color="#3b2a20" />
             <svg className={s.construct} viewBox="0 0 100 100" aria-hidden="true">
@@ -203,7 +203,7 @@ function Bag({ grind, i }: { grind: (typeof GRINDS)[number]; i: number }) {
       <span className={s.bagTop} aria-hidden="true" />
       <span className={s.bagBody}>
         <Mark size={34} color="#3b2a20" stroke={2.8} />
-        <span className={s.bagWord}>HALVORN</span>
+        <span className={s.bagWord}>QUERNWOOD</span>
         <span className={s.bagBand} style={{ background: grind.band }}>
           {grind.name}
         </span>
@@ -224,7 +224,7 @@ function AppsAct({ beat }: { beat: number }) {
     <div className={s.apps} data-range={range ? "" : undefined} data-site={site ? "" : undefined}>
       <figure className={`${s.tile} ${s.shelf}`}>
         <figcaption className={s.tileName}>Packaging</figcaption>
-        <div className={s.bags} role="img" aria-label={`Halvorn flour bags on a store shelf${range ? ", in bread flour, whole wheat and dark rye" : ""}`}>
+        <div className={s.bags} role="img" aria-label={`Quernwood flour bags on a store shelf${range ? ", in bread flour, whole wheat and dark rye" : ""}`}>
           {GRINDS.map((g, i) => (
             <Bag key={g.name} grind={g} i={i} />
           ))}
@@ -250,7 +250,7 @@ function AppsAct({ beat }: { beat: number }) {
         <div className={s.sack}>
           <p className={s.sackHead}>
             <Mark size={20} color="#3b2a20" stroke={3.4} />
-            HALVORN MILL
+            QUERNWOOD MILL
           </p>
           <p className={s.sackName}>Bread flour</p>
           <dl className={s.sackFacts}>
@@ -272,12 +272,12 @@ function AppsAct({ beat }: { beat: number }) {
       <figure className={`${s.tile} ${s.webTile}`}>
         <figcaption className={s.tileName}>Web</figcaption>
         <div className={s.web}>
-          <p className={s.webBar}>halvornmill.example</p>
+          <p className={s.webBar}>quernwoodmill.example</p>
           <div className={s.webBody}>
             <p className={s.webNav}>
               <span className={s.webLogo}>
                 <Mark size={18} color="#3b2a20" stroke={3.2} />
-                HALVORN
+                QUERNWOOD
               </span>
               <span>Flour</span>
               <span>Bakery</span>

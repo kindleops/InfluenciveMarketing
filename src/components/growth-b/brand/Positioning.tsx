@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reduced } from "@/components/bench/seo/motion";
-import { Mark } from "./Halvorn";
+import { Mark } from "./Quernwood";
 import s from "./positioning.module.css";
 
 /*
@@ -46,7 +46,7 @@ const AUDIENCES: {
     say: ["lot", "protein", "consistent"],
     avoid: ["rustic", "homey", "hand-crafted"],
     surface: "On the menu",
-    line: "Our bread starts with Halvorn rye, milled this week.",
+    line: "Our bread starts with Quernwood rye, milled this week.",
   },
   {
     key: "grocers",

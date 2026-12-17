@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /*
- * Quarrow's furniture, drawn in code: walnut and oak pieces in the light of
+ * Tenonbury's furniture, drawn in code: walnut and oak pieces in the light of
  * a north window, each on its own floor shadow. Used as the product photography
  * of the site the web-design product is building.
  */

@@ -47,14 +47,14 @@ export function AutomationDemo({ id }: { id: string }) {
   return (
     <Workspace
       id={id}
-      label={`${brand.name} marketing automation, demonstration: Kestrova Solar, commercial solar, Phoenix, in HubSpot`}
+      label={`${brand.name} marketing automation, demonstration: Tovarra Solar, commercial solar, Phoenix, in HubSpot`}
       acts={ACTS}
       theme={s.theme}
       bar={
         <BarLead
           product={brand.name}
-          initial="K"
-          name="Kestrova Solar"
+          initial="T"
+          name="Tovarra Solar"
           host="Lead handling in HubSpot"
           tint="linear-gradient(160deg, #e0902a, #b5620f)"
         />
@@ -435,7 +435,7 @@ function SeqAct({ beat }: { beat: number }) {
           kW. I put a savings estimate together using your last twelve months of
           bills. Could I walk the roof with your maintenance lead this week?
         </p>
-        <p className={s.sign}>Marco D. · Kestrova Solar</p>
+        <p className={s.sign}>Marco D. · Tovarra Solar</p>
         <span className={s.approve}>
           {sent ? "Approved and sent 10:41 AM" : "Approve and send"}
         </span>

@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /*
- * Halvorn Mill's identity, as the branding product presents it: the mark is
+ * Quernwood Mill's identity, as the branding product presents it: the mark is
  * a millstone seen from above, its dress of furrows cut tangent to the eye;
  * the wordmark is set in Newsreader capitals, opened up. A fictional
  * Minneapolis mill and bakery; nothing here is the site's own identity.
@@ -55,7 +55,7 @@ export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size
 export function Wordmark({ size = 40, color = "currentColor", sub = true }: { size?: number; color?: string; sub?: boolean }) {
   return (
     <span style={{ display: "inline-grid", justifyItems: "center", color, fontFamily: "var(--font-text)", lineHeight: 1 }}>
-      <span style={{ fontSize: size, fontWeight: 500, letterSpacing: "0.16em", marginRight: "-0.16em" }}>HALVORN</span>
+      <span style={{ fontSize: size, fontWeight: 500, letterSpacing: "0.16em", marginRight: "-0.16em" }}>QUERNWOOD</span>
       {sub && <span style={{ marginTop: size * 0.28, fontFamily: "var(--font-sans)", fontSize: Math.max(12, size * 0.3), fontWeight: 560, letterSpacing: "0.32em", marginRight: "-0.32em" }}>MILL · MINNEAPOLIS</span>}
     </span>
   );

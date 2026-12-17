@@ -38,10 +38,10 @@ export function WebDemo({ id }: { id: string }) {
   return (
     <Workspace
       id={id}
-      label={`${brand.name} web design workspace, demonstration: Quarrow, Grand Rapids`}
+      label={`${brand.name} web design workspace, demonstration: Tenonbury, Grand Rapids`}
       acts={ACTS}
       theme={s.theme}
-      bar={<BarLead product={brand.name} initial="Q" name="Quarrow website" host="quarrow.example" tint="linear-gradient(160deg, #4a5a45, #2f3b2c)" />}
+      bar={<BarLead product={brand.name} initial="T" name="Tenonbury website" host="tenonbury.example" tint="linear-gradient(160deg, #4a5a45, #2f3b2c)" />}
     >
       {(film, api) => (
         <>
@@ -103,7 +103,7 @@ function DesignAct({ beat }: { beat: number }) {
   return (
     <div className={s.design}>
       <aside className={s.layers} aria-label="Layers">
-        <p className={s.file}>Quarrow — Website</p>
+        <p className={s.file}>Tenonbury — Website</p>
         <p className={s.panelHead}>Pages</p>
         <ul role="list" className={s.pages}>
           {["Home", "Product", "Journal", "Components"].map((p, i) => (
@@ -239,7 +239,7 @@ function Board({ card, lead, measure }: { card: boolean; lead: boolean; measure:
         <span>1280</span>
       </p>
       <div className={s.cam} style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
-        <div className={s.frameInner} role="img" aria-label="Quarrow home page, desktop frame: headline, workshop photograph and three product cards">
+        <div className={s.frameInner} role="img" aria-label="Tenonbury home page, desktop frame: headline, workshop photograph and three product cards">
           <Site uid="wd-d" leadTime={lead} mark={measure ? "spacing" : card ? "cards" : undefined} />
         </div>
       </div>
@@ -287,7 +287,7 @@ function ResponsiveAct({ beat, onPick }: { beat: number; onPick: (b: number) => 
               ))}
             </div>
           )}
-          <div className={s.respFrame} style={{ width: narrow ? "100%" : cur.w }} role="img" aria-label={`Quarrow home page at ${cur.w} pixels wide: ${cur.note.toLowerCase()}`}>
+          <div className={s.respFrame} style={{ width: narrow ? "100%" : cur.w }} role="img" aria-label={`Tenonbury home page at ${cur.w} pixels wide: ${cur.note.toLowerCase()}`}>
             <Site uid="wd-r" leadTime />
           </div>
         </Scaled>
@@ -353,7 +353,7 @@ function LiveAct({ beat }: { beat: number }) {
           <span className={s.chips}>
             <span>Ledger Table</span>
             <span>Arlo Chair</span>
-            <span>Hollin Sideboard</span>
+            <span>Ostrel Sideboard</span>
           </span>
         </div>
         <div className={`${s.field} ${s.fieldMore}`}>
@@ -382,17 +382,17 @@ function LiveAct({ beat }: { beat: number }) {
             <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
               <path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z" fill="none" stroke="currentColor" strokeWidth="1.2" />
             </svg>
-            quarrow.example
+            tenonbury.example
           </span>
         </p>
         <Scaled width={narrow ? 390 : 1280} height={narrow ? 900 : 1000} initial={0.6} fitWidth className={s.page}>
-          <div className={s.pageInner} role="img" aria-label={`Quarrow home page, live. Headline: ${headline}`}>
+          <div className={s.pageInner} role="img" aria-label={`Tenonbury home page, live. Headline: ${headline}`}>
             <Site uid="wd-l" headline={headline} leadTime />
           </div>
         </Scaled>
         {published && (
           <p className={s.toast} role="status">
-            Live on quarrow.example
+            Live on tenonbury.example
           </p>
         )}
         <dl className={s.vitals} aria-label="Core Web Vitals, real visits, 75th percentile">

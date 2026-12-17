@@ -3,7 +3,7 @@ import { Furniture, type Piece } from "./Furniture";
 import s from "./site.module.css";
 
 /*
- * Quarrow's site: the marketing site the web-design product builds, laid out
+ * Tenonbury's site: the marketing site the web-design product builds, laid out
  * by its own width (container queries), so the same component is the
  * designed frame, the responsive frame at any width and the live page.
  * Three templates: the home page, a product page and the journal.
@@ -15,7 +15,7 @@ export const DEFAULT_LOOK: Look = { face: "serif", accent: "#2f3b2c", radius: 4 
 export const PRODUCTS: { name: string; kind: string; price: string; piece: Piece; tint: string }[] = [
   { name: "Ledger Dining Table", kind: "Walnut, seats eight", price: "$3,400", piece: "table", tint: "#e7dfd1" },
   { name: "Arlo Side Chair", kind: "Walnut, woven seat", price: "$640", piece: "chair", tint: "#e2ddd3" },
-  { name: "Hollin Sideboard", kind: "Walnut, four doors", price: "$2,950", piece: "sideboard", tint: "#e9e2d6" },
+  { name: "Ostrel Sideboard", kind: "Walnut, four doors", price: "$2,950", piece: "sideboard", tint: "#e9e2d6" },
 ];
 
 export const HEADLINES = ["Solid walnut, built to be handed down.", "Made to order. Built to be handed down."] as const;
@@ -40,7 +40,7 @@ export function Site({
     <div className={s.site} style={style} data-face={look.face} data-mark={mark}>
       <div className={s.inner}>
         <header className={s.nav}>
-          <span className={s.word}>Quarrow</span>
+          <span className={s.word}>Tenonbury</span>
           <span className={s.links}>
             <span>Tables</span>
             <span>Seating</span>
