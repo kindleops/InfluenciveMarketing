@@ -124,7 +124,7 @@ export default function Home() {
   return (
     <>
       {/* ---- Hero ---------------------------------------------------- */}
-      <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="violet">
+      <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="silver">
         <div className={s.heroGrid} aria-hidden="true" />
         <div className={s.heroBeam} aria-hidden="true" />
         <div className={`container ${s.heroInner}`}>
@@ -195,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* ---- Automation --------------------------------------------- */}
-      <section className={s.section} aria-labelledby="flow-title" data-light="violet">
+      <section className={s.section} aria-labelledby="flow-title" data-light="matte">
         <div className="container">
           <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, retry what can be retried and send the rest to a named owner, with the model's reasoning attached." />
           <figure className={s.wide} data-reveal="up">
@@ -216,7 +216,7 @@ export default function Home() {
       </section>
 
       {/* ---- Flows ------------------------------------------------- */}
-      <section className={s.section} aria-labelledby="flows-title" data-light="cobalt">
+      <section className={s.section} aria-labelledby="flows-title" data-light="matte">
         <div className="container">
           <Head id="flows-title" label="Flows in motion" title={["Watch the work move", "between your tools."]} lead="The systems you already use, played end to end: what triggers the flow, where the model decides, where a person signs off and what lands in each tool." />
           <div data-reveal="up">
@@ -231,7 +231,7 @@ export default function Home() {
       </section>
 
       {/* ---- Engineering -------------------------------------------- */}
-      <section className={s.section} aria-labelledby="eng-title" data-light="cobalt" data-light-at="left">
+      <section className={s.section} aria-labelledby="eng-title" data-light="silver" data-light-at="left">
         <div className="container">
           <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build the interfaces people use and the services behind them, typed end to end and tested on every change." />
           <div className={s.engGrid}>
@@ -260,7 +260,7 @@ export default function Home() {
       </section>
 
       {/* ---- Product ------------------------------------------------ */}
-      <section className={s.section} aria-labelledby="product-title" data-light="ivory" data-light-at="right">
+      <section className={s.section} aria-labelledby="product-title" data-light="matte" data-light-at="right">
         <div className="container">
           <Head id="product-title" label="Product transformation" title={["From scattered threads", "to one system people log into."]} lead="Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home, with the decisions, approvals and progress in plain view." />
           <ProductMoment />

@@ -20,7 +20,7 @@
   z-index: -1;
   inset: -10% 0 auto;
   height: 80%;
-  background: radial-gradient(45% 50% at 30% 40%, rgb(var(--tone) / 0.13), transparent 70%);
+  background: radial-gradient(45% 50% at 30% 40%, rgb(255 255 255 / 0.03), transparent 70%);
   transition: background 900ms var(--ease-out);
   pointer-events: none;
 }
@@ -301,7 +301,6 @@
 }
 .signal {
   fill: #c9c0ff;
-  filter: drop-shadow(0 0 6px #9b8cff);
   offset-path: path("M0 20 H400");
   animation: travel 4s linear infinite;
 }
@@ -321,8 +320,8 @@
   }
   12% {
     box-shadow:
-      inset 0 0 0 1px rgb(155 140 255 / 0.8),
-      0 0 24px -4px rgb(155 140 255 / 0.6);
+      inset 0 0 0 1px rgb(255 255 255 / 0.4),
+      0 10px 22px -12px rgb(0 0 0 / 0.9);
   }
 }
 
@@ -348,7 +347,6 @@
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 100;
   animation: draw 1600ms var(--ease-out) both;
-  filter: drop-shadow(0 0 6px rgb(127 224 255 / 0.6));
 }
 .curveFill {
   fill: rgb(127 224 255 / 0.08);
