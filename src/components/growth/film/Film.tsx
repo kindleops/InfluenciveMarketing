@@ -41,7 +41,8 @@ export type Account = { name: string; host: string; initial: string; tint: strin
 export type Stage = { beat: number; on: boolean; still: boolean; playing: boolean; setBeat: (n: number) => void };
 
 type State = { act: number; beat: number };
-const SLIDE = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
+const OUT = { duration: 380, easing: "cubic-bezier(0.4, 0, 1, 1)" };
+const IN = { duration: 520, delay: 90, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "backwards" as const };
 const GAP = 1100;
 
 export function Film({ id, label, account, acts, children }: { id: string; label: string; account: Account; acts: FilmAct[]; children: (act: number, stage: Stage) => ReactNode }) {
@@ -95,7 +96,8 @@ export function Film({ id, label, account, acts, children }: { id: string; label
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [film, playing, until]);
 
-  /* The slide between acts. */
+  /* The change between acts, staged: the tool going out steps back and
+     fades, the next one comes forward over it from the side it sits on. */
   const shown = useRef(0);
   useLayoutEffect(() => {
     const from = shown.current;
@@ -106,12 +108,18 @@ export function Film({ id, label, account, acts, children }: { id: string; label
     const dir = to > from ? 1 : -1;
     layers.current[from]?.animate(
       [
-        { transform: "none", visibility: "visible" },
-        { transform: `translateX(${-dir * 100}%)`, visibility: "visible" },
+        { opacity: 1, transform: "none", visibility: "visible" },
+        { opacity: 0, transform: `translateX(${-dir * 24}px) scale(0.965)`, visibility: "visible" },
       ],
-      SLIDE,
+      OUT,
     );
-    layers.current[to]?.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: "none" }], SLIDE);
+    layers.current[to]?.animate(
+      [
+        { opacity: 0, transform: `translateX(${dir * 56}px) scale(1.01)`, zIndex: 1 },
+        { opacity: 1, transform: "none", zIndex: 1 },
+      ],
+      IN,
+    );
   }, [film.act]);
 
   /* The pointer: on its way to the next control while this beat shows; a press as a beat lands on its control. */

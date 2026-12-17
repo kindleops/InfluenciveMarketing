@@ -327,6 +327,18 @@
   }
 }
 
+/* The narrowest phones: three tool names need the whole row, so the marks
+   step aside and each name keeps its own room. */
+@media (max-width: 360px) {
+  .tab {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  .tabMark {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage {
     animation: none;
