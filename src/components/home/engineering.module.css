@@ -234,9 +234,31 @@
 .n {
   color: #ff9f8a;
 }
+/* Each source line is a block; continuation lines hang under their own
+   indent when a line wraps. */
+.ln {
+  display: block;
+}
+.ln[data-in] {
+  padding-left: 2ch;
+}
 @media (max-width: 520px) {
   .code pre {
     font-size: 10.5px;
+    white-space: normal;
+  }
+  .ln {
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+  .ln[data-in] {
+    padding-left: 4ch;
+  }
+}
+/* The narrowest phones: two file tabs, none cut at the panel edge. */
+@media (max-width: 400px) {
+  .tabs span:nth-child(3) {
+    display: none;
   }
 }
 

@@ -76,20 +76,29 @@ export function BackEndPanel() {
           <span>qualify.worker.ts</span>
           <span>schema.sql</span>
         </div>
+        {/* One block per source line: on a phone a long line wraps under
+            its own indent instead of running off the panel. */}
         <pre>
           <code>
-            <span className={s.c}>{"// POST /api/requests"}</span>
-            {"\n"}
-            <span className={s.k}>export async function</span> <span className={s.f}>POST</span>(req: <span className={s.t}>Request</span>) {"{"}
-            {"\n  "}
-            <span className={s.k}>const</span> input = <span className={s.t}>RequestInput</span>.<span className={s.f}>parse</span>(<span className={s.k}>await</span> req.<span className={s.f}>json</span>());
-            {"\n  "}
-            <span className={s.k}>const</span> row = <span className={s.k}>await</span> db.requests.<span className={s.f}>insert</span>(input);
-            {"\n  "}
-            <span className={s.k}>await</span> queue.<span className={s.f}>enqueue</span>(<span className={s.s}>&quot;qualify&quot;</span>, {"{"} id: row.id {"}"});
-            {"\n  "}
-            <span className={s.k}>return</span> <span className={s.t}>Response</span>.<span className={s.f}>json</span>({"{"} id: row.id {"}"}, {"{"} status: <span className={s.n}>202</span> {"}"});
-            {"\n}"}
+            <span className={s.ln}>
+              <span className={s.c}>{"// POST /api/requests"}</span>
+            </span>
+            <span className={s.ln}>
+              <span className={s.k}>export async function</span> <span className={s.f}>POST</span>(req: <span className={s.t}>Request</span>) {"{"}
+            </span>
+            <span className={s.ln} data-in="">
+              <span className={s.k}>const</span> input = <span className={s.t}>RequestInput</span>.<span className={s.f}>parse</span>(<span className={s.k}>await</span> req.<span className={s.f}>json</span>());
+            </span>
+            <span className={s.ln} data-in="">
+              <span className={s.k}>const</span> row = <span className={s.k}>await</span> db.requests.<span className={s.f}>insert</span>(input);
+            </span>
+            <span className={s.ln} data-in="">
+              <span className={s.k}>await</span> queue.<span className={s.f}>enqueue</span>(<span className={s.s}>&quot;qualify&quot;</span>, {"{"} id: row.id {"}"});
+            </span>
+            <span className={s.ln} data-in="">
+              <span className={s.k}>return</span> <span className={s.t}>Response</span>.<span className={s.f}>json</span>({"{"} id: row.id {"}"}, {"{"} status: <span className={s.n}>202</span> {"}"});
+            </span>
+            <span className={s.ln}>{"}"}</span>
           </code>
         </pre>
       </div>
