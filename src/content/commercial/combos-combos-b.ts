@@ -176,7 +176,7 @@ export const combosB: ComboPage[] = [
       "People seldom call a lawyer cold. They read the practice page and the attorney's bio first, usually on a phone and often late at night, and decide from those whether to get in touch.",
     angle: [
       "A firm's website is lawyer advertising under the rules of each state where its lawyers practice, and that shapes the build. New York, for one, requires the words 'Attorney Advertising' on a site's home page and a disclaimer wherever prior results appear; other states regulate testimonials, dramatizations and the words 'expert' and 'specialist'. When those statements live in the page templates, every new practice page and bio inherits them, rather than depending on someone remembering at publish time.",
-      "Confidentiality starts at the contact form. Under Rule 1.18, what a prospective client tells a firm can disqualify it from representing the other side, and a free-text box that invites the whole story collects it before anyone has run a conflict check, sometimes from the opposing party. ABA Formal Opinion 10-457 addressed exactly this kind of website inquiry. The form asks for what intake needs to check conflicts and call back, says plainly that contacting the firm doesn't create an attorney-client relationship, and lands in the intake system instead of a shared inbox. Around that sits the rest of a good firm site: practice pages written in the words clients use, bios with real admissions and courts, fast pages on a phone, and accessibility for readers who use screen readers and magnification.",
+      "Confidentiality starts at the contact form. Under Rule 1.18, what a prospective client tells a firm can disqualify it from representing the other side, and a free-text box that invites the whole story collects it before anyone has run a conflict check, sometimes from someone whose interests run against an existing client. ABA Formal Opinion 10-457 addressed exactly this kind of website inquiry. The form asks for what intake needs to check conflicts and call back, says plainly that contacting the firm doesn't create an attorney-client relationship, and lands in the intake system instead of a shared inbox. Around that sits the rest of a good firm site: practice pages written in the words clients use, bios with real admissions and courts, fast pages on a phone, and accessibility for readers who use screen readers and magnification.",
     ],
     priorities: [
       {
@@ -192,7 +192,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Practice pages in the client's words",
         detail:
-          "A parent searching what happens if the other parent moves away with their child needs that answered before the statute is named. Each page explains how such a matter usually unfolds, what a first meeting covers and which lawyer handles it.",
+          "Someone whose work permit is about to lapse searches in those words, not in form numbers. Each page answers the question as it is asked, explains how such a matter usually unfolds and names the lawyer who handles it, in every language the firm works in.",
       },
       {
         title: "Bios that hold up to scrutiny",
@@ -227,6 +227,10 @@ export const combosB: ComboPage[] = [
       {
         q: "Does our website count as attorney advertising?",
         a: "In most states it does, along with the bios and blog on it. The specific requirements differ, from labels to filing rules to limits on testimonials, so the templates are set up for the states your lawyers are licensed in, and your ethics counsel has the final word.",
+      },
+      {
+        q: "Should our site be in more than one language?",
+        a: "Yes, if the people you represent read in more than one. That means full pages written or reviewed by fluent speakers rather than a machine-translation switch, each marked with its language for search engines, and the required advertising statements and disclaimers carried into every version.",
       },
       {
         q: "Should a law firm website have live chat?",

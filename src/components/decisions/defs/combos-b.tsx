@@ -16,7 +16,7 @@ import type { Demo } from "./types";
 
 /*
  * Paid media for a defense firm and a dental practice, and web design for a
- * family law firm, a dental practice and a brokerage. Each film works in the
+ * immigration firm, a dental practice and a brokerage. Each film works in the
  * tools the job runs through (the bar review of ad copy, server-side
  * conversions, the site editor, the fair housing read of a neighborhood
  * page) and ends where the owner checks the result: intake, the chair
@@ -236,11 +236,11 @@ export const COMBOS_B: Record<string, Demo> = {
     ],
   },
 
-  /* A family law firm on Long Island: the bar's statements in every template, a practice page on the phone, then launch into intake. */
+  /* An immigration firm in Queens: the bar's statements in every template, a practice page in three languages, then launch into intake. */
   "web-design/law-firms": {
     tagline: "Before the first call.",
-    label: "Web design demonstration: a family law firm's page templates, a practice page in the site editor and the launch check with intake",
-    identity: { mark: "I", name: "Ivelstone Family Law", line: "Garden City, New York", color: "#2d4a5a" },
+    label: "Web design demonstration: an immigration firm's page templates, a practice page in the site editor and the launch check with intake",
+    identity: { mark: "I", name: "Ivelstone Immigration Law", line: "Queens, New York", color: "#2d4a5a" },
     scenes: [
       {
         key: "templates",
@@ -254,22 +254,22 @@ export const COMBOS_B: Record<string, Demo> = {
             tree={[
               { label: "Home" },
               { label: "Practice areas", status: "6" },
-              { label: "Relocation", depth: 1, on: true, status: "Draft", tone: "warn" },
-              { label: "Equitable distribution", depth: 1 },
+              { label: "Work permits", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Family petitions", depth: 1 },
               { label: "Attorneys", status: "4" },
-              { label: "Contact" },
+              { label: "Español", status: "Live", tone: "good" },
             ]}
             page={{
-              kicker: "Practice areas · Custody",
-              title: "When a parent wants to move away with your child",
-              lines: ["How relocation requests are decided in New York, what a first meeting covers, and who will handle your case."],
+              kicker: "Practice areas · Work permits",
+              title: "When your work permit is close to expiring",
+              lines: ["What a renewal involves, what a first meeting covers, and who will handle your case. Also in Spanish and Chinese."],
               art: <Interior wall="#e7e3dc" sofa="#2d4a5a" accent="#9a7b4f" />,
               blocks: ["Hero", "How it unfolds", "Your attorney", "Consultation form", "Disclaimers"],
             }}
             fields={[
               { k: "Template", v: "Practice page", mono: true },
               { k: "Attorney Advertising label", v: "Missing", to: "Set by the template", at: 1300 },
-              { k: "Form asks for", v: "Tell us what happened", to: "Names for conflicts, phone, county", at: 2200 },
+              { k: "Form asks for", v: "Tell us what happened", to: "Names for conflicts, phone, language", at: 2200 },
               { k: "No-relationship notice", v: "Footer only", to: "Beside the button", at: 3000 },
             ]}
             publish={{ at: 3900 }}
@@ -285,22 +285,22 @@ export const COMBOS_B: Record<string, Demo> = {
           <Builder
             app={editor}
             page={{
-              brand: { name: "Ivelstone Family Law", color: "#2d4a5a" },
+              brand: { name: "Ivelstone Immigration Law", color: "#2d4a5a" },
               nav: ["Practice areas", "Attorneys", "Contact"],
-              h1: "Custody questions, answered by the lawyer who will handle them",
-              sub: "Garden City office. Consultations in person or by video.",
+              h1: "Immigration questions, answered by the lawyer who will handle them",
+              sub: "Consultations in English, Spanish and Mandarin, in person or by video.",
               cta: "Request a consultation",
               visual: <Interior wall="#e7e3dc" sofa="#2d4a5a" accent="#9a7b4f" />,
               blocks: [
-                { title: "Relocation", body: "How courts weigh a proposed move." },
-                { title: "Modification", body: "When an order can be changed." },
+                { title: "Work permits", body: "Renewals, and what to have ready." },
+                { title: "Family petitions", body: "Sponsoring a spouse or a parent." },
               ],
-              added: { title: "Your attorney", cells: [{ k: "Admitted", v: "New York, 2009" }, { k: "Courts", v: "Nassau Family, Supreme", note: "Most cases" }, { k: "Languages", v: "English, Spanish" }] },
+              added: { title: "Your attorney", cells: [{ k: "Admitted", v: "New York, 2011" }, { k: "Practice", v: "USCIS, immigration court", note: "Most cases" }, { k: "Languages", v: "English, Spanish" }] },
             }}
-            library={["Hero", "Attorney profile", "Process steps", "Consultation form", "FAQ", "Disclaimers"]}
+            library={["Hero", "Attorney profile", "Language switcher", "Consultation form", "FAQ", "Disclaimers"]}
             drag={{ block: "Attorney profile", at: 1100 }}
             phoneAt={2400}
-            settings={[{ k: "Template", v: "Practice page" }, { k: "Path", v: "/custody/relocation" }, { k: "Label", v: "Attorney Advertising" }]}
+            settings={[{ k: "Template", v: "Practice page" }, { k: "Path", v: "/work-permits" }, { k: "Label", v: "Attorney Advertising" }]}
             publishAt={3600}
           />
         ),
@@ -313,7 +313,7 @@ export const COMBOS_B: Record<string, Demo> = {
         view: (
           <Speed
             scene="launch"
-            url="ivelstonelaw.example/custody"
+            url="ivelstonelaw.example/work-permits"
             gauges={[
               { label: "Performance", value: 94 },
               { label: "Accessibility", value: 100 },
@@ -327,7 +327,7 @@ export const COMBOS_B: Record<string, Demo> = {
             ]}
             items={[
               { title: "Attorney photos sized per screen", detail: "Modern formats, nothing larger than shown", who: "Fixed", tone: "good", at: 1700 },
-              { title: "Chat loads only when asked for", detail: "No third-party script on first paint", who: "Fixed", tone: "good", at: 2200 },
+              { title: "Spanish and Chinese pages", detail: "Full translations, each marked with its language", who: "Fixed", tone: "good", at: 2200 },
               { title: "Form fields named for screen readers", detail: "Labels, errors and focus order", who: "Fixed", tone: "good", at: 2700 },
             ]}
           />
@@ -337,7 +337,8 @@ export const COMBOS_B: Record<string, Demo> = {
             app={{ name: "Intake inbox", icon: "inbox", color: "#2d4a5a" }}
             title="New consultation request"
             lines={[
-              { k: "Practice", v: "Custody, relocation" },
+              { k: "Practice", v: "Work permit renewal" },
+              { k: "Language", v: "Spanish" },
               { k: "Conflict check", v: "Names received", at: 3000 },
               { k: "Case details", v: "Not collected yet", tone: "good", at: 3200 },
             ]}
@@ -474,7 +475,7 @@ export const COMBOS_B: Record<string, Demo> = {
   "web-design/real-estate": {
     tagline: "Local, fast and fair.",
     label: "Web design demonstration: a brokerage's neighborhood guide in fair housing review, an IDX search page in the site editor and a lead in the CRM",
-    identity: { mark: "K", name: "Kelderwick Realty", line: "Brokerage · Boise, Idaho", color: "#6b4f2a" },
+    identity: { mark: "P", name: "Prandell Realty", line: "Brokerage · Boise, Idaho", color: "#6b4f2a" },
     scenes: [
       {
         key: "guide",
@@ -511,7 +512,7 @@ export const COMBOS_B: Record<string, Demo> = {
           <Builder
             app={editor}
             page={{
-              brand: { name: "Kelderwick Realty", color: "#6b4f2a" },
+              brand: { name: "Prandell Realty", color: "#6b4f2a" },
               nav: ["Search homes", "Neighborhoods", "Sell"],
               h1: "Homes for sale in Boise's North End",
               sub: "Listings from the MLS, with saved searches and alerts.",
@@ -559,10 +560,10 @@ export const COMBOS_B: Record<string, Demo> = {
         ),
         aside: (
           <Phone
-            contact="Kelderwick Realty"
+            contact="Prandell Realty"
             sub="Listing alert"
             msgs={[
-              { text: "New in the North End: 3 bed bungalow, $689,000. kelderwick.example/l/2201", at: 500 },
+              { text: "New in the North End: 3 bed bungalow, $689,000. prandell.example/l/2201", at: 500 },
               { me: true, text: "Could we see it Saturday?", at: 1800 },
               { text: "Saturday at 10 works. Your agent will confirm tonight.", at: 2900 },
             ]}
