@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { inDesign } from "@/content/library/research";
 import type { Research } from "@/content/library/types";
-import { FORMAT_LABEL, fmtDate, keepHyphens } from "@/components/editorial/Article";
-import { Chapter } from "@/components/landing/Landing";
-import { Cards, JsonLd } from "@/components/seo/blocks";
-import { LightField } from "@/components/ui/LightField";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { ResearchHero } from "@/components/pages/ResearchHero";
-import { Arrow } from "@/components/ui/Button";
+import { JsonLd } from "@/components/seo/blocks";
+import { FORMAT_LABEL } from "@/components/reading/labels";
+import { Onward } from "@/components/reading/Onward";
+import { Band, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { fmtDate, keepHyphens } from "@/components/reading/Prose";
+import { Contents, Shelf } from "@/components/reading/Shelf";
+import { coverFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
 import { pageMetadata } from "@/seo/site";
-import s from "./research.module.css";
+import h from "@/components/reading/hub.module.css";
 
 const reports = [...published.research].sort((a, b) => b.number - a.number);
 const description =
@@ -30,144 +28,91 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const minutes = (r: Research) => Math.max(1, Math.round(wordCount(textOf(r.body)) / 230));
-const no = (n: number) => `No. ${String(n).padStart(2, "0")}`;
 const hasModel = (r: Research) => r.body.some((b) => b.type === "figure" && b.figure.kind === "calculator");
+
+const FORMATS = [
+  ["analysis", "An argument built from how the work actually goes. Reasoned, specific, and clear about where it is judgment."],
+  ["model", "Economics worked through with every input stated. Where it helps, you can run the model with your own numbers."],
+  ["blueprint", "How a system is put together, with an example that is labeled as an example — not a benchmark, not a promise."],
+  ["study", "Original data. Published only with its sample, period, sources and limitations in full, and after review."],
+] as const;
 
 export default function ResearchHub() {
   // Lead with the report readers can use on their own numbers, else the newest.
   const lead = reports.find(hasModel) ?? reports[0];
-  const rest = reports.filter((r) => r !== lead);
+  const ordered = lead ? [lead, ...reports.filter((r) => r !== lead)] : [];
   const updated = reports.map((r) => r.updated).sort().at(-1);
   const library = allEntries();
+  const items = ordered.map((r) => ({
+    href: `/research/${r.slug}`,
+    title: keepHyphens(r.title),
+    dek: r.dek,
+    meta: [FORMAT_LABEL[r.format], `${minutes(r)} min read`, ...(hasModel(r) ? ["Includes a model you can run"] : [])],
+    cover: coverFor("research", r.slug, true),
+    cta: "Read the report",
+  }));
 
   return (
-    <>
+    <ReadingPage>
       <JsonLd data={collectionLd({ name: "Research", description, path: "/research", items: reports.map((r) => ({ name: r.title, path: `/research/${r.slug}` })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }])} />
-
-      <ResearchHero
-        name={brand.name}
-        lead={description}
+      <Masthead
+        trail={[{ name: "Home", path: "/" }, { name: "Research" }]}
+        kicker={[<b key="k">Research</b>]}
+        title={`${brand.name} Research`}
+        dek={description}
         meta={[
           `${reports.length} ${reports.length === 1 ? "report" : "reports"}`,
           ...(inDesign.length ? [`${inDesign.length} ${inDesign.length === 1 ? "study" : "studies"} in design`] : []),
           ...(updated ? [`Updated ${fmtDate(updated)}`] : []),
         ]}
-        reports={reports.map((r) => ({ no: no(r.number), title: keepHyphens(r.title), format: FORMAT_LABEL[r.format], minutes: minutes(r), href: `/research/${r.slug}`, model: hasModel(r) }))}
-        studies={inDesign.map((st) => ({ title: st.title, status: st.status }))}
-        primary={lead ? { label: `Read ${no(lead.number)}`, href: `/research/${lead.slug}` } : { label: "Read the guides", href: "/guides" }}
-        secondary={{ label: "Start a project", href: "/start" }}
+        figure={reports.length > 0 ? <Contents title="In this collection" groups={[{ title: "Reports", items: ordered.map((r) => ({ href: `/research/${r.slug}`, title: keepHyphens(r.title), meta: FORMAT_LABEL[r.format] })) }]} /> : undefined}
       />
 
-      {reports.length === 0 ? (
-        <Chapter id="reports" eyebrow="Reports" title={["Nothing published", "yet."]}>
-          <p className={s.empty}>We only publish what we can stand behind. Until then, our guides and playbooks set out how we work.</p>
-        </Chapter>
-      ) : (
-        <section className={s.front} aria-labelledby="reports-title">
-          <div className="container">
-            <h2 id="reports-title" className="sr-only">
-              Reports
-            </h2>
-            {lead && (
-              <Link href={`/research/${lead.slug}`} className={`glass ${s.leadCard}`} data-level="3" data-liquid="" data-interactive="true" data-pointer-light="" data-reveal="scale">
-                <LightField tone="gold" />
-                <span className={s.cardFlag}>
-                  <b>{no(lead.number)}</b>
-                  <span>{FORMAT_LABEL[lead.format]}</span>
-                  {hasModel(lead) && <span className={s.live}>Interactive model</span>}
-                  <span>{minutes(lead)} min read</span>
-                </span>
-                <span className={s.leadTitle}>{keepHyphens(lead.title)}</span>
-                <span className={s.leadDek}>{lead.dek}</span>
-                <ol className={s.leadPoints}>
-                  {lead.keyPoints.slice(0, 3).map((k, i) => (
-                    <li key={k}>
-                      <i>{String(i + 1).padStart(2, "0")}</i>
-                      {k}
-                    </li>
-                  ))}
-                </ol>
-                <span className={s.go}>
-                  Read the report <Arrow />
-                </span>
-              </Link>
-            )}
-
-            <ul className={s.grid} role="list">
-              {rest.map((r, i) => (
-                <li key={r.slug} data-reveal="up" style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
-                  <Link href={`/research/${r.slug}`} className={`glass ${s.card}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="" data-tilt="6">
-                    <span className={s.cardFlag}>
-                      <b>{no(r.number)}</b>
-                      <span>{FORMAT_LABEL[r.format]}</span>
-                      <span>{minutes(r)} min</span>
-                    </span>
-                    <span className={s.cardTitle}>{keepHyphens(r.title)}</span>
-                    <span className={s.cardDek}>{r.dek}</span>
-                    <span className={s.go}>
-                      Read <Arrow />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+      {reports.length > 0 && <Shelf label="Reports" groups={[{ id: "reports", title: "Reports", note: "Each says what kind of piece it is and what it rests on.", items }]} />}
+      {reports.length === 0 && (
+        <Band id="reports-empty" title="Nothing published yet.">
+          <p className={h.empty}>We only publish what we can stand behind. Until then, our guides and playbooks set out how we work.</p>
+        </Band>
       )}
 
       {inDesign.length > 0 && (
-        <Chapter id="lab" eyebrow="In the lab" title={["Studies", "in design."]} lead="Original research, announced with its question and its method — never with results we don’t have yet. Each gets a page when the data is in and the method has been reviewed." light tone="violet" raised>
-          <ul className={s.lab} role="list">
+        <Band id="lab" title="Studies in design" lead="Original research, announced with its question and its method — never with results we don’t have yet. Each gets a page when the data is in and the method has been reviewed.">
+          <ul className={h.studies} role="list">
             {inDesign.map((st) => (
-              <li key={st.title} className={`glass ${s.labCard}`} data-level="2" data-liquid="" data-reveal="up">
-                <span className={s.status}>
+              <li key={st.title} className={h.study}>
+                <span className={h.status}>
                   <i aria-hidden="true" />
                   {st.status}
                 </span>
-                <h3 className={s.labTitle}>{st.title}</h3>
-                <p className={s.question}>{st.question}</p>
-                <details className={s.protocol}>
-                  <summary>Read the protocol</summary>
-                  <ol>
-                    {st.protocol.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ol>
-                </details>
+                <h3 className={h.studyTitle}>{st.title}</h3>
+                <p className={h.question}>{st.question}</p>
+                <p className={h.protocolLabel}>The protocol</p>
+                <ol className={h.protocol} role="list">
+                  {st.protocol.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
               </li>
             ))}
           </ul>
-        </Chapter>
+        </Band>
       )}
 
-      <Chapter id="standards" eyebrow="How we publish" title={["Four formats.", "One standard."]} lead="Every report says what kind of thing it is, and what it rests on. The rule underneath all of them: no number appears that we can’t show the working for.">
-        <dl className={s.formats}>
-          {(
-            [
-              ["analysis", "An argument built from how the work actually goes. Reasoned, specific, and clear about where it is judgment."],
-              ["model", "Economics worked through with every input stated. Where it helps, you can run the model with your own numbers."],
-              ["blueprint", "How a system is put together, with an example that is labelled as an example — not a benchmark, not a promise."],
-              ["study", "Original data. Published only with its sample, period, sources and limitations in full, and after review."],
-            ] as const
-          ).map(([f, d]) => (
-            <div key={f} className={`glass ${s.format}`} data-level="2" data-liquid="">
+      <Band id="standards" title="How we publish" lead="Every report says what kind of thing it is, and what it rests on.">
+        <dl className={h.formats}>
+          {FORMATS.map(([f, d]) => (
+            <div key={f} className={h.format}>
               <dt>{FORMAT_LABEL[f]}</dt>
               <dd>{d}</dd>
             </div>
           ))}
         </dl>
-      </Chapter>
+        <p className={h.rule}>The rule underneath all of them: no number appears that we can’t show the working for.</p>
+      </Band>
 
-      <Chapter id="field" eyebrow="Field guides" title={["Guides and playbooks", "for doing the work."]} light tone="blue">
-        <Cards entries={library.filter((e) => e.kind === "guide" || e.kind === "playbook")} label="Guides and playbooks" />
-      </Chapter>
-
-      <Chapter id="essays" eyebrow="Essays" title={["Point of", "view."]}>
-        <Cards entries={library.filter((e) => e.kind === "insight")} label="Essays" />
-      </Chapter>
-
-      <ProjectCTA />
-    </>
+      <Onward title="Guides, playbooks and essays" id="library" entries={library.filter((e) => e.kind === "guide" || e.kind === "playbook" || e.kind === "insight")} />
+      <ReadingClose title="Want this worked through with your numbers?" lead="Tell us what you are weighing. We reply with how we would think about it for your business." />
+    </ReadingPage>
   );
 }
