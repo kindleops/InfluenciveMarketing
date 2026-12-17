@@ -16,25 +16,26 @@ import { brand } from "@/config/brand";
  * Every value is an example (a fictional run, not a live system).
  * The first frame (server render included) is the objective, already
  * written, so the run starts where the page starts and nothing jumps back
- * when it begins. It plays through once when first seen, in under eight
- * seconds, then rests on the outcome. A visitor can replay it or pick a
- * stage. Reduced motion shows each stage complete, starting from the outcome.
+ * when it begins. While on screen it loops at three quarters of the
+ * original's step times (about 22 seconds a run), holding on the outcome
+ * before it starts again. A visitor can pause it or pick a stage. Reduced
+ * motion shows each stage complete, starting from the outcome.
  */
 
-const TICK = 100;
+const TICK = 90;
 
 type StageId = "objective" | "interpret" | "retrieve" | "plan" | "tools" | "permissions" | "execute" | "record" | "outcome";
 
 const STAGES: { id: StageId; name: string; plain: string; ticks: number }[] = [
-  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 6 },
-  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 8 },
-  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 7 },
-  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 9 },
-  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 8 },
-  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 9 },
-  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 15 },
-  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 10 },
-  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 6 },
+  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 16 },
+  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 24 },
+  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 24 },
+  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 26 },
+  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 20 },
+  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 26 },
+  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 46 },
+  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 24 },
+  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 40 },
 ];
 
 const OBJECTIVE = "When a demo request comes in, qualify it, reply with the right answer, and book a call if it's a fit.";
@@ -100,10 +101,10 @@ const LOG = [
 /** How far into a stage each element appears, in ticks. */
 const at = (t: number, k: number) => t >= k || undefined;
 
-/** Execute: the first three calls arrive two ticks apart; the email then waits
+/** Execute: the first three calls arrive six ticks apart; the email then waits
  *  for its approval, and the last two follow it. */
-const APPROVE_AT = 10;
-const execAt = (i: number) => (i < 3 ? i * 2 : APPROVE_AT + (i - 3) * 2);
+const APPROVE_AT = 26;
+const execAt = (i: number) => (i < 3 ? 4 + i * 6 : APPROVE_AT + 3 + (i - 3) * 5);
 
 export function IntelligenceEngine() {
   const root = useRef<HTMLDivElement>(null);
@@ -150,12 +151,8 @@ export function IntelligenceEngine() {
       if (!visible.current) return;
       const { stage: i, t: k } = state.current;
       if (k + 1 < STAGES[i].ticks) go(i, k + 1);
-      else if (i + 1 < STAGES.length) go(i + 1, 0);
-      else {
-        // The run has landed: rest on the outcome until someone replays it.
-        go(i, 999);
-        setPlaying(false);
-      }
+      // After the outcome's hold, the run starts again from its objective.
+      else go((i + 1) % STAGES.length, 0);
     }, TICK);
     return () => clearInterval(id);
   }, [playing, still, go]);
@@ -229,7 +226,7 @@ export function IntelligenceEngine() {
               <p className={s.composerText}>{OBJECTIVE}</p>
               <div className={s.composerFoot}>
                 <span>Plain language · no setup</span>
-                <span className={s.run} data-pressed={at(t, 3)}>
+                <span className={s.run} data-pressed={at(t, 8)}>
                   Plan it <kbd>↵</kbd>
                 </span>
               </div>
@@ -239,7 +236,7 @@ export function IntelligenceEngine() {
           {cur.id === "interpret" && (
             <dl className={s.kv}>
               {INTERPRET.map(([k, v], i) => (
-                <div key={k} data-shown={at(t, i)}>
+                <div key={k} data-shown={at(t, 2 + i * 4)}>
                   <dt>{k}</dt>
                   <dd>{v}</dd>
                 </div>
@@ -250,7 +247,7 @@ export function IntelligenceEngine() {
           {cur.id === "retrieve" && (
             <ul className={s.sources}>
               {SOURCES.map((src, i) => (
-                <li key={src.app} data-shown={at(t, i)}>
+                <li key={src.app} data-shown={at(t, 2 + i * 5)}>
                   <BrandLogo slug={src.logo} size={18} className={s.logo} />
                   <span>
                     <b>{src.title}</b>
@@ -265,7 +262,7 @@ export function IntelligenceEngine() {
           {cur.id === "plan" && (
             <ol className={s.plan}>
               {PLAN.map((p, i) => (
-                <li key={p.t} data-kind={p.k} data-shown={at(t, i)}>
+                <li key={p.t} data-kind={p.k} data-shown={at(t, 2 + i * 4)}>
                   <span className={s.planK}>{p.k}</span>
                   {p.t}
                 </li>
@@ -276,7 +273,7 @@ export function IntelligenceEngine() {
           {cur.id === "tools" && (
             <ul className={s.tools}>
               {TOOLS.map((tool, i) => (
-                <li key={tool.name} data-on={(tool.on && at(t, i)) || undefined} data-off={(!tool.on && at(t, 5)) || undefined}>
+                <li key={tool.name} data-on={(tool.on && at(t, 3 + i * 2)) || undefined} data-off={(!tool.on && at(t, 12)) || undefined}>
                   {tool.logo ? <BrandLogo slug={tool.logo} size={20} className={s.logo} /> : <span className={s.mono}>{tool.mono}</span>}
                   <span>{tool.name}</span>
                   <em>{tool.on ? "Selected" : "Not needed"}</em>
@@ -289,7 +286,7 @@ export function IntelligenceEngine() {
             <table className={s.perms}>
               <tbody>
                 {PERMS.map((p, i) => (
-                  <tr key={p.scope} data-shown={at(t, i)} data-verdict={p.verdict}>
+                  <tr key={p.scope} data-shown={at(t, 2 + i * 4)} data-verdict={p.verdict}>
                     <td>
                       <code>{p.scope}</code>
                     </td>
@@ -327,7 +324,7 @@ export function IntelligenceEngine() {
           {cur.id === "record" && (
             <ol className={s.log}>
               {LOG.map(([time, kind, text], i) => (
-                <li key={time + kind} data-kind={kind} data-shown={at(t, i)}>
+                <li key={time + kind} data-kind={kind} data-shown={at(t, 1 + i * 3)}>
                   <time>{time}</time>
                   <span>{kind}</span>
                   {text}
@@ -344,7 +341,7 @@ export function IntelligenceEngine() {
                   { logo: "googlecalendar" as LogoSlug, t: "Call booked", d: "Thursday 10:30 with AE West" },
                   { logo: "hubspot" as LogoSlug, t: "Deal opened", d: "Discovery stage, full run attached" },
                 ].map((o, i) => (
-                  <li key={o.t} data-shown={at(t, i)}>
+                  <li key={o.t} data-shown={at(t, 2 + i * 4)}>
                     <BrandLogo slug={o.logo} size={20} className={s.logo} />
                     <span>
                       <b>{o.t}</b>
@@ -353,7 +350,7 @@ export function IntelligenceEngine() {
                   </li>
                 ))}
               </ul>
-              <p className={s.receipt} data-shown={at(t, 4)}>
+              <p className={s.receipt} data-shown={at(t, 14)}>
                 7 steps · 1 approval · 0 policy exceptions
               </p>
             </div>
