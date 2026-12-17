@@ -1,0 +1,220 @@
+/* Deliverability: the domain's records as a checklist in a monospaced
+   ledger (red until it passes, then green), and Google Postmaster Tools
+   beside it in Google's own white and blue, Gmail's limit drawn as a red
+   rule across the spam-rate chart. */
+.app {
+  --d-ink: #202124;
+  --d-ink-2: #5f6368;
+  --d-line: #dadce0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  height: 100%;
+  background: #fff;
+  color: var(--d-ink);
+  font-size: 13px;
+}
+.auth,
+.postmaster {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.postmaster {
+  border-left: 1px solid var(--d-line);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  flex: none;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--d-line);
+  font-size: 15px;
+}
+.head b {
+  font-weight: 500;
+}
+.domain,
+.range {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--d-line);
+  border-radius: 6px;
+  color: var(--d-ink-2);
+  font-size: 13px;
+}
+.records {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.records li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 0.9fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f3f4;
+  transition: background-color 300ms ease;
+}
+.state {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d93025
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.records li[data-ok] .state {
+  background: #188038
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.5 2.5 5-5.2' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.records li:not([data-ok]) {
+  background: #fef6f5;
+}
+.recordName {
+  display: grid;
+  min-width: 0;
+}
+.recordName b {
+  font-weight: 600;
+}
+.recordName small {
+  overflow: hidden;
+  color: var(--d-ink-2);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.value {
+  overflow: hidden;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #f1f3f4;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.records li:not([data-ok]) .value {
+  background: #fce8e6;
+  color: #a50e0e;
+}
+.rule {
+  margin: auto 16px 14px;
+  padding: 10px 12px;
+  border-left: 3px solid #bdc1c6;
+  border-radius: 0 8px 8px 0;
+  background: #f8f9fa;
+  color: var(--d-ink-2);
+  line-height: 1.45;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 16px 0;
+}
+.stats span {
+  display: grid;
+  gap: 2px;
+}
+.stats small {
+  color: var(--d-ink-2);
+  font-size: 12px;
+}
+.stats b {
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.stats b[data-rep="high"] {
+  color: #137333;
+}
+.stats b[data-rep="medium"] {
+  color: #b06000;
+}
+.chart {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 16px 12px;
+}
+.chart svg {
+  width: 100%;
+  height: 100%;
+}
+.grid {
+  stroke: #eef0f2;
+  stroke-width: 1;
+}
+.limit {
+  stroke: #d93025;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.limitText {
+  fill: #c5221f;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tick {
+  fill: var(--d-ink-2);
+  font-size: 12px;
+}
+.line {
+  fill: none;
+  stroke: #1a73e8;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.dot {
+  fill: #1a73e8;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .postmaster {
+    border-left: 0;
+    border-top: 1px solid var(--d-line);
+  }
+  .head {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .domain,
+  .rule,
+  .recordName small,
+  .value {
+    display: none;
+  }
+  .records li {
+    grid-template-columns: 18px minmax(0, 1fr);
+    padding: 8px 12px;
+  }
+  .stats {
+    padding: 8px 12px 0;
+  }
+  .stats b {
+    font-size: 18px;
+  }
+  .chart {
+    padding: 4px 12px 8px;
+  }
+  .tick,
+  .limitText {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .records li {
+    transition: none;
+  }
+}

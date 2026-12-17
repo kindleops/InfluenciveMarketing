@@ -1,0 +1,340 @@
+/* Klaviyo's flow builder: a dotted canvas with white step cards on a
+   single wire, each card's kind marked by a colored edge (the trigger in
+   ink, a delay in gray, a split in amber, an email in blue), the selected
+   card outlined, and the side panel showing that step, or the email as an
+   inbox shows it. */
+.app {
+  --f-ink: #232426;
+  --f-ink-2: #5c5f66;
+  --f-line: #e1e2e5;
+  --f-blue: #2f45c8;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: var(--f-ink);
+  font-size: 13px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  flex: none;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--f-line);
+}
+.crumb {
+  padding-left: 12px;
+  border-left: 1px solid var(--f-line);
+  color: var(--f-ink-2);
+}
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--f-ink-2);
+  font-weight: 500;
+}
+.status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa0a6;
+}
+.status[data-live] {
+  color: #136c3a;
+}
+.status[data-live] i {
+  background: #1e8e3e;
+}
+.update {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--f-ink);
+  color: #fff;
+  font-weight: 600;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  flex: 1;
+  min-height: 0;
+}
+.canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 16px;
+  background-color: #f6f6f4;
+  background-image: radial-gradient(#d6d7d2 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+.node {
+  display: grid;
+  gap: 2px;
+  width: 260px;
+  padding: 9px 12px 9px 14px;
+  border: 1px solid var(--f-line);
+  border-left: 4px solid var(--f-ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.node small {
+  color: var(--f-ink-2);
+  font-size: 12px;
+}
+.node b {
+  font-weight: 600;
+}
+.node span {
+  color: var(--f-ink-2);
+}
+.node[data-kind="delay"] {
+  border-left-color: #9aa0a6;
+}
+.node[data-kind="split"] {
+  border-left-color: #c98a00;
+}
+.node[data-kind="email"] {
+  width: 200px;
+  border-left-color: var(--f-blue);
+}
+.node[data-picked] {
+  box-shadow: 0 0 0 2px var(--f-blue);
+}
+.node[data-fresh] {
+  animation: drop 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.wire {
+  width: 2px;
+  height: 22px;
+  background: #b9bbb5;
+}
+.add {
+  padding: 7px 14px;
+  border: 1px dashed #a9aba5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--f-ink-2);
+  font-weight: 500;
+}
+.branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 0;
+  padding-top: 22px;
+  border-top: 2px solid #b9bbb5;
+  position: relative;
+}
+.branches::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 25%;
+  right: 25%;
+  height: 0;
+}
+.branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eceee8;
+  color: var(--f-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.exit {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--f-line);
+  background: #fff;
+  color: var(--f-ink-2);
+}
+
+.panel {
+  min-height: 0;
+  padding: 16px 18px;
+  border-left: 1px solid var(--f-line);
+  overflow: hidden;
+}
+.detail {
+  display: grid;
+  gap: 6px;
+  animation: drop 320ms ease both;
+}
+.detail small {
+  color: var(--f-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.detail b {
+  font-size: 18px;
+  font-weight: 600;
+}
+.detail p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--f-ink-2);
+}
+.field {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--f-line);
+  border-radius: 8px;
+}
+.field em {
+  color: var(--f-ink-2);
+  font-size: 12px;
+  font-style: normal;
+}
+.mail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  animation: drop 320ms ease both;
+}
+.inbox {
+  display: grid;
+  gap: 1px;
+  padding: 8px 12px;
+  border: 1px solid var(--f-line);
+  border-radius: 8px;
+}
+.subject {
+  font-weight: 600;
+}
+.preview {
+  overflow: hidden;
+  color: var(--f-ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fbfaf6;
+  text-align: center;
+}
+.letter p {
+  margin: 0;
+}
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+}
+.tin {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 6px;
+}
+.headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+.copy {
+  color: var(--f-ink-2);
+  line-height: 1.45;
+}
+.cta {
+  padding: 8px 18px;
+  border-radius: 4px;
+  background: #2f3b2a;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .top {
+    height: 46px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .crumb,
+  .name,
+  .update {
+    display: none;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .canvas {
+    padding: 10px;
+  }
+  .node {
+    width: 240px;
+    padding: 6px 10px 6px 12px;
+  }
+  .node span {
+    display: none;
+  }
+  .node[data-kind="email"] {
+    width: 140px;
+  }
+  .wire {
+    height: 12px;
+  }
+  .branches {
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .panel {
+    padding: 10px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--f-line);
+  }
+  .panel:has(.detail),
+  .letter,
+  .inbox .preview {
+    display: none;
+  }
+  .letter {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node[data-fresh],
+  .detail,
+  .mail {
+    animation: none;
+  }
+}
