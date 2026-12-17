@@ -104,8 +104,9 @@
 @keyframes proofs-in {
   from { opacity: 0; transform: translate(-14px, 16px) rotate(-1.2deg); }
 }
+/* The board is set down, never faded: its surface stays opaque, so the proofs never show through it. */
 @keyframes board-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  from { transform: translateY(14px) scale(0.985); }
 }
 
 @media (prefers-reduced-motion: reduce) {
