@@ -560,6 +560,8 @@ test.describe("hospitality benchmark · accessibility", () => {
       await record(page).getByRole("button", { name: "Approve" }).click();
       await letter(page).getByRole("button", { name: "Sign", exact: true }).click();
       // Judged at rest: the record's and the letter's entrances (opacity) have finished.
+      // The signed lines mount a frame or two after the click, so let their entrances start first.
+      await page.waitForTimeout(300);
       await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).every((a) => a.playState !== "running"))).toBe(true);
       expect(await axe(page)).toEqual([]);
     });
