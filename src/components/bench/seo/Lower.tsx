@@ -151,8 +151,8 @@ function reading(i: number) {
  * demonstration's query across the year of its plan, drawn as a rank track
  * in the demonstration's graphite, with the month it entered the AI answer.
  * It draws itself once, the first time it is seen (the server HTML has it
- * whole), and then answers the pointer: the month under it, the position
- * that month and the step that moved it.
+ * whole), and then answers the pointer (or a tap on a phone): the month
+ * under it, the position that month and the step that moved it.
  */
 export function RankTrack({ client, query }: { client: string; query: string }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -206,7 +206,8 @@ export function RankTrack({ client, query }: { client: string; query: string }) 
         role="img"
         aria-label={`${client}'s position for “${query}” through the year of its plan: fourth in January, third from February, second from May, and cited in the AI answer from September.`}
         onPointerMove={(e) => e.pointerType === "mouse" && point(e)}
-        onPointerLeave={() => setAt(null)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setAt(null)}
+        onPointerDown={(e) => e.pointerType !== "mouse" && point(e)}
       >
         {[1, 2, 3, 4].map((n) => (
           <g key={n}>

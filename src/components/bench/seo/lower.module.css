@@ -530,10 +530,11 @@
   .track {
     padding: 14px 14px 12px;
   }
-  /* The track is drawn smaller here, so its labels are set larger to read at 12px or more. */
+  /* The track is drawn smaller here, so its labels are set larger to read at 12px or
+     more (the track is shown from 370px wide, where it is drawn at about 0.66). */
   .trackAxis,
   .trackNote {
-    font-size: 17px;
+    font-size: 18.5px;
   }
   /* At this size January would run into February; the axis starts at the edge. */
   .trackStart {
