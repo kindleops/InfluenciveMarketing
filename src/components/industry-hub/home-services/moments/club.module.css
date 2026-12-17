@@ -1,0 +1,35 @@
+/* Membership waves on the left, the email with live openings on the right. */
+.app {
+  --p-bg: #f4f4f1;
+  --p-ink: #19212c;
+  --p-soft: #565e68;
+  --p-line: #dfdfda;
+  --p-accent: #1b2f4f;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.waves { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wave { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.wave[data-next] { border-color: #1b2f4f; box-shadow: inset 0 0 0 1px #1b2f4f; }
+.who { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.who small { font-size: 0.75rem; color: var(--p-soft); }
+.when { font-size: 0.75rem; font-weight: 600; color: var(--p-soft); white-space: nowrap; }
+.sent { color: #1e5a36; }
+.go { align-self: flex-start; margin-top: auto; }
+.mail { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); box-shadow: 0 12px 30px -20px rgb(20 30 50 / 0.35); line-height: 1.5; min-width: 0; }
+.brand { font-family: var(--k-brand, sans-serif); font-weight: 800; font-stretch: 125%; letter-spacing: 0.05em; color: #1b2f4f; padding-bottom: 8px; border-bottom: 3px solid #b8501a; }
+.subject { font-family: var(--k-brand, sans-serif); font-weight: 700; font-stretch: 108%; font-size: 1.25rem; line-height: 1.2; }
+.slots { display: flex; flex-direction: column; gap: 6px; }
+.slots span { padding: 8px 12px; border-radius: 8px; border: 1px solid #cfd3d8; font-weight: 600; font-size: 0.75rem; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .waves { order: 2; gap: 6px; }
+  .wave:nth-of-type(1), .wave:nth-of-type(3) { display: none; }
+  .mail { padding: 10px 12px; gap: 6px; font-size: 0.75rem; }
+  .subject { font-size: 1rem; }
+  .slots span:nth-child(3) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .mail > p:nth-child(3) { display: none; }
+}

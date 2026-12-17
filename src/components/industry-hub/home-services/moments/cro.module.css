@@ -1,0 +1,39 @@
+/* Two phones with their sticky bars, and the read beside them. */
+.app {
+  --p-bg: #f3f4f5;
+  --p-ink: #19212c;
+  --p-soft: #565e68;
+  --p-line: #dfe1e4;
+  --p-accent: #1b2f4f;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding: 16px 20px; min-height: 0; overflow: hidden; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; }
+.phone { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.phone small { font-size: 0.75rem; font-weight: 600; text-align: center; color: var(--p-soft); }
+.page { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 10px 0; border: 6px solid #1d2125; border-bottom: 0; border-radius: 22px 22px 0 0; background: #fff; min-height: 0; overflow: hidden; }
+.page span { height: 8px; border-radius: 3px; background: #e5e7ea; }
+.page span:first-child { height: 50px; background: #dfe4ea; }
+.bar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4px; padding: 6px; border: 6px solid #1d2125; border-top: 0; border-radius: 0 0 22px 22px; background: #fff; box-shadow: 0 -6px 10px -8px rgb(0 0 0 / 0.3); }
+.primary, .secondary { display: grid; place-items: center; min-height: 34px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
+.primary { background: #b8501a; color: #fff; }
+.secondary { border: 1px solid #1b2f4f; color: #1b2f4f; }
+.read { display: flex; flex-direction: column; gap: 9px; padding: 14px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); min-width: 0; }
+.row { display: grid; grid-template-columns: 16px minmax(0, 1fr) 32px; gap: 10px; align-items: center; font-weight: 600; }
+.row b { text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 14px; border-radius: 3px; background: #eceef0; overflow: hidden; }
+.fill { display: block; height: 100%; background: #8a929c; }
+.fillB { background: #1b2f4f; }
+.split { font-size: 0.75rem; line-height: 1.45; color: #333b45; }
+.go { margin-top: auto; align-self: flex-start; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px auto; padding: 10px; gap: 8px; }
+  .page { border-width: 4px; padding: 8px 8px 0; }
+  .bar { border-width: 4px; }
+  .read { padding: 10px 12px; gap: 6px; }
+  .split { display: none; }
+}
+@container moment (max-width: 340px) {
+  .body { grid-template-rows: 120px auto; }
+}

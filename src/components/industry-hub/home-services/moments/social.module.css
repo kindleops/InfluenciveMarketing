@@ -1,0 +1,33 @@
+/* A social scheduler: the technician's before and after photos, and the checks before posting. */
+.app {
+  --p-bg: #f3f3f1;
+  --p-ink: #1b1e23;
+  --p-soft: #575d66;
+  --p-line: #dfe1e4;
+  --p-accent: #1b2f4f;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; overflow: hidden; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0; }
+.photo { position: relative; border-radius: 8px; background: linear-gradient(180deg, #8f8a82 0 70%, #6f6a63 70%); overflow: hidden; }
+.photo[data-before] { background: linear-gradient(180deg, #7a746b 0 70%, #5e5953 70%); filter: saturate(0.7); }
+.tank { position: absolute; left: 30%; bottom: 18%; width: 40%; height: 60%; border-radius: 40% 40% 8px 8px / 18% 18% 8px 8px; background: linear-gradient(90deg, #d9dde2, #f6f7f8 45%, #c3c8ce); box-shadow: 0 10px 14px -8px rgb(0 0 0 / 0.5); }
+.tank[data-old] { background: linear-gradient(90deg, #a7a08f, #c8c0ad 45%, #8f8877); }
+.tank[data-old]::after { content: ""; position: absolute; left: 20%; bottom: 10%; width: 30%; height: 20%; border-radius: 50%; background: rgb(120 70 30 / 0.45); }
+.tag { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(15 20 25 / 0.75); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.caption { padding: 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); line-height: 1.5; }
+.checks { display: flex; flex-direction: column; gap: 5px; font-size: 0.75rem; }
+.checks li { padding: 6px 10px 6px 26px; border-radius: 6px; background: #e8f2eb; color: #1e5a36; font-weight: 600; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 10px; top: 50%; width: 5px; height: 9px; margin-top: -6px; border: solid #1e5a36; border-width: 0 2px 2px 0; rotate: 45deg; }
+.go { margin-top: auto; }
+.done { display: inline-flex; align-items: center; min-height: 30px; font-size: 0.75rem; font-weight: 600; color: #1e5a36; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 120px auto; padding: 10px; gap: 8px; }
+  .caption { padding: 9px 10px; font-size: 0.75rem; }
+  .checks li:nth-child(n + 2) { display: none; }
+}
+@container moment (max-width: 340px) {
+  .body { grid-template-rows: 90px auto; }
+}

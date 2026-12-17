@@ -1,0 +1,30 @@
+/* The job's run on the left, the customer's text thread on the right. */
+.app {
+  --p-bg: #f4f5f6;
+  --p-ink: #1a1e24;
+  --p-soft: #565c65;
+  --p-line: #dde0e4;
+}
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding: 16px 18px; min-height: 0; overflow: hidden; }
+.steps { display: flex; flex-direction: column; gap: 8px; padding: 0; list-style: none; min-width: 0; }
+.step { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--p-line); }
+.n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1b2f4f; color: #fff; font-size: 0.75rem; font-weight: 700; }
+.text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.text > span { font-size: 0.75rem; color: var(--p-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; border-radius: 22px; background: #fff; border: 6px solid #1d2125; min-width: 0; }
+.from { font-size: 0.75rem; font-weight: 700; text-align: center; color: var(--p-soft); }
+.sms { align-self: flex-start; max-width: 90%; padding: 8px 10px; border-radius: 12px; background: #e8eaed; font-size: 0.75rem; line-height: 1.4; }
+.mine { align-self: flex-end; background: #2f6fd6; color: #fff; }
+.held { display: inline-flex; align-items: center; min-height: 30px; font-size: 0.75rem; font-weight: 600; color: #1e5a36; }
+
+@container moment (max-width: 600px) {
+  .top > span:nth-child(2) { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .steps { gap: 5px; }
+  .step { padding: 7px 10px; }
+  .phone { border-width: 4px; padding: 10px; gap: 6px; }
+  .from { display: none; }
+}
+@container moment (max-width: 340px) {
+  .step:nth-child(1) { display: none; }
+}

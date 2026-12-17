@@ -1,0 +1,62 @@
+/*
+ * A dispatch board printed on the paper section: technicians down the
+ * side, hours across, each job tinted by where it came from.
+ */
+.board {
+  --d-ink: #19212c;
+  --d-soft: #565e68;
+  --d-line: rgb(25 33 44 / 0.12);
+  max-width: 860px;
+  padding: 22px 24px 22px;
+  border-radius: 6px;
+  background: #fbfbf9;
+  color: var(--d-ink);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(25 33 44 / 0.07),
+    -18px 30px 60px -32px rgb(30 35 45 / 0.45),
+    -2px 4px 10px -4px rgb(30 35 45 / 0.14);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 3px solid #b8501a; }
+.word { font-family: var(--k-brand, sans-serif); font-weight: 800; font-stretch: 125%; letter-spacing: 0.05em; font-size: 1.125rem; color: #1b2f4f; }
+.meta { font-size: 0.8125rem; color: var(--d-soft); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.f {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(25 33 44 / 0.2);
+  background: transparent;
+  color: var(--d-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.f:hover { border-color: rgb(25 33 44 / 0.45); }
+.f[aria-pressed="true"] { background: #1b2f4f; border-color: #1b2f4f; color: #fbfbf9; }
+.f:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.grid { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.hours, .lane { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center; }
+.hours { grid-template-columns: 64px repeat(8, minmax(0, 1fr)); font-size: 0.75rem; color: var(--d-soft); }
+.tech { font-size: 0.8125rem; font-weight: 600; }
+.track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; min-height: 52px; padding: 4px; border-radius: 8px; background: #f0f1f3; }
+.job { display: flex; align-items: center; padding: 6px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; line-height: 1.25; overflow: hidden; transition: background-color 220ms ease, color 220ms ease; }
+.job[data-src="Maps & search"] { background: #dbe6f3; color: #173357; }
+.job[data-src="Local ads"] { background: #f7e1d2; color: #6e2f0b; }
+.job[data-src="Call agent"] { background: #e3def3; color: #352866; }
+.job[data-src="Members"] { background: #dcefe2; color: #1c4f2f; }
+.job[data-dim] { background: #e6e8eb; color: #565e68; font-weight: 500; }
+.foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgb(25 33 44 / 0.3); font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .job { transition: none; }
+}
+@media (max-width: 640px) {
+  .board { padding: 16px 14px; }
+  .f { padding: 0 12px; }
+  .hours { display: none; }
+  .lane { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .track { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-column: auto !important; }
+  .foot { font-size: 0.9375rem; }
+}
