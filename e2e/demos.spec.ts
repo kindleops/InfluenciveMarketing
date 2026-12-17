@@ -33,13 +33,13 @@ const PAGES: Record<string, number> = {
   "/services/local-seo": 1,
   "/services/custom-ai-development": 1,
   // Industry worlds follow the same contract.
-  "/industries/real-estate": 1,
   "/industries/professional-services": 1,
   "/industries/home-services": 1,
   "/industries/b2b-saas": 1,
   "/industries/ecommerce": 1,
   // /industries/hospitality-luxury is the industry hub now: its service map
-  // has its own contract in hospitality.spec.ts.
+  // has its own contract in hospitality.spec.ts; /industries/real-estate
+  // followed it and is held to industry-hubs-b.spec.ts.
 };
 
 /**

@@ -171,7 +171,18 @@ const HUBS = [
 ];
 
 /** Pages whose breadcrumb trail is in the BreadcrumbList JSON-LD only. */
-const NO_BREADCRUMB_ROW = new Set(["/services/seo", "/services/paid-media", "/industries/hospitality-luxury"]);
+const NO_BREADCRUMB_ROW = new Set([
+  "/services/seo",
+  "/services/paid-media",
+  "/industries/hospitality-luxury",
+  // The industry hubs that follow it, and the index set as they are (industry-hubs-b.spec.ts).
+  "/industries",
+  "/industries/fintech",
+  "/industries/law-firms",
+  "/industries/real-estate",
+  "/industries/multi-location",
+  "/industries/dental-medical-practices",
+]);
 
 test.describe("seo rendering", () => {
   // Checked on the server HTML — what a crawler receives before any script runs.
