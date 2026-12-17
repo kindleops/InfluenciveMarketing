@@ -1,6 +1,0 @@
-/* The one line after "Keep reading": the answers index, as the template's
-   answers list offered it. */
-/* Pulled up into the rail's bottom padding, so it reads as the list's last line. */
-.more { margin-top: calc(-1 * clamp(4rem, 2.5rem + 4vw, 6.5rem) + 1.25rem); padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); font-size: 15px; }
-.more a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, 0.35); display: inline-flex; align-items: center; min-height: 44px; }
-.more a:hover { text-decoration-color: currentColor; }
