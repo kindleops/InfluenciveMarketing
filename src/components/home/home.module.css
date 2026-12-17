@@ -87,7 +87,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-top: calc(var(--header-h) + clamp(3.5rem, 2rem + 6vh, 7rem));
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vh, 5rem));
   padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
 }
 /* A faint engineering grid, fading out from the top. */
@@ -121,7 +121,7 @@
   display: grid;
   justify-items: center;
   text-align: center;
-  gap: 1.6rem;
+  gap: 1.25rem;
 }
 .pill {
   display: inline-flex;
@@ -155,11 +155,11 @@
   font-size: 0.78rem;
   font-weight: 560;
   color: #0b0c0f;
-  background: linear-gradient(135deg, #b6bdff, #e0d0ff);
+  background: #e8eaee;
 }
 .h1 {
-  max-width: 16ch;
-  font-size: clamp(2.9rem, 1.2rem + 5.4vw, 5.9rem);
+  max-width: 30ch;
+  font-size: clamp(2.9rem, 1.2rem + 4.2vw, 4.6rem);
   line-height: 0.98;
   letter-spacing: -0.052em;
   font-weight: 580;
@@ -177,8 +177,8 @@
   background-clip: text;
 }
 .heroLead {
-  max-width: 40rem;
-  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.3rem);
+  max-width: 44rem;
+  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.25rem);
   line-height: 1.55;
   letter-spacing: -0.012em;
   color: var(--text-secondary);
@@ -195,7 +195,7 @@
 /* The product frame: tilted back like a screen on a desk, rising flat as
    it scrolls into view. */
 .stage {
-  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  margin-top: clamp(2.25rem, 1rem + 3vw, 3.75rem);
   perspective: 2400px;
 }
 .frame {

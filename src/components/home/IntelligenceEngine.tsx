@@ -1,101 +1,104 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOGOS, type LogoSlug } from "@/content/logos";
 import { SlackMark } from "@/components/flows/SlackMark";
+import { ScreenWindow } from "@/components/flows/Screens";
+import { Director, type Act } from "@/components/flows/Director";
+import type { Screen } from "@/content/flow-screens";
+import type { FlowSystem } from "@/content/flows";
 import s from "./engine.module.css";
 import { brand } from "@/config/brand";
 
 /*
- * The intelligence engine: one request carried from a sentence to a result,
- * the way an operating system would show it. A person states an objective;
- * the system interprets it, gathers context, plans a workflow, picks tools,
- * checks permissions, executes (holding where a person must decide),
- * records everything and lands the outcome in the tools the team uses.
+ * The hero: one run of an agent, from a written objective to a booked call.
+ * On the left, the run's trace ticks through its stages as a labelled
+ * waterfall (step, tool, duration); on the right, the work itself, in the
+ * team's real tools (HubSpot, Notion, Google Calendar, Gmail, Slack) and in
+ * the run's own light pages. Both move together.
  *
  * Every value is an example (a fictional run, not a live system).
  * The first frame (server render included) is the objective, already
  * written, so the run starts where the page starts and nothing jumps back
- * when it begins. While on screen it loops at three quarters of the
- * original's step times (about 22 seconds a run), holding on the outcome
- * before it starts again. A visitor can pause it or pick a stage. Reduced
- * motion shows each stage complete, starting from the outcome.
+ * when it begins. While on screen it loops in about 22 seconds, holding on
+ * the outcome before it starts again. A visitor can pause it or pick a stage.
+ * Reduced motion shows each stage complete, starting from the outcome.
  */
 
 const TICK = 90;
 
 type StageId = "objective" | "interpret" | "retrieve" | "plan" | "tools" | "permissions" | "execute" | "record" | "outcome";
+type Mk = LogoSlug | "slack";
 
-const STAGES: { id: StageId; name: string; plain: string; ticks: number }[] = [
-  { id: "objective", name: "Objective", plain: "A person describes the outcome they want, in their own words. No flowchart, no code.", ticks: 16 },
-  { id: "interpret", name: "Interpret", plain: "The request becomes something a system can act on: what starts it, what done looks like, and the rules it must keep.", ticks: 24 },
-  { id: "retrieve", name: "Retrieve", plain: "It looks up what it needs from your own records and documents before deciding anything.", ticks: 24 },
-  { id: "plan", name: "Plan", plain: "It lays out the workflow step by step, so the plan can be read and checked before anything runs.", ticks: 26 },
-  { id: "tools", name: "Tools", plain: "It picks only the tools this job needs. Everything else stays out of reach.", ticks: 20 },
-  { id: "permissions", name: "Permissions", plain: "Each action is checked against what it is allowed to do. Sending an email to a customer needs a person's OK.", ticks: 26 },
-  { id: "execute", name: "Execute", plain: "It does the work, and stops to wait wherever a person has to decide.", ticks: 46 },
-  { id: "record", name: "Record", plain: "Every step is written down: what it saw, what it did, what it cost and who approved it.", ticks: 24 },
-  { id: "outcome", name: "Outcome", plain: "The result lands in the tools your team already uses, and the whole run stays open for review.", ticks: 40 },
+/** Each stage, its span in the run (seconds from the trigger), what it touched and how long it took. */
+const STAGES: { id: StageId; name: string; meta: string; ticks: number; span: [number, number]; marks: Mk[]; dur: string }[] = [
+  { id: "objective", name: "Objective", meta: "Written by the operations lead", ticks: 14, span: [0, 0], marks: [], dur: "Written" },
+  { id: "interpret", name: "Interpret", meta: "Compiled to a run spec", ticks: 16, span: [0, 0.42], marks: ["anthropic"], dur: "0.4 s" },
+  { id: "retrieve", name: "Retrieve", meta: "3 sources · read only", ticks: 38, span: [0.42, 1.6], marks: ["hubspot", "googlecalendar", "notion"], dur: "1.2 s" },
+  { id: "plan", name: "Plan", meta: "5 steps · 1 person", ticks: 18, span: [1.6, 2.38], marks: ["anthropic"], dur: "0.8 s" },
+  { id: "tools", name: "Tools", meta: "4 of 8 connected", ticks: 14, span: [2.38, 2.46], marks: [], dur: "80 ms" },
+  { id: "permissions", name: "Permissions", meta: "Policy · sales agent", ticks: 18, span: [2.46, 2.52], marks: [], dur: "60 ms" },
+  { id: "execute", name: "Execute", meta: "Gmail · Slack", ticks: 56, span: [2.52, 94.1], marks: ["gmail", "slack"], dur: "1m 32s" },
+  { id: "record", name: "Record", meta: "Audit log · 9 entries", ticks: 16, span: [94.1, 94.2], marks: [], dur: "0.1 s" },
+  { id: "outcome", name: "Outcome", meta: "Landed in 3 tools", ticks: 56, span: [94.2, 94.2], marks: [], dur: "1m 34s" },
+];
+const EXEC_I = 6;
+
+/** Execute's own spans, and the ticks of the stage in which each runs. */
+const APPROVE_AT = 28;
+const KIDS: { name: string; marks: Mk[]; span: [number, number]; dur: string; from: number; to: number; hold?: boolean }[] = [
+  { name: "Draft reply", marks: ["anthropic", "gmail"], span: [2.52, 4.74], dur: "2.2 s", from: 0, to: 13 },
+  { name: "Approval", marks: ["slack"], span: [4.74, 93.5], dur: "1m 29s", from: 13, to: APPROVE_AT, hold: true },
+  { name: "Send reply", marks: ["gmail"], span: [93.5, 93.7], dur: "0.2 s", from: 46, to: 48 },
+  { name: "Book call", marks: ["googlecalendar"], span: [93.7, 94.0], dur: "0.3 s", from: 48, to: 50 },
+  { name: "Open deal", marks: ["hubspot"], span: [94.0, 94.1], dur: "0.1 s", from: 50, to: 52 },
+];
+
+/** The trace's time axis: the first five seconds take most of the width; the
+ *  wait for a person is drawn after a break. */
+const x = (sec: number) => (sec <= 5 ? (sec / 5) * 0.62 : 0.66 + ((sec - 5) / 90) * 0.34);
+const AXIS: [string, number][] = [
+  ["0", 0],
+  ["2 s", 2],
+  ["4 s", 4],
+  ["1m 30s", 95],
 ];
 
 const OBJECTIVE = "When a demo request comes in, qualify it, reply with the right answer, and book a call if it's a fit.";
 
-/** What each stage's header says beside its name. */
-const META: Record<StageId, string> = {
-  objective: "Draft · plain language",
-  interpret: "Run spec",
-  retrieve: "3 sources · read only",
-  plan: "5 steps · 1 person",
-  tools: "4 of 8 connected",
-  permissions: "Policy · sales agent",
-  execute: "Trace",
-  record: "Audit log",
-  outcome: "Landed in 3 tools",
-};
-
-const INTERPRET: { k: string; v: string; logo?: LogoSlug; tone?: "ask" }[] = [
+const INTERPRET: { k: string; v: string; ask?: boolean }[] = [
   { k: "Starts when", v: "A demo form is submitted" },
-  { k: "Done when", v: "Reply sent · call booked or declined" },
+  { k: "Done when", v: "Reply sent, and a call booked or declined" },
   { k: "Rules", v: "No pricing promises · cite sources" },
-  { k: "Ask a person", v: "Before any email leaves", tone: "ask" },
+  { k: "Ask a person", v: "Before any email leaves", ask: true },
 ];
 
-const PLAN: { k: "Model" | "Person" | "Action"; t: string; apps: (LogoSlug | "slack")[] }[] = [
-  { k: "Model", t: "Qualify against the playbook", apps: ["notion"] },
+const PLAN: { k: "Model" | "Person" | "Action"; t: string; apps: Mk[] }[] = [
+  { k: "Model", t: "Qualify against the sales playbook", apps: ["notion", "hubspot"] },
   { k: "Model", t: "Draft a reply with sources", apps: ["gmail"] },
   { k: "Person", t: "Sales lead approves the email", apps: ["slack"] },
-  { k: "Action", t: "Send · book the call", apps: ["gmail", "googlecalendar"] },
-  { k: "Action", t: "Log the deal · tell the rep", apps: ["hubspot", "slack"] },
+  { k: "Action", t: "Send the reply and book the call", apps: ["gmail", "googlecalendar"] },
+  { k: "Action", t: "Open the deal and tell the rep", apps: ["hubspot", "slack"] },
 ];
 
-const TOOLS: { name: string; logo?: LogoSlug; slack?: boolean; scope: string; on: boolean }[] = [
-  { name: "HubSpot", logo: "hubspot", scope: "Contacts, deals", on: true },
-  { name: "Gmail", logo: "gmail", scope: "Drafts, send", on: true },
-  { name: "Google Calendar", logo: "googlecalendar", scope: "Events", on: true },
-  { name: "Slack", slack: true, scope: "#sales-approvals", on: true },
-  { name: "Stripe", logo: "stripe", scope: "Not needed", on: false },
-  { name: "QuickBooks", logo: "quickbooks", scope: "Not needed", on: false },
-  { name: "Zendesk", logo: "zendesk", scope: "Not needed", on: false },
-  { name: "Shopify", logo: "shopify", scope: "Not needed", on: false },
+const TOOLS: { name: string; mk: Mk; scope: string; on: boolean }[] = [
+  { name: "HubSpot", mk: "hubspot", scope: "Contacts, deals", on: true },
+  { name: "Gmail", mk: "gmail", scope: "Drafts, send", on: true },
+  { name: "Google Calendar", mk: "googlecalendar", scope: "Events", on: true },
+  { name: "Slack", mk: "slack", scope: "#sales-approvals", on: true },
+  { name: "Stripe", mk: "stripe", scope: "Not needed", on: false },
+  { name: "QuickBooks", mk: "quickbooks", scope: "Not needed", on: false },
+  { name: "Zendesk", mk: "zendesk", scope: "Not needed", on: false },
+  { name: "Shopify", mk: "shopify", scope: "Not needed", on: false },
 ];
 
-const PERMS: { scope: string; app: string; logo?: LogoSlug; verdict: "allow" | "ask" | "deny"; note: string }[] = [
-  { scope: "crm.contacts.read", app: "HubSpot", logo: "hubspot", verdict: "allow", note: "Allowed" },
-  { scope: "crm.deals.write", app: "HubSpot", logo: "hubspot", verdict: "allow", note: "Own pipeline only" },
-  { scope: "calendar.events.insert", app: "Calendar", logo: "googlecalendar", verdict: "allow", note: "Allowed" },
-  { scope: "email.send", app: "Gmail", logo: "gmail", verdict: "ask", note: "Needs a person" },
-  { scope: "billing.*", app: "Stripe", logo: "stripe", verdict: "deny", note: "Out of scope" },
-];
-
-/* The trace: where each call starts and how long it runs, as a share of the
-   run's timeline (the email's bar is the wait for its approval). */
-const EXEC: { call: string; out: string; a: number; w: number; dur: string; hold?: boolean }[] = [
-  { call: "qualify(lead)", out: "Fit: strong · mid-market", a: 0, w: 4, dur: "1.4 s" },
-  { call: "reply.draft(cite = true)", out: "Draft ready · 2 sources", a: 4, w: 7, dur: "2.2 s" },
-  { call: "email.send", out: "Held for approval", a: 11, w: 76, dur: "1 m 29 s", hold: true },
-  { call: "calendar.events.insert", out: "Thu 10:30 · AE West", a: 88, w: 4, dur: "0.4 s" },
-  { call: "crm.deals.create", out: "Deal opened · Discovery", a: 93, w: 4, dur: "0.3 s" },
+const PERMS: { scope: string; app: string; mk: Mk; verdict: "allow" | "ask" | "deny"; note: string }[] = [
+  { scope: "crm.contacts.read", app: "HubSpot", mk: "hubspot", verdict: "allow", note: "Allowed" },
+  { scope: "crm.deals.write", app: "HubSpot", mk: "hubspot", verdict: "allow", note: "Own pipeline only" },
+  { scope: "calendar.events.insert", app: "Calendar", mk: "googlecalendar", verdict: "allow", note: "Allowed" },
+  { scope: "email.send", app: "Gmail", mk: "gmail", verdict: "ask", note: "Needs a person" },
+  { scope: "billing.*", app: "Stripe", mk: "stripe", verdict: "deny", note: "Out of scope" },
 ];
 
 const RECENT = [
@@ -104,20 +107,106 @@ const RECENT = [
   ["run_7c55f0", "Corvanne", "Held · pricing question", "09:37"],
 ];
 
-const LOG = [
-  ["14:02:07", "trigger", "form.submitted · demo request"],
-  ["14:02:08", "read", "crm.contacts · playbook · calendar"],
-  ["14:02:09", "model", "qualify → strong fit"],
+const LOG: [string, string, string][] = [
+  ["14:02:07", "trigger", "form.submitted · demo request from Bellweir Logistics"],
+  ["14:02:08", "read", "HubSpot contact · Notion playbook · Calendar"],
+  ["14:02:09", "model", "qualify → strong fit, mid-market"],
   ["14:02:11", "model", "draft → 2 citations · checks passed"],
-  ["14:02:11", "hold", "email.send → waiting for sales lead"],
-  ["14:03:40", "human", "approved by sales lead · 0 edits"],
-  ["14:03:41", "write", "email sent · call booked · deal created"],
+  ["14:02:11", "hold", "email.send → waiting for the sales lead"],
+  ["14:03:40", "person", "approved in Slack by the sales lead · 0 edits"],
+  ["14:03:41", "write", "email sent · call booked · deal opened"],
 ];
 
-function Mark({ logo, slack, size = 14 }: { logo?: LogoSlug; slack?: boolean; size?: number }) {
+/* ---- The team's tools, as the flows draw them ------------------------------ */
+const HUBSPOT: FlowSystem = { name: "HubSpot", logo: "hubspot" };
+const GMAIL: FlowSystem = { name: "Gmail", logo: "gmail" };
+const CAL: FlowSystem = { name: "Google Calendar", logo: "googlecalendar" };
+const NOTION: FlowSystem = { name: "Notion", logo: "notion" };
+const SLACK: FlowSystem = { name: "Slack" };
+
+const BODY = ["Hi Dana, thanks for reaching out. Teams your size usually start with support triage.", "Does Thursday at 10:30 work for a 30-minute call with me?"];
+const SC: Record<string, Screen> = {
+  contact: {
+    t: "crm",
+    kind: "Contact",
+    name: "Dana Ortiz",
+    sub: "Head of Operations · Bellweir Logistics",
+    props: [
+      ["Lifecycle stage", "Lead"],
+      ["Company size", "50–200"],
+      ["Source", "Demo form"],
+      ["Owner", "Unassigned"],
+    ],
+  },
+  slots: { t: "calendar", day: "Thu 17", title: "Bellweir Logistics · Discovery", time: "10:30 – 11:00", who: ["Dana Ortiz", "Jonah Pryce"] },
+  playbook: {
+    t: "doc",
+    icon: "📘",
+    title: "Qualification",
+    space: "Sales playbook",
+    blocks: ["Mid-market fit: 50–500 staff, ops-heavy teams.", "Book discovery with the territory's rep within two business days.", "Never quote price before discovery."],
+    hl: [0],
+    note: "Used to qualify Bellweir Logistics",
+  },
+  draft: { t: "email", folder: "Drafts", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY },
+  approval: {
+    t: "chat",
+    channel: "sales-approvals",
+    text: "The reply to Dana Ortiz at Bellweir Logistics is ready, with 2 sources. Send it and book Thu 10:30?",
+    fields: [
+      ["Fit", "Strong · mid-market"],
+      ["Rep", "Jonah Pryce"],
+    ],
+    actions: ["Approve", "Edit"],
+    approved: "Approved by sales lead",
+  },
+  sent: { t: "email", folder: "Sent", from: "Jonah Pryce", to: "dana@bellweir…", subject: "Re: Demo request", body: BODY, sent: true },
+  deal: {
+    t: "crm",
+    kind: "Deal",
+    name: "Bellweir Logistics · Automation",
+    sub: "Pipeline: New business",
+    props: [
+      ["Owner", "Jonah Pryce"],
+      ["Source", "Demo form"],
+      ["Close date", "Next quarter"],
+    ],
+    stage: ["Discovery", "Demo", "Proposal", "Closed won"],
+    at: 0,
+  },
+};
+
+/* What each window does while it is up (stable arrays: Director effect deps). */
+const NONE: Act[] = [];
+const READ: Act[] = [["wait", 150], ["fire", "hl"], ["hover", "hl"], ["wait", 300]];
+const DRAFT: Act[] = [["wait", 150], ["type", "body"], ["wait", 2000], ["click", "send"], ["wait", 300]];
+const APPROVE: Act[] = [["wait", 700], ["fire", "post"], ["wait", 450], ["click", "approve"], ["wait", 300]];
+const BOOKED: Act[] = [["wait", 200], ["fire", "drop"], ["hover", "slot"], ["wait", 300]];
+const SENT: Act[] = [["wait", 200], ["fire", "send"]];
+const OPENED: Act[] = [["wait", 300], ["fire", "saved"], ["wait", 600]];
+
+type Win = { slot: "a" | "b" | "c"; sys: FlowSystem; screen: Screen; acts: Act[]; at: number };
+const WINDOWS: Partial<Record<StageId, Win[]>> = {
+  retrieve: [
+    { slot: "a", sys: HUBSPOT, screen: SC.contact, acts: NONE, at: 1 },
+    { slot: "b", sys: CAL, screen: SC.slots, acts: NONE, at: 9 },
+    { slot: "c", sys: NOTION, screen: SC.playbook, acts: READ, at: 17 },
+  ],
+  execute: [
+    { slot: "a", sys: GMAIL, screen: SC.draft, acts: DRAFT, at: 0 },
+    { slot: "c", sys: SLACK, screen: SC.approval, acts: APPROVE, at: 10 },
+  ],
+  outcome: [
+    { slot: "a", sys: GMAIL, screen: SC.sent, acts: SENT, at: 1 },
+    { slot: "b", sys: HUBSPOT, screen: SC.deal, acts: OPENED, at: 5 },
+    { slot: "c", sys: CAL, screen: SC.slots, acts: BOOKED, at: 9 },
+  ],
+};
+
+function Mark({ mk, size = 13 }: { mk: Mk; size?: number }) {
   return (
-    <span className={s.mk} style={logo && !slack ? { color: `#${LOGOS[logo].hex}` } : undefined}>
-      {slack || !logo ? <SlackMark size={size} /> : <BrandLogo slug={logo} size={size} />}
+    <span className={s.mk} style={mk !== "slack" ? { color: `#${LOGOS[mk].hex}` } : undefined}>
+      {mk === "slack" ? <SlackMark size={size} /> : <BrandLogo slug={mk} size={size} />}
     </span>
   );
 }
@@ -130,13 +219,187 @@ function Check() {
   );
 }
 
+/** A trace row's state icon. */
+function StateIcon({ st }: { st: "queued" | "running" | "hold" | "done" }) {
+  if (st === "running") return <i className={s.spin} aria-hidden="true" />;
+  if (st === "done")
+    return (
+      <svg viewBox="0 0 16 16" aria-hidden="true" className={s.ic}>
+        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+      </svg>
+    );
+  if (st === "hold")
+    return (
+      <svg viewBox="0 0 16 16" aria-hidden="true" className={s.ic}>
+        <path d="M6 4.5v7M10 4.5v7" />
+      </svg>
+    );
+  return <i className={s.queued} aria-hidden="true" />;
+}
+
 /** How far into a stage each element appears, in ticks. */
 const at = (t: number, k: number) => t >= k || undefined;
 
-/** Execute: the first three calls arrive six ticks apart; the email then waits
- *  for its approval, and the last two follow it. */
-const APPROVE_AT = 26;
-const execAt = (i: number) => (i < 3 ? 4 + i * 6 : APPROVE_AT + 3 + (i - 3) * 5);
+function Sheet({ title, meta, children }: { title: string; meta: string; children: ReactNode }) {
+  return (
+    <div className={s.sheet}>
+      <div className={s.sheetHead}>
+        <b>{title}</b>
+        <span>{meta}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** One stage's work: the run's own page, or the team's tools as it works in them. */
+function Scene({ id, t, playing, still }: { id: StageId; t: number; playing: boolean; still: boolean }) {
+  const wins = WINDOWS[id];
+  if (wins)
+    return (
+      <div className={s.desk} data-layout={id}>
+        {wins.map((w) => (
+          <div key={w.slot} className={s.slot} data-slot={w.slot} data-app={w.sys.name} data-in={at(t, w.at)}>
+            {t >= w.at && (
+              <Director screen={w.screen} still={still || !playing || t >= 999} acts={w.acts}>
+                <ScreenWindow sys={w.sys} screen={w.screen} />
+              </Director>
+            )}
+          </div>
+        ))}
+      </div>
+    );
+
+  switch (id) {
+    case "objective":
+      return (
+        <Sheet title="Inbound demo requests" meta="Agent · sales">
+          <div className={s.composer}>
+            <p className={s.objText}>{OBJECTIVE}</p>
+            <div className={s.composerFoot}>
+              <span className={s.composerCtx}>
+                <Mark mk="hubspot" />
+                <Mark mk="notion" />
+                <Mark mk="googlecalendar" />
+                <em>Workspace context</em>
+              </span>
+              <span className={s.run} data-pressed={at(t, 8)}>
+                Plan it <kbd>↵</kbd>
+              </span>
+            </div>
+          </div>
+          <div className={s.recent}>
+            <p className={s.sub}>Recent runs</p>
+            <ol>
+              {RECENT.map(([rid, who, result, time]) => (
+                <li key={rid}>
+                  <code>{rid}</code>
+                  <span>{who}</span>
+                  <em>{result}</em>
+                  <time>{time}</time>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Sheet>
+      );
+    case "interpret":
+      return (
+        <Sheet title="Run spec" meta="From the objective">
+          <dl className={s.kv}>
+            {INTERPRET.map((r, i) => (
+              <div key={r.k} data-shown={at(t, 1 + i * 3)} data-ask={r.ask || undefined}>
+                <dt>{r.k}</dt>
+                <dd>{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <pre className={s.spec} data-shown={at(t, 13)}>
+            <code>
+              <span>trigger</span> form.submitted(&quot;Book a demo&quot;){"\n"}
+              <span>done</span>    email.sent + (call.booked | lead.declined){"\n"}
+              <span>guards</span>  no_pricing, cite_sources{"\n"}
+              <span>approve</span> email.send → sales lead
+            </code>
+          </pre>
+        </Sheet>
+      );
+    case "plan":
+      return (
+        <Sheet title="Plan" meta="Read before it runs">
+          <ol className={s.plan}>
+            {PLAN.map((p, i) => (
+              <li key={p.t} data-kind={p.k} data-shown={at(t, 1 + i * 3)}>
+                <span className={s.planK}>{p.k === "Person" ? "Sales lead" : p.k}</span>
+                <span className={s.planT}>{p.t}</span>
+                <span className={s.planApps}>
+                  {p.apps.map((a) => (
+                    <Mark key={a} mk={a} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Sheet>
+      );
+    case "tools":
+      return (
+        <Sheet title="Connections" meta="Only what this agent needs">
+          <ul className={s.tools}>
+            {TOOLS.map((tool, i) => (
+              <li key={tool.name} data-on={(tool.on && at(t, 1 + i * 2)) || undefined} data-off={!tool.on || undefined}>
+                <Mark mk={tool.mk} size={15} />
+                <span className={s.toolName}>
+                  <b>{tool.name}</b>
+                  <small>{tool.scope}</small>
+                </span>
+                <span className={s.toggle} />
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      );
+    case "permissions":
+      return (
+        <Sheet title="Policy" meta="Checked on every call">
+          <table className={s.perms}>
+            <tbody>
+              {PERMS.map((p, i) => (
+                <tr key={p.scope} data-shown={at(t, 1 + i * 3)} data-verdict={p.verdict}>
+                  <td>
+                    <code>{p.scope}</code>
+                  </td>
+                  <td className={s.permApp}>
+                    <Mark mk={p.mk} />
+                    {p.app}
+                  </td>
+                  <td>
+                    <span className={s.verdict}>{p.note}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Sheet>
+      );
+    case "record":
+      return (
+        <Sheet title="Audit log" meta="run_7f3a91">
+          <ol className={s.log}>
+            {LOG.map(([time, kind, text], i) => (
+              <li key={time + kind} data-kind={kind} data-shown={at(t, 1 + i * 2)}>
+                <time>{time}</time>
+                <span>{kind}</span>
+                {text}
+              </li>
+            ))}
+          </ol>
+        </Sheet>
+      );
+    default:
+      return null;
+  }
+}
 
 export function IntelligenceEngine() {
   const root = useRef<HTMLDivElement>(null);
@@ -146,11 +409,14 @@ export function IntelligenceEngine() {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [still, setStill] = useState(false);
+  // The stage on its way out, kept for its crossfade.
+  const [leaving, setLeaving] = useState<number | null>(null);
   const visible = useRef(false);
   const played = useRef(false);
   const state = useRef({ stage: 0, t: 0 });
 
   const go = useCallback((i: number, tick: number) => {
+    if (i !== state.current.stage) setLeaving(state.current.stage);
     state.current = { stage: i, t: tick };
     setStage(i);
     setT(tick);
@@ -161,6 +427,7 @@ export function IntelligenceEngine() {
       setStill(true);
       setPlaying(false);
       go(STAGES.length - 1, 999);
+      setLeaving(null);
       return;
     }
     const el = root.current;
@@ -189,6 +456,12 @@ export function IntelligenceEngine() {
     return () => clearInterval(id);
   }, [playing, still, go]);
 
+  useEffect(() => {
+    if (leaving === null) return;
+    const id = setTimeout(() => setLeaving(null), 420);
+    return () => clearTimeout(id);
+  }, [leaving]);
+
   const pick = (i: number) => {
     setPlaying(false);
     go(i, 999);
@@ -203,10 +476,38 @@ export function IntelligenceEngine() {
   };
 
   const cur = STAGES[stage];
-  const approved = stage > 6 || (stage === 6 && t >= APPROVE_AT);
+  const approved = stage > EXEC_I || (stage === EXEC_I && t >= APPROVE_AT);
   const done = stage === STAGES.length - 1;
-  const holding = stage === 6 && !approved;
-  const calls = stage < 6 ? 0 : stage > 6 ? 5 : EXEC.filter((_, i) => t >= execAt(i) && (i < 3 || approved)).length;
+  const holding = stage === EXEC_I && !approved;
+
+  const rowState = (i: number): "queued" | "running" | "hold" | "done" => {
+    if (i < stage || (i === stage && t >= STAGES[i].ticks - 1)) return "done";
+    if (i > stage) return "queued";
+    return holding ? "hold" : "running";
+  };
+  const kidState = (k: (typeof KIDS)[number]): "queued" | "running" | "hold" | "done" => {
+    if (stage > EXEC_I) return "done";
+    if (stage < EXEC_I || t < k.from) return "queued";
+    if (t >= k.to) return "done";
+    return k.hold ? "hold" : "running";
+  };
+  const progress = (i: number) => (i < stage ? 1 : i > stage ? 0 : Math.min(1, (t + 1) / STAGES[i].ticks));
+  const kidProgress = (k: (typeof KIDS)[number]) => (stage > EXEC_I ? 1 : stage < EXEC_I || t < k.from ? 0 : Math.min(1, (t - k.from + 1) / Math.max(1, k.to - k.from)));
+  const status = done ? "Completed · 1m 34s" : holding ? "Waiting for a person" : playing ? "Running" : "Paused";
+
+  const playBtn = (cls: string) => (
+    <button type="button" className={cls} onClick={toggle} aria-label={playing ? "Pause the example run" : "Play the example run"} hidden={still}>
+      {playing ? (
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3 1.8 10 6l-7 4.2z" fill="currentColor" />
+        </svg>
+      )}
+    </button>
+  );
 
   return (
     <div
@@ -235,384 +536,132 @@ export function IntelligenceEngine() {
             ) : (
               <i className={s.spin} aria-hidden="true" />
             )}
-            {done ? "Completed" : holding ? "Waiting for a person" : playing ? "Running" : "Paused"}
+            {status}
           </span>
         </span>
       </div>
 
       <div className={s.body}>
-        {/* Objective: always visible, the sentence everything comes from. */}
-        <div className={s.objective} aria-hidden="true">
-          <p className={s.label}>Objective</p>
-          <p className={s.objText}>{OBJECTIVE}</p>
-          <p className={s.by}>
-            <span className={s.avatar}>OP</span> Operations lead
-          </p>
-          <div className={s.ctx} data-shown={stage >= 1 || undefined}>
-            <p className={s.label}>Understood as</p>
-            <dl>
-              {INTERPRET.map((r) => (
-                <div key={r.k}>
-                  <dt>{r.k}</dt>
-                  <dd>{r.v}</dd>
-                </div>
-              ))}
-            </dl>
+        {/* The run's trace: one row per stage, each a way to jump to it. */}
+        <div className={s.trace}>
+          <div className={s.traceHead}>
+            <span className={s.root}>
+              <b>Trigger</b> Demo form · Bellweir Logistics <time>14:02:07</time>
+            </span>
+            {playBtn(s.playSm)}
           </div>
+          <div className={`${s.row} ${s.axis}`} aria-hidden="true">
+            <span className={s.axisLead}>Step</span>
+            <span className={s.track}>
+              {AXIS.map(([label, sec]) => (
+                <span key={label} style={{ "--x": x(sec) } as CSSProperties}>
+                  {label}
+                </span>
+              ))}
+              <em className={s.axisBreak} style={{ "--x": 0.64 } as CSSProperties} />
+            </span>
+            <span className={s.dur}>Time</span>
+          </div>
+          <ol className={s.stages} aria-label="Stages of the run">
+            {STAGES.map((st, i) => {
+              const state = rowState(i);
+              return (
+                <li key={st.id} data-state={state}>
+                  <button type="button" onClick={() => pick(i)} aria-label={st.name} aria-current={i === stage ? "step" : undefined} className={s.row}>
+                    <span className={s.state}>
+                      <StateIcon st={state} />
+                    </span>
+                    <span className={s.rName}>{st.name}</span>
+                    <span className={s.rMarks}>
+                      {st.id === "objective" ? (
+                        <span className={s.person}>OP</span>
+                      ) : (
+                        st.marks.map((m) => <Mark key={m} mk={m} size={11} />)
+                      )}
+                    </span>
+                    <span className={s.track}>
+                      {st.span[1] > st.span[0] && (
+                        <i style={{ "--a": x(st.span[0]), "--w": x(st.span[1]) - x(st.span[0]), "--p": progress(i) } as CSSProperties} data-hold={st.id === "execute" || undefined} />
+                      )}
+                      {st.id === "outcome" && state === "done" && <b className={s.pin} style={{ "--a": x(st.span[0]) } as CSSProperties} />}
+                    </span>
+                    <span className={s.dur}>{state === "done" ? st.dur : state === "queued" ? "Queued" : state === "hold" ? "Waiting" : "Running"}</span>
+                  </button>
+                  {st.id === "execute" && (
+                    <ul className={s.kids} aria-hidden="true">
+                      {KIDS.map((k) => {
+                        const ks = kidState(k);
+                        return (
+                          <li key={k.name} data-state={ks} className={s.row}>
+                            <span className={s.state}>
+                              <StateIcon st={ks} />
+                            </span>
+                            <span className={s.rName}>{k.name}</span>
+                            <span className={s.rMarks}>
+                              {k.marks.map((m) => (
+                                <Mark key={m} mk={m} size={11} />
+                              ))}
+                            </span>
+                            <span className={s.track}>
+                              <i style={{ "--a": x(k.span[0]), "--w": x(k.span[1]) - x(k.span[0]), "--p": kidProgress(k) } as CSSProperties} data-wait={k.hold || undefined} />
+                            </span>
+                            <span className={s.dur}>{ks === "done" ? k.dur : ks === "queued" ? "Queued" : ks === "hold" ? "Waiting" : "Running"}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
 
-        {/* The scene for the current stage. */}
-        <div className={s.scene} aria-hidden="true" key={cur.id} data-stage={cur.id}>
+        {/* The work, as it happens. */}
+        <div className={s.well} aria-hidden="true">
           <div className={s.sceneTop}>
             <p className={s.sceneHead}>{cur.name}</p>
-            <span className={s.sceneMeta}>{META[cur.id]}</span>
+            {cur.id === "outcome" && (
+              <span className={s.sceneMeta} data-alt="">
+                {cur.meta}
+              </span>
+            )}
+            {cur.id === "outcome" ? (
+              <span className={s.landed}>
+                <span data-on={at(t, 2)}>
+                  <Mark mk="gmail" size={11} />
+                  Reply sent
+                </span>
+                <span data-on={at(t, 10)}>
+                  <Mark mk="googlecalendar" size={11} />
+                  Call booked
+                </span>
+                <span data-on={at(t, 6)}>
+                  <Mark mk="hubspot" size={11} />
+                  Deal opened
+                </span>
+              </span>
+            ) : (
+              <span className={s.sceneMeta}>{cur.meta}</span>
+            )}
           </div>
-
-          {cur.id === "objective" && (
-            <div className={s.composer}>
-              <p className={s.composerText}>{OBJECTIVE}</p>
-              <div className={s.composerFoot}>
-                <span className={s.composerCtx}>
-                  <Mark logo="hubspot" />
-                  <Mark logo="notion" />
-                  <Mark logo="googlecalendar" />
-                  <em>Workspace context</em>
-                </span>
-                <span className={s.run} data-pressed={at(t, 8)}>
-                  Plan it <kbd>↵</kbd>
-                </span>
+          <div className={s.stage}>
+            {leaving !== null && leaving !== stage && (
+              <div className={s.scene} data-role="out" key={`out-${STAGES[leaving].id}`}>
+                <Scene id={STAGES[leaving].id} t={999} playing={false} still />
               </div>
+            )}
+            <div className={s.scene} data-stage={cur.id} key={cur.id}>
+              <Scene id={cur.id} t={t} playing={playing} still={still} />
             </div>
-          )}
-          {cur.id === "objective" && (
-            <div className={s.recent}>
-              <p className={s.label}>Recent runs of this agent</p>
-              <ol>
-                {RECENT.map(([id, who, result, time]) => (
-                  <li key={id}>
-                    <code>{id}</code>
-                    <span>{who}</span>
-                    <em>{result}</em>
-                    <time>{time}</time>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
-          {cur.id === "interpret" && (
-            <dl className={s.kv}>
-              {INTERPRET.map((r, i) => (
-                <div key={r.k} data-shown={at(t, 2 + i * 4)} data-tone={r.tone}>
-                  <dt>{r.k}</dt>
-                  <dd>
-                    {r.logo && <Mark logo={r.logo} />}
-                    {r.v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {cur.id === "interpret" && (
-            <pre className={s.spec} data-shown={at(t, 18)}>
-              <code>
-                <span>trigger</span>  form.submitted(&quot;Book a demo&quot;){"\n"}
-                <span>done</span>     email.sent + (call.booked | lead.declined){"\n"}
-                <span>guards</span>   no_pricing, cite_sources{"\n"}
-                <span>approve</span>  email.send → sales lead
-              </code>
-            </pre>
-          )}
-
-          {cur.id === "retrieve" && (
-            <div className={s.records}>
-              <article className={s.rec} data-app="hubspot" data-shown={at(t, 2)}>
-                <div className={s.cardHead}>
-                  <Mark logo="hubspot" />
-                  <b>HubSpot</b>
-                  <span>Contact</span>
-                  <em>Read</em>
-                </div>
-                <div className={s.contact}>
-                  <span className={s.hsAv}>DO</span>
-                  <span>
-                    <b>Dana Ortiz</b>
-                    <small>Head of Operations · Bellweir Logistics</small>
-                  </span>
-                </div>
-                <dl className={s.props}>
-                  <div>
-                    <dt>Lifecycle stage</dt>
-                    <dd>Lead</dd>
-                  </div>
-                  <div>
-                    <dt>Company size</dt>
-                    <dd>50–200</dd>
-                  </div>
-                  <div>
-                    <dt>Open deals</dt>
-                    <dd>None</dd>
-                  </div>
-                  <div>
-                    <dt>Contact owner</dt>
-                    <dd>Unassigned</dd>
-                  </div>
-                </dl>
-              </article>
-              <article className={s.rec} data-app="notion" data-shown={at(t, 7)}>
-                <div className={s.cardHead}>
-                  <Mark logo="notion" />
-                  <b>Notion</b>
-                  <span>Sales playbook / Qualification</span>
-                  <em>Read</em>
-                </div>
-                <div className={s.page}>
-                  <b>Qualification</b>
-                  <p>
-                    <mark>Mid-market fit: 50–500 staff, ops-heavy teams.</mark>
-                  </p>
-                  <p>Never quote price before discovery.</p>
-                </div>
-              </article>
-              <article className={s.rec} data-app="calendar" data-shown={at(t, 12)}>
-                <div className={s.cardHead}>
-                  <Mark logo="googlecalendar" />
-                  <b>Calendar</b>
-                  <span>AE West · Thu 17</span>
-                  <em>Read</em>
-                </div>
-                <ol className={s.slots}>
-                  <li>
-                    <time>9:00</time>
-                    <span data-busy="">Pipeline review</span>
-                  </li>
-                  <li>
-                    <time>10:30</time>
-                    <span data-pick="">Free · 30 min</span>
-                  </li>
-                  <li>
-                    <time>13:00</time>
-                    <span>Free · 30 min</span>
-                  </li>
-                </ol>
-              </article>
-            </div>
-          )}
-
-          {cur.id === "plan" && (
-            <ol className={s.plan}>
-              {PLAN.map((p, i) => (
-                <li key={p.t} data-kind={p.k} data-shown={at(t, 2 + i * 4)}>
-                  <span className={s.planIc} aria-hidden="true">
-                    {p.k === "Person" ? "SL" : p.k === "Model" ? (
-                      <svg viewBox="0 0 16 16" className={s.ic}>
-                        <path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l1.6 1.6M10.2 10.2l1.6 1.6M11.8 4.2l-1.6 1.6M5.8 10.2l-1.6 1.6" />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 16 16" className={s.ic}>
-                        <path d="M9 2 4 9h4l-1 5 5-7H8z" />
-                      </svg>
-                    )}
-                  </span>
-                  <span className={s.planT}>{p.t}</span>
-                  <span className={s.planApps}>
-                    {p.apps.map((a) => (a === "slack" ? <Mark key={a} slack /> : <Mark key={a} logo={a} />))}
-                  </span>
-                  <span className={s.planK}>{p.k}</span>
-                </li>
-              ))}
-            </ol>
-          )}
-
-          {cur.id === "tools" && (
-            <ul className={s.tools}>
-              {TOOLS.map((tool, i) => (
-                <li key={tool.name} data-on={(tool.on && at(t, 3 + i * 2)) || undefined} data-off={(!tool.on && at(t, 12)) || undefined}>
-                  <Mark logo={tool.logo} slack={tool.slack} size={16} />
-                  <span className={s.toolName}>
-                    <b>{tool.name}</b>
-                    <small>{tool.scope}</small>
-                  </span>
-                  <span className={s.toggle} />
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {cur.id === "permissions" && (
-            <table className={s.perms}>
-              <tbody>
-                {PERMS.map((p, i) => (
-                  <tr key={p.scope} data-shown={at(t, 2 + i * 4)} data-verdict={p.verdict}>
-                    <td>
-                      <code>{p.scope}</code>
-                    </td>
-                    <td className={s.permApp}>
-                      <Mark logo={p.logo} />
-                      {p.app}
-                    </td>
-                    <td>
-                      <span className={s.verdict}>{p.note}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-          {cur.id === "execute" && (
-            <ol className={s.exec}>
-              {EXEC.map((e, i) => {
-                const shown = t >= execAt(i) && (i < 3 || approved);
-                const isHold = e.hold && !approved;
-                return (
-                  <li
-                    key={e.call}
-                    data-shown={shown || undefined}
-                    data-hold={(e.hold && shown && isHold) || undefined}
-                    data-ok={(shown && !isHold) || undefined}
-                    style={{ "--a": e.a, "--w": e.w } as CSSProperties}
-                  >
-                    <span className={s.tick} />
-                    <code>{e.call}</code>
-                    <span className={s.bar}>
-                      <i />
-                    </span>
-                    <span className={s.out}>{e.hold ? (approved ? `Approved · ${e.dur}` : e.out) : `${e.out} · ${e.dur}`}</span>
-                    {e.hold && shown && (
-                      <span className={s.approval} data-approved={approved || undefined}>
-                        <SlackMark size={13} />
-                        <span className={s.apText}>
-                          <b>#sales-approvals</b> Send the reply to Dana Ortiz?
-                        </span>
-                        <span className={s.apBtn}>{approved ? "Approved by sales lead" : "Approve"}</span>
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-
-          {cur.id === "record" && (
-            <ol className={s.log}>
-              {LOG.map(([time, kind, text], i) => (
-                <li key={time + kind} data-kind={kind} data-shown={at(t, 1 + i * 3)}>
-                  <time>{time}</time>
-                  <span>{kind}</span>
-                  {text}
-                </li>
-              ))}
-            </ol>
-          )}
-
-          {cur.id === "outcome" && (
-            <div className={s.outcome}>
-              <ul>
-                <li data-shown={at(t, 2)} data-app="gmail">
-                  <div className={s.cardHead}>
-                    <Mark logo="gmail" />
-                    <b>Reply sent</b>
-                    <em>Gmail</em>
-                  </div>
-                  <p className={s.oMain}>Re: Demo request</p>
-                  <p className={s.oSnip}>Hi Dana, thanks for reaching out. Teams your size usually start with support triage…</p>
-                  <p>To Dana Ortiz · 2 sources · approved by the sales lead</p>
-                </li>
-                <li data-shown={at(t, 6)} data-app="calendar">
-                  <div className={s.cardHead}>
-                    <Mark logo="googlecalendar" />
-                    <b>Call booked</b>
-                    <em>Calendar</em>
-                  </div>
-                  <p className={s.oEvent}>
-                    <b>Bellweir Logistics · Discovery</b>
-                    Thu 17 · 10:30 – 11:00
-                  </p>
-                  <p className={s.oSnip}>Dana Ortiz, AE West · video link added</p>
-                  <p>Booked inside AE West&apos;s open hours</p>
-                </li>
-                <li data-shown={at(t, 10)} data-app="hubspot">
-                  <div className={s.cardHead}>
-                    <Mark logo="hubspot" />
-                    <b>Deal opened</b>
-                    <em>HubSpot</em>
-                  </div>
-                  <p className={s.oMain}>Bellweir Logistics</p>
-                  <ol className={s.pipe} aria-hidden="true">
-                    <li>Lead</li>
-                    <li data-on="">Discovery</li>
-                    <li>Proposal</li>
-                    <li>Closed</li>
-                  </ol>
-                  <p>Owner AE West · run attached to the deal</p>
-                </li>
-              </ul>
-              <p className={s.receipt} data-shown={at(t, 14)}>
-                <Check />7 steps · 1 approval · 0 policy exceptions
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Plain English: what is happening, for anyone. */}
-        <div className={s.plain}>
-          <p className={s.label}>In plain English</p>
-          <p className={s.plainText} aria-live={playing ? "off" : "polite"}>
-            {cur.plain}
-          </p>
-          <dl className={s.stats} aria-hidden="true">
-            <div>
-              <dt>Tool calls</dt>
-              <dd>{calls}</dd>
-            </div>
-            <div>
-              <dt>Approvals</dt>
-              <dd>{approved ? 1 : 0}</dd>
-            </div>
-            <div>
-              <dt>Exceptions</dt>
-              <dd>0</dd>
-            </div>
-            <div>
-              <dt>Started</dt>
-              <dd>14:02:07</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
 
+      {/* Phones: the trace gives way to a progress line (a picture, not
+          controls) and two full-size buttons that step through the run. */}
       <div className={s.rail}>
-        <button type="button" className={s.play} onClick={toggle} aria-label={playing ? "Pause the example run" : "Play the example run"} hidden={still}>
-          {playing ? (
-            <svg viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M3 1.8 10 6l-7 4.2z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
-        <ol className={s.stages} aria-label="Stages of the run">
-          {STAGES.map((st, i) => (
-            <li key={st.id}>
-              <button
-                type="button"
-                onClick={() => pick(i)}
-                aria-current={i === stage ? "step" : undefined}
-                data-past={i < stage || undefined}
-                style={{ "--p": i === stage ? Math.min(1, t / st.ticks) : i < stage ? 1 : 0 } as CSSProperties}
-              >
-                <span>{st.name}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        {/* Phone only: the nine segments are too narrow to tap, so they become a
-            progress line (a picture, not controls) and two full-size buttons
-            step through the run. */}
+        {playBtn(s.play)}
         <ol className={s.dots} aria-hidden="true">
           {STAGES.map((st, i) => (
             <li key={st.id} data-past={i < stage || undefined} style={{ "--p": i === stage ? Math.min(1, t / st.ticks) : i < stage ? 1 : 0 } as CSSProperties} />
