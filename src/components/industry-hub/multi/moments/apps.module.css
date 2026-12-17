@@ -1,0 +1,32 @@
+.app {
+  --u-bg: #f4f8f9;
+  --u-ink: #0d2f3f;
+  --u-soft: #4f6470;
+  --u-line: rgb(13 47 63 / 0.1);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.loc { color: var(--u-soft); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; }
+.grid { display: grid; grid-template-columns: 88px repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; padding: 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.row { display: contents; }
+.day { font-size: 0.75rem; color: var(--u-soft); text-align: center; }
+.cName { font-weight: 600; align-self: center; }
+.cell { display: grid; place-items: center; min-height: 44px; border-radius: 6px; background: #e3f1f2; color: #0a4f54; font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell[data-full] { background: #0d2f3f; color: #fff; }
+.cell[data-hit] { background: #0d2f3f; color: #fff; box-shadow: 0 0 0 2px #f2a65a; animation: full 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 1000ms both; }
+@keyframes full { from { background: #e3f1f2; color: #0a4f54; } }
+.log { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-width: 0; }
+.lh { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 4px; }
+.ev { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid var(--u-line); }
+.dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #0b6e74; }
+
+@container moment (max-width: 600px) {
+  .loc { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding: 10px; gap: 10px; }
+  .grid { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); padding: 8px; gap: 4px; }
+  .day:nth-child(-n + 4), .row > .cell:nth-child(-n + 4) { display: none; }
+  .cell { min-height: 36px; }
+  .cName { font-size: 0.75rem; }
+  .log { padding: 8px 12px; gap: 4px; }
+  .ev { padding: 5px 0; }
+}

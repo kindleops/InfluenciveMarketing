@@ -1,0 +1,43 @@
+.app {
+  --u-bg: #f4f8f9;
+  --u-ink: #0d2f3f;
+  --u-soft: #4f6470;
+  --u-line: rgb(13 47 63 / 0.1);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.loc { font-weight: 550; }
+.vs { font-size: 0.75rem; color: var(--u-soft); }
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; }
+.kpi, .chart, .test { padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); min-width: 0; }
+.kpi { display: grid; gap: 2px; }
+.kl { font-size: 0.75rem; color: var(--u-soft); }
+.kpi b { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: 0.75rem; color: var(--u-soft); }
+.chart { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; }
+.ch { font-size: 0.75rem; color: var(--u-soft); margin-bottom: 8px; }
+.bars { flex: 1; display: flex; align-items: flex-end; gap: 10px; min-height: 60px; border-bottom: 1px solid var(--u-line); }
+.bar { flex: 1; border-radius: 3px 3px 0 0; background: #3c9fb3; }
+.bar:last-child { background: #0b6e74; }
+.test { display: flex; flex-direction: column; gap: 8px; }
+.tH { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.v { display: grid; gap: 3px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--u-line); color: var(--u-soft); }
+.v[data-on] { background: #e3f1f2; border-color: #9fcbcf; color: var(--u-ink); }
+.vName { font-weight: 600; color: var(--u-ink); }
+.v b { font-size: 1.125rem; }
+.tFoot { margin-top: auto; font-size: 0.75rem; color: var(--u-soft); }
+
+@container moment (max-width: 760px) {
+  .vs { display: none; }
+}
+@container moment (max-width: 600px) {
+  .loc { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 10px; gap: 10px; }
+  .kpis { gap: 6px; }
+  .kpi { padding: 8px; }
+  .kpi b { font-size: 1.125rem; }
+  .chart { padding: 8px 10px; }
+  .test { padding: 8px 10px; gap: 6px; }
+  .v:not([data-on]), .tFoot { display: none; }
+  .v { padding: 6px 10px; }
+}

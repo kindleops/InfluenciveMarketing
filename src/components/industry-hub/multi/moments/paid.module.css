@@ -1,0 +1,47 @@
+.app {
+  --u-bg: #f4f8f9;
+  --u-ink: #0d2f3f;
+  --u-soft: #4f6470;
+  --u-line: rgb(13 47 63 / 0.1);
+  --u-accent: #0b6e74;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.sub { color: var(--u-soft); }
+.fund { font-size: 0.75rem; color: var(--u-soft); }
+.fund b { color: var(--u-ink); font-weight: 650; }
+.body { display: flex; flex-direction: column; gap: 12px; padding: 14px; min-height: 0; }
+.rule { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.rule b { display: block; font-weight: 600; }
+.rule small { font-size: 0.75rem; color: var(--u-soft); }
+.toggle { position: relative; flex: none; width: 36px; height: 20px; border-radius: 999px; background: #0b6e74; }
+.knob { position: absolute; top: 2px; left: 18px; width: 16px; height: 16px; border-radius: 50%; background: #fff; animation: knob 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms both; }
+@keyframes knob { from { left: 2px; } }
+.table { padding: 6px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.th, .row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) 96px; gap: 14px; align-items: center; }
+.th { padding: 8px 0; font-size: 0.75rem; color: var(--u-soft); border-bottom: 1px solid var(--u-line); }
+.th span:last-child, .budget { text-align: right; justify-self: end; }
+.row { padding: 10px 0; border-top: 1px solid var(--u-line); }
+.row:nth-child(2) { border-top: 0; }
+.name { font-weight: 600; }
+.seats { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.track { flex: 1; height: 8px; border-radius: 4px; background: #e6eef0; overflow: hidden; }
+.fill { display: block; height: 100%; background: #3c9fb3; }
+.row[data-wait] .seats { color: #6b4708; }
+.budget { font-weight: 650; font-variant-numeric: tabular-nums; }
+.note { font-size: 0.8125rem; color: var(--u-soft); margin-top: auto; }
+
+@container moment (max-width: 760px) {
+  .sub { display: none; }
+}
+@container moment (max-width: 600px) {
+  .fund { display: none; }
+  .body { padding: 10px; gap: 8px; }
+  .rule { padding: 8px 10px; }
+  .rule small { display: none; }
+  .table { padding: 4px 10px; }
+  .th, .row { grid-template-columns: minmax(0, 1fr) 60px 64px; gap: 8px; }
+  .th span:nth-child(2) { font-size: 0; }
+  .th span:nth-child(2)::after { content: "Seats"; font-size: 0.75rem; }
+  .track { display: none; }
+  .row { padding: 8px 0; }
+}

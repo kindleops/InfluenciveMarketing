@@ -1,0 +1,41 @@
+.app {
+  --u-bg: #f4f8f9;
+  --u-ink: #0d2f3f;
+  --u-soft: #4f6470;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.call { display: flex; flex-direction: column; min-height: 0; padding: 14px 18px; background: #fff; border-right: 1px solid rgb(13 47 63 / 0.1); }
+.cHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #e3f1f2; color: #0a5b60; font-weight: 600; font-size: 0.75rem; }
+.time { font-size: 0.75rem; color: var(--u-soft); white-space: nowrap; }
+.why { margin-top: 8px; font-size: 0.75rem; color: var(--u-soft); }
+.lines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; font-size: 0.875rem; line-height: 1.5; }
+.who { font-size: 0.75rem; color: var(--u-soft); padding-top: 2px; }
+.lines li[data-who="Agent"] span:last-child { color: #0a4f54; }
+.side { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; min-width: 0; }
+.h { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); }
+.kid { display: flex; align-items: center; gap: 10px; }
+.kid b { display: block; font-weight: 650; }
+.kid small { font-size: 0.75rem; color: var(--u-soft); }
+.mono { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fbe3cd; color: #7a3d0c; font-weight: 700; }
+.facts { margin: 0; padding: 4px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(13 47 63 / 0.1); }
+.facts div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgb(13 47 63 / 0.08); }
+.facts div:first-child { border-top: 0; }
+.facts dt { color: var(--u-soft); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.booked { display: flex; gap: 10px; align-items: flex-start; margin-top: auto; padding: 10px 12px; border-radius: 10px; background: #e3f1f2; }
+.booked b { display: block; font-weight: 600; }
+.booked small { font-size: 0.75rem; color: #24474f; }
+
+@container moment (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .call { border-right: 0; border-bottom: 1px solid rgb(13 47 63 / 0.1); padding: 10px 12px; }
+  .why, .time { display: none; }
+  .lines { margin-top: 8px; gap: 6px; }
+  .lines li { grid-template-columns: 44px minmax(0, 1fr); font-size: 0.8125rem; }
+  .lines li:nth-child(3) { display: none; }
+  .side { padding: 10px 12px; gap: 8px; }
+  .h, .kid { display: none; }
+  .facts div:nth-child(2) { display: none; }
+}
