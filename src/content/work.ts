@@ -176,7 +176,7 @@ export type ClientWork = WorkBase & {
 
 export type WorkItem = (WorkBase & { kind: "product" | "internal" | "showcase" | "concept" }) | ClientWork;
 
-/** How each kind is labelled wherever an entry appears. Honest first. */
+/** How each kind is labeled wherever an entry appears. Honest first. */
 export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: string; note: string; measure: string }> = {
   product: {
     label: "Own product",
@@ -258,11 +258,11 @@ export const allWork: WorkItem[] = [
     disciplines: ["Engineering", "SEO", "Automation", "Accessibility"],
     duration: "Ongoing · maintained in its own repository",
     summary:
-      "The site you are reading, and the operating system behind it: a typed content registry that refuses to publish thin pages, an intake that saves every brief before notifying anyone, a CRM with provenance-labelled qualification, versioned proposals behind approval, and a tenant-isolated client portal for delivery.",
+      "The site you are reading, and the operating system behind it: a typed content registry that refuses to publish thin pages, an intake that saves every brief before notifying anyone, a CRM with provenance-labeled qualification, versioned proposals behind approval, and a tenant-isolated client portal for delivery.",
     metaDescription:
       "How this site and its operating system are built: Next.js 16, a content publish gate, a saved-first intake, CRM, versioned proposals and a tenant-isolated client portal.",
     challenge:
-      "A studio that sells software, automation and growth work should be able to show its own. We wanted a site where the structure enforces the rules we write for clients: no thin pages, no unlabelled example data, no form that quietly loses a lead, and accessibility checked by tests rather than by eye. This page describes what is in the source, and every claim on it points to a file you could read. It makes no claim about traffic, rankings or revenue.",
+      "A studio that sells software, automation and growth work should be able to show its own. We wanted a site where the structure enforces the rules we write for clients: no thin pages, no unlabeled example data, no form that quietly loses a lead, and accessibility checked by tests rather than by eye. This page describes what is in the source, and every claim on it points to a file you could read. It makes no claim about traffic, rankings or revenue.",
     approach: [
       {
         step: "Model the content",
@@ -275,7 +275,7 @@ export const allWork: WorkItem[] = [
           "A quality gate runs over each page before it can render: a word minimum per page type, a meta title of at most 60 characters, a description between 110 and 165, at least three FAQs on commercial pages, and stricter rules for answers and research.",
       },
       {
-        step: "Show the work, labelled",
+        step: "Show the work, labeled",
         detail:
           "The automation theater replays example flows across recreated screens of third-party tools. Every value on screen is marked as an example, playback stops when it scrolls out of view, and with reduced motion each flow is shown complete and still.",
       },
@@ -364,13 +364,13 @@ export const allWork: WorkItem[] = [
       "The product has matured faster than the brand. The website explains features instead of value, every page is a one-off, and the sales deck carries the narrative the site should.",
     approach: [
       { step: "Diagnose", detail: "Customer interviews, win/loss analysis and a competitive narrative audit." },
-      { step: "Architect", detail: "Positioning, messaging hierarchy and a sitemap organised around buyer intent." },
+      { step: "Architect", detail: "Positioning, messaging hierarchy and a sitemap organized around buyer intent." },
       { step: "Design", detail: "Identity system and a modular page library built for the CMS." },
       { step: "Build", detail: "Headless site with performance budgets, analytics and experimentation baked in." },
     ],
     system: [
       { name: "Positioning architecture", detail: "Category, value and proof — one source for every team." },
-      { name: "Identity system", detail: "Type, colour, motion and layout principles, codified as tokens." },
+      { name: "Identity system", detail: "Type, color, motion and layout principles, codified as tokens." },
       { name: "Design system in code", detail: "The same components power the site, decks and product marketing." },
       { name: "Conversion paths", detail: "Intent-specific journeys for each buyer profile." },
     ],
@@ -393,7 +393,7 @@ export const allWork: WorkItem[] = [
     summary:
       "For companies spending more to grow less. We rebuild measurement first, then connect acquisition, landing experience and lifecycle into one system that learns every week.",
     challenge:
-      "Acquisition costs are rising, attribution disagrees with itself, and landing pages are rebuilt for every campaign. Each channel is optimised in isolation, so the whole underperforms.",
+      "Acquisition costs are rising, attribution disagrees with itself, and landing pages are rebuilt for every campaign. Each channel is optimized in isolation, so the whole underperforms.",
     approach: [
       { step: "Diagnose", detail: "Tracking audit, cohort economics and a channel-by-channel contribution model." },
       { step: "Architect", detail: "Measurement plan, server-side tracking and a unified attribution view." },
@@ -403,8 +403,8 @@ export const allWork: WorkItem[] = [
     system: [
       { name: "Measurement layer", detail: "Server-side events, clean conversion signals and one source of truth." },
       { name: "Landing system", detail: "A component library for launching tested pages in hours, not weeks." },
-      { name: "Experiment engine", detail: "Hypothesis backlog, prioritisation and a shared results library." },
-      { name: "Lifecycle flows", detail: "Onboarding, activation and win-back sequences tied to behaviour." },
+      { name: "Experiment engine", detail: "Hypothesis backlog, prioritization and a shared results library." },
+      { name: "Lifecycle flows", detail: "Onboarding, activation and win-back sequences tied to behavior." },
     ],
     signals: ["Blended CAC", "Conversion rate by entry path", "Payback period", "Experiment velocity"],
     metaDescription:
@@ -457,13 +457,13 @@ export const allWork: WorkItem[] = [
     challenge:
       "Years of shipping have left inconsistent patterns, slow onboarding and a design debt that makes every release harder. Customers value the product but struggle to use it.",
     approach: [
-      { step: "Diagnose", detail: "Usability research, behavioural analytics and a pattern inventory." },
+      { step: "Diagnose", detail: "Usability research, behavioral analytics and a pattern inventory." },
       { step: "Architect", detail: "Information architecture and the core flows that define value." },
       { step: "Design", detail: "A token-based design system and high-fidelity key journeys." },
       { step: "Build", detail: "Production components delivered alongside your engineering team." },
     ],
     system: [
-      { name: "Experience architecture", detail: "Navigation and flows organised around jobs, not features." },
+      { name: "Experience architecture", detail: "Navigation and flows organized around jobs, not features." },
       { name: "Design system", detail: "Tokens, components and documentation shared by design and code." },
       { name: "Onboarding", detail: "Guided first-run experience built around the first moment of value." },
       { name: "Component library", detail: "Accessible, tested front-end primitives ready for production." },

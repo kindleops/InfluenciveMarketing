@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { WORK_KIND, WORK_KIND_ORDER, work, workName, workOfKind, type WorkKind } from "@/content/work";
-import { WorkHero } from "@/components/hubs/WorkHero";
-import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
-import { WorkCover } from "@/components/work/Cover";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { WORK_KIND, WORK_KIND_ORDER, work, workName, workOfKind } from "@/content/work";
+import { Page } from "@/components/kit/Kit";
+import { Band, Close, Head, Hero } from "@/components/company/Kit";
+import { CatalogScene, type CatalogEntry } from "@/components/company/work/CatalogScene";
+import { Entries } from "@/components/company/work/Entries";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/blocks";
-import { Section } from "@/components/ui/Surface";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
-import styles from "./page.module.css";
 
 const description =
-  "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labelled by kind and evidence.";
+  "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labeled by kind and evidence.";
 
 export const metadata: Metadata = pageMetadata({ title: "Work: Own Products, Internal Builds, Concepts", description, path: "/work" });
 
@@ -25,56 +23,56 @@ const HEADING: Record<string, string> = {
   concept: "Engagement concepts",
 };
 
-/* Built work wears a solid tag, a concept a dashed one. */
-const look = (k: WorkKind) => (k === "concept" ? "concept" : k === "client" ? "client" : "built") as "built" | "concept" | "client";
-
+/** /work: the catalog as a window, then every entry by kind. */
 export default function WorkPage() {
   const groups = WORK_KIND_ORDER.map((kind) => ({ kind, items: workOfKind(kind) })).filter((g) => g.items.length);
+  const entries: CatalogEntry[] = groups
+    .flatMap((g) => g.items)
+    .map((w) => ({
+      slug: w.slug,
+      name: workName(w),
+      kind: WORK_KIND[w.kind].label,
+      look: w.kind === "concept" ? "concept" : "built",
+      stage: w.kind === "concept" ? "No client named" : w.duration,
+      archetype: w.archetype,
+      parts: w.system.slice(0, 5).map((x) => x.name),
+      measures: w.signals,
+      measuresLabel: w.kind === "concept" ? "Would measure" : "Checked",
+      shot: w.shots?.find((x) => x.form !== "mobile"),
+    }));
 
   return (
-    <>
+    <Page>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
-      <WorkHero
-        crumbs={[{ name: "Work", path: "/work" }]}
-        title={["What we build,", "labelled honestly."]}
+      <Hero
+        id="work-title"
+        label="Work"
+        title={["What we build,", "labeled honestly."]}
         lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."
-        entries={groups.flatMap((g) => g.items).map((w, i) => ({
-          slug: w.slug,
-          no: String(i + 1).padStart(2, "0"),
-          name: workName(w),
-          archetype: w.archetype,
-          label: WORK_KIND[w.kind].label,
-          look: look(w.kind),
-          disciplines: w.disciplines,
-          duration: w.duration,
-        }))}
-        legend={[...new Set<WorkKind>([...work.map((w) => w.kind), "client"])].map((k) => ({ label: WORK_KIND[k].label, look: look(k), note: WORK_KIND[k].note }))}
-      />
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "Every entry", href: `#work-${groups[0]?.kind ?? "product"}` }}
+      >
+        <CatalogScene entries={entries} />
+      </Hero>
 
-      {groups.map((g) => {
+      {groups.map((g, i) => {
         const id = `work-${g.kind}`;
         return (
-          <Section key={g.kind} tone="dark" labelledBy={id} spacing="tight">
-            <div className={styles.groupHead}>
-              <h2 id={id} className={styles.groupTitle}>
-                {HEADING[g.kind]} <span className={styles.count}>{String(g.items.length).padStart(2, "0")}</span>
-              </h2>
-              <p className={styles.note} data-reveal="fade">
-                {WORK_KIND[g.kind].note}
-              </p>
-            </div>
-            <div className={styles.list}>
-              {g.items.map((item, i) => (
-                <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" media={item.shots?.length ? <WorkCover item={item} /> : undefined} />
-              ))}
-            </div>
-          </Section>
+          <Band key={g.kind} id={`group-${g.kind}`} label={id} tight={i > 0}>
+            <Head id={id} title={`${HEADING[g.kind]} · ${String(g.items.length).padStart(2, "0")}`} lead={WORK_KIND[g.kind].note} side />
+            <Entries items={g.items} />
+          </Band>
         );
       })}
 
       <ProofSection />
-      <ProjectCTA />
-    </>
+      <Close
+        title="Have something worth building?"
+        lead="Tell us what you are building or trying to change: six short questions, plus optional detail."
+        primary={{ label: "Start a project", href: "/start" }}
+        secondary={{ label: "Plan it with the Project Architect", href: "/architect" }}
+      />
+    </Page>
   );
 }

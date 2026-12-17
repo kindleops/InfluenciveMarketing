@@ -90,7 +90,7 @@ const signpro: WorkItem = {
     {
       name: "An audit trail",
       detail:
-        "Every event on an agreement with its actor and time: created, uploaded, read and structured, party added, prepared, signed. An audit endpoint serves the same trail, with API calls labelled by user and key name.",
+        "Every event on an agreement with its actor and time: created, uploaded, read and structured, party added, prepared, signed. An audit endpoint serves the same trail, with API calls labeled by user and key name.",
       basis: "Run locally",
     },
     {
@@ -150,7 +150,7 @@ const signpro: WorkItem = {
     disclosure:
       "Every capture comes from a local run on synthetic data: fictional companies and people on reserved example domains, a sample contract between fictional parties, and a test-mode sandbox in which nothing is sent.",
     redactions: [
-      "Street addresses printed in the sample contract are covered with grey bars.",
+      "Street addresses printed in the sample contract are covered with gray bars.",
       "The analytics screen is not published: its figures carry no on-screen synthetic label.",
     ],
   },
@@ -206,7 +206,7 @@ const agntei: WorkItem = {
   disciplines: ["AI agents", "Engineering", "Automation", "Product design"],
   duration: "In development · used internally",
   summary:
-    "An operating system for an AI workforce: agents organised into companies, departments and teams, missions broken into dependent tasks, and human approval gates before anything consequential happens. Built and used internally; not offered publicly yet.",
+    "An operating system for an AI workforce: agents organized into companies, departments and teams, missions broken into dependent tasks, and human approval gates before anything consequential happens. Built and used internally; not offered publicly yet.",
   metaDescription:
     "AGNTEI, our own command center for an AI agent workforce: an org chart of agents, missions as dependency graphs and human approval gates, run locally.",
   challenge:
@@ -255,7 +255,7 @@ const agntei: WorkItem = {
       basis: "Run locally; no sessions were executed, so the panels read zero",
     },
     {
-      name: "One catalogue of tools",
+      name: "One catalog of tools",
       detail:
         "130 services grouped by category with each one’s sign-in method. Local MCP servers run in a sandbox behind a loopback bridge, and credentials stay in the operating system’s keychain or the provider’s own CLI.",
       basis: "Run locally; no service was connected",
@@ -285,7 +285,7 @@ const agntei: WorkItem = {
         "MCP servers sandboxed behind a loopback bridge",
       ],
     },
-    facts: ["About 1,300 API routes", "376 SQLite tables", "130 catalogued services", "About 756 test files"],
+    facts: ["About 1,300 API routes", "376 SQLite tables", "130 cataloged services", "About 756 test files"],
   },
   status: {
     line: "In development and used internally on one machine. Not offered publicly.",
@@ -303,7 +303,7 @@ const agntei: WorkItem = {
     shot(AG, "agntei-mission-cockpit-desktop", "The mission cockpit for an accessibility fix: three tasks in two waves, each paused, a timeline recording a governor pause, and the selected task’s status chain.", "A mission in two waves, paused by the governor."),
     shot(AG, "agntei-mission-cockpit-mobile", "The mission cockpit on a phone, with the plan’s task cards and their stage.", "The mission cockpit on a phone."),
     shot(AG, "agntei-review-center-desktop", "The Review Center with an empty approvals inbox and a safety matrix showing, for each provider, whether installing dependencies, network access, commits, push and deploy are enforced.", "The Review Center and its safety matrix."),
-    shot(AG, "agntei-connections-mcp-desktop", "The tools and MCP catalogue: 130 services in categories, with cards for services and their sign-in method.", "A catalogue of 130 services with their sign-in method."),
+    shot(AG, "agntei-connections-mcp-desktop", "The tools and MCP catalog: 130 services in categories, with cards for services and their sign-in method.", "A catalog of 130 services with their sign-in method."),
     shot(AG, "agntei-workforce-intelligence-desktop", "Workforce intelligence with zeroed panels for agents, sessions, tokens and cost, because no provider was configured.", "Workforce intelligence, reading zero in the run."),
     shot(AG, "agntei-work-overview-mobile", "The work overview on a phone: a pipeline from proposed to done with eight tasks queued.", "The work pipeline on a phone."),
     shot(AG, "agntei-world-desktop", "The world view in classic 2D mode, placing eight agents with their role and live state.", "Every agent placed with its live state."),
@@ -319,7 +319,7 @@ const agntei: WorkItem = {
       { title: "The floor", caption: "Eight agents across seven departments on a 24-hour timeline, each with what it is working on and what comes next.", shot: "agntei-workforce-floor-desktop" },
       { title: "Missions as dependency graphs", caption: "A mission holds tasks with dependencies and owned paths, run in isolated git worktrees and gated by human approval. Here the governor has paused new runs.", shot: "agntei-mission-cockpit-desktop", mobile: "agntei-mission-cockpit-mobile" },
       { title: "Authority per provider", caption: "An approvals inbox beside a safety matrix that decides, per provider, whether agents may install dependencies, use the network, commit, push or deploy.", shot: "agntei-review-center-desktop" },
-      { title: "One catalogue of tools", caption: "130 services grouped by category with each one’s sign-in method; local MCP servers run in a sandbox behind a loopback bridge.", shot: "agntei-connections-mcp-desktop" },
+      { title: "One catalog of tools", caption: "130 services grouped by category with each one’s sign-in method; local MCP servers run in a sandbox behind a loopback bridge.", shot: "agntei-connections-mcp-desktop" },
       { title: "Watching the workforce", caption: "Sessions, tokens, cost and capacity per provider, with the work pipeline beside it. The captured run executed no sessions.", shot: "agntei-workforce-intelligence-desktop", mobile: "agntei-work-overview-mobile" },
       { title: "A world view", caption: "Every agent placed with its live state, in the classic 2D mode used under software rendering.", shot: "agntei-world-desktop", mobile: "agntei-world-mobile" },
     ],
@@ -381,7 +381,7 @@ const biluxr: WorkItem = {
       name: "AI a person reviews",
       detail:
         "Biluxr AI reads a member’s brief into intent, clarifying questions and a summary as schema-validated structured output through the Anthropic SDK. Every reading waits for review, only the fields a person ticks are applied, and a monthly spend cap is held in the database.",
-      basis: "Read in the source; the capture shows the labelled demo heuristic that stands in when no key is present",
+      basis: "Read in the source; the capture shows the labeled demo heuristic that stands in when no key is present",
     },
     {
       name: "An agent API, off by default",
@@ -390,7 +390,7 @@ const biluxr: WorkItem = {
     },
     {
       name: "Payments in test mode",
-      detail: "Stripe hosted checkout with a signed webhook; a live key is refused unless it is authorised in the database.",
+      detail: "Stripe hosted checkout with a signed webhook; a live key is refused unless it is authorized in the database.",
       basis: "Read in the source; not exercised",
     },
     {
@@ -408,7 +408,7 @@ const biluxr: WorkItem = {
   architecture: {
     title: "Where the AI sits, and what stops it",
     flow: ["Member brief", "Biluxr AI reading", "Concierge review", "Options", "Member decides"],
-    flowNote: "Anthropic SDK with schema-validated output, under a monthly spend cap held in the database. In demo mode a labelled heuristic stands in.",
+    flowNote: "Anthropic SDK with schema-validated output, under a monthly spend cap held in the database. In demo mode a labeled heuristic stands in.",
     layers: [
       { name: "Surfaces", items: ["Brand site", "Member app", "Staff command app"] },
       { name: "Application", items: ["One Next.js 16 app with React 19 and server actions"] },
@@ -422,7 +422,7 @@ const biluxr: WorkItem = {
         "Lifecycle transitions enforced in TypeScript and SQL",
         "Row-level security and security-definer functions",
         "Demo mode refused in production",
-        "Live payment keys refused without database authorisation",
+        "Live payment keys refused without database authorization",
       ],
     },
     facts: ["18 migrations", "24 test files, 166 tests"],
@@ -766,7 +766,7 @@ const leadcommand: WorkItem = {
       name: "Intelligence Command",
       detail:
         "Ask, plan and act, with cited evidence, the cost of each run and routing that escalates from a smaller model to a larger one. An act, such as a proposed stage change, waits for explicit human approval.",
-      basis: "Rendered with the repository’s own development fixtures, labelled synthetic on screen",
+      basis: "Rendered with the repository’s own development fixtures, labeled synthetic on screen",
     },
     {
       name: "An AI workforce",
@@ -823,7 +823,7 @@ const leadcommand: WorkItem = {
       "Intelligence Command was not captured on a phone.",
     ],
     disclosure:
-      "Captured locally on synthetic data: invented sellers and streets, and the repository’s own development fixtures, which are labelled as fixtures on screen. No production data was used.",
+      "Captured locally on synthetic data: invented sellers and streets, and the repository’s own development fixtures, which are labeled as fixtures on screen. No production data was used.",
     redactions: [
       "City and market names are removed from every capture.",
       "The seller inbox is not published: even with invented sellers it shows outreach replies.",
@@ -831,9 +831,9 @@ const leadcommand: WorkItem = {
     ],
   },
   shots: [
-    shot(LC, "leadcommand-intelligence-command-desktop", "Intelligence Command answering a research question with cited evidence and data gaps, beside a run inspector showing models, cost and permissions; labelled dev fixtures, synthetic.", "A research answer with its evidence and run inspector."),
-    shot(LC, "leadcommand-intelligence-command-approval-desktop", "A proposed pipeline stage change waiting for explicit human approval, with the intended change shown as data; labelled dev fixtures, synthetic.", "A proposed action waiting for a person."),
-    shot(LC, "leadcommand-workforce-desktop", "The AI workforce: an executive command thread with a COO agent, active missions and an approvals queue that records a decision and sends nothing; labelled fixture.", "The AI workforce and its approvals queue.", "City names are removed."),
+    shot(LC, "leadcommand-intelligence-command-desktop", "Intelligence Command answering a research question with cited evidence and data gaps, beside a run inspector showing models, cost and permissions; labeled dev fixtures, synthetic.", "A research answer with its evidence and run inspector."),
+    shot(LC, "leadcommand-intelligence-command-approval-desktop", "A proposed pipeline stage change waiting for explicit human approval, with the intended change shown as data; labeled dev fixtures, synthetic.", "A proposed action waiting for a person."),
+    shot(LC, "leadcommand-workforce-desktop", "The AI workforce: an executive command thread with a COO agent, active missions and an approvals queue that records a decision and sends nothing; labeled fixture.", "The AI workforce and its approvals queue.", "City names are removed."),
     shot(LC, "leadcommand-workforce-mobile", "The workforce command thread on a phone, with the COO agent’s status reply and linked items.", "The workforce thread on a phone.", "City names are removed."),
     shot(LC, "leadcommand-mcp-terminal-desktop", "Terminal output of the read-only MCP gateway’s smoke test in fixture mode: 24 tools exposed, five calls with personal-data and secret checks, no live calls, and the test totals.", "The read-only gateway’s smoke test.", "A package name in the window title is covered."),
   ],
@@ -870,7 +870,7 @@ const dataFabric: WorkItem = {
   capabilities: [
     {
       name: "Provenance on every fact",
-      detail: "Records are normalised to a canonical model of property, party, transaction, financing and events, and every fact carries the evidence of its source.",
+      detail: "Records are normalized to a canonical model of property, party, transaction, financing and events, and every fact carries the evidence of its source.",
       basis: "Read in the source; emitted by runs on synthetic fixtures",
     },
     {
@@ -898,7 +898,7 @@ const dataFabric: WorkItem = {
     {
       name: "Sanctioned access only",
       detail:
-        "A source registry records each source’s authority, access type, licence and cost class, and the runtime refuses network access unless automation for that source is sanctioned. A zero-cost, lawful-acquisition policy is enforced in code and by a database constraint.",
+        "A source registry records each source’s authority, access type, license and cost class, and the runtime refuses network access unless automation for that source is sanctioned. A zero-cost, lawful-acquisition policy is enforced in code and by a database constraint.",
       basis: "Read in the source; registry verdicts seen in a local run",
     },
     {
@@ -923,7 +923,7 @@ const dataFabric: WorkItem = {
     flow: ["Discover", "Fetch", "Archive", "Parse", "Validate", "Normalise", "Emit"],
     flowNote: "The connector lifecycle. The runtime owns every network call and refuses it unless the source is sanctioned.",
     layers: [
-      { name: "Registry", items: ["Sources with authority, access type, licence and cost class", "A catalogue of all 3,244 US county-equivalents"] },
+      { name: "Registry", items: ["Sources with authority, access type, license and cost class", "A catalog of all 3,244 US county-equivalents"] },
       { name: "Runtime", items: ["Connectors for ArcGIS REST, Socrata open data and bulk files", "Retries, rate limiting, checkpoints, capacity preflight"] },
       { name: "Archive", items: ["Write-once, content-addressed artifact store"] },
       { name: "Validation", items: ["Schema and field-set digests", "Run quarantine and record quarantine"] },
@@ -941,7 +941,7 @@ const dataFabric: WorkItem = {
         "No network access unless the source is sanctioned",
       ],
     },
-    facts: ["14 registered sources", "13 connectors", "3,244 county-equivalents catalogued", "988 tests"],
+    facts: ["14 registered sources", "13 connectors", "3,244 county-equivalents cataloged", "988 tests"],
   },
   status: {
     line: "In internal use. The pipeline runs on cloud workers; there is no public service and no user interface.",
@@ -955,6 +955,6 @@ const dataFabric: WorkItem = {
   },
 };
 
-/** In catalogue order within each kind: own products by depth of verified evidence, then internal systems. */
+/** In catalog order within each kind: own products by depth of verified evidence, then internal systems. */
 export const productWork: WorkItem[] = [signpro, agntei, biluxr, reivesti, prominent];
 export const internalWork: WorkItem[] = [leadcommand, dataFabric];
