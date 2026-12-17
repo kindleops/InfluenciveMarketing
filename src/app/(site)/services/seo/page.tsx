@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Console } from "@/components/bench/seo/Console";
 import { LiveCheck } from "@/components/bench/seo/LiveCheck";
-import { Fit, Index, Queries } from "@/components/bench/seo/Lower";
+import { Fit, Index, Queries, Scope } from "@/components/bench/seo/Lower";
 import { SeoClose } from "@/components/bench/seo/Close";
 import lower from "@/components/bench/seo/lower.module.css";
 import check from "@/components/bench/seo/livecheck.module.css";
@@ -18,15 +18,16 @@ import { pageMetadata } from "@/seo/site";
 /*
  * /services/seo, the SEO benchmark page (docs/creative/VISUAL-SYSTEM.md,
  * docs/handoff/PHASE-II-DIRECTIVE.md §L):
- *   - the hero: a search console for one business, played as a short film in
- *     three acts (the crawl and its fixes, the results page and the AI
- *     Overview, the year), which the visitor can take over;
- *   - "Check your own site": the same console pointed at the visitor's own
+ *   - the hero: our search workspace, open on one site, played as a short
+ *     film in three acts (the crawl and its fixes, the results page and its
+ *     AI answer, a year of rankings), which the visitor can take over;
+ *   - "Check your own site": the same workspace pointed at the visitor's own
  *     address, running the public read-only audit live (SEO_LIVE_CHECK;
  *     off, it offers the check by way of /start);
- *   - the questions as a query console, beside who this is not for;
+ *   - what the work covers, six areas on one sheet, with who it is not for;
+ *   - the questions as a query console;
  *   - the onward links as one compact band;
- *   - the close, beside the console's acts in miniature.
+ *   - the close.
  * All of it in this page's own folder, so it does not share the kit's lower skeleton.
  *
  * This static segment takes precedence over [slug] for /services/seo only.
@@ -78,7 +79,7 @@ export default function SeoServicePage() {
             <p className={hero.lead}>We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers.</p>
             <div className={hero.actions}>
               <Button href={start} arrow>
-                Start a Project
+                Start a project
               </Button>
               <a href="#check" className={hero.link}>
                 Check your site
@@ -103,14 +104,26 @@ export default function SeoServicePage() {
           </div>
         </section>
 
-        <section className={lower.faq} id="faq" aria-labelledby="faq-title" data-light="silver" data-light-at="left">
-          <div className={`${lower.wrap} ${lower.faqGrid}`}>
-            <div className={lower.faqSide}>
-              <h2 id="faq-title" className={lower.faqTitle}>
-                Questions
+        <section className={lower.scope} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
+          <div className={lower.wrap}>
+            <div className={lower.scopeHead}>
+              <h2 id="scope-title" className={lower.scopeTitle}>
+                What the work covers
               </h2>
-              <Fit />
+              <p className={lower.scopeLead}>Six areas, taken in the order your site needs them. The workspace above is where we run and report all six.</p>
             </div>
+            <div className={lower.sheetStage}>
+              <Scope />
+            </div>
+            <Fit />
+          </div>
+        </section>
+
+        <section className={lower.faq} id="faq" aria-labelledby="faq-title">
+          <div className={`${lower.wrap} ${lower.faqGrid}`}>
+            <h2 id="faq-title" className={lower.faqTitle}>
+              Questions
+            </h2>
             <Queries faqs={p.faqs} ask={start} />
           </div>
         </section>
