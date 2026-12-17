@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Atlas } from "@/components/industry-hub/atlas/Atlas";
+import { IndustryIndex } from "@/components/industry-hub/atlas/Index";
 import { Page } from "@/components/kit/Kit";
-import { Chapter } from "@/components/landing/Landing";
-import { Cards, JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
@@ -20,8 +19,8 @@ export const metadata: Metadata = pageMetadata({
 /*
  * The hub's index, set as the industry hubs are (src/components/industry-hub):
  * the hero and the map, each stop an industry shown through one product
- * moment, then every page one line each. The breadcrumb trail is in the
- * BreadcrumbList JSON-LD, as on the hubs.
+ * moment, then every page one line each and the hubs' close. The
+ * breadcrumb trail is in the BreadcrumbList JSON-LD, as on the hubs.
  */
 export default function IndustriesHub() {
   const entries = allEntries().filter((e) => e.kind === "industry");
@@ -31,10 +30,7 @@ export default function IndustriesHub() {
       <JsonLd data={collectionLd({ name: "Industries", description: lead, path: "/industries", items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }])} />
       <Atlas lead={lead} />
-      <Chapter id="index" eyebrow="Index" title={["Every page,", "one line each."]} light tone="gold">
-        <Cards entries={entries} label="Industries" />
-      </Chapter>
-      <ProjectCTA />
+      <IndustryIndex />
     </Page>
   );
 }

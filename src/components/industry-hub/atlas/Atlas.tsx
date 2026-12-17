@@ -3,35 +3,45 @@ import { Button } from "@/components/ui/Button";
 import { published } from "@/seo/registry";
 import { ServiceMap, type MapMoment } from "../ServiceMap";
 import s from "../hub.module.css";
+import a from "./atlas.module.css";
 import * as P from "./Previews";
+import { HUBS } from "./registry";
 
 /*
  * The industries index, set as the industry hubs are: the same hero and
  * the same map, where each stop is an industry instead of a service, shown
- * through the one product moment that says most about how the work changes
- * there, and linking to that industry's page.
+ * through that industry hub's own opening window (./registry.ts), or the
+ * index's own preview where the hub is not registered, and linking to that
+ * industry's page.
  */
 
-const STOPS: { slug: string; setting: string; view: ReactNode; duration: number }[] = [
-  { slug: "hospitality-luxury", setting: "One search across every property, booked direct.", view: <P.Hospitality />, duration: 4600 },
-  { slug: "ecommerce", setting: "A product page and a cart that nudge the order up.", view: <P.Ecommerce />, duration: 4600 },
-  { slug: "b2b-saas", setting: "A demo request matched, routed and on a calendar in seconds.", view: <P.Saas />, duration: 4600 },
-  { slug: "fintech", setting: "Sign-up that shows every fee before it asks for ID.", view: <P.Fintech />, duration: 4400 },
-  { slug: "healthcare", setting: "The nearest opening with the right insurance, booked online.", view: <P.Healthcare />, duration: 4400 },
-  { slug: "dental-medical-practices", setting: "Consults by procedure, and where each one came from.", view: <P.Dental />, duration: 4400 },
-  { slug: "professional-services", setting: "A proposal read, forwarded and signed.", view: <P.Professional />, duration: 4600 },
-  { slug: "law-firms", setting: "A practice page that explains the fee and books a call tonight.", view: <P.Law />, duration: 4400 },
-  { slug: "real-estate", setting: "A new listing to every saved search it matches.", view: <P.RealEstate />, duration: 4400 },
-  { slug: "home-services", setting: "A job booked online and a tech on the way.", view: <P.HomeServices />, duration: 4400 },
-  { slug: "multi-location", setting: "One record changed, every location updated.", view: <P.MultiLocation />, duration: 4400 },
+/** The eleven stops, in the order of the list: each with the index's own preview, used when its hub is not registered. */
+export const STOPS: { slug: string; line: string; setting: string; view: ReactNode; duration: number }[] = [
+  { slug: "hospitality-luxury", line: "Direct bookings, private events and the whole stay.", setting: "", view: null, duration: 4600 },
+  { slug: "ecommerce", line: "Product pages, carts and repeat orders that keep their margin.", setting: "A product page and a bag that nudge the order up.", view: <P.Ecommerce />, duration: 4800 },
+  { slug: "b2b-saas", line: "Pipeline from the first search to the signed contract, by account.", setting: "A demo request matched, routed and on a calendar in seconds.", view: <P.Saas />, duration: 4600 },
+  { slug: "fintech", line: "Sign-up, onboarding and every claim written for compliance review.", setting: "", view: null, duration: 4400 },
+  { slug: "healthcare", line: "Appointments booked in network, with privacy built in.", setting: "The nearest opening with the right insurance, booked online.", view: <P.Healthcare />, duration: 4400 },
+  { slug: "dental-medical-practices", line: "Consults that show up, and treatment plans accepted.", setting: "", view: null, duration: 4400 },
+  { slug: "professional-services", line: "Proposals read, forwarded and signed, from referral to engagement.", setting: "A proposal read, forwarded and signed.", view: <P.Professional />, duration: 4600 },
+  { slug: "law-firms", line: "Intake that answers at night, judged on signed cases.", setting: "", view: null, duration: 4400 },
+  { slug: "real-estate", line: "Buyers and sellers followed from the first search to closing.", setting: "", view: null, duration: 4400 },
+  { slug: "home-services", line: "Jobs booked online, crews routed and reviews earned.", setting: "A job booked online and a van on the way.", view: <P.HomeServices />, duration: 4600 },
+  { slug: "multi-location", line: "Every location found on its own street, run from one record.", setting: "", view: null, duration: 4400 },
 ];
+
+/** An industry's name as the list shows it: sentence case ("Professional Services" reads as a product name). */
+export const stopName = (name: string) => name.replace(/ Services$/, " services");
 
 export function Atlas({ lead }: { lead: string }) {
   const names = new Map(published.industries.map((p) => [p.slug, p.name]));
   const moments: MapMoment[] = STOPS.filter((x) => names.has(x.slug)).map((x) => {
-    // Sentence case in the list, as the other stops are ("Professional Services" reads as a product name).
-    const name = names.get(x.slug)!.replace(/ Services$/, " services");
-    return { id: x.slug, label: name, setting: x.setting, duration: x.duration, view: x.view, links: [{ href: `/industries/${x.slug}`, name: `Marketing for ${name.toLowerCase()}` }] };
+    const name = stopName(names.get(x.slug)!);
+    // A registered hub shows its own opening window, in its own colors and type.
+    const hub = HUBS[x.slug];
+    const first = hub?.moments[0];
+    const view = first ? <div className={`${hub.className ?? ""} ${a.hubView}`}>{first.view}</div> : x.view;
+    return { id: x.slug, label: name, setting: first?.setting ?? x.setting, duration: first?.duration ?? x.duration, view, links: [{ href: `/industries/${x.slug}`, name: `Marketing for ${name.toLowerCase()}` }] };
   });
   return (
     <section className={s.hero} aria-labelledby="industries-title">
