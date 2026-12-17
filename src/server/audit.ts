@@ -220,18 +220,13 @@ export async function auditWebsite(rawUrl: string, options: AuditOptions = {}): 
   const o = { ...options, budget: options.maxRequests ? { left: options.maxRequests } : undefined };
   let start = await assertPublicUrl(rawUrl, o.privateHosts);
   if (o.sameSiteOnly) start = new URL("/", start.origin);
-  let origin = `${start.protocol}//${start.host}`;
+  const origin = `${start.protocol}//${start.host}`;
   const robots: AuditResult["robots"] = { found: false, disallowAll: false, sitemaps: [] };
   const t0 = Date.now();
   let robotsStatus: number | null = null;
   try {
     const r = await get(new URL("/robots.txt", origin), o);
     robotsStatus = r.res.status;
-    // Where robots.txt redirected on the same site (http to https, to www) the rest of the reads start there.
-    if (o.sameSiteOnly && r.url.origin !== origin && sameSite(r.url.host, start.host)) {
-      origin = r.url.origin;
-      start = new URL("/", origin);
-    }
     const body = r.body.slice(0, MAX_TEXT_FILE);
     if (r.res.ok && !/<html/i.test(body.slice(0, 200))) {
       robots.found = true;
