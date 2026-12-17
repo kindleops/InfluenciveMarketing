@@ -32,7 +32,7 @@ export const COMBOS_B: Record<string, Demo> = {
   "paid-media/law-firms": {
     tagline: "Judged by retainers.",
     label: "Paid media demonstration: a defense firm's ad copy in bar-rule review, its Google Ads campaigns and a paid call through intake",
-    identity: { mark: "C", name: "Cassomere Defense", line: "Criminal defense and DUI · Tampa, Florida", color: "#3b3550" },
+    identity: { mark: "C", name: "Cassomere Defense", line: "DUI defense · Tampa, Florida", color: "#3b3550" },
     scenes: [
       {
         key: "copy",
@@ -55,14 +55,7 @@ export const COMBOS_B: Record<string, Demo> = {
             comments={[
               { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "“Best” is a comparison we can't verify. Describe the practice instead.", at: 900, resolve: 1800 },
               { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Florida keeps “expert” for board-certified lawyers. Say what we do.", at: 1800, resolve: 2700 },
-              {
-                who: "Managing partner",
-                color: "#e0dcea",
-                role: "Reviewer",
-                text: "Results need context an ad can't hold. The hearing deadline is true and useful.",
-                at: 2700,
-                reply: { who: "Paid media", color: "#dfe8f5", text: "Changed. Bar filing checked before launch.", at: 3700 },
-              },
+              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Results need context an ad can't hold. The hearing deadline is true and useful.", at: 2700, resolve: 3600 },
             ]}
           />
         ),
@@ -131,7 +124,7 @@ export const COMBOS_B: Record<string, Demo> = {
               { k: "Value", v: "$3,500", at: 3100 },
               { k: "Case details sent", v: "None", tone: "good", at: 3300 },
             ]}
-            status={{ text: "Matched to the ad click", tone: "good", at: 3500 }}
+            status={{ text: "Matched", tone: "good", at: 3500 }}
           />
         ),
         asideAt: 2600,
@@ -143,7 +136,7 @@ export const COMBOS_B: Record<string, Demo> = {
   "paid-media/dental-medical-practices": {
     tagline: "Consults, not clicks.",
     label: "Paid media demonstration: a dental practice's server-side conversion, its Google Ads campaigns and the day's chair schedule",
-    identity: { mark: "H", name: "Halberwick Dental", line: "Implants and family dentistry · Columbus, Ohio", color: "#1f6f78" },
+    identity: { mark: "H", name: "Halberwick Dental", line: "Implants · Columbus, Ohio", color: "#1f6f78" },
     scenes: [
       {
         key: "signals",
@@ -247,7 +240,7 @@ export const COMBOS_B: Record<string, Demo> = {
   "web-design/law-firms": {
     tagline: "Before the first call.",
     label: "Web design demonstration: a family law firm's page templates, a practice page in the site editor and the launch check with intake",
-    identity: { mark: "I", name: "Ivelstone Family Law", line: "Divorce and custody · Garden City, New York", color: "#2d4a5a" },
+    identity: { mark: "I", name: "Ivelstone Family Law", line: "Garden City, New York", color: "#2d4a5a" },
     scenes: [
       {
         key: "templates",
@@ -261,7 +254,7 @@ export const COMBOS_B: Record<string, Demo> = {
             tree={[
               { label: "Home" },
               { label: "Practice areas", status: "6" },
-              { label: "Custody and relocation", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Relocation", depth: 1, on: true, status: "Draft", tone: "warn" },
               { label: "Equitable distribution", depth: 1 },
               { label: "Attorneys", status: "4" },
               { label: "Contact" },
@@ -333,9 +326,9 @@ export const COMBOS_B: Record<string, Demo> = {
               { k: "Layout shift", v: "0.01", tone: "good" },
             ]}
             items={[
-              { title: "Attorney photos sized per screen", detail: "Modern formats, nothing larger than shown", who: "Done in the build", tone: "good", at: 1700 },
-              { title: "Chat loads only when asked for", detail: "No third-party script on first paint", who: "Done in the build", tone: "good", at: 2200 },
-              { title: "Form fields named for screen readers", detail: "Labels, errors and focus order", who: "Done in the build", tone: "good", at: 2700 },
+              { title: "Attorney photos sized per screen", detail: "Modern formats, nothing larger than shown", who: "Fixed", tone: "good", at: 1700 },
+              { title: "Chat loads only when asked for", detail: "No third-party script on first paint", who: "Fixed", tone: "good", at: 2200 },
+              { title: "Form fields named for screen readers", detail: "Labels, errors and focus order", who: "Fixed", tone: "good", at: 2700 },
             ]}
           />
         ),
@@ -403,8 +396,8 @@ export const COMBOS_B: Record<string, Demo> = {
             tree={[
               { label: "New patients", status: "Live", tone: "good" },
               { label: "Treatments", status: "7" },
-              { label: "Dental implants", depth: 1, on: true, status: "Draft", tone: "warn" },
-              { label: "Clear aligners", depth: 1 },
+              { label: "Implants", depth: 1, on: true, status: "Draft", tone: "warn" },
+              { label: "Aligners", depth: 1 },
               { label: "Book online" },
               { label: "Patient forms" },
             ]}
@@ -438,7 +431,7 @@ export const COMBOS_B: Record<string, Demo> = {
             filters={["Website", "Booking confirmed"]}
             kpis={[
               { label: "Booked online", value: 286, from: 41, delta: "+245", tone: "good" },
-              { label: "Mobile largest paint", value: 1.9, from: 4.4, decimals: 1, suffix: " s", delta: "−2.5 s", tone: "good" },
+              { label: "Booked on a phone", value: 198, from: 22, delta: "+176", tone: "good" },
               { label: "Forms sent by email", value: 0, from: 112, delta: "−112", tone: "good" },
             ]}
             chart={{
@@ -450,10 +443,10 @@ export const COMBOS_B: Record<string, Demo> = {
               mark: { i: 4, text: "New site with booking" },
             }}
             table={{
-              head: ["Visit type", "Booked online", "Change"],
+              head: ["Visit", "Booked", "Change"],
               rows: [
-                { label: "New patient exam", value: "142", delta: "+118" },
-                { label: "Cleaning, existing patient", value: "96", delta: "+84" },
+                { label: "New patient", value: "142", delta: "+118" },
+                { label: "Cleaning", value: "96", delta: "+84" },
                 { label: "Implant consult", value: "31", delta: "+27" },
                 { label: "Aligner consult", value: "17", delta: "+16" },
               ],
@@ -481,7 +474,7 @@ export const COMBOS_B: Record<string, Demo> = {
   "web-design/real-estate": {
     tagline: "Local, fast and fair.",
     label: "Web design demonstration: a brokerage's neighborhood guide in fair housing review, an IDX search page in the site editor and a lead in the CRM",
-    identity: { mark: "K", name: "Kelderwick Realty", line: "Boise and the Treasure Valley, Idaho", color: "#6b4f2a" },
+    identity: { mark: "K", name: "Kelderwick Realty", line: "Brokerage · Boise, Idaho", color: "#6b4f2a" },
     scenes: [
       {
         key: "guide",
