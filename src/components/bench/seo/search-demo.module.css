@@ -176,7 +176,6 @@
 .aiStatus[data-cited] {
   color: var(--p-green);
   font-weight: 560;
-  animation: arrive 260ms 160ms var(--p-ease) backwards;
 }
 .aiText {
   margin-top: 4px;
@@ -355,25 +354,6 @@
   font-weight: 620;
   color: var(--p-ink);
 }
-/* Text that changed with a step settles in rather than snapping. */
-.frame:not([data-step="0"]) .row[data-mine] .url,
-.frame:not([data-step="0"]) .row[data-mine] .title,
-.frame:not([data-step="0"]) .row[data-mine] .snippet {
-  animation: settle 360ms var(--p-ease) backwards;
-}
-@keyframes settle {
-  from {
-    opacity: 0.2;
-    transform: translateY(2px);
-  }
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-}
-
 /* ---- the instrument rail -------------------------------------------------- */
 .rail {
   grid-area: rail;
@@ -418,13 +398,6 @@
 }
 .rollIn {
   display: inline-block;
-  animation: roll 340ms var(--p-ease) backwards;
-}
-@keyframes roll {
-  from {
-    transform: translateY(65%);
-    opacity: 0;
-  }
 }
 .delta {
   font-size: 13px;
@@ -991,12 +964,7 @@
   .sheet,
   .cells,
   .traffic,
-  .plan,
-  .rollIn,
-  .aiStatus[data-cited],
-  .frame:not([data-step="0"]) .row[data-mine] .url,
-  .frame:not([data-step="0"]) .row[data-mine] .title,
-  .frame:not([data-step="0"]) .row[data-mine] .snippet {
+  .plan {
     animation: none;
   }
   .gained,

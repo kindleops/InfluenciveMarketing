@@ -163,15 +163,6 @@
   transform: translate(46px, -42px) rotate(3.2deg);
   transition-delay: 90ms;
 }
-/* The sheet that comes forward rises a little as it does. */
-.stack[data-in] .sheet[data-depth="0"] {
-  animation: forward 420ms var(--w-ease);
-}
-@keyframes forward {
-  from {
-    transform: translate(18px, -16px) rotate(1.2deg);
-  }
-}
 .sheetInner {
   display: flex;
   flex-direction: column;
@@ -301,23 +292,6 @@
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   color: var(--w-ink);
-}
-.stack[data-in] .sheet[data-depth="0"] .was del {
-  animation: strike 360ms var(--w-ease) 300ms backwards;
-}
-.stack[data-in] .sheet[data-depth="0"] .now ins {
-  animation: write 360ms var(--w-ease) 520ms backwards;
-}
-@keyframes strike {
-  from {
-    background-size: 0 1.5px;
-  }
-}
-@keyframes write {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
 }
 
 .show {
@@ -486,7 +460,6 @@
   }
   .activeBody p[data-on] {
     visibility: visible;
-    animation: write 260ms var(--w-ease) backwards;
   }
   .stack {
     padding: 18px 14px 0 0;
@@ -560,11 +533,5 @@
   .sheetInner,
   .show svg {
     transition: none !important;
-  }
-  .stack[data-in] .sheet[data-depth="0"],
-  .stack[data-in] .sheet[data-depth="0"] .was del,
-  .activeBody p[data-on],
-  .stack[data-in] .sheet[data-depth="0"] .now ins {
-    animation: none;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type AnimationEvent } from "react";
 import { AI_ANSWER, AI_ANSWER_BRIEF, CLIENT, MONTHS, QUERY, STEPS, STEP_EVENT, VISITS, fmt, positionAt, resultsAt, sourcesAt, type Result, type Step } from "./model";
 import s from "./search-demo.module.css";
 
@@ -116,6 +116,14 @@ export function SearchDemo({ id }: { id: string }) {
     }
     tops.current = next;
 
+    /* What changed in the firm's result settles in rather than snapping. */
+    if (!still && from !== step) {
+      root.querySelectorAll<HTMLElement>("[data-row='client'] [data-changes]").forEach((n) =>
+        n.animate([{ opacity: 0.2, transform: "translateY(2px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: EASE }),
+      );
+      root.querySelector<HTMLElement>("[data-status]")?.animate([{ opacity: 0, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: step === 3 ? 160 : 0, easing: EASE, fill: "backwards" });
+    }
+
     if (!still && step === 3 && from < 3) {
       const chip = root.querySelector<HTMLElement>("[data-source='client']");
       const mark = root.querySelector<HTMLElement>("[data-row='client'] [data-mark]");
@@ -151,7 +159,7 @@ export function SearchDemo({ id }: { id: string }) {
   const gained = VISITS[step][11] - VISITS[0][11];
 
   return (
-    <div ref={frame} id={id} className={s.frame} role="group" aria-label={`Search visibility for “${QUERY}”: the results page, organic traffic and an improvement plan`} data-step={step}>
+    <div ref={frame} id={id} className={s.frame} onAnimationEnd={retire} role="group" aria-label={`Search visibility for “${QUERY}”: the results page, organic traffic and an improvement plan`} data-step={step}>
       <div className={s.bar}>
         <span className={s.client}>
           <Mark name={CLIENT} mine />
@@ -178,7 +186,7 @@ export function SearchDemo({ id }: { id: string }) {
               </svg>
               AI answer
             </span>
-            <span key={String(cited)} className={s.aiStatus} data-cited={cited ? "" : undefined}>
+            <span className={s.aiStatus} data-status="" data-cited={cited ? "" : undefined}>
               {cited ? `Cites ${CLIENT}` : `${CLIENT} not cited`}
             </span>
           </p>
@@ -279,11 +287,28 @@ export function SearchDemo({ id }: { id: string }) {
   );
 }
 
+/*
+ * The frame's arrival is CSS, so it is there on the first paint. Once a part
+ * has arrived its animation is retired: a finished CSS animation can replay
+ * when the page is captured whole, and nothing should keep a layer for it.
+ */
+const retire = (e: AnimationEvent<HTMLDivElement>) => {
+  (e.target as HTMLElement).style.animation = "none";
+};
+
 /** A number that rolls to its new value: the new figure comes up from below. */
 function Roll({ value }: { value: number }) {
+  const el = useRef<HTMLSpanElement>(null);
+  const last = useRef(value);
+  useLayoutEffect(() => {
+    if (last.current === value) return;
+    last.current = value;
+    if (reduced()) return;
+    el.current?.animate([{ transform: "translateY(65%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: EASE });
+  }, [value]);
   return (
     <span className={s.roll} aria-hidden="true">
-      <span key={value} className={s.rollIn}>
+      <span ref={el} className={s.rollIn}>
         {value}
       </span>
     </span>
@@ -321,16 +346,16 @@ function Row({ r, rank }: { r: Result; rank: number }) {
         <p className={s.site}>
           <Mark name={r.site} mine={mine} />
           <span className={s.siteName}>{r.site}</span>
-          <span key={r.crumbs} className={s.url}>
+          <span className={s.url} data-changes="">
             {r.host}
             {r.crumbs && <span className={s.full}> › {r.crumbs}</span>}
           </span>
           {mine && <span className={s.yours}>Your page</span>}
         </p>
-        <p key={r.title} className={s.title}>
+        <p className={s.title} data-changes="">
           {r.title}
         </p>
-        <p key={r.snippet} className={s.snippet}>
+        <p className={s.snippet} data-changes="">
           <span className={s.full}>{marked(r.snippet)}</span>
           <span className={s.brief}>{marked(r.brief)}</span>
         </p>

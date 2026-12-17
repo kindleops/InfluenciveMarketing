@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CLIENT, MONTHS, STEPS, STEP_EVENT } from "./model";
 import s from "./work.module.css";
 
@@ -81,6 +81,28 @@ export function Work({ id }: { id: string }) {
     return () => io.disconnect();
   }, []);
 
+  /*
+   * The sheet that comes forward rises into place, and its edit is marked up:
+   * the old text struck through, then the new written in. Run with the Web
+   * Animations API so each plays once per change and leaves nothing behind.
+   */
+  const shown = useRef<number | null>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = stack.current;
+    if (!el || !seen || reduced()) return;
+    const first = shown.current === null;
+    if (shown.current === active) return;
+    shown.current = active;
+    const front = el.querySelector<HTMLElement>("[data-depth='0']");
+    if (!front) return;
+    const ease = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+    if (!first) front.animate([{ transform: "translate(18px, -16px) rotate(1.2deg)" }, { transform: "none" }], { duration: 420, easing: ease });
+    front.querySelector("del")?.animate([{ backgroundSize: "0 1.5px" }, { backgroundSize: "100% 1.5px" }], { duration: 360, delay: 300, easing: ease, fill: "backwards" });
+    front.querySelector("ins")?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 520, easing: ease, fill: "backwards" });
+    if (!first) copy.current?.querySelector("[data-on]")?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: ease });
+  }, [active, seen]);
+
   const onKey = useCallback((e: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, (i: number) => number> = {
       ArrowDown: (i) => (i + 1) % 3,
@@ -139,7 +161,7 @@ export function Work({ id }: { id: string }) {
           </div>
           {/* On a phone the chosen stage's sentence sits under the keys; all three share one
               place, so the plan below never moves when the stage changes. */}
-          <div className={s.activeBody} aria-hidden="true">
+          <div ref={copy} className={s.activeBody} aria-hidden="true">
             {STAGES.map((st, i) => (
               <p key={st.term} data-on={active === i ? "" : undefined}>
                 {st.body}
