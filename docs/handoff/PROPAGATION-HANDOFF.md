@@ -2,19 +2,51 @@
 
 This note is for the next session continuing the Phase II redesign after an account switch. It contains
 no credentials, prices or private material. The founder's private constraints live outside the repository
-and still apply. Ask the founder for them if they are not in your context.
+and still apply. The founder holds a private note for the new session; ask for it if it is not in your context.
+
+## Read in this order
+
+1. This file (status, process, rules, what is left).
+2. `docs/handoff/PHASE-II-DIRECTIVE.md` sections J to M (the founder's words, verbatim; L and M govern).
+3. `docs/handoff/briefs/propagate.md`, `reviewer.md`, `rereview.md` and `names.md`: the exact briefs the builders
+   and reviewers worked from, and the registry of invented business names.
+4. For the family you pick up: `docs/handoff/propagation/<family>.md`. It holds the builder's original task,
+   the reviewer tasks, every fix order sent to the builder and every builder report, in time order. Then the
+   latest review in `docs/handoff/propagation/reviews/` (`<family>-round2.md` where it exists, else `-round1`).
+   Paths under `/tmp/claude-0/...` in those files pointed at screenshots, recordings and evidence images in
+   the old container: they are gone. Regenerate them with `docs/handoff/tooling/propagation/`.
+
+## Where every piece of work lives (all pushed to GitHub)
+
+| Branch on origin | Commit | What it is |
+|---|---|---|
+| `claude/loving-cannon-bhhg8v` | this note's commit | Working branch: benchmarks plus editorial, services build and growth A merged |
+| `prop/decisions` | 36eeb6d | Unmerged family |
+| `prop/services-growth-b` | 6cfb443 | Unmerged family (work in e1d8476) |
+| `prop/company` | cbbbedc | Unmerged family (WIP) |
+| `prop/industries-a` | 6275562 | Unmerged family |
+| `prop/industries-b` | d7f5f20 | Unmerged family |
+| `prop/labs-identity` | cf54ac2 | `claude/ascervon-labs` (3a9ecff) + the final identity merged + the two Labs lockup patches in `docs/handoff/labs-identity/`. Tested as that README says. Not merged anywhere; Labs integration is still to do |
+
+To resume a family in its own worktree:
+
+```bash
+git fetch origin prop/<family>
+git worktree add .claude/worktrees/<family> -b prop/<family> origin/prop/<family>
+cd .claude/worktrees/<family> && cp -al ../../../node_modules ./node_modules && npx next typegen
+```
 
 ## Where things stand
 
 - **Working branch:** `claude/loving-cannon-bhhg8v`. Push only there; no PRs unless asked; no force-push.
-- **Branch HEAD at the switch:** ad2f9ee plus this note. tsc and eslint pass on it; the full e2e and cf:build have not been run since the merges.
+- **Branch HEAD at the switch:** ad2f9ee (the growth A merge) plus handoff-only commits. tsc and eslint pass on it; the full e2e and cf:build have not been run since the merges.
 - **Approved benchmarks**, merged earlier: homepage, `/services/seo`, `/industries/hospitality-luxury`.
 - **The founder's instruction after approving them:** "Looks good proceed with all other pages now."
 - **Merged and pushed** after independent review:
   1. **Editorial** (`prop/editorial`): guides, playbooks, research, insights, /answers and answer pages, /locations and the 18 market pages, privacy and terms (text verbatim).
   2. **Services build** (`prop/services-build`): /services index, ai-automation, ai-agent-development, workflow-automation, custom-ai-development, web-app-development, frontend-development, backend-development.
   3. **Growth A** (`prop/services-growth-a`): paid-media, local-seo, cro, marketing-analytics, email-marketing.
-- **In progress.** These branches are unmerged. They survive the container only if the founder allowed them to be pushed; otherwise their work is lost and must be redone from this note.
+- **In progress.** These branches are unmerged. The founder approved pushing them, and they are on origin under the same names.
 
 | Branch | Pages | State |
 |---|---|---|
@@ -148,6 +180,56 @@ Expect merge conflicts only in `e2e/seo.spec.ts` (`NO_BREADCRUMB_ROW`: keep the 
 - **Staffing promises inherited from approved pages:** "A senior person reads every brief" (hospitality hub) and the close "We reply with a first view…" (reading pages).
 - **Earlier open items:** the header Ask orb and chat launcher glow; "Start a Project" casing; the footer Industries list omitting Hospitality; enabling SEO_LIVE_CHECK (needs an edge rate rule or Turnstile first).
 - **Launch:** no deployment, DNS change, purchase or paid API spend without explicit founder approval. Cloudflare via OpenNext (`npm run cf:build`); never Vercel.
+
+## What did not survive the old container
+
+- **Recordings and screenshots.** About 60 builder MP4s, every review's evidence images, and the founder
+  deliverables. The founder was sent these recordings: homepage (1440, 390); editorial paid-search report and
+  Chicago (1440, 390); services index (1440, 390), backend (1440) and frontend (1440); and a still of the cabin
+  renders. Nothing from decisions, growth A, growth B, company or the industries has been shown to the founder
+  yet. Record each family (step 4 of "Process for each family") before you merge it.
+- **Reference servers.** They were: `:3000`, the working branch's production build (rebuilt at 3a793ed for
+  the approved benchmarks); `:4000`, a production build of a5fa288 (the original pre-reset pages, used for
+  link and SEO diffs and as the "original" comparison); `:4100`, a dev server of the Labs branch (3a9ecff) with
+  `STAGE3_PREVIEW=on`, served at `/preview/labs` (the quality benchmark). Recreate them with a detached
+  worktree per commit (`git worktree add --detach <dir> <commit>`), then build and serve with:
+
+  ```bash
+  export DATABASE_URL=file:$PWD/.data/dev.sqlite ALLOW_DEV_SEED=1 PORTAL_DATA=fixtures STAGE3_PREVIEW=on \
+    MFA_ENFORCEMENT=off INSECURE_COOKIES=1 NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_SITE_URL=http://localhost:<port>
+  npm run build && npx next start -p <port>
+  ```
+
+  Builders used ports 3701–3708 (e2e on port+50) and reviewers 3790s, each on its own.
+- **The git-excluded Playwright config.** Recreate `pw-local.config.ts` in each worktree and add it to
+  `.git/info/exclude`:
+
+  ```ts
+  import base from "./playwright.config";
+  export default { ...base, use: { ...base.use, launchOptions: { ...base.use?.launchOptions, executablePath: "/opt/pw-browsers/chromium" } } };
+  ```
+
+  Run e2e as `E2E_PORT=<port+50> npx playwright test -c pw-local.config.ts --trace off <specs>`.
+- **Scripts.** The reviewers' capture, fold, first-frame, contrast, axe, recording and contact-sheet scripts,
+  the builders' neon check and the coordinator's recorder are now in `docs/handoff/tooling/propagation/`
+  (as `.cjs`; paths inside them point at the old container and need adjusting). The fix-builder briefs of the
+  earlier benchmark rounds are in `docs/handoff/briefs/history/`; they are superseded (they ask for British
+  spelling, which directive L reversed).
+
+## Recommended order from here
+
+1. **industries-a**: finish its round-3 musts (listed above), record, merge.
+2. **industries-b**: finish its checks and MP4s, review, merge; then add the industries-a hubs to `atlas/registry.ts`.
+3. **decisions**: build and test 36eeb6d, record, axe, final re-review, merge.
+4. **services-growth-b**: run e2e, audits and recordings, final re-review, merge.
+5. **company**: finish round 3 (the largest remainder), check, re-review, merge.
+6. Central copy fixes and full verification (above), rebuild, send the founder a full-site walkthrough.
+7. Labs: merge or rebase `prop/labs-identity` per `docs/handoff/labs-identity/README.md` and the founder's
+   direction; Labs history (note 6bba061) must not be rewritten without approval.
+8. Launch preparation on Cloudflare only with explicit founder approval.
+
+Several of these can run in parallel in separate worktrees, as before; at most four or five builders at once
+kept the machine responsive.
 
 ## Environment notes
 
