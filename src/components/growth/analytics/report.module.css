@@ -3,6 +3,7 @@
    series in Looker's default blue (last year in a lighter dashed line),
    and a plain table. */
 .app {
+  position: relative;
   --l-ink: #202124;
   --l-ink-2: #5f6368;
   --l-line: #dadce0;
@@ -96,6 +97,7 @@
   min-height: 0;
 }
 .chart {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -229,6 +231,93 @@
   .control,
   .table tr {
     transition: none;
+    animation: none;
+  }
+}
+
+/* The week the budget changed, marked on the line, and Google Ads' change
+   history lifted in front of the report. */
+.mark {
+  stroke: #e37400;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.markLabel {
+  position: absolute;
+  top: 24px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #fef3e6;
+  color: #8a4b00;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(6px);
+}
+.history {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 18px;
+  width: min(330px, 60%);
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #202124;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 24px 50px -14px rgb(0 0 0 / 0.42),
+    0 8px 18px -8px rgb(0 0 0 / 0.28);
+  animation: lift 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+.history header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.history header b {
+  font-weight: 600;
+}
+.history header span {
+  margin-left: auto;
+  color: #5f6368;
+  font-size: 12px;
+}
+.history p {
+  display: block;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  line-height: 1.5;
+}
+.history small {
+  display: block;
+  color: #5f6368;
+  font-size: 12px;
+}
+.history s {
+  color: #5f6368;
+}
+.history p b {
+  color: #137333;
+}
+@media (max-width: 640px) {
+  .history {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .history {
     animation: none;
   }
 }

@@ -11,11 +11,15 @@ import s from "./report.module.css";
  * moves from four weeks to a quarter, the channel control narrows it to
  * paid search, and last year's line is laid under this year's. Every chart
  * and scorecard redraws from the same model the warehouse built, so the
- * numbers agree wherever they are read.
+ * numbers agree wherever they are read. Last, Google Ads' change history
+ * opens in front: the week paid search pulled away from last year is the
+ * week its budget was raised, and the report marks it.
  */
 
-export const REPORT_BEATS = [1000, 1000, 1000];
-export const REPORT_CUES = [null, "ls-range", "ls-channel", "ls-compare"];
+export const REPORT_BEATS = [1000, 1000, 1000, 1100];
+export const REPORT_CUES = [null, "ls-range", "ls-channel", "ls-compare", null];
+/** The week the change in Google Ads landed, on the quarter's line. */
+const CHANGE_AT = 6;
 
 const W = 560;
 const H = 170;
@@ -27,7 +31,8 @@ function path(line: number[], max: number) {
 }
 
 export function ReportAct({ beat }: Stage) {
-  const v = VIEWS[beat];
+  const v = VIEWS[Math.min(beat, 3)];
+  const noted = beat >= 4;
   const range = beat >= 1 ? RANGES[1] : RANGES[0];
   const channel = beat >= 2 ? CHANNELS[1] : CHANNELS[0];
   const max = Math.max(...v.line, ...(v.prior ?? [])) * 1.12;
@@ -36,7 +41,7 @@ export function ReportAct({ beat }: Stage) {
     <div className={s.app}>
       <header className={s.top}>
         <Mark name="studio" size={20} />
-        <b>Arvenna weekly marketing</b>
+        <b>Arvenna marketing</b>
         <span className={s.page}>Page 1 of 3</span>
       </header>
       <div className={s.canvas}>
@@ -101,7 +106,13 @@ export function ReportAct({ beat }: Stage) {
               <path d={`M20 ${H - 22}H${W - 10}`} className={s.axis} />
               {v.prior && <path d={path(v.prior, max)} className={s.prior} />}
               <path d={path(v.line, max)} className={s.line} />
+              {noted && <path d={`M${(20 + (CHANGE_AT / (v.line.length - 1)) * (W - 30)).toFixed(1)} 8V${H - 22}`} className={s.mark} />}
             </svg>
+            {noted && (
+              <span className={s.markLabel} style={{ left: `${((20 + (CHANGE_AT / (v.line.length - 1)) * (W - 30)) / W) * 100}%` }}>
+                Budget raised
+              </span>
+            )}
           </figure>
           <table className={s.table}>
             <thead>
@@ -123,6 +134,20 @@ export function ReportAct({ beat }: Stage) {
           </table>
         </div>
       </div>
+
+      {noted && (
+        <section className={s.history} aria-label="Google Ads change history">
+          <header>
+            <Mark name="ads" size={18} />
+            <b>Change history</b>
+            <span>Google Ads</span>
+          </header>
+          <p>
+            <small>Week 7 · Search, non-brand bikes</small>
+            Average daily budget <s>$300.00</s> <b>$420.00</b>
+          </p>
+        </section>
+      )}
     </div>
   );
 }
