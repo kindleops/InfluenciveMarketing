@@ -36,14 +36,14 @@ const REQUESTS = [
   ["Bellweir Logistics", "Columbus, OH", "Routed", "PK"],
   ["Dellwyn Dental Group", "Phoenix, AZ", "Needs review", "DW"],
   ["Brennick Supply Co.", "Denver, CO", "Qualified", "MR"],
-  ["Elmhaven Health", "Chicago, IL", "Routed", "PK"],
+  ["Brindlecove Health", "Chicago, IL", "Routed", "PK"],
   ["Tolliver Cafe Group", "Austin, TX", "New", "JT"],
 ];
 const CUSTOMERS = [
   ["Fennimore Labs", "Boston, MA", "Annual", "$24,000"],
   ["Kilbride Builders", "Charlotte, NC", "Monthly", "$1,850"],
   ["Thistlewood Clinic", "Sacramento, CA", "Annual", "$18,400"],
-  ["Fennwyck Studio", "Portland, OR", "Monthly", "$640"],
+  ["Sallowmere Studio", "Portland, OR", "Monthly", "$640"],
 ];
 
 const TOUR_MS = 3600;

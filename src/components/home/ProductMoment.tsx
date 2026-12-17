@@ -238,7 +238,7 @@ export function ProductMoment() {
                       </span>
                     ) : (
                       <>
-                        <span className={s.pDue}>Due tomorrow · Avery Chen</span>
+                        <span className={s.pDue}>Due tomorrow · Avery Sato</span>
                         <button type="button" onClick={approve}>
                           Approve
                         </button>
