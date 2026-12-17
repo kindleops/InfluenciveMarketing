@@ -826,8 +826,10 @@
   }
 }
 
-/* The phone stepper: hidden unless the rail's segments are too small to tap. */
-.stepper {
+/* The phone stepper: hidden unless the rail's segments are too small to tap.
+   There the segments give way to a progress line drawn from the same values. */
+.stepper,
+.dots {
   display: none;
 }
 @media (max-width: 720px) {
@@ -839,19 +841,39 @@
     padding: 8px;
   }
   .play {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
   }
   .stages {
-    pointer-events: none;
+    display: none;
   }
-  .stages button {
-    height: 14px;
+  .dots {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
     padding: 0;
+    list-style: none;
   }
-  .stages button::before,
-  .stages button::after {
-    top: 6px;
+  .dots li {
+    position: relative;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+  .dots li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--e-accent);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 120ms linear;
+  }
+  .dots li[data-past]::after {
+    background: rgb(143 155 255 / 0.5);
   }
   /* What was found sits under its source instead of squeezing beside it. */
   .sources li {
@@ -870,8 +892,8 @@
   .stepper button {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border: 0;
     border-radius: 8px;
     color: var(--e-ink);
@@ -889,6 +911,36 @@
   .stepper svg {
     width: 14px;
     height: 14px;
+  }
+}
+
+/* The narrowest phones: a permission's verdict stays beside its scope when
+   both fit and wraps under it when they do not, never past the frame's edge. */
+@media (max-width: 400px) {
+  .perms,
+  .perms tbody {
+    display: block;
+  }
+  .perms tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px 12px;
+    margin-bottom: 6px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.025);
+    box-shadow: inset 0 0 0 1px var(--e-line);
+  }
+  .perms td,
+  .perms td:first-child,
+  .perms td:last-child {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
   }
 }
 

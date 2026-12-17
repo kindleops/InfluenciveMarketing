@@ -16,7 +16,6 @@ import { faqLd } from "@/seo/jsonld";
 import { HomeClose } from "@/components/home/HomeClose";
 import { PauseOffscreen } from "@/components/home/PauseOffscreen";
 import { Button, Arrow } from "@/components/ui/Button";
-import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
 import s from "@/components/home/home.module.css";
@@ -34,8 +33,7 @@ import { brand } from "@/config/brand";
  *   Product      What does it become?       scattered work → one system (real portal)
  *   Production   Will it hold up?           evals, guardrails, people, cost
  *   Cadence      How do you work?           five steps, one owner
- *   Questions    What should I know?        straight answers
- *   FAQ          The last objections        answered, streamed, in schema
+ *   FAQ          What should I know?        answered in place, in schema, with every answer one link away
  */
 
 /** What we build with. A mark where the owner permits redistribution; the name alone otherwise. */
@@ -91,16 +89,6 @@ const FAQS = [
   },
 ];
 
-const QUESTIONS = [
-  "what-is-an-ai-agent",
-  "how-much-does-it-cost-to-build-an-ai-agent",
-  "ai-agent-vs-chatbot",
-  "n8n-vs-zapier-vs-make",
-  "how-much-does-it-cost-to-build-a-web-app",
-  "front-end-vs-back-end-development",
-  "what-is-rag-in-ai",
-  "how-to-rank-in-ai-overviews",
-];
 
 function Head({ id, title, lead }: { id: string; title: [string, string]; lead?: string }) {
   return (
@@ -118,8 +106,6 @@ function Head({ id, title, lead }: { id: string; title: [string, string]; lead?:
 }
 
 export default function Home() {
-  const questions = QUESTIONS.map((slug) => published.answers.find((a) => a.slug === slug)).filter((a) => a !== undefined);
-
   return (
     <>
       {/* ---- Hero ---------------------------------------------------- */}
@@ -163,18 +149,14 @@ export default function Home() {
 
         <div className={s.stack}>
           <p className={s.stackLabel}>Built with</p>
-          <div className={s.marquee}>
-            {[0, 1].map((k) => (
-              <ul key={k} role="list" aria-label={k ? undefined : "Technologies we build with"} aria-hidden={k ? true : undefined}>
-                {STACK.map(([name, slug]) => (
-                  <li key={name}>
-                    {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
-                    {name}
-                  </li>
-                ))}
-              </ul>
+          <ul className={s.stackList} role="list" aria-label="Technologies we build with">
+            {STACK.map(([name, slug], i) => (
+              <li key={name} style={{ "--i": i } as CSSProperties}>
+                {slug && <BrandLogo slug={slug} size={22} className={s.logo} />}
+                {name}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -290,37 +272,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- Questions ---------------------------------------------- */}
-      {questions.length > 0 && (
-        <section className={s.section} aria-labelledby="q-title" data-light="silver" data-light-at="left">
-          <div className="container">
-            <Head id="q-title" title={["Straight answers", "to what buyers ask first."]} lead="What agents are, what they cost and how the software around them gets built." />
-            <ul className={s.questions} role="list" data-stagger="">
-              {questions.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/answers/${a.slug}`}>
-                    <span className={s.qTopic}>{a.topic}</span>
-                    <span className={s.qText}>{a.question}</span>
-                    <Arrow />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className={s.more}>
-              <Link href="/answers">
-                All answers <Arrow />
-              </Link>
-            </p>
-          </div>
-        </section>
-      )}
-
       {/* ---- FAQ ----------------------------------------------------- */}
       <section className={s.section} aria-labelledby="faq-title" data-light="matte">
         <JsonLd data={faqLd(FAQS)} />
         <div className="container">
           <Head id="faq-title" title={["Before you ask,", "here's the answer."]} />
           <StreamFaqs faqs={FAQS} orb={false} />
+          <p className={s.more}>
+            <Link href="/answers">
+              All answers <Arrow />
+            </Link>
+          </p>
         </div>
       </section>
 

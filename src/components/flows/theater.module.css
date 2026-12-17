@@ -708,7 +708,7 @@
 
 /* ---- Compact (the homepage): a lower stage, no run log ------------------- */
 .theater[data-compact]:not([data-still]) .stage {
-  height: 552px;
+  height: 524px;
 }
 .theater[data-compact] .headline {
   top: 12px;
@@ -722,18 +722,18 @@
   display: none;
 }
 .theater[data-compact]:not([data-still]) .screens {
-  top: 52px;
+  top: 24px;
   scale: 0.86;
   transform-origin: 50% 0;
 }
 .theater[data-compact]:not([data-still]) .track {
-  top: 370px;
+  top: 342px;
 }
 .theater[data-compact] .result {
   bottom: 14px;
 }
 .theater[data-compact][data-still] .stage {
-  padding: 84px 0 70px;
+  padding: 40px 0 70px;
 }
 .theater[data-compact][data-still] .screens {
   margin-bottom: 28px;
@@ -749,6 +749,56 @@
   }
   .theater[data-compact]:not([data-still]) .track {
     top: 362px;
+  }
+}
+
+/* Compact: each step card is a button that brings its screen back. */
+.theater[data-compact] .card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.theater[data-compact] .node[data-state] .card:hover {
+  opacity: 1;
+  filter: none;
+}
+.theater[data-compact] .card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Held on a step (paused, or a card chosen): the step is being looked at,
+   not worked on, so its spinner stops. */
+.theater[data-held] .node[data-state="active"] .tick,
+.theater[data-held] .mono[data-ai] {
+  animation-play-state: paused;
+}
+
+/* Compact at rest (wide screens): the camera draws back so the whole flow
+   sits on the track, centred, every card whole; still in perspective. */
+@media (min-width: 1100px) {
+  .theater[data-compact] .track[data-rest] {
+    --gap: 28px;
+    --card: min(232px, calc((100cqw - 56px - (var(--n) - 1) * var(--gap)) / var(--n)));
+    transform: translateX(calc(50cqw - (var(--n) * var(--card) + (var(--n) - 1) * var(--gap)) / 2)) rotateX(8deg);
+  }
+  .theater[data-compact] .track[data-rest] .node[data-state="done"] .card {
+    opacity: 0.9;
+    transform: none;
+  }
+  .theater[data-compact] .node,
+  .theater[data-compact] .wire {
+    transition:
+      width 640ms cubic-bezier(0.65, 0, 0.35, 1),
+      margin 640ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .theater[data-compact] .track {
+    transition:
+      transform 640ms cubic-bezier(0.65, 0, 0.35, 1),
+      column-gap 640ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .theater[data-compact] .track[data-rest] {
+    transition-duration: 640ms;
   }
 }
 

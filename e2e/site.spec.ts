@@ -160,10 +160,28 @@ test.describe("home page", () => {
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
     await page.waitForTimeout(1500);
     await expect(scenes.getByRole("button", { name: /Order to books/ })).toHaveAttribute("aria-pressed", "true");
+    // At rest on a wide screen the whole flow sits on the track: every card whole, inside the frame.
+    const frame = (await theater.boundingBox())!;
+    for (const card of await theater.locator("button[class*='card']").all()) {
+      const b = (await card.boundingBox())!;
+      expect(b.x, "card inside the frame (left)").toBeGreaterThanOrEqual(frame.x);
+      expect(b.x + b.width, "card inside the frame (right)").toBeLessThanOrEqual(frame.x + frame.width);
+    }
+    // A step card brings its screen back and holds there; Play carries on from it.
+    const track = theater.getByRole("group", { name: "Steps of Order to books" });
+    const second = track.getByRole("button", { name: /^Step 2,/ });
+    await second.click();
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    await expect(theater).not.toHaveAttribute("data-done", "true");
+    await page.waitForTimeout(1500);
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
+    // The selected flow is not named twice: the scene button is the title.
+    await expect(theater.locator("[class*='flowTitle']")).toHaveCount(0);
     // Choosing a flow restarts the scene on that flow.
     await scenes.getByRole("button", { name: /Ticket to resolution/ }).click();
     await expect(scenes.getByRole("button", { name: /Ticket to resolution/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(theater.locator("[class*='flowTitle']")).toHaveText("Ticket to resolution");
+    await expect(theater.getByRole("group", { name: "Steps of Ticket to resolution" })).toBeVisible();
     // Pause holds the frame.
     await theater.getByRole("button", { name: "Pause the examples" }).click();
     const held = await done.count();
@@ -176,15 +194,20 @@ test.describe("home page", () => {
   });
 
   test("first frames are complete, the page carries one disclosure, and the phone can step the hero run", async ({ page }) => {
+    // The server's first frame is the objective, the state the run starts
+    // from, so nothing jumps back to an empty panel when it begins.
+    const html = await (await page.request.get("/")).text();
+    expect(html).toContain('data-stage="objective"');
+    expect(html).not.toContain('data-stage="outcome"');
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
     // The hero run starts with its objective already written: nothing types itself.
     const engine = page.getByRole("group", { name: /Example run/ });
     await expect(engine.locator("[class*='caret']")).toHaveCount(0);
     await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.");
-    // The run plays through once and rests on its outcome.
+    // The run plays through once, in under eight seconds of stages, and rests on its outcome.
     const stages = page.getByRole("list", { name: "Stages of the run" });
-    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 25_000 });
+    await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step", { timeout: 12_000 });
     await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible({ timeout: 5_000 });
     await page.waitForTimeout(1500);
     await expect(stages.getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
@@ -198,23 +221,63 @@ test.describe("home page", () => {
     await faq.locator("summary").click();
     await expect(faq.locator("p")).toContainText("AI agents that work inside your tools");
 
-    // On a phone the nine stage segments give way to two full-size step buttons.
+    // On a phone the nine stage segments give way to two full-size step
+    // buttons; the segments become a progress line that is not a control.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
     const next = page.getByRole("button", { name: "Next stage" });
     const prev = page.getByRole("button", { name: "Previous stage" });
     await next.scrollIntoViewIfNeeded();
     await expect(next).toBeVisible();
-    await page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Permissions" }).focus();
-    await page.keyboard.press("Enter");
+    await expect(page.getByRole("list", { name: "Stages of the run" })).toBeHidden();
+    const scene = engine.locator("[class*='sceneHead']");
+    for (let i = 0; i < 9 && (await prev.isEnabled()); i++) await prev.click();
+    await expect(scene).toHaveText("Objective");
+    for (let i = 0; i < 5; i++) await next.click();
+    await expect(scene).toHaveText("Permissions");
     await expect(engine.getByText("Needs a person", { exact: true })).toBeVisible();
     await next.click();
-    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Execute" })).toHaveAttribute("aria-current", "step");
+    await expect(scene).toHaveText("Execute");
     await prev.click();
-    await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Permissions" })).toHaveAttribute("aria-current", "step");
-    const box = await next.boundingBox();
-    expect(Math.round(box!.width)).toBeGreaterThanOrEqual(44);
-    expect(Math.round(box!.height)).toBeGreaterThanOrEqual(40); // 44px, less the frame's scroll-linked scale while it rises
+    await expect(scene).toHaveText("Permissions");
+    for (const b of [next, prev, page.getByRole("button", { name: /the example run$/ })]) {
+      const box = (await b.boundingBox())!;
+      expect(Math.round(box.width)).toBeGreaterThanOrEqual(44);
+      expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  for (const width of [320, 375]) {
+    test(`phone fit at ${width}px: the hero's permission verdicts stay inside the frame`, async ({ page }) => {
+      await skipIntro(page);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/", { waitUntil: "networkidle" });
+      const engine = page.getByRole("group", { name: /Example run/ });
+      const prev = page.getByRole("button", { name: "Previous stage" });
+      const next = page.getByRole("button", { name: "Next stage" });
+      await next.scrollIntoViewIfNeeded();
+      for (let i = 0; i < 9 && (await prev.isEnabled()); i++) await prev.click();
+      for (let i = 0; i < 5; i++) await next.click();
+      await expect(engine.getByText("Out of scope", { exact: true })).toBeVisible();
+      const frame = (await engine.boundingBox())!;
+      for (const v of await engine.locator("[class*='verdict']").all()) {
+        const b = (await v.boundingBox())!;
+        expect(b.x + b.width, "verdict inside the frame").toBeLessThanOrEqual(frame.x + frame.width - 8);
+      }
+    });
+  }
+
+  test("the stack is a still set: listed once, nothing looping", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    const stack = page.getByRole("list", { name: "Technologies we build with" });
+    await stack.scrollIntoViewIfNeeded();
+    await expect(stack.getByRole("listitem")).toHaveCount(14);
+    await expect(page.locator("section[aria-labelledby='hero-title'] ul[aria-hidden='true']")).toHaveCount(0);
+    const looping = await page.evaluate(() =>
+      document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity && (a.effect as KeyframeEffect).target?.closest("ul[aria-label='Technologies we build with']")).length,
+    );
+    expect(looping).toBe(0);
   });
 
   test("the services menu opens from the header", async ({ page }) => {

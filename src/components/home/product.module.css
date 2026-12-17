@@ -3,7 +3,8 @@
 .moment {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.4fr);
-  align-items: center;
+  /* Top-aligned so "Before" and "After" share a line. */
+  align-items: start;
   gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
 }
 .tag {
@@ -48,6 +49,9 @@
   color: var(--text-muted);
 }
 
+.arrow {
+  align-self: center;
+}
 .arrow svg {
   display: block;
   width: 72px;
@@ -68,6 +72,23 @@
   width: 100%;
   height: auto;
   border-radius: 12px;
+}
+/* The wide crop is a detail of a larger screen: it fades out where the
+   screen carries on, rather than ending on a hard cut. */
+.wide {
+  -webkit-mask: linear-gradient(90deg, #000 88%, transparent);
+  mask: linear-gradient(90deg, #000 88%, transparent);
+}
+.narrow {
+  display: none;
+}
+@media (max-width: 640px) {
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
 }
 .caption {
   margin-top: 0.9rem;

@@ -151,30 +151,33 @@
   gap: var(--space-5);
 }
 
-/* The horizon: the positioning at architectural scale, drifting slowly
-   past the floor of the page. */
+/* The horizon: the positioning at architectural scale, set into the floor
+   of the page. It is sized so the one line fits the width whole (the four
+   words measure about 16em), never cut mid-letter at either edge; the
+   second copy and the trailing dot, kept for the old drift, are not shown. */
 .horizon {
   margin-top: var(--space-6);
   margin-bottom: -0.18em;
   overflow: hidden;
-  font-size: clamp(3.5rem, 1rem + 9vw, 11rem);
+  font-size: min(11rem, calc((100vw - 3rem) / 16.2));
   font-weight: var(--weight-display);
   line-height: 0.82;
   letter-spacing: -0.06em;
   white-space: nowrap;
   user-select: none;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .horizonTrack {
   display: flex;
-  width: max-content;
+  justify-content: center;
+}
+.horizonSet + .horizonSet,
+.horizonSet > i:last-child {
+  display: none;
 }
 .horizonSet {
   display: flex;
   align-items: center;
   gap: 0.28em;
-  padding-right: 0.28em;
   background: linear-gradient(180deg, rgb(236 232 225 / 0.16) 0%, rgb(236 232 225 / 0.02) 88%);
   -webkit-background-clip: text;
   background-clip: text;

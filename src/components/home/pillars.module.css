@@ -41,7 +41,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: baseline;
-  padding: 0.8rem 0;
+  padding: 0.95rem 0;
   border: 0;
   border-top: 1px solid var(--border-subtle);
   background: none;
@@ -59,8 +59,10 @@
   outline-offset: 4px;
   border-radius: 4px;
 }
+/* The pillar words are the section's display moment (about 56px on a wide
+   screen, as in the original homepage); the numbers stay gone. */
 .tabWord {
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
   font-weight: var(--weight-display);
   line-height: 1;
   letter-spacing: var(--tracking-display);
@@ -133,6 +135,8 @@
 }
 .caps li {
   display: grid;
+  /* Neighbours in a row share a height; the text keeps to the top. */
+  align-content: start;
   gap: 0.3rem;
   padding: 0.8rem 1.25rem 0.85rem 0;
   border-bottom: 1px solid var(--border-subtle);
