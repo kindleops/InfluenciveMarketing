@@ -115,8 +115,9 @@
 .sideNote span { font-size: 0.75rem; color: var(--u-soft); }
 .fees { display: grid; gap: 0; margin: 0; padding: 14px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
 .fees > p { margin-bottom: 6px; }
-.fees div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--u-line); }
-.fees div:first-of-type { border-top: 0; }
+.fees dl { margin: 0; }
+.fees dl div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--u-line); }
+.fees dl div:first-of-type { border-top: 0; }
 .fees dt { color: var(--u-soft); }
 .fees dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 

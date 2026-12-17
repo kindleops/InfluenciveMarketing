@@ -111,25 +111,27 @@ export function Website() {
             <b>Business checking</b>
             <span>$0 a month, ACH transfers free</span>
           </p>
-          <dl className={s.fees}>
+          <div className={s.fees}>
             <p className={u.h}>What it costs</p>
-            <div>
-              <dt>Monthly fee</dt>
-              <dd>$0</dd>
-            </div>
-            <div>
-              <dt>ACH transfers</dt>
-              <dd>$0</dd>
-            </div>
-            <div>
-              <dt>Domestic wires</dt>
-              <dd>$8</dd>
-            </div>
-            <div>
-              <dt>Cash deposits</dt>
-              <dd>$2.50</dd>
-            </div>
-          </dl>
+            <dl>
+              <div>
+                <dt>Monthly fee</dt>
+                <dd>$0</dd>
+              </div>
+              <div>
+                <dt>ACH transfers</dt>
+                <dd>$0</dd>
+              </div>
+              <div>
+                <dt>Domestic wires</dt>
+                <dd>$8</dd>
+              </div>
+              <div>
+                <dt>Cash deposits</dt>
+                <dd>$2.50</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </div>
