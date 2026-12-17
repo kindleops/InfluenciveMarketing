@@ -157,7 +157,7 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  padding: clamp(2.6rem, 4vw, 3.4rem) clamp(1.25rem, 3.4vw, 3rem) clamp(1.8rem, 3vw, 2.6rem);
+  padding: clamp(2.4rem, 3.4vw, 3rem) clamp(1.25rem, 3.4vw, 3rem) clamp(1.4rem, 2.2vw, 1.9rem);
   overflow: hidden;
   border-radius: 24px;
   /* Light from above left, the house light; the floor falls away into dark. */
@@ -491,12 +491,9 @@
     grid-template-columns: minmax(0, 1fr);
     padding: 0.9rem 1rem 0.8rem;
   }
+  /* As before on a phone: the systems a job touches stay on larger screens. */
   .touches {
-    grid-column: 1;
-    grid-row: auto;
-    max-width: none;
-    margin-top: 0.3rem;
-    text-align: left;
+    display: none;
   }
   .trace {
     margin-inline: 1rem;
