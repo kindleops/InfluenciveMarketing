@@ -57,7 +57,25 @@ left.
     - an interactive professional-services client file;
     - names renamed;
     - no dropped links.
-  - The re-review was running at the switch and its result was lost. Run it again.
+  - The re-review finished: all five pages pass with fixes (professional services moved up from send back). Hospitality is unchanged. The internal links are complete, JS-off first frames are complete, and the healthcare paid-media scene correctly defers to the privacy officer. Remaining musts for round 3:
+    1. Home services: re-render the van to hospitality's level (materials, light, real sky, depth of field), or crop to the door decal and the yard sign.
+    2. Healthcare: replace three crude images: the flat blue Social post photo, the skeleton-line referral fax and the black-slab recall phone.
+    3. Phone clipping at 320–430:
+       - Ecommerce Conversion title ("shippir");
+       - Healthcare holiday-hours grid ("Publishe");
+       - Home-services first button at 320;
+       - SaaS importer header ("Pemberli").
+    4. Professional services, phone: the "Proposal sent · 3" column is empty.
+    5. Professional services: the tour disagrees with the client file.
+       - Kickoff is Mar 18 in the tour and Feb 4 in the file.
+       - The first meeting is Apr 13 in the tour and Jan 19 in the file.
+       - One article appears under two titles.
+  - Shoulds:
+    - cross-fades pass through a near-empty stage;
+    - "Job #48127" and "Order Q-20417" are still decorative IDs;
+    - the home-services wireframe phones and call transcript need work;
+    - the shared blurred hero backdrop is still in use.
+  - The builder also renamed "Ashgrove Lyle" to "Dunstrel" in `src/components/industry/worlds/ProfessionalWorld.tsx`.
 - **`prop/industries-b` @ d7f5f20**
   - The builder reports every round-2 must and should is complete:
     - /industries index lower page rebuilt;
