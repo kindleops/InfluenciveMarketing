@@ -22,7 +22,7 @@ export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <div className={s.journey}>
-        <p className={s.head}>Onboarding · four steps, each sent by what the customer has done</p>
+        <p className={s.head}>Onboarding · sent by what each customer has done</p>
         <ol className={s.steps}>
           {STEPS.map((st) => (
             <li key={st.when} data-on={st.on ? "" : undefined}>

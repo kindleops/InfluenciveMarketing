@@ -18,7 +18,7 @@
 .send { align-self: flex-start; }
 .kit { font-size: 0.75rem; color: var(--u-soft); text-align: right; }
 .status { margin-top: auto; padding: 10px 2px; font-size: 0.75rem; color: var(--u-soft); }
-.status svg { vertical-align: -2px; color: #2f6b3f; }
+.status svg { display: inline-block; vertical-align: -2px; margin-right: 4px; color: #2f6b3f; }
 .where { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #f4efe7; font-size: 0.8125rem; font-weight: 550; }
 .where svg { flex: none; margin-top: 2px; color: #5b1f24; }
 .where small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--u-soft); }
