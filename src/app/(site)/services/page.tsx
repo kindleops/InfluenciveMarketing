@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceMap } from "@/components/bench/eng/index/ServiceMap";
 import { SystemDemo } from "@/components/bench/eng/index/System";
 import hero from "@/components/bench/eng/hero.module.css";
 import l from "@/components/bench/eng/lower.module.css";
@@ -15,8 +16,9 @@ import { allEntries, published } from "@/seo/registry";
  * /services, built to the SEO benchmark's standard. The hero is the three
  * pillars working for one client (a wholesale roaster's portal, the agent
  * that reads its emailed orders, the search that brings the next café),
- * then every service once, by group, each linking to its page, then the
- * close.
+ * then every service once, by group, each linking to its page, beside a
+ * map of that client's system that lights the piece each service built,
+ * then the close.
  */
 
 export const metadata: Metadata = {
@@ -98,45 +100,14 @@ export default function ServicesPage() {
               <h2 id="all-title" className={l.title}>
                 Every service, by what it does.
               </h2>
-              <p className={x.lead}>Each one stands alone. Together they run on the same data, the way the roaster above does.</p>
+              <p className={x.lead}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
             </div>
-            <div className={x.groups}>
-              {all.map((g, gi) => (
-                <div key={g.title} className={x.group} role="group" aria-labelledby={`group-${gi}`}>
-                  <h3 id={`group-${gi}`} className={x.groupTitle}>
-                    {g.title}
-                    <span>{GROUPS[g.title]}</span>
-                  </h3>
-                  <ul className={x.sheet} role="list">
-                    {g.items.map((i) => (
-                      <li key={i.href} className={x.row}>
-                        <Link href={i.href} className={x.name}>
-                          {i.label}
-                        </Link>
-                        <p className={x.thesis}>{line(i.slug)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              {rest.length > 0 && (
-                <div className={x.group} role="group" aria-labelledby="group-more">
-                  <h3 id="group-more" className={x.groupTitle}>
-                    More
-                    <span>Brand, content and lifecycle.</span>
-                  </h3>
-                  <ul className={x.sheet} role="list">
-                    {rest.map((e) => (
-                      <li key={e.path} className={x.row}>
-                        <Link href={e.path} className={x.name}>
-                          {e.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            <ServiceMap
+              groups={[
+                ...all.map((g) => ({ title: g.title, line: GROUPS[g.title], items: g.items.map((i) => ({ ...i, thesis: line(i.slug) })) })),
+                ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : []),
+              ]}
+            />
           </div>
         </section>
 

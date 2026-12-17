@@ -57,7 +57,9 @@ type Props = {
   render: (act: number, beat: number, seek: Seek, active: boolean) => ReactNode;
 };
 
-const SLIDE = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
+/* Between acts: the outgoing screen fades back, the incoming one fades up a few pixels later. */
+const OUT = { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)" };
+const IN = { duration: 420, delay: 120, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "backwards" as const };
 const BETWEEN = 1000;
 /* How long a first act that opens finished is held before the film moves on. */
 const HOLD = 2600;
@@ -131,23 +133,22 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
     return () => window.clearTimeout(t);
   }, [act, beats, playing, queue, finished, acts]);
 
-  /* Between acts the canvas slides inside its own edges: forward to the left, back to the right. */
+  /* Between acts the screens cross-fade in place, so no panel is sheared mid-move. */
   const shown = useRef(0);
   useLayoutEffect(() => {
     const from = shown.current;
     if (from === act) return;
     shown.current = act;
     if (reduced()) return;
-    const dir = act > from ? 1 : -1;
     const layers = root.current?.querySelectorAll<HTMLElement>('[role="tabpanel"]') ?? [];
     layers[from]?.animate(
       [
-        { transform: "none", visibility: "visible" },
-        { transform: `translateX(${-dir * 100}%)`, visibility: "visible" },
+        { opacity: 1, transform: "none", visibility: "visible" },
+        { opacity: 0, transform: "scale(0.985)", visibility: "visible" },
       ],
-      SLIDE,
+      OUT,
     );
-    layers[act]?.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: "none" }], SLIDE);
+    layers[act]?.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], IN);
   }, [act]);
 
   const choose = useCallback(

@@ -54,7 +54,7 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for each act's last line. */
-const PHONE = 580;
+const PHONE = 600;
 
 export function AutomationDemo() {
   return (

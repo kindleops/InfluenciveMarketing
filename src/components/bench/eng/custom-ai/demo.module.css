@@ -230,6 +230,15 @@ li[data-locked] .srcText {
   padding-block: 10px;
   border-radius: 0;
 }
+/* On wide panes the three setups share the pane's height instead of
+   leaving its lower half empty. */
+@media (min-width: 761px) {
+  .grid {
+    flex: 1 1 auto;
+    grid-template-rows: auto repeat(3, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+}
 .row[data-pick] {
   background: #fff;
   box-shadow:

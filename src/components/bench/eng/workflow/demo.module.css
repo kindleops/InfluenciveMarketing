@@ -467,7 +467,7 @@ button.nodeBtn:focus-visible {
     left: auto;
     top: auto;
     width: auto;
-    height: 40px;
+    height: 44px;
   }
   .node:nth-child(5) {
     order: 9;

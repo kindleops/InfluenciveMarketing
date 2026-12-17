@@ -29,7 +29,7 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for each act's last line. */
-const PHONE = 560;
+const PHONE = 590;
 
 export function BackendDemo() {
   return (

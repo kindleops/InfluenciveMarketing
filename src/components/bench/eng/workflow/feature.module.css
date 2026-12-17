@@ -80,7 +80,7 @@
 .seg span {
   display: grid;
   place-items: center;
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 560;

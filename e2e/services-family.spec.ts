@@ -197,6 +197,10 @@ test.describe("services index", () => {
       await expect(page.locator(`main a[href="${h}"]`), `${h} once in main`).toHaveCount(1);
     }
 
+    // Pointing at a service lights the piece of the demo's system it built.
+    await all.locator('a[href="/services/backend-development"]').hover();
+    await expect(page.locator('[data-piece="backend-development"][data-on]')).toHaveCount(1);
+
     // The film plays once in view, pauses, and its acts are tabs.
     const film = page.locator("#demo");
     await film.scrollIntoViewIfNeeded();

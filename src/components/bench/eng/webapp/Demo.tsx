@@ -151,7 +151,7 @@ function Preview({ beat }: { beat: number }) {
       <div className={s.browser}>
         <p className={s.url}>
           <span className={s.lock} aria-hidden="true" />
-          preview-412.haddonfreight.example/shipments
+          <span className={s.addr}>preview-412.haddonfreight.example/shipments</span>
           <span className={s.badge}>Preview</span>
         </p>
         <div className={s.portal}>

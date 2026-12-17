@@ -57,7 +57,7 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for each act's last line. */
-const PHONE = 560;
+const PHONE = 690;
 
 export function AgentDemo() {
   return (
@@ -77,7 +77,6 @@ export function AgentDemo() {
 
 function Trace({ beat, seek }: { beat: number; seek: Seek }) {
   const sel = TRACE[Math.max(0, beat - 1)];
-  const done = beat >= TRACE.length;
   return (
     <div className={s.trace}>
       <div className={s.convo}>
@@ -86,18 +85,12 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
           <b>Dana P.</b>
           <p>The pole on my tent snapped on the first trip. Order Q-58213. Can I get a refund?</p>
         </div>
-        <div className={s.msgOut} data-on={done ? "" : undefined}>
+        <div className={s.msgOut} data-on="">
           <b>Quarrow Support</b>
           <p>I’m sorry about the pole. Defects are covered for a year, so I’ve refunded {usd(289)} to your card. No need to send the tent back.</p>
         </div>
         <p className={s.convoFoot}>
-          {done ? (
-            <>
-              Resolved in <b>{RUN} s</b> · 8 spans · <b>$0.02</b>
-            </>
-          ) : (
-            <>Running…</>
-          )}
+          Resolved in <b>{RUN} s</b> · 8 spans · <b>$0.02</b>
         </p>
       </div>
       <div className={s.waterfall}>
@@ -112,7 +105,7 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
         </p>
         <ol className={s.spans} role="list">
           {TRACE.map((sp, i) => (
-            <li key={sp.name} data-on={i < beat ? "" : undefined} data-sel={sp === sel && beat > 0 ? "" : undefined}>
+            <li key={sp.name} data-on="" data-sel={sp === sel && beat > 0 ? "" : undefined}>
               <button type="button" className={s.span} onClick={() => seek(i + 1)} aria-label={`${sp.name}, ${sp.kind}, ${sp.dur} s`}>
                 <span className={s.spanName} data-k={sp.kind}>
                   {sp.name}

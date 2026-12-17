@@ -242,6 +242,11 @@ li[data-st="ok"] .mark {
   white-space: nowrap;
   overflow: hidden;
 }
+.addr {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .lock {
   flex: none;
   width: 9px;

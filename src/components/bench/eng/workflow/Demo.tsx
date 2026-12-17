@@ -48,7 +48,7 @@ const ATTEMPTS = [
 
 const RUNS = [
   { at: "7:31 PM", what: "Service request · Alex M.", state: "Succeeded after retry", k: "retry", dur: "6.2 s" },
-  { at: "6:58 PM", what: "Service request · Priya S.", state: "Succeeded", k: "ok", dur: "2.1 s" },
+  { at: "6:58 PM", what: "Service request · Liesl G.", state: "Succeeded", k: "ok", dur: "2.1 s" },
   { at: "5:12 PM", what: "Service request · Tom W.", state: "Failed · with owner", k: "fail", dur: "1.4 s" },
   { at: "4:47 PM", what: "Maintenance renewal · Grace L.", state: "Succeeded", k: "ok", dur: "1.8 s" },
   { at: "3:05 PM", what: "Service request · Ben H.", state: "Succeeded", k: "ok", dur: "2.4 s" },
@@ -63,6 +63,9 @@ const ACTS: ActDef[] = [
   { key: "executions", label: "Executions", caption: "Every run on record", beats: RUNS.length + 1, delay: (b) => (b === 0 ? 400 : 170) },
 ];
 
+/* Tall enough on phones for the step list, its detail and "Run succeeded". */
+const PHONE = 600;
+
 export function WorkflowDemo() {
   return (
     <Film
@@ -70,6 +73,7 @@ export function WorkflowDemo() {
       label={`${brand.name} workflow builder, demonstration: Thistlerock Heating & Air service requests`}
       acts={ACTS}
       product={brand.name}
+      phoneHeight={PHONE}
       project={{ mark: "T", name: "Thistlerock Heating & Air", sub: "Service request · Raleigh, NC" }}
       tone={{ "--f-chrome-a": "#26302d", "--f-chrome-b": "#1a221f", "--f-accent": "#1f6f5c", "--f-focus": "#8fd3c0" } as CSSProperties}
       render={(act, beat, seek) => (act === 0 ? <Run beat={beat} seek={seek} /> : act === 1 ? <Retry beat={beat} /> : <Executions beat={beat} />)}

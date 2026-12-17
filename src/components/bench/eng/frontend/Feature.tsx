@@ -19,8 +19,6 @@ const CABINS = [
   { name: "Hollow Creek cabin", place: "Gatlinburg, TN", price: 164 },
   { name: "Spruce Knob loft", place: "Davis, WV", price: 142 },
   { name: "Blue Hollow cottage", place: "Boone, NC", price: 176 },
-  { name: "Cove Road cabin", place: "Townsend, TN", price: 151 },
-  { name: "Fox Run treehouse", place: "Brevard, NC", price: 212 },
 ];
 const SIZES = [320, 480, 640, 960, 1280];
 const MIN = 320;
@@ -33,7 +31,7 @@ const PRESETS = [
 
 function layout(w: number) {
   const side = w >= 1024;
-  const cols = w >= 1200 ? 3 : w >= 640 ? 2 : 1;
+  const cols = w >= 1200 ? 4 : w >= 640 ? 2 : 1;
   const pad = w >= 640 ? 32 : 16;
   const gap = 16;
   const card = Math.round((w - pad * 2 - (side ? 240 + 24 : 0) - gap * (cols - 1)) / cols);
