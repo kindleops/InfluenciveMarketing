@@ -576,6 +576,17 @@
     margin-block: 0.75rem !important;
   }
 }
+/* The narrowest phones: the kind sits above the title again, so titles keep
+   the full width. */
+@media (max-width: 380px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item .k {
+    grid-row: auto;
+    padding-top: 0;
+  }
+}
 @media (max-width: 480px) {
   .before ul {
     grid-template-columns: minmax(0, 1fr);
