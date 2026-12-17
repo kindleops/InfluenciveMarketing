@@ -6,7 +6,7 @@ import s from "./seams.module.css";
 /*
  * /insights/connected-systems: five services bought separately, with the
  * essay's four leaks in the seams between them; then the same five designed
- * as one system, the seams closed.
+ * as one system, the seams closed. The change is said once, under the stack.
  */
 const PARTS = ["Brand", "Website", "Paid media", "CRM", "Reporting"];
 const SEAMS = [
@@ -26,15 +26,11 @@ export function SeamsPlate({ bare }: { bare?: boolean }) {
               <span className={s.name}>{p}</span>
               <span className={s.vendor}>
                 <span className={s.vA}>Vendor {String.fromCharCode(65 + i)}</span>
-                <span className={s.vB}>One system</span>
               </span>
               {i < SEAMS.length && (
                 <span className={s.seam}>
                   <Tag tone="bad" className={s.tA}>
                     Leak
-                  </Tag>
-                  <Tag tone="ok" className={s.tB}>
-                    Connected
                   </Tag>
                   <span className={s.leak}>{SEAMS[i]}</span>
                 </span>
@@ -42,6 +38,12 @@ export function SeamsPlate({ bare }: { bare?: boolean }) {
             </li>
           ))}
         </ol>
+        <p className={s.whole}>
+          <span className={s.wA}>Five parts, bought separately</span>
+          <Tag tone="ok" className={s.wB}>
+            Designed as one system
+          </Tag>
+        </p>
       </div>
     </Plate>
   );

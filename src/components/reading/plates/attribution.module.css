@@ -29,7 +29,7 @@
   right: 10px;
   bottom: -1px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--p-ink);
   transform: scaleX(0);
   transition: transform 240ms var(--p-ease);
@@ -47,7 +47,7 @@
 .tab:focus-visible {
   outline: 2px solid var(--p-cobalt);
   outline-offset: -2px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 .path {
   padding: 18px 18px 18px;
@@ -116,10 +116,9 @@ li[data-zero] .word {
   color: var(--p-ink);
 }
 @container (max-width: 420px) {
-  /* All five models stay in view: the tabs wrap instead of scrolling. */
+  /* The models scroll sideways as one segmented row; none wraps. */
   .tabs {
-    flex-wrap: wrap;
-    overflow: visible;
+    scroll-snap-type: x proximity;
   }
   .tab {
     padding: 0 8px;

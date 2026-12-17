@@ -32,8 +32,10 @@
     "label value";
   align-items: center;
   gap: 1px 12px;
-  padding: 10px 0;
+  padding: 10px 0 10px 12px;
   border-bottom: 1px solid var(--p-line);
+  box-shadow: inset 2px 0 0 var(--p-ink);
+  transition: box-shadow 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
 }
 .by {
   grid-area: by;
@@ -53,18 +55,24 @@
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--p-ink);
   font-variant-numeric: tabular-nums;
-  transition:
-    opacity 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
-    transform 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
-    filter 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
 }
 .answer {
   margin-top: 10px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--p-ink);
+  box-shadow: none;
+  transition:
+    background-color 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
+    box-shadow 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
+}
+.answer .by,
+.answer .label,
+.answer .value {
+  transition: color 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
 }
 .answer .by {
   color: rgb(252 251 248 / 0.72);
@@ -76,8 +84,31 @@
   font-size: 30px;
   color: var(--p-paper);
 }
-[data-phase="a"] .value,
-[data-phase="r"] .value {
-  opacity: 0;
-  transform: translateY(6px);
+/* First frame: the whole chain, unweighted. Then each rate is applied in turn
+   (a rule marks the line) and the answer is set in ink. */
+[data-phase="a"] .steps li,
+[data-phase="r"] .steps li {
+  box-shadow: inset 2px 0 0 var(--p-line-2);
+}
+[data-phase="a"] .answer,
+[data-phase="r"] .answer {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--p-line-2);
+}
+[data-phase="a"] .answer .by,
+[data-phase="r"] .answer .by {
+  color: var(--p-ink-3);
+}
+[data-phase="a"] .answer .label,
+[data-phase="r"] .answer .label,
+[data-phase="a"] .answer .value,
+[data-phase="r"] .answer .value {
+  color: var(--p-ink);
+}
+[data-phase="r"] .steps li,
+[data-phase="r"] .answer,
+[data-phase="r"] .answer .by,
+[data-phase="r"] .answer .label,
+[data-phase="r"] .answer .value {
+  transition: none;
 }

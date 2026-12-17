@@ -6,13 +6,14 @@ import s from "./inbox.module.css";
 /*
  * /insights/ai-is-infrastructure: AI as one step inside a workflow. Inbound
  * requests are classified and routed, with a confidence threshold that sends
- * the edge case to a person, which is the essay's first example.
+ * the edge case to a person, which is the essay's first example. The first
+ * state is the inbox as it arrives, unsorted: who wrote, when, and what.
  */
-const ITEMS: { from: string; text: string; label: string; conf: number; route: string; tone: "ok" | "warn" }[] = [
-  { from: "Web form", text: "Quote for cleaning two floors, about 40 desks", label: "Sales", conf: 0.96, route: "Routed to sales", tone: "ok" },
-  { from: "Email", text: "Charged twice on the last invoice", label: "Billing", conf: 0.93, route: "Routed to finance", tone: "ok" },
-  { from: "Chat", text: "Can you also do the warehouse next door?", label: "Sales or support", conf: 0.61, route: "A person decides", tone: "warn" },
-  { from: "Email", text: "When is the crew coming on Thursday?", label: "Scheduling", conf: 0.97, route: "Answered from the calendar", tone: "ok" },
+const ITEMS: { from: string; at: string; text: string; label: string; conf: number; route: string; tone: "ok" | "warn" }[] = [
+  { from: "Web form", at: "8:02 AM", text: "Quote for cleaning two floors, about 40 desks", label: "Sales", conf: 0.96, route: "Routed to sales", tone: "ok" },
+  { from: "Email", at: "8:09 AM", text: "Charged twice on the last invoice", label: "Billing", conf: 0.93, route: "Routed to finance", tone: "ok" },
+  { from: "Chat", at: "8:15 AM", text: "Can you also do the warehouse next door?", label: "Sales or support", conf: 0.61, route: "A person decides", tone: "warn" },
+  { from: "Email", at: "8:21 AM", text: "When is the crew coming on Thursday?", label: "Scheduling", conf: 0.97, route: "Answered from the calendar", tone: "ok" },
 ];
 
 export function InboxPlate({ bare }: { bare?: boolean }) {
@@ -25,7 +26,7 @@ export function InboxPlate({ bare }: { bare?: boolean }) {
               <span className={s.from}>{it.from}</span>
               <span className={s.text}>{it.text}</span>
               <span className={s.out}>
-                <span className={s.wait}>Classifying</span>
+                <span className={s.wait}>{it.at}</span>
                 <span className={s.done}>
                   <span className={s.label}>
                     {it.label} <b>{it.conf.toFixed(2)}</b>

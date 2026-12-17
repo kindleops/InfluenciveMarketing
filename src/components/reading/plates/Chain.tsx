@@ -7,7 +7,8 @@ import s from "./chain.module.css";
  * /research/paid-search-economics-high-ticket-services: the report's worked
  * example, from what a customer is worth down to the most a click can cost.
  * Every figure is the report's own; the model in the text runs it with the
- * reader's numbers.
+ * reader's numbers. All of it is there from the first frame; the movement
+ * only walks down the chain, one rate at a time, and settles on the answer.
  */
 const STEPS = [
   { label: "Gross profit per customer", by: "× gross margin, three fifths", value: "$18,000" },

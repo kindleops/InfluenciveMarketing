@@ -214,7 +214,7 @@
   top: 15px;
   width: 9px;
   height: 9px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--f-ink);
 }
 tr:nth-child(even) .key {
@@ -273,7 +273,7 @@ tr:nth-child(even) .key {
 .track {
   flex: 1;
   height: 10px;
-  border-radius: 5px;
+  border-radius: 8px;
   background: rgb(21 22 26 / 0.07);
   overflow: hidden;
 }
@@ -281,7 +281,7 @@ tr:nth-child(even) .key {
   display: block;
   height: 100%;
   width: 100%;
-  border-radius: 5px;
+  border-radius: 8px;
   background: #6d6f75;
   transform-origin: left;
   transform: scaleX(var(--w));
@@ -411,7 +411,7 @@ tr:nth-child(even) .key {
   margin: 0;
   padding: 0 !important;
   list-style: none;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
 }
 .quads li {
@@ -518,7 +518,10 @@ tr:nth-child(even) .key {
   white-space: nowrap;
 }
 .num input {
+  align-self: stretch;
   width: 5.6em;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   font: inherit;
@@ -533,19 +536,19 @@ tr:nth-child(even) .key {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 18px;
-  margin: 4px 0 0;
+  height: 44px;
+  margin: -8px 0 -12px;
   background: transparent;
   cursor: pointer;
 }
 .range::-webkit-slider-runnable-track {
   height: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: linear-gradient(90deg, var(--f-ink) var(--p), rgb(21 22 26 / 0.14) var(--p));
 }
 .range::-moz-range-track {
   height: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: linear-gradient(90deg, var(--f-ink) var(--p), rgb(21 22 26 / 0.14) var(--p));
 }
 .range::-webkit-slider-thumb {
@@ -575,6 +578,14 @@ tr:nth-child(even) .key {
   gap: 14px;
   min-width: 0;
 }
+/* The results stay beside the inputs while the reader works down them. */
+@media (min-width: 721px) {
+  .outputs {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}
 .chain {
   margin: 0;
   padding: 0 !important;
@@ -601,7 +612,7 @@ tr:nth-child(even) .key {
   display: grid;
   gap: 4px;
   padding: 16px 16px 18px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--f-ink);
   color: #f4f1ea;
 }

@@ -29,16 +29,16 @@
     border-radius 560ms var(--p-ease);
 }
 .part:first-child {
-  border-radius: 10px 10px 0 0;
+  border-radius: 8px 8px 0 0;
 }
 .part:last-child {
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 8px 8px;
   margin-bottom: 0;
 }
 [data-phase="a"] .part,
 [data-phase="r"] .part {
   --gap: 30px;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 [data-phase="a"] .part:last-child,
 [data-phase="r"] .part:last-child {
@@ -53,8 +53,7 @@
   font-size: 12px;
   color: var(--p-ink-3);
 }
-.vA,
-.vB {
+.vA {
   grid-area: 1 / 1;
   justify-self: end;
   transition: opacity 240ms var(--p-ease) 300ms;
@@ -65,10 +64,6 @@
 [data-phase="a"] .vA,
 [data-phase="r"] .vA {
   opacity: 1;
-}
-[data-phase="a"] .vB,
-[data-phase="r"] .vB {
-  opacity: 0;
 }
 /* A seam: under each part, between it and the next. */
 .seam {
@@ -84,21 +79,13 @@
   overflow: visible;
   z-index: 1;
 }
-.tA,
-.tB {
+.tA {
   grid-area: 1 / 1;
   transform: translateY(-50%);
   transition: opacity 240ms var(--p-ease) 260ms;
 }
 .tA {
   opacity: 0;
-}
-/* Closed seam: the tag sits on the joint, clear of the names and vendors. */
-.tB {
-  grid-area: 1 / 1 / 2 / 3;
-  justify-self: center;
-  opacity: 1;
-  transition-delay: 620ms;
 }
 .leak {
   overflow: hidden;
@@ -117,8 +104,31 @@
   opacity: 1;
   transition-delay: 0ms;
 }
-[data-phase="a"] .tB,
-[data-phase="r"] .tB {
+/* One line under the stack says what changed. */
+.whole {
+  display: grid;
+  justify-items: center;
+  margin: 14px 0 0;
+  min-height: 24px;
+  font-size: 12.5px;
+  color: var(--p-ink-2);
+}
+.wA,
+.wB {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition: opacity 240ms var(--p-ease) 620ms;
+}
+.wA {
+  opacity: 0;
+}
+[data-phase="a"] .wA,
+[data-phase="r"] .wA {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+[data-phase="a"] .wB,
+[data-phase="r"] .wB {
   opacity: 0;
   transition-delay: 0ms;
 }

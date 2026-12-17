@@ -35,7 +35,12 @@ export function Model() {
     return Number.isFinite(n) ? n : 0;
   };
   const v = Object.fromEntries((Object.keys(raw) as Key[]).map((k) => [k, parse(raw[k])])) as Record<Key, number>;
-  const set = (k: Key, x: string) => setRaw((o) => ({ ...o, [k]: x.replace(/[^0-9.,]/g, "") }));
+  // Rates are out of 100: anything above is corrected to 100 as it is typed.
+  const isRate = (k: Key) => !FIELDS.find((f) => f.key === k)?.money;
+  const set = (k: Key, x: string) => {
+    const clean = x.replace(/[^0-9.,]/g, "");
+    setRaw((o) => ({ ...o, [k]: isRate(k) && parse(clean) > 100 ? "100" : clean }));
+  };
 
   const gp = v.deal * (v.margin / 100);
   const cac = gp * (v.allowance / 100);
@@ -71,10 +76,12 @@ export function Model() {
                   inputMode="decimal"
                   autoComplete="off"
                   value={raw[f.key]}
+                  maxLength={f.money ? 9 : 5}
+                  aria-describedby={f.money ? undefined : `${id}-${f.key}-of`}
                   onChange={(e) => set(f.key, e.target.value)}
                   onBlur={() => set(f.key, fmt(v[f.key]))}
                 />
-                {!f.money && <i>of 100</i>}
+                {!f.money && <i id={`${id}-${f.key}-of`}>of 100</i>}
               </span>
               <input
                 type="range"
