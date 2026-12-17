@@ -344,6 +344,9 @@
 
 /* Phone: the figure, the year and its scrubber, then the first queries. */
 @media (max-width: 640px) {
+  .bubbleMore {
+    display: none;
+  }
   .act {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;

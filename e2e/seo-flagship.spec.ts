@@ -290,7 +290,7 @@ test.describe("seo benchmark", () => {
     const chart = (await panel(page, "tracking").locator("[class*='_chart']").first().boundingBox())!;
     await page.touchscreen.tap(chart.x + (4 / 11) * chart.width, chart.y + chart.height / 2);
     await expect(figure(page)).toHaveText(String(top3(4)));
-    await expect(panel(page, "tracking").locator("[class*='_bubble']")).toContainText(`May · ${top3(4)} in the top 3`);
+    await expect(panel(page, "tracking").locator("[class$='_bubble']")).toContainText(`May · ${top3(4)} in the top 3`);
     await context.close();
   });
 });

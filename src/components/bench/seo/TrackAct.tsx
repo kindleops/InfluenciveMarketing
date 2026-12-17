@@ -92,8 +92,8 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
           ))}
           <span className={s.cursor} style={{ left: `${X(m)}%` }}>
             <span className={s.cursorDot} style={{ top: `${Y(top3(m))}%` }} />
-            <span className={s.bubble} style={{ top: `${Y(top3(m))}%` }} data-right={m > 7 ? "" : undefined}>
-              {MONTHS[m]} · {top3(m)} in the top 3 · {top10(m)} in the top 10
+            <span className={s.bubble} style={{ top: `${Y(top3(m))}%` }} data-right={m > 5 ? "" : undefined}>
+              {MONTHS[m]} · {top3(m)} in the top 3<span className={s.bubbleMore}> · {top10(m)} in the top 10</span>
             </span>
           </span>
         </div>
