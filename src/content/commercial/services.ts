@@ -391,7 +391,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "How long does a website redesign take?",
-        a: "Most marketing sites take one to two quarters from discovery to launch. Scope drives the timeline: the number of templates, the volume of content to migrate and integrations with your CRM or product. If timing matters, we phase the work so the most important pages launch first.",
+        a: "It depends on scope: the number of templates, the volume of content to migrate and integrations with your CRM or product. The timeline is agreed with you before work starts. If timing matters, the work can be phased so the most important pages launch first.",
       },
       {
         q: "Which CMS do you recommend?",
@@ -403,7 +403,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Can our team update the site after launch?",
-        a: "That's one of the main design goals. We build templates and flexible sections your marketers can combine, with guardrails so pages stay on-brand and fast. Training and documentation are part of every handover.",
+        a: "That's one of the main design goals. We build templates and flexible sections your marketers can combine, with guardrails so pages stay on-brand and fast. Training and documentation for your team can be part of the handover, agreed before work starts.",
       },
       {
         q: "Do you only design, or build as well?",
@@ -1335,7 +1335,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "How long does it take to fix lead routing?",
-        a: "A focused routing rebuild usually takes a few weeks, depending on how complex your territories and segments are and how clean the underlying data is. Data cleanup is often the longer part of the work.",
+        a: "It depends on scope: how complex your territories and segments are and how clean the underlying data is. The timeline is agreed with you before work starts. Data cleanup is often the longer part of the work.",
       },
       {
         q: "What if our CRM data is a mess?",
