@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import s from "./teams.module.css";
 import { useScrollEdges } from "./useScrollEdges";
 
@@ -255,15 +255,19 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
 
 /* Stages: 0 arrived, 1 reading, 2 enriched, 3 decided (or held), 4 routed. */
 const TICK_MS = 820;
-const MAX_ROWS = 4;
 
-type Row = { key: number; item: Item; stage: number; approved: boolean };
+type Row = { key: string; item: Item; stage: number; approved: boolean };
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function finished(items: Item[]): Row[] {
-  return items.map((item, i) => ({ key: i, item, stage: 4, approved: false }));
+/* Every example item, finished: the first frame, and all reduced motion shows.
+   The newest is on top, so the next to arrive again is the one at the bottom,
+   which leaves as it comes back in: no company is ever on screen twice. */
+function finished(items: Item[], job: string): Row[] {
+  return items.map((item, i) => ({ key: `${job}-${i}`, item, stage: 4, approved: false }));
 }
+/** Items already handled in the finished frame: everything not held for a person. */
+const doneCount = (items: Item[]) => items.filter((i) => !i.hold).length;
 
 export function TeamAgents() {
   const [active, setActive] = useState(0);
@@ -275,20 +279,44 @@ export function TeamAgents() {
   const team = TEAMS[active];
   const job = team.jobs[jobIdx];
 
-  // SSR and reduced motion: every example item, finished.
-  const [rows, setRows] = useState<Row[]>(() => finished(job.items));
+  // SSR, reduced motion and the first live frame: every example item, finished.
+  const [rows, setRows] = useState<Row[]>(() => finished(job.items, job.title));
   const [still, setStill] = useState(true);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const next = useRef(0);
-  const handled = useRef(0);
-  const [count, setCount] = useState(0);
+  const next = useRef(job.items.length - 1);
+  const handled = useRef(doneCount(job.items));
+  const [count, setCount] = useState(() => doneCount(job.items));
+  const feed = useRef<HTMLOListElement>(null);
+  const tops = useRef(new Map<string, number>());
 
+  // A new job starts from its own finished frame, counts from there, and plays.
   const reset = (t: number, j: number) => {
-    const items = TEAMS[t].jobs[j].items;
-    next.current = 0;
-    setRows(still ? finished(items) : []);
+    const { items, title } = TEAMS[t].jobs[j];
+    next.current = items.length - 1;
+    handled.current = doneCount(items);
+    setCount(handled.current);
+    setRows(finished(items, title));
+    setPlaying(true);
   };
+
+  // Rows that move down when an item arrives glide there (transform only, so
+  // nothing around the surface shifts).
+  useLayoutEffect(() => {
+    const ol = feed.current;
+    if (!ol) return;
+    const seen = new Map<string, number>();
+    for (const li of Array.from(ol.children) as HTMLElement[]) {
+      const k = li.dataset.k ?? "";
+      const y = li.offsetTop;
+      const was = tops.current.get(k);
+      if (was !== undefined && Math.abs(was - y) > 1 && !reduced()) {
+        li.animate([{ transform: `translateY(${was - y}px)` }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      }
+      seen.set(k, y);
+    }
+    tops.current = seen;
+  }, [rows]);
 
   useEffect(() => {
     if (reduced()) return;
@@ -297,11 +325,10 @@ export function TeamAgents() {
     let started = false;
     const io = new IntersectionObserver(
       ([e]) => {
-        // The first time it is seen, the finished example clears and plays live.
+        // The first time it is seen, the finished example starts to play.
         if (e.isIntersecting && !started) {
           started = true;
           setStill(false);
-          setRows([]);
         }
         setVisible(e.isIntersecting);
       },
@@ -312,7 +339,7 @@ export function TeamAgents() {
   }, []);
 
   // The clock: each row moves one stage; a new item arrives when the newest
-  // has been read; finished rows drop off the bottom.
+  // has been decided; the oldest row leaves at the bottom as it does.
   useEffect(() => {
     if (still || !visible || !playing) return;
     const t = setTimeout(() => {
@@ -322,11 +349,11 @@ export function TeamAgents() {
           if (r.stage === 4 && rs[i].stage === 3) handled.current += 1;
         });
         const newest = out[0];
-        if (!newest || newest.stage >= 2) {
+        if (!newest || newest.stage >= 3) {
           const items = job.items;
-          const item = items[next.current % items.length];
-          next.current += 1;
-          out = [{ key: Date.now() + next.current, item, stage: 0, approved: false }, ...out].slice(0, MAX_ROWS);
+          const item = items[next.current];
+          next.current = (next.current - 1 + items.length) % items.length;
+          out = [{ key: `${job.title}-${Date.now()}`, item, stage: 0, approved: false }, ...out].slice(0, items.length);
         }
         return out;
       });
@@ -335,7 +362,12 @@ export function TeamAgents() {
     return () => clearTimeout(t);
   }, [rows, still, visible, playing, job]);
 
-  const approve = (key: number) => {
+  const approve = (key: string) => {
+    // A held row already at the end of the line counts as handled once approved.
+    if (rows.some((r) => r.key === key && r.stage >= 4)) {
+      handled.current += 1;
+      setCount(handled.current);
+    }
     setRows((rs) => rs.map((r) => (r.key === key ? { ...r, approved: true, stage: still ? r.stage : Math.max(r.stage, 3) } : r)));
   };
 
@@ -407,7 +439,7 @@ export function TeamAgents() {
             </span>
             <span className={s.sStats} aria-hidden="true">
               <span>
-                <b>{still ? job.items.length : count}</b> handled
+                <b>{count}</b> handled
               </span>
               <span data-warn={waiting > 0 || undefined}>
                 <b>{waiting}</b> waiting for a person
@@ -438,18 +470,18 @@ export function TeamAgents() {
             ))}
           </div>
 
-          <ol className={s.feed} role="list">
+          <ol ref={feed} className={s.feed} role="list">
             {rows.map((r) => {
               const holding = !!r.item.hold && !r.approved && r.stage >= 3;
               const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
               return (
-                <li key={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
+                <li key={r.key} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
                   <div className={s.rowMain}>
                     <span className={s.who}>{r.item.who}</span>
                     <span className={s.what}>{r.item.what}</span>
                   </div>
                   <div className={s.rowWork} aria-hidden={r.stage < 2 || undefined}>
-                    <span className={s.chip} data-on={r.stage >= 2 || undefined}>
+                    <span className={s.chip} data-k="facts" data-on={r.stage >= 2 || undefined}>
                       {r.item.facts}
                     </span>
                     <span className={s.chip} data-k="out" data-on={r.stage >= 3 || undefined}>
