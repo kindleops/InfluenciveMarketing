@@ -282,9 +282,6 @@ export default function Home() {
           <ol className={s.steps} role="list" data-stagger="">
             {STEPS.map(([t, d], i) => (
               <li key={t} style={{ "--i": i } as CSSProperties}>
-                <span className={s.stepNum} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </li>

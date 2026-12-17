@@ -48,7 +48,6 @@ export function PillarsMoment() {
               onClick={() => setActive(i as 0 | 1 | 2)}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i as 0 | 1 | 2)}
             >
-              <span className={s.tabNum}>{String(i + 1).padStart(2, "0")}</span>
               <span className={s.tabWord}>{x.name}.</span>
               <span className={s.tabPromise}>{x.promise}</span>
             </button>
