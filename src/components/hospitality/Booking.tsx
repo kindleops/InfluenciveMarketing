@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { ARRIVAL_DAYS, DEFAULT_STAY, MAX_NIGHTS, RATE, heldStay, longDate, money, nightsLabel, reference, shortDate } from "./stay";
 import s from "./booking.module.css";
 
@@ -36,12 +36,13 @@ export function Booking() {
   // A later visit to the page starts from the default stay again.
   useEffect(() => () => heldStay.set(DEFAULT_STAY), []);
 
-  const go = (next: Step) => {
+  /** A click with no pointer behind it (detail 0) came from the keyboard. */
+  const go = (next: Step, e: MouseEvent) => {
     setStep(next);
     if (next === "reserve") heldStay.set({ arrive, nights, guests });
     setSaid(next === "choose" ? "Choose your stay." : next === "reserve" ? `Reserved: the Garden Room, ${shortDate(arrive)} to ${shortDate(depart)}.` : `Arrival day: room 304, ${longDate(arrive)}.`);
-    // The pressed button is leaving; keep the keyboard inside the frame.
-    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`[data-panel="${next}"]`)?.focus({ preventScroll: true }));
+    // The pressed button is leaving; a keyboard user's focus moves to the state that arrives.
+    if (e.detail === 0) requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`[data-panel="${next}"]`)?.focus({ preventScroll: true }));
   };
   const panel = (name: Step) => ({
     "data-panel": name,
@@ -123,7 +124,7 @@ export function Booking() {
                   </select>
                 </div>
               </div>
-              <button type="button" className={s.primary} onClick={() => go("reserve")}>
+              <button type="button" className={s.primary} onClick={(e) => go("reserve", e)}>
                 Reserve
               </button>
             </div>
@@ -157,10 +158,10 @@ export function Booking() {
               </div>
             </dl>
             <div className={s.actions}>
-              <button type="button" className={s.primary} onClick={() => go("arrive")}>
+              <button type="button" className={s.primary} onClick={(e) => go("arrive", e)}>
                 See the day you arrive
               </button>
-              <button type="button" className={s.quiet} onClick={() => go("choose")}>
+              <button type="button" className={s.quiet} onClick={(e) => go("choose", e)}>
                 Change dates
               </button>
             </div>
@@ -177,7 +178,7 @@ export function Booking() {
               <p>Welcome back. Your room is ready, on the garden side as before, and the fire is lit. Supper will keep until a quarter to ten.</p>
               <footer>The front desk</footer>
             </blockquote>
-            <button type="button" className={`${s.quiet} ${s.again}`} onClick={() => go("choose")}>
+            <button type="button" className={`${s.quiet} ${s.again}`} onClick={(e) => go("choose", e)}>
               Book another stay
             </button>
           </div>
