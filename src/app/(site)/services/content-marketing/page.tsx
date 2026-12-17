@@ -27,8 +27,8 @@ export default function ContentMarketingPage() {
     <GrowthShell
       page={{
         slug: SLUG,
-        title: ["Say something worth reading.", "Then make sure it gets read."],
-        lead: "We build content from what your experts know, put each piece in front of the right buyers on purpose, and follow it into the deals it touches.",
+        title: ["Say something", "worth reading."],
+        lead: "Then make sure it gets read. We build content from what your experts know, put each piece in front of the right buyers on purpose, and follow it into the deals it touches.",
         second: { label: "See one interview at work", href: "#interview" },
         product: <ContentDemo id="demo-content" />,
         middle: (

@@ -27,9 +27,9 @@ export default function MarketingAutomationPage() {
     <GrowthShell
       page={{
         slug: SLUG,
-        title: ["Let the system handle the routine.", "Keep people on the judgment calls."],
-        lead: "We automate the work between marketing and sales: capturing, enriching, scoring and routing leads, and drafting the repetitive, with a person approving anything a customer will read.",
-        second: { label: "See how automations are watched", href: "#register" },
+        title: ["Let the system", "handle the routine."],
+        lead: "People keep the judgment calls. We automate the work between marketing and sales: capturing, scoring and routing leads, with a person approving anything a customer will read.",
+        second: { label: "See the register", href: "#register" },
         product: <AutomationDemo id="demo-automation" />,
         middle: (
           <Middle id="register" stack title="Every automation mapped, owned and watched." lead="Automation nobody understands breaks quietly. Each workflow has an owner and a normal day, so a stop raises an alert with its cause.">

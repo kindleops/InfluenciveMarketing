@@ -27,7 +27,7 @@ export default function BrandingPage() {
     <GrowthShell
       page={{
         slug: SLUG,
-        title: ["Know what you stand for.", "Then look like it everywhere."],
+        title: ["Know what you stand for.", "Look like it everywhere."],
         lead: "We decide the position first, then build the identity as a system of marks, type, color and templates your team can apply to every surface without us.",
         second: { label: "See the messaging", href: "#positioning" },
         product: <BrandDemo id="demo-brand" />,
