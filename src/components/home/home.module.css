@@ -834,57 +834,6 @@
   opacity: 0.5;
 }
 
-/* ---- Questions ---------------------------------------------------------- */
-.questions {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--border-subtle);
-}
-@media (min-width: 900px) {
-  .questions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3rem;
-  }
-}
-.questions a {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: color 200ms;
-}
-.qTopic {
-  font-size: 0.8rem;
-  color: var(--text-faint);
-}
-.qText {
-  font-size: 1.08rem;
-  letter-spacing: -0.015em;
-  line-height: 1.35;
-}
-.questions svg {
-  width: 13px;
-  height: 13px;
-  opacity: 0.4;
-  transition: translate 200ms var(--ease-out), opacity 200ms;
-}
-.questions a:hover svg {
-  translate: 3px 0;
-  opacity: 1;
-}
-@media (max-width: 600px) {
-  .questions a {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .qTopic {
-    grid-column: 1 / -1;
-  }
-}
 .more {
   margin-top: 1.2rem;
 }
@@ -1074,18 +1023,6 @@
   }
   .steps h3 {
     font-size: 1.05rem;
-  }
-  /* Answers: the question is the row; the topic tag is dropped. */
-  .qTopic {
-    display: none;
-  }
-  .questions a {
-    align-items: center;
-    min-height: 56px;
-    padding: 0.8rem 0;
-  }
-  .qText {
-    font-size: 1.02rem;
   }
   .more {
     margin-top: 0.6rem;
