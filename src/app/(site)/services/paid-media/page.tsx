@@ -120,7 +120,7 @@ export default function PaidMediaServicePage() {
                   </div>
                 ))}
               </dl>
-              <p className={a.honest}>We won’t write a return on ad spend into a contract. We will show you, every month, what the spend bought.</p>
+              <p className={a.honest}>We judge spend by the orders it bought, not by what a platform claims, and we show you the difference.</p>
             </div>
           </div>
         </Section>
