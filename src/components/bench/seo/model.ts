@@ -84,7 +84,7 @@ export const healthAt = (fixed: number) => HEALTH_START + ISSUES.slice(0, fixed)
 export type Result = { id: string; site: string; host: string; crumbs: string; title: string; snippet: string; mark: string; tint: string };
 
 export const RESULTS: Result[] = [
-  { id: "guide", site: "Tessaly Roof Guide", host: "tessalyroofguide.example", crumbs: "colorado › denver", title: "Roof Replacement Cost in Denver, CO: 2026 Prices", snippet: "Compare what Denver homeowners pay to replace a roof, by material, roof size and pitch, with notes on permits.", mark: "T", tint: "#8a5a2b" },
+  { id: "guide", site: "Ardwyn Roof Guide", host: "ardwynroofguide.example", crumbs: "colorado › denver", title: "Roof Replacement Cost in Denver, CO: 2026 Prices", snippet: "Compare what Denver homeowners pay to replace a roof, by material, roof size and pitch, with notes on permits.", mark: "T", tint: "#8a5a2b" },
   { id: "journal", site: "Halvern Home Journal", host: "halvernhome.example", crumbs: "roofing", title: "How Much Does a New Roof Cost on the Front Range?", snippet: "Hail, altitude and snow load all change the price. What to ask for in a quote, and when to repair instead.", mark: "H", tint: "#4b5a6e" },
   { id: "brenlow", site: "Brenlow Roofing", host: "brenlowroofing.example", crumbs: "services", title: "Denver Roof Replacement | Brenlow Roofing", snippet: "Family-owned roofing contractor serving the Denver metro area. Free inspections and financing available.", mark: "B", tint: "#3f6b5c" },
   { id: "ostrand", site: "Ostrand Exteriors", host: "ostrandexteriors.example", crumbs: "roofing", title: "Roof Replacement in Denver | Ostrand Exteriors", snippet: "Shingle, metal and tile roofs installed across Denver, Aurora and Lakewood.", mark: "O", tint: "#6a4f74" },
@@ -115,9 +115,9 @@ export const ANSWER = [
 export const ANSWER_CITED = "A local price guide breaks the cost down by material and roof size, and explains what hail insurance usually covers.";
 
 export const SOURCES = [
-  { id: "guide", site: "Tessaly Roof Guide", title: "Roof replacement cost in Denver", mark: "T", tint: "#8a5a2b" },
+  { id: "guide", site: "Ardwyn Roof Guide", title: "Roof replacement cost in Denver", mark: "A", tint: "#8a5a2b" },
   { id: "journal", site: "Halvern Home Journal", title: "How much does a new roof cost?", mark: "H", tint: "#4b5a6e" },
-  { id: "consumer", site: "Corvane Consumer Notes", title: "Hiring a roofer after a hailstorm", mark: "C", tint: "#5c5f66" },
+  { id: "consumer", site: "Thressel Consumer Notes", title: "Hiring a roofer after a hailstorm", mark: "T", tint: "#5c5f66" },
 ];
 export const OUR_SOURCE = { id: "ours", site: SITE.name, title: "Roof replacement cost in Denver: a price guide", mark: SITE.initial, tint: "#2f45c8" };
 
