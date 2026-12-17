@@ -293,7 +293,7 @@ test.describe("seo benchmark · the plan", () => {
 });
 
 test.describe("seo benchmark · the lower run", () => {
-  test("the questions can be searched, the index reads out its addresses, the close draws the rank track", async ({ page }) => {
+  test("the questions can be searched, the index is one compact band, the close reads the rank track", async ({ page }) => {
     const problems = watchConsole(page);
     await open(page);
     const faq = page.locator("#faq");
@@ -314,17 +314,32 @@ test.describe("seo benchmark · the lower run", () => {
     await field.fill("");
     await expect(questions).toHaveCount(seo.faqs.length);
 
-    // The index reads out the address under the pointer.
-    const more = page.locator("#more");
-    const first = more.getByRole("link").first();
-    await first.hover();
-    await expect(more.locator("header p")).toHaveText((await first.getAttribute("href"))!);
+    // One magnifier, in the field; each question row carries only its chevron.
+    await expect(faq.locator("summary svg")).toHaveCount(seo.faqs.length);
 
-    // The close: one heading, the way in, and the firm's year for the query.
+    // The index: its groups as one compact band, every link a plain link.
+    const more = page.locator("#more");
+    await expect(more.getByRole("navigation")).toHaveCount(3);
+    expect((await more.boundingBox())?.height ?? 9999, "the index is a compact band").toBeLessThan(460);
+
+    // The close: one heading on the H2 scale, the way in, and the firm's year for the
+    // query, which reads out the month under the pointer and the step that moved it.
     const close = page.locator("[data-page-close]");
     await close.scrollIntoViewIfNeeded();
-    await expect(close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." })).toBeVisible();
-    await expect(close.getByRole("img", { name: /cited in the AI answer from September/ })).toBeVisible();
+    const heading = close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." });
+    await expect(heading).toBeVisible();
+    const size = await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(size, "the close heading is an H2 (26 to 40px)").toBeGreaterThanOrEqual(26);
+    expect(size).toBeLessThanOrEqual(40);
+    await expect(close).not.toContainText("› start");
+    const track = close.getByRole("img", { name: /cited in the AI answer from September/ });
+    await expect(track).toBeVisible();
+    await page.waitForTimeout(1_200);
+    const tb = (await track.boundingBox())!;
+    // May sits four elevenths of the way along the plotted width (30 to 446 of 460).
+    await page.mouse.move(tb.x + ((30 + (4 / 11) * 416) / 460) * tb.width, tb.y + tb.height / 2);
+    await expect(close.locator("figure")).toContainText("in May");
+    await expect(close.locator("figure")).toContainText("Answer the question");
     await expect(close.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
     expect(problems, problems.join("\n")).toEqual([]);
   });
