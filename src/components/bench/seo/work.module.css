@@ -179,8 +179,9 @@
   padding: 30px 36px 28px;
   font-size: 0.875rem;
   line-height: 1.45;
+  /* The sheet coming forward is on top at once, so its text can arrive with it. */
   transition:
-    opacity 220ms var(--w-ease) 120ms,
+    opacity 200ms var(--w-ease) 40ms,
     visibility 0s linear 0s;
 }
 .sheet:not([data-depth="0"]) .sheetInner {
