@@ -139,7 +139,58 @@ test.describe("home page", () => {
     await expect(page.getByRole("tabpanel").and(page.locator(":not(#pillar-panel)"))).toContainText("Document intake");
     await page.keyboard.press("End");
     await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
+    // Each job brings its own work item to the front of the stack, with the
+    // person it waits on.
+    const panel = page.locator("#team-panel");
+    await tabs.nth(0).click();
+    await expect(panel.getByRole("article", { name: "Example: Inbound qualification" })).toContainText("Halden Freight");
+    const brief = panel.getByRole("button", { name: "Research briefs" });
+    await brief.click();
+    await expect(brief).toHaveAttribute("aria-pressed", "true");
+    const sheet = panel.getByRole("article", { name: "Example: Research briefs" });
+    await expect(sheet).toContainText("Corvel Studio");
+    await expect(sheet).toContainText("The rep edits and owns the brief.");
+    // The sheet that was in front leaves; only the chosen one remains.
+    await expect(panel.locator("article[data-out]")).toHaveCount(0);
+    await expect(panel.getByRole("article")).toHaveCount(1);
   });
+
+  for (const width of [320, 390]) {
+    test(`phone fit at ${width}px: the team work item, its jobs and the hero pill stay inside the gutters`, async ({ page }) => {
+      await skipIntro(page);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/", { waitUntil: "networkidle" });
+      // The hero pill: a full 44px target, inside the 20px gutters.
+      const pill = (await page.locator("a[href='/answers/what-is-an-ai-agent']").first().boundingBox())!;
+      expect(Math.round(pill.height)).toBeGreaterThanOrEqual(44);
+      expect(pill.x).toBeGreaterThanOrEqual(19);
+      expect(pill.x + pill.width).toBeLessThanOrEqual(width - 19);
+      // Built with: every name inside the gutters.
+      for (const li of await page.getByRole("list", { name: "Technologies we build with" }).getByRole("listitem").all()) {
+        const b = (await li.boundingBox())!;
+        expect(b.x, "logo inside the left gutter").toBeGreaterThanOrEqual(19);
+        expect(b.x + b.width, "logo inside the right gutter").toBeLessThanOrEqual(width - 19);
+      }
+      // Teams: the chosen job's work item and every job row fit the column; rows are 44px targets.
+      const panel = page.locator("#team-panel");
+      await panel.scrollIntoViewIfNeeded();
+      const sheet = (await panel.getByRole("article").boundingBox())!;
+      expect(sheet.x).toBeGreaterThanOrEqual(19);
+      expect(sheet.x + sheet.width).toBeLessThanOrEqual(width - 19);
+      for (const b of await panel.getByRole("button").all()) {
+        const row = (await b.evaluate((el) => {
+          const r = el.closest("li")!.getBoundingClientRect();
+          return { x: r.x, w: r.width, h: r.height };
+        }))!;
+        expect(row.h).toBeGreaterThanOrEqual(44);
+        expect(row.x + row.w).toBeLessThanOrEqual(width - 19);
+      }
+      // The back-end code picture wraps its lines instead of cutting them at the edge.
+      const code = page.locator("section[aria-labelledby='eng-title'] pre").first();
+      const fits = await code.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+      expect(fits, "code lines fit the panel").toBe(true);
+    });
+  }
 
   test("the automation theater plays a flow once, switches flows and pauses", async ({ page }) => {
     await skipIntro(page);
@@ -188,6 +239,17 @@ test.describe("home page", () => {
     await page.waitForTimeout(2500);
     expect(await done.count()).toBe(held);
     await expect(theater.getByRole("button", { name: "Play the examples" })).toBeVisible();
+    // Screen to screen: a new screen arrives complete (no staggered rows),
+    // so no step shows an empty sheet.
+    await scenes.getByRole("button", { name: /Order to books/ }).click();
+    await page.waitForTimeout(200);
+    const staggered = await page.evaluate(() =>
+      document.getAnimations().filter((a) => {
+        const el = (a.effect as KeyframeEffect).target as Element | null;
+        return !!el?.closest("section[aria-labelledby='flows-title'] [class*='layer'] [class*='win']") && /sv-in/.test((a as CSSAnimation).animationName ?? "");
+      }).length,
+    );
+    expect(staggered).toBe(0);
     // No typing or cursor effects, and no window-control dots, on the homepage screens.
     await expect(theater.locator("[data-typing]")).toHaveCount(0);
     await expect(theater.locator("[class*='lights']")).toHaveCount(0);
@@ -377,8 +439,16 @@ test.describe("reduced motion", () => {
     await expect(page.getByRole("list", { name: "Stages of the run" }).getByRole("button", { name: "Outcome" })).toHaveAttribute("aria-current", "step");
     await expect(page.getByRole("group", { name: /Example run/ }).getByText("Call booked", { exact: true })).toBeVisible();
 
-    // The automation theater shows a whole flow, still.
-    await expect(page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first()).toHaveAttribute("data-still");
+    // The automation theater shows a whole flow, still: on a wide screen
+    // every card and the result sit whole inside the frame.
+    const theater = page.locator("section[aria-labelledby='flows-title'] [class*='theater']").first();
+    await expect(theater).toHaveAttribute("data-still");
+    const frame = (await theater.boundingBox())!;
+    for (const card of await theater.locator("button[class*='card']").all()) {
+      const b = (await card.boundingBox())!;
+      expect(b.x, "card inside the frame (left)").toBeGreaterThanOrEqual(frame.x);
+      expect(b.x + b.width, "card inside the frame (right)").toBeLessThanOrEqual(frame.x + frame.width);
+    }
 
     // Nothing overflows sideways once motion is removed.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
