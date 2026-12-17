@@ -214,7 +214,7 @@ export function RankTrack({ client, query }: { client: string; query: string }) 
             Cited in the AI answer
           </text>
         </g>
-        <text className={s.trackAxis} x={T.l} y={T.h - 8} textAnchor="start">
+        <text className={`${s.trackAxis} ${s.trackStart}`} x={T.l} y={T.h - 8} textAnchor="start">
           Jan
         </text>
         <text className={s.trackAxis} x={T.w - T.r} y={T.h - 8} textAnchor="end">

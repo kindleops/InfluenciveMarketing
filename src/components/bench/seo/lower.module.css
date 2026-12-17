@@ -481,6 +481,10 @@
   .trackNote {
     font-size: 16px;
   }
+  /* At this size January would run into February; the axis starts at the edge. */
+  .trackStart {
+    display: none;
+  }
   .result {
     padding-left: 18px;
   }
