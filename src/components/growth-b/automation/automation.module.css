@@ -57,6 +57,13 @@
   font-weight: 650;
 }
 
+/* The portal switcher in the app bar. */
+.portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* ---- workflow ----------------------------------------------------------------- */
 .flow {
   display: grid;

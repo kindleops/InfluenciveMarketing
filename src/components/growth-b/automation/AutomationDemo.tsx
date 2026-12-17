@@ -50,13 +50,22 @@ export function AutomationDemo({ id }: { id: string }) {
       label={`${brand.name} marketing automation, demonstration: Tovarra Solar, commercial solar, Phoenix, in HubSpot`}
       acts={ACTS}
       theme={s.theme}
+      chrome="hub"
       bar={
         <BarLead
           product={brand.name}
           initial="T"
-          name="Tovarra Solar"
-          host="Lead handling in HubSpot"
-          tint="linear-gradient(160deg, #e0902a, #b5620f)"
+          name={
+            <span className={s.portal}>
+              Tovarra Solar
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          }
+          host="Workflows › Site-assessment routing"
+          tint="linear-gradient(160deg, #f4ad55, #e08a2a)"
+          ink="#1d1206"
         />
       }
     >

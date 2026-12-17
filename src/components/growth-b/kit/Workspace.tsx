@@ -64,8 +64,8 @@ export function Workspace({
   bar: ReactNode;
   /** A class on the root that sets the product's palette (see workspace.module.css). */
   theme?: string;
-  /** The product's own chrome: a dark app bar, a light design-tool bar, or a printed guidelines header. */
-  chrome?: "dark" | "light" | "paper";
+  /** The product's own chrome: a dark app bar, a light design-tool bar, a printed guidelines header, a CRM's app bar or a scheduler's header. */
+  chrome?: "dark" | "light" | "paper" | "hub" | "scheduler";
   /** Optional per-product heights, desktop then phone. */
   height?: [number, number];
   children: (film: Film, api: FilmApi) => ReactNode;
@@ -284,11 +284,11 @@ export function Workspace({
 }
 
 /** The chrome's left side: the product's name, then what it is open on. */
-export function BarLead({ product, initial, name, host, tint }: { product: string; initial: string; name: string; host: ReactNode; tint: string }) {
+export function BarLead({ product, initial, name, host, tint, ink }: { product: string; initial: string; name: ReactNode; host: ReactNode; tint: string; ink?: string }) {
   return (
     <>
       <span className={s.product}>{product}</span>
-      <span className={s.favicon} style={{ background: tint }} aria-hidden="true">
+      <span className={s.favicon} style={{ background: tint, color: ink }} aria-hidden="true">
         {initial}
       </span>
       <span className={s.siteText}>

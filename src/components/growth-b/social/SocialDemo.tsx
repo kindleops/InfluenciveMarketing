@@ -57,6 +57,7 @@ export function SocialDemo({ id }: { id: string }) {
       label={`${brand.name} social publishing, demonstration: Verdelle Plant Co., Portland`}
       acts={ACTS}
       theme={s.theme}
+      chrome="scheduler"
       bar={<BarLead product={brand.name} initial="V" name="Verdelle Plant Co." host={
             <span className={s.hostNets}>
               {(["instagram", "tiktok", "pinterest", "facebook"] as Net[]).map((n) => (
