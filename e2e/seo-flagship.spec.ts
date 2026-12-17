@@ -418,6 +418,9 @@ test.describe("seo benchmark · phone", () => {
       const box = await d.boundingBox();
       expect(box!.y, "the demonstration starts under the headline").toBeGreaterThan(0);
       expect(box!.y + box!.height, "and ends inside the first screen").toBeLessThanOrEqual(844);
+      // The way in is on the first screen too (at 320 it follows the demonstration).
+      const cta = (await page.locator("main section").first().getByRole("link", { name: /Start a Project/ }).boundingBox())!;
+      expect(cta.y + cta.height, "the hero's Start a Project is on the first screen").toBeLessThanOrEqual(844);
       for (const n of [1, 2, 3]) {
         const b = (await stepButton(page, n).boundingBox())!;
         expect(b.y + b.height, `step ${n} is on the first screen`).toBeLessThanOrEqual(844);

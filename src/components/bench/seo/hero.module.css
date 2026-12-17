@@ -134,18 +134,27 @@
     margin-top: 16px;
   }
 }
-/* 320: the headline runs on as one sentence, and the product follows it. */
-@media (max-width: 360px) {
-  .h1 span {
-    display: inline;
+/* 320: each tone keeps its own lines, the product follows the headline and
+   the way in follows the product, so both are on the first screen; the
+   sentence comes after. From 360 the headline keeps two lines and the
+   phone order fits as it is. */
+@media (max-width: 359px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 12px);
   }
   .wrap {
     grid-template-areas:
       "h1"
       "product"
-      "lead"
       "actions"
+      "lead"
       "note";
+  }
+  .product {
+    margin-top: 14px;
+  }
+  .actions {
+    margin-top: 12px;
   }
   .lead {
     margin-top: 20px;
