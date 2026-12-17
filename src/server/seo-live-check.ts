@@ -126,7 +126,7 @@ export type LiveCheckResult = {
   read: {
     robots: { found: boolean; allowsCrawling: boolean; sitemapsDeclared: number };
     homepage: { status: number; ms: number; kb: number; https: boolean; title: string | null; description: string | null } | null;
-    sitemap: { found: boolean; urls: number | null };
+    sitemap: { found: boolean; urls: number | null; kind: "urlset" | "index" | null; sitemaps: number | null; status: number | null; declared: boolean };
   };
   findings: { id: string; area: string; title: string; severity: "high" | "medium" | "low" | "info"; evidence: string; action: string; basis: "fact" | "estimate" }[];
   passed: { area: string; check: string; evidence: string }[];
@@ -235,7 +235,7 @@ export async function runLiveCheck(url: URL, onRead: (r: AuditRead) => void = ()
       read: {
         robots: { found: audit.robots.found, allowsCrawling: !audit.robots.disallowAll, sitemapsDeclared: audit.robots.sitemaps.length },
         homepage: audit.blocked ? null : { status: audit.http.status, ms: audit.http.ms, kb: Math.round(audit.http.bytes / 1024), https: audit.http.https, title: audit.page.title, description: audit.page.description },
-        sitemap: { found: audit.sitemap.found, urls: audit.sitemap.urls },
+        sitemap: { found: audit.sitemap.found, urls: audit.sitemap.urls, kind: audit.sitemap.kind ?? null, sitemaps: audit.sitemap.sitemaps ?? null, status: audit.sitemap.status ?? null, declared: audit.sitemap.declared ?? false },
       },
       findings: (audit.detailed ?? []).map((f) => ({ id: f.id, area: label(f.category), title: f.title, severity: f.severity, evidence: f.evidence.snippet.slice(0, 220), action: f.action, basis: f.basis })),
       passed: (audit.passed ?? []).map((p) => ({ area: label(p.category), check: p.check, evidence: p.evidence })),

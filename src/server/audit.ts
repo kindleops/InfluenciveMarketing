@@ -35,7 +35,20 @@ export type AuditResult = {
   http: { status: number; ms: number; bytes: number; https: boolean; headers: Record<string, string> };
   page: { title: string | null; description: string | null; canonical: string | null; lang: string | null; viewport: boolean; robotsMeta: string | null; h1: string[]; og: boolean; jsonLdTypes: string[]; images: number; imagesMissingAlt: number; forms: number; emailFields: number; phoneLinks: number; links: { internal: number; external: number }; scripts: number; stylesheets: number };
   robots: { found: boolean; disallowAll: boolean; sitemaps: string[] };
-  sitemap: { found: boolean; url: string | null; urls: number | null };
+  sitemap: {
+    found: boolean;
+    url: string | null;
+    /** <loc> entries in a <urlset>; null for an index. */
+    urls: number | null;
+    /** "index" for a <sitemapindex>, which lists sitemaps rather than pages. */
+    kind?: "urlset" | "index" | null;
+    /** Child sitemaps listed by an index. */
+    sitemaps?: number | null;
+    /** The HTTP status the sitemap read answered with, or null when it never answered. */
+    status?: number | null;
+    /** True when the address came from robots.txt. */
+    declared?: boolean;
+  };
   technology: { name: string; evidence: string }[];
   findings: Finding[];
   unknowns: string[];
@@ -88,7 +101,7 @@ export type AuditOptions = {
 export type AuditRead =
   | { file: "robots"; ok: boolean; ms: number; status: number | null }
   | { file: "homepage"; ok: boolean; ms: number; status: number | null; bytes: number }
-  | { file: "sitemap"; ok: boolean; ms: number; status: number | null; urls: number | null };
+  | { file: "sitemap"; ok: boolean; ms: number; status: number | null; urls: number | null; kind: "urlset" | "index" | null; sitemaps: number | null };
 
 /** One bounded, SSRF-guarded GET (see src/server/net/safeFetch.ts). */
 async function get(url: URL, o: AuditOptions & { budget?: { left: number } } = {}): Promise<{ res: { status: number; ok: boolean; headers: Headers }; body: string; url: URL; ms: number }> {
@@ -184,7 +197,9 @@ export function analyze(requestedUrl: string, finalUrl: string, fullHtml: string
   if (!page.canonical) add({ area: "search", severity: "low", title: "No canonical URL", observation: "No rel=canonical link.", evidence: "link[rel=canonical] missing", implication: "Duplicate URL variants can split signals.", recommendation: "Declare a canonical URL on every page.", confidence: "high" });
   if (page.robotsMeta && /noindex/i.test(page.robotsMeta)) add({ area: "search", severity: "high", title: "Homepage asks not to be indexed", observation: "meta robots contains noindex.", evidence: page.robotsMeta, implication: "The homepage will not appear in search.", recommendation: "Remove noindex unless intended.", confidence: "high" });
   if (robots.disallowAll) add({ area: "search", severity: "high", title: "robots.txt blocks all crawlers", observation: "Disallow: / for all user agents.", evidence: "robots.txt", implication: "Search engines are told not to crawl the site.", recommendation: "Allow crawling of public pages.", confidence: "high" });
-  if (!sitemap.found) add({ area: "search", severity: "low", title: "No sitemap found", observation: "No sitemap at /sitemap.xml or declared in robots.txt.", evidence: sitemap.url ?? "/sitemap.xml", implication: "Discovery of deeper pages is slower.", recommendation: "Publish an XML sitemap and reference it in robots.txt.", confidence: "medium" });
+  const unreadable = !sitemap.found && sitemap.status !== 404 && sitemap.status !== 410 && (sitemap.declared || sitemap.status != null);
+  if (unreadable) add({ area: "search", severity: "low", title: "Sitemap could not be read", observation: `The sitemap${sitemap.declared ? " declared in robots.txt" : ""} ${sitemap.status == null ? "did not answer" : `answered ${sitemap.status}`} to this read.`, evidence: sitemap.url ?? "/sitemap.xml", implication: "Search engines may still read it; if they get the same answer, deeper pages are discovered more slowly.", recommendation: "Check in Search Console that the sitemap was fetched successfully.", confidence: "medium" });
+  else if (!sitemap.found) add({ area: "search", severity: "low", title: "No sitemap found", observation: "No sitemap at /sitemap.xml or declared in robots.txt.", evidence: sitemap.url ?? "/sitemap.xml", implication: "Discovery of deeper pages is slower.", recommendation: "Publish an XML sitemap and reference it in robots.txt.", confidence: "medium" });
   if (h1.length === 0) add({ area: "search", severity: "medium", title: "No H1 heading", observation: "The homepage has no <h1>.", evidence: "No <h1> found", implication: "The page's main topic is unclear to search engines and screen readers.", recommendation: "Use one H1 that states what the business does.", confidence: "high" });
   if (h1.length > 1) add({ area: "search", severity: "low", title: "Several H1 headings", observation: `${h1.length} H1 headings.`, evidence: h1.join(" | ").slice(0, 200), implication: "A diluted main topic.", recommendation: "Keep one H1; use H2 for sections.", confidence: "high" });
   if (!page.jsonLdTypes.length) add({ area: "search", severity: "medium", title: "No structured data", observation: "No JSON-LD found.", evidence: "No application/ld+json scripts", implication: "Fewer rich results; less machine-readable context for search and AI answers.", recommendation: "Add Organization and, where relevant, LocalBusiness, Product or FAQ markup.", confidence: "high" });
@@ -211,6 +226,17 @@ export function analyze(requestedUrl: string, finalUrl: string, fullHtml: string
   const fetchedAt = now();
   const v2 = deriveFindings({ html, scan: doc, finalUrl, fetchedAt, http, robots, sitemap });
   return { method: "public-v1", requestedUrl, finalUrl, fetchedAt, http, page, robots, sitemap, technology, findings: F, unknowns, summary, analysis: "audit-findings@2", detailed: v2.findings, passed: v2.passed };
+}
+
+/**
+ * What a sitemap body is: a <urlset> lists pages, a <sitemapindex> lists
+ * other sitemaps (WordPress SEO plugins serve one at /sitemap_index.xml).
+ * Each pattern is a fixed-length match, so a read is one linear pass.
+ */
+export function readSitemap(body: string): Pick<AuditResult["sitemap"], "found" | "urls" | "kind" | "sitemaps"> {
+  if (/<sitemapindex[\s>]/i.test(body)) return { found: true, kind: "index", urls: null, sitemaps: (body.match(/<sitemap[\s>]/gi) ?? []).length };
+  if (/<urlset[\s>]/i.test(body)) return { found: true, kind: "urlset", urls: (body.match(/<loc[\s>]/gi) ?? []).length, sitemaps: null };
+  return { found: false, kind: null, urls: null, sitemaps: null };
 }
 
 /** robots.txt is read for a few lines; this is more than any real one needs (crawlers stop at about 500 KB). */
@@ -257,18 +283,16 @@ export async function auditWebsite(rawUrl: string, options: AuditOptions = {}): 
       return false;
     }
   });
-  const sitemap: AuditResult["sitemap"] = { found: false, url: declared ?? new URL("/sitemap.xml", origin).toString(), urls: null };
+  const sitemap: AuditResult["sitemap"] = { found: false, url: declared ?? new URL("/sitemap.xml", origin).toString(), urls: null, kind: null, sitemaps: null, status: null, declared: Boolean(declared) };
   const t1 = Date.now();
   let sitemapStatus: number | null = null;
   try {
     const s = await get(new URL(sitemap.url!), o);
     sitemapStatus = s.res.status;
-    if (s.res.ok && /<(urlset|sitemapindex)/i.test(s.body)) {
-      sitemap.found = true;
-      sitemap.urls = (s.body.match(/<loc>/gi) ?? []).length;
-    }
+    sitemap.status = s.res.status;
+    if (s.res.ok) Object.assign(sitemap, readSitemap(s.body));
   } catch {}
-  o.onRead?.({ file: "sitemap", ok: sitemap.found, ms: Date.now() - t1, status: sitemapStatus, urls: sitemap.urls });
+  o.onRead?.({ file: "sitemap", ok: sitemap.found, ms: Date.now() - t1, status: sitemapStatus, urls: sitemap.urls, kind: sitemap.kind ?? null, sitemaps: sitemap.sitemaps ?? null });
   if (!home.res.ok) throw new Error(`The homepage answered ${home.res.status}.`);
   return analyze(rawUrl, home.url.toString(), home.body, http, robots, sitemap);
 }

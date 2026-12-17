@@ -304,7 +304,7 @@ export default async function AuditReport({ params }: { params: Promise<{ id: st
             ["Disallows all crawlers", r.robots.found ? (r.robots.disallowAll ? <Pill key="d" tone="test">Yes</Pill> : "No") : "—"],
             ["Sitemaps declared in robots.txt", r.robots.sitemaps.length ? <span key="sm" style={{ overflowWrap: "anywhere" }}>{r.robots.sitemaps.join(", ")}</span> : "None"],
             ["Sitemap", r.sitemap.found ? <span key="su" style={{ overflowWrap: "anywhere" }}>{r.sitemap.url}</span> : "Not found"],
-            ["URLs in sitemap", r.sitemap.found && r.sitemap.urls != null ? String(r.sitemap.urls) : "—"],
+            r.sitemap.kind === "index" ? ["Sitemaps in index", String(r.sitemap.sitemaps ?? 0)] : ["URLs in sitemap", r.sitemap.found && r.sitemap.urls != null ? String(r.sitemap.urls) : "—"],
           ]}
         />
       </Card>

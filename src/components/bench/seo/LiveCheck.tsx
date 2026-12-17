@@ -277,5 +277,9 @@ function describe(file: AuditRead["file"], r: AuditRead | undefined, result: Liv
     return result ? `Found · allows crawling${result.read.robots.sitemapsDeclared ? " · declares a sitemap" : ""}` : "Found";
   }
   if (r.file === "homepage") return `${r.status ?? "No answer"}${r.ok ? " OK" : ""} · ${r.bytes < 1024 ? "under 1" : Math.round(r.bytes / 1024)} KB${result?.read.homepage?.https === false ? " · not HTTPS" : ""}`;
-  return r.ok ? `Found · ${r.urls ?? 0} URLs listed` : "Not found";
+  if (r.ok && r.kind === "index") return `Sitemap index · ${r.sitemaps ?? 0} sitemap${r.sitemaps === 1 ? "" : "s"}`;
+  if (r.ok) return `Found · ${r.urls ?? 0} URL${r.urls === 1 ? "" : "s"} listed`;
+  const declared = result?.read.sitemap.declared;
+  if (r.status == null || (r.status !== 404 && r.status !== 410)) return `Couldn't be read${r.status ? ` (${r.status})` : ""}`;
+  return declared ? `Declared, not found (${r.status})` : "Not found";
 }

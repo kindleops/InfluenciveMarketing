@@ -14,6 +14,7 @@
  */
 import { hasRole, linkRel, metaTag, scanHtml, tagsNamed, type ScannedPage } from "./html-scan";
 import { registrableDomain, sameSite } from "./net/site";
+import type { AuditResult } from "./audit";
 
 export type FindingCategory = "metadata" | "mobile" | "navigation" | "conversion" | "accessibility" | "indexability" | "structured_data" | "technology" | "security" | "performance";
 export type AuditFinding = {
@@ -53,7 +54,7 @@ export type FindingsInput = {
   fetchedAt: string;
   http: { status: number; ms: number; bytes: number; https: boolean; headers: Record<string, string> };
   robots: { found: boolean; disallowAll: boolean; sitemaps: string[] };
-  sitemap: { found: boolean; url: string | null; urls: number | null };
+  sitemap: AuditResult["sitemap"];
 };
 
 const clip = (s: string, n = 220) => {
@@ -122,12 +123,26 @@ export function deriveFindings(i: FindingsInput): { findings: AuditFinding[]; pa
     }
   }
 
-  if (i.sitemap.found) {
-    if ((i.sitemap.urls ?? 0) === 0)
-      add({ id: "index.sitemap-empty", category: "indexability", title: "Sitemap lists no URLs", severity: "medium", evidence: { snippet: "<urlset>/<sitemapindex> found with 0 <loc> entries", selector: "sitemap › loc" }, sourceUrl: i.sitemap.url ?? page, impact: "The sitemap gives search engines nothing to discover.", action: "Generate the sitemap from the site's real pages.", confidence: "high", verificationRequired: false, basis: "fact" });
-    else pass("indexability", "XML sitemap found", `${i.sitemap.urls} <loc> entries`, i.sitemap.url ?? page);
+  const sm = i.sitemap;
+  const smUrl = sm.url ?? "/sitemap.xml";
+  if (sm.found && sm.kind === "index") {
+    if (!sm.sitemaps)
+      add({ id: "index.sitemap-empty", category: "indexability", title: "Sitemap index lists no sitemaps", severity: "medium", evidence: { snippet: "<sitemapindex> found with no <sitemap> entries", selector: "sitemapindex › sitemap" }, sourceUrl: smUrl, impact: "The index gives search engines nothing to follow.", action: "Generate the index from the site's real sitemaps.", confidence: "high", verificationRequired: false, basis: "fact" });
+    else pass("indexability", "XML sitemap index found", `Index of ${sm.sitemaps} sitemap${sm.sitemaps === 1 ? "" : "s"}`, smUrl);
+  } else if (sm.found) {
+    if (!sm.urls)
+      add({ id: "index.sitemap-empty", category: "indexability", title: "Sitemap lists no URLs", severity: "medium", evidence: { snippet: "<urlset> found with 0 <loc> entries", selector: "urlset › loc" }, sourceUrl: smUrl, impact: "The sitemap gives search engines nothing to discover.", action: "Generate the sitemap from the site's real pages.", confidence: "high", verificationRequired: false, basis: "fact" });
+    else pass("indexability", "XML sitemap found", `${sm.urls} <loc> entries`, smUrl);
+  }
+  if (sm.found) {
     if (i.robots.found && !i.robots.sitemaps.length)
       add({ id: "index.sitemap-undeclared", category: "indexability", title: "Sitemap not declared in robots.txt", severity: "info", evidence: { snippet: "robots.txt has no Sitemap: line", selector: "robots.txt › Sitemap" }, sourceUrl: robotsUrl, impact: "Crawlers that do not guess /sitemap.xml will not find it.", action: `Add "Sitemap: ${i.sitemap.url}" to robots.txt.`, confidence: "high", verificationRequired: false, basis: "fact" });
+  } else if (!i.robots.disallowAll && sm.declared && (sm.status === 404 || sm.status === 410)) {
+    add({ id: "index.sitemap-declared-missing", category: "indexability", title: "Declared sitemap not found", severity: "low", evidence: { snippet: `${smUrl} answered ${sm.status} (declared in robots.txt)`, selector: "robots.txt › Sitemap" }, sourceUrl: smUrl, impact: "Crawlers follow the Sitemap line to nothing, so deeper pages are discovered more slowly.", action: "Publish the sitemap at that address, or correct the Sitemap line in robots.txt.", confidence: "high", verificationRequired: false, basis: "fact" });
+  } else if (!i.robots.disallowAll && (sm.declared || (sm.status != null && sm.status !== 404 && sm.status !== 410))) {
+    // There is a sitemap (robots.txt says so, or the server answered other than "not found"); this read just could not use it.
+    const answered = sm.status == null ? "did not answer" : sm.status >= 200 && sm.status < 300 ? `answered ${sm.status}, but not with an XML sitemap` : `answered ${sm.status}`;
+    add({ id: "index.sitemap-unreadable", category: "indexability", title: sm.declared ? "Declared sitemap could not be read" : "Sitemap could not be read", severity: "info", evidence: { snippet: `${smUrl} ${answered}${sm.declared ? " (declared in robots.txt)" : ""}`, selector: smUrl }, sourceUrl: smUrl, impact: "Servers often refuse automated readers like this one, so search engines may still read it; if they get the same answer, deeper pages are discovered more slowly.", action: "Check in Search Console that the sitemap was fetched successfully.", confidence: "medium", verificationRequired: true, basis: "fact" });
   } else if (!i.robots.disallowAll)
     add({ id: "index.sitemap-missing", category: "indexability", title: "No XML sitemap found", severity: "low", evidence: { snippet: `Nothing usable at ${i.sitemap.url ?? "/sitemap.xml"}${i.robots.sitemaps.length ? "" : "; none declared in robots.txt"}`, selector: i.sitemap.url ?? "/sitemap.xml" }, sourceUrl: i.sitemap.url ?? page, impact: "Deeper pages are discovered more slowly.", action: "Publish an XML sitemap and reference it in robots.txt.", confidence: "medium", verificationRequired: true, basis: "fact" });
 

@@ -97,6 +97,18 @@ module.exports = async function seoLiveCheck() {
         return res.end();
       }
       if (mode === "slow") return setTimeout(() => res.end("late"), 3000);
+      if (mode === "index" && req.url === "/robots.txt") return res.end(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap_index.xml\n`);
+      if (mode === "index" && req.url === "/sitemap_index.xml") {
+        // As WordPress SEO plugins serve it: a stylesheet line, then one <sitemap> per content type.
+        const kinds = ["post", "page", "category", "post_tag", "author", "service", "location"];
+        res.setHeader("content-type", "text/xml; charset=UTF-8");
+        return res.end(`<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="//127.0.0.1/main-sitemap.xsl"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${kinds.map((k) => `\t<sitemap>\n\t\t<loc>${ORIGIN}/${k}-sitemap.xml</loc>\n\t\t<lastmod>2026-11-02T09:14:00+00:00</lastmod>\n\t</sitemap>`).join("\n")}\n</sitemapindex>`);
+      }
+      if (mode === "forbidden" && req.url === "/robots.txt") return res.end(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+      if (mode === "forbidden" && req.url === "/sitemap.xml") {
+        res.statusCode = 403;
+        return res.end("Forbidden");
+      }
       if (req.url === "/robots.txt") {
         res.setHeader("content-type", "text/plain");
         return res.end("User-agent: *\nAllow: /\nSitemap: https://elsewhere.example/sitemap.xml?probe=1\n");
@@ -128,6 +140,33 @@ module.exports = async function seoLiveCheck() {
       assert.ok(r.result.passed.some((p) => p.check === "Page title present"));
       assert.ok(r.result.unknown.length >= 3, "what a public read cannot see is listed as unknown");
       assert.ok(!JSON.stringify(r.result).includes("<body"), "no page markup is returned");
+
+      // A sitemap index lists sitemaps, not pages, and is reported as one.
+      mode = "index";
+      const sitemapRead = [];
+      const ix = await runLiveCheck(t.url, (x) => x.file === "sitemap" && sitemapRead.push(x));
+      assert.equal(ix.ok, true, JSON.stringify(ix));
+      assert.equal(ix.result.read.sitemap.kind, "index");
+      assert.equal(ix.result.read.sitemap.sitemaps, 7);
+      assert.equal(ix.result.read.sitemap.urls, null, "an index's <loc> entries are sitemaps, not URLs");
+      assert.deepEqual([sitemapRead[0].kind, sitemapRead[0].sitemaps], ["index", 7]);
+      assert.ok(ix.result.passed.some((p) => p.check === "XML sitemap index found" && p.evidence === "Index of 7 sitemaps"));
+      assert.ok(!ix.result.findings.some((f) => f.id.startsWith("index.sitemap")), "no sitemap finding for a working index");
+
+      // A declared sitemap that refuses the read is reported as unreadable, not as missing.
+      mode = "forbidden";
+      const fb = await runLiveCheck(t.url);
+      assert.equal(fb.ok, true, JSON.stringify(fb));
+      assert.equal(fb.result.read.sitemap.found, false);
+      assert.equal(fb.result.read.sitemap.status, 403);
+      assert.equal(fb.result.read.sitemap.declared, true);
+      const unreadable = fb.result.findings.find((f) => f.id === "index.sitemap-unreadable");
+      assert.ok(unreadable, JSON.stringify(fb.result.findings.map((f) => f.id)));
+      assert.equal(unreadable.title, "Declared sitemap could not be read");
+      assert.equal(unreadable.severity, "info");
+      assert.match(unreadable.evidence, /answered 403/);
+      assert.ok(!fb.result.findings.some((f) => f.id === "index.sitemap-missing"), "a refused sitemap is not called missing");
+      assert.ok(!JSON.stringify(fb.result.findings).includes("Publish an XML sitemap"), "no advice to publish a sitemap that exists");
 
       // A small, fixed number of requests per check, redirects included.
       seen.length = 0;
