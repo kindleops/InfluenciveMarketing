@@ -28,6 +28,9 @@ const PAGES = [
   { slug: "marketing-automation", demo: "demo-automation", acts: ["Workflow", "Scoring", "Sequence"], middle: "register" },
 ] as const;
 
+/** Text as React writes it into HTML. */
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
+
 function watchConsole(page: Page) {
   const problems: string[] = [];
   page.on("console", (m: ConsoleMessage) => {
@@ -69,18 +72,18 @@ for (const p of PAGES) {
       const html = await res.text();
       expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
       expect(html).toContain(`<title>${service.metaTitle.replace(/&/g, "&amp;")} — `);
-      expect(html).toContain(`<meta name="description" content="${service.metaDescription}"`);
+      expect(html).toContain(`<meta name="description" content="${esc(service.metaDescription)}"`);
       expect(new globalThis.URL(html.match(/<link rel="canonical" href="([^"]+)"/)![1]).pathname).toBe(url);
 
       const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       expect(ld.map((d) => d["@type"]).sort()).toEqual(["BreadcrumbList", "FAQPage", "Service"]);
       const faq = ld.find((d) => d["@type"] === "FAQPage");
       expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(service.faqs.map((f) => f.q));
-      for (const f of service.faqs) expect(html).toContain(f.q.replace(/'/g, "&#x27;").replace(/&(?!#x27;)/g, "&amp;"));
+      for (const f of service.faqs) expect(html).toContain(esc(f.q));
 
       // The demonstration is server-rendered with its views as tabs; the old shared shell is gone.
       expect(html).toContain(`id="${p.demo}"`);
-      for (const a of p.acts) expect(html, a).toContain(a.replace(/&/g, "&amp;"));
+      for (const a of p.acts) expect(html, a).toContain(esc(a));
       expect(html.split('data-demo=""').length - 1).toBe(0);
       expect(html).toContain(`id="${p.middle}"`);
       // No disclosure captions and no percent signs in what a visitor reads.
@@ -88,7 +91,7 @@ for (const p of PAGES) {
       expect(visible).not.toMatch(/Example data|Illustrative/i);
       expect(visible).not.toContain("%");
 
-      expect(html).toMatch(new RegExp(`href="/start\\?need=[a-z-]+&amp;from=%2Fservices%2F${p.slug}"`));
+      expect(html).toMatch(new RegExp(`href="/start\\?need=[a-z-]+&amp;from=/services/${p.slug}"`));
       for (const c of combos) expect(html).toContain(`href="/services/${p.slug}/${c.industry}"`);
     });
 
