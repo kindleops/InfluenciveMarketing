@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { ARRIVAL_DAYS, DEFAULT_STAY, MAX_NIGHTS, RATE, heldStay, longDate, money, nightsLabel, reference, shortDate } from "./stay";
 import s from "./booking.module.css";
 
@@ -18,6 +18,36 @@ import s from "./booking.module.css";
 type Step = "choose" | "reserve" | "arrive";
 
 const P = "/stage3/hospitality/";
+const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * The figure on show runs to a new value in about a quarter of a second
+ * rather than jumping, so the visitor sees the total change. It starts at the
+ * value the server rendered and never animates at load.
+ */
+function useRolled(target: number) {
+  const [shown, setShown] = useState(target);
+  const now = useRef(target);
+  useEffect(() => {
+    const from = now.current;
+    if (from === target) return;
+    // With reduced motion the figure changes in one frame.
+    const length = still() ? 0 : 240;
+    const start = performance.now();
+    let frame = 0;
+    const step = (t: number) => {
+      const k = length ? Math.min(1, (t - start) / length) : 1;
+      const v = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+      now.current = v;
+      setShown(v);
+      if (k < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
+}
 const SIZES = "(max-width: 700px) 100vw, 660px";
 
 export function Booking() {
@@ -26,21 +56,38 @@ export function Booking() {
   const [nights, setNights] = useState<number>(DEFAULT_STAY.nights);
   const [guests, setGuests] = useState<number>(DEFAULT_STAY.guests);
   const [said, setSaid] = useState("");
-  // Set by the visitor's first change: from then on states arrive with their staged motion.
+  // Set by the visitor's first change of state: from then on states arrive with their staged motion.
+  // (Not by a change of dates: that would restage the booking the visitor is using.)
   const [moved, setMoved] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const cell = useRef<HTMLDivElement>(null);
+  // The states' cell height before a change; on a phone each state is its own height (booking.module.css).
+  const before = useRef<number | null>(null);
   const id = useId();
 
   const depart = arrive + nights;
   const total = money(RATE * nights);
+  const rolled = money(useRolled(RATE * nights));
   const guestsLabel = guests === 1 ? "1 guest" : "2 guests";
 
   // A later visit to the page starts from the default stay again.
   useEffect(() => () => heldStay.set(DEFAULT_STAY), []);
 
+  // On a phone the cell takes the new state's height and the photograph the rest: eased, not snapped.
+  useLayoutEffect(() => {
+    const el = cell.current;
+    const from = before.current;
+    before.current = null;
+    if (!el || from === null || still()) return;
+    const to = el.offsetHeight;
+    if (Math.abs(to - from) < 1) return;
+    el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 280, easing: EASE });
+  }, [step]);
+
   /** A click with no pointer behind it (detail 0) came from the keyboard. */
   const go = (next: Step, e: MouseEvent) => {
     setMoved(true);
+    before.current = cell.current?.offsetHeight ?? null;
     setStep(next);
     if (next === "reserve") heldStay.set({ arrive, nights, guests });
     setSaid(next === "choose" ? "Choose your stay." : next === "reserve" ? `Reserved: the Garden Room, ${shortDate(arrive)} to ${shortDate(depart)}.` : `Arrival day: room 304, ${longDate(arrive)}.`);
@@ -89,7 +136,7 @@ export function Booking() {
           </picture>
         </div>
 
-        <div className={s.panels}>
+        <div ref={cell} className={s.panels}>
           {/* Choose */}
           <div {...panel("choose")} className={`${s.panel} ${s.choose}`} aria-label="Choose your stay">
             <p className={s.title}>The Garden Room</p>
@@ -101,10 +148,7 @@ export function Booking() {
               <div className={s.fields}>
                 <div className={s.field}>
                   <label htmlFor={`${id}-arrive`}>Arrive</label>
-                  <select id={`${id}-arrive`} value={arrive} onChange={(e) => {
-                      setMoved(true);
-                      setArrive(Number(e.target.value));
-                    }}>
+                  <select id={`${id}-arrive`} value={arrive} onChange={(e) => setArrive(Number(e.target.value))}>
                     {Array.from({ length: ARRIVAL_DAYS }, (_, d) => (
                       <option key={d} value={d}>
                         {shortDate(d)}
@@ -114,10 +158,7 @@ export function Booking() {
                 </div>
                 <div className={s.field}>
                   <label htmlFor={`${id}-depart`}>Depart</label>
-                  <select id={`${id}-depart`} value={depart} onChange={(e) => {
-                      setMoved(true);
-                      setNights(Number(e.target.value) - arrive);
-                    }}>
+                  <select id={`${id}-depart`} value={depart} onChange={(e) => setNights(Number(e.target.value) - arrive)}>
                     {Array.from({ length: MAX_NIGHTS }, (_, n) => (
                       <option key={n} value={arrive + n + 1}>
                         {shortDate(arrive + n + 1)}
@@ -127,10 +168,7 @@ export function Booking() {
                 </div>
                 <div className={s.field}>
                   <label htmlFor={`${id}-guests`}>Guests</label>
-                  <select id={`${id}-guests`} value={guests} onChange={(e) => {
-                      setMoved(true);
-                      setGuests(Number(e.target.value));
-                    }}>
+                  <select id={`${id}-guests`} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
                     <option value={1}>1 guest</option>
                     <option value={2}>2 guests</option>
                   </select>
@@ -141,9 +179,8 @@ export function Booking() {
               </button>
             </div>
             <p className={s.total}>
-              {/* Keyed on the stay, so a new total arrives with a short tick. */}
-              <span key={`${arrive}-${nights}`} className={s.tick}>
-                {total} for {nightsLabel(nights)}
+              <span className={s.tick}>
+                {rolled} for {nightsLabel(nights)}
               </span>
               . Pay at the house.
             </p>

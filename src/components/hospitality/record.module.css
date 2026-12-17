@@ -164,7 +164,7 @@
   align-items: center;
   gap: 8px 18px;
   margin-top: 16px;
-  min-height: 44px;
+  min-height: 46px;
 }
 .by {
   order: -1;
@@ -182,7 +182,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 46px;
+  min-width: 96px;
   padding: 0 22px;
   border: 0;
   border-radius: 8px;
@@ -199,11 +200,14 @@
 }
 .primary:hover { background: var(--w-green-2); }
 .primary:active { background: #172d22; transform: translateY(1px) scale(0.985); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3); }
+/* Undo is a word, but its target is a full fingertip in both directions. */
 .quiet {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0;
+  justify-content: center;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0 6px;
   border: 0;
   background: none;
   font: inherit;

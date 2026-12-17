@@ -8,7 +8,9 @@
  * The frame has a fixed height and the three states share one cell, so the
  * frame never changes size. That cell is as tall as its tallest state needs;
  * the photograph takes what is left. Text that wraps on a narrow phone costs
- * the photograph a few pixels, never the spacing between controls.
+ * the photograph a few pixels, never the spacing between controls. On a
+ * phone the cell is as tall as the state on view instead, and the change of
+ * height is eased (Booking.tsx).
  */
 .frame {
   container-type: inline-size;
@@ -106,12 +108,18 @@
   opacity: 0;
   transform: scale(1.05);
 }
+/* At load the room settles into the frame as the card rises (page.module.css). */
+.shot:not(.key) { animation: wm-settle 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes wm-settle {
+  from { transform: scale(1.04); }
+}
 /* On the day the room steps back and the key settles into place. */
 .product[data-step="arrive"] .shot:not(.key) { transform: scale(1.03); }
 .product[data-step="arrive"] .key { opacity: 1; transform: none; }
 
 /* The three states share one cell. */
 .panels {
+  position: relative;
   display: grid;
   min-height: 0;
 }
@@ -166,12 +174,8 @@
 .product[data-moved] .reserve[data-on] .facts > :nth-child(3) { animation-delay: 180ms; }
 .product[data-moved] .reserve[data-on] .facts > :nth-child(4) { animation-delay: 210ms; }
 
-/* A new total arrives with a short tick. */
-@keyframes wm-tick {
-  from { opacity: 0.35; }
-  to { opacity: 1; }
-}
-.product[data-moved] .tick { animation: wm-tick 200ms var(--w-ease); }
+/* The total runs to its new value (Booking.tsx); its digits keep their width. */
+.tick { font-variant-numeric: tabular-nums; }
 
 .title,
 .room {
@@ -426,6 +430,9 @@
   .key { object-position: 24% 50%; }
 
   .panel { padding: 16px var(--w-pad) 16px; }
+  /* Each state is its own height here: the one on view sizes the cell and
+     the photograph takes the rest, so no state leaves an empty band. */
+  .panel:not([data-on]) { position: absolute; inset: 0 0 auto; }
   .title { font-size: 27px; }
   .sub { margin-top: 6px; }
   .quiet { min-height: 44px; }
@@ -564,6 +571,6 @@
   .product[data-step="arrive"] .shot:not(.key) { transform: none; }
   .product[data-moved] .panel[data-on] > *,
   .product[data-moved] .reserve[data-on] .facts > div,
-  .product[data-moved] .tick { animation: none; }
+  .shot:not(.key) { animation: none; }
   .primary:active { transform: none; }
 }
