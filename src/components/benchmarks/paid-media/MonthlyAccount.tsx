@@ -66,7 +66,7 @@ export function MonthlyAccount() {
 
       <p className={s.spend}>
         <span>Spent</span>
-        <span>${n(spend)}</span>
+        <span>{`$${n(spend)}`}</span>
       </p>
 
       <table className={s.table}>
@@ -83,7 +83,7 @@ export function MonthlyAccount() {
       </table>
 
       <p className={s.foot}>
-        {n(gap)} claimed purchases were counted by both platforms or had no order behind them. September’s budget is set from your orders.
+        {`${n(gap)} claimed purchases were counted by both platforms or had no order behind them. September’s budget is set from your orders.`}
       </p>
     </article>
   );

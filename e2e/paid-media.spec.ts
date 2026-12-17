@@ -77,7 +77,7 @@ test.describe("paid media benchmark", () => {
     // The lower page's artefact: the month's account, platforms' claims against the orders, and the sums agree.
     expect(html).toContain("Ad platforms grade their own homework.");
     expect(html).toContain('aria-label="Hesper, paid media account for August"');
-    for (const figure of ["$55,800", "2,790", "$20.00", "2,106", "$26.50", ">684<", "claimed purchases were counted by both platforms"]) expect(html, figure).toContain(figure);
+    for (const figure of ["$55,800", "2,790", "$20.00", "2,106", "$26.50", "684 claimed purchases were counted by both platforms"]) expect(html, figure).toContain(figure);
     // The shared demo shell is gone from this page, and the example is disclosed once.
     expect(html.split('data-demo=""').length - 1).toBe(0);
     const visible = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ");
