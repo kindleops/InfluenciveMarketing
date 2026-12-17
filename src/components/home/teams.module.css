@@ -476,7 +476,7 @@
   .sStats {
     grid-area: stats;
     flex-wrap: wrap;
-    column-gap: 12px;
+    gap: 0 12px;
     margin-left: 17px;
   }
   .pause {

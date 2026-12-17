@@ -820,8 +820,9 @@
     padding-top: 6px;
     font-size: 0;
   }
-  .crumbs > i:first-of-type,
-  .crumbs > i:first-of-type + * {
+  /* Room for the brand and "Runs" only; the run's name would be cut. */
+  .crumbs > i:last-of-type,
+  .crumbs > span {
     display: none;
   }
 }

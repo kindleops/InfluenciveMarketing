@@ -409,3 +409,12 @@
     offset-distance: 50%;
   }
 }
+
+@media (max-width: 640px) {
+  .services a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+  }
+}

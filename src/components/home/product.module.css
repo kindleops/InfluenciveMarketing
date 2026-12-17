@@ -352,16 +352,13 @@
 }
 .pNext {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 2px 8px;
   margin: 0;
   color: var(--p3);
-  white-space: nowrap;
-  overflow: hidden;
 }
 .pNext b {
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-weight: 500;
   color: var(--p1);
 }
@@ -608,5 +605,15 @@
   .pDone {
     transition: none;
     animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .replay,
+  .pAskFoot button {
+    min-height: 44px;
+  }
+  .replay {
+    padding: 0 4px;
   }
 }

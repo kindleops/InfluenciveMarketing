@@ -185,8 +185,20 @@
   }
   .name {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }
+}
+/* The narrowest phones: tighter tiles so every name fits whole. */
+@media (max-width: 400px) {
+  .tiles li {
+    gap: 7px;
+    padding: 7px 8px 7px 7px;
+  }
+  .mono {
+    width: 24px;
+    height: 24px;
+  }
+  .name {
+    font-size: 0.8rem;
   }
 }
 
