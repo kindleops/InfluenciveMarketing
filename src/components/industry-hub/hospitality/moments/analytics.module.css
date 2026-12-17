@@ -1,9 +1,9 @@
-/* A reporting tool at night: graphite, quiet labels, the system's blue for direct bookings. */
+/* A reporting tool at night: graphite, quiet labels, and the group's own brass for direct bookings. */
 .app {
   --n-ink: #eef0f4;
   --n-soft: #a4a9b6;
   --n-line: rgb(255 255 255 / 0.08);
-  --n-direct: #6f8cff;
+  --n-direct: #c4a675;
   position: absolute;
   inset: 0;
   display: grid;
@@ -112,6 +112,8 @@
   from { opacity: 0; }
 }
 .value {
+  display: grid;
+  justify-items: end;
   justify-self: end;
   font-size: 0.875rem;
   font-weight: 600;
@@ -126,7 +128,8 @@
   border-top: 1px solid var(--n-line);
 }
 .note { display: grid; flex: 1; font-size: 0.8125rem; line-height: 1.5; color: var(--n-ink); }
-.note > * { grid-area: 1 / 1; }
+.note > *,
+.value > * { grid-area: 1 / 1; }
 .updated { font-size: 0.75rem; color: var(--n-soft); white-space: nowrap; }
 
 @container moment (max-height: 500px) and (min-width: 601px) {
