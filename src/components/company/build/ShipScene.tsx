@@ -205,7 +205,7 @@ export function ShipScene() {
         <Phone className={s.phone}>
           <div className={s.mob}>
             <p className={s.mobBar}>
-              <span aria-hidden="true">B</span> Shipments
+              <span aria-hidden="true">V</span> Shipments
             </p>
             <div className={s.mobPanel} data-on={preview || undefined} data-approved={approved || undefined}>
               <p className={s.panelTitle}>{approved ? "Approved" : "Awaiting your approval"}</p>

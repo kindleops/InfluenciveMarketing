@@ -139,7 +139,9 @@
 }
 
 /* ---- rows --------------------------------------------------------------- */
-.grid {
+.grid,
+.grid[role="list"] {
+  /* The attribute out-ranks the global list reset, which zeroes padding. */
   margin: 0;
   padding: 0 24px 8px;
   list-style: none;

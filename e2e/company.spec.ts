@@ -175,6 +175,29 @@ test.describe("company pages", () => {
     expect(html).not.toMatch(/>CONSULTANT</);
   });
 
+  test("the consultant's second turn uses what was just said and never repeats a question", async ({ page }) => {
+    await skipIntro(page);
+    await page.goto("/intelligence", { waitUntil: "networkidle" });
+    const chat = page.getByRole("region", { name: /Intelligence/ });
+    const log = chat.getByRole("list", { name: "Conversation" });
+    const replies = log.locator("li");
+    await expect(async () => {
+      await chat.getByRole("group", { name: "Suggested replies" }).getByRole("button", { name: "Our team does a lot of manual work" }).click({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    await expect(replies.last()).toContainText("Which tools does the team use", { timeout: 20_000 });
+    const box = chat.getByRole("textbox", { name: "Your message" });
+    await box.fill("We are a 30-person HVAC company in Raleigh. Leads come in by phone and web form and nobody follows up fast.");
+    await box.press("Enter");
+    const second = replies.last();
+    await expect(second).toContainText("speed to lead", { timeout: 20_000 });
+    await expect(second).toContainText("around 30 people");
+    await expect(second).not.toContainText("Which tools does the team use");
+    await expect(second).not.toContainText("—");
+    const text = await log.innerText();
+    expect(text.split("Which tools does the team use").length - 1).toBe(1);
+    await expect(chat.getByRole("region", { name: "Recommended starting points" })).toContainText("follows up");
+  });
+
   test("a film played through to its end also passes axe", async ({ page }) => {
     test.setTimeout(90_000);
     await skipIntro(page);
