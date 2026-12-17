@@ -175,15 +175,18 @@ test.describe("home page", () => {
       expect(Math.round(pill.height)).toBeGreaterThanOrEqual(44);
       expect(pill.x).toBeGreaterThanOrEqual(19);
       expect(pill.x + pill.width).toBeLessThanOrEqual(width - 19);
-      // Built with: the moving strip is clipped inside the gutters.
+      // Built with: the moving strip is clipped to the page and fades out at both
+      // edges, so no name is shown cut against the screen edge.
       const strip = await page.getByRole("list", { name: "Technologies we build with" }).evaluate((el) => {
         const box = el.parentElement!;
         const r = box.getBoundingClientRect();
-        return { x: r.x, right: r.right, overflow: getComputedStyle(box).overflowX };
+        const cs = getComputedStyle(box);
+        return { x: r.x, right: r.right, overflow: cs.overflowX, mask: cs.maskImage || cs.getPropertyValue("-webkit-mask-image") };
       });
       expect(strip.overflow).toBe("hidden");
-      expect(strip.x, "strip inside the left gutter").toBeGreaterThanOrEqual(19);
-      expect(strip.right, "strip inside the right gutter").toBeLessThanOrEqual(width - 19);
+      expect(strip.mask, "the strip's edges fade").toMatch(/linear-gradient\(90deg, (rgba\(0, 0, 0, 0\)|transparent)/);
+      expect(strip.x, "strip inside the page (left)").toBeGreaterThanOrEqual(0);
+      expect(strip.right, "strip inside the page (right)").toBeLessThanOrEqual(width);
       // Teams: the work surface and every job row fit the column; rows are 44px targets.
       const panel = page.locator("#team-panel");
       await panel.scrollIntoViewIfNeeded();
