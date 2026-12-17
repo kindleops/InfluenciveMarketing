@@ -1,0 +1,49 @@
+/* /about's lower sections. */
+
+.nature,
+.clients {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--k-line);
+}
+.clients {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nature li,
+.clients li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--k-line);
+}
+.word {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  color: var(--k-ink);
+}
+.line {
+  margin-top: 6px;
+  font-size: 1rem;
+  color: var(--k-ink);
+}
+.cName {
+  font-size: 1.125rem;
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.detail {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--k-ink-2);
+}
+@media (max-width: 760px) {
+  .nature,
+  .clients {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nature li,
+  .clients li {
+    padding: 18px 0;
+  }
+}
