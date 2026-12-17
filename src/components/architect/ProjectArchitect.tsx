@@ -174,8 +174,7 @@ export function ProjectArchitect() {
             <span>Blueprint</span>
           </p>
           <p className={s.badge}>
-            <i aria-hidden="true" />
-            Rules-based · not an AI
+            Rules-based planner, not an AI
           </p>
         </div>
 
@@ -212,7 +211,7 @@ export function ProjectArchitect() {
               {blueprint.components.map((c, i) => (
                 <li key={c.id}>
                   <span className={s.idx} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
+                    {i + 1}
                   </span>
                   <div>
                     <p className={s.compName}>{c.name}</p>
@@ -234,7 +233,7 @@ export function ProjectArchitect() {
               {blueprint.phases.map((p, i) => (
                 <li key={p.name}>
                   <span className={s.phaseIdx} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
+                    {i + 1}
                   </span>
                   <p className={s.phaseName}>{p.name}</p>
                   <p className={s.phaseFocus}>{p.focus}</p>
@@ -353,8 +352,7 @@ export function ProjectArchitect() {
           </span>
         </p>
         <p className={s.badge}>
-          <i aria-hidden="true" />
-          Rules-based · not an AI
+          Rules-based planner, not an AI
         </p>
       </div>
 
@@ -364,7 +362,7 @@ export function ProjectArchitect() {
             {STEPS.map((x, i) => (
               <li key={x.id}>
                 <button type="button" onClick={() => (i <= step || a.objectives.length ? go(i) : undefined)} disabled={i > step && !a.objectives.length} aria-current={i === step ? "step" : undefined} data-state={i === step ? "current" : i < step ? "done" : "todo"}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span>{i + 1}</span>
                   {x.label}
                 </button>
               </li>
@@ -380,7 +378,7 @@ export function ProjectArchitect() {
           <fieldset className={s.step} key={current.id} aria-describedby={describedBy}>
             <legend className="sr-only">{current.question}</legend>
             <p className={s.stepIdx} aria-hidden="true">
-              {String(step + 1).padStart(2, "0")} — {current.label}
+              {current.label}
               {current.optional && " · optional"}
             </p>
             <h3 ref={headingRef} tabIndex={-1} className={s.question}>
