@@ -53,7 +53,7 @@ export function Scope({ areas }: { areas: Area[] }) {
             <p className={s.areaTools}>
               {a.tools.map((t) => (
                 <span key={t.name} className={s.tool} title={t.name}>
-                  <Mark name={t.mark} size={15} />
+                  <Mark name={t.mark} size={15} label={t.name} />
                   <span>{t.name}</span>
                 </span>
               ))}

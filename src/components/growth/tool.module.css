@@ -235,6 +235,10 @@
   .body {
     grid-template-columns: minmax(0, 1fr);
   }
+  .reset {
+    min-height: 44px;
+    margin-block: -4px;
+  }
   .fields {
     border-right: 0;
     border-bottom: 1px solid var(--t-line);

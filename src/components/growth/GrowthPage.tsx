@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Index, Queries } from "@/components/bench/seo/Lower";
@@ -41,13 +40,23 @@ export type GrowthDef = {
   film: ReactNode;
   /** The in-page link beside "Start a project", to the instrument. */
   toolLink: string;
-  tool: { title: string; lead: string; note?: string; node: ReactNode };
-  scope: { title: string; lead: string; areas: Area[] };
+  /** "wide": the question above the instrument, which takes the full width. */
+  tool: { title: string; lead: string; note?: string; node: ReactNode; layout?: "wide" };
+  /**
+   * Each page lays its sheet out its own way: "cards" a grid led by the
+   * platforms, "split" the heading and the fit list beside a list, "pipeline"
+   * the stages in order from left to right, "spine" the areas either side of
+   * one line, as a flow is drawn; the default is the benchmark's table.
+   */
+  scope: { title: string; lead: string; areas: Area[]; layout?: "cards" | "split" | "pipeline" | "spine" };
   notFor: ReactNode[];
   close: { title: string; lead: string };
   /** Extra onward reading, kept from the page this replaces. */
   reading?: { label: string; href: string }[];
 };
+
+const PARTNER = { label: "How to choose the right partner", href: "/guides/how-to-choose-a-marketing-agency" };
+const dedupe = (links: { label: string; href: string }[]) => links.filter((l, i) => links.findIndex((m) => m.href === l.href) === i);
 
 export function GrowthPage({ def }: { def: GrowthDef }) {
   const p = serviceBySlug(def.slug);
@@ -90,7 +99,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
           </div>
         </section>
 
-        <section className={s.toolSection} id="tool" aria-labelledby="tool-title" data-light="cobalt" data-light-at="right">
+        <section className={s.toolSection} data-layout={def.tool.layout} id="tool" aria-labelledby="tool-title" data-light="cobalt" data-light-at="right">
           <div className={s.toolWrap}>
             <div className={s.toolCopy}>
               <h2 id="tool-title" className={s.h2}>
@@ -103,7 +112,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
           </div>
         </section>
 
-        <section className={s.scope} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
+        <section className={s.scope} data-layout={def.scope.layout} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
           <div className={s.wrap}>
             <div className={s.scopeHead}>
               <h2 id="scope-title" className={s.h2}>
@@ -119,9 +128,6 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
                   <li key={i}>{n}</li>
                 ))}
               </ul>
-              <p className={s.fitMore}>
-                <Link href="/guides/how-to-choose-a-marketing-agency">How to choose the right partner</Link>
-              </p>
             </div>
           </div>
         </section>
@@ -140,7 +146,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
           title="Keep reading"
           groups={[
             { label: "By industry", links: industries },
-            { label: "Related", links: [...related, ...(def.reading ?? []), { label: "All services", href: "/services" }] },
+            { label: "Related", links: dedupe([...related, ...(def.reading ?? []), PARTNER, { label: "All services", href: "/services" }]) },
             { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
           ]}
         />

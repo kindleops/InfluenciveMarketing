@@ -8,9 +8,10 @@ import { PLATFORM, type PlatformSlug } from "./platform-marks";
  * sizes a product's top bar uses. Each mark is a trademark of its owner.
  */
 
-export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google" | "star" | "flask" | "envelope" | "chart" | "flow" | "segment";
+export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google" | "star" | "flask" | "envelope" | "chart" | "flow" | "segment" | "house" | "tile";
 
-export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number; mono?: string }) {
+/** "tile" is a neutral letter tile for a product drawn without its logo; "house" a neutral glyph for a neighborhood network. */
+export function Mark({ name, size = 18, mono, label }: { name: MarkName; size?: number; mono?: string; label?: string }) {
   const box = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true as const, focusable: false as const };
   switch (name) {
     case "ads":
@@ -96,6 +97,22 @@ export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number;
           <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 0 1-5.5-4.1H3.2v2.6A10 10 0 0 0 12 22z" fill={mono ?? "#34A853"} />
           <path d="M6.5 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.2a10 10 0 0 0 0 9.2L6.5 14z" fill={mono ?? "#FBBC04"} />
           <path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.2 7.4L6.5 10A5.9 5.9 0 0 1 12 6z" fill={mono ?? "#EA4335"} />
+        </svg>
+      );
+    case "house":
+      return (
+        <svg {...box}>
+          <rect width="24" height="24" rx="6" fill={mono ?? "#1f7a3a"} />
+          <path d="M6 12.2 12 7l6 5.2V18h-4v-3.6h-4V18H6z" fill="#fff" />
+        </svg>
+      );
+    case "tile":
+      return (
+        <svg {...box}>
+          <rect width="24" height="24" rx="6" fill={mono ?? "#3a3c42"} />
+          <text x="12" y="16.6" textAnchor="middle" fontSize="13" fontWeight="650" fill="#fff" fontFamily="var(--font-sans), system-ui, sans-serif" data-glyph="">
+            {(label ?? "?").charAt(0)}
+          </text>
         </svg>
       );
     case "klaviyo":
