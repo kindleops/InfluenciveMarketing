@@ -8,7 +8,7 @@ import { PLATFORM, type PlatformSlug } from "./platform-marks";
  * sizes a product's top bar uses. Each mark is a trademark of its owner.
  */
 
-export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google";
+export type MarkName = PlatformSlug | "ads" | "ga4" | "studio" | "pin" | "klaviyo" | "google" | "star" | "flask" | "envelope";
 
 export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number; mono?: string }) {
   const box = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true as const, focusable: false as const };
@@ -42,6 +42,26 @@ export function Mark({ name, size = 18, mono }: { name: MarkName; size?: number;
         <svg {...box}>
           <path d="M12 1.8a7.4 7.4 0 0 0-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 7.4-13A7.4 7.4 0 0 0 12 1.8z" fill={mono ?? "#EA4335"} />
           <circle cx="12" cy="9.2" r="2.7" fill="#fff" />
+        </svg>
+      );
+    case "star":
+      return (
+        <svg {...box}>
+          <path d="M12 2.4l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17.2l-6 3.3 1.3-6.6-4.9-4.6 6.7-.8z" fill={mono ?? "#FBBC04"} />
+        </svg>
+      );
+    case "flask":
+      return (
+        <svg {...box}>
+          <path d="M9 2.5h6M10 2.5v6.2L4.6 18.4A2.2 2.2 0 0 0 6.5 21.5h11a2.2 2.2 0 0 0 1.9-3.1L14 8.7V2.5" fill="none" stroke={mono ?? "#2f45c8"} strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M6.4 15.5h11.2l1.8 2.9a2.2 2.2 0 0 1-1.9 3.1h-11a2.2 2.2 0 0 1-1.9-3.1z" fill={mono ?? "#2f45c8"} />
+        </svg>
+      );
+    case "envelope":
+      return (
+        <svg {...box}>
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke={mono ?? "#232426"} strokeWidth="1.8" />
+          <path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke={mono ?? "#232426"} strokeWidth="1.8" strokeLinejoin="round" />
         </svg>
       );
     case "google":
