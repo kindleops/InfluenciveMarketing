@@ -956,3 +956,16 @@
     animation: none;
   }
 }
+
+/* Phones: the scene keeps the height of its tallest stage, so the page
+   below does not move as the run steps through its stages. */
+@media (max-width: 640px) {
+  .scene {
+    min-height: 444px;
+  }
+}
+@media (max-width: 359px) {
+  .scene {
+    min-height: 464px;
+  }
+}
