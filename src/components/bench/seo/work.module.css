@@ -1,0 +1,301 @@
+/*
+ * How the work runs, on the paper ground, beside the plan a client receives
+ * after the audit. The plan is set as a document, not an interface: a white
+ * sheet, a printed rule under the column heads, one serif title. Values from
+ * docs/creative/VISUAL-SYSTEM.md.
+ */
+.section {
+  --w-ink: #15161a;
+  --w-ink-2: rgb(21 22 26 / 0.74);
+  --w-ink-3: rgb(21 22 26 / 0.62);
+  --w-line: rgb(21 22 26 / 0.1);
+  padding: clamp(56px, 7vw, 104px) 0;
+  background: #f4f1ea;
+  color: var(--w-ink);
+}
+.section ::selection {
+  background: rgb(21 22 26 / 0.12);
+}
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 392px) minmax(0, 1fr);
+  gap: 48px 72px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.copy {
+  min-width: 0;
+}
+.h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 14px;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--w-ink-2);
+  text-wrap: pretty;
+}
+.list {
+  margin: 32px 0 0;
+}
+.list > div {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--w-line);
+}
+.list dt {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.list dd {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--w-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---- the plan --------------------------------------------------------- */
+.doc {
+  min-width: 0;
+  padding: 32px 40px 30px;
+  background: #fff;
+  border: 1px solid var(--w-line);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--w-line);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--w-ink-3);
+}
+.firm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--w-ink);
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--w-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+}
+.docTitle {
+  margin-top: 26px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 30px;
+  font-weight: 420;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+.docMeta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--w-ink-3);
+}
+.table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 0;
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+.table thead th {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--w-ink);
+  font-size: 12px;
+  color: var(--w-ink-3);
+}
+.group th {
+  padding: 18px 0 6px;
+  font-weight: 600;
+}
+.when {
+  display: inline-block;
+  min-width: 84px;
+  font-weight: 400;
+  color: var(--w-ink-3);
+}
+.table td {
+  padding: 8px 0 9px;
+  border-top: 1px solid var(--w-line);
+}
+.group + tr td {
+  border-top-color: transparent;
+}
+.what {
+  padding-right: 20px !important;
+}
+.scope {
+  width: 84px;
+  white-space: nowrap;
+}
+.owner {
+  width: 128px;
+  color: var(--w-ink-2);
+}
+.docFoot {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--w-line);
+  font-size: 13px;
+  color: var(--w-ink-3);
+}
+
+/* ---- beside the questions ---------------------------------------------- */
+.faqGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px 72px;
+  align-items: start;
+}
+.fit {
+  padding-top: 2px;
+}
+.fitTitle {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--k-ink);
+}
+.fitList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fitList li {
+  padding: 10px 0;
+  border-top: 1px solid var(--k-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.fitList a {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.28);
+  text-underline-offset: 4px;
+}
+.fitList a:hover {
+  text-decoration-color: currentColor;
+}
+.fitList a:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.team {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--k-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--k-ink-3);
+}
+
+@media (max-width: 1023px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .copy {
+    max-width: 640px;
+  }
+  .doc {
+    max-width: 680px;
+  }
+  .faqGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fit {
+    max-width: 560px;
+  }
+}
+@media (max-width: 640px) {
+  .list {
+    margin-top: 24px;
+  }
+  .doc {
+    padding: 20px 18px 18px;
+    margin: 0 -4px;
+  }
+  .docTitle {
+    margin-top: 20px;
+    font-size: 25px;
+  }
+  /* The plan's rows: the finding, then its scope and owner under it. */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table {
+    margin-top: 10px;
+  }
+  .table tbody tr:not(.group) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border-top: 1px solid var(--w-line);
+    padding: 8px 0 9px;
+  }
+  .group + tr {
+    border-top-color: transparent !important;
+  }
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+  .what {
+    grid-column: 1 / -1;
+    padding-right: 0 !important;
+  }
+  .scope,
+  .owner {
+    width: auto;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--w-ink-3);
+  }
+  .owner::before {
+    content: "·" / "";
+    padding: 0 6px;
+  }
+  .group th {
+    display: block;
+    padding: 16px 0 4px;
+  }
+  .when {
+    min-width: 0;
+    margin-right: 6px;
+  }
+}

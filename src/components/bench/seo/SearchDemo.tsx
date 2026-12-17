@@ -11,7 +11,8 @@ import s from "./search-demo.module.css";
  * sources of the AI answer; the chart redraws to match.
  *
  * Server-rendered at "before". The first step plays once when the frame is
- * seen (never under reduced motion); after that only the visitor moves it.
+ * seen; after that only the visitor moves it. Under reduced motion nothing
+ * plays: the frame rests on the finished plan, and every step still works.
  */
 
 const MOVE_MS = 450;
@@ -29,7 +30,14 @@ export function SearchDemo({ id }: { id: string }) {
   /* The first step, once, when most of the frame is on screen. */
   useEffect(() => {
     const el = frame.current;
-    if (!el || reduced()) return;
+    if (!el) return;
+    if (reduced()) {
+      /* No sequence to watch: show where the plan ends, at once. */
+      const raf = requestAnimationFrame(() => {
+        if (!touched.current) setStep(3);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
     let timer: number | undefined;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -117,7 +125,7 @@ export function SearchDemo({ id }: { id: string }) {
 
         <ol ref={list} className={s.list} aria-label="Results">
           {results.map((r, i) => (
-            <Row key={r.id} r={r} rank={i + 1} step={step} />
+            <Row key={r.id} r={r} rank={i + 1} />
           ))}
         </ol>
       </div>
@@ -142,6 +150,9 @@ export function SearchDemo({ id }: { id: string }) {
                     <svg width="10" height="10" viewBox="0 0 10 10">
                       <path d="M2 5.2l2.1 2.1L8 3.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
+                  </span>
+                  <span className={s.month} aria-hidden="true">
+                    {MONTHS[st.month]}
                   </span>
                   <span className={s.stepText}>
                     <span className={s.stepLabel}>
@@ -184,7 +195,7 @@ function Mark({ name, mine }: { name: string; mine: boolean }) {
 
 const marked = (text: string) => text.split("*").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
-function Row({ r, rank, step }: { r: Result; rank: number; step: Step }) {
+function Row({ r, rank }: { r: Result; rank: number }) {
   const mine = r.id === "client";
   const up = mine ? positionAt(0) - rank : 0;
   return (
@@ -208,11 +219,7 @@ function Row({ r, rank, step }: { r: Result; rank: number; step: Step }) {
             {r.host}
             {r.crumbs && <span className={s.full}> › {r.crumbs}</span>}
           </span>
-          {mine && (
-            <span key={step === 3 ? "cited" : "yours"} className={s.yours} data-cited={step === 3 ? "" : undefined}>
-              {step === 3 ? "Cited in AI answer" : "Your page"}
-            </span>
-          )}
+          {mine && <span className={s.yours}>Your page</span>}
         </p>
         <p key={r.title} className={s.title}>
           {r.title}
@@ -228,13 +235,12 @@ function Row({ r, rank, step }: { r: Result; rank: number; step: Step }) {
 
 /* ---- organic traffic -------------------------------------------------- */
 
-const Y_MAX = 5000;
-const Y_TICKS = [0, 2000, 4000];
+const Y_MAX = 6000;
+const Y_TICKS = [0, 2000, 4000, 6000];
 const X_LABELS = [0, 3, 6, 9];
 
 type Box = { w: number; h: number; l: number; r: number; t: number; b: number };
 const FULL: Box = { w: 224, h: 214, l: 26, r: 6, t: 8, b: 22 };
-const SLIM: Box = { w: 132, h: 36, l: 1, r: 4, t: 4, b: 3 };
 
 function scale(box: Box) {
   const x = (i: number) => box.l + (i / 11) * (box.w - box.l - box.r);
@@ -250,6 +256,15 @@ const between = (vals: number[], base: number[], box: Box) => {
   const back = base.map((v, i) => `L${x(i).toFixed(1)} ${y(v).toFixed(1)}`).reverse().join("");
   return `${line(vals, box)}${back}Z`;
 };
+
+/*
+ * The phone's chart spans the frame, so its width is not known on the
+ * server. The plot is drawn in a 1000-wide box stretched to fit (strokes
+ * keep their weight); the end point and the labels are HTML, placed by the
+ * same height scale, so nothing is distorted at any width.
+ */
+const WIDE: Box = { w: 1000, h: 60, l: 0, r: 0, t: 4, b: 2 };
+const wideY = (v: number) => scale(WIDE).y(v);
 
 /** The numbers on screen, eased from the last set to the next. */
 function useTween(target: number[]) {
@@ -280,7 +295,6 @@ function Traffic({ step, gained }: { step: Step; gained: number }) {
   const base = VISITS[0];
   const now = vals[11];
   const full = scale(FULL);
-  const slim = scale(SLIM);
   return (
     <div className={s.traffic}>
       <div className={s.trafficText}>
@@ -297,7 +311,8 @@ function Traffic({ step, gained }: { step: Step; gained: number }) {
             {fmt(now)}
           </span>
           <span className={s.gained} data-on={step > 0 ? "" : undefined} aria-hidden="true">
-            +{fmt(Math.max(0, now - base[11]))} gained
+            +{fmt(Math.max(0, now - base[11]))}
+            <span className={s.gainedWord}> gained</span>
           </span>
           <span className="sr-only">
             {fmt(VISITS[step][11])} in December{gained > 0 ? `, ${fmt(gained)} more than before` : ""}.
@@ -328,12 +343,31 @@ function Traffic({ step, gained }: { step: Step; gained: number }) {
         <circle className={s.dot} cx={full.x(11)} cy={full.y(now)} r="3" />
       </svg>
 
-      <svg className={s.spark} width={SLIM.w} height={SLIM.h} viewBox={`0 0 ${SLIM.w} ${SLIM.h}`} aria-hidden="true">
-        <path className={s.area} d={between(vals, base, SLIM)} />
-        <path className={s.before} d={line(base, SLIM)} />
-        <path className={s.line} d={line(vals, SLIM)} />
-        <circle className={s.dot} cx={slim.x(11)} cy={slim.y(now)} r="2.5" />
-      </svg>
+      <div className={s.wide} aria-hidden="true">
+        <div className={s.widePlot} style={{ height: WIDE.h }}>
+          <svg width="100%" height={WIDE.h} viewBox={`0 0 ${WIDE.w} ${WIDE.h}`} preserveAspectRatio="none">
+            {[0, 3000, 6000].map((v) => (
+              <line key={v} className={s.grid} x1={0} x2={WIDE.w} y1={wideY(v)} y2={wideY(v)} vectorEffect="non-scaling-stroke" />
+            ))}
+            <path className={s.area} d={between(vals, base, WIDE)} />
+            <path className={s.before} d={line(base, WIDE)} vectorEffect="non-scaling-stroke" />
+            <path className={s.line} d={line(vals, WIDE)} vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span className={s.wideDot} style={{ top: wideY(now) }} />
+          {[0, 3000, 6000].map((v) => (
+            <span key={v} className={s.wideTick} style={{ top: wideY(v) }}>
+              {v ? `${v / 1000}k` : "0"}
+            </span>
+          ))}
+          <span className={s.wideLegend}>
+            <i /> Before
+          </span>
+        </div>
+        <p className={s.wideMonths}>
+          <span>Jan</span>
+          <span>Dec</span>
+        </p>
+      </div>
     </div>
   );
 }

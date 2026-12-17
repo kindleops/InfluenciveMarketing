@@ -8,11 +8,14 @@ import { answersForService, combosFor, resolveRelated } from "@/seo/registry";
  * for one example query, with an organic traffic chart and a three-step
  * plan. It is held to the same contract as the service demonstrations in
  * demos.spec.ts: server-rendered, plays once in view without moving the
- * page, honours reduced motion, its controls step, it fits a phone, has no
- * accessibility violations and logs no errors. Plus what the page must
- * keep: the registry FAQ as FAQPage, the breadcrumb markup, the industry
- * and related links, the need on the way into /start, and the #demo-aeo
- * anchor other pages link to.
+ * page, honours reduced motion (no autoplay, rests on the finished plan),
+ * its controls step, it fits a phone with its keys on the first screen at
+ * 320, 375, 390 and 430, has no accessibility violations and logs no
+ * errors. Below it, the plan the same fictional firm receives after its
+ * audit, and who the work is not for. Plus what the page must keep: the
+ * registry FAQ as FAQPage, the breadcrumb markup, the industry and related
+ * links, the need on the way into /start, and the #demo-aeo anchor other
+ * pages link to.
  */
 
 const URL = "/services/seo";
@@ -20,7 +23,7 @@ const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i, /was preloaded using link preload but not used/i];
 const seo = servicePages.find((p) => p.slug === "seo")!;
 const CLIENT = "Pennoway";
-const BEFORE_TITLE = "Home - Pennoway Accountants Ltd";
+const BEFORE_TITLE = "Home - Pennoway Accountants";
 const STEPS = ["Fix what blocks crawling", "Answer the question", "Earn the citations"];
 
 function watchConsole(page: Page) {
@@ -64,6 +67,15 @@ test.describe("seo benchmark", () => {
     expect(main.indexOf('data-row="client"')).toBeGreaterThan(main.indexOf('data-row="rival"'));
     for (const s of STEPS) expect(main).toContain(s);
     expect(main).toContain("Organic visits");
+    // Below the hero: how the work runs, beside the plan the firm receives after its
+    // audit, grouped by the demonstration's three steps in the same months; then who it
+    // is not for, beside the questions.
+    expect(main).toContain("How the work runs");
+    expect(main).toContain("What we fix first, and why");
+    for (const [month, s] of [["February", STEPS[0]], ["May", STEPS[1]], ["September", STEPS[2]]]) expect(main).toMatch(new RegExp(`${month}</span> (<!-- -->)?${s}`));
+    expect(main).toContain("Citations");
+    expect(main).toContain("Not the right fit if you want");
+    expect(main).toContain('href="/services/paid-media"');
     // One disclosure for the example, and no shared demo shell.
     expect(main.split("is a fictional company").length - 1).toBe(1);
     expect(html.split('data-demo=""').length - 1).toBe(0);
@@ -110,7 +122,7 @@ test.describe("seo benchmark", () => {
     // The first step plays: the firm moves from fourth to third and its snippet is rewritten.
     await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
     expect(await clientPosition(page)).toBe(3);
-    await expect(d.getByText("Small business accountants | Pennoway")).toBeVisible();
+    await expect(d.getByText("Accountants for small business")).toBeVisible();
     await expect(stepButton(page, 1)).toHaveAttribute("aria-pressed", "true");
     // Then it rests: nothing else plays on its own.
     await page.waitForTimeout(2_000);
@@ -134,7 +146,7 @@ test.describe("seo benchmark", () => {
     await stepButton(page, 2).click();
     await expect(d).toHaveAttribute("data-step", "2");
     expect(await clientPosition(page)).toBe(2);
-    await expect(d.getByText("How to choose an accountant: what to ask")).toBeVisible();
+    await expect(d.getByText("Choosing an accountant: a guide")).toBeVisible();
     await expect(d.getByText("3,380", { exact: true })).toBeVisible();
     await expect(sources(page).getByRole("listitem")).toHaveCount(2);
     await expect(d.getByText(`${CLIENT} not cited`)).toBeVisible();
@@ -144,8 +156,10 @@ test.describe("seo benchmark", () => {
     await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible();
     await expect(sources(page).getByRole("listitem")).toHaveCount(3);
     await expect(sources(page).getByRole("listitem").last()).toContainText(CLIENT);
-    await expect(d.getByText("Cited in AI answer")).toBeVisible();
     await expect(d.getByText("4,840", { exact: true })).toBeVisible();
+    // The citation is said by the answer and shown by its source, not repeated on the row.
+    await expect(d.getByText("Cited in AI answer")).toHaveCount(0);
+    await expect(d.locator('[data-row="client"]')).toContainText("Your page");
     for (const n of [1, 2, 3]) await expect(stepButton(page, n)).toHaveAttribute("aria-pressed", "true");
     await expect(d.getByRole("status")).toContainText("cited in the AI answer");
 
@@ -180,23 +194,33 @@ test.describe("seo benchmark", () => {
     await expect(demo(page)).toBeInViewport();
     await page.getByRole("link", { name: "How it runs" }).click();
     await expect(page).toHaveURL(/#how$/);
-    await expect(page.getByRole("heading", { level: 2, name: "How an engagement runs" })).toBeInViewport();
+    await expect(page.getByRole("heading", { level: 2, name: "How the work runs" })).toBeInViewport();
   });
 });
 
 test.describe("seo benchmark · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  test("nothing plays on its own; the steps still apply, at once", async ({ page }) => {
+  test("nothing plays: it rests on the finished plan, and the steps still apply, at once", async ({ page }) => {
     await open(page);
     const d = demo(page);
-    await page.waitForTimeout(2_500);
-    await expect(d).toHaveAttribute("data-step", "0");
-    expect(await clientPosition(page)).toBe(4);
-    await stepButton(page, 3).click();
+    // The final state, with nothing animating towards it.
+    await expect(d).toHaveAttribute("data-step", "3");
     expect(await d.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), "no animation under reduced motion").toBe(0);
     expect(await clientPosition(page)).toBe(2);
-    await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible({ timeout: 1_000 });
-    await expect(d.getByText("4,840", { exact: true })).toBeVisible({ timeout: 1_000 });
+    await expect(d.getByText(`Cites ${CLIENT}`)).toBeVisible();
+    await expect(d.getByText("4,840", { exact: true })).toBeVisible();
+    for (const n of [1, 2, 3]) await expect(stepButton(page, n)).toHaveAttribute("aria-pressed", "true");
+    // It stays there.
+    await page.waitForTimeout(2_000);
+    await expect(d).toHaveAttribute("data-step", "3");
+    // A step applies at once.
+    await stepButton(page, 1).click();
+    expect(await d.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), "no animation under reduced motion").toBe(0);
+    expect(await clientPosition(page)).toBe(3);
+    await expect(d.getByText("1,960", { exact: true })).toBeVisible({ timeout: 1_000 });
+    await d.getByRole("button", { name: "Reset" }).click();
+    expect(await clientPosition(page)).toBe(4);
+    await expect(d.getByText(BEFORE_TITLE)).toBeVisible({ timeout: 1_000 });
   });
 });
 
@@ -228,6 +252,53 @@ test.describe("seo benchmark · phone", () => {
     expect(await clientPosition(page)).toBe(2);
     expect((await d.boundingBox())?.height, "the frame keeps its height").toBe(box?.height);
   });
+
+  // The demonstration and its keys are on the first screen at every phone width, without
+  // scrolling; the traffic reads as a chart across the frame, with the year before drawn
+  // for reference; no result title is cut; and a tap shows the key's own pressed state,
+  // not the browser's highlight.
+  for (const width of [320, 375, 390, 430]) {
+    test(`at ${width}: the demonstration and its keys are on the first screen`, async ({ browser }) => {
+      const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+      const page = await context.newPage();
+      await open(page);
+      const d = demo(page);
+      const scrollY = await page.evaluate(() => window.scrollY);
+      expect(scrollY).toBe(0);
+      const box = await d.boundingBox();
+      expect(box!.y, "the demonstration starts under the headline").toBeGreaterThan(0);
+      expect(box!.y + box!.height, "and ends inside the first screen").toBeLessThanOrEqual(844);
+      for (const n of [1, 2, 3]) {
+        const b = (await stepButton(page, n).boundingBox())!;
+        expect(b.y + b.height, `step ${n} is on the first screen`).toBeLessThanOrEqual(844);
+        expect(b.height, `step ${n} is a thumb-sized target`).toBeGreaterThanOrEqual(44);
+        expect(await stepButton(page, n).evaluate((el) => getComputedStyle(el).getPropertyValue("-webkit-tap-highlight-color")), "no browser tap highlight").toBe("rgba(0, 0, 0, 0)");
+      }
+      const chart = await d.evaluate((el) => {
+        const svg = el.querySelector("svg[preserveAspectRatio='none']");
+        const plot = svg?.getBoundingClientRect();
+        // Its paths: the gain, the year before, the year with the work.
+        const before = svg?.querySelectorAll("path")[1];
+        return {
+          width: plot?.width ?? 0,
+          height: plot?.height ?? 0,
+          frame: el.getBoundingClientRect().width,
+          before: before ? getComputedStyle(before).strokeDasharray : "",
+          legend: (el as HTMLElement).innerText.includes("Before"),
+        };
+      });
+      expect(chart.width / chart.frame, "the chart spans the frame").toBeGreaterThan(0.8);
+      expect(chart.height, "the chart is tall enough to read").toBeGreaterThanOrEqual(56);
+      expect(chart.height).toBeLessThanOrEqual(80);
+      expect(chart.before, "the year before is drawn dashed").not.toBe("none");
+      expect(chart.legend, "and labelled").toBe(true);
+      const cut = await d.evaluate((el) => [...el.querySelectorAll("li[data-row] p:nth-of-type(2)")].filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent));
+      expect(cut, "no result title is cut short").toEqual([]);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, "no horizontal page overflow").toBeLessThanOrEqual(1);
+      await context.close();
+    });
+  }
 });
 
 test.describe("seo benchmark · accessibility", () => {
@@ -251,8 +322,10 @@ test.describe("seo benchmark · accessibility", () => {
         if (!reduced) await expect(demo(page)).toHaveAttribute("data-step", "1", { timeout: 5_000 });
         await page.waitForTimeout(900);
         expect(await scan(), `at ${viewport.width}, as loaded`).toEqual([]);
-        // Again with every step applied and the questions open.
-        await stepButton(page, 3).click();
+        // Again with every step applied and the questions open. (Under reduced motion
+        // the plan is already finished.)
+        if (!reduced) await stepButton(page, 3).click();
+        await expect(demo(page)).toHaveAttribute("data-step", "3");
         await page.evaluate(() => document.querySelectorAll("details").forEach((el) => (el.open = true)));
         await page.waitForTimeout(900);
         expect(await scan(), `at ${viewport.width}, all steps applied`).toEqual([]);
