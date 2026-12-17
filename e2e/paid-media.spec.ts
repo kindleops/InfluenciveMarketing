@@ -75,7 +75,7 @@ test.describe("paid media benchmark", () => {
     for (const week of ["Week 1", "Week 3", "Week 6"]) expect(html, week).toContain(`<span>${week}</span>`);
     for (const word of [">Launch<", ">Learn<", ">Scale<"]) expect(html, word).not.toContain(word);
     // The lower page's artefact: the month's account, platforms' claims against the orders, and the sums agree.
-    expect(html).toContain("Ad platforms grade their own homework.");
+    expect(html).toMatch(/Ad platforms grade <span[^>]*>their own homework.<\/span>/);
     expect(html).toContain('aria-label="Hesper, paid media account for August"');
     for (const figure of ["$55,800", "2,790", "$20.00", "2,106", "$26.50", "684 claimed purchases were counted by both platforms"]) expect(html, figure).toContain(figure);
     // The shared demo shell is gone from this page, and the example is disclosed once.
@@ -178,6 +178,20 @@ test.describe("paid media benchmark", () => {
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
+  test("the account settles when seen: the platforms' claim shrinks to the purchases found in the orders", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const found = page.locator('#account [style*="--found"]');
+    const ratio = () => found.evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);
+    await page.locator("#account").scrollIntoViewIfNeeded();
+    await page.locator('#account article[aria-label^="Hesper"]').evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await expect.poll(ratio, { timeout: 3000 }).toBeCloseTo(2106 / 2790, 2);
+    // Pointing at the orders line quiets the claim.
+    await page.locator("#account tbody").nth(1).hover();
+    await expect.poll(() => page.locator("#account tbody").first().evaluate((e) => Number(getComputedStyle(e).opacity))).toBeLessThan(0.6);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
   test("no accessibility violations in the page body, in every stage", async ({ page }) => {
     await open(page);
     await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
@@ -206,6 +220,10 @@ test.describe("paid media benchmark · reduced motion", () => {
     await expect(b.getByRole("group", { name: "Story" })).toContainText("$26.30 per purchase", { timeout: 300 });
     await expect(b.getByRole("img", { name: /^Story ad, new cut/ })).toBeVisible();
     expect(await axeViolations(page)).toEqual([]);
+    // The account is already settled, before it is ever seen.
+    const found = page.locator('#account [style*="--found"]');
+    const ratio = await found.evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);
+    expect(ratio).toBeCloseTo(2106 / 2790, 2);
   });
 });
 
