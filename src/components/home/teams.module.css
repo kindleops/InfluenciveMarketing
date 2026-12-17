@@ -564,16 +564,21 @@
   animation: desk-out 600ms cubic-bezier(0.5, 0, 0.75, 0) both;
   pointer-events: none;
 }
+/* The next app wipes in over the last one: no fade, so its text is never
+   drawn at partial strength. */
 @keyframes desk-in {
   from {
-    opacity: 0;
-    transform: translateX(40px) scale(0.98);
+    clip-path: inset(-40px -40px -40px 100%);
+    transform: translateX(24px);
+  }
+  to {
+    clip-path: inset(-40px);
+    transform: none;
   }
 }
 @keyframes desk-out {
   to {
-    opacity: 0;
-    transform: translateX(-40px) scale(0.97);
+    transform: translateX(-24px) scale(0.98);
   }
 }
 
