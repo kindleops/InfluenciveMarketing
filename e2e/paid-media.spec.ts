@@ -13,9 +13,10 @@ import { answersForService, publishedCombos, resolveRelated } from "@/seo/regist
  * accessibility violations and logs no errors. Plus what the page must keep
  * from the shared template: metadata, the three JSON-LD blocks, the registry
  * FAQ, the onward links, the intake link and the nested industry routes.
- * And the page's own lower half: the monthly account on the paper section,
- * how an engagement runs beside the story ad's cuts on the lightbox, the
- * questions with the index beside them, and the close staged with a proof.
+ * And the page's own lower half: the monthly account laid across the paper
+ * section, how an engagement runs beside the story ad's cuts on the
+ * lightbox, the questions with the index beside them, and the close with
+ * the round's proof sheet across the width.
  */
 
 const URL = "/services/paid-media";
@@ -66,9 +67,11 @@ test.describe("paid media benchmark", () => {
     expect(html).toContain(`<meta name="description" content="${service.metaDescription}"`);
     expect(new globalThis.URL(html.match(/<link rel="canonical" href="([^"]+)"/)![1]).pathname).toBe(URL);
 
-    // The board is server-rendered at its first stage, with all three ads.
+    // The board is server-rendered at its first stage, with all three ads, and again resting on
+    // week 3 for reduced motion and no scripting (the stylesheet shows one of the two).
     expect(html).toContain('aria-label="Creative review for Hesper"');
     expect(html).toContain('data-stage="launch"');
+    expect(html).toContain('data-stage="learn"');
     for (const ad of ["Story", "Feed post", "Search ad"]) expect(html, ad).toContain(`role="group" aria-label="${ad}"`);
     for (const figure of ["$46.90", "$24.60", "$29.50", "$31.25"]) expect(html, figure).toContain(figure);
     expect(html).toContain("Golden hour,");
@@ -87,8 +90,13 @@ test.describe("paid media benchmark", () => {
     expect(html).toContain('aria-pressed="true">Audit the account</button>');
     for (const cut of ["Cut A", "Cut B", "Cut C"]) expect(html, cut).toContain(`>${cut}</span>`);
     expect(html).toContain("$46.90 a purchase");
-    // The close is the page's own, staged with a proof, and the footer still steps aside for it.
+    // The close is the page's own, staged with the round's proof sheet, and the footer still steps aside for it.
     expect(html).toMatch(/<section[^>]*aria-labelledby="close-title"[^>]*data-page-close=""/);
+    const close = html.slice(html.indexOf('aria-labelledby="close-title"'));
+    expect(close).toContain("Summer launch, week 6");
+    expect(close.split(">Approved<").length - 1, "one approval tab, not one per print").toBe(1);
+    // No promise about what stays with whom: the creative answer says what the client gets.
+    expect(html).not.toContain("learning log");
     // The hero's table: next round's proofs under the board, hidden from assistive technology.
     expect(html).toMatch(/>HESPER<\/span><span>Week 7<\/span>/);
     // The shared demo shell is gone from this page, and the example is disclosed once.
@@ -254,6 +262,41 @@ test.describe("paid media benchmark", () => {
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
+  test("the proofs' head under the board reads in full, and each moment in how it runs is a full-size target", async ({ page }) => {
+    await open(page);
+    // The board lies over the sheet's right side; the sheet's head is at its left, so no word is cut.
+    const week7 = page.locator('[aria-hidden="true"] span', { hasText: /^Week 7$/ }).first();
+    const covered = await week7.evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      return [r.left + 2, r.right - 2].map((x) => {
+        const top = document.elementFromPoint(x, r.top + r.height / 2);
+        return !!top && top !== e && !e.contains(top) && !!top.closest("[data-board]");
+      });
+    });
+    expect(covered, "neither end of the proofs' week label is under the board").toEqual([false, false]);
+
+    const how = page.locator("#how");
+    await how.scrollIntoViewIfNeeded();
+    for (const b of await how.getByRole("button").all()) expect((await b.boundingBox())!.height, await b.innerText()).toBeGreaterThanOrEqual(44);
+  });
+
+  test("the close lays the round's proofs across the width, the three approved ones ruled off under one tab", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const close = page.locator("[data-page-close]");
+    await close.scrollIntoViewIfNeeded();
+    await expect(close.getByRole("heading", { level: 2 })).toHaveText("Show us the account.");
+    await expect(close.getByRole("link", { name: "Start a project" })).toBeVisible();
+    const sheet = close.locator('[aria-hidden="true"] > div').first();
+    await expect(sheet).toHaveAttribute("data-seen", "", { timeout: 3000 });
+    await expect(close.locator("figure[data-approved]")).toHaveCount(3);
+    await expect(close.locator("figure")).toHaveCount(5);
+    // Across the width: wider than the line above it, not an object at one side.
+    const w = (await sheet.boundingBox())!.width;
+    expect(w, "the sheet runs the width of the column").toBeGreaterThan(1000);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
   test("the account settles when seen: the platforms' claim shrinks to the purchases found in the orders", async ({ page }) => {
     const problems = watchConsole(page);
     await open(page);
@@ -300,6 +343,42 @@ test.describe("paid media benchmark · reduced motion", () => {
     const found = page.locator('#account [style*="--found"]');
     const ratio = await found.evaluate((e) => e.getBoundingClientRect().width / e.parentElement!.getBoundingClientRect().width);
     expect(ratio).toBeCloseTo(2106 / 2790, 2);
+  });
+});
+
+// Without scripting there is no move to watch, with or without reduced motion: the first paint is the result.
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`without scripting (${reducedMotion} motion) the board's first and only frame is week 3`, async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion });
+    const page = await ctx.newPage();
+    await page.goto(URL);
+    await expect(board(page)).toHaveCount(1);
+    await expect(board(page)).toHaveAttribute("data-stage", "learn");
+    await expect(stage(page, "Week 3")).toBeChecked();
+    await expect(board(page).getByRole("group", { name: "Feed post" })).toContainText("$640 a day");
+    await ctx.close();
+  });
+}
+
+test.describe("paid media benchmark · reduced motion, first frame", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  test("the board is never painted at week 1: the resting board is the one shown from the first frame", async ({ page }) => {
+    // Every frame from the first paint: which week the visible board shows.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __weeks: string[] };
+      w.__weeks = [];
+      const grab = () => {
+        const shown = [...document.querySelectorAll<HTMLElement>("[data-board]")].filter((e) => e.offsetParent !== null);
+        if (shown.length) w.__weeks.push(shown.map((e) => e.dataset.stage).join(","));
+        if (w.__weeks.length < 200) requestAnimationFrame(grab);
+      };
+      requestAnimationFrame(grab);
+    });
+    await open(page);
+    await page.waitForTimeout(600);
+    const weeks = await page.evaluate(() => (window as unknown as { __weeks: string[] }).__weeks);
+    expect(weeks.length).toBeGreaterThan(5);
+    expect([...new Set(weeks)], "only week 3 is ever shown").toEqual(["learn"]);
   });
 });
 
@@ -350,6 +429,25 @@ test.describe("paid media benchmark · phone", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
+  // The account keeps its ledger shape on a phone: each line's head stays on one line, never a column of single words.
+  for (const width of [320, 390]) {
+    test(`the account's lines keep to one line each at ${width}px`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+      const page = await ctx.newPage();
+      await open(page);
+      const sheet = page.locator('#account article[aria-label^="Hesper"]');
+      await sheet.scrollIntoViewIfNeeded();
+      const heads = await sheet.locator("tbody th").evaluateAll((els) => els.map((e) => [e.textContent, e.getBoundingClientRect().height, parseFloat(getComputedStyle(e).lineHeight) || 20] as const));
+      expect(heads).toHaveLength(6);
+      for (const [text, h, lh] of heads) expect(h, `${text}: one line`).toBeLessThan(lh * 1.6);
+      // The two heads still read in full to assistive technology.
+      await expect(sheet.getByRole("rowheader", { name: "Claimed by the platforms" })).toHaveCount(1);
+      await expect(sheet.getByRole("rowheader", { name: "Found in your orders" })).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+      await ctx.close();
+    });
+  }
+
   for (const width of [320, 375, 430]) {
     test(`no sideways scrolling at ${width}px`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true });
@@ -382,6 +480,8 @@ test.describe("paid media benchmark · phone", () => {
         const cta = (await page.locator("main section").first().getByRole("link", { name: "Start a project" }).boundingBox())!;
         expect(cta.y + cta.height, "Start a project inside the first screen").toBeLessThanOrEqual(844);
         expect(cta.height, "Start a project target").toBeGreaterThanOrEqual(44);
+        // Room is made by re-composing, not by shrinking the headline under the system's floor.
+        expect(await page.locator("h1").evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), "headline size").toBeGreaterThanOrEqual(40);
       };
       await expect(stage(page, "Week 3")).toBeChecked({ timeout: 4000 });
       await fits();
