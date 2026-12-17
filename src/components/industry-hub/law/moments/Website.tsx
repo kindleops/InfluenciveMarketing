@@ -8,7 +8,7 @@ import s from "./website.module.css";
  * Website & intake for a law firm: a practice-area page that answers what
  * people ask first (what it costs, who handles it, what happens next) and,
  * beside it, intake that routes by matter type and books the call. No
- * promise about outcomes anywhere. Pellmont Law Group is fictional.
+ * promise about outcomes anywhere. Orrindale Law Group is fictional.
  */
 
 const MATTERS = ["Car accident", "Divorce or custody", "Criminal charge", "Will or estate"];
@@ -18,7 +18,7 @@ export function Website() {
   return (
     <div className={`${u.app} ${s.site}`}>
       <header className={u.bar}>
-        <span className={s.firm}>Pellmont Law Group</span>
+        <span className={s.firm}>Orrindale Law Group</span>
         <span className={`${u.nav} ${s.nav}`}>
           <span data-on="">Injury</span>
           <span>Family</span>
@@ -66,7 +66,7 @@ export function Website() {
               </span>
               <span className={u.field}>
                 <span className={u.label}>When was the accident?</span>
-                <span className={u.input}>Sat, Apr 3</span>
+                <span className={u.input}>Sat, Apr 4</span>
               </span>
               <span className={`${u.btn} ${s.go}`} {...cue(1300)}>
                 <span className={m.press} style={at(1300)}>

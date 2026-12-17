@@ -8,13 +8,13 @@ import s from "./apps.module.css";
  * Apps & platforms for a law firm: the client portal. A client sees where
  * the case is (the work, never a prediction of the result), uploads the
  * documents asked for, and reads a message from the case manager; the
- * upload files itself to the matter. Pellmont Law Group and its client are
+ * upload files itself to the matter. Orrindale Law Group and its client are
  * fictional.
  */
 
 const STEPS = [
-  { what: "Engagement signed", when: "Thu, Apr 8", done: true },
-  { what: "Medical records requested", when: "Fri, Apr 9", done: true },
+  { what: "Engagement signed", when: "Thu, Apr 9", done: true },
+  { what: "Medical records requested", when: "Fri, Apr 10", done: true },
   { what: "Treatment bills collected", when: "In progress", now: true },
   { what: "Demand letter prepared", when: "Next" },
 ];
@@ -23,7 +23,7 @@ export function Apps() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <header className={`${u.bar} ${s.bar}`}>
-        <span className={s.firm}>Pellmont</span>
+        <span className={s.firm}>Orrindale</span>
         <span className={s.portal}>Client portal</span>
         <span className={`${u.push} ${s.me}`}>
           <Mono name="Derek N." tint="#e9e1d8" ink="#5b1f24" size={24} /> Derek
@@ -31,7 +31,7 @@ export function Apps() {
       </header>
       <div className={s.body}>
         <section className={s.case}>
-          <p className={s.ch}>Your case · car accident, Apr 3</p>
+          <p className={s.ch}>Your case · car accident, Apr 4</p>
           <ol className={s.steps}>
             {STEPS.map((st) => (
               <li key={st.what} data-now={st.now ? "" : undefined} data-done={st.done ? "" : undefined}>
@@ -81,7 +81,7 @@ export function Apps() {
             <li>
               <Ic n="doc" size={15} />
               <span>Lost wages letter</span>
-              <span className={u.tag}>Asked Apr 12</span>
+              <span className={u.tag}>Asked Apr 13</span>
             </li>
           </ul>
           <span className={`${u.btn} ${s.upload}`} {...cue(900)}>
@@ -90,7 +90,7 @@ export function Apps() {
             </span>
           </span>
           <p className={`${s.filed} ${m.rise}`} style={at(2300)}>
-            Filed to the matter and shared with Ines, Tue, Apr 13, 4:05 pm.
+            Filed to the matter and shared with Ines, Tue, Apr 14, 4:05 pm.
           </p>
         </section>
       </div>

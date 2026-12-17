@@ -42,6 +42,7 @@
   .col:first-child { display: none; }
   .dragged { display: none; }
   .card { padding: 8px; }
+  .card[data-extra] { display: none; }
   .log { padding: 10px 12px; gap: 6px; }
   .step:nth-child(n + 4) { display: none; }
 }

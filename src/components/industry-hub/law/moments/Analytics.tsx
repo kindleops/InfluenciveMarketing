@@ -26,7 +26,7 @@ export function Analytics() {
     <div className={`${u.app} ${s.app}`}>
       <header className={s.head}>
         <span className={s.title}>Intake report</span>
-        <span className={s.range}>Q1 2027 · all offices</span>
+        <span className={s.range}>Q1 2026 · all offices</span>
       </header>
       <div className={s.body}>
         <section className={s.panel}>
@@ -48,7 +48,29 @@ export function Analytics() {
                 ))}
               </div>
             ))}
+            <div className={`${s.row} ${s.total}`}>
+              <span className={s.src}>All sources</span>
+              {AREAS.map((area, c) => (
+                <span key={area} className={s.sum}>
+                  {SOURCES.reduce((t, src) => t + src.n[c], 0)}
+                </span>
+              ))}
+            </div>
           </div>
+          <dl className={s.kpis}>
+            <div>
+              <dt>Consultations held</dt>
+              <dd>211</dd>
+            </div>
+            <div>
+              <dt>Signed</dt>
+              <dd>70</dd>
+            </div>
+            <div>
+              <dt>Median days, call to signature</dt>
+              <dd>6</dd>
+            </div>
+          </dl>
         </section>
         <section className={s.panel}>
           <p className={s.ph}>Minutes to a first human answer, by hour</p>

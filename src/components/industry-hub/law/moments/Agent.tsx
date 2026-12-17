@@ -8,7 +8,7 @@ import s from "./agent.module.css";
  * AI agents for a law firm: the after-hours intake line. A caller at night
  * about a relative's arrest; the agent takes the facts the on-call attorney
  * needs, runs the conflict check, gives no legal advice, and hands a
- * summary to the attorney, who calls back. Pellmont Law Group, the caller
+ * summary to the attorney, who calls back. Orrindale Law Group, the caller
  * and the attorney are fictional.
  */
 
@@ -16,6 +16,9 @@ const LINES = [
   { who: "Caller", text: "My son was arrested tonight in Columbus. I don't know what to do." },
   { who: "Agent", text: "I'm sorry. I can't give legal advice, but I can get an attorney to call you back tonight. Which county is he being held in?" },
   { who: "Caller", text: "Franklin County. They said OVI." },
+  { who: "Agent", text: "Thank you. Is this the best number for the attorney to reach you on tonight?" },
+  { who: "Caller", text: "Yes, this one." },
+  { who: "Agent", text: "I've sent this to the attorney on call now. Until you speak, it's best not to discuss what happened with anyone else." },
 ];
 const FACTS = [
   ["Matter", "Criminal defense · OVI"],
@@ -32,11 +35,11 @@ export function Agent() {
           <span className={s.live}>
             <Ic n="phone" size={13} /> After-hours line
           </span>
-          <span className={s.time}>Sat, Apr 17 · 1:12 am</span>
+          <span className={s.time}>Sat, Apr 18 · 1:12 am</span>
         </header>
         <ol className={s.lines}>
           {LINES.map((l, i) => (
-            <li key={i} className={m.rise} data-who={l.who} style={at(150 + i * 300)}>
+            <li key={i} className={m.rise} data-who={l.who} style={at(150 + i * 220)}>
               <span className={s.who}>{l.who}</span>
               <span>{l.text}</span>
             </li>

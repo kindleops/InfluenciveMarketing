@@ -39,6 +39,10 @@ export function Automation() {
               <b>Omar H.</b>
               <span>Injury · slip and fall · Columbus</span>
             </div>
+            <div className={s.card} data-extra="">
+              <b>Grace T.</b>
+              <span>Criminal · OVI · Columbus</span>
+            </div>
           </section>
           <section className={s.col}>
             <p className={s.ch}>
@@ -52,6 +56,10 @@ export function Automation() {
                 Signed 3:14 pm
               </span>
             </div>
+            <div className={s.card} data-extra="">
+              <b>Paul S.</b>
+              <span>Employment · unpaid wages · Dayton</span>
+            </div>
           </section>
           <section className={s.col}>
             <p className={s.ch}>
@@ -64,6 +72,14 @@ export function Automation() {
             <div className={s.card}>
               <b>Lena O.</b>
               <span>Estate · will and trust · Cincinnati</span>
+            </div>
+            <div className={s.card} data-extra="">
+              <b>Ruth K.</b>
+              <span>Estate · probate · Columbus</span>
+            </div>
+            <div className={s.card} data-extra="">
+              <b>Tom A.</b>
+              <span>Injury · dog bite · Dayton</span>
             </div>
           </section>
         </div>

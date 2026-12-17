@@ -8,7 +8,7 @@ import s from "./local.module.css";
  * Local search for a law firm: the firm's three offices as they appear in
  * maps and local results, each with its practice areas listed, and a new
  * review waiting for a reply. The reply thanks the writer and never
- * confirms that anyone was a client. Pellmont Law Group is fictional.
+ * confirms that anyone was a client. Orrindale Law Group is fictional.
  */
 
 const OFFICES = [
@@ -36,7 +36,7 @@ export function Local() {
           <Ic n="scale" size={12} />
         </span>
         <div className={s.card}>
-          <b>Pellmont Law Group</b>
+          <b>Orrindale Law Group</b>
           <span className={s.stars}>
             4.9 <Ic n="star" size={11} /> · Personal injury attorney
           </span>

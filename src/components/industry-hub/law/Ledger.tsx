@@ -9,7 +9,7 @@ import s from "./ledger.module.css";
  * service writes to. Each inquiry keeps where it came from, how long the
  * firm took to answer, and what happened, so the site, search, the ads,
  * the after-hours agent and the follow-up emails are judged on cases
- * signed, not on calls. The visitor filters by practice area. Pellmont Law
+ * signed, not on calls. The visitor filters by practice area. Orrindale Law
  * Group and the people in it are fictional.
  */
 
@@ -32,7 +32,7 @@ export function Ledger() {
   return (
     <article ref={ref} className={s.led} data-stage={state} aria-label="The intake record">
       <header className={s.head}>
-        <p className={s.house}>Pellmont Law Group · Intake, this week</p>
+        <p className={s.house}>Orrindale Law Group · Intake, this week</p>
         <p className={s.count}>
           <b>7</b> inquiries · <b>2</b> signed · <b>3</b> consults
         </p>

@@ -15,7 +15,13 @@
 .time { font-size: 0.75rem; color: var(--u-soft); font-variant-numeric: tabular-nums; }
 .name { font-weight: 550; display: flex; flex-direction: column; }
 .name small { font-weight: 400; font-size: 0.75rem; color: var(--u-soft); }
-.send { align-self: flex-start; margin-top: auto; }
+.send { align-self: flex-start; }
+.kit { font-size: 0.75rem; color: var(--u-soft); text-align: right; }
+.status { margin-top: auto; padding: 10px 2px; font-size: 0.75rem; color: var(--u-soft); }
+.status svg { vertical-align: -2px; color: #2f6b3f; }
+.where { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #f4efe7; font-size: 0.8125rem; font-weight: 550; }
+.where svg { flex: none; margin-top: 2px; color: #5b1f24; }
+.where small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--u-soft); }
 .mail { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; min-width: 0; }
 .meta { font-size: 0.75rem; color: var(--u-soft); }
 .meta b { color: var(--u-ink); }
@@ -30,10 +36,10 @@
 @container moment (max-width: 600px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .list { order: 2; border-right: 0; border-top: 1px solid var(--u-line); padding: 10px 12px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-  .list ul, .lh { display: none; }
+  .list ul, .lh, .status { display: none; }
   .send { margin-top: 0; }
   .list::before { content: "5 consultations tomorrow"; font-size: 0.75rem; color: var(--u-soft); }
   .mail { padding: 10px 12px; gap: 6px; }
   .letter { padding: 12px 14px; }
-  .p:last-child { display: none; }
+  .p:last-child, .where { display: none; }
 }

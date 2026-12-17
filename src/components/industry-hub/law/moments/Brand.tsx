@@ -9,15 +9,15 @@ import s from "./brand.module.css";
  * practice area beside the article in the firm's own type. Every piece
  * passes an attorney's review before it goes out; here the review comes
  * back approved, the article is published, and a post cut from it is
- * scheduled. The pieces explain; none of them promises a result. Pellmont
+ * scheduled. The pieces explain; none of them promises a result. Orrindale
  * Law Group is fictional.
  */
 
 const PLAN = [
-  { day: "Apr 6", title: "Do you need a will if you rent?", area: "Estate", state: "Live" },
-  { day: "Apr 13", title: "An OVI stop, step by step", area: "Criminal", state: "Live" },
-  { day: "Apr 20", title: "The first week after a car accident", area: "Injury", state: "review", on: true },
-  { day: "Apr 27", title: "Naming a guardian for your children", area: "Estate", state: "Draft" },
+  { day: "Apr 7", title: "Do you need a will if you rent?", area: "Estate", state: "Live" },
+  { day: "Apr 14", title: "An OVI stop, step by step", area: "Criminal", state: "Live" },
+  { day: "Apr 21", title: "The first week after a car accident", area: "Injury", state: "review", on: true },
+  { day: "Apr 28", title: "Naming a guardian for your children", area: "Estate", state: "Draft" },
 ];
 
 export function Brand() {
@@ -64,7 +64,7 @@ export function Brand() {
 
       <section className={s.page}>
         <div className={s.mast}>
-          <span className={s.firm}>Pellmont Law Group</span>
+          <span className={s.firm}>Orrindale Law Group</span>
           <span className={s.sec}>Guides</span>
         </div>
         <article className={s.article}>
@@ -93,7 +93,7 @@ export function Brand() {
           </span>
           <span className={s.postText}>
             <b>
-              <Ic n="cal" size={13} /> LinkedIn · Thu, Apr 22, 8:30 am
+              <Ic n="cal" size={13} /> LinkedIn · Thu, Apr 23, 8:30 am
             </b>
             A short read from our injury team, linked to the guide.
           </span>

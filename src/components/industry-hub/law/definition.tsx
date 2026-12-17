@@ -17,7 +17,7 @@ import { Website } from "./moments/Website";
  * family practices with one to a handful of offices, judged on signed
  * cases rather than calls, and on how fast a person gets a real answer.
  *
- * Every moment is set inside one fictional firm, Pellmont Law Group, with
+ * Every moment is set inside one fictional firm, Orrindale Law Group, with
  * offices in Columbus, Dayton and Cincinnati, Ohio. Nothing here predicts
  * or promises a result for anyone: the pages explain, the agent takes
  * facts and hands them to an attorney, and every piece of advertising
@@ -27,7 +27,7 @@ import { Website } from "./moments/Website";
 export const lawHub: IndustryHub = {
   industry: "law-firms",
   label: "Law firms",
-  title: ["People choose a lawyer in minutes.", "Be the firm that answers."],
+  title: ["Clients choose in minutes.", "Be the firm that answers."],
   lead: "Websites, local search, paid media, intake agents, automation and follow-up for law firms, measured on signed cases and written for an attorney\u2019s review.",
   className: t.law,
   ambient: <Ambient kind="blinds" />,

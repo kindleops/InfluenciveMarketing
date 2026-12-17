@@ -19,11 +19,17 @@
 /* Deeper oxblood for more signed cases; the figure stays readable on both ends. */
 .cell { display: grid; place-items: center; height: 40px; border-radius: 6px; background: color-mix(in srgb, #5b1f24 var(--p), #f6efe9); color: #1f1a17; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cell[data-dark] { color: #fff; }
-.chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-bottom: 2px; border-bottom: 1px solid var(--u-line); }
+.total { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--u-line); }
+.sum { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: auto 0 0; padding-top: 12px; }
+.kpis div { padding: 10px 12px; border-radius: 8px; background: #f7f5f2; }
+.kpis dt { font-size: 0.75rem; color: var(--u-soft); line-height: 1.35; }
+.kpis dd { margin: 4px 0 0; font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.chart { display: flex; align-items: flex-end; gap: 4px; flex: 1; min-height: 120px; max-height: 210px; padding-bottom: 2px; border-bottom: 1px solid var(--u-line); }
 .bar { flex: 1; border-radius: 3px 3px 0 0; background: #3a3f4a; }
 .bar[data-late] { background: #c9891c; }
 .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.75rem; color: var(--u-soft); }
-.tip { margin-top: auto; padding: 10px 12px; border-radius: 8px; background: #1f1d1b; color: #f2f0ec; }
+.tip { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #1f1d1b; color: #f2f0ec; }
 .tip b { display: block; font-weight: 600; }
 .tip span { font-size: 0.75rem; color: #cfcbc4; }
 

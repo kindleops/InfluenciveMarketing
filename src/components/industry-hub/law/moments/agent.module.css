@@ -1,9 +1,9 @@
-/* The firm's night line: a dark call transcript, and the attorney's summary on warm white beside it. */
+/* The firm's night line: the live call transcript on white, and the attorney's summary on warm paper beside it. */
 .app {
-  --u-bg: #17181b;
-  --u-ink: #ecebe7;
-  --u-soft: #a8a6a1;
-  --u-line: rgb(255 255 255 / 0.08);
+  --u-bg: #fff;
+  --u-ink: #1f1a17;
+  --u-soft: #5d5650;
+  --u-line: rgb(31 26 23 / 0.1);
   --u-accent: #7a2a30;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }
@@ -14,8 +14,8 @@
 .lines { list-style: none; margin: 0; padding: 14px 0 0; display: grid; gap: 12px; }
 .lines li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; font-size: 0.8125rem; line-height: 1.5; }
 .who { font-size: 0.75rem; color: var(--u-soft); padding-top: 1px; }
-.lines li[data-who="Agent"] span:last-child { color: #e9dccb; }
-.summary { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #f7f3ec; color: #1f1a17; min-width: 0; }
+.lines li[data-who="Agent"] span:last-child { color: #5b1f24; }
+.summary { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #f7f3ec; color: #1f1a17; border-left: 1px solid var(--u-line); min-width: 0; }
 .sh { font-size: 0.75rem; font-weight: 600; color: #5d5650; }
 .facts { margin: 0; display: grid; }
 .facts div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid rgb(31 26 23 / 0.1); }
@@ -34,7 +34,7 @@
   .head { padding-bottom: 8px; }
   .lines { padding-top: 8px; gap: 6px; }
   .lines li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 0.75rem; }
-  .lines li:nth-child(2) { display: none; }
+  .lines li:nth-child(2), .lines li:nth-child(n + 4) { display: none; }
   .who { display: none; }
   .summary { padding: 10px 12px; gap: 6px; }
   .facts div:nth-child(n + 3) { display: none; }

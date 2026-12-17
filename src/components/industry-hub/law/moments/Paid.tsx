@@ -25,7 +25,7 @@ export function Paid() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <header className={`${u.bar} ${s.bar}`}>
-        <span className={s.acct}>Pellmont Law Group · Search</span>
+        <span className={s.acct}>Orrindale Law Group · Search</span>
         <span className={s.range}>Last 30 days</span>
         <span className={`${u.push} ${u.tag}`} data-t="info">
           Goal: signed engagements, from case management
