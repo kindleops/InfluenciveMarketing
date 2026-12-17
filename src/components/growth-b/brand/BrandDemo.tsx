@@ -56,10 +56,10 @@ function IdentityAct({ beat }: { beat: number }) {
           <span className={s.markBox} data-build={build ? "" : undefined}>
             <Mark size={116} color="#3b2a20" />
             <svg className={s.construct} viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="45" />
-              <circle cx="50" cy="50" r="22.5" />
-              <circle cx="50" cy="50" r="7" />
-              <path d="M50 -10V110M-10 50H110M14 14l72 72M86 14 14 86" />
+              <circle cx="50" cy="50" r="46" />
+              <circle cx="50" cy="50" r="15" />
+              <circle cx="50" cy="50" r="9" />
+              <path d="M50 -10V110M-10 50H110M50 35H110M65 50V110M50 65H-10M35 50V-10" />
             </svg>
             <span className={s.clear} aria-hidden="true">
               <i data-side="t">x</i>
@@ -97,7 +97,7 @@ function IdentityAct({ beat }: { beat: number }) {
         <dl className={s.rules}>
           <div data-on={build ? "" : undefined}>
             <dt>Construction</dt>
-            <dd>Three circles; eight lands cut tangent to the eye</dd>
+            <dd>Three circles: rim, eye, and the circle all eight master furrows touch</dd>
           </div>
           <div data-on={build ? "" : undefined}>
             <dt>Clear space</dt>

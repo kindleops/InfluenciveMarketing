@@ -15,39 +15,80 @@ export const PALETTE = [
   { key: "oat", name: "Oat", hex: "#d8c49f", ink: "#3b2a20" },
 ] as const;
 
-/** The millstone: eight lands, each with two furrows, cut tangent to the eye. */
-export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size?: number; color?: string; stroke?: number }) {
-  const clip = `hv${useId()}`;
-  const lines: string[] = [];
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4;
-    for (const [off, len] of [
-      [0, 1],
-      [5, 0.82],
-      [10, 0.62],
-    ]) {
-      // A line tangent to a circle of radius 9 around the eye, offset along the land.
-      const t = a + Math.PI / 2;
-      const r = 9 + off * 0.9;
-      const x0 = 50 + Math.cos(a) * r * 0.2 + Math.cos(t) * (9 + off);
-      const y0 = 50 + Math.sin(a) * r * 0.2 + Math.sin(t) * (9 + off);
-      const x1 = x0 + Math.cos(a) * 33 * len;
-      const y1 = y0 + Math.sin(a) * 33 * len;
-      lines.push(`M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}`);
-    }
+/*
+ * The millstone, drawn from three circles: the rim, the eye, and the circle
+ * every master furrow is tangent to. Eight master furrows divide the stone
+ * into eight harps; each harp holds furrows parallel to its master, cut off
+ * where they meet the next master, so no furrow crosses another. At 24 px
+ * and below the mark keeps only the rim, the eye and the masters, heavier.
+ */
+const RT = 15; // the circle the master furrows are tangent to
+const EYE = 9;
+const RIM = 46;
+const HARPS = 8;
+
+type Pt = [number, number];
+const add = (p: Pt, d: Pt, k: number): Pt => [p[0] + d[0] * k, p[1] + d[1] * k];
+const f = (n: number) => n.toFixed(2);
+
+function geometry() {
+  const masters: { p: Pt; d: Pt }[] = [];
+  for (let i = 0; i < HARPS; i++) {
+    const th = -Math.PI / 2 + (i * 2 * Math.PI) / HARPS;
+    const p: Pt = [50 + RT * Math.cos(th), 50 + RT * Math.sin(th)];
+    const d: Pt = [Math.cos(th + Math.PI / 2), Math.sin(th + Math.PI / 2)];
+    masters.push({ p, d });
   }
+  const harps = masters.map((m, i) => {
+    const next = masters[(i + 1) % HARPS];
+    // Masters i and i+1 meet at q, just outside the tangent circle; the harp is the 45-degree wedge from q.
+    const half = Math.PI / HARPS;
+    const th = -Math.PI / 2 + (i * 2 * Math.PI) / HARPS + half;
+    const q: Pt = [50 + (RT / Math.cos(half)) * Math.cos(th), 50 + (RT / Math.cos(half)) * Math.sin(th)];
+    const wedge = [q, add(q, m.d, 90), add(q, next.d, 90)];
+    // Furrows parallel to the next master, stepped into the harp.
+    const n: Pt = [next.d[1], -next.d[0]];
+    const lines = (ks: number[]) => ks.map((k) => {
+      const a = add(next.p, n, k);
+      return `M${f(a[0] - next.d[0] * 60)} ${f(a[1] - next.d[1] * 60)}L${f(a[0] + next.d[0] * 90)} ${f(a[1] + next.d[1] * 90)}`;
+    }).join("");
+    return { wedge: wedge.map((v) => `${f(v[0])},${f(v[1])}`).join(" "), furrows: lines([6.5, 13, 19.5]), few: lines([9.5]) };
+  });
+  return { masters, harps };
+}
+const G = geometry();
+
+/** The millstone mark. `stroke` scales the line weight for small placements. */
+export function Mark({ size = 64, color = "currentColor", stroke = 2.2 }: { size?: number; color?: string; stroke?: number }) {
+  const id = `qw${useId().replace(/:/g, "")}`;
+  const small = size <= 24;
+  const mid = !small && size <= 48;
+  const w = small ? 7.5 : Math.max(3.2, stroke * 1.5);
+  const masterPath = G.masters.map((m) => `M${f(m.p[0])} ${f(m.p[1])}L${f(m.p[0] + m.d[0] * 60)} ${f(m.p[1] + m.d[1] * 60)}`).join("");
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <clipPath id={clip}>
-          <circle cx="50" cy="50" r="44" />
+        <clipPath id={`${id}-in`}>
+          <circle cx="50" cy="50" r={small ? 39 : 41} />
         </clipPath>
+        {!small &&
+          G.harps.map((h, i) => (
+            <clipPath key={i} id={`${id}-h${i}`}>
+              <polygon points={h.wedge} />
+            </clipPath>
+          ))}
       </defs>
-      <circle cx="50" cy="50" r="45" fill="none" stroke={color} strokeWidth={stroke * 1.4} />
-      <g clipPath={`url(#${clip})`} stroke={color} strokeWidth={stroke} strokeLinecap="round">
-        <path d={lines.join("")} />
+      <circle cx="50" cy="50" r={RIM} fill="none" stroke={color} strokeWidth={small ? 7 : w * 1.15} />
+      <g clipPath={`url(#${id}-in)`} stroke={color} fill="none" strokeLinecap="butt">
+        <path d={masterPath} strokeWidth={w} />
+        {!small &&
+          G.harps.map((h, i) => (
+            <g key={i} clipPath={`url(#${id}-h${i})`}>
+              <path d={mid ? h.few : h.furrows} strokeWidth={w * (mid ? 0.85 : 0.72)} />
+            </g>
+          ))}
       </g>
-      <circle cx="50" cy="50" r="7" fill={color} />
+      <circle cx="50" cy="50" r={small ? 12 : EYE} fill={color} />
     </svg>
   );
 }
