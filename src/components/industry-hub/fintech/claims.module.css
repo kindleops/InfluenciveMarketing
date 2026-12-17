@@ -1,0 +1,76 @@
+/* The claims library: a register on heavy white stock lying on the paper section, ruled like a ledger. */
+.lib {
+  --c-ink: #16181d;
+  --c-soft: #565a62;
+  --c-line: rgb(22 24 29 / 0.1);
+  --c-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: 24px 26px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(22 24 29 / 0.06), -18px 30px 60px -32px rgb(40 50 70 / 0.4), -2px 4px 10px -4px rgb(40 50 70 / 0.12);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--c-line); }
+.house { font-size: 1.125rem; font-weight: 640; letter-spacing: -0.02em; }
+.count { font-size: 0.8125rem; color: var(--c-soft); }
+.count b { color: var(--c-ink); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+.filter {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(22 24 29 / 0.16);
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 200ms var(--c-ease), color 200ms var(--c-ease), border-color 200ms var(--c-ease);
+}
+.filter:hover { border-color: rgb(22 24 29 / 0.36); }
+.filter[aria-pressed="true"] { background: #16181d; border-color: #16181d; color: #fff; }
+.filter:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--c-line);
+  transition: opacity 300ms var(--c-ease);
+}
+.row:first-child { border-top: 0; }
+.row > * { transition: color 300ms var(--c-ease), opacity 300ms var(--c-ease); }
+/* Filtered out: set back in gray, still readable, so the rows in use stand forward. */
+.row[data-dim] .text,
+.row[data-dim] .status b,
+.row[data-dim] .status small { color: #6a6d74; }
+.row[data-dim] .used span { background: #f4f5f7; color: #5f626a; }
+.text { font-size: 0.9375rem; font-weight: 550; line-height: 1.4; }
+.status b { display: block; font-size: 0.8125rem; font-weight: 600; color: #17552f; }
+.row[data-status="In review"] .status b { color: #6b4708; }
+.row[data-status="Changes asked"] .status b { color: #86251a; }
+.row[data-status="Changes asked"] .text { text-decoration: line-through; text-decoration-color: rgb(134 37 26 / 0.6); color: #45474d; }
+.status small { font-size: 0.75rem; color: var(--c-soft); }
+.used { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.used span { padding: 2px 9px; border-radius: 999px; background: #eceef2; color: #33363d; font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.used em { font-style: normal; font-size: 0.75rem; color: var(--c-soft); }
+.foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--c-line); font-family: var(--hub-serif, var(--font-sans)); font-style: italic; font-size: 1.0625rem; color: #33363d; }
+
+.lib[data-stage="armed"] .row { opacity: 0; }
+.lib[data-stage="seen"] .row { animation: line 420ms var(--c-ease) both; animation-delay: calc(var(--i) * 140ms); }
+@keyframes line { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lib[data-stage] .row { animation: none; opacity: 1; }
+  .row > * { transition: none; }
+}
+@media (max-width: 640px) {
+  .lib { padding: 18px 16px 16px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter { flex: none; min-height: 44px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 0; }
+  .text { grid-column: 1 / -1; }
+  .used { justify-content: flex-end; }
+}

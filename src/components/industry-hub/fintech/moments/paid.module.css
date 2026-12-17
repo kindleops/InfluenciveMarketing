@@ -1,0 +1,60 @@
+/* An ad platform's campaign settings: white, cool gray rails, one blue for the selected and the primary. */
+.app {
+  --u-ink: #1f2329;
+  --u-soft: #5a6069;
+  --u-line: #e2e5ea;
+  --u-accent: #1a5ad7;
+  --u-r: 6px;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f4f6f9;
+}
+.bar { gap: 14px; }
+.acct { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #16181d; color: #fff; font-size: 0.75rem; }
+.crumb { color: var(--u-soft); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.body { display: grid; grid-template-columns: 132px minmax(0, 1fr) minmax(0, 0.85fr); min-height: 0; }
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-right: 1px solid var(--u-line); background: #fff; color: var(--u-soft); }
+.nav span { padding: 7px 10px; border-radius: 6px; }
+.nav [data-on] { background: #e8f0fe; color: #1a4fb8; font-weight: 600; }
+.main { display: flex; flex-direction: column; gap: 12px; padding: 16px; min-width: 0; }
+.box { padding: 12px 14px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--u-line); }
+.boxHead { font-size: 0.75rem; font-weight: 600; color: var(--u-soft); margin-bottom: 8px; }
+.goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.goals li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 4px; }
+.goals b { display: block; font-weight: 550; }
+.goals small { display: block; font-size: 0.75rem; color: var(--u-soft); }
+.radio { flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8a919c; }
+/* The choice moves: the first ring empties as the third fills. */
+.radioFrom { animation: unfill 240ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1); }
+.radioTo { box-shadow: inset 0 0 0 5px var(--u-accent); animation: fill 240ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes unfill { from { box-shadow: inset 0 0 0 5px var(--u-accent); } }
+@keyframes fill { from { box-shadow: inset 0 0 0 1.5px #8a919c; } }
+.bid { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 550; }
+.money { padding: 0 4px; border-radius: 4px; font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.note { margin-top: 6px; font-size: 0.75rem; color: var(--u-soft); line-height: 1.45; }
+.save { align-self: flex-end; }
+
+.side { display: flex; flex-direction: column; padding: 16px 16px 16px 4px; min-width: 0; }
+.ad { margin-bottom: 14px; padding: 12px 14px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--u-line), 0 10px 24px -18px rgb(20 30 50 / 0.4); }
+.sponsored { font-size: 0.75rem; font-weight: 600; }
+.adUrl { font-size: 0.75rem; color: var(--u-soft); }
+.adTitle { margin-top: 2px; font-size: 0.9375rem; line-height: 1.3; color: #1a46c4; }
+.adBody { margin-top: 4px; font-size: 0.75rem; line-height: 1.5; color: var(--u-soft); }
+.claims { list-style: none; margin: 0; padding: 0; }
+.claims li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--u-line); }
+.claims li svg { color: #1f7a45; }
+.claims li span { grid-column: 2; font-size: 0.75rem; color: var(--u-soft); }
+.claims .held { color: #6b4708; }
+.claims li:last-child svg { color: #6b4708; }
+
+@container moment (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
+  .nav { display: none; }
+}
+@container moment (max-width: 600px) {
+  .crumb { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .main { padding: 12px; gap: 10px; }
+  .goals li:nth-child(2) { display: none; }
+}
