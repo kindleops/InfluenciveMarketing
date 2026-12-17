@@ -17,6 +17,7 @@
   grid-template-areas:
     "brand stages"
     "ads ads"
+    "budget budget"
     "note total";
   align-items: center;
   gap: 16px 24px;
@@ -30,7 +31,6 @@
   font-variant-numeric: tabular-nums;
 }
 .board p { margin: 0; }
-.top { display: contents; }
 
 .brand {
   grid-area: brand;
@@ -50,15 +50,14 @@
 
 .total {
   grid-area: total;
-  display: flex;
-  gap: 16px;
   justify-self: end;
-  color: var(--b-ink-2);
+  align-self: start;
+  color: var(--b-ink);
+  font-weight: 560;
   white-space: nowrap;
 }
-.total span:last-child { color: var(--b-ink); font-weight: 560; }
 
-/* Launch, Learn, Scale: one bordered control, the current stage filled. */
+/* Weeks 1, 3 and 6: one bordered control, the current week filled. */
 .stages {
   grid-area: stages;
   display: flex;
@@ -69,7 +68,7 @@
   min-width: 0;
   justify-self: end;
 }
-.stage { position: relative; display: block; cursor: pointer; }
+.stage { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .stage + .stage { border-left: 1px solid var(--b-line); }
 .stage input {
   position: absolute;
@@ -83,7 +82,7 @@
 .stage span {
   display: grid;
   place-items: center;
-  min-width: 72px;
+  min-width: 76px;
   height: 32px;
   padding: 0 14px;
   font-weight: 520;
@@ -257,22 +256,51 @@
   gap: 8px;
   white-space: nowrap;
 }
-.name { font-weight: 560; }
+.name { display: inline-flex; align-items: center; gap: 7px; font-weight: 560; }
 .cost i { font-style: normal; }
 .spend { color: var(--b-ink-2); }
-.bar {
-  height: 3px;
+
+/* Each ad's tone in the budget bar: the same three tones of the board's ink. */
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.board [data-slot="story"] { --tone: var(--b-ink); }
+.board [data-slot="feed"] { --tone: rgb(27 23 20 / 0.5); }
+.board [data-slot="search"] { --tone: rgb(27 23 20 / 0.2); }
+
+/* The day's budget as one bar, split between the three ads. Each share is
+   drawn with a transform, so a change of split never moves the layout. */
+.budget {
+  grid-area: budget;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--b-line);
+  white-space: nowrap;
+}
+.budgetLabel { color: var(--b-ink-2); }
+.budgetSum { font-weight: 560; min-width: 7.5em; text-align: right; }
+.stack {
+  position: relative;
+  flex: 1;
+  height: 8px;
   border-radius: 999px;
-  background: var(--b-line);
   overflow: hidden;
 }
-.bar span {
-  display: block;
-  height: 100%;
-  background: var(--b-ink);
+.stack span,
+.stack i {
+  position: absolute;
+  inset: 0;
   transform-origin: left center;
   transition: transform 520ms var(--b-ease);
 }
+.stack span { background: var(--tone); }
+/* The seams between shares, in the board's own ground. */
+.stack i { border-left: 2px solid var(--b-ground); margin-left: -1px; }
 .cost {
   display: flex;
   justify-content: space-between;
@@ -284,43 +312,51 @@
 
 .note {
   grid-area: note;
+  align-self: start;
   color: var(--b-ink-2);
   min-height: 2.8em;
-  display: flex;
-  align-items: center;
-  max-width: 46ch;
+  max-width: 52ch;
 }
 
 /* The phone's thumbnails. Not used where all three ads fit side by side. */
 .rail { display: none; }
 
+/*
+ * The phone: the week control on top, one ad large with the other two as
+ * thumbnails beside it, then its figures, the budget bar and the sentence.
+ * Sized so the whole board, control included, sits in the first screen.
+ */
 @media (max-width: 640px) {
   .board {
-    --h: 292px;
-    grid-template-columns: 1fr auto;
+    --h: 236px;
+    --rail: 48px;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "brand total"
-      "ads ads"
-      "note note"
-      "stages stages";
+      "stages"
+      "ads"
+      "budget"
+      "note";
     gap: 12px;
-    padding: 16px;
+    padding: 14px;
   }
-  .campaign { display: none; }
-  .total { gap: 10px; font-size: 0.75rem; }
+  .brand,
+  .total { display: none; }
 
   .ads { display: block; }
   .ad { display: none; }
-  .ad[data-shown] { display: grid; grid-template-rows: none; gap: 12px; }
+  .ad[data-shown] { display: grid; grid-template-rows: none; gap: 10px; }
   .frame {
     height: var(--h);
-    margin-right: 68px;
-    align-items: center;
+    margin-right: calc(var(--rail) + 12px);
+    align-items: flex-start;
     justify-content: center;
   }
   .story { width: min(100%, calc(var(--h) * 0.5625)); }
   .feed { width: min(100%, calc(var(--h) * 0.8)); }
-  .search { contain: none; align-self: center; max-height: 100%; padding-bottom: 12px; }
+  .search { contain: none; align-self: stretch; padding: 10px 12px; }
+  .query { display: flex; height: 28px; margin-bottom: 10px; }
+  .query span { overflow: hidden; text-overflow: ellipsis; }
+  .headline { font-size: 0.875rem; }
   .sitelinks { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
   .sitelinks span { padding: 0; border: 0; }
 
@@ -328,17 +364,17 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 56px;
+    width: var(--rail);
     height: var(--h);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .thumb { position: relative; display: block; cursor: pointer; }
+  .thumb { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .thumb input {
     position: absolute;
     inset: 0;
@@ -349,40 +385,38 @@
     cursor: pointer;
   }
   .thumb span {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    border-radius: 8px;
+    display: block;
+    width: var(--rail);
+    border-radius: 6px;
     overflow: hidden;
   }
   .thumb[data-slot="story"] span { aspect-ratio: 9 / 16; }
-  .thumb[data-slot="feed"] span { aspect-ratio: 4 / 5; }
-  .thumb[data-slot="search"] span {
-    aspect-ratio: 1;
-    background: #fff;
-    border: 1px solid var(--b-line);
-    color: var(--b-ink);
-  }
+  .thumb[data-slot="feed"] span,
+  .thumb[data-slot="search"] span { aspect-ratio: 4 / 5; }
+  .thumb[data-slot="search"] span { box-shadow: inset 0 0 0 1px var(--b-line); }
   .thumb input:checked + span {
     outline: 2px solid var(--b-ink);
     outline-offset: 2px;
   }
   .thumb input:focus-visible + span { outline: 2px solid #3a4fd0; outline-offset: 2px; }
 
-  .note { max-width: none; min-height: 4.2em; align-items: flex-start; }
+  .budget { gap: 12px; padding-top: 12px; }
+  .budgetSum { min-width: 6.5em; }
+  .note { max-width: none; min-height: 2.8em; }
   .stages { justify-self: stretch; }
   .stage { flex: 1; }
   .stage span { height: 44px; min-width: 0; font-size: 0.9375rem; }
 }
 @media (max-width: 360px) {
-  .board { --h: 276px; }
-  .total span:nth-child(2) { display: none; }
-  .query { display: none; }
+  .board { --h: 212px; --rail: 44px; padding: 12px; gap: 10px; }
+  .note { min-height: 4.2em; }
+  .desc { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cut,
   .headline span,
-  .bar span,
+  .stack span,
+  .stack i,
   .stage span { transition: none; }
 }

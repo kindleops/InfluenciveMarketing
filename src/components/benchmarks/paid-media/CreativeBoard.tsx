@@ -7,12 +7,14 @@ import s from "./board.module.css";
 /*
  * The paid media page's demonstration: a creative review for a fictional
  * drinks brand. Three ads in their real formats, what each costs per
- * purchase, and where the daily budget sits. Three stages show the work:
- * launch on equal budgets, learn which ad earns its spend, scale the winner.
+ * purchase, and how the daily budget is split between them. Three weeks of
+ * the campaign show the work: equal budgets in week 1, the weak ad recut and
+ * its money moved by week 3, the budget raised by week 6.
  *
- * The first frame (Launch) is complete in the server HTML. When the board is
- * first seen it moves once to Learn; after that the visitor is in control.
- * Reduced motion: nothing moves on its own and changes are immediate.
+ * The first frame (week 1) is complete in the server HTML. When the board is
+ * first seen it moves once to week 3; after that the visitor is in control.
+ * Reduced motion: the board rests on week 3 at once (the result, not the
+ * starting point), nothing moves on its own and changes are immediate.
  */
 
 type Stage = "launch" | "learn" | "scale";
@@ -23,26 +25,26 @@ type Line = { spend: number; cost: number | null; tag?: string };
 const STAGES: { id: Stage; label: string; budget: number; cost: number; note: string; lines: Record<Slot, Line> }[] = [
   {
     id: "launch",
-    label: "Launch",
+    label: "Week 1",
     budget: 1200,
     cost: 31.25,
-    note: "Week one. Three ads, the same budget behind each.",
+    note: "Three ads, the same budget behind each.",
     lines: { story: { spend: 400, cost: 46.9 }, feed: { spend: 400, cost: 24.6 }, search: { spend: 400, cost: 29.5 } },
   },
   {
     id: "learn",
-    label: "Learn",
+    label: "Week 3",
     budget: 1200,
     cost: 27.4,
-    note: "Week three. The story cost nearly twice the feed post. Its budget moved, and a new cut went live.",
+    note: "The story cost nearly twice the feed post. Its budget moved, and a new cut went live.",
     lines: { story: { spend: 160, cost: null, tag: "New cut" }, feed: { spend: 640, cost: 25.1 }, search: { spend: 400, cost: 28.8 } },
   },
   {
     id: "scale",
-    label: "Scale",
+    label: "Week 6",
     budget: 1800,
     cost: 26.5,
-    note: "Week six. The new story holds its cost, so the daily budget goes up by half.",
+    note: "The new story holds its cost, so the daily budget goes up by half.",
     lines: { story: { spend: 520, cost: 26.3 }, feed: { spend: 860, cost: 25.9 }, search: { spend: 420, cost: 28.1, tag: "New headline" } },
   },
 ];
@@ -52,9 +54,6 @@ const SLOTS: { id: Slot; name: string }[] = [
   { id: "feed", name: "Feed post" },
   { id: "search", name: "Search ad" },
 ];
-
-/** The widest bar: a little above the largest daily spend on the board. */
-const BAR_MAX = 900;
 
 const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const cents = (n: number) => `$${n.toFixed(2)}`;
@@ -118,6 +117,23 @@ function SearchAd({ winner }: { winner: boolean }) {
   );
 }
 
+/** The search ad at thumbnail size: a results card in miniature, not an icon. */
+function SearchThumb() {
+  return (
+    <svg viewBox="0 0 48 60" className={s.art} focusable="false">
+      <rect width="48" height="60" fill="#fff" />
+      <rect x="5" y="6" width="38" height="7" rx="3.5" fill="none" stroke="rgb(27 23 20 / 0.18)" />
+      <rect x="5" y="19" width="13" height="2.4" rx="1.2" fill="#1b1714" />
+      <circle cx="7.5" cy="27" r="2.5" fill="#2c1730" />
+      <rect x="12" y="25.8" width="16" height="2.4" rx="1.2" fill="rgb(27 23 20 / 0.45)" />
+      <rect x="5" y="33" width="38" height="3" rx="1.5" fill="#1a3ea8" />
+      <rect x="5" y="38.5" width="24" height="3" rx="1.5" fill="#1a3ea8" />
+      <rect x="5" y="45" width="36" height="2" rx="1" fill="rgb(27 23 20 / 0.3)" />
+      <rect x="5" y="49" width="28" height="2" rx="1" fill="rgb(27 23 20 / 0.3)" />
+    </svg>
+  );
+}
+
 export function CreativeBoard() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [stage, setStage] = useState<Stage>("launch");
@@ -125,10 +141,15 @@ export function CreativeBoard() {
   const touched = useRef(false);
   const root = useRef<HTMLElement>(null);
 
-  // Seen for the first time: move once from Launch to Learn.
+  // Seen for the first time: move once from week 1 to week 3. With reduced
+  // motion there is no move to watch, so the board starts on the result.
   useEffect(() => {
     const el = root.current;
-    if (!el || reducedMotion()) return;
+    if (!el) return;
+    if (reducedMotion()) {
+      if (!touched.current) setStage("learn");
+      return;
+    }
     let timer = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -149,27 +170,22 @@ export function CreativeBoard() {
 
   const now = STAGES.find((x) => x.id === stage)!;
   const newCut = stage !== "launch";
+  // Where each ad's share of the day's budget starts along the stacked bar.
+  const shares = SLOTS.map((slot, i) => ({
+    id: slot.id,
+    x: SLOTS.slice(0, i).reduce((sum, prev) => sum + now.lines[prev.id].spend, 0) / now.budget,
+    w: now.lines[slot.id].spend / now.budget,
+  }));
 
   return (
     <section ref={root} className={s.board} aria-label="Creative review for Hesper" data-board="" data-stage={stage}>
-      <header className={s.top}>
-        <p className={s.brand}>
-          <span className={s.wordmark}>HESPER</span>
-          <span className={s.campaign}>Summer launch</span>
-        </p>
-        <p className={s.total}>
-          <span className="sr-only">All three ads: </span>
-          <span>
-            <Settle value={now.budget} format={dollars} /> a day
-          </span>
-          <span>
-            <Settle value={now.cost} format={cents} /> per purchase
-          </span>
-        </p>
-      </header>
+      <p className={s.brand}>
+        <span className={s.wordmark}>HESPER</span>
+        <span className={s.campaign}>Summer launch</span>
+      </p>
 
       <fieldset className={s.stages} onPointerDown={() => (touched.current = true)} onKeyDown={() => (touched.current = true)}>
-        <legend className="sr-only">Campaign stage</legend>
+        <legend className="sr-only">Campaign week</legend>
         {STAGES.map((x) => (
           <label key={x.id} className={s.stage}>
             <input
@@ -212,14 +228,14 @@ export function CreativeBoard() {
               </div>
               <div className={s.perf}>
                 <p className={s.perfTop}>
-                  <span className={s.name}>{slot.name}</span>
+                  <span className={s.name}>
+                    <span className={s.swatch} data-slot={slot.id} aria-hidden="true" />
+                    {slot.name}
+                  </span>
                   <span className={s.spend}>
                     <Settle value={line.spend} format={dollars} /> a day
                   </span>
                 </p>
-                <div className={s.bar} aria-hidden="true">
-                  <span style={{ transform: `scaleX(${line.spend / BAR_MAX})` }} />
-                </div>
                 <p className={s.cost}>
                   {line.cost === null ? (
                     <span>Still learning</span>
@@ -246,20 +262,34 @@ export function CreativeBoard() {
               <span aria-hidden="true">
                 {slot.id === "story" && (newCut ? <StoryGolden uid={`${uid}d`} /> : <StoryStill uid={`${uid}e`} />)}
                 {slot.id === "feed" && <FeedTrio uid={`${uid}f`} />}
-                {slot.id === "search" && (
-                  <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
-                    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                )}
+                {slot.id === "search" && <SearchThumb />}
               </span>
             </label>
           ))}
         </fieldset>
       </div>
 
+      <div className={s.budget}>
+        <span className={s.budgetLabel}>Daily budget</span>
+        <div className={s.stack} aria-hidden="true">
+          {shares.map((x) => (
+            <span key={x.id} data-slot={x.id} style={{ transform: `translateX(${(x.x * 100).toFixed(3)}%) scaleX(${x.w.toFixed(4)})` }} />
+          ))}
+          {shares.slice(1).map((x) => (
+            <i key={x.id} style={{ transform: `translateX(${(x.x * 100).toFixed(3)}%)` }} />
+          ))}
+        </div>
+        <span className={s.budgetSum}>
+          <Settle value={now.budget} format={dollars} /> a day
+        </span>
+      </div>
+
       <p className={s.note} aria-live="polite">
         {now.note}
+      </p>
+      <p className={s.total}>
+        <span className="sr-only">All three ads: </span>
+        <Settle value={now.cost} format={cents} /> per purchase
       </p>
     </section>
   );
