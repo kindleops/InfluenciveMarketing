@@ -238,13 +238,21 @@
   .fields {
     border-right: 0;
     border-bottom: 1px solid var(--t-line);
-    padding: 12px 16px 14px;
+    padding: 6px 16px 8px;
+  }
+  .field {
+    padding-top: 6px;
   }
   .out {
-    padding: 16px;
+    gap: 10px;
+    padding: 14px 16px;
   }
   .bar {
-    padding: 6px 8px 6px 14px;
+    min-height: 44px;
+    padding: 4px 8px 4px 14px;
+  }
+  .answerValue {
+    font-size: 2.25rem;
   }
   .barNote {
     display: none;

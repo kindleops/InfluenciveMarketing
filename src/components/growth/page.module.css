@@ -278,8 +278,9 @@
     margin-top: 4px;
   }
 }
-/* On a phone the sheet keeps each area's name and purpose; where it runs
-   and what it includes are the desktop sheet's detail. */
+/* On a phone the instrument speaks for itself under its question, and the
+   sheet keeps each area's name and purpose; where it runs and what it
+   includes are the desktop sheet's detail. */
 @media (max-width: 640px) {
   .toolSection,
   .scope {
@@ -288,6 +289,7 @@
   .toolWrap {
     gap: 20px;
   }
+  .toolCopy .lead,
   .note {
     display: none;
   }
