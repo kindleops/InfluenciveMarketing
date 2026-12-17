@@ -100,7 +100,11 @@ export function HeatmapAct({ beat }: Stage) {
           <div className={s.scroll} data-on={map === "Scroll" ? "" : undefined}>
             {SCROLL.map((b) => (
               <span key={b.from} className={s.band} data-reach={b.reach} style={{ top: `${b.from}%`, height: `${b.to - b.from}%` }}>
-                {b.from > 0 && <b>{b.reach} in 100 reach here</b>}
+                {b.from > 0 && (
+                  <b>
+                    {b.reach} in 100<span> reach here</span>
+                  </b>
+                )}
               </span>
             ))}
           </div>

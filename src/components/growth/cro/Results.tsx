@@ -15,8 +15,8 @@ import s from "./results.module.css";
  * chosen by hand.
  */
 
-export const RESULT_BEATS = [1100, 1100, 1100];
-export const RESULT_CUES = [null, "rs-day-1", "rs-day-2", "rs-day-3"];
+export const RESULT_BEATS = [1100, 1100, 1100, 1100];
+export const RESULT_CUES = [null, "rs-day-1", "rs-day-2", "rs-day-3", null];
 
 const W = 520;
 const H = 230;
@@ -38,7 +38,9 @@ function verdict(i: number) {
   return { tone: "early", head: "Too early to call.", text: `${left}. The interval still includes no difference at all.` };
 }
 
-export function ResultsAct({ beat, setBeat }: Stage) {
+export function ResultsAct({ beat: step, setBeat }: Stage) {
+  const beat = Math.min(step, 3);
+  const shipped = step >= 4;
   const r = READINGS[beat];
   const v = verdict(beat);
   const shown = ((X(r.day) - X(1)) / (X(19) - X(1))) * 100;
@@ -69,7 +71,7 @@ export function ResultsAct({ beat, setBeat }: Stage) {
               <tr>
                 <th scope="row">Control</th>
                 <td>
-                  <Count value={r.n} format={(x) => Math.round(x).toLocaleString("en-US")} />
+                  <Count value={r.nc} format={(x) => Math.round(x).toLocaleString("en-US")} />
                 </td>
                 <td>
                   <Count value={r.control} format={(x) => x.toFixed(1)} />
@@ -78,7 +80,7 @@ export function ResultsAct({ beat, setBeat }: Stage) {
               <tr>
                 <th scope="row">B</th>
                 <td>
-                  <Count value={r.n} format={(x) => Math.round(x).toLocaleString("en-US")} />
+                  <Count value={r.nv} format={(x) => Math.round(x).toLocaleString("en-US")} />
                 </td>
                 <td>
                   <Count value={r.variant} format={(x) => x.toFixed(1)} />
@@ -141,6 +143,22 @@ export function ResultsAct({ beat, setBeat }: Stage) {
           </svg>
         </figure>
       </div>
+
+      {shipped && (
+        <section className={s.shop} aria-label="The store's theme, with B published">
+          <header>
+            <Mark name="tile" label="Shopify" size={18} />
+            <b>Theme editor</b>
+            <span>Published</span>
+          </header>
+          <div className={s.shopPage}>
+            <span className={s.shopName}>Huila, Colombia</span>
+            <span className={s.shopPrice}>$19.00</span>
+            <span className={s.shopShip}>{TEST.variant}</span>
+          </div>
+          <p>B is built into the live product page for every visitor, and the test is switched off.</p>
+        </section>
+      )}
     </div>
   );
 }

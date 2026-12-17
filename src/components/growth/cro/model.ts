@@ -66,12 +66,12 @@ export const TEST = {
 
 /* ---- Results -------------------------------------------------------------- */
 
-/** One reading per checkpoint: day, visitors per arm, both rates and the interval on the difference (per 1,000). */
+/** One reading per checkpoint: day, visitors in each arm (n the smaller), both rates and the interval on the difference (per 1,000). */
 export const READINGS = [
-  { day: 3, n: 4010, control: 61.3, variant: 71.1, lo: -0.8, hi: 20.4 },
-  { day: 9, n: 12020, control: 62.4, variant: 67.5, lo: -1.0, hi: 11.2 },
-  { day: 14, n: 18650, control: 61.8, variant: 67.8, lo: 1.1, hi: 10.9 },
-  { day: 19, n: 25310, control: 62.1, variant: 68.5, lo: 2.2, hi: 10.6 },
+  { day: 3, nc: 4022, nv: 3998, n: 3998, control: 61.3, variant: 71.1, lo: -0.8, hi: 20.4 },
+  { day: 9, nc: 12041, nv: 11999, n: 11999, control: 62.4, variant: 67.5, lo: -1.0, hi: 11.2 },
+  { day: 14, nc: 18672, nv: 18628, n: 18628, control: 61.8, variant: 67.8, lo: 1.1, hi: 10.9 },
+  { day: 19, nc: 25341, nv: 25309, n: 25309, control: 62.1, variant: 68.5, lo: 2.2, hi: 10.6 },
 ];
 /** The daily interval on the difference, for the chart: day 1 to 19. */
 export const DAILY = Array.from({ length: 19 }, (_, i) => {
@@ -81,7 +81,7 @@ export const DAILY = Array.from({ length: 19 }, (_, i) => {
   const wobble = [9.4, 11.8, 9.8, 7.2, 5.6, 6.1, 4.8, 4.4, 5.1, 5.9, 6.3, 6.6, 6.2, 6.0, 6.4, 6.7, 6.5, 6.3, 6.4][i];
   return { day, mid: wobble, lo: wobble - half, hi: wobble + half };
 });
-export const SPLIT = { control: 25334, variant: 25286 };
+export const SPLIT = { control: 25341, variant: 25309 };
 export const GUARD = [
   { name: "Average order value", control: "$27.40", variant: "$27.15", verdict: "No change" },
   { name: "Refunds per 1,000 orders", control: "8.1", variant: "7.9", verdict: "No change" },

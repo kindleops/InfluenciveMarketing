@@ -274,12 +274,38 @@
   .notes li {
     font-size: 12px;
   }
+  /* On a phone the page is not shrunk to fit: it is shown at its own size,
+     cropped to the buying column, where the shipping note, the clicks on
+     it and the scroll bands are, so every word stays readable. */
   .box {
-    inset: 8px;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0;
+    container-type: size;
   }
-  .rage b,
+  .shot {
+    left: -296px;
+    top: -68px;
+    border-radius: 0;
+    transform: none;
+  }
+  .box::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 28px;
+    height: 100%;
+    background: linear-gradient(90deg, rgb(250 247 242 / 0), rgb(250 247 242 / 0.95));
+    pointer-events: none;
+  }
   .band b {
-    font-size: 24px;
+    right: auto;
+    left: calc(296px + min(100cqw, 344px) - 10px);
+    transform: translateX(-100%);
+    white-space: nowrap;
+  }
+  .band b span {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

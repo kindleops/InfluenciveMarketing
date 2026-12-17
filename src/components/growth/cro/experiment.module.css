@@ -271,6 +271,10 @@
   .variations {
     grid-template-columns: 1fr;
   }
+  /* The variation at its own size, cropped to the buying column. */
+  .pdp {
+    transform: translate(-290px, -60px);
+  }
   .settings {
     gap: 8px;
     padding: 10px 12px 12px;
@@ -287,9 +291,6 @@
   }
   .sample b {
     font-size: 20px;
-  }
-  .pdp {
-    transform: scale(0.78) translate(-282px, -40px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
