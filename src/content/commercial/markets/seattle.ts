@@ -24,7 +24,7 @@ export const seattle: LocationPage = {
     eyebrow: "Seattle · Washington",
     title: ["Engineering culture.", "Unusually strict health-data rules."],
     lead:
-      "Seattle teams are data-literate and allergic to fluff, and Washington regulates consumer health data more broadly than most states. We help companies here with search, paid media and measurement that respect both, with experiments designed and reported the way an analytical team expects.",
+      "Seattle teams are data-literate and allergic to fluff, and Washington regulates consumer health data more broadly than most states. We offer companies here search, paid media and measurement that respect both, with experiments designed and reported the way an analytical team expects.",
   },
   market: {
     heading: "Cloud, commerce and aircraft.",

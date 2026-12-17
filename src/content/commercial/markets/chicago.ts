@@ -24,7 +24,7 @@ export const chicago: LocationPage = {
     eyebrow: "Chicago · Illinois",
     title: ["Trading floors to freight yards.", "Marketing that fits how you sell."],
     lead:
-      "Chicago's economy is unusually broad: derivatives, packaged foods, logistics, legal work, manufacturing. We work with companies across the city, the collar counties and Northwest Indiana, building the systems that turn attention into qualified revenue.",
+      "Chicago's economy is unusually broad: derivatives, packaged foods, logistics, legal work, manufacturing. For companies across the city, the collar counties and Northwest Indiana, we build the systems that turn attention into qualified revenue.",
   },
   market: {
     heading: "A diversified economy with a practical buyer.",

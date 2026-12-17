@@ -24,7 +24,7 @@ export const austin: LocationPage = {
     eyebrow: "Austin · Texas",
     title: ["Your buyers aren't in Austin.", "Your competitors for attention are."],
     lead:
-      "Most Austin software companies sell nationally, while local service businesses compete in a region that grew faster than its roads. We work with both on the positioning, search, paid media and measurement that decide who gets the pipeline.",
+      "Most Austin software companies sell nationally, while local service businesses compete in a region that grew faster than its roads. For both, we build the positioning, search, paid media and measurement that decide who gets the pipeline.",
   },
   market: {
     heading: "A startup city with a state capital attached.",

@@ -24,7 +24,7 @@ export const sanDiego: LocationPage = {
     eyebrow: "San Diego · California",
     title: ["Science, service and shoreline.", "Each with its own buyer."],
     lead:
-      "San Diego's largest industries don't share a playbook. A biotech selling to lab directors, a defense supplier bidding on programs and a dental group filling chairs need very different marketing. We work with companies here on whichever of those problems is yours, with the review steps each one demands built in from the start.",
+      "San Diego's largest industries don't share a playbook. A biotech selling to lab directors, a defense supplier bidding on programs and a dental group filling chairs need very different marketing. We take on whichever of those problems is yours, with the review steps each one demands built in from the start.",
   },
   market: {
     heading: "A research town with a coastline.",
