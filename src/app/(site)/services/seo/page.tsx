@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SearchDemo } from "@/components/bench/seo/SearchDemo";
+import { Fit, Work } from "@/components/bench/seo/Work";
 import { CLIENT } from "@/components/bench/seo/model";
 import hero from "@/components/bench/seo/hero.module.css";
-import { Close, Disclosure, Faq, OnwardGroups, Outcomes, Page, Section, Steps } from "@/components/kit/Kit";
+import work from "@/components/bench/seo/work.module.css";
+import { Close, Disclosure, Faq, OnwardGroups, Page, Section } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -13,7 +15,9 @@ import { pageMetadata } from "@/seo/site";
 
 /*
  * /services/seo, the SEO benchmark page (docs/creative/VISUAL-SYSTEM.md):
- * a hero whose demonstration is a search results page, then the page kit.
+ * a hero whose demonstration is a search results page; how the work runs,
+ * on paper, beside the plan the same fictional firm receives after its
+ * audit; the questions with who this is not for; then the page kit.
  *
  * This static segment takes precedence over [slug] for /services/seo only.
  * It has no children, so /services/seo/<industry> still resolves through
@@ -29,39 +33,6 @@ import { pageMetadata } from "@/seo/site";
  */
 
 const SLUG = "seo";
-
-const OUTCOMES = [
-  {
-    title: "A site search engines can read",
-    body: "Every page that should rank can be crawled, indexed and understood. We find what is in the way and fix it in order of impact.",
-  },
-  {
-    title: "Pages that answer the question",
-    body: "Content planned from what your buyers search for, written with your experts, and structured so results pages and AI answers can quote it.",
-  },
-  {
-    title: "Reporting tied to revenue",
-    body: "Organic performance read against leads and sales, section by section, so you can see which work paid for itself and where to invest next.",
-  },
-];
-
-const HOW = [
-  {
-    when: "Fixed scope",
-    title: "Audit",
-    body: "We crawl the site, read your search data and rank what is holding it back. You get a short plan in priority order.",
-  },
-  {
-    when: "Every month",
-    title: "Build",
-    body: "Fixes and new pages ship in waves, in your CMS or alongside your developers. Each release is noted so its effect can be read later.",
-  },
-  {
-    when: "Every quarter",
-    title: "Review",
-    body: "We report what moved, what did not and why, then extend what works. The minimum term is six months.",
-  },
-];
 
 export function generateMetadata(): Metadata {
   const p = serviceBySlug(SLUG);
@@ -94,39 +65,34 @@ export default function SeoServicePage() {
       <Page>
         <section className={hero.hero} aria-labelledby="seo-title">
           <div className={hero.wrap}>
-            <div className={hero.copy}>
-              <h1 id="seo-title" className={hero.h1}>
-                Show up in search. <span>And in the answer.</span>
-              </h1>
-              <p className={hero.lead}>We fix what stops search engines reading your site, put clear answers on your pages, and earn the mentions that get you cited.</p>
-              <div className={hero.actions}>
-                <Button href={start} arrow>
-                  Start a project
-                </Button>
-                <a href="#how" className={hero.link}>
-                  How it runs
-                </a>
-              </div>
+            <h1 id="seo-title" className={hero.h1}>
+              Show up in search. <span>And in the answer.</span>
+            </h1>
+            <p className={hero.lead}>We make your site easy to find, worth quoting and cited in AI answers.</p>
+            <div className={hero.actions}>
+              <Button href={start} arrow>
+                Start a Project
+              </Button>
+              <a href="#how" className={hero.link}>
+                How it runs
+              </a>
             </div>
             <div className={hero.product}>
               <SearchDemo id="demo-aeo" />
-              <div className={hero.note}>
-                <Disclosure>Example data. {CLIENT} is a fictional company.</Disclosure>
-              </div>
+            </div>
+            <div className={hero.note}>
+              <Disclosure>Example data. {CLIENT} is a fictional company.</Disclosure>
             </div>
           </div>
         </section>
 
-        <Section id="outcomes" title="What you get">
-          <Outcomes items={OUTCOMES} />
-        </Section>
-
-        <Section id="how" title="How an engagement runs" lead="A retainer that starts with a fixed-scope audit.">
-          <Steps items={HOW} />
-        </Section>
+        <Work id="how" />
 
         <Section id="faq" title="Questions">
-          <Faq faqs={p.faqs} />
+          <div className={work.faqGrid}>
+            <Faq faqs={p.faqs} />
+            <Fit />
+          </div>
         </Section>
 
         <Section id="more" title="Keep reading">
@@ -139,7 +105,7 @@ export default function SeoServicePage() {
           />
         </Section>
 
-        <Close title="Find out what is holding your site back." body="Tell us about the site and what you want it to earn. We reply with where we would start." href={start} />
+        <Close title="Find out what is holding your site back." body="Tell us about the site. We reply with where we would start." href={start} cta="Start a Project" />
       </Page>
     </>
   );

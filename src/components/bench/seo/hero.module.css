@@ -1,21 +1,28 @@
-/* The /services/seo hero: copy on the left, the product on the right. On a
-   phone the product sits under the copy. Scale from docs/creative/VISUAL-SYSTEM.md. */
+/* The /services/seo hero: copy on the left, centred on the product on the
+   right. On a phone the product comes straight after the sentence, so the
+   whole demonstration and its keys are on the first screen; at 320 it comes
+   straight after the headline. Scale from docs/creative/VISUAL-SYSTEM.md. */
 .hero {
   padding: calc(var(--header-h) + clamp(28px, 3.6vw, 52px)) 0 clamp(36px, 4.4vw, 60px);
 }
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 384px) minmax(0, 1fr);
-  gap: 20px 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 416px) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr auto;
+  grid-template-areas:
+    ".       product"
+    "h1      product"
+    "lead    product"
+    "actions product"
+    ".       product"
+    ".       note";
+  column-gap: 40px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
-.copy {
-  min-width: 0;
-}
 .h1 {
+  grid-area: h1;
   font-size: clamp(2.5rem, 2.22rem + 1.14vw, 3.25rem);
   font-weight: 580;
   letter-spacing: -0.035em;
@@ -28,14 +35,16 @@
   color: var(--text-tone-solid);
 }
 .lead {
+  grid-area: lead;
   margin-top: 20px;
-  max-width: 36ch;
+  max-width: 34ch;
   font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
   line-height: 1.5;
   color: var(--k-ink-2);
   text-wrap: pretty;
 }
 .actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -62,38 +71,72 @@
   border-radius: 8px;
 }
 .product {
+  grid-area: product;
   min-width: 0;
 }
 .note {
+  grid-area: note;
   margin-top: 12px;
 }
 
 @media (max-width: 1159px) {
   .wrap {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    grid-template-rows: none;
+    grid-template-areas:
+      "h1"
+      "lead"
+      "actions"
+      "product"
+      "note";
   }
   .lead {
     max-width: 46ch;
   }
   .product {
     max-width: 760px;
+    margin-top: 32px;
   }
-}
-/* A thumb-sized target for each onward link. */
-@media (max-width: 640px), (pointer: coarse) {
 }
 @media (max-width: 640px) {
   .hero {
-    padding-top: calc(var(--header-h) + 24px);
+    padding-top: calc(var(--header-h) + 20px);
   }
   .wrap {
-    gap: 28px;
+    grid-template-areas:
+      "h1"
+      "lead"
+      "product"
+      "actions"
+      "note";
   }
   .lead {
-    margin-top: 16px;
+    margin-top: 12px;
+  }
+  .product {
+    margin-top: 18px;
   }
   .actions {
-    margin-top: 22px;
+    margin-top: 16px;
+  }
+  .note {
+    margin-top: 16px;
+  }
+}
+/* 320: the headline runs on as one sentence, and the product follows it. */
+@media (max-width: 360px) {
+  .h1 span {
+    display: inline;
+  }
+  .wrap {
+    grid-template-areas:
+      "h1"
+      "product"
+      "lead"
+      "actions"
+      "note";
+  }
+  .lead {
+    margin-top: 20px;
   }
 }
