@@ -305,8 +305,12 @@ test.describe("home page", () => {
       for (const b of await panel.getByRole("region").getByRole("button").all()) {
         expect(Math.round((await b.boundingBox())!.height), "team surface control height").toBeGreaterThanOrEqual(44);
       }
-      // The back-end code picture wraps its lines instead of cutting them at the edge.
+      // The back-end code picture wraps its lines instead of cutting them at the
+      // edge. Phones show one side of the engineering at a time: open the back end.
+      const backEnd = page.locator("section[aria-labelledby='eng-title']").getByRole("button", { name: "Back end" });
+      if (await backEnd.isVisible()) await backEnd.click();
       const code = page.locator("section[aria-labelledby='eng-title'] pre").first();
+      await expect(code).toBeVisible();
       const fits = await code.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
       expect(fits, "code lines fit the panel").toBe(true);
     });
@@ -734,6 +738,44 @@ test.describe("accessibility", () => {
     });
     expect(result).toEqual([]);
   });
+
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    test(`home at ${width}px: no serious axe violations, contrast inside the product scenes included`, async ({ page }) => {
+      await skipIntro(page);
+      await page.setViewportSize({ width, height });
+      await page.goto("/", { waitUntil: "networkidle" });
+      await traverse(page);
+      await page.waitForTimeout(1500);
+      await page.addScriptTag({ path: AXE_PATH });
+      const whole = await page.evaluate(async () => {
+        // @ts-expect-error injected
+        const r = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] });
+        return r.violations
+          .filter((v: { impact: string }) => v.impact === "serious" || v.impact === "critical")
+          .map((v: { id: string; nodes: { target: string[] }[] }) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
+      });
+      expect(whole).toEqual([]);
+      // The three live demos, audited in view while they play: the hero run,
+      // the team desk and the workflow canvas. No text in them, queued or
+      // waiting rows included, falls below the contrast minimum.
+      for (const id of ["hero-title", "teams-title", "flow-title"]) {
+        const section = page.locator(`section[aria-labelledby='${id}']`);
+        await section.locator("figure, [class*='workspace'], [class*='wrap']").first().scrollIntoViewIfNeeded();
+        for (let i = 0; i < 3; i++) {
+          await page.waitForTimeout(2000);
+          const low = await section.evaluate(async (el) => {
+            // @ts-expect-error injected
+            const r = await window.axe.run(el, { runOnly: ["color-contrast"] });
+            return r.violations.flatMap((v: { nodes: { target: string[] }[] }) => v.nodes.map((n) => n.target.join(" ")));
+          });
+          expect(low, `${id} contrast`).toEqual([]);
+        }
+      }
+    });
+  }
 
   test("interior routes have no serious or critical axe violations", async ({ page }) => {
     await skipIntro(page);
