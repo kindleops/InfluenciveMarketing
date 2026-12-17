@@ -178,16 +178,6 @@
 .to::before {
   content: "→ ";
 }
-.inboxFoot {
-  margin: 0 24px 16px;
-  font-size: 13px;
-  color: var(--f-ink-3);
-  opacity: 0;
-  transition: opacity 320ms var(--ease);
-}
-.inboxFoot[data-on] {
-  opacity: 1;
-}
 
 /* ---- act two: the invoice and its checks --------------------------------- */
 .check {
@@ -640,8 +630,9 @@
   }
   .msg {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 8px 10px 9px;
+    padding: 6px 10px 7px;
     font-size: 13px;
+    line-height: 1.35;
   }
   .subject {
     grid-column: 1 / -1;
@@ -658,12 +649,24 @@
     height: 20px;
     margin-top: 4px;
   }
+  .kind,
+  .by {
+    flex: none;
+    white-space: nowrap;
+  }
   .to {
+    flex: 1;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .inboxFoot {
+  /* The highlight follows the desktop invoice; the phone's is condensed. */
+  .check [data-hl] {
+    box-shadow: none;
+    background-color: transparent;
+  }
+  .field:first-child {
     display: none;
   }
 
@@ -691,7 +694,7 @@
     padding-bottom: 8px;
   }
   .pdfVendor span:not(:first-child),
-  .pdfMeta span:nth-of-type(2) {
+  .pdfMeta span {
     display: none;
   }
   .pdfTotal {
@@ -709,7 +712,7 @@
   .field {
     grid-template-columns: 52px minmax(0, 1fr);
     gap: 2px 10px;
-    padding: 6px 2px;
+    padding: 5px 2px;
     font-size: 13px;
   }
   .fCheck {
@@ -727,7 +730,7 @@
 
   .approve {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: max-content max-content max-content;
     gap: 10px;
     padding: 12px;
   }
@@ -769,9 +772,7 @@
     font-size: 14px;
   }
   .billGrid {
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px 10px;
-    margin-top: 8px;
+    display: none;
   }
   .billGrid div:nth-child(3) {
     display: none;
@@ -799,7 +800,6 @@
 @media (prefers-reduced-motion: reduce) {
   .msg,
   .verdict,
-  .inboxFoot,
   .fCheck,
   .route,
   .btn,

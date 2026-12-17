@@ -75,7 +75,7 @@ export function Load() {
               </div>
               <div>
                 <dt>At the ceiling</dt>
-                <dd>429 with Retry-After</dd>
+                <dd>429 with Retry-After, past 97 in 100 busy</dd>
               </div>
             </dl>
           </div>

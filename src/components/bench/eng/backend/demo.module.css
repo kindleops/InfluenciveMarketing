@@ -438,6 +438,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+.perMin {
+  margin-top: 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bars li {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: #dfe4ec;
+  transition: background-color 300ms ease;
+}
+.bars li[data-on] {
+  background: #9db5dc;
+}
+
 /* ---- narrower desktop ---------------------------------------------------------- */
 @media (max-width: 1159px) {
   .migration {
@@ -501,5 +525,15 @@
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+}
+
+/* The narrowest phones: the outage figures drop a size so "Unaffected" stays inside the card. */
+@media (max-width: 360px) {
+  .stats {
+    gap: 8px;
+  }
+  .stats dd {
+    font-size: 15px;
   }
 }

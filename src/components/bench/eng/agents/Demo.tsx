@@ -24,7 +24,7 @@ type Span = { name: string; kind: "model" | "tool" | "person"; start: number; du
 
 const TRACE: Span[] = [
   { name: "plan", kind: "model", start: 0, dur: 0.9, io: [["goal", "Refund for a broken tent pole"], ["next", "Look up the order, then the policy"]] },
-  { name: "orders.lookup", kind: "tool", start: 0.9, dur: 0.3, io: [["order", "Q-58213"], ["item", "Talus 2P tent"], ["paid", "$289.00 · Nov 29"]] },
+  { name: "orders.lookup", kind: "tool", start: 0.9, dur: 0.3, io: [["order", "Q-58213"], ["item", "Brevlin 2P tent"], ["paid", "$289.00 · Nov 29"]] },
   { name: "policy.search", kind: "tool", start: 1.2, dur: 0.4, io: [["query", "defective item refund"], ["found", "Defects covered for one year"], ["source", "returns-policy.md §3"]] },
   { name: "decide", kind: "model", start: 1.6, dur: 1.1, io: [["reading", "Defect, within cover"], ["action", "Full refund, no return needed"]] },
   { name: "refunds.draft", kind: "tool", start: 2.7, dur: 0.2, io: [["amount", "$289.00"], ["reason", "Defective pole"]] },
@@ -56,6 +56,9 @@ const ACTS: ActDef[] = [
   { key: "evals", label: "Evals", caption: "Tested before release", beats: EVALS.length + 1, delay: (b) => (b === 0 ? 500 : 300) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 560;
+
 export function AgentDemo() {
   return (
     <Film
@@ -63,7 +66,8 @@ export function AgentDemo() {
       label={`${brand.name} agent console, demonstration: Quarrow Outfitters support agent`}
       acts={ACTS}
       product={brand.name}
-      ground="cool"
+      opening="finished"
+      phoneHeight={PHONE}
       project={{ mark: "Q", name: "Quarrow Outfitters", sub: "Support agent · v13 in production" }}
       tone={{ "--f-chrome-a": "#232a36", "--f-chrome-b": "#171c25", "--f-accent": "#3b4fd8" } as CSSProperties}
       render={(act, beat, seek) => (act === 0 ? <Trace beat={beat} seek={seek} /> : act === 1 ? <Guard beat={beat} /> : <Evals beat={beat} />)}

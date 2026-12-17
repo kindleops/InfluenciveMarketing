@@ -27,8 +27,8 @@ export default function CustomAiDevelopmentPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["Language models, grounded in your data.", "Tested before anyone depends on them."],
-        lead: "Assistants and search that answer from your own documents, respect who may read what, and are scored before launch.",
+        h1: ["Models built on your data.", "Tested before launch."],
+        lead: "Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them.",
         aside: { label: "Try the access rules", href: "#access" },
         demo: <CustomAiDemo />,
         feature: <Access />,

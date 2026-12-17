@@ -28,6 +28,9 @@ const ACTS: ActDef[] = [
   { key: "migration", label: "Migration", caption: "Schema change, store open", beats: 8, delay: (b) => (b === 0 ? 500 : 560) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 560;
+
 export function BackendDemo() {
   return (
     <Film
@@ -36,6 +39,8 @@ export function BackendDemo() {
       acts={ACTS}
       product={brand.name}
       ground="cool"
+      opening="finished"
+      phoneHeight={PHONE}
       project={{ mark: "N", name: "Nettlefield Market", sub: "Orders API · Burlington, VT" }}
       tone={{ "--f-chrome-a": "#1f2630", "--f-chrome-b": "#171c24", "--f-accent": "#2f6fd6", "--f-focus": "#9cc0ff" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Retry beat={beat} /> : act === 1 ? <Outage beat={beat} /> : <Migration beat={beat} />)}
@@ -219,10 +224,11 @@ function Outage({ beat }: { beat: number }) {
           {JOBS.map((j, i) => {
             const on = beat >= 1 + Math.min(i, 2);
             const done = drained && i < 3;
+            const retrying = back && !drained && i < 3;
             return (
               <li key={j.id} data-on={on || i === 3 ? "" : undefined} data-done={done ? "" : undefined}>
                 <code>{j.id}</code>
-                <span>{done ? "Delivered after recovery" : on ? `Attempt ${j.attempt} · ${j.note}` : "Queued"}</span>
+                <span>{done ? "Delivered after recovery" : retrying ? (i === 2 ? "Replaying from dead letters" : "Retrying now, HubSpot back") : on ? `Attempt ${j.attempt} · ${j.note}` : "Queued"}</span>
               </li>
             );
           })}
@@ -243,6 +249,8 @@ const STEPS = [
 ];
 const TOTAL = 1_284_000;
 const LIVE = [108, 112, 104, 110, 115, 109, 113, 106, 111, 118, 110, 107, 112, 109, 105, 111];
+/* Orders placed a minute through the migration: a Saturday-morning rush, unbroken. */
+const PER_MIN = [14, 16, 15, 18, 21, 19, 22, 24, 23, 26, 25, 27, 24, 26, 28, 27];
 
 function Migration({ beat }: { beat: number }) {
   // Beats: 1 add column, 2–4 backfill, 5 index, 6 constraint, 7 validate, 8 done.
@@ -313,6 +321,17 @@ function Migration({ beat }: { beat: number }) {
             <dd>{(214 + beat * 9).toLocaleString("en-US")}</dd>
           </div>
         </dl>
+        <div className={s.perMin}>
+          <p className={s.liveRow}>
+            <span>Orders a minute</span>
+            <b>{PER_MIN[Math.min(PER_MIN.length - 1, beat * 2)]}</b>
+          </p>
+          <ul className={s.bars} role="list" aria-label="Orders a minute through the migration, never interrupted">
+            {PER_MIN.map((v, i) => (
+              <li key={i} data-on={i <= beat * 2 ? "" : undefined} style={{ height: `${(v / 30) * 100}%` }} />
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

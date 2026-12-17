@@ -93,17 +93,18 @@ function Icon({ n }: { n: Node }) {
   );
 }
 
-/* Node geometry on the canvas, in its own 0..1000 by 0..300 space. */
+/* Node geometry on the canvas, in its own 0..1000 by 0..400 space; one unit
+   down is one pixel, so H matches the card's CSS height. */
 const X = (c: number) => 8 + c * 201;
-const Y = (r: number) => 30 + r * 100;
+const Y = (r: number) => 22 + r * 128;
 const W = 185;
-const H = 56;
+const H = 84;
 
 function Canvas({ done, active, fail, seek, children }: { done: Set<string>; active?: string; fail?: string; seek?: Seek; children?: ReactNode }) {
   const at = (id: string) => NODES.find((n) => n.id === id)!;
   return (
     <div className={s.board}>
-      <svg className={s.wires} viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <svg className={s.wires} viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
         {EDGES.map(([a, b]) => {
           const p = at(a);
           const q = at(b);
@@ -132,7 +133,7 @@ function Canvas({ done, active, fail, seek, children }: { done: Set<string>; act
             </>
           );
           return (
-            <li key={n.id} className={s.node} data-state={state} data-branch={n.branch ? "" : undefined} style={{ "--x": `${X(n.x) / 10}%`, "--y": `${(Y(n.y) / 300) * 100}%`, "--w": `${W / 10}%` } as CSSProperties}>
+            <li key={n.id} className={s.node} data-state={state} data-branch={n.branch ? "" : undefined} style={{ "--x": `${X(n.x) / 10}%`, "--y": `${(Y(n.y) / 400) * 100}%`, "--w": `${W / 10}%` } as CSSProperties}>
               {seek && i >= 0 ? (
                 <button type="button" className={s.nodeBtn} onClick={() => seek(i + 1)} aria-label={`${n.title}, ${n.app}`}>
                   {body}

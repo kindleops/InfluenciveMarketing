@@ -27,7 +27,7 @@ export default function WorkflowAutomationPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["Map the process first.", "Then make it run on its own."],
+        h1: ["Map the process first.", "Then let it run."],
         lead: "Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure.",
         aside: { label: "Which platform?", href: "#platform" },
         demo: <WorkflowDemo />,

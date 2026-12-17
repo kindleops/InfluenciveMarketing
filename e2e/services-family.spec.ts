@@ -19,11 +19,11 @@ const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i,
 /** Page → its h1, its acts (tab names) and the section its hero links to. */
 const PAGES: Record<string, { h1: RegExp; acts: string[]; feature: string }> = {
   "/services/ai-automation": { h1: /Automate the busywork/, acts: ["Inbox", "Check", "Approve"], feature: "#worth-it" },
-  "/services/ai-agent-development": { h1: /Agents that finish the task/, acts: ["Trace", "Guardrails", "Evals"], feature: "#limits" },
+  "/services/ai-agent-development": { h1: /Agents that finish/, acts: ["Trace", "Guardrails", "Evals"], feature: "#limits" },
   "/services/workflow-automation": { h1: /Map the process first/, acts: ["Run", "Retry", "Executions"], feature: "#platform" },
-  "/services/custom-ai-development": { h1: /grounded in your data/, acts: ["Ask", "Evaluate", "Fine-tune"], feature: "#access" },
-  "/services/web-app-development": { h1: /Software your team can own/, acts: ["Pull request", "Preview", "Ship"], feature: "#handover" },
-  "/services/frontend-development": { h1: /Interfaces that feel fast/, acts: ["Components", "Performance", "Accessibility"], feature: "#viewport" },
+  "/services/custom-ai-development": { h1: /Models built on your data/, acts: ["Ask", "Evaluate", "Fine-tune"], feature: "#access" },
+  "/services/web-app-development": { h1: /Software your team owns/, acts: ["Pull request", "Preview", "Ship"], feature: "#handover" },
+  "/services/frontend-development": { h1: /Fast interfaces/, acts: ["Components", "Performance", "Accessibility"], feature: "#viewport" },
   "/services/backend-development": { h1: /The part nobody sees/, acts: ["Retry", "Outage", "Migration"], feature: "#load" },
 };
 
@@ -176,43 +176,63 @@ test.describe("engineering service pages · accessibility", () => {
 });
 
 test.describe("services index", () => {
-  test("one h1, every service on the board and on its group's sheet, the tour stops", async ({ page, request }) => {
+  test("one h1, a working film of the three pillars, and every service listed once", async ({ page, request }) => {
     const html = await (await request.get("/services")).text();
     expect(html.match(/<h1[\s>]/g)?.length ?? 0, "one h1").toBe(1);
-    const hrefs = servicesMenu.filter((g) => ["Build", "Automate", "Grow"].includes(g.title)).flatMap((g) => g.items.map((i) => i.href).filter((h) => h.startsWith("/services/")));
-    for (const h of hrefs) expect((html.match(new RegExp(`href="${h}"`, "g")) ?? []).length, h).toBeGreaterThanOrEqual(1);
+    expect(html).toContain('id="demo"');
+    for (const act of ["Build", "Automate", "Grow"]) expect(html, `act ${act}`).toContain(`>${act}<`);
     // No engagement models, durations or terms on the index.
-    expect(html).not.toMatch(/Ways to engage|Retainer|2–6 weeks/);
+    expect(html).not.toMatch(/Ways to engage|Retainer|2–6 weeks|weekly budget pacing/);
 
     const problems = watchConsole(page);
     await open(page, "/services");
     await expect(page.getByRole("heading", { level: 1, name: /Build it\. Automate it\. Grow it\./ })).toBeVisible();
-    const board = page.locator("#board");
-    await board.scrollIntoViewIfNeeded();
-    const pressed = () => board.locator('button[aria-pressed="true"]').textContent();
-    const first = await pressed();
-    await expect.poll(pressed, { timeout: 6_000 }).not.toBe(first);
-    await board.getByRole("button", { name: "Stop the tour" }).click();
-    const held = await pressed();
-    await page.waitForTimeout(3200);
-    expect(await pressed()).toBe(held);
-    // Choosing a service shows its work and a link to its page.
-    await board.getByRole("button", { name: "Back-end & APIs" }).click();
-    await expect(board.getByRole("link", { name: "Open the back-end & APIs page" })).toHaveAttribute("href", "/services/backend-development");
+
+    // Every service in the Build, Automate and Grow menus is linked exactly once in main.
+    const hrefs = servicesMenu.filter((g) => ["Build", "Automate", "Grow"].includes(g.title)).flatMap((g) => g.items.map((i) => i.href).filter((h) => h.startsWith("/services/")));
+    expect(hrefs.length).toBeGreaterThanOrEqual(18);
+    const all = page.locator("#all");
+    for (const h of hrefs) {
+      await expect(all.locator(`a[href="${h}"]`), h).toHaveCount(1);
+      await expect(page.locator(`main a[href="${h}"]`), `${h} once in main`).toHaveCount(1);
+    }
+
+    // The film plays once in view, pauses, and its acts are tabs.
+    const film = page.locator("#demo");
+    await film.scrollIntoViewIfNeeded();
+    await expect(film).toHaveAttribute("data-playing", "");
+    const where = async () => `${await film.getAttribute("data-act")}/${await film.getAttribute("data-beat")}`;
+    const start = await where();
+    await expect.poll(where, { timeout: 6_000 }).not.toBe(start);
+    await film.getByRole("button", { name: "Pause" }).click();
+    const held = await where();
+    await page.waitForTimeout(1500);
+    expect(await where(), "paused film does not move").toBe(held);
+    const tabs = film.getByRole("tab");
+    await expect(tabs).toHaveCount(3);
+    await tabs.last().click();
+    await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+    await expect(film.locator('[role="tabpanel"]:not([inert])')).toHaveCount(1);
     expect(problems, problems.join("\n")).toEqual([]);
   });
 
-  test("fits a phone, and nothing tours under reduced motion", async ({ browser }) => {
+  test("fits a phone with the film on the first screen, and rests under reduced motion", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
     const page = await context.newPage();
     await open(page, "/services");
-    const board = page.locator("#board");
-    await board.scrollIntoViewIfNeeded();
-    await expect(board).toHaveAttribute("data-still", "");
-    await expect(board.getByRole("button", { name: "Stop the tour" })).toHaveCount(0);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-    for (const b of await board.getByRole("button").all()) expect((await b.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const film = page.locator("#demo");
+    expect((await film.boundingBox())?.y ?? 9999, "the film starts on the first screen").toBeLessThan(844 - 200);
+    await expect(film).toHaveAttribute("data-still", "");
+    await expect(film.getByRole("button", { name: /^(Pause|Play|Replay)$/ })).toHaveCount(0);
+    for (const tab of await film.getByRole("tab").all()) {
+      await tab.click();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect((await tab.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+    for (const a of await page.locator("#all a").all()) expect((await a.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(height / 844, "phone screens").toBeLessThanOrEqual(6.6);
     await context.close();
   });
 });

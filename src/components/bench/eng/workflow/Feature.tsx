@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Logo } from "../parts";
 import { Slider } from "../Slider";
 import l from "../lower.module.css";
 import s from "./feature.module.css";
@@ -16,10 +15,10 @@ import s from "./feature.module.css";
 type Who = "ops" | "dev";
 type Pick = "zapier" | "make" | "n8n" | "code";
 
-const OPTIONS: { id: Pick; name: string; logo?: "n8n"; good: string }[] = [
+const OPTIONS: { id: Pick; name: string; good: string }[] = [
   { id: "zapier", name: "Zapier", good: "Quickest to start, with the largest catalog of apps." },
   { id: "make", name: "Make", good: "A visual builder with fine control over mapping and branches." },
-  { id: "n8n", name: "n8n", logo: "n8n", good: "Self-hostable, with code inside a workflow when you need it." },
+  { id: "n8n", name: "n8n", good: "Self-hostable, with code inside a workflow when you need it." },
   { id: "code", name: "Custom code", good: "Tests, code review and no per-task pricing on the critical path." },
 ];
 
@@ -83,10 +82,7 @@ export function Platform() {
             <ul className={s.cols} role="list">
               {OPTIONS.map((o) => (
                 <li key={o.id} className={s.col} data-pick={o.id === pick ? "" : undefined}>
-                  <span className={s.name}>
-                    {o.logo ? <Logo slug="n8n" size={15} color="#ea4b71" /> : null}
-                    {o.name}
-                  </span>
+                  <span className={s.name}>{o.name}</span>
                   <span className={s.good}>{o.good}</span>
                 </li>
               ))}

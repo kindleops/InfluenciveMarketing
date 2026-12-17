@@ -69,7 +69,7 @@
   border-radius: 4px;
   background: var(--vio-soft);
   color: var(--vio);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   vertical-align: 3px;
@@ -173,10 +173,10 @@ li[data-locked] .srcTop b {
   border-radius: 4px;
   background: var(--vio);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
-.score {
+.rel {
   margin-left: auto;
   font-size: 12px;
   color: var(--f-ink-3);
@@ -489,13 +489,16 @@ li[data-locked] .srcText {
   }
   .srcWhere,
   .srcText,
-  .who,
-  .srcList li:nth-child(4) {
+  .who {
     display: none;
   }
   li[data-locked] .srcText {
     display: block;
     font-size: 12px;
+  }
+  /* Both withheld passages carry the same reason; it is said once. */
+  .srcList li:nth-child(4) .srcText {
+    display: none;
   }
   .eval {
     padding: 10px 12px 12px;

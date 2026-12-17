@@ -78,7 +78,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Prove it on real samples",
         detail:
-          "Build an evaluation set of labelled examples, including the awkward ones, and test candidate approaches against it. If accuracy isn't good enough for the stakes, we narrow the scope or recommend a rule-based design instead.",
+          "Build an evaluation set of labeled examples, including the awkward ones, and test candidate approaches against it. If accuracy isn't good enough for the stakes, we narrow the scope or recommend a rule-based design instead.",
       },
       {
         title: "Build the narrow version",
@@ -474,7 +474,7 @@ export const engineeringServices: ServicePage[] = [
       body: [
         "Calling a model API takes an afternoon. Making it useful on your data takes much more. A chatbot over your documents fails in ways that are hard to see at first: it retrieves the outdated version of a policy, cites a document the user isn't allowed to read, merges two similar products into one answer, or invents a clause when the right passage wasn't found. Each answer sounds equally sure of itself.",
         "Most of these failures trace back to retrieval and data, not the model. Documents are split in places that cut a table in half. Search matches on words and misses meaning, or matches on meaning and misses an exact part number. Nobody built a test set, so nobody knows whether a prompt change improved answers or broke them. And sensitive data gets sent to an external API without anyone checking the provider's retention terms.",
-        "Good LLM development treats the model as one component among several. Ingestion is cleaned and kept current. Retrieval combines keyword and semantic search and respects the user's permissions. Answers cite their sources and say plainly when they don't know. A labelled evaluation set measures quality before launch and after every change. Fine-tuning comes later, if at all, once retrieval and prompting have been pushed as far as they go.",
+        "Good LLM development treats the model as one component among several. Ingestion is cleaned and kept current. Retrieval combines keyword and semantic search and respects the user's permissions. Answers cite their sources and say plainly when they don't know. A labeled evaluation set measures quality before launch and after every change. Fine-tuning comes later, if at all, once retrieval and prompting have been pushed as far as they go.",
       ],
     },
     included: [
@@ -523,7 +523,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Prototype against a test set",
         detail:
-          "Build a working retrieval and prompting pipeline and measure it on labelled examples. We tune chunking, search and prompts against the scores, and try more than one model.",
+          "Build a working retrieval and prompting pipeline and measure it on labeled examples. We tune chunking, search and prompts against the scores, and try more than one model.",
       },
       {
         title: "Harden for production",
@@ -537,7 +537,7 @@ export const engineeringServices: ServicePage[] = [
       },
     ],
     measures: [
-      "Answer accuracy on the labelled evaluation set",
+      "Answer accuracy on the labeled evaluation set",
       "Retrieval quality: whether the right source appears in results",
       "Answers with valid citations to the source passage",
       "Questions correctly declined as out of scope",
@@ -570,7 +570,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Should we fine-tune a model on our data?",
-        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there's enough labelled data.",
+        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there's enough labeled data.",
       },
       {
         q: "Can the model run in our own cloud?",

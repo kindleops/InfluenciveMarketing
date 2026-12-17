@@ -77,6 +77,9 @@ const ACTS: ActDef[] = [
   { key: "accessibility", label: "Accessibility", caption: "Audited, then fixed", beats: ISSUES.length + 1, delay: (b) => (b === 0 ? 600 : 560) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 580;
+
 export function FrontendDemo() {
   return (
     <Film
@@ -84,6 +87,8 @@ export function FrontendDemo() {
       label={`${brand.name} front-end workspace, demonstration: Pinemark cabin booking`}
       acts={ACTS}
       product={brand.name}
+      opening="finished"
+      phoneHeight={PHONE}
       project={{ mark: "P", name: "Pinemark", sub: "Cabin booking · Asheville, NC" }}
       tone={{ "--f-chrome-a": "#232a27", "--f-chrome-b": "#191f1c", "--f-accent": "#2f7a5c", "--f-focus": "#9fd8bf" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Components beat={beat} /> : act === 1 ? <Performance beat={beat} /> : <Accessibility beat={beat} />)}
@@ -200,7 +205,7 @@ function Components({ beat }: { beat: number }) {
         </p>
         <p className={s.visual} data-on={checked ? "" : undefined}>
           <span className={s.tick} aria-hidden="true" />
-          {checked ? "Visual check: 24 stories, no unexpected changes" : "Visual check running…"}
+          {checked ? "Visual check: 24 stories, no unexpected changes" : "Visual check: 24 stories"}
         </p>
       </aside>
     </div>
@@ -238,7 +243,7 @@ function Performance({ beat }: { beat: number }) {
           <span>#88 · Search results, Moto G Power on a 4G profile</span>
         </p>
         <span className={s.verdict} data-on={done ? "" : undefined}>
-          {done ? "Within all four budgets" : "Measuring"}
+          {done ? "Within all four budgets" : "Four budgets"}
         </span>
       </div>
       <div className={s.budgets}>

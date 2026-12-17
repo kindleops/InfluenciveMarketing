@@ -52,6 +52,9 @@ const ACTS: ActDef[] = [
   { key: "finetune", label: "Fine-tune", caption: "Only where it earns it", beats: STEPS + 2, delay: (b) => (b === 0 ? 400 : 300) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 560;
+
 export function CustomAiDemo() {
   return (
     <Film
@@ -59,6 +62,8 @@ export function CustomAiDemo() {
       label={`${brand.name} model workspace, demonstration: Wrenfield Instruments service assistant`}
       acts={ACTS}
       product={brand.name}
+      opening="finished"
+      phoneHeight={PHONE}
       project={{ mark: "W", name: "Wrenfield Instruments", sub: "Service assistant · Madison, WI" }}
       tone={{ "--f-chrome-a": "#2c2a36", "--f-chrome-b": "#1f1d28", "--f-accent": "#4b3fbf", "--f-focus": "#b2a9ff" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Ask beat={beat} /> : act === 1 ? <Evaluate beat={beat} /> : <Tune beat={beat} />)}
@@ -93,7 +98,7 @@ function Ask({ beat }: { beat: number }) {
       <div className={s.sources}>
         <p className={s.srcHead}>
           <b>Retrieved</b>
-          <span>{found ? "4 passages" : "Searching manuals"}</span>
+          <span>4 passages · 0.2 s</span>
         </p>
         <ol className={s.srcList} role="list">
           {PASSAGES.map((p, i) => (
@@ -101,7 +106,7 @@ function Ask({ beat }: { beat: number }) {
               <span className={s.srcTop}>
                 {!p.locked && cited ? <span className={s.cite}>{i + 1}</span> : null}
                 <b>{p.doc}</b>
-                <span className={s.score}>{p.score.toFixed(2)}</span>
+                <span className={s.rel}>{p.score.toFixed(2)}</span>
               </span>
               <span className={s.srcWhere}>{p.where}</span>
               <span className={s.srcText}>{p.locked && filtered ? "Withheld: Engineering and Purchasing only" : p.text}</span>
@@ -210,15 +215,21 @@ function Tune({ beat }: { beat: number }) {
         <dl className={s.scoreList}>
           <div>
             <dt>Base model, prompted</dt>
-            <dd>{scored ? <><b>151</b> right</> : "Scoring…"}</dd>
+            <dd>
+              <b>151</b> right
+            </dd>
           </div>
           <div data-win="">
             <dt>Fine-tuned, epoch {(BEST / 10).toFixed(1)}</dt>
-            <dd>{scored ? <><b>188</b> right</> : "Scoring…"}</dd>
+            <dd>
+              <b>188</b> right
+            </dd>
           </div>
           <div>
             <dt>Cost per 1,000 tickets</dt>
-            <dd>{scored ? <b>$0.40</b> : "Scoring…"}</dd>
+            <dd>
+              <b>$0.40</b>
+            </dd>
           </div>
         </dl>
         <p className={s.scoreNote}>Shipped behind a review queue for anything under the confidence bar.</p>

@@ -26,8 +26,8 @@ export default function AiAutomationPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["Automate the busywork.", "Use a model only where a rule can’t."],
-        lead: "Rules first, a model only where reading is needed, and a person on anything costly.",
+        h1: ["Automate the busywork.", "Rules first, then a model."],
+        lead: "Inboxes, invoices and forms handled end to end, with a person on anything costly.",
         aside: { label: "Worth automating?", href: "#worth-it" },
         demo: <AutomationDemo />,
         feature: <WorthIt />,

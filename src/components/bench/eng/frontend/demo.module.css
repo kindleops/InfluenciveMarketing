@@ -19,8 +19,11 @@
 .thumb {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 8px;
+  background: #d9ddd8;
 }
 .card {
   display: grid;
@@ -806,7 +809,16 @@
     padding: 10px 12px;
   }
   .issues li {
-    padding: 7px 0;
+    padding: 6px 0;
+  }
+}
+/* Narrow phones: the criterion numbers give their width to the findings. */
+@media (max-width: 400px) {
+  .issues code {
+    display: none;
+  }
+  .issues li {
+    grid-template-columns: 18px minmax(0, 1fr);
   }
 }
 

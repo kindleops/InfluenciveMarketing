@@ -28,7 +28,7 @@ export default function AiAgentDevelopmentPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["Agents that finish the task.", "And stop when they should."],
+        h1: ["Agents that finish.", "And know when to stop."],
         lead: "Real work through your own tools, and a person on anything irreversible.",
         aside: { label: "Set the limits", href: "#limits" },
         demo: <AgentDemo />,

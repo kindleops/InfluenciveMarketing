@@ -172,7 +172,7 @@ li[data-st="ok"] .mark {
   border-radius: 50%;
   background: #e8dff7;
   color: #5a3a9a;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .comment {
@@ -545,14 +545,6 @@ li[data-st="ok"] .mark {
 .tile:nth-child(4) {
   transition-delay: 150ms;
 }
-.wait {
-  margin: 14px 0 0;
-  font-size: 13px;
-  color: var(--f-ink-3);
-}
-.watch[data-on] .wait {
-  display: none;
-}
 .events {
   display: grid;
   gap: 8px;
@@ -569,7 +561,7 @@ li[data-st="ok"] .mark {
   align-items: center;
   gap: 8px;
 }
-.watch[data-on] .events {
+.events[data-on] {
   opacity: 1;
 }
 .watch[data-on] .tile {
@@ -707,7 +699,6 @@ li[data-st="ok"] .mark {
   }
   .rollback,
   .events,
-  .wait,
   .logList li:nth-child(n + 6) {
     display: none;
   }

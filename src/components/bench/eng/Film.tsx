@@ -11,7 +11,10 @@ import s from "./film.module.css";
  * a pull request). Built on the SEO workspace's rules:
  *
  *   - server-rendered on a complete first frame (the first act at its
- *     opening beat, every act present);
+ *     opening beat, every act present). An act whose opening beat is
+ *     still empty opens on its finished state instead (opening="finished"):
+ *     the film then holds it, plays the other acts, and comes back to play
+ *     that one last, so it rests where it began;
  *   - plays once when most of it is on screen, act after act, then rests;
  *     a pause button throughout, replay at the end;
  *   - choosing an act plays that act and rests; the arrow keys move
@@ -47,18 +50,29 @@ type Props = {
   /** Palette: the chrome's tint and the canvas ground. */
   tone?: CSSProperties;
   ground?: "paper" | "cool";
+  /** "finished": the first act opens (and is server-rendered) on its end state. */
+  opening?: "start" | "finished";
+  /** The frame's height on phones, sized to the page's tallest act. */
+  phoneHeight?: number;
   render: (act: number, beat: number, seek: Seek, active: boolean) => ReactNode;
 };
 
 const SLIDE = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
 const BETWEEN = 1000;
+/* How long a first act that opens finished is held before the film moves on. */
+const HOLD = 2600;
 
-export function Film({ id, label, acts, project, product, tone, ground = "paper", render }: Props) {
+const range = (from: number, to: number) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
+
+export function Film({ id, label, acts, project, product, tone, ground = "paper", opening = "start", phoneHeight, render }: Props) {
   const last = acts.length - 1;
+  const finished = opening === "finished";
   const [act, setAct] = useState(0);
-  const [beats, setBeats] = useState<number[]>(() => acts.map(() => 0));
+  const [beats, setBeats] = useState<number[]>(() => acts.map((a, i) => (finished && i === 0 ? a.beats : 0)));
   const [playing, setPlaying] = useState(false);
-  const [until, setUntil] = useState(last);
+  /* The acts still to play, in order, after the current one. */
+  const [queue, setQueue] = useState<number[]>(() => (finished ? [...range(1, last), 0] : range(1, last)));
+  const [done, setDone] = useState(false);
   const [still, setStill] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -100,16 +114,22 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
     let t: number;
     if (b < def.beats) {
       t = window.setTimeout(() => setBeats((bs) => bs.map((x, i) => (i === act ? b + 1 : x))), def.delay(b));
-    } else if (act < until) {
+    } else if (queue.length) {
+      const next = queue[0];
+      const wait = finished && act === 0 && next === 1 ? HOLD : BETWEEN;
       t = window.setTimeout(() => {
-        setBeats((bs) => bs.map((x, i) => (i === act + 1 ? 0 : x)));
-        setAct(act + 1);
-      }, BETWEEN);
+        setBeats((bs) => bs.map((x, i) => (i === next ? 0 : x)));
+        setAct(next);
+        setQueue(queue.slice(1));
+      }, wait);
     } else {
-      t = window.setTimeout(() => setPlaying(false), 0);
+      t = window.setTimeout(() => {
+        setPlaying(false);
+        setDone(true);
+      }, 0);
     }
     return () => window.clearTimeout(t);
-  }, [act, beats, playing, until, acts]);
+  }, [act, beats, playing, queue, finished, acts]);
 
   /* Between acts the canvas slides inside its own edges: forward to the left, back to the right. */
   const shown = useRef(0);
@@ -134,13 +154,14 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
     (n: number) => {
       setTouched(true);
       setAct(n);
+      setQueue([]);
+      setDone(false);
       if (reduced()) {
         setPlaying(false);
         setBeats((bs) => bs.map((x, i) => (i === n ? acts[n].beats : x)));
         return;
       }
       setBeats((bs) => bs.map((x, i) => (i === n ? 0 : x)));
-      setUntil(n);
       setPlaying(true);
     },
     [acts],
@@ -165,21 +186,26 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
     (n: number, beat: number) => {
       setTouched(true);
       setPlaying(false);
+      setQueue([]);
+      setDone(false);
       setAct(n);
       setBeats((bs) => bs.map((x, i) => (i === n ? Math.max(0, Math.min(acts[n].beats, beat)) : x)));
     },
     [acts],
   );
 
-  const ended = !playing && act === last && beats[last] === acts[last].beats;
+  const ended = !playing && done;
   const toggle = () => {
     setTouched(true);
     if (playing) return setPlaying(false);
+    setDone(false);
     if (ended) {
       setBeats(acts.map(() => 0));
       setAct(0);
+      setQueue(range(1, last));
+    } else if (!queue.length) {
+      setQueue(range(act + 1, last));
     }
-    setUntil(last);
     setPlaying(true);
   };
 
@@ -189,7 +215,7 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
         ref={root}
         id={id}
         className={s.frame}
-        style={tone}
+        style={phoneHeight ? ({ ...tone, "--film-phone": `${phoneHeight}px` } as CSSProperties) : tone}
         data-ground={ground}
         data-act={acts[act].key}
         data-beat={beats[act]}

@@ -19,7 +19,7 @@ const TREE: File[] = [
     path: "ci.yml",
     depth: 1,
     lang: "yml",
-    lines: ["on: [pull_request]", "jobs:", "  check:", "    steps:", "      - run: pnpm lint && pnpm typecheck", "      - run: pnpm test", "      - run: pnpm e2e --browsers chromium,webkit", "  preview:", "    needs: check"],
+    lines: ["on: [pull_request]", "jobs:", "  check:", "    runs-on: ubuntu-latest", "    steps:", "      - run: pnpm lint && pnpm typecheck", "      - run: pnpm test", "      - run: pnpm e2e --browsers chromium,webkit", "  preview:", "    needs: check", "    runs-on: ubuntu-latest"],
   },
   { path: "docs", depth: 0, dir: true },
   {

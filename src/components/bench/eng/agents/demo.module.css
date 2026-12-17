@@ -120,7 +120,7 @@
   gap: 12px;
   align-items: center;
   width: 100%;
-  min-height: 30px;
+  min-height: 38px;
   padding: 0 8px;
   border-radius: 6px;
   text-align: left;
@@ -529,6 +529,10 @@
   .gateRule {
     font-size: 12px;
   }
+  /* The allow-list is the longest rule; on a phone the three limits carry the act. */
+  .gateList li:first-child {
+    display: none;
+  }
   .handoff {
     padding: 10px 12px;
     font-size: 13px;
@@ -550,7 +554,7 @@
   .evalTable tbody th,
   .evalTable td,
   .evalTable thead th {
-    padding: 6px 4px;
+    padding: 5px 4px;
   }
   .evalTable td:nth-child(2),
   .evalTable thead th:nth-child(2) {

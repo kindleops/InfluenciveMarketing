@@ -1,44 +1,52 @@
-/* /services below the board: each group on its own dark band, its
-   services on a light sheet (the scope sheet's material), one row each:
-   the name as the link, the page's thesis, one line on what it covers. */
-.group {
+/* /services below the hero: every service once, in its three groups side by
+   side on wide screens, each group a light sheet (the scope sheet's
+   material) with one row per service: the name as the link and the
+   page's own heading. No tinted light here; the close carries the page's
+   only one. */
+.all {
   padding: clamp(64px, 8vw, 104px) 0;
   border-top: 1px solid var(--k-line);
-}
-.group[data-light] {
-  --lx: 70%;
-  --ly: 20%;
-  --la: 0.08;
 }
 .head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  grid-template-areas:
-    "eyebrow eyebrow"
-    "title lead";
   gap: 10px 56px;
   align-items: end;
   margin-bottom: clamp(24px, 3vw, 40px);
 }
-.eyebrow {
-  grid-area: eyebrow;
-  font-size: 0.875rem;
-  font-weight: 560;
-  color: var(--k-ink-3);
-}
 .head h2 {
-  grid-area: title;
   max-width: 18ch;
 }
 .lead {
-  grid-area: lead;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--k-ink-2);
 }
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.group {
+  min-width: 0;
+}
+.groupTitle {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 14px;
+  font-size: 1.125rem;
+  font-weight: 620;
+  color: var(--k-ink);
+}
+.groupTitle span {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--k-ink-3);
+}
 .sheet {
   margin: 0;
-  padding: 6px 0;
+  padding: 4px 0;
   list-style: none;
   border-radius: 14px;
   background: linear-gradient(158deg, #fbf9f4 0%, #f4f1ea 38%, #ebe5d9 100%);
@@ -48,16 +56,11 @@
     0 1px 1px rgb(0 0 0 / 0.35),
     0 24px 60px -28px rgb(0 0 0 / 0.6);
 }
-.sheet[data-ground="cool"] {
-  background: linear-gradient(158deg, #fbfcfd 0%, #f3f5f8 42%, #e8ebf0 100%);
-}
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 32px;
-  align-items: baseline;
-  padding: 18px 32px;
+  gap: 2px;
+  padding: 14px 22px;
 }
 .row + .row {
   border-top: 1px solid rgb(21 22 26 / 0.1);
@@ -65,9 +68,10 @@
 .name {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   min-height: 44px;
-  margin: -10px 0;
-  font-size: 1.0625rem;
+  margin: -10px 0 -8px;
+  font-size: 1rem;
   font-weight: 600;
   color: #15161a;
   text-decoration: underline;
@@ -96,38 +100,25 @@
 }
 .thesis {
   font-size: 0.9375rem;
-  font-weight: 560;
-  line-height: 1.4;
-  color: #26282d;
-}
-.text {
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #3a3c42;
+}
+@media (max-width: 1100px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 }
 @media (max-width: 900px) {
   .head {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "eyebrow"
-      "title"
-      "lead";
-  }
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding: 16px 20px;
-  }
-  .name {
-    margin: -8px 0 -4px;
   }
 }
-/* Phone: the name and the page's thesis; the summary is one tap away. */
 @media (max-width: 640px) {
-  .text {
-    display: none;
-  }
   .row {
-    padding: 14px 18px;
+    padding: 12px 18px;
+  }
+  .thesis {
+    font-size: 0.875rem;
   }
 }

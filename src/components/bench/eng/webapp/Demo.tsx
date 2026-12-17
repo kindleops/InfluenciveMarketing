@@ -52,6 +52,9 @@ const ACTS: ActDef[] = [
   { key: "ship", label: "Ship", caption: "Deployed, then watched", beats: LOG.length + 1, delay: (b) => (b === 0 ? 400 : 330) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 570;
+
 export function WebAppDemo() {
   return (
     <Film
@@ -60,12 +63,17 @@ export function WebAppDemo() {
       acts={ACTS}
       product={brand.name}
       ground="cool"
+      phoneHeight={PHONE}
       project={{ mark: "H", name: "Haddon Freightworks", sub: "Shipper portal · Memphis, TN" }}
       tone={{ "--f-chrome-a": "#22272e", "--f-chrome-b": "#161a1f", "--f-accent": "#1f6feb", "--f-focus": "#7fb0ff" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <PullRequest beat={beat} /> : act === 1 ? <Preview beat={beat} /> : <Ship beat={beat} />)}
     />
   );
 }
+
+/* The release being replaced, for the half hour before the new one goes live. */
+const PREV_RPM = [248, 255, 251, 262, 258, 266, 259, 270, 264, 272, 266, 275, 269, 273, 268];
+const PREV_P95 = [312, 318, 306, 314, 309, 316, 305, 311, 308, 314, 303, 310, 307, 312, 309];
 
 function PullRequest({ beat }: { beat: number }) {
   const passed = Math.min(beat, CHECKS.length);
@@ -78,9 +86,9 @@ function PullRequest({ beat }: { beat: number }) {
           <Logo slug="github" size={16} color="#1f2328" />
           <span>haddon / shipper-portal</span>
         </p>
-        <h3 className={s.prTitle}>
+        <p className={s.prTitle}>
           Add dock appointments to shipments <span>#412</span>
-        </h3>
+        </p>
         <p className={s.prMeta}>
           <span className={s.state} data-merged={merged ? "" : undefined}>
             {merged ? "Merged" : "Open"}
@@ -247,41 +255,38 @@ function Ship({ beat }: { beat: number }) {
           Previous build <code>3f9d0b1</code> kept warm · <span>Instant rollback</span>
         </p>
       </div>
-      <div className={s.watch} data-on={live ? "" : undefined}>
+      <div className={s.watch} data-on="">
         <p className={s.watchHead}>
-          <b>First 30 minutes</b>
-          <span>since 2:14 PM</span>
-        </p>
-        <p className={s.wait} aria-hidden={live ? "true" : undefined}>
-          Watching starts the moment the release is live.
+          <b>{live ? "First 30 minutes" : "Last 30 minutes"}</b>
+          <span>{live ? "since 2:14 PM" : "build 3f9d0b1, still serving"}</span>
         </p>
         <div className={s.tiles}>
           <div className={s.tile}>
             <span>Requests a minute</span>
-            <b>276</b>
+            <b>{live ? 276 : 268}</b>
             <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-              <path d={path(rpm, 180, 300)} vectorEffect="non-scaling-stroke" />
+              <path d={path(live ? rpm : PREV_RPM, 180, 300)} vectorEffect="non-scaling-stroke" />
             </svg>
           </div>
           <div className={s.tile}>
             <span>Slowest requests (p95)</span>
-            <b>301 ms</b>
+            <b>{live ? "301 ms" : "309 ms"}</b>
             <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-              <path d={path(p95, 250, 360)} vectorEffect="non-scaling-stroke" />
+              <path d={path(live ? p95 : PREV_P95, 250, 360)} vectorEffect="non-scaling-stroke" />
             </svg>
           </div>
           <div className={s.tile}>
             <span>Server errors</span>
             <b>0</b>
-            <em>None since release</em>
+            <em>{live ? "None since release" : "None in the last hour"}</em>
           </div>
           <div className={s.tile}>
             <span>Appointments booked</span>
-            <b>17</b>
-            <em>New feature, in use</em>
+            <b>{live ? 17 : "None"}</b>
+            <em>{live ? "New feature, in use" : "Ships in this release"}</em>
           </div>
         </div>
-        <ul className={s.events} role="list">
+        <ul className={s.events} role="list" data-on={live ? "" : undefined}>
           <li>
             <Logo slug="sentry" size={14} color="#362d59" />
             <span>No new issues in error tracking</span>

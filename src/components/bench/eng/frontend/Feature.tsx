@@ -119,7 +119,7 @@ export function Viewport() {
                   <ul className={s.grid} role="list" style={{ gridTemplateColumns: `repeat(${L.cols}, minmax(0, 1fr))` }}>
                     {CABINS.map((c, i) => (
                       <li key={c.name} className={s.cabin}>
-                        <Thumb variant={i} />
+                        <Thumb variant={i} lazy />
                         <p>
                           <b>{c.name}</b>
                           <span>

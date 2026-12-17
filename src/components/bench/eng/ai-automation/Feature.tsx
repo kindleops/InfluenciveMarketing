@@ -16,7 +16,7 @@ import s from "./feature.module.css";
 
 const DESIGNS = [
   { max: 2, name: "Rules only", text: "Almost every item can be decided from its fields. An if-statement is cheaper, faster and right every time." },
-  { max: 6, name: "Rules, with one model step", text: "Rules do the predictable part; a model reads only the items a rule can’t, and its reading is checked against your records." },
+  { max: 6, name: "Rules, with one model step", text: "Rules do the predictable part. The model’s reading of the rest is checked against your records." },
   { max: 10, name: "A model reads, a person reviews", text: "Most items need reading. Start with approval on every item, and relax it only where the logs show it has earned that." },
 ];
 

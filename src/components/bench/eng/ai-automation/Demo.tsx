@@ -53,6 +53,9 @@ const ACTS: ActDef[] = [
   { key: "approve", label: "Approve", caption: "A person signs off", beats: 3, delay: (b) => (b === 0 ? 900 : 700) },
 ];
 
+/* Tall enough on phones for each act's last line. */
+const PHONE = 580;
+
 export function AutomationDemo() {
   return (
     <Film
@@ -60,6 +63,7 @@ export function AutomationDemo() {
       label={`${brand.name} automation run, demonstration: Corlane Supply, accounts payable`}
       acts={ACTS}
       product={brand.name}
+      phoneHeight={PHONE}
       project={{ mark: "C", name: "Corlane Supply", sub: "Accounts payable · Columbus, OH" }}
       tone={{ "--f-chrome-a": "#2a2f38", "--f-chrome-b": "#1d2128", "--f-accent": "#2f45c8" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Inbox beat={beat} /> : act === 1 ? <Check beat={beat} /> : <Approve beat={beat} />)}
@@ -124,9 +128,6 @@ function Inbox({ beat }: { beat: number }) {
           );
         })}
       </ol>
-      <p className={s.inboxFoot} data-on={beat > MAIL.length ? "" : undefined}>
-        Rules decide what a rule can. A model reads only the attachments and questions a rule can’t.
-      </p>
     </div>
   );
 }

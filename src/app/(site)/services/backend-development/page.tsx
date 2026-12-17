@@ -26,7 +26,7 @@ export default function BackendDevelopmentPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["The part nobody sees.", "And everybody notices when it breaks."],
+        h1: ["The part nobody sees.", "Until it breaks."],
         lead: "APIs, data and queues that stay correct when a request arrives twice or a vendor goes down.",
         aside: { label: "Push traffic at it", href: "#load" },
         demo: <BackendDemo />,
