@@ -143,9 +143,10 @@ export function SearchDemo({ id }: { id: string }) {
     }
   }, [step]);
 
+  /* A step always goes to that step: pressing one already done keeps it. Only Reset undoes. */
   const choose = useCallback((n: Step) => {
     touched.current = true;
-    setStep((v) => (v === n ? ((n - 1) as Step) : n));
+    setStep(n);
   }, []);
   const reset = useCallback(() => {
     touched.current = true;
@@ -396,7 +397,12 @@ const between = (vals: number[], base: number[], box: Box) => {
 const WIDE: Box = { w: 1000, h: 60, l: 0, r: 0, t: 4, b: 2 };
 const wideY = (v: number) => scale(WIDE).y(v);
 
-/** The numbers on screen, eased from the last set to the next. */
+/*
+ * The numbers on screen, eased from what is shown now to the next set. The
+ * clock starts on the first frame and progress is held to 0..1: a frame
+ * stamped before the start would otherwise ease backwards, past the value
+ * on screen, before turning (1,960 up to 2,145, then down to 1,180).
+ */
 function useTween(target: number[]) {
   const [vals, setVals] = useState(target);
   const shown = useRef(target);
@@ -404,10 +410,11 @@ function useTween(target: number[]) {
     const from = shown.current;
     if (from === target) return;
     const ms = reduced() ? 0 : MOVE_MS + 60;
-    const t0 = performance.now();
+    let t0 = -1;
     let raf = 0;
     const tick = (now: number) => {
-      const t = ms ? Math.min(1, (now - t0) / ms) : 1;
+      if (t0 < 0) t0 = now;
+      const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1;
       const k = ease(t);
       const next = t === 1 ? target : target.map((v, i) => from[i] + (v - from[i]) * k);
       shown.current = next;

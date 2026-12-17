@@ -177,10 +177,18 @@ test.describe("seo benchmark", () => {
     for (const n of [1, 2, 3]) await expect(stepButton(page, n)).toHaveAttribute("aria-pressed", "true");
     await expect(d.getByRole("status")).toContainText("cited in the AI answer");
 
-    // Pressing the last applied step takes it back off.
+    // A step always goes to that step: pressing one already applied keeps it (only Reset
+    // undoes), and pressing an earlier one goes back to it.
     await stepButton(page, 3).click();
+    await page.waitForTimeout(600);
+    await expect(d).toHaveAttribute("data-step", "3");
+    await expect(sources(page).getByRole("listitem")).toHaveCount(3);
+    await stepButton(page, 2).click();
     await expect(d).toHaveAttribute("data-step", "2");
     await expect(sources(page).getByRole("listitem")).toHaveCount(2);
+    await stepButton(page, 2).click();
+    await page.waitForTimeout(600);
+    await expect(d).toHaveAttribute("data-step", "2");
 
     // Reset returns to where it started.
     await d.getByRole("button", { name: "Reset" }).click();
@@ -201,6 +209,41 @@ test.describe("seo benchmark", () => {
 
     expect(Math.abs(((await d.boundingBox())?.height ?? 0) - height), "the frame never changes height").toBeLessThan(1);
     expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  test("the visits count only ever runs toward its new value", async ({ page }) => {
+    await open(page);
+    const d = demo(page);
+    await expect(d).toHaveAttribute("data-step", "1", { timeout: 5_000 });
+    await stepButton(page, 3).click();
+    await expect(d.getByText("4,840", { exact: true })).toBeVisible();
+    // Sample the figure on every frame while it counts down from 4,840 to 1,960, and
+    // then from 1,960 down to 1,180 on Reset.
+    for (const [act, from, to] of [
+      [() => stepButton(page, 1).click(), 4840, 1960],
+      [() => d.getByRole("button", { name: "Reset" }).click(), 1960, 1180],
+    ] as const) {
+      await page.evaluate(() => {
+        const w = window as unknown as { __visits: number[] };
+        w.__visits = [];
+        // The visible figure: the aria-hidden span that holds a count in the thousands.
+        const el = [...document.querySelectorAll("#demo-aeo span[aria-hidden='true']")].find((e) => /^\d{1,2},\d{3}$/.test((e.textContent ?? "").trim()));
+        const t0 = performance.now();
+        const read = () => {
+          w.__visits.push(Number((el?.textContent ?? "").replace(/,/g, "")));
+          if (performance.now() - t0 < 900) requestAnimationFrame(read);
+        };
+        requestAnimationFrame(read);
+      });
+      await act();
+      await page.waitForTimeout(1_000);
+      const seen = await page.evaluate(() => (window as unknown as { __visits: number[] }).__visits);
+      expect(seen.length).toBeGreaterThan(10);
+      expect(Math.max(...seen), "never above where it started").toBeLessThanOrEqual(from);
+      expect(Math.min(...seen), "never below where it ends").toBeGreaterThanOrEqual(to);
+      for (let i = 1; i < seen.length; i++) expect(seen[i], `frame ${i} does not turn back`).toBeLessThanOrEqual(seen[i - 1]);
+      expect(seen.at(-1)).toBe(to);
+    }
   });
 
   test("in-page links land: the anchor other pages use, and how it runs", async ({ page }) => {
