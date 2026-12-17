@@ -1,15 +1,36 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
+import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Sheet } from "@/components/decisions/page/Interactive";
+import { Block, Editorial, Questions, Scorecard } from "@/components/decisions/page/Lower";
+import lower from "@/components/decisions/page/lower.module.css";
+import { Stage } from "@/components/decisions/stage/Stage";
+import { Close, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
-import { Bento, Chapter, Convert, FaqList, Marquee, PillLinks, RelatedRail, Statement } from "@/components/landing/Landing";
-import { PairHero } from "@/components/landing/heroes/PairHero";
-import { SectionDock } from "@/components/landing/SectionDock";
-import { ACCENT_TONE, DISCIPLINE_NEED } from "@/seo/accents";
-import { DISCIPLINE_ACCENT } from "@/seo/accents";
+import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { combosFor, comboTitle, industryBySlug, publishedCombos, resolveRelated, serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
+
+/*
+ * A service applied to one industry (/services/<service>/<industry>). Static
+ * service folders (services/backend-development and the like) delegate their
+ * nested pages here with the slug fixed.
+ *
+ *   1. The hero: the service for the industry in two tones, and the work
+ *      itself as a short film in the software it is done in, set at a
+ *      fictional business in the industry (components/decisions/defs/combos).
+ *   2. Why the service changes here: the case in prose, and what gets
+ *      measured as a scorecard.
+ *   3. Where we start and what goes wrong, on one paper sheet with two views.
+ *   4. Questions and the onward index; the close.
+ *
+ * Kept from the page this replaces: metadata and canonical, the Service,
+ * BreadcrumbList and FAQPage JSON-LD, every priority, pitfall, measure and
+ * FAQ, and every internal link (the service, the industry, the sibling
+ * pairings and the related library).
+ */
 
 type Props = { params: Promise<{ slug: string; industry: string }> };
 
@@ -32,74 +53,89 @@ export default async function ComboLanding({ params }: Props) {
   if (!c) notFound();
   const service = serviceBySlug(c.service)!;
   const ind = industryBySlug(c.industry)!;
+  const demo = COMBO_DEMOS[`${c.service}/${c.industry}`];
+  if (!demo) throw new Error(`No demonstration for /services/${c.service}/${c.industry}`);
   const path = `/services/${c.service}/${c.industry}`;
   const title = comboTitle(c);
-  const tone = ACCENT_TONE[DISCIPLINE_ACCENT[service.discipline]];
-  const start = { label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[service.discipline]}` };
+  const start = `/start?need=${DISCIPLINE_NEED[service.discipline]}&from=${path}`;
   const trail = [
     { name: "Services", path: "/services" },
     { name: service.name, path: `/services/${service.slug}` },
     { name: ind.name, path },
   ];
-  const siblings = [
-    ...combosFor({ industry: c.industry }).filter((x) => x.service !== c.service),
-    ...combosFor({ service: c.service }).filter((x) => x.industry !== c.industry),
-  ];
-  const related = resolveRelated({ services: [service.slug], industries: [ind.slug], ...pick(service.related, ind.related) }, path);
+  const sameService = combosFor({ service: c.service }).filter((x) => x.industry !== c.industry);
+  const sameIndustry = combosFor({ industry: c.industry }).filter((x) => x.service !== c.service);
+  const related = resolveRelated({ services: [service.slug], industries: [ind.slug], ...pick(service.related, ind.related) }, path).slice(0, 8);
+  const lead = firstSentence(c.lead);
+  const rest = c.lead.slice(lead.length).trim();
+  const industryWord = sentence(ind.name, false);
+  const serviceWord = sentence(service.name, true);
 
   return (
     <>
       <JsonLd data={serviceLd({ name: title, description: c.metaDescription, path, serviceType: service.name, audience: ind.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
+      <Page>
+        <Hero
+          crumbs={trail}
+          title={[`${serviceWord} for ${industryWord}.`, demo.tagline]}
+          lead={lead}
+          primary={{ label: "Start a project", href: start }}
+          secondary={{ label: "Where we start", href: "#priorities" }}
+        >
+          <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
+        </Hero>
 
-      <PairHero
-        crumbs={trail}
-        tone={tone}
-        title={[`${service.name} for`, `${ind.name}.`]}
-        lead={c.lead}
-        primary={start}
-        secondary={{ label: "Where we start", href: "#priorities" }}
-        service={service.name}
-        industry={ind.name}
-        measures={c.measures}
-      />
-      <Marquee items={c.priorities.map((x) => x.title)} tone={tone} />
+        <Block
+          id="angle"
+          title={
+            <>
+              What changes about {sentence(service.name, false, true)} <em>in {industryWord}.</em>
+            </>
+          }
+        >
+          <div className={lower.angle}>
+            <Editorial line={rest || firstSentence(c.angle[0])} body={rest ? c.angle : [c.angle[0].slice(firstSentence(c.angle[0]).length).trim(), ...c.angle.slice(1)].filter(Boolean)} />
+            <Scorecard title="What we measure" items={c.measures} />
+          </div>
+        </Block>
 
-      <Chapter id="angle" eyebrow="Why it’s different here" title={[`What changes about ${service.name}`, `in ${ind.name}.`]}>
-        <Statement body={c.angle} />
-      </Chapter>
+        <Block id="priorities" paper title={<>Where we start, <em>and what goes wrong.</em></>}>
+          <Sheet
+            label="Priorities and pitfalls"
+            views={[
+              { key: "priorities", label: "Where we start", items: c.priorities },
+              { key: "pitfalls", label: "What goes wrong", items: c.pitfalls },
+            ]}
+          />
+        </Block>
 
-      <Chapter id="priorities" eyebrow="Where we start" title={["The priorities", "that move revenue."]} light tone={tone}>
-        <Bento items={c.priorities} />
-      </Chapter>
-
-      <Chapter id="pitfalls" eyebrow="What goes wrong" title={["The mistakes", "we see most."]}>
-        <Bento items={c.pitfalls} />
-        <PillLinks
-          label="Go deeper"
-          items={[
-            { href: `/services/${service.slug}`, label: `${service.name}: the full service` },
-            { href: `/industries/${ind.slug}`, label: `Marketing for ${ind.name}` },
-            ...siblings.map((x) => ({ href: `/services/${x.service}/${x.industry}`, label: comboTitle(x) })),
+        <Questions
+          faqs={c.faqs}
+          groups={[
+            { label: "The full picture", links: [{ label: `${service.name}: the full service`, href: `/services/${service.slug}` }, { label: `Marketing for ${ind.name}`, href: `/industries/${ind.slug}` }] },
+            { label: `${service.name}, other industries`, links: sameService.map((x) => ({ label: comboTitle(x), href: `/services/${x.service}/${x.industry}` })) },
+            { label: `For ${ind.name}`, links: sameIndustry.map((x) => ({ label: comboTitle(x), href: `/services/${x.service}/${x.industry}` })) },
+            { label: "Related", links: related.map((e) => ({ label: e.title, href: e.path })) },
           ]}
         />
-      </Chapter>
 
-      <Convert stepAside tone={tone} title={["Ready when", "you are."]} text="Tell us where things stand and what needs to change. A senior strategist reads every brief and replies with a first view." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
-      <FaqList faqs={c.faqs} />
-      <RelatedRail entries={related.slice(0, 8)} />
-      <ProjectCTA />
-      <SectionDock
-        items={[
-          { id: "angle", label: "Why it’s different" },
-          { id: "priorities", label: "Priorities" },
-          { id: "pitfalls", label: "Pitfalls" },
-          { id: "faq", label: "FAQ" },
-        ]}
-        cta={start}
-      />
+        <Close title={`Tell us where ${service.name} stands today.`} body="A senior strategist reads every brief and replies with a first view." href={start} />
+      </Page>
     </>
   );
+}
+
+/** Sentence case for names in running text: acronyms and mixed-case words (SaaS, B2B) keep their capitals. */
+function sentence(name: string, capitalFirst: boolean, keepFirst = false) {
+  return name
+    .split(" ")
+    .map((w, i) => {
+      if (/[A-Z].*[A-Z]/.test(w) || /\d/.test(w)) return w;
+      if (i === 0 && (capitalFirst || keepFirst)) return capitalFirst ? w : w.toLowerCase();
+      return w.toLowerCase();
+    })
+    .join(" ");
 }
 
 /** Library links shared by the parent service and industry. */

@@ -1,0 +1,211 @@
+/*
+ * The decision pages' app material: light surfaces on the stage's warm
+ * canvas, 1px hairlines, 8px controls, one working color per app. Text a
+ * reader needs is never under 12px, and soft text keeps 4.5:1 on white.
+ */
+.app {
+  --ink: #17191d;
+  --soft: #5a5f69;
+  --faint: #6b707a;
+  --line: #e3e2dd;
+  --line-2: #eeede9;
+  --ground: #f3f2ef;
+  --card: #fff;
+  --accent: #2459d1;
+  --accent-ink: #fff;
+  --accent-soft: #eaf0fd;
+  --good: #1d6b45;
+  --good-bg: #e6f2eb;
+  --warn: #855400;
+  --warn-bg: #fbf0d9;
+  --bad: #a8261c;
+  --bad-bg: #fbe9e7;
+  --info: #2c4fa3;
+  --info-bg: #e9eefb;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}
+
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  padding: 0 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.appName {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.nav {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.nav span[data-on] {
+  color: var(--ink);
+  font-weight: 560;
+}
+.appRight {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft);
+  white-space: nowrap;
+  flex: none;
+}
+
+.mono {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 650;
+  line-height: 1;
+}
+.face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2a2c31;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 560;
+  white-space: nowrap;
+  background: var(--line-2);
+  color: #3b3f47;
+}
+.status[data-tone="good"] { background: var(--good-bg); color: var(--good); }
+.status[data-tone="warn"] { background: var(--warn-bg); color: var(--warn); }
+.status[data-tone="bad"] { background: var(--bad-bg); color: var(--bad); }
+.status[data-tone="info"] { background: var(--info-bg); color: var(--info); }
+
+/* A card on the canvas. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(23 25 29 / 0.04);
+  min-width: 0;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cardHead small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  padding: 7px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--soft);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-2);
+  vertical-align: middle;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+.soft {
+  color: var(--soft);
+}
+.small {
+  font-size: 0.75rem;
+}
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+/* Shown only where the scene has room: wide frames. */
+@container scene (max-width: 600px) {
+  .wide {
+    display: none !important;
+  }
+}
+@container scene (min-width: 601px) {
+  .narrow {
+    display: none !important;
+  }
+}

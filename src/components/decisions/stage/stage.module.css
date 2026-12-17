@@ -1,0 +1,328 @@
+/*
+ * The decision pages' product frame: a dark bar (the account and the
+ * scenes, as tabs that fill while their scene plays) over a light canvas
+ * where each scene's software works. One frame shadow, a lit top edge,
+ * nothing that glows.
+ */
+.stage {
+  --st-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --st-h: 452px;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f5f4f1;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  isolation: isolate;
+  color: #17191d;
+}
+
+/* ---- The bar ----------------------------------------------------------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 10px 14px 10px 18px;
+  background: linear-gradient(180deg, #1d2025, #17191d);
+  color: #f4f5f7;
+  border-bottom: 1px solid rgb(0 0 0 / 0.4);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 0 1 220px;
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #3a4a8c;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.idText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.idName {
+  font-size: 0.875rem;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.idLine {
+  font-size: 0.75rem;
+  color: rgb(244 245 247 / 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tabs {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  flex: 0 1 200px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 7px 14px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: rgb(244 245 247 / 0.66);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms var(--st-ease), color 200ms var(--st-ease);
+}
+.tab:hover {
+  color: #f4f5f7;
+  background: rgb(255 255 255 / 0.05);
+}
+.tab[aria-selected="true"] {
+  background: #f5f4f1;
+  color: #17191d;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 2px;
+}
+.tabLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.tabCaption {
+  max-width: 100%;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.86;
+}
+.tab[aria-selected="true"] .tabCaption {
+  color: #4b5059;
+  opacity: 1;
+}
+.track {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.1);
+  overflow: hidden;
+}
+.tab[aria-selected="true"] .track {
+  background: rgb(23 25 29 / 0.1);
+}
+.track span {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.stage[data-still] .track span {
+  transform: scaleX(0);
+}
+.stage[data-still] .tab[aria-selected="true"] .track span {
+  transform: scaleX(1);
+}
+.play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgb(244 245 247 / 0.8);
+  cursor: pointer;
+  transition: background-color 160ms var(--st-ease), color 160ms var(--st-ease);
+}
+.play:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+.play:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 0;
+}
+
+/* ---- The canvas -------------------------------------------------------- */
+.canvas {
+  position: relative;
+  display: grid;
+  height: var(--st-h);
+  overflow: hidden;
+}
+.panel {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.panel:not([data-on]) {
+  visibility: hidden;
+}
+.panel[data-on] .view {
+  animation: arrive 420ms var(--st-ease) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.view {
+  position: absolute;
+  inset: 0;
+  container: scene / size;
+  overflow: hidden;
+}
+/* Waits on its first frame until the film reaches it. */
+.panel:not([data-run]) .view *,
+.panel:not([data-run]) .view *::before,
+.panel:not([data-run]) .view *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---- The pointer ------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--st-ease);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  will-change: transform;
+}
+.stage:not([data-playing]) .cursor {
+  visibility: hidden;
+}
+.cursor svg {
+  display: block;
+}
+.ring {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(23 25 29 / 0.55);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 160ms var(--st-ease), transform 260ms var(--st-ease);
+}
+.cursor[data-pressed] .ring {
+  opacity: 1;
+  transform: scale(1);
+}
+.tally {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view *,
+  .view *::before,
+  .view *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .panel[data-on] .view {
+    animation: none;
+  }
+  .cursor {
+    display: none;
+  }
+}
+
+/* ---- Tablet and phone -------------------------------------------------- */
+@media (max-width: 980px) {
+  .identity {
+    flex-basis: 170px;
+  }
+  .tabCaption {
+    display: none;
+  }
+  .tab {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px 6px;
+  }
+}
+@media (max-width: 720px) {
+  .stage {
+    --st-h: 452px;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    min-height: 0;
+    padding: 10px 6px 8px 12px;
+  }
+  .identity {
+    flex: 1 1 0;
+  }
+  .play {
+    width: 44px;
+    height: 44px;
+  }
+  .tabs {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: stretch;
+    margin-right: 6px;
+  }
+  .tab {
+    flex: 1 1 0;
+    align-items: center;
+    padding: 0 6px 6px;
+  }
+  .tabLabel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .track {
+    left: 10px;
+    right: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .stage {
+    --st-h: 440px;
+  }
+}

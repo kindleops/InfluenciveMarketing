@@ -1,0 +1,267 @@
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  min-height: 0;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+.trigger {
+  padding: 12px 14px;
+  min-height: 0;
+  overflow: hidden;
+}
+.tTitle {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tFrom {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.tLines {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  display: grid;
+  gap: 8px;
+  color: #33373e;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.stepsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-2);
+  font-weight: 600;
+}
+.stepsCount {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+.list {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  overflow: hidden;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 8px 14px;
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 34px;
+  bottom: -6px;
+  width: 1px;
+  background: var(--line);
+}
+.sIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.sText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sLabel {
+  font-weight: 560;
+}
+.sDetail {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.sState {
+  display: grid;
+  justify-items: end;
+  padding-top: 2px;
+}
+.sState > * {
+  grid-area: 1 / 1;
+}
+.wait {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.spin {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+.spin span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: out 120ms linear var(--at) both, spin 700ms linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes out {
+  to {
+    opacity: 0;
+  }
+}
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+.record {
+  padding: 12px 14px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.rTitle {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.fields {
+  margin: 8px 0 0;
+}
+.fields > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line-2);
+}
+.fields dt {
+  font-size: 0.75rem;
+  color: var(--soft);
+  padding-top: 1px;
+}
+.fields dd {
+  margin: 0;
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  min-width: 0;
+}
+.approve {
+  padding: 10px 12px;
+}
+.rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.rule svg {
+  flex: none;
+  margin-top: 1px;
+}
+.aRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ddd6c8;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.aBtn {
+  display: inline-grid;
+  flex: none;
+}
+.aBtn > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@container scene (max-width: 860px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .trigger {
+    grid-column: 1 / -1;
+  }
+  .tLines {
+    display: none;
+  }
+}
+@container scene (max-width: 600px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: 10px;
+    gap: 8px;
+  }
+  .trigger {
+    padding: 10px 12px;
+  }
+  .tTitle {
+    margin-top: 4px;
+  }
+  .record {
+    display: none;
+  }
+  .step {
+    padding: 6px 12px;
+  }
+  .stepsHead {
+    padding: 8px 12px;
+  }
+}
