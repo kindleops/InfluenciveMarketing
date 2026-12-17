@@ -22,7 +22,7 @@ const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i,
 
 type GrowthPage = { slug: string; film: string; account: string; tabs: [string, string, string]; tool: string };
 const PAGES: GrowthPage[] = [
-  { slug: "paid-media", film: "Paid media demonstration", account: "Kestova Outfitters", tabs: ["Google Ads", "Ads Manager", "GA4"], tool: "What can you pay for a click?" },
+  { slug: "paid-media", film: "Paid media demonstration", account: "Kestova Outfitters", tabs: ["Google Ads", "Ads Manager", "GA4 and Looker"], tool: "What can you pay for a click?" },
   { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?" },
   { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?" },
   { slug: "marketing-analytics", film: "Marketing analytics demonstration", account: "Arvenna Cycles", tabs: ["BigQuery", "Looker Studio", "Attribution"], tool: "Who gets the credit?" },
@@ -239,3 +239,83 @@ for (const p of PAGES) {
     }
   });
 }
+
+/* Round-two rules for the family: the hero reads as one block above the
+   fold, the onward guide sits with the other reading, no reader-facing text
+   on a phone is drawn under 12px, and the email film shows Postmaster
+   Tools as it is now (compliance status; the reputation dashboards are
+   retired). */
+test.describe("growth pages: hero, reading, phone text", () => {
+  for (const p of PAGES) {
+    test(`${p.slug}: a two-line headline, its lead beside it, and the whole film above the fold at 1440`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await open(page, `/services/${p.slug}`);
+      const m = await page.evaluate(() => {
+        const h1 = document.querySelector("h1")!;
+        const lead = h1.nextElementSibling!.getBoundingClientRect();
+        const r = h1.getBoundingClientRect();
+        return { lines: Math.round(r.height / parseFloat(getComputedStyle(h1).lineHeight)), words: h1.innerText.trim().split(/\s+/).length, leadTop: lead.top, h1Bottom: r.bottom, film: document.querySelector("#demo")!.getBoundingClientRect().bottom };
+      });
+      expect(m.lines).toBe(2);
+      expect(m.words).toBeLessThanOrEqual(9);
+      expect(m.leadTop).toBeLessThan(m.h1Bottom);
+      expect(m.film).toBeLessThanOrEqual(900);
+    });
+
+    test(`${p.slug}: how to choose a partner is under Keep reading, not left under the fit list`, async ({ page }) => {
+      await open(page, `/services/${p.slug}`);
+      const href = 'a[href="/guides/how-to-choose-a-marketing-agency"]';
+      await expect(page.locator(`#scope ${href}`)).toHaveCount(0);
+      await expect(page.locator(`#more ${href}`)).toHaveCount(1);
+    });
+
+    for (const width of [320, 390]) {
+      test(`${p.slug}: every act's words are at least 12px on a ${width}px phone`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await open(page, `/services/${p.slug}`);
+        const f = film(page, p);
+        await f.scrollIntoViewIfNeeded();
+        for (const tab of await f.getByRole("tab").all()) {
+          await tab.click();
+          await page.waitForTimeout(300);
+          const small = await f.getByRole("tabpanel").evaluate((panel) => {
+            const out: string[] = [];
+            const clip = panel.getBoundingClientRect();
+            const walk = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+            for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+              const el = n.parentElement!;
+              const cs = getComputedStyle(el);
+              if (cs.visibility === "hidden" || cs.display === "none") continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              const r = range.getBoundingClientRect();
+              if (!n.textContent!.trim() || r.width === 0 || r.bottom <= clip.top || r.top >= clip.bottom || r.right <= clip.left || r.left >= clip.right) continue;
+              // Rendered size: the computed size times any scale on the way up
+              // (a drawing's viewBox, or a transform on an ancestor).
+              const svg = el instanceof SVGGraphicsElement ? el.getScreenCTM() : null;
+              const scale = svg ? Math.abs(svg.d) : el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1;
+              const px = parseFloat(cs.fontSize) * scale;
+              // A logo's letter is a mark, not words; under 11.5 allows for rounding.
+              if (el.hasAttribute("data-glyph")) continue;
+              if (px < 11.5) out.push(`${px.toFixed(1)}px: ${n.textContent!.trim().slice(0, 40)}`);
+            }
+            return out;
+          });
+          expect(small, small.join("\n")).toEqual([]);
+        }
+      });
+    }
+  }
+
+  test("email: Postmaster Tools shows compliance status, not the retired reputation dashboard", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/services/email-marketing");
+    const f = film(page, PAGES[4]);
+    await f.getByRole("tab", { name: /Deliverability/ }).click();
+    const panel = f.getByRole("tabpanel");
+    await expect(panel).toContainText("Compliance status");
+    await expect(panel).toContainText("meets Gmail’s sender requirements");
+    await expect(page.locator("main")).not.toContainText(/reputation/i);
+  });
+});
