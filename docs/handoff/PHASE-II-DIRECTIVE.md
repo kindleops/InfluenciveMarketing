@@ -983,3 +983,41 @@ It amends §J: §J removes noise; this keeps the ambition.
 section; the four benchmarks are finished against it; recordings go to the founder before any
 propagation. Copy on public pages states no commercial terms (minimum terms, retainer lengths,
 prices, timelines, guarantees) that the founder has not approved.
+
+
+## L. 17 Dec 2026: founder review of the four benchmarks (governing; supersedes the benchmark direction in §J/§K where they conflict)
+
+The founder reviewed the round-3 benchmarks and rejected the direction ("back to the drawing
+board"). Points, in the founder's order, paraphrased:
+
+1. **Market.** The business is in the United States. The site speaks to US buyers: US dollars,
+   US spelling, US cities and businesses in every example. No UK settings, pounds or UK spelling.
+2. **Homepage.** It got worse than the original. Start again from the original homepage
+   (the version before the Phase II redesigns) and improve it:
+   - the "Built with" logos move again (the marquee), as before;
+   - "Watch the work move between your tools" plays as it did originally: a visible cursor
+     clicking and dragging through each app, flow after flow (ecommerce, then sales, and so on),
+     a little faster than the original but never rushed, and it does not stop after one flow;
+   - every app screen looks like the real product: Shopify with real product images (the
+     linen duvet cover, sheet set, pillowcase pair), Stripe, the agent run, QuickBooks, Gmail,
+     Slack (with its real mark), Typeform, Google Calendar and the rest; motion within each;
+   - "Every team has a system" must not be static cards: interactive and animated;
+   - the back-end section ("APIs, data and jobs that stay up…") and "From scattered threads to
+     one system people log into" must be interactive and in motion, not static;
+   - "Build. Automate. Grow." is acceptable but can be better.
+3. **No example-data captions.** Remove "Example data. X is a fictional company" lines and similar
+   disclaimers from the benchmark pages. Demonstrations remain product demonstrations: they are
+   never presented as a real client's results, and no fictional client is quoted or claimed.
+4. **SEO page.** Underwhelming: one result moving up one place in a grey panel, green accents,
+   paper sheets that shuffle. It must be rethought as a genuinely impressive search product.
+5. **Industry and solution pages.** Every service applies to every industry. An industry page
+   presents the full offer for that industry (website, SEO, paid media, automation, AI agents,
+   apps and the rest), each linking on to that service for that industry; solution pages work
+   the same way. The hospitality page built as one hotel's booking widget is wrong: it reads as
+   a bed and breakfast and narrows the offer.
+6. The founder has skills and plugins for removing generic AI patterns from design and copy;
+   they are not installed in the cloud session and should be used once available.
+
+**What this stops:** the round-3 benchmark pages are not approved and nothing propagates.
+**What it starts:** the homepage rebuilt from the original with the points above; new concepts
+for the SEO page and for the industry/solution pages, agreed with the founder before building.
