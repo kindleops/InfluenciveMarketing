@@ -1,96 +1,58 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { RelatedRail } from "@/components/landing/Landing";
-import { SectionDock } from "@/components/landing/SectionDock";
-import { JsonLd } from "@/components/seo/blocks";
-import { BackendFlagship } from "@/components/stage3/backend-engineering/BackendFlagship";
-import { archivo, plexMono, schibsted } from "@/components/stage3/fonts";
-import "@/components/stage3/tokens.css";
-import { WORK_KIND, workForService, workName } from "@/content/work";
-import { DISCIPLINE_NEED } from "@/seo/accents";
-import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
-import { answersForService, resolveRelated, serviceBySlug } from "@/seo/registry";
-import { pageMetadata } from "@/seo/site";
-import s from "./page.module.css";
+import { BackendDemo } from "@/components/bench/eng/backend/Demo";
+import { Load } from "@/components/bench/eng/backend/Feature";
+import { ServiceBench, benchMetadata } from "@/components/bench/eng/ServiceBench";
 
 /*
- * /services/backend-development: the back-end engineering flagship
- * (reviewed at /preview/backend-engineering) in place of the shared service
- * template. Every other service still renders from services/[slug]; this
- * static segment only takes this one URL, and its [industry] child keeps
- * /services/backend-development/<industry> on the shared combo page.
+ * /services/backend-development, built to the SEO benchmark (see
+ * ServiceBench): the hero is a food marketplace's orders API through three
+ * production moments (a retried checkout that still makes one order, a CRM
+ * outage the queue absorbs, a migration on a large table with the store
+ * open), then a small capacity model of the same service to push load at.
  *
- * Kept from the template: the registry's metadata and canonical, the
- * Service, BreadcrumbList and FAQPage JSON-LD (the FAQ is the registry's,
- * shown in the flagship's own form), the visible breadcrumb trail, Start
- * links carrying ?need=, the links to our own products, the section dock,
- * "Keep reading" (with the answers the template listed separately) and the
- * shared close, ProjectCTA.
- *
- * Restore the template for this URL by deleting this folder: services/[slug]
- * renders it again.
+ * This static segment takes /services/backend-development from
+ * services/[slug]; its [industry] child keeps the industry pages on the
+ * shared combo page. Delete this folder to restore the template here.
  */
+
 const SLUG = "backend-development";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const p = serviceBySlug(SLUG);
-  if (!p) return {};
-  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/services/${p.slug}` });
+export function generateMetadata() {
+  return benchMetadata(SLUG);
 }
 
-export default function BackendDevelopment() {
-  const p = serviceBySlug(SLUG);
-  if (!p) notFound();
-  const path = `/services/${p.slug}`;
-  const start = { label: "Start a project", href: `/start?need=${DISCIPLINE_NEED[p.discipline]}` };
-  const trail = [
-    { name: "Services", path: "/services" },
-    { name: p.name, path },
-  ];
-  const work = workForService(p.slug).map((w) => ({ label: `${workName(w)} (${WORK_KIND[w.kind].label.toLowerCase()})`, href: `/work/${w.slug}` }));
-  // One list of onward reading: the registry's related pages, then any
-  // answer the template showed in its separate "Questions buyers ask first".
-  const answers = answersForService(p.slug).map((a) => a.slug);
-  const related = resolveRelated({ ...p.related, answers: [...new Set([...(p.related.answers ?? []), ...answers])] }, path);
-
+export default function BackendDevelopmentPage() {
   return (
-    <>
-      <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <div className={`s3-root ${archivo.variable} ${schibsted.variable} ${plexMono.variable}`}>
-        <BackendFlagship
-          shell="site"
-          start={start.href}
-          crumbs={trail}
-          lower={{
-            faqs: p.faqs,
-            fit: p.fit,
-            terms: [
-              { label: "Shape", value: p.engagement.model },
-              { label: "Length", value: p.engagement.duration },
-              { label: "Team", value: p.engagement.team },
-            ],
-            work,
-          }}
-        />
-      </div>
-      <RelatedRail entries={related} />
-      <p className={`container ${s.more}`}>
-        <Link href="/answers">All answers</Link>
-      </p>
-      <ProjectCTA />
-      <SectionDock
-        items={[
-          { id: "be-run", label: "See it work" },
-          { id: "be-parts", label: "Included" },
-          { id: "be-engage", label: "Process" },
-          { id: "be-fit", label: "Fit" },
-          { id: "faq", label: "FAQ" },
-        ]}
-        cta={start}
-      />
-    </>
+    <ServiceBench
+      spec={{
+        slug: SLUG,
+        h1: ["The part nobody sees.", "Until it breaks."],
+        lead: "APIs, data and queues that stay correct when a request arrives twice or a vendor goes down.",
+        aside: { label: "Push traffic at it", href: "#load" },
+        demo: <BackendDemo />,
+        feature: <Load />,
+        light: "cobalt",
+        scope: {
+          ground: "cool",
+          lead: "The pieces of a back end, each designed for the day something fails.",
+          areas: [
+            { title: "APIs", text: "REST or GraphQL with versioning, validation and idempotent writes, documented with OpenAPI.", items: ["REST", "GraphQL", "OpenAPI"] },
+            { title: "Data", text: "Postgres schemas, indexes and migrations that run with the product live.", items: ["Postgres", "Migrations", "Backfills"] },
+            { title: "Queues and jobs", text: "Background work with retries, backoff and a dead-letter queue, so a slow vendor never blocks a user.", items: ["Queues", "Retries", "Scheduled jobs"] },
+            { title: "Integrations", text: "Payments, CRMs and partner APIs behind adapters, with webhooks verified and replayable.", items: ["Webhooks", "Payments", "CRM sync"] },
+            { title: "Security", text: "Authentication, roles and secrets handled once, at the edge of the system.", items: ["Auth", "Roles", "Secrets", "Audit logs"] },
+            { title: "Operating it", text: "Logs, traces, alerts and capacity rules, written down in a runbook your team owns.", items: ["Tracing", "Alerts", "Autoscaling", "Runbooks"] },
+          ],
+        },
+        notFor: [
+          "A back end with no product or front end to serve yet.",
+          <>
+            Connecting two SaaS tools with no custom logic. That is <Link href="/services/workflow-automation">workflow automation</Link>.
+          </>,
+          "Skipping tests and monitoring to ship sooner.",
+        ],
+        close: { title: "Tell us what keeps breaking.", lead: "Duplicate orders, a slow report, a dropped sync. We reply with where we would look first." },
+      }}
+    />
   );
 }
