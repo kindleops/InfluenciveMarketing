@@ -41,6 +41,8 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
   const [playing, setPlaying] = useState(true);
   const [still, setStill] = useState(false);
   const [seen, setSeen] = useState(false);
+  // Set once the map has hydrated and read the visitor's motion setting.
+  const [ready, setReady] = useState(false);
   const [token, setToken] = useState(0);
   // How many times each moment has come on: its view remounts each time, so its sequence starts again.
   const [shows, setShows] = useState(() => moments.map(() => 0));
@@ -58,6 +60,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
     const set = () => {
       setStill(q.matches);
       if (q.matches) setPlaying(false);
+      setReady(true);
     };
     set();
     q.addEventListener("change", set);
@@ -161,6 +164,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
         ref={root}
         className={s.map}
         data-map=""
+        data-ready={ready ? "" : undefined}
         data-playing={playing && !still ? "" : undefined}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") held.current.hover = true;
@@ -196,7 +200,7 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
             ))}
           </div>
           {!still && (
-            <button type="button" className={s.toggle} data-toggle="" aria-pressed={!playing} onClick={() => setPlaying((p) => !p)}>
+            <button type="button" className={s.toggle} data-toggle="" onClick={() => setPlaying((p) => !p)}>
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                 {playing ? <path d="M4 2.5v9M10 2.5v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /> : <path d="M4 2.2v9.6L11.6 7z" fill="currentColor" />}
               </svg>
