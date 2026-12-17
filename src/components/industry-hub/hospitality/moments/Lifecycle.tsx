@@ -68,7 +68,7 @@ export function Lifecycle() {
 
         <div className={s.preview}>
           <div className={`${s.mail} ${m.out}`} style={at(1800, 200)} aria-hidden="true">
-            <p className={s.subject}>Thank you for staying with us at Wrenmoor House</p>
+            <p className={s.subject}>Thank you for staying with us in Charleston</p>
             <p className={s.body}>We hope Charleston treated you well. We&rsquo;ve kept your notes, so at any of our hotels a quiet room and a late supper without shellfish will be ready before you ask.</p>
           </div>
           <div className={`${s.mail} ${m.swap}`} style={at(1900, 380)}>
