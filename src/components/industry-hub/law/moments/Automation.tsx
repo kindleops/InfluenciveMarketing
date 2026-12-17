@@ -56,7 +56,7 @@ export function Automation() {
                 Signed 3:14 pm
               </span>
             </div>
-            <div className={s.card} data-extra="">
+            <div className={s.card}>
               <b>Paul S.</b>
               <span>Employment · unpaid wages · Dayton</span>
             </div>

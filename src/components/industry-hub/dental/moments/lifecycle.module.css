@@ -37,6 +37,7 @@
   .big { font-size: 1.1875rem; }
   .times span { min-height: 32px; }
   .side { border-left: 0; border-top: 1px solid rgb(28 43 39 / 0.1); padding: 8px 12px; flex-direction: row; gap: 10px; }
-  .sh, .note, .stat:not(.key), .by, .visit, .cta { display: none; }
+  .sh, .note, .stat:not(.key), .by { display: none; }
+  .cta { min-height: 32px; }
   .stat { flex: 1; }
 }

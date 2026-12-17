@@ -41,5 +41,6 @@
   .list::before { content: "5 consultations tomorrow"; font-size: 0.75rem; color: var(--u-soft); }
   .mail { padding: 10px 12px; gap: 6px; }
   .letter { padding: 12px 14px; }
-  .p:last-child, .where { display: none; }
+  .p:last-child { display: none; }
+  .where { margin-top: 8px; padding: 8px 10px; }
 }
