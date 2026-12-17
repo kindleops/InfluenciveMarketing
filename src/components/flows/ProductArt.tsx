@@ -22,7 +22,7 @@ export function ProductArt({ kind, size = 44, className }: { kind: ProductKind; 
   const id = useId().replace(/:/g, "");
   const g = (k: string) => `${id}${k}`;
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <svg className={className} width={size} height={size} viewBox="0 0 96 96" aria-hidden="true" focusable="false" data-product={kind}>
       <defs>
         <linearGradient id={g("bg")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f4f1ec" />
