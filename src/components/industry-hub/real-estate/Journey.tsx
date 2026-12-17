@@ -9,7 +9,7 @@ import s from "./journey.module.css";
  * first search to the closing table, seven months later. Each month holds
  * what reached the buyer and what the buyer did, and which part of the
  * work it came from, so the closing is credited to where it started. The
- * visitor steps through the months. Brackwater Realty and the buyer are
+ * visitor steps through the months. Vennholt Realty and the buyer are
  * fictional.
  */
 
@@ -22,7 +22,7 @@ const MONTHS: { m: string; touches: Touch[] }[] = [
   { m: "Mar", touches: [{ what: "Signed in at the Dahlia St open house", by: "Agent", person: true }, { what: "Thank-you text the next morning", by: "Automation" }] },
   { m: "Apr", touches: [{ what: "Forest St alert at 7:00 am", by: "Email" }, { what: "Asked the listing chat at 10:42 pm; tour booked", by: "AI agent" }, { what: "Toured with Maya on Saturday", by: "Agent", person: true }] },
   { m: "May", touches: [{ what: "Offer accepted, deadlines tracked", by: "Transaction app" }, { what: "Inspection resolution signed and filed", by: "Automation" }] },
-  { m: "Jun", touches: [{ what: "Closed on Thu, Jun 3", by: "Agent", person: true }, { what: "Credited to the saved search from November", by: "Analytics" }] },
+  { m: "Jun", touches: [{ what: "Closed on Thu, Jun 4", by: "Agent", person: true }, { what: "Credited to the saved search from November", by: "Analytics" }] },
 ];
 
 export function Journey() {
@@ -32,9 +32,9 @@ export function Journey() {
   return (
     <article ref={ref} className={s.j} data-stage={state} aria-label="One buyer's record">
       <header className={s.head}>
-        <p className={s.house}>Jordan K. · Brackwater client record</p>
+        <p className={s.house}>Jordan K. · Vennholt client record</p>
         <p className={s.count}>
-          First touch <b>Nov 2026</b> · closed <b>Jun 2027</b>
+          First touch <b>Nov 2025</b> · closed <b>Jun 2026</b>
         </p>
       </header>
       <div className={s.months} role="group" aria-label="Month">

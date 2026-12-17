@@ -2,14 +2,14 @@ import { Done, Ic, Mono } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./agent.module.css";
 
 /*
  * An AI agent for a brokerage: the chat on a listing page at night. A
  * buyer asks whether the area suits a family; the agent answers with what
  * is nearby, never with who lives there, as fair housing requires, and
- * books a private tour on the listing agent's calendar. Brackwater Realty
+ * books a private tour on the listing agent's calendar. Vennholt Realty
  * and everyone here are fictional.
  */
 
@@ -17,7 +17,7 @@ export function Agent() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <section className={s.listing} aria-hidden="true">
-        <House className={s.photo} siding="#e6e1d8" trim="#1f2326" roof="flat" light="dusk" />
+        <Photo className={s.photo} shot="modern-dusk" />
         <div className={s.lBody}>
           <p className={s.lPrice}>$849,000</p>
           <p className={s.lFacts}>3 bd · 3 ba · 2,020 sq ft · Forest St, Park Hill</p>

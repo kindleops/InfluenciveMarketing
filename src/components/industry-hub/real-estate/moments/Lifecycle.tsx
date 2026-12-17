@@ -3,7 +3,7 @@ import u from "../../shared-b/ui.module.css";
 import { Tally } from "../../ServiceMap";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./lifecycle.module.css";
 
 /*
@@ -11,14 +11,14 @@ import s from "./lifecycle.module.css";
  * search it matches gets it before the portals do, and buyers who saved a
  * home that just dropped in price hear about that instead. Sent from the
  * brokerage's own list, so the relationship stays with the brokerage.
- * Brackwater Realty and its listings are fictional.
+ * Vennholt Realty and its listings are fictional.
  */
 
 export function Lifecycle() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <div className={s.side}>
-        <p className={s.sh}>Today&rsquo;s alerts · Tue, Apr 20</p>
+        <p className={s.sh}>Today&rsquo;s alerts · Tue, Apr 21</p>
         <div className={`${s.alert} ${m.mark}`} data-on="" style={at(300, 300, { "--mark-from": "#fff" })}>
           <span className={s.aT}>
             <b>New listing · Forest St</b>
@@ -57,11 +57,11 @@ export function Lifecycle() {
       </div>
       <section className={`${s.mail} ${m.rise}`} style={at(700, 460)}>
         <p className={s.meta}>
-          <Ic n="mail" size={13} /> Brackwater Realty · New in Park Hill, 3 bd on Forest St
+          <Ic n="mail" size={13} /> Vennholt Realty · New in Park Hill, 3 bd on Forest St
         </p>
         <div className={s.sheet}>
-          <p className={s.logo}>Brackwater</p>
-          <House className={s.photo} siding="#e6e1d8" trim="#1f2326" roof="flat" />
+          <p className={s.logo}>Vennholt</p>
+          <Photo className={s.photo} shot="modern" />
           <p className={s.price}>$849,000 · Forest St</p>
           <p className={s.facts}>3 bd · 3 ba · 2,020 sq ft · listed this morning</p>
           <p className={s.why}>You saved Park Hill with 3+ beds up to $850,000. This one matches.</p>

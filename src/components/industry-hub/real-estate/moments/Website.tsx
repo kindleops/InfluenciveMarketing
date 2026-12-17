@@ -3,29 +3,29 @@ import u from "../../shared-b/ui.module.css";
 import { Tally } from "../../ServiceMap";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./website.module.css";
 
 /*
  * Website & home search for a brokerage: the search on its own site, not a
  * portal's. A buyer narrows Park Hill to three bedrooms, saves a home and
  * the search, and is told new matches will come by email; the brokerage
- * now owns the conversation. Brackwater Realty and its listings are
+ * now owns the conversation. Vennholt Realty and its listings are
  * fictional; no street number is given.
  */
 
 const HOMES = [
-  { street: "Dahlia St", price: "$829,000", facts: "4 bd · 2 ba · 2,180 sq ft", siding: "#c9b79c", trim: "#3a3430", roof: "gable" as const, pin: { x: 30, y: 38 } },
-  { street: "Krameria St", price: "$765,000", facts: "3 bd · 2 ba · 1,640 sq ft", siding: "#8d9aa3", trim: "#2c3238", roof: "hip" as const, pin: { x: 62, y: 28 } },
-  { street: "Forest St", price: "$849,000", facts: "3 bd · 3 ba · 2,020 sq ft", siding: "#e6e1d8", trim: "#1f2326", roof: "flat" as const, pin: { x: 48, y: 66 } },
-  { street: "Glencoe St", price: "$699,000", facts: "2 bd · 1 ba · 1,120 sq ft", siding: "#b9a48d", trim: "#4a3a2e", roof: "gable" as const, pin: { x: 74, y: 56 }, out: true },
+  { street: "Dahlia St", price: "$829,000", facts: "4 bd · 2 ba · 2,180 sq ft", shot: "bungalow" as const, pin: { x: 30, y: 38 } },
+  { street: "Krameria St", price: "$765,000", facts: "3 bd · 2 ba · 1,640 sq ft", shot: "tudor" as const, pin: { x: 62, y: 28 } },
+  { street: "Forest St", price: "$849,000", facts: "3 bd · 3 ba · 2,020 sq ft", shot: "modern" as const, pin: { x: 48, y: 66 } },
+  { street: "Glencoe St", price: "$699,000", facts: "2 bd · 1 ba · 1,120 sq ft", shot: "painted" as const, pin: { x: 74, y: 56 }, out: true },
 ];
 
 export function Website() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <header className={u.bar}>
-        <span className={s.logo}>Brackwater</span>
+        <span className={s.logo}>Vennholt</span>
         <span className={`${u.nav} ${s.nav}`}>
           <span data-on="">Buy</span>
           <span>Sell</span>
@@ -52,7 +52,7 @@ export function Website() {
         <ul className={s.list}>
           {HOMES.map((h, i) => (
             <li key={h.street} className={`${s.home} ${h.out ? m.out : ""}`} style={h.out ? at(750, 300) : undefined}>
-              <House className={s.photo} siding={h.siding} trim={h.trim} roof={h.roof} />
+              <Photo className={s.photo} shot={h.shot} eager />
               {i === 0 ? (
                 <span className={s.heart} {...cue(1900)}>
                   <span className={m.press} style={at(1900)}>

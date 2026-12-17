@@ -9,7 +9,7 @@ import s from "./automation.module.css";
  * The inquiry is read for timing, budget and areas, matched to listings,
  * routed to an agent who covers the area, texted within minutes, and put
  * on a plan that lasts as long as a home search does. One inquiry runs
- * through it here. Brackwater Realty and the buyer are fictional.
+ * through it here. Vennholt Realty and the buyer are fictional.
  */
 
 const STEPS = [
@@ -53,7 +53,7 @@ export function Automation() {
           <p className={s.rh}>This run</p>
           <p className={s.who}>
             <b>Sam R.</b>
-            <small>Thu, Apr 22 · 8:12 am</small>
+            <small>Thu, Apr 23 · 8:12 am</small>
           </p>
           <dl className={s.read}>
             <div>
@@ -70,10 +70,10 @@ export function Automation() {
             </div>
           </dl>
           <p className={`${s.sms} ${m.rise}`} style={at(1900)}>
-            &ldquo;Hi Sam, it&rsquo;s Maya at Brackwater. Krameria St just came down in price. Want homes like it as they list?&rdquo;
+            &ldquo;Hi Sam, it&rsquo;s Maya at Vennholt. Krameria St just came down in price. Want homes like it as they list?&rdquo;
           </p>
           <p className={`${s.next} ${m.rise}`} style={at(2500)}>
-            Next touch: market note, Sat, May 1
+            Next touch: market note, Sat, May 2
           </p>
         </div>
       </div>

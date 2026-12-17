@@ -18,7 +18,7 @@ import { Website } from "./moments/Website";
  * work is built for that timeline: an owned search and list instead of
  * rented portal leads, follow-up that lasts, and reporting on closings.
  *
- * Every moment is set inside one fictional brokerage, Brackwater Realty in
+ * Every moment is set inside one fictional brokerage, Vennholt Realty in
  * Denver, and most follow the Forest St listing in Park Hill. Listings are
  * drawn in code and carry no street numbers. No figure here is a result.
  */
@@ -26,7 +26,7 @@ import { Website } from "./moments/Website";
 export const realEstateHub: IndustryHub = {
   industry: "real-estate",
   label: "Real estate",
-  title: ["A home search runs for months.", "Be the brokerage still there at the end."],
+  title: ["Buyers look for months.", "Be there at the offer."],
   lead: "Websites, home search, neighborhood content, paid media, AI agents, CRM automation and listing email for brokerages and teams, measured on closings.",
   className: t.realEstate,
   ambient: <Ambient kind="dusk" />,

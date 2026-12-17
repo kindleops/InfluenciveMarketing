@@ -9,16 +9,16 @@ import s from "./apps.module.css";
  * the agent, the buyer and the coordinator. The contract's deadlines are
  * the spine; a signed inspection resolution comes back from e-signature,
  * is filed, marks its deadline met and tells the lender and title company,
- * with no one retyping it. Brackwater Realty and everyone here are
+ * with no one retyping it. Vennholt Realty and everyone here are
  * fictional.
  */
 
 const DEADLINES = [
-  { what: "Under contract", when: "Mon, May 3", state: "done" },
-  { what: "Inspection resolution", when: "Mon, May 10", state: "now" },
-  { what: "Appraisal", when: "Fri, May 21", state: "next" },
-  { what: "Loan terms", when: "Tue, May 25", state: "next" },
-  { what: "Closing", when: "Thu, Jun 3", state: "next" },
+  { what: "Under contract", when: "Mon, May 4", state: "done" },
+  { what: "Inspection resolution", when: "Mon, May 11", state: "now" },
+  { what: "Appraisal", when: "Fri, May 22", state: "next" },
+  { what: "Loan terms", when: "Tue, May 26", state: "next" },
+  { what: "Closing", when: "Thu, Jun 4", state: "next" },
 ];
 
 const LOG = [
@@ -32,7 +32,7 @@ export function Apps() {
   return (
     <div className={`${u.app} ${s.app}`}>
       <header className={u.bar}>
-        <span className={s.logo}>Brackwater</span>
+        <span className={s.logo}>Vennholt</span>
         <span className={s.deal}>Forest St · Jordan K., buyer</span>
         <span className={`${u.push} ${s.people}`}>
           <Mono name="Maya Brandvold" tint="#dfe9e4" ink="#24493f" size={24} />

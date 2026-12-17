@@ -2,22 +2,22 @@ import { Ic } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./brand.module.css";
 
 /*
  * Brand & social for a brokerage: the identity where buyers meet it (the
  * yard sign on the lawn, the colors and the wordmark) and the brokerage's
  * own feed, where a new listing post is laid into the grid in the same
- * system and scheduled. Brackwater Realty is fictional.
+ * system and scheduled. Vennholt Realty is fictional.
  */
 
 const GRID = [
-  { siding: "#a8644a", trim: "#2f2a27", roof: "gable" as const, light: "dusk" as const, tag: "Sold" },
-  { siding: "#8d9aa3", trim: "#2c3238", roof: "hip" as const, light: "day" as const, tag: "Price change" },
-  { siding: "#c9b79c", trim: "#3a3430", roof: "gable" as const, light: "day" as const, tag: "Open Sat" },
-  { siding: "#d8cdb9", trim: "#3a3a3a", roof: "flat" as const, light: "dusk" as const, tag: "Sold" },
-  { siding: "#9c8e7a", trim: "#2b2f33", roof: "hip" as const, light: "day" as const, tag: "Park Hill guide" },
+  { shot: "bungalow-late" as const, tag: "Sold" },
+  { shot: "tudor" as const, tag: "Price change" },
+  { shot: "painted" as const, tag: "Open Sat" },
+  { shot: "tudor-late" as const, tag: "Sold" },
+  { shot: "bungalow" as const, tag: "Park Hill guide" },
 ];
 
 export function Brand() {
@@ -27,7 +27,7 @@ export function Brand() {
         <div className={s.sign} aria-hidden="true">
           <span className={s.post} />
           <span className={s.board}>
-            <span className={s.word}>Brackwater</span>
+            <span className={s.word}>Vennholt</span>
             <span className={s.rule} />
             <span className={s.forSale}>For sale</span>
             <span className={s.agent}>Maya Brandvold · (720) 555-0182</span>
@@ -51,24 +51,24 @@ export function Brand() {
         <header className={s.fh}>
           <span className={s.avatar}>B</span>
           <span>
-            <b>brackwaterrealty</b>
+            <b>vennholtrealty</b>
             <small>Denver homes, by the people who sell them</small>
           </span>
         </header>
         <div className={s.grid}>
           <figure className={`${s.tile} ${s.new} ${m.pop}`} style={at(900, 500)} {...cue(850)}>
-            <House className={s.photo} siding="#e6e1d8" trim="#1f2326" roof="flat" />
+            <Photo className={s.photo} shot="modern" />
             <figcaption>Just listed · Forest St</figcaption>
           </figure>
           {GRID.map((g, i) => (
             <figure key={i} className={s.tile}>
-              <House className={s.photo} siding={g.siding} trim={g.trim} roof={g.roof} light={g.light} />
+              <Photo className={s.photo} shot={g.shot} />
               <figcaption>{g.tag}</figcaption>
             </figure>
           ))}
         </div>
         <p className={`${s.sched} ${m.rise}`} style={at(1900)}>
-          <Ic n="cal" size={13} /> Scheduled · Instagram and Facebook · Tue, Apr 20, 8:00 am
+          <Ic n="cal" size={13} /> Scheduled · Instagram and Facebook · Tue, Apr 21, 8:00 am
         </p>
       </section>
     </div>

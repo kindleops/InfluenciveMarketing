@@ -9,7 +9,7 @@ import s from "./analytics.module.css";
  * Analytics and conversion for a brokerage: the last twelve months of
  * closings traced back to where each client first came from, however long
  * ago that was, with the months it took and the commission it earned. Beside
- * it, a test on the listing page's main button. Brackwater Realty and its
+ * it, a test on the listing page's main button. Vennholt Realty and its
  * figures are fictional; none of them is a result.
  */
 
@@ -26,9 +26,9 @@ export function Analytics() {
     <div className={`${u.app} ${s.app}`}>
       <header className={u.bar}>
         <span className={u.brand}>
-          <Ic n="chart" size={15} /> Brackwater · Reports
+          <Ic n="chart" size={15} /> Vennholt · Reports
         </span>
-        <span className={`${u.push} ${s.range}`}>Closed May 2026 to Apr 2027 · by first source</span>
+        <span className={`${u.push} ${s.range}`}>Closed May 2025 to Apr 2026 · by first source</span>
       </header>
       <div className={s.body}>
         <section className={s.table}>

@@ -2,7 +2,7 @@ import { Ic } from "../../shared-b/atoms";
 import u from "../../shared-b/ui.module.css";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./paid.module.css";
 
 /*
@@ -10,7 +10,7 @@ import s from "./paid.module.css";
  * special ad category, so age, gender and narrow location targeting lock
  * as it is chosen, and the campaign is built to reach by the listing and
  * the creative instead. The ad carries the brokerage name and the equal
- * housing line. Brackwater Realty is fictional.
+ * housing line. Vennholt Realty is fictional.
  */
 
 const LOCKS = [
@@ -25,7 +25,7 @@ export function Paid() {
     <div className={`${u.app} ${s.app}`}>
       <header className={u.bar}>
         <span className={u.brand}>Ads Manager</span>
-        <span className={s.crumb}>Brackwater Realty · Just listed, Forest St</span>
+        <span className={s.crumb}>Vennholt Realty · Just listed, Forest St</span>
         <span className={`${u.push} ${s.goal}`}>Goal: tour requests</span>
       </header>
       <div className={s.body}>
@@ -74,7 +74,7 @@ export function Paid() {
             <p className={s.page}>
               <span className={s.avatar}>B</span>
               <span>
-                <b>Brackwater Realty</b>
+                <b>Vennholt Realty</b>
                 <small>Sponsored</small>
               </span>
             </p>
@@ -82,26 +82,26 @@ export function Paid() {
             <div className={s.track}>
               <div className={`${s.slides} ${s.slide}`} style={at(1800, 600)}>
                 <figure>
-                  <House className={s.photo} siding="#e6e1d8" trim="#1f2326" roof="flat" />
+                  <Photo className={s.photo} shot="modern" />
                   <figcaption>
                     <b>$849,000</b> 3 bd · 3 ba
                   </figcaption>
                 </figure>
                 <figure>
-                  <House className={s.photo} siding="#e6e1d8" trim="#1f2326" roof="flat" light="dusk" />
+                  <Photo className={s.photo} shot="modern-dusk" />
                   <figcaption>
                     <b>Open Sat 11 to 1</b> Book a tour
                   </figcaption>
                 </figure>
                 <figure>
-                  <House className={s.photo} siding="#c9b79c" trim="#3a3430" roof="gable" />
+                  <Photo className={s.photo} shot="bungalow" />
                   <figcaption>
                     <b>More in Park Hill</b> 9 homes
                   </figcaption>
                 </figure>
               </div>
             </div>
-            <p className={s.ehl}>Brackwater Realty · Equal Housing Opportunity</p>
+            <p className={s.ehl}>Vennholt Realty · Equal Housing Opportunity</p>
           </div>
         </section>
       </div>

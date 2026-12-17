@@ -4,7 +4,7 @@ import u from "../../shared-b/ui.module.css";
 import { Tally } from "../../ServiceMap";
 import { at, cue } from "../../cue";
 import m from "../../motion.module.css";
-import { House } from "../House";
+import { Photo } from "../Photo";
 import s from "./search.module.css";
 
 /*
@@ -12,7 +12,7 @@ import s from "./search.module.css";
  * what Park Hill is like. The AI answer cites the brokerage's own guide,
  * and the office sits in the map results below. Beside it, the guide
  * itself, written about streets, homes and parks (never about who lives
- * there), with the saved searches it has started. Brackwater Realty is
+ * there), with the saved searches it has started. Vennholt Realty is
  * fictional.
  */
 
@@ -20,9 +20,9 @@ export function Search() {
   return (
     <div className={`${u.app} ${s.wrap}`}>
       <article className={`${s.guide} ${m.rise}`} style={at(100, 460)}>
-        <House className={s.photo} siding="#a8644a" trim="#2f2a27" roof="gable" light="dusk" door="#24493f" />
+        <Photo className={s.photo} shot="bungalow-late" />
         <div className={s.gBody}>
-          <p className={s.kicker}>Brackwater · Neighborhood guides</p>
+          <p className={s.kicker}>Vennholt · Neighborhood guides</p>
           <p className={s.gTitle}>Living in Park Hill</p>
           <ul role="list" className={s.facts}>
             <li>
@@ -53,7 +53,7 @@ export function Search() {
           <p className={`${q.answerText} ${m.rise}`} style={at(300)}>
             Park Hill is an older East Denver neighborhood of wide parkways and 1920s brick homes, with City Park to the west and quick routes downtown.
             <span className={`${q.cite} ${m.mark}`} data-own="" style={at(1100, 320)} {...cue(1100)}>
-              Brackwater Realty
+              Vennholt Realty
             </span>
           </p>
         </div>
@@ -61,7 +61,7 @@ export function Search() {
           <p className={s.packH}>Real estate agencies near Park Hill</p>
           <div className={s.place} data-own="">
             <span>
-              <b>Brackwater Realty</b>
+              <b>Vennholt Realty</b>
               <small>
                 4.8 <Ic n="star" size={11} /> (212) · Colorado Blvd · Open until 6 pm
               </small>
