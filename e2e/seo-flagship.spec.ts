@@ -82,6 +82,13 @@ test.describe("seo benchmark", () => {
     // terms or guarantees in the page's own copy.
     for (const term of [/retainer/i, /six months/i, /minimum term/i, /Guaranteed/]) expect(main).not.toMatch(term);
     expect(main).toContain("Not the right fit if you want");
+    // The questions are a query console: every answer is in the server HTML, behind its
+    // question; the close is set as a search result beside the firm's rank track.
+    expect(main).toContain("Search the questions");
+    for (const f of seo.faqs) expect(main).toContain(f.a.slice(0, 40).replace(/'/g, "&#x27;"));
+    expect(main).toContain("Find out what is holding your site back.");
+    expect(main).toContain("data-page-close");
+    expect(main).toMatch(/aria-label="Pennoway&#x27;s position for/);
     expect(main).toContain('href="/services/paid-media"');
     // One disclosure for the example, and no shared demo shell.
     expect(main.split("is a fictional company").length - 1).toBe(1);
@@ -235,6 +242,44 @@ test.describe("seo benchmark · the plan", () => {
     await expect(demo(page)).toHaveAttribute("data-step", "2");
     await expect(demo(page)).toBeInViewport();
     expect(await clientPosition(page)).toBe(2);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+});
+
+test.describe("seo benchmark · the lower run", () => {
+  test("the questions can be searched, the index reads out its addresses, the close draws the rank track", async ({ page }) => {
+    const problems = watchConsole(page);
+    await open(page);
+    const faq = page.locator("#faq");
+    const questions = faq.locator("details:not([hidden])");
+    await expect(questions).toHaveCount(seo.faqs.length);
+    await expect(faq.getByRole("status")).toHaveText(`${seo.faqs.length} of ${seo.faqs.length}`);
+    // Typing narrows the questions to the ones that match, the match set bold.
+    const field = faq.getByRole("searchbox", { name: "Search the questions" });
+    await field.fill("audit");
+    await expect(questions).toHaveCount(1);
+    await expect(questions.first().locator("summary b")).toHaveText(/audit/i);
+    await questions.first().locator("summary").click();
+    await expect(questions.first().locator("p")).toBeVisible();
+    // Nothing matches: a way to ask instead.
+    await field.fill("zebra crossing");
+    await expect(questions).toHaveCount(0);
+    await expect(faq.getByRole("link", { name: "Ask us yours" })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
+    await field.fill("");
+    await expect(questions).toHaveCount(seo.faqs.length);
+
+    // The index reads out the address under the pointer.
+    const more = page.locator("#more");
+    const first = more.getByRole("link").first();
+    await first.hover();
+    await expect(more.locator("header p")).toHaveText((await first.getAttribute("href"))!);
+
+    // The close: one heading, the way in, and the firm's year for the query.
+    const close = page.locator("[data-page-close]");
+    await close.scrollIntoViewIfNeeded();
+    await expect(close.getByRole("heading", { level: 2, name: "Find out what is holding your site back." })).toBeVisible();
+    await expect(close.getByRole("img", { name: /cited in the AI answer from September/ })).toBeVisible();
+    await expect(close.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start?need=seo&from=/services/seo");
     expect(problems, problems.join("\n")).toEqual([]);
   });
 });
