@@ -35,7 +35,7 @@ import s from "./page.module.css";
 
 export type GrowthDef = {
   slug: string;
-  /** The two-tone headline: white, then grey. */
+  /** The two-tone headline: white, then gray. */
   title: [string, string];
   lead: string;
   film: ReactNode;

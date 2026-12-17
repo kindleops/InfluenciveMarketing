@@ -20,17 +20,17 @@ const PAGES: Record<string, number> = {
   // demo shell and is held to the same contract in seo-flagship.spec.ts.
   "/services/ai-automation": 1,
   "/services/web-app-development": 2,
-  "/services/marketing-analytics": 1,
+  // /services/marketing-analytics, /services/email-marketing, /services/cro
+  // and /services/local-seo are growth pages now, like /services/paid-media:
+  // each hero is a film of the client's tools with its own controls, held to
+  // the same contract in growth-services.spec.ts.
   "/services/web-design": 1,
   "/services/branding": 1,
-  // /services/paid-media is a benchmark page now: its creative review has its
-  // own controls and is held to the same contract in paid-media.spec.ts.
-  "/services/email-marketing": 1,
+  // /services/paid-media is a growth page now: its film is held to the same
+  // contract in growth-services.spec.ts, its own figures in paid-media.spec.ts.
   "/services/social-media": 1,
   "/services/content-marketing": 1,
-  "/services/cro": 1,
   "/services/marketing-automation": 1,
-  "/services/local-seo": 1,
   "/services/custom-ai-development": 1,
   // Industry worlds follow the same contract.
   "/industries/real-estate": 1,
