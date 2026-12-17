@@ -17,7 +17,8 @@ export const ARRIVAL_DAYS = 21;
 export const MAX_NIGHTS = 7;
 export const RATE = 385;
 
-export const DEFAULT_STAY = { arrive: 4, nights: 2, guests: 2 } as const;
+export type Stay = { arrive: number; nights: number; guests: number };
+export const DEFAULT_STAY: Stay = { arrive: 4, nights: 2, guests: 2 };
 
 const at = (day: number) => new Date(START + day * DAY);
 
@@ -33,6 +34,11 @@ export function longDate(day: number) {
   return `${DOW_LONG[d.getUTCDay()]} ${d.getUTCDate()} ${MONTH_LONG[d.getUTCMonth()]}`;
 }
 
+/** "Friday" */
+export function weekday(day: number) {
+  return DOW_LONG[at(day).getUTCDay()];
+}
+
 export function money(pounds: number) {
   return `£${String(pounds).replace(/\B(?=(\d{3})+$)/g, ",")}`;
 }
@@ -45,3 +51,28 @@ export function nightsLabel(n: number) {
 export function reference(arrive: number, nights: number) {
   return `WH ${27000 + arrive * 41 + nights * 7 + 113}`;
 }
+
+/*
+ * The stay the house holds for the guest. The booking example writes it when
+ * the visitor reserves; the guest record further down the page reads it, so
+ * both show the same dates. Until then it is the default stay, which is also
+ * what the server renders.
+ */
+let held: Stay = DEFAULT_STAY;
+const readers = new Set<() => void>();
+
+export const heldStay = {
+  get: () => held,
+  server: () => DEFAULT_STAY,
+  set(next: Stay) {
+    if (next.arrive === held.arrive && next.nights === held.nights && next.guests === held.guests) return;
+    held = next;
+    readers.forEach((tell) => tell());
+  },
+  subscribe(tell: () => void) {
+    readers.add(tell);
+    return () => {
+      readers.delete(tell);
+    };
+  },
+};
