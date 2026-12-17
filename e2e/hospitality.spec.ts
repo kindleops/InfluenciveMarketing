@@ -51,6 +51,23 @@ const demo = (page: Page): Locator => page.locator("[data-demo]");
 const record = (page: Page): Locator => page.getByRole("article", { name: /guest record/ });
 type State = "choose" | "reserve" | "arrive";
 
+/**
+ * Waits until the state on view has finished arriving (opacity 1, no
+ * transform), as a person would before pressing its buttons. Pressing a
+ * button mid-transition lets the automated click scroll the page to reach
+ * it, which a real pointer does not do.
+ */
+async function settle(page: Page) {
+  await expect
+    .poll(() => demo(page).evaluate((el) => {
+      const on = el.querySelector("[data-on]");
+      if (!on) return false;
+      const cs = getComputedStyle(on);
+      return cs.opacity === "1" && (cs.transform === "none" || cs.transform === "matrix(1, 0, 0, 1, 0, 0)");
+    }))
+    .toBe(true);
+}
+
 /** Moves the booking example to a state with its own in-flow buttons, as a visitor would. */
 async function toState(page: Page, target: State, how: "click" | "tap" = "click") {
   const d = demo(page);
@@ -65,6 +82,7 @@ async function toState(page: Page, target: State, how: "click" | "tap" = "click"
     else if (now === "reserve") await press(target === "arrive" ? "See the day you arrive" : "Change dates");
     else await press("Book another stay");
     await expect(d).not.toHaveAttribute("data-step", now);
+    await settle(page);
   }
   await expect(d).toHaveAttribute("data-step", target);
 }
@@ -105,7 +123,9 @@ async function collisions(d: Locator) {
         if (a.contains(b) || b.contains(a)) continue;
         const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         const gap = Math.max(rb.top - ra.bottom, ra.top - rb.bottom, rb.left - ra.right, ra.left - rb.right);
-        const need = filled(a) || filled(b) ? 8 : 0;
+        // The date fields may sit edge to edge as one segmented bar; anything else keeps 8px from a control.
+        const bothFields = a.tagName === "SELECT" && b.tagName === "SELECT";
+        const need = !bothFields && (filled(a) || filled(b)) ? 8 : 0;
         if (gap < need - 0.5) problems.push(`${name(a)} and ${name(b)}: ${gap.toFixed(1)}px apart`);
       }
     }
@@ -204,6 +224,7 @@ test.describe("hospitality benchmark · the booking example", () => {
     await d.getByLabel("Guests", { exact: true }).selectOption({ label: "1 guest" });
     await reserve.click();
     await expect(d).toHaveAttribute("data-step", "reserve");
+    await settle(page);
     await expect(d.getByText("3 nights with breakfast, £1,155. Pay at the house.")).toBeVisible();
     const facts = d.getByRole("group", { name: "Your reservation" });
     for (const t of ["Mon 17 May", "Thu 20 May", "Room, 1 guest", "Garden Room"]) await expect(facts.getByText(t, { exact: true })).toBeVisible();
@@ -213,6 +234,7 @@ test.describe("hospitality benchmark · the booking example", () => {
     // Arrive: the key, the room number and one message from the house.
     await d.getByRole("button", { name: "See the day you arrive" }).click();
     await expect(d).toHaveAttribute("data-step", "arrive");
+    await settle(page);
     await expect(d.getByText("Monday 17 May", { exact: true })).toBeVisible();
     await expect(d.getByText("Room 304", { exact: true })).toBeVisible();
     await expect(d.getByText(/^Welcome back\./)).toBeVisible();
@@ -220,7 +242,9 @@ test.describe("hospitality benchmark · the booking example", () => {
     await expect(d.getByText("Your room is reserved.")).toBeHidden();
     await d.getByRole("button", { name: "Book another stay" }).click();
     await expect(d).toHaveAttribute("data-step", "choose");
+    await settle(page);
     await reserve.click();
+    await settle(page);
     await d.getByRole("button", { name: "Change dates" }).click();
     await expect(d).toHaveAttribute("data-step", "choose");
 
