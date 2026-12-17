@@ -28,7 +28,16 @@ const BUDGETS = [
   { place: "The Vellamy Austin", region: "Texas Hill Country", from: 190, to: 190 },
 ];
 
+// The coast hotel's picture is the hub's own; the others are the stage pictures.
+const PORCH = "/industry-hub/hospitality/porch-800.webp";
+
 function Img({ name, alt, cls, style }: { name: string; alt: string; cls?: string; style?: CSSProperties }) {
+  if (name === "porch")
+    return (
+      <picture className={cls} style={style}>
+        <img src={PORCH} alt={alt} width={800} height={500} loading="lazy" decoding="async" />
+      </picture>
+    );
   return (
     <picture className={cls} style={style}>
       <source type="image/avif" srcSet={`${P}${name}-1200.avif`} />
@@ -109,7 +118,7 @@ export function Paid() {
               </span>
             </p>
             <div className={s.adImage}>
-              <Img name="facade-land-dusk" alt="Sea Myrtle Hall at dusk, across its long reflecting pool." />
+              <Img name="porch" alt="Sea Myrtle Hall at dusk: the porch, its lanterns lit, over the marsh." />
               <Img name="door-night" cls={`${s.adSecond} ${m.fade}`} style={at(2350, 420)} alt="The Vellamy Savannah at night, its portico lit." />
             </div>
             <p className={s.adCopy}>
@@ -126,7 +135,7 @@ export function Paid() {
           </div>
           <div className={s.thumbs}>
             <span className={s.thumb}>
-              <Img name="facade-land-dusk" alt="" />
+              <Img name="porch" alt="" />
             </span>
             <span className={s.thumb} {...cue(2200)}>
               <Img name="door-night" alt="" />
