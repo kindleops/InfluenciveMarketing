@@ -308,7 +308,7 @@ export const COMBOS_H: Record<string, Demo> = {
               checks: [
                 { k: "House number in frame", v: "Visible", to: "Blurred", at: 1500 },
                 { k: "Homeowner permission", v: "Signed", tone: "good" },
-                { k: "Prep clip", v: "Dry sanding", to: "Wet scraping", at: 2300 },
+                { k: "Prep clip", v: "Power sanding", to: "Wet scraping", at: 2300 },
                 { k: "Lead-safe certificate", v: "Current", tone: "good" },
               ],
               schedule: { at: 3400, done: "Scheduled" },
