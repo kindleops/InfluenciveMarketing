@@ -67,7 +67,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
         <Backdrop lightTop="64%" lightLeft="58%" />
         <div className={s.wrap}>
           <div className={s.intro}>
-            <div className={s.heading}>
+            <div className={`${s.heading} ${hp.heading}`}>
               <p className={s.label}>{def.label}</p>
               <h1 id="hub-title" className={`${s.h1} ${pm.ink} ${pm.rise}`}>
                 {def.title[0]} <span className={hp.tone}>{def.title[1]}</span>

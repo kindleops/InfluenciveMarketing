@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { GlowFrame } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import hp from "./premium.module.css";
 import s from "./map.module.css";
 import { HUB_SHOW } from "./OfferCard";
@@ -258,6 +259,8 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
           <GlowFrame className={hp.stageFrame}>
             <div className={hp.stageGlass} />
           </GlowFrame>
+          {/* The frame's lit top edge, over the moments so it reads on a light product too. */}
+          <span aria-hidden="true" className={`${pm.edge} ${hp.stageEdge}`} />
           {moments.map((m, i) => {
             const on = i === index;
             const out = i === leaving;

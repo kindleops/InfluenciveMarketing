@@ -12,10 +12,26 @@
  */
 .tone {
   display: block;
-  background: linear-gradient(180deg, rgb(176 181 192) 0%, rgb(134 138 146) 100%);
+  background: linear-gradient(180deg, rgb(194 198 207) 0%, rgb(156 160 168) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
+}
+
+/*
+ * A soft shade behind the headline, so the ink holds its contrast over a
+ * lit room (a backdrop picture) and the frame's bloom below it.
+ */
+.heading {
+  position: relative;
+}
+.heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px -12% -48px -8%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(10 9 9 / 0.62), rgb(10 9 9 / 0.4) 55%, rgb(10 9 9 / 0));
 }
 
 .stageFrame {
@@ -31,9 +47,13 @@
   border-radius: 15px;
   background: #101114;
 }
-/* The moments sit on the frame's glass. */
+/* The moments sit on the frame's glass; the lit edge sits over them. */
 .stageFrame ~ * {
   z-index: 1;
+}
+.stageFrame ~ .stageEdge {
+  z-index: 3;
+  top: -1px;
 }
 
 .card.card[data-spot]:hover {

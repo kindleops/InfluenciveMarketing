@@ -53,6 +53,20 @@
     radial-gradient(70% 70% at 12% -10%, rgb(228 225 219 / 0.11), rgb(228 225 219 / 0.03) 55%, transparent 80%),
     linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.22) 100%);
 }
+/*
+ * The premium backdrop's wrapper (src/components/premium). Where the columns
+ * stack, the light moves down behind the figure and dims, so no light sits
+ * behind the opening text.
+ */
+.mastLight {
+  display: contents;
+}
+@media (max-width: 960px) {
+  .mastLight > div::after {
+    top: 88%;
+    opacity: 0.6;
+  }
+}
 .mastGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
@@ -153,7 +167,7 @@
  * more on the masthead's ground and light.
  */
 .h1[data-ink] span {
-  background: linear-gradient(180deg, rgb(176 181 192) 0%, rgb(134 138 146) 100%);
+  background: linear-gradient(180deg, rgb(194 198 207) 0%, rgb(156 160 168) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
