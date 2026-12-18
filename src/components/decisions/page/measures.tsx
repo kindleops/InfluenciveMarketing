@@ -36,6 +36,7 @@ const TOOLS = {
   store: { name: "Shopify", mark: <Mark slug="shopify" size={15} /> },
   review: { name: "Compliance review", mark: <Icon name="shield" size={15} stroke={2} /> },
   social: { name: "Meta Business Suite", mark: <Icon name="chat" size={15} stroke={2} /> },
+  monitoring: { name: "Monitoring", mark: <Icon name="bell" size={15} stroke={2} /> },
 } as const;
 type Tool = keyof typeof TOOLS;
 
@@ -50,6 +51,7 @@ const FALLBACK: Record<string, Tool> = {
   "ai-agent-development": "calls",
   "social-media": "social",
   "marketing-automation": "crm",
+  "web-app-development": "monitoring",
 };
 
 /** First match wins; the order matters (revenue before clicks, calls before booking). */

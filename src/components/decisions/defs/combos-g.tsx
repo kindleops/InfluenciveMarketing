@@ -521,7 +521,7 @@ export const COMBOS_G: Record<string, Demo> = {
   "content-marketing/fintech": {
     tagline: "Clear and cleared.",
     label: "Content marketing demonstration: a 401(k) provider's content board with compliance review, a state mandate guide published with its disclosure, approval and archive, and plans referred by an accounting firm",
-    identity: { mark: "B", name: "Brimvale", line: "Small-business 401(k) · Milwaukee", color: "#7a2f45" },
+    identity: { mark: "B", name: "Brimvale", line: "401(k) plans · Milwaukee", color: "#7a2f45" },
     scenes: [
       {
         key: "board",

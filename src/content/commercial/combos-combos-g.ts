@@ -376,7 +376,7 @@ export const combosG: ComboPage[] = [
     ],
     measures: [
       "Opportunities from buyers who read a guide before the first call",
-      "Referrals from partners who shared a guide, by piece",
+      "Partner referrals that became opportunities, by piece",
       "Pieces with a current compliance approval and as-of date",
       "Organic entrances to guides, trackers and calculators",
       "Newsletter list growth among owners and partners",
