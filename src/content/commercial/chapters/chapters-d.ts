@@ -39,7 +39,7 @@ export const chaptersD: ChapterSet = {
       title: "An attorney bio the ethics lead reads first",
       body: [
         "Every page a firm publishes is lawyer advertising. Rules modeled on ABA Model Rules 7.1 and 7.2 bar misleading statements and any suggestion of specialist certification unless an approved body certified the lawyer and the page names it. Several states add limits of their own on testimonials, descriptions of past results and the word “expert”, and some, Florida and Texas among them, review advertising formally.",
-        "Search engines treat legal topics as high stakes too, so a named, admitted author and a stated state carry weight.",
+        "Search engines treat legal topics as high stakes too, so a named, admitted author and the state the page covers both count.",
       ],
       visual: {
         type: "annotate",
@@ -61,7 +61,7 @@ export const chaptersD: ChapterSet = {
           },
         ],
         notes: [
-          { n: 1, who: "Managing partner", text: "Admission matches the bar listing and the page's stated state." },
+          { n: 1, who: "Managing partner", text: "Admission matches the bar listing and the state the page covers." },
           { n: 2, who: "Ethics lead", text: "Practice focus, not “specialist”: no approved certification held." },
           { n: 3, who: "Marketing lead", text: "Each guide links back here as its author, with Person markup." },
         ],
@@ -104,7 +104,7 @@ export const chaptersD: ChapterSet = {
         cards: [
           { title: "Vantreece & Orme", text: "Personal injury attorney · Marietta office, open now", source: "Business Profile", own: true },
           { title: "A general practice firm", text: "Law firm · wills, traffic tickets, closings", source: "Business Profile" },
-          { title: "National lawyer directory", text: "Dozens of firms across the state, ranked by ad spend", source: "Directory listing" },
+          { title: "National lawyer directory", text: "Dozens of firms across the state, a paragraph each", source: "Directory listing" },
         ],
       },
     },
@@ -167,7 +167,7 @@ export const chaptersD: ChapterSet = {
           { item: "Call ad, Sunday 2:14 AM", left: "Rang out", right: "No", flag: "Nobody on the line. Night schedule fixed." },
           { item: "Second-offense DUI", left: "Consult booked", right: "Yes · consult" },
         ],
-        result: "2 count toward bidding · 3 filtered · 1 missed call flagged",
+        result: "2 counted · 3 filtered · 1 missed call",
       },
     },
     {
@@ -186,7 +186,7 @@ export const chaptersD: ChapterSet = {
         outcomes: [
           { label: "Google Ads import", line: "Click ID, stage, fee value", tone: "good", tag: "Sent" },
           { label: "Charge and facts", line: "Stay in the matter file", tone: "stop", tag: "Kept" },
-          { label: "Other-practice leads", line: "Disputed with the platform", tone: "hold", tag: "Disputed" },
+          { label: "Other practices", line: "Lead disputed, credit requested", tone: "hold", tag: "Disputed" },
         ],
       },
     },
@@ -312,7 +312,7 @@ export const chaptersD: ChapterSet = {
       kicker: "The paper trail",
       title: "Every post approved, labeled and kept on file",
       body: [
-        "Once a post promotes a lawyer's services, the state's conduct rules treat it as advertising. In the ABA's model, which most states follow in some form, it may not mislead, results included when shown so they raise unjustified expectations; it may not claim a specialty without an approved certification; and it must name a lawyer or firm as responsible.",
+        "Once a post promotes a lawyer's services, the state's conduct rules treat it as advertising. In the ABA's model, which most states follow in some form, it may not mislead, and results shown so they raise unjustified expectations count as misleading; it may not claim a specialty without an approved certification; and it must name a lawyer or firm as responsible.",
         "Beyond that, states differ: labels, disclaimers, copies kept for a period, filing with the bar. The firm's state, and any state it aims at, decide the list.",
       ],
       visual: {
@@ -458,8 +458,8 @@ export const chaptersD: ChapterSet = {
         center: { label: "Dunmarra Plumbing", x: 40, y: 50 },
         radius: 22,
         pins: [
-          { label: "Near the shop", line: "Won on the profile", x: 24, y: 26 },
-          { label: "Older ranch homes", line: "Repipe calls, in the map", x: 56, y: 30 },
+          { label: "Near the shop", line: "Won on the profile", x: 30, y: 32 },
+          { label: "Older ranch homes", line: "Repipe calls, in the map", x: 52, y: 34 },
           { label: "New-build suburb", line: "Town page: softeners", x: 70, y: 78, outside: true },
           { label: "Two towns over", line: "Town page: slab leaks", x: 88, y: 30, outside: true },
         ],
@@ -536,17 +536,16 @@ export const chaptersD: ChapterSet = {
         "Each town's booked jobs are compared by source on one sheet, and ad money goes where unpaid reach is weakest.",
       ],
       visual: {
-        type: "ledger",
-        title: "Booked jobs by town · last quarter",
-        columns: ["Map and pages", "Local Services"],
-        rows: [
-          { item: "Home suburb", left: "14 jobs", right: "2 jobs" },
-          { item: "North river towns", left: "9 jobs", right: "3 jobs" },
-          { item: "Older east side", left: "11 jobs", right: "1 job" },
-          { item: "Far south suburbs", left: "2 jobs", right: "8 jobs", flag: "Thin unpaid reach. Ad budget stays here." },
-          { item: "Across the state line", left: "6 jobs", right: "2 jobs" },
+        type: "route",
+        title: "Booked jobs by town · where budget goes",
+        labels: ["Booked from", "Read on", "Ad budget"],
+        sources: ["Map results", "Project pages", "Local Services Ads"],
+        decision: { label: "One sheet by town", line: "Booked jobs, side by side" },
+        outcomes: [
+          { label: "Strong unpaid towns", line: "Ad budget trimmed", tone: "good", tag: "Trimmed" },
+          { label: "Thin unpaid towns", line: "Ads keep running there", tone: "hold", tag: "Kept" },
+          { label: "New towns", line: "Project pages written first", tone: "info", tag: "Next" },
         ],
-        result: "Ads trimmed in 4 towns · kept in 1",
       },
     },
   ],
@@ -599,13 +598,13 @@ export const chaptersD: ChapterSet = {
       visual: {
         type: "map",
         area: "Repair radius · installs reach further",
-        center: { label: "Corbel Heating & Air", x: 42, y: 50 },
+        center: { label: "Corbel Heating & Air", x: 36, y: 46 },
         radius: 24,
         pins: [
-          { label: "Home county", line: "Repair and replacement", x: 24, y: 24 },
-          { label: "New subdivisions", line: "Installs, worth the drive", x: 60, y: 26 },
-          { label: "University rentals", line: "Repairs only", x: 56, y: 78 },
-          { label: "Lake towns", line: "Too far: excluded", x: 88, y: 66, outside: true },
+          { label: "Home county", line: "Repair and replacement", x: 24, y: 26 },
+          { label: "New subdivisions", line: "Installs, worth the drive", x: 50, y: 28 },
+          { label: "University rentals", line: "Repairs only", x: 46, y: 72 },
+          { label: "Lake towns", line: "Too far: excluded", x: 84, y: 70, outside: true },
         ],
       },
     },
@@ -661,13 +660,13 @@ export const chaptersD: ChapterSet = {
       visual: {
         type: "map",
         area: "Town pages, by where crews work",
-        center: { label: "Darrowfield Roofing", x: 42, y: 48 },
+        center: { label: "Darrowfield Roofing", x: 46, y: 52 },
         radius: 26,
         pins: [
-          { label: "Tile-roof suburb", line: "Page live: re-roofs", x: 22, y: 24 },
-          { label: "Riverside streets", line: "Page live: storm repair", x: 62, y: 24 },
-          { label: "Foothill town", line: "Page live: permit notes", x: 60, y: 80 },
-          { label: "Far valley town", line: "No jobs yet, no page", x: 90, y: 60, outside: true },
+          { label: "Tile-roof suburb", line: "Page live: re-roofs", x: 30, y: 34 },
+          { label: "Riverside streets", line: "Page live: storm repair", x: 56, y: 32 },
+          { label: "Foothill town", line: "Page live: permit notes", x: 60, y: 76 },
+          { label: "Far valley town", line: "No jobs yet, no page", x: 90, y: 28, outside: true },
         ],
       },
     },
@@ -687,9 +686,9 @@ export const chaptersD: ChapterSet = {
         center: { label: "Gildmere Painting", x: 40, y: 50 },
         radius: 26,
         pins: [
-          { label: "Hillside streets", line: "Porch repaint, posted", x: 20, y: 24 },
-          { label: "Brick row houses", line: "Trim job, two estimates", x: 62, y: 22 },
-          { label: "Victorian district", line: "Lead-safe job, underway", x: 58, y: 80 },
+          { label: "Hillside streets", line: "Porch repaint, posted", x: 26, y: 30 },
+          { label: "Brick row houses", line: "Trim job, two estimates", x: 52, y: 28 },
+          { label: "Victorian district", line: "Lead-safe job, underway", x: 50, y: 74 },
           { label: "Across the river", line: "Outside the area", x: 88, y: 58, outside: true },
         ],
       },
@@ -706,7 +705,7 @@ export const chaptersD: ChapterSet = {
         artifact: "Text to customers · after the walk-through",
         before: {
           title: "Old wording",
-          runs: ["Thanks for choosing Gildmere! ", { del: "Leave us a 5-star review and get $50 off your next job." }],
+          runs: ["Thanks for choosing Gildmere! ", { del: "Leave us a five-star review and get $50 off your next job." }],
         },
         after: {
           title: "New wording",
@@ -722,7 +721,7 @@ export const chaptersD: ChapterSet = {
     },
     {
       kicker: "On camera",
-      title: "A shot list that shows lead-safe work, not shortcuts",
+      title: "A shot list that films old paint the safe way",
       body: [
         "Painters in the neighborhood judge the work on camera as much as the caption. In a home built before 1978, work that disturbs old paint is covered by the EPA's Renovation, Repair and Painting rule and done by a certified firm, and footage of power sanding old siding with no dust collection shows exactly what those rules forbid.",
         "The shot list also keeps house numbers, plates and private rooms out of frame.",
@@ -797,7 +796,7 @@ export const chaptersD: ChapterSet = {
     },
     {
       kicker: "The price question",
-      title: "Asked what it costs, the assistant explains, never quotes",
+      title: "The assistant explains pricing and never quotes",
       body: [
         "Callers always ask about cost. If the assistant names a figure, the electrician arrives to a promise they must either keep or dispute at the door.",
         "Instead it gives the service call fee where Tarnby publishes one, explains how pricing works, and leaves the quote to the electrician on site. Open estimates get follow-ups on a schedule the owner sets, and replies go to whoever wrote the estimate.",
