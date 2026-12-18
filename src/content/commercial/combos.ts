@@ -3,6 +3,7 @@ import { localSeoCombos } from "./local/local-seo-combos";
 import { engineeringCombos } from "./engineering/combos";
 import { combosA } from "./combos-combos-a";
 import { combosB } from "./combos-combos-b";
+import { combosD } from "./combos-combos-d";
 
 /**
  * Service × industry pages. Only pairings with real search demand and
@@ -477,4 +478,5 @@ export const comboPages: ComboPage[] = [
   ...engineeringCombos,
   ...combosA,
   ...combosB,
+  ...combosD,
 ];
