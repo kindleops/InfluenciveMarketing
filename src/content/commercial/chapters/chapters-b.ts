@@ -333,7 +333,7 @@ export const chaptersB: ChapterSet = {
             { ins: "three bedrooms, a deep backyard and a covered porch" },
             ", ",
             { ins: "five minutes on foot to the park" },
-            ". Quaymont Realty · agent's DRE number in bio.",
+            ". Quaymont Realty, agent's DRE number in the bio.",
           ],
         },
         note: "Boosted in Meta's housing category, without age or ZIP code targeting.",
@@ -379,7 +379,7 @@ export const chaptersB: ChapterSet = {
         outcomes: [
           { label: "Listing alerts", line: "Their own searches, their own pace", tone: "info", tag: "Buyers" },
           { label: "Area market facts", line: "Sales and prices near their home", tone: "info", tag: "Sellers" },
-          { label: "Home anniversary notes", line: "From the agent, about their house", tone: "good", tag: "Past clients" },
+          { label: "Anniversary notes", line: "From the agent, about their house", tone: "good", tag: "Clients" },
         ],
       },
     },
@@ -637,12 +637,12 @@ export const chaptersB: ChapterSet = {
         type: "route",
         title: "New inquiries · the first reply",
         labels: ["Arrives from", "Answered by", "Then"],
-        sources: ["Listing portal", "Open house sign-in", "Yard-sign text", "Brokerage site"],
+        sources: ["Listing portal", "Sign-in sheet", "Yard-sign text", "Brokerage site"],
         decision: { label: "Response assistant", line: "Asks four questions, writes to the CRM" },
         outcomes: [
           { label: "Showing booked", line: "On the agent's calendar", tone: "good", tag: "Booked" },
           { label: "Hot lead", line: "Agent alerted with a summary", tone: "info", tag: "Alerted" },
-          { label: "Neighborhood question", line: "Handed straight to the agent", tone: "hold", tag: "Handed off" },
+          { label: "Area question", line: "Handed straight to the agent", tone: "hold", tag: "Handed off" },
         ],
       },
     },
@@ -731,7 +731,7 @@ export const chaptersB: ChapterSet = {
     },
     {
       kicker: "Deposit ad rules",
-      title: "Deposit advertising rules apply to explainers too",
+      title: "An explainer that promotes the account is an ad",
       body: [
         "Regulation DD's advertising rules cover anyone promoting a deposit account. A rate shown has to be labeled annual percentage yield, a variable one has to say it can change, and minimums or fees that would reduce earnings must be disclosed; credit pages bring in Regulation Z's triggering terms.",
         "The FDIC's misrepresentation rules reach non-banks too, so Yardlow never calls itself a bank, names its partner bank, and says the insurance protects against that bank failing.",
@@ -843,7 +843,7 @@ export const chaptersB: ChapterSet = {
         doc: "Draft · safe harbor plans in plain numbers",
         meta: "Compliance review",
         excerpt: [
-          { kind: "h", runs: ["What a safe harbor plan costs a 12-person company"] },
+          { kind: "h", runs: ["What safe harbor costs a company of twelve"] },
           {
             kind: "p",
             runs: [
@@ -1041,7 +1041,7 @@ export const chaptersB: ChapterSet = {
     },
     {
       kicker: "Not a bank",
-      title: "Member FDIC beside savings, and nowhere near the card",
+      title: "Savings carries Member FDIC; the card stays apart",
       body: [
         "Renwyck isn't a bank, and the pages need to say so where it matters. Savings names Pindrel Bank as the institution holding the money and carries “Member FDIC”; the card, which deposit insurance doesn't cover, stays visibly apart from that line.",
         "The FDIC holds the fintech itself to its rules against misrepresenting deposit insurance, and the partner bank's program agreement usually fixes the wording and requires the bank's review before launch.",
