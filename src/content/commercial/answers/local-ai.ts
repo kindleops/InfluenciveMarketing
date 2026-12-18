@@ -106,7 +106,7 @@ export const localAiAnswers: AnswerPage[] = [
       "Your primary category is one of the strongest relevance signals you directly control.",
       "Prominence draws on reviews, links, mentions and your website's general search strength.",
       "Keyword-stuffed business names and fake addresses break Google's rules and risk suspension.",
-      "Google does not accept payment for better unpaid local rankings; map ads are labelled separately.",
+      "Google does not accept payment for better unpaid local rankings; map ads are labeled separately.",
     ],
     sections: [
       {

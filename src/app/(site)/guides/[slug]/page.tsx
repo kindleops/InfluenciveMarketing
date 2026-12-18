@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Article } from "@/components/editorial/Article";
-import { published } from "@/seo/registry";
+import { JsonLd } from "@/components/seo/blocks";
+import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
+import { fmtDate } from "@/components/reading/Prose";
+import { coverFor } from "@/components/reading/plates";
+import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
+import { published, resolveRelated } from "@/seo/registry";
+import { textOf, wordCount } from "@/seo/quality";
 import { pageMetadata } from "@/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,5 +25,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const g = get((await params).slug);
   if (!g) notFound();
-  return <Article entry={g} section={{ name: "Guides", path: "/guides" }} kind={`${g.level} guide`} />;
+  const path = `/guides/${g.slug}`;
+  const minutes = Math.max(1, Math.round(wordCount(textOf(g.body)) / 230));
+  return (
+    <>
+      <JsonLd data={articleLd({ title: g.title, description: g.metaDescription, path, published: g.published, updated: g.updated })} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: g.title, path }])} />
+      {g.faqs && g.faqs.length > 0 && <JsonLd data={faqLd(g.faqs)} />}
+      <ArticleTemplate
+        trail={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: g.title }]}
+        kicker={[<b key="k">Guide</b>, g.level]}
+        title={g.title}
+        dek={g.dek}
+        meta={[`${minutes} min read`, <time key="t" dateTime={g.updated}>Updated {fmtDate(g.updated)}</time>]}
+        plate={coverFor("guide", g.slug)}
+        blocks={g.body}
+        faqs={g.faqs}
+        related={resolveRelated(g.related, path)}
+        contentsLabel="In this guide"
+        close={{ title: "Want this done on your site?", lead: "Tell us where things stand. We reply with what we would do first, and why." }}
+      />
+    </>
+  );
 }

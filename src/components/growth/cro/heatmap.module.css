@@ -1,0 +1,343 @@
+/* Hotjar's heatmap view: a white settings rail on the left in Hotjar's
+   own type, and the page itself on a gray stage, dimmed under the click
+   map as Hotjar dims it. The scroll map is drawn in stepped bands, warm
+   where everyone reaches and cool where few do. */
+.app {
+  --h-ink: #1f2532;
+  --h-ink-2: #5b6170;
+  --h-line: #e3e5ea;
+  --h-accent: #fd3a5c;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  height: 100%;
+  background: #fff;
+  color: var(--h-ink);
+  font-size: 13px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 18px;
+  border-right: 1px solid var(--h-line);
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.head b {
+  font-weight: 600;
+}
+.url,
+.meta {
+  margin: 0;
+}
+.url {
+  font-weight: 600;
+}
+.meta {
+  margin-top: -8px;
+  color: var(--h-ink-2);
+}
+.maps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 8px;
+  background: #f1f2f5;
+}
+.mapTab {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  border-radius: 6px;
+  color: var(--h-ink-2);
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.mapTab[data-on] {
+  background: #fff;
+  color: var(--h-ink);
+  box-shadow: 0 1px 2px rgb(31 37 50 / 0.18);
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+.stats div {
+  padding: 8px 10px;
+  border: 1px solid var(--h-line);
+  border-radius: 8px;
+}
+.stats dt {
+  color: var(--h-ink-2);
+  font-size: 12px;
+}
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--h-line);
+  border-radius: 8px;
+  color: var(--h-ink-2);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.filter b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.filter[data-on] {
+  border-color: #f6b3c0;
+  background: #fff1f4;
+  color: #b0123a;
+}
+.notesHead {
+  margin: 4px 0 -4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--h-ink-2);
+}
+.notes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notes li {
+  padding: 8px 10px;
+  border-left: 3px solid var(--h-accent);
+  border-radius: 0 6px 6px 0;
+  background: #f7f8fa;
+  line-height: 1.4;
+}
+.notes li[data-fresh] {
+  animation: note 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.notes .empty {
+  border-left-color: var(--h-line);
+  color: var(--h-ink-2);
+}
+@keyframes note {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  background: #e8eaee;
+}
+.box {
+  position: absolute;
+  inset: 14px;
+  --fit: 0.94;
+}
+.shot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(31 37 50 / 0.18);
+  transform: translate(-50%, -50%) scale(var(--fit));
+}
+.heat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.heat[data-on] {
+  opacity: 1;
+}
+.rage {
+  position: absolute;
+  z-index: 4;
+  animation: note 360ms ease both;
+}
+.rage i {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--h-accent);
+}
+.rage b {
+  position: absolute;
+  left: 26px;
+  top: -14px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--h-ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Once the click map is read, the shipping note is picked out the way the
+   tool outlines an element: lifted above the overlays, on white, so the
+   finding stays readable whatever color lies over it. */
+.shot[data-focus] [data-ship] {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 3px;
+  background: #fff;
+  color: #3d342c;
+  outline: 2px solid var(--h-accent);
+  outline-offset: 1px;
+}
+.scroll {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.scroll[data-on] {
+  opacity: 1;
+}
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgb(255 255 255 / 0.9);
+}
+.band:first-child {
+  border-top: 0;
+}
+.band[data-reach="100"] {
+  background: rgb(215 25 28 / 0.42);
+}
+.band[data-reach="88"] {
+  background: rgb(253 174 97 / 0.48);
+}
+.band[data-reach="63"] {
+  background: rgb(166 217 106 / 0.46);
+}
+.band[data-reach="41"] {
+  background: rgb(43 131 186 / 0.48);
+}
+.band b {
+  position: absolute;
+  right: 12px;
+  top: -13px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--h-ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .side {
+    order: 2;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-right: 0;
+    border-top: 1px solid var(--h-line);
+  }
+  .head,
+  .url,
+  .meta,
+  .maps,
+  .stats,
+  .notesHead,
+  .notes li:not(:last-child) {
+    display: none;
+  }
+  .filter {
+    min-height: 32px;
+  }
+  /* Once the scroll map is up, the panel keeps only the finding, so the
+     band only 41 in 100 reach has the room to show. */
+  .side[data-map="Scroll"] .filter {
+    display: none;
+  }
+  .notes li {
+    font-size: 12px;
+  }
+  /* On a phone the page is not shrunk to fit: it is shown at its own size,
+     cropped to the buying column (with its own left margin), from the
+     product name down to the band only 41 in 100 reach, so every word
+     stays readable. */
+  .box {
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0;
+    container-type: size;
+  }
+  .shot {
+    left: -284px;
+    top: -84px;
+    border-radius: 0;
+    transform: none;
+  }
+  .box::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 28px;
+    height: 100%;
+    background: linear-gradient(90deg, rgb(250 247 242 / 0), rgb(250 247 242 / 0.95));
+    pointer-events: none;
+  }
+  .band b {
+    right: auto;
+    left: calc(284px + min(100cqw, 356px) - 10px);
+    transform: translateX(-100%);
+    white-space: nowrap;
+  }
+  .band b span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heat,
+  .scroll,
+  .mapTab,
+  .filter {
+    transition: none;
+  }
+  .notes li[data-fresh],
+  .rage {
+    animation: none;
+  }
+}

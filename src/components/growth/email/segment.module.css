@@ -1,0 +1,230 @@
+/* Klaviyo's segment builder: condition cards stacked with AND between
+   them, each condition's chosen values set as pills; the estimate on the
+   right in large type, over a column of bars showing who each condition
+   keeps. */
+.app {
+  --s-ink: #232426;
+  --s-ink-2: #5c5f66;
+  --s-line: #e1e2e5;
+  --s-blue: #2f45c8;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: var(--s-ink);
+  font-size: 13px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  flex: none;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--s-line);
+}
+.crumb {
+  padding-left: 12px;
+  border-left: 1px solid var(--s-line);
+  color: var(--s-ink-2);
+}
+.name {
+  font-weight: 600;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  flex: 1;
+  min-height: 0;
+}
+.builder {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px;
+  background: #f6f6f4;
+  overflow: hidden;
+}
+.head {
+  margin: 0 0 10px;
+  color: var(--s-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.conditions {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conditions li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.conditions li[data-fresh] {
+  animation: drop 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.and {
+  margin: 4px 0 4px 14px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e4e5f9;
+  color: #22339c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.condition {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 12px 8px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  background: #fff;
+}
+.condition small {
+  color: var(--s-ink-2);
+  font-size: 12px;
+}
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.part {
+  padding: 3px 9px;
+  border: 1px solid #d3d5da;
+  border-radius: 6px;
+  background: #fff;
+}
+.part[data-lead] {
+  border-color: #b8c0ee;
+  background: #eef0fc;
+  color: #22339c;
+  font-weight: 600;
+}
+.add {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px dashed #a9aba5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--s-blue);
+  font-weight: 600;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border-left: 1px solid var(--s-line);
+}
+.count {
+  margin: 0 0 16px;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.count span {
+  color: var(--s-ink-2);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  gap: 5px;
+  color: var(--s-ink-2);
+  transition: color 240ms ease;
+}
+.steps li[data-on] {
+  color: var(--s-ink);
+}
+.stepText {
+  display: flex;
+  justify-content: space-between;
+}
+.stepText b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #eceee8;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--s-blue);
+  transform-origin: 0 50%;
+  transition: transform 600ms cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+@media (max-width: 640px) {
+  .top {
+    height: 46px;
+    padding: 0 12px;
+  }
+  .crumb {
+    display: none;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .builder {
+    padding: 10px 12px;
+  }
+  .condition {
+    padding: 8px 10px;
+  }
+  .condition small,
+  .conditions li:not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+  .and {
+    margin: 4px 0 4px 10px;
+  }
+  .side {
+    padding: 10px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--s-line);
+  }
+  .side .head,
+  .steps {
+    display: none;
+  }
+  .count {
+    margin: 0;
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conditions li[data-fresh] {
+    animation: none;
+  }
+  .bar i,
+  .steps li {
+    transition: none;
+  }
+}

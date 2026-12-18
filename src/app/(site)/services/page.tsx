@@ -1,213 +1,143 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { services } from "@/content/services";
-import { ServicesHero, type Pillar } from "@/components/hubs/ServicesHero";
-import { ServiceNav } from "@/components/services/ServiceNav";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { ServiceArt } from "@/components/home/ServiceArt";
-import { SectionHeading } from "@/components/ui/Typography";
-import { Section } from "@/components/ui/Surface";
-import { Cards, JsonLd } from "@/components/seo/blocks";
-import { allEntries, published } from "@/seo/registry";
-import { breadcrumbLd } from "@/seo/jsonld";
+import Link from "next/link";
+import { ServiceMap } from "@/components/bench/eng/index/ServiceMap";
+import { SystemDemo } from "@/components/bench/eng/index/System";
+import hero from "@/components/bench/eng/hero.module.css";
+import l from "@/components/bench/eng/lower.module.css";
+import x from "@/components/bench/eng/index/index.module.css";
+import { CloseLight, Page, rise } from "@/components/kit/Kit";
+import kit from "@/components/kit/kit.module.css";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
+import { JsonLd } from "@/components/seo/blocks";
+import { Button } from "@/components/ui/Button";
 import { servicesMenu } from "@/config/navigation";
+import { breadcrumbLd } from "@/seo/jsonld";
+import { allEntries, published } from "@/seo/registry";
 
-const GROUP_TITLES: Record<string, [string, React.ReactNode]> = {
-  Build: ["Software that holds", <em key="a" className="t-accent">the work together.</em>],
-  Automate: ["Agents and automation", <em key="a" className="t-accent">that hold up in production.</em>],
-  Grow: ["Demand that finds", <em key="a" className="t-accent">the system, and stays.</em>],
-};
-const GROUP_LEADS: Record<string, string> = {
-  Automate: "Agents that use your tools, workflows that never drop a step, and AI features built on your own data, each shipped with evaluation, guardrails and a person where it matters.",
-  Build: "Web apps, portals and internal tools in TypeScript, React and Next.js, on APIs and data models your team can own and extend.",
-  Grow: "Search, paid media, conversion and analytics, run against the same data your agents and apps produce.",
-};
-import styles from "./page.module.css";
+/*
+ * /services, built to the SEO benchmark's standard. The hero is the three
+ * pillars working for one client (a wholesale roaster's portal, the agent
+ * that reads its emailed orders, the search that brings the next café),
+ * then every service once, by group, each linking to its page, beside a
+ * map of that client's system that lights the piece each service built,
+ * then the close.
+ */
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "AI agents, workflow automation and software engineering, front end to back end, plus the brand and growth work around them. One senior team, one standard.",
+  description: "AI agents, workflow automation and software engineering, front end to back end, plus the brand and growth work around them.",
 };
 
-const models = [
-  {
-    name: "Sprint",
-    duration: "2–6 weeks",
-    for: "A defined problem with a clear owner.",
-    detail: "Diagnostics, a landing system, an automation, a design-system foundation. Fixed scope, fixed fee.",
-  },
-  {
-    name: "Program",
-    duration: "8–20 weeks",
-    for: "A new brand, platform or product surface.",
-    detail: "A dedicated senior team across strategy, design and engineering, shipping in weekly increments.",
-  },
-  {
-    name: "Retainer",
-    duration: "Ongoing",
-    for: "Continuous growth and optimisation.",
-    detail: "A standing squad running experiments, content, acquisition and automation against shared targets.",
-  },
-  {
-    name: "Transformation",
-    duration: "6–18 months",
-    for: "Rebuilding the digital core.",
-    detail: "Multi-phase roadmap, sequenced delivery and change management across teams and platforms.",
-  },
-];
-
-/* The three floors of the hero, from the services menu: every discipline with its own page, and that page's thesis. */
-const FLOORS: Record<string, { id: Pillar["id"]; level: string }> = {
-  Build: { id: "build", level: "L3" },
-  Automate: { id: "automate", level: "L2" },
-  Grow: { id: "grow", level: "L1" },
+const GROUPS: Record<string, string> = {
+  Build: "The software the work lives in.",
+  Automate: "Agents and automation that hold up in production.",
+  Grow: "Demand for the system, measured in the same data.",
 };
-function pillars(): Pillar[] {
+
+/* Each service's line is its page's own heading. The AI and engineering
+   pages carry theirs here; the rest come from their pages. */
+const LINES: Record<string, string> = {
+  "ai-automation": "Automate the busywork. Rules first, then a model.",
+  "ai-agent-development": "Agents that finish. And know when to stop.",
+  "workflow-automation": "Map the process first. Then let it run.",
+  "custom-ai-development": "Models built on your data. Tested before launch.",
+  "web-app-development": "Software your team owns. Long after it ships.",
+  "frontend-development": "Fast interfaces. Easy to change later.",
+  "backend-development": "The part nobody sees. Until it breaks.",
+  seo: "Search that compounds. Pages that keep earning their place.",
+};
+
+const line = (slug: string) => LINES[slug] ?? published.services.find((s) => s.slug === slug)?.hero.title.join(" ");
+
+type Group = { title: string; items: { slug: string; href: string; label: string }[] };
+
+function groups(): Group[] {
   return servicesMenu
-    .filter((g) => FLOORS[g.title])
+    .filter((g) => GROUPS[g.title])
     .map((g) => ({
-      ...FLOORS[g.title],
       title: g.title,
-      rooms: g.items
-        .filter((x) => x.href.startsWith("/services/"))
-        .map((x) => ({ href: x.href, label: x.label, line: published.services.find((p) => `/services/${p.slug}` === x.href)?.hero.title[0] })),
+      items: g.items
+        .filter((i) => i.href.startsWith("/services/") && published.services.some((p) => `/services/${p.slug}` === i.href))
+        .map((i) => ({ slug: i.href.replace("/services/", ""), href: i.href, label: i.label })),
     }));
 }
 
 export default function ServicesPage() {
+  const all = groups();
+  const listed = new Set(all.flatMap((g) => g.items.map((i) => i.href)));
+  const rest = allEntries().filter((e) => e.kind === "service" && !listed.has(e.path));
+
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
-      <ServicesHero
-        crumbs={[{ name: "Services", path: "/services" }]}
-        title={["Build it.", "Automate it.", "Grow it."]}
-        lead="AI agents and automation that take work off your team, the software they run inside, and the growth work that brings demand to it. Engage one piece or the whole system."
-        pillars={pillars()}
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
       />
-
-      {servicesMenu.map((g, i) => {
-        const hrefs = g.items.map((x) => x.href);
-        const entries = allEntries().filter((e) => e.kind === "service" && hrefs.includes(e.path));
-        if (!entries.length) return null;
-        const id = `group-${i}`;
-        return (
-          <Section key={g.title} tone="dark" spacing="tight" labelledBy={id}>
-            <SectionHeading id={id} eyebrow={g.title} layout="split" title={GROUP_TITLES[g.title] ?? [g.title, ""]} lead={GROUP_LEADS[g.title]} />
-            <Cards entries={entries} label={g.title} />
-          </Section>
-        );
-      })}
-      {(() => {
-        const listed = new Set(servicesMenu.flatMap((g) => g.items.map((x) => x.href)));
-        const rest = allEntries().filter((e) => e.kind === "service" && !listed.has(e.path));
-        return rest.length ? (
-          <Section tone="dark" spacing="tight" labelledBy="group-more">
-            <SectionHeading id="group-more" eyebrow="Brand & content" layout="split" title={["Brand, content", <em key="a" className="t-accent">and lifecycle.</em>]} lead="The identity, content and channels that give the system something worth saying." />
-            <Cards entries={rest} label="Brand and content services" />
-          </Section>
-        ) : null;
-      })()}
-
-      <Section tone="dark" spacing="tight" labelledBy="disciplines-title">
-        <SectionHeading id="disciplines-title" eyebrow="Disciplines" layout="split" title={["How the pieces", <em key="a" className="t-accent">connect.</em>]} lead="Behind the services sit eight disciplines. Each is designed to feed the next, so an agent, the app it lives in and the growth around it improve together." />
-        <div className={styles.layout}>
-          <aside className={styles.aside}>
-            <ServiceNav />
-          </aside>
-
-          <div className={styles.chapters}>
-            {services.map((s) => (
-              <article key={s.id} id={s.id} className={styles.chapter} aria-labelledby={`${s.id}-name`}>
-                <div className={styles.chapterTop}>
-                  <header className={styles.chapterHead}>
-                    <span className={styles.idx}>{s.index}</span>
-                    <h3 id={`${s.id}-name`} className={styles.name} data-reveal="up">
-                      {s.name}
-                    </h3>
-                    <p className={styles.statement} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
-                      {s.statement}
-                    </p>
-                  </header>
-                  <div className={styles.artStage} data-reveal="scale" data-pause-offscreen="" aria-hidden="true">
-                    <span className={styles.artLight} />
-                    <ServiceArt id={s.id} />
-                    <span className={styles.artMeta}>
-                      <span>{s.index} / 08</span>
-                      <span>{s.engagement}</span>
-                    </span>
-                  </div>
-                </div>
-
-                <p className={styles.summary} data-reveal="up">
-                  {s.summary}
-                </p>
-
-                <div className={styles.columns}>
-                  <div>
-                    <p className={styles.colLabel}>What we do</p>
-                    <ul role="list" className={styles.offerings} data-stagger="">
-                      {s.offerings.map((o) => (
-                        <li key={o}>{o}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className={styles.colLabel}>What changes</p>
-                    <ul role="list" className={styles.outcomes} data-stagger="">
-                      {s.outcomes.map((o) => (
-                        <li key={o}>{o}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <footer className={styles.chapterFoot}>
-                  <span>
-                    <b>Format</b> {s.engagement}
-                  </span>
-                  <span className={styles.connects}>
-                    <b>Connects to</b>
-                    {s.connects.map((c) => (
-                      <i key={c}>{c}</i>
-                    ))}
-                  </span>
-                </footer>
-              </article>
-            ))}
+      <Page>
+        <section className={hero.hero} aria-labelledby="services-title" data-light="silver">
+          <Backdrop />
+          <div className={hero.wrap}>
+            <h1 id="services-title" className={hero.h1}>
+              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
+                Build it. Automate it.
+              </span>{" "}
+              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
+                Grow it.
+              </span>
+            </h1>
+            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
+              The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system.</p>
+            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
+              <Button href="/start?from=/services" arrow>
+                Start a project
+              </Button>
+              <Link href="/architect" className={hero.link}>
+                Scope it in a few questions
+              </Link>
+            </div>
+            <div className={hero.product}>
+              <GlowFrame className={hero.frame}>
+                <SystemDemo />
+              </GlowFrame>
+            </div>
           </div>
-        </div>
-      </Section>
+        </section>
 
-      <Section tone="raised" labelledBy="models-title">
-        <SectionHeading
-          id="models-title"
-          eyebrow="Ways to engage"
-          layout="split"
-          title={["Shaped around", <em key="a" className="t-accent">the problem.</em>]}
-          lead="Four engagement models. Each is staffed by senior people and measured against outcomes agreed before work begins."
-        />
-        <ol className={styles.models} role="list">
-          {models.map((m, i) => (
-            <li
-              key={m.name}
-              className={`glass ${styles.model}`}
-              data-level="2"
-              data-interactive="true"
-              data-pointer-light=""
-              data-reveal="up"
-              style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
-            >
-              <span className={styles.modelIdx}>{String(i + 1).padStart(2, "0")}</span>
-              <p className={styles.modelName}>{m.name}</p>
-              <p className={styles.modelDuration}>{m.duration}</p>
-              <p className={styles.modelFor}>{m.for}</p>
-              <p className={styles.modelDetail}>{m.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+        <section className={x.all} id="all" aria-labelledby="all-title">
+          <div className={l.wrap}>
+            <div className={x.head}>
+              <h2 id="all-title" className={l.title}>
+                Every service, by what it does.
+              </h2>
+              <p className={x.lead}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
+            </div>
+            <ServiceMap
+              groups={[
+                ...all.map((g) => ({ title: g.title, line: GROUPS[g.title], items: g.items.map((i) => ({ ...i, thesis: line(i.slug) })) })),
+                ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : []),
+              ]}
+            />
+          </div>
+        </section>
 
-      <ProjectCTA />
+        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
+          <CloseLight />
+          <div className={`${l.wrap} ${l.closeGrid}`}>
+            <div>
+              <h2 id="close-title" className={`${l.title} ${pm.ink}`}>
+                Not sure which piece you need?
+              </h2>
+              <p className={l.closeLead}>Tell us what you are building or trying to change. We reply with where we would start.</p>
+            </div>
+            <Button href="/start?from=/services" size="lg" arrow>
+              Start a project
+            </Button>
+          </div>
+        </section>
+      </Page>
     </>
   );
 }

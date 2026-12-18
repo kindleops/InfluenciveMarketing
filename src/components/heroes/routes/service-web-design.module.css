@@ -2,8 +2,16 @@
    warm vermilion for proof marks and grid lines, Instrument Serif display
    with Newsreader text. Motion is limited to the grid being ruled in once. */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: calc(var(--header-h) + 0.25rem) 0.75rem 0.75rem;
   background: var(--color-void);
+}
+/* The premium frame (components/premium GlowFrame) around the sheet. */
+.hero .glow {
+  max-width: 1602px;
+  margin-inline: auto;
 }
 .sheet {
   --ink: #191612;
@@ -79,14 +87,15 @@
   display: block;
 }
 /* The display serif is not preloaded site-wide; the headline is set in as
-   ink rather than swapped in front of the reader. */
+   ink rather than swapped in front of the reader. It starts visible, as the
+   premium rise does (the first frame is complete). */
 .h1,
 .notes {
   animation: ink 900ms var(--ease-out) 450ms both;
 }
 @keyframes ink {
   from {
-    opacity: 0;
+    opacity: 0.4;
   }
 }
 .h1 em {
@@ -530,7 +539,9 @@
 
 /* Reduced motion keeps the ink-in: it is a change of opacity, not movement. */
 @media (prefers-reduced-motion: reduce) {
-  .grid i {
+  .grid i,
+  .h1,
+  .notes {
     animation: none;
   }
   .grid,

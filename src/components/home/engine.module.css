@@ -1,7 +1,7 @@
 /* The run console. A graphite object with one light source above it: the
    frame and the trace are the material; the work sits on it as light
    product surfaces, the team's own tools drawn as they really look, and the
-   run's own pages in the same light. Colour is kept for state: allowed,
+   run's own pages in the same light. Color is kept for state: allowed,
    waiting on a person, denied. */
 
 .engine {
@@ -12,7 +12,7 @@
   --e-line-2: rgb(255 255 255 / 0.13);
   --e-warn: #e9bd78;
   --e-ok: #8fd6b0;
-  --cols: 16px 96px 44px minmax(0, 1fr) 52px;
+  --cols: 16px 96px 58px minmax(0, 1fr) 52px;
   position: relative;
   overflow: hidden;
   border-radius: 16px;
@@ -331,7 +331,7 @@ button.row[aria-current] {
   background: rgb(217 220 226 / 0.28);
   box-shadow: inset 0 0 0 1px rgb(217 220 226 / 0.5);
 }
-/* The wait for the sales lead, hatched in the colour kept for people. */
+/* The wait for the sales lead, hatched in the color kept for people. */
 .track > i[data-wait] {
   background: repeating-linear-gradient(135deg, rgb(233 189 120 / 0.75) 0 3px, rgb(233 189 120 / 0.28) 3px 6px);
 }
@@ -532,6 +532,24 @@ button.row[aria-current] {
   transition:
     opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Toasts say what happened, then get out of the way, as the products' own
+   do, so the result rests clear of them. */
+.slot [class*="gmSent"][data-shown],
+.slot [class*="hsToast"][data-shown] {
+  animation: toast-away 320ms ease 2.2s forwards;
+}
+@keyframes toast-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot [class*="gmSent"],
+  .slot [class*="hsToast"] {
+    display: none;
+  }
 }
 .slot[data-slot="b"] {
   left: 20%;

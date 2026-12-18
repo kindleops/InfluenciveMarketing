@@ -1,0 +1,137 @@
+/* The /services/seo hero: the headline and the way in on one line, the
+   workspace under them at the container's full width. One light, neutral
+   and soft, falls from above and to the left across the dark ground: it is
+   brightest behind the headline, catches the workspace's near corner and
+   fades toward the far one, where the workspace's shadow falls. On a phone
+   the way in comes before the workspace, both on the first screen. */
+.hero[data-light] {
+  --la: 0;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 62% at 14% -6%, rgb(228 225 219 / 0.07), rgb(228 225 219 / 0.02) 55%, transparent 80%),
+    linear-gradient(156deg, rgb(228 225 219 / 0.05) 0%, transparent 46%),
+    linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.28) 100%);
+}
+.hero {
+  overflow: clip;
+  padding: calc(var(--header-h) + clamp(24px, 3vw, 40px)) 0 clamp(48px, 5vw, 72px);
+}
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-areas:
+    "h1 lead"
+    "h1 actions"
+    "product product";
+  column-gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--k-gutter);
+}
+.h1 {
+  grid-area: h1;
+  align-self: end;
+  font-size: clamp(2.5rem, 2.1rem + 1.7vw, 3.75rem);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.h1 span {
+  display: block;
+  color: var(--text-tone-solid);
+}
+.lead {
+  grid-area: lead;
+  font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+  text-wrap: pretty;
+}
+.actions {
+  grid-area: actions;
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.28);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--k-ease);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.product {
+  grid-area: product;
+  margin-top: clamp(32px, 3.4vw, 44px);
+}
+/* The premium layer: the Backdrop carries the hero's light (the neutral wash
+   above is quieter for it), and the GlowFrame's bloom spills only a little
+   above the frame, so the headline just over it keeps its contrast. */
+.product .frame::before {
+  inset: -44px -6% 30%;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "h1"
+      "lead"
+      "actions"
+      "product";
+  }
+  .lead {
+    max-width: 46ch;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 18px);
+  }
+  .lead {
+    margin-top: 10px;
+  }
+  .actions {
+    margin-top: 12px;
+  }
+  .h1 {
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 2.75rem);
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .product {
+    margin: 22px -6px 0;
+  }
+}
+@media (max-width: 360px) {
+  .h1 {
+    font-size: 2rem;
+  }
+  .lead {
+    font-size: 0.9375rem;
+  }
+}

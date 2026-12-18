@@ -24,7 +24,7 @@ export const minneapolis: LocationPage = {
     eyebrow: "Minneapolis–St. Paul · Minnesota",
     title: ["Headquarters country.", "Marketing for the firms that sell into it."],
     lead:
-      "The Twin Cities hold an unusual number of large corporate headquarters, a deep medical device cluster and a food and agriculture base with global reach. We work with the mid-sized companies that sell to those exacting buyers and need marketing that holds up under a formal vendor review.",
+      "The Twin Cities hold an unusual number of large corporate headquarters, a deep medical device cluster and a food and agriculture base with global reach. Our work is built for the mid-sized companies that sell to those exacting buyers and need marketing that holds up under a formal vendor review.",
   },
   market: {
     heading: "Big headquarters, and the ecosystem that grew up around them.",
@@ -114,7 +114,7 @@ export const minneapolis: LocationPage = {
   faqs: [
     {
       q: "How should a home services company budget for a Minnesota winter?",
-      a: "Unevenly. Furnace, roofing and insulation searches jump with the first hard cold snap and after big storms, so we keep a reserve that can be released within a day rather than spreading spend flat across the year. Summer is the time to build reviews, service pages and maintenance plans that make the winter surge cheaper to capture.",
+      a: "Unevenly. Furnace, roofing and insulation searches jump with the first hard cold snap and after big storms, so it pays to keep a reserve that can be released within a day rather than spreading spend flat across the year. Summer is the time to build reviews, service pages and maintenance plans that make the winter surge cheaper to capture.",
     },
     {
       q: "Can you market a medical device?",

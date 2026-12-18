@@ -86,7 +86,7 @@ type Sim = { now: number; uid: number; seq: number; lines: Line[]; jobs: Job[]; 
 
 const TICK = 300;
 const MAX_LINES = 6;
-const COMPANIES = ["Bellweir Logistics", "Dellwyn Dental Group", "Brennick Supply Co.", "Elmhaven Health", "Tolliver Cafe Group", "Fennimore Labs"];
+const COMPANIES = ["Bellweir Logistics", "Dellwyn Dental Group", "Brennick Supply Co.", "Brindlecove Health", "Tolliver Cafe Group", "Fennimore Labs"];
 const LAT = [31, 27, 44, 29, 36, 33, 25, 40];
 
 /** The story the reduced-motion view and first paint show, already played. */

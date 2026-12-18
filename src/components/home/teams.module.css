@@ -264,6 +264,11 @@
 .row[data-stage="0"] {
   animation: row-in 420ms var(--ease-out) both;
 }
+/* An item that has only arrived has no facts yet: no empty line for them. */
+.row[data-stage="0"] .rowWork,
+.row[data-stage="1"] .rowWork {
+  display: none;
+}
 @keyframes row-in {
   from {
     opacity: 0;
@@ -423,6 +428,11 @@
     --rh: 96px;
     padding: 12px;
   }
+  /* Room for three rows with their facts wrapped, so an item arriving
+     without them yet does not pull the tools up. */
+  .feed {
+    min-height: calc((var(--rh) + 24px) * 3 + var(--gap) * 2);
+  }
   .sHead {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -554,16 +564,21 @@
   animation: desk-out 600ms cubic-bezier(0.5, 0, 0.75, 0) both;
   pointer-events: none;
 }
+/* The next app wipes in over the last one: no fade, so its text is never
+   drawn at partial strength. */
 @keyframes desk-in {
   from {
-    opacity: 0;
-    transform: translateX(40px) scale(0.98);
+    clip-path: inset(-40px -40px -40px 100%);
+    transform: translateX(24px);
+  }
+  to {
+    clip-path: inset(-40px);
+    transform: none;
   }
 }
 @keyframes desk-out {
   to {
-    opacity: 0;
-    transform: translateX(-40px) scale(0.97);
+    transform: translateX(-24px) scale(0.98);
   }
 }
 

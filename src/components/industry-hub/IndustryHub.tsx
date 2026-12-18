@@ -2,11 +2,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { Faq, OnwardGroups, Page } from "@/components/kit/Kit";
+import { Backdrop, PointerLight } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { fullOffer, serviceLink } from "./links";
 import { OfferCard, type OfferWhere } from "./OfferCard";
 import { ServiceMap } from "./ServiceMap";
 import type { IndustryHub } from "./types";
 import s from "./hub.module.css";
+import hp from "./premium.module.css";
 
 /*
  * An industry hub page: the company's whole offer for one industry.
@@ -60,15 +63,17 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
             </div>
           )}
         </div>
+        {/* The premium backdrop (src/components/premium): the fine grid, and its light behind the map. */}
+        <Backdrop lightTop="64%" lightLeft="58%" />
         <div className={s.wrap}>
           <div className={s.intro}>
-            <div className={s.heading}>
+            <div className={`${s.heading} ${hp.heading}`}>
               <p className={s.label}>{def.label}</p>
-              <h1 id="hub-title" className={s.h1}>
-                {def.title[0]} <span>{def.title[1]}</span>
+              <h1 id="hub-title" className={`${s.h1} ${pm.ink} ${pm.rise}`}>
+                {def.title[0]} <span className={hp.tone}>{def.title[1]}</span>
               </h1>
             </div>
-            <div className={s.aside}>
+            <div className={`${s.aside} ${pm.rise}`} style={{ "--d": 1 } as CSSProperties}>
               <p className={s.lead}>{def.lead}</p>
               <div className={s.ctas}>
                 <Button href={start} size="lg" arrow>
@@ -103,7 +108,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
       </section>
 
       <section id="offer" className={s.offer} aria-labelledby="offer-title">
-        <div className={s.wrap}>
+        <PointerLight className={s.wrap}>
           {/* The offer set like a menu card under a lamp: each course a stage of the customer's year. */}
           <OfferCard where={where}>
             <header className={s.offerHead}>
@@ -133,7 +138,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
               ))}
             </div>
           </OfferCard>
-        </div>
+        </PointerLight>
       </section>
 
       <section id="questions" className={s.questions} aria-labelledby="questions-title">
@@ -153,7 +158,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
 
       <section className={s.close} aria-labelledby="close-title" data-page-close="">
         <div className={s.closeWrap}>
-          <h2 id="close-title" className={s.closeTitle}>
+          <h2 id="close-title" className={`${s.closeTitle} ${pm.ink}`}>
             {def.close.title}
           </h2>
           <p className={s.closeBody}>{def.close.body}</p>

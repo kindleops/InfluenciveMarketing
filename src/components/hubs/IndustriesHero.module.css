@@ -740,3 +740,17 @@
     transform: none;
   }
 }
+
+/*
+ * The premium card light (src/components/premium) on the wall: each swatch is
+ * lit under the pointer and takes the premium edge on hover. The swatch keeps
+ * its own lift (transform), so the premium one (translate) is set aside.
+ */
+.wall .tile[data-spot] {
+  transition:
+    transform 500ms var(--ease-out),
+    box-shadow 500ms var(--ease-out);
+}
+.wall .tile[data-spot]:hover {
+  translate: none;
+}

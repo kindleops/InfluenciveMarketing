@@ -1,5 +1,11 @@
 # START HERE: Ascervon handoff (updated 17 Dec 2026)
 
+> **Latest, 17 Dec 2026 evening: start with `PROPAGATION-HANDOFF.md` in this folder.** The four benchmarks
+> were approved ("Looks good proceed with all other pages now") and the design is being carried to every
+> other page. Working branch: `claude/loving-cannon-bhhg8v`; unmerged families are on `prop/*` branches.
+> Where anything below or in `HANDOFF-2026-12-17.md` disagrees with it, `PROPAGATION-HANDOFF.md` wins.
+> `HANDOFF-2026-12-17.md` remains the background for the creative reset and the benchmarks.
+
 > **17 Dec 2026: start with `HANDOFF-2026-12-17.md` in this folder.** It is the complete,
 > current handoff (creative reset, four benchmark pages, the independent review, what is
 > open). Where anything below disagrees with it, that file wins. Working branch:

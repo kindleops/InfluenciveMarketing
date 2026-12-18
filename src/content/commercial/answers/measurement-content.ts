@@ -132,7 +132,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         ],
         list: [
           "Split conversion rate by source, device and landing page to find where the gap actually is",
-          "Complete your own purchase or enquiry on a phone, on a slow connection, and note every hesitation",
+          "Complete your own purchase or inquiry on a phone, on a slow connection, and note every hesitation",
           "Watch twenty or thirty recorded sessions from the weakest segment",
           "Read form analytics for the field where people stall or give up",
           "Ask recent customers what nearly stopped them, and lost prospects what did",
@@ -249,7 +249,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       },
       {
         q: "Is CAC the same as cost per lead?",
-        a: "No. Cost per lead stops at the enquiry; CAC runs through to a paying customer. A channel with cheap leads that rarely close can have a far higher CAC than one with expensive leads that usually do.",
+        a: "No. Cost per lead stops at the inquiry; CAC runs through to a paying customer. A channel with cheap leads that rarely close can have a far higher CAC than one with expensive leads that usually do.",
       },
     ],
     related: {

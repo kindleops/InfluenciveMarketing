@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-ecommerce.module.css";
@@ -88,7 +89,7 @@ export default function Hero({ data }: { data: HeroData }) {
           </span>
         </div>
 
-        <h1 id="page-title" className={s.title}>
+        <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
           <span className={s.l1}>{data.title[0]}</span> <span className={s.l2}>{data.title[1]}</span>
         </h1>
 

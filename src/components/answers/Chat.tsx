@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { openSearch } from "@/components/search/CommandPalette";
+import { BrandMark } from "@/components/brand/BrandMark";
 import s from "./chat.module.css";
 
 /*
@@ -162,26 +163,38 @@ export function AnswerChat({
  * `orb` (default on) shows the animated orb beside each answer; the homepage
  * turns it off and shows the answer as plain text.
  */
-export function StreamFaqs({ faqs, orb = true }: { faqs: { q: string; a: string }[]; orb?: boolean }) {
+/**
+ * `quiet` (opt-in, the homepage): each answer is signed with the brand mark
+ * on a neutral chip instead of the consultant orb, and the open/close ring
+ * stays neutral on hover.
+ */
+export function StreamFaqs({ faqs, orb = true, quiet = false }: { faqs: { q: string; a: string }[]; orb?: boolean; quiet?: boolean }) {
   return (
     <ul className={s.faqs} role="list">
       {faqs.map((f) => (
-        <StreamFaq key={f.q} q={f.q} a={f.a} orb={orb} />
+        <StreamFaq key={f.q} q={f.q} a={f.a} orb={orb} quiet={quiet} />
       ))}
     </ul>
   );
 }
 
-function StreamFaq({ q, a, orb }: { q: string; a: string; orb: boolean }) {
+function StreamFaq({ q, a, orb, quiet }: { q: string; a: string; orb: boolean; quiet: boolean }) {
   return (
     <li>
-      <details className={`glass ${s.faq}`} data-level="2" data-liquid="">
+      <details className={`glass ${s.faq}`} data-level="2" data-liquid="" data-quiet={quiet || undefined}>
         <summary>
           <span className={s.faqQ}>{q}</span>
           <i aria-hidden="true" />
         </summary>
         <div className={s.faqA} data-plain={orb ? undefined : ""}>
-          {orb && <Orb size={26} />}
+          {orb &&
+            (quiet ? (
+              <span className={s.faqMark} aria-hidden="true">
+                <BrandMark size={12} />
+              </span>
+            ) : (
+              <Orb size={26} />
+            ))}
           <p>{a}</p>
         </div>
       </details>

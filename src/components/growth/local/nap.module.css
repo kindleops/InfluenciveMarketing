@@ -1,0 +1,136 @@
+/* The listing check: two listings side by side as forms, then a verdict per
+   field. Status by word and color together, never color alone. */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgb(21 22 26 / 0.11);
+}
+.col {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 20px 18px;
+  border: 0;
+}
+.col + .col {
+  border-left: 1px solid rgb(21 22 26 / 0.11);
+}
+.legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #15161a;
+}
+.input {
+  display: grid;
+  gap: 4px;
+  clear: both;
+}
+.input span {
+  font-size: 0.8125rem;
+  color: #5f6167;
+}
+.input input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(21 22 26 / 0.18);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: #15161a;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.input input:focus {
+  outline: none;
+  border-color: #2f45c8;
+  box-shadow: 0 0 0 3px rgb(47 69 200 / 0.15);
+}
+.result {
+  padding: 16px 20px 20px;
+}
+.verdict {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #15161a;
+}
+.verdict[data-tone="diff"] {
+  color: #a8380d;
+}
+.rows {
+  display: grid;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 84px 190px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid rgb(21 22 26 / 0.11);
+  font-size: 0.875rem;
+}
+.field {
+  font-weight: 600;
+  color: #15161a;
+}
+.label {
+  font-weight: 600;
+}
+.row[data-tone="same"] .label {
+  color: #1f6b3a;
+}
+.row[data-tone="styled"] .label {
+  color: #2f45c8;
+}
+.row[data-tone="diff"] .label {
+  color: #a8380d;
+}
+.row[data-tone="empty"] .label {
+  color: #5f6167;
+}
+.why {
+  line-height: 1.5;
+  color: #3a3c42;
+}
+@media (max-width: 760px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .col {
+    gap: 8px;
+    padding: 10px 16px 12px;
+  }
+  .input {
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .col + .col {
+    border-left: 0;
+    border-top: 1px solid rgb(21 22 26 / 0.11);
+  }
+  .result {
+    padding: 14px 16px 16px;
+  }
+  .row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .why {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .input input {
+    transition: none;
+  }
+}

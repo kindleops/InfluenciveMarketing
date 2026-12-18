@@ -111,9 +111,9 @@ export const FLOWS: Flow[] = [
     steps: [
       { sys: S.typeform, kind: "trigger", action: "form_response", says: "Demo request received", payload: '{ "company": "Bellweir Logistics", "team_size": "50–200" }', ms: 0 },
       { sys: S.hubspot, kind: "action", action: "contacts.upsert", says: "Contact created, deduped", payload: '{ "contact": 88213, "source": "demo form" }', ms: 260 },
-      { sys: S.agent, kind: "ai", action: "qualify(lead)", says: "Fit: strong · route to AE", payload: '{ "fit": "strong", "segment": "mid-market" }', ms: 720 },
-      { sys: S.calendar, kind: "action", action: "events.insert", says: "Call booked Thu 10:30", payload: '{ "owner": "AE · West", "length": 30 }', ms: 340 },
-      { sys: S.slack, kind: "action", action: "chat.postMessage", says: "Rep notified with brief", payload: '{ "to": "@ae-west", "brief": true }', ms: 160 },
+      { sys: S.agent, kind: "ai", action: "qualify(lead)", says: "Fit: strong · route to Jonah Pryce", payload: '{ "fit": "strong", "segment": "mid-market" }', ms: 720 },
+      { sys: S.calendar, kind: "action", action: "events.insert", says: "Call booked Fri 10:30", payload: '{ "owner": "Jonah Pryce", "length": 30 }', ms: 340 },
+      { sys: S.slack, kind: "action", action: "chat.postMessage", says: "Rep notified with brief", payload: '{ "to": "@jonah.pryce", "brief": true }', ms: 160 },
       { sys: S.hubspot, kind: "action", action: "deals.create", says: "Deal opened · Discovery", payload: '{ "deal": "Bellweir Logistics", "stage": "discovery" }', ms: 230 },
     ],
   },

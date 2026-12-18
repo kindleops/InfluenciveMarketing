@@ -86,6 +86,15 @@ function Badge({ t = "muted", children }: { t?: "ok" | "warn" | "bad" | "info" |
   );
 }
 
+/* The message above the bot's in a channel: a colleague's, which differs from
+   channel to channel. */
+const FILLERS = [
+  { who: "Sasha Brandt", c: "s", text: "Thanks, all. Picking this up after lunch." },
+  { who: "Theo Lindqvist", c: "t", text: "Moving standup to 9:30 tomorrow, same link." },
+  { who: "Ines Moreau", c: "i", text: "Notes from the review are pinned in this channel." },
+];
+const fillerFor = (channel: string) => FILLERS[[...channel].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 1009, 0) % FILLERS.length];
+
 const initials = (s: string) =>
   s
     .replace(/[^A-Za-z ]/g, "")
@@ -575,7 +584,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                     <b>{x.from}</b>
                     <small>to {x.to}</small>
                   </span>
-                  <small className={a.dim}>2:03 PM (0 minutes ago)</small>
+                  <small className={a.dim}>{x.time ?? "2:03 PM"} (0 minutes ago)</small>
                 </div>
                 {store ? (
                   <div className={a.gmClip}>
@@ -646,7 +655,8 @@ export function AppBody({ screen: x }: { screen: Screen }) {
     }
 
     /* ---- Slack ------------------------------------------------------- */
-    case "chat":
+    case "chat": {
+      const filler = fillerFor(x.channel);
       return (
         <div className={a.slack}>
           <div className={a.skRail}>
@@ -689,14 +699,14 @@ export function AppBody({ screen: x }: { screen: Screen }) {
             </header>
             <div className={a.skMsgs}>
               <div className={a.skMsg}>
-                <span className={a.skAv} data-c="j">
-                  JR
+                <span className={a.skAv} data-c={filler.c}>
+                  {initials(filler.who)}
                 </span>
                 <div>
                   <p>
-                    <b>Jordan Reyes</b> <small>1:48 PM</small>
+                    <b>{filler.who}</b> <small>{x.before ?? "1:48 PM"}</small>
                   </p>
-                  <p>Thanks, all. Picking this up after lunch.</p>
+                  <p>{filler.text}</p>
                 </div>
               </div>
               <div className={a.skMsg} data-after="post">
@@ -705,7 +715,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 </span>
                 <div className={a.grow}>
                   <p>
-                    <b>Automations</b> <span className={a.skApp}>APP</span> <small>2:02 PM</small>
+                    <b>Automations</b> <span className={a.skApp}>APP</span> <small>{x.time ?? "2:02 PM"}</small>
                   </p>
                   <p>{x.text}</p>
                   {x.fields && (
@@ -750,6 +760,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
           </div>
         </div>
       );
+    }
 
     /* ---- Typeform: results ------------------------------------------- */
     case "form":
@@ -776,7 +787,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
           </div>
           <div className={a.tfBody}>
             <div className={a.tfList}>
-              {["Dana Ortiz · now", "Marcus Webb · 2h", "Priya Shah · 1d"].map((r, i) => (
+              {["Dana Ortiz · now", "Marcus Webb · 2h", "Ruth Adeyemi · 1d"].map((r, i) => (
                 <span key={r} data-on={i === 0 || undefined}>
                   <b>{r.split(" · ")[0]}</b>
                   <small>{r.split(" · ")[1]}</small>
@@ -872,14 +883,14 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                     <Icon n="bolt" size={12} />
                   </i>
                   {x.kind === "Deal" ? "Deal created by Automations from a booked discovery call" : `Form submission: ${x.props.find(([k]) => k === "Source")?.[1] ?? "Demo form"}`}
-                  <small>Today 2:02 PM</small>
+                  <small>{x.when ?? "Today 2:02 PM"}</small>
                 </span>
                 <span style={d(6)} className={a.hideS}>
                   <i>
                     <Icon n="user" size={12} />
                   </i>
                   {x.kind === "Deal" ? "Associated contact: Dana Ortiz" : "Contact created and deduplicated"}
-                  <small>Today 2:02 PM</small>
+                  <small>{x.when ?? "Today 2:02 PM"}</small>
                 </span>
               </div>
             </div>
@@ -898,8 +909,15 @@ export function AppBody({ screen: x }: { screen: Screen }) {
       const date = Number(x.day.split(" ")[1]) || 17;
       const start = date - col;
       // Today is Wednesday, December 16, 2026 (the day of the order and the
-      // commits elsewhere on the page); the line marks it when it is in view.
-      const nowCol = 16 - start;
+      // commits elsewhere on the page) unless the screen says otherwise; the
+      // line marks it when it is in view, and Google's blue circle marks it.
+      const todayCol = x.today ? days.findIndex((dd) => x.today!.startsWith(dd)) : -1;
+      const nowCol = x.today ? todayCol : 16 - start;
+      const onCol = x.today ? todayCol : col;
+      // A narrow window shows three days, as Google's 3-day view does, the
+      // booked day and the one before it in view.
+      const first = Math.min(Math.max(col - 1, 0), 2);
+      const out = (c: number) => c < first || c > first + 2 || undefined;
       return (
         <div className={a.gcal}>
           <header className={a.gcTop}>
@@ -919,7 +937,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               </span>
               <div className={a.gcMini}>
                 {Array.from({ length: 21 }, (_, i) => (
-                  <i key={i} data-on={i + 7 === date || undefined}>
+                  <i key={i} data-on={i + 7 === (x.today ? start + onCol : date) || undefined}>
                     {i + 7}
                   </i>
                 ))}
@@ -930,11 +948,11 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                 <small>{x.time}</small>
               </span>
             </div>
-            <div className={a.gcWeek}>
+            <div className={a.gcWeek} style={{ "--first": first } as CSSProperties}>
               <div className={a.gcDays}>
                 <span />
                 {days.map((dd, i) => (
-                  <span key={dd} data-on={i === col || undefined}>
+                  <span key={dd} data-on={i === onCol || undefined} data-out={out(i)}>
                     <small>{dd.toUpperCase()}</small>
                     <b>{start + i}</b>
                   </span>
@@ -946,23 +964,24 @@ export function AppBody({ screen: x }: { screen: Screen }) {
                     {h}
                   </span>
                 ))}
-                <span className={a.gcEv} data-c="g" style={{ "--c": (col + 2) % 5, "--r": 0.1, "--h": 0.9 } as CSSProperties}>
+                <span className={a.gcEv} data-c="g" data-out={out((col + 2) % 5)} style={{ "--c": (col + 2) % 5, "--r": 0.1, "--h": 0.9 } as CSSProperties}>
                   Team sync
                 </span>
-                <span className={a.gcEv} data-c="p" style={{ "--c": (col + 4) % 5, "--r": 2.5, "--h": 1 } as CSSProperties}>
+                <span className={a.gcEv} data-c="p" data-out={out((col + 4) % 5)} style={{ "--c": (col + 4) % 5, "--r": 2.5, "--h": 1 } as CSSProperties}>
                   1:1 · Priya
                 </span>
-                <span className={a.gcEv} data-c="g" style={{ "--c": (col + 1) % 5, "--r": 3.2, "--h": 0.8 } as CSSProperties}>
+                <span className={a.gcEv} data-c="g" data-out={out((col + 1) % 5)} style={{ "--c": (col + 1) % 5, "--r": 3.2, "--h": 0.8 } as CSSProperties}>
                   Lunch &amp; learn
                 </span>
                 <span className={a.gcSlot} data-cue="slot" style={{ "--c": col, "--r": 1.5, "--h": 0.5 } as CSSProperties} />
-                <span className={a.gcEv} data-c="new" data-after="drop" style={{ "--c": col, "--r": 1.5, "--h": 0.5 } as CSSProperties}>
+                <span className={a.gcEv} data-c="new" data-after="drop" data-last={col === 4 || undefined} style={{ "--c": col, "--r": 1.5, "--h": 0.5 } as CSSProperties}>
                   <b>{x.title}</b>
                   <small>
-                    {x.time} · {x.who.join(", ")}
+                    {x.time.split(" – ")[0]}
+                    {x.time.includes(" – ") && <span className={a.gcEnd}> – {x.time.split(" – ")[1]}</span>}
                   </small>
                 </span>
-                {nowCol >= 0 && nowCol < 5 && <span className={a.gcNow} style={{ "--c": nowCol } as CSSProperties} />}
+                {nowCol >= 0 && nowCol < 5 && <span className={a.gcNow} data-out={out(nowCol)} style={{ "--c": nowCol, "--now": x.now ?? 1.2 } as CSSProperties} />}
               </div>
             </div>
           </div>

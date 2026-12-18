@@ -1,0 +1,313 @@
+/* A testing tool's experiment editor: a quiet white workspace, the two
+   variations side by side as the shop renders them, the settings in a
+   rail on the right, and one change outlined in the tool's blue. */
+.app {
+  --e-ink: #1d2433;
+  --e-ink-2: #586074;
+  --e-line: #e2e5eb;
+  --e-blue: #2f45c8;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: var(--e-ink);
+  font-size: 13px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  flex: none;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--e-line);
+}
+.crumb,
+.sep {
+  color: var(--e-ink-2);
+}
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.status {
+  flex: none;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef0f4;
+  color: var(--e-ink-2);
+  font-weight: 600;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.status[data-running] {
+  background: #e3f4ea;
+  color: #136c3a;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  flex: 1;
+  min-height: 0;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px;
+}
+.label {
+  margin: 0 0 6px;
+  color: var(--e-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hypothesis {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.variations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.edit {
+  display: flex;
+  min-height: 0;
+}
+.variation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid var(--e-line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.variation[data-changed] {
+  border-color: var(--e-blue);
+  box-shadow: 0 0 0 1px var(--e-blue);
+}
+.variation figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--e-line);
+}
+.variation figcaption span {
+  color: var(--e-ink-2);
+}
+.variation[data-changed] figcaption span {
+  color: var(--e-blue);
+  font-weight: 600;
+}
+.crop {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #faf7f2;
+}
+.pdp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: scale(0.82) translate(-282px, -52px);
+}
+.variation [data-ship] {
+  width: fit-content;
+}
+.variation[data-changed] [data-ship] {
+  outline: 2px solid var(--e-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+  color: #2f4a3c;
+  font-weight: 600;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-left: 1px solid var(--e-line);
+  background: #f8f9fb;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+}
+.row .label + .chip + .label {
+  margin-top: 10px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  font-weight: 600;
+}
+.split span {
+  display: grid;
+  place-items: center;
+  background: #dfe3ec;
+}
+.split span + span {
+  background: #d6dbf7;
+  color: #22339c;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border: 1px dashed #b9bfcc;
+  border-radius: 6px;
+  color: var(--e-ink-2);
+}
+.chip[data-on] {
+  border: 1px solid #c3cae0;
+  background: #fff;
+  color: var(--e-ink);
+  animation: in 320ms ease both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.calc {
+  align-self: flex-start;
+  padding: 7px 12px;
+  border: 1px solid #c3cae0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--e-blue);
+  font-weight: 600;
+}
+.sample {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 8px;
+  animation: in 360ms ease both;
+}
+.sample b {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sample span {
+  color: var(--e-ink-2);
+}
+.sample small {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: var(--e-ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.start {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  margin-top: auto;
+  border-radius: 8px;
+  background: var(--e-blue);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 220ms ease;
+}
+.start[data-on] {
+  background: #136c3a;
+}
+
+/* The previews are cropped to the buying column: the store's nav and the
+   shipping table fall outside the crop, so they are not drawn at all. */
+.pdp [data-part] {
+  visibility: hidden;
+}
+@media (max-width: 640px) {
+  .top {
+    height: 46px;
+    padding: 0 12px;
+  }
+  .crumb,
+  .sep {
+    display: none;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .main {
+    padding: 10px 12px;
+  }
+  .hypothesis {
+    display: none;
+  }
+  .main > .label {
+    display: none;
+  }
+  .variations > figure {
+    display: none;
+  }
+  .variations {
+    grid-template-columns: 1fr;
+  }
+  /* The variation at its own size, cropped to the price and the line under
+     it, the one thing the test changes, so the change stays in view however
+     tall the settings below grow. */
+  .pdp {
+    transform: translate(-284px, -140px);
+  }
+  .settings {
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--e-line);
+  }
+  .settings > .row:first-child,
+  .row .label:not(:first-child),
+  .row .chips {
+    display: none;
+  }
+  .sample small {
+    display: none;
+  }
+  .sample b {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip[data-on],
+  .sample {
+    animation: none;
+  }
+  .status,
+  .variation,
+  .start {
+    transition: none;
+  }
+}

@@ -1,0 +1,64 @@
+/* The bid ceiling's one drawing: a customer's year of orders as a bar,
+   split into what the goods cost, what ads can take and what is kept. */
+.split {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 4px;
+  border-top: 1px solid rgb(21 22 26 / 0.11);
+}
+.splitHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #5f6167;
+}
+.splitHead b {
+  color: #15161a;
+  font-weight: 600;
+}
+.track {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.track span {
+  flex-basis: 0;
+  min-width: 2px;
+  transition: flex-grow 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.track [data-k="cost"],
+.legend [data-k="cost"] i {
+  background: #b9b4a8;
+}
+.track [data-k="ads"],
+.legend [data-k="ads"] i {
+  background: #2f45c8;
+}
+.track [data-k="keep"],
+.legend [data-k="keep"] i {
+  background: #15161a;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.8125rem;
+  color: #3a3c42;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track span {
+    transition: none;
+  }
+}

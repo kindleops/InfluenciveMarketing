@@ -1,0 +1,187 @@
+/* "Same question, different access": the assistant's settings and its
+   answer, on warm paper; withheld sources are struck through and named. */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 14px;
+  background: linear-gradient(158deg, #fbf9f4 0%, #f4f1ea 38%, #ebe5d9 100%);
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6),
+    28px 48px 90px -44px rgb(0 0 0 / 0.7);
+  overflow: hidden;
+}
+.controls {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: 24px 24px 26px;
+}
+.roles,
+.qs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.roles legend,
+.qs legend {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgb(21 22 26 / 0.07);
+}
+.seg label {
+  position: relative;
+  flex: 1;
+}
+.seg input,
+.qOpt input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.seg span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 560;
+  text-align: center;
+  line-height: 1.2;
+  color: #3a3c42;
+  transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.seg input:checked + span {
+  background: #fff;
+  color: #15161a;
+  box-shadow: 0 4px 10px -6px rgb(0 0 0 / 0.4);
+}
+.seg input:focus-visible + span,
+.qOpt input:focus-visible + span {
+  outline: 2px solid #4b3fbf;
+  outline-offset: 1px;
+}
+.qs {
+  display: grid;
+  gap: 6px;
+}
+.qOpt {
+  position: relative;
+}
+.qOpt span {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: 0 0 0 1px rgb(21 22 26 / 0.08);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition:
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.qOpt input:checked + span {
+  background: #24222e;
+  color: #f1f0f6;
+  box-shadow: none;
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 24px 26px;
+  border-left: 1px solid rgb(21 22 26 / 0.1);
+  background: rgb(21 22 26 / 0.035);
+}
+.docs.docs {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.docs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.45);
+  font-size: 0.875rem;
+  color: #8a3b14;
+}
+.docs li b {
+  font-weight: 560;
+  color: #3a3c42;
+  text-decoration: line-through;
+  text-decoration-color: rgb(21 22 26 / 0.45);
+}
+.docs li span {
+  flex: none;
+  font-weight: 600;
+}
+.docs li[data-ok] {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #4b3fbf;
+  color: #4b3fbf;
+}
+.docs li[data-ok] b {
+  color: #15161a;
+  text-decoration: none;
+}
+.answer {
+  padding: 14px 16px;
+  border-radius: 12px 12px 12px 4px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(21 22 26 / 0.07),
+    0 12px 26px -18px rgb(0 0 0 / 0.4);
+  font-size: 1rem;
+  line-height: 1.55;
+  animation: settle 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.answer[data-none] {
+  background: rgb(255 255 255 / 0.6);
+  color: #3a3c42;
+  font-style: italic;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .result {
+    border-left: 0;
+    border-top: 1px solid rgb(21 22 26 / 0.1);
+  }
+}
+@media (max-width: 640px) {
+  .controls,
+  .result {
+    padding: 16px;
+  }
+  .seg span {
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    animation: none;
+  }
+}

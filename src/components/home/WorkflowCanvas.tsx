@@ -5,7 +5,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { LOGOS, type LogoSlug } from "@/content/logos";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { brand } from "@/config/brand";
 import s from "./canvas.module.css";
 
 /*
@@ -17,7 +16,7 @@ import s from "./canvas.module.css";
  * toolbar.
  */
 
-const OWNER = "Lena Okafor";
+const OWNER = "Jonah Pryce";
 
 type Route = "high" | "routine";
 type Id = "trigger" | "enrich" | "classify" | "review" | "deal" | "draft" | "send";
@@ -68,7 +67,7 @@ const NODES: Node[] = [
         ["match", "New record"],
       ],
       routine: [
-        ["contact", "Priya Shah"],
+        ["contact", "Imani Brooks"],
         ["stage", "Customer"],
         ["match", "1 existing"],
       ],
@@ -116,7 +115,7 @@ const NODES: Node[] = [
       high: [
         ["deal", "Bellweir · Discovery"],
         ["owner", OWNER],
-        ["event", "Thu 17 · 10:30"],
+        ["event", "Fri 18 · 10:30"],
       ],
       routine: [],
     },
@@ -148,7 +147,7 @@ const NODES: Node[] = [
     ms: "0.7 s",
     io: {
       routine: [
-        ["to", "Priya Shah"],
+        ["to", "Imani Brooks"],
         ["chat", "Answered, closed"],
         ["logged", "Contact timeline"],
       ],
@@ -257,12 +256,14 @@ function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove:
     <div className={s.slack} data-decided={decided || undefined}>
       <div className={s.slackHead}>
         <b className={s.slackAv} aria-hidden="true">
-          {brand.name.slice(0, 1)}
+          <svg viewBox="0 0 16 16">
+            <path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z" />
+          </svg>
         </b>
         <span>
-          <b>{brand.name}</b>
+          <b>Automations</b>
           <em>App</em>
-          <small>10:42 AM</small>
+          <small>9:13 AM</small>
         </span>
       </div>
       <p>
@@ -288,9 +289,9 @@ function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove:
 /* Where each node sits on the board, for the minimap: left and width as a
    share of the board, top and height in board pixels. */
 const MAP: Record<Id, [number, number]> = {
-  trigger: [1.6, 196],
-  enrich: [21.8, 196],
-  classify: [42, 196],
+  trigger: [1.6, 214],
+  enrich: [21.8, 214],
+  classify: [42, 214],
   review: [62.2, 26],
   deal: [82.4, 26],
   draft: [62.2, 364],
@@ -375,15 +376,18 @@ export function WorkflowCanvas() {
     return () => window.clearTimeout(t);
   }, [live, reduced, route, pos, run, you]);
 
-  const pick = (r: Route) => {
-    if (r === route) return;
-    // The run in flight is stopped for the new test, and says so in the tray.
+  // A new test run, with the sample chosen. The run in flight is stopped for
+  // it, and says so in the tray.
+  const restart = (r: Route) => {
     const doneRun = BEATS[route][pos].kind === "hold";
     setPast((p) => [{ id: run, route, res: doneRun ? ("ok" as const) : ("stop" as const), t: took(route, you) }, ...p].slice(0, 3));
     setRoute(r);
     setRun((n) => n + 1);
     setYou(false);
     setPos(live && !reduced ? 0 : REST[r]);
+  };
+  const pick = (r: Route) => {
+    if (r !== route) restart(r);
   };
 
   const beat = BEATS[route][pos];
@@ -560,6 +564,12 @@ export function WorkflowCanvas() {
               </svg>
             </button>
           </div>
+          <button type="button" className={s.runTest} onClick={() => restart(route)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 3.5v9l7-4.5z" />
+            </svg>
+            Run test
+          </button>
           <div className={s.minimap} aria-hidden="true">
             {NODES.map((n) => (
               <i

@@ -219,42 +219,62 @@ test.describe("home page", () => {
   test("the homepage demonstrations carry material, not neon", async ({ page }) => {
     await skipIntro(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    // No coloured glow anywhere in the hero, the pillars, the team workspace,
-    // the workflow canvas, the integrations hub or the flows: shadows are
-    // neutral, colour stays in 1px rules, and moving marks are not tinted.
+    // No colored glow anywhere in the hero, the pillars, the team workspace,
+    // the workflow canvas, the integrations hub, the flows or the FAQ:
+    // shadows are neutral, color stays in 1px rules, and moving marks are
+    // not tinted. The FAQ's answers carry no glowing orb: no colored
+    // gradient, no blur, no tinted rim.
+    const faq = page.locator("section[aria-labelledby='faq-title'] details").first();
+    await faq.locator("summary").click();
+    await faq.locator("summary").hover();
     const scan = () =>
       page.evaluate(() => {
-        const ids = ["hero-title", "build-title", "teams-title", "flow-title", "int-title", "flows-title"];
+        const ids = ["hero-title", "build-title", "teams-title", "flow-title", "int-title", "flows-title", "faq-title"];
         const sel = ids.map((id) => `section[aria-labelledby='${id}'] *`).join(",");
         const out: string[] = [];
-        const coloured = (c: string) => {
+        const colored = (c: string) => {
           const n = c.match(/[\d.]+/g)!.map(Number);
           const a = n.length > 3 ? n[3] : 1;
           return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
         };
+        // The premium layer's frame (components/premium GlowFrame: the frame and
+        // its lit edge, the first child) is allowed its light: founder decision,
+        // 17 Dec 2026 (docs/handoff/FOUNDER-DECISIONS.md, "Glow"). The
+        // demonstrations inside it are still scanned.
+        const edge = "span[aria-hidden='true'][class*='edge']:first-child";
+        const premium = (el: Element) => el.matches(edge) || !!el.querySelector(`:scope > ${edge}`);
         for (const el of document.querySelectorAll(sel)) {
           const cs = getComputedStyle(el);
           const name = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
+          if (premium(el)) continue;
           for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
-            if (!m[0].includes("inset") && Number(m[4]) >= 6 && coloured(m[1])) out.push(`${name} box-shadow ${m[0]}`);
+            if (!m[0].includes("inset") && Number(m[4]) >= 6 && colored(m[1])) out.push(`${name} box-shadow ${m[0]}`);
           }
           for (const m of cs.filter.matchAll(/drop-shadow\((rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) {
-            if (Number(m[4]) >= 2 && coloured(m[1])) out.push(`${name} filter ${m[0]}`);
+            if (Number(m[4]) >= 2 && colored(m[1])) out.push(`${name} filter ${m[0]}`);
+          }
+          if (el.closest("section[aria-labelledby='faq-title']")) {
+            for (const pseudo of [null, "::before", "::after"]) {
+              const ps = getComputedStyle(el, pseudo);
+              for (const c of ps.backgroundImage.match(/rgba?\([^)]+\)/g) ?? []) if (colored(c)) out.push(`${name}${pseudo ?? ""} gradient ${c}`);
+              for (const c of ps.boxShadow.match(/rgba?\([^)]+\)/g) ?? []) if (colored(c)) out.push(`${name}${pseudo ?? ""} shadow ${c}`);
+              if (/blur/.test(ps.filter)) out.push(`${name}${pseudo ?? ""} filter ${ps.filter}`);
+            }
           }
           // Pillar art and the integrations hub: anything that moves is neutral.
           if (el instanceof SVGElement && cs.animationName !== "none" && el.closest("section[aria-labelledby='build-title'], section[aria-labelledby='int-title']")) {
-            for (const c of [cs.stroke, cs.fill]) if (c.startsWith("rgb") && coloured(c)) out.push(`${name} moving ${c}`);
+            for (const c of [cs.stroke, cs.fill]) if (c.startsWith("rgb") && colored(c)) out.push(`${name} moving ${c}`);
           }
         }
         return out.slice(0, 8);
       });
-    expect(await scan(), "coloured glows").toEqual([]);
+    expect(await scan(), "colored glows").toEqual([]);
     // Every pillar's scene, not only the one that opens.
     const tabs = page.getByRole("tablist", { name: "Pillars" }).getByRole("tab");
     for (const i of [0, 2]) {
       await tabs.nth(i).click();
       await page.waitForTimeout(700);
-      expect(await scan(), `coloured glows with pillar ${i} chosen`).toEqual([]);
+      expect(await scan(), `colored glows with pillar ${i} chosen`).toEqual([]);
     }
   });
 
@@ -742,16 +762,28 @@ test.describe("accessibility", () => {
     expect(result).toEqual([]);
   });
 
-  for (const [width, height] of [
-    [1440, 900],
-    [390, 844],
-  ]) {
-    test(`home at ${width}px: no serious axe violations, contrast inside the product scenes included`, async ({ page }) => {
+  for (const [width, height, motion] of [
+    [1440, 900, "no-preference"],
+    [390, 844, "no-preference"],
+    [1440, 900, "reduce"],
+    [390, 844, "reduce"],
+  ] as const) {
+    test(`home at ${width}px, ${motion} motion: no serious axe violations, contrast inside the product scenes included`, async ({ page }) => {
       await skipIntro(page);
+      await page.emulateMedia({ reducedMotion: motion });
       await page.setViewportSize({ width, height });
       await page.goto("/", { waitUntil: "networkidle" });
       await traverse(page);
-      await page.waitForTimeout(1500);
+      // The threads section audited at its end state: every scattered thread
+      // moved into the portal and struck through.
+      const threads = page.locator("section[aria-labelledby='product-title']");
+      await threads.scrollIntoViewIfNeeded();
+      const moved = threads.locator("button[data-moved]");
+      // When it plays, catch the start of its hold, so the audit runs on the
+      // finished state rather than as it resets.
+      if (motion === "no-preference") await expect(moved).not.toHaveCount(5, { timeout: 25_000 });
+      await expect(moved).toHaveCount(5, { timeout: 25_000 });
+      await page.waitForTimeout(400);
       await page.addScriptTag({ path: AXE_PATH });
       const whole = await page.evaluate(async () => {
         // @ts-expect-error injected

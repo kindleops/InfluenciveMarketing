@@ -1,0 +1,159 @@
+/*
+ * Index pages, on the dark ground below the shelf: studies announced with
+ * their question and method, and the house's publishing formats.
+ */
+.empty {
+  max-width: 52ch;
+  font-family: var(--font-text);
+  font-size: 19px;
+  line-height: 1.55;
+  color: #36383e;
+}
+
+/* Doubled: outranks the global reset for lists with role="list". */
+.studies.studies {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.study {
+  display: grid;
+  gap: 12px;
+  padding: 24px 0 8px;
+  border-top: 1px solid rgb(244 245 247 / 0.14);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(244 245 247 / 0.7);
+}
+.status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(244 245 247 / 0.7);
+}
+.studyTitle {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.question {
+  max-width: 62ch;
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.protocolLabel {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--text-primary);
+}
+.protocol.protocol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.protocol li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(244 245 247 / 0.09);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  counter-increment: step;
+}
+.protocol li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 2;
+  color: rgb(244 245 247 / 0.6);
+}
+
+/* The publishing formats: a two-by-two ledger. */
+.formats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+}
+.format {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px 0 24px;
+  border-top: 1px solid rgb(244 245 247 / 0.14);
+}
+.format dt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.format dd {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.rule {
+  margin-top: 28px;
+  padding-left: 16px;
+  border-left: 2px solid var(--text-primary);
+  max-width: 56ch;
+  font-family: var(--font-text);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+@media (max-width: 640px) {
+  .formats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .question {
+    font-size: 17px;
+  }
+  .rule {
+    font-size: 17px;
+  }
+}
+
+/* The paper sheet an index sits on. */
+.paper {
+  position: relative;
+  background: #f4f1ea;
+  color: #15161a;
+  padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 7vw, 104px);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 0.7);
+}
+.paperWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 640px) {
+  .paperWrap {
+    padding: 0 20px;
+  }
+}

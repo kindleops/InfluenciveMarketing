@@ -52,7 +52,7 @@ export const paidSearchEconomics: Research = {
 
     { type: "h2", text: "Close rate moves the ceiling more than bids do" },
     { type: "p", text: "Because the chain multiplies, every rate in it is a lever on what you can afford. The one most accounts ignore is the close rate, because it lives in the sales team, not in the ad platform." },
-    { type: "figure", title: "Allowable cost per click as the close rate changes", caption: "Illustrative. Holds the example inputs fixed: $5,400 allowable acquisition cost, two in five leads qualified, one in twenty visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.", figure: { kind: "bars", illustrative: true, unit: "dollars per click", rows: [
+    { type: "figure", title: "Allowable cost per click as the close rate changes", caption: "Holds the example inputs fixed: $5,400 allowable acquisition cost, two in five leads qualified, one in twenty visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.", figure: { kind: "bars", illustrative: true, unit: "dollars per click", rows: [
       { label: "One in ten qualified leads won", value: 10.8 },
       { label: "One in five won", value: 21.6 },
       { label: "One in four won", value: 27, note: "The worked example" },
@@ -78,7 +78,7 @@ export const paidSearchEconomics: Research = {
     { type: "p", text: "The most common mistake in these accounts is rewarding the campaign with the lowest cost per lead. Assume one campaign produces leads at $150 and closes one in fifty. Another produces leads at $600 and closes one in eight. The first costs $7,500 per customer; the second costs $4,800. Against the $5,400 allowance in our example, the cheap campaign is the one losing money." },
     { type: "p", text: "The difference almost always traces back to intent. Search terms in high-ticket categories fall into rough tiers, and each tier deserves a different budget, landing page and expectation." },
     { type: "table", caption: "Search-term intent tiers", columns: ["Tier", "Typical search shape", "What it signals", "How to treat it"], rows: [
-      ["Ready to hire", "Service plus location, \"near me\", a named specialism, a named provider type", "A problem the searcher intends to pay to solve soon", "Fund first and fully; send to a page built to start a conversation"],
+      ["Ready to hire", "Service plus location, \"near me\", a named specialty, a named provider type", "A problem the searcher intends to pay to solve soon", "Fund first and fully; send to a page built to start a conversation"],
       ["Comparing", "Cost, pricing, reviews, \"best\", one option versus another", "Buying, but still deciding how and with whom", "Fund selectively; answer the cost question honestly and offer a clear next step"],
       ["Researching", "How to, what is, do I need, templates and definitions", "Learning; may be years from buying or never", "Keep out of the lead campaigns; serve with content and remarketing if at all"],
       ["Wrong fit", "Free, jobs, salary, courses, do it yourself, out-of-area places", "Someone who will not become a customer", "Exclude with negative keywords and review the search terms report for more"],
@@ -110,7 +110,7 @@ export const paidSearchEconomics: Research = {
   ],
   faqs: [
     { q: "What is a good cost per lead for Google Ads in high-ticket services?", a: "There isn't a universal good figure, because a lead's worth depends on your deal size, margin and close rates. Work it out from the customer backwards: gross profit per customer, times the share you will spend to acquire one, times your lead-to-customer rate. That gives the most you can pay per lead, which is the number to manage to." },
-    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate. If a lead is worth up to $540 to you and one in twenty visitors becomes a lead, the ceiling is $27 per click on average. Treat it as a ceiling across the account, not a bid for every keyword." },
+    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate; the result is the most an average click can cost. Treat it as a ceiling across the account, not a bid for every keyword." },
     { q: "Should I optimize Google Ads for leads or for sales?", a: "Optimize for the deepest outcome you have enough volume to learn from. For most high-ticket services that is a qualified lead rather than a raw form fill, with won deals and their value imported as well. Optimizing on raw leads teaches bidding to find people who fill in forms, not people who buy." },
   ],
   related: {

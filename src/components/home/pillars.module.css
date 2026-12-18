@@ -1,7 +1,7 @@
 /* The pillars moment. The room's light follows the chosen pillar. */
 
 .moment {
-  /* One neutral light for all three pillars: material, not colour. */
+  /* One neutral light for all three pillars: material, not color. */
   --tone: 228 230 235;
   position: relative;
   display: grid;

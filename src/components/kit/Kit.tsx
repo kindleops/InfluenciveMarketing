@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import { LinkGroup } from "./LinkGroup";
 import s from "./kit.module.css";
@@ -137,8 +138,9 @@ export function OnwardGroups({ groups }: { groups: { label: string; links: { lab
 export function Close({ title, body, href, cta = "Start a project", secondary }: { title: string; body?: string; href: string; cta?: string; secondary?: { label: string; href: string } }) {
   return (
     <section className={s.close} aria-labelledby="close-title" data-page-close="">
+      <CloseLight />
       <div className={s.wrap}>
-        <h2 id="close-title" className={s.closeTitle}>
+        <h2 id="close-title" className={`${s.closeTitle} ${pm.ink}`}>
           {title}
         </h2>
         {body && <p className={s.lead}>{body}</p>}
@@ -161,3 +163,23 @@ export function Close({ title, body, href, cta = "Start a project", secondary }:
 export function Disclosure({ children }: { children: ReactNode }) {
   return <p className={s.disclosure}>{children}</p>;
 }
+
+/**
+ * The premium light of a page's close (founder direction, 17 Dec 2026): a
+ * fine grid fading up from the bottom, a horizon of brand light rising from
+ * the section's lower edge and a lit hairline across its top. Decorative and
+ * static; it sits behind the content of any section that is positioned
+ * (Close, and the service pages' own closes). Reduced motion changes nothing:
+ * there is no motion.
+ */
+export function CloseLight() {
+  return (
+    <div aria-hidden="true" className={s.closeLight}>
+      <span className={s.closeEdge} />
+      <span className={s.closeRim} />
+    </div>
+  );
+}
+
+/** The premium rise's stagger step (premium.module.css .rise reads --d). */
+export const rise = (n: number) => ({ "--d": n }) as CSSProperties;

@@ -1,0 +1,236 @@
+/* The list of services and, beside it, the roaster's system: a paper sheet
+   with the hero's three acts as bands, one piece per service. The piece of
+   the service being pointed at (or toured) is raised and ringed; its row in
+   the list is marked the same way. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.map {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 14px;
+  padding: 20px 20px 18px;
+  border-radius: 14px;
+  background: linear-gradient(158deg, #fbf9f4 0%, #f4f1ea 38%, #ebe5d9 100%);
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.mapHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 0.875rem;
+}
+.mapHead span:last-child {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: #55575d;
+}
+.qMark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #2f4a3a;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.band {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.bandTitle {
+  padding-top: 8px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #3a3c42;
+}
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.piece {
+  display: grid;
+  gap: 1px;
+  padding: 6px 10px 7px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 0 1px rgb(21 22 26 / 0.1);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  transition:
+    background-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.piece b {
+  font-weight: 600;
+}
+.piece small {
+  font-size: 0.75rem;
+  color: #55575d;
+}
+.piece[data-on] {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px #2457b8,
+    0 12px 22px -14px rgb(20 16 8 / 0.55);
+}
+.says {
+  min-height: 3.2em;
+  padding-top: 12px;
+  border-top: 1px solid rgb(21 22 26 / 0.1);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #3a3c42;
+}
+.says b {
+  margin-right: 4px;
+  color: #15161a;
+}
+
+.list {
+  display: grid;
+  gap: 28px;
+}
+.group {
+  min-width: 0;
+}
+.groupTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 620;
+  color: var(--k-ink);
+}
+.groupTitle span {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--k-ink-3);
+}
+.sheet.sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 14px;
+  background: linear-gradient(158deg, #fbf9f4 0%, #f4f1ea 38%, #ebe5d9 100%);
+  color: #15161a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 24px 60px -28px rgb(0 0 0 / 0.6);
+}
+.row {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 20px 16px;
+  box-shadow:
+    inset 0 -1px 0 rgb(21 22 26 / 0.1),
+    inset -1px 0 0 rgb(21 22 26 / 0.1);
+  transition: background-color 240ms;
+}
+/* An odd last service takes the whole width rather than leave an empty cell. */
+.row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.row[data-on] {
+  background: rgb(255 255 255 / 0.7);
+}
+.row[data-on]::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 16px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #2457b8;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin: -10px 0 -8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #15161a;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgb(21 22 26 / 0.3);
+}
+/* The whole cell answers to the link. */
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.row:hover .name {
+  text-decoration-color: currentColor;
+}
+.name:focus-visible {
+  outline: none;
+}
+.name:focus-visible::after {
+  outline: 2px solid #2457b8;
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+.thesis {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #3a3c42;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .map {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .map {
+    display: none;
+  }
+  .sheet.sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row {
+    padding: 12px 18px;
+  }
+  .thesis {
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .row {
+    transition: none;
+  }
+}

@@ -13,25 +13,25 @@ const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i,
 
 /** Page → number of demos on it (pages on the shared demo shell). */
 const PAGES: Record<string, number> = {
-  "/services/frontend-development": 1,
-  "/services/ai-agent-development": 1,
-  "/services/workflow-automation": 1,
+  // /services/ai-automation, ai-agent-development, workflow-automation,
+  // custom-ai-development, web-app-development, frontend-development and
+  // backend-development are built to the SEO benchmark now: each hero is a
+  // three-act film with its own controls, held to the same contract (plays in
+  // view, pauses, steps by keyboard, reduced motion, phone, axe) in
+  // services-family.spec.ts.
   // /services/seo is the SEO benchmark page; its search console hero has no
   // demo shell and is held to the same contract in seo-flagship.spec.ts.
-  "/services/ai-automation": 1,
-  "/services/web-app-development": 2,
-  "/services/marketing-analytics": 1,
+  // /services/marketing-analytics, /services/email-marketing, /services/cro
+  // and /services/local-seo are growth pages now, like /services/paid-media:
+  // each hero is a film of the client's tools with its own controls, held to
+  // the same contract in growth-services.spec.ts.
   "/services/web-design": 1,
   "/services/branding": 1,
-  // /services/paid-media is a benchmark page now: its creative review has its
-  // own controls and is held to the same contract in paid-media.spec.ts.
-  "/services/email-marketing": 1,
+  // /services/paid-media is a growth page now: its film is held to the same
+  // contract in growth-services.spec.ts, its own figures in paid-media.spec.ts.
   "/services/social-media": 1,
   "/services/content-marketing": 1,
-  "/services/cro": 1,
   "/services/marketing-automation": 1,
-  "/services/local-seo": 1,
-  "/services/custom-ai-development": 1,
   // Industry worlds follow the same contract.
   "/industries/real-estate": 1,
   "/industries/professional-services": 1,
@@ -47,7 +47,9 @@ const PAGES: Record<string, number> = {
  * shared demo shell (no step rail, no "Step N of M"): they get their own
  * contract below, and the same phone and accessibility checks.
  */
-const OWN_DEMOS = ["/services/backend-development"];
+// /services/backend-development was the one such page; it is a benchmark page
+// now (see services-family.spec.ts). The list stays for the next one.
+const OWN_DEMOS: string[] = [];
 
 function watchConsole(page: Page) {
   const problems: string[] = [];
@@ -131,86 +133,25 @@ test.describe("service demonstrations", () => {
   }
 });
 
-test.describe("back-end engineering instrument", () => {
-  test("server-rendered and populated, plays without layout shift, scenarios and spans step, and stays clean", async ({ page, request }) => {
-    // Server HTML carries the whole model and the instrument, already populated.
-    const html = await (await request.get("/services/backend-development")).text();
-    expect((html.match(/data-demo=""/g) ?? []).length, "demos in server HTML").toBe(1);
-    expect(html).toContain("data-demo-cue");
-    expect(html).toContain("Simulated");
-    for (const part of ["Caller", "Edge", "Auth", "Handler", "Postgres", "Outbox relay", "Queue", "Delivery", "Partner endpoint"]) expect(html, `hero model part ${part}`).toContain(`>${part}<`);
-    expect(html).toContain("Call stack");
-
-    const problems = watchConsole(page);
-    await open(page, "/services/backend-development");
-    // The hero model is complete at load: every block is drawn and opaque.
-    const blocks = page.locator('svg [data-node]:visible');
-    await expect(blocks).toHaveCount(9);
-    const faint = await blocks.evaluateAll((els) => els.filter((el) => Number(getComputedStyle(el).opacity) < 0.3).length);
-    expect(faint, "hero blocks hidden at load").toBe(0);
-
-    const demo = page.locator("[data-demo]");
-    await page.evaluate(() => {
-      (window as unknown as { __shift: number }).__shift = 0;
-      new PerformanceObserver((l) => {
-        for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __shift: number }).__shift += e.value;
-      }).observe({ type: "layout-shift" });
-    });
-    await demo.scrollIntoViewIfNeeded();
-    const box1 = await demo.boundingBox();
-    await page.waitForTimeout(3500);
-    const box2 = await demo.boundingBox();
-    expect(Math.abs((box2?.height ?? 0) - (box1?.height ?? 0)), "instrument height is stable while playing").toBeLessThan(2);
-    const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
-    expect(shift, "layout shift while the instrument plays").toBeLessThan(0.02);
-
-    // Pause and play.
-    const toggle = demo.getByRole("button", { name: /^(Pause|Play) the simulation$/ });
-    if ((await toggle.getAttribute("aria-label")) === "Pause the simulation") await toggle.click();
-    await expect(demo.getByRole("button", { name: "Play the simulation" })).toBeVisible();
-
-    // Choosing a scenario sends it now; the arrow keys move between scenarios.
-    const scenarios = demo.getByRole("radiogroup");
-    await scenarios.getByRole("radio", { name: /Missing auth/ }).click();
-    await expect(scenarios.getByRole("radio", { name: /Missing auth/ })).toHaveAttribute("aria-checked", "true");
-    await expect(demo.getByText("401 Unauthorized").first()).toBeVisible({ timeout: 8000 });
-    await page.keyboard.press("ArrowRight");
-    await expect(scenarios.getByRole("radio", { name: /Webhook down/ })).toHaveAttribute("aria-checked", "true");
-
-    // Spans step: selecting one stops the clock there.
-    const span = demo.getByRole("button", { name: /^edge, / }).first();
-    await span.click();
-    await expect(demo.getByRole("button", { name: "Play the simulation" })).toBeVisible();
-    expect(problems, problems.join("\n")).toEqual([]);
-  });
-});
-
-test.describe("back-end engineering instrument · reduced motion", () => {
-  test.use({ contextOptions: { reducedMotion: "reduce" } });
-  test("the finished run is shown and nothing plays on its own; scenarios still work", async ({ page }) => {
-    await open(page, "/services/backend-development");
-    const demo = page.locator("[data-demo]").first();
-    await demo.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1200);
-    await expect(demo.getByRole("button", { name: "Pause the simulation" })).toHaveCount(0);
-    await expect(demo.getByText("201 Created").first()).toBeVisible();
-    await demo.getByRole("radio", { name: /Bad payload/ }).click();
-    await expect(demo.getByText("422").first()).toBeVisible();
-    await expect(demo.getByRole("button", { name: "Pause the simulation" })).toHaveCount(0);
-  });
-});
+// The back-end engineering instrument (scenarios, spans, "Pause the
+// simulation") left /services/backend-development when the page was rebuilt to
+// the SEO benchmark. Its contract — server-rendered and populated, plays
+// without layout shift, pauses, steps by keyboard and pointer, shows the
+// finished run under reduced motion — is asserted against the new hero in
+// services-family.spec.ts.
 
 test.describe("service demonstrations · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("nothing plays on its own; steps still work", async ({ page }) => {
-    await open(page, "/services/web-app-development");
+    // /services/web-app-development (its first demo stepped "Validate the input") is a benchmark page now; web design keeps the shell.
+    await open(page, "/services/web-design");
     const demo = page.locator("[data-demo]").first();
     await demo.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1200);
     await expect(demo.getByRole("button", { name: "Pause" })).toHaveCount(0);
     await expect(demo.getByRole("button", { name: /^Play/ })).toHaveCount(0);
-    await demo.getByRole("button", { name: "Validate the input" }).click();
-    await expect(demo.locator("[data-demo-step]")).toContainText("Validate the input");
+    await demo.getByRole("button", { name: "Wireframe" }).click();
+    await expect(demo.locator("[data-demo-step]")).toContainText("Wireframe");
   });
 });
 
