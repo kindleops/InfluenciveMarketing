@@ -87,14 +87,15 @@
   display: block;
 }
 /* The display serif is not preloaded site-wide; the headline is set in as
-   ink rather than swapped in front of the reader. */
+   ink rather than swapped in front of the reader. It starts visible, as the
+   premium rise does (the first frame is complete). */
 .h1,
 .notes {
   animation: ink 900ms var(--ease-out) 450ms both;
 }
 @keyframes ink {
   from {
-    opacity: 0;
+    opacity: 0.4;
   }
 }
 .h1 em {
@@ -538,7 +539,9 @@
 
 /* Reduced motion keeps the ink-in: it is a change of opacity, not movement. */
 @media (prefers-reduced-motion: reduce) {
-  .grid i {
+  .grid i,
+  .h1,
+  .notes {
     animation: none;
   }
   .grid,

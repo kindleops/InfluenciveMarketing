@@ -99,7 +99,7 @@ export default function ServicesPage() {
               </Link>
             </div>
             <div className={hero.product}>
-              <GlowFrame>
+              <GlowFrame className={hero.frame}>
                 <SystemDemo />
               </GlowFrame>
             </div>

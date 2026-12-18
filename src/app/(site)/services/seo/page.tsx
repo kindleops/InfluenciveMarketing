@@ -95,7 +95,7 @@ export default function SeoServicePage() {
               </a>
             </div>
             <div className={hero.product}>
-              <GlowFrame>
+              <GlowFrame className={hero.frame}>
                 <Console id="demo-aeo" />
               </GlowFrame>
             </div>

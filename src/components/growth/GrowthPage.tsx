@@ -107,7 +107,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
               </a>
             </div>
             <div className={hero.product}>
-              <GlowFrame>{def.film}</GlowFrame>
+              <GlowFrame className={hero.frame}>{def.film}</GlowFrame>
             </div>
           </div>
         </section>

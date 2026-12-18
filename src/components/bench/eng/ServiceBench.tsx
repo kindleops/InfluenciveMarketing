@@ -110,7 +110,7 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
               </a>
             </div>
             <div className={hero.product}>
-              <GlowFrame>{spec.demo}</GlowFrame>
+              <GlowFrame className={hero.frame}>{spec.demo}</GlowFrame>
             </div>
           </div>
         </section>

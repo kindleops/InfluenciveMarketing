@@ -290,9 +290,10 @@
 /* ---- Premium layer (founder direction, 17 Dec 2026) ----------------------
    The second tone of a two-tone headline, as premium.module.css .inkTone
    draws it but lighter at its darkest point, so the line keeps 4.5:1 on the
-   lit hero ground (#868a93 on #1a1b1d is 4.9:1). */
+   lit hero ground, its grid and the frame's bloom included (measured
+   row by row against the brightest ground pixel). */
 .tone {
-  background: linear-gradient(180deg, #aab0ba 0%, #868a93 100%);
+  background: linear-gradient(180deg, #b3b8c1 0%, #989ca6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;

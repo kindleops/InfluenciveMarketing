@@ -5,6 +5,8 @@
 /* ---- Shared ------------------------------------------------------------ */
 .section {
   position: relative;
+  /* The premium frames' bloom spills sideways; it never widens the page. */
+  overflow-x: clip;
   padding-block: clamp(5rem, 3rem + 7vw, 10rem);
 }
 .section::before {
@@ -57,7 +59,7 @@
 /* Opaque greys: the parent's gradient would show through translucent ones.
    The darkest keeps 4.5:1 on the ground (kit .tone). */
 .h2 span {
-  background: linear-gradient(180deg, #aab0ba, #868a93);
+  background: linear-gradient(180deg, #b3b8c1, #989ca6);
   -webkit-background-clip: text;
   background-clip: text;
 }
