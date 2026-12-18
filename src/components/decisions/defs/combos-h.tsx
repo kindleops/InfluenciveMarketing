@@ -96,7 +96,7 @@ export const COMBOS_H: Record<string, Demo> = {
   "social-media/law-firms": {
     tagline: "Within bar rules.",
     label: "Social media demonstration: an employment law firm's explainer video checked against attorney advertising rules, a comment moved to private intake, and the consultation in the intake system",
-    identity: { mark: "O", name: "Oxenhurst Employment Law", line: "Milwaukee, Wisconsin", color: "#3a3f5c" },
+    identity: { mark: "O", name: "Oxenhurst Law", line: "Employment law · Milwaukee", color: "#3a3f5c" },
     scenes: [
       {
         key: "planner",
@@ -251,7 +251,7 @@ export const COMBOS_H: Record<string, Demo> = {
   "social-media/home-services": {
     tagline: "Shown with permission.",
     label: "Social media demonstration: a painting contractor's before-and-after checked for the homeowner's permission and lead-safe work, a Nextdoor thread answered by the owner, and estimates booked from social",
-    identity: { mark: "G", name: "Gildmere Painting", line: "Cincinnati and Northern Kentucky", color: "#7a4e24" },
+    identity: { mark: "G", name: "Gildmere Painting", line: "Painting · Cincinnati, Ohio", color: "#7a4e24" },
     scenes: [
       {
         key: "planner",
@@ -498,7 +498,7 @@ export const COMBOS_H: Record<string, Demo> = {
             app={analytics(["Reports", "Explore", "Admin"])}
             title="Clinical articles to appointment requests"
             range="Last 6 months"
-            filters={["Article pages", "No ad pixels"]}
+            filters={["Article pages", "No ad pixels", "No health details in events"]}
             kpis={[
               { label: "Organic entrances to articles", value: 48.2, from: 21.6, decimals: 1, suffix: "K", delta: "+26.6K", tone: "good" },
               { label: "Appointment requests after reading", value: 386, from: 142, delta: "+244", tone: "good" },
@@ -522,18 +522,6 @@ export const COMBOS_H: Record<string, Demo> = {
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Tag audit", icon: "shield", color: "#2d4f6e" }}
-            title="Article and request pages"
-            lines={[
-              { k: "Advertising pixels", v: "None", tone: "good", at: 3100 },
-              { k: "Condition in events", v: "Never sent", tone: "good", at: 3300 },
-              { k: "Checked by", v: "Privacy officer", at: 3500 },
-            ]}
-          />
-        ),
-        asideAt: 2900,
       },
     ],
   },
@@ -675,21 +663,20 @@ export const COMBOS_H: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Sheet
-            title="QuickBooks bank feed · suggestions to review"
+            title="Bank feed from QuickBooks · suggestions to review"
             head={["Transaction", "Suggested", "Confidence", "Status"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 1.2fr)", "minmax(0, 0.9fr)", "minmax(0, 1.3fr)"]}
             wide={[2]}
             rows={[
               ["Electric utility", "Utilities", "High", { v: "Accepted", tone: "good" }],
               ["Online marketplace, $1,240", "Office supplies", { v: "Low", tone: "warn" }, { v: "To review", to: "Split: equipment", at: 1400, cue: true }],
-              ["Transfer to savings", "Transfer", "High", { v: "Accepted", tone: "good" }],
               ["Payment app, $600", "Contract labor", { v: "Low", tone: "warn" }, { v: "To review", to: "Asked the client", at: 2200 }],
               ["Grocery store", "Meals", "Medium", { v: "To review", to: "Changed: supplies", at: 2800 }],
             ]}
             formulas={[
               { cell: "D3", text: "Rule: marketplace orders over $500 go to a person", at: 0 },
               { cell: "D3", text: "Split by the staff accountant", at: 1400 },
-              { cell: "D5", text: "Question sent through the client portal", at: 2200 },
+              { cell: "D4", text: "Question sent through the client portal", at: 2200 },
             ]}
             tabs={["To review", "Accepted", "Rules"]}
           />
@@ -721,8 +708,8 @@ export const COMBOS_H: Record<string, Demo> = {
               {
                 name: "Waiting on client",
                 cards: [
-                  { title: "Household 1040", owner: "Client", note: "K-1 requested", leave: 1600 },
                   { title: "Sole proprietor, Schedule C", owner: "Client", note: "Mileage log requested" },
+                  { title: "Household 1040", owner: "Client", note: "K-1 requested", leave: 1600 },
                 ],
               },
               {
