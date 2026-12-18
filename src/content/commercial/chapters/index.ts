@@ -1,6 +1,7 @@
 import type { ChapterSet } from "./types";
 import { chaptersPilot } from "./chapters-pilot";
 import { chaptersE } from "./chapters-e";
+import { chaptersA } from "./chapters-a";
 
 /*
  * Chapters by combo page ("service/industry"). A page with an entry here
@@ -10,6 +11,7 @@ import { chaptersE } from "./chapters-e";
 export const CHAPTERS: ChapterSet = {
   ...chaptersPilot,
   ...chaptersE,
+  ...chaptersA,
 };
 
 export type { Chapter, ChapterSet, Visual, VisualType } from "./types";

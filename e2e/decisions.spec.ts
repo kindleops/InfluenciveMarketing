@@ -42,12 +42,12 @@ const BANNED = [
 const stage = (page: Page) => page.locator("[data-stage]").first();
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-async function axe(page: Page) {
+async function axe(page: Page, exclude: string[] = []) {
   await page.addScriptTag({ path: AXE_PATH });
-  const result = await page.evaluate(async () => {
+  const result = await page.evaluate(async (exclude) => {
     const run = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string }[] }[] }> } }).axe.run;
-    return run({ include: [["main"]] }, { resultTypes: ["violations"] });
-  });
+    return run({ include: [["main"]], exclude: exclude.map((x) => [x]) }, { resultTypes: ["violations"] });
+  }, exclude);
   return result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => `${n.target.join(" ")} ${n.html.slice(0, 100)}`).slice(0, 3).join(", ")}`);
 }
 
@@ -108,7 +108,9 @@ test.describe("decision pages in the browser", () => {
       await expect(stage(page).getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 40_000 });
       const tabs = stage(page).getByRole("tab");
       await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
-      expect(await axe(page)).toEqual([]);
+      // Chapters below the fold are still armed (dimmed until scrolled to);
+      // their own tests run axe once every entrance has played.
+      expect(await axe(page, ["#angle"])).toEqual([]);
     });
 
     test(`${url}: reduced motion shows the finished frame and runs nothing`, async ({ page }) => {
