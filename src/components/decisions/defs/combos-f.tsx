@@ -130,7 +130,7 @@ export const COMBOS_F: Record<string, Demo> = {
   "web-design/hospitality-luxury": {
     tagline: "Priced all-in.",
     label: "Web design demonstration: a hotel group's accessible room page with its total price and booking engine, a property page in the site editor and direct bookings by hotel",
-    identity: { mark: "M", name: "Mesavelle Hotels", line: "Three hotels · Santa Fe and Taos, New Mexico", color: "#8a4b2f" },
+    identity: { mark: "M", name: "Mesavelle Hotels", line: "Santa Fe and Taos, New Mexico", color: "#8a4b2f" },
     scenes: [
       {
         key: "room",
@@ -232,19 +232,6 @@ export const COMBOS_F: Record<string, Demo> = {
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Booking engine", icon: "calendar", color: "#8a4b2f" }}
-            title="New reservation · Plaza"
-            lines={[
-              { k: "Room", v: "Accessible King" },
-              { k: "Total", v: "$277 a night, taxes separate" },
-              { k: "Started on", v: "/plaza/rooms", at: 2500 },
-            ]}
-            status={{ text: "Confirmed", tone: "good", at: 2900 }}
-          />
-        ),
-        asideAt: 2200,
       },
     ],
   },
@@ -388,7 +375,7 @@ export const COMBOS_F: Record<string, Demo> = {
               { col: 2, start: 6, len: 2, title: "Party of 4", sub: "Instagram · patio Story", c: 1, at: 2700 },
               { col: 3, start: 2, len: 5, title: "Birthday dinner, 14", sub: "Instagram DM · events team", c: 2, at: 3100 },
             ]}
-            open={{ label: "Covers booked from social tonight", from: 0, to: 34 }}
+            open={{ label: "From social tonight", from: 0, to: 32 }}
           />
         ),
         aside: (
@@ -411,7 +398,7 @@ export const COMBOS_F: Record<string, Demo> = {
   "paid-media/hospitality-luxury": {
     tagline: "Booked, not clicked.",
     label: "Paid media demonstration: a resort's Google Ads hotel campaigns with Hotel Center price checks, Meta campaigns at the all-in price, and channel cost against agency commission",
-    identity: { mark: "A", name: "Ardosa Resort", line: "64 rooms and casitas · Sedona, Arizona", color: "#9a4a2c" },
+    identity: { mark: "A", name: "Ardosa Resort", line: "Sedona, Arizona · 64 rooms", color: "#9a4a2c" },
     scenes: [
       {
         key: "google",
@@ -448,7 +435,7 @@ export const COMBOS_F: Record<string, Demo> = {
       {
         key: "meta",
         label: "Meta",
-        caption: "Drive markets and dates viewed, at the total",
+        caption: "Drive markets, at the total price",
         duration: 4800,
         view: (
           <Ads
@@ -484,12 +471,12 @@ export const COMBOS_F: Record<string, Demo> = {
         view: (
           <Sheet
             title="Ardosa · pickup and channel cost, March"
-            head={["Channel", "Room nights", "Revenue", "Cost", "Per night"]}
-            widths={["minmax(0, 1.5fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.8fr)", "minmax(0, 0.7fr)"]}
+            head={["Channel", "Nights", "Revenue", "Cost", "Per night"]}
+            widths={["minmax(0, 1.5fr)", "minmax(0, 0.6fr)", "minmax(0, 0.9fr)", "minmax(0, 0.8fr)", "minmax(0, 0.8fr)"]}
             wide={[2]}
             rows={[
               ["Direct · Hotel Ads", "212", "$91,600", "$9,840", { v: "–", to: "$46", at: 1000, tone: "good", cue: true }],
-              ["Direct · brand search", "164", "$70,400", "$2,310", { v: "–", to: "$14", at: 1400, tone: "good" }],
+              ["Direct · brand", "164", "$70,400", "$2,310", { v: "–", to: "$14", at: 1400, tone: "good" }],
               ["Direct · Meta", "81", "$34,100", "$3,830", { v: "–", to: "$47", at: 1800, tone: "good" }],
               ["Booking.com", "296", "$124,300", "$22,370", { v: "–", to: "$76", at: 2400, tone: "warn" }],
               ["Expedia", "188", "$79,200", "$14,260", { v: "–", to: "$76", at: 2800, tone: "warn" }],
@@ -503,18 +490,6 @@ export const COMBOS_F: Record<string, Demo> = {
             tabs={["Pickup", "Channel cost", "Fees"]}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Revenue manager", icon: "users", color: "#9a4a2c" }}
-            title="March pickup review"
-            lines={[
-              { k: "Direct room nights", v: "457, up from 298", at: 3400 },
-              { k: "Cost per direct night", v: "Below commission", tone: "good", at: 3700 },
-            ]}
-            action={{ text: "Approve April budget", at: 4200, done: "Approved" }}
-          />
-        ),
-        asideAt: 3200,
       },
     ],
   },
@@ -523,7 +498,7 @@ export const COMBOS_F: Record<string, Demo> = {
   "local-seo/real-estate": {
     tagline: "Every office, verified.",
     label: "Local SEO demonstration: a brokerage's office profile under Google's rules, map visibility around the office with a neighborhood page in broker review, and a seller's call in the CRM",
-    identity: { mark: "T", name: "Trinbrook Realty", line: "Two offices · Fort Worth and Weatherford, Texas", color: "#2e4a3a" },
+    identity: { mark: "T", name: "Trinbrook Realty", line: "Fort Worth and Weatherford, TX", color: "#2e4a3a" },
     scenes: [
       {
         key: "profile",
@@ -584,7 +559,7 @@ export const COMBOS_F: Record<string, Demo> = {
       {
         key: "seller",
         label: "Seller",
-        caption: "A call from the map, to a listing appointment",
+        caption: "A map call, then a listing visit",
         duration: 5000,
         view: (
           <Record
@@ -627,7 +602,7 @@ export const COMBOS_F: Record<string, Demo> = {
   "web-design/professional-services": {
     tagline: "Credit where due.",
     label: "Web design demonstration: an architecture practice's project record with credits and image rights, a sector page in the site editor and a shortlisted pursuit",
-    identity: { mark: "S", name: "Sillwork Architecture", line: "Architects · Providence, Rhode Island", color: "#3d4a5c" },
+    identity: { mark: "S", name: "Sillwork Architecture", line: "Providence, Rhode Island", color: "#3d4a5c" },
     scenes: [
       {
         key: "project",
@@ -716,8 +691,8 @@ export const COMBOS_F: Record<string, Demo> = {
               {
                 name: "Submitted",
                 cards: [
-                  { title: "K–8 addition, phase two", note: "Qualifications sent", owner: "Project architect", ownerColor: "#d8d2c4" },
-                  { title: "Elementary addition RFQ", note: "Qualifications sent", owner: "Project architect", ownerColor: "#d8d2c4", leave: 2500 },
+                  { title: "K–8 addition, phase two", note: "Qualifications sent", owner: "Architect", ownerColor: "#d8d2c4" },
+                  { title: "Elementary addition RFQ", note: "Qualifications sent", owner: "Architect", ownerColor: "#d8d2c4", leave: 2500 },
                 ],
               },
               {
@@ -728,6 +703,19 @@ export const COMBOS_F: Record<string, Demo> = {
             side={{ title: "Where this pursuit began", items: [{ k: "First visit", v: "/sectors/k-12" }, { k: "Read", v: "5 projects, leadership" }, { k: "Contact", v: "RFQ form" }] }}
           />
         ),
+        aside: (
+          <Note
+            app={{ name: "Email", icon: "mail", color: "#3d4a5c" }}
+            title="Shortlist notice · elementary addition RFQ"
+            lines={[
+              { k: "From", v: "District selection committee" },
+              { k: "Interview", v: "Thursday, 30 minutes", at: 3200 },
+              { k: "Asked to bring", v: "The team on the K–12 page", at: 3500 },
+            ]}
+            status={{ text: "New", tone: "info", at: 2900 }}
+          />
+        ),
+        asideAt: 2800,
       },
     ],
   },
