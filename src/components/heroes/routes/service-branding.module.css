@@ -645,3 +645,14 @@
     display: none;
   }
 }
+
+/* The narrowest phones: the sign keeps its last line inside the stage. */
+@media (max-width: 380px) {
+  .stage {
+    min-height: 290px;
+  }
+  .sign {
+    inset: 8% 6%;
+    padding: 1.1rem 1.2rem;
+  }
+}
