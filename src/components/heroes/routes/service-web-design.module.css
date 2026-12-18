@@ -2,8 +2,16 @@
    warm vermilion for proof marks and grid lines, Instrument Serif display
    with Newsreader text. Motion is limited to the grid being ruled in once. */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: calc(var(--header-h) + 0.25rem) 0.75rem 0.75rem;
   background: var(--color-void);
+}
+/* The premium frame (components/premium GlowFrame) around the sheet. */
+.hero .glow {
+  max-width: 1602px;
+  margin-inline: auto;
 }
 .sheet {
   --ink: #191612;

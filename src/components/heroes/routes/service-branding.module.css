@@ -10,8 +10,15 @@
   --n-signal: #d9482b;
   --n-chalk: #f2efe8;
   position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: calc(var(--header-h) + 0.5rem) var(--gutter) 1.25rem;
   background: #060708;
+}
+/* The premium frame (components/premium GlowFrame) around the sheet. */
+.hero .glow {
+  max-width: calc(var(--container) + 2px);
+  margin-inline: auto;
 }
 
 .sheet {

@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import seoLower from "@/components/bench/seo/lower.module.css";
-import { Page } from "@/components/kit/Kit";
+import { CloseLight, Page, rise } from "@/components/kit/Kit";
+import kit from "@/components/kit/kit.module.css";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { WORK_KIND, workForService, workName } from "@/content/work";
@@ -85,12 +88,20 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
       <JsonLd data={faqLd(p.faqs)} />
       <Page>
         <section className={hero.hero} aria-labelledby="bench-title" data-light={spec.light ?? "silver"}>
+          <Backdrop />
           <div className={hero.wrap}>
             <h1 id="bench-title" className={hero.h1}>
-              {spec.h1[0]} <span>{spec.h1[1]}</span>
+              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
+                {spec.h1[0]}
+              </span>{" "}
+              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
+                {spec.h1[1]}
+              </span>
             </h1>
-            <p className={hero.lead}>{spec.lead}</p>
-            <div className={hero.actions}>
+            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
+              {spec.lead}
+            </p>
+            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
               <Button href={start} arrow>
                 Start a project
               </Button>
@@ -98,7 +109,9 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
                 {spec.aside.label}
               </a>
             </div>
-            <div className={hero.product}>{spec.demo}</div>
+            <div className={hero.product}>
+              <GlowFrame>{spec.demo}</GlowFrame>
+            </div>
           </div>
         </section>
 
@@ -144,10 +157,11 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
           ]}
         />
 
-        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="cobalt" data-light-at="right">
+        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
+          <CloseLight />
           <div className={`${l.wrap} ${l.closeGrid}`}>
             <div>
-              <h2 id="close-title" className={l.title}>
+              <h2 id="close-title" className={`${l.title} ${pm.ink}`}>
                 {spec.close.title}
               </h2>
               <p className={l.closeLead}>{spec.close.lead}</p>

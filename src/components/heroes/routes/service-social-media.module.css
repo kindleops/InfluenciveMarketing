@@ -25,6 +25,16 @@
   padding-inline: 0.5rem;
 }
 
+/* The premium frame (components/premium GlowFrame) around the studio; the
+   studio keeps its own rounder corners. */
+.wrap .glow {
+  margin-top: 0.75rem;
+  border-radius: 27px;
+}
+.glow > .studio {
+  margin-top: 0;
+  border-radius: 26px;
+}
 .studio {
   position: relative;
   display: grid;

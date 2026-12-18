@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { GlowFrame } from "@/components/premium/Premium";
 import s from "./product.module.css";
 
 /*
@@ -147,6 +148,7 @@ export function ProductMoment() {
 
       <figure className={s.after}>
         <p className={s.tag}>After</p>
+        <GlowFrame>
         <div className={s.portal} data-focus={focus ?? undefined}>
           <div className={s.pSide} aria-hidden="true">
             <span className={s.pOrg}>
@@ -275,6 +277,7 @@ export function ProductMoment() {
             </div>
           </div>
         </div>
+        </GlowFrame>
         <figcaption className="sr-only">
           A client portal: a two-week timeline, the decisions waiting on the client and progress on each workstream.
         </figcaption>
