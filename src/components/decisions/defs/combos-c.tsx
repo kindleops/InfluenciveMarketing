@@ -53,7 +53,7 @@ export const COMBOS_C: Record<string, Demo> = {
   "web-design/healthcare": {
     tagline: "Every profile current.",
     label: "Web design demonstration: an orthopedic group's provider directory fed from its records, an accessibility and tracking review, and online bookings in a clinic schedule",
-    identity: { mark: "B", name: "Brayholt Orthopedics", line: "Four clinics · Greenville, South Carolina", color: "#24566b" },
+    identity: { mark: "B", name: "Brayholt Orthopedics", line: "Orthopedics · Greenville, SC", color: "#24566b" },
     scenes: [
       {
         key: "directory",
@@ -193,7 +193,7 @@ export const COMBOS_C: Record<string, Demo> = {
   "web-design/home-services": {
     tagline: "Built to book.",
     label: "Web design demonstration: a roofing contractor's service pages in the CMS, a roof replacement page with online booking in the site editor, and the estimate request in its field service software",
-    identity: { mark: "D", name: "Darrowfield Roofing", line: "Roofing and gutters · Sacramento, California", color: "#2f4858" },
+    identity: { mark: "D", name: "Darrowfield Roofing", line: "Roofing · Sacramento, CA", color: "#2f4858" },
     scenes: [
       {
         key: "pages",
@@ -304,7 +304,7 @@ export const COMBOS_C: Record<string, Demo> = {
   "web-design/ecommerce": {
     tagline: "Product pages first.",
     label: "Web design demonstration: a linen brand's product template in the Shopify theme editor, its redirect map from WooCommerce, and sales after launch",
-    identity: { mark: "S", name: "Selvane", line: "Linen bedding · selvane.example", color: "#55634f" },
+    identity: { mark: "S", name: "Selvane", line: "Linen · selvane.example", color: "#55634f" },
     scenes: [
       {
         key: "template",
@@ -343,20 +343,20 @@ export const COMBOS_C: Record<string, Demo> = {
         view: (
           <Sheet
             title="selvane.example · WooCommerce to Shopify"
-            head={["Old URL", "New URL", "Status", "Visits, 90 days"]}
-            widths={["minmax(0, 1.3fr)", "minmax(0, 1.4fr)", "minmax(0, 0.6fr)", "minmax(0, 0.8fr)"]}
+            head={["Old URL", "Goes to", "Status", "Visits, 90 days"]}
+            widths={["minmax(0, 1.2fr)", "minmax(0, 1.2fr)", "minmax(0, 0.6fr)", "minmax(0, 0.8fr)"]}
             wide={[3]}
             rows={[
-              ["/product/linen-duvet", "/products/linen-duvet", { v: "404", to: "301", at: 1000, tone: "good", cue: true }, "9,410"],
-              ["/product-category/sheets", "/collections/sheets", { v: "404", to: "301", at: 1500, tone: "good" }, "6,270"],
-              ["/shop/?color=sage", "/collections/bedding", { v: "404", to: "301", at: 2000, tone: "good" }, "1,180"],
-              ["/how-to-wash-linen", "/blogs/journal/how-to-wash-linen", { v: "404", to: "301", at: 2500, tone: "good" }, "4,860"],
-              ["/product/linen-throw-old", { v: "none", to: "/collections/throws", at: 3000 }, { v: "404", to: "301", at: 3000, tone: "good" }, "320"],
+              ["/product/duvet", "Product: duvet", { v: "404", to: "301", at: 1000, tone: "good", cue: true }, "9,410"],
+              ["/category/sheets", "Collection: sheets", { v: "404", to: "301", at: 1500, tone: "good" }, "6,270"],
+              ["/shop?color=sage", "Collection: bedding", { v: "404", to: "301", at: 2000, tone: "good" }, "1,180"],
+              ["/how-to-wash", "Journal: washing", { v: "404", to: "301", at: 2500, tone: "good" }, "4,860"],
+              ["/product/throw-v1", { v: "none", to: "Collection: throws", at: 3000 }, { v: "404", to: "301", at: 3000, tone: "good" }, "320"],
             ]}
             formulas={[
-              { cell: "B2", text: "/products/ + handle, matched on SKU", at: 0 },
+              { cell: "B2", text: "/products/linen-duvet · matched on SKU", at: 0 },
               { cell: "C2", text: "301 · permanent, page to page", at: 1000 },
-              { cell: "B6", text: "Discontinued: closest collection, not the home page", at: 3000 },
+              { cell: "B6", text: "/collections/throws · discontinued, so the closest collection", at: 3000 },
             ]}
             tabs={["Products", "Collections", "Blog", "Images"]}
           />
@@ -409,19 +409,6 @@ export const COMBOS_C: Record<string, Demo> = {
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Accessibility check", icon: "eye", color: "#55634f" }}
-            title="Cart and checkout"
-            lines={[
-              { k: "Cart drawer", v: "Keyboard and screen reader", tone: "good", at: 2400 },
-              { k: "Color swatches", v: "Named, not only shown", tone: "good", at: 2700 },
-              { k: "Apps removed", v: "4, rebuilt in the theme", at: 3000 },
-            ]}
-            status={{ text: "Passed", tone: "good", at: 3400 }}
-          />
-        ),
-        asideAt: 2200,
       },
     ],
   },
@@ -430,7 +417,7 @@ export const COMBOS_C: Record<string, Demo> = {
   "paid-media/healthcare": {
     tagline: "Ads follow the wait.",
     label: "Paid media demonstration: an urgent care network's ad copy in health-policy review, its Google Ads campaigns without health audiences, and tonight's online check-ins by clinic",
-    identity: { mark: "B", name: "Bexmoor Urgent Care", line: "Six clinics · San Antonio, Texas", color: "#1f5a73" },
+    identity: { mark: "B", name: "Bexmoor Urgent Care", line: "Urgent care · San Antonio, TX", color: "#1f5a73" },
     scenes: [
       {
         key: "copy",
@@ -482,7 +469,7 @@ export const COMBOS_C: Record<string, Demo> = {
                 items={[
                   { k: "Remarketing from health pages", v: "Off", tone: "good", at: 1800 },
                   { k: "Health-based audiences", v: "Not allowed", tone: "warn" },
-                  { k: "Conversion source", v: "Server, click ID only", tone: "info", at: 2400 },
+                  { k: "Conversions", v: "Server, click ID only", tone: "info", at: 2400 },
                   { k: "Visit reason shared", v: "Never", tone: "good", at: 2800 },
                 ]}
               />
@@ -508,17 +495,18 @@ export const COMBOS_C: Record<string, Demo> = {
             ]}
             hours={["5 PM", "6 PM", "7 PM", "8 PM", "9 PM"]}
             slots={[
-              { col: 0, start: 0, len: 1, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 1000, cue: true },
-              { col: 0, start: 2, len: 1, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 2000 },
-              { col: 0, start: 4, len: 1, title: "Walk-in", sub: "Lobby", c: 0 },
-              { col: 1, start: 1, len: 1, title: "Online check-in", sub: "Ad · sports physical", c: 2, at: 1500 },
-              { col: 1, start: 3, len: 2, title: "Walk-in", sub: "Lobby", c: 0 },
+              { col: 0, start: 0, len: 2, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 1000, cue: true },
+              { col: 0, start: 2, len: 2, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 2000 },
+              { col: 0, start: 5, len: 2, title: "Walk-in", sub: "Lobby", c: 0 },
+              { col: 0, start: 7, len: 2, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 2800 },
+              { col: 1, start: 1, len: 2, title: "Online check-in", sub: "Ad · sports physical", c: 2, at: 1500 },
+              { col: 1, start: 4, len: 2, title: "Walk-in", sub: "Lobby", c: 0 },
               { col: 2, start: 0, len: 2, title: "Drug screen", sub: "Employer account", c: 1 },
-              { col: 2, start: 5, len: 1, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 2600 },
+              { col: 2, start: 4, len: 2, title: "Online check-in", sub: "Ad · urgent care near me", c: 2, at: 2400 },
               { col: 3, start: 0, len: 3, title: "Walk-ins", sub: "Lobby full", c: 3 },
-              { col: 3, start: 4, len: 2, title: "Walk-ins", sub: "Lobby full", c: 3 },
+              { col: 3, start: 4, len: 3, title: "Walk-ins", sub: "Lobby full", c: 3 },
             ]}
-            open={{ label: "Longest wait, minutes", from: 80, to: 35 }}
+            open={{ label: "Check-ins from ads tonight", from: 0, to: 5 }}
           />
         ),
         aside: (
@@ -542,7 +530,7 @@ export const COMBOS_C: Record<string, Demo> = {
   "paid-media/multi-location": {
     tagline: "Studio by studio.",
     label: "Paid media demonstration: a pilates franchise's budget sheet by studio, its Google Ads account across 31 studios, and results by studio shared with each owner",
-    identity: { mark: "K", name: "Kinroth Pilates", line: "31 studios · Texas and Oklahoma", color: "#6e4256" },
+    identity: { mark: "K", name: "Kinroth Pilates", line: "31 studios · TX and OK", color: "#6e4256" },
     scenes: [
       {
         key: "budgets",
@@ -562,7 +550,6 @@ export const COMBOS_C: Record<string, Demo> = {
               ["Edmond", "$1,400", "57", { v: "$48", to: "$58", at: 2600, tone: "good" }],
               ["Tulsa · Brookside, opens Apr 6", "Pre-sale", "120", { v: "$0", to: "$70", at: 3100, tone: "good" }],
             ]}
-            total={["All 31 studios", "$43,400", "1,486", { v: "$1,488", to: "$1,540", at: 3400, bold: true }]}
             formulas={[
               { cell: "D2", text: "=ROUND(fund_day * MIN(1.3, C2 / target), 0) + local_spend", at: 0 },
               { cell: "D3", text: "Schedule full until April: fund held for later", at: 1600 },
@@ -605,7 +592,7 @@ export const COMBOS_C: Record<string, Demo> = {
             side={
               <SearchAd
                 host="kinroth.example/frisco"
-                headline="Pilates in Frisco | Kinroth Pilates Frisco Studio"
+                headline="Pilates in Frisco | Book an Intro Class at Kinroth"
                 lines="Reformer classes near Stonebriar. Book an intro class at the Frisco studio."
                 sitelinks={["Intro class", "Class schedule", "Frisco studio"]}
               />
@@ -628,7 +615,7 @@ export const COMBOS_C: Record<string, Demo> = {
             kpis={[
               { label: "First classes attended", value: 2140, from: 1380, delta: "+760", tone: "good" },
               { label: "Cost per first class", value: 38, from: 64, prefix: "$", delta: "−$26", tone: "good" },
-              { label: "Studios with full schedules", value: 2, from: 7, delta: "−5" },
+              { label: "Pre-sale sign-ups, Tulsa", value: 84, from: 0, delta: "+84", tone: "good" },
             ]}
             chart={{
               label: "First classes attended",

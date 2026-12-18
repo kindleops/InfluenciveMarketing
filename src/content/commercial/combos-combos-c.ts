@@ -253,7 +253,7 @@ export const combosC: ComboPage[] = [
     primaryQuery: "healthcare ppc",
     updated: "2026-12-18",
     lead:
-      "Healthcare ads are bought under more rules than almost any other category. The platforms restrict health targeting, HIPAA limits what a conversion can say, and each clinic's capacity decides what one more patient is worth tonight.",
+      "Healthcare ads run under rules most advertisers never meet: no audiences built on health, no patient details in conversions, and no copy that implies the viewer is ill. What is left is search intent, each clinic's location and capacity, and honest creative.",
     angle: [
       "Both major platforms treat health as sensitive. Google's personalized advertising policy bars targeting or remarketing on the basis of health conditions, so a list of people who read the knee pain page can't be used, and some services, addiction treatment among them, need LegitScript certification before ads run at all. Meta's advertising standards forbid ads that assert or imply a viewer has a medical condition, and since early 2025 Meta has stopped many health advertisers from optimizing toward lower-funnel events such as leads and purchases. What remains is search intent, location, schedule and creative, which for most clinics is a great deal.",
       "Measurement is designed before the campaigns. HHS has warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking or check-in form is still protected. The working answer is a server-side event saying a check-in or appointment happened, keyed to the ad click and carrying no reason for the visit, through vendors that sign a business associate agreement where one is required.",
@@ -333,7 +333,7 @@ export const combosC: ComboPage[] = [
     primaryQuery: "multi-location ppc",
     updated: "2026-12-18",
     lead:
-      "A brand with forty locations competes in forty local markets under one name. Paid media has to win each of them without the locations bidding against each other or against the brand.",
+      "A brand with forty locations competes in forty local markets under one name, and paid media has to win each of them without its own locations bidding against each other or against the brand.",
     angle: [
       "Ownership comes first. In a franchise system the ad accounts may belong to the franchisor, to each franchisee or to both, and franchisees bidding on the brand name from their own accounts enter the same auctions as each other and the franchisor, paying more for clicks the brand would have earned anyway. Most systems do better with one structure the franchisor runs, paid for from the advertising fund that Item 11 of the franchise disclosure document describes, with owners adding local budget on top where the agreement allows.",
       "Each location then needs its own presence in every campaign. Location assets linked from each Business Profile put the nearest address, hours and distance in search ads, and a radius is drawn around each site rather than a whole metro, so two locations a few miles apart don't split one budget blindly. Budgets follow capacity: a location with a full schedule needs less, a new opening needs a pre-sale push before the doors open, and a site short of staff shouldn't pay for calls it can't answer.",
