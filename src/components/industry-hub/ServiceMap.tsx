@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { GlowFrame } from "@/components/premium/Premium";
+import hp from "./premium.module.css";
 import s from "./map.module.css";
 import { HUB_SHOW } from "./OfferCard";
 
@@ -248,6 +250,14 @@ export function ServiceMap({ moments, label }: { moments: MapMoment[]; label: st
         </div>
 
         <div ref={stage} className={s.stage}>
+          {/*
+           * The premium frame (src/components/premium) around the stage's
+           * product window: one frame for every moment, so its edge light and
+           * bloom hold steady while the moments change inside it.
+           */}
+          <GlowFrame className={hp.stageFrame}>
+            <div className={hp.stageGlass} />
+          </GlowFrame>
           {moments.map((m, i) => {
             const on = i === index;
             const out = i === leaving;

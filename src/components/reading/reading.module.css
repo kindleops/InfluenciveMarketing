@@ -147,6 +147,17 @@
   display: block;
   color: var(--text-tone-solid);
 }
+/*
+ * Premium ink (src/components/premium): the h1 falls from white to grey; its
+ * quieter second tone keeps the same fall, its darkest point held at 4.5:1 or
+ * more on the masthead's ground and light.
+ */
+.h1[data-ink] span {
+  background: linear-gradient(180deg, rgb(176 181 192) 0%, rgb(134 138 146) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .h1[data-size="long"] {
   max-width: 24ch;
   font-size: clamp(2rem, 1.5rem + 1.8vw, 3.125rem);

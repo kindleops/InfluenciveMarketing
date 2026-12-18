@@ -1,12 +1,15 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Backdrop, PointerLight } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import s from "./reading.module.css";
 
 /* The shared parts of every reading page. Server components. */
 
 export function ReadingPage({ children }: { children: ReactNode }) {
-  return <div className={s.page}>{children}</div>;
+  // The premium card light: any [data-spot] card on the page is lit under the pointer.
+  return <PointerLight className={s.page}>{children}</PointerLight>;
 }
 
 /** The visible trail. Its BreadcrumbList markup is the page's own. */
@@ -60,6 +63,8 @@ export function Masthead({
 }) {
   return (
     <header className={s.mast}>
+      {/* The premium backdrop; its light sits behind the figure when there is one. */}
+      <Backdrop lightLeft={figure ? "74%" : "30%"} lightTop="46%" />
       <div className={s.wrap}>
         <Crumbs trail={trail} />
         <div className={s.mastGrid} data-solo={figure ? undefined : ""}>
@@ -71,11 +76,15 @@ export function Masthead({
                 ))}
               </p>
             )}
-            <h1 id={id} className={s.h1} data-size={titleSize}>
+            <h1 id={id} className={`${s.h1} ${pm.ink} ${pm.rise}`} data-size={titleSize} data-ink="">
               {title}
             </h1>
             {children}
-            {dek && <p className={s.dek}>{dek}</p>}
+            {dek && (
+              <p className={`${s.dek} ${pm.rise}`} style={{ "--d": 1 } as CSSProperties}>
+                {dek}
+              </p>
+            )}
             {meta && meta.length > 0 && (
               <p className={s.meta}>
                 {meta.map((m, i) => (
@@ -127,7 +136,7 @@ export function ReadingClose({ title, lead, href = "/start", cta = "Start a proj
     <section className={s.close} aria-labelledby="close-title" data-page-close="">
       <div className={`${s.wrap} ${s.closeGrid}`}>
         <div>
-          <h2 id="close-title" className={s.closeTitle}>
+          <h2 id="close-title" className={`${s.closeTitle} ${pm.ink}`}>
             {title}
           </h2>
           <p className={s.closeLead}>{lead}</p>

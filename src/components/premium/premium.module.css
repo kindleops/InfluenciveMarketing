@@ -42,7 +42,7 @@
   /* the light behind the product */
   content: "";
   position: absolute;
-  left: 50%;
+  left: var(--pm-light-left, 50%);
   top: var(--pm-light-top, 58%);
   width: min(1100px, 92vw);
   height: 620px;

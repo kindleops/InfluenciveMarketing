@@ -212,6 +212,21 @@
 .card:hover .mount {
   transform: translateY(-2px);
 }
+/*
+ * The premium card light (src/components/premium): the mount is lit under the
+ * pointer, and the card's hover gives the mount the premium halo. The mount
+ * takes no pointer events, so the card's hover carries it.
+ */
+.card > .mount[data-spot] {
+  transition: transform 260ms var(--s-ease), box-shadow 300ms ease;
+}
+.card:hover > .mount[data-spot] {
+  --spot-edge: 0.35;
+  box-shadow:
+    0 0 0 1px rgb(157 176 255 / 0.55),
+    0 24px 70px -24px rgb(91 124 255 / 0.55),
+    0 0 40px -10px rgb(155 140 255 / 0.35);
+}
 
 @media (max-width: 1100px) {
   .items[data-n="3"] {

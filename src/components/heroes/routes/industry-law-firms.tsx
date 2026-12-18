@@ -2,6 +2,8 @@
 
 import { useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { Backdrop } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-law-firms.module.css";
@@ -71,12 +73,14 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section aria-labelledby="page-title" className={s.root} data-live={live ? "" : undefined}>
+      {/* The premium backdrop (src/components/premium): the grid, and its light behind the demonstration. */}
+      <Backdrop />
       <div className="container">
         <div className={s.top}>
           <HeroCrumbs crumbs={data.crumbs} />
           <p className={s.log}>Call log · one example week · 00:00–24:00</p>
         </div>
-        <h1 id="page-title" className={s.title}>
+        <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
           <span className={s.clause}>
             <span className={s.num} aria-hidden="true">
               1.

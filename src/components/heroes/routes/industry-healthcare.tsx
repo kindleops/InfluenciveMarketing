@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-healthcare.module.css";
@@ -52,7 +53,7 @@ export default function Hero({ data }: { data: HeroData }) {
     <section ref={ref} aria-labelledby="page-title" className={s.root} data-off={off ? "" : undefined}>
       <div className={s.field}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
-        <h1 id="page-title" className={s.title}>
+        <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
           <span>{data.title[0]}</span> <span className={s.second}>{data.title[1]}</span>
         </h1>
 

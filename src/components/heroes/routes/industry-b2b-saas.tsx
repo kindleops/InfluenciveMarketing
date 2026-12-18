@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-b2b-saas.module.css";
@@ -88,7 +89,7 @@ export default function Hero({ data }: { data: HeroData }) {
     <section aria-labelledby="page-title" className={s.root}>
       <div className={`container ${s.head}`}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
-        <h1 id="page-title" className={s.title}>
+        <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
           <span>{data.title[0]}</span> <em>{data.title[1]}</em>
         </h1>
         <div className={s.side}>

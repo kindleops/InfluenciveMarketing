@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { Backdrop, PointerLight } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import s from "./IndustriesHero.module.css";
 
@@ -134,6 +136,8 @@ export function IndustriesHero({
   const n = swatches.length;
   return (
     <section aria-labelledby="page-title" className={s.root}>
+      {/* The premium backdrop (src/components/premium): the grid, and its light behind the wall. */}
+      <Backdrop lightTop="72%" />
       <div className={`container ${s.inner}`}>
         <div className={s.top}>
           <HeroCrumbs crumbs={crumbs} />
@@ -141,7 +145,7 @@ export function IndustriesHero({
         </div>
 
         <div className={s.band}>
-          <h1 id="page-title" className={s.title}>
+          <h1 id="page-title" className={`${s.title} ${pm.ink} ${pm.rise}`}>
             <span>{title[0]}</span> <span>{title[1]}</span>
           </h1>
           <div className={s.side}>
@@ -154,36 +158,38 @@ export function IndustriesHero({
           </div>
         </div>
 
-        <ul className={s.wall} aria-label="Industries">
-          {swatches.map((w, i) => (
-            <li key={w.slug}>
-              <Link href={`/industries/${w.slug}`} className={s.tile} data-m={w.slug} style={{ "--i": i } as CSSProperties}>
-                <span className={s.motif} aria-hidden="true">
-                  {MOTIF[w.slug]}
+        <PointerLight>
+          <ul className={s.wall} aria-label="Industries">
+            {swatches.map((w, i) => (
+              <li key={w.slug}>
+                <Link href={`/industries/${w.slug}`} className={s.tile} data-m={w.slug} data-spot="" style={{ "--i": i } as CSSProperties}>
+                  <span className={s.motif} aria-hidden="true">
+                    {MOTIF[w.slug]}
+                  </span>
+                  <span className={s.no} aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={s.name}>{w.name}</span>
+                  <span className={s.thesis}>{w.thesis}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={indexHref} className={s.key}>
+                <span className={s.keyHead}>Key</span>
+                <span className={s.keyBody}>
+                  <strong>Every page, one line each.</strong>
+                  <span>
+                    Browse all {n}
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M7 1v11.2M2.2 7.6 7 12.4l4.8-4.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
                 </span>
-                <span className={s.no} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={s.name}>{w.name}</span>
-                <span className={s.thesis}>{w.thesis}</span>
-              </Link>
+              </a>
             </li>
-          ))}
-          <li>
-            <a href={indexHref} className={s.key}>
-              <span className={s.keyHead}>Key</span>
-              <span className={s.keyBody}>
-                <strong>Every page, one line each.</strong>
-                <span>
-                  Browse all {n}
-                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M7 1v11.2M2.2 7.6 7 12.4l4.8-4.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </span>
-            </a>
-          </li>
-        </ul>
+          </ul>
+        </PointerLight>
       </div>
     </section>
   );
