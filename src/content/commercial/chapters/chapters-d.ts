@@ -599,11 +599,11 @@ export const chaptersD: ChapterSet = {
         type: "map",
         area: "Repair radius · installs reach further",
         center: { label: "Corbel Heating & Air", x: 36, y: 46 },
-        radius: 24,
+        radius: 26,
         pins: [
           { label: "Home county", line: "Repair and replacement", x: 24, y: 26 },
           { label: "New subdivisions", line: "Installs, worth the drive", x: 50, y: 28 },
-          { label: "University rentals", line: "Repairs only", x: 28, y: 72 },
+          { label: "University rentals", line: "Repairs only", x: 34, y: 80 },
           { label: "Lake towns", line: "Too far: excluded", x: 84, y: 70, outside: true },
         ],
       },
@@ -665,7 +665,7 @@ export const chaptersD: ChapterSet = {
         pins: [
           { label: "Tile-roof suburb", line: "Page live: re-roofs", x: 30, y: 34 },
           { label: "Riverside streets", line: "Page live: storm repair", x: 56, y: 32 },
-          { label: "Foothill town", line: "Page live: permit notes", x: 32, y: 72 },
+          { label: "Foothill town", line: "Page live: permit notes", x: 46, y: 84 },
           { label: "Far valley town", line: "No jobs yet, no page", x: 90, y: 28, outside: true },
         ],
       },
@@ -688,7 +688,7 @@ export const chaptersD: ChapterSet = {
         pins: [
           { label: "Hillside streets", line: "Porch repaint, posted", x: 26, y: 30 },
           { label: "Brick row houses", line: "Trim job, two estimates", x: 52, y: 28 },
-          { label: "Victorian district", line: "Lead-safe job, underway", x: 30, y: 72 },
+          { label: "Victorian district", line: "Lead-safe job, underway", x: 40, y: 84 },
           { label: "Across the river", line: "Outside the area", x: 88, y: 58, outside: true },
         ],
       },
