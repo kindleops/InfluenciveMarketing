@@ -5,7 +5,10 @@ import { SystemDemo } from "@/components/bench/eng/index/System";
 import hero from "@/components/bench/eng/hero.module.css";
 import l from "@/components/bench/eng/lower.module.css";
 import x from "@/components/bench/eng/index/index.module.css";
-import { Page } from "@/components/kit/Kit";
+import { CloseLight, Page, rise } from "@/components/kit/Kit";
+import kit from "@/components/kit/kit.module.css";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { servicesMenu } from "@/config/navigation";
@@ -75,12 +78,19 @@ export default function ServicesPage() {
       />
       <Page>
         <section className={hero.hero} aria-labelledby="services-title" data-light="silver">
+          <Backdrop />
           <div className={hero.wrap}>
             <h1 id="services-title" className={hero.h1}>
-              Build it. Automate it. <span>Grow it.</span>
+              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
+                Build it. Automate it.
+              </span>{" "}
+              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
+                Grow it.
+              </span>
             </h1>
-            <p className={hero.lead}>The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system.</p>
-            <div className={hero.actions}>
+            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
+              The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system.</p>
+            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
               <Button href="/start?from=/services" arrow>
                 Start a project
               </Button>
@@ -89,7 +99,9 @@ export default function ServicesPage() {
               </Link>
             </div>
             <div className={hero.product}>
-              <SystemDemo />
+              <GlowFrame className={hero.frame}>
+                <SystemDemo />
+              </GlowFrame>
             </div>
           </div>
         </section>
@@ -111,10 +123,11 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="cobalt" data-light-at="right">
+        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
+          <CloseLight />
           <div className={`${l.wrap} ${l.closeGrid}`}>
             <div>
-              <h2 id="close-title" className={l.title}>
+              <h2 id="close-title" className={`${l.title} ${pm.ink}`}>
                 Not sure which piece you need?
               </h2>
               <p className={l.closeLead}>Tell us what you are building or trying to change. We reply with where we would start.</p>

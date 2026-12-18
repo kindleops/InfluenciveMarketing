@@ -9,6 +9,8 @@ import { LightField } from "@/components/ui/LightField";
 import { JsonLd } from "@/components/seo/blocks";
 import { Figure } from "@/components/editorial/Figure";
 import { needs as NEEDS, type NeedId } from "@/content/intake";
+import { CloseLight } from "@/components/kit/Kit";
+import pm from "@/components/premium/premium.module.css";
 import { CloseWays } from "./Close";
 import s from "./landing.module.css";
 import c from "./close.module.css";
@@ -737,8 +739,9 @@ export function Verdict({ label, text }: { label: string; text: string }) {
 export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
     <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
+      <CloseLight />
       <div className="container">
-        <h2 id={id} className={`t-statement ${c.title}`}>
+        <h2 id={id} className={`t-statement ${c.title} ${pm.ink}`}>
           {title[0]} {title[1]}
         </h2>
         {text && <p className={c.text}>{text}</p>}

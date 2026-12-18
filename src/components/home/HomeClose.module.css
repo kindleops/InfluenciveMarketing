@@ -141,3 +141,10 @@
 .askFoot span {
   max-width: 34ch;
 }
+
+/* The second tone keeps 4.5:1 on the close's ground (kit .tone's darkest). */
+.inner .title :global(em.t-accent),
+.inner .title :global(em.t-accent .char) {
+  color: #989ca6;
+  -webkit-text-fill-color: #989ca6;
+}

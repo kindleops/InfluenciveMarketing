@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./service-web-design.module.css";
@@ -68,6 +69,8 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section aria-labelledby="page-title" className={s.hero}>
+      <Backdrop lightTop="46%" />
+      <GlowFrame className={s.glow}>
       <div className={s.sheet} data-grid={grid ? "on" : "off"}>
         <div className={s.folio}>
           <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
@@ -116,6 +119,7 @@ export default function Hero({ data }: { data: HeroData }) {
           </div>
         </div>
       </div>
+      </GlowFrame>
     </section>
   );
 }

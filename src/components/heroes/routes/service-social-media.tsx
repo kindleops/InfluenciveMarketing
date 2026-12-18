@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { HeroData } from "../types";
@@ -124,9 +125,11 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section ref={root} aria-labelledby="page-title" className={s.hero} data-live={inView && !reduced ? "" : undefined}>
+      <Backdrop lightTop="46%" />
       <div className={s.wrap}>
         <HeroCrumbs crumbs={data.crumbs} />
 
+        <GlowFrame className={s.glow}>
         <div className={s.studio}>
           <h1 id="page-title" className={s.title}>
             <span className={s.ta}>{a}</span> <span className={s.tb}>{b}</span> <span className={s.l2}>{data.title[1]}</span>
@@ -206,6 +209,7 @@ export default function Hero({ data }: { data: HeroData }) {
             </ol>
           </div>
         </div>
+        </GlowFrame>
       </div>
     </section>
   );

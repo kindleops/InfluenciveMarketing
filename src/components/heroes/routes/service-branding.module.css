@@ -10,8 +10,15 @@
   --n-signal: #d9482b;
   --n-chalk: #f2efe8;
   position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: calc(var(--header-h) + 0.5rem) var(--gutter) 1.25rem;
   background: #060708;
+}
+/* The premium frame (components/premium GlowFrame) around the sheet. */
+.hero .glow {
+  max-width: calc(var(--container) + 2px);
+  margin-inline: auto;
 }
 
 .sheet {
@@ -636,5 +643,16 @@
   }
   .gridNote {
     display: none;
+  }
+}
+
+/* The narrowest phones: the sign keeps its last line inside the stage. */
+@media (max-width: 380px) {
+  .stage {
+    min-height: 290px;
+  }
+  .sign {
+    inset: 8% 6%;
+    padding: 1.1rem 1.2rem;
   }
 }

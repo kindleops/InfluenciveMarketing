@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import lower from "@/components/bench/seo/lower.module.css";
 import hero from "@/components/bench/seo/hero.module.css";
-import { Page } from "@/components/kit/Kit";
+import { CloseLight, Page, rise } from "@/components/kit/Kit";
+import kit from "@/components/kit/kit.module.css";
+import { Backdrop, GlowFrame } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/blocks";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -82,12 +85,20 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
       <JsonLd data={faqLd(p.faqs)} />
       <Page>
         <section className={hero.hero} aria-labelledby={titleId} data-light="silver">
+          <Backdrop />
           <div className={hero.wrap}>
             <h1 id={titleId} className={hero.h1}>
-              {def.title[0]} <span>{def.title[1]}</span>
+              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
+                {def.title[0]}
+              </span>{" "}
+              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
+                {def.title[1]}
+              </span>
             </h1>
-            <p className={hero.lead}>{def.lead}</p>
-            <div className={hero.actions}>
+            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
+              {def.lead}
+            </p>
+            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
               <Button href={start} arrow>
                 Start a project
               </Button>
@@ -95,7 +106,9 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
                 {def.toolLink}
               </a>
             </div>
-            <div className={hero.product}>{def.film}</div>
+            <div className={hero.product}>
+              <GlowFrame className={hero.frame}>{def.film}</GlowFrame>
+            </div>
           </div>
         </section>
 
@@ -151,10 +164,11 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
           ]}
         />
 
-        <section className={lower.close} aria-labelledby="close-title" data-page-close="" data-light="cobalt" data-light-at="right">
+        <section className={lower.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
+          <CloseLight />
           <div className={`${lower.wrap} ${lower.closeGrid}`}>
             <div>
-              <h2 id="close-title" className={lower.closeTitle}>
+              <h2 id="close-title" className={`${lower.closeTitle} ${pm.ink}`}>
                 {def.close.title}
               </h2>
               <p className={lower.closeLead}>{def.close.lead}</p>

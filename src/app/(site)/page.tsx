@@ -15,6 +15,10 @@ import { StreamFaqs } from "@/components/answers/Chat";
 import { JsonLd } from "@/components/seo/blocks";
 import { faqLd } from "@/seo/jsonld";
 import { HomeClose } from "@/components/home/HomeClose";
+import { rise } from "@/components/kit/Kit";
+import kit from "@/components/kit/kit.module.css";
+import { Backdrop, GlowFrame, PointerLight } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button, Arrow } from "@/components/ui/Button";
 import { published } from "@/seo/registry";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -126,22 +130,22 @@ export default function Home() {
     <>
       {/* ---- Hero ---------------------------------------------------- */}
       <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="silver">
-        <div className={s.heroGrid} aria-hidden="true" />
+        <Backdrop />
         <div className={s.heroBeam} aria-hidden="true" />
         <div className={`container ${s.heroInner}`}>
-          <Link href="/answers/what-is-an-ai-agent" className={s.pill} data-reveal="fade">
+          <Link href="/answers/what-is-an-ai-agent" className={`${s.pill} ${pm.rise}`} style={rise(0)}>
             <span className={s.pillTag}>AI agents</span>
             What makes one production-ready
             <Arrow />
           </Link>
-          <h1 id="hero-title" className={s.h1} data-reveal="up">
-            AI that does the work.
-            <span>Software that holds it together.</span>
+          <h1 id="hero-title" className={s.h1}>
+            <span className={`${pm.rise} ${pm.ink}`} style={rise(1)}>AI that does the work.</span>
+            <span className={`${pm.rise} ${kit.tone}`} style={rise(2)}>Software that holds it together.</span>
           </h1>
-          <p className={s.heroLead} data-reveal="up" style={{ "--reveal-delay": "90ms" } as CSSProperties}>
+          <p className={`${s.heroLead} ${pm.rise}`} style={rise(3)}>
             {brand.name} designs and engineers AI agents, workflow automation and the web apps around them, front end to back end, with the evaluation, guardrails and monitoring that production needs.
           </p>
-          <div className={s.ctas} data-reveal="up" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
+          <div className={`${s.ctas} ${pm.rise}`} style={rise(4)}>
             <Button href="/start" size="lg" arrow magnetic>
               Start a project
             </Button>
@@ -153,7 +157,9 @@ export default function Home() {
 
         <figure className={`container ${s.stage}`}>
           <div className={s.frame}>
-            <IntelligenceEngine />
+            <GlowFrame>
+              <IntelligenceEngine />
+            </GlowFrame>
           </div>
           <figcaption className="sr-only">
             <span className="sr-only">
@@ -200,7 +206,9 @@ export default function Home() {
         <div className="container">
           <Head id="flow-title" label="Automation" title={["The model decides the route.", "A person owns the fork."]} lead="Most automations fail quietly at the edges. Ours log every run, with the model's reasoning, and send what a retry can't fix to a named owner." />
           <figure className={s.wide} data-reveal="up">
-            <WorkflowCanvas />
+            <GlowFrame>
+              <WorkflowCanvas />
+            </GlowFrame>
           </figure>
         </div>
       </section>
@@ -235,9 +243,10 @@ export default function Home() {
       <section className={s.section} aria-labelledby="eng-title" data-light="silver" data-light-at="left">
         <div className="container">
           <Head id="eng-title" label="Engineering" title={["Front end to back end.", "One team, one codebase."]} lead="The agent is only as good as the software around it. We build both sides, typed end to end and tested on every change." />
+          <PointerLight>
           <EngSwitch
             front={
-              <article className={s.engCard} data-pointer-light="" data-reveal="up">
+              <article className={s.engCard} data-spot="" data-reveal="up">
                 <div className={s.engText}>
                   <p className={s.pillarLabel}>Front end</p>
                   <h3>Fast, accessible interfaces your team can extend.</h3>
@@ -247,7 +256,7 @@ export default function Home() {
               </article>
             }
             back={
-              <article className={s.engCard} data-pointer-light="" data-reveal="up" style={{ "--reveal-delay": "100ms" } as CSSProperties}>
+              <article className={s.engCard} data-spot="" data-reveal="up" style={{ "--reveal-delay": "100ms" } as CSSProperties}>
                 <div className={s.engText}>
                   <p className={s.pillarLabel}>Back end</p>
                   <h3>APIs, data and jobs that stay up when things go wrong.</h3>
@@ -257,6 +266,7 @@ export default function Home() {
               </article>
             }
           />
+          </PointerLight>
           <div className={s.pipeRow}>
             <p className={s.pipeLabel}>Every change</p>
             <Pipeline />
@@ -276,7 +286,9 @@ export default function Home() {
       <section className={s.section} aria-labelledby="prod-title" data-light="matte">
         <div className="container">
           <Head id="prod-title" label="Production, not demos" title={["Impressive in a meeting is easy.", "Reliable on a Tuesday is the work."]} lead="Six things every agent we ship has from day one, because a confident wrong answer at scale costs more than the work it saved." />
-          <Production />
+          <PointerLight>
+            <Production />
+          </PointerLight>
         </div>
       </section>
 

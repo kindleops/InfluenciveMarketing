@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { needs } from "@/content/intake";
+import { CloseLight } from "@/components/kit/Kit";
 import { Button } from "@/components/ui/Button";
 import { SplitText } from "@/components/ui/Typography";
 import styles from "./HomeClose.module.css";
@@ -14,7 +15,7 @@ import styles from "./HomeClose.module.css";
 export function HomeClose() {
   return (
     <section className={styles.cta} aria-labelledby="cta-title">
-
+      <CloseLight />
       <div className="container">
         <div className={styles.inner}>
           <p className={styles.eyebrow} data-reveal="fade">

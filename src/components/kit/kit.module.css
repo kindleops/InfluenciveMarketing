@@ -260,6 +260,9 @@
 }
 
 .close {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: clamp(56px, 7vw, 104px) 0;
   border-top: 1px solid var(--k-line);
 }
@@ -282,4 +285,78 @@
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--k-ink-3);
+}
+
+/* ---- Premium layer (founder direction, 17 Dec 2026) ----------------------
+   The second tone of a two-tone headline, as premium.module.css .inkTone
+   draws it but lighter at its darkest point, so the line keeps 4.5:1 on the
+   lit hero ground, its grid and the frame's bloom included (measured
+   row by row against the brightest ground pixel). */
+.tone {
+  background: linear-gradient(180deg, #b3b8c1 0%, #989ca6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* The close's light (CloseLight): a fine grid fading up from the bottom, a
+   horizon (the top of a very wide dark ellipse, lit along its rim) with brand
+   light rising behind it, and a lit hairline across the top. All static. */
+.closeLight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --k-rim: clamp(44px, 6vw, 84px);
+}
+.closeLight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(244 245 247 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 245 247 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center bottom;
+  -webkit-mask-image: radial-gradient(64% 90% at 50% 100%, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(64% 90% at 50% 100%, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 78%);
+}
+.closeLight::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--k-rim) - 150px);
+  width: min(1180px, 130vw);
+  height: 360px;
+  translate: -50% 0;
+  background:
+    radial-gradient(46% 50% at 50% 55%, rgb(91 124 255 / 0.42), transparent 70%),
+    radial-gradient(30% 42% at 30% 58%, rgb(155 140 255 / 0.3), transparent 72%),
+    radial-gradient(28% 40% at 72% 58%, rgb(127 224 255 / 0.16), transparent 72%);
+  filter: blur(44px);
+}
+.closeRim {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(var(--k-rim) - 1000px);
+  width: max(2400px, 240vw);
+  height: 1000px;
+  translate: -50% 0;
+  border-radius: 50%;
+  border-top: 1px solid rgb(200 212 255 / 0.75);
+  background: linear-gradient(180deg, rgb(14 16 26) 0, var(--color-void, #040506) 120px);
+  box-shadow:
+    0 -1px 18px 0 rgb(140 165 255 / 0.55),
+    0 -10px 60px -6px rgb(110 140 255 / 0.4);
+}
+.closeEdge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(760px, 86%);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgb(157 176 255 / 0.55) 50%, transparent);
 }

@@ -1,10 +1,11 @@
 /* The page's one close: the approved homepage's "ways in" (a heavy
    statement, the first intake question as chips, three routes in). */
+/* The light is the kit's premium close light (CloseLight). */
 .close {
   position: relative;
+  isolation: isolate;
   padding-block: clamp(6rem, 3rem + 9vw, 11rem);
   border-top: 1px solid var(--border-subtle);
-  background: radial-gradient(70% 60% at 50% 100%, rgb(47 91 255 / 0.11), transparent 70%);
 }
 /* The statement voice (t-statement), one tone: the homepage's Archivo,
    heavy and condensed. Restated here so it never depends on load order. */

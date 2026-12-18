@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { rise } from "@/components/kit/Kit";
+import { Backdrop } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { HeroData } from "../types";
@@ -259,13 +262,21 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section ref={root} aria-labelledby="page-title" className={s.hero}>
+      <Backdrop lightTop="70%" />
       <div className={s.wrap}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
         <h1 id="page-title" className={s.title}>
-          <span className={s.l1}>{data.title[0]}</span> <span className={s.l2}>{data.title[1]}</span>
+          <span className={`${s.l1} ${pm.rise} ${pm.ink}`} style={rise(0)}>
+            {data.title[0]}
+          </span>{" "}
+          <span className={`${s.l2} ${pm.rise} ${pm.ink}`} style={rise(1)}>
+            {data.title[1]}
+          </span>
         </h1>
-        <p className={s.lead}>{data.lead}</p>
-        <div className={s.ctas}>
+        <p className={`${s.lead} ${pm.rise}`} style={rise(2)}>
+          {data.lead}
+        </p>
+        <div className={`${s.ctas} ${pm.rise}`} style={rise(3)}>
           <Button href={data.primary.href} arrow>
             {data.primary.label}
           </Button>
