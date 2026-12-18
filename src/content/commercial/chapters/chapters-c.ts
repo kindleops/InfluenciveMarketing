@@ -93,7 +93,7 @@ export const chaptersC: ChapterSet = {
       visual: {
         type: "ledger",
         title: "Variant check · no-card trial test",
-        columns: ["Experiment tool", "Billing system"],
+        columns: ["Experiments", "Billing"],
         rows: [
           { item: "Variant B · email sign-ups", left: "1,204 users", right: "1,204 workspaces" },
           { item: "Variant B · Google sign-in", left: "318 users", right: "318 workspaces" },
@@ -151,14 +151,14 @@ export const chaptersC: ChapterSet = {
       ],
       visual: {
         type: "route",
-        title: "Pricing page · teams of 20 agents or more",
+        title: "Pricing page · larger teams",
         labels: ["Asks for", "Answered by", "Result"],
         sources: ["SOC 2 report", "SSO and SCIM", "Data residency", "Sample contract"],
         decision: { label: "Trust center", line: "Click-through NDA, no email thread" },
         outcomes: [
           { label: "Report released", line: "Downloaded the same day", tone: "good", tag: "Instant" },
-          { label: "Call booked", line: "Picked from sales' calendar on the page", tone: "good", tag: "Booked" },
-          { label: "Custom terms", line: "Sent to legal with the account's notes", tone: "hold", tag: "In review" },
+          { label: "Call booked", line: "Booked straight from the page", tone: "good", tag: "Booked" },
+          { label: "Custom terms", line: "Sent to legal with notes", tone: "hold", tag: "In review" },
         ],
       },
     },
@@ -451,7 +451,7 @@ export const chaptersC: ChapterSet = {
         decision: { label: "Menus by role and use case", line: "Agreed in the messaging work" },
         outcomes: [
           { label: "Use-case pages", line: "Pipelines for finance, RevOps and product", tone: "good", tag: "Champion" },
-          { label: "Security and API docs", line: "SOC 2, SSO and connector limits", tone: "good", tag: "Evaluator" },
+          { label: "Security and docs", line: "SOC 2, SSO, the API and connector limits", tone: "good", tag: "Evaluator" },
           { label: "Pricing and sales", line: "Usage tiers and a direct line to talk", tone: "good", tag: "Budget" },
         ],
       },
@@ -519,7 +519,7 @@ export const chaptersC: ChapterSet = {
         outcomes: [
           { label: "Booked or filed", line: "Visits scheduled; refills to the nurse queue", tone: "good", tag: "Handled" },
           { label: "Nurse line", line: "Warm transfer with a summary", tone: "hold", tag: "Transferred" },
-          { label: "Emergency instruction", line: "A fixed script to call 911 now", tone: "stop", tag: "Fixed script" },
+          { label: "Emergency", line: "A set script: hang up and call 911", tone: "stop", tag: "Fixed" },
         ],
       },
     },
@@ -668,7 +668,7 @@ export const chaptersC: ChapterSet = {
         columns: ["Check-in system", "Sent to Google Ads"],
         rows: [
           { item: "Click ID", left: "Captured", right: "Sent" },
-          { item: "Clinic and time", left: "North clinic, 6:40 PM", right: "North clinic, 6:40 PM" },
+          { item: "Clinic", left: "North clinic", right: "North clinic" },
           { item: "Reason for visit", left: "Recorded", right: "Never sent" },
           { item: "Name and insurance", left: "Recorded", right: "Never sent" },
           {
@@ -836,8 +836,8 @@ export const chaptersC: ChapterSet = {
         decision: { label: "Referral rules", line: "Set by the scheduling team" },
         outcomes: [
           { label: "Book now", line: "Open slots, straight into the clinic day", tone: "good", tag: "Booked" },
-          { label: "Request", line: "Referral, records or imaging first", tone: "hold", tag: "Request" },
-          { label: "Ad tags", line: "None on scheduling or forms", tone: "stop", tag: "None" },
+          { label: "Start a request", line: "Referral, records or imaging first", tone: "hold", tag: "Request" },
+          { label: "Ad pixels", line: "Kept off scheduling and forms", tone: "stop", tag: "Off" },
         ],
       },
     },
