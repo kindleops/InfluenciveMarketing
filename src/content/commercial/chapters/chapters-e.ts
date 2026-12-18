@@ -28,7 +28,7 @@ export const chaptersE: ChapterSet = {
         outcomes: [
           { label: "Covered product", line: "Patient data allowed, access limited by role", tone: "good", tag: "Cleared" },
           { label: "Plan not covered", line: "Upgraded or swapped before go-live", tone: "hold", tag: "Held" },
-          { label: "No agreement offered", line: "Kept away from patient data", tone: "stop", tag: "Ruled out" },
+          { label: "No agreement", line: "Kept away from patient data", tone: "stop", tag: "Ruled out" },
         ],
       },
     },
@@ -98,12 +98,12 @@ export const chaptersE: ChapterSet = {
       visual: {
         type: "map",
         area: "Mirabeck Dental · a short drive",
-        center: { label: "Mirabeck Dental", x: 46, y: 50 },
+        center: { label: "Mirabeck Dental", x: 46, y: 46 },
         radius: 22,
         pins: [
           { label: "Apartments nearby", line: "Cleanings and checkups", x: 34, y: 26 },
           { label: "Office blocks", line: "Lunch-hour hygiene visits", x: 60, y: 30 },
-          { label: "School streets", line: "Families booking together", x: 34, y: 70 },
+          { label: "School streets", line: "Families booking together", x: 34, y: 72 },
           { label: "Coastal suburb", line: "Drives in for implants", x: 84, y: 70, outside: true },
           { label: "Inland town", line: "Comes for aligners and sedation", x: 10, y: 24, outside: true },
         ],
@@ -169,8 +169,8 @@ export const chaptersE: ChapterSet = {
         columns: ["Practice system", "Sent to Google Ads"],
         rows: [
           { item: "Implant consult · Mon 9:00", left: "Booked", right: "Consult booked" },
-          { item: "Aligner consult · Mon 2:30", left: "Treatment accepted", right: "Value imported" },
-          { item: "Full-arch consult · Tue 8:00", left: "Treatment accepted", right: "Value imported" },
+          { item: "Aligner consult · Mon 2:30", left: "Accepted", right: "Value imported" },
+          { item: "Full-arch consult · Tue 8:00", left: "Accepted", right: "Value imported" },
           { item: "Implant consult · Tue 3:00", left: "No-show", right: "Nothing sent" },
           {
             item: "Free whitening lead",
@@ -479,14 +479,14 @@ export const chaptersE: ChapterSet = {
         decision: { label: "What only the inn has", line: "The barn, the garden, whole-inn buyouts" },
         outcomes: [
           { label: "Agency ground", line: "Left to Hotel Center and free links", tone: "hold", tag: "Skip" },
-          { label: "Occasion and place pages", line: "Weddings, buyouts, the valley by season", tone: "good", tag: "Pursue" },
+          { label: "Occasion pages", line: "Weddings, buyouts, the valley by season", tone: "good", tag: "Pursue" },
           { label: "Brand search", line: "Defended against agency bids", tone: "info", tag: "Defend" },
         ],
       },
     },
     {
       kicker: "The checkout seam",
-      title: "Following a guest through someone else's booking engine",
+      title: "Following the guest through a vendor's checkout",
       body: [
         "Because the engine usually runs on its vendor's domain, analytics drops the guest exactly when they pay, unless measurement follows them across and brings the booking value back. Left alone, the engine's date and rate parameters also create thousands of URLs for crawlers to wander.",
         "Hotel Center is the other system. Connected through the engine or the channel manager, it puts the inn's direct rate beside the agencies' prices in free booking links.",
@@ -678,7 +678,7 @@ export const chaptersE: ChapterSet = {
   "ai-automation/professional-services": [
     {
       kicker: "Admin, drafted",
-      title: "An engagement letter drafted from the accepted proposal",
+      title: "A first draft of every engagement letter",
       body: [
         "The admin around professional work is predictable even when its inputs are messy. A model can read a phone photo of a W-2 or a forwarded contract, tell a signed copy from a draft and match it to the right client; plain rules then file it and ask for what is missing.",
         "The same pattern drafts engagement letters from the proposal a client accepted, suggests time entries from calendars and answers the status questions clients would otherwise phone in.",
@@ -691,7 +691,7 @@ export const chaptersE: ChapterSet = {
           { kind: "h", runs: ["Engagement letter: individual and S corporation returns"] },
           {
             kind: "p",
-            runs: ["Scope: ", { hi: "the 2026 Form 1040 and Form 1120-S", n: 1 }, ", taken from the proposal accepted on March 2."],
+            runs: ["Scope: ", { hi: "the 2026 Form 1040 and Form 1120‑S", n: 1 }, ", taken from the proposal accepted on March 2."],
           },
           {
             kind: "p",
@@ -721,7 +721,7 @@ export const chaptersE: ChapterSet = {
         decision: { label: "Firm's vendor agreements", line: "No training on client data" },
         outcomes: [
           { label: "Covered systems", line: "Portal, practice management, contracted model", tone: "good", tag: "Allowed" },
-          { label: "Personal AI accounts", line: "Outside the firm's agreements", tone: "stop", tag: "Blocked" },
+          { label: "Personal AI", line: "Accounts outside the firm's agreements", tone: "stop", tag: "Blocked" },
           { label: "Advice or a return", line: "Released only by a professional", tone: "hold", tag: "Review" },
         ],
       },
