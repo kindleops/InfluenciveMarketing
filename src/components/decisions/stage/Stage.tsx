@@ -39,6 +39,16 @@ export interface StageScene {
   asideAt?: number;
 }
 
+/**
+ * The film's pace. Every scene is written in its own time (durations, data-at
+ * cues, --at delays); the stage plays it faster: cue times and scene lengths
+ * scale by PACE, the length of each motion by PACE_D, so the film moves
+ * quicker without any single motion turning abrupt. Kept in step with
+ * --pace and --pace-d in stage.module.css.
+ */
+export const PACE = 0.62;
+export const PACE_D = 0.8;
+
 type Ctx = { active: string; run: boolean; still: boolean; token: number; rest: boolean };
 const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0, rest: false });
 export const useStage = () => useContext(StageContext);
@@ -117,7 +127,7 @@ export function Stage({
   // The clock: the active scene's time runs; at its end the next scene comes on, up to `until`.
   useEffect(() => {
     const paint = () =>
-      bars.current.forEach((b, i) => b?.style.setProperty("--p", String(i < index ? 1 : i > index ? 0 : Math.min(1, elapsed.current / scenes[index].duration))));
+      bars.current.forEach((b, i) => b?.style.setProperty("--p", String(i < index ? 1 : i > index ? 0 : Math.min(1, elapsed.current / (scenes[index].duration * PACE)))));
     if (!playing || still) {
       paint();
       return;
@@ -129,7 +139,7 @@ export function Stage({
       last = now;
       if (!held.current.hidden && !document.hidden) elapsed.current += dt;
       paint();
-      if (elapsed.current >= scenes[index].duration) {
+      if (elapsed.current >= scenes[index].duration * PACE) {
         setPlayed((p) => (p.includes(index) ? p : [...p, index]));
         if (index < until) show(index + 1);
         else setPlaying(false);
@@ -148,7 +158,7 @@ export function Stage({
       setPlaying(false);
       setIndex(i);
       setRest(true);
-      elapsed.current = scenes[i].duration;
+      elapsed.current = scenes[i].duration * PACE;
       return;
     }
     setUntil(i);
@@ -310,7 +320,7 @@ function Cursor() {
     if (!me || !frame) return;
     const cues = [...frame.querySelectorAll<HTMLElement>("[data-cue]")]
       .filter((c) => c.getClientRects().length > 0)
-      .map((c) => ({ el: c, at: Number(c.dataset.at ?? 0), hold: Number(c.dataset.hold ?? 0) }))
+      .map((c) => ({ el: c, at: Number(c.dataset.at ?? 0) * PACE, hold: Number(c.dataset.hold ?? 0) * PACE }))
       .sort((a, b) => a.at - b.at);
     if (!cues.length) return;
     const box = frame.getBoundingClientRect();
@@ -330,7 +340,7 @@ function Cursor() {
       const tx = r.left - f.left + r.width * 0.5;
       const ty = r.top - f.top + r.height * 0.58;
       const pressed = t >= cue.at && t < cue.at + Math.max(160, cue.hold);
-      const k = 1 - Math.exp(-dt / (pressed && cue.hold ? 40 : 110));
+      const k = 1 - Math.exp(-dt / (pressed && cue.hold ? 36 : 90));
       x += (tx - x) * k;
       y += (ty - y) * k;
       me.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${pressed ? 0.86 : 1})`;
@@ -363,9 +373,9 @@ export function Tally({ scene, value, from = 0, at = 0, length = 800, decimals =
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
-    const t0 = performance.now() + at;
+    const t0 = performance.now() + at * PACE;
     const step = (now: number) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / length));
+      const k = Math.min(1, Math.max(0, (now - t0) / (length * PACE_D)));
       setTick({ token, v: from + (value - from) * (1 - Math.pow(1 - k, 3)) });
       if (k < 1) raf = requestAnimationFrame(step);
     };

@@ -17,9 +17,9 @@
 .mark,
 .drop,
 .swap {
-  animation-duration: var(--d, 420ms);
+  animation-duration: calc(var(--d, 420ms) * var(--pace-d, 1));
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-  animation-delay: var(--at, 0ms);
+  animation-delay: calc(var(--at, 0ms) * var(--pace, 1));
   animation-fill-mode: both;
 }
 

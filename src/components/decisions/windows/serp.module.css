@@ -109,7 +109,7 @@
   flex-direction: column;
 }
 .adsGo {
-  animation: adsGo var(--d, 420ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--at, 0ms) both;
+  animation: adsGo calc(var(--d, 420ms) * var(--pace-d, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--at, 0ms) * var(--pace, 1)) both;
   overflow: hidden;
 }
 @keyframes adsGo {
@@ -140,7 +140,7 @@
   margin-left: -14px;
 }
 .up {
-  animation: up var(--d) cubic-bezier(0.65, 0, 0.35, 1) var(--at) both;
+  animation: up calc(var(--d) * var(--pace-d, 1)) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--at) * var(--pace, 1)) both;
 }
 @keyframes up {
   from {
@@ -148,7 +148,7 @@
   }
 }
 .down {
-  animation: down var(--d) cubic-bezier(0.65, 0, 0.35, 1) var(--at) both;
+  animation: down calc(var(--d) * var(--pace-d, 1)) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--at) * var(--pace, 1)) both;
 }
 @keyframes down {
   from {

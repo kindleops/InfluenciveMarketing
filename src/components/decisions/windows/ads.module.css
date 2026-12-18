@@ -77,10 +77,10 @@
 }
 /* On, then switched off at --at. */
 .flipOff {
-  animation: flipBg var(--d) var(--ease) var(--at) both;
+  animation: flipBg calc(var(--d) * var(--pace-d, 1)) var(--ease) calc(var(--at) * var(--pace, 1)) both;
 }
 .flipOff i {
-  animation: flipKnob var(--d) var(--ease) var(--at) both;
+  animation: flipKnob calc(var(--d) * var(--pace-d, 1)) var(--ease) calc(var(--at) * var(--pace, 1)) both;
 }
 @keyframes flipBg {
   from { background: var(--accent); }

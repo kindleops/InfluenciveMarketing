@@ -126,7 +126,7 @@
   border-radius: 50%;
   border: 2px solid var(--line);
   border-top-color: var(--accent);
-  animation: out 120ms linear var(--at) both, spin 700ms linear infinite;
+  animation: out 120ms linear calc(var(--at) * var(--pace, 1)) both, spin 700ms linear infinite;
 }
 @keyframes spin {
   to {

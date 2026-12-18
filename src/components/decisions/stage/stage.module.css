@@ -6,6 +6,9 @@
  */
 .stage {
   --st-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* The film's pace (Stage.tsx PACE, PACE_D): cue times scale by --pace, motion lengths by --pace-d. */
+  --pace: 0.62;
+  --pace-d: 0.8;
   --st-h: 452px;
   position: relative;
   border-radius: 14px;
@@ -248,7 +251,7 @@
   right: calc(min(30%, 300px) - 22px);
 }
 .panel[data-on] .aside {
-  animation: lift 560ms var(--st-ease) var(--aside-at, 900ms) both;
+  animation: lift calc(560ms * var(--pace-d)) var(--st-ease) calc(var(--aside-at, 900ms) * var(--pace)) both;
 }
 .panel:not([data-run]) .aside {
   animation-play-state: paused;
