@@ -57,8 +57,6 @@ function Veneers() {
       {row(18, "#e4dcc4", "#c9bf9f", true)}
       {row(178, "#fbfaf6", "#dcdad2", false)}
       <path d="M160 24 V176" stroke="#b9cfcc" strokeWidth="2" />
-      <text x="20" y="34" fontSize="13" fontFamily="system-ui, sans-serif" fill="#3d5553">Before</text>
-      <text x="180" y="34" fontSize="13" fontFamily="system-ui, sans-serif" fill="#3d5553">After</text>
     </svg>
   );
 }
