@@ -29,8 +29,9 @@ export function Flow({
   trigger: string;
   wait: string;
   split: { label: string; at: number };
-  yes: { title: string; note: string };
-  no: { title: string; note: string };
+  /** Each branch's message; `channel` names it (Email unless given). */
+  yes: { title: string; note: string; channel?: "Email" | "SMS" };
+  no: { title: string; note: string; channel?: "Email" | "SMS" };
   preview: { from: string; subject: string; art: ReactNode; lines: string[]; cta: string };
 }) {
   return (
@@ -60,10 +61,10 @@ export function Flow({
                 </span>
                 <div className={`${s.node} ${m.rise}`} style={at(split.at + 260, 360)}>
                   <span className={s.nIcon}>
-                    <Icon name="mail" size={14} />
+                    <Icon name={yes.channel === "SMS" ? "chat" : "mail"} size={14} />
                   </span>
                   <span>
-                    <span className={s.nKind}>Email</span>
+                    <span className={s.nKind}>{yes.channel ?? "Email"}</span>
                     <span className={s.nTitle}>{yes.title}</span>
                     <span className={s.nNote}>{yes.note}</span>
                   </span>
@@ -75,10 +76,10 @@ export function Flow({
                 </span>
                 <div className={`${s.node} ${s.editing} ${m.rise}`} style={at(split.at + 380, 360)}>
                   <span className={s.nIcon}>
-                    <Icon name="mail" size={14} />
+                    <Icon name={no.channel === "SMS" ? "chat" : "mail"} size={14} />
                   </span>
                   <span>
-                    <span className={s.nKind}>Email</span>
+                    <span className={s.nKind}>{no.channel ?? "Email"}</span>
                     <span className={s.nTitle}>{no.title}</span>
                     <span className={s.nNote}>{no.note}</span>
                   </span>

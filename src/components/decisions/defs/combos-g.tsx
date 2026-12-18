@@ -54,20 +54,37 @@ function Harness() {
   );
 }
 
-/** A filter pitcher with its cartridge beside it, on a kitchen counter: a reorder reminder. No text. */
+/** A filter pitcher, a glass and a spare cartridge on a kitchen counter: a reorder reminder, drawn for a wide strip. No text. */
 function Pitcher({ color }: { color: string }) {
   return (
-    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
-      <rect width="320" height="200" fill="#e3eaec" />
-      <rect y="150" width="320" height="50" fill="#c9d2d4" />
-      <path d="M104 42 h86 l8 108 h-102Z" fill="#f6fafb" stroke="#b8c4c8" strokeWidth="2" />
-      <path d="M104 92 h92 l4 58 h-100Z" fill="#cfe3ea" />
-      <path d="M190 58 q34 6 30 40 q-4 28 -26 34" stroke="#b8c4c8" strokeWidth="8" fill="none" strokeLinecap="round" />
-      <rect x="128" y="44" width="38" height="44" rx="6" fill="#fff" stroke={color} strokeWidth="2" />
-      <rect x="134" y="54" width="26" height="6" rx="3" fill={color} />
-      <rect x="230" y="102" width="40" height="48" rx="8" fill="#fff" stroke={color} strokeWidth="2" />
-      <rect x="236" y="114" width="28" height="6" rx="3" fill={color} />
-      <rect x="236" y="126" width="20" height="4" rx="2" fill="#b8c4c8" />
+    <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
+      <rect width="400" height="110" fill="#e3eaec" />
+      <rect y="88" width="400" height="22" fill="#c9d2d4" />
+      <path d="M112 54 h26 l-3 34 h-20Z" fill="#f6fafb" stroke="#b8c4c8" strokeWidth="1.5" />
+      <path d="M113 66 h24 l-2 22 h-20Z" fill="#cfe3ea" />
+      <path d="M160 16 h64 l6 72 h-76Z" fill="#f6fafb" stroke="#b8c4c8" strokeWidth="2" />
+      <path d="M157 50 h70 l3 38 h-76Z" fill="#cfe3ea" />
+      <path d="M224 26 q26 4 23 28 q-3 20 -20 24" stroke="#b8c4c8" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <rect x="176" y="18" width="32" height="30" rx="5" fill="#fff" stroke={color} strokeWidth="2" />
+      <rect x="181" y="26" width="22" height="5" rx="2.5" fill={color} />
+      <rect x="262" y="50" width="30" height="38" rx="6" fill="#fff" stroke={color} strokeWidth="2" />
+      <rect x="267" y="59" width="20" height="5" rx="2.5" fill={color} />
+      <rect x="267" y="69" width="14" height="3" rx="1.5" fill="#b8c4c8" />
+    </svg>
+  );
+}
+
+/** A grid of state tiles, some shaded for a state program and one picked out: a mandate tracker. No text. */
+function Tracker({ color }: { color: string }) {
+  const on = new Set([2, 5, 9, 12, 14, 19, 23, 27, 30, 33, 38, 41]);
+  return (
+    <svg viewBox="0 0 600 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
+      <rect width="600" height="96" fill="#f1ecee" />
+      {Array.from({ length: 48 }, (_, i) => {
+        const x = 24 + (i % 16) * 35;
+        const y = 12 + Math.floor(i / 16) * 25;
+        return <rect key={i} x={x} y={y} width="29" height="19" rx="4" fill={on.has(i) ? color : "#ddd5d8"} opacity={on.has(i) ? 0.75 : 1} stroke={i === 9 ? "#2a2c31" : "none"} strokeWidth="2" />;
+      })}
     </svg>
   );
 }
@@ -156,15 +173,14 @@ export const COMBOS_G: Record<string, Demo> = {
             widths={["minmax(0, 1.5fr)", "minmax(0, 1fr)", "minmax(0, 1.1fr)", "minmax(0, 1.1fr)"]}
             wide={[1]}
             rows={[
-              ["Dog trainer, Asheville", "Fee and product", { v: "Label on", tone: "good" }, "To Jun 30"],
-              ["Hiking couple, two huskies", "Commission code", { v: "Caption only", to: "Label and spoken", at: 1300, tone: "warn", cue: true }, "Not granted"],
-              ["Rescue volunteer", "Free harness", { v: "Missing", to: "Label added", at: 2000, tone: "warn" }, { v: "Asked", to: "90 days, paid use", at: 2600 }],
-              ["Groomer, Greenville", "Commission code", { v: "Label on", tone: "good" }, "To May 31"],
-              ["Agility club", "Product only", { v: "Label on", tone: "good" }, "Organic only"],
+              ["Dog trainer", "Fee and product", { v: "Label on", tone: "good" }, "To Jun 30"],
+              ["Husky hikers", "Commission code", { v: "Caption only", to: "Label, spoken", at: 1300, tone: "warn", cue: true }, "Not granted"],
+              ["Rescue volunteer", "Free harness", { v: "Missing", to: "Label added", at: 2000, tone: "warn" }, { v: "Asked", to: "90 days", at: 2600 }],
+              ["Groomer", "Commission code", { v: "Label on", tone: "good" }, "To May 31"],
             ]}
             formulas={[
-              { cell: "C3", text: "=IF(MATERIAL_LINK(B3), \"Label and spoken\", \"None\")", at: 0 },
-              { cell: "C3", text: "Label and spoken", at: 1300 },
+              { cell: "C3", text: "=IF(MATERIAL_LINK(B3), \"Label, spoken\", \"None\")", at: 0 },
+              { cell: "C3", text: "Label, spoken", at: 1300 },
               { cell: "D4", text: "90 days, paid use · signed", at: 2600 },
             ]}
             tabs={["Roster", "Briefs", "Payouts"]}
@@ -176,7 +192,6 @@ export const COMBOS_G: Record<string, Demo> = {
             title="Partnership ad · trainer's Reel"
             lines={[
               { k: "Creator's permission", v: "Granted in app", tone: "good", at: 3300 },
-              { k: "Audience", v: "Not yet customers", at: 3600 },
             ]}
             action={{ text: "Publish", at: 4000, done: "In review" }}
           />
@@ -258,11 +273,11 @@ export const COMBOS_G: Record<string, Demo> = {
           <Flow
             app={omnisend()}
             name="Filter reminder · by product"
-            meta="Live · due dates from the n8n workflow"
-            trigger="Filter due in 7 days"
-            wait="Skip anyone who reordered"
+            meta="Live · skips anyone who reordered"
+            trigger="Due date set by the n8n workflow"
+            wait="Until 7 days before it's due"
             split={{ label: "SMS consent on file?", at: 1400 }}
-            yes={{ title: "Text with a reorder link", note: "Only 10 AM to 6 PM, customer's time" }}
+            yes={{ title: "Text with a reorder link", note: "10 AM to 6 PM, customer's time", channel: "SMS" }}
             no={{ title: "Email with a reorder link", note: "Same cart, one tap to confirm" }}
             preview={{
               from: "Rillmont",
@@ -360,7 +375,7 @@ export const COMBOS_G: Record<string, Demo> = {
             title="Revenue by source · week of Jun 8"
             head={["Source", "Platform claims", "Analytics", "Net of returns"]}
             widths={["minmax(0, 1.2fr)", "minmax(0, 1fr)", "minmax(0, 1fr)", "minmax(0, 1fr)"]}
-            wide={[1]}
+            wide={[2]}
             rows={[
               ["Meta", "$41,200", "$18,400", { v: "$18,400", to: "$12,950", at: 1300, tone: "warn", cue: true }],
               ["Google Ads", "$33,800", "$24,100", { v: "$24,100", to: "$19,600", at: 1700 }],
@@ -392,11 +407,11 @@ export const COMBOS_G: Record<string, Demo> = {
             filters={["BigQuery · orders net of returns", "New customers"]}
             kpis={[
               { label: "New-customer revenue, net", value: 212, from: 188, prefix: "$", suffix: "K", delta: "+$24K", tone: "good" },
-              { label: "Net revenue per ad dollar", value: 2.4, from: 2.1, decimals: 1, prefix: "$", delta: "+$0.30" },
+              { label: "Net revenue per ad dollar", value: 2.4, from: 2.1, decimals: 2, prefix: "$", delta: "+$0.30" },
               { label: "Orders returned, all channels", value: 1890, from: 2340, delta: "−450", tone: "good" },
             ]}
             chart={{
-              label: "New-customer revenue net of returns, by week ($K)",
+              label: "New-customer revenue, net, by week",
               series: [15, 16, 15, 16, 17, 18, 19, 19, 20, 20, 21, 21],
               compare: [15, 15, 16, 15, 16, 15, 16, 16, 15, 16, 16, 15],
               compareLabel: "Before net reporting",
@@ -413,17 +428,6 @@ export const COMBOS_G: Record<string, Demo> = {
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Geo test · Meta prospecting", icon: "globe", color: "#3b6b4f" }}
-            title="Paused in 8 matched regions"
-            lines={[
-              { k: "Orders lost where paused", v: "Fewer than Meta claimed", at: 3200 },
-              { k: "Decision", v: "Keep, at a lower budget", tone: "good", at: 3600 },
-            ]}
-          />
-        ),
-        asideAt: 3000,
       },
     ],
   },
@@ -432,7 +436,7 @@ export const COMBOS_G: Record<string, Demo> = {
   "web-app-development/fintech": {
     tagline: "Money moved safely.",
     label: "Web app development demonstration: a bill pay app's design doc for payee bank changes, its release pipeline for payment code, and a fraudulent bank change stopped in the app's audit trail",
-    identity: { mark: "Q", name: "Quarlen", line: "Bill pay for contractors · Charlotte", color: "#3c3f8f" },
+    identity: { mark: "Q", name: "Quarlen", line: "Contractor bill pay · Charlotte", color: "#3c3f8f" },
     scenes: [
       {
         key: "design",
@@ -502,7 +506,7 @@ export const COMBOS_G: Record<string, Demo> = {
             timeline={[
               { icon: "mail", title: "Email asks to change the supplier's bank", when: "Tue 9:02 AM", body: "From a lookalike domain" },
               { icon: "lock", title: "Change entered; payments held", when: "Tue 9:10 AM", tone: "info" },
-              { icon: "phone", title: "Call-back to the number on file: no change requested", when: "Tue 11:24 AM", tone: "bad", tag: "Fraud attempt", at: 1000 },
+              { icon: "phone", title: "Call-back: the supplier made no change", when: "Tue 11:24 AM", tone: "bad", tag: "Fraud attempt", at: 1000 },
               { icon: "x", title: "Change rejected by the owner", when: "Tue 11:30 AM", at: 1600 },
               { icon: "card", title: "Draw payment sent to the verified account", when: "Tue 11:31 AM", tone: "good", at: 2600 },
             ]}
@@ -517,7 +521,7 @@ export const COMBOS_G: Record<string, Demo> = {
   "content-marketing/fintech": {
     tagline: "Clear and cleared.",
     label: "Content marketing demonstration: a 401(k) provider's content board with compliance review, a state mandate guide published with its disclosure, approval and archive, and plans referred by an accounting firm",
-    identity: { mark: "B", name: "Brimvale", line: "401(k) plans for small businesses · Milwaukee", color: "#7a2f45" },
+    identity: { mark: "B", name: "Brimvale", line: "Small-business 401(k) · Milwaukee", color: "#7a2f45" },
     scenes: [
       {
         key: "board",
@@ -578,7 +582,7 @@ export const COMBOS_G: Record<string, Demo> = {
             site="brimvale.example"
             tree={[
               { label: "Guides", status: "14" },
-              { label: "State mandates", on: true, status: "Review", tone: "warn" },
+              { label: "Mandates", on: true, status: "Review", tone: "warn" },
               { label: "Tax credits", depth: 1 },
               { label: "Safe harbor", depth: 1 },
               { label: "For accountants", status: "5" },
@@ -591,6 +595,8 @@ export const COMBOS_G: Record<string, Demo> = {
                 "Several states, including California, Illinois and Oregon, require employers without a plan to register for a state program or offer their own.",
                 "Who must act, and by when, depends on the state and your headcount.",
               ],
+              art: <Tracker color="#7a2f45" />,
+              blocks: ["State-by-state tracker", "Plan or state program?", "Adviser disclosure"],
             }}
             fields={[
               { k: "As of", v: "Not set", to: "Dec 1, 2026", at: 1200 },
