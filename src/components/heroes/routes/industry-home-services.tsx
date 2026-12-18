@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import { Backdrop } from "@/components/premium/Premium";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-home-services.module.css";
@@ -84,6 +86,8 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section ref={ref} aria-labelledby="page-title" className={s.root}>
+      {/* The premium backdrop (src/components/premium): the grid, and its light behind the demonstration. */}
+      <Backdrop />
       <div className="container">
         <div className={s.bar}>
           <div className={s.barTop}>
@@ -93,7 +97,7 @@ export default function Hero({ data }: { data: HeroData }) {
               Dispatch · Thursday <b>{clock(tick)}</b> · example data
             </span>
           </div>
-          <h1 id="page-title" className={s.title}>
+          <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
             {data.title[0]} <em>{data.title[1]}</em>
           </h1>
           <p className={s.lead}>{data.lead}</p>

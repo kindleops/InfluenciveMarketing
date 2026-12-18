@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-dental-medical-practices.module.css";
@@ -89,7 +90,7 @@ export default function Hero({ data }: { data: HeroData }) {
             <HeroCrumbs crumbs={data.crumbs} />
             <p className={s.week}>Appointment book · week 50 · a fictional practice</p>
           </div>
-          <h1 id="page-title" className={s.title}>
+          <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
             <span>{data.title[0]}</span> <span className={s.second}>{data.title[1]}</span>
           </h1>
         </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./hub.module.css";
+import hp from "./premium.module.css";
 
 /*
  * The offer's menu card, alive in two small ways.
@@ -56,7 +57,7 @@ export function OfferCard({ where, children }: { where: OfferWhere; children: Re
   const show = () => window.dispatchEvent(new CustomEvent(HUB_SHOW, { detail: { id: hint?.id } }));
 
   return (
-    <div ref={root} className={s.card} data-entry={entry} onPointerOver={(e) => read(e.target)} onFocus={(e) => read(e.target)}>
+    <div ref={root} className={`${s.card} ${hp.card}`} data-spot="" data-entry={entry} onPointerOver={(e) => read(e.target)} onFocus={(e) => read(e.target)}>
       {children}
       <div className={s.cardFoot}>
         <p className={s.cardHint}>

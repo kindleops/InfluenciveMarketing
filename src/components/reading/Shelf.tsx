@@ -60,7 +60,7 @@ function Card({ item, lead }: { item: ShelfItem; lead: boolean }) {
   return (
     <article className={s.card} data-lead={lead ? "" : undefined}>
       {item.cover && (
-        <div className={s.mount} aria-hidden="true" inert>
+        <div className={s.mount} aria-hidden="true" inert data-spot="">
           <div className={s.mountInner}>{item.cover}</div>
         </div>
       )}
@@ -104,7 +104,7 @@ export function Contents({
 }) {
   const live = groups.filter((g) => g.items.length);
   return (
-    <nav className={s.contents} aria-label={title} data-grid={grid ? "" : undefined}>
+    <nav className={s.contents} aria-label={title} data-grid={grid ? "" : undefined} data-spot="">
       <p className={s.cTitle}>{title}</p>
       {live.map((g) => (
         <div key={g.title} className={s.cGroup}>

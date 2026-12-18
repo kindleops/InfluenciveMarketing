@@ -1,0 +1,65 @@
+/*
+ * The premium layer on the industry hub (src/components/premium), kept apart
+ * from hub.module.css so every hub picks it up with the shared page.
+ *
+ *  - .tone        the h1's quieter second line, in the premium ink's fall, its
+ *                 darkest point held at 4.5:1 or more on the hero's ground
+ *  - .stageFrame  one GlowFrame laid under the stage's moments, exactly
+ *                 around the product window (map.module.css .frame), so the
+ *                 edge light and the bloom stay put while moments change
+ *  - .card        the offer card, lit under the pointer; it is too large to
+ *                 lift on hover, so it keeps still and only its edge lights
+ */
+.tone {
+  display: block;
+  background: linear-gradient(180deg, rgb(198 202 211) 0%, rgb(162 166 174) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/*
+ * A soft shade behind the headline, so the ink holds its contrast over a
+ * lit room (a backdrop picture) and the frame's bloom below it.
+ */
+.heading {
+  position: relative;
+}
+.heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px -12% -48px -8%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(10 9 9 / 0.62), rgb(10 9 9 / 0.4) 55%, rgb(10 9 9 / 0));
+}
+
+.stageFrame {
+  grid-area: 1 / 1;
+  align-self: start;
+  z-index: 0;
+  height: calc(var(--m-frame-h) + 2px);
+  margin: -1px;
+  pointer-events: none;
+}
+.stageGlass {
+  height: 100%;
+  border-radius: 15px;
+  background: #101114;
+}
+/* The moments sit on the frame's glass; the lit edge sits over them. */
+.stageFrame ~ * {
+  z-index: 1;
+}
+.stageFrame ~ .stageEdge {
+  z-index: 3;
+  top: -1px;
+}
+
+.card.card[data-spot]:hover {
+  translate: none;
+  box-shadow:
+    0 0 0 1px rgb(157 176 255 / 0.4),
+    0 40px 90px -40px rgb(91 124 255 / 0.4),
+    0 40px 80px -40px rgb(0 0 0 / 0.8);
+}

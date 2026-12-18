@@ -1,4 +1,5 @@
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
+import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import type { HeroData } from "../types";
 import s from "./industry-professional-services.module.css";
@@ -46,7 +47,7 @@ export default function Hero({ data }: { data: HeroData }) {
         <div className={s.column}>
           <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
           <p className={s.kicker}>{data.eyebrow}</p>
-          <h1 id="page-title" className={s.title}>
+          <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
             <span>{data.title[0]}</span> <em>{data.title[1]}</em>
           </h1>
           <p className={s.lead}>{data.lead}</p>

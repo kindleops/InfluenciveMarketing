@@ -87,15 +87,21 @@ export function PointerLight({
   );
 }
 
-/** The hero backdrop: grid fading from the middle, light behind the product. */
-export function Backdrop({ lightTop }: { lightTop?: string }) {
+/**
+ * The hero backdrop: grid fading from the middle, light behind the product.
+ * `lightLeft` (optional) moves the light off centre, for a hero whose product
+ * sits to one side; the default is the middle.
+ */
+export function Backdrop({ lightTop, lightLeft }: { lightTop?: string; lightLeft?: string }) {
+  const style = {
+    ...(lightTop ? { "--pm-light-top": lightTop } : {}),
+    ...(lightLeft ? { "--pm-light-left": lightLeft } : {}),
+  } as CSSProperties;
   return (
     <div
       aria-hidden
       className={s.backdrop}
-      style={
-        lightTop ? ({ "--pm-light-top": lightTop } as CSSProperties) : undefined
-      }
+      style={lightTop || lightLeft ? style : undefined}
     />
   );
 }
