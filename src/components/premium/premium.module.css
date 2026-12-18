@@ -136,7 +136,8 @@
   color: transparent !important;
 }
 .inkTone {
-  background: linear-gradient(180deg, rgb(160 166 178) 0%, rgb(108 111 118) 100%);
+  /* #b3b8c1 to #989ca6: the quieter line keeps 4.5:1 against the lit backdrop (measured by both premium builders). */
+  background: linear-gradient(180deg, #b3b8c1 0%, #989ca6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
