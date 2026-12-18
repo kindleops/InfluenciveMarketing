@@ -86,8 +86,8 @@ export const COMBOS_E: Record<string, Demo> = {
   /* Warehouse software for third-party logistics: the editorial board fed by sales calls, a guide through expert review, then pipeline in the CRM. */
   "content-marketing/b2b-saas": {
     tagline: "Written with experts.",
-    label: "Content marketing demonstration: a warehouse software company's editorial board, a guide in review with its solutions engineer, and pipeline from content in the CRM",
-    identity: { mark: "T", name: "Trundlewick", line: "Software for 3PL warehouses · trundlewick.example", color: "#8f3f17" },
+    label: "Content marketing demonstration: a warehouse software company's editorial board, a guide in review with its sales engineer, and pipeline from content in the CRM",
+    identity: { mark: "T", name: "Trundlewick", line: "Warehouse software for 3PLs", color: "#8f3f17" },
     scenes: [
       {
         key: "board",
@@ -117,7 +117,7 @@ export const COMBOS_E: Record<string, Demo> = {
               {
                 name: "Expert review",
                 cards: [
-                  { title: "How 3PLs bill for storage", owner: "Solutions engineer", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved" } },
+                  { title: "How 3PLs bill for storage", owner: "Sales engineer", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved" } },
                 ],
               },
               {
@@ -149,7 +149,7 @@ export const COMBOS_E: Record<string, Demo> = {
             title="Guide: how 3PLs bill for storage"
             share="Share"
             blocks={[
-              { kind: "meta", runs: ["Draft 2 · for review by the solutions engineer and sales"] },
+              { kind: "meta", runs: ["Draft 2 · for review by the sales engineer and the sales lead"] },
               { kind: "h1", runs: ["How 3PLs bill for storage: per pallet, per bin or per cubic foot"] },
               { kind: "p", runs: [{ del: "In today's fast-moving logistics world, billing matters more than ever.", at: 1000 }, { ins: "Most 3PLs charge for storage one of three ways, and each one suits a different kind of client.", at: 1200 }] },
               { kind: "h2", runs: ["One client, three invoices"] },
@@ -158,8 +158,8 @@ export const COMBOS_E: Record<string, Demo> = {
               { kind: "p", runs: [{ del: "Book a demo to learn more.", at: 3000 }, { ins: "See a sample storage invoice built from these rules.", at: 3200 }] },
             ]}
             comments={[
-              { who: "Solutions engineer", color: "#ecdccf", role: "Reviewer", text: "Open with the three methods. Nobody on a call ever asks about the logistics world.", at: 800, resolve: 1900 },
-              { who: "Solutions engineer", color: "#ecdccf", role: "Reviewer", text: "Use the furniture client from the Ohio call. It's the example that convinces people.", at: 2000, resolve: 2900 },
+              { who: "Sales engineer", color: "#ecdccf", role: "Reviewer", text: "Open with the three methods. Nobody on a call ever asks about the logistics world.", at: 800, resolve: 1900 },
+              { who: "Sales engineer", color: "#ecdccf", role: "Reviewer", text: "Use the furniture client from the Ohio call. It's the example that convinces people.", at: 2000, resolve: 2900 },
               { who: "Sales lead", color: "#dfe3ea", role: "Reviewer", text: "Reps will send this after discovery. The sample invoice is the right next step.", at: 3500 },
             ]}
           />
@@ -191,27 +191,15 @@ export const COMBOS_E: Record<string, Demo> = {
               mark: { i: 4, text: "Storage billing guide live" },
             }}
             table={{
-              head: ["Guide", "Opportunities", "Pipeline"],
+              head: ["Guide", "Deals", "Pipeline"],
               rows: [
-                { label: "/guides/3pl-storage-billing", value: "31", delta: "$412K" },
-                { label: "/templates/3pl-onboarding", value: "24", delta: "$298K" },
-                { label: "/compare/dock-scheduling", value: "17", delta: "$236K" },
+                { label: "Storage billing guide", value: "31", delta: "$412K" },
+                { label: "Onboarding template", value: "24", delta: "$298K" },
+                { label: "Dock scheduling, compared", value: "17", delta: "$236K" },
               ],
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Demo request form", icon: "doc", color: "#8f3f17" }}
-            title="How did you hear about us?"
-            lines={[
-              { k: "Typed in", v: "“Your storage billing guide”", at: 2900 },
-              { k: "Analytics source", v: "Direct", at: 3200 },
-              { k: "Credited to", v: "Content", tone: "good", at: 3500 },
-            ]}
-          />
-        ),
-        asideAt: 2700,
       },
     ],
   },
@@ -263,7 +251,6 @@ export const COMBOS_E: Record<string, Demo> = {
               ["Retail platform, 40 engineers", "Germany", { v: "Box pre-ticked", to: "Unticked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
               ["Game studio, 8 engineers", "France", { v: "Ticked by user", tone: "good" }, "Onboarding, news"],
               ["Freight software, 25 engineers", "Canada", { v: "Not asked", to: "Express consent asked", at: 2400 }, { v: "Onboarding, news", to: "Onboarding only", at: 2600 }],
-              ["Health app, 6 engineers", "United Kingdom", "Not given", "Onboarding only"],
             ]}
             formulas={[
               { cell: "C3", text: "=IF(EU_OR_UK(B3), CONSENT_BOX(A3), \"opt-out\")", at: 0 },
@@ -312,7 +299,7 @@ export const COMBOS_E: Record<string, Demo> = {
               mark: { i: 3, text: "Onboarding moved to product events" },
             }}
             table={{
-              head: ["Email", "Sent", "Did the step"],
+              head: ["Email", "Sent", "Acted"],
               rows: [
                 { label: "Connect the SDK", value: "1,240", delta: "402" },
                 { label: "Roll out to a first segment", value: "688", delta: "311" },
@@ -329,7 +316,7 @@ export const COMBOS_E: Record<string, Demo> = {
   "cro/b2b-saas": {
     tagline: "Paid, not sign-ups.",
     label: "Conversion demonstration: a help desk company's pricing-to-paid funnel by team size, a trial test judged on paid workspaces, and the results with security reviews",
-    identity: { mark: "Q", name: "Quelby", line: "Help desk software · quelby.example", color: "#9d1f4f" },
+    identity: { mark: "Q", name: "Quelby", line: "Help desk software", color: "#9d1f4f" },
     scenes: [
       {
         key: "funnel",
@@ -342,6 +329,7 @@ export const COMBOS_E: Record<string, Demo> = {
             title="Pricing page to paid workspace"
             meta="Last 90 days · 38,600 visitors"
             segments={["Under 20 agents", "20 agents or more"]}
+            unit="Visitors reaching each step, out of 100 who view pricing"
             steps={[
               { label: "Viewed pricing", a: 100, b: 100 },
               { label: "Started sign-up", a: 21, b: 12 },
@@ -406,18 +394,6 @@ export const COMBOS_E: Record<string, Demo> = {
             }}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Trust center", icon: "shield", color: "#9d1f4f" }}
-            title="Security review · from the pricing page"
-            lines={[
-              { k: "SOC 2 Type II report", v: "Behind a click-through NDA", at: 2900 },
-              { k: "SSO, data residency", v: "Answered on the page", at: 3200 },
-              { k: "Request", v: "To the account executive", tone: "good", at: 3500 },
-            ]}
-          />
-        ),
-        asideAt: 2700,
       },
     ],
   },
@@ -426,7 +402,7 @@ export const COMBOS_E: Record<string, Demo> = {
   "marketing-automation/b2b-saas": {
     tagline: "Handoffs with context.",
     label: "Marketing automation demonstration: a fleet software company's lead score, the routing run that hands a trial to sales, and the accepted handoff in the CRM",
-    identity: { mark: "K", name: "Kerfield", line: "Fleet maintenance software · kerfield.example", color: "#7a4e0e" },
+    identity: { mark: "K", name: "Kerfield", line: "Fleet maintenance software", color: "#7a4e0e" },
     scenes: [
       {
         key: "score",
@@ -448,7 +424,7 @@ export const COMBOS_E: Record<string, Demo> = {
               ["Registered for a webinar", "Activity", { v: "+15", to: "0", at: 1400, tone: "warn", cue: true }, "14 days"],
               ["Opened an email", "Activity", { v: "+5", to: "0", at: 2000, tone: "warn" }, "7 days"],
             ]}
-            total={["Hand to sales", "", { v: "70+", bold: true }, "Fit 25+"]}
+            total={["Hand to sales", "", { v: "70+, fit 25+", bold: true }, ""]}
             formulas={[
               { cell: "C7", text: "=IF(webinar_registered, 15, 0)", at: 0 },
               { cell: "C7", text: "0", at: 1400 },
@@ -457,18 +433,6 @@ export const COMBOS_E: Record<string, Demo> = {
             tabs={["Model v4", "Backtest", "Changes"]}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "Sales operations", icon: "users", color: "#7a4e0e" }}
-            title="Model v4 · review"
-            lines={[
-              { k: "Webinar-only leads", v: "No deals in two quarters", at: 2600 },
-              { k: "Rejected most often", v: "Fleets under 20", at: 2900 },
-            ]}
-            action={{ text: "Approve", at: 3500, done: "Approved by sales ops" }}
-          />
-        ),
-        asideAt: 2400,
       },
       {
         key: "route",
@@ -501,7 +465,7 @@ export const COMBOS_E: Record<string, Demo> = {
             app={hubspot}
             person={{ name: "Fleet manager", line: "Regional HVAC company · 140 vehicles", initials: "FM", color: "#8c6a3c" }}
             props={[
-              { k: "Lead score", v: "76 · fit 35, product 41" },
+              { k: "Lead score", v: "80 · fit 35, product 45" },
               { k: "Owner", v: "Account executive, Southeast" },
               { k: "Handoff", v: "Waiting", to: "Accepted", at: 1600 },
               { k: "Lifecycle stage", v: "Marketing qualified", to: "Sales qualified", at: 2600 },
@@ -536,7 +500,7 @@ export const COMBOS_E: Record<string, Demo> = {
   "web-design/fintech": {
     tagline: "Disclosures by design.",
     label: "Web design demonstration: a fintech's card page built with its rates, terms and partner bank, an accessibility audit of the application and a launch checked in analytics",
-    identity: { mark: "R", name: "Renwyck", line: "Credit-builder card and savings · renwyck.example", color: "#2b4c7e" },
+    identity: { mark: "R", name: "Renwyck", line: "Card and savings app", color: "#2b4c7e" },
     scenes: [
       {
         key: "build",
@@ -561,7 +525,6 @@ export const COMBOS_E: Record<string, Demo> = {
             }}
             library={["Hero", "Rates and terms", "Partner bank", "Disclosures", "FAQ", "Security"]}
             drag={{ block: "Rates and terms", at: 1100 }}
-            phoneAt={2400}
             settings={[{ k: "Rates", v: "From the rate sheet" }, { k: "Member FDIC", v: "Savings block only" }, { k: "Review", v: "Partner bank compliance" }]}
             publishAt={3600}
           />
@@ -595,17 +558,6 @@ export const COMBOS_E: Record<string, Demo> = {
             ]}
           />
         ),
-        aside: (
-          <Note
-            app={{ name: "VoiceOver test · iPhone", icon: "eye", color: "#2b4c7e" }}
-            title="Application, start to submit"
-            lines={[
-              { k: "Keyboard and swipe path", v: "Every step", tone: "good", at: 3200 },
-              { k: "ID photo upload", v: "Labeled", tone: "good", at: 3500 },
-            ]}
-          />
-        ),
-        asideAt: 3000,
       },
       {
         key: "launch",

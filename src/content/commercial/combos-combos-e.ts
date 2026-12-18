@@ -172,7 +172,7 @@ export const combosE: ComboPage[] = [
     primaryQuery: "saas conversion rate optimization",
     updated: "2026-12-18",
     lead:
-      "A software site can double its sign-ups and add no revenue. SaaS conversion work starts at the pricing page and the sign-up flow, and judges every change by the paid accounts and qualified deals it produces weeks later.",
+      "A software site can double its sign-ups without adding a dollar of revenue. SaaS conversion work starts at the pricing page and the sign-up flow, and judges every change by the paid accounts and qualified deals it produces weeks later.",
     angle: [
       "The conversion that matters in software happens after the website: a trial becomes a paying workspace two to four weeks on, or a demo becomes a qualified opportunity. Optimizing for form fills rewards changes that bring in more people who will never pay, such as removing every qualifying question or hiding the price. Each test needs a primary metric that reaches into the product or the CRM, which means sign-up events carry the experiment variant through to billing and to the opportunity record.",
       "Traffic is usually thinner than in retail. A pricing page with a few thousand visitors a month cannot support a test of button colors; it can support a test of what the page asks for, such as a card at sign-up or not, a trial or a demo for larger teams, or annual pricing shown first. Fewer, larger tests and research between them (session recordings, sales call notes, cancellation reasons) do more than a queue of small tweaks.",
