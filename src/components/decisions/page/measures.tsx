@@ -49,6 +49,7 @@ const FALLBACK: Record<string, Tool> = {
   "ai-automation": "runs",
   "ai-agent-development": "calls",
   "social-media": "social",
+  "marketing-automation": "crm",
 };
 
 /** First match wins; the order matters (revenue before clicks, calls before booking). */

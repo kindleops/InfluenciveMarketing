@@ -19,6 +19,7 @@ export function Funnel({
   steps,
   leak,
   segments = ["Mobile", "Desktop"],
+  unit = "Sessions reaching each step, out of 100 that view a product",
 }: {
   app: { name: string; mark: ReactNode; nav?: string[] };
   title: string;
@@ -27,6 +28,8 @@ export function Funnel({
   steps: { label: string; a: number; b: number }[];
   leak: { step: number; text: string; at: number };
   segments?: [string, string];
+  /** The line under the funnel saying what the numbers count (default: sessions per 100 product views). */
+  unit?: string;
 }) {
   return (
     <div className={w.app}>
@@ -59,7 +62,7 @@ export function Funnel({
             <Icon name="flag" size={13} />
             {leak.text}
           </p>
-          <p className={s.unit}>Sessions reaching each step, out of 100 that view a product</p>
+          <p className={s.unit}>{unit}</p>
         </div>
       </div>
     </div>
