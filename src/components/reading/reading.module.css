@@ -167,7 +167,7 @@
  * more on the masthead's ground and light.
  */
 .h1[data-ink] span {
-  background: linear-gradient(180deg, rgb(194 198 207) 0%, rgb(156 160 168) 100%);
+  background: linear-gradient(180deg, rgb(198 202 211) 0%, rgb(162 166 174) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
