@@ -1,6 +1,7 @@
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { published, publishedCombos } from "@/seo/registry";
+import { CHAPTERS, type Visual } from "@/content/commercial/chapters";
 
 /*
  * The decision pages (src/components/decisions): service-by-industry pages,
@@ -13,7 +14,9 @@ import { published, publishedCombos } from "@/seo/registry";
  * banned claims in the visible copy, the film that plays on its own and
  * pauses, reduced motion at rest, phones without overflow, and axe with no
  * serious or critical violations at desktop and phone widths once the films
- * have finished.
+ * have finished. Combo pages converted to chapters (content/commercial/
+ * chapters) show three chapters, each with a different visual whose words
+ * are all in the server HTML, then the measures as text.
  */
 
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
@@ -118,6 +121,87 @@ test.describe("decision pages in the browser", () => {
       const running = await stage(page).evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
       expect(running).toBe(0);
       expect(await axe(page)).toEqual([]);
+    });
+  }
+});
+
+/** Every word a visual shows, from its data: what the server HTML must hold. */
+function visualWords(v: Visual): string[] {
+  const skip = new Set(["type", "tone", "stamp", "surface", "own", "outside", "x", "y", "radius", "n"]);
+  const out: string[] = [];
+  const walk = (x: unknown, key = "") => {
+    if (skip.has(key)) return;
+    if (typeof x === "string") out.push(x);
+    else if (Array.isArray(x)) x.forEach((y) => walk(y));
+    else if (x && typeof x === "object") for (const [k, y] of Object.entries(x)) walk(y, k);
+  };
+  walk(v);
+  return out;
+}
+const squash = (s: string) => s.replace(/\s+/g, " ").trim();
+const CONVERTED = Object.keys(CHAPTERS).filter((k) => publishedCombos.some((c) => `${c.service}/${c.industry}` === k));
+
+test.describe("combo pages in chapters", () => {
+  test("at least one published combo page is converted", () => {
+    expect(CONVERTED.length).toBeGreaterThan(0);
+  });
+
+  test.describe("server-rendered", () => {
+    test.use({ javaScriptEnabled: false });
+    for (const key of CONVERTED) {
+      test(`/services/${key}: three chapters, three different visuals, every word in the HTML`, async ({ page }) => {
+        await page.goto(`/services/${key}`);
+        const angle = page.locator("#angle");
+        await expect(angle.locator("h2")).toContainText("What changes about");
+        const chapters = angle.locator("ol > li[data-visual]");
+        await expect(chapters).toHaveCount(3);
+        const types = await chapters.evaluateAll((els) => els.map((el) => el.getAttribute("data-visual")));
+        expect(new Set(types).size).toBe(3);
+        expect(types).toEqual(CHAPTERS[key].map((c) => c.visual.type));
+        await expect(angle.locator("h3")).toHaveCount(4);
+        // The measure instrument is replaced by the measures as plain rows.
+        await expect(angle.locator('[role="tablist"]')).toHaveCount(0);
+        const text = squash((await angle.textContent()) ?? "");
+        const c = publishedCombos.find((x) => `${x.service}/${x.industry}` === key)!;
+        for (const m of c.measures) expect(text).toContain(squash(m));
+        for (const ch of CHAPTERS[key]) {
+          expect(text).toContain(squash(ch.kicker));
+          expect(text).toContain(squash(ch.title));
+          for (const p of ch.body) expect(text).toContain(squash(p));
+          for (const w of visualWords(ch.visual)) expect(text, `${key}: ${ch.visual.type}`).toContain(squash(w));
+        }
+        // Without script the visuals rest in their finished state.
+        await expect(angle.locator("[data-arm], [data-in]")).toHaveCount(0);
+      });
+    }
+  });
+
+  for (const key of CONVERTED) {
+    test(`/services/${key}: each visual plays once on screen and settles`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/services/${key}`, { waitUntil: "networkidle" });
+      const visuals = page.locator("#angle ol > li[data-visual] > :last-child");
+      for (let i = 0; i < 3; i++) {
+        await visuals.nth(i).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120 }));
+        await expect(visuals.nth(i)).toHaveAttribute("data-in", "");
+      }
+      await page.waitForTimeout(2800);
+      const running = await page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
+      expect(running).toBe(0);
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test(`/services/${key}: reduced motion shows every chapter finished, at desktop and phone widths`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/services/${key}`, { waitUntil: "networkidle" });
+        await page.locator("#angle ol").first().scrollIntoViewIfNeeded();
+        await expect(page.locator("#angle [data-arm], #angle [data-in]")).toHaveCount(0);
+        const running = await page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
+        expect(running).toBe(0);
+        expect(await axe(page), `${key} at ${width}`).toEqual([]);
+      }
     });
   }
 });

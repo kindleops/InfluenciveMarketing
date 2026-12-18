@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Sheet } from "@/components/decisions/page/Interactive";
@@ -11,6 +12,7 @@ import { Stage } from "@/components/decisions/stage/Stage";
 import { Close, Page } from "@/components/kit/Kit";
 import { PointerLight } from "@/components/premium/Premium";
 import { JsonLd } from "@/components/seo/blocks";
+import { CHAPTERS } from "@/content/commercial/chapters";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import {
@@ -31,8 +33,10 @@ import { pageMetadata } from "@/seo/site";
  *   1. The hero: the service for the industry in two tones, and the work
  *      itself as a short film in the software it is done in, set at a
  *      fictional business in the industry (components/decisions/defs/combos).
- *   2. Why the service changes here: the case in prose, and what gets
- *      measured, each measure shown in the tool it is read in.
+ *   2. Why the service changes here. Pages with chapters
+ *      (content/commercial/chapters) make the case in three chapters, each
+ *      with its own visual, then list what gets measured; the others keep
+ *      the case in prose beside each measure shown in the tool it is read in.
  *   3. Where we start and what goes wrong, on one paper sheet with two views.
  *   4. Questions and the onward index; the close.
  *
@@ -112,6 +116,13 @@ export default async function ComboLanding({ params }: Props) {
       : angleFirst;
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);
+  const chapters = CHAPTERS[`${c.service}/${c.industry}`];
+  const angleTitle = (
+    <>
+      What changes about {sentence(service.name, false, true)}{" "}
+      <em>in {industryWord}.</em>
+    </>
+  );
 
   return (
     <>
@@ -142,29 +153,30 @@ export default async function ComboLanding({ params }: Props) {
         </Hero>
 
         <PointerLight>
-          <Block
-            id="angle"
-            title={
-              <>
-                What changes about {sentence(service.name, false, true)}{" "}
-                <em>in {industryWord}.</em>
-              </>
-            }
-          >
-            <div className={lower.angle}>
-              <Editorial
-                line={angleLine}
-                body={[
-                  c.angle[0].slice(angleLine.length).trim(),
-                  ...c.angle.slice(1),
-                ].filter(Boolean)}
-              />
-              <Measure
-                account={demo.identity?.name}
-                items={measureItems(c.service, c.measures)}
-              />
-            </div>
-          </Block>
+          {chapters ? (
+            <Chapters
+              id="angle"
+              title={angleTitle}
+              chapters={chapters}
+              measures={c.measures}
+            />
+          ) : (
+            <Block id="angle" title={angleTitle}>
+              <div className={lower.angle}>
+                <Editorial
+                  line={angleLine}
+                  body={[
+                    c.angle[0].slice(angleLine.length).trim(),
+                    ...c.angle.slice(1),
+                  ].filter(Boolean)}
+                />
+                <Measure
+                  account={demo.identity?.name}
+                  items={measureItems(c.service, c.measures)}
+                />
+              </div>
+            </Block>
+          )}
 
           <Block
             id="priorities"
