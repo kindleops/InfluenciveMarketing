@@ -5,6 +5,7 @@ import { combosA } from "./combos-combos-a";
 import { combosB } from "./combos-combos-b";
 import { combosC } from "./combos-combos-c";
 import { combosD } from "./combos-combos-d";
+import { combosE } from "./combos-combos-e";
 
 /**
  * Service × industry pages. Only pairings with real search demand and
@@ -481,4 +482,5 @@ export const comboPages: ComboPage[] = [
   ...combosB,
   ...combosC,
   ...combosD,
+  ...combosE,
 ];

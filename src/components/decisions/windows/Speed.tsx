@@ -20,6 +20,7 @@ export function Speed({
   vitals,
   items,
   at: when = 500,
+  listHead = ["Opportunities", "Can you change it here?"],
 }: {
   scene: string;
   url: string;
@@ -28,6 +29,8 @@ export function Speed({
   items: { title: string; detail: string; who: string; tone: Tone; at: number }[];
   /** When the phone tab is pressed and the gauges start. */
   at?: number;
+  /** The list's heading and its column note (default: opportunities, and whether the site's platform lets you change them). */
+  listHead?: [string, string];
 }) {
   return (
     <div className={w.app}>
@@ -71,8 +74,8 @@ export function Speed({
         </div>
         <div className={`${w.card} ${s.list}`}>
           <p className={s.lHead}>
-            Opportunities
-            <span>Can you change it here?</span>
+            {listHead[0]}
+            <span>{listHead[1]}</span>
           </p>
           <ul role="list">
             {items.map((it) => (
