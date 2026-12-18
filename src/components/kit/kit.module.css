@@ -315,8 +315,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgb(244 245 247 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 245 247 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(244 245 247 / 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 245 247 / 0.085) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center bottom;
   -webkit-mask-image: radial-gradient(64% 90% at 50% 100%, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 78%);
@@ -331,9 +331,9 @@
   height: 360px;
   translate: -50% 0;
   background:
-    radial-gradient(46% 50% at 50% 55%, rgb(91 124 255 / 0.42), transparent 70%),
-    radial-gradient(30% 42% at 30% 58%, rgb(155 140 255 / 0.3), transparent 72%),
-    radial-gradient(28% 40% at 72% 58%, rgb(127 224 255 / 0.16), transparent 72%);
+    radial-gradient(46% 50% at 50% 55%, rgb(91 124 255 / 0.62), transparent 70%),
+    radial-gradient(30% 42% at 30% 58%, rgb(155 140 255 / 0.46), transparent 72%),
+    radial-gradient(28% 40% at 72% 58%, rgb(127 224 255 / 0.3), transparent 72%);
   filter: blur(44px);
 }
 .closeRim {
@@ -345,11 +345,12 @@
   height: 1000px;
   translate: -50% 0;
   border-radius: 50%;
-  border-top: 1px solid rgb(200 212 255 / 0.75);
+  border-top: 1px solid rgb(210 220 255 / 0.95);
   background: linear-gradient(180deg, rgb(14 16 26) 0, var(--color-void, #040506) 120px);
   box-shadow:
-    0 -1px 18px 0 rgb(140 165 255 / 0.55),
-    0 -10px 60px -6px rgb(110 140 255 / 0.4);
+    0 -1px 22px 1px rgb(150 175 255 / 0.8),
+    0 -10px 70px -4px rgb(110 140 255 / 0.6),
+    0 -30px 140px 0 rgb(155 140 255 / 0.3);
 }
 .closeEdge {
   position: absolute;
@@ -358,5 +359,5 @@
   width: min(760px, 86%);
   height: 1px;
   translate: -50% 0;
-  background: linear-gradient(90deg, transparent, rgb(157 176 255 / 0.55) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(170 188 255 / 0.85) 50%, transparent);
 }

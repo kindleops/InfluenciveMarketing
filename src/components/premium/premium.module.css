@@ -32,11 +32,11 @@
   position: absolute;
   inset: -1px;
   background-image:
-    linear-gradient(to right, rgb(244 245 247 / 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 245 247 / 0.065) 1px, transparent 1px);
+    linear-gradient(to right, rgb(244 245 247 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 245 247 / 0.09) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center top;
-  mask-image: radial-gradient(70% 62% at 50% 34%, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 78%);
+  mask-image: radial-gradient(78% 70% at 50% 36%, #000 0%, rgb(0 0 0 / 0.6) 48%, transparent 82%);
 }
 .backdrop::after {
   /* the light behind the product */
@@ -44,14 +44,15 @@
   position: absolute;
   left: var(--pm-light-left, 50%);
   top: var(--pm-light-top, 58%);
-  width: min(1100px, 92vw);
-  height: 620px;
+  width: min(1280px, 100vw);
+  height: 700px;
   translate: -50% -50%;
   background:
-    radial-gradient(50% 50% at 38% 50%, rgb(91 124 255 / 0.32), transparent 70%),
-    radial-gradient(42% 46% at 66% 54%, rgb(155 140 255 / 0.24), transparent 72%);
-  filter: blur(40px);
-  opacity: 0.9;
+    radial-gradient(50% 50% at 36% 52%, rgb(91 124 255 / 0.56), transparent 70%),
+    radial-gradient(42% 46% at 68% 56%, rgb(155 140 255 / 0.44), transparent 72%),
+    radial-gradient(26% 30% at 52% 70%, rgb(127 224 255 / 0.22), transparent 72%);
+  filter: blur(44px);
+  opacity: 1;
   animation: pm-drift 14s ease-in-out infinite alternate;
 }
 @keyframes pm-drift {
@@ -70,16 +71,20 @@
   background:
     conic-gradient(
       from var(--pm-angle),
-      rgb(244 245 247 / 0.1) 0deg,
-      rgb(157 176 255 / 0.9) 40deg,
-      rgb(155 140 255 / 0.55) 80deg,
-      rgb(244 245 247 / 0.1) 130deg,
-      rgb(244 245 247 / 0.1) 360deg
+      rgb(244 245 247 / 0.16) 0deg,
+      rgb(190 204 255 / 1) 36deg,
+      rgb(155 140 255 / 0.85) 76deg,
+      rgb(244 245 247 / 0.16) 125deg,
+      rgb(244 245 247 / 0.16) 190deg,
+      rgb(127 224 255 / 0.7) 225deg,
+      rgb(244 245 247 / 0.16) 265deg,
+      rgb(244 245 247 / 0.16) 360deg
     );
-  animation: pm-orbit 9s linear infinite;
+  animation: pm-orbit 7s linear infinite;
   box-shadow:
-    0 0 0 1px rgb(244 245 247 / 0.04),
-    0 40px 120px -40px rgb(91 124 255 / 0.45),
+    0 0 0 1px rgb(157 176 255 / 0.18),
+    0 0 60px -6px rgb(110 140 255 / 0.45),
+    0 50px 140px -30px rgb(91 124 255 / 0.6),
     0 30px 80px -30px rgb(0 0 0 / 0.7);
 }
 .frame::before {
@@ -87,26 +92,26 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -90px -6% 30%;
+  inset: -90px -10% 20%;
   border-radius: 50%;
   background:
-    radial-gradient(46% 38% at 50% 30%, rgb(110 140 255 / 0.55), transparent 70%),
-    radial-gradient(30% 30% at 22% 40%, rgb(127 224 255 / 0.22), transparent 70%),
-    radial-gradient(30% 30% at 80% 40%, rgb(155 140 255 / 0.32), transparent 70%);
-  filter: blur(56px);
+    radial-gradient(46% 38% at 50% 30%, rgb(110 140 255 / 0.8), transparent 70%),
+    radial-gradient(30% 34% at 18% 44%, rgb(127 224 255 / 0.38), transparent 70%),
+    radial-gradient(30% 34% at 84% 44%, rgb(155 140 255 / 0.55), transparent 70%);
+  filter: blur(60px);
 }
 .edge {
   /* the lit top edge */
   position: absolute !important;
   z-index: 3;
-  left: 12%;
-  right: 12%;
+  left: 8%;
+  right: 8%;
   top: 0;
   height: 1px;
   border-radius: 0 !important;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgb(200 212 255 / 0.95) 30%, #fff 50%, rgb(200 212 255 / 0.95) 70%, transparent);
-  box-shadow: 0 0 14px 1px rgb(140 165 255 / 0.7), 0 0 40px 4px rgb(110 140 255 / 0.35);
+  box-shadow: 0 0 18px 2px rgb(150 175 255 / 0.95), 0 0 56px 8px rgb(110 140 255 / 0.55), 0 0 120px 20px rgb(155 140 255 / 0.25);
 }
 .frame::after {
   /* the pointer highlight on the edge and glass */
@@ -215,9 +220,9 @@
 }
 .spotScope [data-spot]:hover {
   box-shadow:
-    0 0 0 1px rgb(157 176 255 / 0.55),
-    0 24px 70px -24px rgb(91 124 255 / 0.55),
-    0 0 40px -10px rgb(155 140 255 / 0.35);
+    0 0 0 1px rgb(157 176 255 / 0.7),
+    0 24px 80px -20px rgb(91 124 255 / 0.7),
+    0 0 50px -8px rgb(155 140 255 / 0.5);
   translate: 0 -2px;
 }
 @media (prefers-reduced-motion: reduce) {

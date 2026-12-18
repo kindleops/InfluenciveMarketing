@@ -59,7 +59,8 @@
 .card.card[data-spot]:hover {
   translate: none;
   box-shadow:
-    0 0 0 1px rgb(157 176 255 / 0.4),
-    0 40px 90px -40px rgb(91 124 255 / 0.4),
+    0 0 0 1px rgb(157 176 255 / 0.6),
+    0 40px 100px -36px rgb(91 124 255 / 0.6),
+    0 0 50px -10px rgb(155 140 255 / 0.4),
     0 40px 80px -40px rgb(0 0 0 / 0.8);
 }
