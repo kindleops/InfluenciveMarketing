@@ -36,7 +36,7 @@ const NAV: [string, string][] = [
   ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3", "Admin"],
 ];
 
-export function GoogleAdsAct({ beat }: Stage) {
+export function GoogleAdsAct({ beat, playing, on }: Stage) {
   const paused = beat >= 1;
   const editing = beat === 2 || beat === 3;
   const saved = beat >= 4;
@@ -152,7 +152,7 @@ export function GoogleAdsAct({ beat }: Stage) {
                       <span className={s.pop} data-open={editing ? "" : undefined} aria-hidden={!editing}>
                         <span className={s.popLabel}>Average daily budget</span>
                         <span className={s.popField} data-cue="ga-budget-input">
-                          <Count value={beat >= 3 ? BUDGET_TO : c.budget} format={money} ms={520} />
+                          <Count value={beat >= 3 ? BUDGET_TO : c.budget} format={money} ms={520} hold={on && !playing} />
                         </span>
                         <span className={s.popNote}>Limited by budget on 22 of 30 days</span>
                         <span className={s.popActions}>

@@ -59,7 +59,8 @@ test.describe("paid media page", () => {
 
     // One h1; the title, description and canonical come from the registry entry.
     expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
-    expect(html).toMatch(/<h1[^>]*>Paid media that answers(<!-- -->)? <span>to revenue.<\/span><\/h1>/);
+    // The headline's two tones each carry their premium ink (a span apiece); the words are unchanged.
+    expect(html).toMatch(/<h1[^>]*>(<span[^>]*>)?Paid media that answers(<\/span>)?(<!-- -->)? <span[^>]*>to revenue.<\/span><\/h1>/);
     expect(html).toContain(`<title>${service.metaTitle.replace(/&/g, "&amp;")} — `);
     expect(html).toContain(`<meta name="description" content="${service.metaDescription}"`);
     expect(new globalThis.URL(html.match(/<link rel="canonical" href="([^"]+)"/)![1]).pathname).toBe(URL);

@@ -237,9 +237,16 @@ test.describe("home page", () => {
           const a = n.length > 3 ? n[3] : 1;
           return a > 0.1 && Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) > 40;
         };
+        // The premium layer's frame (components/premium GlowFrame: the frame and
+        // its lit edge, the first child) is allowed its light: founder decision,
+        // 17 Dec 2026 (docs/handoff/FOUNDER-DECISIONS.md, "Glow"). The
+        // demonstrations inside it are still scanned.
+        const edge = "span[aria-hidden='true'][class*='edge']:first-child";
+        const premium = (el: Element) => el.matches(edge) || !!el.querySelector(`:scope > ${edge}`);
         for (const el of document.querySelectorAll(sel)) {
           const cs = getComputedStyle(el);
           const name = `${el.tagName}.${el.getAttribute("class") ?? ""}`;
+          if (premium(el)) continue;
           for (const m of cs.boxShadow.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px[^,]*/g)) {
             if (!m[0].includes("inset") && Number(m[4]) >= 6 && colored(m[1])) out.push(`${name} box-shadow ${m[0]}`);
           }
