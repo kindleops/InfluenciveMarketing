@@ -103,7 +103,7 @@ export function Backdrop({ lightTop, lightLeft, strength }: { lightTop?: string;
     <div
       aria-hidden
       className={s.backdrop}
-      style={lightTop || lightLeft ? style : undefined}
+      style={Object.keys(style).length ? style : undefined}
     />
   );
 }
