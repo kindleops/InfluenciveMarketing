@@ -90,12 +90,14 @@ export function PointerLight({
 /**
  * The hero backdrop: grid fading from the middle, light behind the product.
  * `lightLeft` (optional) moves the light off centre, for a hero whose product
- * sits to one side; the default is the middle.
+ * sits to one side; the default is the middle. `strength` (0–1, optional)
+ * dims the light and the grid for heroes whose headline sits beside it, such as reading pages.
  */
-export function Backdrop({ lightTop, lightLeft }: { lightTop?: string; lightLeft?: string }) {
+export function Backdrop({ lightTop, lightLeft, strength }: { lightTop?: string; lightLeft?: string; strength?: number }) {
   const style = {
     ...(lightTop ? { "--pm-light-top": lightTop } : {}),
     ...(lightLeft ? { "--pm-light-left": lightLeft } : {}),
+    ...(strength !== undefined ? { "--pm-light-opacity": strength } : {}),
   } as CSSProperties;
   return (
     <div

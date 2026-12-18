@@ -36,23 +36,25 @@
     linear-gradient(to bottom, rgb(244 245 247 / 0.09) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center top;
-  mask-image: radial-gradient(78% 70% at 50% 36%, #000 0%, rgb(0 0 0 / 0.6) 48%, transparent 82%);
+  opacity: var(--pm-light-opacity, 1);
+  /* Centered on the product, fading out toward the headline above it. */
+  mask-image: radial-gradient(80% 58% at 50% 68%, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 84%);
 }
 .backdrop::after {
   /* the light behind the product */
   content: "";
   position: absolute;
   left: var(--pm-light-left, 50%);
-  top: var(--pm-light-top, 58%);
-  width: min(1280px, 100vw);
-  height: 700px;
+  top: var(--pm-light-top, 66%);
+  width: min(1320px, 104vw);
+  height: 600px;
   translate: -50% -50%;
   background:
     radial-gradient(50% 50% at 36% 52%, rgb(91 124 255 / 0.56), transparent 70%),
     radial-gradient(42% 46% at 68% 56%, rgb(155 140 255 / 0.44), transparent 72%),
     radial-gradient(26% 30% at 52% 70%, rgb(127 224 255 / 0.22), transparent 72%);
   filter: blur(44px);
-  opacity: 1;
+  opacity: var(--pm-light-opacity, 1);
   animation: pm-drift 14s ease-in-out infinite alternate;
 }
 @keyframes pm-drift {
