@@ -9,6 +9,8 @@
  *   content
  *   edge   the hairline rim: bright along the top, fading down the sides,
  *          with a crisp specular line across the top
+ * On a gradient canvas (../gradient) the canvas draws the glass itself,
+ * rim and smoked body, and the fill only frosts until it has (below).
  * Never put opacity, filter, mask or clip-path on an ancestor of the pane:
  * any of them cuts the backdrop the glass bends.
  */
@@ -71,6 +73,32 @@
   mask-composite: intersect;
 }
 
+/* On a gradient canvas (../gradient/Gradient.tsx). Until its WebGL field is
+   drawn, the body is smoked frost over the canvas's CSS still: blurred,
+   darkened, the hue kept. Once it is (data-gl="on"), the canvas draws the
+   glass itself, rim and smoke, so the frost lets go after the field has
+   faded in, and is dropped outright once it has (data-gl="live"). */
+[data-gl] .fill {
+  background: rgb(12 13 20 / 0.22);
+  -webkit-backdrop-filter: blur(var(--lg-frost)) brightness(0.4) saturate(1.3);
+  backdrop-filter: blur(var(--lg-frost)) brightness(0.4) saturate(1.3);
+  transition:
+    backdrop-filter 500ms ease 700ms,
+    -webkit-backdrop-filter 500ms ease 700ms,
+    background-color 500ms ease 700ms;
+}
+[data-gl="on"] .fill {
+  background: rgb(12 13 20 / 0);
+  -webkit-backdrop-filter: blur(0px) brightness(1) saturate(1);
+  backdrop-filter: blur(0px) brightness(1) saturate(1);
+}
+[data-gl="live"] .fill {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+
 /* Light from above: a faint wash at the top of the body, and the inner
    edge catching it just inside the hairline. */
 .glow {
@@ -130,7 +158,8 @@
 
 /* Where backdrop blur is missing, the body is simply a lighter surface. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .fill {
+  .fill,
+  [data-gl]:not([data-gl="live"]) .fill {
     background: #16171a;
   }
 }
@@ -139,14 +168,17 @@
     display: none;
   }
   .fill,
-  .glass[data-lg="refract"] .fill {
+  .glass[data-lg="refract"] .fill,
+  [data-gl] .fill,
+  [data-gl="live"] .fill {
     background: #16171a;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .spot {
+  .spot,
+  [data-gl] .fill {
     transition: none;
   }
 }

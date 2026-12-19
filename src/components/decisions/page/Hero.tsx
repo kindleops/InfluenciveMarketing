@@ -1,15 +1,20 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { LiquidGlass } from "../chapters/LiquidGlass";
+import { Gradient } from "../gradient/Gradient";
+import { seedOf } from "../gradient/shader";
 import s from "./page.module.css";
 
 /*
  * The decision pages' hero: the trail as the one quiet line above the
  * headline, the headline in two tones, one sentence, the way in, and the
- * page's demonstration under them at the container's width. On a phone the
- * demonstration's top is in the first screen.
+ * page's demonstration under them at the container's width, set like a
+ * window on a gradient canvas (../gradient, the same canvas as the
+ * chapters' visuals): a thin liquid glass bezel around the film, its rim
+ * bending the canvas. On a phone the demonstration's top is in the first
+ * screen.
  */
 
 export function Hero({
@@ -31,7 +36,6 @@ export function Hero({
 }) {
   return (
     <section className={s.hero} aria-labelledby={id}>
-      <Backdrop />
       <div className={s.heroWrap}>
         <div className={s.heroHead}>
           <nav aria-label="Breadcrumb" className={s.crumbs}>
@@ -55,10 +59,10 @@ export function Hero({
             className={s.h1}
             data-long={title[0].length + title[1].length > 58 ? "" : undefined}
           >
-            <span className={`${s.line} ${pm.rise} ${pm.ink}`} style={d(0)}>
+            <span className={`${s.line} ${pm.rise}`} style={d(0)}>
               {keepWhole(title[0])}
             </span>{" "}
-            <span className={`${pm.rise} ${pm.inkTone}`} style={d(1)}>
+            <span className={`${s.tone} ${pm.rise}`} style={d(1)}>
               {title[1]}
             </span>
           </h1>
@@ -77,7 +81,11 @@ export function Hero({
           </div>
         </div>
         <div className={s.product}>
-          <GlowFrame>{children}</GlowFrame>
+          <Gradient seed={seedOf(title.join(" "))} className={s.canvas} bevel={11} bend={26} flip>
+            <LiquidGlass className={s.bezel} contentClassName={s.bezelIn} data-pane="" refraction={false}>
+              {children}
+            </LiquidGlass>
+          </Gradient>
         </div>
       </div>
     </section>

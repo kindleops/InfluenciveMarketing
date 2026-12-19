@@ -1,8 +1,9 @@
 /*
  * The decision pages' hero (docs/creative/VISUAL-SYSTEM.md): the headline
  * and the way in on one band, the demonstration under them at the
- * container's width. One neutral light falls from the upper left across the
- * dark ground and catches the frame's near corner.
+ * container's width. The ground is clean graphite with one faint neutral
+ * lift; the colour is the canvas the demonstration sits on (../gradient),
+ * the same as the chapters' visuals, with the film in a thin glass bezel.
  */
 .hero {
   position: relative;
@@ -17,9 +18,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(70% 60% at 12% -8%, rgb(228 225 219 / 0.12), rgb(228 225 219 / 0.035) 55%, transparent 80%),
-    linear-gradient(156deg, rgb(228 225 219 / 0.045) 0%, transparent 46%),
-    linear-gradient(180deg, transparent 62%, rgb(0 0 0 / 0.28) 100%);
+    radial-gradient(60% 480px at 18% 0%, rgb(255 255 255 / 0.045), transparent 100%);
 }
 .heroWrap {
   display: grid;
@@ -74,16 +73,19 @@
   color: rgb(244 245 247 / 0.86);
 }
 .h1 {
-  font-size: clamp(2.25rem, 1.7rem + 1.6vw, 3.125rem);
-  font-weight: 580;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.375rem, 1.7rem + 1.9vw, 3.5rem);
+  font-weight: 560;
+  letter-spacing: -0.042em;
   line-height: 1.02;
   text-wrap: balance;
   color: var(--text-primary);
 }
 .h1 span {
   display: block;
-  color: var(--text-tone-solid);
+}
+/* The second line, one quiet solid grey (no gradient). */
+.h1 .tone {
+  color: #8e929b;
 }
 .heroAside {
   grid-area: aside;
@@ -105,6 +107,7 @@
 .lead {
   font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
   line-height: 1.5;
+  letter-spacing: -0.01em;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -136,7 +139,21 @@
 }
 .product {
   grid-area: product;
-  margin-top: clamp(30px, 3.2vw, 44px);
+  margin-top: clamp(32px, 3.6vw, 52px);
+  min-width: 0;
+}
+/* The canvas, with even room around the window. */
+.canvas {
+  --g-r: 26px;
+  padding: clamp(12px, 3.6vw, 52px);
+}
+/* The window's bezel: a thin band of liquid glass around the film, its rim
+   bending the canvas (drawn by the canvas: data-pane). */
+.bezel {
+  --lg-r: 22px;
+  padding: 8px;
+}
+.bezelIn {
   min-width: 0;
 }
 
@@ -193,7 +210,15 @@
     column-gap: 20px;
   }
   .product {
-    margin: 20px -8px 0;
+    margin: 22px -10px 0;
+  }
+  .canvas {
+    --g-r: 20px;
+    padding: 10px;
+  }
+  .bezel {
+    --lg-r: 19px;
+    padding: 5px;
   }
 }
 @media (max-width: 360px) {

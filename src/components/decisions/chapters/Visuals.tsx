@@ -67,26 +67,44 @@ const ICON: Record<Visual["type"], ReactNode> = {
   layers: <path d="M8 2.5l5.5 3-5.5 3-5.5-3zM2.5 8.2L8 11.2l5.5-3M2.5 10.8L8 13.8l5.5-3" />,
 };
 
-/** The liquid glass panel every visual sits in: a bar with the visual's icon and title, then the content. */
-function Panel({ type, title, meta, children }: { type: Visual["type"]; title: ReactNode; meta?: ReactNode; children: ReactNode }) {
+/** A small figure that overlaps the card's corner: a value from the visual's own data, and a line under it. */
+type ChipData = { value: string; label?: string; tone?: Tone };
+
+/**
+ * The liquid glass card every visual sits in, floating on its gradient
+ * canvas (Chapters.tsx): a bar with the visual's icon and title, then the
+ * content. The canvas draws the card's glass (data-pane), so the card asks
+ * for no refraction of its own. `chip` repeats one value from the visual
+ * as a small glass figure on the card's corner; it is decoration (the card
+ * says the same), so it is hidden from assistive tech.
+ */
+function Panel({ type, title, meta, chip, children }: { type: Visual["type"]; title: ReactNode; meta?: ReactNode; chip?: ChipData; children: ReactNode }) {
   return (
-    <LiquidGlass className={s.panel} contentClassName={s.pc} data-type={type}>
-      <div className={s.bar}>
-        <span className={s.barTitle}>
-          <span className={s.barIcon} aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-              {ICON[type]}
-            </svg>
+    <div className={s.card}>
+      <LiquidGlass className={s.panel} contentClassName={s.pc} data-type={type} data-pane="" refraction={false}>
+        <div className={s.bar}>
+          <span className={s.barTitle}>
+            <span className={s.barIcon} aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                {ICON[type]}
+              </svg>
+            </span>
+            <span>{title}</span>
           </span>
-          <span>{title}</span>
+          <span className={s.barMeta}>
+            {meta && <span>{meta}</span>}
+            <span className={s.example}>Example</span>
+          </span>
+        </div>
+        {children}
+      </LiquidGlass>
+      {chip && (
+        <span className={s.chip} data-tone={chip.tone ?? "info"} aria-hidden="true">
+          <b className={s.chipValue}>{chip.value}</b>
+          {chip.label && <span className={s.chipLabel}>{chip.label}</span>}
         </span>
-        <span className={s.barMeta}>
-          {meta && <span>{meta}</span>}
-          <span className={s.example}>Example</span>
-        </span>
-      </div>
-      {children}
-    </LiquidGlass>
+      )}
+    </div>
   );
 }
 
@@ -96,8 +114,18 @@ export function Runs({ runs }: { runs: Run[] }) {
     <>
       {runs.map((r, i) => {
         if (typeof r === "string") return <span key={i}>{r}</span>;
-        if ("del" in r) return <del key={i} className={s.del}>{r.del}</del>;
-        if ("ins" in r) return <ins key={i} className={s.ins}>{r.ins}</ins>;
+        if ("del" in r)
+          return (
+            <del key={i} className={s.del}>
+              {r.del}
+            </del>
+          );
+        if ("ins" in r)
+          return (
+            <ins key={i} className={s.ins}>
+              {r.ins}
+            </ins>
+          );
         return (
           <mark key={i} className={s.hi} style={v(r.n ?? 0)}>
             {r.hi}
@@ -109,13 +137,30 @@ export function Runs({ runs }: { runs: Run[] }) {
   );
 }
 
-const TONE_WORD: Record<Tone, string> = { good: "Clear", hold: "Held", stop: "Stopped", info: "Note" };
+const TONE_WORD: Record<Tone, string> = {
+  good: "Clear",
+  hold: "Held",
+  stop: "Stopped",
+  info: "Note",
+};
 
 /* ---- journey: the steps on a rail a light travels along ----------------- */
 function Journey({ actor, span, steps }: JourneyVisual) {
   const n = steps.length;
+  const last = steps[n - 1];
   return (
-    <Panel type="journey" title={actor} meta={span}>
+    <Panel
+      type="journey"
+      title={actor}
+      meta={span}
+      chip={
+        last && {
+          value: last.tag ?? last.label,
+          label: last.tag ? last.label : undefined,
+          tone: "good",
+        }
+      }
+    >
       <div className={s.jBody}>
         <ol className={s.jSteps} role="list">
           {steps.map((st, i) => (
@@ -137,7 +182,15 @@ function Journey({ actor, span, steps }: JourneyVisual) {
 /* ---- compare: before and after, the after swept in ---------------------- */
 function Compare({ artifact, before, after, note }: CompareVisual) {
   return (
-    <Panel type="compare" title={artifact}>
+    <Panel
+      type="compare"
+      title={artifact}
+      chip={{
+        value: after.label ?? "After",
+        label: after.title,
+        tone: "good",
+      }}
+    >
       <div className={s.cPanes}>
         <div className={s.cPane} data-side="before">
           <p className={s.cLabel}>{before.label ?? "Before"}</p>
@@ -173,7 +226,15 @@ function Rulebook({ title, source, rules }: RulebookVisual) {
   const n = rules.length;
   const held = rules.filter((r) => r.stamp === "held").length;
   return (
-    <Panel type="rulebook" title={title}>
+    <Panel
+      type="rulebook"
+      title={title}
+      chip={{
+        value: `${n} reviewed`,
+        label: held ? `${held} held` : undefined,
+        tone: held ? "hold" : "good",
+      }}
+    >
       {source && <p className={s.rSource}>Checked against {source}</p>}
       <ul className={s.rList} role="list">
         {rules.map((r, i) => (
@@ -203,7 +264,16 @@ function Rulebook({ title, source, rules }: RulebookVisual) {
 /* ---- annotate: a document excerpt, highlights and margin notes ---------- */
 function Annotate({ doc, meta, excerpt, notes }: AnnotateVisual) {
   return (
-    <Panel type="annotate" title={doc} meta={meta}>
+    <Panel
+      type="annotate"
+      title={doc}
+      meta={meta}
+      chip={{
+        value: `${notes.length} notes`,
+        label: notes[0]?.who,
+        tone: "info",
+      }}
+    >
       <div className={s.aBody}>
         <div className={s.aDoc}>
           {excerpt.map((b, i) =>
@@ -239,7 +309,7 @@ function Annotate({ doc, meta, excerpt, notes }: AnnotateVisual) {
 /* ---- route: sources, a decision, destinations; pulses on the edges ------ */
 function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
   return (
-    <Panel type="route" title={title ?? decision.label}>
+    <Panel type="route" title={title ?? decision.label} chip={{ value: decision.label, label: decision.line, tone: "good" }}>
       <div className={s.gWrap}>
         <div className={s.graph}>
           <p className={s.gHead} data-col="in" aria-hidden="true">
@@ -282,10 +352,27 @@ function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
 /* ---- map: an abstract street grid, pins inside a service ring ----------- */
 function MapView({ area, center, radius, pins }: MapVisual) {
   const H = 64;
+  const inside = pins.filter((p) => !p.outside).length;
   return (
-    <Panel type="map" title={area}>
+    <Panel
+      type="map"
+      title={area}
+      chip={{
+        value: center.label,
+        label: `${inside} of ${pins.length} places inside the ring`,
+        tone: "good",
+      }}
+    >
       <div className={s.mapWrap}>
-        <div className={s.mMap} style={{ "--mcx": `${center.x}%`, "--mcy": `${center.y}%` } as CSSProperties}>
+        <div
+          className={s.mMap}
+          style={
+            {
+              "--mcx": `${center.x}%`,
+              "--mcy": `${center.y}%`,
+            } as CSSProperties
+          }
+        >
           <svg className={s.mStreets} viewBox={`0 0 100 ${H}`} aria-hidden="true">
             <rect x="58" y="6" width="16" height="12" rx="1.5" className={s.mPark} />
             <path d="M-2 46 C 18 40, 30 56, 52 50 S 86 38, 102 44" className={s.mRiver} />
@@ -304,13 +391,7 @@ function MapView({ area, center, radius, pins }: MapVisual) {
             <span className={s.mCenterLabel}>{center.label}</span>
           </span>
           {pins.map((p, i) => (
-            <span
-              key={p.label}
-              className={s.mPin}
-              data-out={p.outside ? "" : undefined}
-              aria-hidden="true"
-              style={{ ...v(i, pins.length), left: `${p.x}%`, top: `${p.y}%` }}
-            >
+            <span key={p.label} className={s.mPin} data-out={p.outside ? "" : undefined} aria-hidden="true" style={{ ...v(i, pins.length), left: `${p.x}%`, top: `${p.y}%` }}>
               {i + 1}
             </span>
           ))}
@@ -342,8 +423,20 @@ const initials = (role: string) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 function Thread({ channel, items }: ThreadVisual) {
+  const last = items[items.length - 1];
   return (
-    <Panel type="thread" title={channel} meta={`${items.length} new`}>
+    <Panel
+      type="thread"
+      title={channel}
+      meta={`${items.length} new`}
+      chip={
+        last && {
+          value: last.tag ?? `${items.length} new`,
+          label: last.from,
+          tone: last.tone ?? "good",
+        }
+      }
+    >
       <ol className={s.tList} role="list">
         {items.map((it, i) => (
           <li key={i} className={s.tCard} style={v(i, items.length)} data-tone={it.tone ?? "info"}>
@@ -367,8 +460,9 @@ function Thread({ channel, items }: ThreadVisual) {
 
 /* ---- query: a query typed, then answer cards with sources ---------------- */
 function Query({ surface, query, answer, cards }: QueryVisual) {
+  const own = cards.find((c) => c.own) ?? cards[0];
   return (
-    <Panel type="query" title={surface === "assistant" ? "AI answer" : "Search"}>
+    <Panel type="query" title={surface === "assistant" ? "AI answer" : "Search"} chip={own && { value: own.source, label: own.title, tone: "good" }}>
       <div className={s.qBox} data-surface={surface}>
         <span className={s.qIcon} aria-hidden="true">
           {surface === "assistant" ? (
@@ -404,8 +498,17 @@ function Query({ surface, query, answer, cards }: QueryVisual) {
 /* ---- ledger: two columns that reconcile, one flagged -------------------- */
 function Ledger({ title, columns, rows, result }: LedgerVisual) {
   const n = rows.length;
+  const [head, ...rest] = result.split(" · ");
   return (
-    <Panel type="ledger" title={title}>
+    <Panel
+      type="ledger"
+      title={title}
+      chip={{
+        value: head,
+        label: rest.join(" · ") || undefined,
+        tone: rows.some((r) => r.flag) ? "hold" : "good",
+      }}
+    >
       <table className={s.lTable}>
         <thead>
           <tr>
@@ -458,7 +561,7 @@ function Ledger({ title, columns, rows, result }: LedgerVisual) {
 function Layers({ title, layers }: LayersVisual) {
   const n = layers.length;
   return (
-    <Panel type="layers" title={title ?? "The stack"} meta={`${n} layers`}>
+    <Panel type="layers" title={title ?? "The stack"} meta={`${n} layers`} chip={{ value: `${n} layers`, label: layers[n - 1]?.name, tone: "info" }}>
       <div className={s.yStack} style={v(0, n)}>
         <span aria-hidden="true" className={s.yScan} />
         <ol className={s.yList} role="list">

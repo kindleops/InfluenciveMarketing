@@ -3,20 +3,22 @@
  * visual side by side and mirrored from one to the next, then what gets
  * measured as a pane of glass tiles.
  *
- * Quiet and neutral: a near-black graphite stage with one soft, wide lift
- * of white light, and clear liquid glass (./LiquidGlass) on top. Under each
- * pane sits only its own drop of soft white light and, just inside its
- * edge, a faint lighter slab: the frosted body blurs it away, and the rim
- * bends its edge, so the pane's edge reads as thick glass. Inside the panes
- * everything is monochrome, greys and white with hairline dividers; colour
- * is kept for small status signals (a green dot, an amber rule).
+ * The page is clean graphite. The colour lives in the visuals: each is a
+ * gradient canvas (../gradient: a soft flowing field with grain) with one
+ * compact liquid glass card floating on it, drawn by the canvas (a smoked
+ * body that keeps the field's hue, a rim that bends it), and a small glass
+ * figure from the card's data on its corner. Inside the cards everything
+ * is monochrome, greys and white with hairline dividers; colour is kept for
+ * small status signals (a green dot, an amber rule).
  *
  * Motion: the server renders the finished frame. InView arms an element
  * below the fold (data-arm: lowered and dimmed, never hidden), then marks it
  * data-in and the entrance plays once: 300–700ms per motion, eased, each
- * visual finished within about 2.5s. Nothing loops; with reduced motion, or
- * no script, nothing moves. The panes are never dimmed with opacity (that
- * would cut their backdrop): only their content is.
+ * visual finished within about 2.5s; the figure on the card's corner
+ * arrives last. The only thing that keeps moving is the canvases' field,
+ * slowly, and only while it is on screen (../gradient). With reduced
+ * motion, or no script, nothing moves. The panes are never dimmed with
+ * opacity (that would cut their backdrop): only their content is.
  */
 
 .section {
@@ -25,7 +27,7 @@
   --c-t0: 260ms;
   --ink: #f7f8f8;
   --ink-2: rgb(247 248 248 / 0.72);
-  --ink-3: rgb(247 248 248 / 0.6);
+  --ink-3: rgb(247 248 248 / 0.65);
   --hair: rgb(255 255 255 / 0.08);
   --good: #8fcca8;
   --hold: #d9b97c;
@@ -76,12 +78,12 @@
 }
 .chapter {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 104px);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(32px, 5.5vw, 88px);
   align-items: center;
 }
 .chapter[data-flip] {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
 }
 .chapter[data-flip] .text {
   order: 2;
@@ -177,33 +179,80 @@
   }
 }
 
-/* ---- The visual: the pane's own light, then the glass ---------------------- */
+/* ---- The visual: a gradient canvas, a compact glass card on it ------------- */
+/* The canvas (../gradient) carries the colour; the card is a small, precise
+   object floating on it, with room on every side. */
 .visual {
-  --lg-r: 24px;
+  --lg-r: 18px;
   position: relative;
   min-width: 0;
 }
-/* Just inside the pane's edge, under the bevel, a faint lighter slab: the
-   frosted body blurs it away and the rim bends its edge into a lit curve,
-   which is what makes the edge read as thick glass. */
-.visual::before,
-.mWrap::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: var(--slab-in, 9px);
-  border-radius: calc(var(--lg-r) - var(--slab-in, 9px));
-  background: rgb(255 255 255 / 0.065);
-  pointer-events: none;
+.canvas {
+  --g-r: 22px;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+  padding: clamp(48px, 5.5vw, 80px) clamp(24px, 4.5vw, 64px);
 }
-/* The pane's own drop of soft white light, a little wider than the pane:
-   the only thing behind it, and what the rim bends into a lit edge. */
-.back {
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 448px);
+}
+.chapter[data-flip] .card {
+  width: min(100%, 456px);
+}
+
+/* The figure on the card's corner: smoked glass, one value and a line. */
+.chip {
   position: absolute;
-  z-index: 0;
-  inset: -20% -10%;
-  pointer-events: none;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.035) 50%, rgb(255 255 255 / 0.01) 80%, transparent);
+  z-index: 2;
+  top: -44px;
+  right: -40px;
+  display: grid;
+  gap: 2px;
+  max-width: 232px;
+  padding: 11px 14px 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: rgb(14 15 22 / 0.5);
+  -webkit-backdrop-filter: blur(18px) brightness(0.5) saturate(1.4);
+  backdrop-filter: blur(18px) brightness(0.5) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 14px 32px -12px rgb(0 0 0 / 0.55);
+}
+.chapter[data-flip] .chip {
+  top: auto;
+  right: auto;
+  bottom: -44px;
+  left: -40px;
+}
+.chipValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.chipValue::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--tone));
+  box-shadow: 0 0 0 3px rgb(var(--tone) / 0.16);
+}
+.chipLabel {
+  padding-left: 14px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ink-2);
 }
 
 .panel {
@@ -366,6 +415,20 @@
 }
 .visual[data-in] .pc {
   animation: cDim 600ms ease-out 80ms both;
+}
+/* The figure on the corner arrives once the card has settled. */
+.visual[data-arm] .chip {
+  opacity: 0.2;
+  transform: translateY(10px) scale(0.96);
+}
+.visual[data-in] .chip {
+  animation: cChip 650ms var(--c-ease) 620ms both;
+}
+@keyframes cChip {
+  from {
+    opacity: 0.2;
+    transform: translateY(10px) scale(0.96);
+  }
 }
 @keyframes cPanel {
   from {
@@ -1926,9 +1989,13 @@
 
 /* ---- What we measure -------------------------------------------------------- */
 .mWrap {
-  --lg-r: 28px;
+  --lg-r: 22px;
   position: relative;
   margin-top: clamp(112px, 12vw, 184px);
+}
+.mCanvas {
+  --g-r: 26px;
+  padding: clamp(44px, 5.5vw, 80px) clamp(20px, 5.5vw, 80px);
 }
 .mWrap .measures {
   --lg-r: inherit;
@@ -2059,7 +2126,28 @@
   }
   .visual,
   .mWrap {
-    --lg-r: 20px;
+    --lg-r: 16px;
+  }
+  /* On a phone the canvas runs nearly to the screen's edges and the card
+     takes its width; the figure tucks inside the canvas. */
+  .canvas,
+  .mCanvas {
+    --g-r: 20px;
+    min-height: 0;
+    margin: 0 -10px;
+    padding: 40px 12px;
+  }
+  /* The figure rides above the card, in the canvas's own room. */
+  .canvas {
+    padding-top: 76px;
+  }
+  .chip,
+  .chapter[data-flip] .chip {
+    top: -64px;
+    right: 2px;
+    bottom: auto;
+    left: auto;
+    max-width: calc(100% - 4px);
   }
 }
 

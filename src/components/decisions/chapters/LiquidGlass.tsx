@@ -31,6 +31,12 @@ type Props = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
   scale?: number;
   /** Chromatic split, px: 0 (default) is one pass; above 0 adds a red pass. */
   aberration?: number;
+  /**
+   * Bend the backdrop with an SVG filter (Chromium). Off for a pane on a
+   * gradient canvas (../gradient/Gradient.tsx), which draws the pane's
+   * glass, rim included, itself.
+   */
+  refraction?: boolean;
 };
 
 export function LiquidGlass({
@@ -40,6 +46,7 @@ export function LiquidGlass({
   bevel = 22,
   scale = 64,
   aberration = 0,
+  refraction = true,
   style,
   ...rest
 }: Props) {
@@ -50,7 +57,7 @@ export function LiquidGlass({
   // Refraction: Chromium only, near the screen, rebuilt when the size changes.
   useEffect(() => {
     const el = ref.current;
-    if (!el || !canRefract()) return;
+    if (!el || !refraction || !canRefract()) return;
     let url = "";
     let size = "";
     let timer = 0;
@@ -98,7 +105,7 @@ export function LiquidGlass({
       ro.disconnect();
       if (url) URL.revokeObjectURL(url);
     };
-  }, [uid, bevel, scale, aberration]);
+  }, [uid, bevel, scale, aberration, refraction]);
 
   // The pointer's light.
   useEffect(() => {

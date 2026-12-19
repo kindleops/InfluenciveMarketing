@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Chapter } from "@/content/commercial/chapters/types";
 import lower from "@/components/decisions/page/lower.module.css";
+import { Gradient } from "../gradient/Gradient";
+import { seedOf } from "../gradient/shader";
 import { InView } from "./InView";
 import { LiquidGlass } from "./LiquidGlass";
 import { VisualView } from "./Visuals";
@@ -12,21 +14,13 @@ import s from "./chapters.module.css";
  * visual, the layout mirrored from one to the next), then what gets
  * measured as a pane of glass tiles. Content: src/content/commercial/chapters.
  *
- * The section is a lit stage: slow colour fields and a fine grid behind
- * everything, and under each visual its own light, so the liquid glass
- * (./LiquidGlass) has colour and edges to bend.
+ * The page stays clean graphite; the colour lives in the visuals. Each
+ * visual is a gradient canvas (../gradient) with one compact liquid glass
+ * card floating on it (./LiquidGlass, drawn by the canvas), and a small
+ * figure from the card's data on its corner. What gets measured sits on a
+ * wider canvas of its own.
  */
-export function Chapters({
-  id,
-  title,
-  chapters,
-  measures,
-}: {
-  id: string;
-  title: ReactNode;
-  chapters: Chapter[];
-  measures: string[];
-}) {
+export function Chapters({ id, title, chapters, measures }: { id: string; title: ReactNode; chapters: Chapter[]; measures: string[] }) {
   return (
     <section id={id} className={`${lower.block} ${s.section}`} aria-labelledby={`${id}-title`}>
       <div aria-hidden="true" className={s.stage} />
@@ -53,33 +47,43 @@ export function Chapters({
                 </div>
               </InView>
               <InView className={s.visual} amount={0.4}>
-                <span aria-hidden="true" className={s.back} />
-                <VisualView visual={c.visual} />
+                <Gradient seed={seedOf(c.title)} className={s.canvas} dots={1}>
+                  <VisualView visual={c.visual} />
+                </Gradient>
               </InView>
             </li>
           ))}
         </ol>
 
         <InView className={s.mWrap} amount={0.3}>
-          <span aria-hidden="true" className={s.back} />
-          <LiquidGlass className={s.measures} contentClassName={s.mInner} bevel={20} scale={56}>
-            <div className={s.mHead}>
-              <h3 className={s.mTitle}>What we measure</h3>
-              <span className={s.mCount} aria-hidden="true">
-                {String(measures.length).padStart(2, "0")}
-              </span>
-            </div>
-            <ul className={s.mRows} role="list" style={{ "--mc": measures.length <= 5 ? measures.length : Math.ceil(measures.length / 2) } as CSSProperties}>
-              {measures.map((m, i) => (
-                <li key={m} style={{ "--d": i } as CSSProperties}>
-                  <span className={s.mIdx} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={s.mText}>{m}</span>
-                </li>
-              ))}
-            </ul>
-          </LiquidGlass>
+          <Gradient seed={seedOf(measures.join(""))} className={s.mCanvas} dots={1}>
+            <LiquidGlass className={s.measures} contentClassName={s.mInner} data-pane="" refraction={false}>
+              <div className={s.mHead}>
+                <h3 className={s.mTitle}>What we measure</h3>
+                <span className={s.mCount} aria-hidden="true">
+                  {String(measures.length).padStart(2, "0")}
+                </span>
+              </div>
+              <ul
+                className={s.mRows}
+                role="list"
+                style={
+                  {
+                    "--mc": measures.length <= 5 ? measures.length : Math.ceil(measures.length / 2),
+                  } as CSSProperties
+                }
+              >
+                {measures.map((m, i) => (
+                  <li key={m} style={{ "--d": i } as CSSProperties}>
+                    <span className={s.mIdx} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className={s.mText}>{m}</span>
+                  </li>
+                ))}
+              </ul>
+            </LiquidGlass>
+          </Gradient>
         </InView>
       </div>
     </section>
