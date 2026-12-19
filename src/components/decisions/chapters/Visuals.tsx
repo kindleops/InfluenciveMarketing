@@ -14,12 +14,14 @@ import type {
   Tone,
   Visual,
 } from "@/content/commercial/chapters/types";
+import { LiquidGlass } from "./LiquidGlass";
 import s from "./chapters.module.css";
 
 /*
  * The chapters' visuals, one per type (content/commercial/chapters/types.ts).
- * Server components: every word is in the HTML. Each sits in a dark glass
- * panel with a lit edge; InView (./InView) marks the frame data-in and
+ * Server components: every word is in the HTML. Each sits in a liquid glass
+ * panel (./LiquidGlass); its parts are lighter glass tiles, tokens and
+ * beads. InView (./InView) marks the frame data-in and
  * chapters.module.css plays the entrance once. `--d` is an element's place
  * in its visual's sequence, `--n` the sequence's length.
  */
@@ -51,20 +53,40 @@ export function VisualView({ visual }: { visual: Visual }) {
   }
 }
 
-/** The glass panel every visual sits in: a window bar with a title, and the content. */
+/** A small line icon for each visual type, shown in the panel's bar. */
+const ICON: Record<Visual["type"], ReactNode> = {
+  journey: <path d="M4 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM4 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM4 5.5v5M8 4h5M8 12h3.5" />,
+  compare: <path d="M2.5 3.5h11v9h-11zM8 3.5v9M4.5 6.5h1.5M10 6.5h1.5M10 9h1.5" />,
+  rulebook: <path d="M3 4.5l1.2 1.2L6.5 3.5M3 10.5l1.2 1.2 2.3-2.2M8.5 5h5M8.5 11h5" />,
+  annotate: <path d="M3.5 2.5h6l3 3v8h-9zM9.5 2.5v3h3M5.5 8h5M5.5 10.5h3" />,
+  route: <path d="M3 4h2.5M3 12h2.5M5.5 4L8 8l-2.5 4M8 8h2.5M10.5 8l2.5-3.5M10.5 8l2.5 3.5" />,
+  map: <path d="M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14zM8 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />,
+  thread: <path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v5.5A1.5 1.5 0 0 1 12 11H7l-3 2.5V11a1.5 1.5 0 0 1-1.5-1.5zM5.5 6h5M5.5 8.2h3" />,
+  query: <path d="M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.3 10.3L13.5 13.5" />,
+  ledger: <path d="M2.5 3.5h11v9h-11zM2.5 6.5h11M2.5 9.5h11M7 3.5v9" />,
+  layers: <path d="M8 2.5l5.5 3-5.5 3-5.5-3zM2.5 8.2L8 11.2l5.5-3M2.5 10.8L8 13.8l5.5-3" />,
+};
+
+/** The liquid glass panel every visual sits in: a bar with the visual's icon and title, then the content. */
 function Panel({ type, title, meta, children }: { type: Visual["type"]; title: ReactNode; meta?: ReactNode; children: ReactNode }) {
   return (
-    <div className={s.panel} data-type={type} data-spot="">
-      <span aria-hidden="true" className={s.edge} />
+    <LiquidGlass className={s.panel} contentClassName={s.pc} data-type={type}>
       <div className={s.bar}>
-        <span className={s.barTitle}>{title}</span>
+        <span className={s.barTitle}>
+          <span className={s.barIcon} aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              {ICON[type]}
+            </svg>
+          </span>
+          <span>{title}</span>
+        </span>
         <span className={s.barMeta}>
-          {meta}
+          {meta && <span>{meta}</span>}
           <span className={s.example}>Example</span>
         </span>
       </div>
       {children}
-    </div>
+    </LiquidGlass>
   );
 }
 
@@ -262,8 +284,8 @@ function MapView({ area, center, radius, pins }: MapVisual) {
   const H = 64;
   return (
     <Panel type="map" title={area}>
-      <div className={s.mWrap}>
-        <div className={s.mMap}>
+      <div className={s.mapWrap}>
+        <div className={s.mMap} style={{ "--mcx": `${center.x}%`, "--mcy": `${center.y}%` } as CSSProperties}>
           <svg className={s.mStreets} viewBox={`0 0 100 ${H}`} aria-hidden="true">
             <rect x="58" y="6" width="16" height="12" rx="1.5" className={s.mPark} />
             <path d="M-2 46 C 18 40, 30 56, 52 50 S 86 38, 102 44" className={s.mRiver} />

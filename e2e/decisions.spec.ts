@@ -187,9 +187,21 @@ test.describe("combo pages in chapters", () => {
         await visuals.nth(i).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120 }));
         await expect(visuals.nth(i)).toHaveAttribute("data-in", "");
       }
-      // Every entrance ends (nothing loops). Polled, so a busy machine's slower frames don't fail it.
+      // Every entrance ends (nothing loops but the stage's slow colour drift,
+      // marked data-ambient, which holds still under reduced motion). Polled,
+      // so a busy machine's slower frames don't fail it.
       await expect
-        .poll(() => page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), { timeout: 8000, intervals: [500] })
+        .poll(
+          () =>
+            page.locator("#angle").evaluate(
+              (el) =>
+                el.getAnimations({ subtree: true }).filter((a) => {
+                  const target = (a.effect as KeyframeEffect | null)?.target;
+                  return a.playState === "running" && !target?.closest("[data-ambient]");
+                }).length,
+            ),
+          { timeout: 8000, intervals: [500] },
+        )
         .toBe(0);
       expect(await axe(page)).toEqual([]);
     });
