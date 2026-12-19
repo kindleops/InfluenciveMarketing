@@ -187,9 +187,10 @@ test.describe("combo pages in chapters", () => {
         await visuals.nth(i).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120 }));
         await expect(visuals.nth(i)).toHaveAttribute("data-in", "");
       }
-      await page.waitForTimeout(2800);
-      const running = await page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
-      expect(running).toBe(0);
+      // Every entrance ends (nothing loops). Polled, so a busy machine's slower frames don't fail it.
+      await expect
+        .poll(() => page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), { timeout: 8000, intervals: [500] })
+        .toBe(0);
       expect(await axe(page)).toEqual([]);
     });
 
