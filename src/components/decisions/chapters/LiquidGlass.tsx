@@ -6,15 +6,15 @@ import g from "./liquidGlass.module.css";
 /*
  * Liquid glass: a pane that bends the light behind it at its rim.
  *
- * The server renders frosted glass that is finished as it stands (a blurred,
- * tinted backdrop, a gradient hairline, a specular top edge, an inner glow
- * and a wide soft shadow), so the first frame and the no-script page are
- * complete. In Chromium, once the pane nears the screen, a displacement map
+ * The server renders frosted glass that is finished as it stands (a blurred
+ * backdrop a touch lighter than the page, a hairline rim, a specular top
+ * edge, an inner edge highlight and a wide soft shadow), so the first frame
+ * and the no-script page are complete. In Chromium, once the pane nears the screen, a displacement map
  * is drawn for its exact size and used in an SVG filter as the
  * backdrop-filter of a rim layer under the body: the rim refracts what is
  * behind it (Snell's law over a rounded-box bevel), and the frosted body
- * above it fades out across the bevel. Safari
- * and Firefox keep the frosted glass; prefers-reduced-transparency gets a
+ * above it fades out across the bevel. Safari and Firefox keep the frosted
+ * glass; prefers-reduced-transparency gets a
  * solid surface (the CSS).
  *
  * The pointer lights the glass where it is (--mx, --my, --mo), on devices
@@ -145,7 +145,7 @@ export function LiquidGlass({
         <span
           aria-hidden="true"
           className={g.rim}
-          style={{ backdropFilter: `url(#${filter.id}) brightness(1.12) saturate(1.8)`, WebkitBackdropFilter: `url(#${filter.id}) brightness(1.12) saturate(1.8)` }}
+          style={{ backdropFilter: `url(#${filter.id}) brightness(1.06)`, WebkitBackdropFilter: `url(#${filter.id}) brightness(1.06)` }}
         />
       )}
       <span aria-hidden="true" className={g.fill} />
@@ -154,7 +154,6 @@ export function LiquidGlass({
       {filter && <span aria-hidden="true" className={g.defs} dangerouslySetInnerHTML={{ __html: filter.svg }} />}
       <div className={`${g.content} ${contentClassName ?? ""}`}>{children}</div>
       <span aria-hidden="true" className={g.edge} />
-      <span aria-hidden="true" className={g.sheen} />
     </div>
   );
 }

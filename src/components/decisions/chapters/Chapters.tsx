@@ -29,12 +29,7 @@ export function Chapters({
 }) {
   return (
     <section id={id} className={`${lower.block} ${s.section}`} aria-labelledby={`${id}-title`}>
-      <div aria-hidden="true" className={s.stage} data-ambient="">
-        <span className={s.field} data-f="1" />
-        <span className={s.field} data-f="2" />
-        <span className={s.field} data-f="3" />
-        <span className={s.field} data-f="4" />
-      </div>
+      <div aria-hidden="true" className={s.stage} />
       <div className={`${lower.wrap} ${s.wrap}`}>
         <header className={`${lower.head} ${s.head}`}>
           <h2 id={`${id}-title`} className={lower.h2}>
@@ -58,15 +53,7 @@ export function Chapters({
                 </div>
               </InView>
               <InView className={s.visual} amount={0.4}>
-                <span aria-hidden="true" className={s.light} data-c={i % 3}>
-                  <span className={s.halo} />
-                  <span className={s.lgrid} />
-                  <span className={s.band} />
-                  <span className={s.core} />
-                  <span className={s.ring} />
-                  <span className={s.arc} />
-                  <span className={s.flare} />
-                </span>
+                <span aria-hidden="true" className={s.back} />
                 <VisualView visual={c.visual} />
               </InView>
             </li>
@@ -74,14 +61,7 @@ export function Chapters({
         </ol>
 
         <InView className={s.mWrap} amount={0.3}>
-          <span aria-hidden="true" className={s.mLight}>
-            <span className={s.halo} />
-            <span className={s.lgrid} />
-            <span className={s.band} />
-            <span className={s.core} />
-            <span className={s.ring} />
-            <span className={s.flare} />
-          </span>
+          <span aria-hidden="true" className={s.back} />
           <LiquidGlass className={s.measures} contentClassName={s.mInner} bevel={20} scale={56}>
             <div className={s.mHead}>
               <h3 className={s.mTitle}>What we measure</h3>
