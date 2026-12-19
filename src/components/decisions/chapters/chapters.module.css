@@ -3,12 +3,16 @@
  * visual side by side and mirrored from one to the next, then what gets
  * measured as a pane of glass tiles.
  *
- * The stage: near-black, slow blue–violet colour fields with a touch of
- * teal, a fine grid, and under each visual its own light (a pool of
- * colour, a brighter source at one corner, lit rings), so the liquid glass
- * (./LiquidGlass) has colour and edges to bend. Inside the panels everything is lighter glass:
- * tiles, wells, tokens with tinted cores and beads, with no blur of their
- * own (the panel's backdrop is the only expensive layer).
+ * The stage: near-black with slow blue–violet colour fields and a touch of
+ * teal. Under each visual sits its own light, strong enough that the glass
+ * always has colour behind it: a three-colour pool, a grid of light, aurora
+ * curtains, a brighter source and lit rings at one corner, and a flare on
+ * the pane's top-left corner where its specular edge is. The liquid glass
+ * (./LiquidGlass) bends all of it at the rim; the copy beside it keeps a
+ * local dusk behind it for contrast. Inside the panels everything is
+ * lighter glass: tiles, wells, tokens with dark tinted cores and beads,
+ * with no blur of their own (the panel's backdrop is the only expensive
+ * layer).
  *
  * Motion: the server renders the finished frame. InView arms an element
  * below the fold (data-arm: lowered and dimmed, never hidden), then marks it
@@ -25,8 +29,8 @@
   --c-move: cubic-bezier(0.65, 0, 0.35, 1);
   --c-t0: 260ms;
   --ink: #f4f5f7;
-  --ink-2: rgb(244 245 247 / 0.8);
-  --ink-3: rgb(244 245 247 / 0.68);
+  --ink-2: rgb(244 245 247 / 0.84);
+  --ink-3: rgb(244 245 247 / 0.74);
   --hair: rgb(255 255 255 / 0.07);
   --good: #7fe3b0;
   --hold: #f2ca7e;
@@ -34,11 +38,16 @@
   --info: #b6c3ff;
   --tone: 182 195 255;
   /* Glass parts inside a panel: no blur, just light. */
-  --tile-bg: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.028));
+  --tile-bg:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.06), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.035));
   --tile-edge:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  --tile-drop: 0 1px 1px rgb(0 0 0 / 0.18), 0 12px 24px -16px rgb(0 0 0 / 0.75);
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 1px 0 0 rgb(255 255 255 / 0.06),
+    inset 0 -1px 0 rgb(0 0 0 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.075),
+    inset 0 0 18px rgb(210 220 255 / 0.04);
+  --tile-drop: 0 1px 1px rgb(0 0 0 / 0.2), 0 14px 28px -16px rgb(0 0 0 / 0.8);
   --well-bg: linear-gradient(180deg, rgb(3 4 9 / 0.34), rgb(3 4 9 / 0.22));
   --well-edge:
     inset 0 1px 2px rgb(0 0 0 / 0.35),
@@ -65,17 +74,6 @@
   overflow: hidden;
   pointer-events: none;
 }
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(70% 46% at 50% 50%, #000 20%, transparent 100%);
-  mask-image: radial-gradient(70% 46% at 50% 50%, #000 20%, transparent 100%);
-}
 /* The drift moves about 1px a second, so it steps: one sub-2px move every
    couple of seconds is invisible on these soft fields, and between steps
    nothing behind the glass changes, so the panels' filters stay idle. */
@@ -90,26 +88,26 @@
 .field[data-f="1"] {
   left: 78%;
   top: 22%;
-  background: radial-gradient(closest-side, rgb(76 104 230 / 0.26), rgb(76 104 230 / 0.1) 50%, transparent);
+  background: radial-gradient(closest-side, rgb(76 104 230 / 0.34), rgb(76 104 230 / 0.13) 50%, transparent);
   animation: cDriftA 70s steps(40) infinite alternate;
 }
 .field[data-f="2"] {
   left: 16%;
   top: 46%;
-  background: radial-gradient(closest-side, rgb(132 112 236 / 0.22), rgb(132 112 236 / 0.08) 50%, transparent);
+  background: radial-gradient(closest-side, rgb(132 112 236 / 0.3), rgb(132 112 236 / 0.11) 50%, transparent);
   animation: cDriftB 84s steps(40) infinite alternate;
 }
 .field[data-f="3"] {
   left: 80%;
   top: 70%;
   width: min(900px, 110vw);
-  background: radial-gradient(closest-side, rgb(70 190 210 / 0.15), rgb(70 190 210 / 0.05) 50%, transparent);
+  background: radial-gradient(closest-side, rgb(70 190 210 / 0.22), rgb(70 190 210 / 0.07) 50%, transparent);
   animation: cDriftA 96s steps(40) -30s infinite alternate-reverse;
 }
 .field[data-f="4"] {
   left: 40%;
   top: 92%;
-  background: radial-gradient(closest-side, rgb(91 110 255 / 0.2), rgb(120 100 240 / 0.07) 50%, transparent);
+  background: radial-gradient(closest-side, rgb(91 110 255 / 0.28), rgb(120 100 240 / 0.1) 50%, transparent);
   animation: cDriftB 78s steps(40) -20s infinite alternate;
 }
 @keyframes cDriftA {
@@ -144,7 +142,19 @@
   order: 2;
 }
 .text {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+}
+/* A local dusk behind the copy, so light spilling from the pools never
+   lifts the background under the words. */
+.text::before {
+  content: "";
+  position: absolute;
+  inset: -36px -44px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(8 9 14 / 0.78), rgb(8 9 14 / 0.6) 55%, rgb(8 9 14 / 0.22) 82%, transparent);
 }
 
 /* The kicker: a small glass capsule, the chapter's number in a bead. */
@@ -252,18 +262,59 @@
   pointer-events: none;
 }
 .halo,
+.lgrid,
+.band,
 .core,
 .ring,
-.arc {
+.arc,
+.flare {
   position: absolute;
   display: block;
 }
-/* The pool of light the pane sits in, spilling past its edges. */
+/* The pool of light the pane sits in: three colours, spilling well past
+   its edges, so the glass always has colour behind it. */
 .halo {
-  inset: -18% -14%;
+  inset: -34% -24%;
   background:
-    radial-gradient(closest-side at 50% 50%, rgb(var(--h1) / 0.5), rgb(var(--h1) / 0.22) 50%, rgb(var(--h1) / 0.06) 80%, transparent),
-    radial-gradient(closest-side at var(--hx, 70%) var(--hy, 66%), rgb(var(--h2) / 0.42), transparent);
+    radial-gradient(closest-side at 50% 50%, rgb(var(--h1) / 0.66), rgb(var(--h1) / 0.32) 42%, rgb(var(--h1) / 0.09) 76%, transparent),
+    radial-gradient(closest-side at var(--hx, 70%) var(--hy, 66%), rgb(var(--h2) / 0.6), transparent 85%),
+    radial-gradient(closest-side at var(--gx, 30%) var(--gy, 32%), rgb(var(--h3) / 0.42), transparent 80%);
+}
+/* A grid of light inside the pool: straight lines the rim visibly bends. */
+.lgrid {
+  inset: -26% -18%;
+  background-image:
+    linear-gradient(rgb(185 200 255 / 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(185 200 255 / 0.2) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / 0.4) 60%, transparent);
+  mask-image: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / 0.4) 60%, transparent);
+}
+/* Aurora: soft curtains of colour crossing behind the pane. */
+.band {
+  inset: 4% -30%;
+  rotate: var(--br, -12deg);
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--h3) / 0) 0,
+    rgb(var(--h3) / 0.3) 40px,
+    rgb(var(--h3) / 0.04) 92px,
+    rgb(var(--h2) / 0.24) 140px,
+    rgb(var(--h2) / 0) 190px
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, rgb(0 0 0 / 0.5) 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 15%, rgb(0 0 0 / 0.5) 55%, transparent);
+}
+/* Light falling on the pane's top-left corner, where the specular edge is. */
+.flare {
+  top: 0;
+  left: 0;
+  width: 280px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -44% -44%;
+  background: radial-gradient(closest-side, rgb(215 228 255 / 0.46), rgb(140 170 255 / 0.17) 36%, rgb(110 140 255 / 0.05) 68%, transparent);
 }
 /* A brighter, smaller source behind one corner, for the rim to bend. */
 .core {
@@ -303,15 +354,20 @@
 }
 /* Each chapter lit its own way: colours, and which corner the light sits at. */
 .light {
-  --h1: 91 124 255;
-  --h2: 155 140 255;
+  --h1: 76 108 255;
+  --h2: 150 120 255;
+  --h3: 70 200 235;
   --c1: 110 210 240;
 }
 .light[data-c="1"] {
-  --h1: 120 102 236;
-  --h2: 70 150 230;
+  --h1: 118 96 246;
+  --h2: 64 140 246;
+  --h3: 214 120 255;
   --hx: 30%;
   --hy: 70%;
+  --gx: 72%;
+  --gy: 28%;
+  --br: 14deg;
   --c1: 175 150 255;
 }
 .light[data-c="1"] .core,
@@ -325,10 +381,12 @@
   --ra: 0deg;
 }
 .light[data-c="2"] {
-  --h1: 80 110 245;
-  --h2: 60 190 210;
+  --h1: 70 104 250;
+  --h2: 50 196 220;
+  --h3: 140 110 255;
   --hx: 74%;
   --hy: 72%;
+  --br: -20deg;
   --c1: 165 150 255;
 }
 .light[data-c="2"] .core,
@@ -432,7 +490,9 @@
   line-height: 1.2;
   white-space: nowrap;
   color: var(--ink-2);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.035));
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)),
+    rgb(8 10 22 / 0.34);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.14),
     inset 0 0 0 1px rgb(255 255 255 / 0.075),
@@ -446,7 +506,8 @@
   color: color-mix(in srgb, rgb(var(--tone)) 46%, #fff);
   background:
     radial-gradient(90% 130% at 50% 120%, rgb(var(--tone) / 0.16), transparent 72%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(0 0 0 / 0.14));
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0)),
+    rgb(8 10 22 / 0.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     inset 0 0 0 1px rgb(var(--tone) / 0.32),
@@ -492,7 +553,6 @@
 .mNum,
 .mPin,
 .tAvatar,
-.mIdx,
 .qIcon,
 .lOk,
 .lBad {
@@ -571,7 +631,7 @@
   border-radius: 5px;
   text-decoration: none;
   color: #f1fff7;
-  background: rgb(127 227 176 / 0.12);
+  background: linear-gradient(rgb(127 227 176 / 0.12), rgb(127 227 176 / 0.12)), rgb(6 22 18 / 0.36);
   box-shadow: inset 0 -1.5px 0 rgb(127 227 176 / 0.28);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -580,7 +640,7 @@
   padding: 1px 3px;
   border-radius: 4px;
   color: #fff;
-  background: linear-gradient(rgb(155 140 255 / 0.22), rgb(155 140 255 / 0.22)) no-repeat 0 0 / 100% 100%;
+  background: linear-gradient(rgb(155 140 255 / 0.22), rgb(155 140 255 / 0.22)), rgb(10 8 30 / 0.3);
   box-shadow: inset 0 -1.5px 0 rgb(160 140 255 / 0.5);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -770,7 +830,8 @@
   color: color-mix(in srgb, rgb(var(--tone)) 60%, #fff);
   background:
     radial-gradient(90% 130% at 50% 120%, rgb(var(--tone) / 0.18), transparent 72%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025));
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025)),
+    rgb(8 10 22 / 0.42);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     inset 0 0 0 1px rgb(var(--tone) / 0.3),
@@ -1894,7 +1955,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   text-align: right;
-  color: var(--ink-3);
+  color: rgb(244 245 247 / 0.9);
   border-bottom: 1px solid var(--hair);
 }
 .lTable thead th:first-child {
@@ -2160,8 +2221,10 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  color: #dbe2ff;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  color: #e4e9ff;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)),
+    rgb(8 10 22 / 0.34);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
@@ -2271,8 +2334,10 @@
   margin-top: clamp(104px, 12vw, 176px);
 }
 .mLight {
-  --h1: 91 124 255;
-  --h2: 132 112 236;
+  --h1: 76 108 255;
+  --h2: 132 108 250;
+  --h3: 64 196 230;
+  --br: -6deg;
   --hx: 76%;
   --hy: 50%;
   --c1: 110 215 235;
@@ -2329,38 +2394,44 @@
   position: relative;
   display: grid;
   align-content: start;
-  gap: 16px;
-  min-height: 150px;
-  padding: 16px 18px 20px;
+  gap: 14px;
+  min-height: 168px;
+  padding: 18px 20px 22px;
   border-radius: 20px;
   background:
-    radial-gradient(90% 70% at 0% 0%, rgb(91 124 255 / 0.16), transparent 70%),
+    radial-gradient(90% 70% at 0% 0%, rgb(var(--mt) / 0.2), transparent 70%),
     var(--tile-bg);
   box-shadow:
     var(--tile-edge),
     var(--tile-drop);
+  --mt: 91 124 255;
 }
 .mRows li:nth-child(4n + 2) {
-  background:
-    radial-gradient(90% 70% at 0% 0%, rgb(155 140 255 / 0.16), transparent 70%),
-    var(--tile-bg);
+  --mt: 155 140 255;
 }
 .mRows li:nth-child(4n + 3) {
-  background:
-    radial-gradient(90% 70% at 0% 0%, rgb(80 200 225 / 0.12), transparent 70%),
-    var(--tile-bg);
+  --mt: 80 200 225;
 }
+/* The tile's number, set large and light (Linear-style), with a short lit
+   rule under it in the tile's colour. */
 .mIdx {
-  width: 30px;
-  height: 30px;
+  display: block;
+  font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #f6f7fc;
 }
-.mRows li:nth-child(4n + 2) .mIdx {
-  --core: 88 68 205;
-  --core-2: 56 40 150;
-}
-.mRows li:nth-child(4n + 3) .mIdx {
-  --core: 28 102 132;
-  --core-2: 18 62 84;
+.mIdx::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: rgb(var(--mt));
+  box-shadow: 0 0 12px rgb(var(--mt) / 0.9);
 }
 .mText {
   font-size: 0.9375rem;
@@ -2387,10 +2458,16 @@
     gap: 8px;
   }
   .mRows li {
-    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     align-items: center;
     gap: 14px;
-    padding: 14px 16px;
+    padding: 16px 18px;
+  }
+  .mIdx {
+    font-size: 1.75rem;
+  }
+  .mIdx::after {
+    display: none;
   }
 }
 /* The pane settles; the tiles follow, one by one. */

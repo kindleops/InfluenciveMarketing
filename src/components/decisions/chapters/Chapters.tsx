@@ -30,7 +30,6 @@ export function Chapters({
   return (
     <section id={id} className={`${lower.block} ${s.section}`} aria-labelledby={`${id}-title`}>
       <div aria-hidden="true" className={s.stage} data-ambient="">
-        <span className={s.grid} />
         <span className={s.field} data-f="1" />
         <span className={s.field} data-f="2" />
         <span className={s.field} data-f="3" />
@@ -61,9 +60,12 @@ export function Chapters({
               <InView className={s.visual} amount={0.4}>
                 <span aria-hidden="true" className={s.light} data-c={i % 3}>
                   <span className={s.halo} />
+                  <span className={s.lgrid} />
+                  <span className={s.band} />
                   <span className={s.core} />
                   <span className={s.ring} />
                   <span className={s.arc} />
+                  <span className={s.flare} />
                 </span>
                 <VisualView visual={c.visual} />
               </InView>
@@ -74,8 +76,11 @@ export function Chapters({
         <InView className={s.mWrap} amount={0.3}>
           <span aria-hidden="true" className={s.mLight}>
             <span className={s.halo} />
+            <span className={s.lgrid} />
+            <span className={s.band} />
             <span className={s.core} />
             <span className={s.ring} />
+            <span className={s.flare} />
           </span>
           <LiquidGlass className={s.measures} contentClassName={s.mInner} bevel={20} scale={56}>
             <div className={s.mHead}>
