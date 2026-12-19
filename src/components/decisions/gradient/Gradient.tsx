@@ -18,7 +18,8 @@ import g from "./gradient.module.css";
  * WebGL canvas fades in over the still, and the pane hands its frost over
  * to it (data-gl="on", then "live" once the frost is gone). The field flows only while the canvas is on screen
  * and the tab is visible, at 30 frames a second (full rate while the pane
- * moves); with reduced motion it is drawn once, as a still.
+ * moves), and holds still while the page scrolls; with reduced motion it is
+ * drawn once, as a still.
  */
 
 type Props = {
@@ -59,6 +60,10 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
     let lastDraw = 0;
     let dead = false;
     let liveTimer = 0;
+    let scrolledAt = -1e9;
+    const onScroll = () => {
+      scrolledAt = performance.now();
+    };
 
     const frame = (now: number) => {
       raf = 0;
@@ -66,8 +71,12 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       const dt = last ? Math.min(now - last, 50) : 0;
       last = now;
       const moved = r.measure();
-      time += dt / 1000;
-      if (moved || now - lastDraw >= 32) {
+      // While the page scrolls the field holds still (scrolling moves the
+      // canvas and its pane together, so nothing on it changes): only a
+      // pane that moves on its canvas, such as a card settling, redraws.
+      const scrolling = now - scrolledAt < 220;
+      if (!scrolling) time += dt / 1000;
+      if (moved || (!scrolling && now - lastDraw >= 32)) {
         r.draw(time);
         lastDraw = now;
       }
@@ -128,6 +137,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       setGl("off");
     };
     canvas.addEventListener("webglcontextlost", lost);
+    window.addEventListener("scroll", onScroll, { passive: true });
     io.observe(root);
     ro.observe(root);
     document.addEventListener("visibilitychange", vis);
@@ -139,6 +149,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       ro.disconnect();
       document.removeEventListener("visibilitychange", vis);
       canvas.removeEventListener("webglcontextlost", lost);
+      window.removeEventListener("scroll", onScroll);
       r?.dispose();
     };
   }, [seed, bevel, bend, dots, cap, flip]);
