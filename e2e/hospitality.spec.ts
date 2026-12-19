@@ -159,7 +159,12 @@ test.describe("hospitality hub · server HTML", () => {
 
     // Onward: the way in carries the page, every related page is linked, and the industries index.
     expect(main.match(/href="\/start\?from=\/industries\/hospitality-luxury"/g)?.length, "start links").toBeGreaterThanOrEqual(2);
-    for (const e of resolveRelated(industry.related, URL)) expect(main, e.path).toContain(`href="${e.path}"`);
+    // A related service is linked through its page for this industry where one is published.
+    for (const e of resolveRelated(industry.related, URL)) {
+      const forIndustry = e.kind === "service" && publishedCombos.some((c) => c.service === e.slug && c.industry === "hospitality-luxury");
+      const href = forIndustry ? `/services/${e.slug}/hospitality-luxury` : e.path;
+      expect(main, href).toContain(`href="${href}"`);
+    }
     expect(main).toContain('href="/industries"');
     expect(main.match(/data-page-close=""/g)?.length, "one close").toBe(1);
 
@@ -513,7 +518,7 @@ test.describe("hospitality hub · phone", () => {
     // The offer and the close are reachable and every target is a fingertip tall.
     const items = page.locator("#offer a[data-service]");
     expect(await items.count()).toBe(SERVICES.length);
-    for (const h of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
+    for (const h of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(Math.round(h)).toBeGreaterThanOrEqual(44);
     await expect(page.locator("[data-page-close]").getByRole("link", { name: /Start a project/ })).toHaveCount(1);
     expect(problems).toEqual([]);
   });

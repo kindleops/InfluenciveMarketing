@@ -67,7 +67,7 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
   if (!p) notFound();
   const path = `/services/${p.slug}`;
   const start = startHref(p.slug);
-  const industries = combosFor({ service: p.slug }).map((c) => ({ label: `${p.name} for ${industryBySlug(c.industry)!.name}`, href: `/services/${c.service}/${c.industry}` }));
+  const industries = combosFor({ service: p.slug }).map((c) => ({ label: industryBySlug(c.industry)!.name, href: `/services/${c.service}/${c.industry}` }));
   const related = resolveRelated(p.related, path).map((e) => ({ label: e.title, href: e.path }));
   const answers = answersForService(p.slug).map((a) => ({ label: a.question, href: `/answers/${a.slug}` }));
   const work = workForService(p.slug).map((w) => ({ label: `${workName(w)} (${WORK_KIND[w.kind].label.toLowerCase()})`, href: `/work/${w.slug}` }));

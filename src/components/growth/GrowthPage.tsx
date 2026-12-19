@@ -67,7 +67,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
   const path = `/services/${p.slug}`;
   const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${encodeURIComponent(path)}`;
   const linked = resolveRelated(p.related, path);
-  const industries = combosFor({ service: p.slug }).map((c) => ({ label: `${p.name} for ${industryBySlug(c.industry)!.name}`, href: `/services/${c.service}/${c.industry}` }));
+  const industries = combosFor({ service: p.slug }).map((c) => ({ label: industryBySlug(c.industry)!.name, href: `/services/${c.service}/${c.industry}` }));
   const related = linked.map((e) => ({ label: e.title, href: e.path }));
   const answers = answersForService(p.slug).map((a) => ({ label: a.question, href: `/answers/${a.slug}` }));
   const titleId = `${p.slug}-title`;

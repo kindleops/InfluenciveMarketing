@@ -143,7 +143,7 @@ export default async function ServiceLanding({ params }: Props) {
           ]}
           cta={{ label: "Get a scoped proposal", href: start.href }}
         />
-        <PillLinks label={`${p.name} by industry`} items={combos.map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: `${p.name} for ${industryBySlug(c.industry)!.name}` }))} />
+        <PillLinks label={`${p.name} by industry`} items={combos.map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: industryBySlug(c.industry)!.name }))} />
       </Chapter>
 
       {MODEL_SERVICES.has(p.slug) && <ModelChapter tone={tone} />}

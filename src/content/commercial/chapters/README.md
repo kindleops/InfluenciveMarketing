@@ -49,7 +49,7 @@ roughly 8–92.
 
 ## Rules
 
-- **Honesty.** No results, clients, testimonials or prices for Ascervon. Businesses in a visual are invented: use the
+- **Honesty.** No results, clients, testimonials or prices presented as the company's own. Businesses in a visual are invented: use the
   page's demo business (`demo.identity` in `components/decisions/defs`) where it fits, or a generic one ("Lumber
   yard", "Health publisher"). Domains end in `.example`. Amounts in a `ledger` are illustrative.
 - **People are roles.** "Implant dentist", "Privacy officer", "Partner bank, risk reviewer". Never a name.
