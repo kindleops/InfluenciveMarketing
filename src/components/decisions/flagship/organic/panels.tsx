@@ -54,10 +54,12 @@ export function CrawlPanel({ site, st, act }: P) {
           <span>Depth</span>
         </div>
         <ol role="list">
-          {log.map((o) => {
+          {/* Rows are keyed by slot, so earlier rows change text in place (no layout
+              shift); only the newest row mounts, and animates in. */}
+          {log.map((o, i) => {
             const st0 = statusOf(o.id, site, st.fixed);
             return (
-              <li key={o.id} data-tone={st0.tone}>
+              <li key={i === log.length - 1 ? `new-${o.id}` : `slot-${i}`} data-tone={st0.tone}>
                 <span className={s.logCode}>{st0.code === "—" ? "robots" : st0.code}</span>
                 <span className={s.logUrl}>{site.pages[o.id].path}</span>
                 <span className={s.logDepth}>{o.depth == null ? "sitemap" : o.depth}</span>

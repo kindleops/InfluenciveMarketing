@@ -1275,6 +1275,8 @@
 .log li {
   border-bottom: 1px solid rgb(200 216 240 / 0.05);
   color: var(--o-ink-2);
+}
+.log li:last-child {
   animation: logIn 260ms var(--o-ease);
 }
 @keyframes logIn {
