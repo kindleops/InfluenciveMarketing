@@ -15,6 +15,7 @@ import type {
   Visual,
 } from "@/content/commercial/chapters/types";
 import { Icon, StatusGlyph, type IconName, type Status } from "./icons";
+import { CompareFlow } from "./CompareFlow";
 import { LiquidGlass } from "./LiquidGlass";
 import s from "./visuals.module.css";
 
@@ -322,12 +323,7 @@ function Compare({ artifact, before, after, note }: CompareVisual) {
             </span>
           ))}
         </span>
-        <span className={s.flow}>
-          <span className={s.flowFrom}>{before.label ?? "Before"}</span>
-          <span className={s.srOnly}> → </span>
-          <Icon name="chevronRight" size={12} className={s.crumbSep} />
-          <span className={s.flowTo}>{after.label ?? "After"}</span>
-        </span>
+        <CompareFlow from={before.label ?? "Before"} to={after.label ?? "After"} />
       </div>
       <div className={s.diff}>
         <div className={s.hunk} aria-hidden="true">
@@ -610,7 +606,7 @@ function MapView({ area, center, radius, pins }: MapVisual) {
           </p>
           <ol className={s.mList} role="list">
             {pins.map((p, i) => (
-              <li key={p.label} style={v(i)} data-r="" data-out={p.outside ? "" : undefined}>
+              <li key={p.label} style={v(i)} data-r="" data-out={p.outside ? "" : undefined} data-i={i + 1} tabIndex={0}>
                 <span className={s.mNum} aria-hidden="true">
                   {i + 1}
                 </span>
@@ -644,7 +640,7 @@ function MapView({ area, center, radius, pins }: MapVisual) {
           <span className={s.bizLabel}>{center.label}</span>
         </span>
         {pins.map((p, i) => (
-          <span key={p.label} className={s.pin} data-out={p.outside ? "" : undefined} aria-hidden="true" style={{ ...v(i), left: `${p.x}%`, top: `${p.y}%` }}>
+          <span key={p.label} className={s.pin} data-out={p.outside ? "" : undefined} data-i={i + 1} aria-hidden="true" style={{ ...v(i), left: `${p.x}%`, top: `${p.y}%` }}>
             {i + 1}
           </span>
         ))}

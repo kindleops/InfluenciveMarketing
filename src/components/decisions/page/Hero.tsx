@@ -26,6 +26,7 @@ export function Hero({
   secondary,
   children,
   id = "hero-title",
+  look,
 }: {
   crumbs: { name: string; path: string }[];
   title: [string, string];
@@ -34,9 +35,25 @@ export function Hero({
   secondary?: { label: string; href: string };
   children: ReactNode;
   id?: string;
+  /**
+   * The page's art direction (../material/direction.ts): its environment,
+   * the frame around the demonstration, how the headline's second line is
+   * set, alignment and scale. Without it: a window on Dusk, the second line
+   * in grey.
+   */
+  look?: HeroLook;
 }) {
+  const frame = look?.frame ?? "window";
   return (
-    <section className={s.hero} aria-labelledby={id}>
+    <section
+      className={`${s.hero} ${look?.envClass ?? ""}`}
+      aria-labelledby={id}
+      data-frame={frame}
+      data-second={look?.second}
+      data-align={look?.align}
+      data-scale={look?.scale}
+      style={look?.style}
+    >
       <div className={s.heroWrap}>
         <div className={s.heroHead}>
           <nav aria-label="Breadcrumb" className={s.crumbs}>
@@ -82,20 +99,22 @@ export function Hero({
           </div>
         </div>
         <div className={s.product}>
-          <Gradient seed={seedOf(title.join(" "))} className={s.canvas} bevel={11} bend={26} flip>
+          <Gradient seed={look?.seed ?? seedOf(title.join(" "))} className={s.canvas} bevel={11} bend={26} flip={look?.flip ?? true}>
             <LiquidGlass className={s.bezel} contentClassName={s.bezelIn} data-pane="" refraction={false}>
-              <div className={s.chrome} aria-hidden="true">
-                <span className={s.lights}>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className={s.chromeEnd}>
-                  <Icon name="sidebar" size={15} />
-                  <Icon name="share" size={15} />
-                  <Icon name="more" size={15} />
-                </span>
-              </div>
+              {frame !== "pane" && (
+                <div className={s.chrome} aria-hidden="true">
+                  <span className={s.lights}>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className={s.chromeEnd}>
+                    <Icon name="sidebar" size={15} />
+                    <Icon name="share" size={15} />
+                    <Icon name="more" size={15} />
+                  </span>
+                </div>
+              )}
               {children}
             </LiquidGlass>
           </Gradient>
@@ -104,6 +123,18 @@ export function Hero({
     </section>
   );
 }
+
+/** How a page's hero is set: see ../material/direction.ts. */
+export type HeroLook = {
+  envClass?: string;
+  frame?: "window" | "pane" | "bleed";
+  second?: "tint" | "light" | "deck";
+  align?: "start" | "center";
+  scale?: "standard" | "display";
+  seed?: number;
+  flip?: boolean;
+  style?: CSSProperties;
+};
 
 /** Stagger step for the premium rise. */
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
