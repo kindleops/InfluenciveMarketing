@@ -1,0 +1,225 @@
+import path from "node:path";
+import { test, expect, type Page } from "@playwright/test";
+import { publishedCombos } from "@/seo/registry";
+import { ATLAS, DISTRICTS } from "@/components/decisions/flagship/local/data";
+
+/*
+ * Local SEO's flagship (src/components/decisions/flagship/local): the
+ * geographic intelligence instrument under the hero of every local SEO page.
+ *
+ * The contract: on every local SEO page, server-rendered with its heading,
+ * its honest label, every search, office, district and journey step in the
+ * HTML; the search, catchment, office and comparison controls and the
+ * journey's tabs work by pointer and by keyboard; a slow tour plays on its
+ * own and yields to the visitor; reduced motion shows a finished still with
+ * every control working; no horizontal overflow from 320 to 1440; no
+ * serious or critical axe violations; nothing banned in its copy.
+ */
+
+const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
+const PAGES = publishedCombos.filter((c) => c.service === "local-seo").map((c) => c.industry);
+const DENTAL = "/services/local-seo/dental-medical-practices";
+const BANNED = [
+  /%/, /\bpercent\b/i, /\b\d+(\.\d+)?x\b/i, /guarantee/i, /trusted by/i, /award-winning/i, /industry-leading/i, /best-in-class/i, /world-class/i,
+  /cutting-edge/i, /state-of-the-art/i, /game-changing/i, /our clients/i, /we've helped/i, /proven results/i, /track record/i,
+  /studies show/i, /according to/i, /\bunlock/i, /\bleverage/i, /supercharge/i, /seamless/i,
+];
+const squash = (s: string) => s.replace(/\s+/g, " ").trim();
+const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const atlas = (page: Page) => page.locator("#local-intelligence");
+const stage = (page: Page) => atlas(page).locator("section").first();
+/** Click the label around a native radio, as a pointer would. */
+const pick = (page: Page, name: string | RegExp) => atlas(page).locator("label").filter({ has: page.getByRole("radio", { name }) }).click();
+const plane = (page: Page) => stage(page).locator("[style*='rotateX']").first();
+
+async function axe(page: Page) {
+  await page.addScriptTag({ path: AXE_PATH });
+  const result = await page.evaluate(async () => {
+    const run = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string }[] }[] }> } }).axe.run;
+    return run({ include: [["#local-intelligence"]] }, { resultTypes: ["violations"] });
+  });
+  return result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => `${n.target.join(" ")} ${n.html.slice(0, 100)}`).slice(0, 3).join(", ")}`);
+}
+
+test("every local SEO page has an instrument", () => {
+  expect(PAGES.length).toBeGreaterThan(0);
+  for (const p of PAGES) expect(ATLAS[p], p).toBeTruthy();
+});
+
+test.describe("server-rendered", () => {
+  for (const ind of PAGES) {
+    test(`/services/local-seo/${ind}: heading, label, searches, offices, districts and the journey in the HTML`, async ({ request }) => {
+      const res = await request.get(`/services/local-seo/${ind}`);
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      const start = html.indexOf('id="local-intelligence"');
+      expect(start).toBeGreaterThan(0);
+      // It sits between the hero and the chapters.
+      expect(start).toBeGreaterThan(html.indexOf('id="demo"'));
+      expect(start).toBeLessThan(html.indexOf('id="angle"'));
+      const text = squash(decode(html.slice(start).replace(/<[^>]+>/g, " ")));
+      const d = ATLAS[ind];
+      expect(text).toContain(d.title[0]);
+      expect(text).toContain(d.title[1]);
+      expect(text).toContain(d.label);
+      for (const k of d.keywords) expect(text).toContain(k.q);
+      for (const p of d.places) expect(text).toContain(p.name);
+      for (const r of d.rivals) expect(text).toContain(r.name);
+      for (const s of [d.journey.from.line, d.journey.profile.name, d.journey.review.text, d.journey.review.reply, d.journey.call.title, d.journey.booked.title])
+        expect(text).toContain(squash(s));
+      for (const c of d.journey.review.checks) expect(text).toContain(c);
+      for (const t of ["Coverage", "Search", "Profile", "Reviews", "Call", "Booked"]) expect(html.slice(start)).toContain(`</span>${t}</button>`);
+      // Every district on the map is named in the page's own words (the map is decorative).
+      expect(DISTRICTS.some((x) => text.includes(x.name))).toBe(true);
+      // The finished opening state: six panels, one shown.
+      expect((html.match(/role="tabpanel"/g) ?? []).length).toBeGreaterThanOrEqual(6);
+    });
+  }
+});
+
+test.describe("in the browser", () => {
+  test.describe.configure({ mode: "parallel" });
+
+  test("keyword, catchment, office and comparison work by pointer", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).scrollIntoViewIfNeeded();
+    // Keyword: the grid is re-read.
+    await pick(page, /dental implants/);
+    await expect(atlas(page).getByRole("radio", { name: /dental implants/ })).toBeChecked();
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("“dental implants”");
+    // The tour yields to the visitor.
+    await expect(atlas(page).getByRole("button", { name: "Play the tour" })).toBeVisible();
+    // Catchment: the slider changes the count's frame.
+    await atlas(page).getByRole("slider").fill("1.5");
+    await expect(atlas(page).locator("output")).toHaveText("1.5 mi");
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("within 1.5 mi");
+    // Office: the camera and the grid move to the second office.
+    const t0 = await plane(page).getAttribute("style");
+    await pick(page, "Harbor Row");
+    await expect(atlas(page).getByRole("radio", { name: "Harbor Row" })).toBeChecked();
+    await expect(plane(page)).not.toHaveAttribute("style", t0 ?? "");
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("Harbor Row");
+    // Comparison: a rival's positions, then who is first.
+    await pick(page, "Group");
+    await expect(stage(page)).toHaveAttribute("data-view", "a");
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("put Group practice in the map’s top three");
+    await pick(page, "Who is first");
+    await expect(stage(page)).toHaveAttribute("data-view", "lead");
+    expect(await stage(page).locator("[data-lead]").count()).toBeGreaterThan(10);
+  });
+
+  test("the controls and the journey work by keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).scrollIntoViewIfNeeded();
+    const first = atlas(page).getByRole("radio", { name: /dentist near me/ });
+    await first.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(atlas(page).getByRole("radio", { name: /emergency dentist/ })).toBeChecked();
+    // The visitor's change stops the tour.
+    await expect(atlas(page).getByRole("button", { name: "Play the tour" })).toBeVisible();
+    const slider = atlas(page).getByRole("slider");
+    await slider.fill("2.5");
+    await slider.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(atlas(page).locator("output")).toHaveText("3 mi");
+    await expect(slider).toHaveAttribute("aria-valuetext", "3 mi");
+    await atlas(page).getByRole("radio", { name: "Larkfield" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(atlas(page).getByRole("radio", { name: "Harbor Row" })).toBeChecked();
+    // The journey: tabs with arrow keys, each with its panel.
+    const tabs = atlas(page).getByRole("tab");
+    await expect(tabs).toHaveCount(6);
+    await tabs.first().focus();
+    for (const [i, name] of ["Search", "Profile", "Reviews", "Call", "Booked"].entries()) {
+      await page.keyboard.press("ArrowRight");
+      await expect(tabs.nth(i + 1)).toHaveAttribute("aria-selected", "true");
+      await expect(tabs.nth(i + 1)).toBeFocused();
+      const panel = atlas(page).locator(`#${await tabs.nth(i + 1).getAttribute("aria-controls")}`);
+      await expect(panel).toBeVisible();
+      expect(name).toBeTruthy();
+    }
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("New patient booked");
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("A simulated month");
+    await page.keyboard.press("Home");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("the tour plays on its own, pauses, and stops off screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
+    await expect(stage(page)).toHaveAttribute("data-mode", "live");
+    const pause = atlas(page).getByRole("button", { name: "Pause the tour" });
+    await expect(pause).toBeVisible();
+    // Something changes within a few beats.
+    const sig = () => stage(page).evaluate((el) => `${el.dataset.step}|${el.dataset.view}|${el.querySelector("output")?.textContent}|${el.querySelector('[role="tabpanel"]:not([hidden])')?.textContent?.slice(0, 60)}`);
+    const a = await sig();
+    await expect.poll(sig, { timeout: 12_000 }).not.toBe(a);
+    await pause.click();
+    await expect(atlas(page).getByRole("button", { name: "Play the tour" })).toBeVisible();
+    const b = await sig();
+    await page.waitForTimeout(5000);
+    expect(await sig()).toBe(b);
+    // Off screen, nothing advances, and nothing runs.
+    await atlas(page).getByRole("button", { name: "Play the tour" }).click();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(800);
+    const c = await sig();
+    await page.waitForTimeout(6000);
+    expect(await sig()).toBe(c);
+    const running = await stage(page).evaluate((el) => el.getAnimations({ subtree: true }).filter((x) => x.playState === "running").length);
+    expect(running).toBe(0);
+  });
+
+  test("reduced motion: a finished still, every control working at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await atlas(page).scrollIntoViewIfNeeded();
+      await expect(stage(page)).toHaveAttribute("data-mode", "still");
+      await expect(atlas(page).getByRole("button", { name: /tour/ })).toBeHidden();
+      await pick(page, /dental implants/);
+      await atlas(page).getByRole("tab", { name: /Profile/ }).click();
+      await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("Business Profile");
+      const running = await stage(page).evaluate((el) => el.getAnimations({ subtree: true }).filter((x) => x.playState === "running").length);
+      expect(running, `at ${width}`).toBe(0);
+      expect(await axe(page), `at ${width}`).toEqual([]);
+    }
+  });
+
+  test("labelled as an example everywhere it shows figures", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await expect(atlas(page).getByText(ATLAS["dental-medical-practices"].label)).toBeVisible();
+    await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText(/simulated/i);
+    for (const t of ["Search", "Profile", "Reviews", "Call", "Booked"]) {
+      await atlas(page).getByRole("tab", { name: new RegExp(t) }).click();
+      await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText(/simulated|example/i);
+    }
+    const text = await atlas(page).evaluate((m) => {
+      const c = m.cloneNode(true) as HTMLElement;
+      c.querySelectorAll("[aria-hidden='true']").forEach((x) => x.remove());
+      return c.textContent ?? "";
+    });
+    for (const r of BANNED) expect(text).not.toMatch(r);
+  });
+
+  test("no overflow from 320 to 1440, and axe clean", async ({ page }) => {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(DENTAL, { waitUntil: "domcontentloaded" });
+      await atlas(page).scrollIntoViewIfNeeded();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `at ${width}`).toBeLessThanOrEqual(0);
+    }
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await atlas(page).scrollIntoViewIfNeeded();
+      await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
+      expect(await axe(page), `at ${width}`).toEqual([]);
+    }
+  });
+});

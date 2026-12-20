@@ -30,17 +30,19 @@
   --env-tone: dark;
 }
 
-/* Terrain (Local SEO): placeholder values, owned by the Local SEO stream. */
+/* Terrain (Local SEO): mineral daylight going to dusk. A slate sky over
+   limestone ground, sage hills, river-grey water and one ochre for the
+   lit side of things; spruce is the instrument's only accent. */
 .terrain {
-  --env-0: 14 22 22;
-  --env-1: 40 84 78;
-  --env-2: 120 160 140;
-  --env-3: 226 198 150;
-  --env-4: 240 226 196;
-  --env-5: 176 204 214;
-  --env-page: #0a0d0d;
-  --env-ink: #f2f4f2;
-  --env-accent: 150 214 190;
+  --env-0: 10 14 15;
+  --env-1: 31 58 54;
+  --env-2: 128 148 128;
+  --env-3: 229 224 211;
+  --env-4: 214 178 112;
+  --env-5: 167 190 193;
+  --env-page: #0b1011;
+  --env-ink: #f2f3ef;
+  --env-accent: 132 190 168;
   --env-tone: dark;
 }
 
