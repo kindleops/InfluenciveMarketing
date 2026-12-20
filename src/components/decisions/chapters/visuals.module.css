@@ -2128,6 +2128,8 @@
     margin: -19px 0 0 -19px;
     border-radius: 7px;
   }
+  /* On a phone the rows fill the window: the pointer would sit on words. */
+  .jCursor,
   .yCursor {
     display: none;
   }
