@@ -214,9 +214,20 @@ test.describe("in the browser", () => {
     expect(search).toBeLessThan(office);
     expect(office).toBeLessThan(rail);
     expect(rail).toBeLessThan(card);
-    // Pin labels win over the grid points under them.
-    await page.waitForTimeout(600);
-    expect(await stage(page).locator("[data-under]").count()).toBeGreaterThan(0);
+    // Pin labels win over the grid points under them: once still, no visible point overlaps a label.
+    await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
+      await page.waitForTimeout(2500);
+      const clashes = await stage(page).evaluate((el) => {
+        const chips = [...el.querySelectorAll("[data-k] [data-chip]")]
+          .filter((c) => !c.closest('[data-pin="searcher"]:not([data-on])'))
+          .map((c) => c.getBoundingClientRect());
+        const pucks = [...el.querySelectorAll("[data-k]:not([data-under]) [data-puck]")].map((p) => p.getBoundingClientRect());
+        return pucks.filter((r) => chips.some((b) => r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom)).length;
+      });
+      expect(clashes, `at ${width}`).toBe(0);
+    }
   });
 
   test("labelled as an example everywhere it shows figures", async ({ page }) => {
