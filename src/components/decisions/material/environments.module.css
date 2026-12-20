@@ -203,16 +203,25 @@
   --env-line: rgb(226 236 230 / 0.09);
 }
 
-/* Index (Organic SEO): placeholder values, owned by the Organic SEO stream. */
+/* Index (Organic SEO): deep petrol ink under a precise, cool cerulean
+   light, glacier at its brightest. Steel and ice with real chroma (never
+   the flat grey of a dimmed screen), no warm spot and no violet: set apart
+   from Dusk's indigo and peach, Cobalt's ultramarine and Tide's teal. It
+   carries the instrument, the hero and the full-width chapter fields.
+   Owned by the Organic SEO stream. */
 .index {
-  --env-0: 10 14 24;
-  --env-1: 28 50 110;
-  --env-2: 88 128 200;
-  --env-3: 186 206 236;
-  --env-4: 230 236 246;
-  --env-5: 140 170 220;
-  --env-page: #08090c;
-  --env-ink: #f3f5f8;
-  --env-accent: 140 180 255;
+  --env-0: 5 9 17;
+  --env-1: 10 28 56;
+  --env-2: 22 66 122;
+  --env-3: 56 118 184;
+  --env-4: 128 178 226;
+  --env-5: 196 220 244;
+  --env-page: #05080d;
+  --env-ink: #eef3f9;
+  --env-accent: 160 206 255;
   --env-tone: dark;
+  --env-shade: 2 8 20;
+  --env-em: #94a6bf;
+  --env-ink-2: rgb(232 240 250 / 0.68);
+  --env-line: rgb(190 215 255 / 0.09);
 }
