@@ -15,6 +15,7 @@ import type {
   Visual,
 } from "@/content/commercial/chapters/types";
 import { Icon, StatusGlyph, type IconName, type Status } from "./icons";
+import { CompareFlow } from "./CompareFlow";
 import { LiquidGlass } from "./LiquidGlass";
 import s from "./visuals.module.css";
 
@@ -322,12 +323,7 @@ function Compare({ artifact, before, after, note }: CompareVisual) {
             </span>
           ))}
         </span>
-        <span className={s.flow}>
-          <span className={s.flowFrom}>{before.label ?? "Before"}</span>
-          <span className={s.srOnly}> → </span>
-          <Icon name="chevronRight" size={12} className={s.crumbSep} />
-          <span className={s.flowTo}>{after.label ?? "After"}</span>
-        </span>
+        <CompareFlow from={before.label ?? "Before"} to={after.label ?? "After"} />
       </div>
       <div className={s.diff}>
         <div className={s.hunk} aria-hidden="true">

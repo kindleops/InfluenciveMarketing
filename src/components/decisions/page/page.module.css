@@ -284,3 +284,103 @@
   display: block;
   color: var(--text-primary);
 }
+
+/* ---- Art direction (../material/direction.ts) ------------------------------
+   An environment class on the hero sets its ground and the field's colours;
+   data-frame, data-second, data-align and data-scale set the rest. */
+.hero {
+  --edge: max(var(--k-gutter, 24px), calc(50vw - 600px + var(--k-gutter, 24px)));
+  background: var(--env-page, transparent);
+}
+
+/* The second line: never the stock grey. */
+.hero[data-second="tint"] .h1 .tone {
+  color: var(--env-em, #8e929b);
+}
+/* One ink, two weights: the second line light. */
+.hero[data-second="light"] .h1 .tone {
+  color: var(--env-ink, var(--text-primary));
+  font-weight: 340;
+  letter-spacing: -0.036em;
+}
+/* A deck: the second line set smaller under the first, as a standfirst. */
+.hero[data-second="deck"] .h1 .tone {
+  margin-top: 0.42em;
+  font-size: 0.5em;
+  font-weight: 460;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+  color: var(--env-em, #8e929b);
+}
+.hero[data-second="deck"] .h1 {
+  line-height: 0.98;
+}
+
+/* Display scale for a short headline. */
+@media (min-width: 641px) {
+  .hero[data-scale="display"] .h1:not([data-long]) {
+    font-size: clamp(2.75rem, 1.7rem + 2.9vw, 4.5rem);
+    letter-spacing: -0.048em;
+  }
+}
+
+/* Centred: the trail, the headline, the lead and the way in on one axis. */
+@media (min-width: 641px) {
+  .hero[data-align="center"] .heroHead {
+    text-align: center;
+  }
+  .hero[data-align="center"] .crumbs ol {
+    justify-content: center;
+  }
+  .hero[data-align="center"] .h1 {
+    margin-inline: auto;
+    max-width: 20ch;
+  }
+  .hero[data-align="center"] .heroAside {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 22px;
+  }
+  .hero[data-align="center"] .heroAside .lead {
+    flex: none;
+    max-width: 58ch;
+  }
+  .hero[data-align="center"]::before {
+    background: radial-gradient(60% 480px at 50% 0%, rgb(255 255 255 / 0.045), transparent 100%);
+  }
+}
+
+/* Pane: no device, no title bar. The film in a thin, even band of glass,
+   lower and wider in a deeper field. */
+.hero[data-frame="pane"] .canvas {
+  --g-r: 32px;
+  padding: clamp(14px, 5vw, 72px) clamp(12px, 4.4vw, 64px) clamp(14px, 3.2vw, 48px);
+}
+.hero[data-frame="pane"] .canvas .bezel {
+  --lg-r: 20px;
+  padding: 7px;
+}
+
+/* Bleed: the field across the whole screen, square to its edges; the window
+   at the content's width in it. */
+@media (min-width: 641px) {
+  .hero[data-frame="bleed"] .product {
+    margin-inline: calc(50% - 50vw);
+  }
+  .hero[data-frame="bleed"] .canvas {
+    --g-r: 0px;
+    padding: clamp(40px, 5.4vw, 80px) var(--edge);
+  }
+  .hero[data-frame="bleed"] .canvas > :first-child {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05);
+  }
+  .hero[data-frame="bleed"] .canvas > :first-child::after {
+    box-shadow: none;
+  }
+  .hero[data-frame="bleed"] {
+    padding-bottom: 0;
+  }
+}

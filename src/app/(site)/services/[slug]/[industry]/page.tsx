@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Flagship } from "@/components/decisions/flagship/Flagship";
+import { directionFor } from "@/components/decisions/material/direction";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Sheet } from "@/components/decisions/page/Interactive";
 import { Block, Editorial, Questions } from "@/components/decisions/page/Lower";
@@ -31,6 +32,9 @@ import { pageMetadata } from "@/seo/site";
  * service folders (services/backend-development and the like) delegate their
  * nested pages here with the slug fixed.
  *
+ *   0. Art direction (components/decisions/material/direction.ts): the
+ *      page's environment, its chapters' score and its hero's treatment,
+ *      deterministic per service and industry.
  *   1. The hero: the service for the industry in two tones, and the work
  *      itself as a short film in the software it is done in, set at a
  *      fictional business in the industry (components/decisions/defs/combos).
@@ -118,6 +122,8 @@ export default async function ComboLanding({ params }: Props) {
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);
   const chapters = CHAPTERS[`${c.service}/${c.industry}`];
+  // The page's art direction: its environment, its chapters' score, its hero.
+  const look = directionFor(c.service, c.industry);
   const angleTitle = (
     <>
       What changes about {sentence(service.name, false, true)}{" "}
@@ -144,6 +150,13 @@ export default async function ComboLanding({ params }: Props) {
           lead={lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
+          look={{
+            envClass: look.envClass,
+            ...look.hero,
+            seed: look.seed,
+            flip: look.flip,
+            style: look.style,
+          }}
         >
           <Stage
             id="demo"
@@ -166,6 +179,7 @@ export default async function ComboLanding({ params }: Props) {
               title={angleTitle}
               chapters={chapters}
               measures={c.measures}
+              direction={look}
             />
           ) : (
             <Block id="angle" title={angleTitle}>
