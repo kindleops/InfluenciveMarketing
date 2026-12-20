@@ -197,18 +197,25 @@
   --env-tone: dark;
 }
 
-/* Index (Organic SEO): deep ink under a precise, cool light from the upper
-   right. Steel and ice, no warm spot: an engineering environment, set apart
-   from Dusk's indigo and peach. Owned by the Organic SEO stream. */
+/* Index (Organic SEO): deep petrol ink under a precise, cool cerulean
+   light, glacier at its brightest. Steel and ice with real chroma (never
+   the flat grey of a dimmed screen), no warm spot and no violet: set apart
+   from Dusk's indigo and peach, Cobalt's ultramarine and Tide's teal. It
+   carries the instrument, the hero and the full-width chapter fields.
+   Owned by the Organic SEO stream. */
 .index {
-  --env-0: 6 9 15;
-  --env-1: 14 24 44;
-  --env-2: 34 56 96;
-  --env-3: 58 86 132;
-  --env-4: 96 122 160;
-  --env-5: 170 192 224;
-  --env-page: #06080c;
-  --env-ink: #eef2f8;
-  --env-accent: 168 200 255;
+  --env-0: 5 9 17;
+  --env-1: 10 28 56;
+  --env-2: 22 66 122;
+  --env-3: 56 118 184;
+  --env-4: 128 178 226;
+  --env-5: 196 220 244;
+  --env-page: #05080d;
+  --env-ink: #eef3f9;
+  --env-accent: 160 206 255;
   --env-tone: dark;
+  --env-shade: 2 8 20;
+  --env-em: #94a6bf;
+  --env-ink-2: rgb(232 240 250 / 0.68);
+  --env-line: rgb(190 215 255 / 0.09);
 }
