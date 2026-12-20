@@ -694,15 +694,14 @@ export const chaptersA: ChapterSet = {
         "A closure is marked correctly on Google, its page redirects to the nearest open shop, and the locator changes the same day.",
       ],
       visual: {
-        type: "map",
-        area: "Shops in one metro market",
-        center: { label: "Gearloft · Central", x: 46, y: 48 },
-        radius: 30,
-        pins: [
-          { label: "Northgate shop", line: "Duplicate profile merged", x: 28, y: 22 },
-          { label: "Eastside shop", line: "Moved: same profile, new address", x: 68, y: 36 },
-          { label: "Southpark, opening", line: "Verified before opening day", x: 62, y: 74 },
-          { label: "Riverside shop", line: "Closed: marked on Google, page redirected", x: 88, y: 84, outside: true },
+        type: "rulebook",
+        title: "Gearloft · location changes this quarter",
+        rules: [
+          { rule: "Southpark opens: profile verified first", detail: "Verified before opening day, not after.", stamp: "passes" },
+          { rule: "Eastside moves: same profile, new address", detail: "Its reviews and history come along.", stamp: "passes" },
+          { rule: "A fresh profile for the Eastside move", detail: "It would leave the shop's reviews behind.", stamp: "not-allowed" },
+          { rule: "Northgate: a second profile by a former manager", detail: "Merged into the brand-owned profile.", stamp: "fixed" },
+          { rule: "Riverside closes: marked closed on Google", detail: "Its page redirects to the nearest open shop.", stamp: "fixed" },
         ],
       },
     },

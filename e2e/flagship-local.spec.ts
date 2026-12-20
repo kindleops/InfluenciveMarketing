@@ -30,7 +30,7 @@ const atlas = (page: Page) => page.locator("#local-intelligence");
 const stage = (page: Page) => atlas(page).locator("section").first();
 /** Click the label around a native radio, as a pointer would. */
 const pick = (page: Page, name: string | RegExp) => atlas(page).locator("label").filter({ has: page.getByRole("radio", { name }) }).click();
-const plane = (page: Page) => stage(page).locator("[style*='rotateX']").first();
+const plane = (page: Page) => stage(page).locator("[class*='_plane']").first();
 
 async function axe(page: Page) {
   await page.addScriptTag({ path: AXE_PATH });
@@ -188,6 +188,35 @@ test.describe("in the browser", () => {
       expect(running, `at ${width}`).toBe(0);
       expect(await axe(page), `at ${width}`).toEqual([]);
     }
+  });
+
+  test("with script the grid is drawn flat over the map, and on a phone the controls sit right under it", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).scrollIntoViewIfNeeded();
+    await expect(stage(page)).toHaveAttribute("data-flat", "");
+    // The plane holds only the map; nothing on it keeps its own 3D context.
+    const deep = await stage(page).evaluate((el) => [...el.querySelectorAll("*")].filter((x) => getComputedStyle(x).transformStyle === "preserve-3d").length);
+    expect(deep).toBe(0);
+    // Every grid point has a place on screen inside the map.
+    const placed = await stage(page).evaluate((el) => [...el.querySelectorAll<HTMLElement>("[data-k]")].filter((x) => /translate\(/.test(x.style.transform)).length);
+    expect(placed).toBeGreaterThanOrEqual(48 + 5);
+    // A phone: the map, then search, catchment and office, then the journey, then the coverage card.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const top = (sel: string) => atlas(page).locator(sel).first().evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    const world = await top("[class*='_world']");
+    const search = await top("[class*='_kws']");
+    const office = await top("[class*='_seg']");
+    const rail = await top('[role="tablist"]');
+    const card = await top('[role="tabpanel"]:not([hidden])');
+    expect(world).toBeLessThan(search);
+    expect(search).toBeLessThan(office);
+    expect(office).toBeLessThan(rail);
+    expect(rail).toBeLessThan(card);
+    // Pin labels win over the grid points under them.
+    await page.waitForTimeout(600);
+    expect(await stage(page).locator("[data-under]").count()).toBeGreaterThan(0);
   });
 
   test("labelled as an example everywhere it shows figures", async ({ page }) => {

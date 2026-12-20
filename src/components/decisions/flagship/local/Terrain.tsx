@@ -306,6 +306,15 @@ export function Terrain({ uid }: { uid: string }) {
           <polygon points={pts([...COAST, { x: VIEW.x + VIEW.w, y: VIEW.y + VIEW.h }, { x: VIEW.x + VIEW.w, y: VIEW.y }])} />
         </clipPath>
         <path id={id("riverline")} d={smooth(shift(RIVER.slice(4, 10), 0, -26))} />
+        {/* Low light from the south-east: warm on the near right, a cool shade far left. */}
+        <linearGradient id={id("warm")} x1="0.62" y1="1" x2="0.38" y2="0">
+          <stop offset="0" stopColor="#ffecc8" stopOpacity="0.3" />
+          <stop offset="0.42" stopColor="#ffecc8" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={id("cool")} x1="0.36" y1="0" x2="0.64" y2="1">
+          <stop offset="0" stopColor="#20303a" stopOpacity="0.18" />
+          <stop offset="0.46" stopColor="#20303a" stopOpacity="0" />
+        </linearGradient>
       </defs>
 
       {/* Ground */}
@@ -428,6 +437,8 @@ export function Terrain({ uid }: { uid: string }) {
           The Bay
         </text>
       </g>
+      <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill={`url(#${id("warm")})`} />
+      <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill={`url(#${id("cool")})`} />
     </svg>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { LiquidGlass } from "../../chapters/LiquidGlass";
 import { Icon } from "../../chapters/icons";
 import { DISTRICTS, type AtlasData } from "./data";
 import { VIEW, inSea } from "./geo";
+import { arcPath, ease, matrix, project, readGeo, ringPath, type Cam, type Geo } from "./flat";
 import { band, dist, field, grid, hash, label, order, rankGrid, MILE, OUT, type Listing, type Pt } from "./model";
 import s from "./local.module.css";
 
@@ -26,13 +27,24 @@ import s from "./local.module.css";
 type View = "own" | "a" | "b" | "lead";
 const STEPS = ["Coverage", "Search", "Profile", "Reviews", "Call", "Booked"] as const;
 
-type State = { kw: number; place: number; view: View; step: number; radius: number };
+type State = {
+  kw: number;
+  place: number;
+  view: View;
+  step: number;
+  radius: number;
+};
 
 /** One step of the tour: what changes, then how long to dwell. */
 type Beat = { set: (s: State, d: AtlasData) => Partial<State>; ms: number };
 const TOUR: Beat[] = [
   { set: () => ({ step: 0, view: "own", place: 0, kw: 0 }), ms: 3600 },
-  { set: (_, d) => ({ kw: d.keywords.findIndex((k, i) => i > 0 && k.reach === Math.max(...d.keywords.map((x) => x.reach))) }), ms: 3600 },
+  {
+    set: (_, d) => ({
+      kw: d.keywords.findIndex((k, i) => i > 0 && k.reach === Math.max(...d.keywords.map((x) => x.reach))),
+    }),
+    ms: 3600,
+  },
   { set: () => ({ radius: -1 }), ms: 2600 },
   { set: () => ({ radius: -2 }), ms: 2800 },
   { set: () => ({ view: "a" }), ms: 3400 },
@@ -74,7 +86,13 @@ export function Atlas({
 }) {
   const seed = useMemo(() => hash(industry), [industry]);
   const others = useMemo(() => field(seed, data.keywords.length, (p) => !inSea(p)), [seed, data.keywords.length]);
-  const [st, setSt] = useState<State>({ kw: 0, place: 0, view: "own", step: 0, radius: data.radius.value });
+  const [st, setSt] = useState<State>({
+    kw: 0,
+    place: 0,
+    view: "own",
+    step: 0,
+    radius: data.radius.value,
+  });
   const [n, setN] = useState(7);
   const [sweep, setSweep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -83,6 +101,7 @@ export function Atlas({
   const root = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const railRef = useRef<HTMLDivElement>(null);
+  const kwsRef = useRef<HTMLDivElement>(null);
   const beat = useRef(0);
   const radiusAnim = useRef(0);
 
@@ -93,10 +112,7 @@ export function Atlas({
   const rivals: Listing[] = useMemo(() => data.rivals.map((r) => ({ id: r.id, at: r.at, p: r.p })), [data.rivals]);
   const points = useMemo(() => grid(here.at, n), [here, n]);
   const water = useMemo(() => points.map((p) => inSea(p)), [points]);
-  const ranks = useMemo(
-    () => rankGrid(points, [own, ...rivals], others, kw, keyword.reach, seed + kw),
-    [points, own, rivals, others, kw, keyword.reach, seed],
-  );
+  const ranks = useMemo(() => rankGrid(points, [own, ...rivals], others, kw, keyword.reach, seed + kw), [points, own, rivals, others, kw, keyword.reach, seed]);
 
   // The searcher: the grid point nearest where the journey's search is made.
   const jPoint = useMemo(() => {
@@ -146,7 +162,10 @@ export function Atlas({
 
   // ---- Camera ---------------------------------------------------------------
   const cam = (() => {
-    const mid = { x: (searcher.x + here.at.x) / 2, y: (searcher.y + here.at.y) / 2 };
+    const mid = {
+      x: (searcher.x + here.at.x) / 2,
+      y: (searcher.y + here.at.y) / 2,
+    };
     const shots: { f: Pt; z: number }[] = [
       { f: here.at, z: 1 },
       { f: searcher, z: 1.32 },
@@ -160,7 +179,219 @@ export function Atlas({
   const plane: CSSProperties = {
     transform: `rotateX(var(--tilt)) rotateZ(var(--yaw)) scale(calc(var(--z0) * ${cam.z})) translate3d(${(VIEW.x - cam.f.x).toFixed(1)}px, ${(VIEW.y - cam.f.y).toFixed(1)}px, 0)`,
   };
-  const at = (p: Pt) => ({ "--px": `${(p.x - VIEW.x).toFixed(1)}px`, "--py": `${(p.y - VIEW.y).toFixed(1)}px` }) as CSSProperties;
+  const at = (p: Pt) =>
+    ({
+      "--px": `${(p.x - VIEW.x).toFixed(1)}px`,
+      "--py": `${(p.y - VIEW.y).toFixed(1)}px`,
+    }) as CSSProperties;
+
+  // ---- Flat drawing ------------------------------------------------------------
+  // With script, the grid, pins, catchment and route leave the 3D plane for one
+  // flat overlay; the camera and every move are tweened here, frame by frame,
+  // and the plane carries only the map. Before script (and on the server) they
+  // stand in the plane, positioned by CSS.
+  const [flat, setFlat] = useState(false);
+  const worldRef = useRef<HTMLDivElement>(null);
+  const planeRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGPathElement>(null);
+  const ringEdgeRef = useRef<SVGPathElement>(null);
+  const sweepRef = useRef<SVGPathElement>(null);
+  const routeCaseRef = useRef<SVGPathElement>(null);
+  const routeLineRef = useRef<SVGPathElement>(null);
+  const routeEndRef = useRef<SVGCircleElement>(null);
+  const flatRef = useRef<HTMLDivElement>(null);
+  /** Everything standing on the ground in the flat overlay, by key. */
+  const marks = () => [...(flatRef.current?.querySelectorAll<HTMLElement>("[data-k]") ?? [])].map((el) => [el.dataset.k ?? "", el] as const);
+  const ground = (p: Pt) => (flat ? undefined : at(p));
+  type Tw<T> = { from: T; to: T; t0: number; ms: number };
+  type Ring = { x: number; y: number; r: number };
+  const eng = useRef({
+    geo: null as Geo | null,
+    cam: null as Tw<Cam> | null,
+    pts: new Map<string, Tw<Pt>>(),
+    ring: null as Tw<Ring> | null,
+    route: { a: { x: 0, y: 0 } as Pt, b: { x: 0, y: 0 } as Pt },
+    sweep: null as { c: Pt; t0: number } | null,
+    sweepN: 0,
+    raf: 0,
+  });
+
+  /** Hide grid points that sit under a pin's label: the label wins. */
+  const occlude = useCallback(() => {
+    const boxes: DOMRect[] = [];
+    for (const [key, el] of marks()) {
+      if (key[0] === "g" || (key === "s" && !el.hasAttribute("data-on"))) continue;
+      const chip = el.querySelector<HTMLElement>("[data-chip]");
+      if (chip) boxes.push(chip.getBoundingClientRect());
+    }
+    for (const [key, el] of marks()) {
+      if (key[0] !== "g") continue;
+      const puck = el.querySelector<HTMLElement>("[data-puck]");
+      if (!puck) continue;
+      const r = puck.getBoundingClientRect();
+      const hit = boxes.some((b) => r.right > b.left - 2 && r.left < b.right + 2 && r.bottom > b.top - 2 && r.top < b.bottom + 2);
+      el.toggleAttribute("data-under", hit);
+    }
+  }, []);
+
+  const draw = useCallback(() => {
+    const frame = () => {
+      const e = eng.current;
+      const g = e.geo;
+      const pl = planeRef.current;
+      if (!g || !pl || !e.cam) return;
+      const t = performance.now();
+      let busy = false;
+      const k = <T,>(tw: Tw<T>) => {
+        const x = tw.ms > 0 ? (t - tw.t0) / tw.ms : 1;
+        if (x < 1) busy = true;
+        return ease(x);
+      };
+      const mix = (a: number, b: number, q: number) => a + (b - a) * q;
+      const kc = k(e.cam);
+      const c = {
+        x: mix(e.cam.from.x, e.cam.to.x, kc),
+        y: mix(e.cam.from.y, e.cam.to.y, kc),
+        z: mix(e.cam.from.z, e.cam.to.z, kc),
+      };
+      const m = matrix(g, c);
+      pl.style.transform = m.toString();
+      for (const [key, el] of marks()) {
+        const tw = e.pts.get(key);
+        if (!tw) continue;
+        const q = k(tw);
+        const p = project(g, m, {
+          x: mix(tw.from.x, tw.to.x, q),
+          y: mix(tw.from.y, tw.to.y, q),
+        });
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${(g.z0 * c.z * p.k).toFixed(3)})`;
+        el.style.zIndex = String(Math.round(p.y) + (key[0] === "g" ? 0 : 4000));
+      }
+      if (e.ring) {
+        const q = k(e.ring);
+        const r = e.ring;
+        const d = ringPath(g, m, { x: mix(r.from.x, r.to.x, q), y: mix(r.from.y, r.to.y, q) }, mix(r.from.r, r.to.r, q));
+        ringRef.current?.setAttribute("d", d);
+        ringEdgeRef.current?.setAttribute("d", d);
+      }
+      const route = arcPath(g, m, e.route.a, e.route.b);
+      routeCaseRef.current?.setAttribute("d", route);
+      routeLineRef.current?.setAttribute("d", route);
+      const a = project(g, m, e.route.a);
+      routeEndRef.current?.setAttribute("cx", a.x.toFixed(1));
+      routeEndRef.current?.setAttribute("cy", a.y.toFixed(1));
+      const sw = sweepRef.current;
+      if (sw) {
+        const x = e.sweep ? (t - e.sweep.t0) / 1500 : 1;
+        if (e.sweep && x < 1) {
+          busy = true;
+          const grow = 1 - Math.pow(1 - x, 2.2);
+          sw.setAttribute("d", ringPath(g, m, e.sweep.c, 900 * Math.max(0.02, grow), 96));
+          sw.style.opacity = String(x < 0.7 ? 0.9 - 0.4 * (x / 0.7) : 0.5 * (1 - (x - 0.7) / 0.3));
+        } else {
+          e.sweep = null;
+          sw.setAttribute("d", "");
+        }
+      }
+      if (busy) e.raf = requestAnimationFrame(frame);
+      else {
+        e.raf = 0;
+        occlude();
+      }
+    };
+    frame();
+  }, [occlude]);
+
+  // Read the page's geometry (tilt, zoom, perspective) now and whenever the world resizes.
+  useLayoutEffect(() => {
+    const st = root.current;
+    const w = worldRef.current;
+    const pl = planeRef.current;
+    if (!flat || !st || !w || !pl) return;
+    const e = eng.current;
+    const read = () => {
+      e.geo = readGeo(st, w, pl);
+      cancelAnimationFrame(e.raf);
+      e.raf = 0;
+      draw();
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(w);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(e.raf);
+      e.raf = 0;
+    };
+  }, [flat, draw]);
+
+  // Every render: new targets for the camera and everything on the ground.
+  useLayoutEffect(() => {
+    if (!flat) return;
+    const e = eng.current;
+    const t = performance.now();
+    const calm = mode === "still";
+    const at01 = <T,>(tw: Tw<T>) => ease(tw.ms > 0 ? (t - tw.t0) / tw.ms : 1);
+    const mix = (a: number, b: number, q: number) => a + (b - a) * q;
+    const to: Cam = { x: cam.f.x, y: cam.f.y, z: cam.z };
+    if (!e.cam) e.cam = { from: to, to, t0: t, ms: 0 };
+    else if (e.cam.to.x !== to.x || e.cam.to.y !== to.y || e.cam.to.z !== to.z) {
+      const q = at01(e.cam);
+      const now = {
+        x: mix(e.cam.from.x, e.cam.to.x, q),
+        y: mix(e.cam.from.y, e.cam.to.y, q),
+        z: mix(e.cam.from.z, e.cam.to.z, q),
+      };
+      e.cam = { from: now, to, t0: t, ms: calm ? 0 : 1700 };
+    }
+    const want = new Map<string, Pt>();
+    points.forEach((p, i) => i !== center && want.set(`g${i}`, p));
+    data.rivals.forEach((r) => want.set(`r${r.id}`, r.at));
+    data.places.forEach((p, i) => want.set(`o${i}`, p.at));
+    want.set("s", searcher);
+    for (const [key, p] of want) {
+      const tw = e.pts.get(key);
+      if (!tw) e.pts.set(key, { from: p, to: p, t0: t, ms: 0 });
+      else if (tw.to.x !== p.x || tw.to.y !== p.y) {
+        const q = at01(tw);
+        e.pts.set(key, {
+          from: {
+            x: mix(tw.from.x, tw.to.x, q),
+            y: mix(tw.from.y, tw.to.y, q),
+          },
+          to: p,
+          t0: t,
+          ms: calm ? 0 : 1300,
+        });
+      }
+    }
+    for (const key of [...e.pts.keys()]) if (!want.has(key)) e.pts.delete(key);
+    const ring: Ring = { x: here.at.x, y: here.at.y, r: radius * MILE };
+    if (!e.ring) e.ring = { from: ring, to: ring, t0: t, ms: 0 };
+    else if (e.ring.to.x !== ring.x || e.ring.to.y !== ring.y || e.ring.to.r !== ring.r) {
+      const q = at01(e.ring);
+      const f = e.ring;
+      const moved = f.to.x !== ring.x || f.to.y !== ring.y;
+      e.ring = {
+        from: {
+          x: mix(f.from.x, f.to.x, q),
+          y: mix(f.from.y, f.to.y, q),
+          r: mix(f.from.r, f.to.r, q),
+        },
+        to: ring,
+        t0: t,
+        ms: calm ? 0 : moved ? 1300 : 420,
+      };
+    }
+    e.route = { a: searcher, b: here.at };
+    if (sweep !== e.sweepN) {
+      e.sweepN = sweep;
+      if (mode === "live" && sweep > 0) e.sweep = { c: here.at, t0: t };
+    }
+    cancelAnimationFrame(e.raf);
+    e.raf = 0;
+    draw();
+  });
 
   // ---- Changes --------------------------------------------------------------
   const now = useRef(st);
@@ -175,7 +406,10 @@ export function Atlas({
     const tick = (t: number) => {
       const k = Math.min(1, (t - t0) / 1400);
       const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      setSt((cur) => ({ ...cur, radius: k >= 1 ? to : Math.round((from + (to - from) * e) * 100) / 100 }));
+      setSt((cur) => ({
+        ...cur,
+        radius: k >= 1 ? to : Math.round((from + (to - from) * e) * 100) / 100,
+      }));
       if (k < 1) radiusAnim.current = requestAnimationFrame(tick);
     };
     radiusAnim.current = requestAnimationFrame(tick);
@@ -188,7 +422,11 @@ export function Atlas({
       if (by === "you") cancelAnimationFrame(radiusAnim.current);
       const cur = now.current;
       const tween = next.radius !== undefined && next.radius < 0 ? next.radius : 0;
-      const out = { ...cur, ...next, radius: tween ? cur.radius : (next.radius ?? cur.radius) };
+      const out = {
+        ...cur,
+        ...next,
+        radius: tween ? cur.radius : (next.radius ?? cur.radius),
+      };
       if (out.kw !== cur.kw || out.place !== cur.place || out.view !== cur.view) setSweep((x) => x + 1);
       now.current = out;
       setSt(out);
@@ -210,6 +448,7 @@ export function Atlas({
     // After the first paint: the server's frame stays until then.
     const raf = requestAnimationFrame(() => {
       fit();
+      setFlat(true);
       setMode(still ? "still" : "live");
       if (!still) setPlaying(true);
     });
@@ -238,6 +477,16 @@ export function Atlas({
     const left = rail.scrollLeft + (t.left - r.left) - (r.width - t.width) / 2;
     rail.scrollTo({ left, behavior: mode === "live" ? "smooth" : "auto" });
   }, [st.step, mode]);
+
+  // The same for the chosen search, where the searches are a row of chips.
+  useEffect(() => {
+    const row = kwsRef.current;
+    const chip = row?.children[st.kw] as HTMLElement | undefined;
+    if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
+    const r = row.getBoundingClientRect();
+    const c = chip.getBoundingClientRect();
+    row.scrollTo({ left: row.scrollLeft + (c.left - r.left) - (r.width - c.width) / 2, behavior: mode === "live" ? "smooth" : "auto" });
+  }, [st.kw, mode]);
 
   // ---- The tour --------------------------------------------------------------
   useEffect(() => {
@@ -282,6 +531,111 @@ export function Atlas({
   const goStep = (j: number) => you(j > 0 ? { step: j, kw: data.journey.keyword, place: 0 } : { step: 0 });
 
   const ownColor = identity?.color ?? "#2c6e8f";
+
+  // Everything that stands on the ground.
+  const things = (
+    <>
+      {/* The grid. */}
+      {points.map((p, i) => {
+        if (i === center) return null;
+        const r = shown(i);
+        const lead = leader(i);
+        const d = Math.round(dist(p, here.at) * 150);
+        return (
+          <div
+            key={`${n}-${i}`}
+            className={s.pt}
+            data-k={`g${i}`}
+            style={{ ...ground(p), "--d": `${d}ms` } as CSSProperties}
+            data-water={water[i] ? "" : undefined}
+            data-out={!inR[i] && !water[i] ? "" : undefined}
+            data-dim={journey && i !== jPoint ? "" : undefined}
+            data-here={journey && i === jPoint ? "" : undefined}
+          >
+            <span className={s.shadow} />
+            <span className={s.bb}>
+              {water[i] ? (
+                <span className={s.dot} />
+              ) : view === "lead" ? (
+                <span key={`${sweep}l`} className={s.puck} data-lead={lead} data-puck="">
+                  <span className={s.num}>{lead === "own" ? data.own.mark : lead === "a" ? "A" : lead === "b" ? "B" : "·"}</span>
+                </span>
+              ) : (
+                <span className={s.puck} data-band={band(r)} data-puck="">
+                  <span key={`${sweep}-${r}`} className={s.num}>
+                    {label(r)}
+                  </span>
+                </span>
+              )}
+            </span>
+          </div>
+        );
+      })}
+      {/* Rivals, then the business's own offices. */}
+      {data.rivals.map((r) => (
+        <div key={r.id} data-k={`r${r.id}`} className={s.pt} style={ground(r.at)} data-pin="rival" data-on={view === r.id ? "" : undefined}>
+          <span className={s.pinShadow} />
+          <span className={s.bb}>
+            <span className={s.pin} data-chip="">
+              <span className={s.pinMark} data-rival={r.id}>
+                {r.id.toUpperCase()}
+              </span>
+              <span className={s.pinName}>{r.name}</span>
+            </span>
+            <span className={s.stem} />
+          </span>
+        </div>
+      ))}
+      {data.places.map((pl, i) => (
+        <div
+          key={pl.id}
+          data-k={`o${i}`}
+          className={s.pt}
+          style={ground(pl.at)}
+          data-pin="own"
+          data-on={i === place ? "" : undefined}
+          data-hidden={pl.hidden ? "" : undefined}
+        >
+          <span className={s.pinShadow} />
+          <span className={s.bb}>
+            <span className={s.pin} data-chip="">
+              <span className={s.pinMark} data-own="">
+                {data.own.mark}
+              </span>
+              <span className={s.pinName}>
+                <span className={s.pinShort}>{data.own.short} · </span>
+                {pl.name}
+                {pl.hidden && <small> · address hidden</small>}
+              </span>
+              {i === place && (
+                <span className={s.pinRank} data-band={view === "lead" ? undefined : band(shown(center))}>
+                  {view === "lead"
+                    ? leader(center) === "own"
+                      ? data.own.mark
+                      : leader(center) === "other"
+                        ? "·"
+                        : leader(center).toUpperCase()
+                    : label(shown(center))}
+                </span>
+              )}
+            </span>
+            <span className={s.stem} />
+          </span>
+        </div>
+      ))}
+      {/* The searcher. */}
+      <div data-k={"s"} className={s.pt} style={ground(searcher)} data-pin="searcher" data-on={journey ? "" : undefined}>
+        <span className={s.bb}>
+          <span className={s.who} data-chip="">
+            <span className={s.whoDot} />
+            <span>
+              {data.journey.from.district} · {data.journey.from.when}
+            </span>
+          </span>
+        </span>
+      </div>
+    </>
+  );
   const rowsTo = (rows: { k: string; v: string }[]) =>
     rows.map((r) => (
       <div key={r.k} className={s.row}>
@@ -299,111 +653,58 @@ export function Atlas({
       data-step={step}
       data-view={view}
       data-swept={sweep > 0 ? "" : undefined}
+      data-flat={flat ? "" : undefined}
       style={{ "--own": ownColor } as CSSProperties}
     >
-      {/* The ground: the map on a tilted plane, the grid standing on it. */}
-      <div className={s.world} aria-hidden="true">
+      {/* The ground: the map on a tilted plane, the grid standing on it. Before
+          script the grid stands in the plane itself; with script it is drawn
+          flat over the plane, projected once per camera move (see flat.ts). */}
+      <div className={s.world} aria-hidden="true" ref={worldRef}>
         <div className={s.sky} />
-        <div className={s.plane} style={plane}>
+        <div className={s.plane} style={flat ? undefined : plane} ref={planeRef}>
           {children}
-          <div className={s.light} />
-          {/* Catchment and the sweep, centred on the office. */}
-          <div className={s.ring} style={{ ...at(here.at), "--r": `${(radius * MILE).toFixed(1)}px` } as CSSProperties}>
-            <span className={s.ringEdge} />
-          </div>
-          <div key={`sw${sweep}`} className={s.sweep} style={at(here.at)} data-on={sweep > 0 ? "" : undefined} />
-          {/* The drive from the search to the office: an arc over the streets. */}
-          <svg className={s.route} viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} width={VIEW.w} height={VIEW.h}>
-            <g key={`rt${jPoint}-${place}-${n}`}>
-              <path className={s.routeCase} d={arc(searcher, here.at)} />
-              <path className={s.routeLine} d={arc(searcher, here.at)} pathLength={1} />
-              <circle className={s.routeEnd} cx={searcher.x} cy={searcher.y} r={9} />
-            </g>
-          </svg>
-          {/* The grid. */}
-          {points.map((p, i) => {
-            if (i === center) return null;
-            const r = shown(i);
-            const lead = leader(i);
-            const d = Math.round(dist(p, here.at) * 150);
-            return (
+          {!flat && (
+            <>
+              {/* Catchment and the sweep, centred on the office. */}
               <div
-                key={`${n}-${i}`}
-                className={s.pt}
-                style={{ ...at(p), "--d": `${d}ms` } as CSSProperties}
-                data-water={water[i] ? "" : undefined}
-                data-out={!inR[i] && !water[i] ? "" : undefined}
-                data-dim={journey && i !== jPoint ? "" : undefined}
-                data-here={journey && i === jPoint ? "" : undefined}
+                className={s.ring}
+                style={
+                  {
+                    ...at(here.at),
+                    "--r": `${(radius * MILE).toFixed(1)}px`,
+                  } as CSSProperties
+                }
               >
-                <span className={s.shadow} />
-                <span className={s.bb}>
-                  {water[i] ? (
-                    <span className={s.dot} />
-                  ) : view === "lead" ? (
-                    <span key={`${sweep}l`} className={s.puck} data-lead={lead}>
-                      <span className={s.num}>{lead === "own" ? data.own.mark : lead === "a" ? "A" : lead === "b" ? "B" : "·"}</span>
-                    </span>
-                  ) : (
-                    <span className={s.puck} data-band={band(r)}>
-                      <span key={`${sweep}-${r}`} className={s.num}>
-                        {label(r)}
-                      </span>
-                    </span>
-                  )}
-                </span>
+                <span className={s.ringEdge} />
               </div>
-            );
-          })}
-          {/* Rivals, then the business's own offices. */}
-          {data.rivals.map((r) => (
-            <div key={r.id} className={s.pt} style={at(r.at)} data-pin="rival" data-on={view === r.id ? "" : undefined}>
-              <span className={s.pinShadow} />
-              <span className={s.bb}>
-                <span className={s.pin}>
-                  <span className={s.pinMark} data-rival={r.id}>
-                    {r.id.toUpperCase()}
-                  </span>
-                  <span className={s.pinName}>{r.name}</span>
-                </span>
-                <span className={s.stem} />
-              </span>
-            </div>
-          ))}
-          {data.places.map((pl, i) => (
-            <div key={pl.id} className={s.pt} style={at(pl.at)} data-pin="own" data-on={i === place ? "" : undefined} data-hidden={pl.hidden ? "" : undefined}>
-              <span className={s.pinShadow} />
-              <span className={s.bb}>
-                <span className={s.pin}>
-                  <span className={s.pinMark} data-own="">
-                    {data.own.mark}
-                  </span>
-                  <span className={s.pinName}>
-                    {data.own.short} · {pl.name}
-                    {pl.hidden && <small> · address hidden</small>}
-                  </span>
-                  {i === place && (
-                    <span className={s.pinRank} data-band={view === "lead" ? undefined : band(shown(center))}>
-                      {view === "lead" ? (leader(center) === "own" ? data.own.mark : leader(center) === "other" ? "·" : leader(center).toUpperCase()) : label(shown(center))}
-                    </span>
-                  )}
-                </span>
-                <span className={s.stem} />
-              </span>
-            </div>
-          ))}
-          {/* The searcher. */}
-          <div className={s.pt} style={at(searcher)} data-pin="searcher" data-on={journey ? "" : undefined}>
-            <span className={s.bb}>
-              <span className={s.who}>
-                <span className={s.whoDot} />
-                <span>
-                  {data.journey.from.district} · {data.journey.from.when}
-                </span>
-              </span>
-            </span>
-          </div>
+              <div key={`sw${sweep}`} className={s.sweep} style={at(here.at)} data-on={sweep > 0 ? "" : undefined} />
+              {/* The drive from the search to the office: an arc over the streets. */}
+              <svg className={s.route} viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} width={VIEW.w} height={VIEW.h}>
+                <g key={`rt${jPoint}-${place}-${n}`}>
+                  <path className={s.routeCase} d={arc(searcher, here.at)} />
+                  <path className={s.routeLine} d={arc(searcher, here.at)} pathLength={1} />
+                  <circle className={s.routeEnd} cx={searcher.x} cy={searcher.y} r={9} />
+                </g>
+              </svg>
+              {things}
+            </>
+          )}
         </div>
+        {flat && (
+          <div className={s.flat} ref={flatRef}>
+            <svg className={`${s.route} ${s.flatSvg}`}>
+              <path ref={ringRef} className={s.fRing} />
+              <path ref={ringEdgeRef} className={s.fRingEdge} />
+              <path ref={sweepRef} className={s.fSweep} />
+              <g key={`rt${jPoint}-${place}-${n}`}>
+                <path ref={routeCaseRef} className={s.routeCase} />
+                <path ref={routeLineRef} className={s.routeLine} pathLength={1} />
+                <circle ref={routeEndRef} className={s.routeEnd} r={6} />
+              </g>
+            </svg>
+            {things}
+          </div>
+        )}
         <div className={s.haze} />
       </div>
 
@@ -427,7 +728,7 @@ export function Atlas({
         <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={18} scale={46}>
           <fieldset className={s.group}>
             <legend className={s.legend}>Search</legend>
-            <div className={s.kws}>
+            <div className={s.kws} ref={kwsRef}>
               {data.keywords.map((k, i) => (
                 <label key={k.q} className={s.kw} data-on={i === kw ? "" : undefined}>
                   <input type="radio" name={`${uid}-kw`} value={i} checked={i === kw} onChange={() => you({ kw: i })} />
@@ -459,7 +760,11 @@ export function Atlas({
               step={0.5}
               value={radius}
               aria-valuetext={mi(radius)}
-              style={{ "--k": (radius - data.radius.min) / (data.radius.max - data.radius.min) } as CSSProperties}
+              style={
+                {
+                  "--k": (radius - data.radius.min) / (data.radius.max - data.radius.min),
+                } as CSSProperties
+              }
               onChange={(e) => {
                 cancelAnimationFrame(radiusAnim.current);
                 you({ radius: Number(e.target.value) });
@@ -480,7 +785,6 @@ export function Atlas({
             </div>
             <p className={s.note}>{here.line}</p>
           </fieldset>
-
         </LiquidGlass>
 
         {/* The journey rail and the tour control. */}
@@ -610,7 +914,9 @@ export function Atlas({
                     <tr key={name}>
                       <th scope="row">
                         {name}
-                        <small>First: {lead === "own" ? data.own.short : lead === "other" ? "another listing" : data.rivals.find((r) => r.id === lead)?.short}</small>
+                        <small>
+                          First: {lead === "own" ? data.own.short : lead === "other" ? "another listing" : data.rivals.find((r) => r.id === lead)?.short}
+                        </small>
                       </th>
                       <td>
                         <span className={s.strip}>
@@ -730,7 +1036,14 @@ export function Atlas({
               </span>
               <span className={s.wave} aria-hidden="true">
                 {Array.from({ length: 28 }, (_, i) => (
-                  <i key={i} style={{ "--h": (0.25 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2) } as CSSProperties} />
+                  <i
+                    key={i}
+                    style={
+                      {
+                        "--h": (0.25 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2),
+                      } as CSSProperties
+                    }
+                  />
                 ))}
               </span>
             </div>
