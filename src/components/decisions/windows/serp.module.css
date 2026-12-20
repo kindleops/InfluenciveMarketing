@@ -297,8 +297,10 @@
 }
 
 @container scene (max-width: 640px) {
+  /* A row holds the site, a title and one line of snippet whole: the rows
+     clip (the climb moves them by --rowh), so nothing may run past one. */
   .app {
-    --rowh: 82px;
+    --rowh: 86px;
   }
   .top {
     padding: 12px 14px 0;
@@ -341,7 +343,7 @@
   .snippet {
     white-space: normal;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
   }
   .answerText + .answerText {

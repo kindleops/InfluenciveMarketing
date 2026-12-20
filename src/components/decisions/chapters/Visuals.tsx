@@ -257,16 +257,22 @@ function Journey({ actor, span, steps }: JourneyVisual) {
   );
 }
 
-/* ---- compare: a diff, with the reviewer's comment ------------------------- */
+/* ---- compare: an editor's diff, with the reviewer's sign-off ------------- */
+type DiffLine = { k: "ctx" | "del" | "add"; old?: number; now?: number; body: ReactNode };
 function Compare({ artifact, before, after, note }: CompareVisual) {
   const dels = before.runs.filter((r) => typeof r !== "string" && "del" in r).length;
   const ins = after.runs.filter((r) => typeof r !== "string" && "ins" in r).length;
-  const old: ReactNode[] = [];
-  const now: ReactNode[] = [];
-  if (before.title) old.push(<b className={s.dTitle}>{before.title}</b>);
-  old.push(<Runs runs={before.runs} />);
-  if (after.title) now.push(<b className={s.dTitle}>{after.title}</b>);
-  now.push(<Runs runs={after.runs} />);
+  const crumbs = artifact.split(" · ");
+  // A title both versions share is context: shown once, numbered on both sides.
+  const shared = !!before.title && before.title === after.title;
+  const lines: DiffLine[] = [];
+  let o = 0;
+  let n = 0;
+  if (shared) lines.push({ k: "ctx", old: ++o, now: ++n, body: <b className={s.dTitle}>{before.title}</b> });
+  if (before.title && !shared) lines.push({ k: "del", old: ++o, body: <b className={s.dTitle}>{before.title}</b> });
+  lines.push({ k: "del", old: ++o, body: <Runs runs={before.runs} /> });
+  if (after.title && !shared) lines.push({ k: "add", now: ++n, body: <b className={s.dTitle}>{after.title}</b> });
+  lines.push({ k: "add", now: ++n, body: <Runs runs={after.runs} /> });
   return (
     <Window
       type="compare"
@@ -274,9 +280,10 @@ function Compare({ artifact, before, after, note }: CompareVisual) {
       title={artifact}
       bar={
         <div className={s.tabs}>
-          <span className={s.tab} data-on="">
+          <span className={s.tab} data-on="" aria-hidden="true">
             <Icon name="file" size={14} />
-            <span className={s.tabName}>{artifact}</span>
+            <span className={s.tabName}>{crumbs[0]}</span>
+            <Icon name="x" size={12} className={s.tabX} />
           </span>
           <span className={s.tbEnd}>
             <span className={s.delta} aria-hidden="true">
@@ -284,6 +291,9 @@ function Compare({ artifact, before, after, note }: CompareVisual) {
               <span data-k="del">−{dels}</span>
             </span>
             <span className={s.example}>Example</span>
+            <span className={s.btn} aria-hidden="true">
+              <Icon name="more" />
+            </span>
           </span>
         </div>
       }
@@ -298,37 +308,50 @@ function Compare({ artifact, before, after, note }: CompareVisual) {
         )
       }
     >
-      <div className={s.hunk}>
-        <span aria-hidden="true">@@</span>
-        <span>{before.label ?? "Before"}</span>
-        <Icon name="chevronRight" size={12} className={s.hunkArrow} />
-        <span>{after.label ?? "After"}</span>
+      <div className={s.crumbBar}>
+        <span className={s.crumbs}>
+          {crumbs.map((c, i) => (
+            <span key={i} className={s.crumb}>
+              {i > 0 && (
+                <>
+                  <span className={s.srOnly}> · </span>
+                  <Icon name="chevronRight" size={12} className={s.crumbSep} />
+                </>
+              )}
+              <span>{c}</span>
+            </span>
+          ))}
+        </span>
+        <span className={s.flow}>
+          <span className={s.flowFrom}>{before.label ?? "Before"}</span>
+          <span className={s.srOnly}> → </span>
+          <Icon name="chevronRight" size={12} className={s.crumbSep} />
+          <span className={s.flowTo}>{after.label ?? "After"}</span>
+        </span>
       </div>
       <div className={s.diff}>
-        {old.map((line, i) => (
-          <div key={`o${i}`} className={s.dLine} data-k="del" style={v(i)} data-r="">
+        <div className={s.hunk} aria-hidden="true">
+          @@ −1,{o} +1,{n} @@
+        </div>
+        {lines.map((l, i) => (
+          <div key={i} className={s.dLine} data-k={l.k} style={v(i)} data-r="">
             <span className={s.gut} aria-hidden="true">
-              {i + 1}
+              {l.old}
             </span>
-            <span className={s.gut} aria-hidden="true" />
-            <span className={s.sign} aria-hidden="true">
-              −
-            </span>
-            <span className={s.code}>{line}</span>
-          </div>
-        ))}
-        {now.map((line, i) => (
-          <div key={`n${i}`} className={s.dLine} data-k="add" style={v(old.length + i)} data-r="">
-            <span className={s.gut} aria-hidden="true" />
             <span className={s.gut} aria-hidden="true">
-              {i + 1}
+              {l.now}
             </span>
             <span className={s.sign} aria-hidden="true">
-              +
+              {l.k === "del" ? "−" : l.k === "add" ? "+" : ""}
             </span>
-            <span className={s.code}>{line}</span>
+            <span className={s.code}>{l.body}</span>
           </div>
         ))}
+        <span className={s.ruler} aria-hidden="true">
+          {lines.map((l, i) => (
+            <i key={i} data-k={l.k} style={{ top: `${(100 * i) / lines.length}%`, height: `${100 / lines.length}%` }} />
+          ))}
+        </span>
       </div>
     </Window>
   );
@@ -576,12 +599,6 @@ function MapView({ area, center, radius, pins }: MapVisual) {
       icon="pin"
       title={area}
       layout="under"
-      tools={
-        <span className={s.zoom} aria-hidden="true">
-          <Icon name="plus" size={14} />
-          <Icon name="minus" size={14} />
-        </span>
-      }
       float={
         <Float className={s.mLegend} label="Places">
           <p className={s.fHead}>
@@ -631,6 +648,10 @@ function MapView({ area, center, radius, pins }: MapVisual) {
             {i + 1}
           </span>
         ))}
+        <span className={s.zoom} aria-hidden="true">
+          <Icon name="plus" size={13} />
+          <Icon name="minus" size={13} />
+        </span>
         <span className={s.scale} aria-hidden="true">
           <span />
         </span>
