@@ -44,16 +44,18 @@
   --env-tone: dark;
 }
 
-/* Index (Organic SEO): placeholder values, owned by the Organic SEO stream. */
+/* Index (Organic SEO): deep ink under a precise, cool light from the upper
+   right. Steel and ice, no warm spot: an engineering environment, set apart
+   from Dusk's indigo and peach. Owned by the Organic SEO stream. */
 .index {
-  --env-0: 10 14 24;
-  --env-1: 28 50 110;
-  --env-2: 88 128 200;
-  --env-3: 186 206 236;
-  --env-4: 230 236 246;
-  --env-5: 140 170 220;
-  --env-page: #08090c;
-  --env-ink: #f3f5f8;
-  --env-accent: 140 180 255;
+  --env-0: 6 9 15;
+  --env-1: 14 24 44;
+  --env-2: 34 56 96;
+  --env-3: 58 86 132;
+  --env-4: 96 122 160;
+  --env-5: 170 192 224;
+  --env-page: #06080c;
+  --env-ink: #eef2f8;
+  --env-accent: 168 200 255;
   --env-tone: dark;
 }
