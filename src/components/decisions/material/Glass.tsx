@@ -3,7 +3,7 @@ import { LiquidGlass } from "../chapters/LiquidGlass";
 import m from "./glass.module.css";
 
 /*
- * The Ascervon material, as one component (styles: ./glass.module.css).
+ * The house material, as one component (styles: ./glass.module.css).
  *
  *   <Glass tier="lens">…</Glass>    clear glass that bends the field behind it
  *                                   at the rim (Chromium; frost elsewhere).
