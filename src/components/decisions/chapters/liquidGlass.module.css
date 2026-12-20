@@ -46,8 +46,8 @@
 .fill {
   z-index: 0;
   background: var(--lg-tint);
-  -webkit-backdrop-filter: blur(var(--lg-frost)) brightness(1.06);
-  backdrop-filter: blur(var(--lg-frost)) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--lg-frost)) brightness(var(--lg-bright, 1.06)) saturate(var(--lg-sat, 1));
+  backdrop-filter: blur(var(--lg-frost)) brightness(var(--lg-bright, 1.06)) saturate(var(--lg-sat, 1));
 }
 /* The refracting rim: clear, and only across the bevel (the exact
    complement of the body's fade), so the body reads the raw backdrop just

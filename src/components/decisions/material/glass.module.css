@@ -1,0 +1,152 @@
+/*
+ * The Ascervon material: four tiers of glass, one light, one set of shadows
+ * and one set of motion tokens. See ./Glass.tsx for the API.
+ *
+ *   lens    clear glass that bends what is behind it at the rim (Chromium:
+ *           ../chapters/LiquidGlass.tsx's SVG displacement; elsewhere it
+ *           frosts). For captions and controls that float over a field.
+ *   frost   a frosted pane: the backdrop blurred, lifted and kept in hue.
+ *   slab    a deep tinted slab: nearly opaque, the environment's base in its
+ *           body, for large surfaces on plain ground or on a light field.
+ *   chip    a hairline chip: labels, counters, small controls.
+ *
+ * Every tier has the same anatomy:
+ *   - a specular rim, a 1px ring brightest toward the light (--m-light, an
+ *     angle; the light is above by default) and fading away from it;
+ *   - an inner top highlight just inside the rim;
+ *   - layered transparency: the body is a gradient of the tint, denser away
+ *     from the light;
+ *   - the environment's accent as illumination: a faint wash of
+ *     --env-accent along the lit edge;
+ *   - three shadows tinted by the environment (--env-shade): contact, mid and
+ *     ambient.
+ *
+ * Fallbacks: without backdrop-filter, lens and frost become slabs; with
+ * prefers-reduced-transparency every tier is solid; nothing here needs
+ * script, so the no-script page is finished.
+ *
+ * Never put opacity, filter, mask or clip-path on an ancestor of a lens or a
+ * frost: any of them cuts the backdrop the glass reads.
+ */
+
+/* ---- Tokens -------------------------------------------------------------- */
+.tokens,
+.lens,
+.frost,
+.slab,
+.chip {
+  /* Light: the angle the rim's brightest point faces (180deg: from above). */
+  --m-light: 180deg;
+  /* Shadows, tinted by the environment. */
+  --m-shade: var(--env-shade, 0 0 0);
+  --m-contact: 0 0 0 0.5px rgb(var(--m-shade) / 0.4), 0 1px 1px rgb(var(--m-shade) / 0.3);
+  --m-mid: 0 12px 24px -10px rgb(var(--m-shade) / 0.45);
+  --m-ambient: 0 56px 96px -36px rgb(var(--m-shade) / 0.6);
+  /* Motion: settle for arrivals, swift for responses, three durations. */
+  --m-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-swift: cubic-bezier(0.32, 0.72, 0, 1);
+  --m-quick: 240ms;
+  --m-base: 700ms;
+  --m-slow: 1100ms;
+}
+
+/* ---- The shared anatomy ---------------------------------------------------- */
+.frost,
+.slab,
+.chip {
+  position: relative;
+  isolation: auto;
+  border-radius: var(--m-r, 18px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--m-hi, 0.12)),
+    var(--m-contact),
+    var(--m-mid),
+    var(--m-ambient);
+}
+/* The specular rim: a 1px ring cut from one gradient, bright toward the light. */
+.frost::after,
+.slab::after,
+.chip::after,
+.lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--m-light), rgb(255 255 255 / var(--m-rim, 0.26)), rgb(255 255 255 / 0.08) 26%, rgb(255 255 255 / 0.04) 64%, rgb(255 255 255 / 0.07)),
+    linear-gradient(var(--m-light), rgb(var(--env-accent, 176 184 255) / 0.22), transparent 40%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* ---- lens --------------------------------------------------------------- */
+/* A className for ../chapters/LiquidGlass (refraction on). The pane does the
+   bending; this sets a clearer tint, a brighter rim and tinted shadows. */
+.lens {
+  --lg-tint: rgb(var(--env-0, 20 20 30) / 0.32);
+  --lg-frost: 22px;
+  --m-rim: 0.34;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    var(--m-contact),
+    var(--m-mid),
+    var(--m-ambient) !important;
+}
+
+/* ---- frost --------------------------------------------------------------- */
+.frost {
+  background: linear-gradient(var(--m-light), rgb(var(--env-0, 20 20 30) / 0.34), rgb(var(--env-0, 20 20 30) / 0.52));
+  -webkit-backdrop-filter: blur(26px) brightness(0.8) saturate(1.4);
+  backdrop-filter: blur(26px) brightness(0.8) saturate(1.4);
+}
+
+/* ---- slab ---------------------------------------------------------------- */
+/* The body: the environment's base, deepened, lit from the light's side, with
+   the accent pooled faintly along the lit edge. Opaque enough to stand on
+   plain ground. */
+.slab {
+  --m-hi: 0.1;
+  background:
+    linear-gradient(var(--m-light), rgb(var(--env-accent, 176 184 255) / 0.07), transparent 22%),
+    linear-gradient(var(--m-light), color-mix(in oklab, rgb(var(--env-0, 20 20 30)) 62%, #111216), color-mix(in oklab, rgb(var(--env-0, 20 20 30)) 30%, #0b0b0e));
+}
+
+/* ---- chip ---------------------------------------------------------------- */
+.chip {
+  --m-r: 999px;
+  --m-rim: 0.2;
+  --m-mid: 0 0 0 transparent;
+  --m-ambient: 0 0 0 transparent;
+  background: linear-gradient(var(--m-light), rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+}
+/* On a light ground the chip turns to ink. */
+.chip[data-tone="light"] {
+  --m-hi: 0.6;
+  background: linear-gradient(var(--m-light), rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.4));
+}
+.chip[data-tone="light"]::after {
+  background: linear-gradient(var(--m-light), rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.06));
+}
+
+/* ---- Fallbacks ------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .frost {
+    background: color-mix(in oklab, rgb(var(--env-0, 20 20 30)) 50%, #121318);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .frost,
+  .slab {
+    background: color-mix(in oklab, rgb(var(--env-0, 20 20 30)) 40%, #121318);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
