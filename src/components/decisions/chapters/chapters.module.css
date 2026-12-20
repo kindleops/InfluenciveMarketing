@@ -1006,6 +1006,11 @@
     margin: 0 -10px;
     padding: 40px 12px 44px;
   }
+  /* A narrower rim, so a window's title bar is clear of its light. */
+  .canvas,
+  .mCanvas {
+    --g-bevel: 9;
+  }
   .chapter[data-arch="immersive"] .canvas {
     --g-r: 0px;
     margin: 0;

@@ -259,7 +259,10 @@ function makeRenderer(
   gl.uniform3fv(U.lab, lab);
   gl.uniform1f(U.seed, o.seed);
   gl.uniform1f(U.flip, o.flip ? 1 : 0);
-  gl.uniform1f(U.bevel, o.bevel);
+  // A stylesheet may narrow the rim (--g-bevel, px, unitless), e.g. on a
+  // phone, where a window's title bar sits close to its top edge.
+  const cssBevel = parseFloat(cs.getPropertyValue("--g-bevel"));
+  gl.uniform1f(U.bevel, Number.isFinite(cssBevel) ? cssBevel : o.bevel);
   gl.uniform1f(U.disp, o.bend);
   gl.uniform1f(U.cap, o.cap);
 
