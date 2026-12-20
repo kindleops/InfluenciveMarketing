@@ -528,7 +528,9 @@
   width: 288px;
   padding: 14px 16px 12px;
   border-radius: 14px;
-  background: rgb(14 18 28 / 0.74);
+  /* Near-opaque: the node is a backdrop root (opacity, will-change), so the blur
+     below has nothing to sample and the body must hide the graph on its own. */
+  background: rgb(14 18 28 / 0.95);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
   box-shadow:

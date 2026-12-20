@@ -486,7 +486,8 @@ export function marksFor(beat: BeatKey, mode: Mode, fixed: boolean): Mark[] {
   const wide = mode === "wide";
   switch (beat) {
     case "crawl":
-      return fixed ? [] : [{ x: wide ? 0.78 : 0.3, y: wide ? 0.985 : 0.0, text: "Found in the sitemap only", tone: "warn" }];
+      // On a phone the orphan's own chip ("Sitemap only") says it, beside the node.
+      return fixed || !wide ? [] : [{ x: 0.78, y: 0.985, text: "Found in the sitemap only", tone: "warn" }];
     case "intent":
       return [{ x: wide ? 0.53 : 0.5, y: wide ? 0.9 : 0.94, text: "Not search targets" }];
     case "architecture":
