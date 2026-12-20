@@ -1,0 +1,59 @@
+/*
+ * Ascervon environments: the colour worlds the material system is lit by.
+ * An environment is a class on a section (or any ancestor of a Gradient and
+ * its glass). It sets:
+ *
+ *   --env-0…5     six sRGB triplets for the gradient field: a deep base and
+ *                 five soft spots (read by gradient/Gradient.tsx)
+ *   --env-page    the section's own ground behind the field (a colour)
+ *   --env-ink     primary text on that ground
+ *   --env-accent  one restrained accent triplet for hairlines, focus, glyphs
+ *   --env-tone    "dark" or "light", for components that switch treatment
+ *
+ * Ownership while three streams run in parallel: Terrain belongs to the Local
+ * SEO stream, Index to the Organic SEO stream, every other block to the
+ * material stream. Names and the variable set are the contract; values may
+ * be tuned by their owner.
+ */
+
+/* Dusk: deep indigo into soft peach, a lavender light. The approved default. */
+.dusk {
+  --env-0: 26 28 60;
+  --env-1: 62 76 176;
+  --env-2: 150 158 236;
+  --env-3: 244 176 148;
+  --env-4: 252 218 182;
+  --env-5: 222 212 252;
+  --env-page: #0b0b0f;
+  --env-ink: #f4f4f6;
+  --env-accent: 176 184 255;
+  --env-tone: dark;
+}
+
+/* Terrain (Local SEO): placeholder values, owned by the Local SEO stream. */
+.terrain {
+  --env-0: 14 22 22;
+  --env-1: 40 84 78;
+  --env-2: 120 160 140;
+  --env-3: 226 198 150;
+  --env-4: 240 226 196;
+  --env-5: 176 204 214;
+  --env-page: #0a0d0d;
+  --env-ink: #f2f4f2;
+  --env-accent: 150 214 190;
+  --env-tone: dark;
+}
+
+/* Index (Organic SEO): placeholder values, owned by the Organic SEO stream. */
+.index {
+  --env-0: 10 14 24;
+  --env-1: 28 50 110;
+  --env-2: 88 128 200;
+  --env-3: 186 206 236;
+  --env-4: 230 236 246;
+  --env-5: 140 170 220;
+  --env-page: #08090c;
+  --env-ink: #f3f5f8;
+  --env-accent: 140 180 255;
+  --env-tone: dark;
+}

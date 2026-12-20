@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
+import { Flagship } from "@/components/decisions/flagship/Flagship";
 import { Hero, firstSentence } from "@/components/decisions/page/Hero";
 import { Sheet } from "@/components/decisions/page/Interactive";
 import { Block, Editorial, Questions } from "@/components/decisions/page/Lower";
@@ -151,6 +152,12 @@ export default async function ComboLanding({ params }: Props) {
             label={demo.label}
           />
         </Hero>
+
+        <Flagship
+          service={c.service}
+          industry={c.industry}
+          identity={demo.identity}
+        />
 
         <PointerLight>
           {chapters ? (

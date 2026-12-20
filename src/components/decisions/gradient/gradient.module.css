@@ -17,12 +17,13 @@
  * up (it is soft everywhere); the grain keeps the surface crisp.
  */
 .root {
-  --g-0: 26 28 60;
-  --g-1: 62 76 176;
-  --g-2: 150 158 236;
-  --g-3: 244 176 148;
-  --g-4: 252 218 182;
-  --g-5: 222 212 252;
+  /* An environment (material/environments.module.css) on any ancestor sets --env-0…5; Dusk is the default. */
+  --g-0: var(--env-0, 26 28 60);
+  --g-1: var(--env-1, 62 76 176);
+  --g-2: var(--env-2, 150 158 236);
+  --g-3: var(--env-3, 244 176 148);
+  --g-4: var(--env-4, 252 218 182);
+  --g-5: var(--env-5, 222 212 252);
   --g-r: 20px;
   position: relative;
   border-radius: var(--g-r);
