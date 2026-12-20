@@ -606,7 +606,7 @@ function MapView({ area, center, radius, pins }: MapVisual) {
           </p>
           <ol className={s.mList} role="list">
             {pins.map((p, i) => (
-              <li key={p.label} style={v(i)} data-r="" data-out={p.outside ? "" : undefined}>
+              <li key={p.label} style={v(i)} data-r="" data-out={p.outside ? "" : undefined} data-i={i + 1} tabIndex={0}>
                 <span className={s.mNum} aria-hidden="true">
                   {i + 1}
                 </span>
@@ -640,7 +640,7 @@ function MapView({ area, center, radius, pins }: MapVisual) {
           <span className={s.bizLabel}>{center.label}</span>
         </span>
         {pins.map((p, i) => (
-          <span key={p.label} className={s.pin} data-out={p.outside ? "" : undefined} aria-hidden="true" style={{ ...v(i), left: `${p.x}%`, top: `${p.y}%` }}>
+          <span key={p.label} className={s.pin} data-out={p.outside ? "" : undefined} data-i={i + 1} aria-hidden="true" style={{ ...v(i), left: `${p.x}%`, top: `${p.y}%` }}>
             {i + 1}
           </span>
         ))}

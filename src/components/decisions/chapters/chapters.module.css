@@ -519,6 +519,11 @@
     grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr);
   }
 }
+/* The visuals' floating elements smoke deeper over a pale field. */
+.chapter[data-arch="daylight"] .visual {
+  --float-smoke: 0.66;
+  --float-dim: 0.34;
+}
 .chapter[data-arch="daylight"] .body p {
   color: var(--env-ink-2);
 }
