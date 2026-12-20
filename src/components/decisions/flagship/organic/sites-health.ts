@@ -19,7 +19,7 @@ export const dental: OrganicSite = {
     c11: { path: "/implants/cost", title: "What changes the cost of a dental implant" },
     c12: { path: "/implants/healing", title: "How long dental implants take to heal" },
     c13: { path: "/implants/bone-grafting", title: "Bone grafting before an implant" },
-    c21: { path: "/clear-aligners/cost", title: "Clear aligner cost and payment plans" },
+    c21: { path: "/clear-aligners/payment-plans", title: "Clear aligner cost and payment plans" },
     c22: { path: "/clear-aligners/vs-braces", title: "Clear aligners or braces?" },
     c23: { path: "/clear-aligners/wear-time", title: "How many hours a day aligners are worn" },
     c31: { path: "/general-dentistry/crown-cost", title: "Crown cost, with and without insurance" },
