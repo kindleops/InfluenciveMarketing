@@ -197,6 +197,10 @@
   --env-ink: #f2f3ef;
   --env-accent: 132 190 168;
   --env-tone: dark;
+  --env-shade: 6 16 14;
+  --env-em: #a7b9b2;
+  --env-ink-2: rgb(242 243 239 / 0.68);
+  --env-line: rgb(226 236 230 / 0.09);
 }
 
 /* Index (Organic SEO): placeholder values, owned by the Organic SEO stream. */
