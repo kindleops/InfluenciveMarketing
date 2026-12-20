@@ -17,7 +17,7 @@
 .root {
   --o-ink: #eef2f8;
   --o-ink-2: rgb(228 236 248 / 0.76);
-  --o-ink-3: rgb(214 226 244 / 0.62);
+  --o-ink-3: rgb(214 226 244 / 0.68);
   --o-line: rgb(200 216 240 / 0.1);
   --o-line-2: rgb(200 216 240 / 0.16);
   --o-accent: rgb(var(--env-accent));
@@ -835,6 +835,10 @@
 }
 
 /* The page under review: paper, in the ink. */
+.paper:focus-visible {
+  outline: 2px solid var(--o-accent);
+  outline-offset: 3px;
+}
 .paper {
   --p-ink: #16181d;
   --p-ink-2: rgb(22 24 29 / 0.74);
@@ -842,7 +846,9 @@
   position: relative;
   width: min(100%, 600px);
   max-height: 100%;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 22px 30px 20px;
   border-radius: 6px;
   color: var(--p-ink);
@@ -2051,8 +2057,6 @@ li[data-tone="ok"] .vFix {
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     padding: 6px var(--o-side) 6px 2px;
-    -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
-    mask: linear-gradient(90deg, #000 85%, transparent);
   }
   .tabs::-webkit-scrollbar {
     display: none;
@@ -2067,7 +2071,8 @@ li[data-tone="ok"] .vFix {
   }
   .stageCard {
     left: 0;
-    top: 21%;
+    top: 19%;
+    bottom: 10px;
     align-items: flex-start;
   }
   /* Every panel shares one grid cell, so the sheet is as tall as the

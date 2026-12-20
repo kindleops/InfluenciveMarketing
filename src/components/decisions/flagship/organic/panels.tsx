@@ -486,7 +486,7 @@ export function PaperDoc({ site, st }: P) {
   const v = st.version;
   const notes = site.revision.comments;
   return (
-    <div className={s.paper} data-v={v}>
+    <div className={s.paper} data-v={v} role="region" aria-label={`The page, ${VERSIONS[v].toLowerCase()}`} tabIndex={0}>
       <div className={s.paperTop}>
         <span className={s.paperMeta}>{site.host}{site.pages[site.revision.page].path}</span>
         <span className={s.paperState} data-v={v}>

@@ -60,7 +60,8 @@ test.describe("search engineering, server-rendered", () => {
       const site = SITES[industry];
       const res = await request.get(`/services/seo/${industry}`);
       expect(res.status()).toBe(200);
-      const html = await res.text();
+      // React separates adjacent text with empty comments.
+      const html = (await res.text()).replace(/<!-- -->/g, "");
       expect(html).toContain('id="search-engineering"');
       expect(html.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
       expect(html).toContain(esc(LABEL));
@@ -68,8 +69,8 @@ test.describe("search engineering, server-rendered", () => {
       expect(html).toContain(site.host);
       expect(site.host.endsWith(".example")).toBe(true);
       expect(html).toContain(esc(`From the first crawl to ${site.outcome}.`));
-      expect((html.match(/role="tab"/g) ?? []).length).toBe(BEATS.length);
-      expect((html.match(/role="tabpanel"/g) ?? []).length).toBeGreaterThanOrEqual(BEATS.length);
+      expect((html.match(/id="search-engineering-tab-\d+"[^>]*role="tab"|role="tab"[^>]*id="search-engineering-tab-\d+"/g) ?? []).length).toBe(BEATS.length);
+      expect((html.match(/id="search-engineering-panel-\d+"/g) ?? []).length).toBe(BEATS.length);
       for (const b of BEATS) {
         expect(html, b.key).toContain(esc(b.title));
         expect(html, b.key).toContain(esc(b.line(site)));
@@ -192,7 +193,8 @@ test.describe("search engineering in the browser", () => {
     await expect(stats).toContainText(String(Object.keys(SITES["dental-medical-practices"].pages).length));
     await tabs(page).nth(8).click();
     await expect(region(page)).toHaveAttribute("data-beat", "attribution");
-    await expect(page.locator('#search-engineering [data-node="goal"]')).toBeVisible();
+    await expect(page.locator('#search-engineering [data-node="goal"] button')).toBeVisible();
+    await expect(page.locator('#search-engineering [data-node="goal"]')).toHaveCSS("opacity", "1");
     await ctx.close();
   });
 
