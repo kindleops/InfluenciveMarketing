@@ -4,46 +4,25 @@
  * measured as a pane of glass tiles.
  *
  * The page is clean graphite. The colour lives in the visuals: each is a
- * gradient canvas (../gradient: a soft flowing field with grain) with one
- * compact liquid glass card floating on it, drawn by the canvas (a smoked
- * body that keeps the field's hue, a rim that bends it), and a small glass
- * figure from the card's data on its corner. Inside the cards everything
- * is monochrome, greys and white with hairline dividers; colour is kept for
- * small status signals (a green dot, an amber rule).
+ * gradient canvas (../gradient: a soft field that keeps flowing, under a
+ * static grain) with a window of liquid glass floating on it, drawn by the
+ * canvas, and one element of its own over the window's edge. The windows
+ * and what is in them are in visuals.module.css; this file lays out the
+ * chapters, the canvases and what gets measured.
  *
  * Motion: the server renders the finished frame. InView arms an element
  * below the fold (data-arm: lowered and dimmed, never hidden), then marks it
- * data-in and the entrance plays once: 300–700ms per motion, eased, each
- * visual finished within about 2.5s; the figure on the card's corner
- * arrives last. The only thing that keeps moving is the canvases' field,
- * slowly, and only while it is on screen (../gradient). With reduced
- * motion, or no script, nothing moves. The panes are never dimmed with
- * opacity (that would cut their backdrop): only their content is.
+ * data-in and the entrance plays once, each visual finished within about
+ * two seconds. The only thing that keeps moving is the canvases' field,
+ * and only while it is on screen (../gradient). With reduced motion, or no
+ * script, nothing moves. The panes are never dimmed with opacity (that
+ * would cut their backdrop): only their content is.
  */
 
 .section {
   --c-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --c-move: cubic-bezier(0.65, 0, 0.35, 1);
-  --c-t0: 260ms;
   --ink: #f7f8f8;
-  --ink-2: rgb(247 248 248 / 0.72);
-  --ink-3: rgb(247 248 248 / 0.65);
-  --hair: rgb(255 255 255 / 0.08);
-  --good: #8fcca8;
-  --hold: #d9b97c;
-  --stop: #e49a9a;
-  --info: #c9cbd1;
-  --tone: 201 203 209;
-  /* Parts inside a pane: no blur, barely there. */
-  --tile-bg: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.025));
-  --tile-edge:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  --tile-drop: 0 1px 2px rgb(0 0 0 / 0.25);
-  --well-bg: rgb(0 0 0 / 0.22);
-  --well-edge:
-    inset 0 1px 1px rgb(0 0 0 / 0.3),
-    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  --ink-2: rgb(247 248 248 / 0.78);
   position: relative;
   overflow: clip;
 }
@@ -179,11 +158,11 @@
   }
 }
 
-/* ---- The visual: a gradient canvas, a compact glass card on it ------------- */
-/* The canvas (../gradient) carries the colour; the card is a small, precise
-   object floating on it, with room on every side. */
+/* ---- The visual: a gradient canvas, a window of glass on it --------------- */
+/* The canvas (../gradient) carries the colour; the window (./Visuals.tsx,
+   visuals.module.css) is a small, precise object floating on it, with room
+   on every side for the element that floats over its edge. */
 .visual {
-  --lg-r: 18px;
   position: relative;
   min-width: 0;
 }
@@ -191,1805 +170,30 @@
   --g-r: 22px;
   display: grid;
   place-items: center;
-  min-height: 520px;
-  padding: clamp(48px, 5.5vw, 80px) clamp(24px, 4.5vw, 64px);
-}
-.card {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 448px);
-}
-.chapter[data-flip] .card {
-  width: min(100%, 456px);
-}
-
-/* The figure on the card's corner: smoked glass, one value and a line. */
-.chip {
-  position: absolute;
-  z-index: 2;
-  top: -44px;
-  right: -40px;
-  display: grid;
-  gap: 2px;
-  max-width: 232px;
-  padding: 11px 14px 12px;
-  border-radius: 14px;
-  color: var(--ink);
-  background: rgb(14 15 22 / 0.5);
-  -webkit-backdrop-filter: blur(18px) brightness(0.5) saturate(1.4);
-  backdrop-filter: blur(18px) brightness(0.5) saturate(1.4);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 0 0 1px rgb(255 255 255 / 0.09),
-    0 1px 1px rgb(0 0 0 / 0.3),
-    0 14px 32px -12px rgb(0 0 0 / 0.55);
-}
-.chapter[data-flip] .chip {
-  top: auto;
-  right: auto;
-  bottom: -44px;
-  left: -40px;
-}
-.chipValue {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9375rem;
-  font-weight: 560;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-.chipValue::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgb(var(--tone));
-  box-shadow: 0 0 0 3px rgb(var(--tone) / 0.16);
-}
-.chipLabel {
-  padding-left: 14px;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
-.panel {
-  container-type: inline-size;
-  color: var(--ink);
-}
-.visual .panel {
-  --lg-r: inherit;
-  z-index: 1;
-}
-.pc {
-  position: relative;
-}
-
-/* The bar: the visual's icon and title, its meta and an "Example" token. */
-.bar {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 14px;
-  min-height: 56px;
-  padding: 12px 16px 12px 14px;
-}
-.bar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--hair);
-}
-.barTitle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  font-size: 0.875rem;
-  font-weight: 560;
-  letter-spacing: -0.012em;
-  line-height: 1.35;
-  color: var(--ink);
-}
-.barIcon {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  color: var(--ink-2);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    inset 0 0 0 1px rgb(255 255 255 / 0.07);
-}
-.barMeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.75rem;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-
-/* ---- Small parts: tokens and beads ------------------------------------------ */
-/* A token: a quiet glass pill. With a status, the text stays neutral and
-   only a small dot carries the colour. */
-.example,
-.jTag,
-.stamp,
-.tTag,
-.yTag,
-.qSource,
-.cLabel,
-.gTone,
-.mCount {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 22px;
-  padding: 0 9px;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--ink-2);
-  background: rgb(255 255 255 / 0.05);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-}
-.stamp::before,
-.tTag::before,
-.gTone::before,
-.cLabel[data-tone]::before,
-.jStep[data-last] .jTag::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgb(var(--tone));
-}
-.section [data-tone="good"],
-.section [data-stamp="passes"],
-.section [data-stamp="fixed"] {
-  --tone: 143 204 168;
-}
-.section [data-tone="hold"],
-.section [data-stamp="held"] {
-  --tone: 217 185 124;
-}
-.section [data-tone="stop"],
-.section [data-stamp="not-allowed"] {
-  --tone: 228 154 154;
-}
-.section [data-tone="info"] {
-  --tone: 201 203 209;
-}
-
-/* A bead: a small neutral glass sphere, for numbers and nodes. */
-.jNode,
-.aNum,
-.mNum,
-.mPin,
-.tAvatar,
-.qIcon,
-.lOk,
-.lBad {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--ink);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.14),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 1px 2px rgb(0 0 0 / 0.35);
-}
-
-/* ---- The panel's entrance --------------------------------------------------- */
-/* The glass rises and settles; its content brightens. */
-.visual[data-arm] .panel {
-  transform: translateY(22px) scale(0.975);
-}
-.visual[data-arm] .pc {
-  opacity: 0.35;
-}
-.visual[data-in] .panel {
-  animation: cPanel 800ms var(--c-ease) both;
-}
-.visual[data-in] .pc {
-  animation: cDim 600ms ease-out 80ms both;
-}
-/* The figure on the corner arrives once the card has settled. */
-.visual[data-arm] .chip {
-  opacity: 0.2;
-  transform: translateY(10px) scale(0.96);
-}
-.visual[data-in] .chip {
-  animation: cChip 650ms var(--c-ease) 620ms both;
-}
-@keyframes cChip {
-  from {
-    opacity: 0.2;
-    transform: translateY(10px) scale(0.96);
-  }
-}
-@keyframes cPanel {
-  from {
-    transform: translateY(22px) scale(0.975);
-  }
-}
-@keyframes cLift {
-  from {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-}
-@keyframes cDim {
-  from {
-    opacity: 0.35;
-  }
-}
-
-/* ---- Inline runs ---------------------------------------------------------- */
-.del {
-  color: var(--stop);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 1.5px;
-}
-.ins {
-  padding: 1px 3px;
-  border-radius: 5px;
-  text-decoration: none;
-  color: #f4f6f5;
-  background: linear-gradient(rgb(143 204 168 / 0.12), rgb(143 204 168 / 0.12)), rgb(15 15 16 / 0.36);
-  box-shadow: inset 0 -1.5px 0 rgb(143 204 168 / 0.28);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-.hi {
-  padding: 1px 3px;
-  border-radius: 4px;
-  color: #fff;
-  background: linear-gradient(rgb(255 255 255 / 0.077), rgb(255 255 255 / 0.077)), rgb(16 16 17 / 0.3);
-  box-shadow: inset 0 -1.5px 0 rgb(255 255 255 / 0.175);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-.hiN {
-  margin-left: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 0;
-  color: #c9cbd1;
-}
-
-/* ---- journey -------------------------------------------------------------- */
-.jBody {
-  padding: 10px 14px 14px;
-}
-.jSteps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.jStep {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 4px 14px;
-  align-items: start;
-  padding: 13px 12px;
-  border-radius: 18px;
-}
-/* The rail: one segment from each node to the next, lit in turn. */
-.jStep:not(:last-child)::before,
-.jStep:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 25px;
-  top: 34px;
-  width: 2px;
-  height: calc(100% - 20px);
-  border-radius: 2px;
-}
-.jStep:not(:last-child)::before {
-  background: rgb(255 255 255 / 0.1);
-}
-.jStep:not(:last-child)::after {
-  transform-origin: top;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
-}
-/* A node: a hollow ring on the rail; the last one filled. */
-.jNode {
-  justify-self: center;
-  width: 11px;
-  height: 11px;
-  margin-top: 5px;
-  background: #1c1d20;
-  box-shadow:
-    inset 0 0 0 1.5px rgb(255 255 255 / 0.55),
-    0 0 0 4px rgb(255 255 255 / 0.03);
-}
-.jStep[data-last] {
-  background: var(--tile-bg);
-  box-shadow: var(--tile-edge);
-}
-.jStep[data-last] .jNode {
-  width: 13px;
-  height: 13px;
-  margin-top: 4px;
-  background: var(--ink);
-  box-shadow:
-    0 0 0 4px rgb(255 255 255 / 0.07),
-    0 0 0 5px rgb(255 255 255 / 0.04);
-}
-.jText {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.jText b {
-  font-size: 0.9375rem;
-  font-weight: 580;
-  letter-spacing: -0.005em;
-  line-height: 1.35;
-}
-.jText span {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.jTag {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.jStep[data-last] .jTag {
-  --tone: 201 203 209;
-}
-@container (max-width: 400px) {
-  .jStep {
-    grid-template-columns: 24px minmax(0, 1fr);
-    padding-inline: 8px;
-  }
-  .jStep:not(:last-child)::before,
-  .jStep:not(:last-child)::after {
-    left: 19px;
-  }
-  .jTag {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-/* A light runs down the rail; each node lights as it arrives. */
-.visual[data-in] .jStep {
-  --at: calc(var(--c-t0) + var(--d) * 300ms);
-}
-.visual[data-in] .jStep::after {
-  animation: cDrawY 300ms var(--c-move) both;
-  animation-delay: var(--at);
-}
-.visual[data-in] .jNode {
-  animation: cNode 500ms var(--c-ease) both;
-  animation-delay: var(--at);
-}
-.visual[data-in] .jText,
-.visual[data-in] .jTag {
-  animation: cDim 450ms ease-out both;
-  animation-delay: var(--at);
-}
-@keyframes cDrawY {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes cNode {
-  0% {
-    filter: grayscale(1) brightness(0.6);
-    transform: scale(0.8);
-  }
-  45% {
-    transform: scale(1.35);
-  }
-}
-
-/* ---- compare -------------------------------------------------------------- */
-.cPanes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding: 14px 14px 0;
-}
-.cPane {
-  position: relative;
-  min-width: 0;
-  padding: 16px 18px 18px;
-  border-radius: 18px;
-}
-.cPane[data-side="before"] {
-  background: var(--well-bg);
-  box-shadow: var(--well-edge);
-}
-.cPane[data-side="after"] {
-  overflow: hidden;
-  background:
-    radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / 0.045), transparent 70%),
-    var(--tile-bg);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.14),
-    inset 0 0 0 1px rgb(255 255 255 / 0.22),
-    0 14px 30px -18px rgb(0 0 0 / 0.6);
-}
-.cLabel {
-  margin: 0 0 12px;
-}
-.cPane[data-side="before"] .cLabel {
-  color: var(--ink-3);
-}
-.cPane[data-side="after"] .cLabel {
-  --tone: 201 203 209;
-  color: color-mix(in srgb, rgb(var(--tone)) 60%, #fff);
-  background:
-    radial-gradient(90% 130% at 50% 120%, rgb(var(--tone) / 0.18), transparent 72%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025)),
-    rgb(13 13 14 / 0.42);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 0 0 1px rgb(var(--tone) / 0.3);
-}
-.cPane[data-side="after"] .cLabel::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgb(var(--tone));
-  box-shadow: none;
-}
-.cTitle {
-  margin: 0 0 8px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.35;
-}
-.cPane[data-side="after"] .cText {
-  color: rgb(244 245 247 / 0.9);
-}
-.cPane[data-side="before"] .cTitle {
-  color: rgb(244 245 247 / 0.82);
-}
-.cText {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-.cSweep {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(180deg, transparent, #fff 30%, #fff 70%, transparent);
-  box-shadow: none;
-}
-.cNote {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 14px 20px 16px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.cNote::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: var(--good);
-  box-shadow: none;
-}
-.cPanes:last-child {
-  padding-bottom: 14px;
-}
-@container (max-width: 480px) {
-  .cPanes {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 10px 10px 0;
-  }
-  .cPanes:last-child {
-    padding-bottom: 10px;
-  }
-}
-/* The old wording is struck through, then a light sweeps the new one in. */
-.visual[data-in] .cPane[data-side="before"] .del {
-  animation: cStrike 450ms var(--c-ease) calc(var(--c-t0) + 120ms) both;
-}
-.visual[data-in] .cSweep {
-  animation: cSweep 750ms var(--c-move) calc(var(--c-t0) + 600ms) both;
-}
-.visual[data-in] .cAfter {
-  animation: cWipe 750ms var(--c-move) calc(var(--c-t0) + 600ms) both;
-}
-.visual[data-in] .cAfter .ins {
-  animation: cGlowIn 600ms ease-out calc(var(--c-t0) + 1300ms) both;
-}
-.visual[data-in] .cNote {
-  animation: cLift 450ms var(--c-ease) calc(var(--c-t0) + 1500ms) both;
-}
-@keyframes cStrike {
-  from {
-    background-size: 0 1.5px;
-  }
-}
-@keyframes cSweep {
-  0% {
-    left: 0;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    left: calc(100% - 2px);
-    opacity: 0;
-  }
-}
-@keyframes cWipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes cGlowIn {
-  from {
-    background: rgb(143 204 168 / 0.4);
-    box-shadow: none;
-  }
-}
-
-/* ---- rulebook ------------------------------------------------------------- */
-.rSource {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 14px 20px 0;
-  font-size: 0.75rem;
-  color: var(--ink-3);
-}
-.rSource::before {
-  content: "";
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background:
-    linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6)) no-repeat 50% 40% / 6px 1px,
-    linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6)) no-repeat 50% 65% / 6px 1px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
-}
-.panel .rList {
-  margin: 8px 20px 0;
-  padding: 0;
-  list-style: none;
-}
-.rRow {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 0;
-}
-.rRow + .rRow::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--hair);
-}
-.rText {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.rText b {
-  font-size: 0.9375rem;
-  font-weight: 560;
-  letter-spacing: -0.005em;
-  line-height: 1.4;
-}
-.rText span {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.stamp {
-  font-weight: 500;
-}
-.rFoot {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  padding: 14px 20px 16px;
-  border-top: 1px solid var(--hair);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.rMeter {
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.08);
-}
-.rMeter span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  transform-origin: left;
-  background: rgb(255 255 255 / 0.7);
-}
-@container (max-width: 380px) {
-  .rRow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .stamp {
-    justify-self: start;
-  }
-}
-/* Rules come in; then each is stamped, one after the other. */
-.visual[data-in] .rRow {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 90ms);
-}
-.visual[data-in] .stamp {
-  animation: cStamp 460ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 380ms + var(--d) * 230ms);
-}
-.visual[data-in] .rMeter span {
-  animation: cGrowX 700ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 380ms);
-}
-@keyframes cStamp {
-  0% {
-    opacity: 0.2;
-    transform: scale(1.45);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.96);
-    box-shadow:
-      inset 0 0 0 1px rgb(var(--tone) / 0.6);
-  }
-}
-@keyframes cGrowX {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-/* ---- annotate ------------------------------------------------------------- */
-.aBody {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 10px;
-  padding: 14px;
-}
-.aDoc {
-  min-width: 0;
-  padding: 18px 20px 20px;
-  border-radius: 18px;
-  background: var(--well-bg);
-  box-shadow: var(--well-edge);
-}
-.aH {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.35;
-}
-.aP {
-  margin: 10px 0 0;
-  font-size: 0.875rem;
-  line-height: 1.75;
-  color: rgb(244 245 247 / 0.85);
-}
-.panel .aNotes {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.aNote {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 10px;
-  padding: 12px 13px 13px;
-  border-radius: 16px;
-  background:
-    radial-gradient(80% 70% at 0% 0%, rgb(255 255 255 / 0.049), transparent 70%),
-    var(--tile-bg);
-  box-shadow:
-    var(--tile-edge),
-    var(--tile-drop);
-}
-.aNote > span:last-child {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.aNote b {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: #e6e7ea;
-}
-.aNote b + span {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.aNum {
-  width: 22px;
-  height: 22px;
-}
-@container (max-width: 520px) {
-  .aBody {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 10px;
-  }
-}
-/* Each phrase is marked, then its note arrives in the margin. */
-.visual[data-in] .hi {
-  animation: cMark 500ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 340ms);
-}
-.visual[data-in] .aNote {
-  animation: cSlide 500ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + (var(--d) + 1) * 340ms + 160ms);
-}
-@keyframes cMark {
-  from {
-    background-size: 0 100%;
-  }
-}
-@keyframes cSlide {
-  from {
-    opacity: 0.3;
-    transform: translateX(14px);
-  }
-}
-
-/* ---- route ---------------------------------------------------------------- */
-.gWrap {
-  padding: 22px 18px 22px;
-}
-.graph {
-  --gap: 44px;
-  --row: 10px;
-  --g-line: rgb(255 255 255 / 0.18);
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.3fr);
-  column-gap: var(--gap);
-  align-items: center;
-}
-/* Sources stretch to the outcomes' height, so the two columns read as rows. */
-.gSources {
-  align-self: stretch;
-}
-.gHead {
-  margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.gHead[data-col="hub"] {
-  text-align: center;
-}
-.gSources,
-.gOuts {
-  display: grid;
-  grid-auto-rows: 1fr;
-  row-gap: var(--row);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.gSrc,
-.gOut {
-  position: relative;
-  min-width: 0;
-  border-radius: 12px;
-  background: var(--tile-bg);
-  box-shadow: var(--tile-edge);
-}
-.gSrc {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 12px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--ink);
-}
-/* Connectors: a stub from each node, and a bus joining a column's stubs. */
-.gSrc::after,
-.gOut::before,
-.gHub::before,
-.gHub::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: calc(var(--gap) / 2);
-  height: 1px;
-  background: var(--g-line);
-  transform-origin: left;
-}
-.gSrc::after {
-  left: 100%;
-}
-.gHub::before {
-  right: 100%;
-}
-.gHub::after {
-  left: 100%;
-}
-.gOut::before {
-  right: 100%;
-}
-.gSrc:not(:last-child)::before,
-.gOut:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 1px;
-  height: calc(100% + var(--row));
-  background: var(--g-line);
-  transform-origin: top;
-}
-.gSrc:not(:last-child)::before {
-  left: calc(100% + var(--gap) / 2);
-}
-.gOut:not(:last-child)::after {
-  left: calc(var(--gap) / -2 - 1px);
-}
-.gHub {
-  position: relative;
-  display: grid;
-  gap: 5px;
-  padding: 18px 14px 18px;
-  border-radius: 16px;
-  text-align: center;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.045));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    0 14px 30px -14px rgb(0 0 0 / 0.7);
-}
-.gHub b {
-  font-size: 0.9375rem;
-  font-weight: 560;
-  letter-spacing: -0.005em;
-  line-height: 1.3;
-}
-.gHub span {
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-.gOut {
-  display: grid;
-  gap: 4px;
-  padding: 10px 12px 11px;
-}
-.gOutHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
-}
-.gOutHead b {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.gTone {
-  min-height: 20px;
-  padding: 0 8px;
-}
-.gOutLine {
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-/* Narrow: sources over the decision over the outcomes, joined top to bottom. */
-@container (max-width: 540px) {
-  .gWrap {
-    padding: 18px 14px;
-  }
-  .gHead {
-    display: none;
-  }
-  .graph {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .gSources {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-  .gSrc {
-    padding: 8px 12px;
-    border-radius: 999px;
-  }
-  .gSrc::after,
-  .gOut::before,
-  .gSrc:not(:last-child)::before,
-  .gOut:not(:last-child)::after {
-    content: none;
-  }
-  .gHub {
-    margin: 28px 0;
-  }
-  .gHub::before,
-  .gHub::after {
-    left: 50%;
-    right: auto;
-    top: auto;
-    width: 1px;
-    height: 28px;
-    transform-origin: top;
-  }
-  .gHub::before {
-    bottom: 100%;
-  }
-  .gHub::after {
-    top: 100%;
-  }
-}
-/* The pulse: in from the sources, through the decision, out to each outcome. */
-.visual[data-in] .gSrc {
-  animation: cLift 400ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 70ms);
-}
-.visual[data-in] .gSrc::after {
-  animation: cPulseX 320ms var(--c-move) both;
-  animation-delay: calc(var(--c-t0) + 260ms + var(--d) * 70ms);
-}
-.visual[data-in] .gSrc::before {
-  animation: cPulseY 320ms var(--c-move) calc(var(--c-t0) + 520ms) both;
-}
-.visual[data-in] .gHub::before {
-  animation: cPulseX 260ms var(--c-move) calc(var(--c-t0) + 760ms) both;
-}
-.visual[data-in] .gHub {
-  animation: cHub 600ms var(--c-ease) calc(var(--c-t0) + 900ms) both;
-}
-.visual[data-in] .gHub::after {
-  animation: cPulseX 260ms var(--c-move) calc(var(--c-t0) + 1180ms) both;
-}
-.visual[data-in] .gOut::after {
-  animation: cPulseY 320ms var(--c-move) calc(var(--c-t0) + 1380ms) both;
-}
-.visual[data-in] .gOut::before {
-  animation: cPulseX 300ms var(--c-move) both;
-  animation-delay: calc(var(--c-t0) + 1440ms + var(--d) * 90ms);
-}
-.visual[data-in] .gOut {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 1600ms + var(--d) * 110ms);
-}
-@container (max-width: 540px) {
-  .visual[data-in] .gHub::before,
-  .visual[data-in] .gHub::after {
-    animation-name: cPulseY;
-  }
-}
-@keyframes cPulseX {
-  0% {
-    transform: scaleX(0);
-    background: #fff;
-    box-shadow: none;
-  }
-  70% {
-    background: #f2f3f5;
-    box-shadow: none;
-  }
-}
-@keyframes cPulseY {
-  0% {
-    transform: scaleY(0);
-    background: #fff;
-    box-shadow: none;
-  }
-  70% {
-    background: #f2f3f5;
-    box-shadow: none;
-  }
-}
-@keyframes cHub {
-  0% {
-    transform: scale(0.96);
-    filter: brightness(0.7);
-  }
-  50% {
-    transform: scale(1.03);
-    filter: brightness(1.25);
-  }
-}
-
-/* ---- map ------------------------------------------------------------------ */
-.mapWrap {
-  display: grid;
-}
-.mMap {
-  position: relative;
-  margin: 14px 14px 0;
-  aspect-ratio: 100 / 64;
-  border-radius: 18px;
-  overflow: hidden;
-  background:
-    radial-gradient(40% 55% at var(--mcx, 50%) var(--mcy, 50%), rgb(255 255 255 / 0.035), transparent 75%),
-    rgb(0 0 0 / 0.32);
-  box-shadow: var(--well-edge);
-}
-.mStreets {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.mStreet {
-  stroke: rgb(255 255 255 / 0.045);
-  stroke-width: 0.25;
-}
-.mAvenue {
-  stroke: rgb(255 255 255 / 0.13);
-  stroke-width: 0.5;
-}
-.mRiver {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.063);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-.mPark {
-  fill: rgb(255 255 255 / 0.03);
-  stroke: rgb(255 255 255 / 0.08);
-  stroke-width: 0.25;
-}
-.mRingFill {
-  fill: rgb(255 255 255 / 0.03);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.mRing {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.42);
-  stroke-width: 0.3;
-  stroke-dasharray: 100;
-}
-.mCenter {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  transform: translate(-50%, -9px);
-}
-.mCenterDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow:
-    0 0 0 4px rgb(255 255 255 / 0.1),
-    0 0 0 5px rgb(255 255 255 / 0.06);
-}
-.mCenterLabel {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--ink);
-  background: rgb(28 29 32 / 0.92);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    inset 0 0 0 1px rgb(255 255 255 / 0.12),
-    0 6px 16px -6px rgb(0 0 0 / 0.8);
-}
-.mPin {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  transform: translate(-50%, -50%);
-}
-.panel .mLegend {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 24px;
-  padding: 10px 18px 12px;
-  list-style: none;
-}
-.mLegend li {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 12px;
-  padding: 11px 4px 10px;
-  border-top: 1px solid var(--hair);
-}
-.mLegend li > span:last-child {
-  display: grid;
-  gap: 2px;
-}
-.mLegend b {
-  font-size: 0.8125rem;
-  font-weight: 560;
-}
-.mLegend b + span {
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-.mNum {
-  width: 22px;
-  height: 22px;
-}
-/* Inside the ring: solid white numerals. Outside it: hollow. */
-.mNum,
-.mPin {
-  color: #111214;
-  background: var(--ink);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
-}
-.mLegend li[data-out] .mNum,
-.mPin[data-out] {
-  color: var(--ink-2);
-  background: rgb(20 21 23 / 0.9);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
-}
-@container (max-width: 420px) {
-  .mMap {
-    margin: 10px 10px 0;
-  }
-  .panel .mLegend {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 10px;
-  }
-}
-/* The ring draws round the business; then the places light, one by one. */
-.visual[data-in] .mCenter {
-  animation: cDim 450ms ease-out var(--c-t0) both;
-}
-.visual[data-in] .mRing {
-  animation: cRing 900ms var(--c-move) calc(var(--c-t0) + 150ms) both;
-}
-.visual[data-in] .mRingFill {
-  animation: cRingFill 900ms var(--c-ease) calc(var(--c-t0) + 150ms) both;
-}
-.visual[data-in] .mPin {
-  animation: cPin 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 950ms + var(--d) * 150ms);
-}
-.visual[data-in] .mLegend li {
-  animation: cDim 450ms ease-out both;
-  animation-delay: calc(var(--c-t0) + 950ms + var(--d) * 150ms);
-}
-@keyframes cRing {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes cRingFill {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-@keyframes cPin {
-  0% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(0.5);
-  }
-  60% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.2);
-  }
-}
-
-/* ---- thread --------------------------------------------------------------- */
-.panel .tList {
-  display: grid;
-  margin: 0;
-  padding: 2px 18px 6px;
-  list-style: none;
-}
-.tCard {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: start;
-  padding: 14px 0;
-}
-.tCard + .tCard {
-  border-top: 1px solid var(--hair);
-}
-.tAvatar {
-  width: 32px;
-  height: 32px;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-.tMain {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-.tHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-}
-.tHead b {
-  font-size: 0.8125rem;
-  font-weight: 560;
-}
-.tWhen {
-  font-size: 0.75rem;
-  color: var(--ink-3);
-}
-.tText {
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-@container (max-width: 420px) {
-  .panel .tList {
-    padding: 0 14px 4px;
-  }
-  .tCard {
-    grid-template-columns: 34px minmax(0, 1fr);
-  }
-  .tTag {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-/* Each message arrives in turn. */
-.visual[data-in] .tCard {
-  animation: cArrive 500ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 280ms);
-}
-@keyframes cArrive {
-  from {
-    opacity: 0.3;
-    transform: translateY(16px) scale(0.98);
-  }
-}
-
-/* ---- query ---------------------------------------------------------------- */
-.qBox {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 16px 0;
-  padding: 8px 18px 8px 8px;
-  border-radius: 999px;
-  background:
-    radial-gradient(80% 120% at 0% 50%, rgb(255 255 255 / 0.056), transparent 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    inset 0 0 0 1px rgb(255 255 255 / 0.3),
-    0 0 0 5px rgb(255 255 255 / 0.028),
-    0 14px 30px -16px rgb(0 0 0 / 0.9);
-}
-.qBox[data-surface="assistant"] {
-  border-radius: 22px;
-  background:
-    radial-gradient(80% 140% at 0% 50%, rgb(255 255 255 / 0.07), transparent 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
-}
-.qIcon {
-  width: 32px;
-  height: 32px;
-  color: #fff;
-}
-.qBox[data-surface="assistant"] .qIcon {
-}
-.qType {
-  position: relative;
-  min-width: 0;
-}
-.qText {
-  display: inline-block;
-  max-width: 100%;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.qCaret {
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 100%;
-  width: 2px;
-  margin-left: 2px;
-  border-radius: 1px;
-  background: var(--ink);
-  box-shadow: none;
-  opacity: 0;
-}
-.qAnswer {
-  margin: 16px 22px 0;
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-.panel .qCards {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 14px 16px 16px;
-  list-style: none;
-}
-.qCard {
-  display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--tile-bg);
-  box-shadow: var(--tile-edge);
-}
-.qCard b {
-  font-size: 0.875rem;
-  font-weight: 560;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.qCard > span:not(.qSource) {
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.qSource {
-  justify-self: start;
-  margin-top: 6px;
-  min-height: 22px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-/* The practice's own result: the one raised card, with a hairline that
-   catches the light. */
-.qCard[data-own] {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.04));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 0 0 1px rgb(255 255 255 / 0.16),
-    0 12px 28px -14px rgb(0 0 0 / 0.7);
-}
-.qCard[data-own] .qSource {
-  color: var(--ink);
-  background: rgb(255 255 255 / 0.09);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
-}
-/* The query types itself; the answer and its sources follow. */
-.visual[data-in] .qText {
-  animation: cType calc(var(--chars) * 24ms) steps(var(--chars), end) var(--c-t0) both;
-}
-.visual[data-in] .qCaret {
-  animation:
-    cCaretMove calc(var(--chars) * 24ms) steps(var(--chars), end) var(--c-t0) both,
-    cCaret calc(var(--chars) * 24ms + 500ms) linear var(--c-t0) both;
-}
-.visual[data-in] .qAnswer {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--chars) * 24ms + 150ms);
-}
-.visual[data-in] .qCard {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--chars) * 24ms + 320ms + var(--d) * 140ms);
-}
-@keyframes cType {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes cCaretMove {
-  from {
-    left: 0;
-  }
-  to {
-    left: 100%;
-  }
-}
-@keyframes cCaret {
-  0%,
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* ---- ledger --------------------------------------------------------------- */
-.lTable {
-  width: calc(100% - 16px);
-  margin: 4px 8px 0;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.8125rem;
-}
-.lTable thead th {
-  padding: 14px 12px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-align: right;
-  color: var(--ink-3);
-  border-bottom: 1px solid var(--hair);
-}
-.lTable thead th:first-child {
-  padding-left: 16px;
-  text-align: left;
-}
-.lRow > * {
-  padding: 12px;
-  vertical-align: top;
-}
-.lRow + .lRow > * {
-  border-top: 1px solid rgb(255 255 255 / 0.06);
-}
-.lRow th {
-  padding-left: 16px;
-  font-weight: 500;
-  line-height: 1.45;
-  text-align: left;
-}
-.lRow td {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--ink-2);
-}
-.lRow td.lMark {
-  width: 34px;
-  padding-right: 14px;
-}
-.lOk,
-.lBad {
-  width: 20px;
-  height: 20px;
-  background: none;
-}
-.lOk {
-  color: var(--good);
-  box-shadow: none;
-}
-.lBad {
-  color: var(--hold);
-  box-shadow: inset 0 0 0 1.25px rgb(217 185 124 / 0.55);
-}
-.lOk path {
-  stroke-dasharray: 10;
-}
-.lRow[data-flag] th {
-  box-shadow: inset 2px 0 0 var(--hold);
-}
-.lRow[data-flag] td {
-  color: var(--ink);
-}
-.lFlag {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--hold);
-}
-.lResult {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 14px 20px 16px;
-  border-top: 1px solid var(--hair);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-.lResult::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hold);
-}
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-/* Narrow: each line item over its two amounts. */
-@container (max-width: 460px) {
-  .lTable {
-    width: 100%;
-    margin: 0;
-  }
-  .lTable thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-  .lRow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22px;
-    column-gap: 12px;
-    padding: 12px 14px 12px 16px;
-  }
-  .lRow + .lRow {
-    border-top: 1px solid rgb(255 255 255 / 0.06);
-  }
-  .lRow > *,
-  .lRow + .lRow > *,
-  .lRow[data-flag] > * {
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-  .lRow[data-flag] {
-    box-shadow: inset 2px 0 0 var(--hold);
-  }
-  .lRow[data-flag] th {
-    box-shadow: none;
-  }
-  .lRow th {
-    grid-column: 1 / -1;
-    padding: 0 0 6px;
-  }
-  .lRow td {
-    display: grid;
-    align-content: start;
-    gap: 1px;
-    text-align: left;
-    white-space: normal;
-  }
-  .lRow td[data-col]::before {
-    content: attr(data-col);
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    color: var(--ink-3);
-  }
-  .lRow td.lMark {
-    width: auto;
-    padding: 0;
-    align-self: end;
-  }
-}
-/* Lines settle in; each match is ticked; the mismatch lights. */
-.visual[data-in] .lRow {
-  animation: cLift 400ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 80ms);
-}
-.visual[data-in] .lOk path {
-  animation: cTick 320ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 420ms + var(--d) * 170ms);
-}
-.visual[data-in] .lOk {
-  animation: cDim 320ms ease-out both;
-  animation-delay: calc(var(--c-t0) + 420ms + var(--d) * 170ms);
-}
-.visual[data-in] .lRow[data-flag] .lBad {
-  animation: cFlag 700ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 420ms + var(--d) * 170ms);
-}
-.visual[data-in] .lRow[data-flag] .lFlag {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 520ms + var(--d) * 170ms);
-}
-.visual[data-in] .lResult {
-  animation: cLift 450ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + 520ms + var(--n) * 170ms);
-}
-@keyframes cTick {
-  from {
-    stroke-dashoffset: 10;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes cFlag {
-  0% {
-    opacity: 0.3;
-    transform: scale(0.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25);
-    box-shadow: none;
-  }
-}
-
-/* ---- layers --------------------------------------------------------------- */
-.yStack {
-  position: relative;
-  padding: 4px 18px 8px;
-}
-.yList {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Each layer a row: a mono index, its name and what it does, a tag. */
-.yLayer {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  gap: 4px 14px;
-  align-items: center;
-  padding: 13px 0;
-}
-.yLayer + .yLayer {
-  border-top: 1px solid var(--hair);
-}
-.yIdx {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--ink-3);
-}
-.yText {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.yText b {
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.yText span {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.yTag {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--info);
-}
-.yScan {
-  position: absolute;
-  z-index: 2;
-  left: 8px;
-  right: 8px;
-  top: 12px;
-  height: 2px;
-  border-radius: 2px;
-  pointer-events: none;
-  opacity: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4) 30%, rgb(255 255 255 / 0.4) 70%, transparent);
-}
-@container (max-width: 400px) {
-  .yStack {
-    padding: 2px 14px 6px;
-  }
-  .yLayer {
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 4px 12px;
-  }
-  .yTag {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-/* The stack closes up from an exploded view, then a light scans down it, lighting each layer as it passes. */
-.visual[data-in] .yLayer {
-  --at: calc(var(--c-t0) + 520ms + var(--d) / max(1, var(--n) - 1) * 1000ms);
-  animation: cSettle 600ms var(--c-ease) both;
-  animation-delay: calc(var(--c-t0) + var(--d) * 30ms);
-}
-.visual[data-in] .yScan {
-  animation: cScan 1100ms var(--c-move) calc(var(--c-t0) + 460ms) both;
-}
-.visual[data-in] .yIdx,
-.visual[data-in] .yText b,
-.visual[data-in] .yTag {
-  animation: cDim 400ms ease-out both;
-  animation-delay: var(--at);
-}
-@keyframes cSettle {
-  from {
-    opacity: 0.35;
-    transform: translateY(calc((var(--d) - (var(--n) - 1) / 2) * 12px));
-  }
-}
-@keyframes cScan {
-  0% {
-    top: 12px;
-    opacity: 0;
-  }
-  10%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    top: calc(100% - 14px);
-    opacity: 0;
-  }
+  min-height: 540px;
+  padding: clamp(56px, 6vw, 88px) clamp(24px, 4.5vw, 64px);
+}
+/* The wide windows take more of the row, and more of the canvas. */
+@media (min-width: 901px) {
+  .chapter:is([data-visual="ledger"], [data-visual="route"], [data-visual="annotate"], [data-visual="map"]) {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+  .chapter[data-flip]:is([data-visual="ledger"], [data-visual="route"], [data-visual="annotate"], [data-visual="map"]) {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  }
+}
+.chapter[data-visual="ledger"] .canvas,
+.chapter[data-visual="route"] .canvas,
+.chapter[data-visual="annotate"] .canvas,
+.chapter[data-visual="map"] .canvas {
+  padding-inline: clamp(20px, 2.6vw, 40px);
 }
 
 /* ---- What we measure -------------------------------------------------------- */
+/* A pane of glass on its own canvas: a header, then numbered tiles, each a
+   faint vibrant fill with a lit top edge, its numeral large and white, a
+   small mark (decoration) in a glass well beside it. */
 .mWrap {
-  --lg-r: 22px;
   position: relative;
   margin-top: clamp(112px, 12vw, 184px);
 }
@@ -1998,63 +202,124 @@
   padding: clamp(44px, 5.5vw, 80px) clamp(20px, 5.5vw, 80px);
 }
 .mWrap .measures {
-  --lg-r: inherit;
+  --lg-r: 20px;
   z-index: 1;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.35),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 14px 28px -12px rgb(0 0 0 / 0.45),
+    0 60px 96px -40px rgb(0 0 0 / 0.6);
 }
 .measures {
   container-type: inline-size;
   color: var(--ink);
+  font-feature-settings: "tnum", "cv11", "ss01";
 }
 .mInner {
-  padding: clamp(22px, 3vw, 36px);
+  padding: 10px 10px 10px;
 }
 .mHead {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 8px 12px 8px;
+}
+.mApp {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.3);
 }
 .mTitle {
   margin: 0;
-  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
-  font-weight: 560;
-  letter-spacing: -0.028em;
-  line-height: 1.15;
+  font-size: 0.9375rem;
+  font-weight: 590;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
 }
 .mCount {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 7px;
   font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgb(247 248 248 / 0.9);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
 }
 .mRows {
   display: grid;
-  grid-template-columns: repeat(var(--mc, 4), minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .mRows li {
   position: relative;
+  grid-column: span var(--span, 3);
   display: grid;
   align-content: space-between;
-  gap: 28px;
-  min-height: 176px;
-  padding: 20px 20px 22px;
-  border-radius: 16px;
-  background: var(--tile-bg);
-  box-shadow: var(--tile-edge);
+  gap: 36px;
+  min-height: 184px;
+  padding: 18px 18px 20px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.025) 60%, rgb(255 255 255 / 0.02));
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.18);
 }
-/* The tile's number, large and white (Linear-style). */
+.mTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* The tile's number, large and white. */
 .mIdx {
   display: block;
-  font-size: clamp(2.25rem, 1.8rem + 1vw, 2.75rem);
+  font-size: clamp(2.5rem, 2rem + 1.2vw, 3.25rem);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
   color: var(--ink);
+  background: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 0.74));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mMark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--ink-2);
+  background: rgb(0 0 0 / 0.16);
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.25),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+    0 0.5px 0 rgb(255 255 255 / 0.1);
 }
 .mText {
+  max-width: 34ch;
   font-size: 0.9375rem;
   font-weight: 450;
   line-height: 1.45;
@@ -2063,10 +328,8 @@
   text-wrap: pretty;
 }
 @container (max-width: 900px) {
-  .mRows {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .mRows li {
+    grid-column: span 6;
     min-height: 0;
   }
   .mRows li:last-child:nth-child(odd) {
@@ -2074,18 +337,14 @@
   }
 }
 @container (max-width: 480px) {
-  .mRows {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .mRows li {
-    grid-template-columns: 44px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    padding: 16px 18px;
+  .mRows li,
+  .mRows li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    gap: 22px;
+    padding: 16px 16px 18px;
   }
   .mIdx {
-    font-size: 1.75rem;
+    font-size: 2.125rem;
   }
 }
 /* The pane settles; the tiles follow, one by one. */
@@ -2103,7 +362,23 @@
 }
 .mWrap[data-in] .mRows li {
   animation: cLift 500ms var(--c-ease) both;
-  animation-delay: calc(240ms + var(--d) * 90ms);
+  animation-delay: calc(240ms + var(--d) * 70ms);
+}
+@keyframes cPanel {
+  from {
+    transform: translateY(22px) scale(0.975);
+  }
+}
+@keyframes cLift {
+  from {
+    opacity: 0.3;
+    transform: translateY(10px);
+  }
+}
+@keyframes cDim {
+  from {
+    opacity: 0.35;
+  }
 }
 
 /* ---- Tablet and phone ------------------------------------------------------- */
@@ -2124,30 +399,15 @@
   .body p {
     font-size: 1rem;
   }
-  .visual,
-  .mWrap {
-    --lg-r: 16px;
-  }
-  /* On a phone the canvas runs nearly to the screen's edges and the card
-     takes its width; the figure tucks inside the canvas. */
+  /* On a phone the canvas runs nearly to the screen's edges and the window
+     takes its width; the floating element tucks under or over it. */
   .canvas,
-  .mCanvas {
+  .mCanvas,
+  .chapter[data-visual] .canvas {
     --g-r: 20px;
     min-height: 0;
     margin: 0 -10px;
-    padding: 40px 12px;
-  }
-  /* The figure rides above the card, in the canvas's own room. */
-  .canvas {
-    padding-top: 76px;
-  }
-  .chip,
-  .chapter[data-flip] .chip {
-    top: -64px;
-    right: 2px;
-    bottom: auto;
-    left: auto;
-    max-width: calc(100% - 4px);
+    padding: 40px 12px 44px;
   }
 }
 

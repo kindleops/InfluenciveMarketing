@@ -14,19 +14,22 @@ import type {
   Tone,
   Visual,
 } from "@/content/commercial/chapters/types";
+import { Icon, StatusGlyph, type IconName, type Status } from "./icons";
 import { LiquidGlass } from "./LiquidGlass";
-import s from "./chapters.module.css";
+import s from "./visuals.module.css";
 
 /*
- * The chapters' visuals, one per type (content/commercial/chapters/types.ts).
- * Server components: every word is in the HTML. Each sits in a liquid glass
- * panel (./LiquidGlass); its parts are lighter glass tiles, tokens and
- * beads. InView (./InView) marks the frame data-in and
- * chapters.module.css plays the entrance once. `--d` is an element's place
- * in its visual's sequence, `--n` the sequence's length.
+ * The chapters' visuals, one per type (content/commercial/chapters/types.ts),
+ * each drawn as a screen from a well-made app: a window of liquid glass
+ * (drawn by the gradient canvas under it, ../gradient) with real chrome,
+ * and on it one floating element of its own, a popover, toast or inspector
+ * that holds a fact the window does not repeat. Server components: every
+ * word is in the HTML. InView (./InView) marks the visual data-in and
+ * visuals.module.css plays the entrance once; `--d` is an element's place
+ * in its visual's sequence.
  */
 
-const v = (d: number, n?: number) => ({ "--d": d, ...(n !== undefined ? { "--n": n } : {}) }) as CSSProperties;
+const v = (d: number) => ({ "--d": d }) as CSSProperties;
 
 export function VisualView({ visual }: { visual: Visual }) {
   switch (visual.type) {
@@ -53,58 +56,96 @@ export function VisualView({ visual }: { visual: Visual }) {
   }
 }
 
-/** A small line icon for each visual type, shown in the panel's bar. */
-const ICON: Record<Visual["type"], ReactNode> = {
-  journey: <path d="M4 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM4 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM4 5.5v5M8 4h5M8 12h3.5" />,
-  compare: <path d="M2.5 3.5h11v9h-11zM8 3.5v9M4.5 6.5h1.5M10 6.5h1.5M10 9h1.5" />,
-  rulebook: <path d="M3 4.5l1.2 1.2L6.5 3.5M3 10.5l1.2 1.2 2.3-2.2M8.5 5h5M8.5 11h5" />,
-  annotate: <path d="M3.5 2.5h6l3 3v8h-9zM9.5 2.5v3h3M5.5 8h5M5.5 10.5h3" />,
-  route: <path d="M3 4h2.5M3 12h2.5M5.5 4L8 8l-2.5 4M8 8h2.5M10.5 8l2.5-3.5M10.5 8l2.5 3.5" />,
-  map: <path d="M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14zM8 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />,
-  thread: <path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v5.5A1.5 1.5 0 0 1 12 11H7l-3 2.5V11a1.5 1.5 0 0 1-1.5-1.5zM5.5 6h5M5.5 8.2h3" />,
-  query: <path d="M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.3 10.3L13.5 13.5" />,
-  ledger: <path d="M2.5 3.5h11v9h-11zM2.5 6.5h11M2.5 9.5h11M7 3.5v9" />,
-  layers: <path d="M8 2.5l5.5 3-5.5 3-5.5-3zM2.5 8.2L8 11.2l5.5-3M2.5 10.8L8 13.8l5.5-3" />,
-};
-
-/** A small figure that overlaps the card's corner: a value from the visual's own data, and a line under it. */
-type ChipData = { value: string; label?: string; tone?: Tone };
+/* ---- The window ------------------------------------------------------------ */
 
 /**
- * The liquid glass card every visual sits in, floating on its gradient
- * canvas (Chapters.tsx): a bar with the visual's icon and title, then the
- * content. The canvas draws the card's glass (data-pane), so the card asks
- * for no refraction of its own. `chip` repeats one value from the visual
- * as a small glass figure on the card's corner; it is decoration (the card
- * says the same), so it is hidden from assistive tech.
+ * A window of liquid glass: a toolbar (the app's mark, the title, then the
+ * "Example" token and a quiet button) and the content. `float` is the one
+ * element that floats over the window's edge; `peek` lays a second window
+ * behind this one, for depth. `layout` places the float: over a corner
+ * (the default) or beside the window, as an inspector.
  */
-function Panel({ type, title, meta, chip, children }: { type: Visual["type"]; title: ReactNode; meta?: ReactNode; chip?: ChipData; children: ReactNode }) {
+function Window({
+  type,
+  icon,
+  title,
+  meta,
+  tools,
+  bar,
+  float,
+  peek,
+  layout = "corner",
+  children,
+}: {
+  type: Visual["type"];
+  icon: IconName;
+  title: ReactNode;
+  meta?: ReactNode;
+  tools?: ReactNode;
+  bar?: ReactNode;
+  float?: ReactNode;
+  peek?: boolean;
+  layout?: "corner" | "side" | "under";
+  children: ReactNode;
+}) {
   return (
-    <div className={s.card}>
-      <LiquidGlass className={s.panel} contentClassName={s.pc} data-type={type} data-pane="" refraction={false}>
-        <div className={s.bar}>
-          <span className={s.barTitle}>
-            <span className={s.barIcon} aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                {ICON[type]}
-              </svg>
+    <div className={s.stack} data-type={type} data-layout={layout}>
+      {peek && <div aria-hidden="true" className={s.peek} data-pane="0" />}
+      <LiquidGlass className={s.win} contentClassName={s.winIn} data-pane="" refraction={false}>
+        {bar ?? (
+          <div className={s.tb}>
+            <span className={s.app} aria-hidden="true">
+              <Icon name={icon} size={14} />
             </span>
-            <span>{title}</span>
-          </span>
-          <span className={s.barMeta}>
-            {meta && <span>{meta}</span>}
-            <span className={s.example}>Example</span>
-          </span>
-        </div>
+            <span className={s.tbText}>
+              <span className={s.tbTitle}>{title}</span>
+              {meta && <span className={s.tbMeta}>{meta}</span>}
+            </span>
+            <span className={s.tbEnd}>
+              {tools}
+              <span className={s.example}>Example</span>
+              <span className={s.btn} aria-hidden="true">
+                <Icon name="more" />
+              </span>
+            </span>
+          </div>
+        )}
         {children}
       </LiquidGlass>
-      {chip && (
-        <span className={s.chip} data-tone={chip.tone ?? "info"} aria-hidden="true">
-          <b className={s.chipValue}>{chip.value}</b>
-          {chip.label && <span className={s.chipLabel}>{chip.label}</span>}
-        </span>
-      )}
+      {float}
     </div>
+  );
+}
+
+/** A floating element: smoked glass of its own, over the window's edge. */
+function Float({ className, children, label, hidden }: { className?: string; children: ReactNode; label?: string; hidden?: boolean }) {
+  return (
+    <div className={`${s.float} ${className ?? ""}`} aria-label={label} role={label ? "note" : undefined} aria-hidden={hidden ? "true" : undefined}>
+      {children}
+    </div>
+  );
+}
+
+/** The pointer, resting where the window's story ends. Decorative. */
+function Cursor({ className }: { className?: string }) {
+  return (
+    <span className={`${s.cursor} ${className ?? ""}`} aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="20" height="20">
+        <path d="M4.5 2.8l10.6 8.1-4.7.6 2.6 5.2-2 .9-2.6-5.2-3.4 3.1z" fill="#fff" stroke="#0b0c10" strokeWidth="1.1" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+function Keys({ keys }: { keys: ReactNode[] }) {
+  return (
+    <span className={s.keys} aria-hidden="true">
+      {keys.map((k, i) => (
+        <kbd key={i} className={s.kbd}>
+          {k}
+        </kbd>
+      ))}
+    </span>
   );
 }
 
@@ -129,7 +170,11 @@ export function Runs({ runs }: { runs: Run[] }) {
         return (
           <mark key={i} className={s.hi} style={v(r.n ?? 0)}>
             {r.hi}
-            {r.n !== undefined && <sup className={s.hiN}>{r.n}</sup>}
+            {r.n !== undefined && (
+              <sup className={s.anchor} aria-label={`note ${r.n}`}>
+                {r.n}
+              </sup>
+            )}
           </mark>
         );
       })}
@@ -143,278 +188,13 @@ const TONE_WORD: Record<Tone, string> = {
   stop: "Stopped",
   info: "Note",
 };
-
-/* ---- journey: the steps on a rail a light travels along ----------------- */
-function Journey({ actor, span, steps }: JourneyVisual) {
-  const n = steps.length;
-  const last = steps[n - 1];
-  return (
-    <Panel
-      type="journey"
-      title={actor}
-      meta={span}
-      chip={
-        last && {
-          value: last.tag ?? last.label,
-          label: last.tag ? last.label : undefined,
-          tone: "good",
-        }
-      }
-    >
-      <div className={s.jBody}>
-        <ol className={s.jSteps} role="list">
-          {steps.map((st, i) => (
-            <li key={st.label} className={s.jStep} style={v(i, n)} data-last={i === n - 1 ? "" : undefined}>
-              <span aria-hidden="true" className={s.jNode} />
-              <span className={s.jText}>
-                <b>{st.label}</b>
-                <span>{st.line}</span>
-              </span>
-              {st.tag && <span className={s.jTag}>{st.tag}</span>}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Panel>
-  );
-}
-
-/* ---- compare: before and after, the after swept in ---------------------- */
-function Compare({ artifact, before, after, note }: CompareVisual) {
-  return (
-    <Panel
-      type="compare"
-      title={artifact}
-      chip={{
-        value: after.label ?? "After",
-        label: after.title,
-        tone: "good",
-      }}
-    >
-      <div className={s.cPanes}>
-        <div className={s.cPane} data-side="before">
-          <p className={s.cLabel}>{before.label ?? "Before"}</p>
-          {before.title && <p className={s.cTitle}>{before.title}</p>}
-          <p className={s.cText}>
-            <Runs runs={before.runs} />
-          </p>
-        </div>
-        <div className={s.cPane} data-side="after">
-          <span aria-hidden="true" className={s.cSweep} />
-          <div className={s.cAfter}>
-            <p className={s.cLabel}>{after.label ?? "After"}</p>
-            {after.title && <p className={s.cTitle}>{after.title}</p>}
-            <p className={s.cText}>
-              <Runs runs={after.runs} />
-            </p>
-          </div>
-        </div>
-      </div>
-      {note && <p className={s.cNote}>{note}</p>}
-    </Panel>
-  );
-}
-
-/* ---- rulebook: each rule checked off with a stamp ----------------------- */
-const STAMP: Record<RulebookVisual["rules"][number]["stamp"], string> = {
-  passes: "Passes",
-  fixed: "Fixed",
-  held: "Held",
-  "not-allowed": "Not allowed",
+const TONE_STATUS: Record<Tone, Status> = {
+  good: "done",
+  hold: "held",
+  stop: "stopped",
+  info: "todo",
 };
-function Rulebook({ title, source, rules }: RulebookVisual) {
-  const n = rules.length;
-  const held = rules.filter((r) => r.stamp === "held").length;
-  return (
-    <Panel
-      type="rulebook"
-      title={title}
-      chip={{
-        value: `${n} reviewed`,
-        label: held ? `${held} held` : undefined,
-        tone: held ? "hold" : "good",
-      }}
-    >
-      {source && <p className={s.rSource}>Checked against {source}</p>}
-      <ul className={s.rList} role="list">
-        {rules.map((r, i) => (
-          <li key={r.rule} className={s.rRow} style={v(i, n)}>
-            <span className={s.rText}>
-              <b>{r.rule}</b>
-              {r.detail && <span>{r.detail}</span>}
-            </span>
-            <span className={s.stamp} data-stamp={r.stamp}>
-              {STAMP[r.stamp]}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className={s.rFoot} style={v(n, n)}>
-        <span>
-          {n} reviewed{held ? ` · ${held} held` : ""}
-        </span>
-        <span className={s.rMeter} aria-hidden="true">
-          <span />
-        </span>
-      </p>
-    </Panel>
-  );
-}
 
-/* ---- annotate: a document excerpt, highlights and margin notes ---------- */
-function Annotate({ doc, meta, excerpt, notes }: AnnotateVisual) {
-  return (
-    <Panel
-      type="annotate"
-      title={doc}
-      meta={meta}
-      chip={{
-        value: `${notes.length} notes`,
-        label: notes[0]?.who,
-        tone: "info",
-      }}
-    >
-      <div className={s.aBody}>
-        <div className={s.aDoc}>
-          {excerpt.map((b, i) =>
-            b.kind === "h" ? (
-              <p key={i} className={s.aH}>
-                <Runs runs={b.runs} />
-              </p>
-            ) : (
-              <p key={i} className={s.aP}>
-                <Runs runs={b.runs} />
-              </p>
-            ),
-          )}
-        </div>
-        <ol className={s.aNotes} role="list" aria-label="Margin notes">
-          {notes.map((nt, i) => (
-            <li key={nt.n} className={s.aNote} style={v(i, notes.length)}>
-              <span className={s.aNum} aria-hidden="true">
-                {nt.n}
-              </span>
-              <span>
-                <b>{nt.who}</b>
-                <span>{nt.text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Panel>
-  );
-}
-
-/* ---- route: sources, a decision, destinations; pulses on the edges ------ */
-function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
-  return (
-    <Panel type="route" title={title ?? decision.label} chip={{ value: decision.label, label: decision.line, tone: "good" }}>
-      <div className={s.gWrap}>
-        <div className={s.graph}>
-          <p className={s.gHead} data-col="in" aria-hidden="true">
-            {labels?.[0] ?? "From"}
-          </p>
-          <p className={s.gHead} data-col="hub" aria-hidden="true">
-            {labels?.[1] ?? "Through"}
-          </p>
-          <p className={s.gHead} data-col="out" aria-hidden="true">
-            {labels?.[2] ?? "Result"}
-          </p>
-          <ul className={s.gSources} role="list" aria-label={labels?.[0] ?? "From"}>
-            {sources.map((x, i) => (
-              <li key={x} className={s.gSrc} style={v(i, sources.length)}>
-                {x}
-              </li>
-            ))}
-          </ul>
-          <div className={s.gHub}>
-            <b>{decision.label}</b>
-            {decision.line && <span>{decision.line}</span>}
-          </div>
-          <ul className={s.gOuts} role="list" aria-label={labels?.[2] ?? "Result"}>
-            {outcomes.map((o, i) => (
-              <li key={o.label} className={s.gOut} style={v(i, outcomes.length)} data-tone={o.tone ?? "info"}>
-                <span className={s.gOutHead}>
-                  <b>{o.label}</b>
-                  <span className={s.gTone}>{o.tag ?? TONE_WORD[o.tone ?? "info"]}</span>
-                </span>
-                {o.line && <span className={s.gOutLine}>{o.line}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </Panel>
-  );
-}
-
-/* ---- map: an abstract street grid, pins inside a service ring ----------- */
-function MapView({ area, center, radius, pins }: MapVisual) {
-  const H = 64;
-  const inside = pins.filter((p) => !p.outside).length;
-  return (
-    <Panel
-      type="map"
-      title={area}
-      chip={{
-        value: center.label,
-        label: `${inside} of ${pins.length} places inside the ring`,
-        tone: "good",
-      }}
-    >
-      <div className={s.mapWrap}>
-        <div
-          className={s.mMap}
-          style={
-            {
-              "--mcx": `${center.x}%`,
-              "--mcy": `${center.y}%`,
-            } as CSSProperties
-          }
-        >
-          <svg className={s.mStreets} viewBox={`0 0 100 ${H}`} aria-hidden="true">
-            <rect x="58" y="6" width="16" height="12" rx="1.5" className={s.mPark} />
-            <path d="M-2 46 C 18 40, 30 56, 52 50 S 86 38, 102 44" className={s.mRiver} />
-            {[8, 19, 30, 41, 52, 60].map((y) => (
-              <line key={`h${y}`} x1="0" x2="100" y1={y} y2={y} className={s.mStreet} />
-            ))}
-            {[9, 22, 36, 50, 64, 78, 91].map((x) => (
-              <line key={`v${x}`} x1={x} x2={x} y1="0" y2={H} className={s.mStreet} />
-            ))}
-            <line x1="0" y1={H} x2="100" y2="4" className={s.mAvenue} />
-            <circle cx={center.x} cy={(center.y / 100) * H} r={radius} className={s.mRingFill} />
-            <circle cx={center.x} cy={(center.y / 100) * H} r={radius} className={s.mRing} pathLength={100} />
-          </svg>
-          <span className={s.mCenter} style={{ left: `${center.x}%`, top: `${center.y}%` }}>
-            <span className={s.mCenterDot} aria-hidden="true" />
-            <span className={s.mCenterLabel}>{center.label}</span>
-          </span>
-          {pins.map((p, i) => (
-            <span key={p.label} className={s.mPin} data-out={p.outside ? "" : undefined} aria-hidden="true" style={{ ...v(i, pins.length), left: `${p.x}%`, top: `${p.y}%` }}>
-              {i + 1}
-            </span>
-          ))}
-        </div>
-        <ol className={s.mLegend} role="list">
-          {pins.map((p, i) => (
-            <li key={p.label} style={v(i, pins.length)} data-out={p.outside ? "" : undefined}>
-              <span className={s.mNum} aria-hidden="true">
-                {i + 1}
-              </span>
-              <span>
-                <b>{p.label}</b>
-                {p.line && <span>{p.line}</span>}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Panel>
-  );
-}
-
-/* ---- thread: messages arriving as cards --------------------------------- */
 const initials = (role: string) =>
   role
     .split(/\s+/)
@@ -422,94 +202,632 @@ const initials = (role: string) =>
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
     .join("");
+
+/* ---- journey: an activity timeline, landing on the event ------------------ */
+function Journey({ actor, span, steps }: JourneyVisual) {
+  const n = steps.length;
+  return (
+    <Window
+      type="journey"
+      icon="activity"
+      title={actor}
+      float={
+        <>
+          {span && (
+            <Float className={s.jSpan}>
+              <span className={s.fIcon} aria-hidden="true">
+                <Icon name="clock" size={14} />
+              </span>
+              <span className={s.fText}>{span}</span>
+            </Float>
+          )}
+          <Cursor className={s.jCursor} />
+        </>
+      }
+    >
+      <div className={s.jHead} aria-hidden="true">
+        <span className={s.label}>Steps</span>
+        <span className={s.segs} style={{ "--n": n } as CSSProperties}>
+          {steps.map((st, i) => (
+            <span key={st.label} style={v(i)} />
+          ))}
+        </span>
+        <span className={s.count}>
+          {n} of {n}
+        </span>
+      </div>
+      <ol className={s.jList} role="list">
+        {steps.map((st, i) => {
+          const last = i === n - 1;
+          return (
+            <li key={st.label} className={s.jRow} style={v(i)} data-r="" data-sel={last ? "" : undefined}>
+              <span className={s.jRail} aria-hidden="true">
+                <StatusGlyph status={last ? "event" : "done"} className={s.glyph} />
+              </span>
+              <span className={s.jText}>
+                <span className={s.primary}>{st.label}</span>
+                <span className={s.secondary}>{st.line}</span>
+              </span>
+              {st.tag && <span className={s.tag}>{st.tag}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </Window>
+  );
+}
+
+/* ---- compare: a diff, with the reviewer's comment ------------------------- */
+function Compare({ artifact, before, after, note }: CompareVisual) {
+  const dels = before.runs.filter((r) => typeof r !== "string" && "del" in r).length;
+  const ins = after.runs.filter((r) => typeof r !== "string" && "ins" in r).length;
+  const old: ReactNode[] = [];
+  const now: ReactNode[] = [];
+  if (before.title) old.push(<b className={s.dTitle}>{before.title}</b>);
+  old.push(<Runs runs={before.runs} />);
+  if (after.title) now.push(<b className={s.dTitle}>{after.title}</b>);
+  now.push(<Runs runs={after.runs} />);
+  return (
+    <Window
+      type="compare"
+      icon="file"
+      title={artifact}
+      bar={
+        <div className={s.tabs}>
+          <span className={s.tab} data-on="">
+            <Icon name="file" size={14} />
+            <span className={s.tabName}>{artifact}</span>
+          </span>
+          <span className={s.tbEnd}>
+            <span className={s.delta} aria-hidden="true">
+              <span data-k="add">+{ins}</span>
+              <span data-k="del">−{dels}</span>
+            </span>
+            <span className={s.example}>Example</span>
+          </span>
+        </div>
+      }
+      float={
+        note && (
+          <Float className={s.cNote}>
+            <span className={s.avatar} data-tone="good" aria-hidden="true">
+              <Icon name="check" size={13} />
+            </span>
+            <span className={s.fText}>{note}</span>
+          </Float>
+        )
+      }
+    >
+      <div className={s.hunk}>
+        <span aria-hidden="true">@@</span>
+        <span>{before.label ?? "Before"}</span>
+        <Icon name="chevronRight" size={12} className={s.hunkArrow} />
+        <span>{after.label ?? "After"}</span>
+      </div>
+      <div className={s.diff}>
+        {old.map((line, i) => (
+          <div key={`o${i}`} className={s.dLine} data-k="del" style={v(i)} data-r="">
+            <span className={s.gut} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className={s.gut} aria-hidden="true" />
+            <span className={s.sign} aria-hidden="true">
+              −
+            </span>
+            <span className={s.code}>{line}</span>
+          </div>
+        ))}
+        {now.map((line, i) => (
+          <div key={`n${i}`} className={s.dLine} data-k="add" style={v(old.length + i)} data-r="">
+            <span className={s.gut} aria-hidden="true" />
+            <span className={s.gut} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className={s.sign} aria-hidden="true">
+              +
+            </span>
+            <span className={s.code}>{line}</span>
+          </div>
+        ))}
+      </div>
+    </Window>
+  );
+}
+
+/* ---- rulebook: a settings panel, each rule allowed or not ------------------- */
+const STAMP: Record<RulebookVisual["rules"][number]["stamp"], string> = {
+  passes: "Passes",
+  fixed: "Fixed",
+  held: "Held",
+  "not-allowed": "Not allowed",
+};
+const STAMP_ICON: Record<RulebookVisual["rules"][number]["stamp"], IconName> = {
+  passes: "check",
+  fixed: "compose",
+  held: "clock",
+  "not-allowed": "x",
+};
+const STAMP_ORDER = ["fixed", "passes", "held", "not-allowed"] as const;
+function Rulebook({ title, source, rules }: RulebookVisual) {
+  const n = rules.length;
+  const counts = STAMP_ORDER.map((k) => [k, rules.filter((r) => r.stamp === k).length] as const).filter(([, c]) => c > 0);
+  // The ring: one arc per rule, grouped by stamp.
+  const C = 2 * Math.PI * 15;
+  const gap = n > 1 ? 2.2 : 0;
+  const arcs = counts.map(([k, c], i) => {
+    const before = counts.slice(0, i).reduce((sum, [, m]) => sum + m, 0);
+    return { k, dash: Math.max(0.1, (C * c) / n - gap), off: -(C * before) / n };
+  });
+  return (
+    <Window
+      type="rulebook"
+      icon="shield"
+      title={title}
+      float={
+        <Float className={s.rSum} label="Summary">
+          <svg className={s.ring} viewBox="0 0 36 36" width="44" height="44" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" className={s.ringTrack} />
+            {arcs.map((a, i) => (
+              <circle key={a.k} cx="18" cy="18" r="15" className={s.ringArc} data-stamp={a.k} strokeDasharray={`${a.dash} ${C}`} strokeDashoffset={a.off} style={v(i)} />
+            ))}
+          </svg>
+          <ul className={s.rLegend} role="list">
+            {counts.map(([k, c]) => (
+              <li key={k} data-stamp={k}>
+                <span className={s.num}>{c}</span> {STAMP[k]}
+              </li>
+            ))}
+          </ul>
+        </Float>
+      }
+    >
+      <div className={s.rBody}>
+        <ul className={s.group} role="list">
+          {rules.map((r, i) => (
+            <li key={r.rule} className={s.rRow} style={v(i)} data-r="" data-stamp={r.stamp}>
+              <span className={s.rIcon} aria-hidden="true">
+                <Icon name={STAMP_ICON[r.stamp]} size={13} />
+              </span>
+              <span className={s.rText}>
+                <span className={s.primary}>{r.rule}</span>
+                {r.detail && <span className={s.secondary}>{r.detail}</span>}
+              </span>
+              <span className={s.rState}>
+                <span className={s.rWord}>{STAMP[r.stamp]}</span>
+                <span className={s.toggle} aria-hidden="true" data-on={r.stamp === "passes" || r.stamp === "fixed" ? "" : undefined} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        {source && <p className={s.footnote}>Checked against {source}</p>}
+      </div>
+    </Window>
+  );
+}
+
+/* ---- annotate: a document, and its comments beside it ---------------------- */
+function Annotate({ doc, meta, excerpt, notes }: AnnotateVisual) {
+  return (
+    <Window
+      type="annotate"
+      icon="doc"
+      title={doc}
+      meta={meta}
+      layout="side"
+      float={
+        <Float className={s.aSide} label="Comments">
+          <p className={s.fHead}>
+            <Icon name="comment" size={14} />
+            <span className={s.label}>Comments</span>
+            <span className={s.fCount} aria-hidden="true">
+              {notes.length}
+            </span>
+          </p>
+          <ol className={s.aNotes} role="list">
+            {notes.map((nt, i) => (
+              <li key={nt.n} className={s.aNote} style={v(i)} data-r="">
+                <span className={s.avatar} aria-hidden="true">
+                  {initials(nt.who)}
+                </span>
+                <span className={s.aMain}>
+                  <span className={s.aWho}>
+                    <span className={s.primary}>{nt.who}</span>
+                    <span className={s.anchor} aria-label={`on note ${nt.n}`}>
+                      {nt.n}
+                    </span>
+                  </span>
+                  <span className={s.secondary}>{nt.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Float>
+      }
+    >
+      <div className={s.page}>
+        {excerpt.map((b, i) =>
+          b.kind === "h" ? (
+            <p key={i} className={s.pH}>
+              <Runs runs={b.runs} />
+            </p>
+          ) : (
+            <p key={i} className={s.pP}>
+              <Runs runs={b.runs} />
+            </p>
+          ),
+        )}
+      </div>
+    </Window>
+  );
+}
+
+/* ---- route: a workflow graph, a token travelling through it ---------------- */
+/* The wires, in a 240 × 100 box laid over the graph's columns (28 / 8 / 20 /
+   8 / 36 of 100, visuals.module.css): from a source's right edge to the
+   hub's left, and from the hub's right to an outcome's left. */
+const X = (pct: number) => (pct / 100) * 240;
+const inWire = (y: number) => `M${X(28)} ${y} C ${X(32)} ${y}, ${X(32)} 50, ${X(36)} 50`;
+const outWire = (y: number) => `M${X(56)} 50 C ${X(60)} 50, ${X(60)} ${y}, ${X(64)} ${y}`;
+function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
+  const ns = sources.length;
+  const no = outcomes.length;
+  const y = (i: number, n: number) => ((i + 0.5) / n) * 100;
+  return (
+    <Window
+      type="route"
+      icon="flow"
+      title={title ?? decision.label}
+      float={
+        decision.line && (
+          <Float className={s.gTip}>
+            <span className={s.fIcon} aria-hidden="true">
+              <Icon name="shield" size={14} />
+            </span>
+            <span className={s.fText}>{decision.line}</span>
+          </Float>
+        )
+      }
+    >
+      <div className={s.graph} style={{ "--rows": Math.max(ns, no) } as CSSProperties}>
+        <p className={s.gHead} data-col="in" aria-hidden="true">
+          {labels?.[0] ?? "From"}
+        </p>
+        <p className={s.gHead} data-col="hub" aria-hidden="true">
+          {labels?.[1] ?? "Through"}
+        </p>
+        <p className={s.gHead} data-col="out" aria-hidden="true">
+          {labels?.[2] ?? "Result"}
+        </p>
+        <svg className={s.wires} viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true">
+          {sources.map((x, i) => (
+            <path key={x} className={s.wire} d={inWire(y(i, ns))} pathLength={1} style={v(i)} />
+          ))}
+          {outcomes.map((o, i) => (
+            <path key={o.label} className={s.wire} data-tone={o.tone ?? "info"} d={outWire(y(i, no))} pathLength={1} style={v(ns + i)} />
+          ))}
+          {sources.map((x, i) => (
+            <path key={`t${x}`} className={s.token} d={inWire(y(i, ns))} pathLength={1} style={v(i)} />
+          ))}
+          {outcomes.map((o, i) => (
+            <path key={`t${o.label}`} className={s.token} data-out="" data-tone={o.tone ?? "info"} d={outWire(y(i, no))} pathLength={1} style={v(i)} />
+          ))}
+        </svg>
+        <ul className={s.gCol} data-col="in" role="list" aria-label={labels?.[0] ?? "From"} style={{ "--n": ns } as CSSProperties}>
+          {sources.map((x, i) => (
+            <li key={x} className={s.node} style={v(i)} data-r="">
+              <Icon name="file" size={14} />
+              <span>{x}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={s.gHubCol}>
+          <div className={s.hub}>
+            <span className={s.hubIcon} aria-hidden="true">
+              <Icon name="shield" size={15} />
+            </span>
+            <span className={s.primary}>{decision.label}</span>
+          </div>
+        </div>
+        <ul className={s.gCol} data-col="out" role="list" aria-label={labels?.[2] ?? "Result"} style={{ "--n": no } as CSSProperties}>
+          {outcomes.map((o, i) => (
+            <li key={o.label} className={s.node} data-out="" data-tone={o.tone ?? "info"} style={v(ns + i)} data-r="">
+              <StatusGlyph status={TONE_STATUS[o.tone ?? "info"]} className={s.glyph} />
+              <span className={s.oText}>
+                <span className={s.oHead}>
+                  <span className={s.primary}>{o.label}</span>
+                  <span className={s.oTag}>{o.tag ?? TONE_WORD[o.tone ?? "info"]}</span>
+                </span>
+                {o.line && <span className={s.secondary}>{o.line}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Window>
+  );
+}
+
+/* ---- map: a map tile, a service ring, and the places in a legend ---------- */
+/* City blocks, as a dark map draws them: an uneven grid of soft plots, the
+   streets the gaps between them. */
+const BLOCK_X = [0, 7, 15, 22, 31, 38, 46, 53, 60, 68, 76, 84, 92, 100];
+const BLOCK_Y = [0, 8, 15, 23, 31, 38, 46, 54, 60, 66];
+const BLOCKS: [number, number, number, number][] = [];
+for (let i = 0; i < BLOCK_X.length - 1; i++) {
+  for (let j = 0; j < BLOCK_Y.length - 1; j++) {
+    if ((i * 7 + j * 3) % 5 === 0) continue;
+    const g = (i + j) % 3 === 0 ? 1.4 : 0.9;
+    const [x, y, w, h] = [BLOCK_X[i] + g / 2, BLOCK_Y[j] + g / 2, BLOCK_X[i + 1] - BLOCK_X[i] - g, BLOCK_Y[j + 1] - BLOCK_Y[j] - g];
+    // Every other plot is split by an alley.
+    if ((i + 2 * j) % 3 === 1) {
+      const a = w * (0.38 + ((i * j) % 3) * 0.1);
+      BLOCKS.push([x, y, a - 0.25, h], [x + a + 0.25, y, w - a - 0.25, h]);
+    } else BLOCKS.push([x, y, w, h]);
+  }
+}
+
+function MapView({ area, center, radius, pins }: MapVisual) {
+  const H = 66;
+  const inside = pins.filter((p) => !p.outside).length;
+  const cy = (center.y / 100) * H;
+  return (
+    <Window
+      type="map"
+      icon="pin"
+      title={area}
+      layout="under"
+      tools={
+        <span className={s.zoom} aria-hidden="true">
+          <Icon name="plus" size={14} />
+          <Icon name="minus" size={14} />
+        </span>
+      }
+      float={
+        <Float className={s.mLegend} label="Places">
+          <p className={s.fHead}>
+            <Icon name="pin" size={14} />
+            <span className={s.label}>Places</span>
+            <span className={s.fCount} aria-hidden="true">
+              {inside} in ring
+            </span>
+          </p>
+          <ol className={s.mList} role="list">
+            {pins.map((p, i) => (
+              <li key={p.label} style={v(i)} data-r="" data-out={p.outside ? "" : undefined}>
+                <span className={s.mNum} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className={s.mText}>
+                  <span className={s.primary}>{p.label}</span>
+                  {p.line && <span className={s.secondary}>{p.line}</span>}
+                </span>
+                <span className={s.srOnly}>{p.outside ? "Outside the ring" : "Inside the ring"}</span>
+              </li>
+            ))}
+          </ol>
+        </Float>
+      }
+    >
+      <div className={s.map} style={{ "--mcx": `${center.x}%`, "--mcy": `${center.y}%` } as CSSProperties}>
+        <svg className={s.tile} viewBox={`0 0 100 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          {BLOCKS.map(([x, y, w, h], i) => (
+            <rect key={i} x={x} y={y} width={w} height={h} rx="0.7" className={s.block} />
+          ))}
+          <path d={`M0 ${H * 0.2} C 20 ${H * 0.24}, 34 ${H * 0.14}, 52 ${H * 0.22} S 84 ${H * 0.36}, 100 ${H * 0.3}`} className={s.road} />
+          <rect x="57" y="5.5" width="17" height="12.5" rx="1.6" className={s.park} />
+          <path d={`M-2 ${H * 0.74} C 18 ${H * 0.64}, 30 ${H * 0.86}, 52 ${H * 0.77} S 86 ${H * 0.6}, 102 ${H * 0.68}`} className={s.water} />
+          <path d={`M0 ${H * 0.96} L100 ${H * 0.08}`} className={s.avenue} />
+          <path d={`M0 ${H * 0.36} L100 ${H * 0.42}`} className={s.road} />
+          <path d={`M${30} 0 L${36} ${H}`} className={s.road} />
+          <circle cx={center.x} cy={cy} r={radius} className={s.ringFill} />
+          <circle cx={center.x} cy={cy} r={radius} className={s.ringLine} pathLength={100} />
+        </svg>
+        <span className={s.biz} style={{ left: `${center.x}%`, top: `${center.y}%` }}>
+          <span className={s.bizDot} aria-hidden="true" />
+          <span className={s.bizLabel}>{center.label}</span>
+        </span>
+        {pins.map((p, i) => (
+          <span key={p.label} className={s.pin} data-out={p.outside ? "" : undefined} aria-hidden="true" style={{ ...v(i), left: `${p.x}%`, top: `${p.y}%` }}>
+            {i + 1}
+          </span>
+        ))}
+        <span className={s.scale} aria-hidden="true">
+          <span />
+        </span>
+      </div>
+    </Window>
+  );
+}
+
+/* ---- thread: an inbox, a reply composer, and a toast ------------------------ */
 function Thread({ channel, items }: ThreadVisual) {
   const last = items[items.length - 1];
   return (
-    <Panel
+    <Window
       type="thread"
+      icon="inbox"
       title={channel}
-      meta={`${items.length} new`}
-      chip={
-        last && {
-          value: last.tag ?? `${items.length} new`,
-          label: last.from,
-          tone: last.tone ?? "good",
-        }
+      tools={
+        <span className={s.btn} aria-hidden="true">
+          <Icon name="filter" />
+        </span>
+      }
+      float={
+        last?.tag && (
+          <Float className={s.toast}>
+            <StatusGlyph status={TONE_STATUS[last.tone ?? "good"]} className={s.glyph} />
+            <span className={s.fText} data-tone={last.tone ?? "good"}>
+              {last.tag}
+            </span>
+          </Float>
+        )
       }
     >
       <ol className={s.tList} role="list">
-        {items.map((it, i) => (
-          <li key={i} className={s.tCard} style={v(i, items.length)} data-tone={it.tone ?? "info"}>
-            <span className={s.tAvatar} aria-hidden="true">
-              {initials(it.from)}
-            </span>
-            <span className={s.tMain}>
-              <span className={s.tHead}>
-                <b>{it.from}</b>
-                {it.when && <span className={s.tWhen}>{it.when}</span>}
+        {items.map((it, i) => {
+          const isLast = i === items.length - 1;
+          const unread = it.tone === "hold" || it.tone === "stop";
+          return (
+            <li key={i} className={s.tRow} style={v(i)} data-r="" data-sel={isLast ? "" : undefined} data-tone={it.tone ?? "info"}>
+              <span className={s.unread} aria-hidden="true" data-on={unread ? "" : undefined} />
+              <span className={s.avatar} aria-hidden="true">
+                {initials(it.from)}
               </span>
-              <span className={s.tText}>{it.text}</span>
-            </span>
-            {it.tag && <span className={s.tTag}>{it.tag}</span>}
-          </li>
-        ))}
+              <span className={s.tMain}>
+                <span className={s.tHead}>
+                  <span className={s.primary}>{it.from}</span>
+                  {it.when && <span className={s.when}>{it.when}</span>}
+                </span>
+                <span className={s.secondary}>{it.text}</span>
+                {it.tag && !isLast && (
+                  <span className={s.label2} data-tone={it.tone ?? "info"}>
+                    <span className={s.dot} aria-hidden="true" />
+                    {it.tag}
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ol>
-    </Panel>
-  );
-}
-
-/* ---- query: a query typed, then answer cards with sources ---------------- */
-function Query({ surface, query, answer, cards }: QueryVisual) {
-  const own = cards.find((c) => c.own) ?? cards[0];
-  return (
-    <Panel type="query" title={surface === "assistant" ? "AI answer" : "Search"} chip={own && { value: own.source, label: own.title, tone: "good" }}>
-      <div className={s.qBox} data-surface={surface}>
-        <span className={s.qIcon} aria-hidden="true">
-          {surface === "assistant" ? (
-            <svg viewBox="0 0 16 16" width="16" height="16">
-              <path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 16 16" width="16" height="16">
-              <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M10.4 10.4L14 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          )}
-        </span>
-        <span className={s.qType} style={{ "--chars": query.length } as CSSProperties}>
-          <span className={s.qText}>{query}</span>
-          <span className={s.qCaret} aria-hidden="true" />
+      <div className={s.composer} aria-hidden="true">
+        <Icon name="paperclip" size={15} />
+        <span className={s.composerField}>Reply</span>
+        <span className={s.sendBtn}>
+          <Icon name="send" size={14} />
         </span>
       </div>
-      {answer && <p className={s.qAnswer}>{answer}</p>}
-      <ol className={s.qCards} role="list">
-        {cards.map((c, i) => (
-          <li key={c.title} className={s.qCard} style={v(i, cards.length)} data-own={c.own ? "" : undefined}>
-            <b>{c.title}</b>
-            <span>{c.text}</span>
-            <span className={s.qSource}>{c.source}</span>
-          </li>
-        ))}
-      </ol>
-    </Panel>
+    </Window>
   );
 }
 
-/* ---- ledger: two columns that reconcile, one flagged -------------------- */
-function Ledger({ title, columns, rows, result }: LedgerVisual) {
-  const n = rows.length;
-  const [head, ...rest] = result.split(" · ");
+/* ---- query: a search palette, or an assistant's answer, and a preview ------- */
+function Query({ surface, query, answer, cards }: QueryVisual) {
+  const own = cards.find((c) => c.own) ?? cards[0];
+  const favicon = (src: string) => src.replace(/^www\./, "")[0]?.toUpperCase() ?? "";
+  const float = own && (
+    <Float className={s.qPreview}>
+      <span className={s.fText}>{own.text}</span>
+      <span className={s.qOpen} aria-hidden="true">
+        <kbd className={s.kbd}>
+          <Icon name="enter" size={12} />
+        </kbd>
+        Open
+      </span>
+    </Float>
+  );
+  if (surface === "assistant") {
+    return (
+      <Window type="query" icon="sparkle" title="AI answer" float={float}>
+        <div className={s.chat}>
+          <p className={s.bubble}>
+            <span className={s.qText}>{query}</span>
+          </p>
+          <div className={s.reply}>
+            <span className={s.bot} aria-hidden="true">
+              <Icon name="sparkle" size={14} />
+            </span>
+            <div className={s.replyBody}>
+              {answer && <p className={s.answer}>{answer}</p>}
+              <ol className={s.sources} role="list">
+                {cards.map((c, i) => (
+                  <li key={c.title} className={s.source} style={v(i)} data-r="" data-own={c === own ? "" : undefined}>
+                    <span className={s.fav} aria-hidden="true">
+                      {favicon(c.source)}
+                    </span>
+                    <span className={s.qRowText}>
+                      <span className={s.primary}>{c.title}</span>
+                      {c !== own && <span className={s.secondary}>{c.text}</span>}
+                      <span className={s.domain}>{c.source}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </Window>
+    );
+  }
   return (
-    <Panel
-      type="ledger"
-      title={title}
-      chip={{
-        value: head,
-        label: rest.join(" · ") || undefined,
-        tone: rows.some((r) => r.flag) ? "hold" : "good",
-      }}
+    <Window
+      type="query"
+      icon="search"
+      title="Search"
+      float={float}
+      bar={
+        <div className={s.field}>
+          <Icon name="search" className={s.fieldIcon} />
+          <span className={s.qType} style={{ "--chars": query.length } as CSSProperties}>
+            <span className={s.qText}>{query}</span>
+            <span className={s.caret} aria-hidden="true" />
+          </span>
+          <span className={s.tbEnd}>
+            <span className={s.example}>Example</span>
+            <Keys keys={["⌘", "K"]} />
+          </span>
+        </div>
+      }
     >
-      <table className={s.lTable}>
+      <ol className={s.results} role="list">
+        {cards.map((c, i) => (
+          <li key={c.title} className={s.result} style={v(i)} data-r="" data-sel={c === own ? "" : undefined}>
+            <span className={s.fav} aria-hidden="true">
+              {favicon(c.source)}
+            </span>
+            <span className={s.qRowText}>
+              <span className={s.primary}>{c.title}</span>
+              {c !== own && <span className={s.secondary}>{c.text}</span>}
+              <span className={s.domain}>{c.source}</span>
+            </span>
+            {c === own && (
+              <kbd className={s.kbd} aria-hidden="true">
+                <Icon name="enter" size={12} />
+              </kbd>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div className={s.paletteFoot} aria-hidden="true">
+        <span>
+          <Keys keys={[<Icon key="u" name="up" size={12} />, <Icon key="d" name="down" size={12} />]} /> Move
+        </span>
+        <span>
+          <Keys keys={[<Icon key="e" name="enter" size={12} />]} /> Open
+        </span>
+      </div>
+    </Window>
+  );
+}
+
+/* ---- ledger: one wide table, a result that floats over it ------------------- */
+function Ledger({ title, columns, rows, result }: LedgerVisual) {
+  const flagged = rows.filter((r) => r.flag).length;
+  return (
+    <Window
+      type="ledger"
+      icon="bank"
+      title={title}
+      tools={
+        <span className={s.seg} aria-hidden="true">
+          <span data-on="">All</span>
+          <span>Flagged</span>
+        </span>
+      }
+      float={
+        <Float className={s.lSum}>
+          <span className={s.bar} aria-hidden="true">
+            {rows.map((r, i) => (
+              <span key={r.item} data-flag={r.flag ? "" : undefined} style={v(i)} />
+            ))}
+          </span>
+          <span className={s.fText} data-flagged={flagged ? "" : undefined}>
+            {result}
+          </span>
+        </Float>
+      }
+    >
+      <table className={s.table}>
         <thead>
           <tr>
             <th scope="col">Item</th>
@@ -522,63 +840,46 @@ function Ledger({ title, columns, rows, result }: LedgerVisual) {
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={r.item} className={s.lRow} style={v(i, n)} data-flag={r.flag ? "" : undefined}>
+            <tr key={r.item} className={s.lRow} style={v(i)} data-r="" data-flag={r.flag ? "" : undefined}>
               <th scope="row">
-                {r.item}
-                {r.flag && <span className={s.lFlag}>{r.flag}</span>}
+                <span className={s.primary}>{r.item}</span>
+                {r.flag && <span className={s.flag}>{r.flag}</span>}
               </th>
               <td data-col={columns[0]}>{r.left}</td>
               <td data-col={columns[1]}>{r.right}</td>
               <td className={s.lMark}>
-                {r.flag ? (
-                  <span className={s.lBad}>
-                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                      <path d="M8 3v6M8 12.2v.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
-                    </svg>
-                    <span className={s.srOnly}>Flagged</span>
-                  </span>
-                ) : (
-                  <span className={s.lOk}>
-                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                      <path d="M3.5 8.5l3 3 6-7" pathLength={10} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    </svg>
-                    <span className={s.srOnly}>Matched</span>
-                  </span>
-                )}
+                <StatusGlyph status={r.flag ? "held" : "done"} className={s.glyph} />
+                <span className={s.srOnly}>{r.flag ? "Flagged" : "Matched"}</span>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className={s.lResult} style={v(n, n)}>
-        {result}
-      </p>
-    </Panel>
+    </Window>
   );
 }
 
-/* ---- layers: a system's stack, lit in order ----------------------------- */
+/* ---- layers: an exploded stack of plates, each labelled ----------------------- */
 function Layers({ title, layers }: LayersVisual) {
   const n = layers.length;
   return (
-    <Panel type="layers" title={title ?? "The stack"} meta={`${n} layers`} chip={{ value: `${n} layers`, label: layers[n - 1]?.name, tone: "info" }}>
-      <div className={s.yStack} style={v(0, n)}>
-        <span aria-hidden="true" className={s.yScan} />
-        <ol className={s.yList} role="list">
-          {layers.map((l, i) => (
-            <li key={l.name} className={s.yLayer} style={v(i, n)}>
-              <span className={s.yIdx} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
+    <Window type="layers" icon="layers" title={title ?? "The stack"} peek float={<Cursor className={s.yCursor} />}>
+      <ol className={s.yList} role="list" style={{ "--n": n } as CSSProperties}>
+        {layers.map((l, i) => (
+          <li key={l.name} className={s.yRow} style={{ ...v(i), zIndex: n - i }} data-r="" data-sel={i === n - 1 ? "" : undefined}>
+            <span className={s.plateCell} aria-hidden="true">
+              <span className={s.plate} />
+            </span>
+            <span className={s.yText}>
+              <span className={s.yHead}>
+                <span className={s.primary}>{l.name}</span>
+                {l.tag && <span className={s.tag}>{l.tag}</span>}
               </span>
-              <span className={s.yText}>
-                <b>{l.name}</b>
-                <span>{l.line}</span>
-              </span>
-              {l.tag && <span className={s.yTag}>{l.tag}</span>}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Panel>
+              <span className={s.secondary}>{l.line}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Window>
   );
 }

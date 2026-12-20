@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "../chapters/icons";
 import { LiquidGlass } from "../chapters/LiquidGlass";
 import { Gradient } from "../gradient/Gradient";
 import { seedOf } from "../gradient/shader";
@@ -12,9 +13,9 @@ import s from "./page.module.css";
  * headline, the headline in two tones, one sentence, the way in, and the
  * page's demonstration under them at the container's width, set like a
  * window on a gradient canvas (../gradient, the same canvas as the
- * chapters' visuals): a thin liquid glass bezel around the film, its rim
- * bending the canvas. On a phone the demonstration's top is in the first
- * screen.
+ * chapters' visuals): a liquid glass window around the film, its rim
+ * bending the canvas, with a quiet title bar (the window's controls,
+ * decoration). On a phone the demonstration's top is in the first screen.
  */
 
 export function Hero({
@@ -83,6 +84,18 @@ export function Hero({
         <div className={s.product}>
           <Gradient seed={seedOf(title.join(" "))} className={s.canvas} bevel={11} bend={26} flip>
             <LiquidGlass className={s.bezel} contentClassName={s.bezelIn} data-pane="" refraction={false}>
+              <div className={s.chrome} aria-hidden="true">
+                <span className={s.lights}>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={s.chromeEnd}>
+                  <Icon name="sidebar" size={15} />
+                  <Icon name="share" size={15} />
+                  <Icon name="more" size={15} />
+                </span>
+              </div>
               {children}
             </LiquidGlass>
           </Gradient>

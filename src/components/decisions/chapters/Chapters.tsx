@@ -5,6 +5,7 @@ import { Gradient } from "../gradient/Gradient";
 import { seedOf } from "../gradient/shader";
 import { InView } from "./InView";
 import { LiquidGlass } from "./LiquidGlass";
+import { Icon, type IconName } from "./icons";
 import { VisualView } from "./Visuals";
 import s from "./chapters.module.css";
 
@@ -15,11 +16,23 @@ import s from "./chapters.module.css";
  * measured as a pane of glass tiles. Content: src/content/commercial/chapters.
  *
  * The page stays clean graphite; the colour lives in the visuals. Each
- * visual is a gradient canvas (../gradient) with one compact liquid glass
- * card floating on it (./LiquidGlass, drawn by the canvas), and a small
- * figure from the card's data on its corner. What gets measured sits on a
- * wider canvas of its own.
+ * visual is a gradient canvas (../gradient) with a window of liquid glass
+ * floating on it, drawn like a screen from a well-made app (./Visuals),
+ * and one element of its own floating over the window's edge. What gets
+ * measured sits on a wider canvas of its own: numbered tiles, at most four
+ * to a row, the last row widened to fill it.
  */
+
+/** Small marks for the measure tiles: decoration, cycled in order. */
+const MARKS: IconName[] = ["target", "gauge", "pulse", "grid", "clock", "layers"];
+
+/** Each tile's share of a 12-column row: at most four a row, the last row filled. */
+function spans(n: number) {
+  const per = n <= 4 ? n : n % 4 === 0 ? 4 : 3;
+  const rows = Math.ceil(n / per);
+  const lastCount = n - per * (rows - 1);
+  return Array.from({ length: n }, (_, i) => 12 / (i >= per * (rows - 1) ? lastCount : per));
+}
 export function Chapters({ id, title, chapters, measures }: { id: string; title: ReactNode; chapters: Chapter[]; measures: string[] }) {
   return (
     <section id={id} className={`${lower.block} ${s.section}`} aria-labelledby={`${id}-title`}>
@@ -47,7 +60,7 @@ export function Chapters({ id, title, chapters, measures }: { id: string; title:
                 </div>
               </InView>
               <InView className={s.visual} amount={0.4}>
-                <Gradient seed={seedOf(c.title)} className={s.canvas} dots={1}>
+                <Gradient seed={seedOf(c.title)} className={s.canvas} dots>
                   <VisualView visual={c.visual} />
                 </Gradient>
               </InView>
@@ -56,27 +69,25 @@ export function Chapters({ id, title, chapters, measures }: { id: string; title:
         </ol>
 
         <InView className={s.mWrap} amount={0.3}>
-          <Gradient seed={seedOf(measures.join(""))} className={s.mCanvas} dots={1}>
+          <Gradient seed={seedOf(measures.join(""))} className={s.mCanvas} dots>
             <LiquidGlass className={s.measures} contentClassName={s.mInner} data-pane="" refraction={false}>
               <div className={s.mHead}>
+                <span className={s.mApp} aria-hidden="true">
+                  <Icon name="gauge" size={14} />
+                </span>
                 <h3 className={s.mTitle}>What we measure</h3>
                 <span className={s.mCount} aria-hidden="true">
                   {String(measures.length).padStart(2, "0")}
                 </span>
               </div>
-              <ul
-                className={s.mRows}
-                role="list"
-                style={
-                  {
-                    "--mc": measures.length <= 5 ? measures.length : Math.ceil(measures.length / 2),
-                  } as CSSProperties
-                }
-              >
+              <ul className={s.mRows} role="list">
                 {measures.map((m, i) => (
-                  <li key={m} style={{ "--d": i } as CSSProperties}>
-                    <span className={s.mIdx} aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
+                  <li key={m} style={{ "--d": i, "--span": spans(measures.length)[i] } as CSSProperties}>
+                    <span className={s.mTop} aria-hidden="true">
+                      <span className={s.mIdx}>{String(i + 1).padStart(2, "0")}</span>
+                      <span className={s.mMark}>
+                        <Icon name={MARKS[i % MARKS.length]} size={15} />
+                      </span>
                     </span>
                     <span className={s.mText}>{m}</span>
                   </li>

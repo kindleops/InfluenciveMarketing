@@ -1,13 +1,15 @@
 /*
- * The gradient canvas's shader (./Gradient.tsx): a soft, slowly flowing
- * field of colour with a fine film grain, and, where a glass pane floats on
- * it, the pane itself: a smoked body that keeps the field's hue at a low,
- * readable lightness, and a rim that bends the field (Snell's law over a
- * rounded bevel) and lets it through at full colour.
+ * The gradient canvas's shader (./Gradient.tsx): a soft, flowing field of
+ * colour and, where panes of glass float on it (up to three, back to
+ * front), the panes themselves: a smoked body that keeps the field's hue at
+ * a low, readable lightness, and a rim that bends the field (Snell's law
+ * over a rounded bevel) and lets it through at full colour. The grain and
+ * the dot matrix are static, in CSS (gradient.module.css).
  *
  * The field is six colours in OKLab (so warm into cool passes through soft
  * mauve, never grey): a deep base and five soft spots, each drifting on its
- * own slow orbit (21–39s), the whole plane gently warped like a liquid. A
+ * own orbit (10–15s), the whole plane folded like a liquid. It is soft
+ * everywhere, so it is drawn at half the css resolution and scaled up. A
  * seed mirrors the layout and offsets every orbit, so no two canvases are
  * the same and all of them belong together. `spot` below is mirrored in
  * Gradient.tsx for the CSS-only frame; keep the two in step.
@@ -23,26 +25,20 @@ void main() {
 export const FRAG = `
 precision highp float;
 
-uniform vec2 uRes;      // canvas size, device px
+uniform vec2 uRes;      // canvas size, device px (drawn at a fraction of css px)
 uniform float uScale;   // device px per css px
 uniform float uTime;    // seconds
 uniform float uSeed;    // 0..1
 uniform float uFlip;    // 1: the layout turned upside down (warm light on top)
-uniform vec4 uPane;     // css px: x, y, w, h from the top left; w <= 0: no pane
-uniform float uRadius;  // the pane's corner radius, css px
+uniform vec4 uPanes[3]; // css px: x, y, w, h from the top left, back to front
+uniform vec3 uRadii;    // each pane's corner radius, css px
+uniform float uCount;   // how many panes
 uniform float uBevel;   // the rim's width, css px
 uniform float uDisp;    // how far the rim bends the field, css px
 uniform float uCap;     // the body's lightness ceiling (OKLab L)
-uniform float uDots;    // 0..1: the dot matrix's strength
 uniform vec3 uLab[6];   // the palette in OKLab: base, then the five spots
 
 const float TAU = 6.2831853;
-
-float hash(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * 0.1031);
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.x + q.y) * q.z);
-}
 
 vec3 labToLinear(vec3 c) {
   float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
@@ -68,11 +64,11 @@ vec2 spot(float i, float t) {
   vec2 base;
   vec2 amp;
   vec2 per;
-  if (i < 0.5) { base = vec2(0.16, 0.30); amp = vec2(0.10, 0.08); per = vec2(31.0, 37.0); }
-  else if (i < 1.5) { base = vec2(0.52, 0.06); amp = vec2(0.12, 0.06); per = vec2(23.0, 29.0); }
-  else if (i < 2.5) { base = vec2(0.80, 0.74); amp = vec2(0.09, 0.10); per = vec2(27.0, 33.0); }
-  else if (i < 3.5) { base = vec2(0.58, 0.98); amp = vec2(0.12, 0.05); per = vec2(21.0, 26.0); }
-  else { base = vec2(0.90, 0.18); amp = vec2(0.06, 0.09); per = vec2(25.0, 39.0); }
+  if (i < 0.5) { base = vec2(0.18, 0.30); amp = vec2(0.16, 0.12); per = vec2(13.0, 15.0); }
+  else if (i < 1.5) { base = vec2(0.52, 0.10); amp = vec2(0.18, 0.09); per = vec2(11.0, 14.0); }
+  else if (i < 2.5) { base = vec2(0.78, 0.72); amp = vec2(0.13, 0.15); per = vec2(12.0, 10.0); }
+  else if (i < 3.5) { base = vec2(0.56, 0.94); amp = vec2(0.18, 0.08); per = vec2(10.0, 13.0); }
+  else { base = vec2(0.88, 0.20); amp = vec2(0.09, 0.14); per = vec2(14.0, 11.0); }
   float ph = uSeed * TAU * 7.0 + i * 1.7;
   vec2 p = base + amp * vec2(sin(t * TAU / per.x + ph), cos(t * TAU / per.y + ph * 1.3));
   if (uSeed >= 0.5) p.x = 1.0 - p.x;
@@ -104,8 +100,15 @@ vec3 field(vec2 p) {
   vec2 k = vec2(sqrt(a), 1.0 / sqrt(a));
   float t = uTime;
   float ph = uSeed * TAU;
-  uv += 0.045 * vec2(sin(uv.y * 3.3 + t * 0.23 + ph), sin(uv.x * 2.9 - t * 0.19 + ph * 1.7));
-  uv += 0.022 * vec2(sin(uv.y * 6.1 - t * 0.31 + ph * 2.3), sin(uv.x * 5.3 + t * 0.27 + ph * 0.6));
+  // A liquid fold: the plane warped, then warped again through the first
+  // warp, each on a 10–14s swell, so the colours fold into one another
+  // instead of only sliding.
+  vec2 w1 = vec2(sin(uv.y * 2.6 + t * 0.52 + ph), cos(uv.x * 2.2 - t * 0.45 + ph * 1.7));
+  vec2 w2 = vec2(
+    sin((uv.y + 0.35 * w1.x) * 4.3 - t * 0.61 + ph * 2.3),
+    cos((uv.x + 0.35 * w1.y) * 3.8 + t * 0.57 + ph * 0.6)
+  );
+  uv += 0.075 * w1 + 0.04 * w2;
   // Weighted in OKLab, with the chroma averaged on its own so warm into
   // cool passes through rose and mauve instead of grey.
   vec3 acc = uLab[0] * 0.3;
@@ -128,6 +131,10 @@ vec3 field(vec2 p) {
   return acc;
 }
 
+vec3 scene(vec2 p) {
+  return toSrgb(labToLinear(field(p)));
+}
+
 // Smoked glass: the lightness eased under a ceiling, the hue kept at
 // the given share of its strength.
 vec3 smoke(vec3 lab, float cap, float tint) {
@@ -147,65 +154,44 @@ float bend(float t) {
   return min(1.0, sin(ti - asin(st)) * 1.6);
 }
 
-// What the canvas shows at p: the field and, over it, the dot matrix, a
-// sparse grid lit here and there by a slow swell. The rim bends this, so
-// the dots curve at the glass's edge.
-vec3 scene(vec2 p) {
-  vec3 c = toSrgb(labToLinear(field(p)));
-  if (uDots > 0.0) {
-    vec2 cell = floor(p / 13.0);
-    vec2 f = p - (cell + 0.5) * 13.0;
-    float d = 1.0 - smoothstep(0.55, 1.35, length(f));
-    float swell = sin(cell.x * 0.37 + uTime * 0.21 + uSeed * 9.0) * sin(cell.y * 0.29 - uTime * 0.17 + uSeed * 4.0);
-    float lit = 0.22 + 0.78 * smoothstep(0.35, 0.95, swell);
-    c = mix(c, vec3(1.0), d * lit * uDots * 0.3);
+// A pane of glass over what is already drawn (col) at p: a smoked body,
+// and a rim that bends the field and splits it a little by colour.
+vec3 pane(vec3 col, vec2 p, vec4 box, float radius) {
+  vec2 half_ = box.zw * 0.5;
+  vec2 local = p - (box.xy + half_);
+  float r = min(radius, min(half_.x, half_.y));
+  vec2 q = abs(local) - half_ + r;
+  float outer = length(max(q, 0.0));
+  float sd = min(max(q.x, q.y), 0.0) + outer - r;
+  // Antialiased inside the pane's box only: its DOM hairline sits on the edge.
+  float cover = clamp(-sd * uScale * 1.5, 0.0, 1.0);
+  if (cover <= 0.0) return col;
+  float depth = max(-sd, 0.0);
+  vec2 n = vec2(0.0);
+  if (q.x > 0.0 && q.y > 0.0) n = q / max(outer, 1e-4);
+  else if (q.x > q.y) n = vec2(1.0, 0.0);
+  else n = vec2(0.0, 1.0);
+  n *= sign(local + 1e-4);
+  float t = depth / uBevel;
+  vec3 glass = toSrgb(labToLinear(smoke(field(p), uCap, 0.5)));
+  float rim = 1.0 - smoothstep(0.0, 1.0, t);
+  if (rim > 0.0) {
+    vec2 d = n * bend(t) * uDisp;
+    vec3 bent = vec3(scene(p + d).r, scene(p + d * 1.08).g, scene(p + d * 1.16).b);
+    // Light caught at the very lip.
+    bent += vec3(pow(1.0 - clamp(t, 0.0, 1.0), 6.0) * 0.18);
+    glass = mix(glass, bent, rim * rim * (3.0 - 2.0 * rim));
   }
-  return c;
+  return mix(col, glass, cover);
 }
 
 void main() {
   vec2 frag = gl_FragCoord.xy;
   vec2 p = vec2(frag.x, uRes.y - frag.y) / uScale;
-  float grain = hash(frag) - 0.5;
-
-  vec3 open = scene(p);
-  open += grain * 0.05;
-
-  vec3 col = open;
-  if (uPane.z > 0.0) {
-    vec2 half_ = uPane.zw * 0.5;
-    vec2 local = p - (uPane.xy + half_);
-    float r = min(uRadius, min(half_.x, half_.y));
-    vec2 q = abs(local) - half_ + r;
-    float outer = length(max(q, 0.0));
-    float sd = min(max(q.x, q.y), 0.0) + outer - r;
-    float cover = clamp(0.5 - sd * uScale, 0.0, 1.0);
-    if (cover > 0.0) {
-      float depth = max(-sd, 0.0);
-      vec2 n = vec2(0.0);
-      if (q.x > 0.0 && q.y > 0.0) n = q / max(outer, 1e-4);
-      else if (q.x > q.y) n = vec2(1.0, 0.0);
-      else n = vec2(0.0, 1.0);
-      n *= sign(local + 1e-4);
-      float t = depth / uBevel;
-      float m = bend(t);
-      vec3 body = toSrgb(labToLinear(smoke(field(p), uCap, 0.5)));
-      vec3 glass = body;
-      float rim = 1.0 - smoothstep(0.0, 1.0, t);
-      if (rim > 0.0) {
-        vec2 d = n * m * uDisp;
-        vec3 r1 = scene(p + d);
-        vec3 r2 = scene(p + d * 1.08);
-        vec3 r3 = scene(p + d * 1.16);
-        vec3 bent = vec3(r1.r, r2.g, r3.b);
-        bent += (hash(floor((p + d) * uScale)) - 0.5) * 0.05;
-        // Light caught at the very lip.
-        bent += vec3(pow(1.0 - clamp(t, 0.0, 1.0), 6.0) * 0.18);
-        glass = mix(body, bent, rim * rim * (3.0 - 2.0 * rim));
-      }
-      glass += grain * 0.012;
-      col = mix(open, glass, cover);
-    }
+  vec3 col = scene(p);
+  for (int i = 0; i < 3; i++) {
+    if (float(i) >= uCount) break;
+    col = pane(col, p, uPanes[i], uRadii[i]);
   }
   gl_FragColor = vec4(col, 1.0);
 }
@@ -214,11 +200,11 @@ void main() {
 /** Spot centres for the CSS-only frame: the same orbits as `spot` in FRAG. */
 const BASES: [number, number, number, number, number, number][] = [
   // base x, base y, amp x, amp y, period x, period y
-  [0.16, 0.3, 0.1, 0.08, 31, 37],
-  [0.52, 0.06, 0.12, 0.06, 23, 29],
-  [0.8, 0.74, 0.09, 0.1, 27, 33],
-  [0.58, 0.98, 0.12, 0.05, 21, 26],
-  [0.9, 0.18, 0.06, 0.09, 25, 39],
+  [0.18, 0.3, 0.16, 0.12, 13, 15],
+  [0.52, 0.1, 0.18, 0.09, 11, 14],
+  [0.78, 0.72, 0.13, 0.15, 12, 10],
+  [0.56, 0.94, 0.18, 0.08, 10, 13],
+  [0.88, 0.2, 0.09, 0.14, 14, 11],
 ];
 export const SIGMAS = [0.32, 0.22, 0.33, 0.2, 0.19];
 export const STRENGTHS = [1, 0.7, 1, 0.9, 0.65];

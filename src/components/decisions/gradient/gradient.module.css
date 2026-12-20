@@ -10,8 +10,11 @@
  *        16 14 24 / 58 44 104 / 118 84 160 / 226 140 160 / 246 196 204 / 196 170 226
  *
  * Under the WebGL field sits a still drawn with CSS: the same spots at the
- * moment the field starts from, with grain, so the canvas is finished
- * before (and without) script.
+ * moment the field starts from, so the canvas is finished before (and
+ * without) script. Over either lie the static layers: a fine film grain
+ * and, where asked for, a dot matrix that is strongest at the edges and
+ * gone under the panes. The field is drawn at half resolution and scaled
+ * up (it is soft everywhere); the grain keeps the surface crisp.
  */
 .root {
   --g-0: 26 28 60;
@@ -61,14 +64,32 @@
     radial-gradient(var(--g-s1) var(--g-s1) at var(--g-x1) var(--g-y1), rgb(var(--g-1)), rgb(var(--g-1) / 0.5) 45%, rgb(var(--g-1) / 0) 80%),
     rgb(var(--g-0));
 }
-/* Film grain on the still (the WebGL field draws its own). */
-.still::after {
-  content: "";
+/* Static film grain: light and dark specks, normal blending (cheap over a
+   canvas that redraws). */
+.grain,
+.dots {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.grain {
+  opacity: 0.16;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* The dot matrix: a 14px grid of fine dots, at the edges only. */
+.dots {
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.24) 0 0.75px, transparent 1.25px) 0 0 / 14px 14px;
+  /* --cut: the glass panes, cut out once the canvas draws them (Gradient.tsx). */
+  -webkit-mask:
+    var(--cut, linear-gradient(#000, #000)) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 64% 62% at 50% 50%, transparent 55%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--cut, linear-gradient(#000, #000)) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 64% 62% at 50% 50%, transparent 55%, #000 100%);
+  mask-composite: intersect;
 }
 
 .gl {
