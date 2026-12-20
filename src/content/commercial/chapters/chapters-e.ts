@@ -124,7 +124,7 @@ export const chaptersE: ChapterSet = {
         },
         after: {
           label: "Posted",
-          runs: ["Thank you so much for the kind words. ", { ins: "We're glad you felt looked after." }, " ", { ins: "Questions any time: (619) 555-0134." }],
+          runs: ["Thank you so much for the kind words. ", { ins: "We read every review that comes in." }, " ", { ins: "Questions any time: (619) 555-0134." }],
         },
         note: "Approved by the office manager. Nothing confirms a visit or a treatment.",
       },
