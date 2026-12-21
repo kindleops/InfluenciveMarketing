@@ -183,6 +183,8 @@ test.describe("combo pages in chapters", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`/services/${key}`, { waitUntil: "networkidle" });
       const visuals = page.locator("#angle ol > li[data-visual] > :last-child");
+      // Armed means the script is running. Scrolling before that leaves a visual in its finished frame, by design.
+      for (let i = 0; i < 3; i++) await expect(visuals.nth(i)).toHaveAttribute("data-arm", "", { timeout: 30_000 });
       for (let i = 0; i < 3; i++) {
         await visuals.nth(i).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120 }));
         await expect(visuals.nth(i)).toHaveAttribute("data-in", "");
