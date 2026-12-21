@@ -66,7 +66,7 @@ const POSTERS: Thing = {
   about: "Three posters for March, each a different crop of the same string",
   w: 1200,
   h: 700,
-  mark: [470, 182, 260],
+  mark: [470, 224, 260],
   mm: 700,
   set: (v) => (
     <>
@@ -86,9 +86,9 @@ const POSTERS: Thing = {
     const W = 330;
     const H = 520;
     const looks = [
-      { bg: c.felt, fg: c.ivory, tx: c.ivory, m: [-160, 96, 620] },
-      { bg: c.ivory, fg: c.felt, tx: c.ebony, m: [35, 100, 260] },
-      { bg: c.ebony, fg: c.ivory, tx: c.ivory, m: [-130, 92, 820] },
+      { bg: c.felt, fg: c.ivory, tx: c.ivory, m: [-160, 122, 620] },
+      { bg: c.ivory, fg: c.felt, tx: c.ebony, m: [35, 142, 260] },
+      { bg: c.ebony, fg: c.ivory, tx: c.ivory, m: [-130, 122, 820] },
     ] as const;
     return (
       <>
@@ -107,7 +107,7 @@ const POSTERS: Thing = {
               <T v={v} x={24} y={v.rule === "crowd" ? 84 : 54} fs={v.rule === "crowd" ? 64 : 42} fill={inkOn(v, l.tx, l.bg)}>
                 {BILLS[i].t}
               </T>
-              <U v={v} x={24} y={H - 26} fs={20} fill={inkOn(v, l.tx, l.bg)}>
+              <U v={v} x={25} y={v.rule === "crowd" ? H - 26 : 86} fs={19} fill={inkOn(v, l.tx, l.bg)}>
                 {`${BILLS[i].d}, 8:15`}
               </U>
               <Lin id={`${u}-ps${i}`} x2={1} y2={1} stops={[[0, "#fff", 0.16], [0.4, "#fff", 0], [1, "#1b1452", 0.16]]} />
@@ -191,7 +191,8 @@ const DOOR: Thing = {
   ),
   art: (v) => {
     const c = pal(v);
-    const lines = wrap(v.p.says.door, 13);
+    const lines = wrap(v.p.says.door, 16);
+    const fs = v.rule === "crowd" ? 74 : 52;
     return (
       <>
         <defs>
@@ -204,7 +205,7 @@ const DOOR: Thing = {
         <rect x="84" y="150" width="440" height="330" fill={c.ivory} />
         <rect x="84" y="150" width="440" height="330" fill="none" stroke="#fff" strokeWidth="3" />
         <Mk v={v} x={104} y={178} s={100} fill={c.felt} on={c.ivory} />
-        <Lines v={v} x={122} y={v.rule === "crowd" ? 320 : lines.length > 1 ? 378 : 430} fs={v.rule === "crowd" ? 74 : 54} fill={inkOn(v, c.ebony, c.ivory)} lines={lines} />
+        <Lines v={v} x={122} y={442 - (lines.length - 1) * fs * v.p.type.size * Math.max(1, v.p.type.lead) * 1.02} fs={fs} fill={inkOn(v, c.ebony, c.ivory)} lines={lines} />
         <rect x="560" y="330" width="16" height="220" rx="8" fill="#e6b678" />
         <rect x="563" y="334" width="4" height="210" rx="2" fill="#fff3dc" opacity=".8" />
       </>

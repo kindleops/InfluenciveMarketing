@@ -164,7 +164,7 @@ const VAN: Thing = {
         <rect x="440" y="296" width="8" height="34" rx="4" fill="#08261f" />
         <path d="M1064 262q24 4 25 30h-22q-10-2-10-14 0-14 7-16Z" fill="#fdf1e2" />
         <rect x="150" y="256" width="9" height="50" rx="3" fill="#c5412f" />
-        <Mk v={v} x={462} y={132} s={166} fill={c.slip} on={c.bottle} />
+        <Mk v={v} x={462} y={132} s={166} fill={c.slip} on={c.bottle} cut="large" />
         <Lines v={v} x={v.rule === "crowd" ? 606 : 660} y={v.rule === "crowd" ? 212 : 194} fs={v.rule === "crowd" ? 56 : 36} fill={inkOn(v, c.slip, c.bottle)} lines={["Saggar", "Tile", "Works"].slice(0, v.rule === "crowd" ? 2 : 3)} />
         <Lin id={`${u}-vl`} stops={[[0, "#fff", 0.34], [0.09, "#fff", 0.05], [0.3, "#fff", 0.0], [0.62, "#000", 0], [1, "#000", 0.3]]} />
         <path d={body} fill={`url(#${u}-vl)`} />
@@ -182,8 +182,8 @@ const CARTON: Thing = {
   about: "A carton of tile with the pattern printed on its lid and the mark on its face",
   w: 620,
   h: 700,
-  mark: [0, 0, 0],
-  mm: 120,
+  mark: [91, 292, 104],
+  mm: 90,
   set: () => <rect width="620" height="700" fill="#f6f4ec" />,
   art: (v) => {
     const c = pal(v);
@@ -206,10 +206,10 @@ const CARTON: Thing = {
         <g transform="matrix(.8 .34 0 1 74 230)">
           <rect width="300" height="236" fill={c.bottle} />
           <Mk v={v} x={28} y={34} s={106} fill={c.slip} on={c.bottle} />
-          <T v={v} x={v.rule === "crowd" ? 128 : 162} y={78} fs={v.rule === "crowd" ? 40 : 23} fill={inkOn(v, c.slip, c.bottle)}>
+          <T v={v} x={v.rule === "crowd" ? 128 : 154} y={78} fs={v.rule === "crowd" ? 40 : 21} fill={inkOn(v, c.slip, c.bottle)}>
             Saggar
           </T>
-          <T v={v} x={v.rule === "crowd" ? 128 : 162} y={v.rule === "crowd" ? 114 : 106} fs={v.rule === "crowd" ? 40 : 23} fill={inkOn(v, c.slip, c.bottle)}>
+          <T v={v} x={v.rule === "crowd" ? 128 : 154} y={v.rule === "crowd" ? 114 : 106} fs={v.rule === "crowd" ? 40 : 21} fill={inkOn(v, c.slip, c.bottle)}>
             {v.rule === "crowd" ? "Tile" : "Tile Works"}
           </T>
           <rect x="28" y="168" width="244" height="44" fill={c.tin} />
@@ -337,7 +337,7 @@ const BLADE: Thing = {
         <Mk v={v} x={206} y={146} s={208} fill={c.bottle} on={c.slip} />
         <Lin id={`${u}-g`} x2={1} y2={1} stops={[[0, "#fff", 0.45], [0.4, "#fff", 0], [1, "#3a2030", 0.12]]} />
         <rect x="170" y="110" width="280" height="280" rx={r} fill={`url(#${u}-g)`} />
-        <Lines v={v} x={110} y={512} fs={56} fill={v.rule === "pair" ? badOn(v.b, c.tin) : c.bottle} lines={wrap(v.p.says.door, 16)} />
+        <Lines v={v} x={110} y={506} fs={50} fill={v.rule === "pair" ? badOn(v.b, c.tin) : c.bottle} lines={wrap(v.p.says.door, 17)} />
       </>
     );
   },

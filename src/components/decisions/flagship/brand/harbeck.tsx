@@ -93,7 +93,6 @@ const TUG: Thing = {
       <Lin id={`${v.uid}-sea`} stops={[[0, "#6466a0"], [0.25, "#4b4d86"], [1, "#2c2d58"]]} />
       <path d="M0 398Q60 393 120 398T240 398T360 398T480 398T600 398T720 398T840 398T960 398T1080 398T1200 398V520H0Z" fill={`url(#${v.uid}-sea)`} />
       <path d="M150 406H1010L960 470H230Z" fill="#14181b" opacity=".34" />
-      <path d="M452 474h118l4 46H448Z" fill="#f7b90c" opacity=".2" />
       <g stroke="#f4d2c4" strokeLinecap="round">
         <path d="M70 420h90M196 412h64M1030 414h120M880 424h70" strokeOpacity=".6" strokeWidth="2" />
         <path d="M60 446h130M300 440h90M620 436h150M900 452h190M430 462h110" strokeOpacity=".32" strokeWidth="2.6" />
@@ -245,7 +244,7 @@ const SIGN: Thing = {
   w: 620,
   h: 700,
   mark: [148, 116, 104],
-  mm: 210,
+  mm: 100,
   set: () => (
     <>
       <rect width="620" height="700" fill="#8e2f1f" />

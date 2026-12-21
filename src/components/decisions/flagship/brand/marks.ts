@@ -138,11 +138,11 @@ export function stringLines(s: StringShape, cut: Cut) {
 function moments(s: StringShape, cut: Cut, fix: number) {
   const N = stringLines(s, cut);
   const micro = cut === "micro";
-  const base = micro ? 10 : cut === "small" ? s.weight * 1.45 : cut === "large" ? s.weight * 0.68 : s.weight;
+  const base = micro ? 10 : cut === "small" ? s.weight * 1.45 : cut === "large" ? s.weight * (s.lines / N) * 0.98 : s.weight;
   const inner = micro ? 0.36 : s.inner;
   return Array.from({ length: N }, (_, i) => {
     const u = i / (N - 1);
-    return { a: s.reach * (1 - (1 - inner) * u ** 1.04) * (s.amp ?? 1), w: base * (1 + fix * (micro ? 0 : 0.5 - 0.62 * u)) };
+    return { a: s.reach * (1 - (1 - inner) * u ** 1.04) * (s.amp ?? 1), w: base * (1 + fix * (micro ? 0 : 0.4 - 0.5 * u)) };
   });
 }
 

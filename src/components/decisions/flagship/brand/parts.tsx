@@ -18,6 +18,8 @@ export type View = {
   rule: Rule;
   /** Unique per drawing, for ids inside an SVG. */
   uid: string;
+  /** The mark as a browser draws it at 16 pixels (a data URL), once there is a canvas to ask. */
+  raster?: string;
 };
 
 export const FACE: Record<Identity["id"], string> = {

@@ -231,7 +231,7 @@ export const IDENTITIES: Identity[] = [
         line: "Music written this year.",
         gives: "The pieces everyone already knows.",
         drawn: "Four heavy strokes. The swing is fast and wide.",
-        shape: { lines: 4, reach: 41, inner: 0.36, weight: 4.7 },
+        shape: { lines: 4, reach: 41, inner: 0.34, weight: 4.4 },
         type: { weight: 560, track: -0.035, lead: 0.96, italic: true, size: 1.06, spec: "Bodoni Moda Italic, 560" },
         says: {
           news: "Tonight: a quartet finished on Tuesday.",
