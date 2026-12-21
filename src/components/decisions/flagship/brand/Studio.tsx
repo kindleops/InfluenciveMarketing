@@ -285,13 +285,13 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
 const CUTS: Record<Cut, string> = { micro: "The 16 pixel cut", small: "The small print cut", master: "The master", large: "The wall cut" };
 const WHY: Record<Identity["kind"], Record<Cut, string>> = {
   hawser: {
-    micro: "The gaps close and the pieces become one. There are no pixels to spare for them.",
+    micro: "The gaps close and every edge sits on a whole pixel. There are none to spare.",
     small: "The gaps open by half again, so ink cannot fill them.",
     master: "The drawing every other cut is made from.",
     large: "The gaps narrow by a third. On a wall they would read as stripes.",
   },
   tiles: {
-    micro: "The joint opens past one pixel. As measured, four tiles run into one blot.",
+    micro: "The joint opens to two whole pixels. As measured, four tiles run into one blot.",
     small: "The joint widens, so four tiles stay four tiles.",
     master: "The drawing every other cut is made from.",
     large: "The joint narrows by a third. At this size it looks wide on its own.",

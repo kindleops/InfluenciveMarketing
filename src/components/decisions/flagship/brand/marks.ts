@@ -30,6 +30,10 @@ const n = (v: number) => {
   return Object.is(r, -0) ? "0" : String(r);
 };
 
+/** The 16 pixel cuts are drawn on the pixels: every straight edge falls on a whole one. */
+const PX = 100 / 16;
+const snap = (v: number, least = 0) => Math.max(least, Math.round(v / PX)) * PX;
+
 /* ---- Hawser -------------------------------------------------------------- */
 
 /** The gap either side of the line where it crosses a post, in units of 100. */
@@ -38,18 +42,19 @@ export const hawserGap = (s: HawserShape, cut: Cut) => (cut === "micro" ? 0 : cu
 export function hawser(s: HawserShape, cut: Cut = "master", fix = 1): Piece[] {
   const micro = cut === "micro";
   const gap = hawserGap(s, cut);
-  const post = s.post + (micro ? 1.5 : 0);
-  const line = s.line + 1.8 * (1 - fix) + (micro ? 1.5 : 0);
+  const post = micro ? snap(s.post, 4) : s.post;
+  const line = micro ? snap(s.line, 2) : s.line + 1.8 * (1 - fix);
   const r = micro ? Math.min(s.round, 3) : s.round;
   const lean = Math.tan((s.lean * Math.PI) / 180);
   // A leaning H is drawn a little narrower, so it takes the same room.
-  const L = 6 + lean * 28;
+  const L = (micro ? PX : 6) + lean * 28;
   const R = 100 - L;
-  const T = 5;
-  const B = 95;
-  const sag = s.sag * (micro ? 0.7 : 1);
+  const T = micro ? PX : 5;
+  const B = 100 - T;
+  const sag = micro ? snap(s.sag * 0.7) : s.sag;
   // By measure the line crosses at the middle. By eye that reads low, so it is lifted.
-  const y = 50 - line / 2 - sag * 0.5 - 3 * fix;
+  const lifted = 50 - line / 2 - sag * 0.5 - 3 * fix;
+  const y = micro ? snap(lifted) : lifted;
   const k = (x: number, v: number) => `${n(x + (50 - v) * lean)} ${n(v)}`;
   const block = (a: number, t: number, b: number, u: number) => {
     const c = Math.min(r, (u - t) / 2, (b - a) / 2);
@@ -93,7 +98,7 @@ export function tile(which: "a" | "b", t: number, o: TileOpts): string {
 }
 
 /** The joint between tiles, in units of 100. */
-export const tilesJoint = (s: TilesShape, cut: Cut) => (cut === "micro" ? 7.5 : cut === "small" ? s.joint + 1.6 : cut === "large" ? s.joint * 0.7 : s.joint);
+export const tilesJoint = (s: TilesShape, cut: Cut) => (cut === "micro" ? 2 * PX : cut === "small" ? s.joint + 1.6 : cut === "large" ? s.joint * 0.7 : s.joint);
 
 export const tileOpts = (s: TilesShape, cut: Cut = "master", fix = 1): TileOpts => ({
   curve: s.curve,
@@ -105,7 +110,7 @@ export const tileOpts = (s: TilesShape, cut: Cut = "master", fix = 1): TileOpts 
 
 export function tiles(s: TilesShape, cut: Cut = "master", fix = 1): Piece[] {
   const joint = tilesJoint(s, cut);
-  const m = 5;
+  const m = cut === "micro" ? 0 : 5;
   const t = (100 - 2 * m - joint) / 2;
   const o = tileOpts(s, cut, fix);
   const a = tile("a", t, o);
@@ -186,6 +191,3 @@ export function finest(kind: Kind, shape: Shape, cut: Cut): number {
   if (kind === "tiles") return tilesJoint(shape as TilesShape, cut);
   return stringGap(shape as StringShape, cut);
 }
-
-/** The cut for a size: millimetres on a real thing; a 16 px icon is about 4. */
-export const cutFor = (mm: number): Cut => (mm <= 6 ? "micro" : mm <= 24 ? "small" : mm >= 900 ? "large" : "master");

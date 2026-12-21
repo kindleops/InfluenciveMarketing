@@ -683,7 +683,7 @@
   color: rgb(244 244 246 / 0.76);
 }
 .ruler {
-  padding-top: 26px;
+  padding: 26px 0 40px;
 }
 .ruler input {
   --thumb: 34px;
