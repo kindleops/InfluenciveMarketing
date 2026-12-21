@@ -186,7 +186,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
       <div className={s.say}>
         <h3 className={s.h3}>Start with a sentence</h3>
         <p className={s.note}>A position is one line, and what the company gives up to be able to say it. Change it and the mark, the type and the words all move.</p>
-        <div ref={lines} role="radiogroup" aria-label={`Positions for ${b.name}`} className={s.lines} data-js="">
+        <div ref={lines} role="radiogroup" aria-label={`Positions for ${b.name}`} className={s.lines}>
           {b.positions.map((x) => (
             <label key={x.id} className={s.line} data-on={x.id === p.id ? "" : undefined}>
               <input type="radio" name={`${uid}-line`} value={x.id} checked={x.id === p.id} onChange={() => setPosition(x.id)} />

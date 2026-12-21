@@ -4,7 +4,9 @@ import localFont from "next/font/local";
  * The three identities' type, loaded only where the identities are shown and
  * never preloaded: Archivo (width and weight axes, already in the repo),
  * Besley (weight) and Bodoni Moda (optical size and weight, with its
- * italic). All SIL Open Font License 1.1; Latin subsets from Fontsource.
+ * italic). All SIL Open Font License 1.1 (openfontlicense.org); Latin subsets
+ * from Fontsource. Besley: The Besley Project Authors. Bodoni Moda: The
+ * Bodoni Moda Project Authors.
  */
 
 const archivo = localFont({

@@ -182,7 +182,7 @@ const CARTON: Thing = {
   about: "A carton of tile with the pattern printed on its lid and the mark on its face",
   w: 620,
   h: 700,
-  mark: [91, 292, 104],
+  mark: [92, 296, 96],
   mm: 90,
   set: () => <rect width="620" height="700" fill="#f6f4ec" />,
   art: (v) => {
@@ -205,11 +205,11 @@ const CARTON: Thing = {
         </g>
         <g transform="matrix(.8 .34 0 1 74 230)">
           <rect width="300" height="236" fill={c.bottle} />
-          <Mk v={v} x={28} y={34} s={106} fill={c.slip} on={c.bottle} />
-          <T v={v} x={v.rule === "crowd" ? 128 : 148} y={78} fs={v.rule === "crowd" ? 40 : 26} fill={inkOn(v, c.slip, c.bottle)}>
+          <Mk v={v} x={28} y={38} s={98} fill={c.slip} on={c.bottle} />
+          <T v={v} x={v.rule === "crowd" ? 120 : 138} y={78} fs={v.rule === "crowd" ? 40 : 24.5} fill={inkOn(v, c.slip, c.bottle)}>
             Saggar
           </T>
-          <T v={v} x={v.rule === "crowd" ? 128 : 148} y={v.rule === "crowd" ? 114 : 110} fs={v.rule === "crowd" ? 40 : 26} fill={inkOn(v, c.slip, c.bottle)}>
+          <T v={v} x={v.rule === "crowd" ? 120 : 138} y={v.rule === "crowd" ? 114 : 110} fs={v.rule === "crowd" ? 40 : 24.5} fill={inkOn(v, c.slip, c.bottle)}>
             {v.rule === "crowd" ? "Tile" : "Tile Works"}
           </T>
           <rect x="28" y="168" width="244" height="44" fill={c.tin} />
@@ -308,7 +308,7 @@ const PLANNER: Thing = {
   },
 };
 
-const plate = (v: View) => wrap(v.p.says.door, 17);
+const plate = (v: View) => wrap(v.p.says.door, 14);
 const BLADE: Thing = {
   id: "blade",
   name: "Street sign",
