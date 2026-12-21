@@ -247,6 +247,7 @@ export function Atlas({
     sweep: null as { c: Pt; t0: number } | null,
     sweepN: 0,
     raf: 0,
+    late: 0,
   });
 
   /**
@@ -372,6 +373,9 @@ export function Atlas({
       else {
         e.raf = 0;
         occlude();
+        // Once more after the chips' and pucks' own scale transitions have settled.
+        clearTimeout(e.late);
+        e.late = window.setTimeout(occlude, 760);
       }
     };
     frame();
@@ -396,6 +400,7 @@ export function Atlas({
     return () => {
       ro.disconnect();
       cancelAnimationFrame(e.raf);
+      clearTimeout(e.late);
       e.raf = 0;
     };
   }, [flat, draw]);

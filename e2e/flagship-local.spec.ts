@@ -258,6 +258,7 @@ test.describe("in the browser", () => {
     // Again: the district lets go.
     await rows.first().click();
     await expect(rows.first()).toHaveAttribute("aria-pressed", "false");
+    await page.mouse.move(0, 0);
     await expect(stage(page).locator("[data-fade]")).toHaveCount(0);
   });
 

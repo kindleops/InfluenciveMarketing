@@ -37,8 +37,8 @@
   --sky: var(--env-0, 26 28 60);
   --shade: var(--env-shade, 8 8 28);
   --ink: #17182b;
-  --ink-2: #3c3e55;
-  --ink-3: #474a62;
+  --ink-2: #363850;
+  --ink-3: #40435b;
   --line: rgb(23 24 43 / 0.1);
   --ind: #4146a6;
   --names-top: 0.37;
@@ -49,7 +49,7 @@
   --rival-a: #4f5f86;
   --rival-b: #8c5a3c;
   position: relative;
-  height: clamp(820px, 100svh, 980px);
+  height: clamp(880px, 100svh, 980px);
   overflow: hidden;
   color: var(--env-ink, #f4f4f6);
   background: rgb(var(--sky));
@@ -68,8 +68,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40% 9% at 8% 35%, rgb(var(--env-4, 252 218 182) / 0.75), rgb(var(--env-3, 244 176 148) / 0.25) 55%, rgb(var(--env-3, 244 176 148) / 0) 100%),
-    linear-gradient(180deg, rgb(var(--sky)) 0%, rgb(var(--sky)) 27%, rgb(var(--env-1, 62 76 176)) 33%, rgb(var(--env-2, 150 158 236)) 42%, rgb(var(--env-5, 222 212 252)) 60%);
+    radial-gradient(40% 80px at 8% 322px, rgb(var(--env-4, 252 218 182) / 0.75), rgb(var(--env-3, 244 176 148) / 0.25) 55%, rgb(var(--env-3, 244 176 148) / 0) 100%),
+    linear-gradient(180deg, rgb(var(--sky)) 0, rgb(var(--sky)) 268px, rgb(var(--env-1, 62 76 176)) 322px, rgb(var(--env-2, 150 158 236)) 400px, rgb(var(--env-5, 222 212 252)) 540px);
 }
 .plane {
   position: absolute;
@@ -95,16 +95,16 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(36% 8% at 6% 34.5%, rgb(var(--env-4, 252 218 182) / 0.55), rgb(var(--env-3, 244 176 148) / 0.2) 60%, rgb(var(--env-3, 244 176 148) / 0) 100%),
+    radial-gradient(36% 70px at 6% 314px, rgb(var(--env-4, 252 218 182) / 0.55), rgb(var(--env-3, 244 176 148) / 0.2) 60%, rgb(var(--env-3, 244 176 148) / 0) 100%),
     linear-gradient(
       180deg,
-      rgb(var(--sky)) 0%,
-      rgb(var(--sky)) 27%,
-      rgb(var(--sky) / 0.88) 29.5%,
-      rgb(var(--env-1, 62 76 176) / 0.6) 32%,
-      rgb(var(--env-1, 62 76 176) / 0.34) 35.5%,
-      rgb(var(--env-2, 150 158 236) / 0.16) 41%,
-      rgb(var(--env-2, 150 158 236) / 0) 50%
+      rgb(var(--sky)) 0,
+      rgb(var(--sky)) 268px,
+      rgb(var(--sky) / 0.88) 288px,
+      rgb(var(--env-1, 62 76 176) / 0.6) 306px,
+      rgb(var(--env-1, 62 76 176) / 0.34) 334px,
+      rgb(var(--env-2, 150 158 236) / 0.16) 384px,
+      rgb(var(--env-2, 150 158 236) / 0) 462px
     ),
     linear-gradient(270deg, rgb(var(--env-1, 62 76 176) / 0.16) 0%, rgb(var(--env-1, 62 76 176) / 0) 26%),
     linear-gradient(0deg, rgb(var(--sky) / 0.5) 0%, rgb(var(--sky) / 0.16) 7%, rgb(var(--sky) / 0) 17%);
@@ -232,7 +232,7 @@
   font-weight: 560;
   letter-spacing: 0.03em;
   text-transform: none;
-  color: #3e5235;
+  color: #33462b;
   text-shadow:
     0 0 1px rgb(226 234 216),
     0 0 2px rgb(226 234 216),
@@ -802,7 +802,8 @@
   --lg-frost: 10px;
   --lg-bright: 1.05;
   --lg-sat: 1.25;
-  --lg-tint: rgb(232 230 250 / 0.34);
+  /* Clearer below, denser where the glass's own words sit over the horizon. */
+  --lg-tint: linear-gradient(180deg, rgb(238 236 252 / 0.66), rgb(234 232 251 / 0.4) 96px, rgb(232 230 250 / 0.32) 200px);
   position: absolute;
   z-index: 3;
   color: var(--ink);
@@ -859,7 +860,7 @@
 .inspector {
   right: max(var(--k-gutter, 24px), calc((100% - 1200px) / 2 + var(--k-gutter, 24px)));
   top: 284px;
-  bottom: 104px;
+  bottom: 98px;
   width: 364px;
 }
 .inspectorIn {
@@ -1065,8 +1066,10 @@ legend.legend + * {
   gap: 0;
   padding: 3px;
   border-radius: 13px;
-  background: rgb(var(--shade) / 0.07);
-  box-shadow: inset 0 1px 2px rgb(var(--shade) / 0.08);
+  background: rgb(255 255 255 / 0.42);
+  box-shadow:
+    inset 0 1px 2px rgb(var(--shade) / 0.1),
+    inset 0 0 0 0.5px rgb(var(--shade) / 0.08);
 }
 .thumb {
   position: absolute;
@@ -1103,7 +1106,7 @@ legend.legend + * {
   color: var(--ink);
 }
 .compare {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
@@ -1118,7 +1121,7 @@ legend.legend + * {
   align-content: center;
   justify-items: center;
   gap: 2px;
-  min-height: 50px;
+  min-height: 48px;
   padding: 4px 4px;
   border-radius: 10px;
   cursor: pointer;
@@ -1163,9 +1166,9 @@ legend.legend + * {
   background: var(--rival-b);
 }
 .viewsKey {
-  margin-top: 6px;
+  margin-top: 5px;
   font-size: 11.5px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-align: right;
 }
 .swatch {
@@ -1353,12 +1356,12 @@ legend.legend + * {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-top: 16px;
+  margin-top: 12px;
   padding: 0 2px;
 }
 .bigNum {
   min-width: 1.2em;
-  font-size: 4rem;
+  font-size: 3.75rem;
   font-weight: 480;
   letter-spacing: -0.055em;
   line-height: 0.86;
@@ -1384,7 +1387,7 @@ legend.legend + * {
 }
 /* Districts: each a row to read on the map. */
 .dWell {
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 10px 6px 6px;
 }
 .wellHead {
@@ -1408,8 +1411,8 @@ legend.legend + * {
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 46px;
-  padding: 5px 8px;
+  min-height: 44px;
+  padding: 4px 8px;
   border: 0;
   border-radius: 12px;
   cursor: pointer;
@@ -1489,7 +1492,7 @@ legend.legend + * {
   display: flex;
   gap: 12px;
   margin-top: auto;
-  padding: 12px 4px 0;
+  padding: 10px 4px 0;
   font-size: 11.5px;
   color: var(--ink-2);
 }
@@ -1990,7 +1993,7 @@ legend.legend + * {
   }
   .inspector {
     grid-area: inspector;
-    height: 540px;
+    height: 500px;
   }
   .rail {
     grid-area: rail;
@@ -2183,7 +2186,13 @@ legend.legend + * {
     background: linear-gradient(180deg, #fff, #ece9f7);
   }
   .inspector {
-    height: 580px;
+    height: 548px;
+  }
+}
+
+@media (max-width: 380px) {
+  .inspector {
+    height: 572px;
   }
 }
 
