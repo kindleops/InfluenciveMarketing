@@ -329,7 +329,7 @@
   outline-offset: 1px;
 }
 .node[data-em="dim"] .hit {
-  opacity: 0.66;
+  opacity: 0.86;
 }
 
 .glyph {
@@ -492,9 +492,10 @@
   color: var(--o-ink);
   font-weight: 560;
 }
-/* Set back, still legible: a quieter ink, never a ghost. */
+/* Set back, still legible: quieter by its glyph (smaller, softer) and a
+   lighter weight, never a ghost; the words keep at least 4.5:1. */
 .node[data-em="dim"] .lab {
-  color: var(--o-ink-3);
+  font-weight: 400;
 }
 /* In the crawl, a status chip sits under its URL so side labels stay short. */
 .instrument[data-beat="crawl"] .node[data-a="l"] .lab,
@@ -583,7 +584,7 @@
   text-shadow: none;
 }
 .node[data-tone="none"] .chip {
-  color: var(--o-ink-3);
+  color: var(--o-ink-2);
   background: rgb(11 11 32 / 0.8);
   box-shadow: inset 0 0 0 1px var(--o-line-2);
 }
@@ -1163,7 +1164,7 @@
 }
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.92em;
+  font-size: max(11px, 0.92em);
 }
 .quiet {
   font-size: 13px;
