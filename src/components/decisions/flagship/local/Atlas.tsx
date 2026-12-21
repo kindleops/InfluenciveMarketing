@@ -279,6 +279,17 @@ export function Atlas({
       if (!under && !el.hasAttribute("data-fade")) pucks.push(r);
     }
     // A name the panel is reading stands over the grid; the others give way to it.
+    // The drive, while it is shown: names step off the line rather than sit on it.
+    const line = routeLineRef.current;
+    if (line && root.current && ["1", "4", "5"].includes(root.current.dataset.step ?? "")) {
+      const len = line.getTotalLength();
+      const m = line.getScreenCTM();
+      for (let i = 0; m && len > 0 && i <= 40; i++) {
+        const at = line.getPointAtLength((len * i) / 40);
+        const q = new DOMPoint(at.x, at.y).matrixTransform(m);
+        pucks.push(new DOMRect(q.x - 5, q.y - 5, 10, 10));
+      }
+    }
     // Each name tries its place, then just above or below it, as a cartographer would.
     const SPOTS = [0, -17, 17, -32, 32];
     for (const [key, el] of all) {

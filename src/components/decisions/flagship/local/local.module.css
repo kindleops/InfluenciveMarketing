@@ -234,7 +234,7 @@
   font-weight: 560;
   letter-spacing: 0.03em;
   text-transform: none;
-  color: #33462b;
+  color: #2a3a23;
   --halo: rgb(226 234 216);
   text-shadow: 0 0 5px rgb(226 234 216 / 0.9);
 }
@@ -244,7 +244,7 @@
   font-weight: 520;
   letter-spacing: 0.14em;
   text-transform: none;
-  color: #29444c;
+  color: #22393f;
   --halo: rgb(210 225 227);
   text-shadow: 0 0 5px rgb(210 225 227 / 0.85);
 }
@@ -355,7 +355,7 @@
   background: linear-gradient(180deg, rgb(250 249 246 / 0.86), rgb(232 229 222 / 0.86));
 }
 .puck[data-band="out"] .num {
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: -0.02em;
 }
 /* Who is first: the business's own colour, the rivals', or a neutral dot. */
