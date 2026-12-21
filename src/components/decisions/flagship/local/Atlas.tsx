@@ -7,6 +7,7 @@ import { DISTRICTS, type AtlasData } from "./data";
 import { VIEW, inSea } from "./geo";
 import { arcPath, ease, matrix, project, readGeo, ringPath, type Cam, type Geo } from "./flat";
 import { band, dist, field, grid, hash, label, order, rankGrid, MILE, OUT, type Listing, type Pt } from "./model";
+import { Roll } from "./Roll";
 import s from "./local.module.css";
 
 /*
@@ -25,6 +26,7 @@ import s from "./local.module.css";
  */
 
 type View = "own" | "a" | "b" | "lead";
+const VIEWS: View[] = ["own", "a", "b", "lead"];
 const STEPS = ["Coverage", "Search", "Profile", "Reviews", "Call", "Booked"] as const;
 
 type State = {
@@ -68,6 +70,22 @@ function arc(a: Pt, b: Pt) {
   return `M${a.x} ${a.y} Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${b.x} ${b.y}`;
 }
 
+/**
+ * The names on the map, set upright like a map app's labels once script runs
+ * (the server draws them on the ground): town districts by rank, parks, water.
+ */
+const MAJOR = new Set(["Larkfield", "Harbor Row", "Northgate", "Old Mill"]);
+const NAMES: { name: string; at: Pt; kind: "district" | "park" | "water"; rank: 1 | 2 }[] = [
+  ...DISTRICTS.map((d) => ({ name: d.name, at: d.at, kind: d.park ? ("park" as const) : ("district" as const), rank: MAJOR.has(d.name) ? (1 as const) : (2 as const) })),
+  { name: "Mill River", at: { x: 640, y: 392 }, kind: "water", rank: 2 },
+  { name: "The Bay", at: { x: 1500, y: 760 }, kind: "water", rank: 1 },
+];
+const nearest = (p: Pt) => {
+  let best = DISTRICTS[0];
+  for (const d of DISTRICTS) if (Math.hypot(d.at.x - p.x, d.at.y - p.y) < Math.hypot(best.at.x - p.x, best.at.y - p.y)) best = d;
+  return best.name;
+};
+
 const mi = (v: number) => `${v.toFixed(1).replace(/\.0$/, "")} mi`;
 
 export function Atlas({
@@ -95,6 +113,7 @@ export function Atlas({
   });
   const [n, setN] = useState(7);
   const [sweep, setSweep] = useState(0);
+  const [stepped, setStepped] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [mode, setMode] = useState<"rest" | "live" | "still">("rest");
   const [announce, setAnnounce] = useState("");
@@ -138,20 +157,23 @@ export function Atlas({
   const lead = view === "lead";
   const top = lead ? { own: firstAt("own"), a: firstAt("a"), b: firstAt("b") } : { own: count("own"), a: count("a"), b: count("b") };
   const avg = inCount ? points.reduce((t, _, i) => t + (inR[i] ? Math.min(ranks.own[i], OUT) : 0), 0) / inCount : 0;
-  const maxTop = Math.max(1, top.own, top.a, top.b);
 
   // Districts inside the catchment: each point goes to its nearest name.
+  const distOf = useMemo(() => points.map(nearest), [points]);
   const districts = useMemo(() => {
     const by = new Map<string, number[]>();
-    points.forEach((p, i) => {
+    points.forEach((_, i) => {
       if (!inR[i]) return;
-      let best = DISTRICTS[0];
-      for (const d of DISTRICTS) if (Math.hypot(d.at.x - p.x, d.at.y - p.y) < Math.hypot(best.at.x - p.x, best.at.y - p.y)) best = d;
-      by.set(best.name, [...(by.get(best.name) ?? []), i]);
+      by.set(distOf[i], [...(by.get(distOf[i]) ?? []), i]);
     });
     return [...by.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [points, radius, water]);
+  }, [points, distOf, radius, water]);
+  // A district read from the panel: its points stay lit on the map, the rest step back.
+  const [dPin, setDPin] = useState<string | null>(null);
+  const [dHover, setDHover] = useState<string | null>(null);
+  const shownD = districts.some(([d]) => d === (dHover ?? dPin)) ? (dHover ?? dPin) : null;
+  const activeD = step === 0 ? shownD : null;
 
   // The map pack where the journey's search is made.
   const pack = useMemo(() => {
@@ -174,6 +196,12 @@ export function Atlas({
       { f: mid, z: 1.12 },
       { f: here.at, z: 1.26 },
     ];
+    // A district pinned from the panel: the camera brings its points to the middle.
+    const pinned = step === 0 && dPin ? districts.find(([d]) => d === dPin) : undefined;
+    if (pinned) {
+      const c = pinned[1].reduce((t, i) => ({ x: t.x + points[i].x / pinned[1].length, y: t.y + points[i].y / pinned[1].length }), { x: 0, y: 0 });
+      return { f: { x: (c.x * 2 + here.at.x) / 3, y: (c.y * 2 + here.at.y) / 3 }, z: 1.14 };
+    }
     return shots[step];
   })();
   const plane: CSSProperties = {
@@ -216,21 +244,60 @@ export function Atlas({
     raf: 0,
   });
 
-  /** Hide grid points that sit under a pin's label: the label wins. */
+  /**
+   * Who gives way, once things are at rest: a grid point under a pin's label
+   * hides for the label; a place name under a pin, or cut by a panel or the
+   * section's words, hides rather than show half a word.
+   */
   const occlude = useCallback(() => {
     const boxes: DOMRect[] = [];
-    for (const [key, el] of marks()) {
-      if (key[0] === "g" || (key === "s" && !el.hasAttribute("data-on"))) continue;
+    const all = marks();
+    for (const [key, el] of all) {
+      if (key[0] === "g" || key[0] === "n" || (key === "s" && !el.hasAttribute("data-on"))) continue;
       const chip = el.querySelector<HTMLElement>("[data-chip]");
       if (chip) boxes.push(chip.getBoundingClientRect());
     }
-    for (const [key, el] of marks()) {
+    const over = (r: DOMRect, b: DOMRect, m: number) => r.right > b.left - m && r.left < b.right + m && r.bottom > b.top - m && r.top < b.bottom + m;
+    const panes = [...(root.current?.querySelectorAll<HTMLElement>("[data-occ]") ?? [])].map((el) => el.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0);
+    const world = worldRef.current?.getBoundingClientRect();
+    // Names stay out of the far mist, where they would read as smudges.
+    const mist = world && root.current ? world.top + world.height * (parseFloat(getComputedStyle(root.current).getPropertyValue("--names-top")) || 0) : 0;
+    const pucks: DOMRect[] = [];
+    for (const [key, el] of all) {
       if (key[0] !== "g") continue;
       const puck = el.querySelector<HTMLElement>("[data-puck]");
       if (!puck) continue;
       const r = puck.getBoundingClientRect();
-      const hit = boxes.some((b) => r.right > b.left - 2 && r.left < b.right + 2 && r.bottom > b.top - 2 && r.top < b.bottom + 2);
-      el.toggleAttribute("data-under", hit);
+      const under = boxes.some((b) => over(r, b, 2));
+      el.toggleAttribute("data-under", under);
+      if (!under && !el.hasAttribute("data-fade")) pucks.push(r);
+    }
+    // A name the panel is reading stands over the grid; the others give way to it.
+    // Each name tries its place, then just above or below it, as a cartographer would.
+    const SPOTS = [0, -17, 17, -32, 32];
+    for (const [key, el] of all) {
+      if (key[0] !== "n") continue;
+      const span = el.firstElementChild as HTMLElement | null;
+      if (!span || !span.offsetWidth) continue;
+      const r = span.getBoundingClientRect();
+      const k = r.width / span.offsetWidth;
+      const was = Number(span.dataset.dy ?? 0) * k;
+      const lit = el.hasAttribute("data-focus");
+      let pick: number | null = null;
+      for (const dy of lit ? [0] : SPOTS) {
+        const off = dy * k - was;
+        const w = new DOMRect(r.left, r.top + off, r.width, r.height);
+        const cut = !world || w.left < world.left + 4 || w.top < mist || w.right > world.right - 4 || w.bottom > world.bottom - 4;
+        if (cut || panes.some((b) => over(w, b, 10))) continue;
+        if (!lit && (boxes.some((b) => over(w, b, 4)) || pucks.some((b) => over(w, b, 1)))) continue;
+        pick = dy;
+        break;
+      }
+      if (pick !== null) {
+        span.dataset.dy = String(pick);
+        span.style.setProperty("--dy", `${pick}px`);
+      }
+      el.toggleAttribute("data-under", pick === null);
     }
   }, []);
 
@@ -264,8 +331,11 @@ export function Atlas({
           x: mix(tw.from.x, tw.to.x, q),
           y: mix(tw.from.y, tw.to.y, q),
         });
-        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${(g.z0 * c.z * p.k).toFixed(3)})`;
-        el.style.zIndex = String(Math.round(p.y) + (key[0] === "g" ? 0 : 4000));
+        // Names keep a reading size, as on a map app; things standing on the ground scale with it.
+        const name = key[0] === "n";
+        const sc = name ? Math.min(1.1, Math.max(0.84, p.k)) : g.z0 * c.z * p.k;
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        el.style.zIndex = name ? "1" : String(Math.round(p.y) + (key[0] === "g" ? 2000 : 8000));
       }
       if (e.ring) {
         const q = k(e.ring);
@@ -349,6 +419,7 @@ export function Atlas({
     data.rivals.forEach((r) => want.set(`r${r.id}`, r.at));
     data.places.forEach((p, i) => want.set(`o${i}`, p.at));
     want.set("s", searcher);
+    NAMES.forEach((m, i) => want.set(`n${i}`, m.at));
     for (const [key, p] of want) {
       const tw = e.pts.get(key);
       if (!tw) e.pts.set(key, { from: p, to: p, t0: t, ms: 0 });
@@ -428,6 +499,8 @@ export function Atlas({
         radius: tween ? cur.radius : (next.radius ?? cur.radius),
       };
       if (out.kw !== cur.kw || out.place !== cur.place || out.view !== cur.view) setSweep((x) => x + 1);
+      if (out.place !== cur.place) setDPin(null);
+      if (out.step !== cur.step) setStepped(true);
       now.current = out;
       setSt(out);
       if (tween) tweenRadius(tween === -1 ? data.radius.min + 0.5 : data.radius.value);
@@ -515,6 +588,21 @@ export function Atlas({
     say.current = true;
     apply(next, "you");
   };
+  /**
+   * Phones: the map is pinned and the sheet slides over it. When a control in
+   * the sheet is used while the sheet covers most of the map, the sheet eases
+   * back down so the change is seen on the map.
+   */
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const reveal = () => {
+    const sh = sheetRef.current;
+    const w = worldRef.current;
+    if (!sh || !w || !matchMedia("(max-width: 759px)").matches) return;
+    const want = w.offsetHeight - 40;
+    const top = sh.getBoundingClientRect().top;
+    if (top > want * 0.6) return;
+    window.scrollBy({ top: top - want, behavior: mode === "live" ? "smooth" : "auto" });
+  };
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const k = e.key;
@@ -551,6 +639,7 @@ export function Atlas({
             data-out={!inR[i] && !water[i] ? "" : undefined}
             data-dim={journey && i !== jPoint ? "" : undefined}
             data-here={journey && i === jPoint ? "" : undefined}
+            data-fade={activeD && distOf[i] !== activeD ? "" : undefined}
           >
             <span className={s.shadow} />
             <span className={s.bb}>
@@ -654,6 +743,7 @@ export function Atlas({
       data-view={view}
       data-swept={sweep > 0 ? "" : undefined}
       data-flat={flat ? "" : undefined}
+      data-stepped={stepped ? "" : undefined}
       style={{ "--own": ownColor } as CSSProperties}
     >
       {/* The ground: the map on a tilted plane, the grid standing on it. Before
@@ -692,6 +782,11 @@ export function Atlas({
         </div>
         {flat && (
           <div className={s.flat} ref={flatRef}>
+            {NAMES.map((m, i) => (
+              <div key={m.name} data-k={`n${i}`} className={s.name} data-kind={m.kind} data-rank={m.rank} data-focus={activeD === m.name ? "" : undefined}>
+                <span>{m.name}</span>
+              </div>
+            ))}
             <svg className={`${s.route} ${s.flatSvg}`}>
               <path ref={ringRef} className={s.fRing} />
               <path ref={ringEdgeRef} className={s.fRingEdge} />
@@ -710,11 +805,13 @@ export function Atlas({
 
       {/* The section's words, set in the sky. */}
       <header className={s.head}>
-        <p className={s.kicker}>{data.kicker}</p>
-        <h2 id={`${uid}-title`} className={s.title}>
+        <p className={s.kicker} data-occ="">
+          {data.kicker}
+        </p>
+        <h2 id={`${uid}-title`} className={s.title} data-occ="">
           {data.title[0]} <em>{data.title[1]}</em>
         </h2>
-        <div className={s.side}>
+        <div className={s.side} data-occ="">
           <p className={s.intro}>{data.intro}</p>
           <p className={s.honest}>
             <span className={s.honestDot} aria-hidden="true" />
@@ -723,15 +820,18 @@ export function Atlas({
         </div>
       </header>
 
-      <div className={s.sheet}>
+      <div className={s.sheet} data-occ="" ref={sheetRef}>
         {/* Controls */}
-        <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={18} scale={46}>
+        <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={12} scale={30} data-occ="">
           <fieldset className={s.group}>
             <legend className={s.legend}>Search</legend>
             <div className={s.kws} ref={kwsRef}>
               {data.keywords.map((k, i) => (
                 <label key={k.q} className={s.kw} data-on={i === kw ? "" : undefined}>
-                  <input type="radio" name={`${uid}-kw`} value={i} checked={i === kw} onChange={() => you({ kw: i })} />
+                  <input type="radio" name={`${uid}-kw`} value={i} checked={i === kw} onChange={() => {
+                      you({ kw: i });
+                      reveal();
+                    }} />
                   <span className={s.kwQ}>
                     <Icon name="search" size={13} />
                     {k.q}
@@ -739,6 +839,7 @@ export function Atlas({
                   <span className={s.kwTag}>{k.tag}</span>
                 </label>
               ))}
+              <span className={s.kwThumb} style={{ "--i": kw } as CSSProperties} aria-hidden="true" />
             </div>
           </fieldset>
 
@@ -769,16 +870,21 @@ export function Atlas({
                 cancelAnimationFrame(radiusAnim.current);
                 you({ radius: Number(e.target.value) });
               }}
+              onPointerDown={reveal}
             />
             <p className={s.note}>{data.radius.note}</p>
           </div>
 
           <fieldset className={s.group}>
             <legend className={s.legend}>{data.places.length > 2 ? "Shop" : "Office"}</legend>
-            <div className={s.seg} style={{ "--n": data.places.length } as CSSProperties}>
+            <div className={s.seg} style={{ "--n": data.places.length, "--i": place } as CSSProperties}>
+              <span className={s.thumb} aria-hidden="true" />
               {data.places.map((pl, i) => (
                 <label key={pl.id} className={s.segItem} data-on={i === place ? "" : undefined}>
-                  <input type="radio" name={`${uid}-pl`} value={pl.id} checked={i === place} onChange={() => you({ place: i, step: 0 })} />
+                  <input type="radio" name={`${uid}-pl`} value={pl.id} checked={i === place} onChange={() => {
+                      you({ place: i, step: 0 });
+                      reveal();
+                    }} />
                   <span>{pl.name}</span>
                 </label>
               ))}
@@ -788,7 +894,7 @@ export function Atlas({
         </LiquidGlass>
 
         {/* The journey rail and the tour control. */}
-        <div className={s.rail} ref={railRef}>
+        <div className={s.rail} ref={railRef} data-occ="">
           <button
             type="button"
             className={s.play}
@@ -839,99 +945,105 @@ export function Atlas({
         </div>
 
         {/* What the step shows. */}
-        <LiquidGlass className={`${s.glass} ${s.inspector}`} contentClassName={s.inspectorIn} bevel={18} scale={46}>
+        <LiquidGlass className={`${s.glass} ${s.inspector}`} contentClassName={s.inspectorIn} bevel={12} scale={30} data-occ="">
           <div role="tabpanel" id={`${uid}-p0`} aria-labelledby={`${uid}-t0`} hidden={step !== 0} className={s.panel}>
             <p className={s.pHead}>
               <span>Simulated coverage</span>
               <span>
-                {n}×{n} · {here.name}
+                {here.name} · {n}×{n} grid
               </span>
             </p>
             <p className={s.pQuery}>
-              <Icon name="search" size={14} />“{keyword.q}”
+              <Icon name="search" size={15} />“{keyword.q}”
             </p>
             <fieldset className={s.compare}>
               <legend className={s.sr}>Read the grid for</legend>
-              <div className={s.views}>
-                {(
-                  [
-                    ["own", data.own.short],
-                    ["a", data.rivals[0].short],
-                    ["b", data.rivals[1].short],
-                    ["lead", "Who is first"],
-                  ] as [View, string][]
-                ).map(([v, t]) => (
+              <div className={s.views} style={{ "--i": VIEWS.indexOf(view) } as CSSProperties}>
+                <span className={s.thumb} aria-hidden="true" />
+                {VIEWS.map((v) => (
                   <label key={v} className={s.viewItem} data-on={v === view ? "" : undefined}>
                     <input type="radio" name={`${uid}-v`} value={v} checked={v === view} onChange={() => you({ view: v, step: 0 })} />
-                    <span className={s.swatch} data-v={v} aria-hidden="true" />
-                    <span>{t}</span>
+                    <span className={s.viewName}>
+                      <span className={s.swatch} data-v={v} aria-hidden="true" />
+                      {v === "own" ? data.own.short : v === "a" ? data.rivals[0].short : v === "b" ? data.rivals[1].short : "Who is first"}
+                    </span>
+                    {v === "lead" ? (
+                      <span className={s.viewNum} data-tri="" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : (
+                      <Roll className={s.viewNum} v={top[v]} ms={700} />
+                    )}
                   </label>
                 ))}
               </div>
+              <p className={s.viewsKey}>{lead ? "Points where each is first on the map" : "Points in the map’s top three"}</p>
             </fieldset>
             <div className={s.big}>
-              <span className={s.bigNum}>{view === "a" ? top.a : view === "b" ? top.b : top.own}</span>
+              <Roll className={s.bigNum} v={view === "a" ? top.a : view === "b" ? top.b : top.own} />
               <span className={s.bigOf}>
                 {lead
                   ? `of ${inCount} points within ${mi(radius)} have ${data.own.name} first on the map.`
                   : `of ${inCount} points within ${mi(radius)} put ${view === "a" || view === "b" ? nameOf(view) : data.own.name} in the map’s top three.`}
                 <span className={s.avg}>
-                  {data.own.short}&rsquo;s average position <b>{avg.toFixed(1)}</b>
+                  {data.own.short}&rsquo;s average position{" "}
+                  <b>
+                    <Roll v={avg} digits={1} ms={700} />
+                  </b>
                 </span>
               </span>
             </div>
-            <ul className={s.bars} role="list" aria-label={lead ? "Points where each business is first" : "Points in the top three, by business"}>
-              {(
-                [
-                  ["own", data.own.name, top.own],
-                  ["a", data.rivals[0].name, top.a],
-                  ["b", data.rivals[1].name, top.b],
-                ] as [string, string, number][]
-              ).map(([id, nm, v]) => (
-                <li key={id} data-id={id}>
-                  <span className={s.barName}>{nm}</span>
-                  <span className={s.barVal}>{v}</span>
-                  <span className={s.bar} aria-hidden="true">
-                    <span style={{ transform: `scaleX(${v / maxTop})` }} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <table className={s.districts}>
-              <caption className={s.legend}>{data.own.short} by district</caption>
-              <thead>
-                <tr>
-                  <th scope="col">District</th>
-                  <th scope="col">Position at each point</th>
-                </tr>
-              </thead>
-              <tbody>
+            <div className={s.dWell}>
+              <p className={s.wellHead}>
+                <span>{data.own.short} by district</span>
+                <span>Top three</span>
+              </p>
+              <ul className={s.dList} role="list">
                 {districts.map(([name, idx]) => {
                   const firsts: Record<string, number> = {};
                   idx.forEach((i) => (firsts[leader(i)] = (firsts[leader(i)] ?? 0) + 1));
-                  const lead = Object.entries(firsts).sort((a, b) => b[1] - a[1])[0][0];
+                  const first = Object.entries(firsts).sort((a, b) => b[1] - a[1])[0][0];
+                  const inTop = idx.filter((i) => ranks.own[i] <= 3).length;
                   return (
-                    <tr key={name}>
-                      <th scope="row">
-                        {name}
-                        <small>
-                          First: {lead === "own" ? data.own.short : lead === "other" ? "another listing" : data.rivals.find((r) => r.id === lead)?.short}
-                        </small>
-                      </th>
-                      <td>
-                        <span className={s.strip}>
+                    <li key={name}>
+                      <button
+                        type="button"
+                        className={s.dRow}
+                        aria-pressed={dPin === name}
+                        data-on={activeD === name ? "" : undefined}
+                        onClick={() => {
+                          setPlaying(false);
+                          setDPin((d) => (d === name ? null : name));
+                        }}
+                        onPointerEnter={(e) => e.pointerType === "mouse" && setDHover(name)}
+                        onPointerLeave={() => setDHover(null)}
+                      >
+                        <span className={s.dName}>
+                          {name}
+                          <small>
+                            First: {first === "own" ? data.own.short : first === "other" ? "another listing" : data.rivals.find((r) => r.id === first)?.short}
+                          </small>
+                        </span>
+                        <span className={s.dots} aria-hidden="true">
                           {idx.map((i) => (
-                            <span key={i} data-band={band(ranks.own[i])}>
-                              {label(ranks.own[i])}
-                            </span>
+                            <i key={i} data-band={band(ranks.own[i])} />
                           ))}
                         </span>
-                      </td>
-                    </tr>
+                        <span className={s.dCount}>
+                          <b>{inTop}</b> of {idx.length}
+                        </span>
+                        <span className={s.sr}>
+                          {" "}
+                          points in the top three; position at each point: {idx.map((i) => label(ranks.own[i])).join(", ")}
+                        </span>
+                      </button>
+                    </li>
                   );
                 })}
-              </tbody>
-            </table>
+              </ul>
+            </div>
             <p className={s.key}>
               <span data-band="top">1–3</span>
               <span data-band="mid">4–10</span>

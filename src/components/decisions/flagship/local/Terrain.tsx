@@ -306,14 +306,15 @@ export function Terrain({ uid }: { uid: string }) {
           <polygon points={pts([...COAST, { x: VIEW.x + VIEW.w, y: VIEW.y + VIEW.h }, { x: VIEW.x + VIEW.w, y: VIEW.y }])} />
         </clipPath>
         <path id={id("riverline")} d={smooth(shift(RIVER.slice(4, 10), 0, -26))} />
-        {/* Low light from the south-east: warm on the near right, a cool shade far left. */}
-        <linearGradient id={id("warm")} x1="0.62" y1="1" x2="0.38" y2="0">
-          <stop offset="0" stopColor="#ffecc8" stopOpacity="0.3" />
-          <stop offset="0.42" stopColor="#ffecc8" stopOpacity="0" />
+        {/* The house's dusk on the ground: a soft peach light from the west, a cool
+            indigo shade on the far side. Colours from the section's environment. */}
+        <linearGradient id={id("warm")} x1="0.1" y1="0.55" x2="0.62" y2="0.4">
+          <stop offset="0" style={{ stopColor: "rgb(var(--env-4, 252 218 182))", stopOpacity: 0.42 }} />
+          <stop offset="0.55" style={{ stopColor: "rgb(var(--env-3, 244 176 148))", stopOpacity: 0 }} />
         </linearGradient>
-        <linearGradient id={id("cool")} x1="0.36" y1="0" x2="0.64" y2="1">
-          <stop offset="0" stopColor="#20303a" stopOpacity="0.18" />
-          <stop offset="0.46" stopColor="#20303a" stopOpacity="0" />
+        <linearGradient id={id("cool")} x1="0.86" y1="0.35" x2="0.42" y2="0.62">
+          <stop offset="0" style={{ stopColor: "rgb(var(--env-1, 62 76 176))", stopOpacity: 0.3 }} />
+          <stop offset="0.6" style={{ stopColor: "rgb(var(--env-1, 62 76 176))", stopOpacity: 0 }} />
         </linearGradient>
       </defs>
 
@@ -410,8 +411,8 @@ export function Terrain({ uid }: { uid: string }) {
         <path d={smooth(ROADS.bypass)} stroke="#fffaf0" strokeOpacity="0.7" strokeWidth="1" strokeDasharray="14 12" />
       </g>
 
-      {/* Names on the ground. */}
-      <g fontFamily="var(--font-sans), system-ui, sans-serif" textAnchor="middle" style={{ paintOrder: "stroke" }}>
+      {/* Names on the ground (without script; with it, the instrument sets them upright). */}
+      <g data-names="" fontFamily="var(--font-sans), system-ui, sans-serif" textAnchor="middle" style={{ paintOrder: "stroke" }}>
         {DISTRICTS.map((d) => (
           <text
             key={d.name}
