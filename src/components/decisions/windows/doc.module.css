@@ -167,9 +167,10 @@
   min-width: 0;
   flex: 1 1 auto;
 }
+/* A long role wraps beside the Resolved chip rather than running under it. */
 .whoName {
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.25;
 }
 .role {
   color: var(--soft);
