@@ -467,7 +467,7 @@ function index(mode: Mode, fixed: boolean): Layout {
   lanes.forEach((ids, lane) => {
     const cols = wide ? 5 : 2;
     const colW = wide ? 0.198 : 0.5;
-    const rowH = wide ? 0.072 : 0.052;
+    const rowH = wide ? 0.088 : 0.052;
     ids.forEach((id, k) => {
       const c = k % cols;
       const r = Math.floor(k / cols);
@@ -478,7 +478,7 @@ function index(mode: Mode, fixed: boolean): Layout {
   hide(l, ["goal"], () => (wide ? [0.9, 0.5] : [0.5, 0.9]));
   return l as Layout;
 }
-export const LANE_TOPS = { wide: [0.02, 0.47, 0.73], tall: [0.0, 0.53, 0.78] };
+export const LANE_TOPS = { wide: [0.02, 0.5, 0.76], tall: [0.0, 0.53, 0.78] };
 
 /** Words drawn on the graph's ground in a stage: lane names, a ring's depth, a strip's title. */
 export type Mark = { x: number; y: number; text: string; rule?: boolean; tone?: "ok" | "warn" };
@@ -495,7 +495,10 @@ export function marksFor(beat: BeatKey, mode: Mode, fixed: boolean): Mark[] {
     case "schema":
       return [{ x: 0, y: wide ? 0.82 : 0.75, text: wide ? "Shared pages, linked from every pillar" : "Shared pages", rule: true }];
     case "index":
-      return LANES.map((l, i) => ({ x: 0, y: LANE_TOPS[mode][i], text: l, rule: true, tone: i === 0 ? "ok" : i === 2 ? "warn" : undefined }));
+      return [
+        ...LANES.map((l, i): Mark => ({ x: 0, y: LANE_TOPS[mode][i], text: l, rule: true, tone: i === 0 ? "ok" : i === 2 ? "warn" : undefined })),
+        ...(fixed ? [{ x: 0.012, y: LANE_TOPS[mode][2] + (wide ? 0.075 : 0.06), text: "Nothing left here after the work", tone: "ok" } as Mark] : []),
+      ];
     case "result":
     case "revision":
       return [{ x: wide ? 0.0 : 0.04, y: wide ? 0.12 : 0.0, text: "Site map" }];
@@ -524,7 +527,8 @@ function attribution(mode: Mode, s: OrganicSite): Layout {
   const wide = mode === "wide";
   /* The site map shrinks into a corner: the paths are the subject now. */
   const l = { ...navigator(mode, "home", wide ? [0, 0.03, 0.15, 0.3] : undefined) } as Layout;
-  for (const id of NODES) l[id] = { ...l[id], o: l[id].o * 0.5, lab: false };
+  // On a phone the paths need the whole height: the site map steps out.
+  for (const id of NODES) l[id] = { ...l[id], o: wide ? l[id].o * 0.5 : 0, lab: false };
   const paths = s.attribution.paths;
   paths.forEach((p, i) => {
     const q = `q${p.cluster}` as NodeId;
@@ -532,13 +536,13 @@ function attribution(mode: Mode, s: OrganicSite): Layout {
       l[q] = spot(0.19, 0.2 + i * 0.27, "r");
       l[p.landing] = spot(0.62, 0.2 + i * 0.27, "t");
     } else {
-      l[q] = spot(0.04, 0.27 + i * 0.09, "r");
-      l[p.landing] = spot(0.17 + i * 0.33, 0.6, "b");
+      l[q] = spot(0.04, 0.07 + i * 0.12, "r");
+      l[p.landing] = spot(0.17 + i * 0.33, 0.52, "b");
     }
   });
   const via = s.attribution.via;
-  l[via] = wide ? spot(0.79, 0.47, "t") : spot(0.48, 0.78, "r");
-  l.goal = wide ? spot(0.885, 0.47, "b") : spot(0.48, 0.93, "r");
+  l[via] = wide ? spot(0.79, 0.47, "t") : spot(0.48, 0.74, "r");
+  l.goal = wide ? spot(0.885, 0.47, "b") : spot(0.48, 0.92, "r");
   return l;
 }
 

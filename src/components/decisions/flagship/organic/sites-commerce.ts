@@ -148,6 +148,7 @@ export const ecommerce: OrganicSite = {
 export const saas: OrganicSite = {
   host: "tallyroot.example",
   outcome: "a demo request",
+  named: "QuickBooks and NetSuite",
   intro:
     "An example software company's site, followed through the work: how a crawler reads its product, integration and docs pages, how they are matched to what finance teams search, how an integration page is reviewed by the engineer who owns it, and how a demo request is traced to the search that started it.",
   pages: {
@@ -169,7 +170,7 @@ export const saas: OrganicSite = {
     book: { path: "/demo", title: "Book a demo" },
     blog: { path: "/blog/quickbooks-approvals", title: "Bill approvals in QuickBooks, explained" },
     tag: { path: "/blog/tag/accounts-payable", title: "Posts tagged accounts payable" },
-    dup: { path: "/integrations/quickbooks?ref=g2", title: "QuickBooks integration (review site link)" },
+    dup: { path: "/integrations/quickbooks?ref=review", title: "QuickBooks integration (review site link)" },
     redirect: { path: "/integrations/qbo", title: "The old integration page" },
     gone: { path: "/changelog/2023-beta", title: "A past beta announcement" },
     blocked: { path: "/app/", title: "The signed-in app" },
