@@ -398,6 +398,13 @@ export class Engine {
       ctx.setLineDash([]);
     }
     const crawl = this.crawl;
+    const tall = this.h > this.w * 1.15;
+    // A page many links land on gets a collar: the links end on a ring around it
+    // instead of each laying its own arrowhead on the same few pixels.
+    const into = new Map<NodeId, number>();
+    for (const e of this.edges.values()) if (e.kind === "link" && e.cur > 0.01) into.set(e.b, (into.get(e.b) ?? 0) + 1);
+    const hubs = new Map<NodeId, number>();
+    for (const [id, n] of into) if (n >= 5) hubs.set(id, 0);
     for (const e of this.edges.values()) {
       if (e.cur < 0.01) continue;
       const A = this.pt(e.a);
@@ -405,7 +412,8 @@ export class Engine {
       let alpha = e.cur * Math.min(A.o, B.o, 1);
       if (alpha < 0.01) continue;
       const touches = this.focus != null && (e.a === this.focus || e.b === this.focus);
-      if (this.focus) alpha *= touches ? 1.6 : 0.5;
+      // A chosen page's own links carry it; on a phone the rest step well back.
+      if (this.focus) alpha *= touches ? 1.6 : tall && e.kind === "link" ? 0.24 : 0.5;
       // In the crawl, a link lights once the page it leads to is reached through it;
       // until then the site's skeleton shows faintly, waiting.
       let lit = 1;
@@ -430,13 +438,29 @@ export class Engine {
         g.addColorStop(1, `rgb(${rgb} / ${alpha.toFixed(3)})`);
         ctx.strokeStyle = g;
       } else ctx.strokeStyle = `rgb(${rgb} / ${alpha.toFixed(3)})`;
-      ctx.lineWidth = e.kind === "path" ? (e.tone === "accent" ? 2.4 : 1.4) : e.kind === "link" ? 1.1 + (e.w - 1) * 0.9 + (touches ? 0.5 : 0) : e.kind === "tree" ? 1.4 : 1.2;
+      const attribution = e.kind === "path" && !tall;
+      ctx.lineWidth =
+        e.kind === "path"
+          ? e.tone === "accent"
+            ? attribution
+              ? 3.2
+              : 2.4
+            : attribution
+              ? 1.8
+              : 1.4
+          : e.kind === "link"
+            ? (1.1 + (e.w - 1) * 0.9) * (tall && this.focus && !touches ? 0.7 : 1) + (touches ? 0.5 : 0)
+            : e.kind === "tree"
+              ? 1.4
+              : 1.2;
       ctx.setLineDash(e.dash ? [4, 4] : []);
       ctx.beginPath();
       this.path(ctx, e, A, B);
       ctx.stroke();
       ctx.setLineDash([]);
-      if (directed && alpha > 0.18) this.arrow(ctx, e, A, B, `rgb(${rgb} / ${alpha.toFixed(3)})`);
+      const hub = e.kind === "link" && hubs.has(e.b);
+      if (hub) hubs.set(e.b, Math.max(hubs.get(e.b)!, alpha));
+      else if (directed && alpha > 0.18) this.arrow(ctx, e, A, B, `rgb(${rgb} / ${alpha.toFixed(3)})`);
       if (pulse >= 0) this.dot(ctx, e, A, B, pulse, "236 240 255", 1, 4.5);
       // Links: weight flows into and out of the page being read, more dots for more links.
       if (this.flowing && this.flowKind === "links" && touches) {
@@ -446,6 +470,22 @@ export class Engine {
           this.dot(ctx, e, A, B, t, rgb, alpha * Math.sin(Math.PI * t), 3.6);
         }
       }
+    }
+    for (const [id, a] of hubs) {
+      if (a < 0.05) continue;
+      const P = this.pt(id);
+      const r = 13;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      ctx.arc(P.x, P.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = `rgb(${TONES.base} / ${Math.min(1, a).toFixed(3)})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(P.x, P.y, r, 0, Math.PI * 2);
+      ctx.stroke();
     }
     if (this.flowing && this.flowKind === "visit") this.visit(ctx);
   }
@@ -485,7 +525,7 @@ export class Engine {
     const back = e.b === "goal" ? 13 : 10;
     const tx = B.x - dx * back;
     const ty = B.y - dy * back;
-    const s = e.kind === "path" ? 5 : 3.8;
+    const s = e.kind === "path" ? (this.h > this.w * 1.15 ? 5 : 6) : 3.8;
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(tx, ty);
@@ -526,7 +566,10 @@ export class Engine {
     const dx = B.x - A.x;
     const dy = B.y - A.y;
     const bend = e.kind === "path" ? 0.08 : 0.1;
-    return { x: (A.x + B.x) / 2 - dy * bend, y: (A.y + B.y) / 2 + dx * bend };
+    // Kept inside the graph, so a curve never bows off its edge.
+    const x = Math.min(this.w - 8, Math.max(8, (A.x + B.x) / 2 - dy * bend));
+    const y = Math.min(this.h - 8, Math.max(8, (A.y + B.y) / 2 + dx * bend));
+    return { x, y };
   }
   private dot(ctx: CanvasRenderingContext2D, e: Live, A: { x: number; y: number }, B: { x: number; y: number }, t: number, rgb: string, a: number, r = 6) {
     if (e.kind === "tree" || e.kind === "member") return;
@@ -573,7 +616,7 @@ export function edgesFor(beat: BeatKey, s: OrganicSite, st: { fixed: boolean; cl
       break;
     case "result":
     case "revision":
-      tree(0.5);
+      tree(0.7);
       break;
     case "attribution": {
       const via = s.attribution.via;
