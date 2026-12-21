@@ -1,5 +1,5 @@
 import { tile, tileOpts, type TilesShape } from "./marks";
-import { Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, badOn, inkOn, pal, wrap, type Thing, type View } from "./parts";
+import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, badOn, inkOn, pal, wrap, type Thing, type View } from "./parts";
 
 /* Saggar Tile Works, applied. Every pattern here is laid from the mark's own two tiles. */
 
@@ -308,10 +308,11 @@ const PLANNER: Thing = {
   },
 };
 
+const plate = (v: View) => wrap(v.p.says.door, 17);
 const BLADE: Thing = {
   id: "blade",
   name: "Street sign",
-  about: "A hanging street sign: the mark on an enamel square, and the words on the door below it",
+  about: "A hanging street sign: the mark on an enamel square, and a second plate below it with the words",
   w: 620,
   h: 700,
   mark: [206, 146, 208],
@@ -331,13 +332,16 @@ const BLADE: Thing = {
         <rect width="54" height="700" fill={c.bottle} />
         <path d="M54 78H470M54 168L140 78" stroke={c.plum} strokeWidth="9" fill="none" />
         <path d="M206 78V112M414 78V112" stroke={c.plum} strokeWidth="5" />
-        <Shadow v={v} k="b" cx={340} cy={270} rx={230} ry={230} o={0.3} />
+        <Cast x={170} y={110} w={286} h={280} o={0.3} />
         <rect x="170" y="110" width="280" height="280" rx={r} fill={c.slip} />
         <rect x="450" y="118" width="10" height="266" fill="#c98f84" />
         <Mk v={v} x={206} y={146} s={208} fill={c.bottle} on={c.slip} />
         <Lin id={`${u}-g`} x2={1} y2={1} stops={[[0, "#fff", 0.45], [0.4, "#fff", 0], [1, "#3a2030", 0.12]]} />
         <rect x="170" y="110" width="280" height="280" rx={r} fill={`url(#${u}-g)`} />
-        <Lines v={v} x={110} y={506} fs={50} fill={v.rule === "pair" ? badOn(v.b, c.tin) : c.bottle} lines={wrap(v.p.says.door, 17)} />
+        <path d="M206 390V432M414 390V432" stroke={c.plum} strokeWidth="5" />
+        <Cast x={92} y={432} w={436} h={(plate(v).length - 1) * 58 + 104} o={0.3} />
+        <rect x="92" y="432" width="436" height={(plate(v).length - 1) * 58 + 104} rx={r / 2} fill={c.tin} />
+        <Lines v={v} x={122} y={501} fs={50} fill={v.rule === "pair" ? badOn(v.b, c.tin) : c.bottle} lines={plate(v)} />
       </>
     );
   },

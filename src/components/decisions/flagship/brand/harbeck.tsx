@@ -1,4 +1,4 @@
-import { Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing, type View } from "./parts";
+import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing, type View } from "./parts";
 
 /* Harbeck Towage, applied. Elevations: the working drawings a painter and a sign maker would be given. */
 
@@ -41,7 +41,7 @@ const SHED: Thing = {
         <path d="M80 600V214L600 128L1120 214V600Z" fill={c.funnel} />
         <path d="M80 600V214L600 128L1120 214V600Z" fill={`url(#${u}-cor)`} />
         <Mk v={v} x={150} y={236} s={330} fill={c.hull} on={c.funnel} cut="large" />
-        <T v={v} x={590} y={306} fs={86} fill={inkOn(v, c.hull, c.funnel)}>
+        <T v={v} x={v.rule === "crowd" ? 470 : 590} y={306} fs={86} fill={inkOn(v, c.hull, c.funnel)}>
           {v.b.name}
         </T>
         <g>
@@ -260,7 +260,7 @@ const SIGN: Thing = {
     const u = v.uid;
     return (
       <>
-        <Shadow v={v} k="c" cx={326} cy={380} rx={300} ry={360} o={0.6} />
+        <Cast x={104} y={72} w={412} h={548} o={0.42} />
         <rect x="104" y="72" width="412" height="548" rx="10" fill={c.house} />
         <rect x="104" y="72" width="412" height="548" rx="10" fill="none" stroke="#fff" strokeWidth="2" />
         <Lock v={v} x={148} y={116} s={104} fill={c.hull} on={c.house} />
@@ -298,8 +298,8 @@ const DOCKET: Thing = {
     const news = wrap(v.p.says.news, 28);
     return (
       <>
-        <Shadow v={v} k="d" cx={420} cy={420} rx={420} ry={420} o={0.8} />
-        <rect x="118" y="76" width="590" height="760" fill={c.funnel} transform="rotate(3.4 400 400)" />
+                <rect x="118" y="76" width="590" height="760" fill={c.funnel} transform="rotate(3.4 400 400)" />
+        <Cast x={64} y={46} w={590} h={760} o={0.5} />
         <rect x="64" y="46" width="590" height="760" fill={c.house} />
         <Lock v={v} x={112} y={88} s={74} fill={c.hull} on={c.house} cut="small" />
         <U v={v} x={606} y={112} fs={19} fill={ink} anchor="end" w={600}>

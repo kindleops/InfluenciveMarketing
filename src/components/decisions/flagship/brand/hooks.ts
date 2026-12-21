@@ -18,6 +18,19 @@ export function useNear(ref: RefObject<HTMLElement | null>, margin = "120px 0px"
   return near;
 }
 
+/**
+ * A choice made before the script arrived is kept: the browser has already
+ * checked that radio, so take its value instead of leaving the page and the
+ * control telling two stories.
+ */
+export function useEarlyChoice(ref: RefObject<HTMLElement | null>, value: string, set: (v: string) => void) {
+  const first = useRef({ value, set });
+  useEffect(() => {
+    const picked = ref.current?.querySelector<HTMLInputElement>("input[type=radio]:checked")?.value;
+    if (picked && picked !== first.current.value) first.current.set(picked);
+  }, [ref]);
+}
+
 const ease = (t: number) => 1 - (1 - t) ** 3;
 const mix = (a: Record<string, number>, b: Record<string, number>, t: number) => Object.fromEntries(Object.keys(b).map((k) => [k, (a[k] ?? b[k]) + (b[k] - (a[k] ?? b[k])) * t]));
 
@@ -43,7 +56,7 @@ export function useTween<T extends object>(to: T, key: string, live: boolean, ms
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
-      const u = Math.min(1, (t - t0) / ms);
+      const u = Math.min(1, Math.max(0, (t - t0) / ms));
       const v = u >= 1 ? target : (mix(a.v as Numbers, target as Numbers, ease(u)) as T);
       from.current = { key, v };
       setNow(u >= 1 ? null : { key, v });

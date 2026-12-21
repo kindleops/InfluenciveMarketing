@@ -101,7 +101,7 @@ export const IDENTITIES: Identity[] = [
         type: { weight: 800, stretch: 66, track: -0.006, lead: 0.88, caps: true, size: 1.16, spec: "Archivo Condensed, 800, capitals" },
         says: {
           news: "Called 03:52. Moving 03:58. With you 04:10.",
-          delay: "Fog. Holding at buoy 6. Next word 04:30.",
+          delay: "Fog. Holding at buoy 6. Next word 04:30.",
           door: "Line live. Keep back.",
         },
       },
@@ -121,9 +121,9 @@ export const IDENTITIES: Identity[] = [
       },
     ],
     fixes: [
-      { title: "The line sits above the middle", text: "Placed at the exact middle, it looks as if it is sinking.", at: [50, 48] },
-      { title: "The line is thinner than the posts", text: "At equal weight, a horizontal stroke looks heavier than a vertical one.", at: [74, 40] },
-      { title: "The slack gains weight at its foot", text: "Drawn at one height all the way, the curve looks thin where it turns.", at: [50, 60] },
+      { title: "The line sits above the middle", text: "Placed at the exact middle, it looks as if it is sinking.", at: [31, 40] },
+      { title: "The line is thinner than the posts", text: "At equal weight, a horizontal stroke looks heavier than a vertical one.", at: [88, 52] },
+      { title: "The slack gains weight at its foot", text: "Drawn at one height all the way, the curve looks thin where it turns.", at: [50, 62] },
     ],
     motion: { title: "Takes up the slack", text: "Everything settles once, like a line coming tight. Nothing bounces." },
   },
@@ -188,7 +188,7 @@ export const IDENTITIES: Identity[] = [
       },
     ],
     fixes: [
-      { title: "The round tiles swell", text: "A quarter circle in the same square looks smaller than its neighbor, so its curve runs past the edge.", at: [15, 17] },
+      { title: "The round tiles swell", text: "A quarter circle in the same square looks smaller than its neighbor, so its curve runs past the edge.", at: [18, 18] },
       { title: "The horns are blunted", text: "A sharp point breaks in the kiln and fills in on press. The tip is rounded off.", at: [92, 34] },
       { title: "One joint, four tiles", text: "The gap is the same everywhere. It is the fifth shape in the mark.", at: [50, 50] },
     ],

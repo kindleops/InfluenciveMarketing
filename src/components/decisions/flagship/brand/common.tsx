@@ -1,5 +1,5 @@
 import { Field } from "./saggar";
-import { Lock, Mk, Shadow, T, U, badOn, inkOn, pal, type Thing, type View } from "./parts";
+import { Cast, Lock, Mk, T, U, badOn, inkOn, pal, type Thing, type View } from "./parts";
 
 /* The two things every identity needs, whatever the company does: a browser tab and a card. Each identity sets its own card. */
 
@@ -106,16 +106,16 @@ export const CARD: Thing = {
   id: "card",
   name: "Card",
   about: "The company’s card, front and back",
-  w: 1160,
-  h: 780,
+  w: 1190,
+  h: 800,
   mark: [76, 76, 141],
   mm: 14,
   set: () => null,
   art: (v) => (
     <>
-      <Shadow v={v} k="cb" cx={720} cy={530} rx={560} ry={320} o={0.5} />
+      <Cast x={230} y={220} w={900} h={520} o={0.36} />
       <g transform="translate(230 220)">{back(v)}</g>
-      <Shadow v={v} k="cf" cx={490} cy={330} rx={560} ry={330} o={0.5} />
+      <Cast x={20} y={20} w={900} h={520} o={0.42} />
       <g transform="translate(20 20)">{front(v)}</g>
     </>
   ),

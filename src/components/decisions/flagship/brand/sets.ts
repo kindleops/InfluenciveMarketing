@@ -8,7 +8,7 @@ import { SORDINO } from "./sordino";
 /** What each identity shows, and where. Every company gets its own list and its own page: none is another recoloured. */
 type Set = {
   /** From an icon to a building, smallest first, with a word for the ruler. */
-  sizes: { thing: Thing; word: string }[];
+  sizes: { thing: Thing; word: string; /** the mark on screen, px on a wide window */ px: number }[];
   /** Beside the drawing: a cropped cut-out of one application. */
   beside: { thing: Thing; view: string };
   /** The presentation spread: a thing, and its place in the grid. */
@@ -18,12 +18,12 @@ type Set = {
 export const SETS: Record<Identity["id"], Set> = {
   harbeck: {
     sizes: [
-      { thing: TAB, word: "Icon" },
-      { thing: CARD, word: "Card" },
-      { thing: HARBECK.SIGN, word: "Sign" },
-      { thing: HARBECK.COAT, word: "Coat" },
-      { thing: HARBECK.TUG, word: "Tug" },
-      { thing: HARBECK.SHED, word: "Shed" },
+      { thing: TAB, word: "Icon", px: 150 },
+      { thing: CARD, word: "Card", px: 86 },
+      { thing: HARBECK.SIGN, word: "Sign", px: 104 },
+      { thing: HARBECK.COAT, word: "Coat", px: 132 },
+      { thing: HARBECK.TUG, word: "Tug", px: 82 },
+      { thing: HARBECK.SHED, word: "Shed", px: 250 },
     ],
     beside: { thing: HARBECK.SIGN, view: "70 50 500 610" },
     spread: [
@@ -37,12 +37,12 @@ export const SETS: Record<Identity["id"], Set> = {
   },
   saggar: {
     sizes: [
-      { thing: TAB, word: "Icon" },
-      { thing: CARD, word: "Card" },
-      { thing: SAGGAR.CARTON, word: "Carton" },
-      { thing: SAGGAR.BLADE, word: "Sign" },
-      { thing: SAGGAR.VAN, word: "Van" },
-      { thing: SAGGAR.FRONT, word: "Wall" },
+      { thing: TAB, word: "Icon", px: 150 },
+      { thing: CARD, word: "Card", px: 86 },
+      { thing: SAGGAR.CARTON, word: "Carton", px: 118 },
+      { thing: SAGGAR.BLADE, word: "Sign", px: 226 },
+      { thing: SAGGAR.VAN, word: "Van", px: 138 },
+      { thing: SAGGAR.FRONT, word: "Wall", px: 170 },
     ],
     beside: { thing: SAGGAR.CARTON, view: "20 90 590 540" },
     spread: [
@@ -56,12 +56,12 @@ export const SETS: Record<Identity["id"], Set> = {
   },
   sordino: {
     sizes: [
-      { thing: TAB, word: "Icon" },
-      { thing: CARD, word: "Card" },
-      { thing: SORDINO.DOOR, word: "Door" },
-      { thing: SORDINO.TOTE, word: "Bag" },
-      { thing: SORDINO.POSTERS, word: "Poster" },
-      { thing: SORDINO.HALL, word: "Hall" },
+      { thing: TAB, word: "Icon", px: 150 },
+      { thing: CARD, word: "Card", px: 86 },
+      { thing: SORDINO.DOOR, word: "Door", px: 132 },
+      { thing: SORDINO.TOTE, word: "Bag", px: 250 },
+      { thing: SORDINO.POSTERS, word: "Poster", px: 176 },
+      { thing: SORDINO.HALL, word: "Hall", px: 420 },
     ],
     beside: { thing: SORDINO.PROGRAM, view: "50 30 700 660" },
     spread: [

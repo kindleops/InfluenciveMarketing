@@ -174,6 +174,18 @@ export function Shadow({ v, k, cx, cy, rx, ry, o = 0.35 }: { v: View; k: string;
   );
 }
 
+/** A sheet's own shadow: soft, square and falling away from the light. */
+export function Cast({ x, y, w, h, o = 0.3 }: { x: number; y: number; w: number; h: number; o?: number }) {
+  return (
+    <g fill="#1c1838">
+      {Array.from({ length: 18 }, (_, i) => {
+        const g = 1 + i ** 1.45;
+        return <rect key={i} x={x - g * 0.72} y={y + g * 0.4} width={w + g * 1.3} height={h + g * 1.2} rx={g} opacity={((o * (19 - i)) / 172).toFixed(4)} />;
+      })}
+    </g>
+  );
+}
+
 /** A linear gradient by id, top to bottom unless turned. */
 export function Lin({ id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1 }: { id: string; stops: [number, string, number?][]; x1?: number; y1?: number; x2?: number; y2?: number }) {
   return (

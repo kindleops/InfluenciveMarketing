@@ -1,4 +1,4 @@
-import { Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
+import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
 
 /* Sordino Hall, applied. Mostly empty, on purpose: the string needs room to move. */
 
@@ -96,7 +96,7 @@ const POSTERS: Thing = {
           const x = 65 + i * 370;
           return (
             <g key={i} transform={`translate(${x} 82)`}>
-              <Shadow v={v} k={`q${i}`} cx={W / 2 + 14} cy={H / 2 + 22} rx={W * 0.66} ry={H * 0.6} o={0.6} />
+              <Cast x={0} y={0} w={W} h={H} o={0.4} />
               <clipPath id={`${u}-po${i}`}>
                 <rect width={W} height={H} />
               </clipPath>
@@ -131,17 +131,18 @@ const PROGRAM: Thing = {
   set: () => <rect width="760" height="700" fill="#bf1230" />,
   art: (v) => {
     const c = pal(v);
+    const said = wrap(v.p.says.news, 19);
     const u = v.uid;
     return (
       <>
-        <Shadow v={v} k="g" cx={330} cy={420} rx={360} ry={420} o={0.6} />
+        <Cast x={76} y={56} w={430} h={700} o={0.42} />
         <rect x="76" y="56" width="430" height="700" fill={c.ivory} />
         <Lin id={`${u}-sp`} x2={1} y2={0} stops={[[0, "#3a1a14", 0.26], [0.04, "#3a1a14", 0.05], [0.09, "#fff", 0.3], [0.2, "#fff", 0]]} />
         <rect x="76" y="56" width="430" height="700" fill={`url(#${u}-sp)`} />
         <Lock v={v} x={120} y={96} s={92} fill={c.felt} ink={c.ebony} on={c.ivory} />
-        <Lines v={v} x={120} y={430} fs={45} fill={inkOn(v, c.ebony, c.ivory)} lines={wrap(v.p.says.news, 17)} />
+        <Lines v={v} x={122} y={622 - (said.length - 1) * 42 * v.p.type.size * v.p.type.lead} fs={42} fill={inkOn(v, c.ebony, c.ivory)} lines={said} />
         <g>
-          <Shadow v={v} k="t" cx={638} cy={400} rx={150} ry={230} o={0.55} />
+          <Cast x={546} y={230} w={170} h={330} o={0.4} />
           <path d="M546 230H716V448a11 11 0 0 0 0 22V560H546V470a11 11 0 0 0 0 -22Z" fill={c.ebony} />
           <path d="M566 459H698" stroke={c.ivory} strokeOpacity=".55" strokeWidth="2" strokeDasharray="3 8" />
         </g>
@@ -187,6 +188,8 @@ const DOOR: Thing = {
         )}
       </g>
       <rect width="620" height="700" fill={`url(#${v.uid}-dr)`} />
+      <rect x="560" y="330" width="16" height="220" rx="8" fill="#e6b678" />
+      <rect x="563" y="334" width="4" height="210" rx="2" fill="#fff3dc" opacity=".8" />
     </>
   ),
   art: (v) => {
@@ -206,8 +209,6 @@ const DOOR: Thing = {
         <rect x="84" y="150" width="440" height="330" fill="none" stroke="#fff" strokeWidth="3" />
         <Mk v={v} x={104} y={178} s={100} fill={c.felt} on={c.ivory} />
         <Lines v={v} x={122} y={442 - (lines.length - 1) * fs * v.p.type.size * Math.max(1, v.p.type.lead) * 1.02} fs={fs} fill={inkOn(v, c.ebony, c.ivory)} lines={lines} />
-        <rect x="560" y="330" width="16" height="220" rx="8" fill="#e6b678" />
-        <rect x="563" y="334" width="4" height="210" rx="2" fill="#fff3dc" opacity=".8" />
       </>
     );
   },

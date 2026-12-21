@@ -7,7 +7,7 @@ import { Glass } from "../../material/Glass";
 import env from "../../material/environments.module.css";
 import { ink, paper } from "./common";
 import { Draft } from "./Draft";
-import { still, useNear, useRaster, useTween } from "./hooks";
+import { still, useEarlyChoice, useNear, useRaster, useTween } from "./hooks";
 import { IDENTITIES, colorOf, identityOf, ratio, type Identity, type Position } from "./identities";
 import { draw, finest, type Cut, type HawserShape, type Shape, type StringShape, type TilesShape } from "./marks";
 import { Mk, badOn, voice, type Rule, type Thing, type View } from "./parts";
@@ -54,8 +54,10 @@ function MarkSvg({ b, shape, cut = "master", fix = 1, className, fill = "current
 
 /** A row of native radios drawn as one control. */
 function Choice<T extends string>({ label, value, set, items, className, name }: { label: string; value: T; set: (v: T) => void; items: { id: T; text: string }[]; className?: string; name: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEarlyChoice(ref, value, set as (v: string) => void);
   return (
-    <div role="radiogroup" aria-label={label} className={`${s.choice} ${className ?? ""}`} data-js="">
+    <div ref={ref} role="radiogroup" aria-label={label} className={`${s.choice} ${className ?? ""}`} data-js="">
       {items.map((x) => (
         <label key={x.id}>
           <input type="radio" name={name} value={x.id} checked={value === x.id} onChange={() => set(x.id)} />
@@ -79,6 +81,8 @@ export function Studio({ intro }: { intro: React.ReactNode }) {
   const p = b.positions.find((x) => x.id === at[id])!;
   const setPosition = (v: string) => setAt((a) => ({ ...a, [id]: v }));
   const props = { b, p, uid };
+  const sheets = useRef<HTMLDivElement>(null);
+  useEarlyChoice(sheets, id, (v) => setId(v as Id));
 
   return (
     <>
@@ -86,7 +90,7 @@ export function Studio({ intro }: { intro: React.ReactNode }) {
         <Gradient seed={0.32} className={s.sky} cap={0.3} />
         <div className={s.wrap}>
           {intro}
-          <div role="radiogroup" aria-label="Choose a company" className={s.sheets}>
+          <div ref={sheets} role="radiogroup" aria-label="Choose a company" className={s.sheets}>
             {IDENTITIES.map((x) => (
               <Sheet key={x.id} b={x} p={x.positions.find((q) => q.id === at[x.id])!} on={x.id === id} pick={() => setId(x.id)} uid={uid} />
             ))}
@@ -112,12 +116,14 @@ function Sheet({ b, p, on, pick, uid }: { b: Identity; p: Position; on: boolean;
   const v = useMemo<View>(() => ({ b, p, shape: p.shape, rule: "none", uid: `${uid}s${b.id}` }), [b, p, uid]);
   return (
     <label className={s.sheet} data-id={b.id} data-on={on ? "" : undefined} style={vars(b)}>
-      <input type="radio" name={`${uid}-company`} checked={on} onChange={pick} />
-      <svg className={s.sheetArt} viewBox="0 0 420 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        {b.id === "harbeck" && <Mk v={v} x={-40} y={150} s={500} fill="var(--b-ink)" on="#000000" cut="large" />}
+      <input type="radio" name={`${uid}-company`} value={b.id} checked={on} onChange={pick} />
+      <svg className={s.sheetArt} viewBox="0 0 420 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        {b.id === "harbeck" && <Mk v={v} x={12} y={184} s={396} fill="var(--b-ink)" on="#000000" cut="large" />}
         {b.id === "saggar" && (
           <>
-            <Field v={v} id="sh" x={0} y={420} cols={6} rows={2} t={70} />
+            <g data-tiles="">
+              <Field v={v} id="sh" x={0} y={420} cols={6} rows={2} t={70} />
+            </g>
             <Mk v={v} x={105} y={160} s={210} fill="var(--b-ink)" on="#000000" />
           </>
         )}
@@ -156,6 +162,8 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
   // Another company on the table: the loupe goes to that drawing's first correction.
   const here = spot.b === b.id ? spot : { b: b.id, i: 0, at: b.fixes[0].at };
   const v = useMemo<View>(() => ({ b, p, shape, rule: "none", uid: `${uid}t` }), [b, p, shape, uid]);
+  const lines = useRef<HTMLDivElement>(null);
+  useEarlyChoice(lines, p.id, setPosition);
   const beside = SETS[b.id].beside;
   const card = SETS[b.id].sizes[1].thing;
 
@@ -178,10 +186,10 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
       <div className={s.say}>
         <h3 className={s.h3}>Start with a sentence</h3>
         <p className={s.note}>A position is one line, and what the company gives up to be able to say it. Change it and the mark, the type and the words all move.</p>
-        <div role="radiogroup" aria-label={`Positions for ${b.name}`} className={s.lines} data-js="">
+        <div ref={lines} role="radiogroup" aria-label={`Positions for ${b.name}`} className={s.lines} data-js="">
           {b.positions.map((x) => (
             <label key={x.id} className={s.line} data-on={x.id === p.id ? "" : undefined}>
-              <input type="radio" name={`${uid}-line`} checked={x.id === p.id} onChange={() => setPosition(x.id)} />
+              <input type="radio" name={`${uid}-line`} value={x.id} checked={x.id === p.id} onChange={() => setPosition(x.id)} />
               <span className={s.lineText} style={voice(b, x)}>
                 <span style={{ fontSize: `${x.type.size}em` }}>{x.line}</span>
               </span>
@@ -308,6 +316,14 @@ function Sizes({ b, p, uid }: Props) {
   const hi = Math.min(sizes.length - 1, lo + 1);
   const mm = Math.exp(Math.log(sizes[lo].thing.mm) * (1 - (pos - lo)) + Math.log(sizes[hi].thing.mm) * (pos - lo));
   const cut = cutAt(mm);
+  // Where the mark is on the stage: each thing rests centered, and the view pans from one to the next.
+  const rest = (k: number) => {
+    const { thing: t, px } = sizes[k];
+    const u = px / t.mark[2];
+    return [(t.mark[0] + t.mark[2] / 2 - t.w / 2) * u, (t.mark[1] + t.mark[2] / 2 - t.h / 2) * u];
+  };
+  const [p0, p1] = [rest(lo), rest(hi)];
+  const focus = [0, 1].map((n) => p0[n] + (p1[n] - p0[n]) * (pos - lo));
   const plain = "#fbfaf8";
   const probe = { b, p, shape: p.shape, rule: "none" as Rule, uid: "" };
   const fav = useRaster(b.kind, shape, "micro", ink(probe), plain, near);
@@ -327,7 +343,7 @@ function Sizes({ b, p, uid }: Props) {
     const t0 = performance.now();
     const ms = 320 + Math.abs(to - from) * 180;
     const tick = (t: number) => {
-      const u = Math.min(1, (t - t0) / ms);
+      const u = Math.min(1, Math.max(0, (t - t0) / ms));
       const e = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
       setPos(from + (to - from) * e);
       if (u < 1) raf.current = requestAnimationFrame(tick);
@@ -337,64 +353,70 @@ function Sizes({ b, p, uid }: Props) {
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   return (
-    <div className={`${env.daybreak} ${s.sizes}`} ref={ref} style={vars(b)} data-board="sizes">
-      <Gradient seed={0.7} className={s.sky} cap={0.42} />
-      <div className={s.world}>
-        {sizes.map(({ thing }, k) => {
-          const d = Math.abs(k - pos);
-          const o = Math.min(1, Math.max(0, (0.64 - d) / 0.26));
-          if (o <= 0) return null;
-          const [mx, my, ms] = thing.mark;
-          return (
-            <div
-              key={`${b.id}${thing.id}`}
-              className={s.object}
-              style={
-                {
-                  opacity: o,
-                  zIndex: k === i ? 2 : 1,
-                  "--w": thing.w / ms,
-                  "--ox": (mx + ms / 2) / thing.w,
-                  "--oy": (my + ms / 2) / thing.w,
-                  "--z": ((thing.mm / mm) ** 0.4).toFixed(4),
-                  "--fit": Math.min(1, (6.2 * ms) / thing.w).toFixed(3),
-                } as CSSProperties
-              }
-            >
-              <Scene thing={thing} v={v} />
-            </div>
-          );
-        })}
+    <div className={s.sizes} ref={ref} style={vars(b)} data-board="sizes">
+      <div className={`${s.wrap} ${s.sizesHead}`}>
+        <h3 className={s.h3}>Drawn again for every size</h3>
+        <p>
+          <output htmlFor={`${uid}-size`}>{size(mm)}</output>
+          <span>{sizes[i].thing.name}</span>
+        </p>
       </div>
-      <div className={`${s.wrap} ${s.sizesIn}`}>
-        <div className={s.sizesHead}>
-          <h3 className={s.h3}>Drawn again for every size</h3>
-          <p>
-            <output htmlFor={`${uid}-size`}>{size(mm)}</output>
-            <span>{sizes[i].thing.name}</span>
-          </p>
+      <div className={`${env.daybreak} ${s.stage}`}>
+        <Gradient seed={0.7} className={s.sky} cap={0.42} />
+        <div className={s.world}>
+          {sizes.map(({ thing, px }, k) => {
+            const d = Math.abs(k - pos);
+            const o = Math.min(1, Math.max(0, (0.64 - d) / 0.26));
+            if (o <= 0) return null;
+            const [mx, my, ms] = thing.mark;
+            const w = (thing.w / ms) * px;
+            return (
+              <div
+                key={`${b.id}${thing.id}`}
+                className={s.object}
+                style={
+                  {
+                    opacity: o,
+                    zIndex: k === i ? 2 : 1,
+                    "--w": +w.toFixed(1),
+                    "--ox": +(((mx + ms / 2) / thing.w) * w).toFixed(1),
+                    "--oy": +(((my + ms / 2) / thing.w) * w).toFixed(1),
+                    "--dx": +focus[0].toFixed(1),
+                    "--dy": +focus[1].toFixed(1),
+                    "--z": +((thing.mm / mm) ** 0.4).toFixed(4),
+                  } as CSSProperties
+                }
+              >
+                <Scene thing={thing} v={v} />
+              </div>
+            );
+          })}
         </div>
-        <Glass tier="frost" className={s.cut} radius={20}>
-          <h4>{CUTS[cut]}</h4>
-          <p>{WHY[b.kind][cut]}</p>
-          <div className={s.pair}>
-            <figure>
-              <span>{mm <= 4.2 && fav ? <i style={{ backgroundImage: `url(${fav})` }} /> : <MarkSvg b={b} shape={shape} cut={cut} fill={ink(probe)} />}</span>
-              <figcaption>
-                This cut
-                <b>{gap(cut)}</b>
-              </figcaption>
-            </figure>
-            <figure>
-              <span>{mm <= 4.2 && favMaster ? <i style={{ backgroundImage: `url(${favMaster})` }} /> : <MarkSvg b={b} shape={shape} fill={ink(probe)} />}</span>
-              <figcaption>
-                Master, scaled
-                <b>{gap("master")}</b>
-              </figcaption>
-            </figure>
-          </div>
-          <p className={s.cutNote}>The figure is the narrowest gap in the drawing at this size.</p>
-        </Glass>
+        <div className={`${s.wrap} ${s.sizesIn}`}>
+          <Glass tier="frost" className={s.cut} radius={20}>
+            <h4>{CUTS[cut]}</h4>
+            <p>{WHY[b.kind][cut]}</p>
+            <div className={s.pair}>
+              <figure>
+                <span>{mm <= 4.2 && fav ? <i style={{ backgroundImage: `url(${fav})` }} /> : <MarkSvg b={b} shape={shape} cut={cut} fill={ink(probe)} />}</span>
+                <figcaption>
+                  This cut
+                  <b>{gap(cut)}</b>
+                </figcaption>
+              </figure>
+              <figure>
+                <span>{mm <= 4.2 && favMaster ? <i style={{ backgroundImage: `url(${favMaster})` }} /> : <MarkSvg b={b} shape={shape} fill={ink(probe)} />}</span>
+                <figcaption>
+                  Master, scaled
+                  <b>{gap("master")}</b>
+                </figcaption>
+              </figure>
+            </div>
+            <p className={s.cutNote}>The figure is the narrowest gap in the drawing at this size.</p>
+          </Glass>
+        </div>
+      </div>
+      <div className={s.wrap}>
         <div className={s.ruler} data-js="">
           <input
             id={`${uid}-size`}
@@ -441,8 +463,8 @@ const MOMENTS: { id: Moment; text: string }[] = [
 ];
 const GRID: Record<Id, string> = {
   harbeck: "Four columns under one heavy line. Everything hangs from the line.",
-  saggar: "Square modules. Type starts on a joint and never in the middle of a tile.",
-  sordino: "One center axis and three nodes. Type rests on a node.",
+  saggar: "Square modules. Type starts on a joint, never partway into a tile.",
+  sordino: "One center axis and three nodes. The words sit on a node.",
 };
 
 function Voice({ b, p, uid }: Props) {
@@ -453,7 +475,15 @@ function Voice({ b, p, uid }: Props) {
     <div style={vars(b)} data-board="voice">
       <div className={s.band} data-id={b.id} data-grid={grid ? "" : undefined}>
         <span className={s.bandGrid} aria-hidden="true">
-          {b.id === "harbeck" && Array.from({ length: 5 }, (_, i) => <i key={i} />)}
+          {b.id === "harbeck" && Array.from({ length: 4 }, (_, i) => <i key={i} />)}
+          {b.id === "saggar" && (
+            <>
+              <b />
+              {Array.from({ length: 13 }, (_, i) => (
+                <i key={i} style={{ "--i": i } as CSSProperties} />
+              ))}
+            </>
+          )}
         </span>
         <div className={`${s.wrap} ${s.bandIn}`}>
           <div className={s.bandTop}>
@@ -491,7 +521,7 @@ function Colors({ b, p, uid }: Props) {
   const same = on === fg;
   const tests = [
     { t: "Reading text", need: 4.5 },
-    { t: "Large type, and the mark", need: 3 },
+    { t: "Large type and the mark", need: 3 },
   ];
   const row = (label: string, value: string, set: (v: string) => void, name: string) => (
     <div role="radiogroup" aria-label={label} className={s.dots}>
@@ -530,7 +560,7 @@ function Colors({ b, p, uid }: Props) {
             </p>
             {tests.map((x) => (
               <p key={x.t} data-ok={!same && r >= x.need ? "" : undefined}>
-                {x.t}: {!same && r >= x.need ? "passes" : "fails"}, needs {x.need} to 1
+                {x.t}: {!same && r >= x.need ? "passes" : "fails"} (needs {x.need})
               </p>
             ))}
           </div>
@@ -552,7 +582,7 @@ function Motion({ b, p }: { b: Identity; p: Position }) {
     const t0 = performance.now();
     const ms = b.kind === "string" ? 2600 : b.kind === "tiles" ? 2200 : 1500;
     const tick = (t: number) => {
-      const u = Math.min(1, (t - t0) / ms);
+      const u = Math.min(1, Math.max(0, (t - t0) / ms));
       const el = box.current?.getBoundingClientRect();
       if (u >= 1 || document.hidden || !el || el.bottom < 0 || el.top > innerHeight) return setShape(null);
       if (b.kind === "string") {
@@ -646,7 +676,7 @@ function Work({ b, p, uid }: Props) {
 const Panel = memo(function Panel({ thing, at, b, p, shape, rule, uid }: Props & { thing: Thing; at: string; shape: Shape; rule: Rule }) {
   const v: View = { b, p, shape, rule, uid: `${uid}w${thing.id}` };
   return (
-    <figure className={s.panel} data-at={at}>
+    <figure className={s.panel} data-at={at} style={{ "--ar": (thing.h / thing.w).toFixed(4) } as CSSProperties}>
       <Scene thing={thing} v={v} set />
       <figcaption>{thing.name}</figcaption>
     </figure>
@@ -662,7 +692,7 @@ function Docket({ b, p, uid, pick, setPosition }: Props & { pick: (id: Id) => vo
         <div role="radiogroup" aria-label="Company on the table" className={s.docketMarks}>
           {IDENTITIES.map((x) => (
             <label key={x.id} style={vars(x)}>
-              <input type="radio" name={`${uid}-docket`} checked={x.id === b.id} onChange={() => pick(x.id)} aria-label={`${x.name} ${x.trade}`} />
+              <input type="radio" name={`${uid}-docket`} value={x.id} checked={x.id === b.id} onChange={() => pick(x.id)} aria-label={`${x.name} ${x.trade}`} />
               <span>
                 <MarkSvg b={x} shape={x.positions[0].shape} cut="micro" />
               </span>
