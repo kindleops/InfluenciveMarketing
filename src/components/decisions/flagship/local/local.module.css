@@ -211,10 +211,12 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #3d3f55;
+  /* The halo: a solid outline drawn under the letters, then a soft spread. */
+  --halo: rgb(246 242 236);
+  -webkit-text-stroke: 3.5px var(--halo);
+  paint-order: stroke fill;
   text-shadow:
-    0 0 1px rgb(246 242 236),
-    0 0 2px rgb(246 242 236),
-    0 0 4px rgb(246 242 236 / 0.9),
+    0 0 4px var(--halo),
     0 0 8px rgb(246 242 236 / 0.6);
   transition:
     color 300ms ease,
@@ -233,10 +235,8 @@
   letter-spacing: 0.03em;
   text-transform: none;
   color: #33462b;
-  text-shadow:
-    0 0 1px rgb(226 234 216),
-    0 0 2px rgb(226 234 216),
-    0 0 5px rgb(226 234 216 / 0.9);
+  --halo: rgb(226 234 216);
+  text-shadow: 0 0 5px rgb(226 234 216 / 0.9);
 }
 .name[data-kind="water"] > span {
   font-size: 12.5px;
@@ -245,10 +245,8 @@
   letter-spacing: 0.14em;
   text-transform: none;
   color: #29444c;
-  text-shadow:
-    0 0 1px rgb(210 225 227),
-    0 0 2px rgb(210 225 227),
-    0 0 5px rgb(210 225 227 / 0.85);
+  --halo: rgb(210 225 227);
+  text-shadow: 0 0 5px rgb(210 225 227 / 0.85);
 }
 .name[data-kind="water"][data-rank="1"] > span {
   font-size: 16px;
@@ -263,6 +261,7 @@
   color: var(--ink);
   letter-spacing: 0.2em;
   text-shadow: none;
+  -webkit-text-stroke: 0;
   background: rgb(255 255 255 / 0.92);
   box-shadow:
     0 0 0 1.5px var(--ind),
