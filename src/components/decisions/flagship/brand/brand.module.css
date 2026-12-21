@@ -644,7 +644,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 16px;
 }
 .pair figure > span {
   display: grid;
@@ -884,7 +884,7 @@
 }
 .gridNote {
   flex: 1;
-  max-width: 46ch;
+  max-width: 54ch;
 }
 .bandGrid {
   position: absolute;
