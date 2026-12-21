@@ -180,7 +180,7 @@ export function Cast({ x, y, w, h, o = 0.3 }: { x: number; y: number; w: number;
     <g fill="#1c1838">
       {Array.from({ length: 18 }, (_, i) => {
         const g = 1 + i ** 1.45;
-        return <rect key={i} x={x - g * 0.72} y={y + g * 0.4} width={w + g * 1.3} height={h + g * 1.2} rx={g} opacity={((o * (19 - i)) / 172).toFixed(4)} />;
+        return <rect key={i} x={x - g * 0.46} y={y + g * 0.62} width={w + g * 0.84} height={h + g * 0.95} rx={g} opacity={((o * (19 - i)) / 172).toFixed(4)} />;
       })}
     </g>
   );
