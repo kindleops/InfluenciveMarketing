@@ -228,8 +228,8 @@
 }
 .ssrEdges path {
   fill: none;
-  stroke: rgb(210 208 250 / 0.26);
-  stroke-width: 0.8;
+  stroke: rgb(218 214 252 / 0.42);
+  stroke-width: 1.1;
   vector-effect: non-scaling-stroke;
 }
 .ssrEdges path[data-t="bad"] {
