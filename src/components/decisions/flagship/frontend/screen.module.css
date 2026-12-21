@@ -87,6 +87,18 @@
   padding-inline: 1em;
   box-shadow: inset 0 0 0 1px currentcolor;
 }
+.nav[data-open] {
+  display: flex;
+  flex-wrap: wrap;
+  order: 3;
+  flex-basis: 100%;
+  margin-inline: -0.75em;
+  padding-bottom: 0.5em;
+}
+.top:has([data-open]) {
+  flex-wrap: wrap;
+  padding-top: 0.5em;
+}
 .search {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -511,6 +523,11 @@
 }
 .screen[data-sheet="script"] [data-js] :is(b, span) {
   color: #6e2814 !important;
+}
+.screen[data-sheet="script"] .side {
+  align-self: start;
+  margin: -10px 0 0 -10px;
+  padding: 10px;
 }
 .screen[data-sheet="script"] .photo {
   background: rgb(var(--x) / 0.05) !important;

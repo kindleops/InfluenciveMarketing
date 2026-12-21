@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 import { Gradient } from "../../gradient/Gradient";
 import { measure, spoken, stopsOf, type Measured } from "./measure";
-import { ACCENTS, MAX, MIN, PRESETS, SHEETS, SLOW, START, band, inks, served, type Accent, type Data, type Hand, type Lang, type Net, type Screen as Model, type SheetKey } from "./model";
+import { ACCENTS, MAX, MIN, PRESETS, SHEETS, SLOW, START, band, inks, served, shown, type Accent, type Data, type Hand, type Lang, type Net, type Screen as Model, type SheetKey } from "./model";
 import { Screen } from "./Screen";
 import s from "./frontend.module.css";
 
@@ -58,6 +58,8 @@ export function Workbench({ head }: { head: ReactNode }) {
   const [drag, setDrag] = useState<"edge" | "pull" | null>(null);
   const [tour, setTour] = useState<"wait" | "on" | "off">("wait");
   const [near, setNear] = useState(false);
+  /** Once the screen has been used it scrolls inside itself; before that the wheel and the thumb belong to the page. */
+  const [mine, setMine] = useState(false);
 
   const stage = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -67,6 +69,7 @@ export function Workbench({ head }: { head: ReactNode }) {
 
   const take = useCallback(() => {
     touched.current = true;
+    setMine(true);
     setTour("off");
   }, []);
   const set = (patch: Partial<Model>) => {
@@ -74,13 +77,28 @@ export function Workbench({ head }: { head: ReactNode }) {
     setM((p) => ({ ...p, ...patch }));
   };
 
+  /* Asking for dates again: the results go, and come back. */
+  const asking = useRef(0);
+  useEffect(() => () => window.clearTimeout(asking.current), []);
+  const check = () => {
+    set({ data: "loading" });
+    window.clearTimeout(asking.current);
+    asking.current = window.setTimeout(() => setM((p) => ({ ...p, data: p.data === "loading" ? "ready" : p.data })), 1100);
+  };
+
+  /* The sheets lie where the screen has been scrolled to. */
+  const follow = useCallback(() => {
+    const wins = stack.current?.querySelectorAll<HTMLElement>("[data-window]");
+    wins?.forEach((x) => { if (x !== wins[0]) x.scrollTop = wins[0].scrollTop; });
+  }, []);
+
   /* The stage's size, and the width to start from. */
   useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return;
     const read = () => setBox({ w: el.clientWidth, h: el.clientHeight });
     read();
-    setW(el.clientWidth < 700 ? 375 : MAX);
+    setW(el.clientWidth < 700 ? 375 : el.clientWidth <= 1100 ? 768 : MAX);
     const ro = new ResizeObserver(read);
     ro.observe(el);
     // The sheets are drawn once the section is close: the server sends the screen once.
@@ -94,6 +112,7 @@ export function Workbench({ head }: { head: ReactNode }) {
 
   /* Measured after every change, from the screen itself. */
   const width = w ?? MAX;
+  useEffect(follow, [follow, near, apart, pick, m, width]);
   useEffect(() => {
     const el = page.current;
     if (!el || !box) return;
@@ -308,15 +327,16 @@ export function Workbench({ head }: { head: ReactNode }) {
       {head}
 
       <p className={s.sentence} data-testid="conditions">
-        Show it <Slot label="State of the data" value={m.data} options={DATA} onPick={(v) => set({ data: v, tags: v === "ready" ? [] : m.tags })} />, in{" "}
-        <Slot label="Language" value={m.lang} options={LANG} onPick={(v) => set({ lang: v })} />, with text <Slot label="Text size" value={m.text} options={TEXT} onPick={(v) => set({ text: v })} />, on a{" "}
+        Show it <Slot label="State of the data" value={m.data === "ready" && !shown(m).length ? "empty" : m.data} options={DATA} onPick={(v) => set({ data: v, tags: v === "empty" ? ["pets", "tub", "stove"] : [] })} after="," /> in{" "}
+        <Slot label="Language" value={m.lang} options={LANG} onPick={(v) => set({ lang: v })} after="," /> with text <Slot label="Text size" value={m.text} options={TEXT} onPick={(v) => set({ text: v })} after="," /> on a{" "}
         <Slot
           label="Connection" value={net} options={NET}
           onPick={(v) => {
             take();
             setNet(v);
             setSay(null);
-            if (v === "fast") {
+            if (v === "slow") setM((p) => ({ ...p, data: "ready" }));
+            else {
               setLoad(null);
               setM((p) => ({ ...p, arrived: 6 }));
             }
@@ -330,12 +350,12 @@ export function Workbench({ head }: { head: ReactNode }) {
             setHand(v);
             setSay(null);
           }}
+          after="."
         />
-        .
       </p>
 
       <div
-        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined}
+        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined} data-mine={mine ? "" : undefined}
         onPointerDown={pullDown} onPointerMove={pullMove} onPointerUp={letGo} onPointerCancel={letGo}
       >
         <div className={s.light} aria-hidden="true">
@@ -354,10 +374,10 @@ export function Workbench({ head }: { head: ReactNode }) {
               return (
                 <div
                   key={key} className={live ? s.live : s.sheet} data-plate={key} data-front={pick === key ? "" : undefined} style={style}
-                  aria-hidden={live ? undefined : true} inert={!live} onFocus={live ? onFocus : undefined}
+                  aria-hidden={live ? undefined : true} inert={!live} onFocus={live ? onFocus : undefined} onClick={live ? take : undefined}
                 >
-                  <div className={s.window}>
-                    <Screen m={m} sheet={live ? undefined : (key as SheetKey)} act={{ set }} innerRef={live ? page : undefined} />
+                  <div className={s.window} data-window="" onScroll={live ? follow : undefined}>
+                    <Screen m={m} sheet={live ? undefined : (key as SheetKey)} act={live ? { set, check } : undefined} innerRef={live ? page : undefined} />
                     {key === "focus" && got && <Stops stops={got.stops} />}
                   </div>
                   {!live && <span className={s.tab}>{SHEETS[i - 1].name}</span>}
@@ -406,7 +426,7 @@ export function Workbench({ head }: { head: ReactNode }) {
             ? `${about.line}${pick === "focus" && got ? ` ${got.stops.length} stops here.` : ""}`
             : view === "apart"
               ? "Six sheets behind one screen. Choose one to turn it to face you."
-              : "The whole screen, working. Use it, drag its edge, or take it apart."}
+              : "The whole screen, working. Use it, change its width, or take it apart."}
         </p>
         {tour === "on" && (
           <button type="button" className={s.pause} onClick={take}>
@@ -483,7 +503,7 @@ export function Workbench({ head }: { head: ReactNode }) {
             <Check name="Words cut off" ok={!got || got.cut === 0} value={String(got?.cut ?? 0)} rule="none" />
             <Check name="Smallest target" ok={!got || got.target >= 44} value={`${got?.target ?? 44} px`} rule="44 px or more" />
             <Check name="Lowest contrast" ok={!got || got.contrast >= 4.5} value={`${(Math.floor((got?.contrast ?? 6.7) * 10) / 10).toFixed(1)} to 1`} rule={got && got.contrast < 4.5 ? `“${got.contrastName}” needs 4.5` : "4.5 or more"} />
-            <Check name="Tab stops, in reading order" ok value={String(got?.stops.length ?? 13)} rule="all named" />
+            <Check name="Tab stops, in reading order" ok={!got || got.named} value={String(got?.stops.length ?? 13)} rule={!got || got.named ? "all named" : "one has no name"} />
           </dl>
           {got && got.contrast < 4.5 ? (
             <button type="button" className={s.fix} onClick={() => token({ derive: true }, "accent")}>
@@ -526,8 +546,9 @@ function Stops({ stops }: { stops: Measured["stops"] }) {
 }
 
 /** A word in the sentence that can be changed: a native select laid over it. */
-function Slot<T extends string | number>({ label, value, options, onPick }: { label: string; value: T; options: Opt<T>[]; onPick: (v: T) => void }) {
+function Slot<T extends string | number>({ label, value, options, onPick, after }: { label: string; value: T; options: Opt<T>[]; onPick: (v: T) => void; after?: string }) {
   return (
+    <span className={s.keep}>
     <span className={s.slot}>
       <span aria-hidden="true">{options.find((o) => o[0] === value)?.[1]}</span>
       <select aria-label={label} value={String(value)} onChange={(e) => onPick(options.find((o) => String(o[0]) === e.target.value)![0])}>
@@ -537,6 +558,8 @@ function Slot<T extends string | number>({ label, value, options, onPick }: { la
           </option>
         ))}
       </select>
+    </span>
+    {after}
     </span>
   );
 }

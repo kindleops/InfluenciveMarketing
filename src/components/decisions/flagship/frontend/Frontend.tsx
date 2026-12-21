@@ -19,7 +19,7 @@ export function Frontend() {
               Take it apart. <span>It keeps working.</span>
             </h2>
             <div>
-              <p className={s.lead}>One screen of a booking product, running on this page. Pull its sheets apart, change the words in the sentence below, drag its edge. Every sheet is the same screen, so every sheet follows.</p>
+              <p className={s.lead}>One screen of a booking product, running on this page. Pull its sheets apart, change the words in the sentence below, make it narrower. Every sheet is the same screen, so every sheet follows.</p>
               <p className={s.label}>Example product · real interface</p>
             </div>
           </div>

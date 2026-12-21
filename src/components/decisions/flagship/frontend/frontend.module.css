@@ -16,7 +16,7 @@
   --f-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
   position: relative;
-  margin: clamp(24px, 3vw, 48px) 0 clamp(40px, 5vw, 72px);
+  margin: 0 0 clamp(40px, 5vw, 72px);
   overflow: clip;
   border-radius: clamp(28px, 4vw, 56px);
   color: var(--f-ink);
@@ -76,7 +76,12 @@
   font-weight: 460;
   letter-spacing: -0.03em;
   line-height: 1.42;
+  /* Longer words do not push the screen down. */
+  min-height: calc(2em * 1.42);
   color: var(--f-ink-2);
+}
+.keep {
+  white-space: nowrap;
 }
 .slot {
   position: relative;
@@ -182,7 +187,7 @@
 .window {
   position: absolute;
   inset: 0;
-  overflow: clip auto;
+  overflow: hidden;
   border-radius: inherit;
   scrollbar-width: none;
 }
@@ -219,8 +224,8 @@
     0 0 0 1px rgb(80 78 160 / 0.2),
     0 36px 70px -34px rgb(44 44 92 / 0.55);
 }
-.sheet .window {
-  overflow: clip;
+.stage[data-mine] .live .window {
+  overflow: hidden auto;
 }
 .stage[data-together] .sheet {
   visibility: hidden;
@@ -756,6 +761,12 @@
   .stage {
     height: 640px;
   }
+  .stack {
+    --w: 768;
+  }
+  .stack[data-auto] .live {
+    transform: scale(min(0.909, tan(atan2(100cqw - 112px, 768px))));
+  }
 }
 @media (max-width: 760px) {
   .intro,
@@ -763,6 +774,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .sentence {
+    min-height: calc(4em * 1.62);
     line-height: 1.62;
   }
 }

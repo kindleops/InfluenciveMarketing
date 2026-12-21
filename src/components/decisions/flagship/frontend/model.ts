@@ -64,10 +64,11 @@ export type Screen = {
   tags: Tag[];
   saved: string[];
   panel: boolean;
+  menu: boolean;
   /** How much of a slow load has arrived: 0 nothing, 1 the page as HTML, 2 to 5 its photos, 6 its script. */
   arrived: number;
 };
-export const START: Screen = { lang: "en", data: "ready", text: 1, guests: 3, tags: [], saved: ["hollow"], panel: false, arrived: 6 };
+export const START: Screen = { lang: "en", data: "ready", text: 1, guests: 3, tags: [], saved: ["hollow"], panel: false, menu: false, arrived: 6 };
 export const shown = (s: Screen) => (s.data === "empty" ? [] : CABINS.filter((c) => c.sleeps >= s.guests && s.tags.every((t) => c.tags.includes(t))));
 
 /** When each part of a slow load arrives, ms: simulated, a phone on a weak signal. */

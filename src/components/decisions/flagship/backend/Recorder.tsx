@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Gradient } from "../../gradient/Gradient";
 import { busyText, clock, num, sampling, verdict } from "./copy";
 import { Magnifier, OrderHead } from "./Magnifier";
@@ -38,6 +38,14 @@ const SCRIPT: [number, (sim: Sim) => void][] = [
   [12_000, (x) => stopWorker(x)],
 ];
 
+const QUIET = "(prefers-reduced-motion: reduce)";
+const isQuiet = () => matchMedia(QUIET).matches;
+const onQuiet = (f: () => void) => {
+  const q = matchMedia(QUIET);
+  q.addEventListener("change", f);
+  return () => q.removeEventListener("change", f);
+};
+
 type View = { t: number; at: number; n: number };
 
 export function Recorder({ head }: { head: ReactNode }) {
@@ -48,7 +56,7 @@ export function Recorder({ head }: { head: ReactNode }) {
   const [open, setOpen] = useState<Order>(() => openingOrder(sim));
   const [step, setStep] = useState("resume");
   const [live, setLive] = useState(false);
-  const [still, setStill] = useState(false);
+  const still = useSyncExternalStore(onQuiet, isQuiet, () => false);
   const [playing, setPlaying] = useState(true);
   const [back, setBack] = useState(0);
   const [touched, setTouched] = useState(false);
@@ -156,7 +164,7 @@ export function Recorder({ head }: { head: ReactNode }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const quiet = isQuiet();
     let raf = 0;
     let prev = 0;
     let shown = 0;
@@ -214,11 +222,7 @@ export function Recorder({ head }: { head: ReactNode }) {
     const vis = () => (document.hidden ? stop() : start());
     const ro = new ResizeObserver(measure);
     measure();
-    if (quiet) {
-      // Once, after hydration: the server cannot know the preference.
-      playRef.current = false;
-      setStill(true);
-    }
+    if (quiet) playRef.current = false;
     setLive(true);
     io.observe(el);
     ro.observe(tape.current!);
@@ -460,7 +464,7 @@ export function Recorder({ head }: { head: ReactNode }) {
         </LaneRow>
 
         <LaneRow k="crm" name="CRM" still={tape0.crm} read={sampleAt.crm ? "Answering" : <b data-tone="bad">Returning 503</b>}>
-          <button type="button" className={s.key} role="switch" aria-checked={!sim.crm} aria-label="CRM outage" data-danger="" onClick={() => act((x) => setCrm(x, !x.crm))}>
+          <button type="button" className={s.key} aria-label={sim.crm ? "Take it down: the CRM" : "Bring it back: the CRM"} data-danger="" onClick={() => act((x) => setCrm(x, !x.crm))}>
             {sim.crm ? "Take it down" : "Bring it back"}
           </button>
         </LaneRow>

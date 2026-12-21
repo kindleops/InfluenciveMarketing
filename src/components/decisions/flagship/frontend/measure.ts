@@ -17,6 +17,8 @@ export type Measured = {
   contrast: number;
   contrastName: string;
   cut: number;
+  /** Every stop has a name to be announced by. */
+  named: boolean;
   /** Where the number goes, and the name of a button that shows only a picture. */
   stops: { x: number; y: number; icon: string; at: "start" | "mid" | "end"; up: boolean }[];
   uses: { radius: number; space: number; accent: number };
@@ -99,6 +101,7 @@ export function measure(page: HTMLElement): Measured {
     contrast,
     contrastName,
     cut,
+    named: stops.every((el) => nameOf(el) !== ""),
     stops: stops.map((el) => {
       const p = place(el, page);
       const icon = el.getAttribute("aria-label") ?? "";

@@ -15,7 +15,7 @@ import s from "./screen.module.css";
  * data-t the tokens an element uses, data-tx text to measure.
  */
 
-export type Act = { set: (patch: Partial<Model>) => void };
+export type Act = { set: (patch: Partial<Model>) => void; check: () => void };
 const TAGS: Tag[] = ["pets", "tub", "stove"];
 
 export function Screen({ m, act, sheet, innerRef }: { m: Model; act?: Act; sheet?: SheetKey; innerRef?: Ref<HTMLDivElement> }) {
@@ -42,7 +42,7 @@ export function Screen({ m, act, sheet, innerRef }: { m: Model; act?: Act; sheet
         <span className={s.brand} data-tx="">
           Pinemark
         </span>
-        <span className={s.nav}>
+        <span className={s.nav} data-open={m.menu ? "" : undefined}>
           <a href="#viewport" data-f="" data-say="link" data-tx="" onClick={(e) => e.preventDefault()}>
             {w.cabins}
           </a>
@@ -53,7 +53,7 @@ export function Screen({ m, act, sheet, innerRef }: { m: Model; act?: Act; sheet
             {w.signIn}
           </a>
         </span>
-        <button type="button" className={s.menu} data-menu="" data-f="" data-say="button" data-tx="" data-js="Menu" aria-expanded={false}>
+        <button type="button" className={s.menu} data-menu="" data-f="" data-say="button" data-tx="" data-js="Menu" aria-expanded={m.menu} disabled={live && cold} onClick={() => set({ menu: !m.menu })}>
           {w.menu}
         </button>
       </div>
@@ -76,7 +76,7 @@ export function Screen({ m, act, sheet, innerRef }: { m: Model; act?: Act; sheet
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" /></svg>
           </button>
         </span>
-        <button type="button" className={s.go} data-c="Button" data-f="" data-say="button" data-t="accent radius" data-tx="" onClick={() => set({ data: m.data === "error" ? "ready" : m.data })}>
+        <button type="button" className={s.go} data-c="Button" data-f="" data-say="button" data-t="accent radius" data-tx="" onClick={() => act?.check()}>
           {w.check}
         </button>
       </div>
@@ -89,7 +89,7 @@ export function Screen({ m, act, sheet, innerRef }: { m: Model; act?: Act; sheet
         <div className={s.main} data-box="">
           <div className={s.head}>
             <p className={s.found} data-tx="">
-              <b>{empty ? w.found(0) : m.data === "ready" ? w.found(list.length) : w.loading}</b> {w.near}
+              <b>{empty ? w.found(0) : m.data === "ready" ? w.found(list.length) : m.data === "error" ? w.cabins : w.loading}</b> {w.near}
             </p>
             <button type="button" className={s.fbtn} data-f="" data-say="button" data-js="Filters" data-t="radius" data-tx="" aria-expanded={m.panel} disabled={live && cold} onClick={() => set({ panel: !m.panel })}>
               {w.filters}

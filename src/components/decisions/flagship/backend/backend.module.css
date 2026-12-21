@@ -821,6 +821,11 @@
   }
 }
 @media (max-width: 860px) {
+  .clock {
+    left: auto;
+    right: 6px;
+    transform: none;
+  }
   .wrap {
     --rail: 14px;
     --side: var(--k-gutter, 20px);
@@ -921,11 +926,6 @@
   .flags {
     -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
     mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
-  }
-  .clock {
-    left: auto;
-    right: 6px;
-    transform: none;
   }
   .orderNav {
     width: 100%;
