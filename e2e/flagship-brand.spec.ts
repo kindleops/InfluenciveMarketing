@@ -58,8 +58,8 @@ test("server HTML: the page's facts, and the studio complete without script", as
   expect(html).toContain("/start?need=");
   const text = squash(decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ")));
   for (const f of entry.faqs) {
-    expect(text).toContain(squash(f.question));
-    expect(text).toContain(squash(f.answer));
+    expect(text).toContain(squash(f.q));
+    expect(text).toContain(squash(f.a));
   }
   const studio = decode(html.slice(html.indexOf('id="demo"'), html.indexOf('id="included"')));
   expect(squash(studio.replace(/<[^>]+>/g, " "))).toContain(LABEL);
