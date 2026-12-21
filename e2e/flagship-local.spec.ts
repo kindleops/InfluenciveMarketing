@@ -249,7 +249,12 @@ test.describe("in the browser", () => {
     // No visible name is cut by a panel or the section's words.
     const cut = await stage(page).evaluate((el) => {
       const panes = [...el.querySelectorAll("[data-occ]")].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0);
-      return [...el.querySelectorAll<HTMLElement>("[data-k^='n']:not([data-under]) > span")]
+      const words = [
+        ...el.querySelectorAll<HTMLElement>("[data-k^='n']:not([data-under]) > span"),
+        // A pin's name, and the searcher's tag, fold away rather than run under a panel.
+        ...el.querySelectorAll<HTMLElement>("[data-pin]:not([data-cut]) [class*='_pinName'], [data-pin='searcher'][data-on]:not([data-cut]) [data-chip]"),
+      ].filter((x) => x.getClientRects().length > 0);
+      return words
         .map((x) => [x.textContent, x.getBoundingClientRect()] as const)
         .filter(([, r]) => panes.some((b) => r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom))
         .map(([t]) => t);

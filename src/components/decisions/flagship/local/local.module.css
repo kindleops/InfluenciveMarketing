@@ -613,6 +613,12 @@
 .pt[data-pin="rival"] .stem {
   height: 40px;
 }
+.pt[data-cut] .pinName {
+  display: none;
+}
+.pt[data-pin="searcher"][data-on][data-cut] .who {
+  opacity: 0;
+}
 .pinName small {
   font-size: inherit;
   font-weight: 400;
