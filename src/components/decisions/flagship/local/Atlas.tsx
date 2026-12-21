@@ -260,6 +260,7 @@ export function Atlas({
     const all = marks();
     const over = (r: DOMRect, b: DOMRect, m: number) => r.right > b.left - m && r.left < b.right + m && r.bottom > b.top - m && r.top < b.bottom + m;
     const panes = [...(root.current?.querySelectorAll<HTMLElement>("[data-occ]") ?? [])].map((el) => el.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0);
+    const world = worldRef.current?.getBoundingClientRect();
     for (const [key, el] of all) {
       if (key[0] === "g" || key[0] === "n" || (key === "s" && !el.hasAttribute("data-on"))) continue;
       const chip = el.querySelector<HTMLElement>("[data-chip]");
@@ -267,12 +268,12 @@ export function Atlas({
       // A label a panel would cut folds to its mark; the searcher's tag steps out.
       el.removeAttribute("data-cut");
       const r = chip.getBoundingClientRect();
-      const cut = panes.some((b) => over(r, b, 4));
+      // The map's own edge cuts a label as surely as a panel does.
+      const cut = panes.some((b) => over(r, b, 4)) || (!!world && r.width > 0 && (r.left < world.left + 4 || r.right > world.right - 4));
       el.toggleAttribute("data-cut", cut);
       if (key === "s" && cut) continue;
       boxes.push(chip.getBoundingClientRect());
     }
-    const world = worldRef.current?.getBoundingClientRect();
     // Names stay out of the far mist, where they would read as smudges.
     const mist = world && root.current ? world.top + world.height * (parseFloat(getComputedStyle(root.current).getPropertyValue("--names-top")) || 0) : 0;
     const pucks: DOMRect[] = [];
