@@ -226,6 +226,8 @@ export function Recorder({ head }: { head: ReactNode }) {
     setLive(true);
     io.observe(el);
     ro.observe(tape.current!);
+    // A reading that wraps moves the lanes below it without changing the tape's own height.
+    el.querySelectorAll("[data-lane]").forEach((x) => x.nextElementSibling && ro.observe(x.nextElementSibling));
     document.addEventListener("visibilitychange", vis);
     return () => {
       stop();
