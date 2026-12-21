@@ -230,6 +230,50 @@ test.describe("in the browser", () => {
     }
   });
 
+  test("a district read from the panel is read on the map; names stand clear of the panels", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
+    await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
+    const rows = atlas(page).locator("button[aria-pressed]");
+    expect(await rows.count()).toBeGreaterThanOrEqual(2);
+    const name = (await rows.first().locator("[class*='_dName']").evaluate((el) => el.firstChild?.textContent ?? "")).trim();
+    const t0 = await plane(page).getAttribute("style");
+    await rows.first().click();
+    await expect(rows.first()).toHaveAttribute("aria-pressed", "true");
+    // Its points stay, the rest step back, its name is lit, and the camera brings it to the middle.
+    expect(await stage(page).locator("[data-fade]").count()).toBeGreaterThan(10);
+    await expect(stage(page).locator("[data-focus]")).toHaveText(name);
+    await expect(plane(page)).not.toHaveAttribute("style", t0 ?? "");
+    await page.waitForTimeout(2400);
+    // No visible name is cut by a panel or the section's words.
+    const cut = await stage(page).evaluate((el) => {
+      const panes = [...el.querySelectorAll("[data-occ]")].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0);
+      return [...el.querySelectorAll<HTMLElement>("[data-k^='n']:not([data-under]) > span")]
+        .map((x) => [x.textContent, x.getBoundingClientRect()] as const)
+        .filter(([, r]) => panes.some((b) => r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom))
+        .map(([t]) => t);
+    });
+    expect(cut).toEqual([]);
+    // Again: the district lets go.
+    await rows.first().click();
+    await expect(rows.first()).toHaveAttribute("aria-pressed", "false");
+    await expect(stage(page).locator("[data-fade]")).toHaveCount(0);
+  });
+
+  test("on a phone every control is at least 44px high", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await atlas(page).scrollIntoViewIfNeeded();
+    const small = await stage(page).evaluate((el) =>
+      [...el.querySelectorAll<HTMLElement>("label:has(input[type=radio]), input[type=range], button")]
+        .filter((x) => x.offsetParent !== null && getComputedStyle(x).display !== "none")
+        .map((x) => [x.textContent?.trim().slice(0, 30) || x.getAttribute("aria-label") || x.tagName, Math.round(x.getBoundingClientRect().height)] as const)
+        .filter(([, h]) => h < 44),
+    );
+    expect(small).toEqual([]);
+  });
+
   test("labelled as an example everywhere it shows figures", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(DENTAL, { waitUntil: "networkidle" });

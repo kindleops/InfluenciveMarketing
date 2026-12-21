@@ -37,8 +37,8 @@ type State = {
   radius: number;
 };
 
-/** One step of the tour: what changes, then how long to dwell. */
-type Beat = { set: (s: State, d: AtlasData) => Partial<State>; ms: number };
+/** One step of the tour: what changes, then how long to dwell; `district` reads the first district on the map. */
+type Beat = { set: (s: State, d: AtlasData) => Partial<State>; ms: number; district?: boolean };
 const TOUR: Beat[] = [
   { set: () => ({ step: 0, view: "own", place: 0, kw: 0 }), ms: 3600 },
   {
@@ -51,7 +51,8 @@ const TOUR: Beat[] = [
   { set: () => ({ radius: -2 }), ms: 2800 },
   { set: () => ({ view: "a" }), ms: 3400 },
   { set: () => ({ view: "lead" }), ms: 3400 },
-  { set: () => ({ view: "own", place: 1 }), ms: 3800 },
+  { set: () => ({ view: "own" }), ms: 3800, district: true },
+  { set: () => ({ place: 1 }), ms: 3800 },
   { set: () => ({ place: 0, kw: 0 }), ms: 3200 },
   { set: (_, d) => ({ step: 1, kw: d.journey.keyword, place: 0 }), ms: 3800 },
   { set: () => ({ step: 2 }), ms: 3800 },
@@ -169,6 +170,10 @@ export function Atlas({
     return [...by.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [points, distOf, radius, water]);
+  const firstD = useRef<string | null>(null);
+  useEffect(() => {
+    firstD.current = districts[0]?.[0] ?? null;
+  }, [districts]);
   // A district read from the panel: its points stay lit on the map, the rest step back.
   const [dPin, setDPin] = useState<string | null>(null);
   const [dHover, setDHover] = useState<string | null>(null);
@@ -566,7 +571,9 @@ export function Atlas({
     if (!playing || !inView || !pageShown || mode !== "live") return;
     const t = window.setTimeout(() => {
       beat.current = (beat.current + 1) % TOUR.length;
-      apply(TOUR[beat.current].set(now.current, data), "tour");
+      const b = TOUR[beat.current];
+      apply(b.set(now.current, data), "tour");
+      setDPin(b.district ? (firstD.current ?? null) : null);
       setTick((x) => x + 1);
     }, TOUR[beat.current].ms);
     return () => window.clearTimeout(t);
@@ -1087,6 +1094,13 @@ export function Atlas({
               </span>
               {data.journey.profile.rating} · {data.journey.profile.reviews} reviews
             </p>
+            <p className={s.actions}>
+              {data.journey.profile.actions.map((a, i) => (
+                <span key={a} className={s.action} data-next={i === 0 ? "" : undefined}>
+                  {a}
+                </span>
+              ))}
+            </p>
             <p className={s.cats}>
               <span className={s.cat} data-primary="">
                 {data.journey.profile.primary}
@@ -1099,13 +1113,6 @@ export function Atlas({
               ))}
             </p>
             <dl className={s.rows}>{rowsTo(data.journey.profile.rows)}</dl>
-            <p className={s.actions}>
-              {data.journey.profile.actions.map((a, i) => (
-                <span key={a} className={s.action} data-next={i === 0 ? "" : undefined}>
-                  {a}
-                </span>
-              ))}
-            </p>
           </div>
 
           <div role="tabpanel" id={`${uid}-p3`} aria-labelledby={`${uid}-t3`} hidden={step !== 3} className={s.panel}>
