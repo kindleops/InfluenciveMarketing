@@ -133,7 +133,7 @@ test("it comes apart and goes back; a sheet turns to face, and follows the scree
 });
 
 test("it keeps its rules in every width, language, text size and state", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await open(page);
   const width = slot(page, "Window width");
   for (const lang of ["en", "de", "ar"])

@@ -152,7 +152,7 @@ test("paused, wound back by keyboard, and an order opened and read step by step"
   expect(n).toBeGreaterThan(5);
   await steps.nth(n - 1).focus();
   await page.keyboard.press("Enter");
-  await expect(steps.nth(n - 1)).toHaveAttribute("aria-pressed", "true");
+  await expect(steps.nth(n - 1)).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(`${ID} pre`).first()).toBeVisible();
 });
 

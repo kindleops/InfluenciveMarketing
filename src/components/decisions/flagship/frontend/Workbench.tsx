@@ -242,13 +242,13 @@ export function Workbench({ head }: { head: ReactNode }) {
       // Standing side by side, like prints in a rack.
       const a = -54;
       const cos = Math.cos((a * Math.PI) / 180);
-      const g = Math.min(whole, width > 900 ? 0.76 : 0.9, (box.w * 0.46) / (width * cos));
+      const g = Math.min(whole, width > 900 ? 0.76 : 0.9, (box.w * 0.46) / (width * cos), (box.h * 0.72) / H);
       const face = width * cos * g;
       // Perspective widens the near edges: a little room is kept for it.
       const sp = Math.min(face * 0.6 + 30, (box.w * 0.88 - face) / 6);
       if (at >= 0) {
-        const k = Math.min(whole, (box.w * 0.7) / width, 0.98);
-        if (i === at) return { key, x: 0, y: 0, z: 90, rx: 0, ry: 0, k, o: 1 };
+        const k = Math.min(whole, (box.w * 0.7) / width, (box.h - 116) / H);
+        if (i === at) return { key, x: 0, y: 18, z: 90, rx: 0, ry: 0, k, o: 1 };
         const d = i - at;
         const edge = (width * k) / 2 + face * 0.3;
         return { key, x: Math.sign(d) * (edge + (Math.abs(d) - 1) * 74), y: 0, z: -320 - Math.abs(d) * 50, rx: 0, ry: d < 0 ? -a : a, k: g * 0.95, o: 1 };
