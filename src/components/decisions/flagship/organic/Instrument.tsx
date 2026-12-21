@@ -162,8 +162,8 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
     const lr = list.getBoundingClientRect();
     const tr = tab.getBoundingClientRect();
     const left = list.scrollLeft + tr.left - lr.left - (lr.width - tr.width) / 2;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.scrollTo({ left, behavior: still ? "auto" : "smooth" });
+    // At once: a strip still gliding under a finger makes the next tap land on the wrong stage.
+    list.scrollTo({ left, behavior: "auto" });
   }, [st.beat, mode]);
 
   const runCrawl = useCallback(() => {
