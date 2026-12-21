@@ -508,7 +508,7 @@
   font-weight: 540;
   letter-spacing: -0.025em;
 }
-.range label,
+.range > div,
 .colors legend {
   display: flex;
   justify-content: space-between;

@@ -108,7 +108,7 @@ test("arrives in the HTML: heading, label, figures, one order's steps and the di
   const html = await (await request.get(PAGE)).text();
   const from = html.indexOf('id="load"');
   expect(from).toBeGreaterThan(html.indexOf('id="demo"'));
-  const text = squash(decode(html.slice(from, html.indexOf("</section>", from))));
+  const text = squash(decode(html.slice(from, html.indexOf("partnership is implied", from) + 30)));
   for (const t of ["Go on, break it.", "Then count the orders.", "Example service", "Orders sent", "Written twice", "Lost", "Stop a worker", "Run a migration", "No integration or partnership is implied"]) expect(text).toContain(t);
   for (const k of ["Check who is asking", "Claim the key", "Authorize the card", "Answer the shopper"]) expect(text).toContain(k);
   for (const b of BANNED) expect(text).not.toMatch(b);
@@ -139,7 +139,7 @@ test("a visitor breaks it: the tape answers and the count holds", async ({ page 
 test("paused, wound back by keyboard, and an order opened and read step by step", async ({ page }) => {
   await open(page);
   await button(page, "Pause").click();
-  await expect(button(page, "Run")).toBeVisible();
+  await expect(page.locator(ID).getByRole("button", { name: "Run", exact: true })).toBeVisible();
   const id = await page.locator(ID).getByTestId("order").innerText();
   await button(page, "Earlier").click();
   await expect(page.locator(ID).getByTestId("order")).not.toHaveText(id);

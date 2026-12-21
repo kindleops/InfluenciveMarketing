@@ -464,7 +464,7 @@ export function Recorder({ head }: { head: ReactNode }) {
         </LaneRow>
 
         <LaneRow k="crm" name="CRM" still={tape0.crm} read={sampleAt.crm ? "Answering" : <b data-tone="bad">Returning 503</b>}>
-          <button type="button" className={s.key} aria-label={sim.crm ? "Take it down: the CRM" : "Bring it back: the CRM"} data-danger="" onClick={() => act((x) => setCrm(x, !x.crm))}>
+          <button type="button" className={s.key} aria-label={sim.crm ? "Take it down: the CRM" : "Bring it back: the CRM"} data-on={sim.crm ? undefined : ""} data-danger="" onClick={() => act((x) => setCrm(x, !x.crm))}>
             {sim.crm ? "Take it down" : "Bring it back"}
           </button>
         </LaneRow>
