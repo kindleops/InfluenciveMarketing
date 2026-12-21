@@ -50,6 +50,11 @@ export type OrganicSite = {
   outcome: string;
   /** The section's intro, one or two sentences in the site's voice. */
   intro: string;
+  /**
+   * Real third-party products the example names, if any ("QuickBooks and
+   * NetSuite"). The example line then says they are named as examples only.
+   */
+  named?: string;
   /** Every URL on the example site: its path and its title tag. */
   pages: Record<Slot, { path: string; title: string }>;
   /** What the crawl says about each URL that is not a search target. */

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Gradient } from "../../gradient/Gradient";
+import { LiquidGlass } from "../../chapters/LiquidGlass";
+import glass from "../../material/glass.module.css";
 import { Choice } from "./Choice";
 import { Engine, edgesFor } from "./engine";
 import { BEATS, NODES, SLOTS, crawlOrder, kindOf, layoutFor, linksOf, marksFor, ringsFor, type BeatKey, type Mode, type NodeId } from "./model";
@@ -62,6 +64,7 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
   const graph = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
+  const tablist = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   const elapsed = useRef(0);
   const done = useRef(0);
@@ -126,7 +129,7 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
     const e = engine.current;
     if (!e) return;
     e.setEdges(edgesFor(beat.key, site, { fixed: st.fixed, cluster: st.cluster, path: st.path }));
-    e.setFlow(beat.key === "attribution");
+    e.setFlow(beat.key === "attribution" ? "visit" : beat.key === "links" ? "links" : "none");
     e.setRings(beat.key === "crawl" ? ringsFor(mode) : []);
     if (beat.key !== "crawl") e.clearCrawl();
   }, [beat.key, site, st.fixed, st.cluster, st.path, live, mode]);
@@ -134,6 +137,34 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
     // The links stage reads one page's links: the pillar, until another is chosen.
     engine.current?.setFocus(st.selected ?? (beat.key === "links" ? "p1" : null));
   }, [st.selected, beat.key, live]);
+  /* The light follows what the stage is about; a chosen page takes it. */
+  const lightOn: NodeId | null =
+    st.selected ??
+    ({
+      crawl: "home",
+      intent: `q${st.cluster}`,
+      architecture: "p1",
+      links: "p1",
+      schema: site.schema.page,
+      index: null,
+      result: site.serp[st.query]?.page ?? "p1",
+      revision: site.revision.page,
+      attribution: "goal",
+    } as Record<BeatKey, NodeId | null>)[beat.key];
+  useEffect(() => {
+    engine.current?.setLight(lightOn, lightOn ? 1 : 0.55);
+  }, [lightOn, live, mode]);
+  /* On a phone the stage strip scrolls: keep the current stage in view, without moving the page. */
+  useEffect(() => {
+    const list = tablist.current;
+    const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    const lr = list.getBoundingClientRect();
+    const tr = tab.getBoundingClientRect();
+    const left = list.scrollLeft + tr.left - lr.left - (lr.width - tr.width) / 2;
+    // At once: a strip still gliding under a finger makes the next tap land on the wrong stage.
+    list.scrollTo({ left, behavior: "auto" });
+  }, [st.beat, mode]);
 
   const runCrawl = useCallback(() => {
     const e = engine.current;
@@ -298,6 +329,10 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
   };
 
   const card = st.selected ? facts(st.selected, site, st) : null;
+  const sel = st.selected;
+  const selSpot = sel ? layout[sel] : null;
+  const selKind = sel ? kindOf(sel) : null;
+  const selLook = sel ? look(sel, site, st) : null;
 
   return (
     <div
@@ -322,6 +357,9 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
             </span>
             <span className={s.host}>{site.host}</span>
             <span className={s.label}>Example site · simulated crawl and data</span>
+            {site.named ? (
+              <span className={s.named}>{site.named} are named as examples only. No integration, partnership or endorsement is implied.</span>
+            ) : null}
           </div>
           <Choice
             label="Site state"
@@ -355,6 +393,7 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
                 </g>
               ))}
             </svg>
+            <div aria-hidden="true" className={s.light} />
             <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
 
             <div aria-hidden="true" className={s.marks} key={`${beat.key}-${mode}`}>
@@ -415,30 +454,41 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
                         {lk.chip ? <span className={s.chip}>{lk.chip}</span> : null}
                       </span>
                     </button>
-                    {on && card ? (
-                      <div className={s.card} role="note" aria-label="Page details">
-                        <p className={s.cardUrl}>{kind === "query" || kind === "goal" ? lk.label : site.pages[n as Slot].path}</p>
-                        {kind !== "query" && kind !== "goal" ? <p className={s.cardTitle}>{site.pages[n as Slot].title}</p> : null}
-                        {kind !== "query" && kind !== "goal" && n in site.issues ? <p className={s.cardNote}>{site.issues[n as keyof OrganicSite["issues"]]}</p> : null}
-                        <dl className={s.cardFacts}>
-                          {card.map((f) => (
-                            <div key={f.k}>
-                              <dt>{f.k}</dt>
-                              <dd data-tone={f.tone}>{f.v}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                        <button type="button" className={s.cardClose} aria-label="Close page details" onClick={() => act.select(null)}>
-                          <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10">
-                            <path d="M2 2l6 6M8 2 2 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                          </svg>
-                        </button>
-                      </div>
-                    ) : null}
                   </div>
                 );
               })}
             </div>
+
+            {sel && card && selSpot && selLook ? (
+              // The page card: lens glass over the graph, beside its page; its rim bends the graph behind it.
+              // Keyed by page, so a new page's card is a new element rather than the old one moving.
+              <div
+                key={sel}
+                className={s.cardSpot}
+                style={{ "--px": selSpot.x, "--py": selSpot.y } as CSSProperties}
+                data-right={selSpot.x > 0.62 ? "" : undefined}
+                data-low={selSpot.y > 0.58 ? "" : undefined}
+              >
+                <LiquidGlass className={`${glass.lens} ${s.card}`} contentClassName={s.cardIn} bevel={12} scale={36} role="note" aria-label="Page details">
+                  <p className={s.cardUrl}>{selKind === "query" || selKind === "goal" ? selLook.label : site.pages[sel as Slot].path}</p>
+                  {selKind !== "query" && selKind !== "goal" ? <p className={s.cardTitle}>{site.pages[sel as Slot].title}</p> : null}
+                  {selKind !== "query" && selKind !== "goal" && sel in site.issues ? <p className={s.cardNote}>{site.issues[sel as keyof OrganicSite["issues"]]}</p> : null}
+                  <dl className={s.cardFacts}>
+                    {card.map((f) => (
+                      <div key={f.k}>
+                        <dt>{f.k}</dt>
+                        <dd data-tone={f.tone}>{f.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <button type="button" className={s.cardClose} aria-label="Close page details" onClick={() => act.select(null)}>
+                    <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10">
+                      <path d="M2 2l6 6M8 2 2 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </LiquidGlass>
+              </div>
+            ) : null}
 
             <div className={s.stageCard} data-on={beat.key === "result" ? "" : undefined} aria-hidden={beat.key !== "result"} inert={beat.key !== "result"}>
               <SerpCard site={site} st={st} act={act} identity={identity} />
@@ -476,7 +526,7 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
               </svg>
             )}
           </button>
-          <div role="tablist" aria-label="Stages of the work" className={s.tabs} onKeyDown={onTabKey}>
+          <div ref={tablist} role="tablist" aria-label="Stages of the work" className={s.tabs} onKeyDown={onTabKey}>
             {BEATS.map((b, i) => (
               <button
                 key={b.key}
