@@ -274,6 +274,10 @@
     inset 0 1px 0 rgb(255 255 255 / 0.06),
     inset 0 -1px 0 rgb(255 255 255 / 0.04);
 }
+/* The numeral's own dark seat: the caption's glass can be bright behind it. */
+.chapter[data-arch="immersive"] .kNum {
+  background: rgb(14 14 28 / 0.55);
+}
 .chapter[data-arch="immersive"] .text {
   z-index: 2;
   align-self: end;
