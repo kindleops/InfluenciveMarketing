@@ -65,6 +65,9 @@ test.describe("search engineering, server-rendered", () => {
       expect(html).toContain('id="search-engineering"');
       expect(html.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
       expect(html).toContain(esc(LABEL));
+      // Real products a site names are named as examples, with no tie implied.
+      if (site.named) expect(html).toContain(esc(`${site.named} are named as examples only. No integration, partnership or endorsement is implied.`));
+      for (const real of ["QuickBooks", "NetSuite"]) if (JSON.stringify(site).includes(real)) expect(site.named ?? "", industry).toContain(real);
       expect(html).toContain("Simulated, not a forecast");
       expect(html).toContain(site.host);
       expect(site.host.endsWith(".example")).toBe(true);
