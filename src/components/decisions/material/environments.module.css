@@ -1,5 +1,14 @@
 /*
- * House environments: the colour worlds the material system is lit by.
+ * House environments: one signature sky, in four lights. Every section of
+ * every page is lit by the same colours (deep indigo, lavender, soft peach);
+ * an environment only changes their balance. Pages differ by composition,
+ * scale, typography and what they let you do, never by an unrelated palette.
+ *
+ *   Dusk       the balance: indigo above, peach below, a lavender light
+ *   Nightfall  indigo and lavender lead; peach is a low horizon
+ *   Daybreak   lavender and peach lead over a lifted indigo
+ *   Porcelain  the light environment: lavender paper, a peach illumination
+ *
  * An environment is a class on a section (or any ancestor of a Gradient and
  * its glass). It sets:
  *
@@ -7,221 +16,85 @@
  *                 five soft spots (read by gradient/Gradient.tsx)
  *   --env-page    the section's own ground behind the field (a colour)
  *   --env-ink     primary text on that ground
+ *   --env-ink-2   secondary text on the ground
+ *   --env-em      a headline's second line: a tinted grey, ≥4.5:1 on the ground
+ *   --env-line    hairlines on the ground
  *   --env-accent  one restrained accent triplet for hairlines, focus, glyphs
+ *   --env-shade   the triplet shadows are tinted with
  *   --env-tone    "dark" or "light", for components that switch treatment
  *
- * The material stream adds, for its own blocks (all optional to read):
- *
- *   --env-shade   the triplet shadows are tinted with (contact, mid, ambient)
- *   --env-em      a headline's second line on this environment's ground: a
- *                 tinted grey, never pure grey, always ≥4.5:1 on --env-page
- *   --env-ink-2   secondary text on the ground
- *   --env-line    hairlines on the ground
- *   --env-drift   a hue turn for the field, set per industry by
- *                 material/direction.ts (inline), so siblings in one
- *                 environment are never the same colour
- *
- * Families (material/direction.ts maps services onto them):
- *   dark   Dusk (web design, web apps), Graphite (CRO, analytics), Ember
- *          (paid media), Tide (email, automation), Cobalt (AI), Plum
- *          (social), Terrain (Local SEO), Index (Organic SEO)
- *   light  Porcelain (cool paper), Linen (warm paper): the light sections,
- *          where the glass turns to dark smoked slabs on a pale field
- *
- * Ownership while three streams run in parallel: Terrain belongs to the Local
- * SEO stream, Index to the Organic SEO stream, every other block to the
- * material stream. Names and the variable set are the contract; values may
- * be tuned by their owner.
+ * Terrain and Index are not environments of their own: they are Dusk and
+ * Nightfall carrying one instrument's semantic accent (the map's spruce,
+ * the console's cerulean). An instrument's data colours live in its own
+ * stylesheet and stay inside the instrument.
  */
 
-/* Shared defaults for the material stream's extras: a dark ground. */
 .dusk,
-.graphite,
-.ember,
-.tide,
-.cobalt,
-.plum,
 .terrain,
-.index {
-  --env-shade: 0 0 0;
-  --env-ink-2: rgb(244 245 247 / 0.66);
+.nightfall,
+.index,
+.daybreak {
+  --env-page: #0b0b0f;
+  --env-ink: #f4f4f6;
+  --env-ink-2: rgb(244 245 247 / 0.68);
   --env-line: rgb(255 255 255 / 0.08);
+  --env-accent: 176 184 255;
+  --env-shade: 8 8 28;
+  --env-em: #a7a6c4;
+  --env-tone: dark;
 }
 
-/* Dusk: deep indigo into soft peach, a lavender light. The approved default. */
-.dusk {
+.dusk,
+.terrain {
   --env-0: 26 28 60;
   --env-1: 62 76 176;
   --env-2: 150 158 236;
   --env-3: 244 176 148;
   --env-4: 252 218 182;
   --env-5: 222 212 252;
-  --env-page: #0b0b0f;
-  --env-ink: #f4f4f6;
-  --env-accent: 176 184 255;
-  --env-tone: dark;
-  --env-shade: 8 8 28;
-  --env-em: #a7a6c4;
 }
 
-/* Graphite: brushed steel, one cool lift. For CRO and analytics: the
-   instrument panel, colour kept for the data. */
-.graphite {
-  --env-0: 15 16 19;
-  --env-1: 48 52 62;
-  --env-2: 112 120 136;
-  --env-3: 178 184 196;
-  --env-4: 222 224 230;
-  --env-5: 138 152 176;
-  --env-page: #0a0a0b;
-  --env-ink: #f3f4f5;
-  --env-accent: 196 204 220;
-  --env-tone: dark;
-  --env-shade: 4 5 8;
-  --env-em: #9aa0ab;
-}
-
-/* Ember: oxblood into amber, the heat of a live auction. Paid media. */
-.ember {
-  --env-0: 26 12 12;
-  --env-1: 98 32 30;
-  --env-2: 176 78 56;
-  --env-3: 232 156 104;
-  --env-4: 246 210 168;
-  --env-5: 150 80 96;
-  --env-page: #0d0a0a;
-  --env-ink: #f6f2f0;
-  --env-accent: 246 176 132;
-  --env-tone: dark;
-  --env-shade: 24 6 4;
-  --env-em: #c1a197;
-}
-
-/* Tide: deep teal-navy into sea glass. Email and marketing automation:
-   things that arrive on time. */
-.tide {
-  --env-0: 8 20 28;
-  --env-1: 18 64 84;
-  --env-2: 60 128 140;
-  --env-3: 150 198 190;
-  --env-4: 216 234 226;
-  --env-5: 96 148 182;
-  --env-page: #080b0d;
-  --env-ink: #f0f5f5;
-  --env-accent: 150 214 206;
-  --env-tone: dark;
-  --env-shade: 2 12 18;
-  --env-em: #93b0b0;
-}
-
-/* Cobalt: ink-blue into ice, one violet note. AI automation and agents. */
-.cobalt {
-  --env-0: 8 10 30;
-  --env-1: 26 40 122;
-  --env-2: 76 98 206;
-  --env-3: 160 186 244;
-  --env-4: 226 234 252;
-  --env-5: 124 110 204;
-  --env-page: #08080d;
-  --env-ink: #f2f4fa;
-  --env-accent: 168 186 255;
-  --env-tone: dark;
-  --env-shade: 4 6 30;
-  --env-em: #9ea7c9;
-}
-
-/* Plum: aubergine into rose and blush. Social media. */
-.plum {
-  --env-0: 24 12 24;
-  --env-1: 80 34 76;
-  --env-2: 150 84 132;
-  --env-3: 230 162 170;
-  --env-4: 248 216 208;
-  --env-5: 172 140 204;
-  --env-page: #0c090c;
-  --env-ink: #f6f2f5;
-  --env-accent: 236 176 206;
-  --env-tone: dark;
-  --env-shade: 20 4 18;
-  --env-em: #bca0b4;
-}
-
-/* Porcelain: cool paper. A light section; its glass is a dark smoked
-   slab on a pale field of silver, sky and a little lilac. */
-.porcelain {
-  --env-0: 206 212 224;
-  --env-1: 150 170 206;
-  --env-2: 186 200 232;
-  --env-3: 236 226 232;
-  --env-4: 248 248 250;
-  --env-5: 196 190 228;
-  --env-page: #eef0f3;
-  --env-ink: #111317;
-  --env-ink-2: rgb(17 19 23 / 0.7);
-  --env-line: rgb(17 19 23 / 0.1);
-  --env-accent: 64 84 150;
-  --env-tone: light;
-  --env-shade: 40 52 84;
-  --env-em: #5b6272;
-}
-
-/* Linen: warm paper. Oat, sand and a sage shadow. */
-.linen {
-  --env-0: 222 214 200;
-  --env-1: 186 170 146;
-  --env-2: 214 196 172;
-  --env-3: 238 214 196;
-  --env-4: 250 246 238;
-  --env-5: 176 190 168;
-  --env-page: #f3f0ea;
-  --env-ink: #16140f;
-  --env-ink-2: rgb(22 20 15 / 0.7);
-  --env-line: rgb(22 20 15 / 0.1);
-  --env-accent: 120 92 52;
-  --env-tone: light;
-  --env-shade: 70 52 30;
-  --env-em: #6b6354;
-}
-
-/* Terrain (Local SEO): mineral daylight going to dusk. A slate sky over
-   limestone ground, sage hills, river-grey water and one ochre for the
-   lit side of things; spruce is the instrument's only accent. */
-.terrain {
-  --env-0: 10 14 15;
-  --env-1: 31 58 54;
-  --env-2: 128 148 128;
-  --env-3: 229 224 211;
-  --env-4: 214 178 112;
-  --env-5: 167 190 193;
-  --env-page: #0b1011;
-  --env-ink: #f2f3ef;
-  --env-accent: 132 190 168;
-  --env-tone: dark;
-  --env-shade: 6 16 14;
-  --env-em: #a7b9b2;
-  --env-ink-2: rgb(242 243 239 / 0.68);
-  --env-line: rgb(226 236 230 / 0.09);
-}
-
-/* Index (Organic SEO): deep petrol ink under a precise, cool cerulean
-   light, glacier at its brightest. Steel and ice with real chroma (never
-   the flat grey of a dimmed screen), no warm spot and no violet: set apart
-   from Dusk's indigo and peach, Cobalt's ultramarine and Tide's teal. It
-   carries the instrument, the hero and the full-width chapter fields.
-   Owned by the Organic SEO stream. */
+.nightfall,
 .index {
-  --env-0: 5 9 17;
-  --env-1: 10 28 56;
-  --env-2: 22 66 122;
-  --env-3: 56 118 184;
-  --env-4: 128 178 226;
-  --env-5: 196 220 244;
-  --env-page: #05080d;
-  --env-ink: #eef3f9;
+  --env-0: 18 20 48;
+  --env-1: 50 60 156;
+  --env-2: 112 120 218;
+  --env-3: 226 158 142;
+  --env-4: 178 170 236;
+  --env-5: 208 202 252;
+}
+
+.daybreak {
+  --env-0: 38 36 80;
+  --env-1: 88 90 194;
+  --env-2: 176 168 240;
+  --env-3: 248 184 156;
+  --env-4: 254 222 192;
+  --env-5: 236 206 232;
+  --env-em: #b3a9c6;
+}
+
+.terrain {
+  --env-accent: 132 190 168;
+}
+.index {
   --env-accent: 160 206 255;
-  --env-tone: dark;
-  --env-shade: 2 8 20;
-  --env-em: #94a6bf;
-  --env-ink-2: rgb(232 240 250 / 0.68);
-  --env-line: rgb(190 215 255 / 0.09);
+}
+
+/* Lavender paper. Its glass is a dark smoked slab on a pale field. */
+.porcelain {
+  --env-0: 214 212 232;
+  --env-1: 164 168 222;
+  --env-2: 198 194 238;
+  --env-3: 246 212 198;
+  --env-4: 252 246 242;
+  --env-5: 216 200 238;
+  --env-page: #f1f0f5;
+  --env-ink: #121219;
+  --env-ink-2: rgb(18 18 25 / 0.7);
+  --env-line: rgb(18 18 25 / 0.1);
+  --env-accent: 74 78 160;
+  --env-tone: light;
+  --env-shade: 44 44 92;
+  --env-em: #5f5d78;
 }

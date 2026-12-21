@@ -245,16 +245,10 @@ function makeRenderer(
   // The palette, from the tokens.
   const cs = getComputedStyle(root);
   const lab = new Float32Array(18);
-  // An environment may turn the palette's hue a little (--env-drift, degrees:
-  // material/direction.ts sets it per industry). Turned in OKLab, so the
-  // lightness of every colour is kept.
-  const drift = ((parseFloat(cs.getPropertyValue("--env-drift")) || 0) * Math.PI) / 180;
-  const cd = Math.cos(drift);
-  const sd = Math.sin(drift);
   for (let i = 0; i < 6; i++) {
     const v = cs.getPropertyValue(`--g-${i}`).trim().split(/[\s,]+/).map(Number);
     const [L, a, b] = toLab(v.length === 3 && v.every(Number.isFinite) ? v : [20, 20, 30]);
-    lab.set([L, a * cd - b * sd, a * sd + b * cd], i * 3);
+    lab.set([L, a, b], i * 3);
   }
   gl.uniform3fv(U.lab, lab);
   gl.uniform1f(U.seed, o.seed);

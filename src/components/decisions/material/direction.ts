@@ -9,16 +9,16 @@ import env from "./environments.module.css";
  * (its score), how its hero is set, and its motion. Deterministic: the same
  * page always gets the same direction, on the server and in the browser.
  *
- *   Service   sets the family: the dark environment, its light partner, and
- *             the motion signature. Pages of one service feel like one
- *             product.
- *   Industry  varies it: a hue turn of the field (--env-drift), the light's
- *             angle, the field's seed and whether it is flipped.
+ *   Service   sets the motion signature and the voice of the hero's second
+ *             line.
+ *   Industry  sets the light's angle and whether the field is flipped.
  *   Page      gets a score: three chapter archetypes, all different, suited
  *             to each chapter's visual, at most one on plain ground, and
  *             never the same score as any sibling (a page of the same
  *             service, or of the same industry). Its hero gets a frame, a
- *             second-line treatment, an alignment and a scale.
+ *             second-line treatment, an alignment and a scale, and the
+ *             page one of the signature sky's three dark lights. The colours
+ *             are the same on every page; only their balance moves.
  *
  * The archetypes (styles: ../chapters/chapters.module.css):
  *   split      text beside the visual, the field bleeding off the page edge
@@ -29,7 +29,7 @@ import env from "./environments.module.css";
  *   diagram    the visual across the width on a drawn grid, no frame
  */
 
-export type EnvName = "dusk" | "graphite" | "ember" | "tide" | "cobalt" | "plum" | "terrain" | "index" | "porcelain" | "linen";
+export type EnvName = "dusk" | "nightfall" | "daybreak" | "porcelain";
 export type Archetype = "split" | "immersive" | "isolated" | "editorial" | "daylight" | "diagram";
 export type HeroFrame = "window" | "pane" | "bleed";
 export type HeroSecond = "tint" | "light" | "deck";
@@ -40,7 +40,6 @@ export type Direction = {
   environment: EnvName;
   /** The environment's class (on the hero and the chapters). */
   envClass: string;
-  lightEnvironment: "porcelain" | "linen";
   lightClass: string;
   score: Archetype[];
   hero: { frame: HeroFrame; second: HeroSecond; align: "start" | "center"; scale: "standard" | "display" };
@@ -48,26 +47,21 @@ export type Direction = {
   /** 0..1: the hero field's seed. */
   seed: number;
   flip: boolean;
-  /** Inline custom properties: the industry's hue turn and light angle. */
+  /** Inline custom properties: the industry's light angle. */
   style: CSSProperties;
 };
 
-const FAMILY: Record<string, { dark: EnvName; light: "porcelain" | "linen"; motion: Motion }> = {
-  seo: { dark: "index", light: "porcelain", motion: "settle" },
-  "local-seo": { dark: "terrain", light: "linen", motion: "settle" },
-  "paid-media": { dark: "ember", light: "linen", motion: "brisk" },
-  "web-design": { dark: "dusk", light: "porcelain", motion: "slow" },
-  "web-app-development": { dark: "dusk", light: "porcelain", motion: "brisk" },
-  cro: { dark: "graphite", light: "porcelain", motion: "brisk" },
-  "marketing-analytics": { dark: "graphite", light: "porcelain", motion: "settle" },
-  "email-marketing": { dark: "tide", light: "linen", motion: "settle" },
-  "marketing-automation": { dark: "tide", light: "porcelain", motion: "brisk" },
-  "ai-automation": { dark: "cobalt", light: "porcelain", motion: "brisk" },
-  "ai-agent-development": { dark: "cobalt", light: "porcelain", motion: "settle" },
-  "social-media": { dark: "plum", light: "linen", motion: "slow" },
-  "content-marketing": { dark: "dusk", light: "linen", motion: "slow" },
+const MOTION: Record<string, Motion> = {
+  "paid-media": "brisk",
+  "web-design": "slow",
+  "web-app-development": "brisk",
+  cro: "brisk",
+  "marketing-automation": "brisk",
+  "ai-automation": "brisk",
+  "social-media": "slow",
+  "content-marketing": "slow",
 };
-const FALLBACK = { dark: "dusk" as EnvName, light: "porcelain" as const, motion: "settle" as Motion };
+const LIGHTS = ["dusk", "nightfall", "daybreak"] as const;
 
 const ARCHETYPES: Archetype[] = ["split", "immersive", "isolated", "editorial", "daylight", "diagram"];
 /** Visuals that need the width: never small, as marginalia. */
@@ -147,19 +141,16 @@ const SECONDS: HeroSecond[] = ["tint", "light", "deck"];
 /** The direction for /services/<service>/<industry>. */
 export function directionFor(service: string, industry: string): Direction {
   const key = `${service}/${industry}`;
-  const fam = FAMILY[service] ?? FALLBACK;
   const hs = hash(service);
   const hi = hash(industry);
   const hk = hash(key);
-  // The industry turns the field's hue a little either way, and the light.
-  const drift = (hi % 25) - 12;
+  const environment = LIGHTS[(hs + hi) % LIGHTS.length];
   const light = 168 + ((hi >>> 5) % 25);
   return {
     key,
-    environment: fam.dark,
-    envClass: env[fam.dark],
-    lightEnvironment: fam.light,
-    lightClass: env[fam.light],
+    environment,
+    envClass: env[environment],
+    lightClass: env.porcelain,
     score: SCORES.get(key) ?? ["split", "immersive", "daylight"],
     hero: {
       // The frame turns with the page; the second line with the service, so
@@ -169,10 +160,10 @@ export function directionFor(service: string, industry: string): Direction {
       align: (hk >>> 7) % 4 === 0 ? "center" : "start",
       scale: (hk >>> 11) % 3 === 0 ? "display" : "standard",
     },
-    motion: fam.motion,
+    motion: MOTION[service] ?? "settle",
     seed: ((hk >>> 13) % 1000) / 1000,
     flip: ((hi >>> 9) & 1) === 1,
-    style: { "--env-drift": `${drift}deg`, "--m-light": `${light}deg` } as CSSProperties,
+    style: { "--m-light": `${light}deg` } as CSSProperties,
   };
 }
 

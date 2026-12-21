@@ -119,6 +119,10 @@ export function Hero({
             </LiquidGlass>
           </Gradient>
         </div>
+        {/* Every film is set at an invented business, and some show real software: said once, in view, under each. */}
+        <p className={s.note}>
+          Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.
+        </p>
       </div>
     </section>
   );

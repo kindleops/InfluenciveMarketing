@@ -57,8 +57,6 @@
   height: 100%;
 }
 .still {
-  /* The environment's hue turn (Gradient.tsx turns the WebGL field to match). */
-  filter: hue-rotate(var(--env-drift, 0deg));
   background:
     radial-gradient(var(--g-s4) var(--g-s4) at var(--g-x4) var(--g-y4), rgb(var(--g-4) / 0.95), rgb(var(--g-4) / 0.45) 40%, rgb(var(--g-4) / 0) 75%),
     radial-gradient(var(--g-s5) var(--g-s5) at var(--g-x5) var(--g-y5), rgb(var(--g-5) / 0.85), rgb(var(--g-5) / 0.35) 40%, rgb(var(--g-5) / 0) 75%),

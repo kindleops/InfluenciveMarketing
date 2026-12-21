@@ -27,7 +27,8 @@
   grid-template-areas:
     "head"
     "aside"
-    "product";
+    "product"
+    "note";
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--k-gutter, 24px);
@@ -85,7 +86,7 @@
 }
 /* The second line, one quiet solid grey (no gradient). */
 .h1 .tone {
-  color: #8e929b;
+  color: #a7a6c4;
 }
 .heroAside {
   grid-area: aside;
@@ -143,6 +144,19 @@
   min-width: 0;
 }
 /* The canvas, with even room around the window. */
+.note {
+  grid-area: note;
+  max-width: 78ch;
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgb(244 245 247 / 0.62);
+  text-wrap: pretty;
+}
+.hero[data-align="center"] .note {
+  margin-inline: auto;
+  text-align: center;
+}
 .canvas {
   --g-r: 26px;
   padding: clamp(12px, 3.6vw, 52px);
@@ -194,7 +208,8 @@
     grid-template-areas:
       "head"
       "aside"
-      "product";
+      "product"
+      "note";
   }
   .lead {
     max-width: 46ch;
@@ -295,7 +310,7 @@
 
 /* The second line: never the stock grey. */
 .hero[data-second="tint"] .h1 .tone {
-  color: var(--env-em, #8e929b);
+  color: var(--env-em, #a7a6c4);
 }
 /* One ink, two weights: the second line light. */
 .hero[data-second="light"] .h1 .tone {
@@ -310,7 +325,7 @@
   font-weight: 460;
   letter-spacing: -0.022em;
   line-height: 1.22;
-  color: var(--env-em, #8e929b);
+  color: var(--env-em, #a7a6c4);
 }
 .hero[data-second="deck"] .h1 {
   line-height: 0.98;
