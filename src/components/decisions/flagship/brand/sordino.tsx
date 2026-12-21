@@ -227,7 +227,7 @@ const TICKET: Thing = {
     const c = pal(v);
     return (
       <Phone v={v} x={160} y={52} ground={c.felt}>
-        <g opacity=".22">
+        <g opacity=".13">
           <Mk v={v} x={-70} y={60} s={520} fill={c.ivory} on={c.felt} cut="large" clean />
         </g>
         <Lock v={v} x={18} y={54} s={48} fill={c.ivory} on={c.felt} cut="small" />

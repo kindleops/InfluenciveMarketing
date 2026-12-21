@@ -165,7 +165,7 @@ const VAN: Thing = {
         <path d="M1064 262q24 4 25 30h-22q-10-2-10-14 0-14 7-16Z" fill="#fdf1e2" />
         <rect x="150" y="256" width="9" height="50" rx="3" fill="#c5412f" />
         <Mk v={v} x={462} y={132} s={166} fill={c.slip} on={c.bottle} cut="large" />
-        <Lines v={v} x={v.rule === "crowd" ? 606 : 660} y={v.rule === "crowd" ? 212 : 194} fs={v.rule === "crowd" ? 56 : 36} fill={inkOn(v, c.slip, c.bottle)} lines={["Saggar", "Tile", "Works"].slice(0, v.rule === "crowd" ? 2 : 3)} />
+        <Lines v={v} x={v.rule === "crowd" ? 606 : 660} y={v.rule === "crowd" ? 212 : 194} fs={v.rule === "crowd" ? 56 : 38} fill={inkOn(v, c.slip, c.bottle)} lines={["Saggar", "Tile", "Works"].slice(0, v.rule === "crowd" ? 2 : 3)} />
         <Lin id={`${u}-vl`} stops={[[0, "#fff", 0.34], [0.09, "#fff", 0.05], [0.3, "#fff", 0.0], [0.62, "#000", 0], [1, "#000", 0.3]]} />
         <path d={body} fill={`url(#${u}-vl)`} />
         <path d="M156 130Q520 118 906 138" stroke="#fff" strokeOpacity=".22" strokeWidth="2.5" fill="none" />
