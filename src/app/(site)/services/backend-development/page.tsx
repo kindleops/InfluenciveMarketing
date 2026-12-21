@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { BackendDemo } from "@/components/bench/eng/backend/Demo";
-import { Load } from "@/components/bench/eng/backend/Feature";
 import { ServiceBench, benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { Backend } from "@/components/decisions/flagship/backend/Backend";
 
 /*
  * /services/backend-development, built to the SEO benchmark (see
  * ServiceBench): the hero is a food marketplace's orders API through three
  * production moments (a retried checkout that still makes one order, a CRM
  * outage the queue absorbs, a migration on a large table with the store
- * open), then a small capacity model of the same service to push load at.
+ * open), then the same service running, recorded on a tape, for the visitor
+ * to load, break and read (decisions/flagship/backend).
  *
  * This static segment takes /services/backend-development from
  * services/[slug]; its [industry] child keeps the industry pages on the
@@ -28,9 +29,9 @@ export default function BackendDevelopmentPage() {
         slug: SLUG,
         h1: ["The part nobody sees.", "Until it breaks."],
         lead: "APIs, data and queues that stay correct when a request arrives twice or a vendor goes down.",
-        aside: { label: "Push traffic at it", href: "#load" },
+        aside: { label: "Break it yourself", href: "#load" },
         demo: <BackendDemo />,
-        feature: <Load />,
+        feature: <Backend />,
         light: "cobalt",
         scope: {
           ground: "cool",
