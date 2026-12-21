@@ -336,9 +336,17 @@ function Sizes({ b, p, uid }: Props) {
   };
   // Glide to a size chosen from the ruler.
   const raf = useRef(0);
+  // While the size is changing each drawing is one picture being scaled; once it rests it is drawn sharp again.
+  const [moving, setMoving] = useState(false);
+  useEffect(() => {
+    if (!moving) return;
+    const rest = setTimeout(() => setMoving(false), 180);
+    return () => clearTimeout(rest);
+  }, [moving, pos]);
   const go = (to: number) => {
     cancelAnimationFrame(raf.current);
     if (still()) return setPos(to);
+    setMoving(true);
     const from = pos;
     const t0 = performance.now();
     const ms = 320 + Math.abs(to - from) * 180;
@@ -363,7 +371,7 @@ function Sizes({ b, p, uid }: Props) {
       </div>
       <div className={`${env.daybreak} ${s.stage}`}>
         <Gradient seed={0.7} className={s.sky} cap={0.42} />
-        <div className={s.world}>
+        <div className={s.world} data-moving={moving ? "" : undefined}>
           {sizes.map(({ thing, px }, k) => {
             const d = Math.abs(k - pos);
             const o = Math.min(1, Math.max(0, (0.64 - d) / 0.26));
@@ -429,6 +437,7 @@ function Sizes({ b, p, uid }: Props) {
             aria-valuetext={`${sizes[i].thing.name}, ${size(mm)}`}
             onChange={(e) => {
               cancelAnimationFrame(raf.current);
+              setMoving(true);
               setPos(+e.target.value);
             }}
             onKeyDown={(e) => {

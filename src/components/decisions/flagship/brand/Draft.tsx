@@ -40,7 +40,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
               {f(h.line)}
             </Dim>
             {h.sag > 0 && (
-              <Dim x={52} y={y - 3}>{`sag ${f(h.sag)}`}</Dim>
+              <Dim x={50} y={y - 3} mid>{`sag ${f(h.sag)}`}</Dim>
             )}
             {h.lean > 0 && (
               <Dim x={at(xs[3], 104) + 3} y={105}>{`${f(h.lean)}°`}</Dim>
@@ -72,7 +72,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
             <Dim x={5 + u / 2} y={-8} mid>
               {f(u)}
             </Dim>
-            <Dim x={117} y={5 + u - b - 2} end>{`bite ${f(b)}`}</Dim>
+            <Dim x={117} y={-8} end>{`bite ${f(b)}`}</Dim>
           </>
         )}
       </g>

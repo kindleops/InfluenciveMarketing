@@ -605,6 +605,9 @@
   transform-origin: calc(var(--ox) * var(--k) * 1px) calc(var(--oy) * var(--k) * 1px);
   transform: scale(var(--z));
 }
+.world[data-moving] .object {
+  will-change: transform, opacity;
+}
 .object svg {
   display: block;
   width: 100%;
