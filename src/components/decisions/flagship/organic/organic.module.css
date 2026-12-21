@@ -329,7 +329,7 @@
   outline-offset: 1px;
 }
 .node[data-em="dim"] .hit {
-  opacity: 0.86;
+  opacity: 0.9;
 }
 
 .glyph {

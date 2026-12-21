@@ -424,7 +424,7 @@ function architecture(mode: Mode): Layout {
   if (wide) {
     l.home = spot(0.04, 0.07, "r");
     l.blog = spot(0.38, 0.07, "r");
-    l.tag = spot(0.7, 0.07, "r", 0.8);
+    l.tag = spot(0.7, 0.07, "r");
     const px = [0.04, 0.35, 0.66];
     (["p1", "p2", "p3"] as Slot[]).forEach((p, i) => {
       l[p] = spot(px[i], 0.25, "r");
@@ -452,7 +452,7 @@ function architecture(mode: Mode): Layout {
     l.cost = spot(x0, 0.88, "r");
     l.book = spot(x0, 0.94, "r");
     l.blog = spot(0.4, 0.03, "r");
-    l.tag = spot(0.4, 0.075, "r", 0.8);
+    l.tag = spot(0.4, 0.075, "r");
     (["dup", "redirect", "gone", "blocked"] as Slot[]).forEach((id, k) => (l[id] = spot(0.66 + k * 0.08, 0.98, "r", 0.3, false, 0.7)));
   }
   hide(l, [...QUERIES], () => (wide ? [0.04, 0.07] : [0.075, 0.03]));
