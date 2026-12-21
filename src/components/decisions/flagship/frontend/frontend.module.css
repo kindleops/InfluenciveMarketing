@@ -782,6 +782,9 @@
   .stage {
     height: 660px;
   }
+  .edge {
+    display: none;
+  }
   .stack {
     --w: 375;
   }

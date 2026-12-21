@@ -12,6 +12,10 @@ import s from "./frontend.module.css";
 export function Frontend() {
   return (
     <section id="viewport" className={`${env.porcelain} ${s.wrap}`} aria-labelledby="viewport-title">
+      {/* Without script the figures cannot follow a narrow screen, so there they are left out. */}
+      <noscript>
+        <style>{`@media (max-width:1100px){.${s.tools},.${s.rail}{display:none!important}}`}</style>
+      </noscript>
       <Workbench
         head={
           <div className={s.intro}>

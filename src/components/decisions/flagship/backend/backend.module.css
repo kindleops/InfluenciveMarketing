@@ -937,6 +937,14 @@
     -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
     mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
   }
+  /* No room for the fold's length and a zero beside it. */
+  .axis[data-folded] span:first-child {
+    display: none;
+  }
+  /* The opening tape is squeezed into the width: only its last flag has room. */
+  .recorder:not([data-live]) .flags i:not(:last-child) {
+    display: none;
+  }
   .orderNav {
     width: 100%;
   }

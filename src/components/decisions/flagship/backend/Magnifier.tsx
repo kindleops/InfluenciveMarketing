@@ -48,7 +48,7 @@ export function Magnifier({ order, now, step, onStep, uid }: { order: Order; now
   const chosen = step === "after" ? null : (rows.find((r) => r.k === step) ?? rows.find((r) => r.k === "claim") ?? rows[0]);
   return (
     <div className={s.mag} style={{ "--n": rows.length } as CSSProperties}>
-      <div className={s.axis} aria-hidden="true">
+      <div className={s.axis} data-folded={gaps.length ? "" : undefined} aria-hidden="true">
         {ticks.map((t) => (
           <span key={t} style={{ left: pc(axis.pos(span.a + t)) }}>
             {t === 0 ? "0" : t}
