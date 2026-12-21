@@ -42,7 +42,7 @@ const HALL: Thing = {
         <rect x="824" y="464" width="50" height="146" fill={`url(#${u}-d)`} />
         <rect x="882" y="464" width="50" height="146" fill={`url(#${u}-d)`} />
         <path d="M824 610L782 700H992L932 610Z" fill="#ffd9a8" opacity=".34" />
-        <T v={v} x={812} y={430} fs={31} fill={inkOn(v, c.ebony, c.ivory)}>
+        <T v={v} x={806} y={430} fs={36} fill={inkOn(v, c.ebony, c.ivory)}>
           {`${v.b.name} ${v.b.trade}`}
         </T>
         <rect x="174" y="34" width="862" height="12" fill="#0f0d1c" />
@@ -107,7 +107,7 @@ const POSTERS: Thing = {
               <T v={v} x={24} y={v.rule === "crowd" ? 84 : 54} fs={v.rule === "crowd" ? 64 : 42} fill={inkOn(v, l.tx, l.bg)}>
                 {BILLS[i].t}
               </T>
-              <U v={v} x={25} y={v.rule === "crowd" ? H - 26 : 86} fs={19} fill={inkOn(v, l.tx, l.bg)}>
+              <U v={v} x={25} y={v.rule === "crowd" ? H - 26 : 88} fs={20.5} fill={inkOn(v, l.tx, l.bg)}>
                 {`${BILLS[i].d}, 8:15`}
               </U>
               <Lin id={`${u}-ps${i}`} x2={1} y2={1} stops={[[0, "#fff", 0.16], [0.4, "#fff", 0], [1, "#1b1452", 0.16]]} />
@@ -146,16 +146,16 @@ const PROGRAM: Thing = {
           <path d="M546 230H716V448a11 11 0 0 0 0 22V560H546V470a11 11 0 0 0 0 -22Z" fill={c.ebony} />
           <path d="M566 459H698" stroke={c.ivory} strokeOpacity=".55" strokeWidth="2" strokeDasharray="3 8" />
         </g>
-        <U v={v} x={568} y={272} fs={20} fill={c.ivory}>
+        <U fine v={v} x={566} y={272} fs={22.5} fill={c.ivory}>
           Row C
         </U>
         <T v={v} x={562} y={376} fs={112} fill={c.ivory} raw>
           12
         </T>
-        <U v={v} x={568} y={426} fs={20} fill={c.ivory}>
+        <U fine v={v} x={566} y={428} fs={22.5} fill={c.ivory}>
           March 4
         </U>
-        <U v={v} x={568} y={522} fs={20} fill={c.ivory}>
+        <U fine v={v} x={566} y={520} fs={22.5} fill={c.ivory}>
           Doors 7:45
         </U>
       </>
@@ -233,7 +233,7 @@ const TICKET: Thing = {
         <Lock v={v} x={18} y={54} s={48} fill={c.ivory} on={c.felt} cut="small" />
         <Lines v={v} x={24} y={216} fs={29} fill={inkOn(v, c.ivory, c.felt)} lines={wrap(v.p.says.news, 19)} />
         <rect y="452" width="300" height="168" fill={c.ivory} />
-        <U v={v} x={24} y={490} fs={16} fill={c.ebony}>
+        <U v={v} x={24} y={492} fs={20.5} fill={c.ebony}>
           Row C, seat
         </U>
         <T v={v} x={22} y={564} fs={78} fill={c.ebony} raw>

@@ -42,7 +42,7 @@ const front = (v: View) => {
         <rect width="900" height="520" fill={c.funnel} />
         <Lock v={v} x={56} y={56} s={141} fill={c.hull} on={c.funnel} cut="small" />
         <rect y="392" width="900" height="8" fill={c.hull} />
-        <U v={v} x={58} y={458} fs={34} fill={c.hull} w={600}>
+        <U fine v={v} x={58} y={458} fs={34} fill={c.hull} w={600}>
           Dispatch, day and night
         </U>
       </>
@@ -55,7 +55,7 @@ const front = (v: View) => {
         <T v={v} x={v.rule === "crowd" ? 190 : 58} y={v.rule === "crowd" ? 150 : 392} fs={v.rule === "crowd" ? 92 : 74} fill={v.rule === "pair" ? badOn(v.b, c.slip) : c.bottle}>
           {`${v.b.name} ${v.b.trade}`}
         </T>
-        <U v={v} x={60} y={458} fs={34} fill={inkOn(v, c.plum, c.slip)}>
+        <U fine v={v} x={60} y={458} fs={34} fill={inkOn(v, c.plum, c.slip)}>
           Order desk
         </U>
       </>
@@ -67,7 +67,7 @@ const front = (v: View) => {
       <T v={v} x={450} y={v.rule === "crowd" ? 236 : 362} fs={v.rule === "crowd" ? 96 : 66} fill={inkOn(v, c.ebony, c.ivory)} anchor="middle">
         {`${v.b.name} ${v.b.trade}`}
       </T>
-      <U v={v} x={450} y={452} fs={34} fill={inkOn(v, c.ebony, c.ivory)} anchor="middle">
+      <U fine v={v} x={450} y={452} fs={34} fill={inkOn(v, c.ebony, c.ivory)} anchor="middle">
         Box office
       </U>
     </>

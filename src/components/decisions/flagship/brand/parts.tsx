@@ -79,9 +79,9 @@ export function T({ v, x, y, fs, fill, anchor, children, style, raw }: TProps) {
 }
 
 /** Small working text: Archivo for the tugs, the house grotesk for the others. */
-export function U({ v, x, y, fs, fill, anchor, children, w = 500, o }: Omit<TProps, "raw" | "style"> & { w?: number; o?: number }) {
+export function U({ v, x, y, fs, fill, anchor, children, w = 500, o, fine }: Omit<TProps, "raw" | "style"> & { w?: number; o?: number; /** small print, dropped where the drawing is shown too small to read it */ fine?: boolean }) {
   return (
-    <text x={x} y={y} fill={fill} textAnchor={anchor} opacity={o} style={{ fontFamily: v.b.id === "harbeck" ? FACE.harbeck : "var(--font-inter), Arial, sans-serif", fontWeight: w, fontSize: fs, letterSpacing: "0" }}>
+    <text x={x} y={y} fill={fill} textAnchor={anchor} opacity={o} data-fine={fine ? "" : undefined} style={{ fontFamily: v.b.id === "harbeck" ? FACE.harbeck : "var(--font-inter), Arial, sans-serif", fontWeight: w, fontSize: fs, letterSpacing: "0" }}>
       {children}
     </text>
   );

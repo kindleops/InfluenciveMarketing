@@ -676,7 +676,7 @@ function Work({ b, p, uid }: Props) {
 const Panel = memo(function Panel({ thing, at, b, p, shape, rule, uid }: Props & { thing: Thing; at: string; shape: Shape; rule: Rule }) {
   const v: View = { b, p, shape, rule, uid: `${uid}w${thing.id}` };
   return (
-    <figure className={s.panel} data-at={at} style={{ "--ar": (thing.h / thing.w).toFixed(4) } as CSSProperties}>
+    <figure className={s.panel} data-at={at} data-thing={thing.id} style={{ "--h": (thing.h / thing.w).toFixed(4) } as CSSProperties}>
       <Scene thing={thing} v={v} set />
       <figcaption>{thing.name}</figcaption>
     </figure>

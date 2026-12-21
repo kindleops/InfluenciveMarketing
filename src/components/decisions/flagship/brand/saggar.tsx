@@ -81,7 +81,7 @@ const FRONT: Thing = {
           <T v={v} x={108} y={441} fs={40} fill={inkOn(v, c.bottle, c.tin)}>
             {`${v.b.name} ${v.b.trade}`}
           </T>
-          <U v={v} x={1092} y={436} fs={20} fill={c.plum} anchor="end">
+          <U fine v={v} x={1092} y={436} fs={20} fill={c.plum} anchor="end">
             Wall tile, made to order
           </U>
         </g>
@@ -206,15 +206,15 @@ const CARTON: Thing = {
         <g transform="matrix(.8 .34 0 1 74 230)">
           <rect width="300" height="236" fill={c.bottle} />
           <Mk v={v} x={28} y={34} s={106} fill={c.slip} on={c.bottle} />
-          <T v={v} x={v.rule === "crowd" ? 128 : 154} y={78} fs={v.rule === "crowd" ? 40 : 21} fill={inkOn(v, c.slip, c.bottle)}>
+          <T v={v} x={v.rule === "crowd" ? 128 : 148} y={78} fs={v.rule === "crowd" ? 40 : 26} fill={inkOn(v, c.slip, c.bottle)}>
             Saggar
           </T>
-          <T v={v} x={v.rule === "crowd" ? 128 : 154} y={v.rule === "crowd" ? 114 : 106} fs={v.rule === "crowd" ? 40 : 21} fill={inkOn(v, c.slip, c.bottle)}>
+          <T v={v} x={v.rule === "crowd" ? 128 : 148} y={v.rule === "crowd" ? 114 : 110} fs={v.rule === "crowd" ? 40 : 26} fill={inkOn(v, c.slip, c.bottle)}>
             {v.rule === "crowd" ? "Tile" : "Tile Works"}
           </T>
           <rect x="28" y="168" width="244" height="44" fill={c.tin} />
-          <U v={v} x={40} y={196} fs={18} fill={c.plum} w={600}>
-            Bottle, 4 in. 44 tiles
+          <U v={v} x={40} y={199} fs={25} fill={c.plum} w={600}>
+            Bottle, 4 inch
           </U>
         </g>
         <g transform="matrix(.8 -.34 0 1 314 332)">
@@ -286,12 +286,12 @@ const PLANNER: Thing = {
     const r = (v.shape as TilesShape).soft * 5;
     return (
       <Phone v={v} x={160} y={52} ground={c.tin}>
-        <Lock v={v} x={26} y={52} s={38} fill={c.bottle} on={c.tin} cut="small" />
+        <Lock v={v} x={24} y={42} s={52} fill={c.bottle} on={c.tin} cut="small" />
         <Field v={v} id="p" x={0} y={116} cols={6} rows={5} t={50} base={c.bottle} />
         <T v={v} x={24} y={428} fs={32} fill={inkOn(v, c.bottle, c.tin)}>
           Kitchen wall
         </T>
-        <U v={v} x={24} y={460} fs={17} fill={c.plum}>
+        <U v={v} x={24} y={460} fs={20.5} fill={c.plum}>
           214 tiles and two spares
         </U>
         <g>
@@ -300,7 +300,7 @@ const PLANNER: Thing = {
           ))}
         </g>
         <rect x="20" y="542" width="260" height="52" rx={r} fill={c.bottle} />
-        <T v={v} x={150} y={575} fs={21} fill={c.slip} anchor="middle">
+        <T v={v} x={150} y={575} fs={23} fill={c.slip} anchor="middle">
           Order a sample
         </T>
       </Phone>

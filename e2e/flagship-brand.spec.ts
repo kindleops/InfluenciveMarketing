@@ -103,7 +103,7 @@ test("a position moves the mark, the type and the words together", async ({ page
   await board(page, "table").locator("label").filter({ hasText: "As measured" }).click();
   await expect.poll(() => drawn(page)).not.toBe(corrected);
   // The loupe goes to a correction, and can be carried by hand.
-  const loupe = board(page, "table").locator("[class*='_loupe__']").first();
+  const loupe = board(page, "table").locator("[class*='_loupe']").first();
   const at = await loupe.getAttribute("style");
   await board(page, "table").getByRole("button", { name: b.fixes[1].title }).click();
   await expect(loupe).not.toHaveAttribute("style", at!);

@@ -166,7 +166,7 @@ const TUG: Thing = {
           </g>
         ))}
         <g transform="rotate(-6.5 800 340)">
-          <T v={v} x={772} y={350} fs={40} fill={c.house}>
+          <T v={v} x={768} y={350} fs={43} fill={c.house}>
             {`${v.b.name} 4`}
           </T>
         </g>
@@ -298,14 +298,14 @@ const DOCKET: Thing = {
     const news = wrap(v.p.says.news, 28);
     return (
       <>
-                <rect x="118" y="76" width="590" height="760" fill={c.funnel} transform="rotate(3.4 400 400)" />
+        <rect x="118" y="76" width="590" height="760" fill={c.funnel} transform="rotate(3.4 400 400)" />
         <Cast x={64} y={46} w={590} h={760} o={0.5} />
         <rect x="64" y="46" width="590" height="760" fill={c.house} />
         <Lock v={v} x={112} y={88} s={74} fill={c.hull} on={c.house} cut="small" />
-        <U v={v} x={606} y={112} fs={19} fill={ink} anchor="end" w={600}>
+        <U v={v} x={606} y={112} fs={22} fill={ink} anchor="end" w={600}>
           Tow docket
         </U>
-        <U v={v} x={606} y={138} fs={19} fill={ink} anchor="end">
+        <U v={v} x={606} y={140} fs={22} fill={ink} anchor="end">
           2207
         </U>
         <path d="M112 206H606" stroke={ink} strokeWidth="3" />
@@ -316,10 +316,10 @@ const DOCKET: Thing = {
           ["Tugs", "Two"],
         ].map(([a, b], i) => (
           <g key={a}>
-            <U v={v} x={112} y={242 + i * 40} fs={19} fill={ink} o={0.72}>
+            <U v={v} x={112} y={242 + i * 40} fs={22} fill={ink} o={0.72}>
               {a}
             </U>
-            <U v={v} x={260} y={242 + i * 40} fs={19} fill={ink} w={640}>
+            <U v={v} x={260} y={242 + i * 40} fs={22} fill={ink} w={640}>
               {b}
             </U>
             <path d={`M112 ${254 + i * 40}H606`} stroke={ink} strokeOpacity=".22" strokeWidth="1.5" />
@@ -352,11 +352,11 @@ const APP: Thing = {
     const ink = inkOn(v, c.house, c.hull);
     return (
       <Phone v={v} x={160} y={52} ground={c.hull}>
-        <Lock v={v} x={24} y={52} s={40} fill={c.funnel} ink={c.house} on={c.hull} cut="small" />
+        <Lock v={v} x={24} y={48} s={52} fill={c.funnel} ink={c.house} on={c.hull} cut="small" />
         <T v={v} x={22} y={198} fs={Math.min(104, 9000 / (v.p.type.stretch ?? 100))} raw fill={inkOn(v, c.funnel, c.hull)}>
           04:10
         </T>
-        <U v={v} x={24} y={228} fs={16} fill={ink} o={0.8}>
+        <U v={v} x={24} y={230} fs={20} fill={ink} o={0.8}>
           Alongside, berth 4
         </U>
         <path d={`M34 300Q150 ${300 + sag * 9} 266 300`} fill="none" stroke={c.funnel} strokeWidth="9" />
@@ -364,7 +364,7 @@ const APP: Thing = {
         <rect x="256" y="278" width="20" height="44" rx={"round" in v.shape ? v.shape.round : 0} fill={c.house} />
         <Lines v={v} x={24} y={430} fs={24} fill={ink} lines={wrap(v.p.says.news, 24)} />
         <rect x="20" y="540" width="260" height="54" rx={"round" in v.shape ? Math.min(27, v.shape.round * 3.4) : 0} fill={c.funnel} />
-        <T v={v} x={150} y={574} fs={21} fill={c.hull} anchor="middle">
+        <T v={v} x={150} y={574} fs={24} fill={c.hull} anchor="middle">
           Call the tug
         </T>
       </Phone>
