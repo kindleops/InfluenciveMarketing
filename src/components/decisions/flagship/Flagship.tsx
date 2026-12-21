@@ -1,3 +1,4 @@
+import { Orchestration } from "./ai/Orchestration";
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 
@@ -16,5 +17,7 @@ type Props = {
 export function Flagship(p: Props) {
   if (p.service === "local-seo") return <LocalIntelligence {...p} />;
   if (p.service === "seo") return <SearchEngineering {...p} />;
+  // One working day and how far the system may act alone. The healthcare agent page carries it too.
+  if (p.service === "ai-automation" || (p.service === "ai-agent-development" && p.industry === "healthcare")) return <Orchestration {...p} />;
   return null;
 }
