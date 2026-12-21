@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { FrontendDemo } from "@/components/bench/eng/frontend/Demo";
-import { Viewport } from "@/components/bench/eng/frontend/Feature";
 import { ServiceBench, benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { Frontend } from "@/components/decisions/flagship/frontend/Frontend";
 
 /*
  * /services/frontend-development, built to the SEO benchmark (see
  * ServiceBench): the hero is a cabin-booking product's front end, seen
  * three ways: one component in every state with its tokens, a pull request
  * measured against performance budgets, and an accessibility audit fixed
- * while keyboard focus walks the form. Then the same product's search page
- * in a window the visitor resizes.
+ * while keyboard focus walks the form. Then the same product's search
+ * screen, live, for the visitor to take apart and use under any conditions
+ * (decisions/flagship/frontend).
  *
  * This static segment takes /services/frontend-development from
  * services/[slug]; its [industry] child keeps the industry pages on the
@@ -29,9 +30,9 @@ export default function FrontendDevelopmentPage() {
         slug: SLUG,
         h1: ["Fast interfaces.", "Easy to change later."],
         lead: "React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard.",
-        aside: { label: "Drag the edge", href: "#viewport" },
+        aside: { label: "Take it apart", href: "#viewport" },
         demo: <FrontendDemo />,
-        feature: <Viewport />,
+        feature: <Frontend />,
         light: "cyan",
         scope: {
           lead: "Each of these is set up once, at the start, so every screen built afterward inherits it.",
