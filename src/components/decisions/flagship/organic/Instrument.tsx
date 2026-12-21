@@ -461,7 +461,9 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
 
             {sel && card && selSpot && selLook ? (
               // The page card: lens glass over the graph, beside its page; its rim bends the graph behind it.
+              // Keyed by page, so a new page's card is a new element rather than the old one moving.
               <div
+                key={sel}
                 className={s.cardSpot}
                 style={{ "--px": selSpot.x, "--py": selSpot.y } as CSSProperties}
                 data-right={selSpot.x > 0.62 ? "" : undefined}
