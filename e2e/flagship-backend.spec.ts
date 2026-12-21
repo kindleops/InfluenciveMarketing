@@ -153,7 +153,7 @@ test("paused, wound back by keyboard, and an order opened and read step by step"
   await steps.nth(n - 1).focus();
   await page.keyboard.press("Enter");
   await expect(steps.nth(n - 1)).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(`${ID} pre`).first()).toBeVisible();
+  await expect(page.locator(`${ID} pre:visible`).first()).toBeVisible();
 });
 
 test("reduced motion: no running tape, and a control still shows what follows", async ({ page }) => {
