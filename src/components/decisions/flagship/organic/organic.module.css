@@ -2118,6 +2118,24 @@ li[data-tone="ok"] .vFix {
   .stageCard {
     left: 27%;
   }
+  /* Nine names do not fit across a tablet or a phone: the stages scroll, and the
+     current one is kept in view (Instrument.tsx). */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    flex: none;
+    min-width: 128px;
+    padding-right: 14px;
+    scroll-snap-align: center;
+  }
 }
 
 /* Tablet: the inspector runs full width, so its heading and its working
@@ -2178,22 +2196,10 @@ li[data-tone="ok"] .vFix {
     padding-right: 0;
   }
   .tabs {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
     border-radius: 16px 0 0 16px;
   }
-  .tabs::-webkit-scrollbar {
-    display: none;
-  }
   .tab {
-    flex: none;
-    min-width: 118px;
     min-height: 50px;
-    padding-right: 14px;
-    scroll-snap-align: center;
   }
   .tabName {
     font-size: 15px;
