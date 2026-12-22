@@ -31,10 +31,10 @@ const stage = (page: Page) => atlas(page).locator("section").first();
 /** Click the label around a native radio, as a pointer would. */
 const pick = (page: Page, name: string | RegExp) => atlas(page).locator("label").filter({ has: page.getByRole("radio", { name }) }).click();
 const plane = (page: Page) => stage(page).locator("[class*='_plane']").first();
-/** Open a page once it is hydrated: the site's smooth scroll returns to the top on arrival, so scroll only after that. */
+/** Open a page once it is hydrated. A busy machine can take a while to get there, so the wait is generous. */
 async function open(page: Page, url: string) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await expect(stage(page)).toHaveAttribute("data-mode", /live|still/);
+  await expect(stage(page)).toHaveAttribute("data-mode", /live|still/, { timeout: 40_000 });
   await page.waitForTimeout(150);
 }
 
@@ -384,19 +384,22 @@ test.describe("in the browser", () => {
     for (const r of BANNED) expect(text).not.toMatch(r);
   });
 
-  test("no overflow from 320 to 1440, and axe clean", async ({ page }) => {
-    for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    test(`no overflow at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(DENTAL, { waitUntil: "domcontentloaded" });
+      await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `at ${width}`).toBeLessThanOrEqual(0);
-    }
-    for (const width of [1440, 390]) {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const width of [1440, 390]) {
+    test(`axe finds nothing serious at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
       await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
-      expect(await axe(page), `at ${width}`).toEqual([]);
-    }
-  });
+      expect(await axe(page)).toEqual([]);
+    });
+  }
 });

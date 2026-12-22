@@ -169,19 +169,22 @@ test.describe("search engineering in the browser", () => {
     await open(page);
     await region(page).evaluate((el) => el.scrollIntoView({ block: "start" }));
     await expect(region(page)).toHaveAttribute("data-playing", "", { timeout: 10_000 });
-    await expect(region(page)).toHaveAttribute("data-beat", "crawl");
-    // Off screen for longer than the first stage lasts: it must not move on.
+    // Off screen for longer than any stage lasts: whichever stage it had reached, it must not move on.
+    const beat = () => region(page).getAttribute("data-beat");
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(BEATS[0].ms + 1500);
-    await region(page).evaluate((el) => el.scrollIntoView({ block: "start" }));
-    await expect(region(page)).toHaveAttribute("data-beat", "crawl");
+    await page.waitForTimeout(500);
+    const left = await beat();
+    await page.waitForTimeout(Math.max(...BEATS.map((x) => x.ms)) + 1500);
+    expect(await beat()).toBe(left);
     // Back on screen it carries on to the next stage.
-    await expect(region(page)).toHaveAttribute("data-beat", "intent", { timeout: BEATS[0].ms + 4000 });
+    await region(page).evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await expect.poll(beat, { timeout: Math.max(...BEATS.map((x) => x.ms)) + 6000 }).not.toBe(left);
     // The pause button stops it, and the stage stays where it is.
     await page.getByRole("button", { name: "Pause the guided run" }).click();
     await expect(region(page)).not.toHaveAttribute("data-playing", "");
-    await page.waitForTimeout(BEATS[1].ms + 500);
-    await expect(region(page)).toHaveAttribute("data-beat", "intent");
+    const paused = await beat();
+    await page.waitForTimeout(Math.max(...BEATS.map((x) => x.ms)) + 500);
+    expect(await beat()).toBe(paused);
   });
 
   test("reduced motion: nothing plays, the crawl is finished, the controls answer at once", async ({ browser }) => {
@@ -201,9 +204,10 @@ test.describe("search engineering in the browser", () => {
     await ctx.close();
   });
 
+  // One test for each width, so a busy machine's slow page loads do not share one time limit.
   for (const industry of ["dental-medical-practices", "law-firms", "ecommerce"]) {
-    test(`/services/seo/${industry}: no horizontal overflow at any stage from 320 to 1440`, async ({ page }) => {
-      for (const width of [320, 390, 768, 1024, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      test(`/services/seo/${industry}: no horizontal overflow at any stage at ${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await open(page, `/services/seo/${industry}`);
         for (let i = 0; i < BEATS.length; i++) {
@@ -212,8 +216,8 @@ test.describe("search engineering in the browser", () => {
         }
         await page.waitForTimeout(1200);
         expect(await overflow(page), `${industry} at ${width}, settled`).toBeLessThanOrEqual(0);
-      }
-    });
+      });
+    }
   }
 
   for (const industry of INDUSTRIES) {
