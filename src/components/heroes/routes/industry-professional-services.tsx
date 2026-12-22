@@ -13,7 +13,7 @@ import s from "./industry-professional-services.module.css";
  */
 
 function Seal() {
-  const ring = "CONFLICT CHECK · SCOPE CONFIRMED · ";
+  const ring = "CONFLICT CHECK · CONFLICT CHECK · ";
   return (
     <svg viewBox="0 0 120 120" className={s.seal} aria-hidden="true" focusable="false">
       <defs>
@@ -27,14 +27,14 @@ function Seal() {
       <g filter="url(#ps-ink)">
         <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2.2" />
         <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" strokeWidth="1" />
-        <text fontSize="9.4" letterSpacing="1.6">
-          <textPath href="#ps-ring">{ring + ring.slice(0, 3)}</textPath>
+        <text fontSize="12.6" letterSpacing="0.75">
+          <textPath href="#ps-ring">{ring}</textPath>
         </text>
         <text x="60" y="58" textAnchor="middle" fontSize="13" letterSpacing="1.5" style={{ fontFamily: "var(--font-newsreader)" }}>
           CLEARED
         </text>
-        <text x="60" y="72" textAnchor="middle" fontSize="7" letterSpacing="1.2">
-          11 · XII · 26
+        <text x="60" y="74" textAnchor="middle" fontSize="12.6" letterSpacing="0.6">
+          11 XII
         </text>
       </g>
     </svg>

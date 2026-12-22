@@ -9,7 +9,7 @@ import { abs, pageMetadata } from "@/seo/site";
 
 const title = "Project Architect: Plan an AI or Software Project";
 const description =
-  "Answer five short questions and a rules-based planner (not an AI) gives you a blueprint: pillars, components, phases, guardrails and the questions we'd ask first. Where enabled, describe it in your own words for a labelled, AI-assisted preliminary architecture.";
+  "Answer five short questions and a rules-based planner, not an AI, drafts a blueprint: components, phases, guardrails and the questions we'd ask first.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/architect" });
 

@@ -59,7 +59,7 @@ export function Hero() {
       </div>
 
       <div className={s.hStamp} data-layer="checks" aria-hidden="true">
-        <Seal top="CONFLICT CHECK" bottom="SCOPE CONFIRMED" mid="CLEARED" sub="11 · XII · 26" id="pw-hero-seal" />
+        <Seal top="CONFLICT CHECK" bottom="SCOPE CONFIRMED" mid="CLEARED" sub="11 XII" id="pw-hero-seal" />
       </div>
 
       <svg className={s.hLink} viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
@@ -151,7 +151,7 @@ function Seal({ top, bottom, mid, sub, id, flag }: { top: string; bottom: string
         <text x="60" y="61" textAnchor="middle" className={s.sealMid}>
           {mid}
         </text>
-        <text x="60" y="74" textAnchor="middle" className={s.sealSub}>
+        <text x="60" y="75" textAnchor="middle" className={s.sealSub}>
           {sub}
         </text>
       </g>
@@ -516,7 +516,7 @@ function FolioConflict({ sc, shown }: { sc: Scenario; shown: number }) {
         ))}
       </ul>
       <div className={s.checkSeal} data-hidden={shown <= sc.parties.length ? "" : undefined}>
-        <Seal id="pw-desk-seal" top="CONFLICT CHECK" bottom={sc.conflict ? "REFER TO PARTNER" : "NO PARTY MATCH"} mid={sc.conflict ? "CONFLICT" : "CLEAR"} sub="11 · XII · 26" flag={sc.conflict} />
+        <Seal id="pw-desk-seal" top="CONFLICT CHECK" bottom={sc.conflict ? "REFER TO PARTNER" : "NO PARTY MATCH"} mid={sc.conflict ? "CONFLICT" : "CLEAR"} sub="11 XII" flag={sc.conflict} />
         <p>{sc.conflict ? "A named party is a current client. The practice cannot act; no detail of the other matter is shared with the enquirer." : "No party matches the register. The result and the search terms are kept on the matter record."}</p>
       </div>
     </div>

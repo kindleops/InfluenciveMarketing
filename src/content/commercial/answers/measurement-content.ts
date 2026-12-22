@@ -597,7 +597,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     slug: "is-blogging-still-worth-it",
     question: "Is blogging still worth it?",
     topic: "Content & email",
-    metaTitle: "Is Blogging Still Worth It? When It Pays and When It Doesn't",
+    metaTitle: "Is Blogging Still Worth It? When It Pays",
     metaDescription:
       "Blogging is still worth it when posts answer real buyer questions with expertise others lack. What changed with AI answers, and which content still pays.",
     primaryQuery: "is blogging still worth it",

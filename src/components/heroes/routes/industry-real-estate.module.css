@@ -396,6 +396,13 @@
     width: 260cqh;
     transform: translate(-73%, -47%);
   }
+  .place,
+  .street {
+    font-size: 16px;
+  }
+  .tick {
+    font-size: 15.5px;
+  }
   .record {
     width: 9.75rem;
     padding: 0.55rem 0.65rem;

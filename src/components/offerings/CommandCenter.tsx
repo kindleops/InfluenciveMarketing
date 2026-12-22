@@ -45,7 +45,7 @@ function Dial({ phase, sel }: { phase: Phase; sel: Sel }) {
         <g key={p.id} className={c.ring} data-on={p.id === phase || undefined}>
           <circle r={RING[p.id]} className={c.ringBase} />
           <path d={arc(RING[p.id], -90, now)} className={c.ringPast} />
-          <text x={-8} y={-RING[p.id] + 5} className={c.ringLabel} textAnchor="end" dominantBaseline="hanging">
+          <text x={-8} y={-RING[p.id] + (p.id === "evolve" ? 4 : 5)} className={c.ringLabel} textAnchor="end" dominantBaseline="hanging">
             {p.label.toUpperCase()}
           </text>
         </g>
@@ -216,7 +216,7 @@ function Instrument({ id }: { id: DisciplineId }) {
             ["Release v42.1 to production", "Approved by you, day 10", "ok"],
             ["Budget move between campaigns", "Within agreed rules, day 7", "ok"],
             ["Agent refusal rule change", "Awaiting your approval", "act"],
-            ["Monthly report", "Drafted day 28", "plan"],
+            ["Monthly report", "Drafted day 26", "plan"],
           ]}
         />
       );

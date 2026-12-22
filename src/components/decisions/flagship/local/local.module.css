@@ -2189,13 +2189,13 @@ legend.legend + * {
   }
   /* Six steps in two rows of three: every name whole, nothing to scroll. */
   .rail {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    display: flex; /* The play button is not drawn with reduced motion or without script; the steps then take the full width. */
     align-items: center;
     gap: 6px;
     border-radius: 24px;
   }
   .play {
+    flex: none;
     width: 44px;
     height: 44px;
   }

@@ -10,7 +10,7 @@ import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
 
 const description =
-  "Example automations across real tools, filterable by department, industry and stack: orders to QuickBooks, leads to HubSpot, AI-drafted replies, proposals, collections and leadership briefs.";
+  "Example automations across real tools, by department, industry and stack: orders to QuickBooks, leads to HubSpot, AI-drafted replies and proposals.";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 /** The library's size in words, so the copy stays true as flows are added. */

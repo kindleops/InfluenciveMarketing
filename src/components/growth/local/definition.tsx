@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { LocalIntelligence } from "@/components/decisions/flagship/local/LocalIntelligence";
 import type { GrowthDef } from "../GrowthPage";
 import { LocalFilm } from "./LocalFilm";
+import { ACCOUNT } from "./model";
 import { NapCheck } from "./NapCheck";
 
 /* /services/local-seo: the definition the growth page template renders. */
@@ -10,6 +12,7 @@ export const LOCAL: GrowthDef = {
   title: ["Found on the map.", "Chosen from the shortlist."],
   lead: "We work on what decides who shows in the map results, and on what makes searchers pick you.",
   film: <LocalFilm id="demo" />,
+  feature: <LocalIntelligence service="local-seo" industry="service" identity={{ mark: ACCOUNT.initial, name: ACCOUNT.name, color: ACCOUNT.tint }} />,
   toolLink: "Check your listings",
   tool: {
     title: "Do your listings agree?",

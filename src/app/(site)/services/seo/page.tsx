@@ -4,9 +4,11 @@ import { Console } from "@/components/bench/seo/Console";
 import { LiveCheck } from "@/components/bench/seo/LiveCheck";
 import { Fit, Index, Queries, Scope } from "@/components/bench/seo/Lower";
 import { SeoClose } from "@/components/bench/seo/Close";
+import { SITE } from "@/components/bench/seo/model";
 import lower from "@/components/bench/seo/lower.module.css";
 import check from "@/components/bench/seo/livecheck.module.css";
 import hero from "@/components/bench/seo/hero.module.css";
+import { SearchEngineering } from "@/components/decisions/flagship/organic/SearchEngineering";
 import { Page, rise } from "@/components/kit/Kit";
 import kit from "@/components/kit/kit.module.css";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
@@ -24,6 +26,8 @@ import { pageMetadata } from "@/seo/site";
  *   - the hero: our search workspace, open on one site, played as a short
  *     film in three acts (the crawl and its fixes, the results page and its
  *     AI answer, a year of rankings), which the visitor can take over;
+ *   - the search engineering instrument, on the film's site, in the
+ *     visitor's hands: nine stages over one page graph;
  *   - "Check your own site": the same workspace pointed at the visitor's own
  *     address, running the public read-only audit live (SEO_LIVE_CHECK;
  *     off, it offers the check by way of /start);
@@ -101,6 +105,8 @@ export default function SeoServicePage() {
             </div>
           </div>
         </section>
+
+        <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
 
         <section className={check.section} id="check" aria-labelledby="check-title" data-light="cobalt" data-light-at="right">
           <div className={check.wrap}>

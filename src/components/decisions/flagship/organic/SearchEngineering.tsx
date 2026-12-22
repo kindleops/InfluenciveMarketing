@@ -1,12 +1,14 @@
 import env from "../../material/environments.module.css";
 import { Instrument } from "./Instrument";
 import { SITES } from "./sites";
+import { roofing } from "./site-roofing";
 import s from "./organic.module.css";
 
 /*
  * Organic SEO's flagship: a search engineering instrument, set at the page's
  * fictional business (the hero film's identity) on an example site. It sits
- * between the hero and the chapters on every /services/seo/<industry> page.
+ * between the hero and the chapters on every /services/seo/<industry> page,
+ * and under the film on /services/seo.
  *
  * Its own environment (Index, material/environments.module.css): deep ink
  * and a precise, cool light, glass only where a tool sits over the graph,
@@ -21,7 +23,8 @@ type Props = {
 };
 
 export function SearchEngineering({ industry, identity }: Props) {
-  const site = SITES[industry];
+  // "service" is /services/seo itself; SITES holds one site per industry page.
+  const site = industry === "service" ? roofing : SITES[industry];
   if (!site) return null;
   const id = "search-engineering";
   const who = identity ?? { mark: site.host[0].toUpperCase(), name: site.host };

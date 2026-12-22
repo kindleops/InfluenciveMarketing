@@ -239,7 +239,7 @@ function Stage({ g, running, className }: { g: Geo; running: boolean; className:
       <text x={g.cx} y={g.cy + g.rCore * 0.16} textAnchor="middle" className={s.score} data-score="" style={{ fontSize: g.rCore * 0.72 }}>
         86
       </text>
-      <text x={g.cx} y={g.cy + g.rCore * 0.52} textAnchor="middle" className={s.scoreLabel} style={{ fontSize: g.fs * 0.78 }}>
+      <text x={g.cx} y={g.cy + g.rCore * 0.52} textAnchor="middle" className={s.scoreLabel} style={{ fontSize: Math.max(10.5, g.fs * 0.78) }}>
         score
       </text>
 

@@ -263,7 +263,7 @@
   stroke: rgb(228 231 236 / 0.5);
 }
 .dayNum {
-  font: 500 11px/1.4 var(--font-mono);
+  font: 500 12px/1.4 var(--font-mono);
   fill: rgb(228 231 236 / 0.7);
 }
 .ring .ringBase {
@@ -289,9 +289,9 @@
   stroke: rgb(142 162 255 / 0.35);
 }
 .ringLabel {
-  font: 600 8.5px var(--font-mono);
-  letter-spacing: 0.14em;
-  fill: rgb(228 231 236 / 0.55);
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  fill: rgb(228 231 236 / 0.62);
 }
 .ring[data-on] .ringLabel {
   fill: var(--plat);
@@ -788,6 +788,13 @@
   }
   .dial {
     max-width: 330px;
+  }
+  .dayNum {
+    font-size: 13.5px;
+  }
+  .ringLabel {
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
   }
   .stations {
     grid-template-columns: repeat(2, minmax(0, 1fr));

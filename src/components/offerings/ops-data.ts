@@ -103,7 +103,7 @@ export const EVENTS: OpsEvent[] = [
   { day: 21, time: "—", phase: "optimize", d: "automation", text: "Planned: batch window moved off peak hours" },
   { day: 22, time: "—", phase: "evolve", d: "errors", text: "Planned: saved filters for the staff list, from the allowance" },
   { day: 24, time: "—", phase: "evolve", d: "ai", text: "Planned: model update evaluated before any switch" },
+  { day: 26, time: "—", phase: "evolve", d: "report", text: "Planned: report drafted: what happened, what changed, what is next" },
   { day: 27, time: "—", phase: "optimize", d: "infra", text: "Planned: monthly cost review" },
-  { day: 28, time: "—", phase: "evolve", d: "report", text: "Planned: report drafted: what happened, what changed, what is next" },
   { day: 30, time: "—", phase: "evolve", d: "report", text: "Planned: review with leadership; next month agreed" },
 ];

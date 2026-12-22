@@ -319,7 +319,15 @@
     width: min(360px, 70vw, 34svh);
   }
   .label {
-    font-size: 19px;
+    font-size: 22px;
+  }
+  /* The drawing is under half size on a phone: its own words are set larger. */
+  .coreLabel {
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  .coreSub {
+    font-size: 23px;
   }
 }
 

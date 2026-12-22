@@ -1,12 +1,15 @@
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { BEATS } from "@/components/decisions/flagship/organic/model";
-import { SITES } from "@/components/decisions/flagship/organic/sites";
+import { roofing } from "@/components/decisions/flagship/organic/site-roofing";
+import { SITES as INDUSTRY_SITES } from "@/components/decisions/flagship/organic/sites";
+import type { OrganicSite } from "@/components/decisions/flagship/organic/types";
 import { VERSIONS } from "@/components/decisions/flagship/organic/panels";
 
 /*
  * The Organic SEO flagship (src/components/decisions/flagship/organic): a
- * search engineering instrument on every /services/seo/<industry> page. One
+ * search engineering instrument on every /services/seo/<industry> page and on
+ * /services/seo itself. One
  * example site per industry, drawn as a page graph that nine stages reframe:
  * crawl, intent, architecture, links, structured data, index and vitals, the
  * result, the expert revision and attribution.
@@ -21,7 +24,10 @@ import { VERSIONS } from "@/components/decisions/flagship/organic/panels";
  */
 
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
+/* Every industry page, and "service": /services/seo itself. */
+const SITES: Record<string, OrganicSite> = { ...INDUSTRY_SITES, service: roofing };
 const INDUSTRIES = Object.keys(SITES);
+const urlOf = (industry: string) => (industry === "service" ? "/services/seo" : `/services/seo/${industry}`);
 const DENTAL = "/services/seo/dental-medical-practices";
 const LABEL = "Example site · simulated crawl and data";
 const BANNED = [
@@ -56,9 +62,9 @@ async function axe(page: Page) {
 
 test.describe("search engineering, server-rendered", () => {
   for (const industry of INDUSTRIES) {
-    test(`/services/seo/${industry}: the instrument, every stage and the example labelling are in the HTML`, async ({ request }) => {
+    test(`${urlOf(industry)}: the instrument, every stage and the example labelling are in the HTML`, async ({ request }) => {
       const site = SITES[industry];
-      const res = await request.get(`/services/seo/${industry}`);
+      const res = await request.get(urlOf(industry));
       expect(res.status()).toBe(200);
       // React separates adjacent text with empty comments.
       const html = (await res.text()).replace(/<!-- -->/g, "");
@@ -207,9 +213,9 @@ test.describe("search engineering in the browser", () => {
   // One test for each width, so a busy machine's slow page loads do not share one time limit.
   for (const industry of ["dental-medical-practices", "law-firms", "ecommerce"]) {
     for (const width of [320, 390, 768, 1024, 1440]) {
-      test(`/services/seo/${industry}: no horizontal overflow at any stage at ${width}`, async ({ page }) => {
+      test(`${urlOf(industry)}: no horizontal overflow at any stage at ${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        await open(page, `/services/seo/${industry}`);
+        await open(page, urlOf(industry));
         for (let i = 0; i < BEATS.length; i++) {
           await tabs(page).nth(i).click();
           expect(await overflow(page), `${industry} at ${width}, stage ${i + 1}`).toBeLessThanOrEqual(0);
@@ -221,9 +227,9 @@ test.describe("search engineering in the browser", () => {
   }
 
   for (const industry of INDUSTRIES) {
-    test(`/services/seo/${industry}: labelled as an example, only .example domains, nothing that reads as a claim`, async ({ page }) => {
+    test(`${urlOf(industry)}: labelled as an example, only .example domains, nothing that reads as a claim`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
-      await open(page, `/services/seo/${industry}`);
+      await open(page, urlOf(industry));
       await expect(section(page).getByText(LABEL)).toBeVisible();
       const text = await section(page).evaluate((m) => {
         const c = m.cloneNode(true) as HTMLElement;

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/seo/site";
 
 const title = "Solutions Consultant: Find What to Build, Automate or Grow";
 const description =
-  "Describe your business and what you want to change. The consultant recommends services from our published catalog, points you to working demonstrations, and turns the conversation into a project brief you review.";
+  "Describe your business and what you want to change. The consultant suggests services, shows you working demonstrations and drafts a brief you review.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/intelligence" });
 

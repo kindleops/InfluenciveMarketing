@@ -62,6 +62,78 @@ export const DISTRICTS: { name: string; at: Pt; park?: boolean }[] = [
 const LABEL = "Example on an invented map · simulated rankings, not a forecast";
 
 export const ATLAS: Record<string, AtlasData> = {
+  /* /services/local-seo itself: the plumbing and air conditioning company of the page's film. */
+  service: {
+    kicker: "Local search, read from the street",
+    title: ["Where you show up", "depends on the street."],
+    intro:
+      "The map ranks you again for every search and every block. Choose a search, a shop and a service area, compare the companies around you, then follow one homeowner from the map to a booked repair.",
+    label: LABEL,
+    own: { name: "Tervale Plumbing & Air", short: "Tervale", mark: "T", p: [[2.0, 1.7, 1.8, 1.6], [1.8, 1.7, 1.5, 1.5]] },
+    keywords: [
+      { q: "water heater repair", tag: "Main trade", reach: 1.4 },
+      { q: "emergency plumber", tag: "Nearest wins", reach: 0.8 },
+      { q: "ac repair", tag: "Seasonal", reach: 1.2 },
+      { q: "tankless water heater", tag: "Considered", reach: 2.2 },
+    ],
+    places: [
+      { id: "main", name: "Main shop", at: { x: 560, y: 500 }, line: "Larkfield · counter open weekdays" },
+      { id: "east", name: "East shop", at: { x: 1080, y: 430 }, line: "Harbor Row · counter open weekdays" },
+    ],
+    rivals: [
+      { id: "a", name: "Drain franchise", short: "Franchise", line: "National brand, Old Mill", at: { x: 880, y: 640 }, p: [1.8, 2.1, 1.2, 1.5] },
+      { id: "b", name: "Cooling specialist", short: "Cooling", line: "Air conditioning only, Fernside", at: { x: 270, y: 600 }, p: [0.9, 0.8, 2.3, 0.9] },
+    ],
+    radius: { label: "Service area", min: 1, max: 4, value: 2.5, note: "A burst pipe calls the nearest van. A new water heater is worth a longer drive." },
+    journey: {
+      keyword: 0,
+      from: { district: "Ashby", at: { x: 420, y: 860 }, when: "Sun 7:10 am", line: "No hot water, and guests at noon. Searched from the kitchen." },
+      profile: {
+        name: "Tervale Plumbing & Air",
+        rating: "4.8",
+        reviews: "297",
+        primary: "Plumber",
+        categories: ["Water heater installation service", "Air conditioning repair service"],
+        rows: [
+          { k: "Hours", v: "Open 24 hours" },
+          { k: "Service area", v: "Larkfield, Ashby, Old Mill and 5 more" },
+          { k: "Photos", v: "3 from the last 30 days" },
+          { k: "Update", v: "Same-day water heaters, this week" },
+        ],
+        actions: ["Call", "Directions", "Website"],
+      },
+      review: {
+        who: "Homeowner, Ashby",
+        text: "They had a new water heater in by two in the afternoon and took the old tank away.",
+        reply: "Thank you for having us on a Sunday. We're glad the hot water was back before your guests left.",
+        checks: ["No street or house number", "Answered by the office", "Every reviewer asked the same way"],
+        note: "Every customer is asked for a review, happy or not, and nothing is offered in return.",
+      },
+      call: {
+        title: "Call from the profile",
+        route: ["Tracking line, shown on the profile", "Dispatcher · main number kept as an additional phone"],
+        rows: [
+          { k: "Source", v: "Business Profile · tracking line" },
+          { k: "Time", v: "7:14 am · 4 min" },
+          { k: "Job", v: "Water heater, no hot water" },
+        ],
+        rules: ["The address is taken on the call, never posted", "Source and booked value go to reporting"],
+      },
+      booked: {
+        title: "Repair booked",
+        rows: [
+          { k: "When", v: "Today 10:00 am" },
+          { k: "Van", v: "Main shop · van 4" },
+          { k: "District", v: "Ashby" },
+        ],
+        tally: [
+          { k: "Profile calls", v: "88" },
+          { k: "Jobs booked", v: "37" },
+        ],
+      },
+    },
+  },
+
   "dental-medical-practices": {
     kicker: "Local search, read from the street",
     title: ["A different map", "from every patient's front door."],

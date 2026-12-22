@@ -17,7 +17,9 @@ import { ATLAS, DISTRICTS } from "@/components/decisions/flagship/local/data";
  */
 
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
-const PAGES = publishedCombos.filter((c) => c.service === "local-seo").map((c) => c.industry);
+/* Every industry page, and "service": /services/local-seo itself. */
+const PAGES = ["service", ...publishedCombos.filter((c) => c.service === "local-seo").map((c) => c.industry)];
+const urlOf = (ind: string) => (ind === "service" ? "/services/local-seo" : `/services/local-seo/${ind}`);
 const DENTAL = "/services/local-seo/dental-medical-practices";
 const BANNED = [
   /%/, /\bpercent\b/i, /\b\d+(\.\d+)?x\b/i, /guarantee/i, /trusted by/i, /award-winning/i, /industry-leading/i, /best-in-class/i, /world-class/i,
@@ -54,15 +56,15 @@ test("every local SEO page has an instrument", () => {
 
 test.describe("server-rendered", () => {
   for (const ind of PAGES) {
-    test(`/services/local-seo/${ind}: heading, label, searches, offices, districts and the journey in the HTML`, async ({ request }) => {
-      const res = await request.get(`/services/local-seo/${ind}`);
+    test(`${urlOf(ind)}: heading, label, searches, offices, districts and the journey in the HTML`, async ({ request }) => {
+      const res = await request.get(urlOf(ind));
       expect(res.status()).toBe(200);
       const html = await res.text();
       const start = html.indexOf('id="local-intelligence"');
       expect(start).toBeGreaterThan(0);
-      // It sits between the hero and the chapters.
+      // It sits between the hero and the chapters (on the service page, the listings check).
       expect(start).toBeGreaterThan(html.indexOf('id="demo"'));
-      expect(start).toBeLessThan(html.indexOf('id="angle"'));
+      expect(start).toBeLessThan(html.indexOf(ind === "service" ? 'id="tool"' : 'id="angle"'));
       const text = squash(decode(html.slice(start).replace(/<[^>]+>/g, " ")));
       const d = ATLAS[ind];
       expect(text).toContain(d.title[0]);
@@ -197,6 +199,9 @@ test.describe("in the browser", () => {
       await atlas(page).scrollIntoViewIfNeeded();
       await expect(stage(page)).toHaveAttribute("data-mode", "still");
       await expect(atlas(page).getByRole("button", { name: /tour/ })).toBeHidden();
+      // With no play button beside them, every step still has room for its name.
+      const tight = await atlas(page).getByRole("tab").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.clientWidth < 60).map((e) => e.textContent));
+      expect(tight, `at ${width}`).toEqual([]);
       await pick(page, /dental implants/);
       await atlas(page).getByRole("tab", { name: /Profile/ }).click();
       await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText("Business Profile");

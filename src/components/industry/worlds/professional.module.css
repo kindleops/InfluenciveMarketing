@@ -150,8 +150,8 @@
 }
 .sealArc {
   fill: var(--ox);
-  font: 600 8.6px var(--pw-mono);
-  letter-spacing: 0.12em;
+  font: 600 12.4px var(--pw-mono);
+  letter-spacing: 0.02em;
 }
 .sealMid {
   fill: var(--ox);
@@ -160,8 +160,8 @@
 }
 .sealSub {
   fill: var(--ox);
-  font: 600 6.8px var(--pw-mono);
-  letter-spacing: 0.04em;
+  font: 600 12.4px var(--pw-mono);
+  letter-spacing: 0.02em;
 }
 
 /* The thread from enquiry to matter. */
