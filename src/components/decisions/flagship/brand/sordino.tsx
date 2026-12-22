@@ -1,4 +1,4 @@
-import { Cast, Grain, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
+import { Cast, Grain, Light, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
 
 /* Sordino Hall, applied. Mostly empty, on purpose: the string needs room to move. */
 
@@ -199,7 +199,13 @@ const PROGRAM: Thing = {
   h: 700,
   mark: [120, 96, 92],
   mm: 24,
-  set: () => <rect width="760" height="700" fill="#bf1230" />,
+  set: (v) => (
+    <>
+      <rect width="760" height="700" fill="#bf1230" />
+      <Light v={v} w={760} h={700} glow={0.36} shade={0.5} warm="#ffb994" />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={760} h={700} o={0.035} k={31} />
+    </>
+  ),
   art: (v) => {
     const c = pal(v);
     const said = wrap(v.p.says.news, 19);
@@ -293,7 +299,13 @@ const TICKET: Thing = {
   h: 700,
   mark: [176, 90, 60],
   mm: 9,
-  set: () => <rect width="620" height="700" fill="#f3efe6" />,
+  set: (v) => (
+    <>
+      <rect width="620" height="700" fill="#e9e2e2" />
+      <Light v={v} w={620} h={700} glow={0.8} shade={0.36} warm="#fff1e2" />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.035} k={31} />
+    </>
+  ),
   art: (v) => {
     const c = pal(v);
     return (
@@ -336,6 +348,7 @@ const TOTE: Thing = {
     <>
       <Lin id={`${v.uid}-tb`} x2={1} stops={[[0, "#201c33"], [0.6, "#3c3554"], [1, "#80606c"]]} />
       <rect width="620" height="700" fill={`url(#${v.uid}-tb)`} />
+      <Light v={v} w={620} h={700} glow={0.3} shade={0.3} warm="#ffcdb4" />
     </>
   ),
   art: (v) => {
