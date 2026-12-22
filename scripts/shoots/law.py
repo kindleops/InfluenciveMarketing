@@ -255,7 +255,7 @@ with set_("phone"):
     tube(pts, 0.0022, matte, 1)
     n = [box(-0.075, -0.1, 0, 0.075, 0.1, 0.008, paper, 0.001)]
     for i, s in enumerate(("Listen first.", "No details until", "conflicts are clear.")):
-        n.append(text(s, 0.026, ink, (-0.066, 0.052 - i * 0.03, 0.0082), font=HAND, depth=0.0001))
+        n.append(text(s, 0.0225, ink, (-0.066, 0.052 - i * 0.03, 0.0082), font=HAND, depth=0.0001))
     place(n, (0.24, -0.02, 0), -0.1)
     lit = [ball((0.062, 0.071, 0.064), 0.003, glow("#ff9a4a", 30), sub=2)]
     place(lit, (0, 0, 0), 0.24)
