@@ -4,6 +4,8 @@ import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
 import { Web } from "./web/Web";
+import { Twice } from "./automation/Twice";
+import { SocialShoot } from "./social/Shoot";
 
 /*
  * A service's flagship instrument: one large, interactive demonstration that
@@ -26,5 +28,7 @@ export function Flagship(p: Props) {
   if (p.service === "paid-media") return <Paid {...p} />;
   if (p.service === "web-design") return <Web industry={p.industry} />;
   if (p.service === "content-marketing") return <Content industry={p.industry} />;
+  if (p.service === "social-media") return <SocialShoot industry={p.industry} />;
+  if (p.service === "marketing-automation") return <Twice industry={p.industry} />;
   return null;
 }

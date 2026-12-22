@@ -1,0 +1,988 @@
+/*
+ * Last month, twice (Twice.tsx). A near black room with one spine down the
+ * middle. Each rib is a window onto the same sky, which is why a long wait
+ * is a warm one: the sky does not move, the rib only opens further into it.
+ * Coral is the instrument's one data colour and means something went wrong.
+ */
+.root {
+  --ease: cubic-bezier(0.3, 0.7, 0.1, 1);
+  --bad: #ff9a80;
+  --word: 148px;
+  position: relative;
+  overflow: clip;
+  background: #0b0b0f;
+  font-variant-numeric: tabular-nums;
+}
+.root :where(ol, ul, dl, dd, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hush {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.stage {
+  position: relative;
+  padding: clamp(80px, 9vw, 144px) 0 clamp(72px, 8vw, 120px);
+  color: var(--env-ink);
+  background:
+    radial-gradient(46% 34% at 50% 44%, rgb(var(--env-1) / 0.26), transparent 72%),
+    linear-gradient(180deg, #0b0b0f 0%, #0c0d1a 40%, #0b0b0f 100%);
+}
+.wrap {
+  position: relative;
+  width: min(1400px, 100% - clamp(32px, 6vw, 96px));
+  margin-inline: auto;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+  gap: 28px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.h2 {
+  font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+  font-weight: 540;
+  line-height: 0.92;
+  letter-spacing: -0.056em;
+}
+.h2 span {
+  color: var(--env-em);
+}
+.lead {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgb(244 245 247 / 0.86);
+}
+.root .example {
+  margin-top: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgb(244 245 247 / 0.72);
+}
+
+/* A store's month says more beside each rib. */
+.stage[data-wide] {
+  --word: 182px;
+}
+
+/* ---- Three columns, all the way down -------------------------------------- */
+.titles,
+.rule,
+.axis,
+.lines,
+.rows summary,
+.open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--mid)) minmax(0, 1fr);
+  column-gap: 20px;
+}
+.field {
+  --mid: clamp(300px, 31vw, 440px);
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.titles {
+  align-items: baseline;
+  padding-bottom: 20px;
+}
+.titles h3 {
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.titles h3:first-child {
+  text-align: right;
+}
+.titles p {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 560;
+}
+.titles p span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--env-ink-2);
+}
+.rule {
+  align-items: center;
+  min-height: 42px;
+  border-top: 1px solid var(--env-line);
+}
+.rule > p:first-child {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: rgb(244 245 247 / 0.78);
+}
+.was {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  font-size: 1rem;
+  color: var(--env-ink);
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: -12px;
+}
+.opts label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 1rem;
+  white-space: nowrap;
+  color: rgb(244 245 247 / 0.62);
+  cursor: pointer;
+}
+.opts input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opts label:has(:checked) {
+  color: var(--env-ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+.opts label:has(:checked):not([data-today]) {
+  font-weight: 560;
+  color: #12132a;
+  background: rgb(var(--env-5));
+  box-shadow: none;
+}
+.opts label:has(:focus-visible) {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .opts label:not(:has(:checked)):hover {
+    color: var(--env-ink);
+  }
+}
+.root .acts {
+  display: flex;
+  justify-content: center;
+  gap: 8px 28px;
+  padding: 18px 0 clamp(20px, 2.4vw, 36px);
+  border-top: 1px solid var(--env-line);
+}
+.acts button {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--env-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.36);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.acts button:disabled {
+  color: rgb(244 245 247 / 0.6);
+  text-decoration-color: transparent;
+  cursor: default;
+}
+.acts button:focus-visible {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 4px;
+}
+
+/* ---- The scale ------------------------------------------------------------- */
+.axis {
+  align-items: end;
+  padding-bottom: 10px;
+  font-size: 0.8125rem;
+  color: var(--env-ink-2);
+}
+.key {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+  line-height: 1.3;
+}
+.key p {
+  font-size: 0.9375rem;
+  color: var(--env-ink);
+}
+.key ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.key li {
+  white-space: nowrap;
+}
+.key b {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: rgb(244 245 247 / 0.9);
+  font-size: 0.6875rem;
+  font-weight: 620;
+  color: #14152c;
+}
+.half {
+  --l: max(var(--len), 0.04);
+  position: relative;
+  display: block;
+  grid-row: 1;
+}
+.half[data-side="l"] {
+  grid-column: 1;
+}
+.half[data-side="r"] {
+  grid-column: 3;
+}
+.track {
+  position: absolute;
+  inset: 0 0 0 var(--word);
+  display: block;
+}
+.half[data-side="r"] .track {
+  inset: 0 var(--word) 0 0;
+}
+.axis .half {
+  height: 20px;
+}
+.track b {
+  position: absolute;
+  inset: 0 calc(var(--at) * 100%) 0 auto;
+  font-style: normal;
+  font-weight: 400;
+}
+.half[data-side="r"] b {
+  inset: 0 auto 0 calc(var(--at) * 100%);
+}
+.track b span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  translate: 50% 0;
+  white-space: nowrap;
+}
+.half[data-side="r"] b span {
+  right: auto;
+  left: 0;
+  translate: -50% 0;
+}
+.month {
+  position: relative;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+}
+.lines b {
+  width: 1px;
+  background: linear-gradient(rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.13) 60px);
+}
+.light {
+  position: absolute;
+  inset: 0 0 auto 50%;
+  height: 120px;
+  opacity: 0;
+  border-bottom: 1.5px solid rgb(var(--env-5));
+  background: linear-gradient(transparent, rgb(var(--env-2) / 0.2));
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+
+/* ---- One line of the month --------------------------------------------------- */
+.rows {
+  position: relative;
+}
+.rows > li,
+.rows details {
+  scroll-margin: 90px 0 128px;
+}
+.rows > li[data-week] {
+  margin-top: 16px;
+}
+.rows summary {
+  position: relative;
+  align-items: center;
+  height: 28px;
+  list-style: none;
+  cursor: pointer;
+}
+.rows summary::-webkit-details-marker {
+  display: none;
+}
+.rows summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .rows summary:hover::before {
+    background: rgb(255 255 255 / 0.055);
+  }
+}
+.rows summary:focus-visible {
+  outline: none;
+}
+.rows summary:focus-visible::before {
+  outline: 2px solid rgb(var(--env-accent));
+}
+.mid {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  padding-left: 30px;
+  font-size: 0.875rem;
+  line-height: 28px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.day {
+  position: absolute;
+  left: 0;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: -0.03em;
+  color: rgb(244 245 247 / 0.7);
+}
+.who {
+  font-weight: 540;
+}
+.ask {
+  color: rgb(244 245 247 / 0.7);
+}
+.rows .half {
+  height: 28px;
+  transition: opacity 240ms;
+}
+.rows .half[data-dim] {
+  opacity: 0.16;
+}
+.clip {
+  position: absolute;
+  inset: 7px 0;
+  overflow: hidden;
+}
+.rib,
+.sky,
+.end {
+  position: absolute;
+  inset: 0;
+  transition: transform 520ms var(--ease);
+}
+.half[data-side="l"] :is(.rib, .end) {
+  transform: translate3d(calc((1 - var(--l)) * 100%), 0, 0);
+}
+.half[data-side="r"] :is(.rib, .end) {
+  transform: translate3d(calc((1 - var(--l)) * -100%), 0, 0);
+}
+.rib {
+  overflow: hidden;
+  border-radius: 6px 0 0 6px;
+}
+.half[data-side="r"] .rib {
+  border-radius: 0 6px 6px 0;
+}
+.sky {
+  background: linear-gradient(270deg, rgb(var(--env-1)) 0%, rgb(var(--env-2)) 38%, rgb(var(--env-5)) 60%, #f6bd9e 80%, #ff8d68 100%);
+}
+.half[data-side="l"] .sky {
+  transform: translate3d(calc((1 - var(--l)) * -100%), 0, 0);
+}
+.half[data-side="r"] .sky {
+  transform: translate3d(calc((1 - var(--l)) * 100%), 0, 0) scaleX(-1);
+}
+/* Two calls: the rib is split. Passed around: it is cut where it changed hands. */
+.half[data-kind="twice"] .rib::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 0 auto;
+  height: 3px;
+  background: #0c0d18;
+}
+.half[data-kind="passed"] .rib::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 21%, #0c0d18 21% 23%);
+}
+/* Nobody has it: the rib runs out into the dark. */
+.half:is([data-kind="lost"], [data-kind="merged"]) .clip {
+  -webkit-mask: linear-gradient(270deg, #000 20%, rgb(0 0 0 / 0.14) 90%);
+  mask: linear-gradient(270deg, #000 20%, rgb(0 0 0 / 0.14) 90%);
+}
+.half[data-side="r"]:is([data-kind="lost"], [data-kind="merged"]) .clip {
+  -webkit-mask: linear-gradient(90deg, #000 20%, rgb(0 0 0 / 0.14) 90%);
+  mask: linear-gradient(90deg, #000 20%, rgb(0 0 0 / 0.14) 90%);
+}
+.end {
+  pointer-events: none;
+}
+.mono {
+  position: absolute;
+  top: 3px;
+  left: -11px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f4f4f6;
+  font-size: 0.75rem;
+  font-weight: 620;
+  line-height: 1;
+  color: #14152c;
+}
+.half[data-side="r"] .mono {
+  left: auto;
+  right: -11px;
+}
+.half:is([data-kind="wrong"], [data-kind="twice"], [data-kind="refused"], [data-kind="passed"]) .mono {
+  background: #0c0d18;
+  box-shadow: inset 0 0 0 1.75px var(--bad);
+  color: var(--bad);
+}
+.half:is([data-kind="lost"], [data-kind="merged"]) .mono {
+  background: #0c0d18;
+  box-shadow: inset 0 0 0 1.75px rgb(255 154 128 / 0.6);
+}
+.label {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 19px);
+  font-size: 0.8125rem;
+  line-height: 28px;
+  white-space: nowrap;
+  color: rgb(244 245 247 / 0.8);
+}
+.half[data-side="r"] .label {
+  right: auto;
+  left: calc(100% + 19px);
+}
+.label em {
+  margin-left: 7px;
+  font-style: normal;
+  color: var(--bad);
+}
+.half:is([data-kind="lost"], [data-kind="merged"]) .wait {
+  color: var(--bad);
+}
+.root .event {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: #f9d9c6;
+}
+.rows > li[data-event] {
+  margin-top: 6px;
+}
+
+/* ---- A line, opened ------------------------------------------------------------ */
+.rows details[open] summary::before {
+  background: rgb(255 255 255 / 0.07);
+}
+.open {
+  position: relative;
+  align-items: start;
+  margin: 0 -10px;
+  padding: 18px 10px 30px;
+  background: #0d0e1c;
+}
+.raw {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 16px 18px 18px;
+  border-radius: 3px;
+  background: #efeef6;
+  color: #17182c;
+  box-shadow: 0 20px 50px -18px rgb(var(--env-shade) / 0.9);
+}
+.raw p,
+.log p {
+  font-size: 0.8125rem;
+}
+.raw p {
+  color: rgb(23 24 44 / 0.74);
+}
+/* The line above is cut short on a narrower screen; here it is whole. */
+.raw .full {
+  display: none;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: #17182c;
+}
+.raw dl {
+  margin-top: 8px;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.raw dl div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 10px;
+}
+.raw dt {
+  color: rgb(23 24 44 / 0.72);
+}
+.raw dd {
+  overflow-wrap: anywhere;
+}
+.raw i {
+  font-style: normal;
+  color: #a8371c;
+}
+.log {
+  grid-row: 1;
+  max-width: 44ch;
+  font-size: 0.9375rem;
+  line-height: 1.46;
+  color: rgb(244 245 247 / 0.9);
+}
+.log[data-side="l"] {
+  grid-column: 1;
+  justify-self: end;
+}
+.log[data-side="r"] {
+  grid-column: 3;
+}
+.log p {
+  color: var(--env-ink-2);
+}
+.root .log li {
+  margin-top: 7px;
+  text-wrap: pretty;
+}
+
+/* ---- The tally: a bar of glass that stays with you ------------------------------- */
+.root .bar {
+  --lg-r: 22px;
+  --lg-tint: rgb(14 15 34 / 0.52);
+  background: rgb(14 15 34 / 0.6);
+  position: sticky;
+  z-index: 3;
+  bottom: 20px;
+  margin-top: 28px;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+/* The count waits for the month to start: before that it has nothing to say. */
+.root .held {
+  visibility: hidden;
+  opacity: 0;
+}
+.barIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--mid)) minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: center;
+  min-height: 84px;
+  padding: 10px 0;
+}
+.barIn p:nth-child(2) {
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.barIn p:nth-child(odd) {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1rem;
+}
+.barIn p:first-child {
+  flex-direction: row-reverse;
+}
+.barIn b {
+  font-size: 3.5rem;
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* ---- In words ---------------------------------------------------------------------- */
+.what {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(40px, 8vw, 128px);
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.trouble h3 {
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem);
+  font-weight: 540;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+}
+.trouble ul {
+  margin-top: 18px;
+}
+.root .trouble > p {
+  max-width: 40ch;
+  margin-top: 18px;
+  line-height: 1.5;
+  color: var(--env-ink-2);
+}
+.trouble button {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--env-line);
+  background: none;
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  text-align: left;
+  color: rgb(244 245 247 / 0.86);
+  cursor: pointer;
+}
+.root .trouble b {
+  font-size: 1.5rem;
+  font-weight: 540;
+  letter-spacing: -0.03em;
+  color: var(--bad);
+}
+.trouble button[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(90deg, rgb(255 154 128 / 0.16), transparent);
+}
+@media (hover: hover) {
+  .trouble button:hover {
+    color: #fff;
+  }
+}
+.trouble button:focus-visible {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 2px;
+}
+
+/* ---- The change, written down -------------------------------------------------------- */
+.note {
+  position: relative;
+  color: #121219;
+  background:
+    radial-gradient(60% 80% at 4% 100%, rgb(var(--env-3)), transparent 70%),
+    radial-gradient(70% 80% at 100% 0%, rgb(var(--env-2)), transparent 70%),
+    rgb(var(--env-0));
+}
+.noteIn {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 7fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  align-items: start;
+  width: min(1240px, 100% - clamp(40px, 7vw, 120px));
+  margin-inline: auto;
+  padding: clamp(72px, 8vw, 128px) 0;
+}
+.noteHead h3 {
+  font-size: clamp(2.125rem, 1.2rem + 2.8vw, 3.75rem);
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+.noteHead {
+  position: sticky;
+  top: 128px;
+}
+.root .noteHead p {
+  max-width: 36ch;
+  margin-top: 20px;
+  font-size: 1.0625rem;
+  line-height: 1.52;
+  color: rgb(18 18 25 / 0.8);
+}
+.paper {
+  padding: clamp(24px, 3.4vw, 52px);
+  border-radius: 4px;
+  background: #fdfcff;
+  box-shadow: 0 40px 90px -40px rgb(58 56 120 / 0.55);
+}
+.diff li {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid rgb(18 18 25 / 0.14);
+}
+.diff li:first-child {
+  padding-top: 0;
+}
+.diff li > span,
+.paper dt {
+  font-size: 0.875rem;
+  color: rgb(18 18 25 / 0.72);
+}
+.root .diff p {
+  margin-top: 3px;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+.diff del {
+  margin-right: 10px;
+  color: rgb(18 18 25 / 0.62);
+  text-decoration-thickness: 1.5px;
+}
+.diff ins {
+  font-weight: 560;
+  text-decoration: none;
+}
+.none {
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+.root .moved {
+  margin: 20px 0 28px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.paper dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 32px;
+}
+.paper dd {
+  margin-top: 3px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---- Narrower ------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .raw .full {
+    display: block;
+  }
+  .root {
+    --word: 118px;
+  }
+  .stage[data-wide] {
+    --word: 118px;
+  }
+  .stage[data-wide] .half:not([data-kind="ok"], [data-kind="joined"], [data-kind="slow"], [data-kind="early"], [data-kind="lost"]) .wait {
+    display: none;
+  }
+  .field {
+    --mid: 31vw;
+  }
+  .opts label {
+    padding: 0 9px;
+    font-size: 0.9375rem;
+  }
+  .opts {
+    margin-left: -9px;
+  }
+}
+@media (max-width: 900px) {
+  .root,
+  .stage[data-wide] {
+    --word: 92px;
+  }
+  .root .half {
+    --l: max(var(--len), 0.12);
+  }
+  .half:not([data-kind="ok"], [data-kind="joined"], [data-kind="slow"], [data-kind="early"], [data-kind="lost"]) .wait {
+    display: none;
+  }
+  .label em {
+    margin: 0;
+  }
+  .head,
+  .noteIn {
+    grid-template-columns: 1fr;
+  }
+  .noteHead {
+    position: static;
+  }
+  .titles {
+    display: block;
+    padding-bottom: 24px;
+  }
+  .titles h3 {
+    display: none;
+  }
+  .titles p {
+    text-align: left;
+    font-size: 1.125rem;
+  }
+  .rule {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 0;
+  }
+  .rule > p:first-child {
+    grid-column: 1;
+    text-align: left;
+    font-size: 1rem;
+    color: var(--env-ink);
+  }
+  .rule .was {
+    grid-column: 2;
+    font-size: 0.875rem;
+    color: var(--env-ink-2);
+  }
+  .rule .was .hush {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .opts {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    margin-left: -12px;
+  }
+  .opts label {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 1rem;
+  }
+  .acts button {
+    min-height: 44px;
+  }
+  /* The person on a line of their own; the two halves meet under them. */
+  .axis,
+  .lines,
+  .rows summary {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
+  }
+  .axis {
+    height: auto;
+    row-gap: 10px;
+  }
+  .key {
+    grid-column: 1 / -1;
+  }
+  .axis .half {
+    grid-row: 2;
+  }
+  .half[data-side="r"] {
+    grid-column: 2;
+  }
+  .rows summary {
+    height: auto;
+    padding: 9px 0 7px;
+  }
+  .mid {
+    grid-column: 1 / -1;
+    padding: 0 30px;
+    text-align: center;
+    line-height: 22px;
+  }
+  .rows .half {
+    grid-row: 2;
+  }
+  .open {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 20px;
+  }
+  .raw {
+    grid-column: 1 / -1;
+  }
+  .log {
+    grid-row: 2;
+    font-size: 0.875rem;
+  }
+  .log[data-side="r"] {
+    grid-column: 2;
+  }
+  .log[data-side="l"] {
+    justify-self: start;
+  }
+  .barIn {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 72px;
+    padding: 8px 20px;
+  }
+  .barIn p:nth-child(2) {
+    font-size: 0.8125rem;
+  }
+  .root .barIn p:nth-child(odd) {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.8125rem;
+  }
+  .barIn b {
+    font-size: 2.25rem;
+  }
+  .root .bar {
+    bottom: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .root,
+  .stage[data-wide] {
+    --word: 80px;
+  }
+  .label {
+    font-size: 0.75rem;
+  }
+  .axis .track b:first-child {
+    display: none;
+  }
+  .axis .half[data-side="l"] b:last-child span {
+    translate: 15% 0;
+  }
+  .axis .half[data-side="r"] b:last-child span {
+    translate: -15% 0;
+  }
+  .rows .ask {
+    display: none;
+  }
+  .what,
+  .paper dl {
+    grid-template-columns: 1fr;
+  }
+  .raw dl div {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar {
+    background: #17182c;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rib,
+  .sky,
+  .end,
+  .rows .half,
+  .light {
+    transition: none;
+  }
+}

@@ -27,11 +27,10 @@ const PAGES: Record<string, number> = {
   // the same contract in growth-services.spec.ts.
   // /services/web-design, /services/content-marketing and /services/branding carry an
   // instrument of their own now, held to its own contract in flagship-web.spec.ts,
-  // flagship-content.spec.ts and flagship-brand.spec.ts.
+  // flagship-content.spec.ts and flagship-brand.spec.ts; so do /services/social-media
+  // and /services/marketing-automation, in the spec files that carry their names.
   // /services/paid-media is a growth page now: its film is held to the same
   // contract in growth-services.spec.ts, its own figures in paid-media.spec.ts.
-  "/services/social-media": 1,
-  "/services/marketing-automation": 1,
   // Industry worlds follow the same contract.
   "/industries/real-estate": 1,
   "/industries/professional-services": 1,

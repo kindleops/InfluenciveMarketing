@@ -1,0 +1,282 @@
+/* The rest of /services/social-media, around the light table. Values from the kit (--k-*). */
+.problem {
+  padding: clamp(72px, 8vw, 120px) 0 clamp(24px, 3vw, 48px);
+}
+.problem > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px clamp(32px, 6vw, 88px);
+  align-items: end;
+}
+.problem h2 {
+  font-size: clamp(2.5rem, 1.2rem + 4.8vw, 5.25rem);
+  font-weight: 540;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+  color: var(--k-ink);
+}
+.problem p {
+  font-size: 1.0625rem;
+  line-height: 1.56;
+  text-wrap: pretty;
+  color: var(--k-ink-2);
+}
+
+/* Six pictures laid edge to edge, no two the same width beside each other. */
+.days {
+  padding: clamp(72px, 8vw, 128px) 0 0;
+}
+.daysHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px clamp(32px, 6vw, 88px);
+  align-items: end;
+  max-width: 1200px;
+  margin: 0 auto clamp(32px, 4vw, 56px);
+  padding: 0 var(--k-gutter);
+}
+.daysHead h2,
+.process h2,
+.fit h2 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: 540;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  color: var(--k-ink);
+}
+.daysHead p {
+  font-size: 1.0625rem;
+  line-height: 1.52;
+  color: var(--k-ink-2);
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall li {
+  grid-column: span 5;
+  height: clamp(300px, 31vw, 480px);
+}
+.wall li:nth-child(1),
+.wall li:nth-child(6) {
+  grid-column: span 5;
+}
+.wall li:nth-child(2),
+.wall li:nth-child(5) {
+  grid-column: span 4;
+}
+.wall li:nth-child(3),
+.wall li:nth-child(4) {
+  grid-column: span 3;
+}
+.wall a {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+.wall img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.wall span {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 80px 24px 22px;
+  background: linear-gradient(transparent, rgb(8 8 20 / 0.86));
+}
+.wall b {
+  font-size: clamp(1.125rem, 0.9rem + 0.7vw, 1.5rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.026em;
+}
+.wall i {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: rgb(255 255 255 / 0.84);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wall a:hover img {
+    transform: scale(1.04);
+  }
+}
+.wall a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+/* A call sheet: one sheet of lavender paper, type only. */
+.included {
+  color: #121219;
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgb(198 194 238 / 0.7), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(246 212 198 / 0.8), transparent 70%), #f1f0f5;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 3.4fr) minmax(0, 8fr);
+  gap: clamp(28px, 4vw, 56px) clamp(32px, 6vw, 88px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 128px) var(--k-gutter);
+}
+.sheet h2 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: 540;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.sheet dl {
+  margin: 0;
+}
+.sheet dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-top: 1px solid rgb(18 18 25 / 0.2);
+}
+.sheet dt {
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.5625rem);
+  font-weight: 540;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+}
+.sheet dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgb(18 18 25 / 0.8);
+}
+.watch {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 12px 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(18 18 25 / 0.2);
+}
+.watch h3 {
+  font-size: 1rem;
+  font-weight: 560;
+}
+.watch ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgb(18 18 25 / 0.8);
+}
+
+.process {
+  padding: clamp(72px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
+}
+.process ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 4vw, 56px) clamp(32px, 6vw, 88px);
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.process li:nth-child(even) {
+  margin-top: clamp(0px, 4vw, 56px);
+}
+.process h3 {
+  font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem);
+  font-weight: 540;
+  letter-spacing: -0.034em;
+  color: var(--k-ink);
+}
+.process p {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.54;
+  text-wrap: pretty;
+  color: var(--k-ink-2);
+}
+.fit {
+  padding: clamp(56px, 6vw, 88px) 0 clamp(56px, 7vw, 104px);
+}
+.fit > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px clamp(32px, 6vw, 88px);
+}
+.fit h2 {
+  grid-column: 1 / -1;
+}
+.fit h3 {
+  font-size: 1.0625rem;
+  font-weight: 560;
+  color: var(--k-ink);
+}
+.fit ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fit li {
+  padding: 12px 0;
+  border-top: 1px solid var(--k-line);
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.fit a {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fit a:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .wall li:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 860px) {
+  .problem > div,
+  .daysHead,
+  .sheet,
+  .watch {
+    grid-template-columns: 1fr;
+  }
+  .watch {
+    grid-column: 1;
+  }
+}
+@media (max-width: 640px) {
+  .wall li:nth-child(n) {
+    grid-column: 1 / -1;
+    height: 62vw;
+  }
+  .sheet dl > div,
+  .process ol,
+  .fit > div {
+    grid-template-columns: 1fr;
+  }
+  .process li:nth-child(even) {
+    margin-top: 0;
+  }
+}
