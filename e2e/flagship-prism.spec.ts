@@ -194,6 +194,15 @@ test.describe("the bench in the browser", () => {
     await expect(tool(page).getByText(/^Order \d+/)).not.toHaveText(one);
   });
 
+  test("with every pane out, moving the window puts its own pane in and the counts answer", async ({ page }) => {
+    await open(page, HOME.url);
+    await takeOut(page);
+    await tool(page).getByRole("slider").press("ArrowRight");
+    await expect(pane(page, "Which click")).toHaveAttribute("aria-pressed", "true");
+    const e = bench(HOME.orders, { ...NONE, click: true }, 8, HOME.zone).ends;
+    await expect(tool(page)).toContainText(`${e[0]}, ${e[1]} or ${e[2]}?`);
+  });
+
   test("the panes go in one by one on screen, pause, and are in already under reduced motion", async ({ page }) => {
     await late(page);
     await open(page, HOME.url, false);

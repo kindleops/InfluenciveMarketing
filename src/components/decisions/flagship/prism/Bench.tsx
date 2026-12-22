@@ -221,7 +221,7 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
                         <linearGradient key={c.key} id={`${wide ? "w" : "t"}${g === "far" ? "b" : ""}-${c.key}`} x1="0" y1="0" x2={wide ? 1 : 0} y2={wide ? 0 : 1}>
                           <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
                           <stop offset="0.16" className={s.stop} data-ch={c.key} stopOpacity="0.92" />
-                          <stop offset="0.46" className={s.stop} data-ch={c.key} stopOpacity="0.26" />
+                          <stop offset={wide ? 0.36 : 0.46} className={s.stop} data-ch={c.key} stopOpacity={wide ? 0.24 : 0.36} />
                           <stop offset="1" className={s.stop} data-ch={c.key} stopOpacity={wide ? 0.1 : 0.34} />
                         </linearGradient>
                       ))}
@@ -320,7 +320,9 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
               style={{ "--at": `${(100 * (window_ - WINDOWS[0])) / (WINDOWS[1] - WINDOWS[0])}%` } as CSSProperties}
               onChange={(e) => {
                 touch();
+                // The window is this pane's setting: moving it puts the pane in, or nothing would answer.
                 setPane("click");
+                setOn((x) => ({ ...x, click: true }));
                 setWindow(+e.target.value);
               }}
             />

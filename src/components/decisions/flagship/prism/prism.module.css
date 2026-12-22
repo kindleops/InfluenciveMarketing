@@ -117,6 +117,9 @@
   .acts .second:first-child {
     min-width: 12.4rem;
   }
+  .acts .second:last-child {
+    min-width: 10.4rem;
+  }
 }
 .second,
 .one button {
